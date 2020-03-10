@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.00,NOT;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -88,7 +88,7 @@
                                                    OptionString=,,,Report,,Codeunit }
     { 8   ;   ;Object ID to Run    ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=FIELD(Object Type to Run));
                                                    OnValidate=VAR
-                                                                Object@1000 : Record 2000000001;
+                                                                AllObj@1000 : Record 2000000038;
                                                               BEGIN
                                                                 IF "Object ID to Run" <> xRec."Object ID to Run" THEN BEGIN
                                                                   CLEAR(XML);
@@ -98,8 +98,8 @@
                                                                 END;
                                                                 IF "Object ID to Run" = 0 THEN
                                                                   EXIT;
-                                                                IF Object.GET("Object Type to Run",'',"Object ID to Run") THEN
-                                                                  Object.TESTFIELD(Compiled);
+                                                                IF NOT AllObj.GET("Object Type to Run","Object ID to Run") THEN
+                                                                  ERROR(ObjNotFoundErr,"Object ID to Run");
 
                                                                 CALCFIELDS("Object Caption to Run");
                                                                 IF Description = '' THEN
@@ -142,10 +142,10 @@
                                                                   TESTFIELD("Report Output Type","Report Output Type"::"None (Processing only)")
                                                                 ELSE BEGIN
                                                                   IF "Report Output Type" = "Report Output Type"::"None (Processing only)" THEN
-                                                                    FIELDERROR("Report Output Type");
+                                                                    ERROR(ReportOutputTypeCannotBeNoneErr);
                                                                   IF ReportLayoutSelection.HasCustomLayout("Object ID to Run") = 2 THEN // Word layout
                                                                     IF NOT ("Report Output Type" IN ["Report Output Type"::Print,"Report Output Type"::Word]) THEN
-                                                                      FIELDERROR("Report Output Type");
+                                                                      ERROR(CustomLayoutReportCanHaveLimitedOutputTypeErr);
                                                                 END;
                                                                 IF "Report Output Type" = "Report Output Type"::Print THEN BEGIN
                                                                   IF PermissionManager.SoftwareAsAService THEN BEGIN
@@ -191,42 +191,49 @@
                                                    CaptionML=[DEU=Anzahl der Minuten zwischen Ausführungen;
                                                               ENU=No. of Minutes between Runs] }
     { 19  ;   ;Run on Mondays      ;Boolean       ;OnValidate=BEGIN
+                                                                CLEAR("Next Run Date Formula");
                                                                 SetRecurringField;
                                                               END;
 
                                                    CaptionML=[DEU=Montags ausführen;
                                                               ENU=Run on Mondays] }
     { 20  ;   ;Run on Tuesdays     ;Boolean       ;OnValidate=BEGIN
+                                                                CLEAR("Next Run Date Formula");
                                                                 SetRecurringField;
                                                               END;
 
                                                    CaptionML=[DEU=Dienstags ausführen;
                                                               ENU=Run on Tuesdays] }
     { 21  ;   ;Run on Wednesdays   ;Boolean       ;OnValidate=BEGIN
+                                                                CLEAR("Next Run Date Formula");
                                                                 SetRecurringField;
                                                               END;
 
                                                    CaptionML=[DEU=Mittwochs ausführen;
                                                               ENU=Run on Wednesdays] }
     { 22  ;   ;Run on Thursdays    ;Boolean       ;OnValidate=BEGIN
+                                                                CLEAR("Next Run Date Formula");
                                                                 SetRecurringField;
                                                               END;
 
                                                    CaptionML=[DEU=Donnerstags ausführen;
                                                               ENU=Run on Thursdays] }
     { 23  ;   ;Run on Fridays      ;Boolean       ;OnValidate=BEGIN
+                                                                CLEAR("Next Run Date Formula");
                                                                 SetRecurringField;
                                                               END;
 
                                                    CaptionML=[DEU=Freitags ausführen;
                                                               ENU=Run on Fridays] }
     { 24  ;   ;Run on Saturdays    ;Boolean       ;OnValidate=BEGIN
+                                                                CLEAR("Next Run Date Formula");
                                                                 SetRecurringField;
                                                               END;
 
                                                    CaptionML=[DEU=Samstags ausführen;
                                                               ENU=Run on Saturdays] }
     { 25  ;   ;Run on Sundays      ;Boolean       ;OnValidate=BEGIN
+                                                                CLEAR("Next Run Date Formula");
                                                                 SetRecurringField;
                                                               END;
 
@@ -255,6 +262,18 @@
                                                    CaptionML=[DEU=Referenzstartzeit;
                                                               ENU=Reference Starting Time];
                                                    Editable=No }
+    { 29  ;   ;Next Run Date Formula;DateFormula  ;OnValidate=VAR
+                                                                JobQueueDispatcher@1000 : Codeunit 448;
+                                                              BEGIN
+                                                                ClearRunOnWeekdays;
+                                                                SetRecurringField;
+                                                                IF IsNextRunDateFormulaSet AND ("Earliest Start Date/Time" = 0DT) THEN
+                                                                  "Earliest Start Date/Time" := JobQueueDispatcher.CalcNextRunTimeForRecurringJob(Rec,CURRENTDATETIME);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datumsformel für nächste Ausführung;
+                                                              ENU=Next Run Date Formula] }
     { 30  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 31  ;   ;Run in User Session ;Boolean       ;CaptionML=[DEU=In Benutzersession ausführen;
@@ -339,51 +358,6 @@
                                                               ENU=On Hold Due to Inactivity] }
     { 52  ;   ;Inactivity Timeout Period;Integer  ;CaptionML=[DEU=Leerlaufzeitspanne;
                                                               ENU=Inactivity Timeout Period] }
-    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
-                                                              ENU=Error Notification];
-                                                   Description=FN NOT }
-    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Erfolgsmeldung;
-                                                              ENU=Success Notification];
-                                                   Description=FN NOT }
-    { 5079302;;Next Start Calculation;DateFormula ;OnValidate=VAR
-                                                                EmptyDF_L@5079200 : DateFormula;
-                                                              BEGIN
-                                                                // Fashion NOT...
-                                                                IF "Next Start Calculation" <> EmptyDF_L THEN BEGIN
-                                                                  "Run on Mondays"    := FALSE;
-                                                                  "Run on Tuesdays"   := FALSE;
-                                                                  "Run on Wednesdays" := FALSE;
-                                                                  "Run on Thursdays"  := FALSE;
-                                                                  "Run on Fridays"    := FALSE;
-                                                                  "Run on Saturdays"  := FALSE;
-                                                                  "Run on Sundays"    := FALSE;
-                                                                  VALIDATE("No. of Minutes between Runs",0);
-                                                                  "Recurring Job"     := TRUE;
-                                                                END;
-                                                                // ...Fashion NOT
-                                                              END;
-
-                                                   CaptionML=[DEU=Startdatumsformel (ausgehend vom 1. des lfd. Monats);
-                                                              ENU=Next Start Calculation];
-                                                   Description=FN }
-    { 5079303;;No. of Seconds between Runs;Integer;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF "No. of Seconds between Runs" <> 0 THEN
-                                                                  TESTFIELD("No. of Minutes between Runs",0);
-
-                                                                SetRecurringField;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Anzahl der Sekunden zwischen Ausführungen;
-                                                              ENU=No. of Seconds between Runs];
-                                                   Description=FN }
-    { 5079304;;Delete Date Formular Job Q. L.;DateFormula;
-                                                   CaptionML=[DEU=Datumsformel Löschen alter Aufgabenwarteschlangen-Protokolleintrag;
-                                                              ENU=Delete Date Formular Job Queue Log Entry];
-                                                   Description=FN BEDAV SF 16.03.16 }
   }
   KEYS
   {
@@ -406,6 +380,9 @@
       UserSessionJobsCannotBeRecurringErr@1006 : TextConst 'DEU=Sie können keine wiederkehrenden Aufgabenwarteschlangenposten für Benutzersitzungen einrichten.;ENU=You cannot set up recurring user session job queue entries.';
       NoPrintOnSaaSMsg@1007 : TextConst 'DEU=Sie können in diesem Onlineprodukt keinen Drucker auswählen. Speichern Sie das Dokument daher als PDF oder in einem anderen Format, und drucken Sie es später aus.\\Die Ausgabeart wurde auf PDF festgelegt.;ENU=You cannot select a printer from this online product. Instead, save as PDF, or another format, which you can print later.\\The output type has been set to PDF.';
       LastJobQueueLogEntryNo@1009 : Integer;
+      ObjNotFoundErr@1010 : TextConst '@@@="%1=Object Id.";DEU=Es gibt kein Objekt mit der ID %1.;ENU=There is no Object with ID %1.';
+      ReportOutputTypeCannotBeNoneErr@1011 : TextConst 'DEU=Sie können die Berichtsausgabe nicht auf "Keine" festlegen, da Benutzer den Bericht anzeigen können. Verwenden Sie die Option "Keine", wenn der Bericht Aktionen im Hintergrund ausführt, wie beispielsweise als Teil einer Stapelverarbeitung.;ENU=You cannot set the report output to None because users can view the report. Use the None option when the report does something in the background. For example, when it is part of a batch job.';
+      CustomLayoutReportCanHaveLimitedOutputTypeErr@1012 : TextConst 'DEU=Dieser Bericht verwendet ein benutzerdefiniertes Layout. Zum Anzeigen des Berichts können Sie ihn in Word öffnen oder ausdrucken.;ENU=This report uses a custom layout. To view the report you can open it in Word or print it.';
 
     [External]
     PROCEDURE DoesExistLocked@38() : Boolean;
@@ -469,6 +446,7 @@
       SetStatusValue(Status::Error);
     END;
 
+    [External]
     PROCEDURE SetResult@39(IsSuccess@1000 : Boolean;PrevStatus@1002 : Option);
     BEGIN
       IF (Status = Status::"On Hold") OR "Manual Recurrence" THEN
@@ -507,6 +485,7 @@
         UpdateDocumentSentHistory;
     END;
 
+    [External]
     PROCEDURE GetLastLogEntryNo@52() : Integer;
     BEGIN
       EXIT(LastJobQueueLogEntryNo);
@@ -526,10 +505,6 @@
       JobQueueLogEntry.Status := JobQueueLogEntry.Status::"In Process";
       JobQueueLogEntry."Processed by User ID" := USERID;
       JobQueueLogEntry."Job Queue Category Code" := "Job Queue Category Code";
-      // Fashion beterna USC 10.11.17 #1025...
-      JobQueueLogEntry."Success Notification" := "Success Notification";
-      JobQueueLogEntry."Error Notification" := "Error Notification";
-      // ...Fashion beterna USC 10.11.17 #1025
       OnBeforeInsertLogEntry(JobQueueLogEntry,Rec);
       JobQueueLogEntry.INSERT(TRUE);
       LastJobQueueLogEntryNo := JobQueueLogEntry."Entry No.";
@@ -615,6 +590,10 @@
     VAR
       TaskGUID@1000 : GUID;
     BEGIN
+      IF "User ID" <> USERID THEN BEGIN
+        "User ID" := USERID;
+        MODIFY(TRUE);
+      END;
       OnBeforeScheduleTask(Rec,TaskGUID);
       IF NOT ISNULLGUID(TaskGUID) THEN
         EXIT(TaskGUID);
@@ -673,13 +652,9 @@
     LOCAL PROCEDURE SetDefaultValues@6(SetupUserId@1002 : Boolean);
     VAR
       Language@1001 : Record 8;
-      IdentityManagement@1000 : Codeunit 9801;
     BEGIN
       "Last Ready State" := CURRENTDATETIME;
-      IF IdentityManagement.IsInvAppId THEN
-        "User Language ID" := Language.GetLanguageID(Language.GetUserLanguage)
-      ELSE
-        "User Language ID" := GLOBALLANGUAGE;
+      "User Language ID" := Language.GetLanguageID(Language.GetUserLanguage);
       IF SetupUserId THEN
         "User ID" := USERID;
       "No. of Attempts to Run" := 0;
@@ -733,11 +708,27 @@
       EXIT(1000000000);
     END;
 
+    LOCAL PROCEDURE ClearRunOnWeekdays@65();
+    BEGIN
+      "Run on Fridays" := FALSE;
+      "Run on Mondays" := FALSE;
+      "Run on Saturdays" := FALSE;
+      "Run on Sundays" := FALSE;
+      "Run on Thursdays" := FALSE;
+      "Run on Tuesdays" := FALSE;
+      "Run on Wednesdays" := FALSE;
+    END;
+
+    PROCEDURE IsNextRunDateFormulaSet@63() : Boolean;
+    BEGIN
+      EXIT(FORMAT("Next Run Date Formula") <> '');
+    END;
+
     LOCAL PROCEDURE SetRecurringField@13();
     BEGIN
       "Recurring Job" :=
-        "Run on Mondays" OR
-        "Run on Tuesdays" OR "Run on Wednesdays" OR "Run on Thursdays" OR "Run on Fridays" OR "Run on Saturdays" OR "Run on Sundays";
+        "Run on Mondays" OR "Run on Tuesdays" OR "Run on Wednesdays" OR "Run on Thursdays" OR
+        "Run on Fridays" OR "Run on Saturdays" OR "Run on Sundays" OR (FORMAT("Next Run Date Formula") <> '');
 
       IF "Recurring Job" AND "Run in User Session" THEN
         ERROR(UserSessionJobsCannotBeRecurringErr);
@@ -866,6 +857,7 @@
       EXIT(Params);
     END;
 
+    [External]
     PROCEDURE SetReportParameters@20(Params@1002 : Text);
     VAR
       OutStr@1001 : OutStream;
@@ -883,6 +875,7 @@
       MODIFY;
     END;
 
+    [Internal]
     PROCEDURE RunReportRequestPage@18();
     VAR
       Params@1000 : Text;
@@ -982,6 +975,31 @@
     END;
 
     [External]
+    PROCEDURE ScheduleRecurrentJobQueueEntryWtihFrequency@64(ObjType@1001 : Option;ObjID@1002 : Integer;RecId@1000 : RecordID;NoofMinutesbetweenRuns@1003 : Integer);
+    BEGIN
+      RESET;
+      IF NoofMinutesbetweenRuns = 0 THEN BEGIN
+        ScheduleRecurrentJobQueueEntry(ObjType,ObjID,RecId);
+        EXIT;
+      END;
+      SETRANGE("Object Type to Run",ObjType);
+      SETRANGE("Object ID to Run",ObjID);
+      IF FORMAT(RecId) <> '' THEN
+        SETFILTER("Record ID to Process",FORMAT(RecId));
+      LOCKTABLE;
+
+      IF NOT FINDFIRST THEN BEGIN
+        InitRecurringJob(NoofMinutesbetweenRuns);
+        "Object Type to Run" := ObjType;
+        "Object ID to Run" := ObjID;
+        "Record ID to Process" := RecId;
+        "Starting Time" := 080000T;
+        "Maximum No. of Attempts to Run" := 3;
+        EnqueueTask;
+      END;
+    END;
+
+    [External]
     PROCEDURE InitRecurringJob@47(NoofMinutesbetweenRuns@1000 : Integer);
     BEGIN
       INIT;
@@ -1007,53 +1025,7 @@
       EXIT(FINDFIRST);
     END;
 
-    PROCEDURE "#####Fashion#####"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE RunJobQueueManually_FN@5079200(VAR JobQueueEntry_PT@5079200 : Record 472);
-    VAR
-      AllObjWithCaption@5079204 : Record 2000000058;
-      WinAccControl@5079203 : Record 2000000053;
-      JobQueueStartCodeunit_LC@5079201 : Codeunit 449;
-      HasPermission@5079202 : Boolean;
-      Text001_L@5079205 : TextConst 'DEU=Aufgabenwarteschlangenposten ausgeführt.;ENU=Job Queue Entry started.';
-    BEGIN
-      // Fashion FN FL 24.04.15...
-      // Kopie der Fkt. aus C449 "Job Queue Start Codeunit", OnRun Trigger
-      // Auskommentierung nachfolgend... :
-
-      WITH JobQueueEntry_PT DO BEGIN
-      //!!  IF NOT "Run in User Session" THEN BEGIN
-      //!!    HasPermission := WinAccControl.ISEMPTY;
-      //!!    IF NOT HasPermission THEN
-      //!!      HasPermission := HasWinPermission("User ID","Object Type to Run","Object ID to Run");
-      //!!    IF NOT HasPermission THEN BEGIN
-      //!!      IF AllObjWithCaption.GET("Object Type to Run","Object ID to Run") THEN;
-      //!!      ERROR(Text001,"User ID","Object Type to Run","Object ID to Run",AllObjWithCaption."Object Caption");
-      //!!    END;
-      //!!  END;
-
-        CASE "Object Type to Run" OF
-          "Object Type to Run"::Codeunit:
-            CODEUNIT.RUN("Object ID to Run",JobQueueEntry_PT);
-          "Object Type to Run"::Report:
-            // Fashion FN TB 13.07.16 ...
-            JobQueueStartCodeunit_LC.RunReportManually("Object ID to Run",JobQueueEntry_PT);
-            //statt: REPORT.RUN("Object ID to Run",FALSE);
-            // ... Fashion FN TB 13.07.16
-        END;
-      END;
-
-      // Commit any remaining transactions from the target codeunit\report. This is necessary due
-      // to buffered record insertion which may not have surfaced errors in CODEUNIT.RUN above.
-      COMMIT;
-
-
-      MESSAGE(Text001_L);
-      // ...Fashion FN FL 24.04.15
-    END;
-
+    [Internal]
     PROCEDURE GetDefaultDescription@28() : Text[250];
     VAR
       DefaultDescription@1004 : Text[250];
@@ -1169,14 +1141,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT (Benachrichtigung)
-
-      BEDAV FL 24.04.15 RunJobQueueManually
-      BEDAV SF 16.03.16 new field 5079304 -->Alte Daten löschen
-      BEDAV TB 13.07.16 #703 Anpassung Aufruf von Reports in RunJobQueueManually
-      beterna USC 10.11.17 #1025 Fehlerbenachrichtigung
-    }
     END.
   }
 }

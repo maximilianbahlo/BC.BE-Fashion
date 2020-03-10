@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -110,7 +110,9 @@
             SalesLine.VALIDATE("Unit Cost (LCY)");
             SalesLine."Purchase Order No." := PurchLine."Document No.";
             SalesLine."Purch. Order Line No." := PurchLine."Line No.";
+            OnBeforeSalesLineModify(SalesLine,PurchLine);
             SalesLine.MODIFY;
+            OnAfterSalesLineModify(SalesLine,PurchLine);
             ItemTrackingMgt.CopyItemTracking(SalesLine.RowID1,PurchLine.RowID1,TRUE);
 
             IF TransferExtendedText.PurchCheckIfAnyExtText(PurchLine,TRUE) THEN BEGIN
@@ -219,7 +221,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSalesLineModify@5(VAR SalesLine@1000 : Record 37;VAR PurchaseLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePurchaseLineInsert@4(VAR PurchaseLine@1000 : Record 39;SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSalesLineModify@6(VAR SalesLine@1000 : Record 37;PurchaseLine@1001 : Record 39);
     BEGIN
     END;
 

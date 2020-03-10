@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,6 @@
       LongStatusTxt@1000 : TextConst '@@@="%1 Account Schedule Chart Setup Name, %2 = Start Date, %3 = End Date, %4 Period Length, %5 Current time";DEU=%1 | %2..%3 | %4;ENU=%1 | %2..%3 | %4';
       TopTenCustomerChartNameTxt@4047 : TextConst 'DEU=Top zehn Debitoren nach Verkaufswert;ENU=Top Ten Customers by Sales Value';
       TopFiveCustomerChartNameTxt@1022 : TextConst 'DEU=Top fünf Debitoren nach Verkaufswert;ENU=Top Five Customers by Sales Value';
-      AgedInventoryChartNameTxt@4048 : TextConst 'DEU=Lagerrückblick;ENU=Aged Inventory';
       SalesByCustomerGroupNameTxt@1016 : TextConst 'DEU=Verkaufstrend nach Kundengruppen;ENU=Sales Trends by Customer Groups';
       SalesByCustomerGroupDescriptionTxt@1018 : TextConst 'DEU=Dieses Diagramm zeigt Verkaufstrends nach Kundengruppe im ausgewählten Zeitraum.;ENU=This chart shows sales trends by customer group in the selected period.';
       TopTenCustomersChartDescriptionTxt@1002 : TextConst 'DEU=Das Diagramm zeigt die 10 Debitoren mit dem höchsten Gesamtverkaufswert. Die letzte Spalte zeigt die Summe der Verkaufswerte aller anderen Debitoren.;ENU=This chart shows the ten customers with the highest total sales value. The last column shows the sum of sales values of all other customers.';
@@ -43,24 +42,6 @@
       XCashCycleChartNameTxt@1011 : TextConst 'DEU=Bargeldumlauf;ENU=Cash Cycle';
       NoEnabledChartsFoundErr@1014 : TextConst 'DEU=Keine aktivierten Diagramme. Wählen Sie "Diagramm auswählen" aus, um eine Liste der anzeigbaren Diagramme anzuzeigen.;ENU=There are no enabled charts. Choose Select Chart to see a list of charts that you can display.';
       ChartDefinitionMissingErr@1019 : TextConst 'DEU=Es sind keine Diagramme definiert.;ENU=There are no charts defined.';
-      "####Fashion####"@1117300003 : TextConst;
-      TopFiveItemsChartDescriptionTxt_G@1117300001 : TextConst 'DEU=In diesem Kuchendiagramm sind die fünf Artikel mit dem höchsten Gesamtverkaufswert abgebildet.;ENU=This Pie chart shows the five items with the highest total sales value.';
-      TopFiveItemsChartNameTxt_G@1117300002 : TextConst 'DEU=Top fünf Artikel nach Verkaufswert;ENU=Top Five Items by Sales Value';
-      TopTenItemsChartDescriptionTxt_G@73102 : TextConst 'DEU=In diesem Diagramm sind die zehn Artikel mit dem höchsten Gesamtverkaufswert abgebildet.;ENU=This chart shows the ten  items with the highest total sales value.';
-      TopTenItemsChartNameTxt_G@73101 : TextConst 'DEU=Top zehn Artikel nach Verkaufswert;ENU=Top ten Items by Sales Value';
-      SalesByBrandNameTxt_G@73104 : TextConst 'DEU=Verkaufstrend nach Marken;ENU=Sales Trends by Brands';
-      SalesByBrandDescriptionTxt_G@73103 : TextConst 'DEU=Dieses Diagramm zeigt Verkaufstrends nach Marken im ausgewählten Zeitraum.;ENU=This chart shows sales trends by brands in the selected period.';
-      "###Fashion###"@5079203 : Integer;
-      UserChartPeriodSetup_GT@5079204 : Record 5407512;
-      TopFiveItemsChartMgt_GC@5079202 : Codeunit 5407510;
-      TopTenItemsChartMgt_GC@5079201 : Codeunit 5407511;
-      SalesByBrandChartMgt_GC@5079200 : Codeunit 5407512;
-      BoxesByTransportMethodNameTxt_G@5079206 : TextConst 'DEU=Paketanzahl nach Transportart;ENU=No. of boxes by transport method';
-      BoxesByTransportMethodDescriptionTxt_G@5079205 : TextConst 'DEU=Dieses Diagramm zeigt erwartete Paketmengen nach Transportart im ausgewählten Zeitraum.;ENU=This chart shows expected no. of boxes by transport method in the selected period.';
-      CubageByTransportMethodNameTxt_G@5079208 : TextConst 'DEU=Volumen nach Transportart;ENU=Cubage by transport method';
-      CubageByTransportMethodDescriptionTxt_G@5079207 : TextConst 'DEU=Dieses Diagramm zeigt das erwartete Volumen nach Transportart im ausgewählten Zeitraum.;ENU=This chart shows the expected cubage by transport method in the selected period.';
-      AdvicedBoxesChartMgt_GC@5079209 : Codeunit 5407513;
-      AdvicedVolumeChartMgt_GC@5079210 : Codeunit 5407514;
 
     [External]
     PROCEDURE AddinReady@6000(VAR ChartDefinition@6000 : Record 1310;VAR BusinessChartBuffer@6001 : Record 485);
@@ -103,18 +84,6 @@
           EXIT(AgedAccPayable.Description(FALSE));
         CODEUNIT::"Top Five Customers Chart Mgt.":
           EXIT(TopFiveCustomersChartDescriptionTxt);
-        // Fashion BEDAV FD 17.03.16...
-        CODEUNIT::"Top Five Items Chart Mgt.":
-          EXIT(TopFiveItemsChartDescriptionTxt_G);
-        CODEUNIT::"Top Ten Items Chart Mgt.":
-          EXIT(TopTenItemsChartDescriptionTxt_G);
-        CODEUNIT::"Sales by Brand Chart Mgt.":
-          EXIT(SalesByBrandDescriptionTxt_G);
-        CODEUNIT::"Adviced Boxes Chart Mgt.":
-          EXIT(BoxesByTransportMethodDescriptionTxt_G);
-        CODEUNIT::"Adviced Cubage Chart Mgt.":
-          EXIT(CubageByTransportMethodDescriptionTxt_G);
-        // ...Fashion BEDAV FD 17.03.16
       END;
     END;
 
@@ -154,18 +123,6 @@
           AgedAccReceivable.DrillDownByGroup(BusinessChartBuffer,TempEntryNoAmountBuf);
         CODEUNIT::"Aged Acc. Payable":
           AgedAccPayable.DrillDownByGroup(BusinessChartBuffer,TempEntryNoAmountBuf);
-        // Fashion BEDAV FD 17.03.16...
-        CODEUNIT::"Top Five Items Chart Mgt.":
-          TopFiveItemsChartMgt_GC.DrillDown(BusinessChartBuffer);
-        CODEUNIT::"Top Ten Items Chart Mgt.":
-          TopTenItemsChartMgt_GC.DrillDown(BusinessChartBuffer);
-        CODEUNIT::"Sales by Brand Chart Mgt.":
-          SalesByBrandChartMgt_GC.DrillDown(BusinessChartBuffer);
-        CODEUNIT::"Adviced Boxes Chart Mgt.":
-          AdvicedBoxesChartMgt_GC.DrillDown(BusinessChartBuffer);
-        CODEUNIT::"Adviced Cubage Chart Mgt.":
-          AdvicedVolumeChartMgt_GC.DrillDown(BusinessChartBuffer);
-        // ...Fashion BEDAV FD 17.03.16
       END;
     END;
 
@@ -174,20 +131,12 @@
     BEGIN
       InsertChartDefinition(CODEUNIT::"Top Five Customers Chart Mgt.",TopFiveCustomerChartNameTxt);
       InsertChartDefinition(CODEUNIT::"Top Ten Customers Chart Mgt.",TopTenCustomerChartNameTxt);
-      InsertChartDefinition(CODEUNIT::"Aged Inventory Chart Mgt.",AgedInventoryChartNameTxt);
       InsertChartDefinition(CODEUNIT::"Sales by Cust. Grp. Chart Mgt.",SalesByCustomerGroupNameTxt);
       InsertChartDefinition(CODEUNIT::"Aged Acc. Receivable",AgedAccReceivableNameTxt);
       InsertChartDefinition(CODEUNIT::"Aged Acc. Payable",AgedAccPayableNameTxt);
       InsertChartDefinition(CODEUNIT::"Acc. Sched. Chart Management",XCashFlowChartNameTxt);
       InsertChartDefinition(CODEUNIT::"Acc. Sched. Chart Management",XIncomeAndExpenseChartNameTxt);
       InsertChartDefinition(CODEUNIT::"Acc. Sched. Chart Management",XCashCycleChartNameTxt);
-      // Fashion...
-      InsertChartDefinition(CODEUNIT::"Top Five Items Chart Mgt.",TopFiveItemsChartNameTxt_G);  // BEDAV FD 16.03.16
-      InsertChartDefinition(CODEUNIT::"Top Ten Items Chart Mgt.",TopTenItemsChartNameTxt_G);  // BEDAV FD 16.03.16
-      InsertChartDefinition(CODEUNIT::"Sales by Brand Chart Mgt.",SalesByBrandNameTxt_G);  // BEDAV FD 16.03.16
-      InsertChartDefinition(CODEUNIT::"Adviced Boxes Chart Mgt.",BoxesByTransportMethodNameTxt_G);  // BEDAV FD 17.03.16
-      InsertChartDefinition(CODEUNIT::"Adviced Cubage Chart Mgt.",CubageByTransportMethodNameTxt_G);  // BEDAV FD 17.03.16
-      // ...Fashion
     END;
 
     [External]
@@ -262,14 +211,6 @@
           END;
         CODEUNIT::"Sales by Cust. Grp. Chart Mgt.":
           SalesByCustGrpChartSetup.SetPeriodLength(PeriodLength);
-        // Fashion BEDAV FD 17.03.16...
-        CODEUNIT::"Sales by Brand Chart Mgt.":
-          UserChartPeriodSetup_GT.SetPeriodLength(PeriodLength);
-        CODEUNIT::"Adviced Boxes Chart Mgt.":
-          UserChartPeriodSetup_GT.SetPeriodLength(PeriodLength);
-        CODEUNIT::"Adviced Cubage Chart Mgt.":
-          UserChartPeriodSetup_GT.SetPeriodLength(PeriodLength);
-        // ...Fashion BEDAV FD 17.03.16
         ELSE
           BusChartBuf."Period Length" := PeriodLength;
       END;
@@ -305,27 +246,6 @@
           END;
         CODEUNIT::"Top Five Customers Chart Mgt.":
           TopFiveCustomersChartMgt.UpdateChart(BusinessChartBuffer);
-        // Fashion BEDAV FD 17.03.16...
-        CODEUNIT::"Top Five Items Chart Mgt.":
-          TopFiveItemsChartMgt_GC.UpdateChart(BusinessChartBuffer);
-        CODEUNIT::"Top Ten Items Chart Mgt.":
-          TopTenItemsChartMgt_GC.UpdateChart(BusinessChartBuffer);
-        CODEUNIT::"Sales by Brand Chart Mgt.":
-          BEGIN
-            UserChartPeriodSetup_GT.SetPeriod(Period);
-            SalesByBrandChartMgt_GC.UpdateChart(BusinessChartBuffer);
-          END;
-        CODEUNIT::"Adviced Boxes Chart Mgt.":
-          BEGIN
-            UserChartPeriodSetup_GT.SetPeriod(Period);
-            AdvicedBoxesChartMgt_GC.UpdateChart(BusinessChartBuffer);
-          END;
-        CODEUNIT::"Adviced Cubage Chart Mgt.":
-          BEGIN
-            UserChartPeriodSetup_GT.SetPeriod(Period);
-            AdvicedVolumeChartMgt_GC.UpdateChart(BusinessChartBuffer);
-          END;
-        // ...Fashion BEDAV FD 17.03.16
         ELSE
           TopTenCustomersChartMgt.UpdateChart(BusinessChartBuffer);
       END;
@@ -337,11 +257,7 @@
     BEGIN
       EXIT(ChartDefinition."Code Unit ID" IN
         [CODEUNIT::"Acc. Sched. Chart Management",
-         CODEUNIT::"Sales by Cust. Grp. Chart Mgt.",
-         CODEUNIT::"Sales by Brand Chart Mgt.",  // Fashion BEDAV FD 16.03.16
-         CODEUNIT::"Adviced Boxes Chart Mgt.",  // Fashion BEDAV FD 17.03.16
-         CODEUNIT::"Adviced Cubage Chart Mgt."  // Fashion BEDAV FD 17.03.16
-         ]);
+         CODEUNIT::"Sales by Cust. Grp. Chart Mgt."]);
     END;
 
     [External]
@@ -363,9 +279,6 @@
                 StatusText := STRSUBSTNO(LongStatusTxt,ChartDefinition."Chart Name",StartDate,EndDate,"Period Length");
             END;
         CODEUNIT::"Sales by Cust. Grp. Chart Mgt.",
-        CODEUNIT::"Sales by Brand Chart Mgt.",  // Fashion BEDAV FD 16.03.16
-        CODEUNIT::"Adviced Boxes Chart Mgt.",  // Fashion BEDAV FD 17.03.16
-        CODEUNIT::"Adviced Cubage Chart Mgt.",  // Fashion BEDAV FD 17.03.16
         CODEUNIT::"Aged Acc. Receivable",
         CODEUNIT::"Aged Acc. Payable",
         CODEUNIT::"Aged Inventory Chart Mgt.":
@@ -442,26 +355,49 @@
       EXIT(CALCDATE(STRSUBSTNO('<1%1>',GetPeriodLength),EndDate));
     END;
 
+    [External]
     PROCEDURE AgedAccReceivableName@9() : Text[60];
     BEGIN
       EXIT(AgedAccReceivableNameTxt)
     END;
 
+    [External]
     PROCEDURE AgedAccPayableName@10() : Text[60];
     BEGIN
       EXIT(AgedAccPayableNameTxt)
     END;
 
+    PROCEDURE ScheduleTopCustomerListRefreshTask@11();
+    VAR
+      LastCustomerLedgerEntryNo@1000 : Integer;
     BEGIN
-    {
-      Fashion
-      BEDAV FD 16.03.16  - Top Five Items (Pie-Chart)
-                         - Top Ten Items (Bar-Chart)
-                         - Item Sales by Brand (Bar-Line-Chart)
-      BEDAV FD 17.03.16  - Adviced No. of Boxes by Transport Method (Bar-Line-Chart)
-                         - Adviced Volume by Transport Method (Bar-Line-Chart)
-      BEDAV FD 18.03.16  - Volume = Cubage
-    }
+      IF TopCustomerListUpdatedRecently(LastCustomerLedgerEntryNo) THEN
+        EXIT;
+
+      TASKSCHEDULER.CREATETASK(CODEUNIT::"Top Customers By Sales Job",0,TRUE,COMPANYNAME,0DT);
+    END;
+
+    PROCEDURE TopCustomerListUpdatedRecently@12(VAR LastCustomerLedgerEntryNo@1003 : Integer) : Boolean;
+    VAR
+      TopCustomersBySalesBuffer@1002 : Record 1328;
+      LastBufferUpdateDateTime@1001 : DateTime;
+      TwelveHourDuration@1000 : Duration;
+      ZeroDayTime@1004 : DateTime;
+    BEGIN
+      IF TopCustomersBySalesBuffer.FINDFIRST THEN BEGIN
+        LastBufferUpdateDateTime := TopCustomersBySalesBuffer.DateTimeUpdated;
+        ZeroDayTime := 0DT;
+        TwelveHourDuration := 43200000;
+        LastCustomerLedgerEntryNo := TopCustomersBySalesBuffer.LastCustLedgerEntryNo;
+        IF LastBufferUpdateDateTime = ZeroDayTime THEN
+          EXIT(FALSE);
+        IF CURRENTDATETIME - LastBufferUpdateDateTime < TwelveHourDuration THEN
+          EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    BEGIN
     END.
   }
 }

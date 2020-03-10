@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,8 @@
                 TableData 304=rm,
                 TableData 379=rm,
                 TableData 380=rm,
+                TableData 910=rm,
+                TableData 911=rm,
                 TableData 1005=rm,
                 TableData 5222=rm,
                 TableData 5223=rm,
@@ -106,6 +108,7 @@
       EXIT(100);
     END;
 
+    [External]
     PROCEDURE Prepare@10();
     BEGIN
       ChangeGlobalDimHeader.GET;
@@ -149,6 +152,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RemoveHeader@16();
     VAR
       ChangeGlobalDimHeader@1000 : Record 484;
@@ -158,6 +162,7 @@
         ChangeGlobalDimHeader.DELETEALL;
     END;
 
+    [External]
     PROCEDURE ResetState@47();
     VAR
       ChangeGlobalDimLogEntry@1000 : Record 483;
@@ -185,6 +190,7 @@
       Completed := ChangeDimsOnTable(ChangeGlobalDimLogEntry);
     END;
 
+    [External]
     PROCEDURE Start@27();
     BEGIN
       ChangeGlobalDimHeader.GET;
@@ -197,6 +203,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE StartSequential@58();
     BEGIN
       ChangeGlobalDimHeader.GET;
@@ -234,6 +241,7 @@
         UNTIL ChangeGlobalDimLogEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FillBuffer@4();
     BEGIN
       ChangeGlobalDimLogMgt.FillBuffer;
@@ -264,6 +272,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindTablesForScheduling@31(VAR ChangeGlobalDimLogEntry@1000 : Record 483) : Boolean;
     BEGIN
       WITH ChangeGlobalDimLogEntry DO BEGIN
@@ -487,6 +496,7 @@
       EXIT(ActiveSession.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE IsDimCodeEnabled@8() : Boolean;
     BEGIN
       EXIT(ChangeGlobalDimLogMgt.IsBufferClear);
@@ -501,6 +511,7 @@
           ChangeGlobalDimLogMgt.IsBufferClear);
     END;
 
+    [External]
     PROCEDURE IsStartEnabled@28() : Boolean;
     BEGIN
       IF ChangeGlobalDimLogMgt.IsBufferClear THEN
@@ -528,6 +539,7 @@
       ChangeGlobalDimHeader.MODIFY;
     END;
 
+    [External]
     PROCEDURE InitTableList@7() : Boolean;
     VAR
       ChangeGlobalDimLogEntry@1002 : Record 483;
@@ -635,6 +647,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetCloseSessionsNotificationID@45() Id : GUID;
     BEGIN
       EVALUATE(Id,CloseSessionNotificationTok);
@@ -663,6 +676,7 @@
       SENDTRACETAG('00001ZE',TagCategoryTxt,VERBOSITY::Normal,TraceTagMessage,DATACLASSIFICATION::SystemMetadata);
     END;
 
+    [External]
     PROCEDURE ShowActiveSessions@46(BlockNotification@1000 : Notification);
     BEGIN
       PAGE.RUN(PAGE::"Concurrent Session List");

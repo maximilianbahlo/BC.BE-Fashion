@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -345,6 +345,7 @@
       LineStatusCapLbl@4890 : TextConst 'DEU=W.ausgangsstatus;ENU=Shipment Status';
       LineQtyOnHandCapLbl@5501 : TextConst 'DEU=Lagerbestand (Basis);ENU=Quantity on Hand (Base)';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewShowPurchLines@1000 : Boolean;NewShowReservationEntries@1001 : Boolean;NewModifyQtyToShip@1002 : Boolean);
     BEGIN
       ShowPurchLines := NewShowPurchLines;

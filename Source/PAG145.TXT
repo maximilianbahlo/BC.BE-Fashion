@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Purchase Receipt;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Eingang;
+                                ENU=New,Process,Report,Print/Send,Receipt];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
                  HasFilters@1001 : Boolean;
@@ -47,8 +49,9 @@
                       RunObject=Page 399;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 24      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -58,7 +61,9 @@
                       RunObject=Page 66;
                       RunPageLink=Document Type=CONST(Receipt),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 1102601000;2 ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -67,7 +72,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -84,7 +92,7 @@
                       Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  PurchRcptHeader@1102 : Record 120;
                                BEGIN
@@ -101,12 +109,13 @@
                       Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  Navigate;
                                END;
                                 }
     }
+    QueryCategory=Posted Purchase Receipts;
   }
   CONTROLS
   {
@@ -145,13 +154,15 @@
                 ToolTipML=[DEU=Gibt die PLZ des Kreditors an, der die Artikel geliefert hat.;
                            ENU=Specifies the post code of the vendor who delivered the items.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Buy-from Post Code" }
+                SourceExpr="Buy-from Post Code";
+                Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort des Kreditors an, der die Artikel geliefert hat.;
                            ENU=Specifies the city of the vendor who delivered the items.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Buy-from Country/Region Code" }
+                SourceExpr="Buy-from Country/Region Code";
+                Visible=FALSE }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Kreditor an, der die Artikel geliefert hat.;
@@ -282,47 +293,20 @@
                 ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
                            ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
                 ApplicationArea=#Suite;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Discount %" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Received Not Invoiced" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Currency Code" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Currency Factor" }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079209;2;Field     ;
-                SourceExpr=Amount }
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -332,15 +316,8 @@
   {
     VAR
       IsOfficeAddin@1000 : Boolean;
-      PurchRcptHeaderExtended_GT@5079200 : Record 5232546;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 PurchRcptHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

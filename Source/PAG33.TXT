@@ -1,0 +1,104 @@
+﻿OBJECT Page 33 Customer Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Debitoren;
+               ENU=Customers];
+    SourceTable=Table18;
+    PageType=List;
+    CardPageID=Customer Card;
+    ActionList=ACTIONS
+    {
+      { 10      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 11      ;1   ;Action    ;
+                      Name=CustomerList;
+                      CaptionML=[DEU=Erweiterte Ansicht;
+                                 ENU=Advanced View];
+                      ToolTipML=[DEU=Öffnet die Debitorenseite und zeigt alle möglichen Spalten an.;
+                                 ENU="Open the Customers page showing all possible columns. "];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=CustomerList;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 CustomerList@1000 : Page 22;
+                               BEGIN
+                                 CustomerList.SETTABLEVIEW(Rec);
+                                 CustomerList.SETRECORD(Rec);
+                                 CustomerList.LOOKUPMODE := TRUE;
+                                 IF CustomerList.RUNMODAL = ACTION::LookupOK THEN
+                                   CustomerList.GETRECORD(Rec);
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an.;
+                           ENU=Specifies the number.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an.;
+                           ENU=Specifies the name.];
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Straße und Hausnummer an.;
+                           ENU=Specifies the street and number.];
+                ApplicationArea=#All;
+                SourceExpr=Address }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an.;
+                           ENU=Specifies the city.];
+                ApplicationArea=#All;
+                SourceExpr=City }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the post code.];
+                ApplicationArea=#All;
+                SourceExpr="Post Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer an.;
+                           ENU=Specifies the phone number.];
+                ApplicationArea=#All;
+                SourceExpr="Phone No." }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die zugewiesene Kontaktperson an.;
+                           ENU=Specifies the assigned contact person.];
+                ApplicationArea=#All;
+                SourceExpr=Contact }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

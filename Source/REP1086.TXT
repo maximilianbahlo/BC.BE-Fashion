@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,8 @@
                  END;
 
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=WIP berechnen,WIP berechnen;
+                             ENU=calculate work in process,calculate work in progress];
   }
   DATASET
   {
@@ -139,6 +141,7 @@
       PreviewQst@1010 : TextConst 'DEU=Möchten Sie eine Vorschau der Buchungskonten anzeigen?;ENU=Do you want to preview the posting accounts?';
       RunWIPFunctionsQst@1011 : TextConst '@@@="%1 = The name of the Job Post WIP to G/L report";DEU=Führen Sie die Funktion %1 aus, um Abschlussposten für dieses Projekt zu buchen. \Möchten Sie diese Funktion jetzt ausführen?;ENU=You must run the %1 function to post the completion entries for this job. \Do you want to run this function now?';
 
+    [External]
     PROCEDURE InitializeRequest@1();
     BEGIN
       PostingDate := WORKDATE;

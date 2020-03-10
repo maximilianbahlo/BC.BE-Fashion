@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -230,6 +230,7 @@
       CurrWorksheetName := WorksheetName;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(StartDate@1000 : Date;EndDate@1001 : Date);
     BEGIN
       FromDate := StartDate;
@@ -239,7 +240,15 @@
     LOCAL PROCEDURE SkipPlanningForItemOnReqWksh@3(Item@1000 : Record 27) : Boolean;
     VAR
       SkipPlanning@1001 : Boolean;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      SkipPlanning := FALSE;
+
+      OnBeforeSkipPlanningForItemOnReqWksh(Item,SkipPlanning,IsHandled);
+      IF IsHandled THEN
+        EXIT(SkipPlanning);
+
       WITH Item DO
         IF (CurrWorksheetType = CurrWorksheetType::Requisition) AND
            ("Replenishment System" = "Replenishment System"::Purchase) AND
@@ -272,6 +281,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSkipPlanningForItemOnReqWksh@5(Item@1000 : Record 27;VAR SkipPlanning@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSkipPlanningForItemOnReqWksh@6(Item@1001 : Record 27;VAR SkipPlanning@1000 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

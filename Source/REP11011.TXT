@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -556,7 +556,7 @@
       GroupCodeName@1140023 : Text[50];
       GroupHeadLine@1140024 : Text[50];
       FANo@1140025 : Text[50];
-      FADescription@1140026 : Text[50];
+      FADescription@1140026 : Text[100];
       StartText@1140027 : Text[30];
       EndText@1140028 : Text[30];
       HeadLineText@1140029 : ARRAY [10] OF Text[50];

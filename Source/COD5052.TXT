@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
       Text008@1003 : TextConst 'DEU=Sie müssen eine Aktivitätenvorlage mit einem Anhang verwenden.;ENU=You must select an interaction template with an attachment.';
       AttachmentTok@1004 : TextConst 'DEU=Dateianhang;ENU=Attachment';
 
+    [Internal]
     PROCEDURE InsertAttachment@14(AttachmentNo@1000 : Integer) : Integer;
     VAR
       Attachment@1001 : Record 5062;
@@ -42,6 +43,7 @@
       EXIT(Attachment."No.");
     END;
 
+    [Internal]
     PROCEDURE Send@1(VAR DeliverySorter@1000 : Record 5074);
     VAR
       TempDeliverySorterHtml@1014 : TEMPORARY Record 5074;
@@ -62,6 +64,7 @@
         DeliverEmailWithAttachment(TempDeliverySorterOther,InteractLogEntry);
     END;
 
+    [Internal]
     PROCEDURE SendUsingExchange@15(VAR DeliverySorter@1000 : Record 5074);
     VAR
       TempDeliverySorterHtml@1014 : TEMPORARY Record 5074;
@@ -164,6 +167,7 @@
       EXIT(Cont."Fax No.");
     END;
 
+    [Internal]
     PROCEDURE GenerateHTMLContent@9(VAR Attachment@1001 : Record 5062;SegmentLine@1000 : Record 5077) : Boolean;
     BEGIN
       IF NOT Attachment.IsHTML THEN
@@ -175,6 +179,7 @@
       EXIT(GenerateHTMLReadyAttachmentFromCustomLayout(Attachment,SegmentLine));
     END;
 
+    [Internal]
     PROCEDURE LoadHTMLContent@3(VAR Attachment@1001 : Record 5062;SegmentLine@1000 : Record 5077) : Text;
     BEGIN
       IF NOT Attachment.IsHTML THEN
@@ -500,7 +505,7 @@
     VAR
       Attachment@1006 : Record 5062;
       WordManagement@1007 : Codeunit 5054;
-      ClientTypeManagement@1009 : Codeunit 4;
+      ClientTypeManagement@1009 : Codeunit 4030;
       Window@1000 : Dialog;
       NoOfAttachments@1005 : Integer;
       I@1008 : Integer;
@@ -526,7 +531,8 @@
                 TempDeliverySorterHtml.INSERT;
               END;
             WordManagement.IsWordDocumentExtension(Attachment."File Extension") AND NOT
-            ClientTypeManagement.IsCommonWebClientType:
+            (ClientTypeManagement.GetCurrentClientType
+                                  IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone,CLIENTTYPE::Desktop]):
               IF WordManagement.CanRunWordApp THEN BEGIN
                 TempDeliverySorterWord := DeliverySorter;
                 TempDeliverySorterWord.INSERT;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -182,6 +182,16 @@
     END;
 
     [External]
+    PROCEDURE SetFilterForExternalDocNo@11(VAR VendorLedgerEntry@1000 : Record 25;DocumentType@1001 : Option;ExternalDocNo@1002 : Text[35];VendorNo@1003 : Code[20];DocumentDate@1004 : Date);
+    BEGIN
+      VendorLedgerEntry.SETRANGE("Document Type",DocumentType);
+      VendorLedgerEntry.SETRANGE("External Document No.",ExternalDocNo);
+      VendorLedgerEntry.SETRANGE("Vendor No.",VendorNo);
+      VendorLedgerEntry.SETRANGE(Reversed,FALSE);
+      OnAfterSetFilterForExternalDocNo(VendorLedgerEntry,DocumentDate);
+    END;
+
+    [External]
     PROCEDURE GetCurrentYearFilter@10() : Text[30];
     VAR
       DateFilterCalc@1002 : Codeunit 358;
@@ -190,6 +200,11 @@
     BEGIN
       DateFilterCalc.CreateFiscalYearFilter(CustDateFilter,CustDateName,WORKDATE,0);
       EXIT(CustDateFilter);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetFilterForExternalDocNo@13(VAR VendorLedgerEntry@1000 : Record 25;DocumentDate@1001 : Date);
+    BEGIN
     END;
 
     BEGIN

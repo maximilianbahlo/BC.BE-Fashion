@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
     { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 10  ;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
                                                               ENU=Last Modified Date Time];
@@ -85,6 +85,7 @@
       TaxJurisdiction.CreateTaxJurisdiction(NewJurisdictionCode);
     END;
 
+    [External]
     PROCEDURE GetDescriptionInCurrentLanguage@5() : Text[50];
     VAR
       TaxAreaTranslation@1001 : Record 316;

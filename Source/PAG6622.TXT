@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Rahmenauftragsarchive;
                ENU=Blanket Sales Order Archives];
+    ApplicationArea=#Suite;
     SourceTable=Table5107;
     SourceTableView=WHERE(Document Type=CONST(Blanket Order));
     PageType=List;
+    UsageCategory=History;
     CardPageID=Blanket Sales Order Archive;
     ActionList=ACTIONS
     {
@@ -205,6 +207,21 @@
                            ENU=Specifies the currency code for the amount on the line.];
                 ApplicationArea=#Suite;
                 SourceExpr="Currency Code" }
+
+    { 33  ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 32  ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 31  ;1   ;Part      ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
 
   }
   CODE

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       ValueIsNotValidDecimalErr@1000 : TextConst '@@@=%1 - some value which should be converted to decimal.;DEU=%1 ist kein gültiger Dezimalwert.;ENU=%1 is not a valid decimal.';
 
+    [External]
     PROCEDURE ImportData@1(VAR ExcelBuffer@1002 : Record 370;VAR O365FieldExcelMapping@1001 : Record 2112;StartRowNo@1000 : Integer;ObjectType@1003 : 'Customer,Item') : Integer;
     BEGIN
       ExcelBuffer.RESET;
@@ -164,6 +165,7 @@
         UNTIL ExcelBuffer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FillCustomerFieldsMappingBuffer@8(VAR O365FieldExcelMapping@1001 : Record 2112);
     VAR
       DummyCustomer@1000 : Record 18;
@@ -178,6 +180,7 @@
       AddFieldToMapping(O365FieldExcelMapping,DATABASE::Customer,DummyCustomer.FIELDNO("Country/Region Code"));
     END;
 
+    [External]
     PROCEDURE FillItemFieldsMappingBuffer@15(VAR O365FieldExcelMapping@1001 : Record 2112);
     VAR
       DummyItem@1000 : Record 27;
@@ -198,6 +201,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AutomapColumns@7(VAR O365FieldExcelMapping@1000 : Record 2112;VAR ExcelBuffer@1001 : Record 370) MappingFound : Boolean;
     BEGIN
       ExcelBuffer.SETRANGE("Row No.",1);

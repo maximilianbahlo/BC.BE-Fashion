@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -713,6 +713,7 @@
     LOCAL PROCEDURE CheckGLAccountEntries@12(GLAccount@1000 : Record 15;GeneralLedgerSetup@1002 : Record 98);
     VAR
       GLBudgetEntry@1003 : Record 96;
+      ConfirmManagement@1001 : Codeunit 27;
       HasGLEntries@1004 : Boolean;
       HasGLBudgetEntries@1005 : Boolean;
     BEGIN
@@ -745,7 +746,7 @@
       HasGLBudgetEntries := GLBudgetEntry.FINDFIRST;
 
       IF HasGLEntries OR HasGLBudgetEntries THEN BEGIN
-        IF CONFIRM(GLAccDeleteClosedPeriodsQst) THEN
+        IF ConfirmManagement.ConfirmProcess(GLAccDeleteClosedPeriodsQst,TRUE) THEN
           EXIT;
 
         IF HasGLEntries THEN

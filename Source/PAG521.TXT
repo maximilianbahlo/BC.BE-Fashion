@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,10 @@
     SourceTable=Table32;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Ausgleich rückgängig machen;
+                             ENU=undo application];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigate,Posten;
+                                ENU=New,Process,Report,Navigate,Entry];
     OnOpenPage=BEGIN
                  Apply.SetCalledFromApplicationWorksheet(TRUE);
                  ReapplyTouchedEntries; // in case OnQueryClosePage trigger was not executed due to a sudden crash
@@ -75,7 +79,9 @@
                       ToolTipML=[DEU=Zeigt die Posten an, die auf diesen Datensatz angewendet wurden.;
                                  ENU=View the ledger entries that have been applied to this record.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Approve;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  CLEAR(ApplicationsForm);
                                  ApplicationsForm.SetRecordToShow(Rec,Apply,TRUE);
@@ -92,7 +98,9 @@
                       ToolTipML=[DEU=Posten anzeigen, deren Ausgleich Sie aufgehoben haben.;
                                  ENU=View entries that you have unapplied.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Entries;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  CLEAR(ApplicationsForm);
                                  ApplicationsForm.SetRecordToShow(Rec,Apply,FALSE);
@@ -115,7 +123,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -131,7 +141,9 @@
                       RunObject=Page 5802;
                       RunPageView=SORTING(Item Ledger Entry No.);
                       RunPageLink=Item Ledger Entry No.=FIELD(Entry No.);
-                      Image=ValueLedger }
+                      Promoted=Yes;
+                      Image=ValueLedger;
+                      PromotedCategory=Category5 }
       { 38      ;2   ;Action    ;
                       AccessByPermission=TableData 27=R;
                       CaptionML=[DEU=Reservierungsposten;
@@ -139,7 +151,9 @@
                       ToolTipML=[DEU=Zeigt die Posten für jede manuell oder automatisch durchgeführte Reservierung an.;
                                  ENU=View the entries for every reservation that is made, either manually or automatically.];
                       ApplicationArea=#Reservation;
+                      Promoted=Yes;
                       Image=ReservationLedger;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowReservationEntries(TRUE);
                                END;
@@ -152,13 +166,17 @@
                                  ENU=F&unctions];
                       Image=Action }
       { 42      ;2   ;Action    ;
+                      Name=Reapply;
                       CaptionML=[DEU=&Erneut ausgleichen;
                                  ENU=Rea&pply];
                       ToolTipML=[DEU=Posten, die Sie entfernt haben, erneut ausgleichen.;
                                  ENU=Reapply entries that you have removed.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Action;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
+                                 UnblockItems;
                                  Reapplyall;
                                END;
                                 }
@@ -169,7 +187,9 @@
                       ToolTipML=[DEU=Vorherige Ausgleichsänderung rückgängig machen.;
                                  ENU=Undo your previous application change.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Restore;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF Apply.ApplicationLogIsEmpty THEN BEGIN
                                    MESSAGE(NothingToRevertMsg);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,6 @@
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Einkaufszeile verfügbar sind.;
                            ENU=Specifies how many units of the item on the purchase line are available.];
                 ApplicationArea=#Basic,#Suite;
-                DecimalPlaces=2:0;
                 SourceExpr=STRSUBSTNO('%1',PurchInfoPaneMgt.CalcAvailability(Rec));
                 Editable=TRUE;
                 OnDrillDown=BEGIN
@@ -121,8 +120,7 @@
     BEGIN
       IF Type = Type::Item THEN BEGIN
         Item.GET("No.");
-        // PAGE.RUN(PAGE::"Item Card",Item);
-        Item.OpenItemDetailsPage_FN(Item);  // Fashion
+        PAGE.RUN(PAGE::"Item Card",Item);
       END;
     END;
 

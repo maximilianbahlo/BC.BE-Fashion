@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -112,21 +112,35 @@
                            ENU=Specifies whether the program to calculate VAT for accounts and balancing accounts on the journal line of the selected journal template.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Copy VAT Setup to Jnl. Lines";
-                OnValidate=BEGIN
+                OnValidate=VAR
+                             ConfirmManagement@1000 : Codeunit 27;
+                           BEGIN
                              IF "Copy VAT Setup to Jnl. Lines" <> xRec."Copy VAT Setup to Jnl. Lines" THEN
-                               IF NOT CONFIRM(Text001,TRUE,FIELDCAPTION("Copy VAT Setup to Jnl. Lines")) THEN
+                               IF NOT ConfirmManagement.ConfirmProcess(
+                                    STRSUBSTNO(Text001,FIELDCAPTION("Copy VAT Setup to Jnl. Lines")),TRUE)
+                               THEN
                                  ERROR(Text002);
                            END;
                             }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Stapelnamen, die diese Vorlage verwenden, automatisch erhöht werden. Beispiel: Die auf STAPEL001 folgende Buchung wird automatisch STAPEL002 genannt.;
+                           ENU=Specifies if batch names using this template are automatically incremented. Example: The posting following BATCH001 is automatically named BATCH002.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Increment Batch Name" }
 
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der manuelle Ausgleich von MwSt.-Beträgen in Buch.-Blättern erlaubt ist.;
                            ENU=Specifies whether to allow the manual adjustment of VAT amounts in journals.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow VAT Difference";
-                OnValidate=BEGIN
+                OnValidate=VAR
+                             ConfirmManagement@1000 : Codeunit 27;
+                           BEGIN
                              IF "Allow VAT Difference" <> xRec."Allow VAT Difference" THEN
-                               IF NOT CONFIRM(Text001,TRUE,FIELDCAPTION("Allow VAT Difference")) THEN
+                               IF NOT ConfirmManagement.ConfirmProcess(
+                                    STRSUBSTNO(Text001,FIELDCAPTION("Allow VAT Difference")),TRUE)
+                               THEN
                                  ERROR(Text002);
                            END;
                             }
@@ -203,8 +217,8 @@
                 Visible=FALSE }
 
     { 51  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
-                           ENU=Specifies how to print customer receipts when you post.];
+                ToolTipML=[DEU=Gibt an, wie Kreditorenbelege beim Buchen gedruckt werden.;
+                           ENU=Specifies how to print vendor receipts when you post.];
                 ApplicationArea=#Suite;
                 SourceExpr="Vendor Receipt Report ID";
                 Visible=FALSE;
@@ -222,11 +236,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

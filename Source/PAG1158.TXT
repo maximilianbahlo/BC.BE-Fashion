@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table15;
-    PageType=CardPart;
+    PageType=ListPart;
     OnOpenPage=BEGIN
                  SETRANGE("Account Category","Account Category"::Assets);
                  SETRANGE("Account Type","Account Type"::Posting);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -178,6 +178,7 @@
       TempRecordBufferSerialNoCaptionLbl@2111 : TextConst 'DEU=Seriennr.;ENU=Serial No.';
       TempRecordBufferLotNoCaptionLbl@4455 : TextConst 'DEU=Chargennr.;ENU=Lot No.';
 
+    [External]
     PROCEDURE TransferDocEntries@1(VAR NewDocEntry@1000 : Record 265);
     VAR
       TempDocumentEntry@1001 : Record 265;
@@ -192,6 +193,7 @@
       NewDocEntry := TempDocumentEntry;
     END;
 
+    [External]
     PROCEDURE TransferRecordBuffer@2(VAR NewRecordBuffer@1000 : Record 6529);
     BEGIN
       NewRecordBuffer.RESET;
@@ -202,6 +204,7 @@
         UNTIL NewRecordBuffer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE TransferFilters@4(NewSerialNoFilter@1005 : Text;NewLotNoFilter@1004 : Text;NewItemNoFilter@1003 : Text;NewVariantFilter@1002 : Text);
     BEGIN
       SerialNoFilter := NewSerialNoFilter;

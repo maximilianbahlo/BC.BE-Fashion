@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -520,7 +520,12 @@
       BinCode@1003 : Code[20];
       AutoUpdateCompBinCode@1004 : Boolean;
       ErrorOccured@1006 : Boolean;
+      SkipUpdate@1007 : Boolean;
     BEGIN
+      OnBeforeUpdateComponentsBin(FilteredProdOrderRtngLineSet,SkipUpdate,ErrorOccured,AutoUpdateCompBinCode);
+      IF SkipUpdate THEN
+        EXIT(NOT ErrorOccured);
+
       WITH FilteredProdOrderRtngLineSet DO BEGIN
         IF NOT FINDFIRST THEN
           EXIT;
@@ -577,6 +582,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeSetNextOperations@14(ProdOrderLine@1000 : Record 5406;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateComponentsBin@18(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR SkipUpdate@1001 : Boolean;VAR ErrorOccured@1002 : Boolean;VAR AutoUpdateCompBinCode@1003 : Boolean);
     BEGIN
     END;
 

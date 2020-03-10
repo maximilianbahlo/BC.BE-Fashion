@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,12 +20,13 @@
       DictionaryInitialized@1001 : Boolean;
       KeysArrayInitialized@1003 : Boolean;
 
+    [External]
     PROCEDURE TryGetValue@1(Key@1000 : Variant;VAR Value@1001 : Variant) : Boolean;
     VAR
       Found@1003 : Boolean;
     BEGIN
       InitializeDictionary;
-      CLEAR(Value);
+      SYSTEM.CLEAR(Value);
 
       IF NOT Dictionary.ContainsKey(Key) THEN
         EXIT(FALSE);
@@ -34,13 +35,14 @@
       EXIT(Found);
     END;
 
+    [External]
     PROCEDURE TryGetKey@2(Index@1000 : Integer;VAR Key@1001 : Variant) : Boolean;
     VAR
       Count@1003 : Integer;
     BEGIN
       InitializeDictionary;
       InitializeKeysArray;
-      CLEAR(Key);
+      SYSTEM.CLEAR(Key);
 
       Count := Dictionary.Count;
       IF (Index >= Count) OR (Index < 0) THEN
@@ -51,6 +53,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE TryGetKeyValue@8(Index@1000 : Integer;VAR Key@1001 : Variant;VAR Value@1002 : Variant) : Boolean;
     BEGIN
       IF TryGetKey(Index,Key) THEN
@@ -60,6 +63,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ContainsKey@3(Key@1000 : Variant) : Boolean;
     BEGIN
       InitializeDictionary;
@@ -67,6 +71,7 @@
       EXIT(Dictionary.ContainsKey(Key));
     END;
 
+    [External]
     PROCEDURE Count@4() : Integer;
     BEGIN
       InitializeDictionary;
@@ -74,6 +79,7 @@
       EXIT(Dictionary.Count);
     END;
 
+    [External]
     PROCEDURE Set@5(Key@1000 : Variant;Value@1001 : Variant);
     BEGIN
       InitializeDictionary;
@@ -88,6 +94,7 @@
       Dictionary.Add(Key,Value);
     END;
 
+    [External]
     PROCEDURE Remove@6(Key@1000 : Variant);
     BEGIN
       InitializeDictionary;
@@ -98,6 +105,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Clear@11();
     BEGIN
       InitializeDictionary;

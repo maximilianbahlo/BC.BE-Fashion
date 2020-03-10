@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
     ApplicationArea=#Assembly;
     PreviewMode=PrintLayout;
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Kostenaufschlüsselung,Mehrstufige Kosten;
+                             ENU=cost breakdown,rolled-up cost];
   }
   DATASET
   {
@@ -356,6 +358,7 @@
       EXIT(BOMBuffer.NEXT <> 0);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewShowLevelAs@1002 : Option;NewShowDetails@1001 : Boolean;NewShowCostShareAs@1000 : Option);
     BEGIN
       ShowLevelAs := NewShowLevelAs;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -363,8 +363,8 @@
       CompanyInfo@1001 : Record 79;
       FormatAddr@1002 : Codeunit 365;
       SegManagement@1003 : Codeunit 5051;
-      CompanyAddr@1004 : ARRAY [8] OF Text[50];
-      Addr@1005 : ARRAY [8] OF Text[90];
+      CompanyAddr@1004 : ARRAY [8] OF Text[100];
+      Addr@1005 : ARRAY [8] OF Text[100];
       Text@1006 : ARRAY [6] OF Text[100];
       Marks@1007 : ARRAY [7] OF Boolean;
       MarksTxt@1008 : ARRAY [7] OF Text[1];
@@ -448,6 +448,7 @@
       EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
+    [External]
     PROCEDURE InitializeText@1(Text1From@1004 : Text[100];Text2From@1003 : Text[100];Text3From@1002 : Text[100];Text4From@1001 : Text[100];Text5From@1000 : Text[100]);
     BEGIN
       Text[1] := Text1From;
@@ -457,6 +458,7 @@
       Text[5] := Text5From;
     END;
 
+    [External]
     PROCEDURE InitializeRemarks@2(AsAgreedUpon@1000 : Boolean;ForYourInformation@1001 : Boolean;YourCommentsPlease@1002 : Boolean;ForYourApproval@1003 : Boolean;PleaseCall@1004 : Boolean;ReturnedAfterUse@1005 : Boolean);
     BEGIN
       Marks[1] := AsAgreedUpon;
@@ -473,6 +475,7 @@
       Marks6OnAfterValidate;
     END;
 
+    [External]
     PROCEDURE InitializeCustomRemarks@3(CustomRemark@1000 : Boolean;CustomRemarkText@1001 : Text[100]);
     BEGIN
       Marks[7] := CustomRemark;

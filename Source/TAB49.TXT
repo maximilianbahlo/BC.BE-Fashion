@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -179,12 +179,6 @@
     { 5614;   ;Fixed Asset Line No.;Integer       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Anlagenzeilennr.;
                                                               ENU=Fixed Asset Line No.] }
-    { 5483220;;FA Error Entry No.  ;Integer       ;TableRelation="FA Ledger Entry";
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Anlagenstornoposten Lfd. Nr.;
-                                                              ENU=FA Error Entry No.];
-                                                   BlankZero=Yes;
-                                                   Description=FA }
   }
   KEYS
   {
@@ -491,7 +485,8 @@
         "VAT Base Before Pmt. Disc." += InvoicePostBuffer."VAT Base Before Pmt. Disc.";
         IF NOT InvoicePostBuffer."System-Created Entry" THEN
           "System-Created Entry" := FALSE;
-        AdjustRoundingForUpdate;
+        IF "Deferral Code" = '' THEN
+          AdjustRoundingForUpdate;
         OnBeforeInvPostBufferModify(Rec,InvoicePostBuffer);
         MODIFY;
         OnAfterInvPostBufferModify(Rec,InvoicePostBuffer);
@@ -566,16 +561,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

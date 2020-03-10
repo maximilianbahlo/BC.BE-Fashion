@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,11 @@
     SourceTable=Table246;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Beschaffungsplanung,Nettobedarf,Materialbedarfsplanung,Prod.-Programmplanung,Masterproduktionsplanung;
+                             ENU=supply planning,mrp,material requirements planning,mps,master production schedule];
     SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile,Artikel,Artikelverfügbarkeit nach;
+                                ENU=New,Process,Report,Line,Item,Item Availability by];
     OnInit=BEGIN
              DemandOrderFilterCtrlEnable := TRUE;
              SupplyFromEditable := TRUE;
@@ -100,7 +104,9 @@
                       ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
                                  ENU=Open the document that the selected line exists on.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=View;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDemandOrder;
                                END;
@@ -116,7 +122,9 @@
                       RunPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                                   Worksheet Batch Name=FIELD(Journal Batch Name),
                                   Worksheet Line No.=FIELD(Line No.);
-                      Image=Components }
+                      Promoted=Yes;
+                      Image=Components;
+                      PromotedCategory=Category4 }
       { 47      ;2   ;Action    ;
                       CaptionML=[DEU=Arbeits&plan;
                                  ENU=Ro&uting];
@@ -127,7 +135,9 @@
                       RunPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                                   Worksheet Batch Name=FIELD(Journal Batch Name),
                                   Worksheet Line No.=FIELD(Line No.);
-                      Image=Route }
+                      Promoted=Yes;
+                      Image=Route;
+                      PromotedCategory=Category4 }
       { 101     ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -136,7 +146,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -153,7 +165,9 @@
                       ToolTipML=[DEU=Zeigt detaillierte Informationen über den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder ändert diese.;
                                  ENU=View or change detailed information about the record on the document or journal line.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=EditLines;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  Item@1000 : Record 27;
                                BEGIN
@@ -173,7 +187,9 @@
                       ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                                  ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Event;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByEvent);
                                END;
@@ -184,7 +200,9 @@
                       ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
                                  ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Period;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByPeriod);
                                END;
@@ -195,7 +213,9 @@
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=ItemVariant;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByVariant);
                                END;
@@ -207,7 +227,9 @@
                       ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
                                  ENU=View the actual and projected quantity of the item per location.];
                       ApplicationArea=#Location;
+                      Promoted=Yes;
                       Image=Warehouse;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByLocation);
                                END;
@@ -218,7 +240,9 @@
                       ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
                                  ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
                       ApplicationArea=#Assembly;
+                      Promoted=Yes;
                       Image=BOMLevel;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByBOM);
                                END;
@@ -279,7 +303,9 @@
                       ToolTipML=[DEU=Aktualisieren Sie die Planungskomponenten und die Arbeitsgänge für die ausgewählte Planungszeile mit den vorgenommenen Änderungen.;
                                  ENU=Update the planning components and the routing lines for the selected planning line with any changes.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=RefreshPlanningLine;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  ReqLine2@1000 : Record 246;
                                BEGIN

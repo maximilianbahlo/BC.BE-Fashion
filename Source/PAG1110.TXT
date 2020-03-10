@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -192,6 +192,7 @@
       SetWanted@1015 : 'First,Previous,Same,Next,PreviousColumn,NextColumn';
       CurrSetLength@1016 : Integer;
 
+    [External]
     PROCEDURE SetColumns@1(SetWanted@1000 : Option);
     VAR
       MatrixMgt@1001 : Codeunit 9200;

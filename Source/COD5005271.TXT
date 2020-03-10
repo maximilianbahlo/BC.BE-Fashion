@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -278,6 +278,7 @@
                 DeliveryReminder."Reminder Terms Code"),
               1,
               MAXSTRLEN(DeliveryReminderLine.Description));
+          OnBeforeDeliveryReminderTextLineInsert(DeliveryReminderLine);
           DeliveryReminderLine.INSERT;
         UNTIL DeliveryReminderText.NEXT = 0;
         IF DeliveryReminderText.Position = DeliveryReminderText.Position::Beginning THEN
@@ -300,6 +301,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeliveryReminderLineInsert@1140010(VAR DeliveryReminderLine@1140000 : Record 5005271;PurchaseLine@1140001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeliveryReminderTextLineInsert@1140012(VAR DeliveryReminderLine@1140000 : Record 5005271);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -425,6 +425,7 @@
       ValidateCalcLevel;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPostingDate@1000 : Date;NewCalculatePer@1001 : Option;NewByLocation@1002 : Boolean;NewByVariant@1003 : Boolean;NewCalcBase@1004 : Option);
     BEGIN
       PostingDate := NewPostingDate;

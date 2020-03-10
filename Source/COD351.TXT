@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,12 +35,12 @@
       IF (Rec."Document Type" = Rec."Document Type"::"Credit Memo") OR
          (Rec."Document Type" = Rec."Document Type"::"Return Order")
       THEN
-        Rec.VALIDATE("Transaction Type",IntrastatSetup."Default Trans. - Return");
+        Rec."Transaction Type" := IntrastatSetup."Default Trans. - Return";
 
       IF (Rec."Document Type" = Rec."Document Type"::Invoice) OR
          (Rec."Document Type" = Rec."Document Type"::Order)
       THEN
-        Rec.VALIDATE("Transaction Type",IntrastatSetup."Default Trans. - Purchase");
+        Rec."Transaction Type" := IntrastatSetup."Default Trans. - Purchase";
     END;
 
     [EventSubscriber(Table,38,OnBeforeInsertEvent)]
@@ -61,12 +61,12 @@
       IF (Rec."Document Type" = Rec."Document Type"::"Credit Memo") OR
          (Rec."Document Type" = Rec."Document Type"::"Return Order")
       THEN
-        Rec.VALIDATE("Transaction Type",IntrastatSetup."Default Trans. - Return");
+        Rec."Transaction Type" := IntrastatSetup."Default Trans. - Return";
 
       IF (Rec."Document Type" = Rec."Document Type"::Invoice) OR
          (Rec."Document Type" = Rec."Document Type"::Order)
       THEN
-        Rec.VALIDATE("Transaction Type",IntrastatSetup."Default Trans. - Purchase");
+        Rec."Transaction Type" := IntrastatSetup."Default Trans. - Purchase";
     END;
 
     BEGIN

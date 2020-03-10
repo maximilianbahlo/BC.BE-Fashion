@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,19 +16,22 @@
   {
     VAR
       Text001@1000 : TextConst '@@@="%1 = Contact Table Caption (eg. No registered email addresses found for this Contact.)";DEU=Keine registrierten E-Mail-Adressen für diesen %1 vorhanden.;ENU=No registered email addresses exist for this %1.';
-      OutlookMessageHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessage" RUNONCLIENT;
+      OutlookMessageHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessage" RUNONCLIENT;
 
+    [Internal]
     PROCEDURE OpenNewMessage@1(ToName@1000 : Text);
     BEGIN
       Initialize;
       NewMessage(ToName,'','','','','',TRUE);
     END;
 
+    [Internal]
     PROCEDURE NewMessageAsync@1000(ToAddresses@1001 : Text;CcAddresses@1002 : Text;BccAddresses@1000 : Text;Subject@1003 : Text;Body@1004 : Text;AttachFilename@1005 : Text;ShowNewMailDialogOnSend@1006 : Boolean) : Boolean;
     BEGIN
       EXIT(CreateAndSendMessage(ToAddresses,CcAddresses,BccAddresses,Subject,Body,AttachFilename,ShowNewMailDialogOnSend,FALSE));
     END;
 
+    [Internal]
     PROCEDURE NewMessage@2(ToAddresses@1001 : Text;CcAddresses@1002 : Text;BccAddresses@1000 : Text;Subject@1003 : Text;Body@1004 : Text;AttachFilename@1005 : Text;ShowNewMailDialogOnSend@1006 : Boolean) : Boolean;
     BEGIN
       EXIT(CreateAndSendMessage(ToAddresses,CcAddresses,BccAddresses,Subject,Body,AttachFilename,ShowNewMailDialogOnSend,TRUE));
@@ -62,6 +65,7 @@
       AddBodyline(Body);
     END;
 
+    [Internal]
     PROCEDURE AddBodyline@5(TextLine@1000 : Text) : Boolean;
     BEGIN
       Initialize;
@@ -71,7 +75,7 @@
       EXIT(TRUE);
     END;
 
-    [External]
+    [Internal]
     PROCEDURE AttachFile@21(Filename@1000 : Text);
     BEGIN
       Initialize;
@@ -80,12 +84,14 @@
         OutlookMessageHelper.AttachmentFileNames.Add(Filename);
     END;
 
+    [Internal]
     PROCEDURE Send@4() : Boolean;
     BEGIN
       Initialize;
       EXIT(OutlookMessageHelper.Send);
     END;
 
+    [Internal]
     PROCEDURE GetErrorDesc@7() : Text;
     BEGIN
       Initialize;
@@ -187,6 +193,7 @@
         OutlookMessageFactory.CreateOutlookMessage(OutlookMessageHelper);
     END;
 
+    [Internal]
     PROCEDURE TryInitializeOutlook@1002() : Boolean;
     BEGIN
       Initialize;
@@ -312,7 +319,7 @@
     [TryFunction]
     LOCAL PROCEDURE TryGetEmailAddressFromActiveDirectory@19(VAR ActiveDirectoryEmailAddress@1000 : Text);
     VAR
-      MailHelpers@1001 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.MailHelpers" RUNONCLIENT;
+      MailHelpers@1001 : DotNet "'Microsoft.Dynamics.Nav.SMTP, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.SMTP.MailHelpers" RUNONCLIENT;
     BEGIN
       IF CANLOADTYPE(MailHelpers) THEN
         ActiveDirectoryEmailAddress := MailHelpers.TryGetEmailAddressFromActiveDirectory;

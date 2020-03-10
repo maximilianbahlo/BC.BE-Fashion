@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,8 @@
   CODE
   {
     VAR
-      TenantLicenseStatePeriodProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.TenantLicenseStatePeriodProvider";
+      TenantLicenseStatePeriodProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.TenantLicenseStatePeriodProvider";
+      TenantLicenseStateProvider@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.TenantLicenseStateProvider";
 
     [External]
     PROCEDURE GetPeriod@3(TenantLicenseState@1000 : Option) : Integer;
@@ -83,6 +84,18 @@
     END;
 
     [External]
+    PROCEDURE IsTrialExtendedMode@14() : Boolean;
+    BEGIN
+      EXIT((GetTrialExtensions > 1) AND IsTrialMode);
+    END;
+
+    [External]
+    PROCEDURE IsTrialExtendedSuspendedMode@4() : Boolean;
+    BEGIN
+      EXIT((GetTrialExtensions > 1) AND IsTrialSuspendedMode);
+    END;
+
+    [External]
     PROCEDURE IsPaidMode@2() : Boolean;
     VAR
       TenantLicenseState@1000 : Record 2000000189;
@@ -132,6 +145,24 @@
         END;
       END ELSE
         CurrentState := TenantLicenseState.State::Evaluation;
+    END;
+
+    LOCAL PROCEDURE GetTrialExtensions@10() : Integer;
+    VAR
+      TenantLicenseState@1000 : Record 2000000189;
+    BEGIN
+      TenantLicenseState.SETRANGE(State,TenantLicenseState.State::Trial);
+      EXIT(TenantLicenseState.COUNT);
+    END;
+
+    PROCEDURE GetUserAllowedToExtendTrialLicense@11() : Boolean;
+    BEGIN
+      EXIT(TenantLicenseStateProvider.ALValidateUserAllowedToExtendTrialLicense);
+    END;
+
+    PROCEDURE ExtendTrialLicense@12();
+    BEGIN
+      TenantLicenseStateProvider.ALExtendTrialLicense;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,7 @@
                SetLastModifiedDateTime;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=O365-Coupon-Einlösung;
                ENU=O365 Coupon Claim];
     LookupPageID=Page2165;
@@ -97,7 +98,8 @@
                                                               ENU=Terms Blob] }
     { 8001;   ;Last Modified DateTime;DateTime    ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
                                                               ENU=Last Modified DateTime] }
-    { 8002;   ;Customer Id         ;GUID          ;CaptionML=[DEU=Debitoren-ID;
+    { 8002;   ;Customer Id         ;GUID          ;TableRelation=Customer.Id;
+                                                   CaptionML=[DEU=Debitoren-ID;
                                                               ENU=Customer Id] }
   }
   KEYS
@@ -129,6 +131,7 @@
       CouponAlreadyUsedOnEstimateErr@1017 : TextConst '@@@="%1 = document no.";DEU=Dieser Coupon wurde bereits der Schätzung %1 zugewiesen. Entfernen Sie ihn dort, und verwenden Sie ihn dann hier.;ENU=This coupon has already been applied to estimate %1. Remove it there, and then use it here.';
       NoCouponsTxt@1012 : TextConst 'DEU=Sie haben einen oder mehrere Coupons sein, die Sie anwenden können.;ENU=You have one or more coupons that you can apply.';
 
+    [External]
     PROCEDURE GetAppliedClaimsForSalesDocument@6(SalesHeader@1000 : Record 36) CouponCodes : Text;
     BEGIN
       SETRANGE("Document Type Filter",SalesHeader."Document Type");
@@ -148,6 +151,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetOffer@14() : Text;
     VAR
       TempBlob@1000 : Record 99008535;
@@ -161,6 +165,7 @@
       EXIT(TempBlob.ReadAsText(CR,TEXTENCODING::Windows));
     END;
 
+    [External]
     PROCEDURE SetOffer@15(NewOffer@1001 : Text);
     VAR
       TempBlob@1000 : Record 99008535;
@@ -176,6 +181,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE GetTerms@16() : Text;
     VAR
       TempBlob@1000 : Record 99008535;
@@ -189,6 +195,7 @@
       EXIT(TempBlob.ReadAsText(CR,TEXTENCODING::Windows));
     END;
 
+    [External]
     PROCEDURE SetTerms@17(NewTerms@1001 : Text);
     VAR
       TempBlob@1000 : Record 99008535;
@@ -204,6 +211,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE GetCouponPseudoCode@11() : Text;
     BEGIN
       IF Code <> '' THEN
@@ -228,11 +236,13 @@
         "Amount Text" := STRSUBSTNO(AmountDiscountTxt,Currency.ResolveGLCurrencySymbol(''),"Discount Value");
     END;
 
+    [External]
     PROCEDURE UpdateStatusText@1();
     BEGIN
       "Status Text" := GetStatusText;
     END;
 
+    [External]
     PROCEDURE Apply@3() : Boolean;
     VAR
       O365CouponClaimDocLink@1002 : Record 2116;
@@ -278,6 +288,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE Unapply@5() : Boolean;
     VAR
       O365CouponClaimDocLink@1002 : Record 2116;
@@ -354,11 +365,13 @@
       EXIT(STRSUBSTNO(ExpiresInTxt,DaysUntilExpiration));
     END;
 
+    [External]
     PROCEDURE AppliedStatusText@13() : Text[50];
     BEGIN
       EXIT(AppliedTxt);
     END;
 
+    [External]
     PROCEDURE CouponsExistForCustomer@9(CustomerNo@1000 : Code[20]) : Boolean;
     VAR
       O365CouponClaim@1002 : Record 2115;
@@ -371,6 +384,7 @@
       EXIT(NOT O365CouponClaim.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE UpdateCustomerId@12();
     VAR
       Customer@1000 : Record 18;

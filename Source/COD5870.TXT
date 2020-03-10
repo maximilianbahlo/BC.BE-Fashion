@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -135,6 +135,7 @@
             BOMBuffer.TransferFromItem(EntryNo,ParentItem,DemandDate);
             GenerateItemSubTree("No.",BOMBuffer);
             CalculateTreeType(BOMBuffer,ShowTotalAvailability,TreeType);
+            OnAfterFilterBOMBuffer(ParentItem,BOMBuffer,DemandDate,TreeType);
           END;
         END;
       END;
@@ -889,6 +890,8 @@
       SubcontractedCapCost@1007 : Decimal;
       CapOverhead@1008 : Decimal;
     BEGIN
+      OnBeforeCalcRoutingLineCosts(RoutingLine,LotSize,ScrapPct);
+
       CalcStdCost.SetProperties(WORKDATE,FALSE,FALSE,FALSE,'',FALSE);
       CalcStdCost.CalcRtngLineCost(
         RoutingLine,CostCalculationMgt.CalcQtyAdjdForBOMScrap(LotSize,ScrapPct),CapCost,SubcontractedCapCost,CapOverhead);
@@ -952,6 +955,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterFilterBOMBuffer@44(VAR ParentItem@1003 : Record 27;VAR BOMBuffer@1002 : Record 5870;DemandDate@1001 : Date;TreeType@1000 : Option);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterTransferFromProdItem@39(VAR BOMBuffer@1000 : Record 5870;ProdBOMLine@1001 : Record 99000772);
     BEGIN
     END;
@@ -963,6 +971,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferFromProdRouting@42(VAR BOMBuffer@1001 : Record 5870;RoutingLine@1000 : Record 99000764);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcRoutingLineCosts@45(VAR RoutingLine@1003 : Record 99000764;VAR LotSize@1002 : Decimal;VAR ScrapPct@1001 : Decimal);
     BEGIN
     END;
 

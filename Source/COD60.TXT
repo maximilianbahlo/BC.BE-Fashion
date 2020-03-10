@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -152,6 +152,7 @@
             UNTIL TempServiceChargeLine.NEXT = 0;
 
         IF CustInvDiscRecExists(SalesHeader."Invoice Disc. Code") THEN BEGIN
+          OnAfterCustInvDiscRecExists(SalesHeader);
           IF InvDiscBase <> ChargeBase THEN
             CustInvDisc.GetRec(
               SalesHeader."Invoice Disc. Code",SalesHeader."Currency Code",CurrencyDate,InvDiscBase);
@@ -184,6 +185,7 @@
       EXIT(CustInvDisc.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE CalculateWithSalesHeader@24(VAR TempSalesHeader@1000 : Record 36;VAR TempSalesLine@1001 : Record 37);
     VAR
       FilterSalesLine@1002 : Record 37;
@@ -253,6 +255,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCalcSalesDiscount@6(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCustInvDiscRecExists@9(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 

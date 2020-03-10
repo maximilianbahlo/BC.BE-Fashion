@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       Text009@1012 : TextConst 'DEU=Einstandsbetrag,Verkaufsbetrag,Zeilenrabattbetrag,Zeilenbetrag;ENU=Total Cost,Total Price,Line Discount Amount,Line Amount';
       PeriodLength2@1000 : DateFormula;
 
+    [External]
     PROCEDURE SplitLines@11(VAR JT2@1000 : Record 1001) : Integer;
     VAR
       JT@1002 : Record 1001;
@@ -197,6 +198,7 @@
       MESSAGE(Text002);
     END;
 
+    [External]
     PROCEDURE CreateJT@5(JobPlanningLine@1000 : Record 1003);
     VAR
       Job@1003 : Record 167;
@@ -227,12 +229,14 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitDiffBuffer@4();
     BEGIN
       CLEAR(JobDiffBuffer);
       JobDiffBuffer[1].DELETEALL;
     END;
 
+    [External]
     PROCEDURE PostDiffBuffer@3(DocNo@1000 : Code[20];PostingDate@1001 : Date;TemplateName@1005 : Code[10];BatchName@1006 : Code[10]);
     VAR
       JobLedgEntry@1002 : Record 169;
@@ -272,7 +276,7 @@
 
       IF JobDiffBuffer[1].FIND('-') THEN
         REPEAT
-          IF JobDiffBuffer[1].Quantity > 0 THEN BEGIN
+          IF JobDiffBuffer[1].Quantity <> 0 THEN BEGIN
             CLEAR(JobJnlLine);
             JobJnlLine."Journal Template Name" := TemplateName;
             JobJnlLine."Journal Batch Name" := BatchName;

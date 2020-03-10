@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
       Text003@1018 : TextConst '@@@=starts with some field name;DEU=darf nicht geändert werden, wenn eine Menge reserviert ist.;ENU=must not be changed when a quantity is reserved';
 
     [External]
-    PROCEDURE CreateReservation@1(AssemblyLine@1000 : Record 901;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
+    PROCEDURE CreateReservation@1(AssemblyLine@1000 : Record 901;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -78,7 +78,7 @@
       SetFromType := 0;
     END;
 
-    LOCAL PROCEDURE CreateBindingReservation@18(AssemblyLine@1000 : Record 901;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal);
+    LOCAL PROCEDURE CreateBindingReservation@18(AssemblyLine@1000 : Record 901;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal);
     BEGIN
       CreateReservation(AssemblyLine,Description,ExpectedReceiptDate,Quantity,QuantityBase,'','');
     END;
@@ -222,6 +222,8 @@
           NewAssemblyLine.FIELDERROR("Location Code",Text003);
         HasError := TRUE;
       END;
+
+      OnVerifyChangeOnBeforeHasError(NewAssemblyLine,OldAssemblyLine,HasError,ShowError);
 
       IF (NewAssemblyLine.Type = NewAssemblyLine.Type::Item) AND (OldAssemblyLine.Type = OldAssemblyLine.Type::Item) AND
          (NewAssemblyLine."Bin Code" <> OldAssemblyLine."Bin Code")
@@ -472,6 +474,11 @@
         TransLine."Variant Code",TransLine."Transfer-to Code",TransLine."Qty. per Unit of Measure");
       CreateReservationSetFrom(TrackingSpecification);
       CreateBindingReservation(AsmLine,TransLine.Description,TransLine."Receipt Date",ReservQty,ReservQtyBase);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@19(NewAssemblyLine@1000 : Record 901;OldAssemblyLine@1001 : Record 901;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

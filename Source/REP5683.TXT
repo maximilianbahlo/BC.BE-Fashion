@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -62,6 +62,7 @@
       Text000@1002 : TextConst 'DEU=Sie müssen die Anzahl der Jahre angeben.;ENU=You must specify No. of Years.';
       Text001@1003 : TextConst 'DEU=Die Anzahl der Jahre muss weniger als 200 sein.;ENU=No. of Years must be less than 200.';
 
+    [External]
     PROCEDURE SetTableCode@1(DeprTableCode2@1000 : Code[20]);
     BEGIN
       DeprTableCode := DeprTableCode2;

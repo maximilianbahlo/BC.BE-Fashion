@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -474,11 +474,13 @@
                               }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -538,9 +540,10 @@
       SetAttachmentStorageLocation;
     END;
 
+    [Internal]
     PROCEDURE InitExchangeService@2();
     VAR
-      Credentials@1001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.NetworkCredential";
+      Credentials@1001 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.WebCredentials";
       Result@1000 : Boolean;
     BEGIN
       IF "Autodiscovery E-Mail Address" = '' THEN
@@ -549,7 +552,8 @@
       IF "Exchange Account User Name" <> '' THEN BEGIN
         CreateExchangeAccountCredentials(Credentials);
         Result :=
-          ExchangeWebServicesClient.InitializeOnServer("Autodiscovery E-Mail Address","Exchange Service URL",Credentials);
+          ExchangeWebServicesClient.InitializeOnServer("Autodiscovery E-Mail Address",
+            "Exchange Service URL",Credentials.Credentials());
       END ELSE
         Result := ExchangeWebServicesClient.InitializeOnClient("Autodiscovery E-Mail Address","Exchange Service URL");
 
@@ -573,6 +577,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ClearEmailLoggingSetup@5(VAR MarketingSetup@1000 : Record 5079);
     VAR
       ServicePassword@1001 : Record 1261;
@@ -604,7 +609,7 @@
     VAR
       EmailLoggingDispatcher@1005 : Codeunit 5064;
       ProgressWindow@1000 : Dialog;
-      Credentials@1006 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.NetworkCredential";
+      Credentials@1006 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.WebCredentials";
       ValidationCaption@1002 : Text;
       CanInitialize@1003 : Boolean;
     BEGIN
@@ -616,7 +621,7 @@
       IF "Exchange Account User Name" <> '' THEN BEGIN
         CreateExchangeAccountCredentials(Credentials);
         CanInitialize := ExchangeWebServicesClient.InitializeOnServer("Autodiscovery E-Mail Address",
-            "Exchange Service URL",Credentials);
+            "Exchange Service URL",Credentials.Credentials());
       END ELSE
         CanInitialize := ExchangeWebServicesClient.InitializeOnClient("Autodiscovery E-Mail Address","Exchange Service URL");
 

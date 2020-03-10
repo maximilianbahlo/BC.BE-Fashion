@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,11 +28,11 @@
                                                                  ELSE IF (Associated Table=CONST(Bank Account)) "Bank Account";
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 5   ;   ;Business Relation Description;Text50;
+    { 5   ;   ;Business Relation Description;Text100;
                                                    CaptionML=[DEU=Geschäftsbez.-Beschreibung;
                                                               ENU=Business Relation Description];
                                                    Editable=No }
-    { 6   ;   ;Contact Name        ;Text50        ;CaptionML=[DEU=Kontaktname;
+    { 6   ;   ;Contact Name        ;Text100       ;CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name] }
     { 7   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
                                                               ENU=Type];

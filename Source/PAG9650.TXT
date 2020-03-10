@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     SourceTableView=SORTING(Report ID,Company Name,Type);
     PageType=List;
     UsageCategory=Administration;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Layout;
+                                ENU=New,Process,Report,Layout];
     OnOpenPage=VAR
                  FileMgt@1000 : Codeunit 419;
                BEGIN
@@ -98,7 +100,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Import;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ImportLayout('');
                                END;
@@ -112,7 +114,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Export;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ExportLayout('',TRUE);
                                END;
@@ -126,8 +128,9 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Visible=CanEdit;
+                      PromotedIsBig=Yes;
                       Image=EditReminder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  EditLayout;
                                END;
@@ -139,7 +142,10 @@
                       ToolTipML=[DEU=Dient zum Aktualisieren bestimmter Berichtslayouts oder aller benutzerdefinierten Berichtslayouts, auf die sich Datasetänderungen auswirken können.;
                                  ENU=Update specific report layouts or all custom report layouts that might be affected by dataset changes.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=UpdateXML;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  IF CanBeModified THEN
                                    IF UpdateLayout(FALSE,FALSE) THEN
@@ -158,8 +164,9 @@
                                  ENU=Run a test report.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Report;
-                      PromotedCategory=Report;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  RunCustomReport;
                                END;
@@ -241,11 +248,13 @@
                 ContainerType=FactBoxArea }
 
     { 11  ;1   ;Part      ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
 
     { 12  ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }

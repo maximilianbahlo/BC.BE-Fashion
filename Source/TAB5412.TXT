@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
                                                               ENU=Line No.] }
     { 4   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 21  ;   ;Operation No.       ;Code10        ;TableRelation="Prod. Order Routing Line"."Operation No." WHERE (Status=FIELD(Status),
                                                                                                                    Prod. Order No.=FIELD(Prod. Order No.),

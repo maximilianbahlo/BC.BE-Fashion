@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -55,6 +55,8 @@
                                                                 ItemAttribute.GET("Attribute ID");
                                                                 IF IsNumeric(ItemAttribute) THEN
                                                                   EVALUATE("Numeric Value",Value);
+                                                                IF ItemAttribute.Type = ItemAttribute.Type::Date THEN
+                                                                  EVALUATE("Date Value",Value);
                                                               END;
 
                                                    CaptionML=[DEU=Wert;
@@ -73,6 +75,19 @@
                                                    CaptionML=[DEU=Numerischer Wert;
                                                               ENU=Numeric Value];
                                                    BlankZero=Yes }
+    { 5   ;   ;Date Value          ;Date          ;OnValidate=VAR
+                                                                ItemAttribute@1000 : Record 7500;
+                                                              BEGIN
+                                                                IF xRec."Date Value" = "Date Value" THEN
+                                                                  EXIT;
+
+                                                                ItemAttribute.GET("Attribute ID");
+                                                                IF ItemAttribute.Type = ItemAttribute.Type::Date THEN
+                                                                  VALIDATE(Value,FORMAT("Date Value"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Datumswert;
+                                                              ENU=Date Value] }
     { 6   ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
                                                               ENU=Blocked] }
     { 10  ;   ;Attribute Name      ;Text250       ;FieldClass=FlowField;
@@ -162,6 +177,8 @@
           ItemAttribute.Type::Decimal:
             IF Value <> '' THEN
               EXIT(FORMAT("Numeric Value"));
+          ItemAttribute.Type::Date:
+            EXIT(FORMAT("Date Value"));
           ELSE BEGIN
             OnGetValueInCurrentLanguage(ItemAttribute,Rec);
             EXIT(Value);
@@ -177,11 +194,12 @@
     BEGIN
       Language.SETRANGE("Windows Language ID",LanguageID);
       IF Language.FINDFIRST THEN
-        EXIT(GetAttributeValueTranslation(Language.Code));
+        EXIT(GetTranslatedNameByLanguageCode(Language.Code));
       EXIT(Value);
     END;
 
-    LOCAL PROCEDURE GetAttributeValueTranslation@19(LanguageCode@1000 : Code[10]) : Text[250];
+    [External]
+    PROCEDURE GetTranslatedNameByLanguageCode@19(LanguageCode@1000 : Code[10]) : Text[250];
     VAR
       ItemAttrValueTranslation@1001 : Record 7503;
     BEGIN
@@ -223,10 +241,13 @@
     PROCEDURE HasBeenUsed@6() : Boolean;
     VAR
       ItemAttributeValueMapping@1000 : Record 7505;
+      AttributeHasBeenUsed@1001 : Boolean;
     BEGIN
       ItemAttributeValueMapping.SETRANGE("Item Attribute ID","Attribute ID");
       ItemAttributeValueMapping.SETRANGE("Item Attribute Value ID",ID);
-      EXIT(NOT ItemAttributeValueMapping.ISEMPTY);
+      AttributeHasBeenUsed := NOT ItemAttributeValueMapping.ISEMPTY;
+      OnAfterHasBeenUsed(Rec,AttributeHasBeenUsed);
+      EXIT(AttributeHasBeenUsed);
     END;
 
     PROCEDURE SetValueFilter@14(VAR ItemAttribute@1000 : Record 7500;FilterText@1001 : Text);
@@ -276,6 +297,7 @@
         REPEAT
           IF ItemAttributeValue.GET(ItemAttributeValueMapping."Item Attribute ID",ItemAttributeValueMapping."Item Attribute Value ID") THEN BEGIN
             TRANSFERFIELDS(ItemAttributeValue);
+            OnLoadItemAttributesFactBoxDataOnBeforeInsert(ItemAttributeValueMapping,Rec);
             INSERT;
           END
         UNTIL ItemAttributeValueMapping.NEXT = 0;
@@ -318,7 +340,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterHasBeenUsed@13(ItemAttributeValue@1000 : Record 7501;VAR AttributeHasBeenUsed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnGetValueInCurrentLanguage@11(ItemAttribute@1000 : Record 7500;VAR ItemAttributeValue@1001 : Record 7501);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLoadItemAttributesFactBoxDataOnBeforeInsert@16(VAR ItemAttributeValueMapping@1000 : Record 7505;ItemAttributeValue@1001 : Record 7501);
     BEGIN
     END;
 

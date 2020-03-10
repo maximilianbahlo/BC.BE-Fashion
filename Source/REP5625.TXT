@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -145,8 +145,8 @@
       InsCoverageLedgEntry@1005 : Record 5629;
       FAFilter@1006 : Text;
       FANo@1007 : Code[20];
-      FAFieldname@1008 : Text[50];
-      InsuranceDescription@1009 : Text[80];
+      FAFieldname@1008 : Text[100];
+      InsuranceDescription@1009 : Text[100];
       TotalValueInsured@1010 : Text[80];
       FirstTime@1011 : Boolean;
       Insurance___Tot__Value_InsuredCaptionLbl@6827 : TextConst 'DEU=Versicherung - Vers. Summe;ENU=Insurance - Tot. Value Insured';

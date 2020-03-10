@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,40 +34,88 @@
   {
     VAR
       BasicPlanGUIDTxt@1002 : TextConst '@@@={Locked};DEU={7e8e26a8-91a4-4590-961d-d12b61c16a43};ENU={7e8e26a8-91a4-4590-961d-d12b61c16a43}';
+      TeamMemberPlanGUIDTxt@1008 : TextConst '@@@={Locked};DEU={d9a6391b-8970-4976-bd94-5f205007c8d8};ENU={d9a6391b-8970-4976-bd94-5f205007c8d8}';
       EssentialPlanGUIDTxt@1001 : TextConst '@@@={Locked};DEU={920656a2-7dd8-4c83-97b6-a356414dbd36};ENU={920656a2-7dd8-4c83-97b6-a356414dbd36}';
       PremiumPlanGUIDTxt@1000 : TextConst '@@@={Locked};DEU={8e9002c0-a1d8-4465-b952-817d2948e6e2};ENU={8e9002c0-a1d8-4465-b952-817d2948e6e2}';
+      InvoicingPlanGUIDTxt@1011 : TextConst '@@@={Locked};DEU={39b5c996-467e-4e60-bd62-46066f572726};ENU={39b5c996-467e-4e60-bd62-46066f572726}';
       ViralSignupPlanGUIDTxt@1003 : TextConst '@@@={Locked};DEU={3F2AFEED-6FB5-4BF9-998F-F2912133AEAD};ENU={3F2AFEED-6FB5-4BF9-998F-F2912133AEAD}';
+      ExternalAccountantPlanGUIDTxt@1010 : TextConst '@@@={Locked};DEU={170991d7-b98e-41c5-83d4-db2052e1795f};ENU={170991d7-b98e-41c5-83d4-db2052e1795f}';
       DelegatedAdminGUIDTxt@1004 : TextConst '@@@={Locked};DEU={00000000-0000-0000-0000-000000000007};ENU={00000000-0000-0000-0000-000000000007}';
       InternalAdminGUIDTxt@1005 : TextConst '@@@={Locked};DEU={62e90394-69f5-4237-9190-012177145e10};ENU={62e90394-69f5-4237-9190-012177145e10}';
+      TeamMemberISVPlanGUIDTxt@1009 : TextConst '@@@={Locked};DEU={fd1441b8-116b-4fa7-836e-d7956700e0fa};ENU={fd1441b8-116b-4fa7-836e-d7956700e0fa}';
+      EssentialISVPlanGUIDTxt@1007 : TextConst '@@@={Locked};DEU={8bb56cea-3f11-4647-854a-212e2b05306a};ENU={8bb56cea-3f11-4647-854a-212e2b05306a}';
+      PremiumISVPlanGUIDTxt@1006 : TextConst '@@@={Locked};DEU={4c52d56d-5121-425a-91a5-dd0de136ca17};ENU={4c52d56d-5121-425a-91a5-dd0de136ca17}';
 
+    [External]
     PROCEDURE GetBasicPlanId@1() : GUID;
     BEGIN
       EXIT(BasicPlanGUIDTxt);
     END;
 
+    [External]
+    PROCEDURE GetTeamMemberPlanId@11() : GUID;
+    BEGIN
+      EXIT(TeamMemberPlanGUIDTxt);
+    END;
+
+    [External]
     PROCEDURE GetEssentialPlanId@2() : GUID;
     BEGIN
       EXIT(EssentialPlanGUIDTxt);
     END;
 
+    [External]
     PROCEDURE GetPremiumPlanId@3() : GUID;
     BEGIN
       EXIT(PremiumPlanGUIDTxt);
     END;
 
+    [External]
+    PROCEDURE GetInvoicingPlanId@7() : GUID;
+    BEGIN
+      EXIT(InvoicingPlanGUIDTxt);
+    END;
+
+    [External]
     PROCEDURE GetViralSignupPlanId@4() : GUID;
     BEGIN
       EXIT(ViralSignupPlanGUIDTxt);
     END;
 
+    [External]
+    PROCEDURE GetExternalAccountantPlanId@10() : GUID;
+    BEGIN
+      EXIT(ExternalAccountantPlanGUIDTxt);
+    END;
+
+    [External]
     PROCEDURE GetDelegatedAdminPlanId@5() : GUID;
     BEGIN
       EXIT(DelegatedAdminGUIDTxt);
     END;
 
+    [External]
     PROCEDURE GetInternalAdminPlanId@6() : GUID;
     BEGIN
       EXIT(InternalAdminGUIDTxt);
+    END;
+
+    [External]
+    PROCEDURE GetTeamMemberISVPlanId@12() : GUID;
+    BEGIN
+      EXIT(TeamMemberISVPlanGUIDTxt);
+    END;
+
+    [External]
+    PROCEDURE GetEssentialISVPlanId@9() : GUID;
+    BEGIN
+      EXIT(EssentialISVPlanGUIDTxt);
+    END;
+
+    [External]
+    PROCEDURE GetPremiumISVPlanId@8() : GUID;
+    BEGIN
+      EXIT(PremiumISVPlanGUIDTxt);
     END;
 
     BEGIN

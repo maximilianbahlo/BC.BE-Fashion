@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     VAR
       TempOfficeAddinContextInternal@1001 : TEMPORARY Record 1600;
       TempExchangeObjectInternal@1003 : TEMPORARY Record 1602;
-      OfficeHost@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;
+      OfficeHost@1002 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;
       IsHostInitialized@1000 : Boolean;
 
     LOCAL PROCEDURE CanHandle@2() : Boolean;
@@ -32,7 +32,7 @@
     END;
 
     [EventSubscriber(Codeunit,1631,OnInitializeHost)]
-    LOCAL PROCEDURE OnInitializeHost@3(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1001 : Text);
+    LOCAL PROCEDURE OnInitializeHost@3(NewOfficeHost@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Hosts.OfficeHost" RUNONCLIENT;NewHostType@1001 : Text);
     BEGIN
       IF NOT CanHandle THEN
         EXIT;

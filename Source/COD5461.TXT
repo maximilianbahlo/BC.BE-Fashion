@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -148,6 +148,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindOrCreateCustomerFromGraphContactSafe@16(GraphContactId@1000 : Text[250];VAR Customer@1001 : Record 18;VAR Contact@1006 : Record 5050) : Boolean;
     VAR
       MarketingSetup@1008 : Record 5079;
@@ -182,6 +183,7 @@
       EXIT(FindCustomerFromContact(Customer,Contact));
     END;
 
+    [External]
     PROCEDURE FindContactFromGraphId@22(GraphContactId@1000 : Text[250];VAR Contact@1006 : Record 5050) : Boolean;
     VAR
       DummyGraphIntegrationRecord@1002 : Record 5451;
@@ -206,6 +208,7 @@
       EXIT(Contact.GET(ContactRecordID));
     END;
 
+    [External]
     PROCEDURE FindCustomerFromContact@26(VAR Customer@1001 : Record 18;VAR Contact@1006 : Record 5050) : Boolean;
     VAR
       ContactBusinessRelation@1003 : Record 5054;
@@ -226,6 +229,7 @@
       EXIT(Customer.GET(ContactBusinessRelation."No."));
     END;
 
+    [External]
     PROCEDURE FindGraphContactIdFromCustomer@18(VAR GraphContactId@1000 : Text[250];VAR Customer@1001 : Record 18;VAR Contact@1006 : Record 5050) : Boolean;
     VAR
       GraphIntegrationRecord@1002 : Record 5451;
@@ -255,6 +259,7 @@
       EXIT(GraphIntegrationRecord.FindIDFromRecordID(Contact.RECORDID,GraphContactId));
     END;
 
+    [External]
     PROCEDURE FindGraphContactIdFromCustomerNo@19(VAR GraphContactID@1002 : Text[250];CustomerNo@1001 : Code[20]) : Boolean;
     VAR
       Customer@1000 : Record 18;
@@ -266,6 +271,7 @@
       EXIT(FindGraphContactIdFromCustomer(GraphContactID,Customer,DummyContact));
     END;
 
+    [External]
     PROCEDURE FindGraphContactIdFromVendor@27(VAR GraphContactId@1000 : Text[250];VAR Vendor@1001 : Record 23;VAR Contact@1006 : Record 5050) : Boolean;
     VAR
       GraphIntegrationRecord@1002 : Record 5451;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,OPP12.00,MP,FN12.00,EDI,KBS,KONSI,SM,TB;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -59,18 +59,7 @@
                PurchOrderLine@1007 : Record 39;
                IntrastatSetup@1008 : Record 247;
                VATRegistrationLogMgt@1004 : Codeunit 249;
-               OverSize_LT@5079205 : Record 5079222;
-               Condition_LT@5079204 : Record 5079255;
-               BrandsAssig_LT@5079203 : Record 5079227;
-               Gratific_LT@5079202 : Record 5079246;
-               ItemCatVendor_LT@5079201 : Record 5079250;
-               VendorColours_LT@5079200 : Record 5079214;
              BEGIN
-               // Fashion..
-               RecRefToCheck_GTR.GETTABLE(Rec);
-               FashionCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
-               // ..Fashion
-
                ApprovalsMgmt.OnCancelVendorApprovalRequest(Rec);
 
                MoveEntries.MoveVendorEntries(Rec);
@@ -138,42 +127,14 @@
 
                VATRegistrationLogMgt.DeleteVendorLog(Rec);
 
-               // Fashion...
-               OverSize_LT.RESET;
-               OverSize_LT.SETRANGE("Vendor No.","No.");
-               OverSize_LT.DELETEALL;
-
-               Condition_LT.RESET;
-               Condition_LT.SETRANGE(Type,Condition_LT.Type::Vendor);
-               Condition_LT.SETRANGE("Source No.","No.");
-               Condition_LT.DELETEALL;
-
-               BrandsAssig_LT.RESET;
-               BrandsAssig_LT.SETRANGE("Vendor No.","No.");
-               BrandsAssig_LT.DELETEALL(TRUE);
-
-               VendorColours_LT.RESET;
-               VendorColours_LT.SETRANGE("Vendor No.","No.");
-               VendorColours_LT.DELETEALL;
-
-               Gratific_LT.RESET;
-               Gratific_LT.SETRANGE(Type,Gratific_LT.Type::Vendor);
-               Gratific_LT.SETRANGE("No.","No.");
-               Gratific_LT.DELETEALL(TRUE);
-
-               ItemCatVendor_LT.RESET;
-               ItemCatVendor_LT.SETRANGE("Vendor No.","No.");
-               ItemCatVendor_LT.DELETEALL;
-               // ..Fashion
-
                IntrastatSetup.CheckDeleteIntrastatContact(IntrastatSetup."Intrastat Contact Type"::Vendor,"No.");
 
                CalendarManagement.DeleteCustomizedBaseCalendarData(CustomizedCalendarChange."Source Type"::Vendor,"No.");
              END;
 
     OnRename=BEGIN
-               ERROR(Text5079000_G);  // Fashion
                ApprovalsMgmt.OnRenameRecordInApprovalRequest(xRec.RECORDID,RECORDID);
+               DimMgt.RenameDefaultDim(DATABASE::Vendor,xRec."No.","No.");
                SetLastModifiedDateTime;
                IF xRec."Invoice Disc. Code" = xRec."No." THEN
                  "Invoice Disc. Code" := "No.";
@@ -183,7 +144,7 @@
 
     CaptionML=[DEU=Kreditor;
                ENU=Vendor];
-    LookupPageID=Page27;
+    LookupPageID=Page34;
     DrillDownPageID=Page27;
   }
   FIELDS
@@ -201,18 +162,18 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Name                ;Text50        ;OnValidate=BEGIN
+    { 2   ;   ;Name                ;Text100       ;OnValidate=BEGIN
                                                                 IF ("Search Name" = UPPERCASE(xRec.Name)) OR ("Search Name" = '') THEN
                                                                   "Search Name" := Name;
                                                               END;
 
                                                    CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 3   ;   ;Search Name         ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Name] }
     { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 5   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 5   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -222,11 +183,15 @@
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Ort;
                                                               ENU=City] }
-    { 8   ;   ;Contact             ;Text50        ;OnValidate=BEGIN
+    { 8   ;   ;Contact             ;Text100       ;OnValidate=BEGIN
                                                                 IF RMSetup.GET THEN
                                                                   IF RMSetup."Bus. Rel. Code for Vendors" <> '' THEN BEGIN
                                                                     IF (xRec.Contact = '') AND (xRec."Primary Contact No." = '') AND (Contact <> '') THEN BEGIN
@@ -345,7 +310,8 @@
                                                               ENU=Invoice Disc. Code] }
     { 35  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
                                                    OnValidate=BEGIN
-                                                                PostCode.ValidateCountryCode(City,"Post Code",County,"Country/Region Code");
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+
                                                                 IF "Country/Region Code" <> xRec."Country/Region Code" THEN
                                                                   VATRegistrationValidation;
                                                               END;
@@ -632,12 +598,13 @@
                                                                 Item@1001 : Record 27;
                                                                 VATPostingSetup@1002 : Record 325;
                                                                 Currency@1003 : Record 4;
+                                                                ConfirmManagement@1004 : Codeunit 27;
                                                               BEGIN
                                                                 PurchPrice.SETCURRENTKEY("Vendor No.");
                                                                 PurchPrice.SETRANGE("Vendor No.","No.");
                                                                 IF PurchPrice.FIND('-') THEN BEGIN
                                                                   IF VATPostingSetup.GET('','') THEN;
-                                                                  IF CONFIRM(
+                                                                  IF ConfirmManagement.ConfirmProcess(
                                                                        STRSUBSTNO(
                                                                          Text002,
                                                                          FIELDCAPTION("Prices Including VAT"),"Prices Including VAT",PurchPrice.TABLECAPTION),TRUE)
@@ -694,7 +661,9 @@
 
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
-    { 89  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+    { 89  ;   ;Picture             ;BLOB          ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Replaced by Image field;
+                                                   CaptionML=[DEU=Bild;
                                                               ENU=Picture];
                                                    SubType=Bitmap }
     { 90  ;   ;GLN                 ;Code13        ;OnValidate=VAR
@@ -712,6 +681,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -875,6 +848,7 @@
                                                                 VendLedgEntry@1001 : Record 25;
                                                                 AccountingPeriod@1000 : Record 50;
                                                                 ICPartner@1002 : Record 413;
+                                                                ConfirmManagement@1003 : Codeunit 27;
                                                               BEGIN
                                                                 IF xRec."IC Partner Code" <> "IC Partner Code" THEN BEGIN
                                                                   IF NOT VendLedgEntry.SETCURRENTKEY("Vendor No.",Open) THEN
@@ -891,7 +865,7 @@
                                                                   IF AccountingPeriod.FINDFIRST THEN BEGIN
                                                                     VendLedgEntry.SETFILTER("Posting Date",'>=%1',AccountingPeriod."Starting Date");
                                                                     IF VendLedgEntry.FINDFIRST THEN
-                                                                      IF NOT CONFIRM(Text009,FALSE,TABLECAPTION) THEN
+                                                                      IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text009,TABLECAPTION),TRUE) THEN
                                                                         "IC Partner Code" := xRec."IC Partner Code";
                                                                   END;
                                                                 END;
@@ -1008,6 +982,9 @@
 
                                                    CaptionML=[DEU=Datenschutzsperre;
                                                               ENU=Privacy Blocked] }
+    { 160 ;   ;Disable Search by Name;Boolean     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Suche nach Namen deaktivieren;
+                                                              ENU=Disable Search by Name] }
     { 170 ;   ;Creditor No.        ;Code20        ;CaptionML=[DEU=Gläubiger-Identifikationsnummer;
                                                               ENU=Creditor No.] }
     { 288 ;   ;Preferred Bank Account Code;Code20 ;TableRelation="Vendor Bank Account".Code WHERE (Vendor No.=FIELD(No.));
@@ -1152,7 +1129,7 @@
     { 7189;   ;No. of Quotes       ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("Purchase Header" WHERE (Document Type=CONST(Quote),
                                                                                               Buy-from Vendor No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Angebote;
+                                                   CaptionML=[DEU=Anzahl Anfragen;
                                                               ENU=No. of Quotes];
                                                    Editable=No }
     { 7190;   ;No. of Blanket Orders;Integer      ;FieldClass=FlowField;
@@ -1166,7 +1143,7 @@
                                                    CalcFormula=Count("Purchase Header" WHERE (Document Type=CONST(Order),
                                                                                               Buy-from Vendor No.=FIELD(No.)));
                                                    AccessByPermission=TableData 120=R;
-                                                   CaptionML=[DEU=Anzahl Aufträge;
+                                                   CaptionML=[DEU=Anzahl Bestellungen;
                                                               ENU=No. of Orders] }
     { 7192;   ;No. of Invoices     ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count("Purchase Header" WHERE (Document Type=CONST(Invoice),
@@ -1246,222 +1223,6 @@
     { 5005270;;Delivery Reminder Terms;Code10     ;TableRelation="Delivery Reminder Term";
                                                    CaptionML=[DEU=Lieferanmahnungsmethoden;
                                                               ENU=Delivery Reminder Terms] }
-    { 5079200;;Min. Order Quantity ;Decimal       ;CaptionML=[DEU=Mindestbestellmenge;
-                                                              ENU=Min. Order Quantity];
-                                                   Description=FN }
-    { 5079201;;Unified Vendor Colour List;Boolean ;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                // BEDAV USC 16.10.15..
-                                                                IF "Unified Vendor Colour List" THEN
-                                                                  "Use Vendor Colours" := TRUE;
-                                                                // ..BEDAV USC 16.10.15
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Einheitliche Kreditorenfarbtabelle;
-                                                              ENU=Unified Vendor Colour List];
-                                                   Description=FN }
-    { 5079202;;Def. Condition      ;Code10        ;TableRelation="Supplier Condition".Code WHERE (Type=CONST(Vendor),
-                                                                                                  Source No.=FIELD(No.));
-                                                   CaptionML=[DEU=Standard-Kondition;
-                                                              ENU=Def. Condition];
-                                                   Description=FN }
-    { 5079203;;Payment Terms Description;Text50   ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Payment Terms".Description WHERE (Code=FIELD(Payment Terms Code)));
-                                                   CaptionML=[DEU=Zahlungsbedingung Beschreibung;
-                                                              ENU=Payment Terms Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079204;;Payment Method Description;Text50  ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Payment Method".Description WHERE (Code=FIELD(Payment Method Code)));
-                                                   CaptionML=[DEU=Zahlungsform Beschreibung;
-                                                              ENU=Payment Method Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079205;;Shipping Agent Name ;Text50        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Shipping Agent".Name WHERE (Code=FIELD(Shipping Agent Code)));
-                                                   CaptionML=[DEU=Zusteller Name;
-                                                              ENU=Shipping Agent Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079206;;Shipment Method Description;Text50 ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Shipment Method".Description WHERE (Code=FIELD(Shipment Method Code)));
-                                                   CaptionML=[DEU=Lieferbedingung Beschreibung;
-                                                              ENU=Shipment Method Description];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079220;;Use Vendor Colours  ;Boolean       ;CaptionML=[DEU=Kred.-Farben verwenden;
-                                                              ENU=Use Vendor Colours];
-                                                   Description=FN USC 16.10.15 }
-    { 5079221;;Purchase only allowed Variants;Boolean;
-                                                   CaptionML=[DEU=Einkauf nur für erlaubte Variante;
-                                                              ENU=Purchase only allowed Variants];
-                                                   Description=FN USC 06.11.15 }
-    { 5079440;;Item Validity Date Calculation;DateFormula;
-                                                   OnValidate=VAR
-                                                                Text001_L@5079200 : TextConst 'DEU=%1 muss in die Vergangenheit verweisen.;ENU=%1 has to refer to past.';
-                                                              BEGIN
-                                                                // Fashion..
-                                                                IF FORMAT("Item Validity Date Calculation") <> '' THEN BEGIN
-                                                                  IF WORKDATE < CALCDATE("Item Validity Date Calculation",WORKDATE) THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("Item Validity Date Calculation"));
-                                                                END;
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Artikel Gültigkeit Datumsformel;
-                                                              ENU=Item Validity Date Calculation];
-                                                   Description=FN }
-    { 5079446;;No. of Vendor GLN   ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("GLN Participants" WHERE (Source Type=CONST(Vendor),
-                                                                                               Source No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl GLN-Nummern;
-                                                              ENU=No. of Vendor GLN];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079452;;Sanction Template No.;Code20       ;TableRelation="Sanction Template Header";
-                                                   CaptionML=[DEU=Sanktion Vorlagennr.;
-                                                              ENU=Sanction Template No.];
-                                                   Description=FN SM FD 17.12.15 }
-    { 5157840;;Linked Customers    ;Code20        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Customer / Vendor Link"."Customer No." WHERE (Vendor No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Verbundene Debitoren;
-                                                              ENU=Linked Customers];
-                                                   Description=EXT;
-                                                   Editable=No }
-    { 5157841;;Association No.     ;Code20        ;TableRelation=Association.No. WHERE (Type=CONST(Vendor));
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verbandsnr.;
-                                                              ENU=Association No.];
-                                                   Description=EXT }
-    { 5157842;;Association Sort Code;Code20       ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verbandsschlüssel;
-                                                              ENU=Association Sort Code];
-                                                   Description=EXT }
-    { 5157863;;Balance Acknowledgement Code;Code10;TableRelation="Reminder Terms";
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Saldobestätigungscode;
-                                                              ENU=Balance Acknowledgement Code];
-                                                   Description=VAL }
-    { 5157864;;Last Posting at     ;Date          ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Letzte Buchung am;
-                                                              ENU=Last Posting at];
-                                                   Description=VAL }
-    { 5157865;;Highest Reminder Level;Integer     ;FieldClass=FlowField;
-                                                   CalcFormula=Max("Vendor Ledger Entry"."Last Issued Reminder Level" WHERE (Open=CONST(Yes),
-                                                                                                                             Vendor No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Höchste Mahnstufe;
-                                                              ENU=Highest Reminder Level];
-                                                   Description=VAL;
-                                                   Editable=No }
-    { 5157866;;Bal. Ack. Shipping Address;Code20  ;TableRelation=Contact;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Saldenbestätigungsversandadresse;
-                                                              ENU=Balance Acknowledgement Shipping Address];
-                                                   Description=VAL }
-    { 5157867;;Bal. Ack. Shipping Type;Option     ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Saldenbestätigungsversandart;
-                                                              ENU=Bal. Ack. Shipping Type];
-                                                   OptionCaptionML=[DEU=" ,Brief,E-Mail";
-                                                                    ENU=" ,Letter,Email"];
-                                                   OptionString=[ ,Letter,Email];
-                                                   Description=VAL }
-    { 5157903;;Advice Shipping Type;Option        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Avisversandart;
-                                                              ENU=Advice Shipping Type];
-                                                   OptionCaptionML=[DEU=" ,Brief,Fax,E-Mail";
-                                                                    ENU=" ,Letter,Fax,Email"];
-                                                   OptionString=[ ,Letter,Fax,Email];
-                                                   Description=PMT }
-    { 5157904;;Advice Shipping Address;Code20     ;TableRelation=Contact;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Avisversandadresse;
-                                                              ENU=Advice Shipping Address];
-                                                   Description=PMT }
-    { 5407700;;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
-                                                   CaptionML=[DEU=EDI Partner Code;
-                                                              ENU=EDI Partner Code];
-                                                   Description=FN EDI CZ 12.02.16 }
-    { 5407701;;Retail Consigment Type;Option      ;OnValidate=VAR
-                                                                ConsignmentMgt_LC@72300 : Codeunit 5407705;
-                                                              BEGIN
-                                                                ConsignmentMgt_LC.UpateItemsAssignedConsignment(Rec,TRUE);    // Fashion EDI BEDAV CZ 12.02.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Retail Konsignationsart;
-                                                              ENU=Retail Consigment Type];
-                                                   OptionCaptionML=[DEU=" ,Konsignation (Bestand),Konsignation (ohne Bestand)";
-                                                                    ENU=" ,Consignment (Inventory),Consignment (No Inventory)"];
-                                                   OptionString=[ ,Consignment (Inventory),Consignment (No Inventory)];
-                                                   Description=FN EDI CZ 12.02.16 }
-    { 5407702;;Retail Consigment Net Margin;Decimal;
-                                                   OnValidate=VAR
-                                                                ConsignmentMgt_LC@72300 : Codeunit 5407705;
-                                                              BEGIN
-                                                                // Fashion EDI...
-                                                                // BEDAV CZ 12.02.16
-                                                                IF "Retail Consigment Net Margin" > 0 THEN
-                                                                  ConsignmentMgt_LC.CheckVendorConsignmentVendor("No.",TRUE);
-                                                                // ...Fashion EDI
-                                                              END;
-
-                                                   CaptionML=[DEU=Retail Konsignation Netto Spanne;
-                                                              ENU=Retail Consigment Net Margin];
-                                                   DecimalPlaces=0:5;
-                                                   MinValue=0;
-                                                   MaxValue=100;
-                                                   BlankZero=Yes;
-                                                   Description=FN EDI CZ 12.02.16 }
-    { 5407703;;Process POS Return Sale per;Option ;OnValidate=VAR
-                                                                ConsignmentMgt_LC@72300 : Codeunit 5407705;
-                                                              BEGIN
-                                                                // Fashion EDI BEDAV CZ 12.02.16
-                                                                ConsignmentMgt_LC.CheckVendorConsignmentVendor("No.",TRUE);
-                                                              END;
-
-                                                   CaptionML=[DEU=Verarbeite POS-Kundenrückgaben Konsignation als;
-                                                              ENU=Process POS Return Sale per];
-                                                   OptionCaptionML=[DEU=" ,neg. EK-Bestellung,EK-Reklamation";
-                                                                    ENU=" ,Purchase Order,Purchase Ret. Order"];
-                                                   OptionString=[ ,Purchase Order,Purchase Ret. Order];
-                                                   Description=FN EDI CZ 12.02.16 }
-    { 5407704;;Vendor Type         ;Option        ;CaptionML=[DEU=Kreditorenart;
-                                                              ENU=Vendor Type];
-                                                   OptionCaptionML=[DEU=Kreditor,Agentur,Werk;
-                                                                    ENU=Vendor,Agency,Factory];
-                                                   OptionString=Vendor,Agency,Factory;
-                                                   Description=FN FD 09.03.17 }
-    { 5407705;;No. of Factories Assigned;Integer  ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Factories Assigned" WHERE (Vendor No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Werke;
-                                                              ENU=No. of Factories assigned];
-                                                   Description=FN FD 09.03.17;
-                                                   Editable=No }
-    { 5407706;;No. of Agencies Assigned;Integer   ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Agencies Assigned" WHERE (Vendor No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Agenturen;
-                                                              ENU=No. of Agencies assigned];
-                                                   Description=FN FD 09.03.17;
-                                                   Editable=No }
-    { 5407707;;Factory Certified   ;Boolean       ;CaptionML=[DEU=Werk zertifiziert;
-                                                              ENU=Factory Certified];
-                                                   Description=FN FD 09.03.17 }
-    { 5407708;;Certification No.   ;Code10        ;CaptionML=[DEU=Zertifikatsnr.;
-                                                              ENU=Certification No.];
-                                                   Description=FN FD 09.03.17 }
-    { 5407709;;Supplier of Goods   ;Boolean       ;CaptionML=[DEU=Warenlieferant;
-                                                              ENU=Supplier of Goods];
-                                                   Description=FN FD 09.03.17 }
-    { 5407830;;Prod. Component Location Code;Code10;
-                                                   TableRelation=Location;
-                                                   DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Produktion Komponentenlagerort Code;
-                                                              ENU=Prod. Component Location Code];
-                                                   Description=FN KBS - beterna MTH 25.07.18 }
-    { 5483212;;Value Date Calculation;DateFormula ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Valutaformel;
-                                                              ENU=Value Date Calculation];
-                                                   Description=MP }
   }
   KEYS
   {
@@ -1478,7 +1239,7 @@
     {    ;Post Code                                }
     {    ;Phone No.                                }
     {    ;Contact                                  }
-    {    ;Association No.                         ;KeyGroups=EXT }
+    {    ;Blocked                                  }
   }
   FIELDGROUPS
   {
@@ -1518,9 +1279,6 @@
       Text009@1027 : TextConst 'DEU=Das Abstimmen von IC-Buchungen kann schwierig sein, wenn Sie den IC-Partnercode ändern, weil %1 Posten in einem noch nicht geschlossenen Geschäftsjahr aufweist.\ Möchten Sie den IC-Partnercode trotzdem ändern?;ENU=Reconciling IC transactions may be difficult if you change IC Partner Code because this %1 has ledger entries in a fiscal year that has not yet been closed.\ Do you still want to change the IC Partner Code?';
       Text010@1026 : TextConst 'DEU=Sie können den Inhalt des Feldes %1 nicht ändern, weil für dieses %2 ein oder mehrere offene Posten vorliegen.;ENU=You cannot change the contents of the %1 field because this %2 has one or more open ledger entries.';
       Text011@1004 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
-      RecRefToCheck_GTR@5079201 : RecordRef;
-      FashionCheckMgt_GC@5079200 : Codeunit 5079310;
-      Text5079000_G@5079202 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
       SelectVendorErr@1017 : TextConst 'DEU=Sie müssen einen vorhandenen Kreditor auswählen.;ENU=You must select an existing vendor.';
       CreateNewVendTxt@1129 : TextConst '@@@="%1 is the name to be used to create the customer. ";DEU=Erstellen Sie eine neue Kreditorenkarte für %1.;ENU=Create a new vendor card for %1.';
       VendNotRegisteredTxt@1128 : TextConst 'DEU=Dieser Kreditor ist nicht registriert. Zum Fortfahren wählen Sie eine der folgenden Optionen:;ENU=This vendor is not registered. To continue, choose one of the following options:';
@@ -1566,6 +1324,7 @@
       Cont@1001 : Record 5050;
       OfficeContact@1003 : Record 5050;
       OfficeMgt@1002 : Codeunit 1630;
+      ConfirmManagement@1004 : Codeunit 27;
     BEGIN
       IF OfficeMgt.GetContact(OfficeContact,"No.") AND (OfficeContact.COUNT = 1) THEN
         PAGE.RUN(PAGE::"Contact Card",OfficeContact)
@@ -1577,7 +1336,7 @@
         ContBusRel.SETRANGE("Link to Table",ContBusRel."Link to Table"::Vendor);
         ContBusRel.SETRANGE("No.","No.");
         IF NOT ContBusRel.FINDFIRST THEN BEGIN
-          IF NOT CONFIRM(Text003,FALSE,TABLECAPTION,"No.") THEN
+          IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text003,TABLECAPTION,"No."),TRUE) THEN
             EXIT;
           UpdateContFromVend.InsertNewContact(Rec,FALSE);
           ContBusRel.FINDFIRST;
@@ -1687,6 +1446,7 @@
       EXIT(STRSUBSTNO(PrivacyBlockedGenericTxt,Vend2."No."));
     END;
 
+    [External]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -1759,13 +1519,13 @@
     END;
 
     [External]
-    PROCEDURE GetVendorNo@19(VendorText@1000 : Text[50]) : Code[20];
+    PROCEDURE GetVendorNo@19(VendorText@1000 : Text[100]) : Code[20];
     BEGIN
       EXIT(GetVendorNoOpenCard(VendorText,TRUE));
     END;
 
     [External]
-    PROCEDURE GetVendorNoOpenCard@56(VendorText@1000 : Text[50];ShowVendorCard@1006 : Boolean) : Code[20];
+    PROCEDURE GetVendorNoOpenCard@56(VendorText@1000 : Text[100];ShowVendorCard@1006 : Boolean) : Code[20];
     VAR
       Vendor@1001 : Record 23;
       VendorNo@1002 : Code[20];
@@ -1866,7 +1626,7 @@
       Vendor.MARKEDONLY(TRUE);
     END;
 
-    LOCAL PROCEDURE CreateNewVendor@59(VendorName@1000 : Text[50];ShowVendorCard@1001 : Boolean) : Code[20];
+    LOCAL PROCEDURE CreateNewVendor@59(VendorName@1000 : Text[100];ShowVendorCard@1001 : Boolean) : Code[20];
     VAR
       Vendor@1005 : Record 23;
       MiniVendorTemplate@1006 : Record 1303;
@@ -1973,7 +1733,8 @@
       InsertFromTemplate := FromTemplate;
     END;
 
-    PROCEDURE SetAddress@40(VendorAddress@1001 : Text[50];VendorAddress2@1002 : Text[50];VendorPostCode@1003 : Code[20];VendorCity@1000 : Text[30];VendorCounty@1004 : Text[30];VendorCountryCode@1005 : Code[10];VendorContact@1006 : Text[50]);
+    [External]
+    PROCEDURE SetAddress@40(VendorAddress@1001 : Text[100];VendorAddress2@1002 : Text[50];VendorPostCode@1003 : Code[20];VendorCity@1000 : Text[30];VendorCounty@1004 : Text[30];VendorCountryCode@1005 : Code[10];VendorContact@1006 : Text[100]);
     BEGIN
       Address := VendorAddress;
       "Address 2" := VendorAddress2;
@@ -2027,6 +1788,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateCurrencyId@55();
     VAR
       Currency@1000 : Record 4;
@@ -2042,6 +1804,7 @@
       "Currency Id" := Currency.Id;
     END;
 
+    [External]
     PROCEDURE UpdatePaymentTermsId@57();
     VAR
       PaymentTerms@1000 : Record 3;
@@ -2057,6 +1820,7 @@
       "Payment Terms Id" := PaymentTerms.Id;
     END;
 
+    [External]
     PROCEDURE UpdatePaymentMethodId@17();
     VAR
       PaymentMethod@1000 : Record 289;
@@ -2108,6 +1872,7 @@
       VALIDATE("Payment Method Code",PaymentMethod.Code);
     END;
 
+    [External]
     PROCEDURE UpdateReferencedIds@23();
     VAR
       GraphMgtGeneralTools@1000 : Codeunit 5465;
@@ -2123,6 +1888,7 @@
       UpdatePaymentMethodId;
     END;
 
+    [External]
     PROCEDURE GetReferencedIds@46(VAR TempField@1000 : TEMPORARY Record 2000000041);
     VAR
       DataTypeManagement@1001 : Codeunit 701;
@@ -2146,28 +1912,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.08   Extended Application
-                      - New Fields added
-                      - New Keys added
-      MP   24.11.16   Multiple Payment Discount
-      -----------------------------------------------------
-      Fashion EDI,KBS,KONSI,SM,TB
-
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV USC 06.11.15 neues Feld "Purchase only allowed Variants"
-      BEDAV FD  17.12.15 neues Feld "Sanction Template No." aus Sanktionsverwaltung (SM)
-
-      beterna FD 09.03.17  - #867 neue Felder für Strukturierung der Kreditoren nach (Lieferant, Agentur und Werk)
-                             5407704..5407709
-                           - Kennzeichnung Warenlieferant
-      beterna MTH 25.07.18 KBS Feld 5407830 "Prod. Component Location Code"
-    }
     END.
   }
 }

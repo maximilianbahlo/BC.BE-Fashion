@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
                                                    OptionCaptionML=[DEU=" ,Besprechung,Telefonat";
                                                                     ENU=" ,Meeting,Phone Call"];
                                                    OptionString=[ ,Meeting,Phone Call] }
-    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 4   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 5   ;   ;Priority            ;Option        ;CaptionML=[DEU=Priorität;
                                                               ENU=Priority];

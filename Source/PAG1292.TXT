@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
                     ORDER(Ascending);
     PageType=Worksheet;
     SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Anzeigen;
+                                ENU=New,Process,Report,Show];
     OnOpenPage=BEGIN
                  CODEUNIT.RUN(CODEUNIT::"Get Bank Stmt. Line Candidates",Rec);
                  SETCURRENTKEY("Sorting Order","Stmt To Rem. Amount Difference");
@@ -69,7 +71,9 @@
                       ToolTipML=[DEU=Akzeptieren Sie einen Zahlungsausgleich nach dem Prüfen oder dem manuellen Ausgleichen von Posten. Damit wird der Zahlungsausgleich abgeschlossen und die Übereinstimmungsgenauigkeit auf "Angenommen" festgelegt.;
                                  ENU=Accept a payment application after reviewing it or manually applying it to entries. This closes the payment application and sets the Match Confidence to Accepted.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Approve;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF BankAccReconLine.Difference * BankAccReconLine."Applied Amount" > 0 THEN
                                    IF BankAccReconLine."Account Type" = BankAccReconLine."Account Type"::"Bank Account" THEN
@@ -86,7 +90,9 @@
                       ToolTipML=[DEU=Entfernen Sie einen Zahlungsausgleich aus einem Posten. Dadurch wird der Ausgleich der Zahlung aufgehoben.;
                                  ENU=Remove a payment application from an entry. This unapplies the payment.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Reject;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  IF CONFIRM(RemoveApplicationsQst) THEN
                                    RemoveApplications;
@@ -102,7 +108,9 @@
                       ToolTipML=[DEU=Zeigen Sie alle offenen Posten an, für die die Zahlung verwendet werden kann.;
                                  ENU=Show all open entries that the payment can be applied to.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ViewDetails;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  SETRANGE(Applied);
                                  SETRANGE("Account Type");
@@ -119,7 +127,9 @@
                       ToolTipML=[DEU=Zeigen Sie nur offene Posten speziell für die zugehörigen Partei im Feld "Kontonr." an. Dadurch wird die Liste auf die offenen Posten begrenzt, die sich höchstwahrscheinlich auf die Zahlung beziehen.;
                                  ENU=Show only open entries that are specifically for the related party in the Account No. field. This limits the list to those open entries that are most likely to relate to the payment.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ViewDocumentLine;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  SETRANGE(Applied);
 
@@ -143,7 +153,9 @@
                       ToolTipML=[DEU=Zeigt die Posten an, die auf diesen Datensatz angewendet wurden.;
                                  ENU=View the ledger entries that have been applied to this record.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ViewRegisteredOrder;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  SETRANGE(Applied,TRUE);
                                  SETRANGE("Account Type");
@@ -160,7 +172,9 @@
                       ToolTipML=[DEU=Zeigt alle offenen Bankposten an, mit denen die Zahlung ausgeglichen werden kann.;
                                  ENU=View all open bank entries that the payment can be applied to.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  SETRANGE(Applied);
                                  SETRANGE("Account Type","Account Type"::"Bank Account");
@@ -177,7 +191,9 @@
                       ToolTipML=[DEU=Zeigt alle offenen Schecks an, mit denen die Zahlung ausgeglichen werden kann.;
                                  ENU=Show all open checks that the payment can be applied to.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ViewCheck;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  SETRANGE(Applied);
                                  SETRANGE("Account Type","Account Type"::"Bank Account");

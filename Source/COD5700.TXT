@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -58,20 +58,10 @@
 
     [External]
     PROCEDURE GetSalesFilter2@6(UserCode@1000 : Code[50]) : Code[10];
-    VAR
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
       IF NOT HasGotSalesUserSetup THEN BEGIN
         CompanyInfo.GET;
         SalesUserRespCenter := CompanyInfo."Responsibility Center";
-
-        // Fashion...
-        FashionSetup_LT.GET;
-        IF FashionSetup_LT."Central Warehouse Whole Sale" <>'' THEN
-          UserLocation := FashionSetup_LT."Central Warehouse Whole Sale"
-        ELSE
-        // ...Fashion
-
         UserLocation := CompanyInfo."Location Code";
         IF UserSetup.GET(UserCode) AND (UserCode <> '') THEN
           IF UserSetup."Sales Resp. Ctr. Filter" <> '' THEN
@@ -202,6 +192,16 @@
     END;
 
     [External]
+    PROCEDURE TestAllowedPostingDate@12(PostingDate@1000 : Date;VAR ErrorText@1001 : Text[250]) : Boolean;
+    BEGIN
+      IF IsPostingDateValid(PostingDate) THEN
+        EXIT(TRUE);
+
+      ErrorText := COPYSTR(PostingDateRangeErr,1,MAXSTRLEN(ErrorText));
+      EXIT(FALSE);
+    END;
+
+    [External]
     PROCEDURE CheckAllowedPostingDatesRange@8(AllowPostingFrom@1000 : Date;AllowPostingTo@1001 : Date;NotificationType@1003 : 'Error,Notification';InvokedBy@1004 : Integer);
     VAR
       AllowedPostingDatesNotification@1002 : Notification;
@@ -235,6 +235,14 @@
     [External]
     PROCEDURE IsPostingDateValid@10(PostingDate@1000 : Date) : Boolean;
     VAR
+      RecID@1005 : RecordID;
+    BEGIN
+      EXIT(IsPostingDateValidWithSetup(PostingDate,RecID));
+    END;
+
+    [External]
+    PROCEDURE IsPostingDateValidWithSetup@11(PostingDate@1000 : Date;VAR SetupRecordID@1005 : RecordID) : Boolean;
+    VAR
       GLSetup@1004 : Record 98;
       UserSetup@1003 : Record 91;
       AllowPostingFrom@1002 : Date;
@@ -245,12 +253,14 @@
           UserSetup.CheckAllowedPostingDates(1);
           AllowPostingFrom := UserSetup."Allow Posting From";
           AllowPostingTo := UserSetup."Allow Posting To";
+          SetupRecordID := UserSetup.RECORDID;
         END;
       IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
         GLSetup.GET;
         GLSetup.CheckAllowedPostingDates(1);
         AllowPostingFrom := GLSetup."Allow Posting From";
         AllowPostingTo := GLSetup."Allow Posting To";
+        SetupRecordID := GLSetup.RECORDID;
       END;
       IF AllowPostingTo = 0D THEN
         AllowPostingTo := DMY2DATE(31,12,9999);

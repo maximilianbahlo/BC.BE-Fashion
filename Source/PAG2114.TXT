@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -22,19 +22,21 @@
              ShowOnlyOnBrick := TRUE;
            END;
 
+    OnOpenPage=BEGIN
+                 GLSetup.GET;
+               END;
+
     OnAfterGetRecord=VAR
                        Currency@1002 : Record 4;
-                       GLSetup@1001 : Record 98;
                        SalesInvoiceHeader@1003 : Record 112;
                        CurrencySymbol@1000 : Text[10];
                      BEGIN
                        UpdatePriceDescription;
                        SalesInvoiceHeader.GET("Document No.");
 
-                       IF SalesInvoiceHeader."Currency Code" = '' THEN BEGIN
-                         GLSetup.GET;
-                         CurrencySymbol := GLSetup.GetCurrencySymbol;
-                       END ELSE BEGIN
+                       IF SalesInvoiceHeader."Currency Code" = '' THEN
+                         CurrencySymbol := GLSetup.GetCurrencySymbol
+                       ELSE BEGIN
                          IF Currency.GET(SalesInvoiceHeader."Currency Code") THEN;
                          CurrencySymbol := Currency.GetCurrencySymbol;
                        END;
@@ -180,8 +182,9 @@
   CODE
   {
     VAR
+      GLSetup@1005 : Record 98;
       CurrencyFormat@1000 : Text;
-      VATProductPostingGroupDescription@1002 : Text[50];
+      VATProductPostingGroupDescription@1002 : Text[100];
       LineQuantity@1004 : Decimal;
       IsUsingVAT@1001 : Boolean;
       ShowOnlyOnBrick@1003 : Boolean;

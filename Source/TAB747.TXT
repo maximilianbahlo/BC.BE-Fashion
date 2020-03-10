@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
   {
     { 1   ;   ;VAT Report Type     ;Option        ;CaptionML=[DEU=MwSt.-Berichtstyp;
                                                               ENU=VAT Report Type];
-                                                   OptionCaptionML=[DEU=EU-Verkaufsliste,MwSt.-Rückgabe;
+                                                   OptionCaptionML=[DEU=Zusammenfassende Meldung,MwSt.-Rückgabe;
                                                                     ENU=EC Sales List,VAT Return];
                                                    OptionString=EC Sales List,VAT Return }
     { 2   ;   ;VAT Report No.      ;Code20        ;TableRelation="VAT Report Header".No.;

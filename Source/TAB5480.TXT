@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,7 @@
                                                    CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+    { 2   ;   ;Description         ;Text100       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 8000;   ;Id                  ;GUID          ;DataClassification=SystemMetadata;
@@ -52,11 +52,13 @@
       CannotChangeIDErr@1001 : TextConst '@@@={Locked};DEU=The id cannot be changed.;ENU=The id cannot be changed.';
       RecordMustBeTemporaryErr@1000 : TextConst 'DEU=Steuergruppeneinheit muss als temporärer Datensatz verwendet werden.;ENU=Tax Group Entity must be used as a temporary record.';
 
+    [External]
     PROCEDURE PropagateInsert@1();
     BEGIN
       PropagateUpdate(TRUE);
     END;
 
+    [External]
     PROCEDURE PropagateModify@2();
     BEGIN
       PropagateUpdate(FALSE);
@@ -104,6 +106,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PropagateDelete@3();
     VAR
       GeneralLedgerSetup@1002 : Record 98;
@@ -119,6 +122,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LoadRecords@7() : Boolean;
     VAR
       GeneralLedgerSetup@1000 : Record 98;
@@ -160,6 +164,7 @@
       UNTIL VATProductPostingGroup.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetCodesFromTaxGroupId@8(TaxGroupID@1000 : GUID;VAR SalesTaxGroupCode@1001 : Code[20];VAR VATProductPostingGroupCode@1002 : Code[20]);
     VAR
       GeneralLedgerSetup@1003 : Record 98;

@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Datensensitivität;
                ENU=Data Sensitivity];
   }

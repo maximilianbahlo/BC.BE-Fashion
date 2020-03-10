@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Purchasing Deferral Summary];
     ApplicationArea=#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendorFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendorFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
                 END;
 
     UsageCategory=ReportsAndAnalysis;
@@ -327,8 +327,8 @@
       BalanceAsOfDateCaptionLbl@1024 : TextConst 'DEU="Saldo von: ";ENU="Balance as of: "';
       AccountNoLbl@1026 : TextConst 'DEU=Kontonr.;ENU=Account No.';
       AmtRecognizedLbl@1027 : TextConst 'DEU=Deklarierter Betrag;ENU=Amt. Recognized';
-      AccountName@1028 : Text[50];
-      VendorName@1036 : Text[50];
+      AccountName@1028 : Text[100];
+      VendorName@1036 : Text[100];
       WorkingVendor@1031 : Code[20];
       PreviousVendor@1032 : Code[20];
       DeferralAccount@1037 : Code[20];
@@ -343,11 +343,12 @@
       PostedInvoiceLbl@1025 : TextConst 'DEU=Gebuchte Rechnung;ENU=Posted Invoice';
       PostedCreditMemoLbl@1023 : TextConst 'DEU=Gebuchte Gutschrift;ENU=Posted Credit Memo';
       PostedReturnReceiptLbl@1029 : TextConst 'DEU=Gebuchte Rücksendung;ENU=Posted Return Receipt';
-      LineDescription@1038 : Text[50];
+      LineDescription@1038 : Text[100];
       LineType@1042 : ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';
       DocumentCaptionLbl@1048 : TextConst 'DEU=Beleg:;ENU=Document:';
       VendorCaptionLbl@1049 : TextConst 'DEU=Kreditor:;ENU=Vendor:';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPrintOnlyOnePerPage@1000 : Boolean;NewBalanceAsOfDateFilter@1005 : Date;NewDocumentNoFilter@1001 : Text;NewVendorNoFilter@1002 : Text);
     BEGIN
       PrintOnlyOnePerPage := NewPrintOnlyOnePerPage;

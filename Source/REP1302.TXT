@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -219,15 +219,19 @@
                                     LineAmount := 0;
                                     VATAmount := 0;
                                   END ELSE BEGIN
-                                    LinePrice := ROUND(Amount / Quantity);
-                                    LineAmount := ROUND(Amount * "Qty. to Invoice" / Quantity);
-                                    VATAmount := ROUND(("Amount Including VAT" - Amount) * "Qty. to Invoice" / Quantity);
+                                    LinePrice := ROUND(Amount / Quantity,Currency."Unit-Amount Rounding Precision");
+                                    LineAmount := ROUND(Amount * "Qty. to Invoice" / Quantity,Currency."Amount Rounding Precision");
+                                    VATAmount := ROUND(("Amount Including VAT" - Amount) * "Qty. to Invoice" / Quantity,Currency."Amount Rounding Precision");
 
                                     TotalAmount += LineAmount;
                                     TotalWeight += ROUND("Qty. to Invoice" * "Net Weight");
                                     TotalVATAmount += VATAmount;
-                                    TotalAmountInclVAT += ROUND("Amount Including VAT" * "Qty. to Invoice" / Quantity);
+                                    TotalAmountInclVAT += ROUND("Amount Including VAT" * "Qty. to Invoice" / Quantity,Currency."Amount Rounding Precision");
                                   END;
+
+                                  FormattedLinePrice := FORMAT(LinePrice,0,AutoFormatManagement.AutoFormatTranslate(2,CurrencyCode));
+                                  FormattedLineAmount := FORMAT(LineAmount,0,AutoFormatManagement.AutoFormatTranslate(1,CurrencyCode));
+                                  FormattedVATAmount := FORMAT(VATAmount,0,AutoFormatManagement.AutoFormatTranslate(1,CurrencyCode));
                                 END;
 
                DataItemLinkReference=Header;
@@ -247,35 +251,45 @@
                SourceExpr="Qty. to Invoice" }
 
     { 31  ;2   ;Column  ;Price               ;
-               SourceExpr=LinePrice }
+               SourceExpr=FormattedLinePrice;
+               AutoFormatType=2;
+               AutoFormatExpr="Currency Code" }
 
     { 35  ;2   ;Column  ;NetWeight           ;
                SourceExpr="Net Weight" }
 
     { 32  ;2   ;Column  ;LineAmount          ;
-               SourceExpr=LineAmount }
+               SourceExpr=FormattedLineAmount;
+               AutoFormatType=1;
+               AutoFormatExpr="Currency Code" }
 
     { 61  ;2   ;Column  ;VATPct              ;
                SourceExpr="VAT %" }
 
     { 58  ;2   ;Column  ;VATAmount           ;
-               SourceExpr=VATAmount }
+               SourceExpr=FormattedVATAmount }
 
     { 64  ;1   ;DataItem;Totals              ;
                DataItemTable=Table2000000026;
-               MaxIteration=1 }
+               MaxIteration=1;
+               OnPreDataItem=BEGIN
+                               FormattedTotalAmount := FORMAT(TotalAmount,0,AutoFormatManagement.AutoFormatTranslate(1,CurrencyCode));
+                               FormattedTotalVATAmount := FORMAT(TotalVATAmount,0,AutoFormatManagement.AutoFormatTranslate(1,CurrencyCode));
+                               FormattedTotalAmountInclVAT := FORMAT(TotalAmountInclVAT,0,AutoFormatManagement.AutoFormatTranslate(1,CurrencyCode));
+                             END;
+                              }
 
     { 37  ;2   ;Column  ;TotalWeight         ;
                SourceExpr=TotalWeight }
 
     { 38  ;2   ;Column  ;TotalValue          ;
-               SourceExpr=TotalAmount }
+               SourceExpr=FormattedTotalAmount }
 
     { 60  ;2   ;Column  ;TotalVATAmount      ;
-               SourceExpr=TotalVATAmount }
+               SourceExpr=FormattedTotalVATAmount }
 
     { 62  ;2   ;Column  ;TotalAmountInclVAT  ;
-               SourceExpr=TotalAmountInclVAT }
+               SourceExpr=FormattedTotalAmountInclVAT }
 
   }
   REQUESTPAGE
@@ -300,8 +314,10 @@
       DummyVATAmountLine@1011 : Record 290;
       DummyShipmentMethod@1016 : Record 10;
       DummyCurrency@1013 : Record 4;
-      CompanyAddress@1006 : ARRAY [8] OF Text[90];
-      CustomerAddress@1005 : ARRAY [8] OF Text[90];
+      Currency@1012 : Record 4;
+      AutoFormatManagement@1030 : Codeunit 45;
+      CompanyAddress@1006 : ARRAY [8] OF Text[100];
+      CustomerAddress@1005 : ARRAY [8] OF Text[100];
       SalesPersonLblText@1008 : Text[50];
       CountryOfManufactuctureLbl@1017 : TextConst 'DEU=Land;ENU=Country';
       TotalWeightLbl@1019 : TextConst 'DEU=Gesamtgewicht;ENU=Total Weight';
@@ -310,6 +326,12 @@
       CustomerVATRegistrationNo@1014 : Text;
       TotalAmountLbl@1018 : Text[50];
       TotalAmountInclVATLbl@1024 : Text[50];
+      FormattedLinePrice@1015 : Text;
+      FormattedLineAmount@1020 : Text;
+      FormattedVATAmount@1021 : Text;
+      FormattedTotalAmount@1036 : Text;
+      FormattedTotalVATAmount@1032 : Text;
+      FormattedTotalAmountInclVAT@1031 : Text;
       CurrencyCode@1029 : Code[10];
       TotalWeight@1022 : Decimal;
       TotalAmount@1023 : Decimal;
@@ -350,8 +372,11 @@
           GeneralLedgerSetup.GET;
           GeneralLedgerSetup.TESTFIELD("LCY Code");
           CurrencyCode := GeneralLedgerSetup."LCY Code";
-        END ELSE
+          Currency.InitRoundingPrecision;
+        END ELSE BEGIN
           CurrencyCode := "Currency Code";
+          Currency.GET("Currency Code");
+        END;
 
         FormatDocument.SetTotalLabels("Currency Code",TotalAmountLbl,TotalAmountInclVATLbl,TotalAmounExclVATLbl);
       END;

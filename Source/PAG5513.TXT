@@ -1,0 +1,198 @@
+﻿OBJECT Page 5513 Time Registration Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[@@@={Locked};
+               DEU=timeRegistrationEntries;
+               ENU=timeRegistrationEntries];
+    SourceTable=Table5510;
+    DelayedInsert=Yes;
+    PageType=API;
+    SourceTableTemporary=Yes;
+    EntitySetName=timeRegistrationEntries;
+    EntityName=timeRegistrationEntry;
+    OnFindRecord=BEGIN
+                   IF NOT LinesLoaded THEN BEGIN
+                     LoadRecords(GETFILTER(Id),GETFILTER(Date),GETFILTER("Employee Id"));
+                     IF NOT FINDFIRST THEN
+                       EXIT(FALSE);
+                     LinesLoaded := TRUE;
+                   END;
+
+                   EXIT(TRUE);
+                 END;
+
+    OnAfterGetRecord=VAR
+                       GraphMgtComplexTypes@1001 : Codeunit 5468;
+                     BEGIN
+                       UnitOfMeasureJSON := GraphMgtComplexTypes.GetUnitOfMeasureJSON("Unit of Measure Code");
+                     END;
+
+    OnInsertRecord=VAR
+                     GraphMgtComplexTypes@1001 : Codeunit 5468;
+                   BEGIN
+                     PropagateInsert;
+                     UnitOfMeasureJSON := GraphMgtComplexTypes.GetUnitOfMeasureJSON("Unit of Measure Code");
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF "Employee Id" <> xRec."Employee Id" THEN
+                       ERROR(CannotModifyEmployeeIdErr);
+
+                     IF Date <> xRec.Date THEN
+                       ERROR(CannotModifyDateErr);
+
+                     PropagateModify;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     PropagateDelete;
+                   END;
+
+    ODataKeyFields=Id;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 10  ;2   ;Field     ;
+                Name=employeeId;
+                CaptionML=[@@@={Locked};
+                           DEU=employeeId;
+                           ENU=employeeId];
+                ApplicationArea=#All;
+                SourceExpr="Employee Id";
+                OnValidate=BEGIN
+                             IF "Employee Id" = BlankGUID THEN BEGIN
+                               "Employee No" := '';
+                               EXIT;
+                             END;
+
+                             Employee.SETRANGE(Id,"Employee Id");
+                             IF NOT Employee.FINDFIRST THEN
+                               ERROR(EmployeeIdDoesNotMatchAnEmployeeErr);
+
+                             "Employee No" := Employee."No.";
+                           END;
+                            }
+
+    { 3   ;2   ;Field     ;
+                Name=employeeNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=employeeNumber;
+                           ENU=employeeNumber];
+                ApplicationArea=#All;
+                SourceExpr="Employee No";
+                OnValidate=BEGIN
+                             IF Employee."No." <> '' THEN BEGIN
+                               IF Employee."No." <> "Employee No" THEN
+                                 ERROR(EmployeeValuesDontMatchErr);
+                               EXIT;
+                             END;
+
+                             IF "Employee No" = '' THEN BEGIN
+                               "Employee Id" := BlankGUID;
+                               EXIT;
+                             END;
+
+                             IF NOT Employee.GET("Employee No") THEN
+                               ERROR(EmployeeNumberDoesNotMatchAnEmployeeErr);
+
+                             VALIDATE("Employee Id",Employee.Id);
+                           END;
+                            }
+
+    { 5   ;2   ;Field     ;
+                Name=date;
+                CaptionML=[@@@={Locked};
+                           DEU=date;
+                           ENU=date];
+                ApplicationArea=#All;
+                SourceExpr=Date }
+
+    { 6   ;2   ;Field     ;
+                Name=quantity;
+                CaptionML=[@@@={Locked};
+                           DEU=quantity;
+                           ENU=quantity];
+                ApplicationArea=#All;
+                SourceExpr=Quantity }
+
+    { 9   ;2   ;Field     ;
+                Name=status;
+                CaptionML=[@@@={Locked};
+                           DEU=status;
+                           ENU=status];
+                ApplicationArea=#All;
+                SourceExpr=Status;
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                Name=unitOfMeasureId;
+                CaptionML=[@@@={Locked};
+                           DEU=UnitOfMeasureId;
+                           ENU=UnitOfMeasureId];
+                ToolTipML=[DEU=Legt die Einheit fest.;
+                           ENU=Specifies Unit of Measure.];
+                ApplicationArea=#All;
+                SourceExpr="Unit of Measure Id";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                Name=unitOfMeasure;
+                CaptionML=[@@@={Locked};
+                           DEU=unitOfMeasure;
+                           ENU=unitOfMeasure];
+                ToolTipML=[DEU=Legt die Einheit fest.;
+                           ENU=Specifies Unit of Measure.];
+                ApplicationArea=#All;
+                SourceExpr=UnitOfMeasureJSON;
+                Editable=FALSE;
+                ODataEDMType=ITEM-UOM }
+
+    { 7   ;2   ;Field     ;
+                Name=id;
+                CaptionML=[@@@={Locked};
+                           DEU=id;
+                           ENU=id];
+                ApplicationArea=#All;
+                SourceExpr=Id }
+
+    { 8   ;2   ;Field     ;
+                Name=lastModfiedDateTime;
+                CaptionML=[@@@={Locked};
+                           DEU=lastModfiedDateTime;
+                           ENU=lastModfiedDateTime];
+                ApplicationArea=#All;
+                SourceExpr="Last Modified Date Time" }
+
+  }
+  CODE
+  {
+    VAR
+      CannotModifyEmployeeIdErr@1001 : TextConst '@@@={Locked};DEU=The employee ID cannot be modified.;ENU=The employee ID cannot be modified.';
+      CannotModifyDateErr@1000 : TextConst '@@@={Locked};DEU=The date cannot be modified.;ENU=The date cannot be modified.';
+      Employee@1007 : Record 5200;
+      UnitOfMeasureJSON@1003 : Text;
+      LinesLoaded@1002 : Boolean;
+      EmployeeValuesDontMatchErr@1006 : TextConst '@@@={Locked};DEU=The employee values do not match to a specific Employee.;ENU=The employee values do not match to a specific Employee.';
+      EmployeeIdDoesNotMatchAnEmployeeErr@1005 : TextConst '@@@={Locked};DEU=The "employeeId" does not match to an Employee.;ENU=The "employeeId" does not match to an Employee.';
+      EmployeeNumberDoesNotMatchAnEmployeeErr@1004 : TextConst '@@@={Locked};DEU=The "employeeNumber" does not match to an Employee.;ENU=The "employeeNumber" does not match to an Employee.';
+      BlankGUID@1008 : GUID;
+
+    BEGIN
+    END.
+  }
+}
+

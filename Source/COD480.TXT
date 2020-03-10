@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       WhenGotGLSetup@1005 : DateTime;
       GLSetupShortcutDimCode@1003 : ARRAY [8] OF Code[20];
 
+    [External]
     PROCEDURE GetShortcutDimensions@2(DimSetID@1001 : Integer;VAR ShortcutDimCode@1000 : ARRAY [8] OF Code[20]);
     VAR
       i@1002 : Integer;

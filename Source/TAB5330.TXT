@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,10 @@
                                                                 EnableCRMConnection;
                                                                 UpdateIsEnabledState;
                                                                 RefreshDataFromCRM;
+                                                                IF "Is Enabled" THEN BEGIN
+                                                                  TestIntegrationUserRequirements;
+                                                                  SetUseNewestUI
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Ist aktiviert;
@@ -67,6 +71,20 @@
                                                               ENU=Is User Mapped To CRM User] }
     { 63  ;   ;CRM Version         ;Text30        ;CaptionML=[DEU=CRM-Version;
                                                               ENU=CRM Version] }
+    { 64  ;   ;Use Newest UI       ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Use Newest UI" = FALSE THEN
+                                                                  "Newest UI AppModuleId" := '';
+
+                                                                IF "Use Newest UI" = TRUE THEN
+                                                                  "Newest UI AppModuleId" := NewestUIAppModuleId;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Neueste Benutzeroberfläche verwenden;
+                                                              ENU=Use Newest UI] }
+    { 65  ;   ;Newest UI AppModuleId;Text50       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Neueste AppModuleId-UI;
+                                                              ENU=Newest UI AppModuleId] }
     { 66  ;   ;Is S.Order Integration Enabled;Boolean;
                                                    OnValidate=BEGIN
                                                                 IF "Is S.Order Integration Enabled" THEN
@@ -146,24 +164,34 @@
                                                                   CRMSetupDefaults.DeleteAutoCreateSalesOrdersJobQueueEntry;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verkaufsaufträge automatisch erstellen;
                                                               ENU=Automatically Create Sales Orders] }
+    { 81  ;   ;Auto Process Sales Quotes;Boolean  ;OnValidate=VAR
+                                                                CRMSetupDefaults@1000 : Codeunit 5334;
+                                                              BEGIN
+                                                                IF "Auto Process Sales Quotes" THEN
+                                                                  CRMSetupDefaults.RecreateAutoProcessSalesQuotesJobQueueEntry(DoReadCRMData)
+                                                                ELSE
+                                                                  CRMSetupDefaults.DeleteAutoProcessSalesQuotesJobQueueEntry;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verkaufsangebote automatisch verarbeiten;
+                                                              ENU=Automatically Process Sales Quotes] }
     { 118 ;   ;CurrencyDecimalPrecision;Integer   ;CaptionML=[DEU=Währungsdezimalstellen;
                                                               ENU=Currency Decimal Precision];
                                                    Description=Number of decimal places that can be used for currency. }
     { 124 ;   ;BaseCurrencyId      ;GUID          ;TableRelation="CRM Transactioncurrency".TransactionCurrencyId;
-                                                   ExternalAccess=Insert;
                                                    CaptionML=[DEU=Währung;
                                                               ENU=Currency];
                                                    Description=Unique identifier of the base currency of the organization. }
-    { 133 ;   ;BaseCurrencyPrecision;Integer      ;ExternalAccess=Read;
-                                                   CaptionML=[DEU=Genauigkeit der Basiswährung;
+    { 133 ;   ;BaseCurrencyPrecision;Integer      ;CaptionML=[DEU=Genauigkeit der Basiswährung;
                                                               ENU=Base Currency Precision];
                                                    MinValue=0;
                                                    MaxValue=4;
                                                    Description=Number of decimal places that can be used for the base currency. }
-    { 134 ;   ;BaseCurrencySymbol  ;Text5         ;ExternalAccess=Read;
-                                                   CaptionML=[DEU=Basiswährungssymbol;
+    { 134 ;   ;BaseCurrencySymbol  ;Text5         ;CaptionML=[DEU=Basiswährungssymbol;
                                                               ENU=Base Currency Symbol];
                                                    Description=Symbol used for the base currency. }
     { 135 ;   ;Authentication Type ;Option        ;OnValidate=BEGIN
@@ -226,6 +254,15 @@
       SetCRMSOPEnableConfirmMsg@1017 : TextConst '@@@="%1 = CRM product name";DEU=Die %1-Verkaufsauftragsintegration ist aktiviert.;ENU=Sales Order Integration with %1 is enabled.';
       SetCRMSOPDisableConfirmMsg@1019 : TextConst '@@@="%1 = CRM product name";DEU=Die %1-Verkaufsauftragsintegration ist deaktiviert.;ENU=Sales Order Integration with %1 is disabled.';
       CRMProductName@1002 : Codeunit 5344;
+      SalesHubAppModuleNameTxt@1004 : TextConst '@@@={Locked};DEU=Sales Hub;ENU=Sales Hub';
+      SystemAdminRoleTemplateIdTxt@1025 : TextConst '@@@={Locked};DEU={627090FF-40A3-4053-8790-584EDC5BE201};ENU={627090FF-40A3-4053-8790-584EDC5BE201}';
+      SystemAdminErr@1024 : TextConst '@@@=%1 user name, %2 - security role name, %3 - server address;DEU=Benutzer %1 hat die Rolle %2 auf dem Server %3.\\Sie müssen einen Benutzer auswählen, der nicht die Rolle %2 hat.;ENU=User %1 has the %2 role on server %3.\\You must choose a user that does not have the %2 role.';
+      BCRolesErr@1026 : TextConst '@@@=%1 user name, %2 - security role name,  %3 - security role name, %4 - server address;DEU=Benutzer %1 verfügt nicht über die erforderlichen Rollen auf Server %4.\\Sie müssen einen Benutzer auswählen, der die Rollen %2 und %3 hat.;ENU=User %1 does not have the required roles on server %4.\\You must choose a user that has the roles %2 and %3.';
+      UserNotLicensedErr@1023 : TextConst '@@@=%1 user name, %2 - server address;DEU=Benutzer %1 ist nicht auf Server %2 lizenziert.;ENU=User %1 is not licensed on server %2.';
+      UserNotActiveErr@1022 : TextConst '@@@=%1 user name, %2 - server address;DEU=Benutzer %1 ist auf Server %2 deaktiviert.;ENU=User %1 is disabled on server %2.';
+      UserHasNoRolesErr@1012 : TextConst '@@@=%1 user name, %2 - server address;DEU=Benutzer %1 sind auf Server %2 keine Benutzerrollen zugewiesen.;ENU=User %1 has no user roles assigned on server %2.';
+      BCIntegrationAdministratorRoleIdTxt@1027 : TextConst '@@@={Locked};DEU={8c8d4f51-a72b-e511-80d9-3863bb349780};ENU={8c8d4f51-a72b-e511-80d9-3863bb349780}';
+      BCIntegrationUserRoleIdTxt@1029 : TextConst '@@@={Locked};DEU={6f960e32-a72b-e511-80d9-3863bb349780};ENU={6f960e32-a72b-e511-80d9-3863bb349780}';
 
     [External]
     PROCEDURE CountCRMJobQueueEntries@30(VAR ActiveJobs@1000 : Integer;VAR TotalJobs@1001 : Integer);
@@ -268,6 +305,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateAllConnectionRegistrations@4();
     BEGIN
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,GETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::CRM));
@@ -329,6 +367,7 @@
       EXIT(GetConnectionStringWithPassword + 'CallerID=' + CallerID);
     END;
 
+    [Internal]
     PROCEDURE GetConnectionStringWithPassword@53() ConnectionString : Text;
     VAR
       PasswordPlaceHolderPos@1000 : Integer;
@@ -344,6 +383,7 @@
         COPYSTR(ConnectionString,PasswordPlaceHolderPos + STRLEN(MissingPasswordTok));
     END;
 
+    [External]
     PROCEDURE RegisterUserConnection@6() ConnectionName : Text;
     VAR
       SyncUser@1000 : Record 2000000120;
@@ -431,14 +471,16 @@
         UserName := COPYSTR("User Name",STRPOS("User Name",'\') + 1);
     END;
 
+    [External]
     PROCEDURE GetJobQueueEntriesObjectIDToRunFilter@58() : Text;
     BEGIN
       EXIT(
         STRSUBSTNO(
-          '%1|%2|%3',
+          '%1|%2|%3|%4',
           CODEUNIT::"Integration Synch. Job Runner",
           CODEUNIT::"CRM Statistics Job",
-          CODEUNIT::"Auto Create Sales Orders"));
+          CODEUNIT::"Auto Create Sales Orders",
+          CODEUNIT::"Auto Process Sales Quotes"));
     END;
 
     PROCEDURE PerformTestConnection@19();
@@ -464,6 +506,8 @@
       IF NOT TestConnection THEN
         ERROR(ConnectionErr,CRMIntegrationManagement.GetLastErrorMessage);
 
+      TestIntegrationUserRequirements;
+
       EXIT(TRUE);
     END;
 
@@ -482,7 +526,83 @@
       UnregisterConnectionWithName(TestConnectionName);
     END;
 
+    [External]
+    PROCEDURE TestIntegrationUserRequirements@65();
+    VAR
+      CRMRole@1003 : Record 5389;
+      TempCRMRole@1002 : TEMPORARY Record 5389;
+      CRMSystemuserroles@1001 : Record 5390;
+      CRMSystemuser@1005 : Record 5340;
+      BCIntAdminCRMRoleName@1004 : Text;
+      BCIntUserCRMRoleName@1006 : Text;
+      SystemAdminCRMRoleName@1013 : Text;
+      TestConnectionName@1000 : Text;
+      BCIntegrationAdminRoleDeployed@1007 : Boolean;
+      BCIntegrationUserRoleDeployed@1014 : Boolean;
+      BCIntegrationRolesDeployed@1008 : Boolean;
+      ChosenUserIsSystemAdmin@1010 : Boolean;
+      ChosenUserIsBCIntegrationAdmin@1011 : Boolean;
+      ChosenUserIsBCIntegrationUser@1012 : Boolean;
+    BEGIN
+      TestConnectionName := FORMAT(CREATEGUID);
+      UnregisterConnectionWithName(TestConnectionName);
+      RegisterConnectionWithName(TestConnectionName);
+      SETDEFAULTTABLECONNECTION(
+        TABLECONNECTIONTYPE::CRM,GetDefaultCRMConnection(TestConnectionName),TRUE);
+
+      IF CRMRole.FINDSET THEN
+        REPEAT
+          TempCRMRole.TRANSFERFIELDS(CRMRole);
+          TempCRMRole.INSERT;
+          IF LOWERCASE(FORMAT(TempCRMRole.RoleId)) = BCIntegrationAdministratorRoleIdTxt THEN BEGIN
+            BCIntegrationAdminRoleDeployed := TRUE;
+            BCIntAdminCRMRoleName := TempCRMRole.Name;
+          END;
+          IF LOWERCASE(FORMAT(TempCRMRole.RoleId)) = BCIntegrationUserRoleIdTxt THEN BEGIN
+            BCIntegrationUserRoleDeployed := TRUE;
+            BCIntUserCRMRoleName := TempCRMRole.Name;
+          END;
+        UNTIL CRMRole.NEXT = 0;
+
+      BCIntegrationRolesDeployed := BCIntegrationAdminRoleDeployed AND BCIntegrationUserRoleDeployed;
+
+      CRMSystemuser.SETFILTER(InternalEMailAddress,STRSUBSTNO('@%1',"User Name"));
+      IF CRMSystemuser.FINDFIRST THEN BEGIN
+        IF CRMSystemuser.IsDisabled THEN
+          ERROR(UserNotActiveErr,"User Name","Server Address");
+        IF NOT CRMSystemuser.IsLicensed THEN
+          ERROR(UserNotLicensedErr,"User Name","Server Address");
+
+        CRMSystemuserroles.SETRANGE(SystemUserId,CRMSystemuser.SystemUserId);
+        IF CRMSystemuserroles.FINDSET THEN
+          REPEAT
+            IF TempCRMRole.GET(CRMSystemuserroles.RoleId) THEN BEGIN
+              IF UPPERCASE(FORMAT(TempCRMRole.RoleTemplateId)) = SystemAdminRoleTemplateIdTxt THEN BEGIN
+                ChosenUserIsSystemAdmin := TRUE;
+                SystemAdminCRMRoleName := TempCRMRole.Name
+              END;
+              IF LOWERCASE(FORMAT(TempCRMRole.RoleId)) = BCIntegrationAdministratorRoleIdTxt THEN
+                ChosenUserIsBCIntegrationAdmin := TRUE;
+              IF LOWERCASE(FORMAT(TempCRMRole.RoleId)) = BCIntegrationUserRoleIdTxt THEN
+                ChosenUserIsBCIntegrationUser := TRUE;
+            END;
+          UNTIL CRMSystemuserroles.NEXT = 0
+        ELSE
+          IF ("Server Address" <> '') AND ("Server Address" <> '@@test@@') THEN
+            ERROR(UserHasNoRolesErr,"User Name","Server Address");
+
+        IF ChosenUserIsSystemAdmin THEN
+          ERROR(SystemAdminErr,"User Name",SystemAdminCRMRoleName,"Server Address");
+
+        IF BCIntegrationRolesDeployed AND NOT (ChosenUserIsBCIntegrationAdmin AND ChosenUserIsBCIntegrationUser) THEN
+          ERROR(BCRolesErr,"User Name",BCIntAdminCRMRoleName,BCIntUserCRMRoleName,"Server Address");
+      END;
+
+      UnregisterConnectionWithName(TestConnectionName);
+    END;
+
     [TryFunction]
+    [External]
     PROCEDURE TryReadSystemUsers@14();
     VAR
       CRMSystemuser@1000 : Record 5340;
@@ -490,7 +610,7 @@
       CRMSystemuser.FINDFIRST;
     END;
 
-    LOCAL PROCEDURE CreateOrganizationService@10(VAR CRMHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper");
+    LOCAL PROCEDURE CreateOrganizationService@10(VAR CRMHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper");
     BEGIN
       CRMHelper := CRMHelper.CrmHelper(GetConnectionStringWithPassword);
     END;
@@ -498,7 +618,7 @@
     [TryFunction]
     LOCAL PROCEDURE GetCrmVersion@15(VAR Version@1003 : Text);
     VAR
-      CRMHelper@1004 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
+      CRMHelper@1004 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
     BEGIN
       IF NOT DoReadCRMData THEN
         EXIT;
@@ -519,6 +639,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE IsCurrentUserMappedToCrmSystemUser@13() : Boolean;
     VAR
       User@1000 : Record 2000000120;
@@ -634,6 +755,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RestoreConnection@59();
     BEGIN
       // This function should be called from OnAfterUpgradeComplete trigger (when introduced)
@@ -654,6 +776,7 @@
       SetCRMSOPEnabledWithCredentials('',CREATEGUID,TRUE);
     END;
 
+    [External]
     PROCEDURE SetCRMSOPDisabled@55();
     VAR
       CRMSalesorder@1000 : Record 5353;
@@ -736,9 +859,11 @@
       CRMConnectionSetup."Is User Mapping Required" := FALSE;
     END;
 
+    [Internal]
     PROCEDURE RefreshDataFromCRM@31();
     VAR
       TempCRMConnectionSetup@1000 : TEMPORARY Record 5330;
+      CRMSetupDefaults@1002 : Codeunit 5334;
       ConnectionName@1001 : Text;
     BEGIN
       IF "Is Enabled" THEN BEGIN
@@ -752,6 +877,7 @@
         "Is CRM Solution Installed" := CRMIntegrationManagement.IsCRMSolutionInstalled;
         RefreshFromCRMConnectionInformation;
         IF TryRefreshCRMSettings THEN;
+        CRMSetupDefaults.ResetSalesOrderMappingConfiguration(Rec);
 
         IF ConnectionName <> '' THEN
           TempCRMConnectionSetup.UnregisterConnectionWithName(ConnectionName);
@@ -802,6 +928,7 @@
         ERROR(LCYMustMatchBaseCurrencyErr,GLSetup."LCY Code",CRMTransactioncurrency.ISOCurrencyCode);
     END;
 
+    [Internal]
     PROCEDURE PerformWebClientUrlReset@32();
     VAR
       TempCRMConnectionSetup@1000 : TEMPORARY Record 5330;
@@ -863,6 +990,7 @@
       EXIT('692A2701-4BBB-4C5B-B4C0-629D96B60644');
     END;
 
+    [External]
     PROCEDURE DoReadCRMData@45() : Boolean;
     VAR
       SkipReading@1000 : Boolean;
@@ -876,6 +1004,7 @@
     BEGIN
     END;
 
+    [Internal]
     PROCEDURE GetDefaultCRMConnection@46(ConnectionName@1000 : Text) : Text;
     BEGIN
       OnGetDefaultCRMConnection(ConnectionName);
@@ -901,6 +1030,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateConnectionString@50() ConnectionString : Text;
     BEGIN
       ConnectionString :=
@@ -947,6 +1077,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateCRMJobQueueEntriesStatus@52();
     VAR
       IntegrationTableMapping@1000 : Record 5335;
@@ -969,6 +1100,7 @@
         UNTIL IntegrationTableMapping.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE UpdateLastUpdateInvoiceEntryNo@38() : Boolean;
     VAR
       DtldCustLedgEntry@1000 : Record 379;
@@ -982,6 +1114,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE GetConnectionString@3() ConnectionString : Text;
     VAR
       CRMConnectionSetup@1001 : Record 5330;
@@ -993,6 +1126,7 @@
       InStream.READTEXT(ConnectionString);
     END;
 
+    [Internal]
     PROCEDURE SetConnectionString@56(ConnectionString@1000 : Text);
     VAR
       OutStream@1001 : OutStream;
@@ -1007,6 +1141,41 @@
         OutStream.WRITETEXT(ConnectionString);
       END;
       IF NOT MODIFY THEN ;
+    END;
+
+    [External]
+    PROCEDURE IsEnabled@61() : Boolean;
+    BEGIN
+      IF NOT GET THEN
+        EXIT(FALSE);
+      EXIT("Is Enabled");
+    END;
+
+    LOCAL PROCEDURE NewestUIAppModuleId@62() : Text[50];
+    VAR
+      CRMAppmodule@1001 : Record 5369;
+      TypeHelper@1000 : Codeunit 10;
+    BEGIN
+      IF NOT TryFindAppModuleIdByName(CRMAppmodule,SalesHubAppModuleNameTxt) THEN
+        EXIT('');
+      IF CRMAppmodule.Name <> SalesHubAppModuleNameTxt THEN
+        EXIT('');
+      EXIT(TypeHelper.GetGuidAsString(CRMAppmodule.AppModuleId));
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryFindAppModuleIdByName@63(VAR CRMAppmodule@1000 : Record 5369;AppModuleName@1001 : Text);
+    BEGIN
+      CRMAppmodule.SETRANGE(Name,AppModuleName);
+      IF CRMAppmodule.FINDFIRST THEN;
+    END;
+
+    [External]
+    PROCEDURE SetUseNewestUI@64();
+    BEGIN
+      "Newest UI AppModuleId" := NewestUIAppModuleId;
+      IF "Newest UI AppModuleId" <> '' THEN
+        "Use Newest UI" := TRUE;
     END;
 
     BEGIN

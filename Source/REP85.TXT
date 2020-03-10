@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,9 @@
                                SETRANGE("VAT Prod. Posting Group",UseVATPostingSetup."VAT Prod. Posting Group");
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  ConfirmManagement@1000 : Codeunit 27;
+                                BEGIN
                                   VATPostingSetup.FIND;
                                   IF VATSetup THEN BEGIN
                                     "VAT Calculation Type" := VATPostingSetup."VAT Calculation Type";
@@ -44,7 +46,9 @@
                                     "Reverse Chrg. VAT Unreal. Acc." := VATPostingSetup."Reverse Chrg. VAT Unreal. Acc.";
                                   END;
 
-                                  IF CONFIRM(Text000,FALSE) THEN
+                                  OnAfterCopyVATPostingSetup("VAT Posting Setup",VATPostingSetup,Sales,Purch);
+
+                                  IF ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
                                     MODIFY;
                                 END;
                                  }
@@ -181,6 +185,11 @@
     LOCAL PROCEDURE AllfieldsSelectionOnValidate@19034152();
     BEGIN
       AllfieldsSelectionOnPush;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyVATPostingSetup@2(VAR VATPostingSetup@1000 : Record 325;FromVATPostingSetup@1001 : Record 325;Sales@1002 : Boolean;Purch@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

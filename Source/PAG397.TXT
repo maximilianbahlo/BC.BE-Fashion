@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,9 @@
                                VATPercentage := SalesInvLine."VAT %"
                              ELSE
                                VATPercentage := -1;
-                           TotalAdjCostLCY := TotalAdjCostLCY + CostCalcMgt.CalcSalesInvLineCostLCY(SalesInvLine);
+                           TotalAdjCostLCY :=
+                             TotalAdjCostLCY + CostCalcMgt.CalcSalesInvLineCostLCY(SalesInvLine) +
+                             CostCalcMgt.CalcSalesInvLineNonInvtblCostAmt(SalesInvLine);
                          UNTIL SalesInvLine.NEXT = 0;
                        VATAmount := AmountInclVAT - CustAmount;
                        InvDiscAmount := ROUND(InvDiscAmount,currency."Amount Rounding Precision");
@@ -179,6 +181,7 @@
                 AutoFormatType=1 }
 
     { 43  ;2   ;Field     ;
+                Name=AdjustedProfitLCY;
                 CaptionML=[DEU=DB reguliert (MW);
                            ENU=Adjusted Profit (LCY)];
                 ToolTipML=[DEU=Gibt den Gewinn an, bei dem die Änderungen an den Einkaufspreisen der Waren berücksichtigt werden.;
@@ -260,6 +263,7 @@
                 AutoFormatType=1 }
 
     { 35  ;2   ;Field     ;
+                Name=AdjustedCostLCY;
                 CaptionML=[DEU=Lagerwert reguliert (MW);
                            ENU=Adjusted Cost (LCY)];
                 ToolTipML=[DEU=Gibt den Einstandsbetrag in Mandantenwährung der Artikel in der gebuchten Verkaufsrechnung an, der hinsichtlich sämtlicher Änderungen am ursprünglichen Einstandsbetrag für diese Artikel korrigiert wurde.;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,9 +35,9 @@
                                  ENU=Open the matrix window to see data according to the specified values.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  HorizontalRecord@1003 : Record 1003;
                                  ResAllPerJobFormWithMatrix@1000 : Page 9211;
@@ -59,6 +59,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  SetColumns(SetWanted::Previous);
                                END;
@@ -70,9 +71,9 @@
                                  ENU=Go to the next set of data.];
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  SetColumns(SetWanted::Next);
                                END;
@@ -177,6 +178,7 @@
       DateFilter := ResRec2.GETFILTER("Date Filter");
     END;
 
+    [External]
     PROCEDURE SetColumns@7(SetWanted@1001 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn');
     VAR
       MatrixMgt@1000 : Codeunit 9200;

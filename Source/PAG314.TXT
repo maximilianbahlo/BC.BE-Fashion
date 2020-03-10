@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -66,6 +66,32 @@
     { 1900000001;0;Container;
                 ContainerType=ContentArea }
 
+    { 5   ;1   ;Group     ;
+                GroupType=Group }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Alle Konten anzeigen;
+                           ENU=Show All Accounts];
+                ToolTipML=[DEU=Gibt an, dass alle möglichen Sachkonten angezeigt werden, einschließlich der Konten im Zusammenhang mit Skonto.;
+                           ENU=Specifies that all possible G/L accounts are shown, including accounts related to payment discount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ShowAllAccounts;
+                OnValidate=BEGIN
+                             IF ShowAllAccounts THEN BEGIN
+                               PmtDiscountVisible := TRUE;
+                               PmtToleranceVisible := TRUE;
+                               SalesLineDiscVisible := TRUE;
+                               SalesInvDiscVisible := TRUE;
+                               PurchLineDiscVisible := TRUE;
+                               PurchInvDiscVisible := TRUE;
+                             END ELSE
+                               SetAccountsVisibility(
+                                 PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
+
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
     { 1   ;1   ;Group     ;
                 GroupType=Repeater;
                 FreezeColumnID=Gen. Prod. Posting Group }
@@ -87,6 +113,12 @@
                            ENU=Specifies a description of the general posting setup.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass bei der Suche über ein Feld alle möglichen Konten angezeigt werden. Wenn das Kontrollkästchen nicht aktiviert ist, werden nur Konten im Zusammenhang mit der beteiligten Kontokategorie angezeigt.;
+                           ENU=Specifies that all possible accounts are shown when you look up from a field. If the check box is not selected, then only accounts related to the involved account category are shown.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="View All Accounts on Lookup" }
 
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Verkaufserlöse (GuV) für diese Kombination aus Geschäfts- und Produktbuchungsgruppe gebucht werden sollen.;
@@ -221,8 +253,7 @@
                 ToolTipML=[DEU=Gibt die Nummer des temporären Sachkontos an, auf das der erwartete Lagerverbrauch mit dieser Kombination aus Geschäfts- und Produktgruppe gebucht werden soll.;
                            ENU=Specifies the number of the interim G/L account to which you want the program to post the expected cost of goods sold with this combination of business group and product group.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="COGS Account (Interim)";
-                Visible=FALSE }
+                SourceExpr="COGS Account (Interim)" }
 
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe der Lagerverbrauch gebucht werden soll.;
@@ -234,43 +265,43 @@
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das erwartete Lagerregulierungen (positive und negative) gebucht werden sollen.;
                            ENU=Specifies the number of the G/L account to which you want to post expected inventory adjustments (positive and negative).];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Invt. Accrual Acc. (Interim)";
-                Visible=FALSE }
+                SourceExpr="Invt. Accrual Acc. (Interim)" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe die direkt verrechneten Kosten gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to post the direct cost applied with this particular combination of business posting group and product posting group.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Direct Cost Applied Account" }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe die direkt verrechneten Kosten gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to post the direct cost applied with this particular combination of business posting group and product posting group.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Overhead Applied Account" }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das für diese Kombination aus Geschäfts- und Produktbuchungsgruppe die direkt verrechneten Kosten gebucht werden sollen.;
                            ENU=Specifies the general ledger account number to post the direct cost applied with this particular combination of business posting group and product posting group.];
-                ApplicationArea=#Basic,#Suite;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Purchase Variance Account" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Konto an, auf das Zeilen- und Rechnungsrabatte gebucht werden, wenn Sie im Feld "Eink.-Rechnungsrabatt zulassen" ein Häkchen gesetzt haben.;
                            ENU=Specifies the account the line and invoice discount will be posted to when a check mark is placed in the Subtract Disc. in Purch. Inv. field.];
                 ApplicationArea=#FixedAssets;
-                SourceExpr="Purch. FA Disc. Account";
-                Visible=FALSE }
+                SourceExpr="Purch. FA Disc. Account" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -286,6 +317,7 @@
       SalesInvDiscVisible@1003 : Boolean;
       PurchLineDiscVisible@1002 : Boolean;
       PurchInvDiscVisible@1000 : Boolean;
+      ShowAllAccounts@1007 : Boolean;
 
     BEGIN
     END.

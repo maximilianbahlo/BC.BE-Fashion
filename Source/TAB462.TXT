@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
     { 2   ;   ;Language Code       ;Code10        ;TableRelation=Language;
                                                    CaptionML=[DEU=Sprachcode;
                                                               ENU=Language Code] }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS

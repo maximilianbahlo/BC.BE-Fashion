@@ -2,16 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
+    ObsoleteState=Pending;
+    ObsoleteReason=Merged to W1;
     CaptionML=[DEU=Geb. erw. Inv.-Verfolgungszeile;
                ENU=Post. Exp. Ph. In. Track. Line];
-    LookupPageID=Page5005371;
-    DrillDownPageID=Page5005371;
   }
   FIELDS
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -193,6 +193,7 @@
                  END
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Webdienst aggregieren;
                ENU=Web Service Aggregate];
   }
@@ -278,6 +279,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetODataUrl@2() : Text;
     VAR
       WebService@1000 : Record 2000000076;
@@ -404,6 +406,7 @@
         UNTIL TenantWebService.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetODataV4Url@6() : Text;
     VAR
       WebService@1005 : Record 2000000076;

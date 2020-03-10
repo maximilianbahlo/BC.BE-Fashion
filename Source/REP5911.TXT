@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -56,10 +56,6 @@
                                NoOfLoops := ABS(NoOfCopies) + Cust."Invoice Copies" + 1;
                                IF NoOfLoops <= 0 THEN
                                  NoOfLoops := 1;
-                               // gbedv EDOC ------------------------------------------------- BEGIN
-                               IF OnlyOneCopy THEN
-                                 NoOfLoops := 1;
-                               // gbedv EDOC ------------------------------------------------- END
                                CopyText := '';
                                SETRANGE(Number,1,NoOfLoops);
                                OutputNo := 1;
@@ -71,10 +67,6 @@
                                     OutputNo += 1;
                                   END;
                                   CurrReport.PAGENO := 1;
-                                  // gbedv EDOC ------------------------------------------------- BEGIN
-                                  IF PrintCopyText THEN
-                                    CopyText := Text003;
-                                  // gbedv EDOC ------------------------------------------------- END
                                 END;
 
                OnPostDataItem=BEGIN
@@ -286,7 +278,6 @@
                                IF NOT MoreLines THEN
                                  CurrReport.BREAK;
                                SETRANGE("Line No.",0,"Line No.");
-                               CurrReport.CREATETOTALS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount");
 
                                TotalLineAmount := 0;
                                TotalAmount := 0;
@@ -511,9 +502,6 @@
                                IF VATAmountLine.GetTotalVATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -583,7 +571,6 @@
                OnPreDataItem=BEGIN
                                CLEAR(VATClause);
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -743,7 +730,6 @@
   CODE
   {
     VAR
-      Text003@1003 : TextConst 'DEU=KOPIE;ENU=COPY';
       Text004@1004 : TextConst '@@@="%1 = Document No.";DEU=Service - Rechnung %1;ENU=Service - Invoice %1';
       Text005@1005 : TextConst 'DEU=Seite %1;ENU=Page %1';
       GLSetup@1007 : Record 98;
@@ -765,9 +751,9 @@
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1040 : Codeunit 368;
       PostedShipmentDate@1044 : Date;
-      CustAddr@1021 : ARRAY [8] OF Text[50];
-      ShipToAddr@1022 : ARRAY [8] OF Text[50];
-      CompanyAddr@1023 : ARRAY [8] OF Text[50];
+      CustAddr@1021 : ARRAY [8] OF Text[100];
+      ShipToAddr@1022 : ARRAY [8] OF Text[100];
+      CompanyAddr@1023 : ARRAY [8] OF Text[100];
       OrderNoText@1024 : Text[80];
       SalesPersonText@1025 : Text[30];
       VATNoText@1026 : Text[80];
@@ -825,10 +811,8 @@
       ShiptoAddressCaptionLbl@8743 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       InvDiscountAmountCaptionLbl@9792 : TextConst 'DEU=Rechnungsrab.-Betrag;ENU=Invoice Discount Amount';
       DisplayAdditionalFeeNote@1052 : Boolean;
-      "+++ OPplus +++"@5157804 : Integer;
-      OnlyOneCopy@5157803 : Boolean;
-      PrintCopyText@5157802 : Boolean;
 
+    [External]
     PROCEDURE FindPostedShipmentDate@6() : Date;
     VAR
       ServiceShipmentHeader@1000 : Record 5990;
@@ -872,6 +856,7 @@
         EXIT("Service Invoice Header"."Posting Date");
     END;
 
+    [External]
     PROCEDURE GenerateBufferFromValueEntry@2(ServiceInvoiceLine2@1002 : Record 5993);
     VAR
       ValueEntry@1000 : Record 5802;
@@ -902,6 +887,7 @@
         UNTIL (ValueEntry.NEXT = 0) OR (TotalQuantity = 0);
     END;
 
+    [External]
     PROCEDURE GenerateBufferFromShipment@8(ServiceInvoiceLine@1000 : Record 5993);
     VAR
       ServiceInvoiceHeader@1001 : Record 5992;
@@ -959,6 +945,7 @@
         UNTIL (ServiceShipmentLine.NEXT = 0) OR (TotalQuantity = 0);
     END;
 
+    [External]
     PROCEDURE AddBufferEntry@3(ServiceInvoiceLine@1001 : Record 5993;QtyOnShipment@1002 : Decimal;PostingDate@1003 : Date);
     BEGIN
       ServiceShipmentBuffer.SETRANGE("Document No.",ServiceInvoiceLine."Document No.");
@@ -993,6 +980,7 @@
       EXIT(Text004);
     END;
 
+    [External]
     PROCEDURE FindDimTxt@1102601000(DimSetID@1000 : Integer);
     VAR
       Separation@1102601001 : Text[5];
@@ -1055,24 +1043,6 @@
       END;
     END;
 
-    PROCEDURE "++++ OPplus ++++"@5157804();
-    BEGIN
-    END;
-
-    PROCEDURE SetOnlyOneCopy@5157803();
-    BEGIN
-      // gbedv EDOC ------------------------------------------------- BEGIN
-      OnlyOneCopy := TRUE;
-      // gbedv EDOC ------------------------------------------------- END
-    END;
-
-    PROCEDURE SetPrintCopyText@5157802();
-    BEGIN
-      // gbedv EDOC ------------------------------------------------- BEGIN
-      PrintCopyText := TRUE;
-      // gbedv EDOC ------------------------------------------------- END
-    END;
-
     LOCAL PROCEDURE IsReportInPreviewMode@5() : Boolean;
     VAR
       MailManagement@1000 : Codeunit 9520;
@@ -1106,15 +1076,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved with ACP
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EDOC 01.06.14   OPplus EDOC
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

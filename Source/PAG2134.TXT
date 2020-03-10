@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,11 +21,6 @@
     OnOpenPage=BEGIN
                  InsertMenuItems;
                END;
-
-    OnAfterGetRecord=BEGIN
-                       IF "Page ID" = PAGE::"O365 Sync with Microsoft Apps" THEN
-                         Description := GetGraphStatus;
-                     END;
 
     ActionList=ACTIONS
     {
@@ -69,9 +64,6 @@
   CODE
   {
     VAR
-      SyncMSAppsLbl@1004 : TextConst 'DEU=Mit Microsoft-Apps syn.;ENU=Sync with Microsoft Apps';
-      EnabledLbl@1005 : TextConst 'DEU=Aktiviert;ENU=Enabled';
-      DisabledLbl@1006 : TextConst 'DEU=Deaktiviert;ENU=Disabled';
       ExportTitleLbl@1002 : TextConst 'DEU=Rechnungen exportieren;ENU=Export invoices';
       ExportDescriptionLbl@1003 : TextConst 'DEU=Exportieren und senden Sie Rechnungen.;ENU=Export and send invoices.';
       ImportCustomersTieleLbl@1000 : TextConst 'DEU=Importieren von Debitoren;ENU=Import customers';
@@ -83,13 +75,12 @@
     VAR
       DummyCustomer@1002 : Record 18;
       DummyItem@1001 : Record 27;
-      ClientTypeManagement@1000 : Codeunit 4;
+      ClientTypeManagement@1000 : Codeunit 4030;
     BEGIN
       InsertPageMenuItem(PAGE::"O365 Export Invoices",ExportTitleLbl,ExportDescriptionLbl);
       OnInsertMenuItems(Rec);
-      InsertPageMenuItem(PAGE::"O365 Sync with Microsoft Apps",SyncMSAppsLbl,'');
 
-      IF NOT ClientTypeManagement.IsPhoneClientType THEN BEGIN
+      IF ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone THEN BEGIN
         InsertPageWithParameterMenuItem(
           PAGE::"O365 Import from Excel Wizard",
           DummyCustomer.TABLENAME,
@@ -106,15 +97,6 @@
     [Integration]
     LOCAL PROCEDURE OnInsertMenuItems@2(VAR O365SettingsMenu@1000 : Record 2132);
     BEGIN
-    END;
-
-    LOCAL PROCEDURE GetGraphStatus@3() : Text[80];
-    VAR
-      MarketingSetup@1000 : Record 5079;
-    BEGIN
-      IF MarketingSetup.GET AND MarketingSetup."Sync with Microsoft Graph" THEN
-        EXIT(EnabledLbl);
-      EXIT(DisabledLbl);
     END;
 
     BEGIN

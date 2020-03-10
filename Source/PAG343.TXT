@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -126,6 +126,7 @@
       HideMessage@1023 : Boolean;
       HideMessageVisible@1026 : Boolean;
 
+    [Internal]
     PROCEDURE GenJnlLineShowWarning@2(GenJnlLine@1000 : Record 81) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -138,6 +139,7 @@
       EXIT(ShowWarning(GenJnlLine."Bal. Account No.",-GenJnlLine.Amount,0,TRUE));
     END;
 
+    [Internal]
     PROCEDURE GenJnlLineShowWarningAndGetCause@26(GenJnlLine@1003 : Record 81;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -147,6 +149,7 @@
       EXIT(Result);
     END;
 
+    [Internal]
     PROCEDURE SalesHeaderShowWarning@3(SalesHeader@1000 : Record 36) : Boolean;
     VAR
       OldSalesHeader@1001 : Record 36;
@@ -186,6 +189,7 @@
       EXIT(ShowWarning(SalesHeader."Bill-to Customer No.",NewOrderAmountLCY,0,TRUE));
     END;
 
+    [Internal]
     PROCEDURE SalesHeaderShowWarningAndGetCause@16(SalesHeader@1000 : Record 36;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -195,6 +199,7 @@
       EXIT(Result);
     END;
 
+    [Internal]
     PROCEDURE SalesLineShowWarning@4(SalesLine@1000 : Record 37) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -217,9 +222,13 @@
       NewOrderAmountLCY :=
         DeltaAmount + SalesLineAmount(SalesLine."Document Type",SalesLine."Document No.");
 
+      IF SalesHeader."Document Type" = SalesHeader."Document Type"::Quote THEN
+        DeltaAmount := NewOrderAmountLCY;
+
       EXIT(ShowWarning(SalesHeader."Bill-to Customer No.",NewOrderAmountLCY,OldOrderAmountLCY,FALSE))
     END;
 
+    [Internal]
     PROCEDURE SalesLineShowWarningAndGetCause@18(SalesLine@1003 : Record 37;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -229,6 +238,7 @@
       EXIT(Result);
     END;
 
+    [Internal]
     PROCEDURE ServiceHeaderShowWarning@8(ServHeader@1000 : Record 5900) : Boolean;
     VAR
       ServSetup@1002 : Record 5911;
@@ -270,6 +280,7 @@
       EXIT(ShowWarning(ServHeader."Bill-to Customer No.",NewOrderAmountLCY,0,TRUE));
     END;
 
+    [Internal]
     PROCEDURE ServiceHeaderShowWarningAndGetCause@19(ServHeader@1003 : Record 5900;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -279,6 +290,7 @@
       EXIT(Result);
     END;
 
+    [Internal]
     PROCEDURE ServiceLineShowWarning@10(ServLine@1000 : Record 5902) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -304,6 +316,7 @@
       EXIT(ShowWarning(ServHeader."Bill-to Customer No.",NewOrderAmountLCY,OldOrderAmountLCY,FALSE))
     END;
 
+    [Internal]
     PROCEDURE ServiceLineShowWarningAndGetCause@21(ServLine@1003 : Record 5902;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;
@@ -313,6 +326,7 @@
       EXIT(Result);
     END;
 
+    [Internal]
     PROCEDURE ServiceContractHeaderShowWarning@11(ServiceContractHeader@1000 : Record 5965) : Boolean;
     BEGIN
       SalesSetup.GET;
@@ -323,6 +337,7 @@
       EXIT(ShowWarning(ServiceContractHeader."Bill-to Customer No.",0,0,TRUE));
     END;
 
+    [Internal]
     PROCEDURE ServiceContractHeaderShowWarningAndGetCause@22(ServiceContractHeader@1003 : Record 5965;VAR NotificationContextGuidOut@1001 : GUID) : Boolean;
     VAR
       Result@1002 : Boolean;

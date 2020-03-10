@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
                                                    CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 4   ;   ;Valid From Date     ;Date          ;CaptionML=[DEU=Gültig ab-Datum;
                                                               ENU=Valid From Date] }
@@ -204,6 +204,8 @@
             InsertExtendedText(SalesLine);
           END;
         UNTIL StdSalesLine.NEXT = 0;
+
+      OnAfterApplyStdCodesToSalesLinesLoop(StdSalesLine,SalesLine,SalesHeader,StdSalesCode);
     END;
 
     LOCAL PROCEDURE CombineDimensions@5(VAR SalesLine@1001 : Record 37;StdSalesLine@1002 : Record 171);
@@ -237,6 +239,7 @@
       EXIT(10000);
     END;
 
+    [External]
     PROCEDURE SetFilterByAutomaticAndAlwaysAskCodes@8(SalesHeader@1000 : Record 36);
     BEGIN
       CASE SalesHeader."Document Type" OF
@@ -251,6 +254,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IsInsertRecurringLinesOnDocumentAutomatic@9(SalesHeader@1000 : Record 36) : Boolean;
     BEGIN
       CASE SalesHeader."Document Type" OF
@@ -267,6 +271,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShouldAutoInsertRecurringLinesOnDocument@12(SalesHeader@1000 : Record 36) : Boolean;
     BEGIN
       CASE SalesHeader."Document Type" OF
@@ -285,6 +290,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCreateSalesInvoice@10(VAR SalesHeader@1001 : Record 36;StandardCustomerSalesCode@1000 : Record 172);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterApplyStdCodesToSalesLinesLoop@13(VAR StdSalesLine@1000 : Record 171;VAR SalesLine@1001 : Record 37;SalesHeader@1002 : Record 36;StdSalesCode@1003 : Record 170);
     BEGIN
     END;
 

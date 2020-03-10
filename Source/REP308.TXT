@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Vendor - Order Detail];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
                   PurchLineFilter := "Purchase Line".GETFILTERS;
                   PeriodText := "Purchase Line".GETFILTER("Expected Receipt Date");
                 END;
@@ -30,7 +30,7 @@
                                PageGroupNo := 1;
 
                                CurrReport.NEWPAGEPERRECORD := PrintOnlyOnePerPage;
-                               CurrReport.CREATETOTALS(PurchOrderAmountLCY);
+                               CLEAR(PurchOrderAmountLCY);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -108,7 +108,8 @@
                ReqFilterHeadingML=[DEU=Bestellzeile;
                                    ENU=Purchase Order Line];
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(PurchOrderAmountLCY,PurchOrderAmount);
+                               CLEAR(PurchOrderAmountLCY);
+                               CLEAR(PurchOrderAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -352,6 +353,7 @@
       OrderNoCaptionLbl@5963 : TextConst 'DEU=Auftragsnr.;ENU=Order No.';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPrintAmountsInLCY@1000 : Boolean;NewPrintOnlyOnePerPage@1001 : Boolean);
     BEGIN
       PrintAmountsInLCY := NewPrintAmountsInLCY;

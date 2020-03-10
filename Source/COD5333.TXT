@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     VAR
       CRMConnectionCategoryTxt@1002 : TextConst '@@@={Locked};DEU=AL CRM Connection;ENU=AL CRM Connection';
       CRMIntegrationCategoryTxt@1004 : TextConst '@@@={Locked};DEU=AL CRM Integration;ENU=AL CRM Integration';
-      EnabledConnectionTelemetryTxt@1001 : TextConst '@@@={Locked};DEU={"Enabled": "Yes", "AuthenticationType": "%1", "CRMVersion": "%2", "ProxyVersion": "%3", "CRMSolutionInstalled": "%4", "SOIntegration": "%5", "AutoCreateSO": "%6", "UsersMapRequired": "%7", "ItemAvailablityEnabled": "%8"};ENU={"Enabled": "Yes", "AuthenticationType": "%1", "CRMVersion": "%2", "ProxyVersion": "%3", "CRMSolutionInstalled": "%4", "SOIntegration": "%5", "AutoCreateSO": "%6", "UsersMapRequired": "%7", "ItemAvailablityEnabled": "%8"}';
+      EnabledConnectionTelemetryTxt@1001 : TextConst '@@@={Locked};DEU={"Enabled": "Yes", "AuthenticationType": "%1", "CRMVersion": "%2", "ProxyVersion": "%3", "CRMSolutionInstalled": "%4", "SOIntegration": "%5", "AutoCreateSO": "%6", "AutoProcessSQ": "%7", "UsersMapRequired": "%8", "ItemAvailablityEnabled": "%9"};ENU={"Enabled": "Yes", "AuthenticationType": "%1", "CRMVersion": "%2", "ProxyVersion": "%3", "CRMSolutionInstalled": "%4", "SOIntegration": "%5", "AutoCreateSO": "%6", "AutoProcessSQ": "%7", "UsersMapRequired": "%8", "ItemAvailablityEnabled": "%9"}';
       DisabledConnectionTelemetryTxt@1000 : TextConst '@@@={Locked};DEU={"Enabled": "No", "DisableReason": "%1","AuthenticationType": "%2", "ProxyVersion": "%3", "AutoCreateSO": "%4", "UsersMapRequired": "%5"};ENU={"Enabled": "No", "DisableReason": "%1","AuthenticationType": "%2", "ProxyVersion": "%3", "AutoCreateSO": "%4", "UsersMapRequired": "%5"}';
       CRMIntegrationManagement@1003 : Codeunit 5330;
       IntegrationTableStatsTxt@1005 : TextConst '@@@={Locked};DEU={"TableID": "%1", "IntTableID": "%2", "Direction": "%3", "SyncCoupledOnly": "%4", "SyncJobsTotal": "%5", "TotalRecords": "%6", "IntegrationRecords": "%7", "CoupledRecords": "%8", "CoupledErrors": "%9"};ENU={"TableID": "%1", "IntTableID": "%2", "Direction": "%3", "SyncCoupledOnly": "%4", "SyncJobsTotal": "%5", "TotalRecords": "%6", "IntegrationRecords": "%7", "CoupledRecords": "%8", "CoupledErrors": "%9"}';
@@ -31,8 +31,8 @@
           STRSUBSTNO(
             EnabledConnectionTelemetryTxt,
             FORMAT("Authentication Type"),"CRM Version","Proxy Version","Is CRM Solution Installed",
-            "Is S.Order Integration Enabled","Auto Create Sales Orders","Is User Mapping Required",
-            CRMIntegrationManagement.IsItemAvailabilityWebServiceEnabled));
+            "Is S.Order Integration Enabled","Auto Create Sales Orders","Auto Process Sales Quotes",
+            "Is User Mapping Required",CRMIntegrationManagement.IsItemAvailabilityWebServiceEnabled));
     END;
 
     LOCAL PROCEDURE GetDisabledConnectionTelemetryData@59(CRMConnectionSetup@1000 : Record 5330) : Text;

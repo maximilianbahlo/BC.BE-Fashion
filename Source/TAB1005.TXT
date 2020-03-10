@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,7 +51,7 @@
                                                    OptionString=Per Job,Per Job Ledger Entry }
     { 12  ;   ;WIP Posting Date    ;Date          ;CaptionML=[DEU=WIP-Buchungsdatum;
                                                               ENU=WIP Posting Date] }
-    { 13  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 13  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 14  ;   ;G/L Entry No.       ;Integer       ;TableRelation="G/L Entry";
                                                    CaptionML=[DEU=Sachposten Lfd. Nr.;

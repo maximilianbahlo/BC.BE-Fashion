@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,9 +34,9 @@
                                  ENU=View the data overview according to the selected filters and options.];
                       ApplicationArea=#Dimensions;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MatrixForm@1456 : Page 9241;
                                BEGIN
@@ -59,6 +59,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MATRIX_Step@1001 : 'First,Previous,Same,Next';
                                BEGIN
@@ -72,9 +73,9 @@
                                  ENU=Go to the next set of data.];
                       ApplicationArea=#Dimensions;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MATRIX_Step@1001 : 'First,Previous,Same,Next';
                                BEGIN

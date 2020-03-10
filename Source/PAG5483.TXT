@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -259,6 +259,7 @@
                 Name=picture;
                 CaptionML=[DEU=Bild;
                            ENU=picture];
+                ApplicationArea=#All;
                 SubPageLink=Id=FIELD(Id);
                 PagePartID=Page5468;
                 EntitySetName=picture;
@@ -270,6 +271,7 @@
                 CaptionML=[@@@={Locked};
                            DEU=Default Dimensions;
                            ENU=Default Dimensions];
+                ApplicationArea=#All;
                 SubPageLink=ParentId=FIELD(Id);
                 PagePartID=Page5509;
                 EntitySetName=defaultDimensions;

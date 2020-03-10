@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,OPP10.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -17,12 +17,20 @@
     CaptionML=[DEU=Wechselkurse regulieren;
                ENU=Adjust Exchange Rates];
     ApplicationArea=#Basic,#Suite;
+    OnInitReport=VAR
+                   IsHandled@1000 : Boolean;
+                 BEGIN
+                   IsHandled := FALSE;
+                   OnBeforeOnInitReport(IsHandled);
+                   IF IsHandled THEN
+                     EXIT;
+                 END;
+
     OnPreReport=BEGIN
                   IF EndDateReq = 0D THEN
                     EndDate := DMY2DATE(31,12,9999)
                   ELSE
                     EndDate := EndDateReq;
-
                   AdjCustVendBank :=
                     AdjustCustomer OR AdjustVendor OR AdjustBank;
 
@@ -38,7 +46,7 @@
 
                   SourceCodeSetup.GET;
 
-                  IF ExchRateAdjReg.FIND('+') THEN
+                  IF ExchRateAdjReg.FINDLAST THEN
                     ExchRateAdjReg.INIT;
 
                   GLSetup.GET;
@@ -154,7 +162,7 @@
 
                                CustNoTotal := Customer.COUNT;
                                VendNoTotal := Vendor.COUNT;
-                               Currency.COPYFILTER(Code,"Bank Account"."Currency Code");
+                               COPYFILTER(Code,"Bank Account"."Currency Code");
                                FILTERGROUP(2);
                                "Bank Account".SETFILTER("Currency Code",'<>%1','');
                                FILTERGROUP(0);
@@ -264,17 +272,14 @@
                                       IF TempDimBuf2.FINDFIRST THEN
                                         DimBufMgt.GetDimensions(TempDimBuf2."Entry No.",TempDimBuf);
                                       DimMgt.CopyDimBufToDimSetEntry(TempDimBuf,TempDimSetEntry);
-                                      IF TempEntryNoAmountBuf.Amount > 0 THEN BEGIN
-                                        Currency.TESTFIELD("Realized Gains Acc.");
+                                      IF TempEntryNoAmountBuf.Amount > 0 THEN
                                         PostAdjmt(
-                                          Currency."Realized Gains Acc.",-TempEntryNoAmountBuf.Amount,TempEntryNoAmountBuf.Amount2,
-                                          "Currency Code",TempDimSetEntry,PostingDate,'');
-                                      END ELSE BEGIN
-                                        Currency.TESTFIELD("Realized Losses Acc.");
+                                          Currency.GetRealizedGainsAccount,-TempEntryNoAmountBuf.Amount,TempEntryNoAmountBuf.Amount2,
+                                          "Currency Code",TempDimSetEntry,PostingDate,'')
+                                      ELSE
                                         PostAdjmt(
-                                          Currency."Realized Losses Acc.",-TempEntryNoAmountBuf.Amount,TempEntryNoAmountBuf.Amount2,
+                                          Currency.GetRealizedLossesAccount,-TempEntryNoAmountBuf.Amount,TempEntryNoAmountBuf.Amount2,
                                           "Currency Code",TempDimSetEntry,PostingDate,'');
-                                      END;
                                     END;
                                   END;
                                   TempDimBuf2.DELETEALL;
@@ -828,9 +833,9 @@
 
                                   IF GLAmtTotal <> 0 THEN BEGIN
                                     IF GLAmtTotal < 0 THEN
-                                      GenJnlLine."Account No." := Currency3."Realized G/L Losses Account"
+                                      GenJnlLine."Account No." := Currency3.GetRealizedGLLossesAccount
                                     ELSE
-                                      GenJnlLine."Account No." := Currency3."Realized G/L Gains Account";
+                                      GenJnlLine."Account No." := Currency3.GetRealizedGLGainsAccount;
                                     GenJnlLine.Description :=
                                       STRSUBSTNO(
                                         PostingDescription,
@@ -847,9 +852,9 @@
                                   END;
                                   IF GLAddCurrAmtTotal <> 0 THEN BEGIN
                                     IF GLAddCurrAmtTotal < 0 THEN
-                                      GenJnlLine."Account No." := Currency3."Realized G/L Losses Account"
+                                      GenJnlLine."Account No." := Currency3.GetRealizedGLLossesAccount
                                     ELSE
-                                      GenJnlLine."Account No." := Currency3."Realized G/L Gains Account";
+                                      GenJnlLine."Account No." := Currency3.GetRealizedGLGainsAccount;
                                     GenJnlLine.Description :=
                                       STRSUBSTNO(
                                         PostingDescription,'',
@@ -908,10 +913,10 @@
     }
     CONTROLS
     {
-      { 1140003;0;Container ;
+      { 1900000001;0;Container;
                   ContainerType=ContentArea }
 
-      { 1140001;1;Group     ;
+      { 1900000002;1;Group  ;
                   CaptionML=[DEU=Optionen;
                              ENU=Options] }
 
@@ -923,8 +928,8 @@
                   Name=StartingDate;
                   CaptionML=[DEU=Startdatum;
                              ENU=Starting Date];
-                  ToolTipML=[DEU=Gibt das Datum an, ab dem Informationen für den Bericht oder die Stapelverarbeitung verarbeitet werden.;
-                             ENU=Specifies the date from which the report or batch job processes information.];
+                  ToolTipML=[DEU=Legt den Beginn der Periode fest, für die Posten reguliert werden. Dieses Feld ist normalerweise leer, doch können Sie ein Datum eingeben.;
+                             ENU=Specifies the beginning of the period for which entries are adjusted. This field is usually left blank, but you can enter a date.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=StartDate }
 
@@ -950,6 +955,8 @@
                   Name=Method;
                   CaptionML=[DEU=Methode;
                              ENU=Method];
+                  ToolTipML=[DEU=Gibt die Bewertungsmethode an, die für kurzfristige Posten verwendet wird.;
+                             ENU=Specifies the valuation method that is used for short-term entries.];
                   OptionCaptionML=[DEU=Standard,Niedrigster Wert,BilMoG (Deutschland);
                                    ENU=Standard,Lowest Value,BilMoG (Germany)];
                   ApplicationArea=#Basic,#Suite;
@@ -975,8 +982,8 @@
 
       { 1140013;3;Field     ;
                   Name=DueDateLimit;
-                  CaptionML=[DEU=Kurzfristige Verbindlichkeiten bis;
-                             ENU=Short term liabilities until];
+                  CaptionML=[DEU=Fälligkeitsdatum der kurzfristigen Verbindlichkeiten;
+                             ENU=Short-term Liabilities Due Date];
                   ToolTipML=[DEU=Gibt das Basisdatum an, das verwendet wird, um kurzfristige Posten von langfristigen Posten zu unterscheiden.;
                              ENU=Specifies the date that is used to separate short-term entries from long-term entries.];
                   ApplicationArea=#Basic,#Suite;
@@ -1170,7 +1177,7 @@
       GainsAmount@1042 : Decimal;
       LossesAmount@1043 : Decimal;
       PostingDate@1044 : Date;
-      PostingDescription@1045 : Text[50];
+      PostingDescription@1045 : Text[100];
       AdjBase@1046 : Decimal;
       AdjBaseLCY@1047 : Decimal;
       AdjAmount@1048 : Decimal;
@@ -1233,9 +1240,6 @@
       VendorLedgerEntriesCaptionLbl@1140502 : TextConst 'DEU=Kreditorenposten;ENU=Vendor Ledger Entries';
       VendorNoCaptionLbl@1148090 : TextConst 'DEU=Kreditorennr.;ENU=Vendor No.';
       AdjAmount2@1140025 : Decimal;
-      "+++OPplus+++"@5157801 : Integer;
-      OPPLicenseInfo@5157802 : Codeunit 5158000;
-      OPPTriggerMgt@5157803 : Codeunit 5158001;
 
     LOCAL PROCEDURE PostAdjmt@1(GLAccNo@1000 : Code[20];PostingAmount@1001 : Decimal;AdjBase2@1002 : Decimal;CurrencyCode2@1003 : Code[10];VAR DimSetEntry@1004 : Record 480;PostingDate2@1005 : Date;ICCode@1006 : Code[20]) TransactionNo : Integer;
     BEGIN
@@ -1280,7 +1284,7 @@
     END;
 
     [External]
-    PROCEDURE InitializeRequest@3(NewStartDate@1000 : Date;NewEndDate@1001 : Date;NewPostingDescription@1002 : Text[50];NewPostingDate@1003 : Date);
+    PROCEDURE InitializeRequest@3(NewStartDate@1000 : Date;NewEndDate@1001 : Date;NewPostingDescription@1002 : Text[100];NewPostingDate@1003 : Date);
     BEGIN
       StartDate := NewStartDate;
       EndDate := NewEndDate;
@@ -1293,7 +1297,7 @@
     END;
 
     [External]
-    PROCEDURE InitializeRequest2@25(NewStartDate@1000 : Date;NewEndDate@1001 : Date;NewPostingDescription@1002 : Text[50];NewPostingDate@1003 : Date;NewPostingDocNo@1004 : Code[20];NewAdjCustVendBank@1005 : Boolean;NewAdjGLAcc@1006 : Boolean);
+    PROCEDURE InitializeRequest2@25(NewStartDate@1000 : Date;NewEndDate@1001 : Date;NewPostingDescription@1002 : Text[100];NewPostingDate@1003 : Date;NewPostingDocNo@1004 : Code[20];NewAdjCustVendBank@1005 : Boolean;NewAdjGLAcc@1006 : Boolean);
     BEGIN
       InitializeRequest(NewStartDate,NewEndDate,NewPostingDescription,NewPostingDate);
       PostingDocNo := NewPostingDocNo;
@@ -1379,10 +1383,9 @@
                     1: // Customer
                       BEGIN
                         CustPostingGr.GET("Posting Group");
-                        CustPostingGr.TESTFIELD("Receivables Account");
                         TempDtldCVLedgEntryBuf."Transaction No." :=
                           PostAdjmt(
-                            CustPostingGr."Receivables Account",AdjAmount,AdjBase,"Currency Code",TempDimSetEntry,
+                            CustPostingGr.GetReceivablesAccount,AdjAmount,AdjBase,"Currency Code",TempDimSetEntry,
                             AdjExchRateBuffer2."Posting Date","IC Partner Code");
                         IF TempDtldCVLedgEntryBuf.INSERT THEN;
                         InsertExchRateAdjmtReg(1,"Posting Group","Currency Code");
@@ -1391,10 +1394,9 @@
                     2: // Vendor
                       BEGIN
                         VendPostingGr.GET("Posting Group");
-                        VendPostingGr.TESTFIELD("Payables Account");
                         TempDtldCVLedgEntryBuf."Transaction No." :=
                           PostAdjmt(
-                            VendPostingGr."Payables Account",AdjAmount,AdjBase,"Currency Code",TempDimSetEntry,
+                            VendPostingGr.GetPayablesAccount,AdjAmount,AdjBase,"Currency Code",TempDimSetEntry,
                             AdjExchRateBuffer2."Posting Date","IC Partner Code");
                         IF TempDtldCVLedgEntryBuf.INSERT THEN;
                         InsertExchRateAdjmtReg(2,"Posting Group","Currency Code");
@@ -1406,18 +1408,14 @@
 
             WITH AdjExchRateBuffer2 DO BEGIN
               Currency2.GET("Currency Code");
-              IF TotalGainsAmount <> 0 THEN BEGIN
-                Currency2.TESTFIELD("Unrealized Gains Acc.");
+              IF TotalGainsAmount <> 0 THEN
                 PostAdjmt(
-                  Currency2."Unrealized Gains Acc.",-TotalGainsAmount,AdjBase,"Currency Code",TempDimSetEntry,
+                  Currency2.GetUnrealizedGainsAccount,-TotalGainsAmount,AdjBase,"Currency Code",TempDimSetEntry,
                   "Posting Date","IC Partner Code");
-              END;
-              IF TotalLossesAmount <> 0 THEN BEGIN
-                Currency2.TESTFIELD("Unrealized Losses Acc.");
+              IF TotalLossesAmount <> 0 THEN
                 PostAdjmt(
-                  Currency2."Unrealized Losses Acc.",-TotalLossesAmount,AdjBase,"Currency Code",TempDimSetEntry,
+                  Currency2.GetUnrealizedLossesAccount,-TotalLossesAmount,AdjBase,"Currency Code",TempDimSetEntry,
                   "Posting Date","IC Partner Code");
-              END;
             END;
           UNTIL AdjExchRateBuffer2.NEXT = 0;
 
@@ -1716,6 +1714,7 @@
 
     LOCAL PROCEDURE GetJnlLineDefDim@11(VAR GenJnlLine@1000 : Record 81;VAR DimSetEntry@1001 : Record 480);
     VAR
+      DimSetID@1004 : Integer;
       TableID@1002 : ARRAY [10] OF Integer;
       No@1003 : ARRAY [10] OF Code[20];
     BEGIN
@@ -1727,9 +1726,11 @@
             TableID[1] := DATABASE::"Bank Account";
         END;
         No[1] := "Account No.";
-        DimMgt.GetDefaultDimID(TableID,No,"Source Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","Dimension Set ID",0);
+        DimSetID :=
+          DimMgt.GetDefaultDimID(
+            TableID,No,"Source Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code","Dimension Set ID",0);
       END;
-      DimMgt.GetDimSetEntryDefaultDim(DimSetEntry);
+      DimMgt.GetDimensionSet(DimSetEntry,DimSetID);
     END;
 
     LOCAL PROCEDURE CopyDimSetEntryToDimBuf@18(VAR DimSetEntry@1000 : Record 480;VAR DimBuf@1001 : Record 360);
@@ -1759,13 +1760,7 @@
       GenJnlLine."Shortcut Dimension 1 Code" := GetGlobalDimVal(GLSetup."Global Dimension 1 Code",DimSetEntry);
       GenJnlLine."Shortcut Dimension 2 Code" := GetGlobalDimVal(GLSetup."Global Dimension 2 Code",DimSetEntry);
       GenJnlLine."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(OPPTriggerMgt.CheckIfDimFromAccount(GenJnlLine));
-      // gbedv EA -------------------------------------------------- END
       GenJnlPostLine.RUN(GenJnlLine);
-      // gbedv EA -------------------------------------------------- BEGIN
-      OPPLicenseInfo.SetSkipDimCheck(FALSE);
-      // gbedv EA -------------------------------------------------- END
       EXIT(GenJnlPostLine.GetNextTransactionNo);
     END;
 
@@ -1795,6 +1790,7 @@
         ERROR(Text018);
     END;
 
+    [External]
     PROCEDURE AdjustCustomerLedgerEntry@20(CusLedgerEntry@1001 : Record 21;PostingDate2@1000 : Date;Application@1140000 : Boolean);
     VAR
       DimSetEntry@1005 : Record 480;
@@ -1983,6 +1979,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AdjustVendorLedgerEntry@24(VendLedgerEntry@1001 : Record 25;PostingDate2@1000 : Date;Application@1140000 : Boolean);
     VAR
       DimSetEntry@1006 : Record 480;
@@ -2186,6 +2183,8 @@
         DtldCustLedgEntry."Initial Entry Global Dim. 2" := "Global Dimension 2 Code";
         DtldCustLedgEntry."Initial Document Type" := "Document Type";
       END;
+
+      OnAfterInitDtldCustLedgerEntry(DtldCustLedgEntry);
     END;
 
     LOCAL PROCEDURE InitDtldVendLedgEntry@28(VendLedgEntry@1001 : Record 25;VAR DtldVendLedgEntry@1000 : Record 380);
@@ -2205,6 +2204,8 @@
         DtldVendLedgEntry."Initial Entry Global Dim. 2" := "Global Dimension 2 Code";
         DtldVendLedgEntry."Initial Document Type" := "Document Type";
       END;
+
+      OnAfterInitDtldVendLedgerEntry(DtldVendLedgEntry);
     END;
 
     LOCAL PROCEDURE SetUnrealizedGainLossFilterCust@22(VAR DtldCustLedgEntry@1000 : Record 379;EntryNo@1001 : Integer);
@@ -2320,16 +2321,22 @@
       EXIT(DtldVendEntry2."Amount (LCY)");
     END;
 
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforeOnInitReport@31(VAR IsHandled@1000 : Boolean);
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   12.03.15   Extended Application
-      -----------------------------------------------------
-    }
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitDtldCustLedgerEntry@35(VAR DetailedCustLedgEntry@1000 : Record 379);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitDtldVendLedgerEntry@34(VAR DetailedVendorLedgEntry@1000 : Record 380);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
   RDLDATA

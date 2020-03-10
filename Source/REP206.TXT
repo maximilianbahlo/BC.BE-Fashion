@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
                    CompanyInfo.GET;
                    CompanyInfo.VerifyAndSetPaymentInfo;
                    FormatDocument.SetLogoPosition(SalesSetup."Logo Position on Documents",CompanyInfo1,CompanyInfo2,CompanyInfo3);
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -69,6 +71,10 @@
                                   OnAfterGetRecordSalesInvoiceHeader("Sales Invoice Header");
                                   OnGetReferenceText("Sales Invoice Header",ReferenceText,Handled);
                                 END;
+
+               OnPostDataItem=BEGIN
+                                OnAfterPostDataItem("Sales Invoice Header");
+                              END;
 
                ReqFilterFields=No.,Sell-to Customer No.,No. Printed }
 
@@ -379,7 +385,6 @@
                                  CurrReport.BREAK;
                                LineNoWithTotal := "Line No.";
                                SETRANGE("Line No.",0,"Line No.");
-                               CurrReport.CREATETOTALS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -674,9 +679,6 @@
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -731,7 +733,6 @@
                OnPreDataItem=BEGIN
                                CLEAR(VATClause);
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -778,7 +779,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text007 + Text008
@@ -1012,9 +1014,9 @@
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1074 : Codeunit 368;
       SegManagement@1020 : Codeunit 5051;
-      CustAddr@1021 : ARRAY [8] OF Text[50];
-      ShipToAddr@1022 : ARRAY [8] OF Text[50];
-      CompanyAddr@1023 : ARRAY [8] OF Text[50];
+      CustAddr@1021 : ARRAY [8] OF Text[100];
+      ShipToAddr@1022 : ARRAY [8] OF Text[100];
+      CompanyAddr@1023 : ARRAY [8] OF Text[100];
       OrderNoText@1024 : Text[80];
       SalesPersonText@1025 : Text[30];
       VATNoText@1026 : Text[80];
@@ -1090,6 +1092,7 @@
       VATBaseRemainderAfterRoundingLCY@1002 : Decimal;
       AmtInclVATRemainderAfterRoundingLCY@1003 : Decimal;
 
+    [External]
     PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(4) <> '';
@@ -1280,6 +1283,7 @@
       EXIT(Text004);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(NewNoOfCopies@1000 : Integer;NewShowInternalInfo@1001 : Boolean;NewLogInteraction@1002 : Boolean;DisplayAsmInfo@1003 : Boolean);
     BEGIN
       NoOfCopies := NewNoOfCopies;
@@ -1371,6 +1375,7 @@
       EXIT(UnitOfMeasure.Description);
     END;
 
+    [External]
     PROCEDURE BlanksForIndent@11() : Text[10];
     BEGIN
       EXIT(PADSTR('',2,' '));
@@ -1446,6 +1451,7 @@
     END;
 
     [Integration(DEFAULT,TRUE)]
+    [External]
     PROCEDURE OnAfterGetRecordSalesInvoiceHeader@1213(SalesInvoiceHeader@1213 : Record 112);
     BEGIN
     END;
@@ -1457,6 +1463,16 @@
 
     [Integration]
     PROCEDURE OnGetReferenceText@1214(SalesInvoiceHeader@1000 : Record 112;VAR ReferenceText@1001 : Text[80];VAR Handled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@19();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@17(VAR SalesInvoiceHeader@1000 : Record 112);
     BEGIN
     END;
 
@@ -2061,7 +2077,7 @@
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>22.60419cm</Height>
+                  <Height>24.23947cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -8989,10 +9005,37 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                               <TablixBody>
                                 <TablixColumns>
                                   <TablixColumn>
-                                    <Width>2.5cm</Width>
+                                    <Width>16cm</Width>
                                   </TablixColumn>
                                 </TablixColumns>
                                 <TablixRows>
+                                  <TablixRow>
+                                    <Height>1cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Image Name="Image1">
+                                            <Source>Database</Source>
+                                            <Value>=Fields!PaymentServiceLogo.Value</Value>
+                                            <MIMEType>image/jpeg</MIMEType>
+                                            <Sizing>FitProportional</Sizing>
+                                            <ActionInfo>
+                                              <Actions>
+                                                <Action>
+                                                  <Hyperlink>=Fields!PaymentServiceURL.Value</Hyperlink>
+                                                </Action>
+                                              </Actions>
+                                            </ActionInfo>
+                                            <Style>
+                                              <Border>
+                                                <Style>None</Style>
+                                              </Border>
+                                            </Style>
+                                          </Image>
+                                        </CellContents>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
                                   <TablixRow>
                                     <Height>0.6cm</Height>
                                     <TablixCells>
@@ -9021,7 +9064,7 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                                                   </TextRun>
                                                 </TextRuns>
                                                 <Style>
-                                                  <TextAlign>Center</TextAlign>
+                                                  <TextAlign>Left</TextAlign>
                                                 </Style>
                                               </Paragraph>
                                             </Paragraphs>
@@ -9044,33 +9087,6 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                                               <PaddingBottom>2pt</PaddingBottom>
                                             </Style>
                                           </Textbox>
-                                        </CellContents>
-                                      </TablixCell>
-                                    </TablixCells>
-                                  </TablixRow>
-                                  <TablixRow>
-                                    <Height>1.5cm</Height>
-                                    <TablixCells>
-                                      <TablixCell>
-                                        <CellContents>
-                                          <Image Name="Image1">
-                                            <Source>Database</Source>
-                                            <Value>=Fields!PaymentServiceLogo.Value</Value>
-                                            <MIMEType>image/jpeg</MIMEType>
-                                            <Sizing>FitProportional</Sizing>
-                                            <ActionInfo>
-                                              <Actions>
-                                                <Action>
-                                                  <Hyperlink>=Fields!PaymentServiceURL.Value</Hyperlink>
-                                                </Action>
-                                              </Actions>
-                                            </ActionInfo>
-                                            <Style>
-                                              <Border>
-                                                <Style>None</Style>
-                                              </Border>
-                                            </Style>
-                                          </Image>
                                         </CellContents>
                                       </TablixCell>
                                     </TablixCells>
@@ -9114,14 +9130,15 @@ Cstr(Fields!ShipmentMethodCaption.Value)
                                         </TablixMembers>
                                       </TablixMember>
                                     </TablixMembers>
+                                    <KeepTogether>true</KeepTogether>
                                   </TablixMember>
                                 </TablixMembers>
                               </TablixRowHierarchy>
                               <DataSetName>DataSet_Result</DataSetName>
-                              <Top>2.99861cm</Top>
+                              <Top>22.63947cm</Top>
                               <Left>0.16301cm</Left>
-                              <Height>2.1cm</Height>
-                              <Width>2.5cm</Width>
+                              <Height>1.6cm</Height>
+                              <Width>16cm</Width>
                               <ZIndex>9</ZIndex>
                               <Style>
                                 <Border>
@@ -9171,14 +9188,14 @@ Cstr(Fields!ShipmentMethodCaption.Value)
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSet_Result</DataSetName>
-            <Height>22.60419cm</Height>
+            <Height>24.23947cm</Height>
             <Width>18.18399cm</Width>
             <Style>
               <FontSize>9pt</FontSize>
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>22.60419cm</Height>
+        <Height>24.23947cm</Height>
         <Style />
       </Body>
       <Width>18.18399cm</Width>

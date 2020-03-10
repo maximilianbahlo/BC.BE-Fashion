@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -57,7 +57,10 @@
                       ToolTipML=[DEU=Lagerplatzauffüllungszeilen generieren.;
                                  ENU=Generate bin replenishment lines.];
                       ApplicationArea=#Warehouse;
+                      Promoted=Yes;
                       Image=SuggestBin;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  BinCreateWksh.SetTemplAndWorksheet("Worksheet Template Name",Name,CurrentLocationCode);
                                  BinCreateWksh.RUNMODAL;
@@ -72,7 +75,10 @@
                       ToolTipML=[DEU=Erstellt die Lagerplätze, die Sie im Vorschlag definiert haben.;
                                  ENU=Create the bins that you have defined in the worksheet.];
                       ApplicationArea=#Warehouse;
+                      Promoted=Yes;
                       Image=CreateBins;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  BinCreateLine.COPY(Rec);
                                  SETFILTER("Bin Code",'<>%1','');
@@ -97,6 +103,7 @@
                       Promoted=Yes;
                       Image=Print;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  BinCreateLine.SETRANGE("Worksheet Template Name","Worksheet Template Name");
                                  BinCreateLine.SETRANGE(Name,Name);
@@ -225,11 +232,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP7.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
     PROCEDURE TemplateSelection@1(PageID@1005 : Integer;PageTemplate@1000 : 'General,Sales,Purchases,Cash Receipts,Payments,Assets,Intercompany,Jobs';RecurringJnl@1001 : Boolean;VAR GenJnlLine@1004 : Record 81;VAR JnlSelected@1003 : Boolean);
     VAR
       GenJnlTemplate@1002 : Record 80;
+      GenJnlTemplateName@1006 : Code[10];
     BEGIN
       JnlSelected := TRUE;
 
@@ -47,7 +48,8 @@
             GenJnlTemplate.Type := PageTemplate;
             GenJnlTemplate.Recurring := RecurringJnl;
             IF NOT RecurringJnl THEN BEGIN
-              GenJnlTemplate.Name := FORMAT(GenJnlTemplate.Type,MAXSTRLEN(GenJnlTemplate.Name));
+              GenJnlTemplateName := FORMAT(GenJnlTemplate.Type,MAXSTRLEN(GenJnlTemplate.Name));
+              GenJnlTemplate.Name := GetAvailableGeneralJournalTemplateName(GenJnlTemplateName);
               IF PageTemplate = PageTemplate::Assets THEN
                 GenJnlTemplate.Description := Text000
               ELSE
@@ -99,7 +101,10 @@
     [External]
     PROCEDURE OpenJnl@2(VAR CurrentJnlBatchName@1000 : Code[10];VAR GenJnlLine@1001 : Record 81);
     BEGIN
-      CheckTemplateName(GenJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
+      IF (GenJnlLine."Journal Template Name" <> '') AND (GenJnlLine.GETFILTER("Journal Template Name") = '') THEN
+        CheckTemplateName(GenJnlLine."Journal Template Name",CurrentJnlBatchName)
+      ELSE
+        CheckTemplateName(GenJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
       GenJnlLine.FILTERGROUP := 2;
       GenJnlLine.SETRANGE("Journal Batch Name",CurrentJnlBatchName);
       GenJnlLine.FILTERGROUP := 0;
@@ -187,6 +192,13 @@
       GenJnlBatch.GET(GenJnlLine.GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName);
     END;
 
+    PROCEDURE CheckCurrencyCode@19(CurrencyCode@1000 : Code[10]);
+    VAR
+      Currency@1002 : Record 4;
+    BEGIN
+      Currency.GET(CurrencyCode);
+    END;
+
     [External]
     PROCEDURE SetName@5(CurrentJnlBatchName@1000 : Code[10];VAR GenJnlLine@1001 : Record 81);
     BEGIN
@@ -197,6 +209,7 @@
       IF GenJnlLine.FIND('-') THEN;
     END;
 
+    [External]
     PROCEDURE SetJournalSimplePageModePreference@180(SetToSimpleMode@1000 : Boolean;PageIdToSet@1001 : Integer);
     VAR
       JournalUserPreferences@1002 : Record 1182;
@@ -218,6 +231,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetJournalSimplePageModePreference@209(PageIdToCheck@1001 : Integer) : Boolean;
     VAR
       JournalUserPreferences@1000 : Record 1182;
@@ -232,6 +246,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetLastViewedJournalBatchName@210(PageIdToCheck@1001 : Integer) : Code[10];
     VAR
       JournalUserPreferences@1000 : Record 1182;
@@ -244,6 +259,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE SetLastViewedJournalBatchName@211(PageIdToCheck@1000 : Integer;GenJnlBatch@1002 : Code[10]);
     VAR
       JournalUserPreferences@1001 : Record 1182;
@@ -261,8 +277,6 @@
     PROCEDURE LookupName@6(VAR CurrentJnlBatchName@1000 : Code[10];VAR GenJnlLine@1001 : Record 81);
     VAR
       GenJnlBatch@1002 : Record 232;
-      "+++OPplus+++"@5157802 : Integer;
-      GenJnlTemplate@5157803 : Record 80;
     BEGIN
       COMMIT;
       GenJnlBatch."Journal Template Name" := GenJnlLine.GETRANGEMAX("Journal Template Name");
@@ -271,15 +285,6 @@
       GenJnlBatch.SETRANGE("Journal Template Name",GenJnlBatch."Journal Template Name");
       GenJnlBatch.FILTERGROUP(0);
       OnBeforeLookupName(GenJnlBatch);
-      // gbedv EA -------------------------------------------------- BEGIN
-      GenJnlTemplate.GET(GenJnlBatch."Journal Template Name");
-      IF GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended THEN BEGIN
-        IF PAGE.RUNMODAL(PAGE::"Ext. General Journal Batches",GenJnlBatch) = ACTION::LookupOK THEN BEGIN
-          CurrentJnlBatchName := GenJnlBatch.Name;
-          SetName(CurrentJnlBatchName,GenJnlLine);
-        END;
-      END ELSE
-      // gbedv EA -------------------------------------------------- END
       IF PAGE.RUNMODAL(0,GenJnlBatch) = ACTION::LookupOK THEN BEGIN
         CurrentJnlBatchName := GenJnlBatch.Name;
         SetName(CurrentJnlBatchName,GenJnlLine);
@@ -287,7 +292,7 @@
     END;
 
     [External]
-    PROCEDURE GetAccounts@7(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100];VAR BalAccName@1002 : Text[50]);
+    PROCEDURE GetAccounts@7(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100];VAR BalAccName@1002 : Text[100]);
     VAR
       GLAcc@1003 : Record 15;
       Cust@1004 : Record 18;
@@ -388,6 +393,31 @@
       END;
     END;
 
+    LOCAL PROCEDURE GetAvailableGeneralJournalTemplateName@13(TemplateName@1000 : Code[10]) : Code[10];
+    VAR
+      GenJnlTemplate@1001 : Record 80;
+      PotentialTemplateName@1002 : Code[10];
+      PotentialTemplateNameIncrement@1004 : Integer;
+    BEGIN
+      // Make sure proposed value + incrementer will fit in Name field
+      IF STRLEN(TemplateName) > 9 THEN
+        TemplateName := FORMAT(TemplateName,9);
+
+      GenJnlTemplate.INIT;
+      PotentialTemplateName := TemplateName;
+      PotentialTemplateNameIncrement := 0;
+
+      // Expecting few naming conflicts, but limiting to 10 iterations to avoid possible infinite loop.
+      WHILE PotentialTemplateNameIncrement < 10 DO BEGIN
+        GenJnlTemplate.SETFILTER(Name,PotentialTemplateName);
+        IF GenJnlTemplate.COUNT = 0 THEN
+          EXIT(PotentialTemplateName);
+
+        PotentialTemplateNameIncrement := PotentialTemplateNameIncrement + 1;
+        PotentialTemplateName := TemplateName + FORMAT(PotentialTemplateNameIncrement);
+      END;
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterSetName@11(VAR GenJournalLine@1000 : Record 81;CurrentJnlBatchName@1001 : Code[10]);
     BEGIN
@@ -404,15 +434,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.12.12   Function LookupName
-      -----------------------------------------------------
-    }
     END.
   }
 }

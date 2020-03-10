@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
                                                               ENU=Line] }
     { 7   ;   ;G/L Account No.     ;Code20        ;CaptionML=[DEU=Sachkontonr.;
                                                               ENU=G/L Account No.] }
-    { 8   ;   ;G/L Account Name    ;Text50        ;CaptionML=[DEU=Sachkontoname;
+    { 8   ;   ;G/L Account Name    ;Text100       ;CaptionML=[DEU=Sachkontoname;
                                                               ENU=G/L Account Name] }
     { 9   ;   ;Key 1               ;Text50        ;CaptionML=[DEU=Schlüssel 1;
                                                               ENU=Key 1] }

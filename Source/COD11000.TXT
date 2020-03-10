@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -146,8 +146,8 @@
       TempNonPKDataExportRecordField@1140003 : TEMPORARY Record 11005;
       XMLDOMManagement@1140017 : Codeunit 6224;
       XMLDocOut@1140019 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
-      XMLCurrNode@1140020 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
-      XMLMediaNode@1140022 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      XMLCurrNode@1140020 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
+      XMLMediaNode@1140022 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
       OutStr@1140023 : OutStream;
       IndexFile@1140024 : File;
       Symbol@1140008 : ARRAY [2] OF Text[1];
@@ -280,11 +280,11 @@
       END;
     END;
 
-    LOCAL PROCEDURE AddFieldsData@1140005(VAR DataExportRecordField@1140002 : Record 11005;VAR TempDataExportRecordField@1140000 : TEMPORARY Record 11005;FieldTagName@1140001 : Text;XMLRootNode@1140003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
+    LOCAL PROCEDURE AddFieldsData@1140005(VAR DataExportRecordField@1140002 : Record 11005;VAR TempDataExportRecordField@1140000 : TEMPORARY Record 11005;FieldTagName@1140001 : Text;XMLRootNode@1140003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement");
     VAR
       DataExportRecordField2@1140010 : Record 11005;
       XMLDOMManagement@1140008 : Codeunit 6224;
-      XMLCurrNode@1140005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      XMLCurrNode@1140005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
       RecRef@1140007 : RecordRef;
       FieldRef@1140006 : FieldRef;
     BEGIN

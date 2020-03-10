@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,15 +14,14 @@
     SourceTableView=WHERE(Document Type=FILTER(Invoice));
     PageType=Document;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen,In Rechnung stellen;
+                                ENU=New,Process,Report,Posting,Invoice];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
                  IF ("No." <> '') AND ("Customer No." = '') THEN
                    DocumentIsPosted := (NOT GET("Document Type","No."));
 
                  ActivateFields;
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 PmtEnabled := OPPLicenseInfo.IsPmt;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
     OnFindRecord=BEGIN
@@ -68,8 +67,9 @@
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
                       ApplicationArea=#Service;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  CalcInvDiscForHeader;
                                  COMMIT;
@@ -85,7 +85,9 @@
                       ApplicationArea=#Service;
                       RunObject=Page 21;
                       RunPageLink=No.=FIELD(Customer No.);
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category5 }
       { 61      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -97,7 +99,9 @@
                                   Table Subtype=FIELD(Document Type),
                                   No.=FIELD(No.),
                                   Type=CONST(General);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 116     ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -106,8 +110,11 @@
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Buch.-Bl.-Zeilen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to journal lines to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Enabled="No." <> '';
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDocDim;
                                  CurrPage.SAVERECORD;
@@ -119,7 +126,9 @@
                       ToolTipML=[DEU=Zeigt eine Übersicht der Servicebelegänderungen, die protokolliert wurden. Die Anwendung erstellt Posten im Fenster, wenn z. B. die Reaktionszeit oder der Serviceauftragsstatus geändert oder eine Ressource zugewiesen, ein Serviceauftrag ausgeliefert oder fakturiert wurde usw. Jede Zeile in diesem Fenster kennzeichnet das Ereignis, das für den Servicebeleg aufgetreten ist. Die Zeile enthält die Informationen zum geänderten Feld, seinen alten und neuen Wert, das Datum und die Uhrzeit der Änderung und die ID des Benutzers, der die Änderungen durchgeführt hat.;
                                  ENU=View a list of the service document changes that have been logged. The program creates entries in the window when, for example, the response time or service order status changed, a resource was allocated, a service order was shipped or invoiced, and so on. Each line in this window identifies the event that occurred to the service document. The line contains the information about the field that was changed, its old and new value, the date and time when the change took place, and the ID of the user who actually made the changes.];
                       ApplicationArea=#Service;
+                      Promoted=Yes;
                       Image=Log;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  TempServDocLog@1001 : TEMPORARY Record 5912;
                                BEGIN
@@ -195,7 +204,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ServiceHeader@1001 : Record 5900;
                                  ServPostYesNo@1000 : Codeunit 5981;
@@ -218,7 +227,9 @@
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
                       ApplicationArea=#Service;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ServPostYesNo@1000 : Codeunit 5981;
                                BEGIN
@@ -236,7 +247,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostSendTo;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ServiceHeader@1000 : Record 5900;
                                BEGIN
@@ -254,7 +265,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ServiceHeader@1001 : Record 5900;
                                  ServPostPrint@1000 : Codeunit 5982;
@@ -335,13 +346,15 @@
                 ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den dieser Service ausgeliefert wird.;
                            ENU=Specifies the address of the customer to whom the service will be shipped.];
                 ApplicationArea=#Service;
-                SourceExpr=Address }
+                SourceExpr=Address;
+                QuickEntry=FALSE }
 
     { 77  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
                 ApplicationArea=#Service;
-                SourceExpr="Address 2" }
+                SourceExpr="Address 2";
+                QuickEntry=FALSE }
 
     { 13  ;3   ;Group     ;
                 Visible=IsSellToCountyVisible;
@@ -349,7 +362,8 @@
 
     { 9   ;4   ;Field     ;
                 ApplicationArea=#Service;
-                SourceExpr=County }
+                SourceExpr=County;
+                QuickEntry=FALSE }
 
     { 80  ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
@@ -361,15 +375,19 @@
                 ToolTipML=[DEU=Gibt den Ort der Adresse an.;
                            ENU=Specifies the city of the address.];
                 ApplicationArea=#Service;
-                SourceExpr=City }
+                SourceExpr=City;
+                QuickEntry=FALSE }
 
     { 11  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
                 ApplicationArea=#Service;
                 SourceExpr="Country/Region Code";
                 OnValidate=BEGIN
                              IsSellToCountyVisible := FormatAddress.UseCounty("Country/Region Code");
                            END;
-                            }
+
+                QuickEntry=FALSE }
 
     { 8   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Kontakts an, der den Service erhalten wird.;
@@ -460,7 +478,8 @@
                 ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den Sie die Rechnung senden.;
                            ENU=Specifies the address of the customer to whom you will send the invoice.];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to Address" }
+                SourceExpr="Bill-to Address";
+                QuickEntry=FALSE }
 
     { 20  ;3   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
@@ -468,7 +487,8 @@
                 ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
                            ENU=Specifies an additional line of the address.];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to Address 2" }
+                SourceExpr="Bill-to Address 2";
+                QuickEntry=FALSE }
 
     { 21  ;3   ;Group     ;
                 Visible=IsBillToCountyVisible;
@@ -478,7 +498,8 @@
                 CaptionML=[DEU=Bundesregion;
                            ENU=County];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to County" }
+                SourceExpr="Bill-to County";
+                QuickEntry=FALSE }
 
     { 85  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -486,7 +507,8 @@
                 ToolTipML=[DEU=Gibt die PLZ der Rechnungsadresse des Debitors an.;
                            ENU=Specifies the postal code of the customer's billing address.];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to Post Code" }
+                SourceExpr="Bill-to Post Code";
+                QuickEntry=FALSE }
 
     { 22  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
@@ -494,7 +516,8 @@
                 ToolTipML=[DEU=Gibt den Ort der Adresse an.;
                            ENU=Specifies the city of the address.];
                 ApplicationArea=#Service;
-                SourceExpr="Bill-to City" }
+                SourceExpr="Bill-to City";
+                QuickEntry=FALSE }
 
     { 17  ;3   ;Field     ;
                 CaptionML=[DEU=Land/Region;
@@ -504,7 +527,8 @@
                 OnValidate=BEGIN
                              IsBillToCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
                            END;
-                            }
+
+                QuickEntry=FALSE }
 
     { 24  ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -540,6 +564,12 @@
                 ApplicationArea=#Service;
                 SourceExpr="Payment Terms Code" }
 
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Transaktion mit einem Handel mit einem Dritten innerhalb der EU verknüpft ist.;
+                           ENU=Specifies if the transaction is related to trade with a third party within the EU.];
+                ApplicationArea=#Service;
+                SourceExpr="EU 3-Party Trade" }
+
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die zugehörige Rechnung bezahlt werden muss.;
                            ENU=Specifies when the related invoice must be paid.];
@@ -564,17 +594,22 @@
                 ApplicationArea=#Service;
                 SourceExpr="Payment Method Code" }
 
-    { 5157804;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Payment Bank Code";
-                Visible=PmtEnabled;
-                Enabled=PmtEnabled }
-
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Mandate ID";
-                Visible=PmtEnabled;
-                Enabled=PmtEnabled }
+    { 107 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für verschiedene Beträge in den Servicezeilen an.;
+                           ENU=Specifies the currency code for various amounts on the service lines.];
+                ApplicationArea=#Service;
+                SourceExpr="Currency Code";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               CLEAR(ChangeExchangeRate);
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
+                                 VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
+                                 CurrPage.UPDATE;
+                               END;
+                               CLEAR(ChangeExchangeRate);
+                             END;
+                              }
 
     { 121 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Felder "VK-Preis" und "Zeilenbetrag" in Belegzeilen mit oder ohne MwSt. angezeigt werden.;
@@ -619,7 +654,8 @@
                 ToolTipML=[DEU=Gibt die Lieferadresse für die Artikel an.;
                            ENU=Specifies the address that the items are shipped to.];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to Address" }
+                SourceExpr="Ship-to Address";
+                QuickEntry=FALSE }
 
     { 40  ;3   ;Field     ;
                 CaptionML=[DEU=Adresse 2;
@@ -627,7 +663,8 @@
                 ToolTipML=[DEU=Gibt einen zusätzlichen Text für die Lieferadresse an, falls es sich um eine lange Adresse handelt.;
                            ENU=Specifies an additional part of the ship-to address, in case it is a long address.];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to Address 2" }
+                SourceExpr="Ship-to Address 2";
+                QuickEntry=FALSE }
 
     { 29  ;3   ;Group     ;
                 Visible=IsShipToCountyVisible;
@@ -637,7 +674,8 @@
                 CaptionML=[DEU=Bundesregion;
                            ENU=County];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to County" }
+                SourceExpr="Ship-to County";
+                QuickEntry=FALSE }
 
     { 93  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -645,7 +683,8 @@
                 ToolTipML=[DEU=Gibt die Postleitzahl der Lieferadresse für die Artikel an.;
                            ENU=Specifies the postal code of the address that the items are shipped to.];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to Post Code" }
+                SourceExpr="Ship-to Post Code";
+                QuickEntry=FALSE }
 
     { 42  ;3   ;Field     ;
                 CaptionML=[DEU=Ort;
@@ -653,7 +692,8 @@
                 ToolTipML=[DEU=Gibt die Stadt zur Lieferadresse für die Artikel an.;
                            ENU=Specifies the city of the address that the items are shipped to.];
                 ApplicationArea=#Service;
-                SourceExpr="Ship-to City" }
+                SourceExpr="Ship-to City";
+                QuickEntry=FALSE }
 
     { 27  ;3   ;Field     ;
                 CaptionML=[DEU=Länder-/Regionscode;
@@ -663,7 +703,8 @@
                 OnValidate=BEGIN
                              IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
                            END;
-                            }
+
+                QuickEntry=FALSE }
 
     { 44  ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -682,28 +723,6 @@
     { 1907468901;1;Group  ;
                 CaptionML=[DEU=Außenhandel;
                            ENU=Foreign Trade] }
-
-    { 107 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Währungscode für verschiedene Beträge in den Servicezeilen an.;
-                           ENU=Specifies the currency code for various amounts on the service lines.];
-                ApplicationArea=#Service;
-                SourceExpr="Currency Code";
-                OnAssistEdit=BEGIN
-                               CLEAR(ChangeExchangeRate);
-                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
-                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
-                                 VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
-                                 CurrPage.UPDATE;
-                               END;
-                               CLEAR(ChangeExchangeRate);
-                             END;
-                              }
-
-    { 50  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Transaktion mit einem Handel mit einem Dritten innerhalb der EU verknüpft ist.;
-                           ENU=Specifies if the transaction is related to trade with a third party within the EU.];
-                ApplicationArea=#Service;
-                SourceExpr="EU 3-Party Trade" }
 
     { 52  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Transaktionstyp, den der Beleg darstellt, für INTRASTAT-Berichte an.;
@@ -777,11 +796,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -800,9 +821,6 @@
       IsBillToCountyVisible@1005 : Boolean;
       IsSellToCountyVisible@1006 : Boolean;
       IsShipToCountyVisible@1008 : Boolean;
-      "+++OPplus+++"@5157805 : Integer;
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-      PmtEnabled@5157802 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@5();
     BEGIN
@@ -874,17 +892,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.12   OPplus Modules
-                      - New Fields on Register OPplus added
-                      - OnOpenForm
-      -----------------------------------------------------
-    }
     END.
   }
 }

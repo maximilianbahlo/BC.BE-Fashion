@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -221,6 +221,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RunStagingTableMigrationCodeunit@15(CodeunitToRun@1000 : Integer;StagingTableEntityVariant@1001 : Variant) : Boolean;
     BEGIN
       EXIT(CODEUNIT.RUN(CodeunitToRun,StagingTableEntityVariant));
@@ -268,11 +269,13 @@
         UNTIL DataMigrationStatus.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetStartTime@11(Value@1000 : DateTime);
     BEGIN
       StartTime := Value;
     END;
 
+    [External]
     PROCEDURE SetAbortStatus@3(VAR DataMigrationStatus@1000 : Record 1799);
     BEGIN
       DataMigrationStatus.SETFILTER(
@@ -587,6 +590,7 @@
         ShowDataMigrationOverviewFromNotification(Notification);
     END;
 
+    [External]
     PROCEDURE CheckForEntitiesToBePosted@28() : Boolean;
     VAR
       DataMigrationStatus@1000 : Record 1799;
@@ -603,6 +607,7 @@
       UNTIL DataMigrationStatus.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE DestTableHasAnyTransactions@40(VAR DataMigrationStatus@1000 : Record 1799;VAR JournalBatchName@1004 : Code[10]) : Boolean;
     VAR
       GenJournalLine@1002 : Record 81;
@@ -655,6 +660,7 @@
       HYPERLINK(DataMigrationHelpTopicURLTxt);
     END;
 
+    [External]
     PROCEDURE GetDataMigrationHelpTopicURL@60() : Text;
     BEGIN
       EXIT(DataMigrationHelpTopicURLTxt)
@@ -680,6 +686,7 @@
         UNTIL MyNotifications.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InsertDefaultCustomerContactNotification@33(Enabled@1001 : Boolean);
     VAR
       MyNotifications@1000 : Record 1518;
@@ -688,6 +695,7 @@
         GetCustomerContactNotificationId,CustomerContactNotificationNameTxt,CustContactNotificationDescTxt,Enabled);
     END;
 
+    [External]
     PROCEDURE InsertDefaultVendorContactNotification@34(Enabled@1001 : Boolean);
     VAR
       MyNotifications@1000 : Record 1518;
@@ -696,6 +704,7 @@
         GetVendorContactNotificationId,VendorContactNotificationNameTxt,VendContactNotificationDescTxt,Enabled);
     END;
 
+    [External]
     PROCEDURE UpdateMigrationStatus@35(VAR DataMigrationStatus@1002 : Record 1799);
     VAR
       JobQueueEntry@1001 : Record 472;
@@ -714,6 +723,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CheckIfMigrationIsCompleted@21(CurrentDataMigrationStatus@1000 : Record 1799);
     VAR
       DataMigrationStatus@1001 : Record 1799;

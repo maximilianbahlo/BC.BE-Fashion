@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -318,6 +318,7 @@
       TempICDocDim.DELETEALL;
     END;
 
+    [External]
     PROCEDURE RecreateInboxTrans@1(OutboxTrans@1000 : Record 414);
     VAR
       ICInboxTrans@1001 : Record 418;
@@ -457,7 +458,6 @@
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnICInboxTransactionCreated@2(VAR ICInboxTransaction@1000 : Record 418;PartnerCompanyName@1001 : Text);
     BEGIN
     END;

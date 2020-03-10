@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,8 +42,8 @@
                 Name=GrossReq;
                 CaptionML=[DEU=Bruttobedarf;
                            ENU=Gross Requirement];
-                ToolTipML=[DEU=Gibt den abhängigen Bedarf plus unabhängigen Bedarf an. Der abhängige Bedarf stammt aus Fertigungsauftragskomponenten aller Status, Montageauftragskomponenten und Planzeilen. Der unabhängige Bedarf stammt aus Verkaufsaufträgen, Umlagerungsaufträgen, Serviceaufträgen, Projektaufgaben und Absatzplanung.;
-                           ENU=Specifies dependent demand plus independent demand. Dependent demand comes from production order components of all statuses, assembly order components, and planning lines. Independent demand comes from sales orders, transfer orders, service orders, job tasks, and production forecasts.];
+                ToolTipML=[DEU=Gibt den abhängigen Bedarf plus unabhängigen Bedarf an. Der abhängige Bedarf stammt aus Fertigungsauftragskomponenten aller Status, Montageauftragskomponenten und Planzeilen. Der unabhängige Bedarf stammt aus Verkaufsaufträgen, Umlagerungsaufträgen, Serviceaufträgen, Projektaufgaben und Bedarfsplanung.;
+                           ENU=Specifies dependent demand plus independent demand. Dependent demand comes from production order components of all statuses, assembly order components, and planning lines. Independent demand comes from sales orders, transfer orders, service orders, job tasks, and demand forecasts.];
                 ApplicationArea=#All;
                 DecimalPlaces=0:5;
                 SourceExpr=GrossReq;
@@ -117,7 +117,6 @@
                 ToolTipML=[DEU=Gibt das Ankunftsdatum einer eingehenden Beschaffung an, der die benötigte Menge zu einem späteren als dem Fälligkeitsdatum decken kann. Beachten Sie, dass für den Fall, dass die eingehende Beschaffung nur einen Teil der benötigten Menge abdeckt, die Menge nicht als verfügbar angesehen und das Feld dann kein Datum enthalten wird.;
                            ENU=Specifies the arrival date of an inbound supply that can cover the needed quantity on a date later than the due date. Note that if the inbound supply only covers parts of the needed quantity, it is not considered available and the field will not contain a date.];
                 ApplicationArea=#Basic,#Suite;
-                DecimalPlaces=0:5;
                 SourceExpr=EarliestAvailDate;
                 Editable=FALSE }
 

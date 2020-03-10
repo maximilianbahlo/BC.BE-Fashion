@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,7 @@
                       ActionContainerType=ActionItems }
       { 10      ;1   ;Action    ;
                       Name=Preview;
-                      CaptionML=[DEU=Seitenansicht;
+                      CaptionML=[DEU=Vorschau;
                                  ENU=Preview];
                       ToolTipML=[DEU=Testen Sie die Einrichtung des Währungswechselkurs-Diensts, um sicherzustellen, dass der Dienst funktioniert.;
                                  ENU=Test the setup of the currency exchange rate service to make sure the service is working.];
@@ -108,14 +108,14 @@
                            ENU=Specifies the setup of a service to update currency exchange rates.];
                 ApplicationArea=#Suite;
                 SourceExpr=Code;
-                Editable=EditableByNotEnabled }
+                Editable=NotEnabledAndCurrPageEditable }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einrichtung eines Diensts zum Aktualisieren von Wechselkursen an.;
                            ENU=Specifies the setup of a service to update currency exchange rates.];
                 ApplicationArea=#Suite;
                 SourceExpr=Description;
-                Editable=EditableByNotEnabled }
+                Editable=NotEnabledAndCurrPageEditable }
 
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Währungswechselkurs-Dienst aktiviert ist. Es kann jeweils nur ein Dienst aktiviert werden.;
@@ -123,7 +123,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr=Enabled;
                 OnValidate=BEGIN
-                             EditableByNotEnabled := NOT Enabled;
+                             NotEnabledAndCurrPageEditable := NOT Enabled AND CurrPage.EDITABLE;
+                             EnabledAndCurrPageEditable := Enabled AND CurrPage.EDITABLE;
                              CurrPage.UPDATE;
                            END;
                             }
@@ -131,7 +132,7 @@
     { 16  ;2   ;Field     ;
                 ApplicationArea=#Suite;
                 SourceExpr=ShowEnableWarning;
-                Enabled=NOT EditableByNotEnabled;
+                Enabled=EnabledAndCurrPageEditable;
                 Editable=false;
                 OnDrillDown=BEGIN
                               DrilldownCode;
@@ -151,7 +152,7 @@
                            ENU=Specifies if the currency exchange rate service is enabled. Only one service can be enabled at a time.];
                 ApplicationArea=#Suite;
                 SourceExpr=WebServiceURL;
-                Editable=EditableByNotEnabled;
+                Editable=NotEnabledAndCurrPageEditable;
                 MultiLine=Yes;
                 OnValidate=BEGIN
                              SetWebServiceURL(WebServiceURL);
@@ -164,14 +165,14 @@
                            ENU=Specifies the name of the service provider.];
                 ApplicationArea=#Suite;
                 SourceExpr="Service Provider";
-                Editable=EditableByNotEnabled }
+                Editable=NotEnabledAndCurrPageEditable }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die URL der Vertragsbedingungen des Dienstanbieters an.;
                            ENU=Specifies the URL of the service provider's terms of service.];
                 ApplicationArea=#Suite;
                 SourceExpr="Terms of Service";
-                Editable=EditableByNotEnabled }
+                Editable=NotEnabledAndCurrPageEditable }
 
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Webanforderungen im Zusammenhang mit dem Dienst protokolliert werden. Das Protokoll befindet sich im Temp-Ordner des Servers.;
@@ -179,13 +180,13 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Log Web Requests";
                 Visible=NOT IsSoftwareAsService;
-                Editable=EditableByNotEnabled }
+                Editable=NotEnabledAndCurrPageEditable }
 
     { 6   ;1   ;Part      ;
                 Name=SimpleDataExchSetup;
                 ApplicationArea=#Suite;
                 PagePartID=Page1265;
-                Editable=EditableByNotEnabled;
+                Editable=NotEnabledAndCurrPageEditable;
                 PartType=Page }
 
   }
@@ -194,9 +195,10 @@
     VAR
       TempXMLBuffer@1001 : TEMPORARY Record 1235;
       WebServiceURL@1000 : Text;
-      EditableByNotEnabled@1002 : Boolean;
+      NotEnabledAndCurrPageEditable@1002 : Boolean;
       EnabledWarningTok@1004 : TextConst 'DEU=Sie müssen den Dienst deaktivieren, bevor Sie Änderungen vornehmen können.;ENU=You must disable the service before you can make changes.';
       DisableEnableQst@1003 : TextConst 'DEU=Möchten Sie den Währungswechselkurs-Dienst deaktivieren?;ENU=Do you want to disable currency exchange rate service?';
+      EnabledAndCurrPageEditable@1009 : Boolean;
       IsSoftwareAsService@1008 : Boolean;
       ShowEnableWarning@1005 : Text;
       EnableServiceQst@1006 : TextConst '@@@="%1 = This Page Caption (Currency Exch. Rate Service)";DEU=%1 ist nicht aktiviert. Möchten Sie den Vorgang wirklich beenden?;ENU=The %1 is not enabled. Are you sure you want to exit?';
@@ -223,7 +225,8 @@
 
     LOCAL PROCEDURE UpdateBasedOnEnable@4();
     BEGIN
-      EditableByNotEnabled := NOT Enabled;
+      NotEnabledAndCurrPageEditable := NOT Enabled AND CurrPage.EDITABLE;
+      EnabledAndCurrPageEditable := Enabled AND CurrPage.EDITABLE;
       ShowEnableWarning := '';
       IF CurrPage.EDITABLE AND Enabled THEN
         ShowEnableWarning := EnabledWarningTok;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,FN12.00,SRT;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -81,6 +81,18 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Name }
 
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen in ISO 3166-1 definierten Ländercode mit zwei Buchstaben an.;
+                           ENU=Specifies a two-letter country code defined in ISO 3166-1.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="ISO Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine in ISO 3166-1 definierte Codezahl mit drei Ziffern an.;
+                           ENU=Specifies a three-digit code number defined in ISO 3166-1.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="ISO Numeric Code" }
+
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Format der Adresse an, die auf externen Belegen angezeigt wird. Verknüpfen Sie ein Adressformat mit einem Länder-/Regionscode, sodass externe Belege, die auf Karten oder Belegen mit diesem Länder-/Regionscode basieren, das angegebene Adressformat verwenden. HINWEIS: Wenn das Feld "Landkreis" ausgefüllt ist, dann wird der Landkreis über dem Land/der Region gedruckt, sofern Sie nicht die Option "Ort+Landkreis+Postleitzahl" auswählen.;
                            ENU=Specifies the format of the address that is displayed on external-facing documents. You link an address format to a country/region code so that external-facing documents based on cards or documents with that country/region code use the specified address format. NOTE: If the County field is filled in, then the county will be printed above the country/region unless you select the City+County+Post Code option.];
@@ -93,10 +105,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Contact Address Format" }
 
-    { 5079201;2;Field     ;
-                SourceExpr="ISO Code" }
-
     { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Bundesregion an.;
+                           ENU=Specifies the name of the county.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="County Name" }
 
@@ -118,25 +129,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Scheme" }
 
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Default Length Branch Code" }
-
-    { 5157803;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Default Length Account No." }
-
-    { 5157805;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Default Length IBAN" }
-
-    { 5157804;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="ISO Bank Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Reference Size" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -148,11 +140,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -161,31 +155,7 @@
   CODE
   {
 
-    PROCEDURE GetSelectionFilter_FN@5079201() : Text;
-    VAR
-      CountryRegion_LT@5079201 : Record 9;
-      SelectionFilterManagement_LC@5079200 : Codeunit 46;
     BEGIN
-      // BEDAV CLI 03.08.15..
-      CurrPage.SETSELECTIONFILTER(CountryRegion_LT);
-      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForCountryRegionCode_FN(CountryRegion_LT));
-      // ..BEDAV CLI 03.08.15
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.13   OPplus Granule
-                      - New Field added
-      -----------------------------------------------------
-      Fashion
-      BEDAV CLI 17.12.15 Fkt. GetSelectionFilter_FN
-      beterna ROP 27.06.18 #1139, Field "Reference Size"
-    }
     END.
   }
 }

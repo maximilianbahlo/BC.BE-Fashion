@@ -2,14 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     OnDelete=BEGIN
                DimMgt.DeleteDefaultDim(DATABASE::"Responsibility Center",Code);
+             END;
+
+    OnRename=BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::"Responsibility Center",xRec.Code,Code);
              END;
 
     CaptionML=[DEU=Zuständigkeitseinheitencode;
@@ -24,7 +28,7 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 3   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 4   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -33,6 +37,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -44,11 +52,19 @@
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=PLZ-Code;
                                                               ENU=Post Code] }
     { 7   ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 8   ;   ;Phone No.           ;Text30        ;ExtendedDatatype=Phone No.;
@@ -58,7 +74,7 @@
                                                               ENU=Fax No.] }
     { 10  ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 11  ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+    { 11  ;   ;Contact             ;Text100       ;CaptionML=[DEU=Kontakt;
                                                               ENU=Contact] }
     { 12  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
                                                    OnValidate=BEGIN

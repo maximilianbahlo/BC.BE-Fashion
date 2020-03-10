@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
                       CaptionML=[DEU=Logistik In&venturliste;
                                  ENU=Whse. P&hys. Inventory List];
                       ToolTipML=[DEU=Eine Liste der Zeilen, die Sie im Fenster "Logistik Inventur Buch.-Blatt" berechnet haben, anzeigen oder drucken. Diesen Bericht können Sie bei einer Inventurzählung verwenden, um die tatsächlich am Lager vorhandenen Mengen zu notieren und diese Werte mit den Werten zu vergleichen, die in der Anwendung erfasst sind.;
-                                 ENU=View or print the list of the lines that you have calculated in the Warehouse Pgysical Inventory Journal window. You can use this report during the physical inventory count to mark down actual quantities on hand in the warehouse and compare them to what is recorded in the program.];
+                                 ENU=View or print the list of the lines that you have calculated in the Warehouse Physical Inventory Journal window. You can use this report during the physical inventory count to mark down actual quantities on hand in the warehouse and compare them to what is recorded in the program.];
                       ApplicationArea=#Warehouse;
                       RunObject=Report 7307;
                       Image=Report }
@@ -164,7 +164,13 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7305;
                       Image=BinContent }
-      { 47      ;1   ;Action    ;
+      { 1900000012;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Referenzdaten;
+                                 ENU=Reference Data];
+                      Image=ReferenceData }
+      { 47      ;2   ;Action    ;
                       CaptionML=[DEU=Artikel;
                                  ENU=Items];
                       ToolTipML=[DEU=Detaillierte Informationen zu den Produkten, mit denen Sie handeln, anzeigen oder bearbeiten. Die Artikelkarte kann den Typ "Lagerbestand" oder "Dienst" aufweisen und damit angeben, ob es sich beim Artikel um eine physische Einheit oder eine Arbeitszeiteinheit handelt. Hier definieren Sie auch, ob Artikel im Lager oder in eingehenden Bestellungen automatisch für ausgehende Belege reserviert und ob Bedarfsverursacherverknüpfungen zwischen Nachfrage und Angebot zur Darstellung von Planungsaktionen erstellt werden sollen.;
@@ -172,7 +178,7 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 31;
                       Image=Item }
-      { 49      ;1   ;Action    ;
+      { 49      ;2   ;Action    ;
                       CaptionML=[DEU=Debitoren;
                                  ENU=Customers];
                       ToolTipML=[DEU=Detaillierte Informationen für die Debitoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Debitorenkarte dazugehörende Informationen öffnen, wie etwa Verkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die Sie gewähren, wenn bestimmte Bedingungen erfüllt werden.;
@@ -180,7 +186,7 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 22;
                       Image=Customer }
-      { 52      ;1   ;Action    ;
+      { 52      ;2   ;Action    ;
                       CaptionML=[DEU=Kreditoren;
                                  ENU=Vendors];
                       ToolTipML=[DEU=Detaillierte Informationen für die Kreditoren, mit denen Sie handeln, anzeigen oder bearbeiten. Sie können auf jeder Kreditorenkarte dazugehörende Informationen öffnen, wie etwa Einkaufsstatistik und laufende Bestellungen, sowie Sonderpreise und Zeilenrabatte definieren, die der Kreditor gewährt, wenn bestimmte Bedingungen erfüllt werden.;
@@ -188,21 +194,18 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 27;
                       Image=Vendor }
-      { 53      ;1   ;Action    ;
+      { 53      ;2   ;Action    ;
                       CaptionML=[DEU=Zusteller;
                                  ENU=Shipping Agents];
                       ToolTipML=[DEU=Die Liste der Zusteller anzeigen, die zum Warentransport verwendet werden.;
                                  ENU=View the list of shipping companies that you use to transport goods.];
                       ApplicationArea=#Warehouse;
                       RunObject=Page 428 }
-      { 2       ;1   ;Action    ;
-                      CaptionML=[DEU=Lagermitarbeiter;
-                                 ENU=Warehouse Employees];
-                      ToolTipML=[DEU=Zeigt die Lagermitarbeiter an, die im System vorhanden sind.;
-                                 ENU=View the warehouse employees that exist in the system.];
-                      ApplicationArea=#Warehouse;
-                      RunObject=Page 7348 }
-      { 55      ;1   ;Action    ;
+      { 12      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Buch.-Blätter;
+                                 ENU=Journals];
+                      Image=Journals }
+      { 55      ;2   ;Action    ;
                       Name=WhsePhysInvtJournals;
                       CaptionML=[DEU=Logistik Inventur Buch.-Blätter;
                                  ENU=Warehouse Physical Inventory Journals];
@@ -211,7 +214,7 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7329;
                       RunPageView=WHERE(Template Type=CONST(Physical Inventory)) }
-      { 3       ;1   ;Action    ;
+      { 3       ;2   ;Action    ;
                       Name=WhseItem Journals;
                       CaptionML=[DEU=Logistik Artikel Buch.-Blätter;
                                  ENU=Warehouse Item Journals];
@@ -220,16 +223,11 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7329;
                       RunPageView=WHERE(Template Type=CONST(Item)) }
-      { 56      ;1   ;Action    ;
-                      Name=PickWorksheets;
-                      CaptionML=[DEU=Kommissioniervorschläge;
-                                 ENU=Pick Worksheets];
-                      ToolTipML=[DEU="Kommissionierung von Artikeln planen und initialisieren. ";
-                                 ENU="Plan and initialize picks of items. "];
-                      ApplicationArea=#Warehouse;
-                      RunObject=Page 7346;
-                      RunPageView=WHERE(Template Type=CONST(Pick)) }
-      { 58      ;1   ;Action    ;
+      { 8       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Vorschlag;
+                                 ENU=Worksheet];
+                      Image=Worksheets }
+      { 58      ;2   ;Action    ;
                       Name=PutawayWorksheets;
                       CaptionML=[DEU=Einlagerungsvorschläge;
                                  ENU=Put-away Worksheets];
@@ -238,7 +236,7 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7346;
                       RunPageView=WHERE(Template Type=CONST(Put-away)) }
-      { 60      ;1   ;Action    ;
+      { 60      ;2   ;Action    ;
                       Name=MovementWorksheets;
                       CaptionML=[DEU=Lagerplatzumlag.-Vorschläge;
                                  ENU=Movement Worksheets];
@@ -247,8 +245,15 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 7346;
                       RunPageView=WHERE(Template Type=CONST(Movement)) }
-      { 1900000012;0 ;ActionContainer;
-                      ActionContainerType=ActivityButtons }
+      { 56      ;2   ;Action    ;
+                      Name=PickWorksheets;
+                      CaptionML=[DEU=Kommissioniervorschläge;
+                                 ENU=Pick Worksheets];
+                      ToolTipML=[DEU="Kommissionierung von Artikeln planen und initialisieren. ";
+                                 ENU="Plan and initialize picks of items. "];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 7346;
+                      RunPageView=WHERE(Template Type=CONST(Pick)) }
       { 57      ;1   ;ActionGroup;
                       CaptionML=[DEU=Registrierte Belege;
                                  ENU=Registered Documents];
@@ -342,32 +347,38 @@
     { 1900000008;0;Container;
                 ContainerType=RoleCenterArea }
 
-    { 1900724808;1;Group   }
+    { 7   ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page1457;
+                PartType=Page }
 
-    { 1901138408;2;Part   ;
+    { 1901138408;1;Part   ;
                 ApplicationArea=#Warehouse;
                 PagePartID=Page9056;
                 PartType=Page }
 
-    { 1905989608;2;Part   ;
+    { 1905989608;1;Part   ;
                 ApplicationArea=#Suite;
                 PagePartID=Page9152;
                 PartType=Page }
 
-    { 1900724708;1;Group   }
+    { 6   ;1   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9043;
+                PartType=Page }
 
-    { 1006;2   ;Part      ;
+    { 1006;1   ;Part      ;
                 ApplicationArea=#Warehouse;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
-    { 4   ;2   ;Part      ;
+    { 4   ;1   ;Part      ;
                 ApplicationArea=#Warehouse;
                 PagePartID=Page681;
                 PartType=Page }
 
-    { 1901377608;2;Part   ;
+    { 1901377608;1;Part   ;
                 ApplicationArea=#Warehouse;
                 PartType=System;
                 SystemPartID=MyNotes }

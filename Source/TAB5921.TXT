@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
                                                    OptionString=,Fault Area,Symptom Code }
     { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code] }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS

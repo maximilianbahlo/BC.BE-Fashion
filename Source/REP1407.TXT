@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,12 +21,6 @@
                DataItemTable=Table275;
                DataItemTableView=SORTING(Bank Account No.,Statement No.);
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 "Bank Account Statement Line"."Statement Amount",
-                                 "Bank Account Statement Line"."Applied Amount");
-                             END;
-
                ReqFilterFields=Bank Account No.,Statement No. }
 
     { 3   ;1   ;Column  ;ComanyName          ;
@@ -66,10 +60,6 @@
     { 3919;1   ;DataItem;                    ;
                DataItemTable=Table276;
                DataItemTableView=SORTING(Bank Account No.,Statement No.,Statement Line No.);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Statement Amount","Applied Amount");
-                             END;
-
                DataItemLink=Bank Account No.=FIELD(Bank Account No.),
                             Statement No.=FIELD(Statement No.) }
 

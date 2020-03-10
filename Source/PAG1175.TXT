@@ -1,0 +1,51 @@
+﻿OBJECT Page 1175 User Task Group
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzeraufgabengruppe;
+               ENU=User Task Group];
+    SourceTable=Table1175;
+    PageType=Document;
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                CaptionML=[DEU=Gruppencode;
+                           ENU=Group Code];
+                ToolTipML=[DEU=Gibt eine eindeutige ID für die Gruppe an.;
+                           ENU=Specifies a unique ID for the group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 3   ;1   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ToolTipML=[DEU=Gibt eine Beschreibung der Gruppe an.;
+                           ENU=Specifies a description of the group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 4   ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=User Task Group Code=FIELD(Code);
+                PagePartID=Page1176;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

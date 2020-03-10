@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -65,6 +65,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE BuildAddressFormat@1();
     VAR
       CustomAddressFormatLine@1000 : Record 726;
@@ -100,7 +101,7 @@
       EXIT(NOT CustomAddressFormatLine.ISEMPTY);
     END;
 
-    [Internal]
+    [External]
     PROCEDURE ShowCustomAddressFormatLines@3();
     VAR
       CustomAddressFormatLine@1001 : Record 726;
@@ -133,6 +134,7 @@
         CountryRegion.CreateAddressFormatLine("Country/Region Code",1,"Field ID","Line No.");
     END;
 
+    [External]
     PROCEDURE MoveLine@5(MoveBy@1000 : Integer);
     VAR
       CustomAddressFormat@1001 : Record 725;
@@ -147,6 +149,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupField@6();
     VAR
       CompanyInformation@1002 : Record 79;

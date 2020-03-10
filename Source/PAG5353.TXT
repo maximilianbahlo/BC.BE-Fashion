@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
                ENU=Sales Orders - Microsoft Dynamics 365 for Sales];
     ApplicationArea=#Suite;
     SourceTable=Table5353;
-    SourceTableView=WHERE(StateCode=FILTER(Submitted),
+    SourceTableView=WHERE(StateCode=FILTER(Submitted|Canceled),
                           LastBackofficeSubmit=FILTER(''));
     PageType=List;
     UsageCategory=Lists;

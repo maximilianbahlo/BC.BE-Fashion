@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -59,6 +59,7 @@
              END;
 
     OnRename=BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::Employee,xRec."No.","No.");
                "Last Modified Date Time" := CURRENTDATETIME;
                "Last Date Modified" := TODAY;
                UpdateSearchName;
@@ -104,7 +105,7 @@
 
                                                    CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Name] }
-    { 8   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 8   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 9   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -113,6 +114,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -123,6 +128,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -153,7 +162,9 @@
                                                               ENU=Alt. Address Start Date] }
     { 18  ;   ;Alt. Address End Date;Date         ;CaptionML=[DEU=Alt. Adresse Enddatum;
                                                               ENU=Alt. Address End Date] }
-    { 19  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+    { 19  ;   ;Picture             ;BLOB          ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Replaced by Image field;
+                                                   CaptionML=[DEU=Bild;
                                                               ENU=Picture];
                                                    SubType=Bitmap }
     { 20  ;   ;Birth Date          ;Date          ;CaptionML=[DEU=Geburtsdatum;
@@ -171,6 +182,10 @@
                                                                     ENU=" ,Female,Male"];
                                                    OptionString=[ ,Female,Male] }
     { 25  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 26  ;   ;Manager No.         ;Code20        ;TableRelation=Employee;
@@ -223,8 +238,10 @@
                                                    CaptionClass='1,1,2' }
     { 38  ;   ;Resource No.        ;Code20        ;TableRelation=Resource WHERE (Type=CONST(Person));
                                                    OnValidate=BEGIN
-                                                                IF ("Resource No." <> '') AND Res.WRITEPERMISSION THEN
-                                                                  EmployeeResUpdate.ResUpdate(Rec)
+                                                                IF ("Resource No." <> '') AND Res.WRITEPERMISSION THEN BEGIN
+                                                                  CheckIfAnEmployeeIsLinkedToTheResource("Resource No.");
+                                                                  EmployeeResUpdate.ResUpdate(Rec);
+                                                                END;
                                                               END;
 
                                                    CaptionML=[DEU=Ressourcennr.;
@@ -318,7 +335,9 @@
                                                               ENU=Balance];
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 60  ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
+    { 60  ;   ;SWIFT Code          ;Code20        ;TableRelation="SWIFT Code";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=SWIFT-Code;
                                                               ENU=SWIFT Code] }
     { 80  ;   ;Application Method  ;Option        ;CaptionML=[DEU=Ausgleichsmethode;
                                                               ENU=Application Method];
@@ -373,6 +392,7 @@
       Text000@1016 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
       BlockedEmplForJnrlErr@1001 : TextConst '@@@="%1 = employee no.";DEU=Sie können diesen Beleg nicht erstellen, weil die Ressource %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot create this document because employee %1 is blocked due to privacy.';
       BlockedEmplForJnrlPostingErr@1017 : TextConst '@@@="%1 = employee no.";DEU=Sie können diesen Beleg nicht buchen, weil der Mitarbeiter %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot post this document because employee %1 is blocked due to privacy.';
+      EmployeeLinkedToResourceErr@1018 : TextConst '@@@="%1 = employee no.";DEU=Sie können nicht mehrere Mitarbeiter mit der gleichen Ressource verknüpfen. Mitarbeiter %1 ist bereits mit dieser Ressource verknüpft.;ENU=You cannot link multiple employees to the same resource. Employee %1 is already linked to that resource.';
 
     [External]
     PROCEDURE AssistEdit@2() : Boolean;
@@ -409,6 +429,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE DisplayMap@7();
     VAR
       MapPoint@1001 : Record 800;
@@ -459,6 +480,16 @@
     [Integration]
     LOCAL PROCEDURE OnBeforeGetFullName@6(Employee@1000 : Record 5200;VAR NewFullName@1001 : Text[100];VAR Handled@1002 : Boolean);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckIfAnEmployeeIsLinkedToTheResource@10(ResourceNo@1000 : Code[20]);
+    VAR
+      Employee@1001 : Record 5200;
+    BEGIN
+      Employee.SETFILTER("No.",'<>%1',"No.");
+      Employee.SETRANGE("Resource No.",ResourceNo);
+      IF Employee.FINDFIRST THEN
+        ERROR(EmployeeLinkedToResourceErr,Employee."No.");
     END;
 
     BEGIN

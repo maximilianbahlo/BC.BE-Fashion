@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,6 +42,8 @@
         "Disposed FA" := SetDisposedFA("FA No.");
         "No. Series" := InsuranceJnlLine."Posting No. Series";
       END;
+
+      OnAfterCopyFromJnlLine(InsCoverageLedgEntry,InsuranceJnlLine);
     END;
 
     [External]
@@ -92,6 +94,11 @@
             UNTIL FADeprBook.NEXT = 0;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromJnlLine@5(VAR InsCoverageLedgerEntry@1000 : Record 5629;InsuranceJournalLine@1001 : Record 5635);
+    BEGIN
     END;
 
     BEGIN

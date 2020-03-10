@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       BusinessTypeTxt@1001 : TextConst '@@@={Locked};DEU=Business;ENU=Business';
       ShippingTypeTxt@1002 : TextConst '@@@={Locked};DEU=Shipping;ENU=Shipping';
 
+    [External]
     PROCEDURE UpdateCompanyBusinessProfileId@30(BusinessProfileId@1001 : Text[250]);
     VAR
       Company@1002 : Record 2000000006;
@@ -214,6 +215,7 @@
       GraphRecRef.SETTABLE(GraphBusinessProfile);
     END;
 
+    [External]
     PROCEDURE SyncFromGraphSynchronously@1();
     BEGIN
     END;

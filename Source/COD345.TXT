@@ -1,0 +1,56 @@
+﻿OBJECT Codeunit 345 Sales Line CaptionClass Mgmt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GlobalSalesHeader@1000 : Record 36;
+      GlobalField@1001 : Record 2000000041;
+
+    [External]
+    PROCEDURE GetSalesLineCaptionClass@9(VAR SalesLine@1000 : Record 37;FieldNumber@1001 : Integer) : Text;
+    BEGIN
+      IF (GlobalSalesHeader."Document Type" <> SalesLine."Document Type") OR (GlobalSalesHeader."No." <> SalesLine."Document No.") THEN
+        IF NOT GlobalSalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.") THEN
+          CLEAR(GlobalSalesHeader);
+      CASE FieldNumber OF
+        SalesLine.FIELDNO("No."):
+          EXIT(STRSUBSTNO('3,%1',GetFieldCaption(DATABASE::"Sales Line",FieldNumber)));
+        ELSE BEGIN
+          IF GlobalSalesHeader."Prices Including VAT" THEN
+            EXIT('2,1,' + GetFieldCaption(DATABASE::"Sales Line",FieldNumber));
+          EXIT('2,0,' + GetFieldCaption(DATABASE::"Sales Line",FieldNumber));
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFieldCaption@31(TableNumber@1001 : Integer;FieldNumber@1000 : Integer) : Text;
+    BEGIN
+      IF (GlobalField.TableNo <> TableNumber) OR (GlobalField."No." <> FieldNumber) THEN
+        GlobalField.GET(TableNumber,FieldNumber);
+      EXIT(GlobalField."Field Caption");
+    END;
+
+    [EventSubscriber(Table,36,OnAfterChangePricesIncludingVAT,"",Skip,Skip)]
+    LOCAL PROCEDURE SalesHeaderChangedPricesIncludingVAT@10(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      GlobalSalesHeader := SalesHeader;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

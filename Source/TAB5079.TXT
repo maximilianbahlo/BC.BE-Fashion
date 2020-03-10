@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -100,10 +100,12 @@
                                                    NotBlank=Yes }
     { 39  ;   ;Maintain Dupl. Search Strings;Boolean;
                                                    InitValue=Yes;
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 "Autosearch for Duplicates" := "Maintain Dupl. Search Strings";
                                                                 IF "Maintain Dupl. Search Strings" AND NOT xRec."Maintain Dupl. Search Strings" THEN
-                                                                  IF CONFIRM(DuplicateSearchQst) THEN
+                                                                  IF ConfirmManagement.ConfirmProcessUI(DuplicateSearchQst,TRUE) THEN
                                                                     REPORT.RUN(REPORT::"Generate Dupl. Search String");
                                                               END;
 
@@ -260,6 +262,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CreateExchangeAccountCredentials@5(VAR WebCredentials@1000 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.WebCredentials");
     VAR
       ServicePassword@1001 : Record 1261;

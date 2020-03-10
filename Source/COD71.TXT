@@ -2,15 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=39;
-    OnRun=BEGIN
-            IF CONFIRM(Text000,FALSE) THEN
+    OnRun=VAR
+            ConfirmManagement@1000 : Codeunit 27;
+          BEGIN
+            IF ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
               CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",Rec);
           END;
 

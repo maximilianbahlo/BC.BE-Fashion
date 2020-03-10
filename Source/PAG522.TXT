@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -572,6 +572,7 @@
       Show;
     END;
 
+    [External]
     PROCEDURE ApplyRec@5();
     VAR
       Applyrec@1000 : Record 32;

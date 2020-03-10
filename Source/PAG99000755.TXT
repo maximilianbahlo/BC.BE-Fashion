@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,11 @@
     SourceTable=Table99000754;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Fertigungsressource,Fertigungspersonal;
+                             ENU=production resource,production personnel];
     CardPageID=Work Center Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Arbeitsplatzgruppe;
+                                ENU=New,Process,Report,Work Center];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -45,7 +49,9 @@
                       RunObject=Page 99000784;
                       RunPageView=WHERE(Table Name=CONST(Work Center));
                       RunPageLink=No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 28      ;2   ;ActionGroup;
                       CaptionML=[DEU=Dimensionen;
                                  ENU=Dimensions];
@@ -60,7 +66,9 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(99000754),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 40      ;3   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       CaptionML=[DEU=Zuordnung für &markierte Datensätze;
@@ -68,13 +76,15 @@
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=DimensionSets;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  Work@1001 : Record 99000754;
                                  DefaultDimMultiple@1000 : Page 542;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(Work);
-                                 DefaultDimMultiple.SetMultiWorkCenter(Work);
+                                 DefaultDimMultiple.SetMultiRecord(Work,FIELDNO("No."));
                                  DefaultDimMultiple.RUNMODAL;
                                END;
                                 }
@@ -100,8 +110,9 @@
                                   Date Filter=FIELD(Date Filter),
                                   Work Shift Filter=FIELD(Work Shift Filter);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 21      ;1   ;ActionGroup;
                       CaptionML=[DEU=Pla&nung;
                                  ENU=Pla&nning];
@@ -341,11 +352,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

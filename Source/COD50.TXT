@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -50,7 +50,7 @@
       Company@1010 : Record 2000000006;
       PermissionManager@1002 : Codeunit 9002;
       RoleCenterNotificationMgt@1005 : Codeunit 1430;
-      ClientTypeManagement@1003 : Codeunit 4;
+      ClientTypeManagement@1003 : Codeunit 4030;
       IdentityManagement@1011 : Codeunit 9801;
       ThirtyDayTrialDialog@1001 : Page 9193;
       SuppressApprovalForTrial@1006 : Boolean;
@@ -78,7 +78,7 @@
           EXIT;
 
       IF NOT GUIALLOWED THEN BEGIN
-        IF CURRENTCLIENTTYPE IN [CLIENTTYPE::OData,CLIENTTYPE::ODataV4] THEN BEGIN
+        IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::OData,CLIENTTYPE::ODataV4] THEN BEGIN
           SuppressApprovalForTrial := FALSE;
           OnSuppressApprovalForTrial(SuppressApprovalForTrial);
           IF NOT SuppressApprovalForTrial THEN
@@ -87,7 +87,7 @@
         EXIT;
       END;
 
-      IF ClientTypeManagement.IsDeviceClientType THEN BEGIN
+      IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN BEGIN
         MESSAGE(CanNotOpenCompanyFromDevicelMsg,Company.Name);
         ChangeToEvaluationCompany;
         // Just to be sure that we do not save the Trial License State on the server side

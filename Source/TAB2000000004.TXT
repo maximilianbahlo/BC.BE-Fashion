@@ -20,7 +20,8 @@
                                                               ENU=Role ID] }
     { 2   ;   ;Name                ;Text30        ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Hash                ;Text250        }
+    { 3   ;   ;Hash                ;Text250       ;CaptionML=[DEU=Hash;
+                                                              ENU=Hash] }
   }
   KEYS
   {

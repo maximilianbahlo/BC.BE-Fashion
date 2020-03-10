@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,11 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Beschaffungsplanung,Nettobedarf,Prod.-Programmplanung;
+                             ENU=supply planning,mrp,mps];
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Vorbereiten,Zeile,Artikel,Artikelverfügbarkeit nach;
+                                ENU=New,Process,Report,Prepare,Line,Item,Item Availability by];
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
                BEGIN
@@ -77,7 +81,7 @@
                       ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=Dimensions;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -90,7 +94,9 @@
                       ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLines;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
                                END;
@@ -109,7 +115,9 @@
                       RunPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                                   Worksheet Batch Name=FIELD(Journal Batch Name),
                                   Worksheet Line No.=FIELD(Line No.);
-                      Image=Components }
+                      Promoted=Yes;
+                      Image=Components;
+                      PromotedCategory=Category6 }
       { 54      ;2   ;Action    ;
                       CaptionML=[DEU=Arbeits&plan;
                                  ENU=Ro&uting];
@@ -120,7 +128,9 @@
                       RunPageLink=Worksheet Template Name=FIELD(Worksheet Template Name),
                                   Worksheet Batch Name=FIELD(Journal Batch Name),
                                   Worksheet Line No.=FIELD(Line No.);
-                      Image=Route }
+                      Promoted=Yes;
+                      Image=Route;
+                      PromotedCategory=Category6 }
       { 49      ;2   ;ActionGroup;
                       CaptionML=[DEU=Artikelverfü&gbarkeit nach;
                                  ENU=&Item Availability by];
@@ -131,7 +141,9 @@
                       ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                                  ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Event;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByEvent)
                                END;
@@ -142,7 +154,9 @@
                       ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
                                  ENU=View the projected quantity of the item over time according to time periods, such as day, week, or month.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Period;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByPeriod)
                                END;
@@ -153,7 +167,9 @@
                       ToolTipML=[DEU=Zeigt die Varianten des Artikels an, oder ermöglicht deren Bearbeitung. Anstatt jede Farbe eines Artikels als separaten Artikel anzulegen, können Sie die verschiedenen Farben als Varianten des Artikels einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=ItemVariant;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByVariant)
                                END;
@@ -165,7 +181,9 @@
                       ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
                                  ENU=View the actual and projected quantity of the item per location.];
                       ApplicationArea=#Location;
+                      Promoted=Yes;
                       Image=Warehouse;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByLocation)
                                END;
@@ -176,7 +194,9 @@
                       ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
                                  ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
                       ApplicationArea=#Assembly;
+                      Promoted=Yes;
                       Image=BOMLevel;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByBOM)
                                END;
@@ -187,7 +207,9 @@
                       ToolTipML=[DEU=Ruft eine grafische Ansicht des voraussichtlichen Lagerbestands eines Artikels auf Grundlage künftiger Angebots- und Nachfrageereignisse mit oder ohne Planungsvorschläge ab. Das Ergebnis ist eine grafische Darstellung des Lagerprofils.;
                                  ENU=Get a graphical view of an item's projected inventory based on future supply and demand events, with or without planning suggestions. The result is a graphical representation of the inventory profile.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Timeline;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ShowTimeline(Rec);
                                END;
@@ -246,7 +268,7 @@
                       ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=CalculateRegenerativePlan;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  CalcPlan@1001 : Report 99001017;
                                BEGIN
@@ -332,7 +354,7 @@
                       ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=OrderTracking;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  TrackingForm@1001 : Page 99000822;
                                BEGIN
@@ -411,15 +433,6 @@
                 ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 96  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Aktion an, die unternommen werden soll, um die Bedarfssituation auszugleichen.;
@@ -586,8 +599,8 @@
                 SourceExpr="Original Quantity" }
 
     { 21  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Bestellvorschlagszeile ein Prod.-Programmplanungsauftrag ist, d. h., ob sie entweder mit einem Absatzplan oder einem Verkaufsauftrag verbunden ist.;
-                           ENU=Specifies whether the requisition worksheet line is an MPS order, that is, whether it is linked to a production forecast or a sales order.];
+                ToolTipML=[DEU=Gibt an, ob die Bestellvorschlagszeile ein Masterproduktionsplanungsauftrag ist, d. h., ob sie entweder mit einem Bedarfsplan oder einem Verkaufsauftrag verbunden ist.;
+                           ENU=Specifies whether the requisition worksheet line is an MPS order, that is, whether it is linked to a demand forecast or a sales order.];
                 ApplicationArea=#Planning;
                 SourceExpr="MPS Order" }
 
@@ -749,11 +762,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -768,7 +783,7 @@
       PlanningWkshManagement@1002 : Codeunit 99000812;
       ItemAvailFormsMgt@1008 : Codeunit 353;
       CurrentWkshBatchName@1003 : Code[10];
-      ItemDescription@1004 : Text[50];
+      ItemDescription@1004 : Text[100];
       RoutingDescription@1005 : Text[50];
       ShortcutDimCode@1006 : ARRAY [8] OF Code[20];
       OpenedFromBatch@1007 : Boolean;

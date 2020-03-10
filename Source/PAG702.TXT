@@ -1,0 +1,253 @@
+﻿OBJECT Page 702 Merge Duplicate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dublette zusammenführen;
+               ENU=Merge Duplicate];
+    SaveValues=No;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table64;
+    DataCaptionExpr="Table Name";
+    PageType=Card;
+    SourceTableTemporary=Yes;
+    ShowFilter=No;
+    ActionList=ACTIONS
+    {
+      { 7       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      Name=Merge;
+                      CaptionML=[DEU=Zusammenführen;
+                                 ENU=Merge];
+                      ToolTipML=[DEU=Entfernen Sie den doppelten Datensatz, und weisen Sie die zugehörigen Datensätze dem aktuellen Datensatz zu.;
+                                 ENU=Remove the duplicate record and reassign the related records to the current record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=NOT ShowRecID;
+                      PromotedIsBig=Yes;
+                      Image=ItemSubstitution;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 IF Merge THEN BEGIN
+                                   CurrPage.CLOSE;
+                                   MESSAGE(RecordMergedMsg,"Table Name",Duplicate,Current);
+                                 END;
+                               END;
+                                }
+      { 11      ;1   ;Action    ;
+                      Name=Remove Duplicate;
+                      CaptionML=[DEU=Dublette entfernen;
+                                 ENU=Remove Duplicate];
+                      ToolTipML=[DEU=Kopieren Sie die ausgewählten Felder aus dem doppelten Datensatz in den aktuellen Datensatz, und entfernen Sie dann den doppelten Datensatz.;
+                                 ENU=Copy the selected fields from the duplicate record to the current record and then remove the duplicate record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=ShowRecID;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 IF RemoveConflictingRecord THEN BEGIN
+                                   ConflictResolved := TRUE;
+                                   CurrPage.CLOSE;
+                                 END;
+                               END;
+                                }
+      { 16      ;1   ;Action    ;
+                      Name=Rename Duplicate;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dublette umbenennen;
+                                 ENU=Rename Duplicate];
+                      ToolTipML=[DEU=Benennen Sie den doppelten Datensatz um, um ihn nach der Zusammenführung der übergeordneten Datensätze zu behalten. Um diese Aktion zu ermöglichen, ändern Sie den alternativen Wert von einem der primären Felder.;
+                                 ENU=Rename the duplicate record to keep it after the merge of the parental records. To enable this action, modify the alternate value of one of the primary fields.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=ShowRecID;
+                      PromotedIsBig=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 IF RenameConflictingRecord THEN BEGIN
+                                   ConflictResolved := TRUE;
+                                   CurrPage.CLOSE;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Wählen Sie einen Datensatz für das Zusammenführen aus.;
+                           ENU=Choose a record to merge with.];
+                Visible=NOT ShowRecID;
+                GroupType=Group }
+
+    { 15  ;2   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Beim Zusammenführen werden zwei Datensätze zu einem zusammengeführt.;
+                                     ENU=When merging, two records are combined into one.] }
+
+    { 17  ;2   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Überprüfen Sie vor dem Zusammenführen, welche Feldwerte Sie behalten oder außer Kraft setzen möchten. Die Zusammenführung kann nicht rückgängig gemacht werden.;
+                                     ENU=Before merging, review which field values you want to keep or override. The merge action cannot be undone.] }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Current;
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Zusammenführen mit;
+                           ENU=Merge with];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Duplicate;
+                OnValidate=BEGIN
+                             ShowLines;
+                           END;
+                            }
+
+    { 12  ;1   ;Group     ;
+                CaptionML=[DEU=In Konflikt stehende Datensätze;
+                           ENU=Conflicting Records];
+                Visible=ShowRecID;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Überprüfen Sie vor dem Umbenennen oder Entfernen des in Konflikt stehenden Datensatzes, welche Feldwerte Sie beibehalten oder außer Kraft setzen möchten.;
+                                     ENU=Before renaming or removing the conflicting record, review which field values you want to keep or override.] }
+
+    { 18  ;2   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Diese Aktion kann nicht rückgängig gemacht werden.;
+                                     ENU=This action cannot be undone.] }
+
+    { 13  ;2   ;Field     ;
+                Name=CurrentRecID;
+                CaptionML=[DEU=Aktuell;
+                           ENU=Current];
+                ToolTipML=[DEU=Gibt die Werte in den Feldern des Primärschlüssels des aktuellen Datensatzes an.;
+                           ENU=Specifies the values in the fields of the primary key of the current record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetPK("Current Record ID");
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                Name=DuplicateRecID;
+                CaptionML=[DEU=Steht im Konflikt mit;
+                           ENU=Conflicts With];
+                ToolTipML=[DEU=Gibt die Werte in den Feldern des Primärschlüssels des doppelten Datensatzes an.;
+                           ENU=Specifies the values in the fields of the primary key of the duplicate record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetPK("Duplicate Record ID");
+                Editable=FALSE }
+
+    { 9   ;1   ;Group     ;
+                CaptionML=[DEU=Zu behebende Konflikte;
+                           ENU=Conflicts to Resolve];
+                Visible=Conflicts > 0;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 10  ;2   ;Field     ;
+                Name=Conflicts;
+                ToolTipML=[DEU=Gibt die Anzahl der Konflikte an, die das Zusammenführen verhindern.;
+                           ENU=Specifies the number of conflicts that prevent the merge.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetConflictsMsg;
+                Editable=FALSE;
+                Style=Unfavorable;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              ShowConflicts;
+                              CurrPage.UPDATE(FALSE);
+                            END;
+
+                ShowCaption=No }
+
+    { 6   ;1   ;Part      ;
+                Name=Fields;
+                CaptionML=[DEU=Wählen Sie die Feldwerte, die Sie behalten oder außer Kraft setzen möchten.;
+                           ENU=Choose field values to keep or override.];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page703;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 3   ;1   ;Part      ;
+                Name=Tables;
+                CaptionML=[DEU=Zugehörige Tabellen;
+                           ENU=Related Tables];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page703;
+                Visible=NOT ShowRecID;
+                Editable=FALSE;
+                PartType=Page;
+                ShowFilter=No }
+
+  }
+  CODE
+  {
+    VAR
+      RecordMergedMsg@1001 : TextConst '@@@="%1 - table name (Customer/Vendor); %2 - Duplicate value; %3 - new kew value";DEU=%1 %2 wurde mit %1 %3 zusammengeführt.;ENU=%1 %2 has been merged to %1 %3.';
+      ShowRecID@1000 : Boolean;
+      ConflictResolved@1002 : Boolean;
+
+    PROCEDURE IsConflictResolved@4() : Boolean;
+    BEGIN
+      EXIT(ConflictResolved);
+    END;
+
+    LOCAL PROCEDURE GetPK@5(RecordID@1000 : RecordID) PrimaryKey : Text;
+    BEGIN
+      PrimaryKey := FORMAT(RecordID);
+      PrimaryKey := COPYSTR(PrimaryKey,STRPOS(PrimaryKey,': ') + 2);
+    END;
+
+    [External]
+    PROCEDURE Set@1(MergeDuplicatesBuffer@1000 : Record 64);
+    BEGIN
+      Rec := MergeDuplicatesBuffer;
+      INSERT;
+      ShowRecID := FALSE;
+    END;
+
+    [External]
+    PROCEDURE SetConflict@2(MergeDuplicatesConflict@1000 : Record 66);
+    BEGIN
+      InsertFromConflict(MergeDuplicatesConflict);
+      ShowRecID := TRUE;
+      ShowLines;
+    END;
+
+    LOCAL PROCEDURE ShowLines@3();
+    VAR
+      TempMergeDuplicatesLineBuffer@1001 : TEMPORARY Record 65;
+      TempMergeDuplicatesConflict@1000 : TEMPORARY Record 66;
+    BEGIN
+      GetLines(TempMergeDuplicatesLineBuffer,TempMergeDuplicatesConflict);
+      TempMergeDuplicatesLineBuffer.SETCURRENTKEY("In Primary Key");
+      TempMergeDuplicatesLineBuffer.SETRANGE(Type,TempMergeDuplicatesLineBuffer.Type::Field);
+      CurrPage.Fields.PAGE.Set(TempMergeDuplicatesLineBuffer);
+      TempMergeDuplicatesLineBuffer.SETRANGE(Type,TempMergeDuplicatesLineBuffer.Type::Table);
+      CurrPage.Tables.PAGE.Set(TempMergeDuplicatesLineBuffer);
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

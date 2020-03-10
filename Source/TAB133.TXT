@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -236,6 +236,7 @@
       EXIT(CODEUNIT.RUN(CODEUNIT::"Import Attachment - Inc. Doc.",Rec));
     END;
 
+    [Internal]
     PROCEDURE Export@3(DefaultFileName@1003 : Text;ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;
@@ -297,6 +298,7 @@
       IncomingDocumentAttachment.MODIFYALL(Default,FALSE);
     END;
 
+    [Internal]
     PROCEDURE SendToOCR@14();
     VAR
       IncomingDocument@1000 : Record 130;
@@ -329,7 +331,6 @@
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnAttachBinaryFile@16();
     BEGIN
     END;
@@ -369,6 +370,7 @@
       ExtractHeaderFields(XMLRootNode,IncomingDocument);
     END;
 
+    [Internal]
     PROCEDURE ExtractHeaderFields@5(VAR XMLRootNode@1008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR IncomingDocument@1003 : Record 130);
     VAR
       TempFieldBuffer@1001 : TEMPORARY Record 8450;
@@ -575,6 +577,7 @@
       TempFieldBuffer.INSERT;
     END;
 
+    [External]
     PROCEDURE SendNotifActionCompleted@162();
     VAR
       Notification@1000 : Notification;

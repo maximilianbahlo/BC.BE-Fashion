@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableType=MicrosoftGraph;
+    ReplicateData=No;
     CaptionML=[DEU=O365-Verkaufsdiagramm;
                ENU=O365 Sales Graph];
   }
@@ -69,11 +70,12 @@
       InvalidComponentErr@1000 : TextConst 'DEU=Komponente sollte Rechnung sein.;ENU=Component should be Invoice.';
       InvalidSchemaErr@1001 : TextConst 'DEU=Ein nicht unterstütztes Schema wurde angegeben.;ENU=An unsupported schema was specified.';
       InvalidTypeErr@1005 : TextConst 'DEU=Der angegebene Typ ist für diese Anfrage nicht gültig.;ENU=The specified type is not valid for the request.';
-      NotInvoicingErr@1006 : TextConst 'DEU=Der angegebene Tenant ist kein Fakturierungstenant.;ENU=The specified tenant is not an Invoicing tenant.';
+      NotInvoicingErr@1006 : TextConst 'DEU=Der angegebene Tenant ist kein Invoicing-Tenant.;ENU=The specified tenant is not an Invoicing tenant.';
       SupportedSchemaTxt@1003 : TextConst '@@@={Locked};DEU=InvoiceV1;ENU=InvoiceV1';
       ComponentTxt@1004 : TextConst '@@@={Locked};DEU=Invoice;ENU=Invoice';
       RefreshTypeTxt@1002 : TextConst '@@@={Locked};DEU=Refresh;ENU=Refresh';
 
+    [External]
     PROCEDURE Initialize@1();
     BEGIN
       INIT;
@@ -82,6 +84,7 @@
       ActivityDate := FORMAT(CURRENTDATETIME,0,9);
     END;
 
+    [Internal]
     PROCEDURE SetEmployeeIdToCurrentUser@4();
     VAR
       AzureADUserManagement@1000 : Codeunit 9010;
@@ -89,6 +92,7 @@
       EmployeeId := AzureADUserManagement.GetUserObjectId(USERSECURITYID);
     END;
 
+    [External]
     PROCEDURE ParseRefresh@2();
     VAR
       O365SalesInitialSetup@1000 : Record 2110;

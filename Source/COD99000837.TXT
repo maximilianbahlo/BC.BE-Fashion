@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
       Text008@1022 : TextConst 'DEU=%1 %2 %3 und Komponenten davon weisen Artikelverfolgung auf. Trotzdem löschen?;ENU=The %1 %2 %3 and its components have item tracking. Do you want to delete them anyway?';
 
     [External]
-    PROCEDURE CreateReservation@1(VAR ProdOrderLine@1000 : Record 5406;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
+    PROCEDURE CreateReservation@1(VAR ProdOrderLine@1000 : Record 5406;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN

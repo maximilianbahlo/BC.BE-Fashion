@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,10 @@
                DimMgt.DeleteDefaultDim(DATABASE::"Customer Template",Code);
              END;
 
+    OnRename=BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::"Customer Template",xRec.Code,Code);
+             END;
+
     ReplicateData=No;
     CaptionML=[DEU=Debitorenvorlage;
                ENU=Customer Template];
@@ -31,7 +35,7 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 15  ;   ;Territory Code      ;Code10        ;TableRelation=Territory;
                                                    CaptionML=[DEU=Gebietscode;
@@ -130,6 +134,12 @@
       DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
       DimMgt.SaveDefaultDim(DATABASE::"Customer Template",Code,FieldNumber,ShortcutDimCode);
       MODIFY;
+    END;
+
+    PROCEDURE CopyTemplate@2(VAR SourceCustomerTemplate@1000 : Record 5105);
+    BEGIN
+      TRANSFERFIELDS(SourceCustomerTemplate,FALSE);
+      MODIFY(TRUE);
     END;
 
     BEGIN

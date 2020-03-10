@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -131,7 +131,7 @@
                                                               ENU=Code Caption] }
     { 4   ;   ;Filter Caption      ;Text80        ;CaptionML=[DEU=Filter Caption;
                                                               ENU=Filter Caption] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 6   ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
                                                               ENU=Blocked] }
@@ -425,14 +425,14 @@
     END;
 
     [External]
-    PROCEDURE GetMLCodeCaption@4(LanguageID@1000 : Integer) : Text[30];
+    PROCEDURE GetMLCodeCaption@4(LanguageID@1000 : Integer) : Text[80];
     BEGIN
       GetDimTrans(LanguageID);
       EXIT(DimTrans."Code Caption");
     END;
 
     [External]
-    PROCEDURE GetMLFilterCaption@5(LanguageID@1000 : Integer) : Text[30];
+    PROCEDURE GetMLFilterCaption@5(LanguageID@1000 : Integer) : Text[80];
     BEGIN
       GetDimTrans(LanguageID);
       EXIT(DimTrans."Filter Caption");

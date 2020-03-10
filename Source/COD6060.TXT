@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,16 +20,32 @@
   {
     VAR
       SourceProduct@1001 : Text;
+      FailedToProcessRequestErr@1023 : TextConst 'DEU=Die Anforderung konnte aufgrund eines unerwarteten Fehlers nicht verarbeitet werden.;ENU=The request could not be processed due to an unexpected error.';
       FailedCreatingIRErr@1011 : TextConst 'DEU=Fehler beim Erstellen der Integration Runtime.;ENU=Failed to create your integration runtime.';
       FailedDisableReplicationErr@1010 : TextConst 'DEU=Fehler beim Deaktivieren der Replikation.;ENU=Failed to disable replication.';
       FailedEnableReplicationErr@1009 : TextConst 'DEU=Fehler beim Aktivieren Ihrer Replikation.\\Stellen Sie sicher, dass die Integration Runtime verbunden ist, und versuchen Sie es erneut.;ENU=Failed to enable your replication.\\Make sure your integration runtime is successfully connected and try again.';
-      FailedGettingErrorsErr@1000 : TextConst 'DEU=Fehler beim Abrufen der Replikationsausführungsfehler.;ENU=Failed to retrieve the replication run errors.';
+      FailedGettingStatusErr@1000 : TextConst 'DEU=Fehler beim Abrufen des Replikationsausführungsstatus.;ENU=Failed to retrieve the replication run status.';
       FailedGettingIRKeyErr@1008 : TextConst 'DEU=Fehler beim Abrufen Ihres Integration Runtime-Schlüssels. Versuchen Sie es erneut.;ENU=Failed to get your integration runtime key. Please try again.';
+      FailedGettingVersionInformationErr@1026 : TextConst 'DEU=Fehler beim Abrufen der Versionsinformationen. Bitte versuchen Sie es erneut.;ENU=Failed to get the version information. Please try again.';
+      FailedPreparingTablesErr@1022 : TextConst 'DEU=Fehler beim Vorbereiten der Tabellen für die Replikation. Weitere Informationen erhalten Sie Hilfedokument.;ENU=Failed to prepare tables for replication. See the help document for more information.';
       FailedRegeneratingIRKeyErr@1005 : TextConst 'DEU=Fehler beim erneuten Erstellen Ihres Integration Runtime-Schlüssels. Versuchen Sie es erneut.;ENU=Failed to regenerate your integration runtime key. Please try again.';
       FailedRunReplicationErr@1004 : TextConst 'DEU=Fehler beim Auslösen der Replikation. Versuchen Sie es erneut.;ENU=Failed to trigger replication. Please try again.';
+      FailedRunUpgradeErr@1025 : TextConst 'DEU=Fehler beim Auslösen des Upgrades. Versuchen Sie es erneut.;ENU=Failed to trigger upgrade. Please try again.';
       FailedSetRepScheduleErr@1013 : TextConst 'DEU=Fehler beim Festlegen des Replikationszeitplans. Versuchen Sie es erneut.;ENU=Failed to set the replication schedule. Please try again.';
       CompletedTxt@1003 : TextConst '@@@={Locked};DEU=Completed;ENU=Completed';
       FailedTxt@1002 : TextConst '@@@={Locked};DEU=Failed;ENU=Failed';
+      InvalidProductErr@1006 : TextConst 'DEU=Das angegebene Produkt in der Anforderung ist ungültig.;ENU=The product specified in the request is invalid.';
+      InvalidRunIdErr@1024 : TextConst 'DEU=Die angegebene Replikationsausführung wurde nicht gefunden.;ENU=The specified replication run could not be found.';
+      InvalidTenantErr@1007 : TextConst 'DEU=Der in der Anforderung angegebene Tenant ist für die Anforderung ungültig.;ENU=The tenant specified in the request is invalid for the request.';
+      InvalidIntegrationRuntimeNameErr@1012 : TextConst 'DEU=Der angegebene Name der Integration Runtime ist ungültig.;ENU=The integration runtime name specified is invalid.';
+      NoIntegrationRuntimeErr@1014 : TextConst 'DEU=Der Tenant wurde nicht für die Verwendung einer Integration Runtime konfiguriert.;ENU=The tenant is not configured to use an integration runtime.';
+      PrepareServersFailureErr@1015 : TextConst 'DEU=Fehler beim Vorbereiten der Systeme für die Replikation.;ENU=Failed to prepare the systems for replication.';
+      ReplicationNotEnabledErr@1016 : TextConst 'DEU=Die angeforderte Aktion kann nicht ausgeführt werden, da die Datenreplikation zwischen lokalen und Cloudbereitstellungen nicht eingerichtet wurde. Wenden Sie sich an den Administrator.;ENU=Cannot perform the requested action because replication of data between on-premises and the cloud has not been set up. Please contact your administrator.';
+      SelfHostedIRNotFoundErr@1017 : TextConst 'DEU=Die selbstgehostete Integration Runtime wurde nicht gefunden. Stellen Sie sicher, dass die selbstgehostete Integration Runtime ausgeführt wird und verbunden ist.;ENU=Could not find the self-hosted integration runtime. Please ensure the self-hosted integration runtime is running and connected.';
+      ConnectionStringFailureErr@1018 : TextConst 'DEU=Die Verbindungszeichenfolge ist ungültig.;ENU=The connection string is invalid.';
+      SqlTimeoutErr@1021 : TextConst 'DEU=Timeout beim Herstellen der Verbindung mit der angegebenen SQL Server-Instanz.;ENU=The server timed out while attempting to connect to the specified SQL server.';
+      TooManyReplicationRunsErr@1019 : TextConst 'DEU=Die Replikation kann nicht gestartet werden, da bereits eine Replikation ausgeführt wird. Bitte versuchen Sie es zu einem späteren Zeitpunkt erneut.;ENU=Cannot start replication because a replication is currently in progress. Please try again at a later time.';
+      NoAdfCapacityErr@1020 : TextConst 'DEU=Die intelligente Cloud kann vorübergehend keine Anfragen verarbeiten. Bitte versuchen Sie es zu einem späteren Zeitpunkt erneut.;ENU=The Intelligent Cloud is temporarily unable to process your request. Please try again at a later time.';
 
     PROCEDURE Initialize@10(SourceProductId@1000 : Text);
     BEGIN
@@ -46,8 +62,7 @@
       IF NOT TryCreateIntegrationRuntime(InstanceId) THEN
         ERROR(FailedCreatingIRErr);
 
-      IF RetryGetStatus(InstanceId,JsonOutput) = FailedTxt THEN
-        ERROR(FailedCreatingIRErr);
+      RetryGetStatus(InstanceId,FailedCreatingIRErr,JsonOutput);
 
       JSONManagement.InitializeObject(JsonOutput);
       JSONManagement.GetStringPropertyValueByName('Name',RuntimeName);
@@ -62,8 +77,7 @@
       IF NOT TryDisableReplication(InstanceId) THEN
         ERROR(FailedDisableReplicationErr);
 
-      IF RetryGetStatus(InstanceId,Output) = FailedTxt THEN
-        ERROR(FailedDisableReplicationErr);
+      RetryGetStatus(InstanceId,FailedDisableReplicationErr,Output);
 
       EnableIntelligentCloud(FALSE);
     END;
@@ -76,16 +90,21 @@
       ClientState@1005 : Text[50];
       InstanceId@1006 : Text;
       Output@1007 : Text;
+      ServiceNotificationUrl@1009 : Text;
+      ServiceSubscriptionId@1010 : Text[150];
+      ServiceClientState@1011 : Text[50];
     BEGIN
-      OnBeforeEnableReplication(SourceProduct,NotificationUrl,SubscriptionId,ClientState);
+      OnBeforeEnableReplication(
+        SourceProduct,NotificationUrl,SubscriptionId,ClientState,
+        ServiceNotificationUrl,ServiceSubscriptionId,ServiceClientState);
 
       IF NOT TryEnableReplication(
-           InstanceId,OnPremConnectionString,DatabaseConfiguration,IntegrationRuntimeName,NotificationUrl,ClientState,SubscriptionId)
+           InstanceId,OnPremConnectionString,DatabaseConfiguration,IntegrationRuntimeName,NotificationUrl,ClientState,
+           SubscriptionId,ServiceNotificationUrl,ServiceClientState,ServiceSubscriptionId)
       THEN
         ERROR(FailedEnableReplicationErr);
 
-      IF RetryGetStatus(InstanceId,Output) = FailedTxt THEN
-        ERROR(FailedEnableReplicationErr);
+      RetryGetStatus(InstanceId,FailedEnableReplicationErr,Output);
 
       EnableIntelligentCloud(TRUE);
       PermissionManager.ResetUsersToIntelligentCloudUserGroup;
@@ -100,38 +119,73 @@
       IF NOT TryGetIntegrationRuntimeKeys(InstanceId) THEN
         ERROR(FailedGettingIRKeyErr);
 
-      IF RetryGetStatus(InstanceId,JsonOutput) = FailedTxt THEN
-        ERROR(FailedGettingIRKeyErr);
+      RetryGetStatus(InstanceId,FailedGettingIRKeyErr,JsonOutput);
 
       JSONManagement.InitializeObject(JsonOutput);
       JSONManagement.GetStringPropertyValueByName('PrimaryKey',PrimaryKey);
       JSONManagement.GetStringPropertyValueByName('SecondaryKey',SecondaryKey);
     END;
 
-    PROCEDURE GetReplicationRunErrors@3(RunId@1000 : Text;VAR Errors@1001 : Text);
+    PROCEDURE GetReplicationRunStatus@3(RunId@1000 : Text;VAR Status@1005 : Text;VAR Errors@1001 : Text);
     VAR
       JSONManagement@1004 : Codeunit 5459;
       InstanceId@1002 : Text;
       JsonOutput@1003 : Text;
+      TempError@1007 : Text;
+      TempMessage@1008 : Text;
+      i@1006 : Integer;
     BEGIN
-      IF NOT TryGetReplicationRunErrors(InstanceId,RunId) THEN
-        ERROR(FailedGettingErrorsErr);
+      IF NOT TryGetReplicationRunStatus(InstanceId,RunId) THEN
+        ERROR(FailedGettingStatusErr);
 
-      IF RetryGetStatus(InstanceId,JsonOutput) = FailedTxt THEN
-        ERROR(FailedGettingErrorsErr);
+      RetryGetStatus(InstanceId,FailedGettingStatusErr,JsonOutput);
 
       JSONManagement.InitializeObject(JsonOutput);
+      JSONManagement.GetStringPropertyValueByName('Status',Status);
       JSONManagement.GetStringPropertyValueByName('Errors',Errors);
       JSONManagement.InitializeObject(Errors);
       JSONManagement.GetArrayPropertyValueAsStringByName('$values',Errors);
       JSONManagement.InitializeCollection(Errors);
-      IF JSONManagement.GetCollectionCount = 1 THEN
-        JSONManagement.GetObjectFromCollectionByIndex(Errors,0)
+
+      Errors := '';
+      FOR i := 0 TO JSONManagement.GetCollectionCount - 1 DO BEGIN
+        JSONManagement.GetObjectFromCollectionByIndex(TempError,i);
+
+        // Check if the error contains an error code and fetch the message
+        TempMessage := GetErrorMessage(TempError);
+        IF TempMessage = '' THEN
+          TempMessage := TempError;
+
+        Errors += TempMessage + '\';
+      END;
+      Errors := DELCHR(Errors,'>','\');
     END;
 
     PROCEDURE GetRequestStatus@11(RequestTrackingId@1000 : Text;VAR JsonOutput@1001 : Text) Status : Text;
     BEGIN
       OnGetRequestStatus(RequestTrackingId,JsonOutput,Status);
+    END;
+
+    PROCEDURE GetVersionInformation@44(VAR DeployedVersion@1005 : Text;VAR LatestVersion@1001 : Text);
+    VAR
+      JSONManagement@1004 : Codeunit 5459;
+      InstanceId@1002 : Text;
+      JsonOutput@1003 : Text;
+    BEGIN
+      IF NOT TryGetVersionInformation(InstanceId) THEN
+        ERROR(FailedGettingVersionInformationErr);
+
+      RetryGetStatus(InstanceId,FailedGettingVersionInformationErr,JsonOutput);
+
+      JSONManagement.InitializeObject(JsonOutput);
+      JSONManagement.GetStringPropertyValueByName('DeployedVersion',DeployedVersion);
+      JSONManagement.GetStringPropertyValueByName('LatestVersion',LatestVersion);
+    END;
+
+    PROCEDURE PrepareTablesForReplication@35();
+    BEGIN
+      IF NOT TryPrepareTablesForReplication THEN
+        ERROR(FailedPreparingTablesErr);
     END;
 
     PROCEDURE RegenerateIntegrationRuntimeKeys@25(VAR PrimaryKey@1000 : Text;VAR SecondaryKey@1001 : Text);
@@ -143,8 +197,7 @@
       IF NOT TryRegenerateIntegrationRuntimeKeys(InstanceId) THEN
         ERROR(FailedRegeneratingIRKeyErr);
 
-      IF RetryGetStatus(InstanceId,JsonOutput) = FailedTxt THEN
-        ERROR(FailedRegeneratingIRKeyErr);
+      RetryGetStatus(InstanceId,FailedRegeneratingIRKeyErr,JsonOutput);
 
       JSONManagement.InitializeObject(JsonOutput);
       JSONManagement.GetStringPropertyValueByName('PrimaryKey',PrimaryKey);
@@ -168,11 +221,21 @@
       IF NOT TryRunReplication(InstanceId) THEN
         ERROR(FailedRunReplicationErr);
 
-      IF RetryGetStatus(InstanceId,JsonOutput) = FailedTxt THEN
-        ERROR(FailedRunReplicationErr);
+      RetryGetStatus(InstanceId,FailedRunReplicationErr,JsonOutput);
 
       JSONManagement.InitializeObject(JsonOutput);
       JSONManagement.GetStringPropertyValueByName('RunId',RunId);
+    END;
+
+    PROCEDURE RunUpgrade@43();
+    VAR
+      InstanceId@1003 : Text;
+      JsonOutput@1001 : Text;
+    BEGIN
+      IF NOT TryRunUpgrade(InstanceId) THEN
+        ERROR(FailedRunUpgradeErr);
+
+      RetryGetStatus(InstanceId,FailedRunUpgradeErr,JsonOutput);
     END;
 
     PROCEDURE SetReplicationSchedule@9(ReplicationFrequency@1000 : Text;DaysToRun@1001 : Text;TimeToRun@1002 : Time;Activate@1003 : Boolean);
@@ -183,8 +246,7 @@
       IF NOT TrySetReplicationSchedule(InstanceId,ReplicationFrequency,DaysToRun,TimeToRun,Activate) THEN
         ERROR(FailedSetRepScheduleErr);
 
-      IF RetryGetStatus(InstanceId,Output) = FailedTxt THEN
-        ERROR(FailedSetRepScheduleErr);
+      RetryGetStatus(InstanceId,FailedSetRepScheduleErr,Output);
     END;
 
     [EventSubscriber(Codeunit,2,OnCompanyInitialize)]
@@ -213,7 +275,9 @@
       END;
     END;
 
-    LOCAL PROCEDURE RetryGetStatus@30(InstanceId@1000 : Text;VAR JsonOutput@1002 : Text) Status : Text;
+    LOCAL PROCEDURE RetryGetStatus@30(InstanceId@1000 : Text;GenericErrorMessage@1001 : Text;VAR JsonOutput@1002 : Text) Status : Text;
+    VAR
+      Message@1003 : Text;
     BEGIN
       IF InstanceId = '' THEN
         EXIT;
@@ -222,6 +286,15 @@
         SLEEP(1000);
         Status := GetRequestStatus(InstanceId,JsonOutput);
       UNTIL ((Status = CompletedTxt) OR (Status = FailedTxt));
+
+      IF Status = FailedTxt THEN BEGIN
+        Message := GetErrorMessage(JsonOutput);
+
+        IF Message <> '' THEN
+          ERROR(Message);
+
+        ERROR(GenericErrorMessage)
+      END;
     END;
 
     [Integration]
@@ -235,12 +308,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeEnableReplication@8(ProductId@1004 : Text;VAR NotificationUrl@1003 : Text;VAR SubscriptionId@1002 : Text[150];VAR ClientState@1001 : Text[50]);
+    LOCAL PROCEDURE OnBeforeEnableReplication@8(ProductId@1004 : Text;VAR NotificationUrl@1003 : Text;VAR SubscriptionId@1002 : Text[150];VAR ClientState@1001 : Text[50];VAR ServiceNotificationUrl@1000 : Text;VAR ServiceSubscriptionId@1005 : Text[150];VAR ServiceClientState@1006 : Text[50]);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnEnableReplication@23(OnPremiseConnectionString@1002 : Text;DatabaseType@1001 : Text;IntegrationRuntimeName@1000 : Text;NotificationUrl@1003 : Text;ClientState@1004 : Text;SubscriptionId@1005 : Text;VAR InstanceId@1006 : Text);
+    LOCAL PROCEDURE OnEnableReplication@23(OnPremiseConnectionString@1002 : Text;DatabaseType@1001 : Text;IntegrationRuntimeName@1000 : Text;NotificationUrl@1003 : Text;ClientState@1004 : Text;SubscriptionId@1005 : Text;ServiceNotificationUrl@1006 : Text;ServiceClientState@1007 : Text;ServiceSubscriptionId@1008 : Text;VAR InstanceId@1009 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetErrorMessage@14(ErrorCode@1000 : Text;VAR Message@1001 : Text);
     BEGIN
     END;
 
@@ -250,7 +328,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnGetReplicationRunErrors@24(VAR InstanceId@1000 : Text;RunId@1001 : Text);
+    LOCAL PROCEDURE OnGetReplicationRunStatus@24(VAR InstanceId@1000 : Text;RunId@1001 : Text);
     BEGIN
     END;
 
@@ -260,7 +338,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnGetVersionInformation@45(VAR InstanceId@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnInitialize@15(SourceProductId@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPrepareTablesForReplication@37();
     BEGIN
     END;
 
@@ -271,6 +359,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnRunReplication@32(VAR InstanceId@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRunUpgrade@39(VAR InstanceId@1000 : Text);
     BEGIN
     END;
 
@@ -292,40 +385,126 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryEnableReplication@27(VAR InstanceId@1000 : Text;OnPremConnectionString@1001 : Text;DatabaseConfiguration@1002 : Text;IntegrationRuntimeName@1003 : Text;NotificationUrl@1004 : Text;ClientState@1005 : Text;SubscriptionId@1006 : Text);
+    LOCAL PROCEDURE TryEnableReplication@27(VAR InstanceId@1000 : Text;OnPremConnectionString@1001 : Text;DatabaseConfiguration@1002 : Text;IntegrationRuntimeName@1003 : Text;NotificationUrl@1004 : Text;ClientState@1005 : Text;SubscriptionId@1006 : Text;ServiceNotificationUrl@1007 : Text;ServiceClientState@1008 : Text;ServiceSubscriptionId@1009 : Text);
     BEGIN
       OnEnableReplication(
-        OnPremConnectionString,DatabaseConfiguration,IntegrationRuntimeName,NotificationUrl,ClientState,SubscriptionId,InstanceId);
+        OnPremConnectionString,DatabaseConfiguration,IntegrationRuntimeName,NotificationUrl,ClientState,SubscriptionId,
+        ServiceNotificationUrl,ServiceClientState,ServiceSubscriptionId,InstanceId);
+      ValidateInstanceId(InstanceId);
     END;
 
     [TryFunction]
     LOCAL PROCEDURE TryGetIntegrationRuntimeKeys@26(VAR InstanceId@1000 : Text);
     BEGIN
       OnGetIntegrationRuntimeKeys(InstanceId);
+      ValidateInstanceId(InstanceId);
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryGetReplicationRunErrors@21(VAR InstanceId@1001 : Text;RunId@1000 : Text);
+    LOCAL PROCEDURE TryGetReplicationRunStatus@21(VAR InstanceId@1001 : Text;RunId@1000 : Text);
     BEGIN
-      OnGetReplicationRunErrors(InstanceId,RunId);
+      OnGetReplicationRunStatus(InstanceId,RunId);
+      ValidateInstanceId(InstanceId);
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryGetVersionInformation@46(VAR InstanceId@1001 : Text);
+    BEGIN
+      OnGetVersionInformation(InstanceId);
+      ValidateInstanceId(InstanceId);
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryPrepareTablesForReplication@40();
+    BEGIN
+      OnPrepareTablesForReplication;
     END;
 
     [TryFunction]
     LOCAL PROCEDURE TryRegenerateIntegrationRuntimeKeys@36(VAR InstanceId@1000 : Text);
     BEGIN
       OnRegenerateIntegrationRuntimeKeys(InstanceId);
+      ValidateInstanceId(InstanceId);
     END;
 
     [TryFunction]
     LOCAL PROCEDURE TryRunReplication@22(VAR InstanceId@1000 : Text);
     BEGIN
       OnRunReplication(InstanceId);
+      ValidateInstanceId(InstanceId);
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryRunUpgrade@42(VAR InstanceId@1000 : Text);
+    BEGIN
+      OnRunUpgrade(InstanceId);
+      ValidateInstanceId(InstanceId);
     END;
 
     [TryFunction]
     LOCAL PROCEDURE TrySetReplicationSchedule@17(VAR InstanceId@1000 : Text;ReplicationFrequency@1003 : Text;DaysToRun@1002 : Text;TimeToRun@1001 : Time;Activate@1004 : Boolean);
     BEGIN
       OnSetReplicationSchedule(ReplicationFrequency,DaysToRun,TimeToRun,Activate,InstanceId);
+      ValidateInstanceId(InstanceId);
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryGetErrorCode@12(JsonOutput@1002 : Text;VAR ErrorCode@1001 : Text);
+    VAR
+      JSONManagement@1000 : Codeunit 5459;
+    BEGIN
+      JSONManagement.InitializeObject(JsonOutput);
+      JSONManagement.GetStringPropertyValueByName('ErrorCode',ErrorCode);
+    END;
+
+    LOCAL PROCEDURE GetErrorMessage@1(JsonOutput@1000 : Text) Message : Text;
+    VAR
+      ErrorCode@1002 : Text;
+    BEGIN
+      IF NOT TryGetErrorCode(JsonOutput,ErrorCode) OR (ErrorCode = '') THEN
+        EXIT;
+
+      SENDTRACETAG('00006NE','IntelligentCloud',VERBOSITY::Warning,
+        STRSUBSTNO('Error occurred in replication service: %1',ErrorCode),DATACLASSIFICATION::SystemMetadata);
+      OnGetErrorMessage(ErrorCode,Message);
+
+      IF Message <> '' THEN
+        EXIT;
+
+      CASE ErrorCode OF
+        '52010':
+          Message := InvalidProductErr;
+        '52015':
+          Message := InvalidRunIdErr;
+        '52020':
+          Message := InvalidTenantErr;
+        '52030':
+          Message := InvalidIntegrationRuntimeNameErr;
+        '52040':
+          Message := NoIntegrationRuntimeErr;
+        '52050':
+          Message := PrepareServersFailureErr;
+        '52060':
+          Message := ReplicationNotEnabledErr;
+        '52071':
+          Message := SelfHostedIRNotFoundErr;
+        '52072':
+          Message := ConnectionStringFailureErr;
+        '52073':
+          Message := SqlTimeoutErr;
+        '52080':
+          Message := TooManyReplicationRunsErr;
+        '52090':
+          Message := NoAdfCapacityErr;
+      END;
+    END;
+
+    LOCAL PROCEDURE ValidateInstanceId@41(InstanceId@1000 : Text);
+    BEGIN
+      IF InstanceId = '' THEN BEGIN
+        SENDTRACETAG('00007HU','IntelligentCloud',VERBOSITY::Error,'Received an empty response from the replication service.');
+        ERROR(FailedToProcessRequestErr);
+      END;
     END;
 
     BEGIN

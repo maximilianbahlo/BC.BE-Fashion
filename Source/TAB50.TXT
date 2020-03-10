@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -93,6 +93,7 @@
       AccountingPeriod2@1001 : Record 50;
       InvtSetup@1002 : Record 313;
 
+    [External]
     PROCEDURE UpdateAvgItems@1();
     VAR
       ChangeAvgCostSetting@1002 : Codeunit 5810;

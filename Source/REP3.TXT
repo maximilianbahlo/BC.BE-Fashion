@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -24,10 +24,6 @@
                DataItemTable=Table45;
                DataItemTableView=SORTING(No.);
                PrintOnlyIfDetail=Yes;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("G/L Entry".Amount);
-                             END;
-
                ReqFilterFields=No. }
 
     { 3   ;1   ;Column  ;COMPANYNAME         ;
@@ -101,7 +97,6 @@
                DataItemTableView=SORTING(Entry No.);
                OnPreDataItem=BEGIN
                                SETRANGE("Entry No.","G/L Register"."From Entry No.","G/L Register"."To Entry No.");
-                               CurrReport.CREATETOTALS(Amount);
                              END;
 
                OnAfterGetRecord=VAR

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Salesperson/Purchaser Card];
     SourceTable=Table13;
     PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren,Verkäufer;
+                                ENU=New,Process,Report,Navigate,Salesperson];
     OnOpenPage=BEGIN
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
                END;
@@ -48,7 +50,9 @@
                       RunObject=Page 5107;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
-                      Image=TeamSales }
+                      Promoted=Yes;
+                      Image=TeamSales;
+                      PromotedCategory=Category4 }
       { 25      ;2   ;Action    ;
                       CaptionML=[DEU=Ko&ntakte;
                                  ENU=Con&tacts];
@@ -58,7 +62,9 @@
                       RunObject=Page 5052;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
-                      Image=CustomerContact }
+                      Promoted=Yes;
+                      Image=CustomerContact;
+                      PromotedCategory=Category4 }
       { 23      ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
@@ -69,7 +75,10 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(13),
                                   No.=FIELD(Code);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category5 }
       { 21      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
@@ -80,8 +89,9 @@
                       RunObject=Page 5117;
                       RunPageLink=Code=FIELD(Code);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 26      ;2   ;Action    ;
                       CaptionML=[DEU=Ka&mpagnen;
                                  ENU=C&ampaigns];
@@ -91,7 +101,9 @@
                       RunObject=Page 5087;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
-                      Image=Campaign }
+                      Promoted=Yes;
+                      Image=Campaign;
+                      PromotedCategory=Category4 }
       { 27      ;2   ;Action    ;
                       CaptionML=[DEU=Se&gmente;
                                  ENU=S&egments];
@@ -101,7 +113,9 @@
                       RunObject=Page 5093;
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
-                      Image=Segment }
+                      Promoted=Yes;
+                      Image=Segment;
+                      PromotedCategory=Category4 }
       { 33      ;2   ;Separator ;
                       CaptionML=[DEU="";
                                  ENU=""] }
@@ -337,11 +351,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

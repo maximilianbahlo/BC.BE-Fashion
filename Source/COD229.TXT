@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,FN11.02;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -20,11 +20,13 @@
       SalesSetup@1003 : Record 311;
       PurchSetup@1004 : Record 312;
 
+    [External]
     PROCEDURE EmailSalesHeader@12(SalesHeader@1000 : Record 36);
     BEGIN
       DoPrintSalesHeader(SalesHeader,TRUE);
     END;
 
+    [External]
     PROCEDURE PrintSalesHeader@1(SalesHeader@1000 : Record 36);
     BEGIN
       DoPrintSalesHeader(SalesHeader,FALSE);
@@ -35,6 +37,7 @@
       ReportSelections@1001 : Record 77;
       IsPrinted@1003 : Boolean;
     BEGIN
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type");
       SalesHeader.SETRANGE("No.",SalesHeader."No.");
       CalcSalesDisc(SalesHeader);
       OnBeforeDoPrintSalesHeader(SalesHeader,GetSalesDocTypeUsage(SalesHeader),SendAsEmail,IsPrinted);
@@ -54,7 +57,7 @@
       ReportSelections@1001 : Record 77;
       IsPrinted@1002 : Boolean;
     BEGIN
-      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"); // BEterna TK 30.05.18 #1144
+      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type");
       PurchHeader.SETRANGE("No.",PurchHeader."No.");
       CalcPurchDisc(PurchHeader);
       OnBeforeDoPrintPurchHeader(PurchHeader,GetPurchDocTypeUsage(PurchHeader),IsPrinted);
@@ -134,6 +137,7 @@
       ReportSelection@1001 : Record 77;
       IsPrinted@1002 : Boolean;
     BEGIN
+      ServiceHeader.SETRANGE("Document Type",ServiceHeader."Document Type");
       ServiceHeader.SETRANGE("No.",ServiceHeader."No.");
       CalcServDisc(ServiceHeader);
       OnBeforePrintServiceHeader(ServiceHeader,GetServHeaderDocTypeUsage(ServiceHeader),IsPrinted);
@@ -153,6 +157,7 @@
       ReportSelections@1001 : Record 77;
       IsPrinted@1002 : Boolean;
     BEGIN
+      AsmHeader.SETRANGE("Document Type",AsmHeader."Document Type");
       AsmHeader.SETRANGE("No.",AsmHeader."No.");
       OnBeforePrintAsmHeader(AsmHeader,GetAsmHeaderDocTypeUsage(AsmHeader),IsPrinted);
       IF IsPrinted THEN
@@ -292,6 +297,78 @@
       ReportSelections.Print(ReportSelections.Usage::"Pro Forma S. Invoice",SalesHeader,SalesHeader.FIELDNO("Bill-to Customer No."));
     END;
 
+    [External]
+    PROCEDURE PrintInvtOrderTest@46(PhysInvtOrderHeader@1000 : Record 5875;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PhysInvtOrderHeader.SETRANGE("No.",PhysInvtOrderHeader."No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"Phys.Invt.Order Test");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PhysInvtOrderHeader);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintInvtOrder@47(PhysInvtOrderHeader@1000 : Record 5875;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PhysInvtOrderHeader.SETRANGE("No.",PhysInvtOrderHeader."No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"Phys.Invt.Order");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PhysInvtOrderHeader);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintPostedInvtOrder@48(PstdPhysInvtOrderHdr@1000 : Record 5879;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PstdPhysInvtOrderHdr.SETRANGE("No.",PstdPhysInvtOrderHdr."No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"P.Phys.Invt.Order");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PstdPhysInvtOrderHdr);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintInvtRecording@49(PhysInvtRecordHeader@1000 : Record 5877;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PhysInvtRecordHeader.SETRANGE("Order No.",PhysInvtRecordHeader."Order No.");
+      PhysInvtRecordHeader.SETRANGE("Recording No.",PhysInvtRecordHeader."Recording No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"Phys.Invt.Rec.");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PhysInvtRecordHeader);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
+    [External]
+    PROCEDURE PrintPostedInvtRecording@50(PstdPhysInvtRecordHdr@1000 : Record 5881;ShowRequestForm@1001 : Boolean);
+    VAR
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      PstdPhysInvtRecordHdr.SETRANGE("Order No.",PstdPhysInvtRecordHdr."Order No.");
+      PstdPhysInvtRecordHdr.SETRANGE("Recording No.",PstdPhysInvtRecordHdr."Recording No.");
+      ReportSelections.SETRANGE(Usage,ReportSelections.Usage::"P.Phys.Invt.Rec.");
+      ReportSelections.SETFILTER("Report ID",'<>0');
+      IF ReportSelections.FINDSET THEN
+        REPEAT
+          REPORT.RUNMODAL(ReportSelections."Report ID",ShowRequestForm,FALSE,PstdPhysInvtRecordHdr);
+        UNTIL ReportSelections.NEXT = 0;
+    END;
+
     LOCAL PROCEDURE GetSalesDocTypeUsage@23(SalesHeader@1000 : Record 36) : Integer;
     VAR
       ReportSelections@1001 : Record 77;
@@ -372,7 +449,7 @@
         AsmHeader."Document Type"::Quote,
         AsmHeader."Document Type"::"Blanket Order",
         AsmHeader."Document Type"::Order:
-          EXIT(ReportSelections.Usage::"Asm. Order");
+          EXIT(ReportSelections.Usage::"Asm.Order");
         ELSE
           ERROR('');
       END;
@@ -400,13 +477,13 @@
     BEGIN
       CASE SalesHeaderArchive."Document Type" OF
         SalesHeaderArchive."Document Type"::Quote:
-          EXIT(ReportSelections.Usage::"S.Arch. Quote");
+          EXIT(ReportSelections.Usage::"S.Arch.Quote");
         SalesHeaderArchive."Document Type"::Order:
-          EXIT(ReportSelections.Usage::"S.Arch. Order");
+          EXIT(ReportSelections.Usage::"S.Arch.Order");
         SalesHeaderArchive."Document Type"::"Return Order":
-          EXIT(ReportSelections.Usage::"S. Arch. Return Order");
+          EXIT(ReportSelections.Usage::"S.Arch.Return");
         SalesHeaderArchive."Document Type"::"Blanket Order":
-          EXIT(ReportSelections.Usage::"S. Arch. Blanket Order");
+          EXIT(ReportSelections.Usage::"S.Arch.Blanket");
         ELSE
           ERROR('');
       END
@@ -418,13 +495,13 @@
     BEGIN
       CASE PurchHeaderArchive."Document Type" OF
         PurchHeaderArchive."Document Type"::Quote:
-          EXIT(ReportSelections.Usage::"P.Arch. Quote");
+          EXIT(ReportSelections.Usage::"P.Arch.Quote");
         PurchHeaderArchive."Document Type"::Order:
-          EXIT(ReportSelections.Usage::"P.Arch. Order");
+          EXIT(ReportSelections.Usage::"P.Arch.Order");
         PurchHeaderArchive."Document Type"::"Return Order":
-          EXIT(ReportSelections.Usage::"P. Arch. Return Order");
+          EXIT(ReportSelections.Usage::"P.Arch.Return");
         PurchHeaderArchive."Document Type"::"Blanket Order":
-          EXIT(ReportSelections.Usage::"P. Arch. Blanket Order");
+          EXIT(ReportSelections.Usage::"P.Arch.Blanket");
         ELSE
           ERROR('');
       END;
@@ -433,7 +510,13 @@
     LOCAL PROCEDURE CalcSalesDisc@25(VAR SalesHeader@1000 : Record 36);
     VAR
       SalesLine@1004 : Record 37;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcSalesDisc(SalesHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SalesSetup.GET;
       IF SalesSetup."Calc. Inv. Discount" THEN BEGIN
         SalesLine.RESET;
@@ -449,7 +532,13 @@
     LOCAL PROCEDURE CalcPurchDisc@28(VAR PurchHeader@1000 : Record 38);
     VAR
       PurchLine@1003 : Record 39;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcPurchDisc(PurchHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       PurchSetup.GET;
       IF PurchSetup."Calc. Inv. Discount" THEN BEGIN
         PurchLine.RESET;
@@ -465,7 +554,13 @@
     LOCAL PROCEDURE CalcServDisc@31(VAR ServHeader@1000 : Record 5900);
     VAR
       ServLine@1002 : Record 5902;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalcServDisc(ServHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       SalesSetup.GET;
       IF SalesSetup."Calc. Inv. Discount" THEN BEGIN
         ServLine.RESET;
@@ -478,41 +573,19 @@
       END;
     END;
 
-    LOCAL PROCEDURE "###FASHION###"@5079200();
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcSalesDisc@20(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
-    PROCEDURE EmailPurchOrder_FN@5079201(PurchaseHeader_PT@5079200 : Record 38);
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcServDisc@17(VAR ServiceHeader@1000 : Record 5900;VAR IsHandled@1001 : Boolean);
     BEGIN
-      DoPrintPurchHeader_FN(PurchaseHeader_PT,TRUE);  // Fashion
     END;
 
-    LOCAL PROCEDURE DoPrintPurchHeader_FN@5079202(PurchHeader_PT@1000 : Record 38;SendAsEmail_P@5079200 : Boolean);
-    VAR
-      ReportSelection_LT@1001 : Record 77;
-      DocName_L@5079203 : Text[10];
-      QuoteTxt_L@5079202 : TextConst 'DEU=Angebot;ENU=Quote';
-      OrderTxt_L@5079201 : TextConst 'DEU=Auftrag;ENU=Order';
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcPurchDisc@30(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
     BEGIN
-      // Fashion...
-      PurchHeader_PT.SETRANGE("No.",PurchHeader_PT."No.");
-      CalcPurchDisc(PurchHeader_PT);
-      IF SendAsEmail_P THEN BEGIN
-        CASE PurchHeader_PT."Document Type" OF
-          PurchHeader_PT."Document Type"::Quote:
-            DocName_L := QuoteTxt_L;
-          PurchHeader_PT."Document Type"::"Blanket Order":
-            DocName_L := '';
-          PurchHeader_PT."Document Type"::Order:
-            DocName_L := OrderTxt_L;
-          PurchHeader_PT."Document Type"::"Return Order":
-            DocName_L := '';
-        END;
-        ReportSelection_LT.SendEmailToVendor(
-          GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT."No.",DocName_L,TRUE,PurchHeader_PT."Buy-from Vendor No.")
-      END ELSE
-        ReportSelection_LT.Print(GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT.FIELDNO("Buy-from Vendor No."));
-      // ...Fashion
     END;
 
     [Integration]
@@ -576,11 +649,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      - Erweiterungen für E-Mail-Versand von Einkaufsbelegen auf Basis der Sales-Funktionen
-      - BEterna TK 30.05.18 #1144
-    }
     END.
   }
 }

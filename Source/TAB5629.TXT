@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
     { 4   ;   ;FA No.              ;Code20        ;TableRelation="Fixed Asset";
                                                    CaptionML=[DEU=Anlagennr.;
                                                               ENU=FA No.] }
-    { 5   ;   ;FA Description      ;Text50        ;CaptionML=[DEU=Anlagenbeschreibung;
+    { 5   ;   ;FA Description      ;Text100       ;CaptionML=[DEU=Anlagenbeschreibung;
                                                               ENU=FA Description] }
     { 6   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
@@ -43,7 +43,7 @@
     { 14  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1 }
-    { 16  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 16  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 17  ;   ;FA Class Code       ;Code10        ;TableRelation="FA Class";
                                                    CaptionML=[DEU=Anlagenklassencode;

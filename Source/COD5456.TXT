@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -107,12 +107,13 @@
       OnRegisterConnections;
     END;
 
+    [Internal]
     PROCEDURE IsS2SAuthenticationEnabled@1() : Boolean;
     VAR
       AzureKeyVaultManagement@1000 : Codeunit 2200;
       AzureSecret@1001 : Text;
     BEGIN
-      IF NOT AzureKeyVaultManagement.IsEnable THEN
+      IF NOT AzureKeyVaultManagement.IsEnabled THEN
         EXIT(FALSE);
 
       AzureKeyVaultManagement.GetAzureKeyVaultSecret(AzureSecret,AzureSecretNameTxt);

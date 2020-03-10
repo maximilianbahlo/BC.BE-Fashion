@@ -1,0 +1,102 @@
+﻿OBJECT Page 5461 API Webhook Logs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[@@@={Locked};
+               DEU=webhookLogs;
+               ENU=webhookLogs];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table710;
+    DelayedInsert=Yes;
+    SourceTableView=SORTING(Activity Date)
+                    ORDER(Descending)
+                    WHERE(Table No Filter=CONST(2000000095),
+                          Context=CONST(APIWEBHOOK));
+    PageType=API;
+    APIPublisher=microsoft;
+    APIGroup=runtime;
+    EntitySetName=webhookLogs;
+    EntityName=webhookLog;
+    OnOpenPage=BEGIN
+                 SETAUTOCALCFIELDS("Detailed Info");
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF NOT "Detailed Info".HASVALUE THEN
+                             Details := "Activity Message"
+                           ELSE
+                             Details := TypeHelper.GetBlobString(Rec,FIELDNO("Detailed Info"));
+                         END;
+
+    ODataKeyFields=ID;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 11  ;2   ;Field     ;
+                Name=time;
+                CaptionML=[@@@={Locked};
+                           DEU=time;
+                           ENU=time];
+                ToolTipML=[DEU=Gibt die Zeit für die Aktion an.;
+                           ENU=Specifies the activity time.];
+                ApplicationArea=#All;
+                SourceExpr="Activity Date" }
+
+    { 3   ;2   ;Field     ;
+                Name=status;
+                CaptionML=[@@@={Locked};
+                           DEU=status;
+                           ENU=status];
+                ToolTipML=[DEU=Gibt den Status der Aktion an.;
+                           ENU=Specifies the activity status.];
+                ApplicationArea=#All;
+                SourceExpr=Status }
+
+    { 5   ;2   ;Field     ;
+                Name=message;
+                CaptionML=[@@@={Locked};
+                           DEU=message;
+                           ENU=message];
+                ToolTipML=[DEU=Gibt die Meldung für die Aktion an.;
+                           ENU=Specifies the activity message.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 8   ;2   ;Field     ;
+                Name=details;
+                CaptionML=[@@@={Locked};
+                           DEU=details;
+                           ENU=details];
+                ToolTipML=[DEU=Gibt die Aktivitätsdetails an.;
+                           ENU=Specifies the activity details.];
+                ApplicationArea=#All;
+                SourceExpr=Details }
+
+  }
+  CODE
+  {
+    VAR
+      TypeHelper@1001 : Codeunit 10;
+      Details@1000 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

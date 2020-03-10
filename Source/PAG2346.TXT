@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,18 +18,17 @@
     PageType=ListPart;
     RefreshOnActivate=Yes;
     ShowFilter=No;
-    OnOpenPage=BEGIN
-                 DefaultVATProductPostingGroupCode := O365TemplateManagement.GetDefaultVATProdPostingGroup;
-               END;
-
     OnFindRecord=BEGIN
+                   DefaultVATProductPostingGroupCode := O365TemplateManagement.GetDefaultVATProdPostingGroup;
                    SETCURRENTKEY(Code);
                    EXIT(FIND(Which));
                  END;
 
     OnAfterGetRecord=BEGIN
                        IF Code = DefaultVATProductPostingGroupCode THEN
-                         Description := STRSUBSTNO(DefaultVATRateTxt,Description);
+                         LongDescription := STRSUBSTNO(DefaultVATRateTxt,Description)
+                       ELSE
+                         LongDescription := Description;
                      END;
 
     ActionList=ACTIONS
@@ -64,10 +63,12 @@
                 GroupType=Repeater }
 
     { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
                 ToolTipML=[DEU=Gibt den MwSt.-Satz zur Berechnung der MwSt. für Ihre Einkäufe bzw. Verkäufe an.;
                            ENU=Specifies the VAT rate used to calculate VAT on what you buy or sell.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=Description;
+                SourceExpr=LongDescription;
                 Editable=FALSE }
 
   }
@@ -77,6 +78,7 @@
       O365TemplateManagement@1000 : Codeunit 2142;
       DefaultVATProductPostingGroupCode@1002 : Code[20];
       DefaultVATRateTxt@1003 : TextConst '@@@="%1 = a VAT rate name, such as ""Reduced VAT""";DEU=%1 (Standard);ENU=%1 (Default)';
+      LongDescription@1010 : Text;
 
     BEGIN
     END.

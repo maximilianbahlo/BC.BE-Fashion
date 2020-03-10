@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -171,6 +171,7 @@
     {    ;Workflow Code,ID                        ;Clustered=Yes }
     {    ;Sequence No.                             }
     {    ;Function Name,Type                       }
+    {    ;Entry Point,Previous Workflow Step ID    }
   }
   FIELDGROUPS
   {
@@ -212,6 +213,7 @@
       InstantiateStepRules(WorkflowStepInstance.ID);
     END;
 
+    [Internal]
     PROCEDURE ConvertEventConditionsToFilters@7(RecRef@1005 : RecordRef);
     VAR
       TempBlob@1002 : Record 99008535;
@@ -251,6 +253,7 @@
       DeleteStepRules;
     END;
 
+    [Internal]
     PROCEDURE OpenEventConditions@17();
     VAR
       WorkflowEvent@1000 : Record 1520;
@@ -318,6 +321,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE CompareEventConditions@5(WorkflowStep@1000 : Record 1502) : Boolean;
     VAR
       OtherWorkflowEvent@1004 : Record 1520;
@@ -383,6 +387,7 @@
       WorkflowStep.MODIFY(TRUE);
     END;
 
+    [Internal]
     PROCEDURE LookupOtherWorkflowStepID@8(VAR LookupID@1001 : Integer) : Boolean;
     VAR
       TempWorkflowStepBuffer@1002 : TEMPORARY Record 1507;
@@ -440,6 +445,7 @@
       FINDFIRST;
     END;
 
+    [Internal]
     PROCEDURE GetConditionAsDisplayText@11() : Text;
     VAR
       WorkflowEvent@1000 : Record 1520;
@@ -530,8 +536,8 @@
     VAR
       WorkflowRule@1000 : Record 1524;
     BEGIN
-      FindWorkflowRules(WorkflowRule);
-      WorkflowRule.DELETEALL;
+      IF FindWorkflowRules(WorkflowRule) THEN
+        WorkflowRule.DELETEALL;
     END;
 
     LOCAL PROCEDURE InstantiateStepRules@18(InstanceID@1003 : GUID);

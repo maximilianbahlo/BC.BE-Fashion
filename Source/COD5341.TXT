@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       RecordMustBeCoupledErr@1016 : TextConst '@@@="%1 =field caption, %2 = field value, %3 - product name ";DEU=%1 %2 muss mit einem Datensatz in %3 gekoppelt werden.;ENU=%1 %2 must be coupled to a record in %3.';
       MappingMustBeSetForGUIDFieldErr@1017 : TextConst '@@@=%1 and %2 are table IDs, %3 and %4 are field captions.;DEU=Tabelle %1 muss Tabelle %2 zugeordnet werden, um einen Wert zwischen den Feldern %3 und %4 zu übertragen.;ENU=Table %1 must be mapped to table %2 to transfer value between fields %3  and %4.';
       CRMProductName@1002 : Codeunit 5344;
+      CurrencyExchangeRateMissingErr@1003 : TextConst '@@@=%1 - currency code, %2 - CRM product name;DEU=Die Währung %1 in %2 kann nicht erstellt oder aktualisiert werden, da kein Wechselkurs für sie definiert ist.;ENU=Cannot create or update the currency %1 in %2, because there is no exchange rate defined for it.';
 
     [External]
     PROCEDURE ClearCache@5();
@@ -120,7 +121,8 @@
           EXIT(TRUE);
         CODEUNIT::"Integration Synch. Job Runner":
           BEGIN
-            RecRef.GET(JobQueueEntry."Record ID to Process");
+            IF NOT RecRef.GET(JobQueueEntry."Record ID to Process") THEN
+              EXIT(FALSE);
             IF RecRef.NUMBER = DATABASE::"Integration Table Mapping" THEN BEGIN
               RecRef.SETTABLE(IntegrationTableMapping);
               EXIT(IntegrationTableMapping."Synch. Codeunit ID" = CODEUNIT::"CRM Integration Table Synch.");
@@ -591,9 +593,6 @@
       Resource@1008 : Record 156;
       CRMProduct@1001 : Record 5348;
       GeneralLedgerSetup@1006 : Record 98;
-      TypeHelper@1009 : Codeunit 10;
-      DescriptionItemFieldRef@1012 : FieldRef;
-      DescriptionProductFieldRef@1011 : FieldRef;
       DestinationFieldRef@1005 : FieldRef;
       UnitOfMeasureCodeFieldRef@1004 : FieldRef;
       UnitOfMeasureCode@1000 : Code[10];
@@ -605,11 +604,6 @@
         Blocked := SourceRecordRef.FIELD(Item.FIELDNO(Blocked)).VALUE;
         UnitOfMeasureCodeFieldRef := SourceRecordRef.FIELD(Item.FIELDNO("Base Unit of Measure"));
         ProductTypeCode := CRMProduct.ProductTypeCode::SalesInventory;
-        // Update Description
-        DescriptionItemFieldRef := SourceRecordRef.FIELD(Item.FIELDNO("Description 2"));
-        DescriptionProductFieldRef := DestinationRecordRef.FIELD(CRMProduct.FIELDNO(Description));
-        IF TypeHelper.WriteTextToBlobIfChanged(DescriptionProductFieldRef,FORMAT(DescriptionItemFieldRef.VALUE),TEXTENCODING::UTF16) THEN
-          AdditionalFieldsWereModified := TRUE;
       END;
 
       IF SourceRecordRef.NUMBER = DATABASE::Resource THEN BEGIN
@@ -727,13 +721,17 @@
       Currency@1004 : Record 4;
       CurrencyCodeFieldRef@1000 : FieldRef;
       DestinationExchangeRateFieldRef@1005 : FieldRef;
+      LatestExchangeRate@1006 : Decimal;
     BEGIN
       // Fill-in the target currency Exchange Rate
       CurrencyCodeFieldRef := SourceRecordRef.FIELD(Currency.FIELDNO(Code));
       DestinationExchangeRateFieldRef := DestinationRecordRef.FIELD(CRMTransactioncurrency.FIELDNO(ExchangeRate));
+      LatestExchangeRate := CRMSynchHelper.GetCRMLCYToFCYExchangeRate(FORMAT(CurrencyCodeFieldRef.VALUE));
+      IF LatestExchangeRate = 0 THEN
+        ERROR(CurrencyExchangeRateMissingErr,FORMAT(CurrencyCodeFieldRef.VALUE),CRMProductName.SHORT);
       IF CRMSynchHelper.UpdateFieldRefValueIfChanged(
            DestinationExchangeRateFieldRef,
-           FORMAT(CRMSynchHelper.GetCRMLCYToFCYExchangeRate(FORMAT(CurrencyCodeFieldRef.VALUE))))
+           FORMAT(LatestExchangeRate))
       THEN
         AdditionalFieldsWereModified := TRUE;
     END;

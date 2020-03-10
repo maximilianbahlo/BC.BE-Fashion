@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -68,6 +68,7 @@
       EXIT(FlowEnvironmentsProdApiTxt);
     END;
 
+    [External]
     PROCEDURE GetLocale@26() : Text;
     VAR
       CultureInfo@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
@@ -157,6 +158,7 @@
       EXIT(FlowTemplateDestinationDetailsTxt);
     END;
 
+    [Internal]
     PROCEDURE IsUserReadyForFlow@24() : Boolean;
     BEGIN
       IF NOT AzureAdMgt.IsAzureADAppSetupDone THEN
@@ -173,11 +175,13 @@
       EXIT(EnvironmentMgt.IsPPE);
     END;
 
+    [External]
     PROCEDURE GetFlowPPEError@2() : Text;
     BEGIN
       EXIT(FlowPPEErr);
     END;
 
+    [External]
     PROCEDURE GetTemplateFilter@32() : Text;
     BEGIN
       // Gets the default text value that filters Flow templates when opening page 6400.
@@ -226,6 +230,7 @@
       EXIT(TemplateFilterTxt + ' ' + VendorFilterTxt);
     END;
 
+    [Internal]
     PROCEDURE GetSelectedFlowEnvironmentName@39() FlowEnvironmentName : Text;
     VAR
       FlowUserEnvironmentConfig@1000 : Record 1545;
@@ -239,6 +244,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetEnvironments@25(VAR TempFlowUserEnvironmentBuffer@1010 : TEMPORARY Record 1544);
     VAR
       WebRequestHelper@1000 : Codeunit 1299;
@@ -253,6 +259,7 @@
       ParseResponseTextForEnvironments(ResponseText,TempFlowUserEnvironmentBuffer);
     END;
 
+    [External]
     PROCEDURE ParseResponseTextForEnvironments@34(ResponseText@1001 : Text;VAR TempFlowUserEnvironmentBuffer@1010 : TEMPORARY Record 1544);
     VAR
       FlowUserEnvironmentConfig@1011 : Record 1545;
@@ -310,6 +317,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SaveFlowUserEnvironmentSelection@28(VAR TempFlowUserEnvironmentBuffer@1000 : TEMPORARY Record 1544);
     VAR
       FlowUserEnvironmentConfig@1001 : Record 1545;
@@ -331,6 +339,7 @@
       FlowUserEnvironmentConfig.INSERT;
     END;
 
+    [Internal]
     PROCEDURE SetSelectedFlowEnvironmentIDToDefault@27();
     VAR
       TempFlowUserEnvironmentBuffer@1000 : TEMPORARY Record 1544;
@@ -358,6 +367,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE HasUserSelectedFlowEnvironment@35() : Boolean;
     VAR
       FlowUserEnvironmentConfig@1000 : Record 1545;

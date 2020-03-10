@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,12 +17,8 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Reminder;
-    OnOpenPage=BEGIN
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv OPP ------------------------------------------------- END
-               END;
-
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Mahnung,Navigieren;
+                                ENU=New,Process,Report,Reminder,Navigate];
     OnDeleteRecord=BEGIN
                      EXIT(ConfirmDeletion);
                    END;
@@ -44,7 +40,9 @@
                       RunObject=Page 442;
                       RunPageLink=Type=CONST(Reminder),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 18      ;2   ;Action    ;
                       CaptionML=[DEU=D&ebitor;
                                  ENU=C&ustomer];
@@ -53,7 +51,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 22;
                       RunPageLink=No.=FIELD(Customer No.);
-                      Image=Customer }
+                      Promoted=Yes;
+                      Image=Customer;
+                      PromotedCategory=Category5 }
       { 8       ;2   ;Separator  }
       { 9       ;2   ;Action    ;
                       ShortCutKey=F7;
@@ -65,8 +65,9 @@
                       RunObject=Page 437;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 17      ;1   ;ActionGroup;
@@ -130,9 +131,7 @@
                       ToolTipML=[DEU=Zeigt einen Testbericht an, um mögliche Fehler vor dem tatsächlichen Buchen des Buch.-Blatts oder Belegs finden und korrigieren zu können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
                       ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
                       Image=TestReport;
-                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(ReminderHeader);
                                  ReminderHeader.PrintRecords;
@@ -201,18 +200,6 @@
                       RunObject=Report 104;
                       Promoted=No;
                       Image=Report;
-                      PromotedCategory=Report }
-      { 5157803 ;1   ;Separator  }
-      { 5157802 ;1   ;Action    ;
-                      Name=DunningList;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Mahnungsvorschlagsliste;
-                                 ENU=Dunning List];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      Visible=OPplusVALEnabled;
-                      Enabled=OPplusVALEnabled;
-                      Image=CheckList;
                       PromotedCategory=Report }
     }
   }
@@ -295,11 +282,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -309,8 +298,6 @@
   {
     VAR
       ReminderHeader@1000 : Record 295;
-      "+++OPplus+++"@5157803 : Integer;
-      OPplusVALEnabled@5157802 : Boolean INDATASET;
 
     [External]
     PROCEDURE GetSelectionFilter@3() : Text;
@@ -322,30 +309,7 @@
       EXIT(SelectionFilterManagement.GetSelectionFilterForIssueReminder(ReminderHeader));
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv VAL -------------------------------------------------- BEGIN
-      OPplusVALEnabled := OPPLicenseInfo.IsVaL;
-      // gbedv VAL -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  24.11.17   Views and Lists
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

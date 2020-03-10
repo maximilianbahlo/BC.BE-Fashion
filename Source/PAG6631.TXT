@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,7 +31,14 @@
                BEGIN
                  IF Location.READPERMISSION THEN
                    LocationCodeVisible := NOT Location.ISEMPTY;
+
+                 SetDimensionsVisibility;
                END;
+
+    OnFindRecord=BEGIN
+                   DocumentTotals.SalesCheckAndClearTotals(Rec,xRec,TotalSalesLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
+                   EXIT(FIND(Which));
+                 END;
 
     OnAfterGetRecord=BEGIN
                        ShowShortcutDimCode(ShortcutDimCode);
@@ -50,6 +57,10 @@
                   UpdateTypeText;
                 END;
 
+    OnModifyRecord=BEGIN
+                     DocumentTotals.SalesCheckIfDocumentChanged(Rec,xRec);
+                   END;
+
     OnDeleteRecord=VAR
                      ReserveSalesLine@1000 : Codeunit 99000832;
                    BEGIN
@@ -59,9 +70,11 @@
                          EXIT(FALSE);
                        ReserveSalesLine.DeleteLine(Rec);
                      END;
+                     DocumentTotals.SalesDocTotalsNotUpToDate;
                    END;
 
     OnAfterGetCurrRecord=BEGIN
+                           GetTotalSalesHeader;
                            CalculateTotals;
                            SetLocationCodeMandatory;
                            UpdateEditableOnRow;
@@ -123,43 +136,6 @@
                       Image=OrderTracking;
                       OnAction=BEGIN
                                  ShowTracking;
-                               END;
-                                }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Ersatzauftrag erstellen;
-                                 ENU=Create Substitute Order];
-                      Description=FN;
-                      OnAction=VAR
-                                 SalesHeader_LT@5079201 : Record 36;
-                                 SalesLine_LT@5079200 : Record 37;
-                                 SubstitureOrderMgt_LC@5079202 : Codeunit 5079393;
-                               BEGIN
-                                 // Fashion...
-                                 SalesLine_LT.RESET;
-                                 GetSelectionFilter_FN(SalesLine_LT);
-                                 SalesHeader_LT.GET("Document Type","Document No.");
-                                 CLEAR(SubstitureOrderMgt_LC);
-                                 SubstitureOrderMgt_LC.CreateSubstOrderFromReturnOrd(SalesHeader_LT,SalesLine_LT);
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079200 ;2   ;Action    ;
-                      ShortCutKey=Alt+F7;
-                      CaptionML=[DEU=Matrixerfassung;
-                                 ENU=Matrix Input];
-                      Description=FN;
-                      Promoted=Yes;
-                      Image=CalculateLines;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
-                               END;
-                                }
-      { 5079213 ;2   ;Action    ;
-                      CaptionML=[DEU=Reklamationsgründe ändern;
-                                 ENU=Change Return Reason];
-                      OnAction=BEGIN
-                                 ChangeReturnReasonOnPush; //BEDAV SF 04.05.15
                                END;
                                 }
       { 1907935204;1 ;ActionGroup;
@@ -346,10 +322,9 @@
                              NoOnAfterValidate;
                              SetLocationCodeMandatory;
 
-                             IF xRec."No." <> '' THEN
-                               RedistributeTotalsOnAfterValidate;
                              UpdateEditableOnRow;
                              UpdateTypeText;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -361,7 +336,7 @@
                            ENU="Specifies the type of transaction that will be posted with the document line. If you select Comment, then you can enter any text in the Description field, such as a message to a customer. "];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=TypeAsText;
-                TableRelation="Option Lookup Buffer"."Option Caption" WHERE (Lookup Type=CONST(Purchases));
+                TableRelation="Option Lookup Buffer"."Option Caption" WHERE (Lookup Type=CONST(Sales));
                 Visible=IsFoundation;
                 Editable=CurrPageIsEditable;
                 LookupPageID=Option Lookup List;
@@ -372,6 +347,7 @@
                              TempOptionLookupBuffer.ValidateOption(TypeAsText);
                              UpdateEditableOnRow;
                              UpdateTypeText;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -386,9 +362,8 @@
                              ShowShortcutDimCode(ShortcutDimCode);
 
                              QuantityOnAfterValidate;
-                             IF xRec."No." <> '' THEN
-                               RedistributeTotalsOnAfterValidate;
                              UpdateTypeText;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=NOT IsCommentLine }
@@ -431,13 +406,6 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
-    { 5079202;2;Field     ;
-                SourceExpr="EAN-Code";
-                OnValidate=BEGIN
-                             EANCodeNoOnAfterValidate;  // Fashion
-                           END;
-                            }
-
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
                            ENU=Specifies that this item is a catalog item.];
@@ -450,11 +418,7 @@
                            ENU=Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Prod. Posting Group";
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
-                           END;
-                            }
+                Visible=FALSE }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu verkaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufügen, füllen Sie nur das Feld "Beschreibung" aus.;
@@ -469,37 +433,12 @@
 
                              NoOnAfterValidate;
                              ShowShortcutDimCode(ShortcutDimCode);
-                             IF xRec."No." <> '' THEN
-                               RedistributeTotalsOnAfterValidate;
                              UpdateTypeText;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=NOT IsCommentLine;
                 QuickEntry=FALSE }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Lot Code";
-                Visible=FALSE }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Lot Quantity";
-                Visible=FALSE }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Lot Quantity (Base)";
-                Visible=FALSE }
-
-    { 5079208;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079210;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079211;2;Field     ;
-                SourceExpr=Size }
 
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
@@ -507,19 +446,17 @@
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Return Reason Code" }
 
-    { 5079214;2;Field     ;
-                SourceExpr="Return Reason Description" }
-
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Lagerort an, von dem Lagerartikel an den Debitor im Verkaufsbeleg standardmäßig geliefert werden sollen.;
                            ENU=Specifies the location from where inventory items to the customer on the sales document are to be shipped by default.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
                 Visible=LocationCodeVisible;
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              LocationCodeOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=LocationCodeMandatory;
@@ -549,18 +486,14 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              QuantityOnAfterValidate;
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=(NOT IsCommentLine) AND ("No." <> '') }
-
-    { 5079212;2;Field     ;
-                SourceExpr="Gross Sales Price (LCY)";
-                Editable=false }
 
     { 26  ;2   ;Field     ;
                 Name=Reserved Quantity;
@@ -588,7 +521,7 @@
                 Editable=UnitofMeasureCodeIsChangeable;
                 OnValidate=BEGIN
                              UnitofMeasureCodeOnAfterValida;
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 QuickEntry=FALSE }
@@ -613,10 +546,10 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Unit Price";
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=(NOT IsCommentLine) AND ("No." <> '') }
@@ -627,10 +560,10 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -640,10 +573,10 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT IsCommentLine;
-                Editable=NOT IsCommentLine;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
 
                 ShowMandatory=(NOT IsCommentLine) AND ("No." <> '') }
@@ -655,7 +588,7 @@
                 SourceExpr="Line Discount Amount";
                 Visible=FALSE;
                 OnValidate=BEGIN
-                             RedistributeTotalsOnAfterValidate;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -670,6 +603,7 @@
                              AmountWithDiscountAllowed := DocumentTotals.CalcTotalSalesAmountOnlyDiscountAllowed(Rec);
                              InvoiceDiscountAmount := ROUND(AmountWithDiscountAllowed * InvoiceDiscountPct / 100,Currency."Amount Rounding Precision");
                              ValidateInvoiceDiscountAmount;
+                             DeltaUpdateTotals;
                            END;
                             }
 
@@ -678,7 +612,11 @@
                            ENU=Specifies the invoice discount amount for the line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Inv. Discount Amount";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DeltaUpdateTotals;
+                           END;
+                            }
 
     { 82  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge der Artikel an, die noch geliefert werden muss.;
@@ -874,16 +812,17 @@
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
-                Visible=FALSE }
+                Visible=DimVisible1 }
 
     { 74  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
-                Visible=FALSE }
+                Visible=DimVisible2 }
 
     { 300 ;2   ;Field     ;
+                Name=ShortcutDimCode3;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 3 an.;
                            ENU=Specifies the code for Shortcut Dimension 3.];
                 ApplicationArea=#Dimensions;
@@ -892,13 +831,14 @@
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible3;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(3,ShortcutDimCode[3]);
                            END;
                             }
 
     { 302 ;2   ;Field     ;
+                Name=ShortcutDimCode4;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 4 an.;
                            ENU=Specifies the code for Shortcut Dimension 4.];
                 ApplicationArea=#Dimensions;
@@ -907,13 +847,14 @@
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible4;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(4,ShortcutDimCode[4]);
                            END;
                             }
 
     { 304 ;2   ;Field     ;
+                Name=ShortcutDimCode5;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 5 an.;
                            ENU=Specifies the code for Shortcut Dimension 5.];
                 ApplicationArea=#Dimensions;
@@ -922,13 +863,14 @@
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible5;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(5,ShortcutDimCode[5]);
                            END;
                             }
 
     { 306 ;2   ;Field     ;
+                Name=ShortcutDimCode6;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 6 an.;
                            ENU=Specifies the code for Shortcut Dimension 6.];
                 ApplicationArea=#Dimensions;
@@ -937,13 +879,14 @@
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible6;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(6,ShortcutDimCode[6]);
                            END;
                             }
 
     { 308 ;2   ;Field     ;
+                Name=ShortcutDimCode7;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 7 an.;
                            ENU=Specifies the code for Shortcut Dimension 7.];
                 ApplicationArea=#Dimensions;
@@ -952,13 +895,14 @@
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible7;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(7,ShortcutDimCode[7]);
                            END;
                             }
 
     { 310 ;2   ;Field     ;
+                Name=ShortcutDimCode8;
                 ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 8 an.;
                            ENU=Specifies the code for Shortcut Dimension 8.];
                 ApplicationArea=#Dimensions;
@@ -967,7 +911,7 @@
                 TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
                                                             Dimension Value Type=CONST(Standard),
                                                             Blocked=CONST(No));
-                Visible=FALSE;
+                Visible=DimVisible8;
                 OnValidate=BEGIN
                              ValidateShortcutDimCode(8,ShortcutDimCode[8]);
                            END;
@@ -979,20 +923,33 @@
     { 33  ;2   ;Group     ;
                 GroupType=Group }
 
+    { 7   ;3   ;Field     ;
+                Name=SubtotalExclVAT;
+                CaptionML=[DEU=Zwischensumme ohne MwSt.;
+                           ENU=Subtotal Excl. VAT];
+                ToolTipML=[DEU=Gibt die Summe des Werts im Feld "Zeilenbetrag ohne MwSt." in allen Zeilen im Beleg an.;
+                           ENU=Specifies the sum of the value in the Line Amount Excl. VAT field on all lines in the document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=TotalSalesLine."Line Amount";
+                AutoFormatType=1;
+                AutoFormatExpr="Currency Code";
+                CaptionClass=DocumentTotals.GetTotalLineAmountWithVATAndCurrencyCaption(Currency.Code,TotalSalesHeader."Prices Including VAT");
+                Editable=FALSE }
+
     { 31  ;3   ;Field     ;
                 Name=Invoice Discount Amount;
                 CaptionML=[DEU=Rechnungsrab.-Betrag;
                            ENU=Invoice Discount Amount];
                 ToolTipML=[DEU=Gibt einen Rabattbetrag an, der vom Wert im Feld "Gesamtbetrag inkl. MwSt." abgezogen wird. Sie können den Betrag manuell ändern oder eingeben.;
                            ENU=Specifies a discount amount that is deducted from the value in the Total Incl. VAT field. You can enter or change the amount manually.];
-                ApplicationArea=#SalesReturnOrder;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=InvoiceDiscountAmount;
                 AutoFormatType=1;
-                AutoFormatExpr=Currency.Code;
+                AutoFormatExpr="Currency Code";
                 CaptionClass=DocumentTotals.GetInvoiceDiscAmountWithVATAndCurrencyCaption(FIELDCAPTION("Inv. Discount Amount"),Currency.Code);
                 Editable=InvDiscAmountEditable;
-                Style=Subordinate;
                 OnValidate=BEGIN
+                             DocumentTotals.SalesDocTotalsNotUpToDate;
                              ValidateInvoiceDiscountAmount;
                            END;
                             }
@@ -1003,12 +960,13 @@
                            ENU=Invoice Discount %];
                 ToolTipML=[DEU=Gibt einen Rabattprozentsatz an, der gewährt wird, wenn für den Debitor eingerichtete Kriterien erfüllt werden.;
                            ENU=Specifies a discount percentage that is granted if criteria that you have set up for the customer are met.];
-                ApplicationArea=#SalesReturnOrder;
-                DecimalPlaces=0:2;
+                ApplicationArea=#Basic,#Suite;
+                DecimalPlaces=0:3;
                 SourceExpr=InvoiceDiscountPct;
-                Editable=FALSE;
-                Style=Subordinate;
+                Editable=InvDiscAmountEditable;
                 OnValidate=BEGIN
+                             DocumentTotals.SalesDocTotalsNotUpToDate;
+                             AmountWithDiscountAllowed := DocumentTotals.CalcTotalSalesAmountOnlyDiscountAllowed(Rec);
                              InvoiceDiscountAmount := ROUND(AmountWithDiscountAllowed * InvoiceDiscountPct / 100,Currency."Amount Rounding Precision");
                              ValidateInvoiceDiscountAmount;
                            END;
@@ -1027,10 +985,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalSalesLine.Amount;
                 AutoFormatType=1;
-                AutoFormatExpr=Currency.Code;
+                AutoFormatExpr="Currency Code";
                 CaptionClass=DocumentTotals.GetTotalExclVATCaption(Currency.Code);
-                Editable=FALSE;
-                Style=Subordinate }
+                Editable=FALSE }
 
     { 11  ;3   ;Field     ;
                 Name=Total VAT Amount;
@@ -1041,10 +998,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=VATAmount;
                 AutoFormatType=1;
-                AutoFormatExpr=Currency.Code;
+                AutoFormatExpr="Currency Code";
                 CaptionClass=DocumentTotals.GetTotalVATCaption(Currency.Code);
-                Editable=FALSE;
-                Style=Subordinate }
+                Editable=FALSE }
 
     { 9   ;3   ;Field     ;
                 Name=Total Amount Incl. VAT;
@@ -1055,28 +1011,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=TotalSalesLine."Amount Including VAT";
                 AutoFormatType=1;
-                AutoFormatExpr=Currency.Code;
+                AutoFormatExpr="Currency Code";
                 CaptionClass=DocumentTotals.GetTotalInclVATCaption(Currency.Code);
                 Editable=FALSE }
-
-    { 7   ;3   ;Field     ;
-                Name=RefreshTotals;
-                DrillDown=Yes;
-                ApplicationArea=#SalesReturnOrder;
-                SourceExpr=RefreshMessageText;
-                Editable=FALSE;
-                OnDrillDown=VAR
-                              SalesHeader@1000 : Record 36;
-                            BEGIN
-                              IF SalesHeader.GET("Document Type","Document No.") THEN BEGIN
-                                SalesHeader."Invoice Discount Value" := InvoiceDiscountAmount;
-                                SalesHeader.MODIFY;
-                              END;
-                              DocumentTotals.SalesRedistributeInvoiceDiscountAmounts(Rec,VATAmount,TotalSalesLine);
-                              CurrPage.UPDATE(FALSE);
-                            END;
-
-                ShowCaption=No }
 
   }
   CODE
@@ -1099,33 +1036,55 @@
       ShortcutDimCode@1017 : ARRAY [8] OF Code[20];
       LocationCodeMandatory@1018 : Boolean;
       InvDiscAmountEditable@1014 : Boolean;
-      RefreshMessageText@1011 : Text;
       TypeAsText@1016 : Text[30];
       ItemChargeStyleExpression@1026 : Text;
       IsFoundation@1015 : Boolean;
       UnitofMeasureCodeIsChangeable@1027 : Boolean;
       LocationCodeVisible@1020 : Boolean;
       IsCommentLine@1024 : Boolean;
+      IsBlankNumber@1033 : Boolean;
       CurrPageIsEditable@1003 : Boolean;
+      DimVisible1@1032 : Boolean;
+      DimVisible2@1031 : Boolean;
+      DimVisible3@1030 : Boolean;
+      DimVisible4@1029 : Boolean;
+      DimVisible5@1028 : Boolean;
+      DimVisible6@1025 : Boolean;
+      DimVisible7@1023 : Boolean;
+      DimVisible8@1019 : Boolean;
 
     [External]
     PROCEDURE ApproveCalcInvDisc@1();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Sales-Disc. (Yes/No)",Rec);
+      DocumentTotals.SalesDocTotalsNotUpToDate;
+    END;
+
+    LOCAL PROCEDURE ValidateInvoiceDiscountAmount@30();
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      SalesHeader.GET("Document Type","Document No.");
+      SalesCalcDiscByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+      DocumentTotals.SalesDocTotalsNotUpToDate;
+      CurrPage.UPDATE(FALSE);
     END;
 
     [External]
     PROCEDURE CalcInvDisc@6();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",Rec);
+      DocumentTotals.SalesDocTotalsNotUpToDate;
     END;
 
     LOCAL PROCEDURE ExplodeBOM@3();
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Sales-Explode BOM",Rec);
+      DocumentTotals.SalesDocTotalsNotUpToDate;
     END;
 
-    LOCAL PROCEDURE InsertExtendedText@5(Unconditionally@1000 : Boolean);
+    [External]
+    PROCEDURE InsertExtendedText@5(Unconditionally@1000 : Boolean);
     VAR
       IsHandled@1001 : Boolean;
     BEGIN
@@ -1168,6 +1127,7 @@
       CurrPage.UPDATE(SetSaveRecord);
     END;
 
+    [External]
     PROCEDURE ShowDocumentLineTracking@25();
     VAR
       DocumentLineTracking@1000 : Page 6560;
@@ -1178,17 +1138,8 @@
     END;
 
     LOCAL PROCEDURE NoOnAfterValidate@409();
-    VAR
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       InsertExtendedText(FALSE);
-      // Fashion PROV ...
-      IF "Agent No." <> '' THEN BEGIN
-        CurrPage.SAVERECORD;
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-      END;
-      // ... Fashion PROV
       IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND
          (xRec."No." <> '')
       THEN
@@ -1256,102 +1207,19 @@
 
     LOCAL PROCEDURE GetTotalSalesHeader@9();
     BEGIN
-      IF NOT TotalSalesHeader.GET("Document Type","Document No.") THEN
-        CLEAR(TotalSalesHeader);
-      IF Currency.Code <> TotalSalesHeader."Currency Code" THEN
-        IF NOT Currency.GET(TotalSalesHeader."Currency Code") THEN
-          Currency.InitRoundingPrecision;
+      DocumentTotals.GetTotalSalesHeaderAndCurrency(Rec,TotalSalesHeader,Currency);
     END;
 
-    LOCAL PROCEDURE CalculateTotals@26();
+    LOCAL PROCEDURE CalculateTotals@28();
     BEGIN
-      GetTotalSalesHeader;
-      TotalSalesHeader.CALCFIELDS("Recalculate Invoice Disc.");
-
-      IF SalesSetup."Calc. Inv. Discount" AND ("Document No." <> '') AND (TotalSalesHeader."Customer Posting Group" <> '') AND
-         TotalSalesHeader."Recalculate Invoice Disc."
-      THEN
-        IF FIND THEN
-          CalcInvDisc;
-
-      DocumentTotals.CalculateSalesPageTotals(TotalSalesLine,VATAmount,Rec);
-      AmountWithDiscountAllowed := DocumentTotals.CalcTotalSalesAmountOnlyDiscountAllowed(Rec);
-      InvoiceDiscountAmount := TotalSalesLine."Inv. Discount Amount";
-      InvoiceDiscountPct := SalesCalcDiscByType.GetCustInvoiceDiscountPct(Rec);
+      DocumentTotals.SalesCheckIfDocumentChanged(Rec,xRec);
+      DocumentTotals.CalculateSalesSubPageTotals(TotalSalesHeader,TotalSalesLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
+      DocumentTotals.RefreshSalesLine(Rec);
     END;
 
-    LOCAL PROCEDURE RedistributeTotalsOnAfterValidate@8();
+    LOCAL PROCEDURE DeltaUpdateTotals@8();
     BEGIN
-      CurrPage.SAVERECORD;
-
-      TotalSalesHeader.GET("Document Type","Document No.");
-      DocumentTotals.SalesRedistributeInvoiceDiscountAmounts(Rec,VATAmount,TotalSalesLine);
-      CurrPage.UPDATE;
-    END;
-
-    PROCEDURE "####Fashion#####"@5079201();
-    BEGIN
-    END;
-
-    PROCEDURE GetSelectionFilter_FN@5079200(VAR SalesLine_PT@5079210 : Record 37);
-    BEGIN
-      // Fashion...
-      CLEAR(SalesLine_PT);
-      CurrPage.SETSELECTIONFILTER(SalesLine_PT);
-      // ...Fashion
-    END;
-
-    PROCEDURE FindLastRecord_FN@5079202();
-    BEGIN
-      // Fashion...
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
-    END;
-
-    LOCAL PROCEDURE EANCodeNoOnAfterValidate@66003();
-    VAR
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
-    BEGIN
-      InsertExtendedText(FALSE);
-
-      // Fashion
-      // PROV ...
-      IF "Agent No." <> '' THEN BEGIN
-        CurrPage.SAVERECORD;
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-      END;
-      // ...PROV
-
-      IF (Type = Type::"Charge (Item)") AND ("EAN-Code" <> xRec."EAN-Code") AND
-         (xRec."EAN-Code" <> '')
-      THEN
-        CurrPage.SAVERECORD;
-
-
-      IF (Reserve = Reserve::Always) AND
-         ("Outstanding Qty. (Base)" <> 0) AND
-         ("EAN-Code" <> xRec."EAN-Code")
-      THEN BEGIN
-        CurrPage.SAVERECORD;
-        AutoReserve;
-        CurrPage.UPDATE(FALSE);
-      END;
-      // ...Fashion
-    END;
-
-    PROCEDURE ChangeReturnReasonOnPush@5079203();
-    VAR
-      SalesLine_LT@66000 : Record 37;
-    BEGIN
-      //BEDAV SF 04.05.15...
-      CurrPage.SETSELECTIONFILTER(SalesLine_LT);
-      IF SalesLine_LT.FINDSET THEN BEGIN
-        ChangeReturnReason_FN(SalesLine_LT);
-      END;
-      //...BEDAV SF 04.05.15
+      DocumentTotals.SalesDeltaUpdateTotals(Rec,xRec,TotalSalesLine,VATAmount,InvoiceDiscountAmount,InvoiceDiscountPct);
     END;
 
     LOCAL PROCEDURE ReverseReservedQtySign@7() : Decimal;
@@ -1361,29 +1229,22 @@
     END;
 
     LOCAL PROCEDURE UpdateEditableOnRow@18();
-    VAR
-      SalesLine@1000 : Record 37;
     BEGIN
       IsCommentLine := NOT HasTypeToFillMandatoryFields;
-      IF NOT IsCommentLine THEN
-        UnitofMeasureCodeIsChangeable := CanEditUnitOfMeasureCode
-      ELSE
-        UnitofMeasureCodeIsChangeable := FALSE;
+      UnitofMeasureCodeIsChangeable := NOT IsCommentLine;
 
-      IF TotalSalesHeader."No." <> '' THEN BEGIN
-        SalesLine.SETRANGE("Document No.",TotalSalesHeader."No.");
-        SalesLine.SETRANGE("Document Type",TotalSalesHeader."Document Type");
-        IF NOT SalesLine.ISEMPTY THEN
-          InvDiscAmountEditable :=
-            SalesCalcDiscByType.InvoiceDiscIsAllowed(TotalSalesHeader."Invoice Disc. Code") AND CurrPage.EDITABLE;
-      END;
       CurrPageIsEditable := CurrPage.EDITABLE;
+      IsBlankNumber := "No." = '';
+      InvDiscAmountEditable := CurrPageIsEditable AND NOT SalesSetup."Calc. Inv. Discount";
     END;
 
     LOCAL PROCEDURE UpdateTypeText@10();
     VAR
       RecRef@1000 : RecordRef;
     BEGIN
+      IF NOT IsFoundation THEN
+        EXIT;
+
       RecRef.GETTABLE(Rec);
       TypeAsText := TempOptionLookupBuffer.FormatOption(RecRef.FIELD(FIELDNO(Type)));
     END;
@@ -1395,6 +1256,25 @@
         ItemChargeStyleExpression := 'Unfavorable';
     END;
 
+    LOCAL PROCEDURE SetDimensionsVisibility@16();
+    VAR
+      DimMgt@1000 : Codeunit 408;
+    BEGIN
+      DimVisible1 := FALSE;
+      DimVisible2 := FALSE;
+      DimVisible3 := FALSE;
+      DimVisible4 := FALSE;
+      DimVisible5 := FALSE;
+      DimVisible6 := FALSE;
+      DimVisible7 := FALSE;
+      DimVisible8 := FALSE;
+
+      DimMgt.UseShortcutDims(
+        DimVisible1,DimVisible2,DimVisible3,DimVisible4,DimVisible5,DimVisible6,DimVisible7,DimVisible8);
+
+      CLEAR(DimMgt);
+    END;
+
     LOCAL PROCEDURE UpdateCurrency@4();
     BEGIN
       IF Currency.Code <> TotalSalesHeader."Currency Code" THEN
@@ -1402,15 +1282,6 @@
           CLEAR(Currency);
           Currency.InitRoundingPrecision;
         END
-    END;
-
-    LOCAL PROCEDURE ValidateInvoiceDiscountAmount@30();
-    VAR
-      SalesHeader@1000 : Record 36;
-    BEGIN
-      SalesHeader.GET("Document Type","Document No.");
-      SalesCalcDiscByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
-      CurrPage.UPDATE(FALSE);
     END;
 
     [Integration]
@@ -1424,11 +1295,6 @@
     END;
 
     BEGIN
-    {
-      Fashion PROV
-      BEDAV SF 04.05.15 Rekl.Gründe im Stapel ändern
-      BEDAV LT 11.08.15 "Return Reason description"
-    }
     END.
   }
 }

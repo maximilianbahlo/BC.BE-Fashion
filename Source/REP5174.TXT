@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -322,7 +322,6 @@
 
                                TempPurchLineArchive.SETRANGE("Line No.",0,TempPurchLineArchive."Line No.");
                                SETRANGE(Number,1,TempPurchLineArchive.COUNT);
-                               CurrReport.CREATETOTALS(TempPurchLineArchive."Line Amount",TempPurchLineArchive."Inv. Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -594,9 +593,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,TempVATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 TempVATAmountLine."Line Amount",TempVATAmountLine."Inv. Disc. Base Amount",
-                                 TempVATAmountLine."Invoice Discount Amount",TempVATAmountLine."VAT Base",TempVATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -758,7 +754,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,TempVATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := STRSUBSTNO(VATAmountSpecTxt,LocalCurrencyTxt)
@@ -1018,10 +1015,10 @@
       DimSetEntry@1043 : Record 480;
       FormatAddr@1042 : Codeunit 365;
       FormatDocument@1041 : Codeunit 368;
-      VendAddr@1040 : ARRAY [8] OF Text[50];
-      ShipToAddr@1039 : ARRAY [8] OF Text[50];
-      CompanyAddr@1038 : ARRAY [8] OF Text[50];
-      BuyFromAddr@1037 : ARRAY [8] OF Text[50];
+      VendAddr@1040 : ARRAY [8] OF Text[100];
+      ShipToAddr@1039 : ARRAY [8] OF Text[100];
+      CompanyAddr@1038 : ARRAY [8] OF Text[100];
+      BuyFromAddr@1037 : ARRAY [8] OF Text[100];
       PurchaserText@1036 : Text[30];
       VATNoText@1035 : Text[80];
       ReferenceText@1034 : Text[80];

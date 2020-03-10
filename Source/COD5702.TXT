@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,15 +15,15 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Es gibt keine Artikel mit der Referenz %1.;ENU=There are no items with cross reference: %1';
+      Text000@1000 : TextConst '@@@="%1=Cross-Reference No.";DEU=Es gibt keine Artikel mit Querverweis %1.;ENU=There are no items with cross reference %1.';
       ItemCrossReference@1001 : Record 5717;
       SalesLine@1002 : Record 37;
       PurchLine@1003 : Record 39;
       ItemVariant@1007 : Record 5401;
       Item@1008 : Record 27;
       Found@1005 : Boolean;
-      TempCrossRefItem@1006 : Code[20];
-      Text001@1004 : TextConst 'DEU=Seit Erstellung des Verkaufsauftrags wurde die Menge pro Einheit für den Einheitencode %1 von %2 in %3 geändert. Passen Sie die Menge für den Verkaufsauftrag oder für %1 an.;ENU=The Quantity per Unit of Measure for Unit of Measure Code %1 has changed from %2 to %3 since the sales order was created. Adjust the quantity on the sales order or the %1.';
+      Text001@1004 : TextConst '@@@="%1=Unit of Measure Code,%2=Qty. per Unit of Measure in Sales Line,%3=Qty. per Unit of Measure in Item Unit of Measure";DEU=Die Menge pro Einheit %1 wurde seit der Erstellung des Verkaufsauftrags von %2 in %3 geändert. Passen Sie die Menge für den Verkaufsauftrag oder die Einheit an.;ENU=The Quantity per Unit of Measure %1 has changed from %2 to %3 since the sales order was created. Adjust the quantity on the sales order or the unit of measure.';
+      CrossRefWrongTypeErr@1006 : TextConst 'DEU=Der Referenztyp muss Debitor oder Kreditor sein.;ENU=The cross reference type must be Customer or Vendor.';
 
     [External]
     PROCEDURE EnterSalesItemCrossRef@20(VAR SalesLine2@1000 : Record 37);
@@ -37,11 +37,11 @@
           ItemCrossReference.SETRANGE("Cross-Reference Type","Cross-Reference Type"::Customer);
           ItemCrossReference.SETRANGE("Cross-Reference Type No.","Sell-to Customer No.");
           ItemCrossReference.SETRANGE("Cross-Reference No.","Cross-Reference No.");
-          IF ItemCrossReference.FIND('-') THEN
+          IF ItemCrossReference.FINDFIRST THEN
             Found := TRUE
           ELSE BEGIN
             ItemCrossReference.SETRANGE("Cross-Reference No.");
-            Found := ItemCrossReference.FIND('-');
+            Found := ItemCrossReference.FINDFIRST;
           END;
 
           IF Found THEN BEGIN
@@ -60,16 +60,15 @@
             "Cross-Reference Type No." := '';
             IF "Variant Code" <> '' THEN BEGIN
               ItemVariant.GET("No.","Variant Code");
-              IF ItemVariant.Description <> '' THEN        // Fashion
-                Description := ItemVariant.Description;
-              IF ItemVariant."Description 2" <> '' THEN    // Fashion
-                "Description 2" := ItemVariant."Description 2";
+              Description := ItemVariant.Description;
+              "Description 2" := ItemVariant."Description 2";
             END ELSE BEGIN
               Item.GET("No.");
               Description := Item.Description;
               "Description 2" := Item."Description 2";
             END;
             GetItemTranslation;
+            OnAfterSalesItemCrossRefNotFound(SalesLine2,ItemVariant);
           END;
         END;
     END;
@@ -77,39 +76,11 @@
     [External]
     PROCEDURE ICRLookupSalesItem@2(VAR SalesLine2@1000 : Record 37;VAR ReturnedCrossRef@1001 : Record 5717;ShowDialog@1002 : Boolean);
     BEGIN
-      WITH ItemCrossReference DO BEGIN
-        SalesLine.COPY(SalesLine2);
-        IF SalesLine.Type = SalesLine.Type::Item THEN BEGIN
-          TempCrossRefItem := SalesLine2."Cross-Reference No.";
-
-          RESET;
-          SETCURRENTKEY(
-            "Cross-Reference No.","Cross-Reference Type","Cross-Reference Type No.","Discontinue Bar Code");
-          SETRANGE("Cross-Reference No.",SalesLine."Cross-Reference No.");
-          SETFILTER("Cross-Reference Type",'<> %1',"Cross-Reference Type"::Vendor);
-          SETRANGE("Discontinue Bar Code",FALSE);
-          SETFILTER("Cross-Reference Type No.",'%1|%2',SalesLine."Sell-to Customer No.",'');
-          SETRANGE("Item No.",SalesLine."No.");
-          IF NOT FIND('-') THEN BEGIN
-            SETRANGE("Item No.");
-            IF NOT FIND('-') THEN
-              ERROR(Text000,TempCrossRefItem);
-            IF NEXT <> 0 THEN BEGIN
-              SETRANGE("Cross-Reference Type No.",SalesLine."Sell-to Customer No.");
-              IF FIND('-') THEN
-                IF NEXT <> 0 THEN
-                  IF ShowDialog THEN BEGIN
-                    SETRANGE("Cross-Reference Type No.");
-                    IF PAGE.RUNMODAL(PAGE::"Cross Reference List",ItemCrossReference) <> ACTION::LookupOK
-                    THEN
-                      ERROR(Text000,TempCrossRefItem);
-                  END ELSE
-                    FINDFIRST;
-            END;
-          END;
-          ReturnedCrossRef.COPY(ItemCrossReference);
-        END;
-      END;
+      SalesLine.COPY(SalesLine2);
+      IF SalesLine.Type = SalesLine.Type::Item THEN
+        FindOrSelectICROnCrossReferenceList(
+          ReturnedCrossRef,ShowDialog,SalesLine."No.",SalesLine."Cross-Reference No.",SalesLine."Sell-to Customer No.",
+          ReturnedCrossRef."Cross-Reference Type"::Customer);
     END;
 
     [External]
@@ -124,11 +95,11 @@
           ItemCrossReference.SETRANGE("Cross-Reference Type","Cross-Reference Type"::Vendor);
           ItemCrossReference.SETRANGE("Cross-Reference Type No.","Buy-from Vendor No.");
           ItemCrossReference.SETRANGE("Cross-Reference No.","Cross-Reference No.");
-          IF ItemCrossReference.FIND('-') THEN
+          IF ItemCrossReference.FINDFIRST THEN
             Found := TRUE
           ELSE BEGIN
             ItemCrossReference.SETRANGE("Cross-Reference No.");
-            Found := ItemCrossReference.FIND('-');
+            Found := ItemCrossReference.FINDFIRST;
           END;
 
           IF Found THEN BEGIN
@@ -147,16 +118,15 @@
             "Cross-Reference Type No." := '';
             IF "Variant Code" <> '' THEN BEGIN
               ItemVariant.GET("No.","Variant Code");
-              IF ItemVariant.Description <> '' THEN  // Fashion
-                Description := ItemVariant.Description;
-              IF ItemVariant."Description 2" <> '' THEN  // Fashion
-                "Description 2" := ItemVariant."Description 2";
+              Description := ItemVariant.Description;
+              "Description 2" := ItemVariant."Description 2";
             END ELSE BEGIN
               Item.GET("No.");
               Description := Item.Description;
               "Description 2" := Item."Description 2";
             END;
             GetItemTranslation;
+            OnAfterPurchItemCrossRefNotFound(PurchLine2,ItemVariant);
           END;
         END;
     END;
@@ -164,104 +134,251 @@
     [External]
     PROCEDURE ICRLookupPurchaseItem@4(VAR PurchLine2@1000 : Record 39;VAR ReturnedCrossRef@1001 : Record 5717;ShowDialog@1002 : Boolean);
     BEGIN
-      WITH ItemCrossReference DO BEGIN
-        PurchLine.COPY(PurchLine2);
-        IF PurchLine.Type = PurchLine.Type::Item THEN BEGIN
-          TempCrossRefItem := PurchLine2."Cross-Reference No.";
-          RESET;
-          SETCURRENTKEY("Cross-Reference No.","Cross-Reference Type","Cross-Reference Type No.","Discontinue Bar Code");
-          SETRANGE("Cross-Reference No.",PurchLine."Cross-Reference No.");
-          SETFILTER("Cross-Reference Type",'<> %1',"Cross-Reference Type"::Customer);
-          SETRANGE("Discontinue Bar Code",FALSE);
-          SETFILTER("Cross-Reference Type No.",'%1|%2',PurchLine."Buy-from Vendor No.",'');
-          SETRANGE("Item No.",PurchLine."No.");
-          IF NOT FIND('-') THEN BEGIN
-            SETRANGE("Item No.");
-            IF NOT FIND('-') THEN
-              ERROR(Text000,TempCrossRefItem);
-            IF NEXT <> 0 THEN BEGIN
-              SETRANGE("Cross-Reference Type No.",PurchLine."Buy-from Vendor No.");
-              IF FIND('-') THEN
-                IF NEXT <> 0 THEN
-                  IF ShowDialog THEN BEGIN
-                    SETRANGE("Cross-Reference Type No.");
-                    IF PAGE.RUNMODAL(PAGE::"Cross Reference List",ItemCrossReference) <> ACTION::LookupOK
-                    THEN
-                      ERROR(Text000,TempCrossRefItem);
-                  END ELSE
-                    FINDFIRST;
-            END;
-          END;
-          ReturnedCrossRef.COPY(ItemCrossReference);
-        END;
+      PurchLine.COPY(PurchLine2);
+      IF PurchLine.Type = PurchLine.Type::Item THEN
+        FindOrSelectICROnCrossReferenceList(
+          ReturnedCrossRef,ShowDialog,PurchLine."No.",PurchLine."Cross-Reference No.",PurchLine."Buy-from Vendor No.",
+          ReturnedCrossRef."Cross-Reference Type"::Vendor);
+    END;
+
+    LOCAL PROCEDURE FilterItemCrossReferenceByItemVendor@19(VAR ItemCrossReference@1000 : Record 5717;ItemVendor@1001 : Record 99);
+    BEGIN
+      ItemCrossReference.RESET;
+      ItemCrossReference.SETRANGE("Item No.",ItemVendor."Item No.");
+      ItemCrossReference.SETRANGE("Variant Code",ItemVendor."Variant Code");
+      ItemCrossReference.SETRANGE("Cross-Reference Type",ItemCrossReference."Cross-Reference Type"::Vendor);
+      ItemCrossReference.SETRANGE("Cross-Reference Type No.",ItemVendor."Vendor No.");
+      ItemCrossReference.SETRANGE("Cross-Reference No.",ItemVendor."Vendor Item No.");
+    END;
+
+    LOCAL PROCEDURE FillItemCrossReferenceFromItemVendor@26(VAR ItemCrossReference@1001 : Record 5717;ItemVend@1000 : Record 99);
+    BEGIN
+      ItemCrossReference.INIT;
+      ItemCrossReference.VALIDATE("Item No.",ItemVend."Item No.");
+      ItemCrossReference.VALIDATE("Variant Code",ItemVend."Variant Code");
+      ItemCrossReference.VALIDATE("Cross-Reference Type",ItemCrossReference."Cross-Reference Type"::Vendor);
+      ItemCrossReference.VALIDATE("Cross-Reference Type No.",ItemVend."Vendor No.");
+      ItemCrossReference."Cross-Reference No." := ItemVend."Vendor Item No.";
+      IF ItemCrossReference."Unit of Measure" = '' THEN BEGIN
+        Item.GET(ItemVend."Item No.");
+        ItemCrossReference.VALIDATE("Unit of Measure",Item."Base Unit of Measure");
       END;
     END;
 
     LOCAL PROCEDURE CreateItemCrossReference@1(ItemVend@1000 : Record 99);
     VAR
-      Item@1002 : Record 27;
-      ItemCrossReference2@1001 : Record 5717;
+      ItemCrossReference@1001 : Record 5717;
     BEGIN
-      ItemCrossReference2.RESET;
-      ItemCrossReference2.SETRANGE("Item No.",ItemVend."Item No.");
-      ItemCrossReference2.SETRANGE("Variant Code",ItemVend."Variant Code");
-      ItemCrossReference2.SETRANGE("Cross-Reference Type",ItemCrossReference2."Cross-Reference Type"::Vendor);
-      ItemCrossReference2.SETRANGE("Cross-Reference Type No.",ItemVend."Vendor No.");
-      ItemCrossReference2.SETRANGE("Cross-Reference No.",ItemVend."Vendor Item No.");
-      IF NOT ItemCrossReference2.FINDFIRST THEN BEGIN
-        ItemCrossReference2.INIT;
-        ItemCrossReference2.VALIDATE("Item No.",ItemVend."Item No.");
-        ItemCrossReference2.VALIDATE("Variant Code",ItemVend."Variant Code");
-        ItemCrossReference2.VALIDATE("Cross-Reference Type",ItemCrossReference2."Cross-Reference Type"::Vendor);
-        ItemCrossReference2.VALIDATE("Cross-Reference Type No.",ItemVend."Vendor No.");
-        ItemCrossReference2."Cross-Reference No." := ItemVend."Vendor Item No.";
-        IF ItemCrossReference2."Unit of Measure" = '' THEN BEGIN
-          Item.GET(ItemVend."Item No.");
-          ItemCrossReference2.VALIDATE("Unit of Measure",Item."Base Unit of Measure");
-        END;
-        ItemCrossReference2.INSERT;
-      END;
+      FillItemCrossReferenceFromItemVendor(ItemCrossReference,ItemVend);
+      ItemCrossReference.INSERT;
+    END;
+
+    [External]
+    PROCEDURE InsertItemCrossReference@12(ItemVend@1000 : Record 99);
+    VAR
+      ItemCrossReference@1001 : Record 5717;
+    BEGIN
+      FilterItemCrossReferenceByItemVendor(ItemCrossReference,ItemVend);
+      IF ItemCrossReference.ISEMPTY THEN
+        CreateItemCrossReference(ItemVend);
     END;
 
     [External]
     PROCEDURE DeleteItemCrossReference@9(ItemVend@1000 : Record 99);
     VAR
-      ItemCrossReference2@1001 : Record 5717;
+      ItemCrossReference@1001 : Record 5717;
     BEGIN
-      ItemCrossReference2.RESET;
-      ItemCrossReference2.SETRANGE("Item No.",ItemVend."Item No.");
-      ItemCrossReference2.SETRANGE("Variant Code",ItemVend."Variant Code");
-      ItemCrossReference2.SETRANGE("Cross-Reference Type",ItemCrossReference2."Cross-Reference Type"::Vendor);
-      ItemCrossReference2.SETRANGE("Cross-Reference Type No.",ItemVend."Vendor No.");
-      ItemCrossReference2.SETRANGE("Cross-Reference No.",ItemVend."Vendor Item No.");
-      IF ItemCrossReference2.FINDFIRST THEN
-        ItemCrossReference2.DELETEALL;
+      FilterItemCrossReferenceByItemVendor(ItemCrossReference,ItemVend);
+      ItemCrossReference.DELETEALL;
     END;
 
     [External]
     PROCEDURE UpdateItemCrossReference@6(ItemVend@1000 : Record 99;xItemVend@1001 : Record 99);
-    VAR
-      ItemCrossReference2@1003 : Record 5717;
-      ItemCrossReference3@1004 : Record 5717;
     BEGIN
-      ItemCrossReference2.RESET;
-      ItemCrossReference2.SETRANGE("Item No.",xItemVend."Item No.");
-      ItemCrossReference2.SETRANGE("Variant Code",xItemVend."Variant Code");
-      ItemCrossReference2.SETRANGE("Cross-Reference Type",ItemCrossReference2."Cross-Reference Type"::Vendor);
-      ItemCrossReference2.SETRANGE("Cross-Reference Type No.",xItemVend."Vendor No.");
-      ItemCrossReference2.SETRANGE("Cross-Reference No.",xItemVend."Vendor Item No.");
-      IF ItemCrossReference2.FINDSET THEN BEGIN
-        REPEAT
-          ItemCrossReference3.INIT;
-          ItemCrossReference3 := ItemCrossReference2;
-          ItemCrossReference3."Cross-Reference No." := xItemVend."Vendor Item No.";
-          ItemCrossReference3.DELETE;
-          CreateItemCrossReference(ItemVend);
-        UNTIL ItemCrossReference2.NEXT = 0;
-      END ELSE
-        CreateItemCrossReference(ItemVend);
+      // delete the item cross references
+      DeleteItemCrossReference(xItemVend);
+
+      // insert the updated item cross references - faster then RENAME
+      CreateItemCrossReference(ItemVend);
     END;
 
+    LOCAL PROCEDURE FindOrSelectICROnCrossReferenceList@37(VAR ItemCrossReferenceToReturn@1001 : Record 5717;ShowDialog@1000 : Boolean;ItemNo@1002 : Code[20];CrossRefNo@1003 : Code[20];CrossRefTypeNo@1006 : Code[30];CrossRefType@1004 : Integer);
+    VAR
+      TempRecRequired@1007 : Boolean;
+      MultipleItemsToChoose@1005 : Boolean;
+      QtyCustOrVendCR@1009 : Integer;
+      QtyBarCodeAndBlankCR@1008 : Integer;
+    BEGIN
+      InitItemCrossReferenceFilters(ItemCrossReference,ItemNo,CrossRefNo,CrossRefType);
+      CountItemCrossReference(ItemCrossReference,QtyCustOrVendCR,QtyBarCodeAndBlankCR,CrossRefType,CrossRefTypeNo);
+      MultipleItemsToChoose := TRUE;
+
+      CASE TRUE OF
+        (QtyCustOrVendCR = 0) AND (QtyBarCodeAndBlankCR = 0):
+          ERROR(Text000,CrossRefNo);
+        (QtyCustOrVendCR = 0) AND (QtyBarCodeAndBlankCR = 1):
+          MultipleItemsToChoose := FALSE;
+        (QtyCustOrVendCR = 0) AND (QtyBarCodeAndBlankCR > 1):
+          MultipleItemsToChoose := BarCodeCRAreMappedToDifferentItems(ItemCrossReference);
+        (QtyCustOrVendCR = 1) AND (QtyBarCodeAndBlankCR = 0):
+          MultipleItemsToChoose := FALSE;
+        (QtyCustOrVendCR = 1) AND (QtyBarCodeAndBlankCR > 0):
+          MultipleItemsToChoose := CustVendAndBarCodeCRAreMappedToDifferentItems(ItemCrossReference,CrossRefType,CrossRefTypeNo);
+        (QtyCustOrVendCR > 1) AND (QtyBarCodeAndBlankCR = 0):
+          SetFiltersTypeAndTypeNoItemCrossRef(ItemCrossReference,CrossRefType,CrossRefTypeNo);
+        (QtyCustOrVendCR > 1) AND (QtyBarCodeAndBlankCR > 0):
+          TempRecRequired := TRUE;
+      END;
+
+      IF ShowDialog AND MultipleItemsToChoose THEN BEGIN
+        IF NOT RunPageCrossReferenceListOnRealOrTempRec(ItemCrossReference,TempRecRequired,CrossRefType,CrossRefTypeNo) THEN
+          ERROR(Text000,CrossRefNo);
+      END ELSE
+        IF NOT FindFirstCustVendItemCrossReference(ItemCrossReference,CrossRefType,CrossRefTypeNo) THEN
+          FindFirstBarCodeOrBlankTypeItemCrossReference(ItemCrossReference);
+
+      ItemCrossReferenceToReturn.COPY(ItemCrossReference);
+    END;
+
+    LOCAL PROCEDURE InitItemCrossReferenceFilters@13(VAR ItemCrossReference@1003 : Record 5717;ItemNo@1002 : Code[20];CrossRefNo@1001 : Code[20];CrossRefType@1000 : Integer);
+    BEGIN
+      WITH ItemCrossReference DO BEGIN
+        RESET;
+        SETCURRENTKEY(
+          "Cross-Reference No.","Cross-Reference Type","Cross-Reference Type No.","Discontinue Bar Code");
+        SETRANGE("Cross-Reference No.",CrossRefNo);
+        SETRANGE("Item No.",ItemNo);
+        SETFILTER("Cross-Reference Type",'<>%1',GetCrossReferenceTypeToExclude(CrossRefType));
+        SETRANGE("Discontinue Bar Code",FALSE);
+        IF ISEMPTY THEN
+          SETRANGE("Item No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE GetCrossReferenceTypeToExclude@51(CrossRefType@1000 : Integer) : Integer;
+    BEGIN
+      CASE CrossRefType OF
+        ItemCrossReference."Cross-Reference Type"::Vendor:
+          EXIT(ItemCrossReference."Cross-Reference Type"::Customer);
+        ItemCrossReference."Cross-Reference Type"::Customer:
+          EXIT(ItemCrossReference."Cross-Reference Type"::Vendor);
+        ELSE
+          ERROR(CrossRefWrongTypeErr);
+      END;
+    END;
+
+    LOCAL PROCEDURE CountItemCrossReference@45(VAR ItemCrossReference@1002 : Record 5717;VAR QtyCustOrVendCR@1004 : Integer;VAR QtyBarCodeAndBlankCR@1003 : Integer;CrossRefType@1001 : Integer;CrossRefTypeNo@1000 : Code[30]);
+    VAR
+      ItemCrossReferenceToCheck@1005 : Record 5717;
+    BEGIN
+      ItemCrossReferenceToCheck.COPYFILTERS(ItemCrossReference);
+      SetFiltersTypeAndTypeNoItemCrossRef(ItemCrossReferenceToCheck,CrossRefType,CrossRefTypeNo);
+      QtyCustOrVendCR := ItemCrossReferenceToCheck.COUNT;
+      SetFiltersBarCodeOrBlankTypeItemCrossRef(ItemCrossReferenceToCheck);
+      QtyBarCodeAndBlankCR := ItemCrossReferenceToCheck.COUNT;
+    END;
+
+    LOCAL PROCEDURE BarCodeCRAreMappedToDifferentItems@29(VAR ItemCrossReference@1000 : Record 5717) : Boolean;
+    VAR
+      ItemCrossReferenceToCheck@1001 : Record 5717;
+    BEGIN
+      ItemCrossReferenceToCheck.COPYFILTERS(ItemCrossReference);
+      SetFiltersBarCodeOrBlankTypeItemCrossRef(ItemCrossReferenceToCheck);
+      ItemCrossReferenceToCheck.FINDFIRST;
+      ItemCrossReferenceToCheck.SETFILTER("Item No.",'<>%1',ItemCrossReferenceToCheck."Item No.");
+      EXIT(NOT ItemCrossReferenceToCheck.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE CustVendAndBarCodeCRAreMappedToDifferentItems@30(VAR ItemCrossReference@1000 : Record 5717;CrossRefType@1003 : Integer;CrossRefTypeNo@1002 : Code[30]) : Boolean;
+    VAR
+      ItemCrossReferenceToCheck@1001 : Record 5717;
+    BEGIN
+      ItemCrossReferenceToCheck.COPYFILTERS(ItemCrossReference);
+      SetFiltersTypeAndTypeNoItemCrossRef(ItemCrossReferenceToCheck,CrossRefType,CrossRefTypeNo);
+      ItemCrossReferenceToCheck.FINDFIRST;
+      ItemCrossReferenceToCheck.SETFILTER("Item No.",'<>%1',ItemCrossReferenceToCheck."Item No.");
+      SetFiltersBarCodeOrBlankTypeItemCrossRef(ItemCrossReferenceToCheck);
+      EXIT(NOT ItemCrossReferenceToCheck.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE RunPageCrossReferenceListOnRealOrTempRec@11(VAR ItemCrossReference@1000 : Record 5717;RunOnTempRec@1001 : Boolean;CrossRefType@1002 : Integer;CrossRefTypeNo@1003 : Code[30]) : Boolean;
+    BEGIN
+      IF RunOnTempRec THEN
+        EXIT(RunPageCrossReferenceListOnTempRecord(
+            ItemCrossReference,CrossRefType,CrossRefTypeNo));
+      EXIT(RunPageCrossReferenceList(ItemCrossReference));
+    END;
+
+    LOCAL PROCEDURE RunPageCrossReferenceListOnTempRecord@16(VAR ItemCrossReference@1000 : Record 5717;CrossRefType@1003 : Integer;CrossRefTypeNo@1001 : Code[30]) : Boolean;
+    VAR
+      TempItemCrossReference@1002 : TEMPORARY Record 5717;
+      ItemCrossReferenceToCopy@1004 : Record 5717;
+    BEGIN
+      ItemCrossReferenceToCopy.COPYFILTERS(ItemCrossReference);
+      SetFiltersTypeAndTypeNoItemCrossRef(ItemCrossReferenceToCopy,CrossRefType,CrossRefTypeNo);
+      InsertTempRecords(TempItemCrossReference,ItemCrossReferenceToCopy);
+      SetFiltersBarCodeOrBlankTypeItemCrossRef(ItemCrossReferenceToCopy);
+      InsertTempRecords(TempItemCrossReference,ItemCrossReferenceToCopy);
+      IF RunPageCrossReferenceList(TempItemCrossReference) THEN BEGIN
+        ItemCrossReference := TempItemCrossReference;
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE RunPageCrossReferenceList@59(VAR ItemCrossReference@1000 : Record 5717) : Boolean;
+    BEGIN
+      ItemCrossReference.FINDFIRST;
+      EXIT(PAGE.RUNMODAL(PAGE::"Cross Reference List",ItemCrossReference) = ACTION::LookupOK);
+    END;
+
+    LOCAL PROCEDURE InsertTempRecords@21(VAR TempItemCrossReference@1001 : TEMPORARY Record 5717;VAR ItemCrossReferenceToCopy@1000 : Record 5717);
+    BEGIN
+      IF ItemCrossReferenceToCopy.FINDSET THEN
+        REPEAT
+          TempItemCrossReference := ItemCrossReferenceToCopy;
+          TempItemCrossReference.INSERT;
+        UNTIL ItemCrossReferenceToCopy.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE FindFirstCustVendItemCrossReference@50(VAR ItemCrossReference@1000 : Record 5717;CrossRefType@1002 : Integer;CrossRefTypeNo@1003 : Code[30]) : Boolean;
+    VAR
+      ItemCrossReferenceToCheck@1001 : Record 5717;
+    BEGIN
+      ItemCrossReferenceToCheck.COPYFILTERS(ItemCrossReference);
+      SetFiltersTypeAndTypeNoItemCrossRef(ItemCrossReference,CrossRefType,CrossRefTypeNo);
+      IF ItemCrossReferenceToCheck.FINDFIRST THEN BEGIN
+        ItemCrossReference.COPY(ItemCrossReferenceToCheck);
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE FindFirstBarCodeOrBlankTypeItemCrossReference@44(VAR ItemCrossReference@1000 : Record 5717);
+    VAR
+      ItemCrossReferenceToCheck@1001 : Record 5717;
+    BEGIN
+      ItemCrossReferenceToCheck.COPYFILTERS(ItemCrossReference);
+      SetFiltersBarCodeOrBlankTypeItemCrossRef(ItemCrossReference);
+      ItemCrossReferenceToCheck.FINDFIRST;
+      ItemCrossReference.COPY(ItemCrossReferenceToCheck);
+    END;
+
+    LOCAL PROCEDURE SetFiltersTypeAndTypeNoItemCrossRef@25(VAR ItemCrossReference@1002 : Record 5717;CrossRefType@1001 : Integer;CrossRefTypeNo@1000 : Code[30]);
+    BEGIN
+      ItemCrossReference.SETRANGE("Cross-Reference Type",CrossRefType);
+      ItemCrossReference.SETRANGE("Cross-Reference Type No.",CrossRefTypeNo);
+    END;
+
+    LOCAL PROCEDURE SetFiltersBarCodeOrBlankTypeItemCrossRef@27(VAR ItemCrossReference@1000 : Record 5717);
+    BEGIN
+      ItemCrossReference.SETFILTER(
+        "Cross-Reference Type",'%1|%2',ItemCrossReference."Cross-Reference Type"::" ",
+        ItemCrossReference."Cross-Reference Type"::"Bar Code");
+      ItemCrossReference.SETRANGE("Cross-Reference Type No.");
+    END;
+
+    [External]
     PROCEDURE GetSpecialOrders@5(VAR PurchHeader@1000 : Record 38);
     VAR
       SalesHeader@1001 : Record 36;
@@ -378,7 +495,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSalesItemCrossRefNotFound@14(VAR SalesLine@1000 : Record 37;VAR ItemVariant@1001 : Record 5401);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterPurchItemCrossRefFound@10(VAR PurchLine@1000 : Record 39;ItemCrossReference@1001 : Record 5717);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchItemCrossRefNotFound@15(VAR PurchaseLine@1000 : Record 39;VAR ItemVariant@1001 : Record 5401);
     BEGIN
     END;
 

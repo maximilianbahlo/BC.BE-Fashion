@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,11 +16,14 @@
     OnAfterGetRecord=BEGIN
                        IF User."User Name" <> '' THEN
                          CurrPage.CAPTION := User."User Name";
+
+                       PermissionScope := FORMAT(Scope);
                      END;
 
     OnNewRecord=BEGIN
                   IF User.GET("User Security ID") THEN;
                   CALCFIELDS("App Name","Role Name");
+                  PermissionScope := '';
                 END;
 
     OnInsertRecord=BEGIN
@@ -102,6 +105,7 @@
 
                              Scope := AggregatePermissionSet.Scope;
                              "App ID" := AggregatePermissionSet."App ID";
+                             PermissionScope := FORMAT(AggregatePermissionSet.Scope);
 
                              CALCFIELDS("App Name","Role Name");
 
@@ -120,6 +124,7 @@
                              "Role ID" := PermissionSetLookupRecord."Role ID";
                              CALCFIELDS("App Name","Role Name");
                              SkipValidation := TRUE;
+                             PermissionScope := FORMAT(PermissionSetLookupRecord.Scope);
                            END;
                          END;
                           }
@@ -155,6 +160,16 @@
                 SourceExpr="App Name";
                 Editable=FALSE }
 
+    { 8   ;2   ;Field     ;
+                Name=PermissionScope;
+                CaptionML=[DEU=Berechtigungsbereich;
+                           ENU=Permission Scope];
+                ToolTipML=[DEU=Gibt den Bereich des Berechtigungssatzes an.;
+                           ENU=Specifies the scope of the permission set.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PermissionScope;
+                Editable=FALSE }
+
   }
   CODE
   {
@@ -163,6 +178,7 @@
       InUserGroupErr@1001 : TextConst '@@@="%1=a user group code, e.g. ADMIN or SALESDEPT";DEU=Sie können diesen Berechtigungssatz nicht entfernen, da er Teil der Benutzergruppe %1 ist.;ENU=You cannot remove this permission set because it is included in user group %1.';
       MultipleRoleIDErr@1003 : TextConst '@@@=%1 will be replaced with a Role ID code value from the Permission Set table;DEU=Der Berechtigungssatz %1 ist in diesem Kontext mehrfach definiert. Wählen Sie über die Suchschaltfläche den relevanten Berechtigungssatz aus.;ENU=The permission set %1 is defined multiple times in this context. Use the lookup button to select the relevant permission set.';
       SkipValidation@1004 : Boolean;
+      PermissionScope@1002 : Text;
 
     BEGIN
     END.

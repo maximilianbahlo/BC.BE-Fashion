@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -221,7 +221,7 @@
       JSONManagement.GetStringPropertyValueFromJObjectByName(JObject,'PostalCode',PostalCode);
     END;
 
-    LOCAL PROCEDURE GetPostalAddressByType@41(Type@1005 : Option;VAR Address@1009 : Text[50];VAR Address2@1008 : Text[50];VAR City@1004 : Text[30];VAR County@1003 : Text[30];VAR CountryRegionCode@1002 : Code[10];VAR PostCode@1001 : Code[20]);
+    LOCAL PROCEDURE GetPostalAddressByType@41(Type@1005 : Option;VAR Address@1009 : Text[100];VAR Address2@1008 : Text[50];VAR City@1004 : Text[30];VAR County@1003 : Text[30];VAR CountryRegionCode@1002 : Code[10];VAR PostCode@1001 : Code[20]);
     VAR
       JObject@1006 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       value@1007 : Text;
@@ -412,7 +412,7 @@
       EXIT(HasAddress OR HasPhones OR HasWebsite(WebsiteType::Other));
     END;
 
-    LOCAL PROCEDURE UpdatePostalAddress@56(Type@1010 : Option;Address@1005 : Text[50];Address2@1007 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]);
+    LOCAL PROCEDURE UpdatePostalAddress@56(Type@1010 : Option;Address@1005 : Text[100];Address2@1007 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]);
     VAR
       JObject@1006 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
     BEGIN
@@ -437,7 +437,7 @@
     END;
 
     [External]
-    PROCEDURE UpdateHomeAddress@1(PostalAddressesString@1000 : Text;Address@1007 : Text[50];Address2@1005 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]) : Text;
+    PROCEDURE UpdateHomeAddress@1(PostalAddressesString@1000 : Text;Address@1007 : Text[100];Address2@1005 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]) : Text;
     BEGIN
       JSONManagement.InitializeCollection(PostalAddressesString);
       UpdatePostalAddress(AddressType::Home,Address,Address2,City,County,CountryRegionCode,PostCode);
@@ -445,7 +445,7 @@
     END;
 
     [External]
-    PROCEDURE UpdateBusinessAddress@61(PostalAddressesString@1000 : Text;Address@1007 : Text[50];Address2@1005 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]) : Text;
+    PROCEDURE UpdateBusinessAddress@61(PostalAddressesString@1000 : Text;Address@1007 : Text[100];Address2@1005 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]) : Text;
     BEGIN
       JSONManagement.InitializeCollection(PostalAddressesString);
       UpdatePostalAddress(AddressType::Business,Address,Address2,City,County,CountryRegionCode,PostCode);
@@ -453,7 +453,7 @@
     END;
 
     [External]
-    PROCEDURE UpdateOtherAddress@64(PostalAddressesString@1000 : Text;Address@1007 : Text[50];Address2@1005 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]) : Text;
+    PROCEDURE UpdateOtherAddress@64(PostalAddressesString@1000 : Text;Address@1007 : Text[100];Address2@1005 : Text[50];City@1004 : Text[30];County@1003 : Text[30];CountryRegionCode@1002 : Code[10];PostCode@1001 : Code[20]) : Text;
     BEGIN
       JSONManagement.InitializeCollection(PostalAddressesString);
       UpdatePostalAddress(AddressType::Other,Address,Address2,City,County,CountryRegionCode,PostCode);
@@ -461,21 +461,21 @@
     END;
 
     [External]
-    PROCEDURE GetHomeAddress@38(PostalAddressesString@1005 : Text;VAR Address@1007 : Text[50];VAR Address2@1004 : Text[50];VAR City@1003 : Text[30];VAR County@1002 : Text[30];VAR CountryRegionCode@1001 : Code[10];VAR PostCode@1000 : Code[20]);
+    PROCEDURE GetHomeAddress@38(PostalAddressesString@1005 : Text;VAR Address@1007 : Text[100];VAR Address2@1004 : Text[50];VAR City@1003 : Text[30];VAR County@1002 : Text[30];VAR CountryRegionCode@1001 : Code[10];VAR PostCode@1000 : Code[20]);
     BEGIN
       JSONManagement.InitializeCollection(PostalAddressesString);
       GetPostalAddressByType(AddressType::Home,Address,Address2,City,County,CountryRegionCode,PostCode);
     END;
 
     [External]
-    PROCEDURE GetBusinessAddress@39(PostalAddressesString@1005 : Text;VAR Address@1007 : Text[50];VAR Address2@1004 : Text[50];VAR City@1003 : Text[30];VAR County@1002 : Text[30];VAR CountryRegionCode@1001 : Code[10];VAR PostCode@1000 : Code[20]);
+    PROCEDURE GetBusinessAddress@39(PostalAddressesString@1005 : Text;VAR Address@1007 : Text[100];VAR Address2@1004 : Text[50];VAR City@1003 : Text[30];VAR County@1002 : Text[30];VAR CountryRegionCode@1001 : Code[10];VAR PostCode@1000 : Code[20]);
     BEGIN
       JSONManagement.InitializeCollection(PostalAddressesString);
       GetPostalAddressByType(AddressType::Business,Address,Address2,City,County,CountryRegionCode,PostCode);
     END;
 
     [External]
-    PROCEDURE GetOtherAddress@40(PostalAddressesString@1005 : Text;VAR Address@1007 : Text[50];VAR Address2@1004 : Text[50];VAR City@1003 : Text[30];VAR County@1002 : Text[30];VAR CountryRegionCode@1001 : Code[10];VAR PostCode@1000 : Code[20]);
+    PROCEDURE GetOtherAddress@40(PostalAddressesString@1005 : Text;VAR Address@1007 : Text[100];VAR Address2@1004 : Text[50];VAR City@1003 : Text[30];VAR County@1002 : Text[30];VAR CountryRegionCode@1001 : Code[10];VAR PostCode@1000 : Code[20]);
     BEGIN
       JSONManagement.InitializeCollection(PostalAddressesString);
       GetPostalAddressByType(AddressType::Other,Address,Address2,City,County,CountryRegionCode,PostCode);
@@ -970,6 +970,7 @@
       EXIT(JSONManagement.WriteObjectToString);
     END;
 
+    [External]
     PROCEDURE HasIsContact@24(IsContactString@1000 : Text) : Boolean;
     BEGIN
       EXIT(HasExtendedProperty(IsContactString,IsContactPropertyIdTxt));
@@ -1076,6 +1077,7 @@
       GetExtendedPropertyBoolValue(IsPartnerString,IsPartnerPropertyIdTxt,Value);
     END;
 
+    [External]
     PROCEDURE ConcatenateStreet@86(Address@1000 : Text;Address2@1001 : Text) : Text;
     VAR
       CrLf@1002 : Text[2];
@@ -1088,7 +1090,8 @@
       EXIT(Address + CrLf + Address2);
     END;
 
-    PROCEDURE SplitStreet@87(Street@1001 : Text;VAR Address@1002 : Text[50];VAR Address2@1003 : Text[50]);
+    [External]
+    PROCEDURE SplitStreet@87(Street@1001 : Text;VAR Address@1002 : Text[100];VAR Address2@1003 : Text[50]);
     VAR
       CrLf@1000 : Text[2];
       NewLinePos@1004 : Integer;
@@ -1108,6 +1111,7 @@
       Address2 := COPYSTR(Street,NewLinePos + 2);
     END;
 
+    [External]
     PROCEDURE FindCountryRegionCode@88(CountryOrRegion@1001 : Text) : Code[10];
     VAR
       CountryRegion@1000 : Record 9;

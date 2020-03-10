@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -144,11 +144,6 @@
                                                    CalcFormula=Max("FA Ledger Entry"."FA Posting Date" WHERE (FA Posting Type=CONST(Depreciation)));
                                                    CaptionML=[DEU=Buchungsdatum der letzten Abschreibung;
                                                               ENU=Last Depreciated Posted Date] }
-    { 32  ;   ;Pending Tasks       ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("User Task" WHERE (Assigned To User Name=FIELD(User ID Filter),
-                                                                                        Percent Complete=FILTER(<>100)));
-                                                   CaptionML=[DEU=Ausstehende Aufgaben;
-                                                              ENU=Pending Tasks] }
     { 33  ;   ;Outstanding Vendor Invoices;Integer;FieldClass=FlowField;
                                                    CalcFormula=Count("Vendor Ledger Entry" WHERE (Document Type=FILTER(Invoice),
                                                                                                   Remaining Amount=FILTER(<0),

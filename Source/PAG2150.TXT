@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,6 @@
                  TempBlob.Blob := TempEmailItem.Body;
                  CR[1] := 10;
                  BodyText := TempBlob.ReadAsText(CR,O365SalesEmailManagement.GetBodyTextEncoding);
-                 IsPhoneClient := ClientTypeManagement.IsPhoneClientType;
                END;
 
     OnQueryClosePage=VAR
@@ -89,13 +88,9 @@
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=CcAndBcc;
                 Importance=Additional;
-                Editable=IsPhoneClient;
+                Editable=FALSE;
                 OnAssistEdit=BEGIN
-                               IF NOT ClientTypeManagement.IsPhoneClientType THEN
-                                 PAGE.RUNMODAL(PAGE::"BC O365 Email Settings")
-                               ELSE
-                                 PAGE.RUNMODAL(PAGE::"O365 Email CC and BCC Settings");
-
+                               PAGE.RUNMODAL(PAGE::"BC O365 Email Settings");
                                TempEmailItem.AddCcBcc;
                                UpdateCcBccText(TempEmailItem."Send CC",TempEmailItem."Send BCC");
                              END;
@@ -220,7 +215,6 @@
     VAR
       TempEmailItem@1000 : TEMPORARY Record 9500;
       O365SalesAttachmentMgt@1005 : Codeunit 2112;
-      ClientTypeManagement@1013 : Codeunit 4;
       DocumentHeaderRecordVariant@1007 : Variant;
       SendTo@1008 : Text[80];
       FromAddress@1016 : Text[250];
@@ -234,12 +228,12 @@
       SubjectText@1002 : Text[250];
       BodyText@1010 : Text;
       HasInvoiceAttachment@1011 : Boolean;
-      IsPhoneClient@1009 : Boolean;
       IsBodyHidden@1015 : Boolean;
       InvoiceOrEstimate@1017 : Text[20];
       pdfEstimateTxt@1019 : TextConst 'DEU=PDF-Voranschlag;ENU=PDF Estimate';
       pdfInvoiceTxt@1020 : TextConst 'DEU=PDF-Rechnung;ENU=PDF Invoice';
 
+    [Internal]
     PROCEDURE SetValues@1(NewDocumentHeaderRecordVariant@1001 : Variant;VAR NewTempEmailItem@1000 : TEMPORARY Record 9500);
     VAR
       DummyVariant@1002 : Variant;
@@ -332,14 +326,16 @@
       IsBodyHidden := TRUE;
     END;
 
+    [External]
     PROCEDURE SetNameEstimate@6();
     BEGIN
-      InvoiceOrEstimate := pdfEstimateTxt
+      InvoiceOrEstimate := pdfEstimateTxt;
     END;
 
+    [External]
     PROCEDURE SetNameInvoice@11();
     BEGIN
-      InvoiceOrEstimate := pdfInvoiceTxt
+      InvoiceOrEstimate := pdfInvoiceTxt;
     END;
 
     BEGIN

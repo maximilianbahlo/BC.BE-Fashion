@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,7 @@
                                                                  ELSE IF (Type=CONST(G/L Account)) "G/L Account";
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 8   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 8   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 9   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
@@ -113,6 +113,9 @@
     { 38  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
                                                    CaptionML=[DEU=Herkunftscode;
                                                               ENU=Source Code] }
+    { 40  ;   ;Shpt. Method Code   ;Code10        ;TableRelation="Shipment Method";
+                                                   CaptionML=[DEU=Liefermethodencode;
+                                                              ENU=Shpt. Method Code] }
     { 60  ;   ;Amt. to Post to G/L ;Decimal       ;CaptionML=[DEU=Betrag für Aktiv.;
                                                               ENU=Amt. to Post to G/L];
                                                    AutoFormatType=1 }

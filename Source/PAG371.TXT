@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,8 +16,8 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Bank Account Card;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bankauszugsservice;
-                                ENU=New,Process,Report,Bank Statement Service];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bankauszugsservice,Bankkonto,Navigieren;
+                                ENU=New,Process,Report,Bank Statement Service,Bank Account,Navigate];
     OnOpenPage=BEGIN
                  ShowBankLinkingActions := StatementProvidersExist;
                END;
@@ -40,26 +40,6 @@
                       CaptionML=[DEU=Bank&konto;
                                  ENU=&Bank Acc.];
                       Image=Bank }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 17      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
@@ -73,9 +53,9 @@
                                   Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
                                   Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes }
+                      PromotedCategory=Category5 }
       { 18      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -85,7 +65,9 @@
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Bank Account),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 9       ;2   ;Action    ;
                       Name=PositivePayExport;
                       CaptionML=[DEU=Positive Pay-Export;
@@ -113,7 +95,9 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(270),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category5 }
       { 21      ;3   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       CaptionML=[DEU=Zuordnung für &markierte Datensätze;
@@ -121,13 +105,15 @@
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=DimensionSets;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  BankAcc@1001 : Record 270;
                                  DefaultDimMultiple@1002 : Page 542;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(BankAcc);
-                                 DefaultDimMultiple.SetMultiBankAcc(BankAcc);
+                                 DefaultDimMultiple.SetMultiRecord(BankAcc,FIELDNO("No."));
                                  DefaultDimMultiple.RUNMODAL;
                                END;
                                 }
@@ -144,8 +130,7 @@
                                   Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter);
                       Promoted=Yes;
                       Image=Balance;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes }
+                      PromotedCategory=Category6 }
       { 7       ;2   ;Action    ;
                       Name=Statements;
                       CaptionML=[DEU=&Auszüge;
@@ -167,9 +152,10 @@
                       RunPageView=SORTING(Bank Account No.)
                                   ORDER(Descending);
                       RunPageLink=Bank Account No.=FIELD(No.);
-                      Promoted=No;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=BankAccountLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=S&checkposten;
                                  ENU=Chec&k Ledger Entries];
@@ -188,10 +174,8 @@
                                  ENU=View or edit detailed information about the contact person at the bank.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ContactPerson;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  ShowContact;
                                END;
@@ -517,11 +501,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -545,16 +531,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.07.15   OPplus Payment
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

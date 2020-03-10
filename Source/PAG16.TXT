@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,7 @@
            END;
 
     OnOpenPage=BEGIN
-                 SetConrolVisibility;
+                 SetControlVisibility;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -95,7 +95,7 @@
                                  DefaultDimMultiple@1002 : Page 542;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(GLAcc);
-                                 DefaultDimMultiple.SetMultiGLAcc(GLAcc);
+                                 DefaultDimMultiple.SetMultiRecord(GLAcc,FIELDNO("No."));
                                  DefaultDimMultiple.RUNMODAL;
                                END;
                                 }
@@ -104,8 +104,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Dimensionsfilter festlegen;
                                  ENU=Set Dimension Filter];
-                      ToolTipML=[DEU=Beschränkt die Summen entsprechend den angegebenen Dimensionsfiltern;
-                                 ENU=Limit the totals according to dimension filters that you specify.];
+                      ToolTipML=[DEU=Grenzen Sie die Posten anhand des angegebenen Dimensionsfilters ein. Hinweis: Wenn Sie eine große Zahl von Dimensionskombinationen verwenden, funktioniert diese Funktion möglicherweise nicht und kann zu einer Meldung führen, dass der SQL Server nur bis zu 2100 Parameter unterstützt.;
+                                 ENU=Limit the entries according to the dimension filters that you specify. NOTE: If you use a high number of dimension combinations, this function may not work and can result in a message that the SQL server only supports a maximum of 2100 parameters.];
                       ApplicationArea=#Dimensions;
                       Image=Filter;
                       OnAction=BEGIN
@@ -337,6 +337,7 @@
                       PromotedCategory=Report;
                       PromotedOnly=Yes }
     }
+    QueryCategory=Chart of Accounts;
   }
   CONTROLS
   {
@@ -564,11 +565,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -584,7 +587,7 @@
       AmountVisible@1004 : Boolean;
       DebitCreditVisible@1005 : Boolean;
 
-    LOCAL PROCEDURE SetConrolVisibility@8();
+    LOCAL PROCEDURE SetControlVisibility@8();
     VAR
       GLSetup@1000 : Record 98;
     BEGIN

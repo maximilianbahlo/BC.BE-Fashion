@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,24 +27,25 @@
                DataItemTableView=SORTING(Bill-to Customer No.,Contract Type,Combine Invoices,Next Invoice Date)
                                  WHERE(Contract Type=CONST(Contract),
                                        Status=CONST(Signed));
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               ConfirmManagement@1000 : Codeunit 27;
+                             BEGIN
                                IF PostingDate = 0D THEN
                                  ERROR(Text000);
 
                                IF PostingDate > WORKDATE THEN
-                                 IF NOT CONFIRM(Text001) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
                                    ERROR(Text002);
 
                                IF InvoiceToDate = 0D THEN
                                  ERROR(Text003);
 
                                IF InvoiceToDate > WORKDATE THEN
-                                 IF NOT CONFIRM(Text004) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(Text004,TRUE) THEN
                                    ERROR(Text002);
 
                                Currency.InitRoundingPrecision;
 
-                               CurrReport.CREATETOTALS("Amount per Period");
                                SETFILTER("Next Invoice Date",'<>%1&<=%2',0D,InvoiceToDate);
                                IF GETFILTER("Invoice Period") <> '' THEN
                                  SETFILTER("Invoice Period",GETFILTER("Invoice Period") + '&<>%1',"Invoice Period"::None)
@@ -257,6 +258,7 @@
       CustomerNoCaptionLbl@6910 : TextConst 'DEU=Debitorennr.;ENU=Customer No.';
       InvoiceTotalCaptionLbl@1917 : TextConst 'DEU=Rechnungssumme;ENU=Invoice Total';
 
+    [External]
     PROCEDURE InitVariables@4(LocalPostingDate@1000 : Date;LocalInvoiceToDate@1001 : Date);
     BEGIN
       PostingDate := LocalPostingDate;

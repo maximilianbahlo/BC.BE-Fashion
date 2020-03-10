@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -40,9 +40,13 @@
                      END;
                    END;
 
-    OnQueryClosePage=BEGIN
+    OnQueryClosePage=VAR
+                       ConfirmManagement@1001 : Codeunit 27;
+                     BEGIN
                        IF RemAmountToAssign <> 0 THEN
-                         IF NOT CONFIRM(Text001,FALSE,RemAmountToAssign,"Document Type","Document No.") THEN
+                         IF NOT ConfirmManagement.ConfirmProcess(
+                              STRSUBSTNO(Text001,RemAmountToAssign,"Document Type","Document No."),TRUE)
+                         THEN
                            EXIT(FALSE);
                      END;
 
@@ -441,11 +445,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

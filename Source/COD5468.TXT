@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,9 @@
       DocumentLineObjectDetailsDescriptionTxt@1011 : TextConst '@@@={Locked};DEU=description;ENU=description';
       DocumentLineObjectDetailsTxt@1014 : TextConst '@@@={Locked};DEU=documentLineObjectDetails;ENU=documentLineObjectDetails';
       DocumentLineObjectDetailsEDMDescriptionTxt@1015 : TextConst 'DEU=Graph-API - Komplexer Typ mit Daten des zu verkaufenden Zeilen-Objekts.;ENU=Graph API - Complex type exposing details of the line object that is being sold.';
+      DimensionErr@1002 : TextConst '@@@=%1 is just the short code value of the name for the dimensions;DEU="Die Dimension ist nicht vorhanden. Identifizierende Felder und Werte: Code=%1.";ENU="The Dimension does not exist. Identification fields and values: Code=%1."';
 
+    [External]
     PROCEDURE GetDocumentLineObjectDetailsEDM@9() : Text;
     VAR
       SalesInvoiceLineAggregate@1000 : Record 5476;
@@ -43,6 +45,7 @@
         '</ComplexType>');
     END;
 
+    [External]
     PROCEDURE GetDocumentLineObjectDetailsJSON@59(No@1000 : Text;Name@1001 : Text) : Text;
     VAR
       JSONManagement@1003 : Codeunit 5459;
@@ -60,7 +63,8 @@
       EXIT(JSONManagement.WriteObjectToString);
     END;
 
-    PROCEDURE ParseDocumentLineObjectDetailsFromJSON@12(JSON@1005 : Text;VAR No@1002 : Code[20];VAR Name@1001 : Text[50];VAR Description@1000 : Text[50]);
+    [External]
+    PROCEDURE ParseDocumentLineObjectDetailsFromJSON@12(JSON@1005 : Text;VAR No@1002 : Code[20];VAR Name@1001 : Text[100];VAR Description@1000 : Text[50]);
     VAR
       JSONManagement@1003 : Codeunit 5459;
       JsonObject@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
@@ -84,6 +88,7 @@
         Description := COPYSTR(DescriptionTxt,1,50);
     END;
 
+    [External]
     PROCEDURE GetBookingsDateEDM@21() : Text;
     BEGIN
       EXIT(
@@ -93,6 +98,7 @@
         '</ComplexType>');
     END;
 
+    [External]
     PROCEDURE GetBookingsDateJSON@13(DateTime@1001 : DateTime;VAR JSON@1000 : Text);
     VAR
       JSONManagement@1007 : Codeunit 5459;
@@ -109,6 +115,7 @@
       JSON := JSONManagement.WriteObjectToString;
     END;
 
+    [External]
     PROCEDURE GetCodeAndDescriptionEDM@1(TypeName@1000 : Text[32];CodeField@1001 : Code[50];DescriptionField@1002 : Text[250]) : Text;
     BEGIN
       IF STRPOS(TypeName,'Type') = 0 THEN
@@ -123,6 +130,7 @@
         '</ComplexType>');
     END;
 
+    [External]
     PROCEDURE GetCodeAndDescriptionJSON@16(Code@1000 : Code[50];Description@1001 : Text[250];VAR JSON@1002 : Text);
     VAR
       JSONManagement@1004 : Codeunit 5459;
@@ -135,6 +143,7 @@
       JSON := JSONManagement.WriteObjectToString;
     END;
 
+    [External]
     PROCEDURE GetCodeAndDescriptionFromJSON@6(JSON@1000 : Text;VAR Code@1005 : Code[50];VAR Description@1002 : Text[250]);
     VAR
       JSONManagement@1010 : Codeunit 5459;
@@ -156,6 +165,7 @@
       Code := COPYSTR(CodeText,1,MAXSTRLEN(Code));
     END;
 
+    [External]
     PROCEDURE GetPostalAddressEDM@3() : Text;
     VAR
       DummyCustomer@1000 : Record 18;
@@ -176,6 +186,7 @@
         '</ComplexType>');
     END;
 
+    [External]
     PROCEDURE GetUnitOfMeasureJSON@10(UnitOfMeasureCode@1000 : Code[20]) : Text;
     VAR
       UnitOfMeasure@1001 : Record 204;
@@ -203,6 +214,7 @@
       EXIT(JSONManagement.WriteObjectToString);
     END;
 
+    [External]
     PROCEDURE ApplyPostalAddressFromJSON@15(JSON@1000 : Text;VAR EntityRecRef@1012 : RecordRef;Line1FieldNo@1001 : Integer;Line2FieldNo@1002 : Integer;CityFieldNo@1003 : Integer;StateFieldNo@1004 : Integer;CountryCodeFieldNo@1005 : Integer;PostCodeFieldNo@1006 : Integer);
     VAR
       GraphCollectionMgtContact@1010 : Codeunit 5458;
@@ -210,7 +222,7 @@
       JSONManagement@1008 : Codeunit 5459;
       JsonObject@1007 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       TempStreet@1011 : Text;
-      Line1@1014 : Text[50];
+      Line1@1014 : Text[100];
       Line2@1015 : Text[50];
       City@1016 : Text;
       State@1017 : Text;
@@ -232,8 +244,8 @@
       // Mandatory fields
       Validate(EntityRecRef,Line1FieldNo,Line1);
       Validate(EntityRecRef,Line2FieldNo,Line2);
-      Validate(EntityRecRef,CityFieldNo,City);
       Validate(EntityRecRef,CountryCodeFieldNo,CountryCode);
+      Validate(EntityRecRef,CityFieldNo,City);
       Validate(EntityRecRef,PostCodeFieldNo,PostCode);
 
       // Optional fields
@@ -241,6 +253,7 @@
         Validate(EntityRecRef,StateFieldNo,State);
     END;
 
+    [External]
     PROCEDURE GetPostalAddressJSON@18(Line1@1001 : Text;Line2@1002 : Text;City@1003 : Text;State@1004 : Text;CountryCode@1005 : Code[10];PostCode@1006 : Code[20];VAR JSON@1000 : Text);
     VAR
       GraphCollectionMgtContact@1009 : Codeunit 5458;
@@ -259,6 +272,7 @@
       JSON := JSONManagement.WriteObjectToString;
     END;
 
+    [External]
     PROCEDURE GetDimensionEDM@19() : Text;
     BEGIN
       EXIT(
@@ -270,6 +284,7 @@
         '</ComplexType>');
     END;
 
+    [External]
     PROCEDURE GetDimensionsJSON@24(DimensionSetId@1000 : Integer) : Text;
     VAR
       DimensionSetEntry@1001 : Record 480;
@@ -305,6 +320,7 @@
       JSONManagement.AddJPropertyToJObject(JsonObject,'valueDisplayName',DimensionSetEntry."Dimension Value Name");
     END;
 
+    [External]
     PROCEDURE GetDimensionSetFromJSON@29(DimensionsJSON@1001 : Text;OldDimensionSetId@1009 : Integer;VAR NewDimensionSetId@1011 : Integer);
     VAR
       TempDimensionSetEntry@1000 : TEMPORARY Record 480;
@@ -333,6 +349,7 @@
 
     LOCAL PROCEDURE GetDimensionFromJObject@28(VAR JsonObject@1006 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";VAR Code@1001 : Code[20];VAR Value@1005 : Code[20]);
     VAR
+      Dimension@1000 : Record 348;
       GraphMgtGeneralTools@1003 : Codeunit 5465;
       CodeText@1002 : Text;
       ValueText@1004 : Text;
@@ -340,6 +357,9 @@
       GraphMgtGeneralTools.GetMandatoryStringPropertyFromJObject(JsonObject,'code',CodeText);
       GraphMgtGeneralTools.GetMandatoryStringPropertyFromJObject(JsonObject,'valueCode',ValueText);
       Code := COPYSTR(CodeText,1,MAXSTRLEN(Code));
+      IF Code <> '' THEN
+        IF NOT Dimension.GET(Code) THEN
+          ERROR(DimensionErr,Code);
       Value := COPYSTR(ValueText,1,MAXSTRLEN(Value));
     END;
 
@@ -397,6 +417,7 @@
       InsertOrUpdateDimension;
     END;
 
+    [External]
     PROCEDURE GetSalesLineDescriptionComplexType@41(VAR SalesInvoiceLineAggregate@1000 : Record 5476) : Text;
     VAR
       FixedAsset@1001 : Record 5600;
@@ -443,6 +464,7 @@
       EXIT(GraphMgtComplexTypes.GetDocumentLineObjectDetailsJSON(SalesInvoiceLineAggregate."No.",Name));
     END;
 
+    [External]
     PROCEDURE GetPurchaseLineDescriptionComplexType@20(VAR PurchInvLineAggregate@1007 : Record 5478) : Text;
     VAR
       FixedAsset@1006 : Record 5600;

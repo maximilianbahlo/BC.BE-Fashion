@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -22,6 +22,7 @@
       CreditMemoTxt@1001 : TextConst 'DEU=Gutschrift;ENU=Credit Memo';
       PurchaseInvoiceTxt@1000 : TextConst 'DEU=Einkaufsrechnung;ENU=Purchase Invoice';
 
+    [Internal]
     PROCEDURE GeneratePdf@21(DocumentId@1009 : GUID;VAR TempAttachmentEntityBuffer@1013 : TEMPORARY Record 5509) : Boolean;
     VAR
       CompanyInformation@1004 : Record 79;

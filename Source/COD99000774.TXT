@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
       Text003@1003 : TextConst 'DEU=vorwärts;ENU=forward';
       Text004@1004 : TextConst 'DEU=nach;ENU=after';
       Text005@1005 : TextConst 'DEU=Die Summe aus Rüst-, Transport- und Wartezeit überschreitet die verfügbare Zeit innerhalb des Intervalls.;ENU=The sum of setup, move and wait time exceeds the available time in the period.';
-      Text006@1006 : TextConst 'DEU=fixer Plan;ENU=fixed schedule';
+      Text006@1006 : TextConst 'DEU=fester Zeitplan;ENU=fixed schedule';
       Text007@1007 : TextConst 'DEU=Die Startzeit muss vor der Endzeit liegen.;ENU=Starting time must be before ending time.';
       MfgSetup@1008 : Record 99000765;
       Workcenter@1009 : Record 99000754;
@@ -422,11 +422,11 @@
       LoadCapBack(ProdOrderRoutingLine.Type,ProdOrderRoutingLine."No.",2,FALSE);
     END;
 
-    LOCAL PROCEDURE GetSendAheadStartingTime@5(ProdOrderRoutingLine2@1000 : Record 5409;FirstLine@1001 : Boolean;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
+    LOCAL PROCEDURE GetSendAheadStartingTime@5(ProdOrderRoutingLine2@1000 : Record 5409;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
     VAR
-      ProdOrderCapNeed3@1005 : Record 5410;
-      ExpectedTime@1003 : Decimal;
-      ResidualLotSize@1004 : Decimal;
+      xProdOrderRoutingLine@1001 : Record 5409;
+      ResidualLotSize@1003 : Decimal;
+      ResidualProdStartDateTime@1004 : DateTime;
     BEGIN
       ProdStartingDate := ProdOrderRoutingLine2."Starting Date";
       ProdStartingTime := ProdOrderRoutingLine2."Starting Time";
@@ -434,76 +434,76 @@
       IF TotalLotSize = MaxLotSize THEN
         EXIT(TRUE);
 
-      WITH ProdOrderRoutingLine2 DO BEGIN
-        IF (ProdOrderRoutingLine."Send-Ahead Quantity" = 0) OR
-           (ProdOrderRoutingLine."Send-Ahead Quantity" >= MaxLotSize)
+      WITH ProdOrderRoutingLine DO BEGIN
+        IF ("Send-Ahead Quantity" = 0) OR
+           ("Send-Ahead Quantity" >= MaxLotSize)
         THEN BEGIN
           TotalLotSize := SendAheadLotSize;
           EXIT(FALSE);
         END;
-        SendAheadLotSize := ProdOrderRoutingLine."Send-Ahead Quantity";
+
+        SendAheadLotSize := "Send-Ahead Quantity";
         IF MaxLotSize < (TotalLotSize + SendAheadLotSize) THEN BEGIN
           SendAheadLotSize := MaxLotSize - TotalLotSize;
           TotalLotSize := MaxLotSize;
         END ELSE BEGIN
           IF TotalLotSize = 0 THEN BEGIN
             ResidualLotSize := MaxLotSize - SendAheadLotSize * ROUND(MaxLotSize / SendAheadLotSize,1,'<');
-            IF ResidualLotSize > 0 THEN
-              SendAheadLotSize := ResidualLotSize;
+            IF ResidualLotSize = 0 THEN
+              ResidualLotSize := SendAheadLotSize;
           END;
           TotalLotSize := TotalLotSize + SendAheadLotSize;
         END;
-        Workcenter2.GET("Work Center No.");
-        IF "Lot Size" = 0 THEN
-          "Lot Size" := 1;
-        ExpectedTime :=
+
+        ProdOrderCapNeed2.RESET;
+        ProdOrderCapNeed2.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Operation No.",Date,"Starting Time");
+        ProdOrderCapNeed2.SETRANGE(Status,Status);
+        ProdOrderCapNeed2.SETRANGE("Prod. Order No.","Prod. Order No.");
+        ProdOrderCapNeed2.SETRANGE("Requested Only",FALSE);
+        ProdOrderCapNeed2.SETRANGE("Routing No.","Routing No.");
+        ProdOrderCapNeed2.SETRANGE("Routing Reference No.","Routing Reference No.");
+        ProdOrderCapNeed2.SETRANGE("Operation No.","Operation No.");
+        IF ProdOrderCapNeed2.FINDFIRST THEN
+          EXIT(FALSE);
+
+        Workcenter2.GET(ProdOrderRoutingLine2."Work Center No.");
+        RemainNeedQty :=
           ROUND(
-            "Run Time" * SendAheadLotSize / "Lot Size" *
-            CalendarMgt.TimeFactor("Run Time Unit of Meas. Code") /
+            (ResidualLotSize * ProdOrderRoutingLine2.RunTimePer) *
+            CalendarMgt.TimeFactor(ProdOrderRoutingLine2."Run Time Unit of Meas. Code") /
             CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
             Workcenter2."Calendar Rounding Precision");
-        IF FirstLine THEN BEGIN
-          ProdOrderCapNeed2.RESET;
-          ProdOrderCapNeed2.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Operation No.",Date,"Starting Time");
-          ProdOrderCapNeed2.SETRANGE(Status,Status);
-          ProdOrderCapNeed2.SETRANGE("Prod. Order No.","Prod. Order No.");
-          ProdOrderCapNeed2.SETRANGE("Requested Only",FALSE);
-          ProdOrderCapNeed2.SETRANGE("Routing No.","Routing No.");
-          ProdOrderCapNeed2.SETRANGE("Routing Reference No.","Routing Reference No.");
-          ProdOrderCapNeed2.SETRANGE("Operation No.","Operation No.");
-          IF NOT ProdOrderCapNeed2.FIND('+') THEN BEGIN
-            ProdStartingDate := "Ending Date";
-            ProdStartingTime := "Ending Time";
-            EXIT(FALSE);
-          END;
+
+        xProdOrderRoutingLine := ProdOrderRoutingLine;
+        ProdOrderRoutingLine := ProdOrderRoutingLine2;
+        ProdEndingDate := "Ending Date";
+        ProdEndingTime := "Ending Time";
+        LoadCapBack(Type,"No.",1,FALSE);
+        ProdOrderRoutingLine := xProdOrderRoutingLine;
+
+        "Starting Date" := ProdEndingDate;
+        "Starting Time" := ProdEndingTime;
+        ResidualProdStartDateTime := CREATEDATETIME(ProdEndingDate,ProdEndingTime);
+
+        Workcenter.GET("Work Center No.");
+        RemainNeedQty :=
+          ROUND(
+            (MaxLotSize - SendAheadLotSize) * RunTimePer *
+            CalendarMgt.TimeFactor("Run Time Unit of Meas. Code") /
+            CalendarMgt.TimeFactor(Workcenter."Unit of Measure Code"),
+            Workcenter."Calendar Rounding Precision");
+
+        LoadCapForward(Type,"No.",1,FALSE);
+
+        UpdateDatetime;
+        IF "Ending Date-Time" > ResidualProdStartDateTime THEN BEGIN
+          "Ending Date" := DT2DATE(ResidualProdStartDateTime);
+          "Ending Time" := DT2TIME(ResidualProdStartDateTime);
+          IF "Ending Time" > CalendarEntry."Ending Time" THEN
+            "Ending Time" := CalendarEntry."Ending Time";
+          ProdStartingDate := "Ending Date";
+          ProdStartingTime := "Ending Time";
         END;
-        REPEAT
-          IF ExpectedTime <= ProdOrderCapNeed2."Needed Time" THEN BEGIN
-            ProdOrderCapNeed2."Ending Time" :=
-              CalendarMgt.CalcTimeSubtract(
-                ProdOrderCapNeed2."Ending Time",
-                ROUND(
-                  ExpectedTime *
-                  CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code") /
-                  ProdOrderCapNeed2.Efficiency * 100 /
-                  ProdOrderCapNeed2."Concurrent Capacities",1));
-            ProdOrderCapNeed2."Needed Time" :=
-              ProdOrderCapNeed2."Needed Time" - ExpectedTime;
-            ProdStartingTime := ProdOrderCapNeed2."Ending Time";
-            ProdStartingDate := ProdOrderCapNeed2.Date;
-            IF MaxLotSize = TotalLotSize THEN BEGIN
-              ProdOrderCapNeed3.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Operation No.",Date,"Starting Time");
-              ProdOrderCapNeed3.COPYFILTERS(ProdOrderCapNeed2);
-              ProdOrderCapNeed3.SETRANGE("Time Type",ProdOrderCapNeed3."Time Type"::Setup);
-              IF ProdOrderCapNeed3.FINDFIRST THEN BEGIN
-                ProdStartingTime := ProdOrderCapNeed3."Starting Time";
-                ProdStartingDate := ProdOrderCapNeed3.Date;
-              END;
-            END;
-            EXIT(FALSE);
-          END ELSE
-            ExpectedTime := ExpectedTime - ProdOrderCapNeed2."Needed Time";
-        UNTIL ProdOrderCapNeed2.NEXT(-1) = 0;
       END;
       EXIT(FALSE);
     END;
@@ -515,7 +515,6 @@
       ConstrainedCapacity@1003 : Record 99000866;
       ParentWorkCenter@1004 : Record 99000866;
       TmpProdOrderRtngLine@1008 : TEMPORARY Record 5409;
-      TmpProdOrderCapNeed@1009 : TEMPORARY Record 5410;
       SendAheadLotSize@1005 : Decimal;
       ParentIsConstrained@1006 : Boolean;
       ResourceIsConstrained@1007 : Boolean;
@@ -528,6 +527,7 @@
       ProdStartingDate := ProdOrderRoutingLine."Ending Date";
 
       FirstEntry := TRUE;
+
       IF (ProdOrderRoutingLine."Next Operation No." <> '') AND
          CalculateEndDate
       THEN BEGIN
@@ -535,21 +535,16 @@
 
         TmpProdOrderRtngLine.RESET;
         TmpProdOrderRtngLine.DELETEALL;
-        TmpProdOrderCapNeed.RESET;
-        TmpProdOrderCapNeed.DELETEALL;
 
         SetRoutingLineFilters(ProdOrderRoutingLine,ProdOrderRoutingLine2);
         ProdOrderRoutingLine2.SETFILTER("Operation No.",ProdOrderRoutingLine."Next Operation No.");
         IF ProdOrderRoutingLine2.FIND('-') THEN
           REPEAT
             TotalLotSize := 0;
-            GetSendAheadStartingTime(ProdOrderRoutingLine2,TRUE,SendAheadLotSize);
+            GetSendAheadStartingTime(ProdOrderRoutingLine2,SendAheadLotSize);
 
             TmpProdOrderRtngLine.COPY(ProdOrderRoutingLine2);
             TmpProdOrderRtngLine.INSERT;
-            TmpProdOrderCapNeed.COPY(ProdOrderCapNeed2);
-            IF TmpProdOrderCapNeed."Operation No." = TmpProdOrderRtngLine."Operation No." THEN
-              TmpProdOrderCapNeed.INSERT;
 
             SetMinDateTime(ProdEndingDate,ProdEndingTime,ProdStartingDate,ProdStartingTime);
             ProdOrderRoutingLine3 := ProdOrderRoutingLine2;
@@ -627,7 +622,7 @@
 
         ProdEndingDate := ProdOrderRoutingLine."Starting Date";
         ProdEndingTime := ProdOrderRoutingLine."Starting Time";
-      UNTIL FindSendAheadStartingTime(TmpProdOrderRtngLine,TmpProdOrderCapNeed,SendAheadLotSize);
+      UNTIL FindSendAheadStartingTime(TmpProdOrderRtngLine,SendAheadLotSize);
 
       ProdEndingDate := ProdOrderRoutingLine."Starting Date";
       ProdEndingTime := ProdOrderRoutingLine."Starting Time";
@@ -661,12 +656,16 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetSendAheadEndingTime@8(ProdOrderRoutingLine2@1000 : Record 5409;FirstLine@1001 : Boolean;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
+    LOCAL PROCEDURE GetSendAheadEndingTime@8(ProdOrderRoutingLine2@1000 : Record 5409;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
     VAR
-      ExpectedTime@1003 : Decimal;
+      xProdOrderRoutingLine@1009 : Record 5409;
       SetupTime@1006 : Decimal;
-      xProdStartingDate@1004 : Date;
-      xProdStartingTime@1005 : Time;
+      RunTime@1007 : Decimal;
+      WaitTime@1005 : Decimal;
+      MoveTime@1004 : Decimal;
+      SendAheadTimes@1008 : Integer;
+      ResidualLotSize@1003 : Decimal;
+      ResidualProdStartDateTime@1001 : DateTime;
     BEGIN
       ProdEndingTime := ProdOrderRoutingLine2."Ending Time";
       ProdEndingDate := ProdOrderRoutingLine2."Ending Date";
@@ -674,99 +673,138 @@
       IF TotalLotSize = MaxLotSize THEN
         EXIT(TRUE);
 
-      WITH ProdOrderRoutingLine2 DO BEGIN
-        IF ("Send-Ahead Quantity" = 0) OR
-           ("Send-Ahead Quantity" >= MaxLotSize)
+      WITH ProdOrderRoutingLine DO BEGIN
+        IF (ProdOrderRoutingLine2."Send-Ahead Quantity" = 0) OR
+           (ProdOrderRoutingLine2."Send-Ahead Quantity" >= MaxLotSize)
         THEN BEGIN
           TotalLotSize := SendAheadLotSize;
           EXIT(FALSE);
         END;
-        SendAheadLotSize := "Send-Ahead Quantity";
+        SendAheadLotSize := ProdOrderRoutingLine2."Send-Ahead Quantity";
         IF MaxLotSize < (TotalLotSize + SendAheadLotSize) THEN BEGIN
           SendAheadLotSize := MaxLotSize - TotalLotSize;
           TotalLotSize := MaxLotSize;
-        END ELSE
-          TotalLotSize := TotalLotSize + SendAheadLotSize;
-
-        Workcenter2.GET("Work Center No.");
-        IF "Lot Size" = 0 THEN
-          "Lot Size" := 1;
-        IF FirstLine THEN BEGIN
-          ExpectedTime :=
-            ROUND(
-              ("Setup Time" + "Run Time" * SendAheadLotSize / "Lot Size") *
-              CalendarMgt.TimeFactor("Run Time Unit of Meas. Code") /
-              CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
-              Workcenter2."Calendar Rounding Precision");
-          SetupTime := ROUND(
-              "Setup Time" *
-              CalendarMgt.TimeFactor("Setup Time Unit of Meas. Code") /
-              CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
-              Workcenter2."Calendar Rounding Precision");
-        END ELSE
-          ExpectedTime :=
-            ROUND(
-              "Run Time" * "Send-Ahead Quantity" / "Lot Size" *
-              CalendarMgt.TimeFactor("Run Time Unit of Meas. Code") /
-              CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
-              Workcenter2."Calendar Rounding Precision");
-        IF FirstLine THEN BEGIN
-          ProdOrderCapNeed2.RESET;
-          ProdOrderCapNeed2.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Operation No.",Date,"Starting Time");
-          ProdOrderCapNeed2.SETRANGE(Status,Status);
-          ProdOrderCapNeed2.SETRANGE("Prod. Order No.","Prod. Order No.");
-          ProdOrderCapNeed2.SETRANGE("Requested Only",FALSE);
-          ProdOrderCapNeed2.SETRANGE("Routing No.","Routing No.");
-          ProdOrderCapNeed2.SETRANGE("Routing Reference No.","Routing Reference No.");
-          ProdOrderCapNeed2.SETRANGE("Operation No.","Operation No.");
-          IF NOT ProdOrderCapNeed2.FIND('-') THEN BEGIN
-            ProdEndingTime := "Starting Time";
-            ProdEndingDate := "Starting Date";
-            EXIT(FALSE);
+        END ELSE BEGIN
+          IF TotalLotSize = 0 THEN BEGIN
+            ResidualLotSize := MaxLotSize MOD SendAheadLotSize;
+            IF ResidualLotSize = 0 THEN
+              ResidualLotSize := SendAheadLotSize;
           END;
+          TotalLotSize += SendAheadLotSize;
         END;
-        REPEAT
-          IF ExpectedTime <= ProdOrderCapNeed2."Needed Time" THEN BEGIN
-            ProdOrderCapNeed2."Starting Time" :=
-              ProdOrderCapNeed2."Starting Time" +
-              ROUND(
-                ((ExpectedTime - SetupTime) *
-                 CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code") /
-                 ProdOrderCapNeed2."Concurrent Capacities" +
-                 SetupTime * CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code")) /
-                ProdOrderCapNeed2.Efficiency * 100,1);
-            ProdOrderCapNeed2."Needed Time" :=
-              ProdOrderCapNeed2."Needed Time" - ExpectedTime;
-            UpdateDates := FALSE;
-            xProdStartingTime := ProdStartingTime;
-            xProdStartingDate := ProdStartingDate;
-            ProdStartingTime := ProdOrderCapNeed2."Starting Time";
-            ProdStartingDate := ProdOrderCapNeed2.Date;
-            RemainNeedQty :=
-              ROUND(
-                "Wait Time" *
-                CalendarMgt.TimeFactor("Wait Time Unit of Meas. Code") /
-                CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
-                Workcenter2."Calendar Rounding Precision");
-            LoadCapForward(Type,"No.",2,FALSE);
 
-            RemainNeedQty :=
-              ROUND(
-                "Move Time" *
-                CalendarMgt.TimeFactor("Move Time Unit of Meas. Code") /
-                CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
-                Workcenter2."Calendar Rounding Precision");
-            LoadCapForward(Type,"No.",3,FALSE);
+        ProdOrderCapNeed2.RESET;
+        ProdOrderCapNeed2.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Operation No.",Date,"Starting Time");
+        ProdOrderCapNeed2.SETRANGE(Status,Status);
+        ProdOrderCapNeed2.SETRANGE("Prod. Order No.","Prod. Order No.");
+        ProdOrderCapNeed2.SETRANGE("Requested Only",FALSE);
+        ProdOrderCapNeed2.SETRANGE("Routing No.","Routing No.");
+        ProdOrderCapNeed2.SETRANGE("Routing Reference No.","Routing Reference No.");
+        ProdOrderCapNeed2.SETRANGE("Operation No.","Operation No.");
+        IF ProdOrderCapNeed2.FINDFIRST THEN
+          EXIT(FALSE);
 
-            ProdEndingTime := ProdStartingTime;
-            ProdEndingDate := ProdStartingDate;
-            ProdStartingTime := xProdStartingTime;
-            ProdStartingDate := xProdStartingDate;
-            EXIT(FALSE);
-          END ELSE
-            ExpectedTime := ExpectedTime - ProdOrderCapNeed2."Needed Time";
+        Workcenter2.GET(ProdOrderRoutingLine2."Work Center No.");
+        SetupTime :=
+          ROUND(
+            ProdOrderRoutingLine2."Setup Time" *
+            CalendarMgt.TimeFactor(ProdOrderRoutingLine2."Setup Time Unit of Meas. Code") /
+            CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
+            Workcenter2."Calendar Rounding Precision");
+        RunTime :=
+          ROUND(
+            SendAheadLotSize * ProdOrderRoutingLine2.RunTimePer *
+            CalendarMgt.TimeFactor(ProdOrderRoutingLine2."Run Time Unit of Meas. Code") /
+            CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
+            Workcenter2."Calendar Rounding Precision");
+        WaitTime :=
+          ROUND(
+            ProdOrderRoutingLine2."Wait Time" *
+            CalendarMgt.TimeFactor(ProdOrderRoutingLine2."Wait Time Unit of Meas. Code") /
+            CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
+            Workcenter2."Calendar Rounding Precision");
+        MoveTime :=
+          ROUND(
+            ProdOrderRoutingLine2."Move Time" *
+            CalendarMgt.TimeFactor(ProdOrderRoutingLine2."Move Time Unit of Meas. Code") /
+            CalendarMgt.TimeFactor(Workcenter2."Unit of Measure Code"),
+            Workcenter2."Calendar Rounding Precision");
 
-        UNTIL ProdOrderCapNeed2.NEXT = 0;
+        xProdOrderRoutingLine := ProdOrderRoutingLine;
+        ProdOrderRoutingLine := ProdOrderRoutingLine2;
+        ProdStartingDate := "Starting Date";
+        ProdStartingTime := "Starting Time";
+        RemainNeedQty := SetupTime;
+        LoadCapForward(Type,"No.",0,FALSE);
+        RemainNeedQty := RunTime;
+        LoadCapForward(Type,"No.",1,FALSE);
+        RemainNeedQty := WaitTime;
+        LoadCapForward(Type,"No.",2,FALSE);
+        RemainNeedQty := MoveTime;
+        LoadCapForward(Type,"No.",3,FALSE);
+        ProdOrderRoutingLine := xProdOrderRoutingLine;
+
+        "Starting Date" := ProdStartingDate;
+        "Starting Time" := ProdStartingTime;
+
+        Workcenter.GET("Work Center No.");
+        SetupTime :=
+          ROUND(
+            "Setup Time" *
+            CalendarMgt.TimeFactor("Run Time Unit of Meas. Code") /
+            CalendarMgt.TimeFactor(Workcenter."Unit of Measure Code"),
+            Workcenter."Calendar Rounding Precision");
+        RunTime :=
+          ROUND(
+            (MaxLotSize - ResidualLotSize) * RunTimePer *
+            CalendarMgt.TimeFactor("Run Time Unit of Meas. Code") /
+            CalendarMgt.TimeFactor(Workcenter."Unit of Measure Code"),
+            Workcenter."Calendar Rounding Precision");
+        WaitTime :=
+          ROUND(
+            "Wait Time" *
+            CalendarMgt.TimeFactor("Wait Time Unit of Meas. Code") /
+            CalendarMgt.TimeFactor(Workcenter."Unit of Measure Code"),
+            Workcenter."Calendar Rounding Precision");
+        MoveTime :=
+          ROUND(
+            "Move Time" *
+            CalendarMgt.TimeFactor("Move Time Unit of Meas. Code") /
+            CalendarMgt.TimeFactor(Workcenter."Unit of Measure Code"),
+            Workcenter."Calendar Rounding Precision");
+
+        SendAheadTimes := 0;
+        IF "Send-Ahead Quantity" <> 0 THEN
+          SendAheadTimes := (MaxLotSize - ResidualLotSize) DIV "Send-Ahead Quantity";
+
+        RemainNeedQty := SetupTime;
+        LoadCapForward(Type,"No.",0,FALSE);
+        RemainNeedQty := RunTime;
+        LoadCapForward(Type,"No.",1,FALSE);
+        RemainNeedQty := WaitTime * SendAheadTimes;
+        LoadCapForward(Type,"No.",2,FALSE);
+        RemainNeedQty := MoveTime * SendAheadTimes;
+        LoadCapForward(Type,"No.",3,FALSE);
+        ResidualProdStartDateTime := CREATEDATETIME(ProdStartingDate,ProdStartingTime);
+
+        ProdOrderRoutingLine2.UpdateDatetime;
+        IF ProdOrderRoutingLine2."Ending Date-Time" > ResidualProdStartDateTime THEN BEGIN
+          ProdEndingDate := ProdOrderRoutingLine2."Ending Date";
+          ProdEndingTime := ProdOrderRoutingLine2."Ending Time";
+          RemainNeedQty := MoveTime * SendAheadTimes;
+          LoadCapBack(Type,"No.",3,FALSE);
+          RemainNeedQty := WaitTime * SendAheadTimes;
+          LoadCapBack(Type,"No.",2,FALSE);
+          RemainNeedQty := RunTime;
+          LoadCapBack(Type,"No.",1,FALSE);
+          RemainNeedQty := SetupTime;
+          LoadCapBack(Type,"No.",0,FALSE);
+        END;
+
+        ProdStartingDate := "Starting Date";
+        ProdStartingTime := "Starting Time";
+        ProdEndingDate := "Starting Date";
+        ProdEndingTime := "Starting Time";
       END;
       EXIT(FALSE);
     END;
@@ -778,7 +816,6 @@
       ConstrainedCapacity@1003 : Record 99000866;
       ParentWorkCenter@1004 : Record 99000866;
       TmpProdOrderRtngLine@1009 : TEMPORARY Record 5409;
-      TmpProdOrderCapNeed@1010 : TEMPORARY Record 5410;
       SendAheadLotSize@1005 : Decimal;
       InputQtyDiffTime@1008 : Decimal;
       ParentIsConstrained@1006 : Boolean;
@@ -802,21 +839,16 @@
 
         TmpProdOrderRtngLine.RESET;
         TmpProdOrderRtngLine.DELETEALL;
-        TmpProdOrderCapNeed.RESET;
-        TmpProdOrderCapNeed.DELETEALL;
 
         SetRoutingLineFilters(ProdOrderRoutingLine,ProdOrderRoutingLine2);
         ProdOrderRoutingLine2.SETFILTER("Operation No.",ProdOrderRoutingLine."Previous Operation No.");
         IF ProdOrderRoutingLine2.FIND('-') THEN
           REPEAT
             TotalLotSize := 0;
-            GetSendAheadEndingTime(ProdOrderRoutingLine2,TRUE,SendAheadLotSize);
+            GetSendAheadEndingTime(ProdOrderRoutingLine2,SendAheadLotSize);
 
             TmpProdOrderRtngLine.COPY(ProdOrderRoutingLine2);
             TmpProdOrderRtngLine.INSERT;
-            TmpProdOrderCapNeed.COPY(ProdOrderCapNeed2);
-            IF TmpProdOrderRtngLine."Operation No." = TmpProdOrderCapNeed."Operation No." THEN
-              TmpProdOrderCapNeed.INSERT;
 
             SetMaxDateTime(ProdStartingDate,ProdStartingTime,ProdEndingDate,ProdEndingTime);
             ProdOrderRoutingLine3 := ProdOrderRoutingLine2;
@@ -909,7 +941,7 @@
 
         ProdStartingDate := ProdOrderRoutingLine."Ending Date";
         ProdStartingTime := ProdOrderRoutingLine."Ending Time";
-      UNTIL FindSendAheadEndingTime(TmpProdOrderRtngLine,TmpProdOrderCapNeed,SendAheadLotSize);
+      UNTIL FindSendAheadEndingTime(TmpProdOrderRtngLine,SendAheadLotSize);
 
       RemainNeedQty :=
         ROUND(
@@ -1457,80 +1489,44 @@
       EXIT(TotalDuration);
     END;
 
-    LOCAL PROCEDURE FindSendAheadEndingTime@23(VAR TmpProdOrderRtngLine@1000 : Record 5409;VAR TmpProdOrderCapNeed@1001 : Record 5410;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
+    LOCAL PROCEDURE FindSendAheadEndingTime@23(VAR TmpProdOrderRtngLine@1000 : Record 5409;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
     VAR
       Result@1003 : Boolean;
       xTotalLotSize@1004 : Decimal;
       xSendAheadLotSize@1005 : Decimal;
-      FirstLine@1006 : Boolean;
     BEGIN
       xTotalLotSize := TotalLotSize;
       xSendAheadLotSize := SendAheadLotSize;
       IF TmpProdOrderRtngLine.FINDSET THEN BEGIN
         REPEAT
-          FirstLine := TRUE;
           TotalLotSize := xTotalLotSize;
           SendAheadLotSize := xSendAheadLotSize;
-          TmpProdOrderCapNeed.RESET;
-          TmpProdOrderCapNeed.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Operation No.",Date,"Starting Time");
-          TmpProdOrderCapNeed.SETRANGE(Status,TmpProdOrderRtngLine.Status);
-          TmpProdOrderCapNeed.SETRANGE("Prod. Order No.",TmpProdOrderRtngLine."Prod. Order No.");
-          TmpProdOrderCapNeed.SETRANGE("Requested Only",FALSE);
-          TmpProdOrderCapNeed.SETRANGE("Routing No.",TmpProdOrderRtngLine."Routing No.");
-          TmpProdOrderCapNeed.SETRANGE("Routing Reference No.",TmpProdOrderRtngLine."Routing Reference No.");
-          TmpProdOrderCapNeed.SETRANGE("Operation No.",TmpProdOrderRtngLine."Operation No.");
-          IF TmpProdOrderCapNeed.FINDFIRST THEN BEGIN
-            ProdOrderCapNeed2.COPY(TmpProdOrderCapNeed);
-            TmpProdOrderCapNeed.DELETE;
-            FirstLine := FALSE;
-          END;
 
-          Result := Result OR GetSendAheadEndingTime(TmpProdOrderRtngLine,FirstLine,SendAheadLotSize);
-          TmpProdOrderCapNeed := ProdOrderCapNeed2;
-          IF TmpProdOrderRtngLine."Operation No." = TmpProdOrderCapNeed."Operation No." THEN
-            TmpProdOrderCapNeed.INSERT;
+          Result := Result OR GetSendAheadEndingTime(TmpProdOrderRtngLine,SendAheadLotSize);
         UNTIL TmpProdOrderRtngLine.NEXT = 0;
       END ELSE
-        Result := GetSendAheadEndingTime(TmpProdOrderRtngLine,FALSE,SendAheadLotSize);
+        Result := GetSendAheadEndingTime(TmpProdOrderRtngLine,SendAheadLotSize);
 
       EXIT(Result);
     END;
 
-    LOCAL PROCEDURE FindSendAheadStartingTime@25(VAR TmpProdOrderRtngLine@1000 : Record 5409;VAR TmpProdOrderCapNeed@1001 : Record 5410;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
+    LOCAL PROCEDURE FindSendAheadStartingTime@25(VAR TmpProdOrderRtngLine@1000 : Record 5409;VAR SendAheadLotSize@1002 : Decimal) : Boolean;
     VAR
       Result@1003 : Boolean;
       xTotalLotSize@1004 : Decimal;
       xSendAheadLotSize@1005 : Decimal;
-      FirstLine@1006 : Boolean;
     BEGIN
       xTotalLotSize := TotalLotSize;
       xSendAheadLotSize := SendAheadLotSize;
       IF TmpProdOrderRtngLine.FINDSET THEN BEGIN
         REPEAT
-          FirstLine := TRUE;
           TotalLotSize := xTotalLotSize;
           SendAheadLotSize := xSendAheadLotSize;
-          TmpProdOrderCapNeed.RESET;
-          TmpProdOrderCapNeed.SETCURRENTKEY(Status,"Prod. Order No.","Routing Reference No.","Operation No.",Date,"Starting Time");
-          TmpProdOrderCapNeed.SETRANGE(Status,TmpProdOrderRtngLine.Status);
-          TmpProdOrderCapNeed.SETRANGE("Prod. Order No.",TmpProdOrderRtngLine."Prod. Order No.");
-          TmpProdOrderCapNeed.SETRANGE("Requested Only",FALSE);
-          TmpProdOrderCapNeed.SETRANGE("Routing No.",TmpProdOrderRtngLine."Routing No.");
-          TmpProdOrderCapNeed.SETRANGE("Routing Reference No.",TmpProdOrderRtngLine."Routing Reference No.");
-          TmpProdOrderCapNeed.SETRANGE("Operation No.",TmpProdOrderRtngLine."Operation No.");
-          IF TmpProdOrderCapNeed.FINDFIRST THEN BEGIN
-            ProdOrderCapNeed2.COPY(TmpProdOrderCapNeed);
-            TmpProdOrderCapNeed.DELETE;
-            FirstLine := FALSE;
-          END;
 
-          Result := Result OR GetSendAheadStartingTime(TmpProdOrderRtngLine,FirstLine,SendAheadLotSize);
-          TmpProdOrderCapNeed := ProdOrderCapNeed2;
-          IF TmpProdOrderRtngLine."Operation No." = TmpProdOrderCapNeed."Operation No." THEN
-            TmpProdOrderCapNeed.INSERT;
+          Result := Result OR GetSendAheadStartingTime(TmpProdOrderRtngLine,SendAheadLotSize);
         UNTIL TmpProdOrderRtngLine.NEXT = 0;
       END ELSE
-        Result := GetSendAheadStartingTime(TmpProdOrderRtngLine,FALSE,SendAheadLotSize);
+        Result := GetSendAheadStartingTime(TmpProdOrderRtngLine,SendAheadLotSize);
 
       EXIT(Result);
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     ModifyAllowed=No;
     SourceTable=Table304;
     PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Gutschrift,Navigieren;
+                                ENU=New,Process,Report,Print/Send,Memo,Navigate];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -46,7 +48,9 @@
                       RunObject=Page 454;
                       RunPageLink=Type=CONST(Issued Finance Charge Memo),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 35      ;2   ;Action    ;
                       CaptionML=[DEU=D&ebitor;
                                  ENU=C&ustomer];
@@ -55,7 +59,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 22;
                       RunPageLink=No.=FIELD(Customer No.);
-                      Image=Customer }
+                      Promoted=Yes;
+                      Image=Customer;
+                      PromotedCategory=Category6 }
       { 26      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -64,7 +70,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -80,8 +89,9 @@
                       RunObject=Page 453;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 15      ;1   ;Action    ;
@@ -93,7 +103,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(IssuedFinChrgMemoHeader);
                                  IssuedFinChrgMemoHeader.PrintRecords(TRUE,FALSE,FALSE);
@@ -122,7 +132,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  Navigate;
                                END;
@@ -314,11 +324,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

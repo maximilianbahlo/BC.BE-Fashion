@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -188,7 +188,7 @@
     VAR
       ItemUOM@1003 : Record 5404;
       BinFilter@1002 : Text;
-      ItemDescription@1000 : Text[30];
+      ItemDescription@1000 : Text[100];
       BinCont@1001 : Boolean;
       WarehouseBinListCaptionLbl@2124 : TextConst 'DEU=Lagerplatzübersicht;ENU=Warehouse Bin List';
       PageCaptionLbl@6215 : TextConst 'DEU=Seite;ENU=Page';

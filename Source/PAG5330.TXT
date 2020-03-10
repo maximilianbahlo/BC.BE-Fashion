@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -128,7 +128,9 @@
                       ToolTipML=[DEU=Öffnet die Liste der Benutzer in Dynamics 365 for Sales zum manuellen Koppeln mit Verkäufern in Business Central.;
                                  ENU=Open the list of users in Dynamics 365 for Sales for manual coupling to salespersons in Business Central.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=CoupledUsers;
+                      PromotedCategory=Report;
                       OnAction=VAR
                                  CRMSystemuserList@1000 : Page 5340;
                                BEGIN
@@ -143,8 +145,11 @@
                       ToolTipML=[DEU=Startet alle vorgegebenen Integrationsaufträge zur Synchronisierung von Business Central-Datensatzarten und Dynamics 365 for Sales-Entitäten gemäß der Definition auf der Seite "Integrationstabellenzuordnungen".;
                                  ENU=Start all the default integration jobs for synchronizing Business Central record types and Dynamics 365 for Sales entities, as defined on the Integration Table Mappings page.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Enabled="Is Enabled For User";
+                      PromotedIsBig=Yes;
                       Image=RefreshLines;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  PAGE.RUN(PAGE::"CRM Full Synch. Review");
                                END;
@@ -382,7 +387,7 @@
 
     { 16  ;2   ;Field     ;
                 Name=NAVURL;
-                CaptionML=[DEU=Dynamics 365 Business Central-Webclient-URL;
+                CaptionML=[DEU=Dynamics 365 Business Central Web Client-URL;
                            ENU=Dynamics 365 Business Central Web Client URL];
                 ToolTipML=[DEU=Gibt die URL des Business Central-Webclients an. Benutzer können aus Datensätzen in Dynamics 365 for Sales, wie einem Konto oder Produkt, einen entsprechenden (gekoppelten) Datensatz in Business Central öffnen. Legen Sie die Einstellung in diesem Feld auf die URL der zu verwendenden Business Central-Webclientinstanz fest.;
                            ENU=Specifies the URL to the Business Central web client. From records in Dynamics 365 for Sales, such as an account or product, users can open a corresponding (coupled) record in Business Central. Set this field to the URL of the Business Central web client instance to use.];
@@ -509,6 +514,14 @@
                 SourceExpr="Auto Create Sales Orders";
                 Editable=IsAutoCreateSalesOrdersEditable }
 
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Verkaufsangebote automatisch verarbeiten;
+                           ENU=Automatically Process Sales Quotes];
+                ToolTipML=[DEU=Gibt an, dass Verkaufsangebote automatisch bei in Dynamics 365 for Sales-Angebotsentitäten übermittelter Verkaufsangebotserstellung/-überarbeitung/-gewinnung verarbeitet werden.;
+                           ENU=Specifies that sales quotes will be automatically processed on sales quotes creation/revision/winning submitted in Dynamics 365 for Sales quotes entities.];
+                ApplicationArea=#Suite;
+                SourceExpr="Auto Process Sales Quotes" }
+
     { 26  ;1   ;Group     ;
                 Name=AdvancedSettings;
                 CaptionML=[DEU=Erweiterte Einstellungen;
@@ -544,6 +557,14 @@
                                 MESSAGE(CurrentuserIsNotMappedToCRMUserMsg,USERID,PRODUCTNAME.SHORT,CRMProductName.SHORT);
                             END;
                              }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Gekoppelte Entitäten in Dynamics 365-Verkaufshub öffnen;
+                           ENU=Open Coupled Entities in Dynamics 365 Sales Hub];
+                ToolTipML=[DEU=Gibt an, dass die gekoppelten Dynamics 365 for Sales-Entitäten im Verkaufshub geöffnet werden sollen.;
+                           ENU=Specifies that coupled Dynamics 365 for Sales entities should open in Sales Hub.];
+                ApplicationArea=#Suite;
+                SourceExpr="Use Newest UI" }
 
     { 30  ;2   ;Field     ;
                 ApplicationArea=#Suite }

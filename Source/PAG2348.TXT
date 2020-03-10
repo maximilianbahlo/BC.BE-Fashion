@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -69,7 +69,7 @@
       PaypalAccountProxy@1013 : Codeunit 1060;
       O365SalesInvoicePayment@1044 : Codeunit 2105;
       MsPayOrPaypalOption@1030 : 'PayPal,Microsoft Pay';
-      RemovePaypalSettingsQst@1212 : TextConst '@@@="""Microsoft Pay"" should not be translated";DEU=Sie können PayPal in Microsoft Pay aus Ihrem Unternehmensprofil aus einrichten. Sollen wir Ihre PayPal-Einrichtung aus der Fakturierung entfernen?;ENU=You can set up Paypal in Microsoft Pay from your Business Profile. Do you want us to remove your Paypal setup from Invoicing?';
+      RemovePaypalSettingsQst@1212 : TextConst '@@@="""Microsoft Pay"" should not be translated";DEU=Sie können PayPal in Microsoft Pay aus Ihrem Unternehmensprofil aus einrichten. Sollen wir Ihre PayPal-Einrichtung aus Invoicing entfernen?;ENU=You can set up Paypal in Microsoft Pay from your Business Profile. Do you want us to remove your Paypal setup from Invoicing?';
       ShowChoice@1019 : Boolean;
       PaymentServiceCategoryTxt@1041 : TextConst '@@@={Locked};DEU=AL Payment Services;ENU=AL Payment Services';
       TooManyPaymServicesTelemetryMsg@1042 : TextConst '@@@={Locked};DEU=Too many payment providers found: %1.;ENU=Too many payment providers found: %1.';

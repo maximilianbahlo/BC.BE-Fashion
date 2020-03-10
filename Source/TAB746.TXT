@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,19 +15,19 @@
   {
     { 1   ;   ;VAT Report Type     ;Option        ;CaptionML=[DEU=MwSt.-Berichtstyp;
                                                               ENU=VAT Report Type];
-                                                   OptionCaptionML=[DEU=EU-Verkaufsübersicht,Umsatzsteuererklärung,Intrastat-Bericht;
+                                                   OptionCaptionML=[DEU=Zusammenfassende Meldung,Umsatzsteuererklärung,Intrastat-Bericht;
                                                                     ENU=EC Sales List,VAT Return,Intrastat Report];
                                                    OptionString=EC Sales List,VAT Return,Intrastat Report }
     { 2   ;   ;VAT Report Version  ;Code10        ;CaptionML=[DEU=MwSt.-Berichtsversion;
                                                               ENU=VAT Report Version] }
     { 3   ;   ;Suggest Lines Codeunit ID;Integer  ;TableRelation="CodeUnit Metadata".ID;
-                                                   CaptionML=[DEU=Vorschlagszeilen-Codeunit-ID;
+                                                   CaptionML=[DEU=Zeilen vorschlagen-Codeunit-ID;
                                                               ENU=Suggest Lines Codeunit ID] }
     { 4   ;   ;Suggest Lines Codeunit Caption;Text250;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Codeunit),
                                                                                                                 Object ID=FIELD(Suggest Lines Codeunit ID)));
-                                                   CaptionML=[DEU=Vorschlagszeilen-Codeunit-Bezeichnung;
+                                                   CaptionML=[DEU=Zeilen vorschlagen-Codeunit-Bezeichnung;
                                                               ENU=Suggest Lines Codeunit Caption];
                                                    Editable=No }
     { 5   ;   ;Content Codeunit ID ;Integer       ;TableRelation="CodeUnit Metadata".ID;

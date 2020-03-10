@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH13.01,NAVDE13.01;
+    Version List=NAVDACH13.00,NAVDE13.00;
   }
   PROPERTIES
   {
@@ -71,10 +71,6 @@
                DataItemTable=Table263;
                DataItemTableView=SORTING(Type,Internal Ref. No.)
                                  WHERE(Tariff No.=FILTER(<>''));
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Statistical Value",Quantity,"Total Weight");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   IF ("Tariff No." = '') AND
                                      ("Country/Region Code" = '') AND

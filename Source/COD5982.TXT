@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       Consume@1007 : Boolean;
       Invoice@1000 : Boolean;
 
+    [External]
     PROCEDURE PostDocument@5(VAR Rec@1000 : Record 5900);
     VAR
       DummyServLine@1001 : TEMPORARY Record 5902;
@@ -38,6 +39,7 @@
 
     LOCAL PROCEDURE Code@2(VAR PassedServLine@1002 : Record 5902);
     VAR
+      ConfirmManagement@1003 : Codeunit 27;
       HideDialog@1000 : Boolean;
       IsHandled@1001 : Boolean;
     BEGIN
@@ -59,13 +61,15 @@
               Invoice := Selection IN [2,3];
             END
           ELSE
-            IF NOT CONFIRM(Text001,FALSE,"Document Type") THEN
+            IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text001,"Document Type"),TRUE) THEN
               EXIT;
         END;
 
         OnAfterConfirmPost(ServiceHeader,Ship,Consume,Invoice);
 
         ServicePost.PostWithLines(ServiceHeader,PassedServLine,Ship,Consume,Invoice);
+        OnAfterPost(ServiceHeader);
+
         GetReport(ServiceHeader);
         COMMIT;
       END;
@@ -111,6 +115,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterConfirmPost@1(ServiceHeader@1000 : Record 5900;Ship@1001 : Boolean;Consume@1002 : Boolean;Invoice@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPost@6(VAR ServiceHeader@1000 : Record 5900);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -181,7 +181,7 @@
                       RunObject=Report 88;
                       Image=Report }
       { 59      ;2   ;Action    ;
-                      CaptionML=[DEU=EU-Verkaufsüb&ersicht;
+                      CaptionML=[DEU=Zusammenfass&ende Meldung;
                                  ENU=EC Sales &List];
                       ToolTipML=[DEU=MwSt.-Beträge aus den Verkäufen berechnen und die Beträge an eine Steuerbehörde übermitteln.;
                                  ENU=Calculate VAT amounts from sales, and submit the amounts to a tax authority.];
@@ -321,7 +321,7 @@
                       RunObject=Page 9308;
                       Image=Invoice }
       { 143     ;1   ;Action    ;
-                      CaptionML=[DEU=EU-Verkaufsübersicht;
+                      CaptionML=[DEU=Zusammenfassende Meldung;
                                  ENU=EC Sales List];
                       ToolTipML=[DEU=MwSt.-Beträge aus den Verkäufen berechnen und die Beträge an eine Steuerbehörde übermitteln;
                                  ENU=Calculate VAT amounts from sales, and submit the amounts to a tax authority.];
@@ -474,6 +474,77 @@
                       Promoted=Yes;
                       Image=Dimensions;
                       PromotedCategory=Process }
+      { 168     ;2   ;Action    ;
+                      CaptionML=[DEU=Partner;
+                                 ENU=Partners];
+                      ToolTipML=[DEU=Richtet die einzelnen Unternehmen oder eine Abteilung innerhalb der Unternehmensgruppe als Intercompanypartner vom Typ Debitor oder Kreditor ein. Intercompanypartner können dann in reguläre Einkaufsbelege oder Buch.-Blattzeilen eingefügt werden, die über das Intercompanyeingang/-ausgangssystem ausgetauscht und auf die vereinbarten Konten in einem Intercompanykontenplan gebucht werden.;
+                                 ENU=Set up each company or department within the group of companies as an intercompany partner of type Vendor or Customer. Intercompany partners can then be inserted on regular sales and purchase documents or journal lines that are exchanged through the intercompany inbox/outbox system and posted to agreed accounts in an intercompany chart of accounts.];
+                      ApplicationArea=#Intercompany;
+                      RunObject=Page 608;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 171     ;2   ;Action    ;
+                      CaptionML=[DEU=Kontenplan;
+                                 ENU=Chart of Accounts];
+                      ToolTipML=[DEU=Verwaltet Intercompanytransaktionen innerhalb der Unternehmensgruppe in einem ausgerichteten Kontenplan, in dem die gleichen Kontonummern und Einstellungen verwendet werden. In der Einrichtungsphase kann die Muttergesellschaft der Gruppe eine vereinfachte Version des eigenen Kontenplans erstellen und in eine XML-Datei exportieren, die jede Niederlassung schnell implementieren kann.;
+                                 ENU=Manage intercompany transactions within your group of companies in an aligned chart of accounts that uses the same account numbers and settings. In the setup phase, the parent company of the group can create a simplified version of their own chart of accounts and exports it to an XML file that each subsidiary can quickly implement.];
+                      ApplicationArea=#Intercompany;
+                      RunObject=Page 605;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 173     ;2   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Erlaubt Unternehmen innerhalb einer Gruppe Transaktionen mit Dimensionen auszutauschen und finanzielle Analyse nach Dimensionen für die Gruppe auszuführen. Die Muttergesellschaft der Gruppe kann eine vereinfachte Version des eigenen Satzes von Dimensionen erstellen und in eine XML-Datei exportieren, die von den einzelnen Niederlassungen in das Fenster "Intercompanydimensionen" importiert und dann eigenen Dimensionen zugeordnet werden kann.;
+                                 ENU=Enable companies within a group to exchange transactions with dimensions and to perform financial analysis by dimensions across the group. The parent company of the group can create a simplified version of their own set of dimensions and export them to an XML file that each subsidiary can import into the intercompany Dimensions window and then map them to their own dimensions.];
+                      ApplicationArea=#Intercompany;
+                      RunObject=Page 600;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
+      { 38      ;2   ;Action    ;
+                      CaptionML=[DEU=Währungen;
+                                 ENU=Currencies];
+                      ToolTipML=[DEU=Die verschiedenen Währungen anzeigen, in denen Sie Handel treiben, oder die Wechselkurse aktualisieren, indem Sie die neuesten Kurse bei einem externen Dienstanbieter abrufen.;
+                                 ENU=View the different currencies that you trade in or update the exchange rates by getting the latest rates from an external service provider.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 5;
+                      Image=Currency }
+      { 144     ;2   ;Action    ;
+                      CaptionML=[DEU=Mitarbeiter;
+                                 ENU=Employees];
+                      ToolTipML=[DEU=Mitarbeiterdetails und dazugehörende Informationen verwalten, z. B. Qualifikationen und Fotos, oder Abwesenheiten der Mitarbeiter erfassen und analysieren. Durch die Aktualisierung der Mitarbeiterdatensätze werden personalwirtschaftliche Aufgaben vereinfacht. Wenn sich beispielsweise die Adresse eines Mitarbeiters ändert, kann dies auf der Mitarbeiterkarte erfasst werden.;
+                                 ENU=Manage employees' details and related information, such as qualifications and pictures, or register and analyze employee absence. Keeping up-to-date records about your employees simplifies personnel tasks. For example, if an employee's address changes, you register this on the employee card.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Page 5201 }
+      { 40      ;2   ;Action    ;
+                      CaptionML=[DEU=Buchhaltungsperioden;
+                                 ENU=Accounting Periods];
+                      ToolTipML=[DEU=Richtet die Anzahl der Buchhaltungsperioden, z. B. 12 Perioden (monatlich), im Geschäftsjahr ein, und gibt an, mit welcher Periode das neue Geschäftsjahr beginnt.;
+                                 ENU=Set up the number of accounting periods, such as 12 monthly periods, within the fiscal year and specify which period is the start of the new fiscal year.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 100;
+                      Image=AccountingPeriods }
+      { 41      ;2   ;Action    ;
+                      CaptionML=[DEU=Nummernserie;
+                                 ENU=Number Series];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Nummernserien, die zur Organisation von Transaktionen verwendet werden;
+                                 ENU=View or edit the number series that are used to organize transactions];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 456 }
+      { 116     ;2   ;Action    ;
+                      CaptionML=[DEU=Sachkontokategorien;
+                                 ENU=G/L Account Categories];
+                      ToolTipML=[DEU=Die Struktur Ihrer Finanzberichte personalisieren, indem Sie Ihre Sachkonten Kontokategorien zuordnen. Sie können Kategoriegruppen erstellen, indem Sie Unterkategorien darunter einrücken. Jede Gruppierung zeigt einen Gesamtsaldo. Wenn Sie die Aktion "Kontenschemata generieren" wählen, werden die Kontenschemata für die zugrunde liegenden Finanzberichte aktualisiert. Beim nächsten Erstellen eines dieser Berichte, wie etwa Saldoauszug, werden je nach Ihren Änderungen neue Summen und Unterposten hinzugefügt.;
+                                 ENU=Personalize the structure of your financial statements by mapping general ledger accounts to account categories. You can create category groups by indenting subcategories under them. Each grouping shows a total balance. When you choose the Generate Account Schedules action, the account schedules for the underlying financial reports are updated. The next time you run one of these reports, such as the balance statement, new totals and subentries are added, based on your changes.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 790 }
+      { 45      ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkontobuchungsgruppen;
+                                 ENU=Bank Account Posting Groups];
+                      ToolTipML=[DEU=Richtet Buchungsgruppen ein, sodass Zahlungen auf und von jedem Bankkonto auf das angegebene Sachkonto gebucht werden.;
+                                 ENU=Set up posting groups, so that payments in and out of each bank account are posted to the specified general ledger account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 373 }
       { 107     ;1   ;ActionGroup;
                       CaptionML=[DEU=Buch.-Blätter;
                                  ENU=Journals];
@@ -623,11 +694,6 @@
                       Promoted=Yes;
                       Image=Payment;
                       PromotedCategory=Process }
-      { 121     ;1   ;ActionGroup;
-                      CaptionML=[DEU=Cashflow;
-                                 ENU=Cash Flow];
-                      ToolTipML=[DEU=Überwachen des Cashflows und Einrichten der Cashflowplanung;
-                                 ENU=Monitor your cash flow and set up cash flow forecasts.] }
       { 102     ;2   ;Action    ;
                       CaptionML=[DEU=Cashflowplanungen;
                                  ENU=Cash Flow Forecasts];
@@ -861,102 +927,6 @@
                                  ENU=View auditing details for all cost accounting budget entries. Every time an entry is posted, a register is created in which you can see the first and last number of its entries in order to document when entries were posted.];
                       ApplicationArea=#CostAccounting;
                       RunObject=Page 1121 }
-      { 167     ;1   ;ActionGroup;
-                      CaptionML=[DEU=Intercompany;
-                                 ENU=Intercompany];
-                      ToolTipML=[DEU=Einrichten von Buchhaltungsperioden, Zahlungsbedingungen und andere wichtigen Finanzbereichen;
-                                 ENU=Set up accounting periods, payments terms, and other core financial areas.];
-                      Image=ProductDesign }
-      { 168     ;2   ;Action    ;
-                      CaptionML=[DEU=Partner;
-                                 ENU=Partners];
-                      ToolTipML=[DEU=Richtet die einzelnen Unternehmen oder eine Abteilung innerhalb der Unternehmensgruppe als Intercompanypartner vom Typ Debitor oder Kreditor ein. Intercompanypartner können dann in reguläre Einkaufsbelege oder Buch.-Blattzeilen eingefügt werden, die über das Intercompanyeingang/-ausgangssystem ausgetauscht und auf die vereinbarten Konten in einem Intercompanykontenplan gebucht werden.;
-                                 ENU=Set up each company or department within the group of companies as an intercompany partner of type Vendor or Customer. Intercompany partners can then be inserted on regular sales and purchase documents or journal lines that are exchanged through the intercompany inbox/outbox system and posted to agreed accounts in an intercompany chart of accounts.];
-                      ApplicationArea=#Intercompany;
-                      RunObject=Page 608;
-                      Promoted=Yes;
-                      PromotedCategory=Process }
-      { 171     ;2   ;Action    ;
-                      CaptionML=[DEU=Kontenplan;
-                                 ENU=Chart of Accounts];
-                      ToolTipML=[DEU=Verwaltet Intercompanytransaktionen innerhalb der Unternehmensgruppe in einem ausgerichteten Kontenplan, in dem die gleichen Kontonummern und Einstellungen verwendet werden. In der Einrichtungsphase kann die Muttergesellschaft der Gruppe eine vereinfachte Version des eigenen Kontenplans erstellen und in eine XML-Datei exportieren, die jede Niederlassung schnell implementieren kann.;
-                                 ENU=Manage intercompany transactions within your group of companies in an aligned chart of accounts that uses the same account numbers and settings. In the setup phase, the parent company of the group can create a simplified version of their own chart of accounts and exports it to an XML file that each subsidiary can quickly implement.];
-                      ApplicationArea=#Intercompany;
-                      RunObject=Page 605;
-                      Promoted=Yes;
-                      PromotedCategory=Process }
-      { 173     ;2   ;Action    ;
-                      CaptionML=[DEU=Dimensionen;
-                                 ENU=Dimensions];
-                      ToolTipML=[DEU=Erlaubt Unternehmen innerhalb einer Gruppe Transaktionen mit Dimensionen auszutauschen und finanzielle Analyse nach Dimensionen für die Gruppe auszuführen. Die Muttergesellschaft der Gruppe kann eine vereinfachte Version des eigenen Satzes von Dimensionen erstellen und in eine XML-Datei exportieren, die von den einzelnen Niederlassungen in das Fenster "Intercompanydimensionen" importiert und dann eigenen Dimensionen zugeordnet werden kann.;
-                                 ENU=Enable companies within a group to exchange transactions with dimensions and to perform financial analysis by dimensions across the group. The parent company of the group can create a simplified version of their own set of dimensions and export them to an XML file that each subsidiary can import into the intercompany Dimensions window and then map them to their own dimensions.];
-                      ApplicationArea=#Intercompany;
-                      RunObject=Page 600;
-                      Promoted=Yes;
-                      PromotedCategory=Process }
-      { 31      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Verwaltung;
-                                 ENU=Administration];
-                      ToolTipML=[DEU=Einrichten von Buchhaltungsperioden, Zahlungsbedingungen und andere wichtigen Finanzbereichen;
-                                 ENU=Set up accounting periods, payments terms, and other core financial areas.];
-                      Image=Administration }
-      { 38      ;2   ;Action    ;
-                      CaptionML=[DEU=Währungen;
-                                 ENU=Currencies];
-                      ToolTipML=[DEU=Die verschiedenen Währungen anzeigen, in denen Sie Handel treiben, oder die Wechselkurse aktualisieren, indem Sie die neuesten Kurse bei einem externen Dienstanbieter abrufen.;
-                                 ENU=View the different currencies that you trade in or update the exchange rates by getting the latest rates from an external service provider.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 5;
-                      Image=Currency }
-      { 144     ;2   ;Action    ;
-                      CaptionML=[DEU=Mitarbeiter;
-                                 ENU=Employees];
-                      ToolTipML=[DEU=Mitarbeiterdetails und dazugehörende Informationen verwalten, z. B. Qualifikationen und Fotos, oder Abwesenheiten der Mitarbeiter erfassen und analysieren. Durch die Aktualisierung der Mitarbeiterdatensätze werden personalwirtschaftliche Aufgaben vereinfacht. Wenn sich beispielsweise die Adresse eines Mitarbeiters ändert, kann dies auf der Mitarbeiterkarte erfasst werden.;
-                                 ENU=Manage employees' details and related information, such as qualifications and pictures, or register and analyze employee absence. Keeping up-to-date records about your employees simplifies personnel tasks. For example, if an employee's address changes, you register this on the employee card.];
-                      ApplicationArea=#BasicHR;
-                      RunObject=Page 5201 }
-      { 40      ;2   ;Action    ;
-                      CaptionML=[DEU=Buchhaltungsperioden;
-                                 ENU=Accounting Periods];
-                      ToolTipML=[DEU=Richtet die Anzahl der Buchhaltungsperioden, z. B. 12 Perioden (monatlich), im Geschäftsjahr ein, und gibt an, mit welcher Periode das neue Geschäftsjahr beginnt.;
-                                 ENU=Set up the number of accounting periods, such as 12 monthly periods, within the fiscal year and specify which period is the start of the new fiscal year.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 100;
-                      Image=AccountingPeriods }
-      { 41      ;2   ;Action    ;
-                      CaptionML=[DEU=Nummernserie;
-                                 ENU=Number Series];
-                      ToolTipML=[DEU=Zeigt oder bearbeitet die Nummernserien, die zur Organisation von Transaktionen verwendet werden;
-                                 ENU=View or edit the number series that are used to organize transactions];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 456 }
-      { 116     ;2   ;Action    ;
-                      CaptionML=[DEU=Sachkontokategorien;
-                                 ENU=G/L Account Categories];
-                      ToolTipML=[DEU=Die Struktur Ihrer Finanzberichte personalisieren, indem Sie Ihre Sachkonten Kontokategorien zuordnen. Sie können Kategoriegruppen erstellen, indem Sie Unterkategorien darunter einrücken. Jede Gruppierung zeigt einen Gesamtsaldo. Wenn Sie die Aktion "Kontenschemata generieren" wählen, werden die Kontenschemata für die zugrunde liegenden Finanzberichte aktualisiert. Beim nächsten Erstellen eines dieser Berichte, wie etwa Saldoauszug, werden je nach Ihren Änderungen neue Summen und Unterposten hinzugefügt.;
-                                 ENU=Personalize the structure of your financial statements by mapping general ledger accounts to account categories. You can create category groups by indenting subcategories under them. Each grouping shows a total balance. When you choose the Generate Account Schedules action, the account schedules for the underlying financial reports are updated. The next time you run one of these reports, such as the balance statement, new totals and subentries are added, based on your changes.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 790 }
-      { 45      ;2   ;Action    ;
-                      CaptionML=[DEU=Bankkontobuchungsgruppen;
-                                 ENU=Bank Account Posting Groups];
-                      ToolTipML=[DEU=Richtet Buchungsgruppen ein, sodass Zahlungen auf und von jedem Bankkonto auf das angegebene Sachkonto gebucht werden.;
-                                 ENU=Set up posting groups, so that payments in and out of each bank account are posted to the specified general ledger account.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 373 }
-      { 131     ;1   ;ActionGroup;
-                      CaptionML=[DEU=Self-Service;
-                                 ENU=Self-Service];
-                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeitnachweise und Zuweisungen.;
-                                 ENU=Manage your time sheets and assignments.];
-                      Image=HumanResources }
-      { 130     ;2   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeitnachweise;
-                                 ENU=Time Sheets];
-                      ToolTipML=[DEU=Ressourcen das Registrieren der Zeit ermöglichen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
-                                 ENU=Enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951 }
       { 140     ;1   ;ActionGroup;
                       Name=SetupAndExtensions;
                       CaptionML=[DEU=Einrichtung und Erweiterungen;
@@ -1114,6 +1084,15 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 2500;
                       Image=NonStockItemSetup }
+      { 31      ;2   ;Action    ;
+                      CaptionML=[DEU=Workflows;
+                                 ENU=Workflows];
+                      ToolTipML=[DEU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.;
+                                 ENU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1500;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 105     ;0   ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 66      ;1   ;Action    ;
@@ -1140,6 +1119,24 @@
                       Image=CreditMemo;
                       PromotedCategory=Process;
                       RunPageMode=Create }
+      { 181     ;1   ;Action    ;
+                      AccessByPermission=TableData 17=IMD;
+                      CaptionML=[DEU=Neuer Fibu Buch.-Blatteintrag;
+                                 ENU=G/L Journal Entry];
+                      ToolTipML=[DEU=Bereitet das Buchen von Transaktionen in die Firmenbücher vor.;
+                                 ENU=Prepare to post any transaction to the company books.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 39;
+                      Image=TileNew }
+      { 121     ;1   ;Action    ;
+                      AccessByPermission=TableData 232=IMD;
+                      CaptionML=[DEU=Neuer Zahlungsausgangs Buch.-Blatteintrag;
+                                 ENU=Payment Journal Entry];
+                      ToolTipML=[DEU=Bezahlt Ihre Kreditoren durch das automatische Ausfüllen des Zahlungsausgangs Buch.-Blatt entsprechend den fälligen Zahlungen und exportiert unter Umständen alle Zahlungen zur automatischen Verarbeitung an Ihre Bank.;
+                                 ENU=Pay your vendors by filling the payment journal automatically according to payments due, and potentially export all payment to your bank for automatic processing.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 256;
+                      Image=TileNew }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 64      ;1   ;ActionGroup;
@@ -1288,7 +1285,7 @@
                       ToolTipML=[DEU=Einen Bericht anzeigen, der Anlagen, Verbindlichkeiten und Eigenkapital Ihres Mandanten auflistet.;
                                  ENU=View a report that shows your company's assets, liabilities, and equity.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 572;
+                      RunObject=Report 151;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Report;
@@ -1299,7 +1296,7 @@
                       ToolTipML=[DEU=Einen Bericht anzeigen, der Einnahmen und Ausgaben Ihres Mandanten auflistet.;
                                  ENU=View a report that shows your company's income and expenses.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 573;
+                      RunObject=Report 154;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Report;
@@ -1310,7 +1307,7 @@
                       ToolTipML=[DEU=Eine Finanzauswertung anzeigen, die für Betriebs-, Investitions- und Finanzierungsaktivitäten auflistet, wie Änderungen in Bilanzkonten und Einnahmen die liquiden Bestände des Mandanten beeinflussen.;
                                  ENU=View a financial statement that shows how changes in balance sheet accounts and income affect the company's cash holdings, displayed for operating, investing, and financing activities respectively.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 574;
+                      RunObject=Report 155;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Report;
@@ -1321,7 +1318,7 @@
                       ToolTipML=[DEU=Zeigt einen Bericht, der die Änderungen Ihres Mandanten bei nicht ausgeschütteten Gewinnen für eine angegebene Periode durch Abstimmung der nicht ausgeschütteten Gewinne am Anfang und Schluss der Periode mithilfe von Informationen wie Nettoeinnahmen aus den anderen Finanzauswertungen anzeigt.;
                                  ENU=View a report that shows your company's changes in retained earnings for a specified period by reconciling the beginning and ending retained earnings for the period, using information such as net income from the other financial statements.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Codeunit 575;
+                      RunObject=Report 156;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Report;
@@ -1495,11 +1492,6 @@
                 PagePartID=Page9037;
                 PartType=Page }
 
-    { 123 ;1   ;Part      ;
-                ApplicationArea=#Suite;
-                PagePartID=Page9042;
-                PartType=Page }
-
     { 1907692008;1;Part   ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9153;
@@ -1539,6 +1531,11 @@
                 AccessByPermission=TableData 477=IMD;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page681;
+                PartType=Page }
+
+    { 123 ;1   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9042;
                 PartType=Page }
 
     { 1901377608;1;Part   ;

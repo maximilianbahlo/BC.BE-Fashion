@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     LinksAllowed=No;
     DataCaptionExpr=BudgetName;
     PageType=ListPlus;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Periode,Spalte,Budget;
+                                ENU=New,Process,Report,Period,Column,Budget];
     OnInit=BEGIN
              BudgetDim4FilterEnable := TRUE;
              BudgetDim3FilterEnable := TRUE;
@@ -93,8 +95,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=ChartOfAccounts;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Report;
                       OnAction=VAR
                                  GLAccount@1000 : Record 15;
                                BEGIN
@@ -135,8 +136,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=CopyBudget;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  REPORT.RUNMODAL(REPORT::"Copy G/L Budget",TRUE,FALSE);
                                  CurrPage.UPDATE;
@@ -150,8 +150,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=Delete;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  DeleteBudget;
                                END;
@@ -168,8 +167,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=ExportToExcel;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category6;
                       OnAction=VAR
                                  GLBudgetEntry@1001 : Record 96;
                                BEGIN
@@ -194,8 +192,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=ImportExcel;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category6;
                       OnAction=VAR
                                  ImportBudgetfromExcel@1001 : Report 81;
                                BEGIN
@@ -273,7 +270,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=NextRecord;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  IF (LineDimOption = LineDimOption::Period) OR (ColumnDimOption = ColumnDimOption::Period) THEN
@@ -290,8 +287,9 @@
                                  ENU=Show the information based on the previous period. If you set the View by field to Day, the date filter changes to the day before.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=PreviousRecord;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  IF (LineDimOption = LineDimOption::Period) OR (ColumnDimOption = ColumnDimOption::Period) THEN
@@ -310,7 +308,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_Step::Previous);
@@ -326,7 +324,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PreviousRecord;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_Step::PreviousColumn);
@@ -340,9 +338,8 @@
                                  ENU=Go to the next column.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextRecord;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_Step::NextColumn);
@@ -356,9 +353,8 @@
                                  ENU=Go to the next set of data.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  MATRIX_GenerateColumnCaptions(MATRIX_Step::Next);
@@ -990,8 +986,9 @@
     VAR
       GLBudgetEntry@1000 : Record 96;
       UpdateAnalysisView@1001 : Codeunit 410;
+      ConfirmManagement@1002 : Codeunit 27;
     BEGIN
-      IF CONFIRM(Text003) THEN
+      IF ConfirmManagement.ConfirmProcess(Text003,TRUE) THEN
         WITH GLBudgetEntry DO BEGIN
           SETRANGE("Budget Name",BudgetName);
           IF BusUnitFilter <> '' THEN
@@ -1153,6 +1150,7 @@
       NewBudgetName := NextBudgetName;
     END;
 
+    [External]
     PROCEDURE SetGLAccountFilter@1(NewGLAccFilter@1000 : Code[250]);
     BEGIN
       GLAccFilter := NewGLAccFilter;

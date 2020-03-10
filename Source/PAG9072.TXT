@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     RefreshOnActivate=Yes;
     OnOpenPage=VAR
                  DataSensitivity@1000 : Record 2000000159;
+                 CRMConnectionSetup@1002 : Record 5330;
+                 IntegrationSynchJobErrors@1003 : Record 5339;
                  DataClassificationMgt@1001 : Codeunit 1750;
                BEGIN
                  RESET;
@@ -34,6 +36,8 @@
                  SETFILTER("User ID Filter",USERID);
 
                  ShowIntelligentCloud := NOT PermissionManager.SoftwareAsAService;
+                 IntegrationSynchJobErrors.SetDataIntegrationUIElementsVisible(ShowDataIntegrationCues);
+                 ShowD365SIntegrationCues := CRMConnectionSetup.IsEnabled;
                END;
 
   }
@@ -50,16 +54,22 @@
                 ActionList=ACTIONS
                 {
                   { 7       ;    ;Action    ;
+                                  Name=Learn More;
                                   CaptionML=[DEU=Weitere Informationen;
                                              ENU=Learn More];
                                   ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
                                              ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
                                   ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 4010;
                                   Image=TileInfo;
-                                  RunPageMode=View }
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudLearnMoreUrl);
+                                           END;
+                                            }
                   { 9       ;    ;Action    ;
-                                  Name=<Intelligent Cloud Insights>;
+                                  Name=Intelligent Cloud Insights;
                                   CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
                                              ENU=Intelligent Cloud Insights];
                                   ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
@@ -68,9 +78,9 @@
                                   Image=TileCloud;
                                   RunPageMode=View;
                                   OnAction=VAR
-                                             IntelligentCloud@1000 : Page 4010;
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
                                            BEGIN
-                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudInsightsUrl);
                                            END;
                                             }
                 }
@@ -127,6 +137,32 @@
                 SourceExpr="No. Series Period";
                 DrillDownPageID=No. Series Lines }
 
+    { 19  ;1   ;Group     ;
+                CaptionML=[DEU=Datenintegration;
+                           ENU=Data Integration];
+                Visible=ShowDataIntegrationCues;
+                GroupType=CueGroup }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Integrationsfehler;
+                           ENU=Integration Errors];
+                ToolTipML=[DEU=Gibt die Anzahl der Fehler in Verbindung mit der Datenintegration an.;
+                           ENU=Specifies the number of errors related to data integration.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="CDS Integration Errors";
+                Visible=ShowDataIntegrationCues;
+                DrillDownPageID=Integration Synch. Error List }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Gekoppelte Datensynchronisierungsfehler;
+                           ENU=Coupled Data Synchronization Errors];
+                ToolTipML=[DEU=Gibt die Anzahl der Fehler an, die bei der letzten Synchronisierung gekoppelter Daten zwischen Business Central und Dynamics 365 for Sales aufgetreten sind.;
+                           ENU=Specifies the number of errors that occurred in the latest synchronization of coupled data between Business Central and Dynamics 365 for Sales.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Coupled Data Synch Errors";
+                Visible=ShowD365SIntegrationCues;
+                DrillDownPageID=CRM Skipped Records }
+
     { 3   ;1   ;Group     ;
                 CaptionML=[DEU=Meine Benutzeraufgaben;
                            ENU=My User Tasks];
@@ -135,11 +171,17 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Ausstehende Benutzeraufgaben;
                            ENU=Pending User Tasks];
-                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
-                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen oder der Gruppe, deren Mitglied Sie sind, zugewiesen wurden.;
+                           ENU=Specifies the number of pending tasks that are assigned to you or to a group that you are a member of.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Pending Tasks";
-                DrillDownPageID=User Task List;
+                SourceExpr=UserTaskManagement.GetMyPendingUserTasksCount;
+                OnDrillDown=VAR
+                              UserTaskList@1000 : Page 1170;
+                            BEGIN
+                              UserTaskList.SetPageToShowMyPendingUserTasks;
+                              UserTaskList.RUN;
+                            END;
+
                 Image=Checklist }
 
     { 4   ;1   ;Group     ;
@@ -169,8 +211,11 @@
   {
     VAR
       PermissionManager@1002 : Codeunit 9002;
+      UserTaskManagement@1910 : Codeunit 1174;
       UnclassifiedFields@1000 : Integer;
       ShowIntelligentCloud@1001 : Boolean;
+      ShowD365SIntegrationCues@1003 : Boolean;
+      ShowDataIntegrationCues@1004 : Boolean;
 
     BEGIN
     END.

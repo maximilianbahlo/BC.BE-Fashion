@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -116,6 +116,7 @@
       GetDim@1008 : 'Item,Sales Line';
       LineNo@1013 : Integer;
 
+    [External]
     PROCEDURE SetReqWkshLine@1(NewReqLine@1000 : Record 246;SpecialOrder@1001 : Integer);
     BEGIN
       ReqLine := NewReqLine;
@@ -190,6 +191,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewRetrieveDimensionsFrom@1000 : Option);
     BEGIN
       GetDim := NewRetrieveDimensionsFrom;

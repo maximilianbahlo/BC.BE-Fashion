@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetDefaultJournalLinesTemplateName@8() : Text[10];
     VAR
       GenJnlTemplate@1000 : Record 80;
@@ -27,6 +28,7 @@
       EXIT(GenJnlTemplate.Name);
     END;
 
+    [External]
     PROCEDURE GetDefaultCustomerPaymentsTemplateName@3() : Text[10];
     VAR
       GenJnlTemplate@1000 : Record 80;
@@ -39,6 +41,7 @@
       EXIT(GenJnlTemplate.Name);
     END;
 
+    [External]
     PROCEDURE UpdateIntegrationRecords@2(OnlyItemsWithoutId@1000 : Boolean);
     VAR
       GenJournalBatch@1003 : Record 232;
@@ -47,26 +50,6 @@
     BEGIN
       GenJournalBatchRecordRef.OPEN(DATABASE::"Gen. Journal Batch");
       GraphMgtGeneralTools.UpdateIntegrationRecords(GenJournalBatchRecordRef,GenJournalBatch.FIELDNO(Id),OnlyItemsWithoutId);
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnUpdateReferencedIdField)]
-    LOCAL PROCEDURE HandleUpdateReferencedIdFieldOnTaxGroup@16(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
-    VAR
-      DummyGenJournalBatch@1004 : Record 232;
-      GraphMgtGeneralTools@1003 : Codeunit 5465;
-    BEGIN
-      GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
-        RecRef,NewId,Handled,DATABASE::"Gen. Journal Batch",DummyGenJournalBatch.FIELDNO(Id));
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnGetPredefinedIdValue)]
-    LOCAL PROCEDURE HandleGetPredefinedIdValue@17(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean);
-    VAR
-      DummyGenJournalBatch@1004 : Record 232;
-      GraphMgtGeneralTools@1003 : Codeunit 5465;
-    BEGIN
-      GraphMgtGeneralTools.HandleGetPredefinedIdValue(
-        Id,RecRef,Handled,DATABASE::"Gen. Journal Batch",DummyGenJournalBatch.FIELDNO(Id));
     END;
 
     [EventSubscriber(Codeunit,5465,ApiSetup)]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,11 @@
     DataCaptionFields=Journal Batch Name;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Beschaffungsplanung,Nettobedarf,Prod.-Programmplanung;
+                             ENU=supply planning,mrp,mps];
     AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Direktlieferung,Spezialauftrag,Zeile,Artikelverfügbarkeit nach;
+                                ENU=New,Process,Report,Drop Shipment,Special Order,Line,Item Availability by];
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;
                BEGIN
@@ -69,9 +73,10 @@
                                  ENU=View or change detailed information about the item or resource.];
                       ApplicationArea=#Planning;
                       RunObject=Codeunit 335;
-                      Promoted=No;
+                      Promoted=Yes;
                       PromotedIsBig=No;
-                      Image=EditLines }
+                      Image=EditLines;
+                      PromotedCategory=Category6 }
       { 76      ;2   ;ActionGroup;
                       CaptionML=[DEU=Artikelverfügbarkeit nach;
                                  ENU=Item Availability by];
@@ -82,7 +87,9 @@
                       ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und voraussichtliche verfügbare Menge eines Artikels im Laufe der Zeit gemäß den Angebots- und Nachfrageereignissen entwickelt.;
                                  ENU=View how the actual and the projected available balance of an item will develop over time according to supply and demand events.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Event;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByEvent)
                                END;
@@ -93,7 +100,9 @@
                       ToolTipML=[DEU=Zeigt die voraussichtliche Menge des Artikels im Lauf der Zeit für Zeiträume an, wie etwa nach Tag, Woche oder Monat.;
                                  ENU=Show the projected quantity of the item over time according to time periods, such as day, week, or month.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Period;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByPeriod)
                                END;
@@ -104,7 +113,9 @@
                       ToolTipML=[DEU=Zeigt die Attribute des Artikels an oder bearbeitet sie. Anstatt für jede Farbe einen separaten Artikel anzulegen, können Sie einen Artikel und die verschiedenen Farben als Varianten zu dem Artikel einrichten.;
                                  ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=ItemVariant;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByVariant)
                                END;
@@ -116,7 +127,9 @@
                       ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels nach Lagerort an.;
                                  ENU=View the actual and projected quantity of the item per location.];
                       ApplicationArea=#Location;
+                      Promoted=Yes;
                       Image=Warehouse;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByLocation)
                                END;
@@ -127,7 +140,9 @@
                       ToolTipML=[DEU=Zeigt die Verfügbarkeitszahlen für Stücklistenartikel an, die angeben, wie viele Einheiten eines übergeordneten Elements Sie auf Basis der Verfügbarkeit von untergeordneten Elementen erstellen können.;
                                  ENU=View availability figures for items on bills of materials that show how many units of a parent item you can make based on the availability of child items.];
                       ApplicationArea=#Assembly;
+                      Promoted=Yes;
                       Image=BOMLevel;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByBOM)
                                END;
@@ -138,7 +153,9 @@
                       ToolTipML=[DEU=Erhalten Sie eine grafische Ansicht des voraussichtlichen Lagerbestands eines Artikels auf Grundlage künftiger Angebots- und Nachfrageereignisse mit oder ohne Planungsvorschläge. Das Ergebnis ist eine grafische Darstellung des Lagerprofils.;
                                  ENU=Get a graphical view of an item's projected inventory based on future supply and demand events, with or without planning suggestions. The result is a graphical representation of the inventory profile.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Timeline;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ShowTimeline(Rec);
                                END;
@@ -154,7 +171,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Dimensions;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
@@ -170,7 +187,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ItemTrackingLines;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
                                END;
@@ -211,7 +228,9 @@
                       ToolTipML=[DEU=Kopiert Verkaufszeilen in den Bestellvorschlag. Sie können die Stapelverarbeitung verwenden, um Zeilen in einem Bestellvorschlag aus Verkaufszeilen für Direktlieferungen oder Spezialaufträge zu erzeugen.;
                                  ENU=Copy sales lines to the requisition worksheet. You can use the batch job to create requisition worksheet proposal lines from sales lines for drop shipments or special orders.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Order;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  GetSalesOrder.SetReqWkshLine(Rec,0);
                                  GetSalesOrder.RUNMODAL;
@@ -225,7 +244,9 @@
                       ToolTipML=[DEU=Erstellen Sie einen neuen Verkaufsauftrag für einen Artikel, der direkt vom Kreditor an den Debitor geliefert wird. Das Kontrollkästchen "Direktlieferung" muss in der Verkaufsauftragszeile aktiviert sein, und das Feld mit der Kreditorennummer auf der Artikelkarte muss ausgefüllt sein.;
                                  ENU=Create a new sales order for an item that is shipped directly from the vendor to the customer. The Drop Shipment check box must be selected on the sales order line, and the Vendor No. field must be filled on the item card.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Document;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  SalesHeader.SETRANGE("No.","Sales Order No.");
                                  SalesOrder.SETTABLEVIEW(SalesHeader);
@@ -245,7 +266,9 @@
                       ToolTipML=[DEU=Kopiert Verkaufszeilen in den Bestellvorschlag. Sie können die Stapelverarbeitung verwenden, um Zeilen in einem Bestellvorschlag aus Verkaufszeilen für Direktlieferungen oder Spezialaufträge zu erzeugen.;
                                  ENU=Copy sales lines to the requisition worksheet. You can use the batch job to create requisition worksheet proposal lines from sales lines for drop shipments or special orders.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Order;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  GetSalesOrder.SetReqWkshLine(Rec,1);
                                  GetSalesOrder.RUNMODAL;
@@ -259,7 +282,9 @@
                       ToolTipML=[DEU=Erstellen Sie einen neuen Verkaufsauftrag für einen Artikel, der direkt vom Kreditor an den Debitor geliefert wird. Das Kontrollkästchen "Direktlieferung" muss in der Verkaufsauftragszeile aktiviert sein, und das Feld mit der Kreditorennummer auf der Artikelkarte muss ausgefüllt sein.;
                                  ENU=Create a new sales order for an item that is shipped directly from the vendor to the customer. The Drop Shipment check box must be selected on the sales order line, and the Vendor No. field must be filled on the item card.];
                       ApplicationArea=#Planning;
+                      Promoted=Yes;
                       Image=Document;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  SalesHeader.SETRANGE("No.","Sales Order No.");
                                  SalesOrder.SETTABLEVIEW(SalesHeader);
@@ -319,7 +344,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=OrderTracking;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=VAR
                                  TrackingForm@1001 : Page 99000822;
                                BEGIN
@@ -786,8 +811,8 @@
       ChangeExchangeRate@1002 : Page 511;
       SalesOrder@1001 : Page 42;
       CurrentJnlBatchName@1006 : Code[10];
-      Description2@1007 : Text[50];
-      BuyFromVendorName@1008 : Text[50];
+      Description2@1007 : Text[100];
+      BuyFromVendorName@1008 : Text[100];
       ShortcutDimCode@1009 : ARRAY [8] OF Code[20];
       OpenedFromBatch@1010 : Boolean;
 

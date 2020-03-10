@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,8 @@
                  IF NOT JnlSelected THEN
                    ERROR('');
                  GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+
+                 SetDimensionsVisibility;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -84,18 +86,6 @@
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
-                               END;
-                                }
-      { 5157802 ;2   ;Separator  }
-      { 5157803 ;2   ;Action    ;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      ApplicationArea=#All;
-                      Image=BankAccount;
-                      OnAction=VAR
-                                 PmtTools@5157802 : Codeunit 5157892;
-                               BEGIN
-                                 PmtTools.GetSinglePmtFromJnlLine(Rec);
                                END;
                                 }
       { 43      ;1   ;ActionGroup;
@@ -277,18 +267,6 @@
                                  ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
                                END;
                                 }
-      { 5483224 ;1   ;ActionGroup;
-                      CaptionML=[DEU=&OPplus;
-                                 ENU=&OPplus];
-                      Image=FixedAssets }
-      { 5483223 ;2   ;Action    ;
-                      Name=CreateFAfromTemplate;
-                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
-                                 ENU=Create FA from Template];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=FixedAssets }
     }
   }
   CONTROLS
@@ -385,10 +363,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Type" }
 
-    { 5483222;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr=Scrapping }
-
     { 75  ;2   ;Field     ;
                 CaptionML=[DEU=Anlagenwährungscode (BW);
                            ENU=FA Add.-Currency Code];
@@ -482,10 +456,6 @@
                 SourceExpr="VAT Prod. Posting Group";
                 Visible=FALSE }
 
-    { 5483220;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr=Quantity }
-
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamtbetrag an, aus dem die Buch.-Blattzeile besteht.;
                            ENU=Specifies the total amount the journal line consists of.];
@@ -519,10 +489,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="VAT Difference";
                 Visible=FALSE }
-
-    { 5483221;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr=Correction }
 
     { 128 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gegenkonto-MwSt.-Betrag an, der im Gesamtbetrag enthalten ist.;
@@ -598,10 +564,6 @@
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
-    { 5157801;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Payment Method Code" }
-
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des gebuchten Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
                            ENU=Specifies the type of the posted document that this document or journal line will be applied to when you post, for example to register payment.];
@@ -637,15 +599,6 @@
                 SourceExpr="Bank Payment Type";
                 Visible=FALSE }
 
-    { 5157804;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157805;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Mandate ID" }
-
     { 73  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
                            ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
@@ -659,110 +612,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Posting Date";
                 Visible=FALSE }
-
-    { 61  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
-                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Dimensions;
-                SourceExpr="Shortcut Dimension 1 Code";
-                Visible=FALSE }
-
-    { 63  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
-                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
-                ApplicationArea=#Dimensions;
-                SourceExpr="Shortcut Dimension 2 Code";
-                Visible=FALSE }
-
-    { 300 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Dimensions;
-                SourceExpr=ShortcutDimCode[3];
-                CaptionClass='1,2,3';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
-                           END;
-                            }
-
-    { 302 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Dimensions;
-                SourceExpr=ShortcutDimCode[4];
-                CaptionClass='1,2,4';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
-                           END;
-                            }
-
-    { 304 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Dimensions;
-                SourceExpr=ShortcutDimCode[5];
-                CaptionClass='1,2,5';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
-                           END;
-                            }
-
-    { 306 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Dimensions;
-                SourceExpr=ShortcutDimCode[6];
-                CaptionClass='1,2,6';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
-                           END;
-                            }
-
-    { 308 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Dimensions;
-                SourceExpr=ShortcutDimCode[7];
-                CaptionClass='1,2,7';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
-                           END;
-                            }
-
-    { 310 ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
-                           ENU=Specifies the dimension value code linked to the journal line.];
-                ApplicationArea=#Dimensions;
-                SourceExpr=ShortcutDimCode[8];
-                CaptionClass='1,2,8';
-                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
-                                                            Dimension Value Type=CONST(Standard),
-                                                            Blocked=CONST(No));
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
-                           END;
-                            }
 
     { 89  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den geschätzten verbleibenden Wert einer Anlage an, der nicht mehr verwendet werden kann.;
@@ -843,6 +692,116 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="FA Error Entry No." }
 
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=DimVisible1 }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=DimVisible2 }
+
+    { 25  ;2   ;Field     ;
+                Name=ShortcutDimCode3;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible3;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 23  ;2   ;Field     ;
+                Name=ShortcutDimCode4;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible4;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 21  ;2   ;Field     ;
+                Name=ShortcutDimCode5;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible5;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 19  ;2   ;Field     ;
+                Name=ShortcutDimCode6;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible6;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 17  ;2   ;Field     ;
+                Name=ShortcutDimCode7;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible7;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 15  ;2   ;Field     ;
+                Name=ShortcutDimCode8;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the dimension value code linked to the journal line.];
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible8;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
     { 30  ;1   ;Group      }
 
     { 1901776101;2;Group  ;
@@ -907,11 +866,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -923,12 +884,12 @@
       GLSetup@1000 : Record 98;
       GenJnlManagement@1003 : Codeunit 230;
       ReportPrint@1004 : Codeunit 228;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       ChangeExchangeRate@1002 : Page 511;
       GLReconcile@1001 : Page 345;
       CurrentJnlBatchName@1005 : Code[10];
-      AccName@1006 : Text[50];
-      BalAccountName@1007 : Text[50];
+      AccName@1006 : Text[100];
+      BalAccountName@1007 : Text[100];
       Balance@1008 : Decimal;
       TotalBalance@1009 : Decimal;
       ShowBalance@1010 : Boolean;
@@ -939,6 +900,14 @@
       BalanceVisible@19073040 : Boolean INDATASET;
       TotalBalanceVisible@19063333 : Boolean INDATASET;
       IsSaasExcelAddinEnabled@1015 : Boolean;
+      DimVisible1@1023 : Boolean;
+      DimVisible2@1022 : Boolean;
+      DimVisible3@1021 : Boolean;
+      DimVisible4@1020 : Boolean;
+      DimVisible5@1019 : Boolean;
+      DimVisible6@1018 : Boolean;
+      DimVisible7@1017 : Boolean;
+      DimVisible8@1016 : Boolean;
 
     LOCAL PROCEDURE UpdateBalance@1();
     BEGIN
@@ -970,19 +939,26 @@
       CurrPage.UPDATE(FALSE);
     END;
 
+    LOCAL PROCEDURE SetDimensionsVisibility@4();
+    VAR
+      DimMgt@1000 : Codeunit 408;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      DimVisible1 := FALSE;
+      DimVisible2 := FALSE;
+      DimVisible3 := FALSE;
+      DimVisible4 := FALSE;
+      DimVisible5 := FALSE;
+      DimVisible6 := FALSE;
+      DimVisible7 := FALSE;
+      DimVisible8 := FALSE;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - New Field Payment Method Code
-                      - New MenuItem on Button Line (Single Payment)
-      FA   01.01.17   New Fields added
-      -----------------------------------------------------
-    }
+      DimMgt.UseShortcutDims(
+        DimVisible1,DimVisible2,DimVisible3,DimVisible4,DimVisible5,DimVisible6,DimVisible7,DimVisible8);
+
+      CLEAR(DimMgt);
+    END;
+
+    BEGIN
     END.
   }
 }

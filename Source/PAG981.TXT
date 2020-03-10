@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,8 +19,8 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Buchen,Navigate,Suchen,Einrichtung;
-                                ENU=New,Process,Report,Post,Navigate,Search,Setup];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen,Navigate,Suchen,Einrichtung,Zeile;
+                                ENU=New,Process,Report,Posting,Navigate,Search,Setup,Line];
     OnOpenPage=BEGIN
                  PaymentRegistrationMgt.RunSetup;
                  FormatPageCaption;
@@ -57,9 +57,8 @@
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Navigate;
-                      PromotedCategory=Category5;
+                      PromotedCategory=Category8;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  Navigate;
@@ -75,7 +74,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ViewDetails;
-                      PromotedCategory=Category5;
+                      PromotedCategory=Category8;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  PAGE.RUNMODAL(PAGE::"Payment Registration Details",Rec);
@@ -123,8 +122,9 @@
                                  ENU=Post payment of amounts on the lines where the Payment Made check box is selected.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  PaymentRegistrationMgt.ConfirmPost(Rec);
                                END;
@@ -137,8 +137,9 @@
                                  ENU=Post payment as a lump sum of amounts on lines where the Payment Made check box is selected.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=PostBatch;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  PaymentRegistrationMgt.ConfirmPostLumpPayment(Rec);
                                END;
@@ -150,7 +151,9 @@
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  PaymentRegistrationMgt@1000 : Codeunit 980;
                                BEGIN
@@ -164,7 +167,9 @@
                       ToolTipML=[DEU=Prüfen Sie die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blattes als Zahlung mit Mehrfach-Ausgleich der Beträge erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal as a lump sum of amounts.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  PaymentRegistrationMgt@1000 : Codeunit 980;
                                BEGIN
@@ -182,9 +187,8 @@
                                  ENU=Open the general journal, for example, to record or post a payment that has no related document.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=GLRegisters;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  PaymentRegistrationMgt.OpenGenJnl
                                END;
@@ -199,9 +203,8 @@
                       RunObject=Page 446;
                       RunPageLink=Customer No.=FIELD(Source No.);
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=FinChargeMemo;
-                      PromotedCategory=Process;
+                      PromotedCategory=New;
                       RunPageMode=Create;
                       Scope=Repeater }
       { 36      ;1   ;ActionGroup;
@@ -215,10 +218,7 @@
                       ToolTipML=[DEU=Passen Sie an, wie Zahlungen gebucht werden und welches Gegenkonto verwendet werden soll.;
                                  ENU=Adjust how payments are posted and which balancing account to use.];
                       ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Setup;
-                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  IF PAGE.RUNMODAL(PAGE::"Payment Registration Setup") = ACTION::LookupOK THEN
                                    FormatPageCaption

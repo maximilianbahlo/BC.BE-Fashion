@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,NAVDE13.00;
+    Version List=NAVW114.00,NAVDACH14.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE ClassifyCountrySpecificTables@3();
     VAR
       DataClassificationEvalData@1000 : Codeunit 1751;
@@ -25,7 +26,7 @@
       ClassifyEmployeeLedgerEntry;
       ClassifyEmployeeRelative;
       ClassifyEmployeeQualification;
-      DataClassificationEvalData.SetTableFieldsToNormal(DATABASE::"VAT Report Header");
+      ClassifyVATReportHeader;
       DataClassificationEvalData.SetTableFieldsToNormal(DATABASE::"Employee Posting Group");
       DataClassificationEvalData.SetTableFieldsToNormal(DATABASE::"Cause of Absence");
       DataClassificationEvalData.SetTableFieldsToNormal(DATABASE::"Place of Dispatcher");
@@ -253,6 +254,16 @@
       DataClassificationMgt.SetFieldToPersonal(TableNo,DummyEmployee.FIELDNO("Last Name"));
       DataClassificationMgt.SetFieldToPersonal(TableNo,DummyEmployee.FIELDNO("Middle Name"));
       DataClassificationMgt.SetFieldToPersonal(TableNo,DummyEmployee.FIELDNO("First Name"));
+    END;
+
+    LOCAL PROCEDURE ClassifyVATReportHeader@27();
+    VAR
+      DataClassificationMgt@1001 : Codeunit 1750;
+      TableNo@1002 : Integer;
+    BEGIN
+      TableNo := DATABASE::"VAT Report Header";
+      DataClassificationMgt.SetTableFieldsToNormal(TableNo);
+      DataClassificationMgt.SetTableFieldsToNormal(DATABASE::"VAT Return Period");
     END;
 
     BEGIN

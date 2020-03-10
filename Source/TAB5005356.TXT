@@ -2,31 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.05.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH7.00,FN9.02;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
-    OnDelete=BEGIN
-               LOCKTABLE;
-
-               PostedPhysInvtRecordingLine.RESET;
-               PostedPhysInvtRecordingLine.SETRANGE("Order No.","Order No.");
-               PostedPhysInvtRecordingLine.SETRANGE("Recording No.","Recording No.");
-               PostedPhysInvtRecordingLine.DELETEALL(TRUE);
-
-               PhysInvtCommentLine.RESET;
-               PhysInvtCommentLine.SETRANGE("Document Type",PhysInvtCommentLine."Document Type"::"Posted Recording");
-               PhysInvtCommentLine.SETRANGE("Order No.","Order No.");
-               PhysInvtCommentLine.SETRANGE("Recording No.","Recording No.");
-               PhysInvtCommentLine.DELETEALL;
-             END;
-
+    ObsoleteState=Pending;
+    ObsoleteReason=Merged to W1;
     CaptionML=[DEU=Geb. Inventurerfassungskopf;
                ENU=Posted Phys. Invt. Rec. Header];
-    LookupPageID=Page5005363;
-    DrillDownPageID=Page5005363;
   }
   FIELDS
   {
@@ -74,54 +59,6 @@
     { 111 ;   ;Bin Code            ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
                                                    CaptionML=[DEU=Lagerplatzcode;
                                                               ENU=Bin Code] }
-    { 5079201;;Total Qty. Recorded ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Phys. Invt. Recording Line".Quantity WHERE (Order No.=FIELD(Order No.),
-                                                                                                                Recording No.=FIELD(Recording No.)));
-                                                   CaptionML=[DEU=Gesamtmenge erfasst;
-                                                              ENU=Total Qty. Recorded];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079202;;Import From File    ;Boolean       ;CaptionML=[DEU=Aus Dateieinlesung;
-                                                              ENU=Import From File];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079203;;Shelf/Bin No.       ;Code10        ;CaptionML=[DEU=Regalnr.;
-                                                              ENU=Shelf/Bin No.];
-                                                   Description=FN }
-    { 5079204;;File Name           ;Text50        ;CaptionML=[DEU=Dateiname;
-                                                              ENU=File Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079205;;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
-                                                              ENU=Has Error];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079206;;Error Text          ;Text250       ;CaptionML=DEU=Fehlertext;
-                                                   Description=FN }
-    { 5079207;;Inventory Zone      ;Code10        ;CaptionML=[DEU=Fach;
-                                                              ENU=Inventory Zone];
-                                                   Description=FN }
-    { 5079208;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN }
-    { 5079209;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN }
-    { 5079210;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN }
-    { 5079211;;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
-                                                              ENU=Source Line No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079212;;Source Subline No.  ;Integer       ;CaptionML=[DEU=Herkunftsunterzeilennr.;
-                                                              ENU=Source Subline No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN }
   }
   KEYS
   {
@@ -132,88 +69,8 @@
   }
   CODE
   {
-    VAR
-      PostedPhysInvtRecordingLine@1140000 : Record 5005357;
-      PhysInvtCommentLine@1140001 : Record 5005358;
-
-    PROCEDURE FindFirstAllowedRec_FN@5079200(Which@1000 : Text[1024]) : Boolean;
-    VAR
-      PostedPhysInvtRecHeader_LT@1001 : Record 5005356;
-      WMSManagement@1002 : Codeunit 7302;
-    BEGIN
-      // Fashion... copy from Whse. Shipment Header
-      IF FIND(Which) THEN BEGIN
-        PostedPhysInvtRecHeader_LT := Rec;
-        WHILE TRUE DO BEGIN
-          IF WMSManagement.LocationIsAllowedToView("Location Code") THEN
-            EXIT(TRUE);
-
-          IF NEXT(1) = 0 THEN BEGIN
-            Rec := PostedPhysInvtRecHeader_LT;
-            IF FIND(Which) THEN
-              WHILE TRUE DO BEGIN
-                IF WMSManagement.LocationIsAllowedToView("Location Code") THEN
-                  EXIT(TRUE);
-
-                IF NEXT(-1) = 0 THEN
-                  EXIT(FALSE);
-              END;
-          END;
-        END;
-      END;
-      EXIT(FALSE);
-      // ...Fashion
-    END;
-
-    PROCEDURE FindNextAllowedRec_FN@5079201(Steps@1000 : Integer) : Integer;
-    VAR
-      PostedPhysInvtRecHeader_LT@66000 : Record 5005356;
-      WMSManagement@1001 : Codeunit 7302;
-      RealSteps@1003 : Integer;
-      NextSteps@1004 : Integer;
-    BEGIN
-      // Fashion... copy from Whse. Shipment HEader
-      RealSteps := 0;
-      IF Steps <> 0 THEN BEGIN
-        PostedPhysInvtRecHeader_LT := Rec;
-        REPEAT
-          NextSteps := NEXT(Steps / ABS(Steps));
-          IF WMSManagement.LocationIsAllowedToView("Location Code") THEN BEGIN
-            RealSteps := RealSteps + NextSteps;
-            PostedPhysInvtRecHeader_LT := Rec;
-          END;
-        UNTIL (NextSteps = 0) OR (RealSteps = Steps);
-        Rec := PostedPhysInvtRecHeader_LT;
-        IF NOT FIND THEN;
-      END;
-      EXIT(RealSteps);
-      // ...Fashion
-    END;
-
-    PROCEDURE ErrorIfUserIsNotWhseEmployee_FN@5079202();
-    VAR
-      WhseEmployee@1000 : Record 7301;
-      Text001_L@66000 : TextConst 'DEU=Sie müssen den Benutzer %1 erst als Lagermitarbeiter einrichten.;ENU=You must first set up user %1 as a warehouse employee.';
-      WMSManagement_LC@5079200 : Codeunit 7302;
-    BEGIN
-      // Fashion...
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // BEDAV CLI 07.04.16
-        // copy from Whse. Shipment Header
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF NOT WhseEmployee.FINDFIRST THEN
-            ERROR(Text001_L,USERID);
-        END;
-      END;  // BEDAV CLI 07.04.16
-      // ...Fashion
-    END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-    }
     END.
   }
 }

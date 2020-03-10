@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -140,6 +140,7 @@
       Window@1011 : Dialog;
       CostRegisterHasBeenModifiedErr@1008 : TextConst 'DEU=Ein anderer Benutzer hat das Kostenjournal geändert. Das Feld "Bis Journalnr." muss %1 entsprechen.\Führen Sie die Stapelverarbeitung "Kostenposten löschen" noch einmal aus.;ENU=Another user has modified the cost register. The To Register No. field must be equal to %1.\Run the Delete Cost Entries batch job again.';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewFromRegisterNo@1000 : Integer;NewToRegisterNo@1001 : Integer);
     BEGIN
       CostRegister2."No." := NewFromRegisterNo;

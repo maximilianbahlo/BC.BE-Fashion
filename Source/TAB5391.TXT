@@ -1,0 +1,53 @@
+﻿OBJECT Table 5391 CRM Annotation Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CRM-Anmerkungspuffer;
+               ENU=CRM Annotation Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;Related Table ID    ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verknüpfte Tabellen-ID;
+                                                              ENU=Related Table ID] }
+    { 3   ;   ;Related Record ID   ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verknüpfte Datensatz-ID;
+                                                              ENU=Related Record ID] }
+    { 4   ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
+                                                              ENU=Record ID] }
+    { 5   ;   ;Change Type         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art ändern;
+                                                              ENU=Change Type];
+                                                   OptionCaptionML=[DEU=,Erstellt,Gelöscht;
+                                                                    ENU=,Created,Deleted];
+                                                   OptionString=,Created,Deleted }
+    { 6   ;   ;Change DateTime     ;DateTime      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum/Uhrzeit ändern;
+                                                              ENU=Change DateTime] }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

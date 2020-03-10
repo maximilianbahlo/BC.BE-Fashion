@@ -1,0 +1,43 @@
+﻿OBJECT Codeunit 5353 CRM Enable Posts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            IF EnableActivityFeedsOnCRMOrders THEN;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CRMOrderEntityNameTxt@1000 : TextConst '@@@={Locked};DEU=salesorder;ENU=salesorder';
+
+    [TryFunction]
+    LOCAL PROCEDURE EnableActivityFeedsOnCRMOrders@3();
+    VAR
+      CRMPostConfiguration@1000 : Record 5388;
+    BEGIN
+      WITH CRMPostConfiguration DO BEGIN
+        SETRANGE(msdyn_EntityName,CRMOrderEntityNameTxt);
+        IF FINDFIRST THEN BEGIN
+          IF (statecode = statecode::Active) AND (statuscode = statuscode::Active) AND msdyn_ConfigureWall THEN
+            EXIT;
+          statecode := statecode::Active;
+          statuscode := statuscode::Active;
+          msdyn_ConfigureWall := TRUE;
+          IF MODIFY THEN;
+        END
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

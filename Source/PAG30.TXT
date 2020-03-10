@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -68,6 +68,7 @@
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 123     ;1   ;ActionGroup;
+                      Name=ItemActionGroup;
                       CaptionML=[DEU=Artikel;
                                  ENU=Item];
                       Image=DataEntry }
@@ -1306,7 +1307,7 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
-                Importance=Additional;
+                Importance=Standard;
                 Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
                                IF AssistEdit THEN
@@ -1388,6 +1389,13 @@
                            ENU=Specifies that an extended text that you have set up will be added automatically on sales or purchase documents for this item.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Automatic Ext. Texts";
+                Importance=Additional }
+
+    { 168 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die eindeutige gemeinsame Artikelnummer an, der die Intercompanypartner zugestimmt haben.;
+                           ENU=Specifies the unique common item number that the intercompany partners agree upon.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Common Item No.";
                 Importance=Additional }
 
     { 171 ;1   ;Group     ;
@@ -2026,8 +2034,8 @@
                             }
 
     { 59  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob Reservierungen für diesen Artikel vorgenommen werden können.;
-                           ENU=Specifies whether the program will allow reservations to be made for this item.];
+                ToolTipML=[DEU=Gibt an, ob und wie der Artikel reserviert werden soll. "Nie": Es ist nicht möglich, den Artikel zu reservieren. "Optional": Sie können den Artikel manuell reservieren. "Immer": Der Artikel wird automatisch nach Bedarf aus dem Lagerbestand reserviert, wie z. B. für Verkaufsaufträge, Bestellungen, Montageaufträge und Fertigungsaufträge.;
+                           ENU=Specifies if and how the item will be reserved. Never: It is not possible to reserve the item. Optional: You can reserve the item manually. Always: The item is automatically reserved from demand, such as sales orders, against inventory, purchase orders, assembly orders, and production orders.];
                 ApplicationArea=#Reservation;
                 SourceExpr=Reserve;
                 Importance=Additional }
@@ -2351,10 +2359,12 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -2596,6 +2606,8 @@
       InventorySetup@1002 : Record 313;
       ConfigTemplateHeader@1003 : Record 8618;
     BEGIN
+      OnBeforeCreateItemFromTemplate(NewMode);
+
       IF NewMode THEN BEGIN
         IF ItemTemplate.NewItemFromTemplate(Item) THEN BEGIN
           COPY(Item);
@@ -2623,6 +2635,11 @@
       DocumentNoVisibility@1000 : Codeunit 1400;
     BEGIN
       NoFieldVisible := DocumentNoVisibility.ItemNoIsVisible;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateItemFromTemplate@9(VAR NewMode@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

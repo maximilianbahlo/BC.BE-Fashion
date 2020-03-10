@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -57,14 +57,18 @@
                                                   MinOccurs=Zero;
                                                   Import::OnBeforeInsertRecord=VAR
                                                                                  UserGroupPermissionSet@1000 : Record 9003;
-                                                                                 PermissionSet@1001 : Record 2000000004;
+                                                                                 AggregatePermissionSet@1002 : Record 2000000167;
                                                                                BEGIN
                                                                                  IF UserGroupPermissionSet.GET(
                                                                                       "User Group Permission Set"."User Group Code",
                                                                                       "User Group Permission Set"."Role ID","User Group Permission Set".Scope,"User Group Permission Set"."App ID")
                                                                                  THEN
                                                                                    currXMLport.SKIP;
-                                                                                 IF NOT PermissionSet.GET("User Group Permission Set"."Role ID") THEN
+                                                                                 IF NOT AggregatePermissionSet.GET(
+                                                                                      "User Group Permission Set".Scope,
+                                                                                      "User Group Permission Set"."App ID",
+                                                                                      "User Group Permission Set"."Role ID")
+                                                                                 THEN
                                                                                    currXMLport.SKIP;
                                                                                END;
 

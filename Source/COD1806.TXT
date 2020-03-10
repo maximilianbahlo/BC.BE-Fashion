@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
       SettingsMissingQst@1014 : TextConst 'DEU=Sie haben keine Importeinstellungen angegeben. Um zusätzliche Arbeit und mögliche Fehler zu vermeiden, sollten Sie jetzt Importeinstellungen angeben, statt die Daten zu einem späteren Zeitpunkt aktualisieren zu müssen.\\Möchten Sie diese Einstellungen angeben?;ENU=Wait a minute. You have not specified import settings. To avoid extra work and potential errors, we recommend that you specify import settings now, rather than update the data later.\\Do you want to specify the settings?';
       ValidateErrorsBeforeApplyQst@1023 : TextConst 'DEU=Einige Felder werden nicht angewendet, da in den importierten Daten Fehler gefunden wurden.\\Möchten Sie fortfahren?;ENU=Some of the fields will not be applied because errors were found in the imported data.\\Do you want to continue?';
 
+    [Internal]
     PROCEDURE ImportExcelData@2() : Boolean;
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -52,6 +53,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ImportExcelDataByFileName@56(FileName@1000 : Text[250]);
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -98,6 +100,7 @@
       Window.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE ExportExcelTemplate@4() : Boolean;
     VAR
       FileName@1001 : Text;
@@ -107,6 +110,7 @@
       EXIT(ExportExcelTemplateByFileName(FileName,HideDialog));
     END;
 
+    [Internal]
     PROCEDURE ExportExcelTemplateByFileName@35(VAR FileName@1000 : Text;HideDialog@1001 : Boolean) : Boolean;
     VAR
       ConfigPackageTable@1002 : Record 8613;

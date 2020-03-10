@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -919,7 +919,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE Iteration@5(VAR FindFirst@1000 : Boolean;IterationDimCode@1001 : Text[30];VAR IterationDimValCode@1002 : Code[20];VAR IterationDimValName@1003 : Text[50];IterationFilter@1004 : Text[250];VAR IterationTotaling@1005 : Text[250];VAR IterationIndentation@1006 : Integer;VAR IterationPostingType@1007 : 'Standard,Heading,Total,Begin-Total,End-Total') : Boolean;
+    LOCAL PROCEDURE Iteration@5(VAR FindFirst@1000 : Boolean;IterationDimCode@1001 : Text[30];VAR IterationDimValCode@1002 : Code[20];VAR IterationDimValName@1003 : Text[100];IterationFilter@1004 : Text[250];VAR IterationTotaling@1005 : Text[250];VAR IterationIndentation@1006 : Integer;VAR IterationPostingType@1007 : 'Standard,Heading,Total,Begin-Total,End-Total') : Boolean;
     VAR
       SearchResult@1008 : Boolean;
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -142,6 +142,7 @@
       CrMemoPostingDate@1005 : Date;
       Done@1004 : Boolean;
 
+    [External]
     PROCEDURE GetCreditMemoNo@1(VAR Done2@1003 : Boolean;VAR NewCreditMemo2@1000 : Boolean;VAR PostingDate2@1001 : Date;VAR CreditMemoNo2@1002 : Code[20]);
     BEGIN
       Done2 := Done;
@@ -150,6 +151,7 @@
       CreditMemoNo2 := CreditMemoNo;
     END;
 
+    [External]
     PROCEDURE InitReport@2();
     BEGIN
       PostingDate := WORKDATE;
@@ -158,6 +160,7 @@
       CrMemoPostingDate := 0D;
     END;
 
+    [External]
     PROCEDURE SetCustomer@3(JobNo@1000 : Code[20]);
     BEGIN
       Job.GET(JobNo);

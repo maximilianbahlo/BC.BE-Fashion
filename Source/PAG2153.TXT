@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,11 +27,9 @@
 
     OnAfterGetRecord=BEGIN
                        Days := CALCDATE("Due Date Calculation",TODAY) - TODAY;
-                       PaymentTermsCode := Code;
                      END;
 
     OnNewRecord=BEGIN
-                  CLEAR(PaymentTermsCode);
                   CLEAR(Days);
                 END;
 
@@ -40,7 +38,7 @@
       { 3       ;    ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 7       ;1   ;Action    ;
-                      Name=NewPaymentTerms;
+                      Name=_NEW_TEMP_;
                       CaptionML=[DEU=Neu;
                                  ENU=New];
                       ToolTipML=[DEU=Neue Zahlungsbedingung erstellen;
@@ -97,7 +95,7 @@
                 ToolTipML=[DEU=Gibt den Kurznamen der Zahlungsbedingung an;
                            ENU=Specifies the short name of the payment term];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
-                SourceExpr=PaymentTermsCode }
+                SourceExpr=Code }
 
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Tage;
@@ -130,7 +128,6 @@
   {
     VAR
       Days@1000 : Integer;
-      PaymentTermsCode@1001 : Code[10];
       DummyText@1003 : Code[10];
 
     BEGIN

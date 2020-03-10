@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -103,12 +103,8 @@
     { 24  ;1   ;Column  ;                    ;
                DataSource=Dimension Set ID }
 
-    { 30  ;1   ;DataItem;                    ;
-               DataItemTable=Table15;
-               DataItemLink=No.=G_L_Entry."G/L Account No." }
-
-    { 31  ;2   ;Column  ;G_L_Account_Name    ;
-               DataSource=Name }
+    { 31  ;1   ;Column  ;                    ;
+               DataSource=G/L Account Name }
 
   }
   CODE

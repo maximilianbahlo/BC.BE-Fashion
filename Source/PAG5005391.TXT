@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -38,8 +38,8 @@
                            ENU=Usage];
                 ToolTipML=[DEU=Gibt das Berichtsobjekt an, die beim Drucken ausgeführt werden muss.;
                            ENU=Specifies the report object that must run when you print.];
-                OptionCaptionML=[DEU=Liefmahn. Test,Reg. Liefmahn.,Arch. Rahmenbestellung;
-                                 ENU=Del. Rem. Test,Iss. Del. Rem.,P.Arch. Blanket Order];
+                OptionCaptionML=[DEU=Liefmahn. Test,Reg. Liefmahn.;
+                                 ENU=Del. Rem. Test,Iss. Del. Rem.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ReportUsage2;
                 OnValidate=BEGIN
@@ -76,7 +76,7 @@
   CODE
   {
     VAR
-      ReportUsage2@1140000 : 'Delivery Reminder Test,Issued Delivery Reminder,P.Arch. Blanket Order';
+      ReportUsage2@1140000 : 'Delivery Reminder Test,Issued Delivery Reminder';
 
     LOCAL PROCEDURE SetUsageFilter@1140000();
     BEGIN
@@ -86,8 +86,6 @@
           SETRANGE(Usage,Usage::"Delivery Reminder Test");
         ReportUsage2::"Issued Delivery Reminder":
           SETRANGE(Usage,Usage::"Issued Delivery Reminder");
-        ReportUsage2::"P.Arch. Blanket Order":
-          SETRANGE(Usage,Usage::"P.Arch. Blanket Order");
       END;
       FILTERGROUP(0);
     END;

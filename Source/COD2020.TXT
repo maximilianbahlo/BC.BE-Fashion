@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,13 +32,14 @@
       CustomVisionServiceTxt@1014 : TextConst 'DEU=Maschinelles Sehen-Dienst;ENU=Custom Vision Service';
       IsInitialized@1015 : Boolean;
       ChangingLimitAfterInitErr@1016 : TextConst 'DEU=Sie können die Grenzwerteinstellung nach der Initialisierung nicht mehr ändern.;ENU=You cannot change the limit setting after initialization.';
+      ImageAnalysisSecretTxt@1017 : TextConst '@@@={Locked};DEU=cognitive-vision-params;ENU=cognitive-vision-params';
+      MissingImageAnalysisSecretErr@1018 : TextConst 'DEU=Es gibt einen fehlenden Konfigurationswert auf unserer Seite. Versuchen Sie es später erneut.;ENU=There is a missing configuration value on our end. Try again later.';
 
     [External]
     PROCEDURE Initialize@1();
     VAR
       ImageAnalysisSetup@1000 : Record 2020;
       CortanaIntelligenceUsage@1001 : Record 2003;
-      AzureKeyVaultManagement@1002 : Codeunit 2200;
       PermissionManager@1003 : Codeunit 9002;
     BEGIN
       IF IsInitialized THEN
@@ -65,7 +66,7 @@
         SetLimitInYears(999);
 
       IF ((Key = '') OR (Uri = '')) AND PermissionManager.SoftwareAsAService THEN
-        AzureKeyVaultManagement.GetImageAnalysisCredentials(Key,Uri,LimitType,LimitValue);
+        GetImageAnalysisCredentials(Key,Uri,LimitType,LimitValue);
 
       IsInitialized := TRUE;
     END;
@@ -276,6 +277,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE SetHttpMessageHandler@49(NewHttpMessageHandler@1000 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpMessageHandler");
     BEGIN
       HttpMessageHandler := NewHttpMessageHandler;
@@ -317,6 +319,41 @@
     LOCAL PROCEDURE HasCustomVisionUri@9() : Boolean;
     BEGIN
       EXIT(STRPOS(Uri,'/customvision/') <> 0);
+    END;
+
+    [TryFunction]
+    [Internal]
+    PROCEDURE GetImageAnalysisCredentials@11(VAR ApiKey@1000 : Text;VAR ApiUri@1001 : Text;VAR LimitType@1006 : Option;VAR LimitValue@1002 : Integer);
+    VAR
+      AzureKeyVaultManagement@1009 : Codeunit 2200;
+      JSONManagement@1005 : Codeunit 5459;
+      TenantManagement@1010 : Codeunit 417;
+      MachineLearningKeyVaultMgmt@1011 : Codeunit 2004;
+      ImageAnalysisParameter@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      ImageAnalysisParametersText@1003 : Text;
+      LimitTypeTxt@1008 : Text;
+      LimitValueTxt@1007 : Text;
+    BEGIN
+      AzureKeyVaultManagement.AddAllowedSecretName(ImageAnalysisSecretTxt);
+      AzureKeyVaultManagement.GetAzureKeyVaultSecret(ImageAnalysisParametersText,ImageAnalysisSecretTxt);
+      JSONManagement.InitializeCollection(ImageAnalysisParametersText);
+      IF JSONManagement.GetCollectionCount > 0 THEN BEGIN
+        JSONManagement.GetJObjectFromCollectionByIndex(
+          ImageAnalysisParameter,
+          TenantManagement.GenerateTenantIdBasedRandomNumber(JSONManagement.GetCollectionCount) - 1);
+        JSONManagement.GetStringPropertyValueFromJObjectByName(ImageAnalysisParameter,'key',ApiKey);
+        JSONManagement.GetStringPropertyValueFromJObjectByName(ImageAnalysisParameter,'endpoint',ApiUri);
+        JSONManagement.GetStringPropertyValueFromJObjectByName(ImageAnalysisParameter,'limittype',LimitTypeTxt);
+        IF LimitTypeTxt = '' THEN
+          ERROR(MissingImageAnalysisSecretErr);
+
+        LimitType := MachineLearningKeyVaultMgmt.GetLimitTypeOptionFromText(LimitTypeTxt);
+
+        JSONManagement.GetStringPropertyValueFromJObjectByName(ImageAnalysisParameter,'limitvalue',LimitValueTxt);
+        IF LimitValueTxt = '' THEN
+          ERROR(MissingImageAnalysisSecretErr);
+        EVALUATE(LimitValue,LimitValueTxt);
+      END;
     END;
 
     [Integration(TRUE)]

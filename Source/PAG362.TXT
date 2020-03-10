@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,9 +31,7 @@
 
     OnAfterGetRecord=BEGIN
                        SetDateFilter;
-                       ResGr.CALCFIELDS(Capacity,"Qty. on Order (Job)","Qty. Quoted (Job)","Qty. on Service Order");
-                       CapacityAfterOrders := ResGr.Capacity - ResGr."Qty. on Order (Job)" - ResGr."Qty. on Service Order";
-                       CapacityAfterQuotes := CapacityAfterOrders - ResGr."Qty. Quoted (Job)";
+                       CalcLine;
                      END;
 
   }
@@ -50,7 +48,7 @@
                            ENU=Period Start];
                 ToolTipML=[DEU="Gibt das Startdatum der in der Zeile für die Ressourcengruppe definierten Periode an. ";
                            ENU="Specifies the start date of the period defined on the line for the resource group. "];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Start" }
 
     { 14  ;2   ;Field     ;
@@ -58,7 +56,7 @@
                            ENU=Period Name];
                 ToolTipML=[DEU=Gibt den Namen der in der Zeile aufgeführten Periode an.;
                            ENU=Specifies the name of the period shown in the line.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Period Name" }
 
     { 4   ;2   ;Field     ;
@@ -67,7 +65,7 @@
                            ENU=Capacity];
                 ToolTipML=[DEU=Gibt die Gesamtkapazität des entsprechenden Zeitraums an.;
                            ENU=Specifies the total capacity for the corresponding time period.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=ResGr.Capacity }
 
@@ -76,7 +74,7 @@
                            ENU=Qty. on Order];
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten an, die Serviceaufträgen mit dem Status "Auftrag" zugeordnet ist.;
                            ENU=Specifies the amount of measuring units allocated to jobs with the status order.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=ResGr."Qty. on Order (Job)" }
 
@@ -85,7 +83,7 @@
                            ENU=Qty. Allocated on Service Order];
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten an, die Serviceaufträgen zugeordnet sind.;
                            ENU=Specifies the amount of measuring units allocated to service orders.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Service;
                 SourceExpr=ResGr."Qty. on Service Order" }
 
     { 8   ;2   ;Field     ;
@@ -93,7 +91,7 @@
                            ENU=Availability After Orders];
                 ToolTipML=[DEU=Gibt die Kapazität abzüglich der Menge in der Bestellung an.;
                            ENU=Specifies the capacity minus the quantity on order.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=CapacityAfterOrders }
 
@@ -111,7 +109,7 @@
                            ENU=Net Availability];
                 ToolTipML=[DEU=Gibt die Kapazität abzüglich der Menge im Auftrag (Projekt) minus der Menge im Serviceauftrag minus der Projektangebotszuordnung an.;
                            ENU=Specifies capacity, minus the quantity on order (Job), minus quantity on Service Order, minus Job Quotes Allocation.];
-                ApplicationArea=#Jobs;
+                ApplicationArea=#Basic,#Suite;
                 DecimalPlaces=0:5;
                 SourceExpr=CapacityAfterQuotes }
 
@@ -141,6 +139,20 @@
         ResGr.SETRANGE("Date Filter","Period Start","Period End")
       ELSE
         ResGr.SETRANGE("Date Filter",0D,"Period End");
+    END;
+
+    LOCAL PROCEDURE CalcLine@2();
+    BEGIN
+      ResGr.CALCFIELDS(Capacity,"Qty. on Order (Job)","Qty. Quoted (Job)","Qty. on Service Order");
+      CapacityAfterOrders := ResGr.Capacity - ResGr."Qty. on Order (Job)" - ResGr."Qty. on Service Order";
+      CapacityAfterQuotes := CapacityAfterOrders - ResGr."Qty. Quoted (Job)";
+
+      OnAfterCalcLine(ResGr,CapacityAfterOrders,CapacityAfterQuotes);
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterCalcLine@5(VAR ResourceGroup@1000 : Record 152;VAR CapacityAfterOrders@1003 : Decimal;VAR CapacityAfterQuotes@1002 : Decimal);
+    BEGIN
     END;
 
     BEGIN

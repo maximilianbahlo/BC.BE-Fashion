@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -76,10 +76,7 @@
       Text001@1002 : TextConst 'DEU=Sie sind im Begriff einen vorhandenen Benutzer umzubenennen. Dadurch werden auch alle zugehörigen Datensätze aktualisiert. Möchten Sie den Benutzer wirklich umbenennen?;ENU=You are renaming an existing user. This will also update all related records. Are you sure that you want to rename the user?';
       Text002@1001 : TextConst 'DEU=Das Konto %1 ist bereits vorhanden.;ENU=The account %1 already exists.';
       Text003@1003 : TextConst 'DEU=Sie besitzen keine Berechtigungen für diese Aktion.;ENU=You do not have permissions for this action.';
-      CompanyInformation_GT@5079202 : Record 79;
-      UserSetup_GT@5079203 : Record 91;
-      HasGotSalesUserSetup_G@5079201 : Boolean;
-      SalesUserRespCenter_G@5079200 : Code[10];
+      UnsupportedLicenseTypeOnSaasErr@1004 : TextConst '@@@="%1= license type, %2= license type";DEU=Es werden nur Benutzer des Typs %1 und %2 in der SaaS-Umgebung unterstützt.;ENU=Only users of type %1 and %2 are supported in the SaaS environment.';
 
     [External]
     PROCEDURE ValidateUserID@6(UserName@1000 : Code[50]);
@@ -98,11 +95,11 @@
     END;
 
     [External]
-    PROCEDURE LookupUserID@2(VAR UserName@1000 : Code[50]);
+    PROCEDURE LookupUserID@2(VAR UserName@1000 : Code[50]) : Boolean;
     VAR
       SID@1002 : GUID;
     BEGIN
-      LookupUser(UserName,SID);
+      EXIT(LookupUser(UserName,SID));
     END;
 
     [External]
@@ -123,9 +120,11 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ValidateUserName@4(NewUser@1007 : Record 2000000120;OldUser@1008 : Record 2000000120;WindowsUserName@1005 : Text);
     VAR
       User@1000 : Record 2000000120;
+      ConfirmManagement@1001 : Codeunit 27;
     BEGIN
       IF NewUser."User Name" <> OldUser."User Name" THEN BEGIN
         User.SETRANGE("User Name",NewUser."User Name");
@@ -137,7 +136,7 @@
           NewUser.TESTFIELD("User Name",WindowsUserName);
 
         IF OldUser."User Name" <> '' THEN
-          IF CONFIRM(Text001,FALSE) THEN
+          IF ConfirmManagement.ConfirmProcess(Text001,FALSE) THEN
             RenameUser(OldUser."User Name",NewUser."User Name")
           ELSE
             ERROR('');
@@ -288,6 +287,7 @@
       Field.SETFILTER(ObsoleteState,'<>%1',Field.ObsoleteState::Removed);
       Field.SETRANGE(RelationTableNo,DATABASE::User);
       Field.SETRANGE(RelationFieldNo,User.FIELDNO("User Name"));
+      Field.SETFILTER(Type,'%1|%2',Field.Type::Code,Field.Type::Text);
       IF Field.FINDSET THEN
         REPEAT
           Company.FINDSET;
@@ -295,14 +295,14 @@
             RecRef.OPEN(Field.TableNo,FALSE,Company.Name);
             IF RecRef.READPERMISSION THEN BEGIN
               FieldRef := RecRef.FIELD(Field."No.");
-              FieldRef.SETRANGE(OldUserName);
+              FieldRef.SETRANGE(COPYSTR(OldUserName,1,Field.Len));
               IF RecRef.FINDSET(TRUE) THEN
                 REPEAT
                   IF IsPrimaryKeyField(Field.TableNo,Field."No.",NumberOfPrimaryKeyFields) THEN
                     RenameRecord(RecRef,Field.TableNo,NumberOfPrimaryKeyFields,NewUserName,Company.Name)
                   ELSE BEGIN
                     FieldRef2 := RecRef.FIELD(Field."No.");
-                    FieldRef2.VALUE := NewUserName;
+                    FieldRef2.VALUE := COPYSTR(NewUserName,1,Field.Len);
                     RecRef.MODIFY;
                   END;
                 UNTIL RecRef.NEXT = 0;
@@ -318,34 +318,6 @@
         UNTIL Field.NEXT = 0;
     END;
 
-    PROCEDURE GetSalesFilter_FN@5079200() : Code[10];
-    BEGIN
-      EXIT(GetSalesFilter2_FN(USERID));  // Fashion
-    END;
-
-    PROCEDURE GetSalesFilter2_FN@5079201(UserCode_P@5079200 : Code[50]) : Code[10];
-    VAR
-      FashionSetup_LT@5079201 : Record 5079200;
-      UserLocation_L@5079202 : Code[10];
-    BEGIN
-      // Fashion
-      IF NOT HasGotSalesUserSetup_G THEN BEGIN
-        CompanyInformation_GT.GET;
-        SalesUserRespCenter_G := CompanyInformation_GT."Responsibility Center";
-        FashionSetup_LT.GET;
-        IF FashionSetup_LT."Central Warehouse Whole Sale" <> '' THEN
-          UserLocation_L := FashionSetup_LT."Central Warehouse Whole Sale"
-        ELSE
-          UserLocation_L := CompanyInformation_GT."Location Code";
-        IF (UserCode_P <> '') THEN
-          IF UserSetup_GT.GET(UserCode_P) THEN
-            IF UserSetup_GT."Sales Resp. Ctr. Filter" <> '' THEN
-              SalesUserRespCenter_G := UserSetup_GT."Sales Resp. Ctr. Filter";
-        HasGotSalesUserSetup_G := TRUE;
-      END;
-      EXIT(SalesUserRespCenter_G);
-    END;
-
     [EventSubscriber(Table,2000000120,OnAfterValidateEvent,"Application ID")]
     LOCAL PROCEDURE SetLicenseTypeOnValidateApplicationID@7(VAR Rec@1000 : Record 2000000120;VAR xRec@1001 : Record 2000000120;CurrFieldNo@1002 : Integer);
     VAR
@@ -356,6 +328,28 @@
           Rec."License Type" := Rec."License Type"::"Full User"
         ELSE
           Rec."License Type" := Rec."License Type"::"External User";
+    END;
+
+    [EventSubscriber(Table,2000000120,OnAfterModifyEvent)]
+    LOCAL PROCEDURE ValidateLicenseTypeOnAfterModifyUser@9(VAR Rec@1000 : Record 2000000120;VAR xRec@1001 : Record 2000000120;RunTrigger@1002 : Boolean);
+    BEGIN
+      ValidateLicenseTypeOnSaaS(Rec);
+    END;
+
+    [EventSubscriber(Table,2000000120,OnAfterInsertEvent)]
+    LOCAL PROCEDURE ValidateLicenseTypeOnAfterInsertUser@15(VAR Rec@1000 : Record 2000000120;RunTrigger@1001 : Boolean);
+    BEGIN
+      ValidateLicenseTypeOnSaaS(Rec);
+    END;
+
+    LOCAL PROCEDURE ValidateLicenseTypeOnSaaS@16(User@1000 : Record 2000000120);
+    VAR
+      PermissionManager@1003 : Codeunit 9002;
+    BEGIN
+      IF PermissionManager.SoftwareAsAService THEN BEGIN
+        IF NOT (User."License Type" IN [User."License Type"::"Full User",User."License Type"::"External User"]) THEN
+          ERROR(UnsupportedLicenseTypeOnSaasErr,User."License Type"::"Full User",User."License Type"::"External User");
+      END;
     END;
 
     [Integration]

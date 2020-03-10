@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetOppEntryCount@17(SalesCycleCode@1000 : Code[10];SalesCycleStage@1001 : Integer) : Integer;
     VAR
       OppEntry@1002 : Record 5093;
@@ -37,6 +38,7 @@
       EXIT(OppEntry.COUNT);
     END;
 
+    [External]
     PROCEDURE InsertTempSalesCycleStage@2(VAR TempSalesCycleStage@1000 : TEMPORARY Record 5091;SalesCycle@1001 : Record 5090);
     VAR
       SourceSalesCycleStage@1002 : Record 5091;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Customer - Top 10 List];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                   CustDateFilter := Customer.GETFILTER("Date Filter");
                 END;
 
@@ -30,7 +30,6 @@
                                Window.OPEN(Text000);
                                i := 0;
                                CustAmount.DELETEALL;
-                               CurrReport.CREATETOTALS("Sales (LCY)","Balance (LCY)");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -69,7 +68,6 @@
                                  WHERE(Number=FILTER(1..));
                OnPreDataItem=BEGIN
                                Window.CLOSE;
-                               CurrReport.CREATETOTALS(Customer."Sales (LCY)",Customer."Balance (LCY)");
                              END;
 
                OnAfterGetRecord=BEGIN

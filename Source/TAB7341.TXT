@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -59,7 +59,7 @@
                                                    CaptionML=[DEU=Menge pro Einheit;
                                                               ENU=Qty. per Unit of Measure];
                                                    DecimalPlaces=0:5 }
-    { 18  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 18  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 19  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
@@ -164,6 +164,19 @@
     BEGIN
       TESTFIELD("Qty. per Unit of Measure");
       EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+    END;
+
+    [External]
+    PROCEDURE SetSourceFilter@42(SourceType@1004 : Integer;SourceSubType@1003 : Option;SourceNo@1002 : Code[20];SourceLineNo@1001 : Integer;SetKey@1005 : Boolean);
+    BEGIN
+      IF SetKey THEN
+        SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
+      SETRANGE("Source Type",SourceType);
+      IF SourceSubType >= 0 THEN
+        SETRANGE("Source Subtype",SourceSubType);
+      SETRANGE("Source No.",SourceNo);
+      IF SourceLineNo >= 0 THEN
+        SETRANGE("Source Line No.",SourceLineNo);
     END;
 
     BEGIN

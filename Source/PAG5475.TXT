@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,9 @@
                        SalesInvoiceAggregator@1001 : Codeunit 5477;
                      BEGIN
                        SetCalculatedFields;
-                       SalesInvoiceAggregator.RedistributeInvoiceDiscounts(Rec);
+                       IF NOT Posted THEN
+                         IF HasWritePermissionForDraft THEN
+                           SalesInvoiceAggregator.RedistributeInvoiceDiscounts(Rec);
                      END;
 
     OnNewRecord=BEGIN
@@ -580,6 +582,7 @@
       EmptyEmailErr@1035 : TextConst '@@@={Locked};DEU=The send-to email is empty. Specify email either for the customer or for the invoice in email preview.;ENU=The send-to email is empty. Specify email either for the customer or for the invoice in email preview.';
       AlreadyCanceledErr@1036 : TextConst '@@@={Locked};DEU=The invoice cannot be canceled because it has already been canceled.;ENU=The invoice cannot be canceled because it has already been canceled.';
       MailNotConfiguredErr@1034 : TextConst '@@@={Locked};DEU=An email account must be configured to send emails.;ENU=An email account must be configured to send emails.';
+      HasWritePermissionForDraft@1018 : Boolean;
 
     LOCAL PROCEDURE SetCalculatedFields@6();
     VAR
@@ -699,6 +702,8 @@
         SETFILTER(Status,FilterText);
         FILTERGROUP(0);
       END;
+
+      HasWritePermissionForDraft := SalesHeader.WRITEPERMISSION;
     END;
 
     LOCAL PROCEDURE UpdateDiscount@3();
@@ -898,7 +903,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";InvoiceId@1000 : GUID);
+    LOCAL PROCEDURE SetActionResponse@47(VAR ActionContext@1004 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext";InvoiceId@1000 : GUID);
     VAR
       ODataActionManagement@1003 : Codeunit 6711;
     BEGIN
@@ -908,7 +913,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE Post@18(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE Post@18(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesHeader@1001 : Record 36;
       SalesInvoiceHeader@1002 : Record 112;
@@ -920,7 +925,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE PostAndSend@33(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE PostAndSend@33(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesHeader@1005 : Record 36;
       SalesInvoiceHeader@1002 : Record 112;
@@ -934,7 +939,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE Send@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE Send@17(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesHeader@1005 : Record 36;
       SalesInvoiceHeader@1002 : Record 112;
@@ -955,7 +960,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE Cancel@19(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE Cancel@19(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesInvoiceHeader@1002 : Record 112;
     BEGIN
@@ -966,7 +971,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE CancelAndSend@51(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE CancelAndSend@51(VAR ActionContext@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       SalesInvoiceHeader@1002 : Record 112;
     BEGIN

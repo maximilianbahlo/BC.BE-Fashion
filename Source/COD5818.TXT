@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
                 TableData 5991=imd,
                 TableData 6507=ri;
     OnRun=VAR
+            ConfirmManagement@1002 : Codeunit 27;
             ConfMessage@1000 : Text[250];
             IsHandled@1001 : Boolean;
           BEGIN
@@ -35,7 +36,7 @@
                 Text000;
 
             IF NOT HideDialog THEN
-              IF NOT CONFIRM(ConfMessage) THEN
+              IF NOT ConfirmManagement.ConfirmProcess(ConfMessage,TRUE) THEN
                 EXIT;
 
             LOCKTABLE;
@@ -66,6 +67,7 @@
       HideDialog@1005 : Boolean;
       Text004@1012 : TextConst 'DEU=Die Komponentenliste für %1 %2 wurde geändert. Möglicherweise müssen Sie die Liste manuell aktualisieren.\;ENU=The component list for %1 %2 was changed. You may need to adjust the list manually.\';
       Text005@1015 : TextConst 'DEU=Einige Lieferzeilen enthalten eventuell noch nicht verwendete Serviceartikel. Möchten Sie diese löschen?;ENU=Some shipment lines may have unused service items. Do you want to delete them?';
+      AlreadyReversedErr@1016 : TextConst 'DEU=Diese Servicelieferung wurde bereits storniert.;ENU=This service shipment has already been reversed.';
 
     LOCAL PROCEDURE CheckComponentsAdjusted@16(VAR ServiceShptLine@1000 : Record 5991) : Boolean;
     VAR
@@ -92,6 +94,7 @@
       SalesLine@1006 : Record 37;
       ServItem@1003 : Record 5940;
       ServLedgEntriesPost@1007 : Codeunit 5912;
+      ConfirmManagement@1010 : Codeunit 27;
       Window@1001 : Dialog;
       ItemShptEntryNo@1002 : Integer;
       ServLedgEntryNo@1008 : Integer;
@@ -116,7 +119,7 @@
 
         IF ServItem.FINDFIRST THEN
           IF NOT HideDialog THEN
-            DeleteServItems := CONFIRM(Text005,TRUE)
+            DeleteServItems := ConfirmManagement.ConfirmProcess(Text005,TRUE)
           ELSE
             DeleteServItems := TRUE;
 
@@ -219,6 +222,8 @@
       WITH ServShptLine DO BEGIN
         TESTFIELD(Quantity);
         TESTFIELD("Qty. Shipped Not Invoiced",Quantity);
+        IF Correction THEN
+          ERROR(AlreadyReversedErr);
         UndoPostingMgt.TestServShptLine(ServShptLine);
         IF Type = Type::Item THEN BEGIN
           UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Service Shipment Line",

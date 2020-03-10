@@ -2,16 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Kapazitätsposten;
                ENU=Capacity Ledger Entries];
-    ApplicationArea=#Manufacturing;
+    ApplicationArea=#Assembly,#Manufacturing;
     SourceTable=Table5832;
     DataCaptionExpr=GetCaption;
     SourceTableView=SORTING(Entry No.)
@@ -44,8 +44,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Dimensionsfilter festlegen;
                                  ENU=Set Dimension Filter];
-                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
-                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ToolTipML=[DEU=Grenzen Sie die Posten anhand des angegebenen Dimensionsfilters ein. Hinweis: Wenn Sie eine große Zahl von Dimensionskombinationen verwenden, funktioniert diese Funktion möglicherweise nicht und kann zu einer Meldung führen, dass der SQL Server nur bis zu 2100 Parameter unterstützt.;
+                                 ENU=Limit the entries according to the dimension filters that you specify. NOTE: If you use a high number of dimension combinations, this function may not work and can result in a message that the SQL server only supports a maximum of 2100 parameters.];
                       ApplicationArea=#Dimensions;
                       Image=Filter;
                       OnAction=BEGIN
@@ -97,19 +97,19 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
                            ENU=Specifies the posting date of the entry.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Posting Date" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, in welcher Auftragsart der Posten erstellt wurde.;
                            ENU=Specifies which type of order the entry was created in.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Order Type" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Auftrags an, der den Posten erstellt hat.;
                            ENU=Specifies the number of the order that created the entry.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Order No." }
 
     { 19  ;2   ;Field     ;
@@ -136,19 +136,19 @@
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Art des Kapazitätspostens an.;
                            ENU=Specifies the type of capacity entry.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr=Type }
 
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="No." }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des Postens an.;
                            ENU=Specifies the document number of the entry.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Document No.";
                 Visible=FALSE }
 
@@ -161,7 +161,7 @@
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Artikelnummer an.;
                            ENU=Specifies the item number.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Item No." }
 
     { 71  ;2   ;Field     ;
@@ -174,7 +174,7 @@
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
                            ENU=Specifies a description of the entry.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr=Description }
 
     { 49  ;2   ;Field     ;
@@ -229,7 +229,7 @@
     { 65  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge dieses Postens in Basiseinheiten an.;
                            ENU=Specifies the quantity of this entry, in base units of measure.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr=Quantity }
 
     { 26  ;2   ;Field     ;
@@ -247,26 +247,26 @@
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die direkten Kosten der Mengenbuchung in MW an.;
                            ENU=Specifies the direct cost in LCY of the quantity posting.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Direct Cost" }
 
     { 43  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gemeinkosten der Mengenbuchung in MW an.;
                            ENU=Specifies the overhead cost in LCY of the quantity posting.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Overhead Cost" }
 
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die direkten Kosten in der Berichtswährung an.;
                            ENU=Specifies the direct cost in the additional reporting currency.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Direct Cost (ACY)";
                 Visible=FALSE }
 
     { 47  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Gemeinkosten in der zusätzlichen Berichtswährung an.;
                            ENU=Specifies the overhead cost in the additional reporting currency.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Overhead Cost (ACY)";
                 Visible=FALSE }
 
@@ -301,14 +301,14 @@
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Posten vollständig fakturiert wurde oder ob weitere gebuchte Rechnungen erwartet werden.;
                            ENU=Specifies if the entry has been fully invoiced or if more posted invoices are expected.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Completely Invoiced";
                 Visible=FALSE }
 
     { 56  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
                            ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
-                ApplicationArea=#Manufacturing;
+                ApplicationArea=#Assembly,#Manufacturing;
                 SourceExpr="Entry No." }
 
     { 5   ;2   ;Field     ;
@@ -322,11 +322,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

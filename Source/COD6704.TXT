@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       EXIT(FilterText);
     END;
 
+    [External]
     PROCEDURE SyncRecords@1(VAR BookingSync@1000 : Record 6702);
     VAR
       ExchangeSync@1003 : Record 6700;
@@ -98,63 +99,30 @@
       ContactBusinessRelation@1008 : Record 5054;
       ExchangeSync@1006 : Record 6700;
       Contact@1005 : Record 5050;
-      CompanyContact@1007 : Record 5050;
-      CompanyFound@1001 : Boolean;
-      ContactNo@1002 : Text;
     BEGIN
       ExchangeSync.GET(USERID);
 
       IF LocalContact.FINDSET THEN BEGIN
         REPEAT
-          CompanyFound := FALSE;
-          ContactNo := '';
           Contact.RESET;
           CLEAR(Contact);
           Contact.SETRANGE("Search E-Mail",UPPERCASE(LocalContact."E-Mail"));
-          IF Contact.FINDFIRST THEN BEGIN
-            ContactNo := Contact."No.";
-            IF Contact.Type = Contact.Type::Company THEN
-              CompanyFound := TRUE;
+          IF NOT Contact.FINDFIRST THEN BEGIN
+            Contact.INIT;
+            Contact.Type := Contact.Type::Person;
+            Contact.INSERT(TRUE);
           END;
 
           O365ContactSyncHelper.TransferBookingContactToNavContact(LocalContact,Contact);
-          IF NOT CompanyFound AND (ContactNo <> '') THEN BEGIN
-            Contact."No." := COPYSTR(ContactNo,1,20);
+          IF ContactBusinessRelation.GET(Contact."No.",Contact."Company No.") THEN
+            Contact.MODIFY(TRUE)
+          ELSE BEGIN
+            Contact.VALIDATE(Type,Contact.Type::Person);
+            Contact.TypeChange;
             Contact.MODIFY(TRUE);
-            IF Contact."Company No." = '' THEN BEGIN
-              Contact.VALIDATE(Type,Contact.Type::Company);
-              Contact.TypeChange;
-              Contact.MODIFY;
-              Contact.SetHideValidationDialog(TRUE);
-              Contact.CreateCustomer(BookingSync."Customer Template Code");
-            END ELSE BEGIN
-              CompanyContact.SETRANGE("No.",Contact."Company No.");
-              IF CompanyContact.FINDFIRST THEN BEGIN
-                ContactBusinessRelation.SETRANGE("Contact No.",CompanyContact."Company No.");
-                IF NOT ContactBusinessRelation.FINDFIRST THEN BEGIN
-                  CompanyContact.SetHideValidationDialog(TRUE);
-                  CompanyContact.CreateCustomer(BookingSync."Customer Template Code");
-                  CompanyContact.MODIFY(TRUE);
-                END;
-              END;
-            END;
-          END ELSE
-            IF CompanyFound THEN BEGIN
-              Contact."No." := COPYSTR(ContactNo,1,20);
-              Contact.MODIFY(TRUE);
-              ContactBusinessRelation.SETRANGE("Contact No.",Contact."Company No.");
-              IF NOT ContactBusinessRelation.FINDFIRST THEN BEGIN
-                Contact.SetHideValidationDialog(TRUE);
-                Contact.CreateCustomer(BookingSync."Customer Template Code");
-                Contact.MODIFY(TRUE);
-              END;
-            END ELSE BEGIN
-              Contact."No." := '';
-              Contact.VALIDATE(Type,Contact.Type::Company);
-              Contact.INSERT(TRUE);
-              Contact.SetHideValidationDialog(TRUE);
-              Contact.CreateCustomer(BookingSync."Customer Template Code");
-            END;
+            Contact.SetHideValidationDialog(TRUE);
+            Contact.CreateCustomer(BookingSync."Customer Template Code");
+          END;
 
         UNTIL (LocalContact.NEXT = 0)
       END;
@@ -185,7 +153,7 @@
     VAR
       Customer@1002 : Record 18;
       ContactBusinessRelation@1003 : Record 5054;
-      CompanyFilter@1004 : Text;
+      ContactFilter@1004 : Text;
       CustomerFilter@1005 : Text;
     BEGIN
       Customer.SETVIEW(BookingSync.GetCustomerFilter);
@@ -201,14 +169,14 @@
         ContactBusinessRelation.SETFILTER("No.",CustomerFilter);
         IF ContactBusinessRelation.FINDSET THEN
           REPEAT
-            CompanyFilter += ContactBusinessRelation."Contact No." + '|';
+            ContactFilter += ContactBusinessRelation."Contact No." + '|';
           UNTIL ContactBusinessRelation.NEXT = 0;
 
-        CompanyFilter := DELCHR(CompanyFilter,'>','|');
+        ContactFilter := DELCHR(ContactFilter,'>','|');
 
-        Contact.SETFILTER("Company No.",CompanyFilter);
+        Contact.SETFILTER("No.",ContactFilter);
         Contact.SETFILTER("E-Mail",'<>%1','');
-        Contact.SETRANGE(Type,Contact.Type::Company);
+        Contact.SETRANGE(Type,Contact.Type::Person);
       END;
     END;
 

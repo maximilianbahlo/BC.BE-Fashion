@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,17 +17,17 @@
                                                               ENU=Primary Key] }
     { 2   ;   ;Planned Prod. Orders - All;Integer ;FieldClass=FlowField;
                                                    CalcFormula=Count("Production Order" WHERE (Status=CONST(Planned)));
-                                                   CaptionML=[DEU=Geplante FA - Alle;
-                                                              ENU=Planned Prod. Orders - All] }
+                                                   CaptionML=[DEU=Geplante FA;
+                                                              ENU=Planned Prod. Orders] }
     { 3   ;   ;Firm Plan. Prod. Orders - All;Integer;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Count("Production Order" WHERE (Status=CONST(Firm Planned)));
                                                    CaptionML=[DEU=Fest geplante FA - Alle;
-                                                              ENU=Firm Plan. Prod. Orders - All] }
+                                                              ENU=Firm Plan. Prod. Orders] }
     { 4   ;   ;Released Prod. Orders - All;Integer;FieldClass=FlowField;
                                                    CalcFormula=Count("Production Order" WHERE (Status=CONST(Released)));
-                                                   CaptionML=[DEU=Freigegebene FA - Alle;
-                                                              ENU=Released Prod. Orders - All] }
+                                                   CaptionML=[DEU=Freigegebene FA;
+                                                              ENU=Released Prod. Orders] }
     { 5   ;   ;Prod. BOMs under Development;Integer;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Count("Production BOM Header" WHERE (Status=CONST(Under Development)));
@@ -71,6 +71,10 @@
                                                                                                Starting Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Veröffentlichte FA bis heute;
                                                               ENU=Rlsd. Prod. Orders Until Today] }
+    { 13  ;   ;Simulated Prod. Orders;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Production Order" WHERE (Status=CONST(Simulated)));
+                                                   CaptionML=[DEU=Simulierte FA;
+                                                              ENU=Simulated Prod. Orders] }
     { 20  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Datumsfilter;
                                                               ENU=Date Filter];
@@ -78,11 +82,6 @@
     { 21  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Benutzer-ID-Filter;
                                                               ENU=User ID Filter] }
-    { 22  ;   ;Pending Tasks       ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("User Task" WHERE (Assigned To User Name=FIELD(User ID Filter),
-                                                                                        Percent Complete=FILTER(<>100)));
-                                                   CaptionML=[DEU=Ausstehende Aufgaben;
-                                                              ENU=Pending Tasks] }
   }
   KEYS
   {

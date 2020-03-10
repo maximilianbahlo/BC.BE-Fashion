@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,8 +39,8 @@
                 SourceExpr="Allow Posting To" }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob die Arbeitszeit des Benutzers protokolliert wird, d. h. die Zeit zwischen Anmeldung und Abmeldung des Benutzers.;
-                           ENU=Specifies whether to register the user's time usage defined as the time spent from when the user logs in to when the user logs out.];
+                ToolTipML=[DEU=Gibt an, ob die Arbeitszeit des Benutzers protokolliert wird, d. h. die Zeit zwischen Anmeldung und Abmeldung des Benutzers. Unerwartete Unterbrechungen, wie etwa Zeitlimit für Leerlaufsitzung, Zeitlimit für Terminalserver-Leerlaufsitzung oder ein Client-Absturz, werden nicht aufgezeichnet.;
+                           ENU=Specifies whether to register the user's time usage defined as the time spent from when the user logs in to when the user logs out. Unexpected interruptions, such as idle session timeout, terminal server idle session timeout, or a client crash are not recorded.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Register Time" }
 

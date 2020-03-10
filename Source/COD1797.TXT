@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
     VAR
       DataMigrationFacadeHelper@1000 : Codeunit 1797;
 
+    [External]
     PROCEDURE CreateShipmentMethodIfNeeded@2(CodeToSet@1001 : Code[10];DescriptionToSet@1002 : Text[50]) : Code[10];
     VAR
       ShipmentMethod@1000 : Record 10;
@@ -31,6 +32,7 @@
       EXIT(ShipmentMethod.Code);
     END;
 
+    [External]
     PROCEDURE CreateSalespersonPurchaserIfNeeded@3(CodeToSet@1001 : Code[20];NameToSet@1002 : Text[50];PhoneNoToSet@1003 : Text[30];EmailToSet@1004 : Text[80]) : Code[20];
     VAR
       SalespersonPurchaser@1000 : Record 13;
@@ -48,6 +50,7 @@
       EXIT(SalespersonPurchaser.Code);
     END;
 
+    [External]
     PROCEDURE CreateCustomerPriceGroupIfNeeded@4(CodeToSet@1001 : Code[10];DescriptionToSet@1002 : Text[50];PriceIncludesVatToSet@1003 : Boolean) : Code[10];
     VAR
       CustomerPriceGroup@1000 : Record 6;
@@ -63,6 +66,7 @@
       EXIT(CustomerPriceGroup.Code);
     END;
 
+    [External]
     PROCEDURE CreatePaymentTermsIfNeeded@5(CodeToSet@1001 : Code[10];DescriptionToSet@1002 : Text[50];DueDateCalculationToSet@1003 : DateFormula) : Code[10];
     VAR
       PaymentTerms@1000 : Record 3;
@@ -78,6 +82,7 @@
       EXIT(PaymentTerms.Code);
     END;
 
+    [External]
     PROCEDURE CreateTerritoryIfNeeded@11(CodeToSet@1001 : Code[10];Name@1002 : Text[50]) : Code[10];
     VAR
       Territory@1000 : Record 286;
@@ -92,6 +97,7 @@
       EXIT(Territory.Code);
     END;
 
+    [External]
     PROCEDURE CreateTaxAreaIfNeeded@13(CodeToSet@1001 : Code[20];Description@1002 : Text[50]) : Code[20];
     VAR
       TaxArea@1000 : Record 318;
@@ -106,6 +112,7 @@
       EXIT(TaxArea.Code);
     END;
 
+    [External]
     PROCEDURE CreatePaymentMethodIfNeeded@6(CodeToSet@1002 : Code[10];DescriptionToSet@1001 : Text[50]) : Code[10];
     VAR
       PaymentMethod@1000 : Record 289;
@@ -120,6 +127,7 @@
       EXIT(PaymentMethod.Code);
     END;
 
+    [External]
     PROCEDURE DoesPostCodeExist@1(CodeToSearch@1002 : Code[20];CityToSearch@1001 : Text[30]) : Boolean;
     VAR
       PostCode@1000 : Record 225;
@@ -127,6 +135,7 @@
       EXIT(PostCode.GET(CodeToSearch,CityToSearch));
     END;
 
+    [External]
     PROCEDURE CreatePostCodeIfNeeded@8(CodeToSet@1002 : Code[20];CityToSet@1001 : Text[30];CountyToSet@1003 : Text[30];CountryRegionCodeToSet@1004 : Code[10]) : Boolean;
     VAR
       PostCode@1000 : Record 225;
@@ -145,6 +154,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CreateCountryIfNeeded@12(CodeToSet@1002 : Code[10];NameToSet@1001 : Text[50];AddressFormatToSet@1005 : 'Post Code+City,City+Post Code,City+County+Post Code,Blank Line+Post Code+City';ContactAddressFormatToSet@1006 : 'First,After Company Name,Last') : Code[10];
     VAR
       CountryRegion@1000 : Record 9;
@@ -162,6 +172,7 @@
       EXIT(CountryRegion.Code);
     END;
 
+    [External]
     PROCEDURE SearchCountry@14(CodeToSearch@1001 : Code[10];NameToSearch@1003 : Text[50];EUCountryRegionCodeToSearch@1004 : Code[10];IntrastatCodeToSet@1005 : Code[10];VAR CodeToGet@1002 : Code[10]) : Boolean;
     VAR
       CountryRegion@1000 : Record 9;
@@ -184,6 +195,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SearchLanguage@7(AbbreviatedNameToSearch@1000 : Code[3];VAR CodeToGet@1003 : Code[10]) : Boolean;
     VAR
       WindowsLanguageSearch@1002 : Record 2000000045;
@@ -199,6 +211,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FixIfLcyCode@9(CurrencyCode@1000 : Code[10]) : Code[10];
     VAR
       GeneralLedgerSetup@1001 : Record 98;
@@ -210,6 +223,7 @@
       EXIT(CurrencyCode);
     END;
 
+    [External]
     PROCEDURE CreateGeneralJournalBatchIfNeeded@97(GeneralJournalBatchCode@1000 : Code[10];NoSeriesCode@1004 : Code[20];PostingNoSeriesCode@1003 : Code[20]);
     VAR
       GenJournalBatch@1002 : Record 232;
@@ -248,6 +262,7 @@
       EXIT(GenJournalTemplate.Name);
     END;
 
+    [External]
     PROCEDURE CreateGeneralJournalLine@99(VAR GenJournalLine@1006 : Record 81;GeneralJournalBatchCode@1000 : Code[10];DocumentNo@1001 : Code[20];Description@1002 : Text[50];AccountType@1009 : Option;AccountNo@1010 : Code[20];PostingDate@1003 : Date;DueDate@1011 : Date;Amount@1004 : Decimal;AmountLCY@1013 : Decimal;Currency@1012 : Code[10];BalancingAccount@1014 : Code[20]);
     VAR
       GenJournalBatch@1005 : Record 232;
@@ -292,6 +307,7 @@
       GenJournalLine.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetOrCreateDimension@22(DimensionCode@1000 : Code[20];DimensionDescription@1001 : Text[50];VAR Dimension@1002 : Record 348);
     BEGIN
       IF Dimension.GET(DimensionCode) THEN
@@ -303,6 +319,7 @@
       Dimension.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetOrCreateDimensionValue@21(DimensionCode@1000 : Code[20];DimensionValueCode@1001 : Code[20];DimensionValueName@1002 : Text[50];VAR DimensionValue@1003 : Record 349);
     BEGIN
       IF DimensionValue.GET(DimensionCode,DimensionValueCode) THEN
@@ -315,6 +332,7 @@
       DimensionValue.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE CreateOnlyDefaultDimensionIfNeeded@20(DimensionCode@1001 : Code[20];DimensionValueCode@1002 : Code[20];TableId@1003 : Integer;EntityNo@1004 : Code[20]);
     VAR
       DefaultDimension@1000 : Record 352;
@@ -330,6 +348,7 @@
       DefaultDimension.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE CreateDimensionSetId@10(OldDimensionSetId@1004 : Integer;DimensionCode@1001 : Code[20];DimensionDescription@1006 : Text[50];DimensionValueCode@1000 : Code[20];DimensionValueName@1007 : Text[50]) : Integer;
     VAR
       Dimension@1008 : Record 348;
@@ -390,9 +409,9 @@
       Contact.VALIDATE(Name,NameToSet);
       Contact.VALIDATE(Address,AddressToSet);
       Contact.VALIDATE("Address 2",Address2ToSet);
+      Contact.VALIDATE("Country/Region Code",CountryToSet);
       Contact.VALIDATE("Post Code",PostCodeToSet);
       Contact.VALIDATE(City,CityToSet);
-      Contact.VALIDATE("Country/Region Code",CountryToSet);
       Contact.VALIDATE("E-Mail",EmailToset);
       Contact.VALIDATE("Phone No.",PhoneNoToSet);
       Contact.VALIDATE("Fax No.",FaxToSet);

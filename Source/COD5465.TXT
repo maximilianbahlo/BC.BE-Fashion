@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Permissions=TableData 112=rimd,
+                TableData 114=rimd,
                 TableData 122=rimd;
     OnRun=BEGIN
             ApiSetup;
@@ -34,6 +35,7 @@
         ERROR(MissingFieldValueErr,PropertyName);
     END;
 
+    [External]
     PROCEDURE UpdateIntegrationRecords@3(VAR SourceRecordRef@1000 : RecordRef;FieldNumber@1008 : Integer;OnlyRecordsWithoutID@1009 : Boolean);
     VAR
       IntegrationRecord@1007 : Record 5151;
@@ -64,6 +66,7 @@
         UNTIL SourceRecordRef.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE HandleUpdateReferencedIdFieldOnItem@19(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean;DatabaseNumber@1006 : Integer;RecordFieldNumber@1007 : Integer);
     VAR
       IdFieldRef@1003 : FieldRef;
@@ -80,6 +83,7 @@
       Handled := TRUE;
     END;
 
+    [External]
     PROCEDURE HandleGetPredefinedIdValue@21(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean;DatabaseNumber@1007 : Integer;RecordFieldNumber@1008 : Integer);
     VAR
       IntegrationRecord@1006 : Record 5151;
@@ -133,6 +137,7 @@
         ODataEdmType.INSERT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ProcessNewRecordFromAPI@5(VAR InsertedRecordRef@1000 : RecordRef;VAR TempFieldSet@1003 : Record 2000000041;ModifiedDateTime@1002 : DateTime);
     VAR
       IntegrationManagement@1004 : Codeunit 5150;
@@ -145,11 +150,13 @@
       IntegrationManagement.InsertUpdateIntegrationRecord(InsertedRecordRef,ModifiedDateTime);
     END;
 
+    [External]
     PROCEDURE ErrorIdImmutable@2();
     BEGIN
       ERROR(CannotChangeIDErr);
     END;
 
+    [External]
     PROCEDURE ErrorLastDateTimeModifiedImmutable@4();
     BEGIN
       ERROR(CannotChangeLastDateTimeModifiedErr);
@@ -160,6 +167,7 @@
     BEGIN
     END;
 
+    [External]
     PROCEDURE IsApiEnabled@34() : Boolean;
     VAR
       ServerConfigSettingHandler@1000 : Codeunit 6723;
@@ -173,6 +181,7 @@
       EXIT(ServerConfigSettingHandler.GetApiServicesEnabled);
     END;
 
+    [External]
     PROCEDURE IsApiSubscriptionEnabled@15() : Boolean;
     VAR
       ServerConfigSettingHandler@1000 : Codeunit 6723;
@@ -189,6 +198,7 @@
       EXIT(ServerConfigSettingHandler.GetApiSubscriptionsEnabled);
     END;
 
+    [External]
     PROCEDURE APISetupIfEnabled@11();
     BEGIN
       IF IsApiEnabled THEN
@@ -224,6 +234,7 @@
       IsSyncEnabled := NOT ODataEdmType.ISEMPTY;
     END;
 
+    [External]
     PROCEDURE TranslateNAVCurrencyCodeToCurrencyCode@8(VAR CachedLCYCurrencyCode@1001 : Code[10];CurrencyCode@1000 : Code[10]) : Code[10];
     VAR
       GeneralLedgerSetup@1002 : Record 98;
@@ -239,6 +250,7 @@
       EXIT(CachedLCYCurrencyCode);
     END;
 
+    [External]
     PROCEDURE TranslateCurrencyCodeToNAVCurrencyCode@7(VAR CachedLCYCurrencyCode@1000 : Code[10];CurrentCurrencyCode@1001 : Code[10]) : Code[10];
     VAR
       GeneralLedgerSetup@1002 : Record 98;
@@ -287,6 +299,7 @@
       APIEntitiesSetup.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE TransferRelatedRecordIntegrationIDs@9(VAR OriginalRecordRef@1000 : RecordRef;VAR UpdatedRecordRef@1001 : RecordRef;VAR TempRelatedRecodIdsField@1002 : Record 2000000041);
     VAR
       OriginalFieldRef@1003 : FieldRef;
@@ -304,6 +317,7 @@
       UNTIL TempRelatedRecodIdsField.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CleanAggregateWithoutParent@53(MainRecordVariant@1000 : Variant);
     VAR
       MainRecordRef@1001 : RecordRef;
@@ -327,6 +341,14 @@
     [Integration]
     LOCAL PROCEDURE OnForceIsApiEnabledVerification@13(VAR ForceIsApiEnabledVerification@1000 : Boolean);
     BEGIN
+    END;
+
+    [External]
+    PROCEDURE StripBrackets@16(StringWithBrackets@1000 : Text) : Text;
+    BEGIN
+      IF STRPOS(StringWithBrackets,'{') = 1 THEN
+        EXIT(COPYSTR(FORMAT(StringWithBrackets),2,36));
+      EXIT(StringWithBrackets);
     END;
 
     BEGIN

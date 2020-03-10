@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -601,7 +601,7 @@
       FindFirstCFLedgEntry@1024 : ARRAY [5] OF Boolean;
       DimCode@1025 : ARRAY [4] OF Text[30];
       DimValCode@1026 : ARRAY [4] OF Code[20];
-      DimValName@1027 : ARRAY [4] OF Text[50];
+      DimValName@1027 : ARRAY [4] OF Text[100];
       LevelFilter@1028 : ARRAY [4] OF Text[250];
       HeaderText@1029 : Text[100];
       Total@1030 : ARRAY [4] OF Decimal;
@@ -697,7 +697,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE Iteration@1004(VAR FindFirst@1000 : Boolean;IterationDimCode@1001 : Text[30];VAR IterationDimValCode@1002 : Code[20];VAR IterationDimValName@1003 : Text[50];IterationFilter@1004 : Text[250]) : Boolean;
+    LOCAL PROCEDURE Iteration@1004(VAR FindFirst@1000 : Boolean;IterationDimCode@1001 : Text[30];VAR IterationDimValCode@1002 : Code[20];VAR IterationDimValName@1003 : Text[100];IterationFilter@1004 : Text[250]) : Boolean;
     VAR
       SearchResult@1005 : Boolean;
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     SourceTableView=WHERE(Type=CONST(Invt. Pick));
     PageType=Document;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Buchen;
+                                ENU=New,Process,Report,Print/Send,Posting];
     OnOpenPage=BEGIN
                  ErrorIfUserIsNotWhseEmployee;
                END;
@@ -148,7 +150,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  PostPickYesNo;
                                END;
@@ -165,7 +167,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  PostAndPrint;
                                END;
@@ -179,7 +181,7 @@
                       ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  WhseActPrint.PrintInvtPickHeader(Rec,FALSE);
                                END;
@@ -317,11 +319,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

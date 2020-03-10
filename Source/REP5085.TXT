@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -228,9 +228,9 @@
     VAR
       CompanyInformation@1000 : Record 79;
       FormatAddress@1009 : Codeunit 365;
-      CompanyAddress@1010 : ARRAY [8] OF Text[50];
+      CompanyAddress@1010 : ARRAY [8] OF Text[100];
       Document_Date@1011 : Text;
-      ContactAddress@1003 : ARRAY [8] OF Text[50];
+      ContactAddress@1003 : ARRAY [8] OF Text[100];
       CoverSheetLbl@1012 : TextConst 'DEU=Deckblatt;ENU=Cover Sheet';
       PhoneNoLbl@1013 : TextConst 'DEU=Telefonnr.;ENU=Phone No.';
       FaxNoLbl@1014 : TextConst 'DEU=Faxnr.;ENU=Fax No.';
@@ -250,6 +250,7 @@
       EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
+    [External]
     PROCEDURE SetRunFromSegment@1();
     BEGIN
       RunFromSegment := TRUE;

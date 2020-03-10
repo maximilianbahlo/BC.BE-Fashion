@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,11,FN7.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,11 +32,11 @@
     { 2   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
                                                    CaptionML=[DEU=Debitorennr.;
                                                               ENU=Customer No.] }
-    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 3   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 5   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 5   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -62,7 +62,7 @@
     { 12  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 13  ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+    { 13  ;   ;Contact             ;Text100       ;CaptionML=[DEU=Kontakt;
                                                               ENU=Contact] }
     { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
@@ -104,7 +104,7 @@
     { 28  ;   ;Reminder Level      ;Integer       ;TableRelation="Reminder Level".No. WHERE (Reminder Terms Code=FIELD(Reminder Terms Code));
                                                    CaptionML=[DEU=Mahnstufe;
                                                               ENU=Reminder Level] }
-    { 29  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+    { 29  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Reminder Comment Line" WHERE (Type=CONST(Issued Reminder),
@@ -194,20 +194,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5079200;;Canceled            ;Boolean       ;InitValue=No;
-                                                   CaptionML=[DEU=Storniert;
-                                                              ENU=Canceled];
-                                                   Description=FN }
-    { 5079201;;Canceled by         ;Code50        ;CaptionML=[DEU=Storniert von;
-                                                              ENU=Canceled by];
-                                                   Description=FN }
-    { 5079202;;Canceling Date      ;Date          ;CaptionML=[DEU=Stornodatum;
-                                                              ENU=Canceling Date];
-                                                   Description=FN }
-    { 5157840;;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verkäufercode;
-                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -234,7 +220,13 @@
       DummyReportSelections@1001 : Record 77;
       IssuedReminderHeader@1004 : Record 297;
       IssuedReminderHeaderToSend@1006 : Record 297;
+      IsHandled@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePrintRecords(Rec,ShowRequestForm,SendAsEmail,HideDialog,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF SendAsEmail THEN BEGIN
         IssuedReminderHeader.COPY(Rec);
         IF (NOT HideDialog) AND (IssuedReminderHeader.COUNT > 1) THEN
@@ -287,101 +279,12 @@
       EXIT(IssuedReminderLine."VAT Amount");
     END;
 
-    PROCEDURE "###Fashion###"@5079202();
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintRecords@5(VAR IssuedReminderHeader@1000 : Record 297;ShowRequestForm@1003 : Boolean;SendAsEmail@1002 : Boolean;HideDialog@1001 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 
-    PROCEDURE CancelReminder_FN@5079201(VAR IssuedReminderHeader_PT@5079200 : Record 297) : Boolean;
-    VAR
-      RemFinChargeEntry_LT@5079203 : Record 300;
-      RemFinChargeEntryCheckLevel_LT@5079202 : Record 300;
-      CustLedgerEntry_LT@5079201 : Record 21;
     BEGIN
-      // Fashion...
-      IF IssuedReminderHeader_PT."Interest Posted" OR IssuedReminderHeader_PT."Additional Fee Posted" OR
-        IssuedReminderHeader_PT.Canceled
-      THEN
-        EXIT(FALSE);
-
-      RemFinChargeEntry_LT.RESET;
-      RemFinChargeEntry_LT.SETCURRENTKEY(Type,"No.");
-      RemFinChargeEntry_LT.SETRANGE(Type,RemFinChargeEntry_LT.Type::Reminder);
-      RemFinChargeEntry_LT.SETRANGE("No.",IssuedReminderHeader_PT."No.");
-      IF RemFinChargeEntry_LT.FIND('-') THEN BEGIN
-        REPEAT
-          RemFinChargeEntryCheckLevel_LT.RESET;
-          RemFinChargeEntryCheckLevel_LT.SETCURRENTKEY("Customer Entry No.",Type);
-          RemFinChargeEntryCheckLevel_LT.SETRANGE("Customer Entry No.",RemFinChargeEntry_LT."Customer Entry No.");
-          RemFinChargeEntryCheckLevel_LT.SETRANGE(Type,RemFinChargeEntry_LT.Type);
-          RemFinChargeEntryCheckLevel_LT.SETRANGE(Canceled,FALSE);
-          RemFinChargeEntryCheckLevel_LT.FINDLAST;
-          IF RemFinChargeEntryCheckLevel_LT."Entry No." <> RemFinChargeEntry_LT."Entry No." THEN
-            EXIT(FALSE);
-        UNTIL RemFinChargeEntry_LT.NEXT = 0;
-
-        RemFinChargeEntry_LT.RESET;
-        RemFinChargeEntry_LT.SETCURRENTKEY(Type,"No.");
-        RemFinChargeEntry_LT.SETRANGE(Type,RemFinChargeEntry_LT.Type::Reminder);
-        RemFinChargeEntry_LT.SETRANGE("No.",IssuedReminderHeader_PT."No.");
-        RemFinChargeEntry_LT.FIND('-');
-        REPEAT
-          RemFinChargeEntry_LT.Canceled := TRUE;
-          RemFinChargeEntry_LT."Canceled by" := USERID;
-          RemFinChargeEntry_LT."Canceling Date" := WORKDATE;
-          RemFinChargeEntry_LT.MODIFY;
-
-          CustLedgerEntry_LT.GET(RemFinChargeEntry_LT."Customer Entry No.");
-          IF CustLedgerEntry_LT."Last Issued Reminder Level" > 0 THEN BEGIN
-            CustLedgerEntry_LT."Last Issued Reminder Level" := CustLedgerEntry_LT."Last Issued Reminder Level" - 1;
-            CustLedgerEntry_LT.MODIFY;
-          END;
-        UNTIL RemFinChargeEntry_LT.NEXT = 0;
-
-        IssuedReminderHeader_PT.Canceled := TRUE;
-        IssuedReminderHeader_PT."Canceled by" := USERID;
-        IssuedReminderHeader_PT."Canceling Date" := WORKDATE;
-        IssuedReminderHeader_PT.MODIFY;
-        EXIT(TRUE);
-      END ELSE
-        EXIT(FALSE);
-      // ...Fashion
-    END;
-
-    PROCEDURE CallCancelReminder_FN@5079200(VAR IssuedReminderHeader_PT@5079200 : Record 297);
-    VAR
-      CanceledReminders_L@5079202 : Integer;
-      RemindersToCancel_L@5079201 : Integer;
-      Text001_L@5079204 : TextConst 'DEU=Storniere %1 Mahnung(en). Fortfahren?;ENU=Canceling %1 reminder(s). Continue?';
-      Text002_L@5079203 : TextConst 'DEU=%1 von %2 Mahnungen storniert.;ENU=%1 from %2 reminders canceled.';
-    BEGIN
-      // Fashion...
-      IF IssuedReminderHeader_PT.FIND('-') THEN BEGIN
-        RemindersToCancel_L := IssuedReminderHeader_PT.COUNT;
-        IF NOT CONFIRM(Text001_L,FALSE,RemindersToCancel_L) THEN
-          EXIT;
-        REPEAT
-          IF CancelReminder_FN(IssuedReminderHeader_PT) THEN
-            CanceledReminders_L := CanceledReminders_L + 1;
-        UNTIL IssuedReminderHeader_PT.NEXT = 0;
-
-        COMMIT;
-        MESSAGE(Text002_L,CanceledReminders_L,RemindersToCancel_L);
-      END;
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  24.11.17   Views and Lists
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

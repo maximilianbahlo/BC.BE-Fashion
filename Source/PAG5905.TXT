@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -439,8 +439,9 @@
                       Image=CreateLinesFromTimesheet;
                       OnAction=VAR
                                  TimeSheetMgt@1000 : Codeunit 950;
+                                 ConfirmManagement@1001 : Codeunit 27;
                                BEGIN
-                                 IF CONFIRM(Text012,TRUE) THEN BEGIN
+                                 IF ConfirmManagement.ConfirmProcess(Text012,TRUE) THEN BEGIN
                                    ServHeader.GET("Document Type","Document No.");
                                    TimeSheetMgt.CreateServDocLinesFromTS(ServHeader);
                                  END;
@@ -485,8 +486,9 @@
                       Image=Undo;
                       OnAction=VAR
                                  ServPriceMgmt@1000 : Codeunit 6080;
+                                 ConfirmManagement@1001 : Codeunit 27;
                                BEGIN
-                                 IF CONFIRM(Text011,FALSE) THEN BEGIN
+                                 IF ConfirmManagement.ConfirmProcess(Text011,TRUE) THEN BEGIN
                                    ServPriceMgmt.CheckServItemGrCode(Rec);
                                    ServPriceMgmt.ResetAdjustedLines(Rec);
                                  END;
@@ -1171,11 +1173,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

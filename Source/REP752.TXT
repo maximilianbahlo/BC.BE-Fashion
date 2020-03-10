@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -178,7 +178,7 @@
   {
     VAR
       FormatAddr@1002 : Codeunit 365;
-      CustAddr@1001 : ARRAY [8] OF Text[50];
+      CustAddr@1001 : ARRAY [8] OF Text[100];
       ShipmentDateCaptionLbl@3615 : TextConst 'DEU=Warenausg.-Datum;ENU=Shipment Date';
       SalesOrderNoCaptionLbl@7307 : TextConst 'DEU=Verkaufsauftragsnr.;ENU=Sales Order No.';
       PageNoCaptionLbl@2773 : TextConst 'DEU=Seite;ENU=Page';

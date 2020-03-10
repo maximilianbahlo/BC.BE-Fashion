@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -415,7 +415,7 @@
       IF NoSeries."Manual Nos." OR (NoSeries."Default Nos." = FALSE) THEN
         EXIT(TRUE);
 
-      EXIT(NoSeriesMgt.GetNextNo3(NoSeriesCode,SeriesDate,FALSE,TRUE) = '');
+      EXIT(NoSeriesMgt.DoGetNextNo(NoSeriesCode,SeriesDate,FALSE,TRUE) = '');
     END;
 
     LOCAL PROCEDURE CheckNumberSeries@32(RecVariant@1000 : Variant;NoSeriesCode@1001 : Code[20];FieldNo@1002 : Integer);
@@ -427,7 +427,7 @@
       NewNo@1006 : Code[20];
     BEGIN
       IF RecVariant.ISRECORD AND (NoSeriesCode <> '') AND NoSeries.GET(NoSeriesCode) THEN BEGIN
-        NewNo := NoSeriesMgt.GetNextNo3(NoSeriesCode,0D,FALSE,TRUE);
+        NewNo := NoSeriesMgt.DoGetNextNo(NoSeriesCode,0D,FALSE,TRUE);
         RecRef.GETTABLE(RecVariant);
         FieldRef := RecRef.FIELD(FieldNo);
         FieldRef.SETRANGE(NewNo);

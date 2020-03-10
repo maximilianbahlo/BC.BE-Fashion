@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -1255,15 +1255,6 @@
                            ENU=Purchasing Code];
                 ApplicationArea=#All;
                 SourceExpr="Purchasing Code" }
-
-    { 157 ;2   ;Field     ;
-                Name=productGroupCode;
-                CaptionML=[@@@={Locked};
-                           DEU=Product Group Code;
-                           ENU=Product Group Code];
-                ApplicationArea=#All;
-                SourceExpr="Product Group Code";
-                Visible=FALSE }
 
     { 158 ;2   ;Field     ;
                 Name=specialOrder;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       ECB_URLTxt@1008 : TextConst '@@@={Locked};DEU=http://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml;ENU=http://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
       ECBServiceProviderTxt@1011 : TextConst 'DEU=Europäische Zentralbank;ENU=European Central Bank';
 
+    [Internal]
     PROCEDURE SetupECBDataExchange@5(VAR CurrExchRateUpdateSetup@1001 : Record 1650;PathToECBService@1002 : Text);
     VAR
       DataExchLineDef@1003 : Record 1227;

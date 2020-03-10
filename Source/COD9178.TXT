@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     VAR
       OnlyBasicAppAreaMsg@1000 : TextConst 'DEU=Sie haben keinen Zugriff auf diese Seite, weil Ihre Erfahrung auf "Basic" festgelegt ist.;ENU=You do not have access to this page, because your experience is set to Basic.';
       ValuesNotAllowedErr@1001 : TextConst 'DEU=Die ausgewählte Erfahrung wird nicht unterstützt.\\Im Fenster "Anwendungsbereich" definieren Sie, was in der Benutzeroberfläche angezeigt wird.;ENU=The selected experience is not supported.\\In the Application Area window, you define what is shown in the user interface.';
-      InvoicingExpTierErr@1002 : TextConst 'DEU=Der Anwendungsbereich "Fakturierung" darf als einziger Bereich aktiviert sein.;ENU=The Invoicing application area must be the only enabled area.';
+      InvoicingExpTierErr@1002 : TextConst 'DEU=Der Invoicing-Anwendungsbereich darf als einziger Bereich aktiviert sein.;ENU=The Invoicing application area must be the only enabled area.';
       HideApplicationAreaError@1003 : Boolean;
       PremiumSubscriptionNeededMsg@1013 : TextConst 'DEU=Um die Premium-Erfahrung verwenden zu können, müssen Sie zunächst den Premium-Plan kaufen.;ENU=To use the Premium experience, you must first buy the Premium plan.';
 
@@ -74,7 +74,8 @@
         FieldRef := RecRef.FIELDINDEX(FieldIndex);
         IF NOT IsInPrimaryKey(FieldRef) THEN BEGIN
           TempApplicationAreaBuffer."Field No." := FieldRef.NUMBER;
-          TempApplicationAreaBuffer."Application Area" := FieldRef.CAPTION;
+          TempApplicationAreaBuffer."Application Area" :=
+            COPYSTR(FieldRef.CAPTION,1,MAXSTRLEN(TempApplicationAreaBuffer."Application Area"));
           TempApplicationAreaBuffer.Selected := FieldRef.VALUE;
           TempApplicationAreaBuffer.INSERT(TRUE);
         END;
@@ -453,6 +454,26 @@
       EXIT(ApplicationAreaSetup.Comments);
     END;
 
+    PROCEDURE IsRecordLinksEnabled@90() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup."Record Links");
+    END;
+
+    PROCEDURE IsNotesEnabled@91() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      IF NOT GetApplicationAreaSetupRec(ApplicationAreaSetup) THEN
+        EXIT(FALSE);
+
+      EXIT(ApplicationAreaSetup.Notes);
+    END;
+
     PROCEDURE IsSuiteEnabled@16() : Boolean;
     VAR
       ApplicationAreaSetup@1001 : Record 9178;
@@ -491,6 +512,9 @@
       Plan@1001 : Record 9004;
     BEGIN
       IF IsPlanAssignedToCurrentUser(Plan.GetPremiumPlanId) THEN
+        EXIT(TRUE);
+
+      IF IsPlanAssignedToCurrentUser(Plan.GetPremiumISVPlanId) THEN
         EXIT(TRUE);
 
       IF IsPlanAssignedToCurrentUser(Plan.GetViralSignupPlanId) THEN
@@ -834,6 +858,8 @@
     BEGIN
       TempApplicationAreaSetup.Basic := TRUE;
       TempApplicationAreaSetup."Relationship Mgmt" := TRUE;
+      TempApplicationAreaSetup."Record Links" := TRUE;
+      TempApplicationAreaSetup.Notes := TRUE;
 
       OnGetBasicExperienceAppAreas(TempApplicationAreaSetup);
     END;
@@ -877,6 +903,7 @@
       GetEssentialExperienceAppAreas(TempApplicationAreaSetup);
       TempApplicationAreaSetup.Service := TRUE;
       TempApplicationAreaSetup.Manufacturing := TRUE;
+
       OnGetPremiumExperienceAppAreas(TempApplicationAreaSetup);
     END;
 

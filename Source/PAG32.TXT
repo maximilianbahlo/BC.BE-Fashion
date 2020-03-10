@@ -1,0 +1,86 @@
+﻿OBJECT Page 32 Item Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Artikel;
+               ENU=Items];
+    SourceTable=Table27;
+    PageType=List;
+    CardPageID=Item Card;
+    ActionList=ACTIONS
+    {
+      { 8       ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 7       ;1   ;Action    ;
+                      Name=ItemList;
+                      CaptionML=[DEU=Erweiterte Ansicht;
+                                 ENU=Advanced View];
+                      ToolTipML=[DEU=Öffnet die Artikelseite und zeigt alle möglichen Spalten an.;
+                                 ENU=Open the Items page showing all possible columns.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=CustomerList;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ItemList@1000 : Page 31;
+                               BEGIN
+                                 ItemList.SETTABLEVIEW(Rec);
+                                 ItemList.SETRECORD(Rec);
+                                 ItemList.LOOKUPMODE := TRUE;
+                                 IF ItemList.RUNMODAL = ACTION::LookupOK THEN
+                                   ItemList.GETRECORD(Rec);
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
+                           ENU=Specifies the number of the item.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
+                           ENU=Specifies a description of the item.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird. Die Basiseinheit dient auch als Konvertierungsbasis für alternative Einheiten.;
+                           ENU=Specifies the unit in which the item is held in inventory. The base unit of measure also serves as the conversion basis for alternate units of measure.];
+                ApplicationArea=#All;
+                SourceExpr="Base Unit of Measure" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Preis für eine Einheit des Artikels an.;
+                           ENU=Specifies the price for one unit of the item.];
+                ApplicationArea=#All;
+                SourceExpr="Unit Price" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

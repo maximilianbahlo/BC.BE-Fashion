@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -63,6 +63,11 @@
                                                    CaptionML=[DEU=Lagereinlagerungen bis heute;
                                                               ENU=Invt. Put-aways Until Today];
                                                    Editable=No }
+    { 8   ;   ;Open Phys. Invt. Orders;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Phys. Invt. Order Header" WHERE (Status=CONST(Open)));
+                                                   CaptionML=[DEU=Inventuraufträge öffnen;
+                                                              ENU=Open Phys. Invt. Orders];
+                                                   Editable=No }
     { 20  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Datumsfilter;
                                                               ENU=Date Filter];
@@ -77,16 +82,6 @@
     { 23  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Benutzer-ID-Filter;
                                                               ENU=User ID Filter] }
-    { 24  ;   ;Pending Tasks       ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("User Task" WHERE (Assigned To User Name=FIELD(User ID Filter),
-                                                                                        Percent Complete=FILTER(<>100)));
-                                                   CaptionML=[DEU=Ausstehende Aufgaben;
-                                                              ENU=Pending Tasks] }
-    { 11000;  ;Open Phys. Invt. Orders;Integer    ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Phys. Inventory Order Header" WHERE (Status=CONST(Open)));
-                                                   CaptionML=[DEU=Inventuraufträge öffnen;
-                                                              ENU=Open Phys. Invt. Orders];
-                                                   Editable=No }
   }
   KEYS
   {

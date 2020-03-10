@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
       Location@1005 : Record 14;
       CompanyInfo@1006 : Record 79;
       ServMgtSetup@1014 : Record 5911;
-      Shippingagent@1007 : Record 5790;
+      ShippingAgentServices@1007 : Record 5790;
       BaseCalChange@1011 : Record 7601;
       CustCalChange@1001 : Record 7602;
       TempCustChange@1002 : TEMPORARY Record 7602;
@@ -62,8 +62,8 @@
             EXIT(Vendor."Base Calendar Code");
         SourceType::"Shipping Agent":
           BEGIN
-            IF Shippingagent.GET(SourceCode,AdditionalSourceCode) THEN
-              EXIT(Shippingagent."Base Calendar Code");
+            IF ShippingAgentServices.GET(SourceCode,AdditionalSourceCode) THEN
+              EXIT(ShippingAgentServices."Base Calendar Code");
 
             IF CompanyInfo.GET THEN
               EXIT(CompanyInfo."Base Calendar Code");
@@ -82,6 +82,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetMaxDate@16() : Date;
     VAR
       Date@1000 : Record 2000000007;
@@ -220,7 +221,8 @@
           WhereUsedBaseCalendar.INIT;
           WhereUsedBaseCalendar."Base Calendar Code" := BaseCalendarCode;
           WhereUsedBaseCalendar."Source Type" := WhereUsedBaseCalendar."Source Type"::Company;
-          WhereUsedBaseCalendar."Source Name" := CompanyInfo.Name;
+          WhereUsedBaseCalendar."Source Name" :=
+            COPYSTR(CompanyInfo.Name,1,MAXSTRLEN(WhereUsedBaseCalendar."Source Name"));
           WhereUsedBaseCalendar."Customized Changes Exist" :=
             CustomizedChangesExist(
               WhereUsedBaseCalendar."Source Type"::Company,'','',BaseCalendarCode);
@@ -235,7 +237,8 @@
           WhereUsedBaseCalendar."Base Calendar Code" := BaseCalendarCode;
           WhereUsedBaseCalendar."Source Type" := WhereUsedBaseCalendar."Source Type"::Customer;
           WhereUsedBaseCalendar."Source Code" := Customer."No.";
-          WhereUsedBaseCalendar."Source Name" := Customer.Name;
+          WhereUsedBaseCalendar."Source Name" :=
+            COPYSTR(Customer.Name,1,MAXSTRLEN(WhereUsedBaseCalendar."Source Name"));
           WhereUsedBaseCalendar."Customized Changes Exist" :=
             CustomizedChangesExist(
               WhereUsedBaseCalendar."Source Type"::Customer,Customer."No.",'',BaseCalendarCode);
@@ -250,7 +253,8 @@
           WhereUsedBaseCalendar."Base Calendar Code" := BaseCalendarCode;
           WhereUsedBaseCalendar."Source Type" := WhereUsedBaseCalendar."Source Type"::Vendor;
           WhereUsedBaseCalendar."Source Code" := Vendor."No.";
-          WhereUsedBaseCalendar."Source Name" := Vendor.Name;
+          WhereUsedBaseCalendar."Source Name" :=
+            COPYSTR(Vendor.Name,1,MAXSTRLEN(WhereUsedBaseCalendar."Source Name"));
           WhereUsedBaseCalendar."Customized Changes Exist" :=
             CustomizedChangesExist(
               WhereUsedBaseCalendar."Source Type"::Vendor,Vendor."No.",'',BaseCalendarCode);
@@ -265,29 +269,31 @@
           WhereUsedBaseCalendar."Base Calendar Code" := BaseCalendarCode;
           WhereUsedBaseCalendar."Source Type" := WhereUsedBaseCalendar."Source Type"::Location;
           WhereUsedBaseCalendar."Source Code" := Location.Code;
-          WhereUsedBaseCalendar."Source Name" := Location.Name;
+          WhereUsedBaseCalendar."Source Name" :=
+            COPYSTR(Location.Name,1,MAXSTRLEN(WhereUsedBaseCalendar."Source Name"));
           WhereUsedBaseCalendar."Customized Changes Exist" :=
             CustomizedChangesExist(
               WhereUsedBaseCalendar."Source Type"::Location,Location.Code,'',BaseCalendarCode);
           WhereUsedBaseCalendar.INSERT;
         UNTIL Location.NEXT = 0;
 
-      Shippingagent.RESET;
-      Shippingagent.SETRANGE("Base Calendar Code",BaseCalendarCode);
-      IF Shippingagent.FINDSET THEN
+      ShippingAgentServices.RESET;
+      ShippingAgentServices.SETRANGE("Base Calendar Code",BaseCalendarCode);
+      IF ShippingAgentServices.FINDSET THEN
         REPEAT
           WhereUsedBaseCalendar.INIT;
           WhereUsedBaseCalendar."Base Calendar Code" := BaseCalendarCode;
           WhereUsedBaseCalendar."Source Type" := WhereUsedBaseCalendar."Source Type"::"Shipping Agent";
-          WhereUsedBaseCalendar."Source Code" := Shippingagent."Shipping Agent Code";
-          WhereUsedBaseCalendar."Additional Source Code" := Shippingagent.Code;
-          WhereUsedBaseCalendar."Source Name" := Shippingagent.Description;
+          WhereUsedBaseCalendar."Source Code" := ShippingAgentServices."Shipping Agent Code";
+          WhereUsedBaseCalendar."Additional Source Code" := ShippingAgentServices.Code;
+          WhereUsedBaseCalendar."Source Name" :=
+            COPYSTR(ShippingAgentServices.Description,1,MAXSTRLEN(WhereUsedBaseCalendar."Source Name"));
           WhereUsedBaseCalendar."Customized Changes Exist" :=
             CustomizedChangesExist(
-              WhereUsedBaseCalendar."Source Type"::"Shipping Agent",Shippingagent."Shipping Agent Code",
-              Shippingagent.Code,BaseCalendarCode);
+              WhereUsedBaseCalendar."Source Type"::"Shipping Agent",ShippingAgentServices."Shipping Agent Code",
+              ShippingAgentServices.Code,BaseCalendarCode);
           WhereUsedBaseCalendar.INSERT;
-        UNTIL Shippingagent.NEXT = 0;
+        UNTIL ShippingAgentServices.NEXT = 0;
 
       IF ServMgtSetup.GET THEN
         IF ServMgtSetup."Base Calendar Code" = BaseCalendarCode THEN BEGIN
@@ -382,6 +388,11 @@
         OnCalcDateBOCOnAfterGetCalendarCodes(
           FirstSourceType,FirstSourceCode,FirstAddCode,FirstCalCode,
           SecondSourceType,SecondSourceCode,SecondAddCode,SecondCalCode);
+      END;
+
+      IF (OldSourceType = 0) AND (OldSourceCode = '') AND (OldAdditionalSourceCode = '') AND (OldCalendarCode = '') THEN BEGIN
+        TempCustChange.RESET;
+        TempCustChange.DELETEALL;
       END;
 
       EVALUATE(DateFormula,OrgDateExpression);
@@ -491,6 +502,7 @@
     BEGIN
     END;
 
+    [External]
     PROCEDURE DeleteCustomizedBaseCalendarData@18(SourceType@1004 : Option;SourceCode@1003 : Code[20]);
     VAR
       CustomizedCalendarChange@1002 : Record 7602;
@@ -510,6 +522,7 @@
       WhereUsedBaseCalendar.DELETEALL;
     END;
 
+    [External]
     PROCEDURE RenameCustomizedBaseCalendarData@17(SourceType@1004 : Option;SourceCode@1003 : Code[20];xSourceCode@1005 : Code[20]);
     VAR
       CustomizedCalendarChange@1002 : Record 7602;
@@ -579,6 +592,7 @@
         UNTIL TempWhereUsedBaseCalendar.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE ReverseDateFormula@27(VAR ReversedDateFormula@1001 : DateFormula;DateFormula@1000 : DateFormula);
     VAR
       DateFormulaAsText@1002 : Text;

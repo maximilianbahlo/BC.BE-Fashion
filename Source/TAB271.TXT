@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,7 @@
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
     { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 7   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 11  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
                                                    CaptionML=[DEU=Währungscode;
@@ -161,11 +161,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5157802;;Pmt. Import Entry No.;Integer      ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Imp. Zahlungsbeleg;
-                                                              ENU=Pmt. Import Entry No.];
-                                                   Description=EA;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -283,16 +278,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

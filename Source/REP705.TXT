@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -240,6 +240,7 @@
       ProjectedAvailableBalCaptionLbl@9127 : TextConst 'DEU=Verfügbarkeitssaldo;ENU=Projected Available Balance';
       ReorderCaptionLbl@8014 : TextConst 'DEU=Wiederbeschaffung;ENU=Reorder';
 
+    [External]
     PROCEDURE CalcNeed@1(Item@1000 : Record 27;LocationFilter@1001 : Text[250];VariantFilter@1002 : Text[250];ReorderPoint@1003 : Decimal);
     BEGIN
       WITH Item DO BEGIN
@@ -292,6 +293,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewUseStockkeepingUnit@1000 : Boolean);
     BEGIN
       UseStockkeepingUnit := NewUseStockkeepingUnit;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.11.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,8 @@
       TempJnlBatchName@1010 : Code[10];
 
     LOCAL PROCEDURE Code@1();
+    VAR
+      HideDialog@1000 : Boolean;
     BEGIN
       WITH ItemJnlLine DO BEGIN
         ItemJnlTemplate.GET("Journal Template Name");
@@ -40,21 +42,22 @@
         IF ItemJnlTemplate.Recurring AND (GETFILTER("Posting Date") <> '') THEN
           FIELDERROR("Posting Date",Text000);
 
-        IF NOT CONFIRM(Text001,FALSE) THEN
-          EXIT;
+        HideDialog := FALSE;
+        OnBeforePostJournalBatch(ItemJnlLine,HideDialog);
+        IF NOT HideDialog THEN
+          IF NOT CONFIRM(Text001,FALSE) THEN
+            EXIT;
 
         TempJnlBatchName := "Journal Batch Name";
 
         ItemJnlPostBatch.RUN(ItemJnlLine);
 
         IF ItemReg.GET(ItemJnlPostBatch.GetItemRegNo) THEN BEGIN
-          COMMIT; //BEDAV TK 16.10.2016 Ticket 559
           ItemReg.SETRECFILTER;
           REPORT.RUN(ItemJnlTemplate."Posting Report ID",FALSE,FALSE,ItemReg);
         END;
 
         IF WhseReg.GET(ItemJnlPostBatch.GetWhseRegNo) THEN BEGIN
-          COMMIT; //BEDAV TK 16.10.2016 Ticket 559
           WhseReg.SETRECFILTER;
           REPORT.RUN(ItemJnlTemplate."Whse. Register Report ID",FALSE,FALSE,WhseReg);
         END;
@@ -83,10 +86,12 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostJournalBatch@3(VAR ItemJournalLine@1000 : Record 83;VAR HideDialog@1001 : Boolean);
     BEGIN
-    {
-      BEDAV TK 16.10.2016 Ticket 559
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

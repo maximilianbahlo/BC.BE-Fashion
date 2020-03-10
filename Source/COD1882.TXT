@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,6 @@
       VATRegNoSrvConfig@1006 : Record 248;
       GraphMailSetup@1007 : Record 407;
       SMTPMailSetup@1008 : Record 409;
-      MSPayPalStandardAccount@1009 : Record 7860;
       CRMConnectionSetup@1011 : Record 5330;
       ServiceConnection@1012 : Record 1400;
       MarketingSetup@1013 : Record 5079;
@@ -57,9 +56,6 @@
 
         SMTPMailSetup.CHANGECOMPANY(CompanyToBlock);
         SMTPMailSetup.MODIFYALL("SMTP Server",'');
-
-        MSPayPalStandardAccount.CHANGECOMPANY(CompanyToBlock);
-        MSPayPalStandardAccount.MODIFYALL(Enabled,FALSE);
 
         CRMConnectionSetup.CHANGECOMPANY(CompanyToBlock);
         CRMConnectionSetup.MODIFYALL("Is Enabled",FALSE);

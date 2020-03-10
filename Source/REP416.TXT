@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -333,7 +333,6 @@
 
                                PurchLineArch.SETRANGE("Line No.",0,PurchLineArch."Line No.");
                                SETRANGE(Number,1,PurchLineArch.COUNT);
-                               CurrReport.CREATETOTALS(PurchLineArch."Line Amount",PurchLineArch."Inv. Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -602,9 +601,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -766,7 +762,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text007 + Text008
@@ -975,14 +972,6 @@
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 PrepmtInvBuf.Amount,PrepmtInvBuf."Amount Incl. VAT",
-                                 PrepmtVATAmountLine."Line Amount",PrepmtVATAmountLine."VAT Base",
-                                 PrepmtVATAmountLine."VAT Amount",
-                                 PrepmtLineAmount);
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   IF Number = 1 THEN BEGIN
                                     IF NOT PrepmtInvBuf.FIND('-') THEN
@@ -1330,10 +1319,10 @@
       CurrExchRate@1054 : Record 330;
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1020 : Codeunit 368;
-      VendAddr@1021 : ARRAY [8] OF Text[50];
-      ShipToAddr@1022 : ARRAY [8] OF Text[50];
-      CompanyAddr@1023 : ARRAY [8] OF Text[50];
-      BuyFromAddr@1024 : ARRAY [8] OF Text[50];
+      VendAddr@1021 : ARRAY [8] OF Text[100];
+      ShipToAddr@1022 : ARRAY [8] OF Text[100];
+      CompanyAddr@1023 : ARRAY [8] OF Text[100];
+      BuyFromAddr@1024 : ARRAY [8] OF Text[100];
       PurchaserText@1025 : Text[30];
       VATNoText@1026 : Text[80];
       ReferenceText@1027 : Text[80];

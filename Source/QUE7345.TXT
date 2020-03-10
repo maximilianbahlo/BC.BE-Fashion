@@ -1,0 +1,60 @@
+﻿OBJECT Query 7345 Avail Qty. (Base) In QC Bins
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verfügbare Mge. (Basis) in QK-Lagerplätzen;
+               ENU=Avail Qty. (Base) In QC Bins];
+  }
+  ELEMENTS
+  {
+    { 9   ;0   ;DataItem;                    ;
+               DataItemTable=Table14;
+               DataItemTableFilter=Directed Put-away and Pick=CONST(Yes) }
+
+    { 1   ;1   ;DataItem;                    ;
+               DataItemTable=Table7312;
+               DataItemLink=Location Code=Location.Code;
+               DataItemLinkType=Exclude Row If No Match }
+
+    { 2   ;2   ;Column  ;                    ;
+               DataSource=Location Code }
+
+    { 3   ;2   ;Filter  ;                    ;
+               DataSource=Item No. }
+
+    { 4   ;2   ;Filter  ;                    ;
+               DataSource=Variant Code }
+
+    { 5   ;2   ;Column  ;                    ;
+               DataSource=Bin Type Code }
+
+    { 6   ;2   ;Column  ;                    ;
+               ColumnFilter=Sum_Qty_Base=FILTER(>0);
+               DataSource=Qty. (Base);
+               MethodType=Totals;
+               Method=Sum }
+
+    { 7   ;2   ;DataItem;                    ;
+               DataItemTable=Table7303;
+               DataItemTableFilter=Receive=CONST(No),
+                                   Ship=CONST(No),
+                                   Pick=CONST(No),
+                                   Put Away=CONST(No);
+               DataItemLink=Code=Warehouse_Entry."Bin Type Code";
+               DataItemLinkType=Exclude Row If No Match }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

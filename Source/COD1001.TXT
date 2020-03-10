@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -91,6 +91,7 @@
       JobUsageLink.Create(JobPlanningLine,JobLedgerEntry);
     END;
 
+    [External]
     PROCEDURE PostInvoiceContractLine@14(SalesHeader@1006 : Record 36;SalesLine@1000 : Record 37);
     VAR
       Job@1003 : Record 167;
@@ -165,6 +166,8 @@
             JobPlanningLineInvoice.MODIFY;
           END;
       END;
+
+      OnBeforeJobPlanningLineUpdateQtyToInvoice(SalesHeader,SalesLine,JobPlanningLine,JobPlanningLineInvoice,JobLedgEntryNo);
 
       JobPlanningLine.UpdateQtyToInvoice;
       JobPlanningLine.MODIFY;
@@ -248,6 +251,7 @@
       EXIT(TotalPrice - ROUND(TotalPrice * JobPlanningLine."Line Discount %" / 100,0.01));
     END;
 
+    [External]
     PROCEDURE PostGenJnlLine@1(GenJnlLine@1000 : Record 81;GLEntry@1002 : Record 17);
     VAR
       JobJnlLine@1001 : Record 210;
@@ -364,7 +368,13 @@
     VAR
       Item@1003 : Record 27;
       Job@1007 : Record 167;
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckItemQuantityPurchCredit(PurchaseHeader,PurchaseLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       Job.GET(PurchaseLine."Job No.");
       IF Job.GetQuantityAvailable(PurchaseLine."No.",PurchaseLine."Location Code",PurchaseLine."Variant Code",0,2) <
          -PurchaseLine."Return Qty. to Ship (Base)"
@@ -377,6 +387,8 @@
 
     [External]
     PROCEDURE PostPurchaseGLAccounts@5(TempInvoicePostBuffer@1000 : TEMPORARY Record 49;GLEntryNo@1001 : Integer);
+    VAR
+      IsHandled@1002 : Boolean;
     BEGIN
       WITH TempPurchaseLineJob DO BEGIN
         RESET;
@@ -392,8 +404,10 @@
             TempJobJournalLine.SETRANGE("Line No.","Line No.");
             TempJobJournalLine.FINDFIRST;
             JobJnlPostLine.SetGLEntryNo(GLEntryNo);
-            OnPostPurchaseGLAccountsOnBeforeJobJnlPostLine(TempJobJournalLine,TempPurchaseLineJob);
-            JobJnlPostLine.RunWithCheck(TempJobJournalLine);
+            IsHandled := FALSE;
+            OnPostPurchaseGLAccountsOnBeforeJobJnlPostLine(TempJobJournalLine,TempPurchaseLineJob,IsHandled);
+            IF NOT IsHandled THEN
+              JobJnlPostLine.RunWithCheck(TempJobJournalLine);
           UNTIL NEXT = 0;
           DELETEALL;
         END;
@@ -452,6 +466,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckItemQuantityPurchCredit@25(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeJobPlanningLineUpdateQtyToInvoice@20(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;VAR JobPlanningLine@1002 : Record 1003;VAR JobPlanningLineInvoice@1003 : Record 1022;JobLedgerEntryNo@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforePostInvoiceContractLine@16(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
     BEGIN
     END;
@@ -472,7 +496,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPostPurchaseGLAccountsOnBeforeJobJnlPostLine@18(VAR JobJournalLine@1000 : Record 210;PurchaseLine@1001 : Record 39);
+    LOCAL PROCEDURE OnPostPurchaseGLAccountsOnBeforeJobJnlPostLine@18(VAR JobJournalLine@1000 : Record 210;PurchaseLine@1001 : Record 39;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

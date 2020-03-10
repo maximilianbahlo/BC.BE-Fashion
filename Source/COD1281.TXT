@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,12 +33,17 @@
       SourceName@1001 : Text;
     BEGIN
       CurrExchRateUpdateSetup.SETRANGE(Enabled,TRUE);
-      IF NOT CurrExchRateUpdateSetup.FINDFIRST THEN
+
+      IF CurrExchRateUpdateSetup.FINDSET THEN
+        REPEAT
+          GetCurrencyExchangeData(CurrExchRateUpdateSetup,ResponseInStream,SourceName);
+          UpdateCurrencyExchangeRates(CurrExchRateUpdateSetup,ResponseInStream,SourceName);
+        UNTIL CurrExchRateUpdateSetup.NEXT = 0
+      ELSE
         ERROR(NoSyncCurrencyExchangeRatesSetupErr);
-      GetCurrencyExchangeData(CurrExchRateUpdateSetup,ResponseInStream,SourceName);
-      UpdateCurrencyExchangeRates(CurrExchRateUpdateSetup,ResponseInStream,SourceName);
     END;
 
+    [Internal]
     PROCEDURE UpdateCurrencyExchangeRates@6(CurrExchRateUpdateSetup@1003 : Record 1650;CurrencyExchRatesDataInStream@1000 : InStream;SourceName@1004 : Text);
     VAR
       DataExch@1002 : Record 1220;
@@ -159,6 +164,7 @@
     BEGIN
     END;
 
+    [External]
     PROCEDURE OpenCurrencyExchangeRatesPageFromNotification@4(Notification@1000 : Notification);
     VAR
       CurrencyExchangeRate@1001 : Record 330;
@@ -169,6 +175,7 @@
       PAGE.RUNMODAL(PAGE::"Currency Exchange Rates",CurrencyExchangeRate);
     END;
 
+    [External]
     PROCEDURE DisableMissingExchangeRatesNotification@7(Notification@1000 : Notification);
     VAR
       MyNotifications@1001 : Record 1518;
@@ -218,6 +225,7 @@
       PAGE.RUNMODAL(PAGE::"Currency Exchange Rates",CurrencyExchangeRate);
     END;
 
+    [External]
     PROCEDURE GetMissingExchangeRatesNotificationID@24() : GUID;
     BEGIN
       EXIT('911e69ab-73a1-4e08-931b-cf21f0d118f2');

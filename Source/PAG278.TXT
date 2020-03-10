@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -56,6 +56,12 @@
                 ApplicationArea=#Jobs;
                 SourceExpr="Creation Date" }
 
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Posten im Buch.-Blatt gebucht haben.;
+                           ENU=Specifies the time on which you posted the entries in the journal.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Creation Time" }
+
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im Änderungsprotokoll).;
                            ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
@@ -90,11 +96,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

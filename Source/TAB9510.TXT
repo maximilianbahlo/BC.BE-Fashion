@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
     VAR
       ParameterNotSupportedErr@1001 : TextConst 'DEU=Berichtsausnutzung wird nicht unterstützt.;ENU=Report usage is not supported.';
 
+    [External]
     PROCEDURE GetEntryWithReportUsage@2(DocumentNo@1002 : Code[20];ReportUsage@1001 : Integer;ParameterType@1000 : Option) : Boolean;
     VAR
       ReportSelections@1004 : Record 77;
@@ -53,6 +54,7 @@
       EXIT(GET(DocumentNo,DocumentType,ParameterType));
     END;
 
+    [External]
     PROCEDURE GetParameterValue@1() : Text;
     BEGIN
       CALCFIELDS("Parameter BLOB");
@@ -62,6 +64,7 @@
       EXIT("Parameter Value");
     END;
 
+    [External]
     PROCEDURE SaveParameterValue@3(DocumentNo@1000 : Code[20];DocumentType@1001 : Integer;ParameterType@1002 : Option;ParameterValue@1003 : Text);
     VAR
       ParameterAlreadyExists@1004 : Boolean;
@@ -87,6 +90,7 @@
         INSERT;
     END;
 
+    [External]
     PROCEDURE SaveParameterValueWithReportUsage@5(DocumentNo@1000 : Code[20];ReportUsage@1001 : Integer;ParameterType@1002 : Option;ParameterValue@1003 : Text);
     VAR
       ReportSelections@1005 : Record 77;

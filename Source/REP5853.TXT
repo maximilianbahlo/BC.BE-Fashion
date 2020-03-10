@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -117,11 +117,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetCopyToWksh@3(ToStdCostWkshName2@1001 : Code[10]);
     BEGIN
       ToStdCostWkshName := ToStdCostWkshName2;
     END;
 
+    [External]
     PROCEDURE Initialize@1(FromStdCostWkshName2@1000 : Code[10];ToStdCostWkshName2@1004 : Code[10];NoMessage2@1010 : Boolean);
     BEGIN
       FromStdCostWkshName.Name := FromStdCostWkshName2;

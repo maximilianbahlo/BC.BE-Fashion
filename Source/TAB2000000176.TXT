@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
@@ -23,6 +23,8 @@
                                                               ENU=Name] }
     { 4   ;   ;Content             ;BLOB          ;CaptionML=[DEU=Inhalt;
                                                               ENU=Content] }
+    { 5   ;   ;Hash                ;Text64        ;CaptionML=[DEU=Hash;
+                                                              ENU=Hash] }
   }
   KEYS
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -296,11 +296,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -313,7 +315,7 @@
       CurrentLocationCode@1006 : Code[10];
       CurrentJnlBatchName@1002 : Code[10];
       BinCode@1008 : Code[20];
-      ItemDescription@1000 : Text[50];
+      ItemDescription@1000 : Text[100];
       UOMDescription@1007 : Text[50];
       OpenedFromBatch@1001 : Boolean;
 

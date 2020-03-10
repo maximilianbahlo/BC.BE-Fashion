@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,8 +33,8 @@
       OSynchTypeConversion@1017 : Codeunit 5302;
       OSynchDeletionMgt@1016 : Codeunit 5303;
       OSynchOutlookMgt@1005 : Codeunit 5304;
-      XMLTextReader@1001 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
-      ErrorLogXMLWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
+      XMLTextReader@1001 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
+      ErrorLogXMLWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
       EntityRecID@1006 : RecordID;
       OSynchActionType@1002 : 'Insert,Modify,Delete,Undefined';
       StartDateTime@1037 : DateTime;
@@ -53,8 +53,7 @@
       Text009@1021 : TextConst 'DEU=Ein Outlook-Eintrag der %1-Einheit kann nicht synchronisiert werden, weil ein Konflikt aufgetreten ist, der nicht protokolliert werden konnte. Wenden Sie sich an den Systemadministrator, um die Synchronisierungseinstellungen zu ändern.;ENU=An Outlook item of the %1 entity cannot be synchronized because a conflict occurred that could not be logged. Please contact your system administrator to change your synchronization settings.';
       Text010@1010 : TextConst 'DEU=Ein Outlook-Eintrag kann nicht synchronisiert werden, weil das %1-Feld der %2-Sammlung in der %3-Einheit nicht verarbeitet werden kann. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=An Outlook item cannot be synchronized because the %1 field of the %2 collection in the %3 entity cannot be processed. Try again later and if the problem persists contact your system administrator.';
 
-    [External]
-    PROCEDURE SetGlobalParameters@5(VAR OSynchEntityIn@1006 : Record 5300;VAR OSynchUserSetupIn@1002 : Record 5305;VAR ErrorConflictBufferIn@1009 : TEMPORARY Record 5302;VAR XMLTextReaderIn@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";VAR ErrorLogXMLWriterIn@1008 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";RootIteratorIn@1001 : Text[38];OSynchActionTypeIn@1005 : Integer;SearchRecID@1004 : Code[250];ContainerIn@1003 : Text;OEntryIDHashIn@1007 : Text[32];StartDateTimeIn@1010 : DateTime;SkipCheckForConflictsIn@1011 : Boolean);
+    PROCEDURE SetGlobalParameters@5(VAR OSynchEntityIn@1006 : Record 5300;VAR OSynchUserSetupIn@1002 : Record 5305;VAR ErrorConflictBufferIn@1009 : TEMPORARY Record 5302;VAR XMLTextReaderIn@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";VAR ErrorLogXMLWriterIn@1008 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";RootIteratorIn@1001 : Text[38];OSynchActionTypeIn@1005 : Integer;SearchRecID@1004 : Code[250];ContainerIn@1003 : Text;OEntryIDHashIn@1007 : Text[32];StartDateTimeIn@1010 : DateTime;SkipCheckForConflictsIn@1011 : Boolean);
     BEGIN
       OSynchEntity := OSynchEntityIn;
       OSynchUserSetup := OSynchUserSetupIn;
@@ -695,6 +694,7 @@
           ProcessCollectiosBuffer(CollectionElementsBuffer,CollectionsBuffer,CollectionTableID);
     END;
 
+    [External]
     PROCEDURE ProcessCollectiosBuffer@18(VAR CollectionElementsBuffer@1005 : Record 5302;CollectionsBuffer@1000 : RecordRef;TableID@1001 : Integer);
     VAR
       CollectionRecRef@1002 : RecordRef;
@@ -1229,6 +1229,7 @@
       XMLTextReader.RemoveIterator(ElementChildIterator);
     END;
 
+    [External]
     PROCEDURE CheckEntityIdentity@12(RecID@1000 : RecordID;SynchEntityCode@1001 : Code[10]) : Boolean;
     VAR
       OSynchEntity1@1003 : Record 5300;
@@ -1252,6 +1253,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CheckUserSettingsForConflicts@13(VAR SynchRecRef@1004 : RecordRef;TableID@1003 : Integer);
     VAR
       OSynchFilter@1001 : Record 5303;
@@ -1276,6 +1278,7 @@
       TempRecRef.CLOSE;
     END;
 
+    [External]
     PROCEDURE CheckKeyField@14(TableID@1000 : Integer;FieldID@1001 : Integer) : Boolean;
     VAR
       CheckRecordRef@1002 : RecordRef;
@@ -1328,6 +1331,7 @@
       IsConflict := IsConflictDetected(ChangeLogEntry,SynchRecRef,RecID.TABLENO);
     END;
 
+    [External]
     PROCEDURE IsConflictDetected@4(VAR ChangeLogEntry@1000 : Record 405;SynchRecRef@1009 : RecordRef;TableNo@1003 : Integer) IsConflict : Boolean;
     VAR
       OutlookSynchField@1001 : Record 5304;
@@ -1456,6 +1460,7 @@
         UNTIL TempChangeLogEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE FindEntityElementBySearchField@11(SynchEntityCode@1000 : Code[10];ElementNo@1004 : Integer;EntityRecRef@1013 : RecordRef;TemplateEntityElementRecRef@1001 : RecordRef;VAR RecID@1006 : RecordID);
     VAR
       OSynchEntityElement1@1014 : Record 5301;
@@ -1622,6 +1627,7 @@
       ChangeLogEntry.SETRANGE("Field No.");
     END;
 
+    [External]
     PROCEDURE OneToOneRelation@17(VAR OSynchFilter@1000 : Record 5303) : Boolean;
     VAR
       RecRef@1001 : RecordRef;

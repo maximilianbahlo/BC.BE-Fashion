@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -185,6 +185,7 @@
       AssemblyContainsProdBOM@1005 : Boolean;
       CalcMfgItems@1006 : Boolean;
       IsHandled@1007 : Boolean;
+      ShowStrMenu@1010 : Boolean;
     BEGIN
       Item.GET(ItemNo);
       IsHandled := FALSE;
@@ -197,7 +198,10 @@
       ELSE
         IF NOT Item.IsMfgItem THEN
           EXIT;
-      IF NOT NewUseAssemblyList OR (Depth > 1) THEN
+
+      ShowStrMenu := NOT NewUseAssemblyList OR (Depth > 1);
+      OnCalcItemOnBeforeShowStrMenu(Item,ShowStrMenu,NewCalcMultiLevel);
+      IF ShowStrMenu THEN
         CASE STRMENU(Text001,1,Instruction) OF
           0:
             EXIT;
@@ -880,7 +884,7 @@
     END;
 
     [External]
-    PROCEDURE CalcRtngLineCost@35(RtngLine@1000 : Record 99000764;MfgItemQtyBase@1009 : Decimal;VAR SLCap@1012 : Decimal;VAR SLSub@1011 : Decimal;VAR SLCapOvhd@1010 : Decimal);
+    PROCEDURE CalcRtngLineCost@35(RoutingLine@1000 : Record 99000764;MfgItemQtyBase@1009 : Decimal;VAR SLCap@1012 : Decimal;VAR SLSub@1011 : Decimal;VAR SLCapOvhd@1010 : Decimal);
     VAR
       WorkCenter@1002 : Record 99000754;
       CostCalculationMgt@1013 : Codeunit 5836;
@@ -891,7 +895,7 @@
       CostTime@1004 : Decimal;
       UnitCostCalculation@1003 : Option;
     BEGIN
-      WITH RtngLine DO BEGIN
+      WITH RoutingLine DO BEGIN
         IF (Type = Type::"Work Center") AND ("No." <> '') THEN
           WorkCenter.GET("No.");
 
@@ -912,6 +916,8 @@
           IncrCost(SLCap,DirUnitCost,CostTime);
         IncrCost(SLCapOvhd,CostCalcMgt.CalcOvhdCost(DirUnitCost,IndirCostPct,OvhdRate,1),CostTime);
       END;
+
+      OnAfterCalcRtngLineCost(RoutingLine,MfgItemQtyBase,SLCap,SLSub,SLCapOvhd);
     END;
 
     LOCAL PROCEDURE TestRtngVersionIsCertified@32(RtngVersionCode@1002 : Code[20];RtngHeader@1001 : Record 99000763);
@@ -926,12 +932,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCalcRtngLineCost@39(RoutingLine@1004 : Record 99000764;MfgItemQtyBase@1003 : Decimal;VAR SLCap@1002 : Decimal;VAR SLSub@1001 : Decimal;VAR SLCapOvhd@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCalcItems@36(VAR Item@1000 : Record 27);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCalcItem@37(VAR Item@1000 : Record 27;UseAssemblyList@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcItemOnBeforeShowStrMenu@38(VAR Item@1000 : Record 27;VAR ShowStrMenu@1001 : Boolean;VAR NewCalcMultiLevel@1002 : Boolean);
     BEGIN
     END;
 

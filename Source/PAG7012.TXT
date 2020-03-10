@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.03;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,8 +31,10 @@
                       ToolTipML=[DEU=Wählen Sie Preise aus, und klicken Sie auf "OK", um diese zur Kreditorennr. zu kopieren.;
                                  ENU=Select prices and press OK to copy them to Vendor No.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsLookupMode;
                       Image=Copy;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  CopyPrices;
                                  CurrPage.UPDATE;
@@ -140,7 +142,8 @@
                 ToolTipML=[DEU=Gibt den Währungscode des Einkaufspreises an.;
                            ENU=Specifies the currency code of the purchase price.];
                 ApplicationArea=#Suite;
-                SourceExpr="Currency Code" }
+                SourceExpr="Currency Code";
+                Visible=FALSE }
 
     { 16  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
@@ -172,27 +175,17 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ending Date" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Colour Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Colour Desription" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -218,6 +211,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetRecFilters@1();
     BEGIN
       IF VendNoFilter <> '' THEN
@@ -245,7 +239,7 @@
     VAR
       ObjTransl@1000 : Record 377;
       SourceTableName@1002 : Text[250];
-      Description@1001 : Text[50];
+      Description@1001 : Text[100];
     BEGIN
       GetRecFilters;
 
@@ -281,6 +275,7 @@
       SetRecFilters;
     END;
 
+    [External]
     PROCEDURE CheckFilters@4(TableNo@1000 : Integer;FilterTxt@1001 : Text);
     VAR
       FilterRecordRef@1002 : RecordRef;
@@ -319,19 +314,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetSelectionFilter@5(VAR PurchasePrice@1001 : Record 7012);
     BEGIN
       CurrPage.SETSELECTIONFILTER(PurchasePrice);
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV USC 01.06.16 - ItemVariant_GT ausgebaut
-                         - Feld "Colour Description" eingebaut
-      BEDAV USC 28.12.16 - "Currency Code" Visibile auf <TRUE> geändert
-    }
     END.
   }
 }

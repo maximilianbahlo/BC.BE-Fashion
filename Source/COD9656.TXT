@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,8 +15,7 @@
   CODE
   {
 
-    [External]
-    PROCEDURE ViewLog@2(IReportChangeLogCollection@1000 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection");
+    PROCEDURE ViewLog@2(IReportChangeLogCollection@1000 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection");
     VAR
       TempReportLayoutUpdateLog@1003 : TEMPORARY Record 9656;
     BEGIN
@@ -24,10 +23,10 @@
         PAGE.RUNMODAL(PAGE::"Report Layout Update Log",TempReportLayoutUpdateLog);
     END;
 
-    LOCAL PROCEDURE ApplyLogEntriesToTableData@1(VAR TempReportLayoutUpdateLog@1000 : TEMPORARY Record 9656;IReportChangeLogCollection@1001 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection") : Integer;
+    LOCAL PROCEDURE ApplyLogEntriesToTableData@1(VAR TempReportLayoutUpdateLog@1000 : TEMPORARY Record 9656;IReportChangeLogCollection@1001 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection") : Integer;
     VAR
-      IReportChangeLog@1002 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLog";
-      LogCollection@1003 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.ReportChangeLogCollection";
+      IReportChangeLog@1002 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLog";
+      LogCollection@1003 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.ReportChangeLogCollection";
       intValue@1004 : Integer;
       startValue@1005 : Integer;
     BEGIN

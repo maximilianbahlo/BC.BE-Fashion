@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -113,7 +113,7 @@
       { 1102601030;2 ;Action    ;
                       CaptionML=[DEU=Rücklieferungen;
                                  ENU=Return Shipments];
-                      ToolTipML=[DEU=Öffnet die gebuchten Rücklieferungen zu diesem Auftrag.;
+                      ToolTipML=[DEU=Öffnet die gebuchten Rücklieferungen zu dieser Bestellung.;
                                  ENU=Open the posted return shipments related to this order.];
                       ApplicationArea=#PurchReturnOrder;
                       RunObject=Page 6652;
@@ -126,7 +126,7 @@
       { 1102601031;2 ;Action    ;
                       CaptionML=[DEU=&Gutschriften;
                                  ENU=Cred&it Memos];
-                      ToolTipML=[DEU=Zeigt eine Liste laufender Verkaufsgutschriften für den Auftrag an.;
+                      ToolTipML=[DEU=Zeigt eine Liste laufender Einkaufsgutschriften für die Bestellung an.;
                                  ENU=View a list of ongoing credit memos for the order.];
                       ApplicationArea=#PurchReturnOrder;
                       RunObject=Page 147;
@@ -750,11 +750,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,9 +67,10 @@
       Loaner@1001 : Record 5913;
       LoanerEntry@1002 : Record 5914;
       ServLogMgt@1003 : Codeunit 5906;
+      ConfirmManagement@1004 : Codeunit 27;
     BEGIN
       IF ServItemLine."Loaner No." <> '' THEN BEGIN
-        IF NOT CONFIRM(Text005,TRUE,ServItemLine."Loaner No.") THEN
+        IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text005,ServItemLine."Loaner No."),TRUE) THEN
           EXIT;
         LoanerEntry.RESET;
         LoanerEntry.SETCURRENTKEY("Document Type","Document No.","Loaner No.",Lent);
@@ -101,12 +102,13 @@
       LoanerEntry@1002 : Record 5914;
       ServShptHeader@1004 : Record 5990;
       ServLogMgt@1003 : Codeunit 5906;
+      ConfirmManagement@1001 : Codeunit 27;
     BEGIN
       WITH ServShipmentItemLine DO
         IF "Loaner No." = '' THEN
           ERROR(Text004,"No.","Line No.");
 
-      IF NOT CONFIRM(Text005,TRUE,ServShipmentItemLine."Loaner No.") THEN
+      IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text005,ServShipmentItemLine."Loaner No."),TRUE) THEN
         EXIT;
       ServShptHeader.GET(ServShipmentItemLine."No.");
       LoanerEntry.RESET;
@@ -165,6 +167,7 @@
       LoanerEntry@1001 : Record 5914;
       ServShptItemLine@1004 : Record 5989;
       ServShptHeader@1003 : Record 5990;
+      ConfirmManagement@1005 : Codeunit 27;
     BEGIN
       WITH Loaner DO
         IF Lent THEN BEGIN
@@ -186,7 +189,7 @@
                 ServShptItemLine.GET(ServShptHeader."No.",LoanerEntry."Service Item Line No.");
                 ReceiveLoanerShipment(ServShptItemLine);
               END ELSE
-                IF CONFIRM(Text006,FALSE,LoanerEntry."Document No.") THEN BEGIN
+                IF ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text006,LoanerEntry."Document No."),TRUE) THEN BEGIN
                   // receive loaner anyway
                   LoanerEntry."Date Received" := WORKDATE;
                   LoanerEntry."Time Received" := TIME;

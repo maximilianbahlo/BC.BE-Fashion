@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -335,6 +335,7 @@
         ERROR(Text026);
     END;
 
+    [External]
     PROCEDURE SetGLBudgetName@3(NewToCostBudgetName@1000 : Code[10]);
     BEGIN
       ToCostBudgetName := NewToCostBudgetName;

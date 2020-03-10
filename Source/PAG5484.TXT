@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,10 @@
     PageType=API;
     EntitySetName=generalLedgerEntries;
     EntityName=generalLedgerEntry;
+    OnAfterGetRecord=BEGIN
+                       SetCalculatedFields;
+                     END;
+
   }
   CONTROLS
   {
@@ -103,6 +107,17 @@
                 ApplicationArea=#All;
                 SourceExpr="Credit Amount" }
 
+    { 3   ;2   ;Field     ;
+                Name=dimensions;
+                CaptionML=[@@@={Locked};
+                           DEU=Dimensions;
+                           ENU=Dimensions];
+                ToolTipML=[DEU=Gibt die Buch.-Blattzeilendimensionen an.;
+                           ENU=Specifies Journal Line Dimensions.];
+                ApplicationArea=#All;
+                SourceExpr=DimensionsJSON;
+                ODataEDMType=Collection(DIMENSION) }
+
     { 13  ;2   ;Field     ;
                 Name=lastModifiedDateTime;
                 CaptionML=[@@@={Locked};
@@ -114,6 +129,15 @@
   }
   CODE
   {
+    VAR
+      DimensionsJSON@1001 : Text;
+
+    LOCAL PROCEDURE SetCalculatedFields@6();
+    VAR
+      GraphMgtComplexTypes@1000 : Codeunit 5468;
+    BEGIN
+      DimensionsJSON := GraphMgtComplexTypes.GetDimensionsJSON("Dimension Set ID");
+    END;
 
     BEGIN
     END.

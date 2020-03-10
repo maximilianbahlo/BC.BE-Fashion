@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,20 @@
     SourceTable=Table5919;
     PageType=List;
     UsageCategory=Administration;
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 3       ;1   ;Action    ;
+                      Name=Import IRIS to Resolution Code;
+                      CaptionML=[DEU=IRIS in Lösungscode importieren;
+                                 ENU=Import IRIS to Resolution Code];
+                      ToolTipML=[DEU=Das internationale Reparaturcodierungssystem importieren, um Lösungscodes für Serviceartikel zu definieren.;
+                                 ENU=Import the International Repair Coding System to define resolution codes for service items.];
+                      ApplicationArea=#Service;
+                      RunObject=XMLport 5902;
+                      Image=Import }
+    }
   }
   CONTROLS
   {
@@ -39,11 +53,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

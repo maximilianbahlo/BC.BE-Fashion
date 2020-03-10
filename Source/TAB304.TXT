@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,11 +32,11 @@
     { 2   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
                                                    CaptionML=[DEU=Debitorennr.;
                                                               ENU=Customer No.] }
-    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 3   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 5   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 5   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -62,7 +62,7 @@
     { 12  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 13  ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+    { 13  ;   ;Contact             ;Text100       ;CaptionML=[DEU=Kontakt;
                                                               ENU=Contact] }
     { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
@@ -98,7 +98,7 @@
                                                               ENU=Interest Posted] }
     { 27  ;   ;Additional Fee Posted;Boolean      ;CaptionML=[DEU=Zusätzliche Gebühren gebucht;
                                                               ENU=Additional Fee Posted] }
-    { 29  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+    { 29  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
                                                               ENU=Posting Description] }
     { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Fin. Charge Comment Line" WHERE (Type=CONST(Issued Finance Charge Memo),
@@ -203,7 +203,13 @@
     VAR
       DummyReportSelections@1001 : Record 77;
       DocumentSendingProfile@1004 : Record 60;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforePrintRecords(Rec,ShowRequestForm,SendAsEmail,HideDialog,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF SendAsEmail THEN
         DocumentSendingProfile.TrySendToEMail(
           DummyReportSelections.Usage::"Fin.Charge",Rec,FIELDNO("No."),FinanceChargeTxt,FIELDNO("Customer No."),NOT HideDialog)
@@ -231,6 +237,11 @@
     PROCEDURE ShowDimensions@4();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"No."));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintRecords@5(VAR IssuedFinChargeMemoHeader@1000 : Record 304;ShowRequestForm@1003 : Boolean;SendAsEmail@1002 : Boolean;HideDialog@1001 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,6 @@
                                Window.OPEN(Text000);
                                ItemAmount.DELETEALL;
                                i := 0;
-                               CurrReport.CREATETOTALS("Sales (LCY)",Inventory);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -73,7 +72,6 @@
                                Window.CLOSE;
                                ItemSales := Item."Sales (LCY)";
                                QtyOnHand := Item.Inventory;
-                               CurrReport.CREATETOTALS(Item."Sales (LCY)",Item.Inventory);
                              END;
 
                OnAfterGetRecord=BEGIN

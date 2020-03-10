@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.06;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,6 +42,7 @@
       Text001@1022 : TextConst 'DEU=Für die Artikelnr. %1 ist kein Ersatzartikel mit der angegebenen Variante vorhanden.;ENU=An Item Substitution with the specified variant does not exist for Item No. ''%1''.';
       Text002@1025 : TextConst 'DEU=Für Artikelnr. ''%1'' ist kein Ersatzartikel vorhanden.;ENU=An Item Substitution does not exist for Item No. ''%1''';
 
+    [Internal]
     PROCEDURE ItemSubstGet@3(VAR SalesLine@1000 : Record 37);
     VAR
       SalesLineReserve@1001 : Codeunit 99000832;
@@ -107,9 +108,7 @@
           TempSalesLine.CreateDim(
             DimMgt.TypeToTableID3(TempSalesLine.Type),TempSalesLine."No.",
             DATABASE::Job,TempSalesLine."Job No.",
-            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center"
-            ,DATABASE::Location,TempSalesLine."Location Code"  // Fashion beterna USC 27.12.17
-            );
+            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center");
 
           OnItemSubstGetOnAfterSubstSalesLineItem(TempSalesLine);
 
@@ -204,6 +203,7 @@
         UNTIL ItemSubstitution.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE ItemServiceSubstGet@4(VAR ServInvLine2@1000 : Record 5902);
     VAR
       ServiceLineReserve@1001 : Codeunit 99000842;
@@ -430,6 +430,8 @@
         VALIDATE("Quantity per",SaveQty);
       END;
 
+      OnAfterUpdateComponentBeforeAssign(ProdOrderComp,TempProdOrderComp);
+
       ProdOrderComp := TempProdOrderComp;
     END;
 
@@ -533,6 +535,7 @@
       ERROR(Text002,ItemNo);
     END;
 
+    [Internal]
     PROCEDURE ItemAssemblySubstGet@13(VAR AssemblyLine@1000 : Record 901);
     VAR
       TempAssemblyLine@1001 : TEMPORARY Record 901;
@@ -607,6 +610,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUpdateComponentBeforeAssign@17(VAR ProdOrderComp@1000 : Record 5407;VAR TempProdOrderComp@1001 : TEMPORARY Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCalcCustPriceOnAfterCalcQtyAvail@16(VAR Item@1000 : Record 27;SalesLine@1001 : Record 37;VAR TempItemSubstitution@1002 : TEMPORARY Record 5715);
     BEGIN
     END;
@@ -652,9 +660,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

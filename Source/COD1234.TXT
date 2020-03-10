@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -161,6 +161,18 @@
     PROCEDURE GetJSonAsText@14() JSon : Text;
     BEGIN
       JSon := StringBuilder.ToString;
+    END;
+
+    [External]
+    PROCEDURE WriteValue@17(Variable@1000 : Variant);
+    BEGIN
+      JsonTextWriter.WriteValue(Variable);
+    END;
+
+    [External]
+    PROCEDURE WriteProperty@18(VariableName@1000 : Text);
+    BEGIN
+      JsonTextWriter.WritePropertyName(VariableName);
     END;
 
     BEGIN

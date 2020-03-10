@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -99,6 +99,7 @@
       DeleteDocLineWithItemReservQst@1064 : TextConst '@@@="%1 = Document Type, %2 = Document No.";DEU=Für %1 %2 wurde eine Artikelreservierung eingerichtet. Möchten Sie den Löschvorgang trotzdem ausführen?;ENU=%1 %2 has item reservation. Do you want to delete it anyway?';
       DeleteTransLineWithItemReservQst@1079 : TextConst '@@@="%1 = Document No.";DEU=Für den Umlagerungsauftrag %1 liegt eine Artikelreservierung vor. Möchten Sie ihn trotzdem löschen?;ENU=Transfer order %1 has item reservation. Do you want to delete it anyway?';
       DeleteProdOrderLineWithItemReservQst@1080 : TextConst '@@@="%1 = Status, %2 = Prod. Order No.";DEU=Für %1 Fertigungsauftrag %2 liegt eine Artikelreservierung vor. Möchten Sie ihn trotzdem löschen?;ENU=%1 production order %2 has item reservation. Do you want to delete it anyway?';
+      SkipUntrackedSurplus@1077 : Boolean;
 
     [External]
     PROCEDURE IsPositive@18() : Boolean;
@@ -430,6 +431,15 @@
       CalcReservEntry."Shipment Date" := NewJobPlanningLine."Planning Date";
       OnSetJobPlanningLineOnBeforeUpdateReservation(CalcReservEntry,NewJobPlanningLine);
       UpdateReservation((CreateReservEntry.SignFactor(CalcReservEntry) * ForJobPlanningLine."Remaining Qty. (Base)") <= 0);
+    END;
+
+    [External]
+    PROCEDURE SetExternalDocumentResEntry@160(ReservEntry@1000 : Record 337;UpdReservation@1001 : Boolean);
+    BEGIN
+      CLEARALL;
+      TempTrackingSpecification.DELETEALL;
+      CalcReservEntry := ReservEntry;
+      UpdateReservation(UpdReservation);
     END;
 
     [External]
@@ -1038,7 +1048,7 @@
     END;
 
     [External]
-    PROCEDURE AutoReserve@5(VAR FullAutoReservation@1000 : Boolean;Description@1001 : Text[50];AvailabilityDate@1002 : Date;MaxQtyToReserve@1007 : Decimal;MaxQtyToReserveBase@1006 : Decimal);
+    PROCEDURE AutoReserve@5(VAR FullAutoReservation@1000 : Boolean;Description@1001 : Text[100];AvailabilityDate@1002 : Date;MaxQtyToReserve@1007 : Decimal;MaxQtyToReserveBase@1006 : Decimal);
     VAR
       RemainingQtyToReserve@1008 : Decimal;
       RemainingQtyToReserveBase@1003 : Decimal;
@@ -1092,10 +1102,12 @@
         AutoReserveOneLine(ValueArray[i],RemainingQtyToReserve,RemainingQtyToReserveBase,Description,AvailabilityDate);
 
       FullAutoReservation := (RemainingQtyToReserveBase = 0);
+
+      OnAfterAutoReserve(CalcReservEntry,FullAutoReservation);
     END;
 
     [External]
-    PROCEDURE AutoReserveOneLine@4(ReservSummEntryNo@1018 : Integer;VAR RemainingQtyToReserve@1000 : Decimal;VAR RemainingQtyToReserveBase@1017 : Decimal;Description@1016 : Text[50];AvailabilityDate@1015 : Date);
+    PROCEDURE AutoReserveOneLine@4(ReservSummEntryNo@1018 : Integer;VAR RemainingQtyToReserve@1000 : Decimal;VAR RemainingQtyToReserveBase@1017 : Decimal;Description@1016 : Text[100];AvailabilityDate@1015 : Date);
     VAR
       Item@1004 : Record 27;
       Search@1007 : Text[1];
@@ -1176,7 +1188,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE AutoReserveItemLedgEntry@114(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1000 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[50];AvailabilityDate@1002 : Date);
+    LOCAL PROCEDURE AutoReserveItemLedgEntry@114(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1000 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date);
     VAR
       Location@1010 : Record 14;
       LateBindingMgt@1007 : Codeunit 6502;
@@ -1273,7 +1285,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE AutoReservePurchLine@81(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[50];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
+    LOCAL PROCEDURE AutoReservePurchLine@81(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
     VAR
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
@@ -1282,7 +1294,7 @@
     BEGIN
       IsReserved := FALSE;
       OnBeforeAutoReservePurchLine(
-        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,Search,NextStep);
       IF IsReserved THEN
         EXIT;
 
@@ -1305,6 +1317,9 @@
             QtyThisLineBase := 0;
           END;
 
+          NarrowQtyToReserveDownToTrackedQuantity(
+            CalcReservEntry,CalcPurchLine.RowID1,QtyThisLine,QtyThisLineBase);
+
           CallTrackingSpecification.InitTrackingSpecification(
             DATABASE::"Purchase Line",CalcPurchLine."Document Type",CalcPurchLine."Document No.",'',
             0,CalcPurchLine."Line No.",
@@ -1322,7 +1337,7 @@
       InitFilter(ReservSummEntryNo,AvailabilityDate);
     END;
 
-    LOCAL PROCEDURE AutoReserveSalesLine@83(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[50];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
+    LOCAL PROCEDURE AutoReserveSalesLine@83(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
     VAR
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
@@ -1331,7 +1346,7 @@
     BEGIN
       IsReserved := FALSE;
       OnBeforeAutoReserveSalesLine(
-        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,Search,NextStep);
       IF IsReserved THEN
         EXIT;
 
@@ -1352,6 +1367,9 @@
             QtyThisLineBase := 0;
           END;
 
+          NarrowQtyToReserveDownToTrackedQuantity(
+            CalcReservEntry,CalcSalesLine.RowID1,QtyThisLine,QtyThisLineBase);
+
           CallTrackingSpecification.InitTrackingSpecification(
             DATABASE::"Sales Line",CalcSalesLine."Document Type",CalcSalesLine."Document No.",'',
             0,CalcSalesLine."Line No.",CalcSalesLine."Variant Code",CalcSalesLine."Location Code",
@@ -1363,7 +1381,7 @@
         UNTIL (CalcSalesLine.NEXT(NextStep) = 0) OR (RemainingQtyToReserveBase = 0);
     END;
 
-    LOCAL PROCEDURE AutoReserveProdOrderLine@84(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1006 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[50];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
+    LOCAL PROCEDURE AutoReserveProdOrderLine@84(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1006 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
     VAR
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
@@ -1372,7 +1390,7 @@
     BEGIN
       IsReserved := FALSE;
       OnBeforeAutoReserveProdOrderLine(
-        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,Search,NextStep);
       IF IsReserved THEN
         EXIT;
 
@@ -1388,6 +1406,9 @@
             QtyThisLineBase := 0;
           END;
 
+          NarrowQtyToReserveDownToTrackedQuantity(
+            CalcReservEntry,CalcProdOrderLine.RowID1,QtyThisLine,QtyThisLineBase);
+
           CallTrackingSpecification.InitTrackingSpecification(
             DATABASE::"Prod. Order Line",CalcProdOrderLine.Status,CalcProdOrderLine."Prod. Order No.",'',
             CalcProdOrderLine."Line No.",0,CalcProdOrderLine."Variant Code",CalcProdOrderLine."Location Code",
@@ -1399,7 +1420,7 @@
         UNTIL (CalcProdOrderLine.NEXT(NextStep) = 0) OR (RemainingQtyToReserveBase = 0);
     END;
 
-    LOCAL PROCEDURE AutoReserveProdOrderComp@85(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[50];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
+    LOCAL PROCEDURE AutoReserveProdOrderComp@85(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
     VAR
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
@@ -1408,7 +1429,7 @@
     BEGIN
       IsReserved := FALSE;
       OnBeforeAutoReserveProdOrderComp(
-        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,Search,NextStep);
       IF IsReserved THEN
         EXIT;
 
@@ -1424,6 +1445,9 @@
             QtyThisLineBase := 0;
           END;
 
+          NarrowQtyToReserveDownToTrackedQuantity(
+            CalcReservEntry,CalcProdOrderComp.RowID1,QtyThisLine,QtyThisLineBase);
+
           CallTrackingSpecification.InitTrackingSpecification(
             DATABASE::"Prod. Order Component",CalcProdOrderComp.Status,CalcProdOrderComp."Prod. Order No.",'',
             CalcProdOrderComp."Prod. Order Line No.",CalcProdOrderComp."Line No.",
@@ -1436,7 +1460,7 @@
         UNTIL (CalcProdOrderComp.NEXT(NextStep) = 0) OR (RemainingQtyToReserveBase = 0);
     END;
 
-    LOCAL PROCEDURE AutoReserveAssemblyHeader@110(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1006 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[50];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
+    LOCAL PROCEDURE AutoReserveAssemblyHeader@110(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1006 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
     VAR
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
@@ -1445,7 +1469,7 @@
     BEGIN
       IsReserved := FALSE;
       OnBeforeAutoReserveAssemblyHeader(
-        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,Search,NextStep);
       IF IsReserved THEN
         EXIT;
 
@@ -1461,6 +1485,9 @@
             QtyThisLineBase := 0;
           END;
 
+          NarrowQtyToReserveDownToTrackedQuantity(
+            CalcReservEntry,CalcAssemblyHeader.RowID1,QtyThisLine,QtyThisLineBase);
+
           CallTrackingSpecification.InitTrackingSpecification(
             DATABASE::"Assembly Header",CalcAssemblyHeader."Document Type",CalcAssemblyHeader."No.",'',
             0,0,CalcAssemblyHeader."Variant Code",CalcAssemblyHeader."Location Code",
@@ -1472,7 +1499,7 @@
         UNTIL (CalcAssemblyHeader.NEXT(NextStep) = 0) OR (RemainingQtyToReserveBase = 0);
     END;
 
-    LOCAL PROCEDURE AutoReserveAssemblyLine@109(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[50];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
+    LOCAL PROCEDURE AutoReserveAssemblyLine@109(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
     VAR
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
@@ -1481,7 +1508,7 @@
     BEGIN
       IsReserved := FALSE;
       OnBeforeAutoReserveAssemblyLine(
-        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,Search,NextStep);
       IF IsReserved THEN
         EXIT;
 
@@ -1497,6 +1524,9 @@
             QtyThisLineBase := 0;
           END;
 
+          NarrowQtyToReserveDownToTrackedQuantity(
+            CalcReservEntry,CalcAssemblyLine.RowID1,QtyThisLine,QtyThisLineBase);
+
           CallTrackingSpecification.InitTrackingSpecification(
             DATABASE::"Assembly Line",CalcAssemblyLine."Document Type",CalcAssemblyLine."Document No.",'',
             0,CalcAssemblyLine."Line No.",CalcAssemblyLine."Variant Code",CalcAssemblyLine."Location Code",
@@ -1504,7 +1534,7 @@
             CalcAssemblyLine."Qty. per Unit of Measure");
 
           CallCreateReservation(RemainingQtyToReserve,RemainingQtyToReserveBase,ReservQty,
-            Description,CalcAssemblyHeader."Due Date",QtyThisLine,QtyThisLineBase,CallTrackingSpecification);
+            Description,CalcAssemblyLine."Due Date",QtyThisLine,QtyThisLineBase,CallTrackingSpecification);
         UNTIL (CalcAssemblyLine.NEXT(NextStep) = 0) OR (RemainingQtyToReserveBase = 0);
     END;
 
@@ -1513,7 +1543,7 @@
       InitFilter(ReservSummEntryNo,AvailabilityDate);
     END;
 
-    LOCAL PROCEDURE AutoReserveTransLine@87(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1010 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[50];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
+    LOCAL PROCEDURE AutoReserveTransLine@87(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1010 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
     VAR
       QtyThisLine@1011 : Decimal;
       QtyThisLineBase@1007 : Decimal;
@@ -1524,7 +1554,7 @@
     BEGIN
       IsReserved := FALSE;
       OnBeforeAutoReserveTransLine(
-        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,Search,NextStep);
       IF IsReserved THEN
         EXIT;
 
@@ -1544,6 +1574,8 @@
                   QtyThisLine := 0;
                   QtyThisLineBase := 0;
                 END;
+                NarrowQtyToReserveDownToTrackedQuantity(
+                  CalcReservEntry,CalcTransLine.RowID1(0),QtyThisLine,QtyThisLineBase);
               END;
             102: // Inbound
               BEGIN
@@ -1557,6 +1589,8 @@
                   QtyThisLine := 0;
                   QtyThisLineBase := 0;
                 END;
+                NarrowQtyToReserveDownToTrackedQuantity(
+                  CalcReservEntry,CalcTransLine.RowID1(1),QtyThisLine,QtyThisLineBase);
               END;
           END;
 
@@ -1572,7 +1606,7 @@
         UNTIL (CalcTransLine.NEXT(NextStep) = 0) OR (RemainingQtyToReserveBase = 0);
     END;
 
-    LOCAL PROCEDURE AutoReserveServLine@88(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[50];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
+    LOCAL PROCEDURE AutoReserveServLine@88(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1004 : Decimal;Description@1003 : Text[100];AvailabilityDate@1002 : Date;Search@1001 : Text[1];NextStep@1000 : Integer);
     VAR
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1007 : Decimal;
@@ -1581,7 +1615,7 @@
     BEGIN
       IsReserved := FALSE;
       OnBeforeAutoReserveServLine(
-        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,Search,NextStep);
       IF IsReserved THEN
         EXIT;
 
@@ -1597,6 +1631,9 @@
             QtyThisLineBase := 0;
           END;
 
+          NarrowQtyToReserveDownToTrackedQuantity(
+            CalcReservEntry,CalcServiceLine.RowID1,QtyThisLine,QtyThisLineBase);
+
           CallTrackingSpecification.InitTrackingSpecification(
             DATABASE::"Service Line",CalcServiceLine."Document Type",CalcServiceLine."Document No.",'',
             0,CalcServiceLine."Line No.",CalcServiceLine."Variant Code",CalcServiceLine."Location Code",
@@ -1608,7 +1645,7 @@
         UNTIL (CalcServiceLine.NEXT(NextStep) = 0) OR (RemainingQtyToReserveBase = 0);
     END;
 
-    LOCAL PROCEDURE AutoReserveJobPlanningLine@89(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;Search@1006 : Text[1];NextStep@1007 : Integer);
+    LOCAL PROCEDURE AutoReserveJobPlanningLine@89(ReservSummEntryNo@1005 : Integer;VAR RemainingQtyToReserve@1008 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;Search@1006 : Text[1];NextStep@1007 : Integer);
     VAR
       QtyThisLine@1009 : Decimal;
       QtyThisLineBase@1003 : Decimal;
@@ -1617,7 +1654,7 @@
     BEGIN
       IsReserved := FALSE;
       OnBeforeAutoReserveJobPlanningLine(
-        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved);
+        ReservSummEntryNo,RemainingQtyToReserve,RemainingQtyToReserve,Description,AvailabilityDate,IsReserved,Search,NextStep);
       IF IsReserved THEN
         EXIT;
 
@@ -1645,7 +1682,7 @@
         UNTIL (CalcJobPlanningLine.NEXT(NextStep) = 0) OR (RemainingQtyToReserveBase = 0);
     END;
 
-    LOCAL PROCEDURE CallCreateReservation@158(VAR RemainingQtyToReserve@1016 : Decimal;VAR RemainingQtyToReserveBase@1015 : Decimal;ReservQty@1014 : Decimal;Description@1013 : Text[50];ExpectedDate@1012 : Date;QtyThisLine@1017 : Decimal;QtyThisLineBase@1011 : Decimal;TrackingSpecification@1170000000 : Record 336) ReservationCreated : Boolean;
+    LOCAL PROCEDURE CallCreateReservation@158(VAR RemainingQtyToReserve@1016 : Decimal;VAR RemainingQtyToReserveBase@1015 : Decimal;ReservQty@1014 : Decimal;Description@1013 : Text[100];ExpectedDate@1012 : Date;QtyThisLine@1017 : Decimal;QtyThisLineBase@1011 : Decimal;TrackingSpecification@1170000000 : Record 336) ReservationCreated : Boolean;
     BEGIN
       IF QtyThisLineBase = 0 THEN
         EXIT;
@@ -1667,7 +1704,7 @@
     END;
 
     [External]
-    PROCEDURE CreateReservation@39(Description@1000 : Text[50];ExpectedDate@1001 : Date;Quantity@1011 : Decimal;QuantityBase@1002 : Decimal;TrackingSpecification@1003 : Record 336);
+    PROCEDURE CreateReservation@39(Description@1000 : Text[100];ExpectedDate@1001 : Date;Quantity@1011 : Decimal;QuantityBase@1002 : Decimal;TrackingSpecification@1003 : Record 336);
     BEGIN
       CalcReservEntry.TESTFIELD("Source Type");
 
@@ -1830,7 +1867,6 @@
       CalcReservEntry4@1003 : Record 337;
       SurplusEntry@1004 : Record 337;
       DummyEntry@1005 : Record 337;
-      ReqLine@1018 : Record 246;
       Status@1006 : 'Reservation,Tracking,Surplus,Prospect';
       QtyToRelease@1007 : Decimal;
       QtyTracked@1008 : Decimal;
@@ -1859,15 +1895,13 @@
       CurrentBinding := ReservEntry.Binding;
       CurrentBindingIsSet := TRUE;
 
-      IF (ReservEntry."Source Type" = DATABASE::"Requisition Line") AND (DownToQuantity <> 0) THEN
-        IF ReqLine.GET(ReservEntry."Source ID",ReservEntry."Source Batch Name",ReservEntry."Source Ref. No.") THEN
-          DownToQuantity := DownToQuantity - ReqLine."Original Quantity";
-
       // Item Tracking:
       IF ItemTrackingCode."SN Specific Tracking" OR ItemTrackingCode."Lot Specific Tracking" OR
          (CurrentSerialNo <> '') OR (CurrentLotNo <> '')
       THEN BEGIN
-        HandleItemTracking2 := TRUE;
+        ReservEntry.SETFILTER("Item Tracking",'<>%1',ReservEntry."Item Tracking"::None);
+        HandleItemTracking2 := NOT ReservEntry.ISEMPTY;
+        ReservEntry.SETRANGE("Item Tracking");
         CASE ItemTrackingHandling OF
           ItemTrackingHandling::None:
             ReservEntry.SetTrackingFilter('','');
@@ -2364,6 +2398,8 @@
               CalcAssemblyLine.SETFILTER("Remaining Quantity (Base)",'>0');
           END;
       END;
+
+      OnAfterInitFilter(CalcReservEntry,EntryID);
     END;
 
     LOCAL PROCEDURE SetValueArray@25(EntryStatus@1000 : 'Reservation,Tracking,Simulation') : Integer;
@@ -2425,6 +2461,8 @@
             EXIT(2);
           END;
       END;
+
+      OnAfterSetValueArray(EntryStatus,ValueArray);
     END;
 
     [External]
@@ -2533,10 +2571,14 @@
           MakeConnection(CalcReservEntry,SurplusEntry,QtyToTrack,2,AvailabilityDate,CurrentBinding)
         ELSE
           MakeConnection(CalcReservEntry,SurplusEntry,QtyToTrack,2,AvailabilityDate,CalcReservEntry.Binding);
-        IF Item."Order Tracking Policy" = Item."Order Tracking Policy"::"Tracking & Action Msg." THEN BEGIN // Issue Action Message
-          CreateReservEntry.GetLastEntry(SurplusEntry); // Get the surplus-entry just inserted
-          IssueActionMessage(SurplusEntry,TRUE,DummyEntry);
+
+        CreateReservEntry.GetLastEntry(SurplusEntry); // Get the surplus-entry just inserted
+        IF SurplusEntry.IsResidualSurplus THEN BEGIN
+          SurplusEntry."Untracked Surplus" := TRUE;
+          SurplusEntry.MODIFY;
         END;
+        IF Item."Order Tracking Policy" = Item."Order Tracking Policy"::"Tracking & Action Msg." THEN // Issue Action Message
+          IssueActionMessage(SurplusEntry,TRUE,DummyEntry);
       END ELSE
         UpdateDating;
     END;
@@ -2560,6 +2602,8 @@
       SurplusEntry.SETRANGE("Variant Code",ReservEntry."Variant Code");
       SurplusEntry.SETRANGE("Location Code",ReservEntry."Location Code");
       SurplusEntry.SETRANGE("Reservation Status",SurplusEntry."Reservation Status"::Surplus);
+      IF SkipUntrackedSurplus THEN
+        SurplusEntry.SETRANGE("Untracked Surplus",FALSE);
       IF SearchForSupply THEN BEGIN
         AvailabilityDate := ReservEntry."Shipment Date";
         Search := '+';
@@ -2629,6 +2673,8 @@
         ToReservEntry."Serial No.",ToReservEntry."Lot No.");
       CreateReservEntry.SetApplyFromEntryNo(FromReservEntry."Appl.-from Item Entry");
       CreateReservEntry.SetApplyToEntryNo(FromReservEntry."Appl.-to Item Entry");
+      CreateReservEntry.SetUntrackedSurplus(ToReservEntry."Untracked Surplus");
+
       CreateReservEntry.CreateEntry(
         FromReservEntry."Item No.",FromReservEntry."Variant Code",FromReservEntry."Location Code",
         FromReservEntry.Description,ToReservEntry."Expected Receipt Date",ToReservEntry."Shipment Date",0,ReservationStatus);
@@ -2702,6 +2748,8 @@
 
     [External]
     PROCEDURE GetSourceRecordValue@62(VAR ReservEntry@1000 : Record 337;SetAsCurrent@1001 : Boolean;ReturnOption@1012 : 'Net Qty. (Base),Gross Qty. (Base)') : Decimal;
+    VAR
+      ReturnQty@1002 : Decimal;
     BEGIN
       WITH ReservEntry DO
         CASE "Source Type" OF
@@ -2733,6 +2781,10 @@
             EXIT(GetSourceServLineValue(ReservEntry,SetAsCurrent,ReturnOption));
           DATABASE::"Job Planning Line":
             EXIT(GetSourceJobPlanningLineValue(ReservEntry,SetAsCurrent,ReturnOption));
+          ELSE BEGIN
+            OnGetSourceRecordValue(ReservEntry,SetAsCurrent,ReturnOption,ReturnQty);
+            EXIT(ReturnQty);
+          END;
         END;
     END;
 
@@ -2980,13 +3032,7 @@
 
       REPEAT
         IF ReservEntry2.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive) THEN
-          IF ((ReservEntry2."Source Type" = TargetReservEntry."Source Type") AND
-              (ReservEntry2."Source Subtype" = TargetReservEntry."Source Subtype") AND
-              (ReservEntry2."Source ID" = TargetReservEntry."Source ID") AND
-              (ReservEntry2."Source Batch Name" = TargetReservEntry."Source Batch Name") AND
-              (ReservEntry2."Source Prod. Order Line" = TargetReservEntry."Source Prod. Order Line") AND
-              (ReservEntry2."Source Ref. No." = TargetReservEntry."Source Ref. No."))
-          THEN BEGIN
+          IF ReservEntry2.HasSamePointer(TargetReservEntry) THEN BEGIN
             ReservEntry.MARK(TRUE);
             ReservedQuantity += ReservEntry."Quantity (Base)" * SignFactor;
           END;
@@ -3039,8 +3085,7 @@
       IF SurplusEntry."Quantity (Base)" > 0 THEN BEGIN // Supply: Issue AM directly
         IF SurplusEntry."Planning Flexibility" = SurplusEntry."Planning Flexibility"::None THEN
           EXIT;
-        IF NOT (SurplusEntry."Source Type" IN [DATABASE::"Prod. Order Line",DATABASE::"Purchase Line"])
-        THEN
+        IF NOT (SurplusEntry."Source Type" IN [DATABASE::"Prod. Order Line",DATABASE::"Purchase Line"]) THEN
           EXIT;
 
         ActionMessageEntry.TransferFromReservEntry(SurplusEntry);
@@ -3099,13 +3144,7 @@
           IF ReservEntry.FIND('+') THEN BEGIN
             IF AllDeletedEntry."Entry No." > 0 THEN // The supply record has been deleted and cannot be reused.
               REPEAT
-                Found := NOT (
-                              (AllDeletedEntry."Source Type" = ReservEntry."Source Type") AND
-                              (AllDeletedEntry."Source Subtype" = ReservEntry."Source Subtype") AND
-                              (AllDeletedEntry."Source ID" = ReservEntry."Source ID") AND
-                              (AllDeletedEntry."Source Batch Name" = ReservEntry."Source Batch Name") AND
-                              (AllDeletedEntry."Source Prod. Order Line" = ReservEntry."Source Prod. Order Line") AND
-                              (AllDeletedEntry."Source Ref. No." = ReservEntry."Source Ref. No."));
+                Found := NOT AllDeletedEntry.HasSamePointer(ReservEntry);
                 IF NOT Found THEN
                   NoMoreData := ReservEntry.NEXT(-1) = 0;
               UNTIL Found OR NoMoreData
@@ -3156,12 +3195,7 @@
             IF CALCDATE(DateFormula,FirstDate) > ReservEntry2."Expected Receipt Date" THEN BEGIN
               ActionMessageEntry2.SETCURRENTKEY(
                 "Source Type","Source Subtype","Source ID","Source Batch Name","Source Prod. Order Line","Source Ref. No.");
-              ActionMessageEntry2.SETRANGE("Source Type",ActionMessageEntry."Source Type");
-              ActionMessageEntry2.SETRANGE("Source Subtype",ActionMessageEntry."Source Subtype");
-              ActionMessageEntry2.SETRANGE("Source ID",ActionMessageEntry."Source ID");
-              ActionMessageEntry2.SETRANGE("Source Batch Name",ActionMessageEntry."Source Batch Name");
-              ActionMessageEntry2.SETRANGE("Source Prod. Order Line",ActionMessageEntry."Source Prod. Order Line");
-              ActionMessageEntry2.SETRANGE("Source Ref. No.",ActionMessageEntry."Source Ref. No.");
+              ActionMessageEntry2.SetSourceFilterFromActionEntry(ActionMessageEntry);
               ActionMessageEntry2.SETRANGE(Quantity,0);
               ActionMessageEntry2.DELETEALL;
               ActionMessageEntry2.RESET;
@@ -3311,11 +3345,15 @@
 
     [External]
     PROCEDURE DeleteItemTrackingConfirm@65() : Boolean;
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       IF NOT ItemTrackingExist(CalcReservEntry2) THEN
         EXIT(TRUE);
 
-      IF CONFIRM(Text011,FALSE,CalcReservEntry2."Item No.",CalcReservEntry2.TextCaption) THEN
+      IF ConfirmManagement.ConfirmProcess(
+           STRSUBSTNO(Text011,CalcReservEntry2."Item No.",CalcReservEntry2.TextCaption),TRUE)
+      THEN
         EXIT(TRUE);
 
       EXIT(FALSE);
@@ -3472,6 +3510,8 @@
             AsmLine.SETRANGE("Line No.",SourceRefNo);
             PAGE.RUN(PAGE::"Assembly Lines",AsmLine);
           END;
+        ELSE
+          OnLookupLine(SourceType,SourceSubtype,SourceID,SourceBatchName,SourceProdOrderLine,SourceRefNo);
       END;
     END;
 
@@ -3611,6 +3651,8 @@
                 ;
             END;
           END;
+        ELSE
+          OnLookupDocument(SourceType,SourceSubtype,SourceID,SourceBatchName,SourceProdOrderLine,SourceRefNo);
       END;
     END;
 
@@ -3632,6 +3674,8 @@
       QtyOnOutboundBins@1002 : Decimal;
       QtyOnInvtMovement@1005 : Decimal;
       QtyOnAssemblyBin@1006 : Decimal;
+      QtyOnOpenShopFloorBin@1010 : Decimal;
+      QtyOnToProductionBin@1008 : Decimal;
     BEGIN
       WITH CalcReservEntry DO BEGIN
         GetItemSetup(CalcReservEntry);
@@ -3676,15 +3720,25 @@
           QtyOnInvtMovement := CalcQtyOnInvtMovement(WhseActivLine);
 
           QtyOnAssemblyBin :=
-            WhseAvailMgt.CalcQtyOnAssemblyBin("Location Code","Item No.","Variant Code","Lot No.","Serial No.");
+            WhseAvailMgt.CalcQtyOnBin(
+              "Location Code",Location."To-Assembly Bin Code","Item No.","Variant Code","Lot No.","Serial No.");
+
+          QtyOnOpenShopFloorBin :=
+            WhseAvailMgt.CalcQtyOnBin(
+              "Location Code",Location."Open Shop Floor Bin Code","Item No.","Variant Code","Lot No.","Serial No.");
+
+          QtyOnToProductionBin :=
+            WhseAvailMgt.CalcQtyOnBin(
+              "Location Code",Location."To-Production Bin Code","Item No.","Variant Code","Lot No.","Serial No.");
         END;
 
         AllocQty :=
-          WhseActivLine."Qty. Outstanding (Base)" + QtyOnInvtMovement + QtyOnOutboundBins + QtyOnAssemblyBin;
+          WhseActivLine."Qty. Outstanding (Base)" + QtyOnInvtMovement +
+          QtyOnOutboundBins + QtyOnAssemblyBin + QtyOnOpenShopFloorBin + QtyOnToProductionBin;
         PickQty := WhseActivLine."Qty. Outstanding (Base)" + QtyOnInvtMovement;
 
         AvailQty :=
-          Item.Inventory - PickQty - QtyOnOutboundBins - QtyOnAssemblyBin -
+          Item.Inventory - PickQty - QtyOnOutboundBins - QtyOnAssemblyBin - QtyOnOpenShopFloorBin - QtyOnToProductionBin -
           Item."Reserved Qty. on Inventory" + QtyReservedOnPickShip;
       END;
     END;
@@ -3875,11 +3929,14 @@
     VAR
       ReservEntry@1001 : Record 337;
       ReservEntry2@1000 : Record 337;
+      ConfirmManagement@1010 : Codeunit 27;
       RecRef@1008 : RecordRef;
       FieldRef@1007 : FieldRef;
       DocTypeCaption@1009 : Text;
       Confirmed@1006 : Boolean;
     BEGIN
+      OnBeforeDeleteDocumentReservation(TableID,DocType,DocNo,HideValidationDialog);
+
       WITH ReservEntry DO BEGIN
         RESET;
         SETCURRENTKEY(
@@ -3920,10 +3977,10 @@
         IF ISEMPTY THEN
           EXIT;
 
-        IF HideValidationDialog OR NOT GUIALLOWED THEN
+        IF HideValidationDialog THEN
           Confirmed := TRUE
         ELSE
-          Confirmed := CONFIRM(DocTypeCaption,FALSE);
+          Confirmed := ConfirmManagement.ConfirmProcess(DocTypeCaption,TRUE);
 
         IF NOT Confirmed THEN
           ERROR('');
@@ -3937,8 +3994,72 @@
       END;
     END;
 
+    PROCEDURE SetSkipUntrackedSurplus@164(NewSkipUntrackedSurplus@1000 : Boolean);
+    BEGIN
+      SkipUntrackedSurplus := NewSkipUntrackedSurplus;
+    END;
+
+    LOCAL PROCEDURE NarrowQtyToReserveDownToTrackedQuantity@162(ReservEntry@1014 : Record 337;RowID@1017 : Text[250];VAR QtyThisLine@1005 : Decimal;VAR QtyThisLineBase@1004 : Decimal);
+    VAR
+      FilterReservEntry@1009 : Record 337;
+      TempTrackingSpec@1008 : TEMPORARY Record 336;
+      ItemTrackingMgt@1007 : Codeunit 6500;
+      UOMMgt@1006 : Codeunit 5402;
+      MaxReservQtyPerLotOrSerial@1002 : Decimal;
+      MaxReservQtyBasePerLotOrSerial@1001 : Decimal;
+    BEGIN
+      IF NOT ReservEntry.TrackingExists THEN
+        EXIT;
+
+      FilterReservEntry.SetPointer(RowID);
+      FilterReservEntry.SetPointerFilter;
+      FilterReservEntry.SetTrackingFilterFromReservEntry(ReservEntry);
+      ItemTrackingMgt.SumUpItemTracking(FilterReservEntry,TempTrackingSpec,TRUE,TRUE);
+
+      MaxReservQtyBasePerLotOrSerial := TempTrackingSpec."Quantity (Base)";
+      MaxReservQtyPerLotOrSerial := UOMMgt.CalcQtyFromBase(MaxReservQtyBasePerLotOrSerial,TempTrackingSpec."Qty. per Unit of Measure");
+      QtyThisLine := MinAbs(QtyThisLine,MaxReservQtyPerLotOrSerial) * Sign(QtyThisLine);
+      QtyThisLineBase := MinAbs(QtyThisLineBase,MaxReservQtyPerLotOrSerial) * Sign(QtyThisLineBase);
+    END;
+
+    LOCAL PROCEDURE MinAbs@163(Value1@1000 : Decimal;Value2@1001 : Decimal) : Decimal;
+    BEGIN
+      Value1 := ABS(Value1);
+      Value2 := ABS(Value2);
+      IF Value1 <= Value2 THEN
+        EXIT(Value1);
+      EXIT(Value2);
+    END;
+
+    LOCAL PROCEDURE Sign@173(Value@1000 : Decimal) : Integer;
+    BEGIN
+      IF Value >= 0 THEN
+        EXIT(1);
+      EXIT(-1);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterAutoReserve@135(VAR ReservationEntry@1000 : Record 337;VAR FullAutoReservation@1001 : Boolean);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterCalcReservation@128(VAR ReservEntry@1000 : Record 337;VAR ItemLedgEntry@1001 : Record 32;VAR ResSummEntryNo@1002 : Integer;VAR QtyThisLine@1003 : Decimal;VAR QtyThisLineBase@1004 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteDocumentReservation@156(TableID@1003 : Integer;DocType@1002 : Option;DocNo@1001 : Code[20];HideValidationDialog@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitFilter@155(VAR CalcReservEntry@1000 : Record 337;EntryID@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetValueArray@154(EntryStatus@1000 : 'Reservation,Tracking,Simulation';VAR ValueArray@1001 : ARRAY [18] OF Integer);
     BEGIN
     END;
 
@@ -3953,52 +4074,52 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReserveItemLedgEntry@130(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;CalcReservEntry@1006 : Record 337);
+    LOCAL PROCEDURE OnBeforeAutoReserveItemLedgEntry@130(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;CalcReservEntry@1006 : Record 337);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReservePurchLine@133(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeAutoReservePurchLine@133(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;Search@1007 : Text[1];NextStep@1006 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReserveSalesLine@139(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeAutoReserveSalesLine@139(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;Search@1007 : Text[1];NextStep@1006 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReserveProdOrderLine@142(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeAutoReserveProdOrderLine@142(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;Search@1007 : Text[1];NextStep@1006 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReserveProdOrderComp@143(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeAutoReserveProdOrderComp@143(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;Search@1007 : Text[1];NextStep@1006 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReserveAssemblyHeader@144(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeAutoReserveAssemblyHeader@144(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;Search@1007 : Text[1];NextStep@1006 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReserveAssemblyLine@145(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeAutoReserveAssemblyLine@145(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;Search@1007 : Text[1];NextStep@1006 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReserveTransLine@146(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeAutoReserveTransLine@146(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;Search@1007 : Text[1];NextStep@1006 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReserveServLine@149(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeAutoReserveServLine@149(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;Search@1007 : Text[1];NextStep@1006 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeAutoReserveJobPlanningLine@148(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[50];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeAutoReserveJobPlanningLine@148(ReservSummEntryNo@1004 : Integer;VAR RemainingQtyToReserve@1003 : Decimal;VAR RemainingQtyToReserveBase@1002 : Decimal;Description@1001 : Text[100];AvailabilityDate@1000 : Date;VAR IsReserved@1005 : Boolean;Search@1007 : Text[1];NextStep@1006 : Integer);
     BEGIN
     END;
 
@@ -4009,6 +4130,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateItemLedgEntryStats@117(VAR CalcReservEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetSourceRecordValue@151(VAR ReservEntry@1002 : Record 337;SetAsCurrent@1001 : Boolean;ReturnOption@1000 : 'Net Qty. (Base),Gross Qty. (Base)';VAR ReturnQty@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLookupDocument@150(SourceType@1005 : Integer;SourceSubtype@1004 : Integer;SourceID@1003 : Code[20];SourceBatchName@1002 : Code[10];SourceProdOrderLine@1001 : Integer;SourceRefNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLookupLine@153(SourceType@1005 : Integer;SourceSubtype@1004 : Integer;SourceID@1003 : Code[20];SourceBatchName@1002 : Code[10];SourceProdOrderLine@1001 : Integer;SourceRefNo@1000 : Integer);
     BEGIN
     END;
 

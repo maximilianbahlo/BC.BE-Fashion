@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,9 +15,9 @@
   CODE
   {
     VAR
-      AzureMLRequest@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLRequest" WITHEVENTS;
-      AzureMLParametersBuilder@1006 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLParametersBuilder" WITHEVENTS;
-      AzureMLInputBuilder@1005 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLInputBuilder" WITHEVENTS;
+      AzureMLRequest@1000 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLRequest" WITHEVENTS;
+      AzureMLParametersBuilder@1006 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLParametersBuilder" WITHEVENTS;
+      AzureMLInputBuilder@1005 : DotNet "'Microsoft.Dynamics.Nav.AzureMLWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureMLWrapper.AzureMLInputBuilder" WITHEVENTS;
       HttpMessageHandler@1007 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpMessageHandler";
       ProcessingTime@1001 : Decimal;
       OutputNameTxt@1004 : TextConst '@@@={Locked};DEU=Output1;ENU=Output1';
@@ -52,6 +52,7 @@
       EXIT(NOT ISNULL(AzureMLRequest) AND NOT ISNULL(AzureMLInputBuilder) AND NOT ISNULL(AzureMLParametersBuilder));
     END;
 
+    [Internal]
     PROCEDURE SendToAzureMLInternal@10(TrackUsage@1001 : Boolean) : Boolean;
     VAR
       CortanaIntelligenceUsage@1000 : Record 2003;
@@ -77,12 +78,14 @@
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE SendRequestToAzureML@2();
     BEGIN
       AzureMLRequest.SetHttpMessageHandler(HttpMessageHandler);
       ProcessingTime := AzureMLRequest.InvokeRequestResponseService;
     END;
 
+    [Internal]
     PROCEDURE SetMessageHandler@7(MessageHandler@1000 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpMessageHandler");
     BEGIN
       HttpMessageHandler := MessageHandler;

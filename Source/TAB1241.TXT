@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
                                                               ENU=Amount] }
     { 8   ;   ;Issue Date          ;Date          ;CaptionML=[DEU=Ausstellungsdatum;
                                                               ENU=Issue Date] }
-    { 9   ;   ;Payee               ;Text50        ;CaptionML=[DEU=Zahlungsempfänger;
+    { 9   ;   ;Payee               ;Text100       ;CaptionML=[DEU=Zahlungsempfänger;
                                                               ENU=Payee] }
     { 10  ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
@@ -38,6 +38,7 @@
   KEYS
   {
     {    ;Data Exch. Entry No.,Entry No.          ;Clustered=Yes }
+    {    ;Void Check Indicator                     }
   }
   FIELDGROUPS
   {

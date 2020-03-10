@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -53,7 +53,7 @@
       SynchActionType@1008 : 'None,Insert,Modify,ForceModify,IgnoreUnchanged,Fail,Skip,Delete';
     BEGIN
       IntegrationTableSynch.BeginIntegrationSynchJobLoging(
-        TABLECONNECTIONTYPE::CRM,CODEUNIT::"CRM Statistics Job",JobLogEntryNo);
+        TABLECONNECTIONTYPE::CRM,CODEUNIT::"CRM Statistics Job",JobLogEntryNo,DATABASE::Customer);
 
       CRMIntegrationRecord.SETRANGE("Table ID",DATABASE::Customer);
       CRMIntegrationRecord.SETRANGE(Skipped,FALSE);
@@ -80,7 +80,7 @@
       Counter@1003 : Integer;
     BEGIN
       IntegrationTableSynch.BeginIntegrationSynchJobLoging(
-        TABLECONNECTIONTYPE::CRM,CODEUNIT::"CRM Statistics Job",JobLogEntryNo);
+        TABLECONNECTIONTYPE::CRM,CODEUNIT::"CRM Statistics Job",JobLogEntryNo,DATABASE::Customer);
 
       Counter := UpdateStatusOfPaidInvoices('');
       IntegrationTableSynch.UpdateSynchJobCounters(SynchActionType::Modify,Counter);
@@ -158,11 +158,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetAccStatsUpdateFinalMessage@10() : Text;
     BEGIN
       EXIT(AccountStatisticsUpdatedMsg);
     END;
 
+    [External]
     PROCEDURE GetInvStatusUpdateFinalMessage@11() : Text;
     BEGIN
       EXIT(InvoiceStatusUpdatedMsg);
@@ -232,6 +234,7 @@
           MODIFY;
     END;
 
+    [External]
     PROCEDURE UpdateStatusOfPaidInvoices@4(CustomerNo@1002 : Code[20]) UpdatedInvoiceCounter : Integer;
     VAR
       CRMConnectionSetup@1001 : Record 5330;

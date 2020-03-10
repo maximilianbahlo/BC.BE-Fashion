@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
       EmailFailedWithErrorCodeMsg@1010 : TextConst '@@@="%1=the SMTP error code returned";DEU=Die letzte E-Mail für diesen Beleg konnte aufgrund des folgenden Fehlers nicht gesendet werden: %1.;ENU=The last email about this document could not be sent due to this error: %1.';
       InvoiceSuccesfullyResentMsg@1011 : TextConst 'DEU=Die Rechnung wurde erfolgreich gesendet.;ENU=The invoice was succesfully sent.';
       EstimateSuccesfullyResentMsg@1012 : TextConst 'DEU=Die Schätzung wurde erfolgreich gesendet.;ENU=The estimate was succesfully sent.';
-      ClientTypeManagement@1014 : Codeunit 4;
+      ClientTypeManagement@1014 : Codeunit 4030;
       NotificationLifecycleMgt@1015 : Codeunit 1511;
       ResendDocumentFromUIMsg@1020 : TextConst 'DEU=Verwenden Sie die Aktivität auf der Dokumentenseite, um dieses Dokument erneut zu senden.;ENU=To resend this document, use the action in the document page.';
 
@@ -50,6 +50,7 @@
       SendNotificationFromErrorCode(O365DocumentSentHistory."Source No.",ErrorCode,DocumentRecordId,ShowActions);
     END;
 
+    [External]
     PROCEDURE ShowSalesInvoiceHeaderFailedNotification@12(SalesInvoiceHeader@1001 : Record 112);
     VAR
       DummyO365DocumentSentHistory@1004 : Record 2158;
@@ -66,6 +67,7 @@
           DummyO365DocumentSentHistory."Document Type"::Invoice,SalesInvoiceHeader."No.",TRUE,SalesInvoiceHeader.RECORDID,TRUE);
     END;
 
+    [External]
     PROCEDURE ShowSalesHeaderFailedNotification@2(SalesHeader@1001 : Record 36);
     BEGIN
       SalesHeader.CALCFIELDS("Last Email Sent Time","Last Email Sent Status");
@@ -135,6 +137,7 @@
       NotificationLifecycleMgt.SendNotification(TargetNotification,DocumentRecordId);
     END;
 
+    [Internal]
     PROCEDURE ResendDocumentFromNotification@3(EmailFailedNotification@1000 : Notification);
     VAR
       SalesInvoiceHeader@1005 : Record 112;
@@ -171,6 +174,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE OpenCustomerFromNotification@4(EmailFailedNotification@1000 : Notification);
     VAR
       Customer@1004 : Record 18;
@@ -182,12 +186,13 @@
       CustomerNo := EmailFailedNotification.GETDATA('CustNo');
 
       IF Customer.GET(CustomerNo) THEN
-        IF ClientTypeManagement.IsPhoneClientType THEN
+        IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone THEN
           PAGE.RUN(PAGE::"O365 Sales Customer Card",Customer)
         ELSE
           PAGE.RUN(PAGE::"BC O365 Sales Customer Card",Customer)
     END;
 
+    [Internal]
     PROCEDURE OpenSetupEmailFromNotification@5(EmailFailedNotification@1000 : Notification);
     VAR
       O365SetupEmail@1001 : Codeunit 2135;
@@ -195,6 +200,7 @@
       O365SetupEmail.SetupEmail(TRUE);
     END;
 
+    [External]
     PROCEDURE ShowRoleCenterEmailNotification@19(CountOnlyNotNotified@1002 : Boolean);
     VAR
       DummyO365SalesDocument@1001 : Record 2103;
@@ -217,6 +223,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowSendingFailedDocumentList@20(RoleCenterSendingFailedNotification@1000 : Notification);
     VAR
       O365SalesDocument@1002 : Record 2103;
@@ -247,6 +254,7 @@
       O365DocumentSentHistory.MODIFYALL(Notified,TRUE,TRUE);
     END;
 
+    [External]
     PROCEDURE ClearNotificationsForDocument@8(DocNo@1001 : Code[20];Posted@1002 : Boolean;DocType@1003 : Option);
     VAR
       O365DocumentSentHistory@1000 : Record 2158;
@@ -262,6 +270,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ClearNotificationsForAllDocuments@7();
     VAR
       O365DocumentSentHistory@1000 : Record 2158;
@@ -270,11 +279,13 @@
       O365DocumentSentHistory.MODIFYALL(NotificationCleared,TRUE,TRUE);
     END;
 
+    [External]
     PROCEDURE ClearNotificationsForAllDocumentsAction@10(TheNotification@1001 : Notification);
     BEGIN
       ClearNotificationsForAllDocuments;
     END;
 
+    [External]
     PROCEDURE RecallEmailFailedNotification@17();
     VAR
       LocalNotification@1005 : Notification;

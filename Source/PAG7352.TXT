@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,8 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Vorbereiten,Zeile,Artikel;
+                                ENU=New,Process,Report,Prepare,Line,Item];
     OnOpenPage=VAR
                  WhseWkshSelected@1000 : Boolean;
                BEGIN
@@ -60,7 +62,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=SourceDocLine;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  WMSMgt.ShowSourceDocLine(
@@ -73,7 +75,9 @@
                       ToolTipML=[DEU=Zeigt die Zeile für einen anderen Logistikbeleg an, dem die Lageraktivität zugeordnet ist.;
                                  ENU=View the line on another warehouse document that the warehouse activity is for.];
                       ApplicationArea=#Warehouse;
+                      Promoted=Yes;
                       Image=Line;
+                      PromotedCategory=Category5;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  WMSMgt.ShowWhseDocLine(
@@ -87,7 +91,9 @@
                       ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buchungsblattzeile zugewiesen sind, an oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLines;
+                      PromotedCategory=Category5;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  OpenItemTrackingLines;
@@ -106,7 +112,9 @@
                       ApplicationArea=#Warehouse;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
+                      Promoted=Yes;
                       Image=EditLines;
+                      PromotedCategory=Category6;
                       Scope=Repeater }
       { 4       ;2   ;Action    ;
                       ShortCutKey=Ctrl+F7;
@@ -122,7 +130,7 @@
                                   Location Code=FIELD(Location Code);
                       Promoted=Yes;
                       Image=BinLedger;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       Scope=Repeater }
       { 31      ;2   ;Action    ;
                       CaptionML=[DEU=&Posten;
@@ -137,7 +145,7 @@
                                   Location Code=FIELD(Location Code);
                       Promoted=Yes;
                       Image=ItemLedger;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       Scope=Repeater }
       { 44      ;2   ;Action    ;
                       CaptionML=[DEU=Lagerplatzinhalt;
@@ -152,7 +160,7 @@
                                   Variant Code=FIELD(Variant Code);
                       Promoted=Yes;
                       Image=BinContent;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       Scope=Repeater }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
@@ -171,7 +179,7 @@
                       ApplicationArea=#Warehouse;
                       Promoted=Yes;
                       Image=GetSourceDoc;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  GetWhsePutAwayDoc@1001 : Codeunit 5751;
                                BEGIN
@@ -460,11 +468,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -478,7 +488,7 @@
       CurrentWkshName@1006 : Code[10];
       CurrentLocationCode@1003 : Code[10];
       CurrentSortingMethod@1000 : ' ,Item,Document,Shelf/Bin No.,Due Date';
-      ItemDescription@1004 : Text[50];
+      ItemDescription@1004 : Text[100];
       Text001@1002 : TextConst 'DEU=Es gibt nichts zu bewegen.;ENU=There is nothing to handle.';
       OpenedFromBatch@1007 : Boolean;
 

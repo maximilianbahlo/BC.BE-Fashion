@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,8 +33,11 @@
 
     LOCAL PROCEDURE Code@1();
     VAR
-      Handled@1000 : Boolean;
+      ConfirmManagement@1001 : Codeunit 27;
+      HideDialog@1002 : Boolean;
+      IsHandled@1000 : Boolean;
     BEGIN
+      HideDialog := FALSE;
       WITH GenJnlLine DO BEGIN
         GenJnlTemplate.GET("Journal Template Name");
         IF GenJnlTemplate."Force Posting Report" OR
@@ -44,19 +47,17 @@
         IF GenJnlTemplate.Recurring AND (GETFILTER("Posting Date") <> '') THEN
           FIELDERROR("Posting Date",Text000);
 
-        OnBeforePostJournalBatch(GenJnlLine);
+        OnBeforePostJournalBatch(GenJnlLine,HideDialog);
 
-        IF NOT CONFIRM(Text001,FALSE) THEN
-          EXIT;
+        IF NOT HideDialog THEN
+          IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
+            EXIT;
 
         TempJnlBatchName := "Journal Batch Name";
 
         CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJnlLine);
 
         IF GLReg.GET("Line No.") THEN BEGIN
-
-          COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
-
           IF GenJnlTemplate."Cust. Receipt Report ID" <> 0 THEN BEGIN
             CustLedgEntry.SETRANGE("Entry No.",GLReg."From Entry No.",GLReg."To Entry No.");
             REPORT.RUN(GenJnlTemplate."Cust. Receipt Report ID",FALSE,FALSE,CustLedgEntry);
@@ -67,21 +68,20 @@
           END;
           IF GenJnlTemplate."Posting Report ID" <> 0 THEN BEGIN
             GLReg.SETRECFILTER;
-            OnBeforeGLRegPostingReportPrint(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg,Handled);
-            IF NOT Handled THEN
+            OnBeforeGLRegPostingReportPrint(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg,IsHandled);
+            IF NOT IsHandled THEN
               REPORT.RUN(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg);
           END;
         END;
 
-        IF "Line No." = 0 THEN
-          MESSAGE(Text002)
-        ELSE
-          IF TempJnlBatchName = "Journal Batch Name" THEN
-            MESSAGE(Text003)
+        IF NOT HideDialog THEN
+          IF "Line No." = 0 THEN
+            MESSAGE(Text002)
           ELSE
-            MESSAGE(
-              Text004,
-              "Journal Batch Name");
+            IF TempJnlBatchName = "Journal Batch Name" THEN
+              MESSAGE(Text003)
+            ELSE
+              MESSAGE(Text004,"Journal Batch Name");
 
         IF NOT FIND('=><') OR (TempJnlBatchName <> "Journal Batch Name") THEN BEGIN
           RESET;
@@ -100,15 +100,11 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostJournalBatch@3(VAR GenJournalLine@1000 : Record 81);
+    LOCAL PROCEDURE OnBeforePostJournalBatch@3(VAR GenJournalLine@1000 : Record 81;VAR HideDialog@1001 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV TK 16.10.2016 Ticket 559 - COMMIT auskommentiert
-    }
     END.
   }
 }

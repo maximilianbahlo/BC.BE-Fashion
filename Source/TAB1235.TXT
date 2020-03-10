@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -90,12 +90,20 @@
   CODE
   {
 
-    [External]
+    [Internal]
     PROCEDURE Load@1(StreamOrServerFile@1002 : Variant);
     VAR
       XMLBufferWriter@1000 : Codeunit 1235;
     BEGIN
       XMLBufferWriter.InitializeXMLBufferFrom(Rec,StreamOrServerFile);
+    END;
+
+    [External]
+    PROCEDURE LoadFromStream@21(XmlStream@1002 : InStream);
+    VAR
+      XMLBufferWriter@1000 : Codeunit 1235;
+    BEGIN
+      XMLBufferWriter.InitializeXMLBufferFromStream(Rec,XmlStream);
     END;
 
     [External]
@@ -112,6 +120,7 @@
       XMLBufferWriter.InitializeXMLBufferFromText(Rec,XmlText);
     END;
 
+    [Internal]
     PROCEDURE Upload@12() : Boolean;
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -125,6 +134,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE Save@38(ServerFilePath@1000 : Text) : Boolean;
     VAR
       XMLBufferReader@1002 : Codeunit 1239;
@@ -132,6 +142,7 @@
       EXIT(XMLBufferReader.SaveToFile(ServerFilePath,Rec));
     END;
 
+    [Internal]
     PROCEDURE Download@13() Success : Boolean;
     VAR
       FileManagement@1000 : Codeunit 419;
@@ -389,6 +400,11 @@
       EXIT(TempBlob.ReadAsText(CR,TEXTENCODING::Windows));
     END;
 
+    LOCAL PROCEDURE NormalizeElementValue@1050(VAR ElementValue@1000 : Text);
+    BEGIN
+      OnNormalizeElementValue(ElementValue);
+    END;
+
     [External]
     PROCEDURE SetValue@24(NewValue@1000 : Text);
     BEGIN
@@ -402,6 +418,7 @@
       TempBlob@1001 : Record 99008535;
     BEGIN
       CLEAR("Value BLOB");
+      NormalizeElementValue(NewValue);
       Value := COPYSTR(NewValue,1,MAXSTRLEN(Value));
       IF STRLEN(NewValue) <= MAXSTRLEN(Value) THEN
         EXIT; // No need to store anything in the blob
@@ -409,6 +426,11 @@
         EXIT;
       TempBlob.WriteAsText(NewValue,TEXTENCODING::Windows);
       "Value BLOB" := TempBlob.Blob;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnNormalizeElementValue@1051(VAR ElementValue@1000 : Text);
+    BEGIN
     END;
 
     BEGIN

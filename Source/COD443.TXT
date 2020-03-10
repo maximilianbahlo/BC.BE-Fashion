@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    EventSubscriberInstance=Manual;
     OnRun=BEGIN
           END;
 
@@ -19,18 +20,23 @@
       Text001@1001 : TextConst 'DEU=Möchten Sie eine Gutschrift für die Vorauszahlungen für %1 %2 buchen?;ENU=Do you want to post a credit memo for the prepayments for %1 %2?';
       SalesInvHeader@1003 : Record 112;
       SalesCrMemoHeader@1002 : Record 114;
+      PrepmtDocumentType@1004 : ',,Invoice,Credit Memo';
+      UnsupportedDocTypeErr@1005 : TextConst 'DEU=Vorauszahlungsbelegtyp wird nicht unterstützt.;ENU=Unsupported prepayment document type.';
 
+    [External]
     PROCEDURE PostPrepmtInvoiceYN@1(VAR SalesHeader2@1001 : Record 36;Print@1002 : Boolean);
     VAR
       SalesHeader@1003 : Record 36;
-      SalesPostPrepayments@1000 : Codeunit 442;
+      ConfirmManagement@1004 : Codeunit 27;
     BEGIN
       SalesHeader.COPY(SalesHeader2);
       WITH SalesHeader DO BEGIN
-        IF NOT CONFIRM(Text000,FALSE,"Document Type","No.") THEN
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text000,"Document Type","No."),TRUE)
+        THEN
           EXIT;
 
-        SalesPostPrepayments.Invoice(SalesHeader);
+        PostPrepmtDocument(SalesHeader,"Document Type"::Invoice);
 
         IF Print THEN
           GetReport(SalesHeader,0);
@@ -40,17 +46,20 @@
       END;
     END;
 
+    [External]
     PROCEDURE PostPrepmtCrMemoYN@2(VAR SalesHeader2@1001 : Record 36;Print@1002 : Boolean);
     VAR
       SalesHeader@1003 : Record 36;
-      SalesPostPrepayments@1000 : Codeunit 442;
+      ConfirmManagement@1004 : Codeunit 27;
     BEGIN
       SalesHeader.COPY(SalesHeader2);
       WITH SalesHeader DO BEGIN
-        IF NOT CONFIRM(Text001,FALSE,"Document Type","No.") THEN
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text001,"Document Type","No."),TRUE)
+        THEN
           EXIT;
 
-        SalesPostPrepayments.CreditMemo(SalesHeader);
+        PostPrepmtDocument(SalesHeader,"Document Type"::"Credit Memo");
 
         IF Print THEN
           GetReport(SalesHeader,1);
@@ -60,8 +69,38 @@
       END;
     END;
 
-    PROCEDURE GetReport@4(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo');
+    LOCAL PROCEDURE PostPrepmtDocument@3(VAR SalesHeader@1003 : Record 36;PrepmtDocumentType@1000 : Option);
+    VAR
+      SalesPostPrepayments@1002 : Codeunit 442;
+      ErrorMessageHandler@1004 : Codeunit 29;
+      ErrorMessageMgt@1001 : Codeunit 28;
     BEGIN
+      ErrorMessageMgt.Activate(ErrorMessageHandler);
+      SalesPostPrepayments.SetDocumentType(PrepmtDocumentType);
+      COMMIT;
+      IF NOT SalesPostPrepayments.RUN(SalesHeader) THEN
+        ErrorMessageHandler.ShowErrors;
+    END;
+
+    PROCEDURE Preview@7(VAR SalesHeader@1000 : Record 36;DocumentType@1003 : Option);
+    VAR
+      SalesPostPrepaymentYesNo@1001 : Codeunit 443;
+      GenJnlPostPreview@1002 : Codeunit 19;
+    BEGIN
+      BINDSUBSCRIPTION(SalesPostPrepaymentYesNo);
+      SalesPostPrepaymentYesNo.SetDocumentType(DocumentType);
+      GenJnlPostPreview.Preview(SalesPostPrepaymentYesNo,SalesHeader);
+    END;
+
+    LOCAL PROCEDURE GetReport@4(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo');
+    VAR
+      IsHandled@1002 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetReport(SalesHeader,DocumentType,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH SalesHeader DO
         CASE DocumentType OF
           DocumentType::Invoice:
@@ -79,13 +118,37 @@
         END;
     END;
 
+    PROCEDURE SetDocumentType@6(NewPrepmtDocumentType@1000 : Option);
     BEGIN
-    {
-      Fashion
+      PrepmtDocumentType := NewPrepmtDocumentType;
+    END;
 
-      BEDAV SF 15.03.16 fkt GetReport nicht mehr lokal, aufrufen von C 5407527 Preypayment Mgt.
-      BEDAV LT 17.03.16 Commit vor Belegdruck
-    }
+    [EventSubscriber(Codeunit,19,OnRunPreview)]
+    LOCAL PROCEDURE OnRunPreview@8(VAR Result@1000 : Boolean;Subscriber@1001 : Variant;RecVar@1002 : Variant);
+    VAR
+      SalesHeader@1004 : Record 36;
+      SalesPostPrepayments@1003 : Codeunit 442;
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        COPY(RecVar);
+        Invoice := TRUE;
+
+        IF PrepmtDocumentType IN [PrepmtDocumentType::Invoice,PrepmtDocumentType::"Credit Memo"] THEN
+          SalesPostPrepayments.SetDocumentType(PrepmtDocumentType)
+        ELSE
+          ERROR(UnsupportedDocTypeErr);
+      END;
+
+      SalesPostPrepayments.SetPreviewMode(TRUE);
+      Result := SalesPostPrepayments.RUN(SalesHeader);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetReport@5(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo';VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

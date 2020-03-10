@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -137,11 +137,8 @@
                               GraphMailSetup@1001 : Record 407;
                               O365SetupEmail@1000 : Codeunit 2135;
                             BEGIN
-                              IF CURRENTCLIENTTYPE = CLIENTTYPE::Tablet THEN BEGIN
-                                IF PAGE.RUNMODAL(PAGE::"BC O365 Email Setup Wizard") <> ACTION::LookupOK THEN
-                                  EXIT;
-                              END ELSE
-                                PAGE.RUNMODAL(PAGE::"O365 Email Setup Wizard");
+                              IF PAGE.RUNMODAL(PAGE::"BC O365 Email Setup Wizard") <> ACTION::LookupOK THEN
+                                EXIT;
 
                               IF O365SetupEmail.SMTPEmailIsSetUp THEN BEGIN
                                 CLEAR("Refresh Code");

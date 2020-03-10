@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -263,6 +263,7 @@
       GLReg.INIT;
       GLReg."No." := GLReg."No." + 1;
       GLReg."Creation Date" := TODAY;
+      GLReg."Creation Time" := TIME;
       GLReg."Source Code" := SourceCodeSetup."Compress Bank Acc. Ledger";
       GLReg."User ID" := USERID;
       GLReg."From Entry No." := LastEntryNo + 1;
@@ -391,6 +392,7 @@
       DimBufMgt.DeleteAllDimEntryNo;
     END;
 
+    [External]
     PROCEDURE InitNewEntry@7(VAR NewBankAccLedgEntry@1000 : Record 271);
     BEGIN
       LastEntryNo := LastEntryNo + 1;
@@ -451,6 +453,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@15(StartingDate@1007 : Date;EndingDate@1006 : Date;PeriodLength@1005 : Option;Description@1004 : Text[50];RetainDocumentNo@1003 : Boolean;RetainOutContactCode@1002 : Boolean;RetainDimensionText@1000 : Text[50]);
     BEGIN
       InitializeParameter;

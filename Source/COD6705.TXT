@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       CreateNavItemTxt@1010 : TextConst 'DEU=Erstellt einen Serviceartikel.;ENU=Create service item.';
       O365SyncManagement@1000 : Codeunit 6700;
 
+    [External]
     PROCEDURE SyncRecords@1(VAR BookingSync@1000 : Record 6702);
     BEGIN
       O365SyncManagement.ShowProgress(RetrieveBookingServicesMsg);
@@ -113,30 +114,25 @@
       Item@1001 : Record 27;
     BEGIN
       BuildNavItemFilter(Item,BookingSync);
-      Item.SetLastDateTimeFilter(BookingSync."Last Service Sync");
+      Item.SETFILTER("Last DateTime Modified",'>=%1',BookingSync."Last Service Sync");
       ProcessNavServiceRecordSet(Item,BookingSync);
     END;
 
     LOCAL PROCEDURE ProcessBookingServices@22(VAR BookingSync@1002 : Record 6702);
     BEGIN
       TempItem.RESET;
-      TempItem.SetLastDateTimeFilter(BookingSync."Last Service Sync");
+      TempItem.SETFILTER("Last DateTime Modified",'>=%1',BookingSync."Last Service Sync");
       ProcessBookingServiceRecordSet(TempItem,BookingSync);
     END;
 
     [TryFunction]
     LOCAL PROCEDURE TransferBookingServiceToNavServiceNoValidate@17(VAR BookingService@1000 : Record 6703;VAR NavServiceItem@1001 : Record 27);
-    VAR
-      DateFilterCalc@1003 : Codeunit 358;
-      ExchContDateTimeUtc@1002 : DateTime;
     BEGIN
       NavServiceItem.Type := NavServiceItem.Type::Service;
       NavServiceItem."Unit Price" := BookingService.Price;
       NavServiceItem.Description := BookingService."Display Name";
 
-      ExchContDateTimeUtc := DateFilterCalc.ConvertToUtcDateTime(BookingService."Last Modified Time");
-      NavServiceItem."Last Date Modified" := DT2DATE(ExchContDateTimeUtc);
-      NavServiceItem."Last Time Modified" := DT2TIME(ExchContDateTimeUtc);
+      NavServiceItem."Last DateTime Modified" := BookingService."Last Modified Time";
     END;
 
     LOCAL PROCEDURE BuildNavItemFilter@16(VAR Item@1000 : Record 27;VAR BookingSync@1001 : Record 6702);
@@ -201,8 +197,10 @@
                 ConfigTemplateHeader.GET(BookingSync."Item Template Code");
                 ConfigTemplateManagement.UpdateRecord(ConfigTemplateHeader,ItemRecRef);
                 ItemRecRef.SETTABLE(Item);
-              END ELSE
+              END ELSE BEGIN
+                Item.Type := Item.Type::Service;
                 Item.INSERT(TRUE);
+              END;
               BookingServiceMapping.Map(Item."No.",TempBookingServiceMapping."Service ID",BookingSync."Booking Mailbox Address");
             END;
         UNTIL (LocalItem.NEXT = 0)
@@ -239,7 +237,8 @@
     BEGIN
       CLEAR(BookingService);
       BookingService.INIT;
-      BookingService.VALIDATE("Display Name",NavItem.Description);
+      BookingService.VALIDATE(
+        "Display Name",COPYSTR(NavItem.Description,1,MAXSTRLEN(BookingService."Display Name")));
       BookingService.VALIDATE(Price,NavItem."Unit Price");
       BookingServiceMapping.SETRANGE("Item No.",NavItem."No.");
       BookingServiceMapping.SETRANGE("Booking Mailbox",BookingMailbox);
@@ -255,7 +254,6 @@
       NavServiceItem."Unit Price" := BookingServiceItem."Unit Price";
       NavServiceItem."Base Unit of Measure" := BookingServiceItem."Base Unit of Measure";
       NavServiceItem.Description := BookingServiceItem.Description;
-      NavServiceItem.Type := NavServiceItem.Type::Service;
       NavServiceItem.VALIDATE("Last Date Modified",BookingServiceItem."Last Date Modified");
       NavServiceItem.VALIDATE("Last Time Modified",BookingServiceItem."Last Time Modified");
 

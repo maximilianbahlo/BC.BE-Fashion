@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=O365-Zahlungsbedingungen;
                ENU=O365 Payment Terms];
   }
@@ -18,7 +19,7 @@
                                                    NotBlank=Yes }
     { 2   ;   ;Due Date Calculation;DateFormula   ;CaptionML=[DEU=Fälligkeitsformel;
                                                               ENU=Due Date Calculation] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS
@@ -35,21 +36,25 @@
       OneMonthTxt@1000 : TextConst '@@@={Locked};DEU=1M(8D);ENU=1M(8D)';
       CMTxt@1001 : TextConst '@@@={Locked};DEU=CM;ENU=CM';
 
+    [External]
     PROCEDURE ExcludedOneMonthPaymentTermCode@1() : Text[10];
     BEGIN
       EXIT(OneMonthTxt);
     END;
 
+    [External]
     PROCEDURE ExcludedCurrentMonthPaymentTermCode@4() : Text[10];
     BEGIN
       EXIT(CMTxt);
     END;
 
+    [External]
     PROCEDURE IncludePaymentTermCode@3(PaymentTermCode@1000 : Code[10]) : Boolean;
     BEGIN
       EXIT(NOT (PaymentTermCode IN [OneMonthTxt,CMTxt]));
     END;
 
+    [External]
     PROCEDURE RefreshRecords@2();
     VAR
       PaymentTerms@1000 : Record 3;

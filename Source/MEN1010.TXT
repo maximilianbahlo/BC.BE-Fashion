@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -795,7 +795,7 @@
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 ParentNodeID=[{C87075E0-8655-4172-A582-517A26D81202}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{C09219CD-E599-4803-9DA5-65760CC208B4}];
+                                                                NextNodeID=[{A4CE3FA9-D036-46EE-9C67-EAED7B525716}];
                                                                 FirstChild=[{2A773400-5B7E-4CCF-A23B-A13E2CEECCF6}];
                                                                 IsDepartmentPage=No }
     { MenuItem       ;[{C87D13F9-FA59-4079-814A-E8B93BC8BA77}] ;Name=Customer Detailed Aging;
@@ -875,15 +875,6 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{C87D13F9-FA59-4079-814A-E8B93BC8BA77}];
                                                                 DepartmentCategory=Reports and Analysis }
-    { MenuGroup      ;[{C09219CD-E599-4803-9DA5-65760CC208B4}] ;Name=Documents;
-                                                                CaptionML=[DEU=Belege;
-                                                                           ENU=Documents];
-                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                ParentNodeID=[{C87075E0-8655-4172-A582-517A26D81202}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{A4CE3FA9-D036-46EE-9C67-EAED7B525716}];
-                                                                FirstChild=[{6109F871-E328-4A7F-9797-3C7A3E58D334}];
-                                                                IsDepartmentPage=No }
     { MenuGroup      ;[{FFA5A70C-3D43-45D8-8349-1D1E7337840D}] ;Name=Setup;
                                                                 CaptionML=[DEU=Einrichtung;
                                                                            ENU=Setup];
@@ -1700,7 +1691,7 @@
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 ParentNodeID=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{B12180CF-0EFB-43AD-9118-7765E953AAFD}];
+                                                                NextNodeID=[{DFDD9BC0-18E3-45F5-85A3-182B08708B0C}];
                                                                 FirstChild=[{96B865A0-18AC-4B77-90D2-6F2884C94A84}];
                                                                 IsDepartmentPage=Yes }
     { MenuItem       ;[{1BB06483-AFFD-4750-BF62-3ABA035E11B7}] ;Name=Accounting Periods;
@@ -2323,7 +2314,7 @@
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
                                                                 ParentNodeID=[{0DD141CC-3311-4CB7-BE8C-9E20E331DF60}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{4A2AF598-AA1C-47AE-9D3F-180857BF5A05}];
+                                                                NextNodeID=[{D4407D08-C780-43D3-AA50-A065110A1332}];
                                                                 FirstChild=[{24560E0A-3300-4AD2-B705-FFF5AC55BD39}];
                                                                 IsDepartmentPage=No }
     { MenuItem       ;[{38B57905-F897-4796-8040-33A25760082E}] ;Name=Sales Price Worksheet;
@@ -2425,15 +2416,6 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{7D64D2FE-AFD7-4F88-BB9E-554670860B0A}];
                                                                 DepartmentCategory=Reports and Analysis }
-    { MenuGroup      ;[{4A2AF598-AA1C-47AE-9D3F-180857BF5A05}] ;Name=Documents;
-                                                                CaptionML=[DEU=Belege;
-                                                                           ENU=Documents];
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                ParentNodeID=[{0DD141CC-3311-4CB7-BE8C-9E20E331DF60}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{D4407D08-C780-43D3-AA50-A065110A1332}];
-                                                                FirstChild=[{AF1AE5E6-0DFA-42CE-A999-79AC88D5866E}];
-                                                                IsDepartmentPage=No }
     { MenuItem       ;[{27AF19B9-5D06-4DEE-8AFC-8DD3AF2462CF}] ;Name=Marketing Setup;
                                                                 CaptionML=[DEU=Marketing  Vertrieb Einr.;
                                                                            ENU=Marketing Setup];
@@ -2753,7 +2735,7 @@
                                                                 NextNodeID=[{A2559772-C209-48D7-A3C0-E4780CB4384B}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{A2559772-C209-48D7-A3C0-E4780CB4384B}] ;Name=EC Sales List;
-                                                                CaptionML=[DEU=EU-Verkaufsübersicht;
+                                                                CaptionML=[DEU=Zusammenfassende Meldung;
                                                                            ENU=EC Sales List];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
@@ -2925,17 +2907,6 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{796B0C90-8CB8-44BD-A001-43C30347139B}];
                                                                 DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{AF1AE5E6-0DFA-42CE-A999-79AC88D5866E}] ;Name=Order Confirmation;
-                                                                CaptionML=[DEU=Auftragsbestätigung;
-                                                                           ENU=Order Confirmation];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=8812;
-                                                                ParentNodeID=[{4A2AF598-AA1C-47AE-9D3F-180857BF5A05}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=Documents }
     { MenuGroup      ;[{A56DFF5E-7306-43E8-B307-793D6B90F220}] ;Name=Setup;
                                                                 CaptionML=[DEU=Einrichtung;
                                                                            ENU=Setup];
@@ -3378,15 +3349,6 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{3C940FA5-1397-4EE5-9A18-95F6D8CA98C1}];
                                                                 DepartmentCategory=Tasks }
-    { MenuGroup      ;[{245E742D-A53E-4F2E-97BC-31763A464428}] ;Name=Documents;
-                                                                CaptionML=[DEU=Belege;
-                                                                           ENU=Documents];
-                                                                MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
-                                                                ParentNodeID=[{A2FAEA0C-91E4-40EF-8294-F1A0484E58FE}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{387B2D8D-4249-4D63-BE9C-850416EA6E81}];
-                                                                FirstChild=[{CEB0ED97-3B2F-448B-88A2-0DE9A95C5967}];
-                                                                IsDepartmentPage=No }
     { MenuItem       ;[{32684431-1734-4928-9EE7-D6ABA93E77EB}] ;Name=Inventory - List;
                                                                 CaptionML=[DEU=Lager - Liste;
                                                                            ENU=Inventory - List];
@@ -3701,7 +3663,7 @@
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
                                                                 ParentNodeID=[{A2FAEA0C-91E4-40EF-8294-F1A0484E58FE}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{245E742D-A53E-4F2E-97BC-31763A464428}];
+                                                                NextNodeID=[{387B2D8D-4249-4D63-BE9C-850416EA6E81}];
                                                                 FirstChild=[{8C6861FE-5E39-4667-BC10-B931C207DC66}];
                                                                 IsDepartmentPage=No }
     { MenuItem       ;[{8C6861FE-5E39-4667-BC10-B931C207DC66}] ;Name=Vendor/Item Purchases;
@@ -3748,9 +3710,9 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{FAE08C0E-699D-4859-9C6A-25653977173B}];
                                                                 DepartmentCategory=Administration }
-    { MenuItem       ;[{805C90D9-C33B-4366-A57B-04525647FB04}] ;Name=Production Forecasts;
-                                                                CaptionML=[DEU=Absatzplanung;
-                                                                           ENU=Production Forecasts];
+    { MenuItem       ;[{805C90D9-C33B-4366-A57B-04525647FB04}] ;Name=Demand Forecasts;
+                                                                CaptionML=[DEU=Bedarfsplanungen;
+                                                                           ENU=Demand Forecasts];
                                                                 ApplicationArea=#Manufacturing;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
                                                                 RunObjectType=Page;
@@ -4128,17 +4090,6 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{323269EF-5912-4289-B847-1FA3AF09BEA9}];
                                                                 DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{CEB0ED97-3B2F-448B-88A2-0DE9A95C5967}] ;Name=Order;
-                                                                CaptionML=[DEU=Bestellung;
-                                                                           ENU=Order];
-                                                                ApplicationArea=#Suite;
-                                                                MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=8815;
-                                                                ParentNodeID=[{245E742D-A53E-4F2E-97BC-31763A464428}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{FE024F54-66C9-454C-9C81-387DB8DDC5C0}];
-                                                                DepartmentCategory=Documents }
     { Menu           ;[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}] ;Name=Warehouse;
                                                                 CaptionML=[DEU=Lager;
                                                                            ENU=Warehouse];
@@ -4922,9 +4873,9 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{4CB5D68B-2D8E-4EE6-9231-D7ECBF626F84}];
                                                                 FirstChild=[{7EFFEBE0-34FE-4A2D-8A21-4A466947A2DB}] }
-    { MenuItem       ;[{0BA930E5-831D-4102-A70A-0D77154BF652}] ;Name=Production Forecast;
-                                                                CaptionML=[DEU=Absatzplanung;
-                                                                           ENU=Production Forecast];
+    { MenuItem       ;[{0BA930E5-831D-4102-A70A-0D77154BF652}] ;Name=Demand Forecast;
+                                                                CaptionML=[DEU=Bedarfsplanung;
+                                                                           ENU=Demand Forecast];
                                                                 ApplicationArea=#Manufacturing;
                                                                 MemberOfMenu=[{4444D15F-6F71-4058-A823-C35BD171B04A}];
                                                                 RunObjectType=Report;
@@ -5538,9 +5489,9 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{00C33A8B-4EE0-4DBC-A901-DA0BC05CB1DF}];
                                                                 DepartmentCategory=Administration }
-    { MenuItem       ;[{C9CDEBB8-0BC3-45F3-998E-4833ECA96333}] ;Name=Production Forecasts;
-                                                                CaptionML=[DEU=Absatzplanung;
-                                                                           ENU=Production Forecasts];
+    { MenuItem       ;[{C9CDEBB8-0BC3-45F3-998E-4833ECA96333}] ;Name=Demand Forecasts;
+                                                                CaptionML=[DEU=Bedarfsplanungen;
+                                                                           ENU=Demand Forecasts];
                                                                 ApplicationArea=#Manufacturing;
                                                                 MemberOfMenu=[{4444D15F-6F71-4058-A823-C35BD171B04A}];
                                                                 RunObjectType=Page;
@@ -5708,8 +5659,8 @@
                                                                            ENU=Calculate Low-Level Code];
                                                                 ApplicationArea=#Manufacturing;
                                                                 MemberOfMenu=[{4444D15F-6F71-4058-A823-C35BD171B04A}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=99000853;
+                                                                RunObjectType=Report;
+                                                                RunObjectID=152;
                                                                 ParentNodeID=[{61CB51D4-9938-4B53-B9E3-4C1F3B30ABAA}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{6A94D518-4EBE-4CC3-84DC-7A23AAC92C11}];
@@ -7358,7 +7309,7 @@
                                                                 RunObjectID=6652;
                                                                 ParentNodeID=[{945C6E88-24BF-41ED-A543-A004AC72B04F}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{DA9FC21D-9978-4C68-A9E1-8A4C5824B03D}];
+                                                                NextNodeID=[{071B9280-DC2E-46D4-9B6A-E243E240B724}];
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{790D95BC-8DD1-47CD-92DB-70480E442980}] ;Name=Registered Put-aways;
                                                                 CaptionML=[DEU=Registr. Einlagerungen;
@@ -7446,7 +7397,7 @@
                                                                 RunObjectID=7381;
                                                                 ParentNodeID=[{E0AA5D47-8A99-4F51-AB33-2749A3791A59}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                NextNodeID=[{E41B48EA-D037-4008-9544-AF3ED85C527B}];
                                                                 DepartmentCategory=Lists }
     { MenuGroup      ;[{D0930F3F-A837-434F-A178-0BFFE7DD7864}] ;Name=New Group;
                                                                 CaptionML=[DEU=Einrichtung;
@@ -10098,7 +10049,7 @@
                                                                 RunObjectID=5930;
                                                                 ParentNodeID=[{4705234E-B575-433C-B2C8-7E5B67E0F01F}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{C39D5489-A265-4887-9B39-29C9CCBF571A}];
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
                                                                 DepartmentCategory=Tasks }
     { MenuGroup      ;[{11A1EBBD-02B6-4FE2-866E-DFD5CE7EF4A5}] ;Name=New Group;
                                                                 CaptionML=[DEU=Verträge;
@@ -11194,8 +11145,8 @@
                                                                 NextNodeID=[{3F737A35-4EB3-4547-AB7E-9A56C495CD6E}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{9B735393-2096-4191-9E8E-DF5346930A12}] ;Name=Forecast;
-                                                                CaptionML=[DEU=Absatzplanung;
-                                                                           ENU=Production Forecast];
+                                                                CaptionML=[DEU=Bedarfsplanung;
+                                                                           ENU=Demand Forecast];
                                                                 ApplicationArea=#Manufacturing;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
                                                                 RunObjectType=Page;
@@ -11898,7 +11849,7 @@
                                                                 RunObjectID=5929;
                                                                 ParentNodeID=[{0FBD5BFD-0AFD-4D50-9E59-BF24CCD21C80}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{D0F1E4D9-59EA-4FEF-95B2-47BD12ED397C}];
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
                                                                 DepartmentCategory=Administration }
     { MenuGroup      ;[{5C1E512B-78CF-41FB-9F45-EA014B691E5E}] ;Name=New Group;
                                                                 CaptionML=[DEU=Historie;
@@ -12185,17 +12136,6 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{00000000-0000-0000-0000-000000000000}];
                                                                 DepartmentCategory=Reports and Analysis }
-    { MenuItem       ;[{6109F871-E328-4A7F-9797-3C7A3E58D334}] ;Name=Customer Statement;
-                                                                CaptionML=[DEU=Kontoauszug;
-                                                                           ENU=Customer Statement];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=8810;
-                                                                ParentNodeID=[{C09219CD-E599-4803-9DA5-65760CC208B4}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=Documents }
     { MenuItem       ;[{841D7652-CBCB-4C41-9132-413A48DB6011}] ;Name=Customer - Order Summary;
                                                                 CaptionML=[DEU=Debitor - Auftragsübersicht;
                                                                            ENU=Customer - Order Summary];
@@ -12318,7 +12258,7 @@
                                                                 NextNodeID=[{11724FF4-8569-4D68-ACB4-4352370E1A6F}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{2019B368-FCFF-4696-9672-05DC54D1225F}] ;Name=EC Sales List;
-                                                                CaptionML=[DEU=EU-Verkaufsübersicht;
+                                                                CaptionML=[DEU=Zusammenfassende Meldung;
                                                                            ENU=EC Sales List];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -13830,72 +13770,6 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{33353E35-E16E-4232-9E8D-039AD12B49EB}];
                                                                 DepartmentCategory=Lists }
-    { MenuItem       ;[{D0F1E4D9-59EA-4FEF-95B2-47BD12ED397C}] ;Name=Imp. IRIS to Area/Symptom Code;
-                                                                CaptionML=[DEU=IRIS in Ber./Symptomcodes imp.;
-                                                                           ENU=Imp. IRIS to Area/Symptom Code];
-                                                                ApplicationArea=#Service;
-                                                                MemberOfMenu=[{64D31502-DCE9-45A4-BCD9-93881FB8B4E7}];
-                                                                RunObjectType=XMLport;
-                                                                RunObjectID=5900;
-                                                                ParentNodeID=[{0FBD5BFD-0AFD-4D50-9E59-BF24CCD21C80}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{36359F5D-21ED-4E85-BEBF-64122AEF005D}];
-                                                                DepartmentCategory=Tasks }
-    { MenuItem       ;[{36359F5D-21ED-4E85-BEBF-64122AEF005D}] ;Name=Import IRIS to Fault Codes;
-                                                                CaptionML=[DEU=IRIS in Problemcodes imp.;
-                                                                           ENU=Import IRIS to Fault Codes];
-                                                                ApplicationArea=#Service;
-                                                                MemberOfMenu=[{64D31502-DCE9-45A4-BCD9-93881FB8B4E7}];
-                                                                RunObjectType=XMLport;
-                                                                RunObjectID=5901;
-                                                                ParentNodeID=[{0FBD5BFD-0AFD-4D50-9E59-BF24CCD21C80}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{A3852BA6-4E25-4127-9DFD-A2E4FBC05F3F}];
-                                                                DepartmentCategory=Tasks }
-    { MenuItem       ;[{A3852BA6-4E25-4127-9DFD-A2E4FBC05F3F}] ;Name=Import IRIS to Resol. Codes;
-                                                                CaptionML=[DEU=IRIS in Lösungscodes imp.;
-                                                                           ENU=Import IRIS to Resol. Codes];
-                                                                ApplicationArea=#Service;
-                                                                MemberOfMenu=[{64D31502-DCE9-45A4-BCD9-93881FB8B4E7}];
-                                                                RunObjectType=XMLport;
-                                                                RunObjectID=5902;
-                                                                ParentNodeID=[{0FBD5BFD-0AFD-4D50-9E59-BF24CCD21C80}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=Tasks }
-    { MenuItem       ;[{C39D5489-A265-4887-9B39-29C9CCBF571A}] ;Name=Imp. IRIS to Area/Symptom Code;
-                                                                CaptionML=[DEU=IRIS in Ber./Symptomcodes imp.;
-                                                                           ENU=Imp. IRIS to Area/Symptom Code];
-                                                                ApplicationArea=#Service;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=XMLport;
-                                                                RunObjectID=5900;
-                                                                ParentNodeID=[{4705234E-B575-433C-B2C8-7E5B67E0F01F}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{E471E842-8644-4225-A692-6EAC5373602C}];
-                                                                DepartmentCategory=Tasks }
-    { MenuItem       ;[{E471E842-8644-4225-A692-6EAC5373602C}] ;Name=Import IRIS to Fault Codes;
-                                                                CaptionML=[DEU=IRIS in Problemcodes imp.;
-                                                                           ENU=Import IRIS to Fault Codes];
-                                                                ApplicationArea=#Service;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=XMLport;
-                                                                RunObjectID=5901;
-                                                                ParentNodeID=[{4705234E-B575-433C-B2C8-7E5B67E0F01F}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{27290C7B-31D5-4C62-823E-5B718F9FAC57}];
-                                                                DepartmentCategory=Tasks }
-    { MenuItem       ;[{27290C7B-31D5-4C62-823E-5B718F9FAC57}] ;Name=Import IRIS to Resol. Codes;
-                                                                CaptionML=[DEU=IRIS in Lösungscodes imp.;
-                                                                           ENU=Import IRIS to Resol. Codes];
-                                                                ApplicationArea=#Service;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=XMLport;
-                                                                RunObjectID=5902;
-                                                                ParentNodeID=[{4705234E-B575-433C-B2C8-7E5B67E0F01F}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=Tasks }
     { MenuItem       ;[{E5E9B4AA-EFCC-45C7-94F9-2025D0F2F072}] ;Name=Export Contact;
                                                                 CaptionML=[DEU=Kontakte exportieren;
                                                                            ENU=Export Contact];
@@ -13916,7 +13790,7 @@
                                                                 RunObjectID=697;
                                                                 ParentNodeID=[{0179BFD5-90F4-4EC1-A29D-3C0A571F8EB2}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{80A69CC6-D7A7-4B15-85EC-8091046E7003}];
+                                                                NextNodeID=[{FDFADFA2-FB26-401E-84D4-EE60B34FC91D}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{46620814-CA2A-428C-B976-090C27FF4F4C}] ;Name=Sales Quote Archive;
                                                                 CaptionML=[DEU=Verkaufsangebotsarchive;
@@ -14079,7 +13953,7 @@
                                                                 RunObjectID=6629;
                                                                 ParentNodeID=[{DD163044-3896-46AB-A86F-053F1AF47905}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{BC02E7DD-E3B6-4F14-9183-D9E39707348C}];
+                                                                NextNodeID=[{75609FAD-44B7-44BD-BE10-6AD81B86B15E}];
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{E827460C-199A-4F8C-A8D8-579B75F4D295}] ;Name=Purchase Return Order Archives;
                                                                 CaptionML=[DEU=Archive für Einkaufsreklamationen;
@@ -14090,7 +13964,7 @@
                                                                 RunObjectID=6646;
                                                                 ParentNodeID=[{03A19110-BF9E-48F3-B599-F11FC8F64B32}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{F727CA9B-2EA7-44C2-B508-3B275C940458}];
+                                                                NextNodeID=[{ACBA7A12-F251-4F55-8E5A-04BA87904ADB}];
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{15ED5EDB-989B-43A5-8A36-9B10FDF8FC18}] ;Name=Create Stockkeeping Unit;
                                                                 CaptionML=[DEU=Lagerhaltungsdaten erstellen;
@@ -14157,17 +14031,6 @@
                                                                 ParentNodeID=[{338192B5-1B1E-4486-ABAF-E8714220D814}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{197E82E0-DB47-4511-87C4-090032798401}];
-                                                                DepartmentCategory=Tasks }
-    { MenuItem       ;[{80A69CC6-D7A7-4B15-85EC-8091046E7003}] ;Name=Sessions;
-                                                                CaptionML=[DEU=Sessions;
-                                                                           ENU=Sessions];
-                                                                ApplicationArea=#Advanced;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=9500;
-                                                                ParentNodeID=[{0179BFD5-90F4-4EC1-A29D-3C0A571F8EB2}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{FDFADFA2-FB26-401E-84D4-EE60B34FC91D}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{A4BFA3D5-D1BA-4BBB-8D6F-FABD14224A04}] ;Name=Demand Overview;
                                                                 AccessByPermission=TableData 5900=R;
@@ -14667,11 +14530,11 @@
                                                                            ENU=Transfer GL Entries to CA];
                                                                 ApplicationArea=#CostAccounting;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=1105;
+                                                                RunObjectType=Report;
+                                                                RunObjectID=150;
                                                                 ParentNodeID=[{B2D425E8-4DB9-4CE1-8F59-330B67450551}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{8736910E-40CF-40D2-B8CF-782C3D52791C}];
+                                                                NextNodeID=[{6F6161E7-0D9E-4E26-9875-5045BB4CBECF}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{6F6161E7-0D9E-4E26-9875-5045BB4CBECF}] ;Name=Cost Allocation;
                                                                 CaptionML=[DEU=Kosten zuordnen;
@@ -14694,17 +14557,6 @@
                                                                 ParentNodeID=[{B2D425E8-4DB9-4CE1-8F59-330B67450551}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{00000000-0000-0000-0000-000000000000}];
-                                                                DepartmentCategory=Tasks }
-    { MenuItem       ;[{8736910E-40CF-40D2-B8CF-782C3D52791C}] ;Name=Cost Account Allocation;
-                                                                CaptionML=[DEU=Verteilungsschlüssel berechnen;
-                                                                           ENU=Calculate Allocation Keys];
-                                                                ApplicationArea=#CostAccounting;
-                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=1104;
-                                                                ParentNodeID=[{B2D425E8-4DB9-4CE1-8F59-330B67450551}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{6F6161E7-0D9E-4E26-9875-5045BB4CBECF}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{FAA83932-F862-44C7-9A3A-6C8EEB51854A}] ;Name=Cost Budget Registers;
                                                                 CaptionML=[DEU=Kostenbudgeterfassungen;
@@ -15975,7 +15827,7 @@
                                                                 RunObjectID=172;
                                                                 ParentNodeID=[{0DD141CC-3311-4CB7-BE8C-9E20E331DF60}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{2F8BD980-1A1C-4E79-B9A5-1E3DC4FFB7F0}];
+                                                                NextNodeID=[{660BC002-8855-4027-84A3-7D2926C502B1}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{9CBA63AC-73D3-438F-818D-476B76D5DB75}] ;Name=Data Exchange Definition;
                                                                 CaptionML=[DEU=Datenaustauschdefinitionen;
@@ -16093,7 +15945,7 @@
                                                                 RunObjectID=5932;
                                                                 ParentNodeID=[{3D9AA18A-B927-425A-B290-BD144B684B0E}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{0CF0A996-087F-4136-8E5A-50D3BF4F3DD0}];
+                                                                NextNodeID=[{0610B0DE-8867-4A5E-8D90-AEDA4B5E3A35}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{6BDA4404-EB53-4F45-86CE-BBEE22E97DA4}] ;Name=Report Layouts;
                                                                 CaptionML=[DEU=Auswahl des Berichtslayouts;
@@ -16792,9 +16644,9 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{8FB24BA9-A4D2-47D6-9CAB-D1F24699AC2F}];
                                                                 DepartmentCategory=Lists }
-    { MenuItem       ;[{A962DF71-31B4-437A-BF5C-3AC18B322CFB}] ;Name=Quotes - Dynamics 365 for Sales;
-                                                                CaptionML=[DEU=Angebote - Dynamics 365 for Sales;
-                                                                           ENU=Quotes - Dynamics 365 for Sales];
+    { MenuItem       ;[{A962DF71-31B4-437A-BF5C-3AC18B322CFB}] ;Name=Sales Quotes - Dynamics 365 for Sales;
+                                                                CaptionML=[DEU=Verkaufsangebote - Dynamics 365 for Sales;
+                                                                           ENU=Sales Quotes - Dynamics 365 for Sales];
                                                                 ApplicationArea=#Suite;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
                                                                 RunObjectType=Page;
@@ -16826,7 +16678,7 @@
                                                                 NextNodeID=[{99141662-A2E4-4A85-8C30-48719313C5BC}];
                                                                 DepartmentCategory=Lists }
     { MenuItem       ;[{8FB24BA9-A4D2-47D6-9CAB-D1F24699AC2F}] ;Name=Accounts - Dynamics 365 for Sales;
-                                                                CaptionML=[DEU=Konten - Dynamics 365 for Sales;
+                                                                CaptionML=[DEU=Firmen - Dynamics 365 for Sales;
                                                                            ENU=Accounts - Dynamics 365 for Sales];
                                                                 ApplicationArea=#Suite;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
@@ -17061,8 +16913,8 @@
                                                                            ENU=Balance Sheet];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=572;
+                                                                RunObjectType=Report;
+                                                                RunObjectID=151;
                                                                 ParentNodeID=[{4D1A3284-B7E4-4977-B65B-2F362B8C8F47}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{A3F99E70-978B-40E6-A6EE-BBDBB83304FF}];
@@ -17073,8 +16925,8 @@
                                                                            ENU=Income Statement];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=573;
+                                                                RunObjectType=Report;
+                                                                RunObjectID=154;
                                                                 ParentNodeID=[{4D1A3284-B7E4-4977-B65B-2F362B8C8F47}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{10B2BB8B-5CA4-4300-AC6A-F2C4ABB4C1DC}];
@@ -17085,8 +16937,8 @@
                                                                            ENU=Cash Flow Statement];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=574;
+                                                                RunObjectType=Report;
+                                                                RunObjectID=155;
                                                                 ParentNodeID=[{4D1A3284-B7E4-4977-B65B-2F362B8C8F47}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{D0A2FF69-7C76-4BD1-AA5B-05AB2EE3008E}];
@@ -17097,8 +16949,8 @@
                                                                            ENU=Retained Earnings Statement];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Codeunit;
-                                                                RunObjectID=575;
+                                                                RunObjectType=Report;
+                                                                RunObjectID=156;
                                                                 ParentNodeID=[{4D1A3284-B7E4-4977-B65B-2F362B8C8F47}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{AEE3BC6F-2F33-4B08-91FE-733C4C8BB52F}];
@@ -17249,9 +17101,9 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{6FBB60D4-3684-4106-BEFF-237518F7236E}];
                                                                 DepartmentCategory=Administration }
-    { MenuItem       ;[{B0414F54-96A8-4D89-91E1-1CD258B51ED4}] ;Name=VAT Registration Service (VIES) Setting;
-                                                                CaptionML=[DEU=Einstellung für MwSt.-Registrierungsdienst;
-                                                                           ENU=VAT Registration Service (VIES) Setting];
+    { MenuItem       ;[{B0414F54-96A8-4D89-91E1-1CD258B51ED4}] ;Name=VAT Reg. No. Validation Setup;
+                                                                CaptionML=[DEU=USt.-ID Validierung Einrichtung;
+                                                                           ENU=VAT Reg. No. Validation Setup];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
                                                                 RunObjectType=Page;
@@ -17272,7 +17124,7 @@
                                                                 NextNodeID=[{36FD5978-1AAA-4307-8C6A-156D51A778B3}];
                                                                 DepartmentCategory=Administration }
     { MenuItem       ;[{07AF0A3E-D192-4C90-9A1A-A5CB9026E2D5}] ;Name=Day Book VAT Entry;
-                                                                CaptionML=[DEU=Tagesbuchungs-MwSt.-Posten;
+                                                                CaptionML=[DEU=Tagesjournal MwSt.-Posten;
                                                                            ENU=Day Book VAT Entry];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -17283,7 +17135,7 @@
                                                                 NextNodeID=[{03D0160C-50DE-4C63-AAE0-3A133F42899B}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{03D0160C-50DE-4C63-AAE0-3A133F42899B}] ;Name=Day Book Cust. Ledger Entry;
-                                                                CaptionML=[DEU=Tagesbuchungs-Debitorenposten;
+                                                                CaptionML=[DEU=Tagesjournal Debitorenposten;
                                                                            ENU=Day Book Customer Ledger Entry];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -17294,7 +17146,7 @@
                                                                 NextNodeID=[{193CDF9F-1F41-4FD5-AC7F-70DCF785F36B}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{193CDF9F-1F41-4FD5-AC7F-70DCF785F36B}] ;Name=Day Book Vendor Ledger Entry;
-                                                                CaptionML=[DEU=Tagesbuchungs-Kreditorenposten Lfd. Nr.;
+                                                                CaptionML=[DEU=Tagesjournal Kreditorenposten;
                                                                            ENU=Day Book Vendor Ledger Entry];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -17357,7 +17209,7 @@
                                                                 NextNodeID=[{00000000-0000-0000-0000-000000000000}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{E2C92018-088E-470C-857B-33C16F94708A}] ;Name=ECSL Report;
-                                                                CaptionML=[DEU=EU-Verkaufslistenberichte;
+                                                                CaptionML=[DEU=Zusammenfassende Meldung - Berichte;
                                                                            ENU=EC Sales List Reports];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -17420,7 +17272,7 @@
                                                                 RunObjectID=744;
                                                                 ParentNodeID=[{65FA8D2E-BC92-41D1-AEDD-8AAA46384FC5}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{641A61FD-0DE3-4BC8-A352-2833ABCA9E69}];
+                                                                NextNodeID=[{CC73B7C6-C53E-4332-91C4-A5EFC9F546D8}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{B19CE46E-0C45-4F7F-AC4A-2BEA1EC995FC}] ;Name=Sandbox Environment;
                                                                 CaptionML=[DEU=Sandkastenumgebung;
@@ -17529,7 +17381,7 @@
                                                                 RunObjectID=1920;
                                                                 ParentNodeID=[{0179BFD5-90F4-4EC1-A29D-3C0A571F8EB2}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{5881C68C-F1F7-47BA-8ED5-02D8149B2599}];
+                                                                NextNodeID=[{294FF636-6EC7-4BDE-B3AA-B5C8AF2315A3}];
                                                                 DepartmentCategory=Lists }
     { MenuGroup      ;[{DFD35997-F540-465D-9C8C-C28F2B636314}] ;Name=Cortana Intelligence;
                                                                 CaptionML=[DEU=Cortana Intelligence;
@@ -17546,17 +17398,6 @@
                                                                 MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
                                                                 RunObjectType=Page;
                                                                 RunObjectID=2020;
-                                                                ParentNodeID=[{DFD35997-F540-465D-9C8C-C28F2B636314}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{2549244D-0DD9-4083-98C0-B40F30B7B42F}];
-                                                                DepartmentCategory=Administration }
-    { MenuItem       ;[{2549244D-0DD9-4083-98C0-B40F30B7B42F}] ;Name=Late Payment Prediction Setup;
-                                                                CaptionML=[DEU=Einrichtung der Vorhersage verspäteter Zahlungen;
-                                                                           ENU=Late Payment Prediction Setup];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=1950;
                                                                 ParentNodeID=[{DFD35997-F540-465D-9C8C-C28F2B636314}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{00000000-0000-0000-0000-000000000000}];
@@ -17687,9 +17528,9 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{D19A9558-096F-479B-A824-F0E9F076B6E8}];
                                                                 DepartmentCategory=Administration }
-    { MenuItem       ;[{641A61FD-0DE3-4BC8-A352-2833ABCA9E69}] ;Name=VAT Reconciliation;
-                                                                CaptionML=[DEU=MwSt.-Abstimmung;
-                                                                           ENU=VAT Reconciliation];
+    { MenuItem       ;[{641A61FD-0DE3-4BC8-A352-2833ABCA9E69}] ;Name=G/L - VAT Reconciliation;
+                                                                CaptionML=[DEU=FIBU - MwSt.-Abstimmung;
+                                                                           ENU=G/L - VAT Reconciliation];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 RunObjectType=Report;
@@ -17698,6 +17539,137 @@
                                                                 Visible=Yes;
                                                                 NextNodeID=[{00000000-0000-0000-0000-000000000000}];
                                                                 DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{ACBA7A12-F251-4F55-8E5A-04BA87904ADB}] ;Name=Blanket Purch. Order Archives;
+                                                                CaptionML=[DEU=Rahmenbestellungsarchive;
+                                                                           ENU=Blanket Purchase Order Archives];
+                                                                ApplicationArea=#Suite;
+                                                                MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=6625;
+                                                                ParentNodeID=[{03A19110-BF9E-48F3-B599-F11FC8F64B32}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{F727CA9B-2EA7-44C2-B508-3B275C940458}];
+                                                                DepartmentCategory=History }
+    { MenuItem       ;[{75609FAD-44B7-44BD-BE10-6AD81B86B15E}] ;Name=Blanket Sales Order Archives;
+                                                                CaptionML=[DEU=Rahmenauftragsarchive;
+                                                                           ENU=Blanket Sales Order Archives];
+                                                                ApplicationArea=#Suite;
+                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=6622;
+                                                                ParentNodeID=[{DD163044-3896-46AB-A86F-053F1AF47905}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{BC02E7DD-E3B6-4F14-9183-D9E39707348C}];
+                                                                DepartmentCategory=History }
+    { MenuItem       ;[{CC73B7C6-C53E-4332-91C4-A5EFC9F546D8}] ;Name=VAT Return Period List;
+                                                                CaptionML=[DEU=MwSt.-Rückgabezeiträume;
+                                                                           ENU=VAT Return Periods];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=737;
+                                                                ParentNodeID=[{65FA8D2E-BC92-41D1-AEDD-8AAA46384FC5}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{641A61FD-0DE3-4BC8-A352-2833ABCA9E69}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{E41B48EA-D037-4008-9544-AF3ED85C527B}] ;Name=Phys. Inventory Orders;
+                                                                AccessByPermission=TableData 5875=IM;
+                                                                CaptionML=[DEU=Inventuraufträge;
+                                                                           ENU=Physical Inventory Orders];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5876;
+                                                                ParentNodeID=[{E0AA5D47-8A99-4F51-AB33-2749A3791A59}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Documents }
+    { MenuItem       ;[{294FF636-6EC7-4BDE-B3AA-B5C8AF2315A3}] ;Name=Forward Links;
+                                                                CaptionML=[DEU=Weiterleitungsverknüpfungen;
+                                                                           ENU=Forward Links];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=1431;
+                                                                ParentNodeID=[{0179BFD5-90F4-4EC1-A29D-3C0A571F8EB2}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5881C68C-F1F7-47BA-8ED5-02D8149B2599}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{0610B0DE-8867-4A5E-8D90-AEDA4B5E3A35}] ;Name=Report Selection - Warehouse;
+                                                                CaptionML=[DEU=Berichtsauswahl - Lager;
+                                                                           ENU=Report Selection - Warehouse];
+                                                                ApplicationArea=#Warehouse;
+                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=7401;
+                                                                ParentNodeID=[{3D9AA18A-B927-425A-B290-BD144B684B0E}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{0CF0A996-087F-4136-8E5A-50D3BF4F3DD0}];
+                                                                DepartmentCategory=Administration }
+    { MenuItem       ;[{DFDD9BC0-18E3-45F5-85A3-182B08708B0C}] ;Name=Certificates;
+                                                                CaptionML=[DEU=Zertifikate;
+                                                                           ENU=Certificates];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=1262;
+                                                                ParentNodeID=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{B12180CF-0EFB-43AD-9118-7765E953AAFD}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{660BC002-8855-4027-84A3-7D2926C502B1}] ;Name=Assembly;
+                                                                CaptionML=[DEU=Montage;
+                                                                           ENU=Assembly];
+                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
+                                                                ParentNodeID=[{0DD141CC-3311-4CB7-BE8C-9E20E331DF60}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2F8BD980-1A1C-4E79-B9A5-1E3DC4FFB7F0}];
+                                                                FirstChild=[{A9D890F4-42EB-438B-920B-7EFC1BC78029}] }
+    { MenuItem       ;[{A9D890F4-42EB-438B-920B-7EFC1BC78029}] ;Name=Assembly Quotes;
+                                                                CaptionML=[DEU=Montageangebote;
+                                                                           ENU=Assembly Quotes];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=932;
+                                                                ParentNodeID=[{660BC002-8855-4027-84A3-7D2926C502B1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{6119B886-2040-4A56-8A97-1B34A0DEC7CF}];
+                                                                DepartmentCategory=Documents }
+    { MenuItem       ;[{6119B886-2040-4A56-8A97-1B34A0DEC7CF}] ;Name=Assembly Orders;
+                                                                CaptionML=[DEU=Montageaufträge;
+                                                                           ENU=Assembly Orders];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=902;
+                                                                ParentNodeID=[{660BC002-8855-4027-84A3-7D2926C502B1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2E1EC22A-5F04-4505-B095-3E650FE65186}];
+                                                                DepartmentCategory=Documents }
+    { MenuItem       ;[{2E1EC22A-5F04-4505-B095-3E650FE65186}] ;Name=Blanket Assembly Orders;
+                                                                CaptionML=[DEU=Montagerahmenaufträge;
+                                                                           ENU=Blanket Assembly Orders];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=942;
+                                                                ParentNodeID=[{660BC002-8855-4027-84A3-7D2926C502B1}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Documents }
+    { MenuItem       ;[{071B9280-DC2E-46D4-9B6A-E243E240B724}] ;Name=Posted Physical Inventory Orders;
+                                                                AccessByPermission=TableData 5879=R;
+                                                                CaptionML=[DEU=Gebuchte Inventuraufträge;
+                                                                           ENU=Posted Physical Inventory Orders];
+                                                                ApplicationArea=#Warehouse;
+                                                                MemberOfMenu=[{8D5D65D8-68A2-4A84-9BCE-3742CEDA47BF}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5884;
+                                                                ParentNodeID=[{945C6E88-24BF-41ED-A543-A004AC72B04F}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{DA9FC21D-9978-4C68-A9E1-8A4C5824B03D}];
+                                                                DepartmentCategory=History }
   }
 }
 

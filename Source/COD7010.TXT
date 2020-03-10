@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN9.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,10 +37,9 @@
       DateCaption@1010 : Text[30];
       Text000@1024 : TextConst 'DEU=%1 ist geringer als %2 in der Tabelle %3.;ENU=%1 is less than %2 in the %3.';
       Text001@1006 : TextConst 'DEU=Der %1 in der Tabelle %2 muss dem aus der Tabelle %3 entsprechen.;ENU=The %1 in the %2 must be same as in the %3.';
-      PurchHeader_GT@5079200 : Record 38;
 
     [External]
-    PROCEDURE FindPurchLinePrice@2(PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;CalledByFieldNo@1002 : Integer);
+    PROCEDURE FindPurchLinePrice@2(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;CalledByFieldNo@1002 : Integer);
     BEGIN
       WITH PurchLine DO BEGIN
         SetCurrency(
@@ -75,9 +74,6 @@
 
     [External]
     PROCEDURE FindItemJnlLinePrice@3(VAR ItemJnlLine@1000 : Record 83;CalledByFieldNo@1001 : Integer);
-    VAR
-      Vendor_LT@5079201 : Record 23;
-      Currency_L@5079200 : Code[10];
     BEGIN
       WITH ItemJnlLine DO BEGIN
         TESTFIELD("Qty. per Unit of Measure");
@@ -88,17 +84,9 @@
         Item.GET("Item No.");
         PriceInSKU := SKU.GET("Location Code","Item No.","Variant Code");
 
-        //BEDAV SF 27.07.16...
-        Currency_L := '';
-        IF Vendor_LT.GET(Item."Vendor No.") THEN
-          Currency_L := Vendor_LT."Currency Code";
-        //...BEDAV SF 27.07.16
-
-        // Fashion Item."Vendor No." statt ''
-        // BEDAV SF 27.07.16 Currency_L statt ''
         FindPurchPrice(
-          TempPurchPrice,Item."Vendor No.","Item No.","Variant Code",
-          "Unit of Measure Code",Currency_L,"Posting Date",FALSE);
+          TempPurchPrice,'',"Item No.","Variant Code",
+          "Unit of Measure Code",'',"Posting Date",FALSE);
         CalcBestDirectUnitCost(TempPurchPrice);
 
         IF FoundPurchPrice OR
@@ -113,6 +101,7 @@
     PROCEDURE FindReqLinePrice@9(VAR ReqLine@1000 : Record 246;CalledByFieldNo@1001 : Integer);
     VAR
       VendorNo@1002 : Code[20];
+      IsHandled@1003 : Boolean;
     BEGIN
       WITH ReqLine DO
         IF Type = Type::Item THEN BEGIN
@@ -138,9 +127,12 @@
           Item.GET("No.");
           PriceInSKU := SKU.GET("Location Code","No.","Variant Code");
 
-          FindPurchPrice(
-            TempPurchPrice,VendorNo,"No.","Variant Code",
-            "Unit of Measure Code","Currency Code","Order Date",FALSE);
+          IsHandled := FALSE;
+          OnBeforeFindReqLinePrice(TempPurchPrice,ReqLine,IsHandled);
+          IF NOT IsHandled THEN
+            FindPurchPrice(
+              TempPurchPrice,VendorNo,"No.","Variant Code",
+              "Unit of Measure Code","Currency Code","Order Date",FALSE);
           CalcBestDirectUnitCost(TempPurchPrice);
 
           IF FoundPurchPrice OR
@@ -154,7 +146,7 @@
     END;
 
     [External]
-    PROCEDURE FindPurchLineLineDisc@14(PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39);
+    PROCEDURE FindPurchLineLineDisc@14(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39);
     BEGIN
       WITH PurchLine DO BEGIN
         SetCurrency(PurchHeader."Currency Code",0,0D);
@@ -168,6 +160,8 @@
 
           "Line Discount %" := TempPurchLineDisc."Line Discount %";
         END;
+
+        OnAfterFindPurchLineLineDisc(PurchLine,PurchHeader,TempPurchLineDisc);
       END;
     END;
 
@@ -298,7 +292,7 @@
       PurchLineDisc := BestPurchLineDisc;
     END;
 
-    PROCEDURE FindPurchPrice@16(VAR ToPurchPrice@1000 : Record 7012;VendorNo@1008 : Code[20];ItemNo@1007 : Code[20];VariantCode@1006 : Code[10];UOM@1005 : Code[10];CurrencyCode@1004 : Code[10];StartingDate@1003 : Date;ShowAll@1002 : Boolean);
+    LOCAL PROCEDURE FindPurchPrice@16(VAR ToPurchPrice@1000 : Record 7012;VendorNo@1008 : Code[20];ItemNo@1007 : Code[20];VariantCode@1006 : Code[10];UOM@1005 : Code[10];CurrencyCode@1004 : Code[10];StartingDate@1003 : Date;ShowAll@1002 : Boolean);
     VAR
       FromPurchPrice@1001 : Record 7012;
     BEGIN
@@ -395,6 +389,7 @@
       IF FromPriceInclVAT THEN BEGIN
         IF NOT VATPostingSetup.GET(FromVATBusPostingGr,FromVATProdPostingGr) THEN
           VATPostingSetup.INIT;
+        OnBeforeConvertPriceToVAT(VATPostingSetup);
 
         IF PricesInclVAT THEN BEGIN
           IF VATBusPostingGr <> FromVATBusPostingGr THEN
@@ -431,36 +426,44 @@
         EXIT("Direct Unit Cost" * (1 - LineDiscPerCent / 100));
     END;
 
-    LOCAL PROCEDURE PurchLinePriceExists@45(PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;ShowAll@1002 : Boolean) : Boolean;
+    LOCAL PROCEDURE PurchLinePriceExists@45(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;ShowAll@1002 : Boolean) : Boolean;
+    VAR
+      IsHandled@1003 : Boolean;
     BEGIN
       WITH PurchLine DO
         IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
-          OnBeforePurchLinePriceExists(PurchLine);
-          FindPurchPrice(
-            TempPurchPrice,"Pay-to Vendor No.","No.","Variant Code","Unit of Measure Code",
-            PurchHeader."Currency Code",PurchHeaderStartDate(PurchHeader,DateCaption),ShowAll);
+          IsHandled := FALSE;
+          OnBeforePurchLinePriceExists(PurchLine,PurchHeader,TempPurchPrice,ShowAll,IsHandled);
+          IF NOT IsHandled THEN
+            FindPurchPrice(
+              TempPurchPrice,"Pay-to Vendor No.","No.","Variant Code","Unit of Measure Code",
+              PurchHeader."Currency Code",PurchHeaderStartDate(PurchHeader,DateCaption),ShowAll);
           OnAfterPurchLinePriceExists(PurchLine);
           EXIT(TempPurchPrice.FIND('-'));
         END;
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE PurchLineLineDiscExists@44(PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;ShowAll@1002 : Boolean) : Boolean;
+    LOCAL PROCEDURE PurchLineLineDiscExists@44(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;ShowAll@1002 : Boolean) : Boolean;
+    VAR
+      IsHandled@1003 : Boolean;
     BEGIN
       WITH PurchLine DO
         IF (Type = Type::Item) AND Item.GET("No.") THEN BEGIN
-          OnBeforePurchLineLineDiscExists(PurchLine);
-          FindPurchLineDisc(
-            TempPurchLineDisc,"Pay-to Vendor No.","No.","Variant Code","Unit of Measure Code",
-            PurchHeader."Currency Code",PurchHeaderStartDate(PurchHeader,DateCaption),ShowAll,
-            "Qty. per Unit of Measure",Quantity);
+          IsHandled := FALSE;
+          OnBeforePurchLineLineDiscExists(PurchLine,PurchHeader,TempPurchLineDisc,ShowAll,IsHandled);
+          IF NOT IsHandled THEN
+            FindPurchLineDisc(
+              TempPurchLineDisc,"Pay-to Vendor No.","No.","Variant Code","Unit of Measure Code",
+              PurchHeader."Currency Code",PurchHeaderStartDate(PurchHeader,DateCaption),ShowAll,
+              "Qty. per Unit of Measure",Quantity);
           OnAfterPurchLineLineDiscExists(PurchLine);
           EXIT(TempPurchLineDisc.FIND('-'));
         END;
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE PurchHeaderExchDate@25(PurchHeader@1000 : Record 38) : Date;
+    LOCAL PROCEDURE PurchHeaderExchDate@25(VAR PurchHeader@1000 : Record 38) : Date;
     BEGIN
       WITH PurchHeader DO BEGIN
         IF "Posting Date" <> 0D THEN
@@ -469,7 +472,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE PurchHeaderStartDate@31(PurchHeader@1000 : Record 38;VAR DateCaption@1001 : Text[30]) : Date;
+    LOCAL PROCEDURE PurchHeaderStartDate@31(VAR PurchHeader@1000 : Record 38;VAR DateCaption@1001 : Text[30]) : Date;
     BEGIN
       WITH PurchHeader DO
         IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"] THEN BEGIN
@@ -519,7 +522,7 @@
               ResCost.Code := "No.";
               ResCost."Work Type Code" := "Work Type Code";
               CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
-
+              OnAfterJobPlanningLineFindResCost(JobPlanningLine,CalledByFieldNo,ResCost);
               ConvertPriceLCYToFCY("Currency Code",ResCost."Unit Cost");
               "Direct Unit Cost (LCY)" := ROUND(ResCost."Direct Unit Cost" * "Qty. per Unit of Measure",
                   Currency."Unit-Amount Rounding Precision");
@@ -534,7 +537,8 @@
     [External]
     PROCEDURE FindJobJnlLinePrice@20(VAR JobJnlLine@1002 : Record 210;CalledByFieldNo@1001 : Integer);
     VAR
-      JTHeader@1000 : Record 167;
+      Job@1000 : Record 167;
+      IsHandled@1003 : Boolean;
     BEGIN
       WITH JobJnlLine DO BEGIN
         SetCurrency("Currency Code","Currency Factor","Posting Date");
@@ -548,7 +552,7 @@
             BEGIN
               Item.GET("No.");
               PriceInSKU := SKU.GET('',"No.","Variant Code");
-              JTHeader.GET("Job No.");
+              Job.GET("Job No.");
 
               FindPurchPrice(
                 TempPurchPrice,'',"No.","Variant Code","Unit of Measure Code","Country/Region Code","Posting Date",FALSE);
@@ -562,6 +566,7 @@
                       ((CalledByFieldNo = FIELDNO("Variant Code")) AND NOT PriceInSKU))
               THEN
                 "Direct Unit Cost (LCY)" := TempPurchPrice."Direct Unit Cost";
+              OnAfterFindJobJnlLinePriceItem(JobJnlLine);
             END;
           Type::Resource:
             BEGIN
@@ -569,34 +574,37 @@
               ResCost.Code := "No.";
               ResCost."Work Type Code" := "Work Type Code";
               CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
-
+              OnAfterJobJnlLineFindResCost(JobJnlLine,CalledByFieldNo,ResCost);
               ConvertPriceLCYToFCY("Currency Code",ResCost."Unit Cost");
-              "Direct Unit Cost (LCY)" := ROUND(ResCost."Direct Unit Cost" * "Qty. per Unit of Measure",
-                  Currency."Unit-Amount Rounding Precision");
-              VALIDATE("Unit Cost (LCY)",ROUND(ResCost."Unit Cost" * "Qty. per Unit of Measure",
-                  Currency."Unit-Amount Rounding Precision"));
+              "Direct Unit Cost (LCY)" :=
+                ROUND(ResCost."Direct Unit Cost" * "Qty. per Unit of Measure",Currency."Unit-Amount Rounding Precision");
+              VALIDATE("Unit Cost (LCY)",
+                ROUND(ResCost."Unit Cost" * "Qty. per Unit of Measure",Currency."Unit-Amount Rounding Precision"));
+              OnAfterFindJobJnlLinePriceResource(JobJnlLine);
             END;
         END;
-        VALIDATE("Direct Unit Cost (LCY)");
+        OnAfterFindJobJnlLinePrice(JobJnlLine,IsHandled);
+        IF NOT IsHandled THEN
+          VALIDATE("Direct Unit Cost (LCY)");
       END;
     END;
 
     [External]
-    PROCEDURE NoOfPurchLinePrice@27(PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;ShowAll@1002 : Boolean) : Integer;
+    PROCEDURE NoOfPurchLinePrice@27(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;ShowAll@1002 : Boolean) : Integer;
     BEGIN
       IF PurchLinePriceExists(PurchHeader,PurchLine,ShowAll) THEN
         EXIT(TempPurchPrice.COUNT);
     END;
 
     [External]
-    PROCEDURE NoOfPurchLineLineDisc@26(PurchHeader@1102628002 : Record 38;VAR PurchLine@1102628001 : Record 39;ShowAll@1102628000 : Boolean) : Integer;
+    PROCEDURE NoOfPurchLineLineDisc@26(VAR PurchHeader@1102628002 : Record 38;VAR PurchLine@1102628001 : Record 39;ShowAll@1102628000 : Boolean) : Integer;
     BEGIN
       IF PurchLineLineDiscExists(PurchHeader,PurchLine,ShowAll) THEN
         EXIT(TempPurchLineDisc.COUNT);
     END;
 
     [External]
-    PROCEDURE GetPurchLinePrice@10(PurchHeader@1000 : Record 38;VAR PurchLine@1001 : Record 39);
+    PROCEDURE GetPurchLinePrice@10(VAR PurchHeader@1000 : Record 38;VAR PurchLine@1001 : Record 39);
     BEGIN
       PurchLinePriceExists(PurchHeader,PurchLine,TRUE);
 
@@ -645,7 +653,7 @@
     END;
 
     [External]
-    PROCEDURE GetPurchLineLineDisc@21(PurchHeader@1102628001 : Record 38;VAR PurchLine@1102628000 : Record 39);
+    PROCEDURE GetPurchLineLineDisc@21(VAR PurchHeader@1102628001 : Record 38;VAR PurchLine@1102628000 : Record 39);
     BEGIN
       PurchLineLineDiscExists(PurchHeader,PurchLine,TRUE);
 
@@ -685,87 +693,32 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterFindPurchLinePrice@8(VAR PurchaseLine@1001 : Record 39;PurchaseHeader@1002 : Record 38;PurchasePrice@1003 : Record 7012;CalledByFieldNo@1000 : Integer);
+    LOCAL PROCEDURE OnAfterFindJobJnlLinePrice@48(VAR JobJournalLine@1000 : Record 210;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
-    PROCEDURE "####Fashion####"@5079203();
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindJobJnlLinePriceItem@39(VAR JobJournalLine@1000 : Record 210);
     BEGIN
     END;
 
-    PROCEDURE GetAverageUnitCost_FN@5079201(ItemNo_P@5079203 : Code[20];VariantCode_P@5079202 : Code[10];Location_P@5079201 : Code[10];DateFilter_P@5079200 : Text[50]) : Decimal;
-    VAR
-      Item_LT@5079207 : Record 27;
-      ItemCostMgt_LC@5079204 : Codeunit 5804;
-      AverageCostLCY_L@5079206 : Decimal;
-      AverageCostACY_L@5079205 : Decimal;
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindJobJnlLinePriceResource@47(VAR JobJournalLine@1000 : Record 210);
     BEGIN
-      // Fashion...
-      CLEAR(Item_LT);
-      Item_LT.GET(ItemNo_P);
-      Item_LT.SETFILTER("Variant Filter",VariantCode_P);
-      Item_LT.SETFILTER("Location Filter",Location_P);
-
-      IF DateFilter_P <> '' THEN
-        Item_LT.SETFILTER("Date Filter",DateFilter_P);
-
-      CLEAR(ItemCostMgt_LC);
-      ItemCostMgt_LC.CalculateAverageCost(Item_LT,AverageCostLCY_L,AverageCostACY_L);
-      EXIT(AverageCostLCY_L);
-      // ...Fashion
     END;
 
-    PROCEDURE SetPurchHeader_FN@5079202(PurchHeader_PT@5079200 : Record 38);
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindPurchLinePrice@8(VAR PurchaseLine@1001 : Record 39;VAR PurchaseHeader@1002 : Record 38;VAR PurchasePrice@1003 : Record 7012;CalledByFieldNo@1000 : Integer);
     BEGIN
-      // Fashion
-      PurchHeader_GT := PurchHeader_PT;
-    END;
-
-    PROCEDURE GetPurchPrice_FN@5079200(VAR PurchaseLine_PT@5079207 : Record 39;VendorCode_P@5079206 : Code[20];ItemNo_P@5079205 : Code[20];ItemVariant_PT@5079204 : Record 5401;CurrencyCode_P@5079203 : Code[10];Date_P@5079202 : Date;UOMCode_P@5079201 : Code[10];SeasonCode_P@5079200 : Code[10]);
-    VAR
-      PurchaseHeader_LTT@5079210 : TEMPORARY Record 38;
-      FashionSetup_LT@5079209 : Record 5079200;
-      Item_LT@5079208 : Record 27;
-    BEGIN
-      // Fashion
-      CLEAR(PurchaseLine_PT);
-      PurchaseLine_PT.RESET;
-
-      PurchaseLine_PT.RESET;
-      PurchaseLine_PT.INIT;
-      PurchaseLine_PT."Buy-from Vendor No." := VendorCode_P;
-      PurchaseLine_PT."Pay-to Vendor No." := VendorCode_P;
-      PurchaseLine_PT.Type := PurchaseLine_PT.Type::Item;
-      PurchaseLine_PT."No." := ItemNo_P;
-      PurchaseLine_PT."Variant Code" := ItemVariant_PT.Code;
-      PurchaseLine_PT."Size Run" := ItemVariant_PT."Size Run";
-      PurchaseLine_PT.Size := ItemVariant_PT.Size;
-      PurchaseLine_PT.Colour := ItemVariant_PT.Colour;
-      PurchaseLine_PT."Statistic Colour Code" := ItemVariant_PT."Statistic Colour Code";  // BEDAV USC 16.10.15
-      PurchaseLine_PT."Unit of Measure Code" := UOMCode_P;
-      PurchaseLine_PT."Order Season" := SeasonCode_P;
-
-      PurchaseHeader_LTT.RESET;
-      PurchaseHeader_LTT.INIT;
-      PurchaseHeader_LTT.SetIsCalledFromPurchasePrice_FN(TRUE);  // Fashion BEDAV USC 24.07.2015
-      PurchaseHeader_LTT."Document Type" := PurchaseHeader_LTT."Document Type"::Order;
-      PurchaseHeader_LTT."Posting Date" := Date_P;
-      PurchaseHeader_LTT."Order Date" := Date_P;
-
-      IF VendorCode_P <> '' THEN BEGIN
-        PurchaseHeader_LTT.VALIDATE("Buy-from Vendor No.",VendorCode_P);
-      END;
-
-      PurchaseHeader_LTT.VALIDATE("Currency Code",CurrencyCode_P);
-      PurchaseHeader_LTT."Expected Receipt Date" := Date_P;
-
-      PurchaseHeader_LTT."Order Type (variable)" := PurchHeader_GT."Order Type (variable)";
-
-      FindPurchLinePrice(PurchaseHeader_LTT,PurchaseLine_PT,0);
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterFindPurchLineDisc@35(VAR ToPurchaseLineDiscount@1000 : Record 7014;VAR FromPurchaseLineDiscount@1001 : Record 7014;ItemNo@1002 : Code[20];QuantityPerUoM@1003 : Decimal;Quantity@1004 : Decimal;ShowAll@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindPurchLineLineDisc@32(VAR PurchaseLine@1000 : Record 39;VAR PurchaseHeader@1001 : Record 38;VAR TempPurchLineDisc@1002 : TEMPORARY Record 7014);
     BEGIN
     END;
 
@@ -780,7 +733,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterGetPurchLinePrice@24(PurchaseHeader@1001 : Record 38;VAR PurchaseLine@1000 : Record 39;VAR TempPurchasePrice@1002 : TEMPORARY Record 7012);
+    LOCAL PROCEDURE OnAfterGetPurchLinePrice@24(VAR PurchaseHeader@1001 : Record 38;VAR PurchaseLine@1000 : Record 39;VAR TempPurchasePrice@1002 : TEMPORARY Record 7012);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobJnlLineFindResCost@38(VAR JobJournalLine@1000 : Record 210;CalledByFieldNo@1001 : Integer;VAR ResourceCost@1002 : Record 202);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterJobPlanningLineFindResCost@42(VAR JobPlanningLine@1002 : Record 1003;CalledByFieldNo@1001 : Integer;VAR ResourceCost@1000 : Record 202);
     BEGIN
     END;
 
@@ -795,17 +758,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeConvertPriceToVAT@49(VAR VATPostingSetup@1000 : Record 325);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindReqLinePrice@37(VAR TempPurchasePrice@1000 : TEMPORARY Record 7012;VAR ReqLine@1001 : Record 246;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeFindReqLineDisc@41(VAR ReqLine@1000 : Record 246);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePurchLinePriceExists@34(VAR PurchaseLine@1000 : Record 39);
+    LOCAL PROCEDURE OnBeforePurchLinePriceExists@34(VAR PurchaseLine@1000 : Record 39;VAR PurchaseHeader@1004 : Record 38;VAR TempPurchasePrice@1003 : TEMPORARY Record 7012;ShowAll@1002 : Boolean;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePurchLineLineDiscExists@46(VAR PurchaseLine@1000 : Record 39);
+    LOCAL PROCEDURE OnBeforePurchLineLineDiscExists@46(VAR PurchaseLine@1000 : Record 39;VAR PurchaseHeader@1001 : Record 38;VAR TempPurchLineDisc@1002 : TEMPORARY Record 7014;ShowAll@1003 : Boolean;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 
@@ -820,14 +793,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 FindItemJnlLinePrice Kreditor übergeben
-      BEDAV USC 24.07.2015 in Fkt. GetPurchPrice_FN Ergänzung vorgenommen (Fehler ID 447)
-      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-      BEDAV CLI 23.11.15 Fkt. FindPurchPrice -> Property Local auf "No" gesetzt
-      BEDAV SF 27.07.16 #732 Preis Buchblattzeile Fremdwährung beachten
-    }
     END.
   }
 }

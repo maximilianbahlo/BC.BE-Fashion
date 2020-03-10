@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       Text006@1002 : TextConst 'DEU=Es muss eine auf ''%1'' festgelegte Miniform vorhanden sein.;ENU=There must be one miniform that is set to %1.';
       Text007@1013 : TextConst 'DEU=<%1> wird nicht verwendet.;ENU=<%1> not used.';
 
+    [Internal]
     PROCEDURE EncodeMiniForm@9(MiniFormHdr@1002 : Record 7700;StackCode@1013 : Code[250];VAR XMLDOMin@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";ActiveInputField@1005 : Integer;cMessage@1011 : Text[250];ADCSUserId@1012 : Text[250]);
     VAR
       CurrNode@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -456,19 +457,16 @@
       END;
     END;
 
-    [External]
     PROCEDURE SetXMLDOMS@4(VAR oXMLDOM@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     BEGIN
       XMLDOM := oXMLDOM;
     END;
 
-    [External]
     PROCEDURE GetReturnXML@5(VAR xmlout@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     BEGIN
       xmlout := XMLDOM;
     END;
 
-    [External]
     PROCEDURE GetNodeAttribute@33(CurrNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";AttributeName@1003 : Text[250]) AttribValue@1001 : Text[250];
     VAR
       oTempNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -483,7 +481,6 @@
         AttribValue := '';
     END;
 
-    [External]
     PROCEDURE SetNodeAttribute@39(CurrNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";AttributeName@1003 : Text[250];AttribValue@1001 : Text[250]);
     VAR
       oTempNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -547,6 +544,7 @@
       MiniformHeader2.GET(MiniformLine."Call Miniform");
     END;
 
+    [Internal]
     PROCEDURE RunPreviousMiniform@17(VAR DOMxmlin@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument");
     VAR
       MiniformHeader2@1003 : Record 7700;
@@ -558,6 +556,7 @@
       CODEUNIT.RUN(MiniformHeader2."Handling Codeunit",MiniformHeader2);
     END;
 
+    [Internal]
     PROCEDURE IncreaseStack@42(VAR DOMxmlin@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";NextElement@1001 : Text[250]);
     VAR
       ReturnedNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -577,6 +576,7 @@
       SetNodeAttribute(ReturnedNode,'RunReturn','0');
     END;
 
+    [Internal]
     PROCEDURE DecreaseStack@43(VAR DOMxmlin@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR PreviousElement@1001 : Text[250]);
     VAR
       ReturnedNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";

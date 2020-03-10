@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
                                                                 ItemAttribute@1001 : Record 7500;
                                                                 DecimalValue@1002 : Decimal;
                                                                 IntegerValue@1005 : Integer;
+                                                                DateValue@1003 : Date;
                                                               BEGIN
                                                                 IF Value = '' THEN
                                                                   EXIT;
@@ -53,6 +54,8 @@
                                                                     ValidateType(DecimalValue,Value,ItemAttribute);
                                                                   "Attribute Type"::Integer:
                                                                     ValidateType(IntegerValue,Value,ItemAttribute);
+                                                                  "Attribute Type"::Date:
+                                                                    ValidateType(DateValue,Value,ItemAttribute);
                                                                 END;
                                                               END;
 
@@ -67,9 +70,9 @@
                                                               ENU=Blocked] }
     { 7   ;   ;Attribute Type      ;Option        ;CaptionML=[DEU=Attributtyp;
                                                               ENU=Attribute Type];
-                                                   OptionCaptionML=[DEU=Option,Text,Ganzzahl,Dezimalzahl;
-                                                                    ENU=Option,Text,Integer,Decimal];
-                                                   OptionString=Option,Text,Integer,Decimal }
+                                                   OptionCaptionML=[DEU=Option,Text,Ganzzahl,Dezimalzahl,Datum;
+                                                                    ENU=Option,Text,Integer,Decimal,Date];
+                                                   OptionString=Option,Text,Integer,Decimal,Date }
     { 8   ;   ;Inherited-From Table ID;Integer    ;CaptionML=[DEU=Geerbt-von-Tabellen-ID;
                                                               ENU=Inherited-From Table ID] }
     { 9   ;   ;Inherited-From Key Value;Code20    ;CaptionML=[DEU=Geerbt-von-Schlüsselwert;
@@ -153,6 +156,7 @@
     PROCEDURE InsertItemAttributeValue@4(VAR ItemAttributeValue@1000 : Record 7501;TempItemAttributeValueSelection@1001 : TEMPORARY Record 7504);
     VAR
       ValDecimal@1003 : Decimal;
+      ValDate@1002 : Date;
     BEGIN
       CLEAR(ItemAttributeValue);
       ItemAttributeValue."Attribute ID" := TempItemAttributeValueSelection."Attribute ID";
@@ -167,6 +171,11 @@
           IF TempItemAttributeValueSelection.Value <> '' THEN BEGIN
             EVALUATE(ValDecimal,TempItemAttributeValueSelection.Value);
             ItemAttributeValue.VALIDATE(Value,FORMAT(ValDecimal));
+          END;
+        TempItemAttributeValueSelection."Attribute Type"::Date:
+          IF TempItemAttributeValueSelection.Value <> '' THEN BEGIN
+            EVALUATE(ValDate,TempItemAttributeValueSelection.Value);
+            ItemAttributeValue.VALIDATE("Date Value",ValDate);
           END;
       END;
       ItemAttributeValue.INSERT;
@@ -299,6 +308,7 @@
       EXIT(FindAttributeValueFromRecord(ItemAttributeValue,Rec));
     END;
 
+    [External]
     PROCEDURE FindAttributeValueFromRecord@9(VAR ItemAttributeValue@1000 : Record 7501;ItemAttributeValueSelection@1002 : Record 7504) : Boolean;
     VAR
       ValDecimal@1001 : Decimal;
@@ -313,6 +323,7 @@
       EXIT(ItemAttributeValue.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE GetAttributeValueID@8(VAR TempItemAttributeValueToInsert@1000 : TEMPORARY Record 7501) : Integer;
     VAR
       ItemAttributeValue@1001 : Record 7501;
@@ -332,6 +343,7 @@
       EXIT(ItemAttributeValue.ID);
     END;
 
+    [External]
     PROCEDURE IsNotBlankDecimal@14(TextValue@1001 : Text[250]) : Boolean;
     VAR
       ItemAttribute@1000 : Record 7500;

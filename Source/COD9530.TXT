@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,24 +17,24 @@
   CODE
   {
     VAR
-      OutlookMessageFactory@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessageFactory" RUNONCLIENT;
+      OutlookMessageFactory@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessageFactory" RUNONCLIENT;
 
-    PROCEDURE CreateOutlookMessage@1(VAR OutlookMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessage" RUNONCLIENT);
+    [Internal]
+    PROCEDURE CreateOutlookMessage@1(VAR OutlookMessage@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessage" RUNONCLIENT);
     BEGIN
       IF ISNULL(OutlookMessageFactory) THEN
         CreateDefaultOutlookMessageFactory;
       OutlookMessage := OutlookMessageFactory.CreateOutlookMessage;
     END;
 
-    [External]
-    PROCEDURE SetOutlookMessageFactory@2(ParmOutlookMessageFactory@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessageFactory" RUNONCLIENT);
+    PROCEDURE SetOutlookMessageFactory@2(ParmOutlookMessageFactory@1000 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.IOutlookMessageFactory" RUNONCLIENT);
     BEGIN
       OutlookMessageFactory := ParmOutlookMessageFactory;
     END;
 
     LOCAL PROCEDURE CreateDefaultOutlookMessageFactory@4();
     VAR
-      CreateOutlookMessageFactory@1001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookMessageFactory" RUNONCLIENT;
+      CreateOutlookMessageFactory@1001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Outlook.OutlookMessageFactory" RUNONCLIENT;
     BEGIN
       OutlookMessageFactory := CreateOutlookMessageFactory.OutlookMessageFactory;
     END;

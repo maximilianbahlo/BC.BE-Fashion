@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -263,7 +263,7 @@
       DocumentNo3@1016 : Code[20];
       NoSeries2@1017 : Code[20];
       NoSeries3@1018 : Code[20];
-      PostingDescription@1019 : Text[50];
+      PostingDescription@1019 : Text[100];
       JournalType@1020 : 'SkipType,GenJnlType,FAJnlType';
       DeprBookCode@1021 : Code[10];
       BalAccount@1022 : Boolean;
@@ -369,7 +369,8 @@
         JournalType := JournalType::SkipType;
     END;
 
-    PROCEDURE InitializeRequest@1(DeprBookCodeFrom@1000 : Code[10];StartingDateFrom@1001 : Date;EndingDateFrom@1002 : Date;UseNewPostingDateFrom@1003 : Boolean;NewPostingDateFrom@1004 : Date;DocumentNoFrom@1005 : Code[20];PostingDescriptionFrom@1006 : Text[50];BalAccountFrom@1007 : Boolean);
+    [External]
+    PROCEDURE InitializeRequest@1(DeprBookCodeFrom@1000 : Code[10];StartingDateFrom@1001 : Date;EndingDateFrom@1002 : Date;UseNewPostingDateFrom@1003 : Boolean;NewPostingDateFrom@1004 : Date;DocumentNoFrom@1005 : Code[20];PostingDescriptionFrom@1006 : Text[100];BalAccountFrom@1007 : Boolean);
     BEGIN
       DeprBookCode := DeprBookCodeFrom;
       StartingDate := StartingDateFrom;
@@ -381,11 +382,13 @@
       BalAccount := BalAccountFrom;
     END;
 
+    [External]
     PROCEDURE SetCancelDepreciation@4(Choice@1000 : Boolean);
     BEGIN
       CancelChoices[2] := Choice;
     END;
 
+    [External]
     PROCEDURE SetCancelAcquisitionCost@5(Choice@1000 : Boolean);
     BEGIN
       CancelChoices[1] := Choice;

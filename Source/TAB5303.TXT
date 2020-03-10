@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
                UpdateFilterExpression;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Outlook-Synch.-Filter;
                ENU=Outlook Synch. Filter];
     PasteIsValid=No;
@@ -150,6 +151,7 @@
       "Master Table No." := TableRightNo;
     END;
 
+    [External]
     PROCEDURE ValidateFieldValuePair@2();
     VAR
       RecRef@1000 : RecordRef;
@@ -237,6 +239,7 @@
       EXIT(COPYSTR(FilterExpression,ValueStartIndex + 1,STRLEN(FilterExpression) - ValueStartIndex - 1));
     END;
 
+    [External]
     PROCEDURE UpdateFilterExpression@6();
     VAR
       TempRecordRef@1000 : RecordRef;

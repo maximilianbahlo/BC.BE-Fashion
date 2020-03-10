@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -59,18 +59,28 @@
       Customer@1000 : Record 18;
       Contact@1003 : Record 5050;
       CRMAccount@1001 : Record 5341;
+      TempCustomer@1002 : TEMPORARY Record 18;
     BEGIN
+      Customer.SETCURRENTKEY("Primary Contact No.");
       Customer.SETFILTER("Primary Contact No.",'=%1','');
-      IF Customer.FINDSET(TRUE) THEN
+      IF Customer.FINDSET THEN
         REPEAT
           IF FindCRMAccount(Customer,CRMAccount) THEN
             IF NOT ISNULLGUID(CRMAccount.PrimaryContactId) THEN
               IF FindContactByContactId(CRMAccount.PrimaryContactId,Contact) THEN BEGIN
-                Customer.VALIDATE("Primary Contact No.",Contact."No.");
-                Customer.MODIFY;
+                TempCustomer.TRANSFERFIELDS(Customer);
+                TempCustomer."Primary Contact No." := Contact."No.";
+                TempCustomer.INSERT;
                 FixedLinksQty += 1;
               END;
         UNTIL Customer.NEXT = 0;
+
+      IF TempCustomer.FINDSET THEN
+        REPEAT
+          Customer.GET(TempCustomer."No.");
+          Customer.VALIDATE("Primary Contact No.",TempCustomer."Primary Contact No.");
+          Customer.MODIFY;
+        UNTIL TempCustomer.NEXT = 0;
     END;
 
     LOCAL PROCEDURE FindCustomerByAccountId@12(AccountId@1000 : GUID;VAR Customer@1001 : Record 18) : Boolean;
@@ -121,6 +131,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE EnqueueJobQueueEntry@43(CodeunitId@1002 : Integer;IntegrationTableMapping@1001 : Record 5335);
     VAR
       JobQueueEntry@1000 : Record 472;

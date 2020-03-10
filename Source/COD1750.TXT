@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -48,6 +48,7 @@
       ReviewPrivacySettingsNotificationTxt@1030 : TextConst 'DEU=Erinnerung an das Überprüfen Ihrer Datenschutzeinstellungen;ENU=Review your privacy settings reminder';
       ReviewPrivacySettingsNotificationDescriptionTxt@1031 : TextConst 'DEU=Eine Warnung anzeigen, die Datenschutzeinstellungen zu überprüfen, wenn Personen aus der EU in Ihrem System gefunden werden;ENU=Show a warning to review your privacy settings when persons from EU are found in your system';
 
+    [External]
     PROCEDURE FillDataSensitivityTable@12();
     VAR
       Field@1000 : Record 2000000041;
@@ -80,6 +81,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ImportExcelSheet@3();
     VAR
       TempExcelBuffer@1002 : TEMPORARY Record 370;
@@ -166,6 +168,7 @@
       TempExcelBuffer.CloseBook;
     END;
 
+    [External]
     PROCEDURE ExportToExcelSheet@16();
     VAR
       TempExcelBuffer@1001 : TEMPORARY Record 370;
@@ -333,10 +336,17 @@
     END;
 
     [Integration]
-    PROCEDURE OnGetPrivacyMasterTables@6(VAR DataPrivacyEntities@1000 : Record 1180);
+    LOCAL PROCEDURE OnGetPrivacyMasterTables@6(VAR DataPrivacyEntities@1000 : Record 1180);
     BEGIN
     END;
 
+    [External]
+    PROCEDURE GetPrivacyMasterTables@37(VAR DataPrivacyEntities@1000 : Record 1180);
+    BEGIN
+      OnGetPrivacyMasterTables(DataPrivacyEntities);
+    END;
+
+    [External]
     PROCEDURE SetTableClassifications@4(VAR DataPrivacyEntities@1000 : Record 1180);
     BEGIN
       DataPrivacyEntities.SETRANGE(Include,TRUE);
@@ -420,6 +430,7 @@
       PAGE.RUN(PAGE::"Data Classification Wizard");
     END;
 
+    [External]
     PROCEDURE FindSimilarFields@13(VAR DataSensitivity@1000 : Record 2000000159);
     VAR
       TempDataPrivacyEntities@1002 : TEMPORARY Record 1180;
@@ -434,7 +445,7 @@
             PrevTableNo := DataSensitivity."Table No";
           END;
           DataSensitivity.CALCFIELDS("Field Caption");
-          FieldNameFilter += STRSUBSTNO('*%1*|',DELCHR(DataSensitivity."Field Caption",'=','()'));
+          FieldNameFilter += STRSUBSTNO('''*%1*''|',DELCHR(DataSensitivity."Field Caption",'=',''''));
         UNTIL DataSensitivity.NEXT = 0;
 
         FieldNameFilter := DELCHR(FieldNameFilter,'>','|');
@@ -454,6 +465,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetRelatedTablesForTable@18(VAR TempDataPrivacyEntitiesOut@1000 : TEMPORARY Record 1180;TableNo@1001 : Integer);
     VAR
       TableRelationsMetadata@1002 : Record 2000000141;
@@ -465,6 +477,7 @@
         UNTIL TableRelationsMetadata.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetTableNoFilterForTablesWhoseNameContains@9(Name@1001 : Text) : Text;
     VAR
       Field@1000 : Record 2000000041;
@@ -486,6 +499,7 @@
       EXIT(TableNoFilter);
     END;
 
+    [External]
     PROCEDURE PopulateFieldValue@25(FieldRef@1005 : FieldRef;VAR FieldContentBuffer@1000 : Record 1754);
     VAR
       FieldValueText@1001 : Text;
@@ -525,6 +539,7 @@
       CheckForUnclassifiedFields;
     END;
 
+    [External]
     PROCEDURE SyncAllFields@39();
     VAR
       Field@1000 : Record 2000000041;
@@ -640,6 +655,7 @@
           Field.DataClassification::EndUserPseudonymousIdentifiers));
     END;
 
+    [External]
     PROCEDURE RunSync@77(Field@1000 : Record 2000000041);
     VAR
       DataSensitivity@1005 : Record 2000000159;
@@ -701,6 +717,7 @@
     BEGIN
     END;
 
+    [External]
     PROCEDURE ShowNotifications@10();
     VAR
       DataSensitivity@1000 : Record 2000000159;
@@ -724,7 +741,7 @@
 
       DataSensitivity.SETRANGE("Company Name",COMPANYNAME);
       IF DataSensitivity.ISEMPTY THEN BEGIN
-        IF IsEUCompany(CompanyInformation) THEN BEGIN
+        IF IsEUCompany(CompanyInformation) AND EntitiesExist THEN BEGIN
           FireDataClassificationNotification(CompanyTok);
           EXIT;
         END;
@@ -813,6 +830,7 @@
       MyNotifications.Disable(Notification.ID);
     END;
 
+    [External]
     PROCEDURE ShowSyncFieldsNotification@28();
     VAR
       FieldsSyncStatus@1001 : Record 1750;
@@ -833,11 +851,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetDataSensitivityOptionString@14() : Text;
     BEGIN
       EXIT(DataSensitivityOptionStringTxt);
     END;
 
+    [External]
     PROCEDURE SetSensitivities@29(VAR DataSensitivity@1000 : Record 2000000159;Sensitivity@1001 : Option);
     VAR
       Now@1002 : DateTime;
@@ -954,6 +974,22 @@
         DataSensitivity."Data Sensitivity" := DataSensitivity."Data Sensitivity"::Normal;
         DataSensitivity.INSERT;
       END;
+    END;
+
+    [External]
+    PROCEDURE EntitiesExist@24() : Boolean;
+    VAR
+      TempDataPrivacyEntities@1000 : TEMPORARY Record 1180;
+      RecordRef@1001 : RecordRef;
+    BEGIN
+      GetPrivacyMasterTables(TempDataPrivacyEntities);
+      IF TempDataPrivacyEntities.FINDSET THEN
+        REPEAT
+          RecordRef.OPEN(TempDataPrivacyEntities."Table No.");
+          IF (NOT RecordRef.ISEMPTY) AND (TempDataPrivacyEntities."Table No." <> DATABASE::User) THEN
+            EXIT(TRUE);
+          RecordRef.CLOSE;
+        UNTIL TempDataPrivacyEntities.NEXT = 0;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,8 @@
     VAR
       ServContractHeader@1002 : Record 5965;
       ServContractLine@1001 : Record 5964;
+      ConfirmManagement@1004 : Codeunit 27;
+      RaiseError@1003 : Boolean;
     BEGIN
       OnBeforeLockServContract(FromServContractHeader);
 
@@ -50,14 +52,16 @@
           ServContractLine.SETRANGE("Contract Type","Contract Type");
           ServContractLine.SETRANGE("Contract No.","Contract No.");
           ServContractLine.SETRANGE("Line Amount",0);
-          IF NOT ServContractLine.ISEMPTY THEN
+          RaiseError := NOT ServContractLine.ISEMPTY;
+          OnErrorIfServContractLinesHaveZeroAmount(ServContractHeader,ServContractLine,RaiseError);
+          IF RaiseError THEN
             ERROR(Text000,Status,"Contract Type",ServContractLine.FIELDCAPTION("Line Amount"));
           ServContractLine.RESET;
           ServContractLine.SETRANGE("Contract Type","Contract Type");
           ServContractLine.SETRANGE("Contract No.","Contract No.");
           ServContractLine.SETRANGE("New Line",TRUE);
           IF NOT ServContractLine.ISEMPTY THEN BEGIN
-            IF  NOT CONFIRM(Text002) THEN
+            IF  NOT ConfirmManagement.ConfirmProcess(Text002,TRUE) THEN
               EXIT;
             SignServContractDoc.AddendumToContract(ServContractHeader);
           END;
@@ -84,6 +88,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeLockServContract@3(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnErrorIfServContractLinesHaveZeroAmount@4(ServiceContractHeader@1000 : Record 5965;ServiceContractLine@1001 : Record 5964;VAR RaiseError@1002 : Boolean);
     BEGIN
     END;
 

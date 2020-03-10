@@ -2,22 +2,19 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     OnRun=VAR
-            User@1002 : Record 2000000120;
-            PermissionSet@1001 : Record 2000000004;
+            User@1000 : Record 2000000120;
           BEGIN
             IF NOT User.ISEMPTY THEN
               EXIT;
 
-            GetSuperRole(PermissionSet);
-            CreateUser(User,USERID,SID);
-            AssignPermissionSetToUser(User,PermissionSet);
+            SafeCreateUser(USERID,SID);
           END;
 
   }
@@ -25,6 +22,20 @@
   {
     VAR
       SuperPermissonSetDescTxt@1000 : TextConst 'DEU=Dieser Benutzer besitzt alle Rechte.;ENU=This user has all permissions.';
+
+    PROCEDURE SafeCreateUser@47(UserID@1002 : Code[50];SID@1003 : Text[119]);
+    VAR
+      User@1001 : Record 2000000120;
+      PermissionSet@1000 : Record 2000000004;
+    BEGIN
+      User.SETRANGE("User Name",UserID);
+      IF User.FINDFIRST THEN
+        EXIT;
+
+      GetSuperRole(PermissionSet);
+      CreateUser(User,UserID,SID);
+      AssignPermissionSetToUser(User,PermissionSet);
+    END;
 
     LOCAL PROCEDURE GetSuperRole@1(VAR PermissionSet@1000 : Record 2000000004);
     VAR

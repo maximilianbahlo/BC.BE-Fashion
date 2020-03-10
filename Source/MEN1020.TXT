@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -56,7 +56,7 @@
                                                                 RunObjectID=26101;
                                                                 ParentNodeID=[{92C5CFFF-40CA-474B-8FA0-1597202D3433}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{46FD5FA5-A74B-4C31-9938-355CC6BF1A90}];
+                                                                NextNodeID=[{E92B48E7-E565-4F02-A1AE-6D153B38E145}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{06E5A214-491B-4EC8-BFFE-1A99534972A2}] ;Name=VAT - VIES Declaration XML;
                                                                 CaptionML=[DEU=Zusammenfassende Meldung XML;
@@ -598,17 +598,6 @@
                                                                 NextNodeID=[{FC79AC31-AC4F-48F3-B8F3-563805AAC7BE}];
                                                                 DepartmentCategory=Tasks }
     {                ;[{7CEA59FF-A695-44FD-A274-BF6178760FD7}] ;NextNodeID=[{40660A65-5D39-4A71-B927-338C4655B086}] }
-    { MenuItem       ;[{46ABA44B-DE9F-4A57-87AC-27A779810A0B}] ;Name=Sales VAT Advance Notification;
-                                                                CaptionML=[DEU=Umsatzsteuervoranmeldung;
-                                                                           ENU=Sales VAT Advance Notification];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=11017;
-                                                                ParentNodeID=[{65FA8D2E-BC92-41D1-AEDD-8AAA46384FC5}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{65798D3F-30DD-4711-8393-BD0F8217CCD4}];
-                                                                DepartmentCategory=Lists }
     { MenuItem       ;[{8202F27D-B049-457E-86B5-57E17A7C47AC}] ;Name=Fixed Assets - List AT;
                                                                 CaptionML=[DEU=Übersicht AT;
                                                                            ENU=List AT];
@@ -621,28 +610,6 @@
                                                                 NextNodeID=[{79B67BCD-B44D-4364-A441-099CFEBC274B}];
                                                                 DepartmentCategory=Reports and Analysis }
     {                ;[{1D305E4E-51BF-4EB7-B4F1-1C5BF9F6BBEB}] ;NextNodeID=[{8202F27D-B049-457E-86B5-57E17A7C47AC}] }
-    { MenuItem       ;[{3D82CFAE-C135-4B8C-8279-6987A8A2FDA4}] ;Name=Electronic VAT Declaration Set;
-                                                                CaptionML=[DEU=Elektronische Umsatzsteuererklärung - Einrichtung;
-                                                                           ENU=Electronic VAT Decl. Setup];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=11019;
-                                                                ParentNodeID=[{0179BFD5-90F4-4EC1-A29D-3C0A571F8EB2}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{80A69CC6-D7A7-4B15-85EC-8091046E7003}];
-                                                                DepartmentCategory=Tasks }
-    { MenuItem       ;[{46FD5FA5-A74B-4C31-9938-355CC6BF1A90}] ;Name=Electronic VAT Decl. Setup;
-                                                                CaptionML=[DEU=Elektronische Umsatzsteuererklärung - Einrichtung;
-                                                                           ENU=Electronic VAT Decl. Setup];
-                                                                ApplicationArea=#Basic,#Suite;
-                                                                MemberOfMenu=[{19A352FE-D90D-424E-B85F-CF3B8E98CF0E}];
-                                                                RunObjectType=Page;
-                                                                RunObjectID=11019;
-                                                                ParentNodeID=[{92C5CFFF-40CA-474B-8FA0-1597202D3433}];
-                                                                Visible=Yes;
-                                                                NextNodeID=[{E92B48E7-E565-4F02-A1AE-6D153B38E145}];
-                                                                DepartmentCategory=Tasks }
     { MenuItem       ;[{6A3C6CBF-8353-43A0-ADD1-4E5E1B2DB1BF}] ;Name=Export Business Data;
                                                                 CaptionML=[DEU=Geschäftsdaten exportieren;
                                                                            ENU=Export Business Data];
@@ -708,7 +675,7 @@
                                                                 RunObjectID=11111;
                                                                 ParentNodeID=[{65FA8D2E-BC92-41D1-AEDD-8AAA46384FC5}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{46ABA44B-DE9F-4A57-87AC-27A779810A0B}];
+                                                                NextNodeID=[{65798D3F-30DD-4711-8393-BD0F8217CCD4}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{0EFD1761-879C-42E7-858A-10172B968190}] ;Name=Update VAT Statement Template;
                                                                 CaptionML=[DEU=MwSt.-Abrechnungsvorlage aktualisieren;
@@ -734,7 +701,7 @@
                                                                 DepartmentCategory=Lists }
     {                ;[{BA6DAAA8-7369-4653-B604-6A31684DDBB5}] ;NextNodeID=[{B54FCFC6-42CB-45B2-8F33-59FED17EBFBA}] }
     {                ;[{33F72295-4D37-46DE-8813-4A9BCDCA3EAE}] ;NextNodeID=[{8F7CD37C-15EE-4A52-ADFB-131DAA05C4C9}] }
-    {                ;[{7BC138AC-F8D0-41DC-AAA8-31B292DF07D1}] ;NextNodeID=[{3D82CFAE-C135-4B8C-8279-6987A8A2FDA4}] }
+    {                ;[{7BC138AC-F8D0-41DC-AAA8-31B292DF07D1}] ;NextNodeID=[{80A69CC6-D7A7-4B15-85EC-8091046E7003}] }
     {                ;[{D9FC4F42-7C16-42E9-9B2B-C54560F35B05}] ;NextNodeID=[{6A3C6CBF-8353-43A0-ADD1-4E5E1B2DB1BF}] }
     {                ;[{1D0B6CCD-63F6-46B9-9FD2-9C1EE61739FB}] ;NextNodeID=[{48C336CB-1561-4EA4-B6A8-7C7FC67C80CD}] }
     {                ;[{D49CFADF-21E3-4DBD-B7C1-1F0995256D57}] ;NextNodeID=[{0EFD1761-879C-42E7-858A-10172B968190}] }

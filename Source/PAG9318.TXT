@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,8 +18,8 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Service Order;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Logistik;
-                                ENU=New,Process,Report,Warehouse];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Logistik,Buchen,Drucken/Senden,Bestellen,Navigieren;
+                                ENU=New,Process,Report,Warehouse,Posting,Print/Send,Order,Navigate];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
 
@@ -52,7 +52,10 @@
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Buch.-Blattzeilen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to journal lines to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
                                  ShowDocDim;
                                END;
@@ -90,7 +93,9 @@
                                   Table Subtype=FIELD(Document Type),
                                   No.=FIELD(No.),
                                   Type=CONST(General);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category7 }
       { 17      ;1   ;ActionGroup;
                       CaptionML=[DEU=Statistik;
                                  ENU=Statistics];
@@ -104,8 +109,9 @@
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
                       ApplicationArea=#Service;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  SalesSetup@1000 : Record 311;
                                  ServLine@1001 : Record 5902;
@@ -138,7 +144,9 @@
                       RunObject=Page 5974;
                       RunPageView=SORTING(Order No.);
                       RunPageLink=Order No.=FIELD(No.);
-                      Image=Shipment }
+                      Promoted=Yes;
+                      Image=Shipment;
+                      PromotedCategory=Category8 }
       { 1102601014;2 ;Action    ;
                       CaptionML=[DEU=Rechnungen;
                                  ENU=Invoices];
@@ -148,7 +156,9 @@
                       RunObject=Page 5977;
                       RunPageView=SORTING(Order No.);
                       RunPageLink=Order No.=FIELD(No.);
-                      Image=Invoice }
+                      Promoted=Yes;
+                      Image=Invoice;
+                      PromotedCategory=Category8 }
       { 5       ;1   ;ActionGroup;
                       CaptionML=[DEU=L&ager;
                                  ENU=W&arehouse];
@@ -237,7 +247,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  ServPostYesNo@1002 : Codeunit 5981;
                                BEGIN
@@ -252,7 +262,9 @@
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
                       ApplicationArea=#Service;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  ServPostYesNo@1000 : Codeunit 5981;
                                BEGIN
@@ -271,7 +283,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  ServPostPrint@1001 : Codeunit 5982;
                                BEGIN
@@ -289,9 +301,10 @@
                       ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=PostBatch;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  CLEAR(ServHeader);
+                                 ServHeader.COPYFILTERS(Rec);
                                  ServHeader.SETRANGE(Status,ServHeader.Status::Finished);
                                  REPORT.RUNMODAL(REPORT::"Batch Post Service Orders",TRUE,TRUE,ServHeader);
                                  CurrPage.UPDATE(FALSE);
@@ -306,7 +319,7 @@
                       ApplicationArea=#Service;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=VAR
                                  DocPrint@1001 : Codeunit 229;
                                BEGIN
@@ -605,11 +618,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

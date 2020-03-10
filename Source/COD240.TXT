@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,11 +32,10 @@
       OpenFromBatch@1012 : Boolean;
 
     [External]
-    PROCEDURE TemplateSelection@1(PageID@1005 : Integer;PageTemplate@1000 : 'Item,Transfer,Phys. Inventory,Revaluation,Consumption,Output,Capacity,Prod. Order,FashionSales';RecurringJnl@1001 : Boolean;VAR ItemJnlLine@1004 : Record 83;VAR JnlSelected@1003 : Boolean);
+    PROCEDURE TemplateSelection@1(PageID@1005 : Integer;PageTemplate@1000 : 'Item,Transfer,Phys. Inventory,Revaluation,Consumption,Output,Capacity,Prod. Order';RecurringJnl@1001 : Boolean;VAR ItemJnlLine@1004 : Record 83;VAR JnlSelected@1003 : Boolean);
     VAR
       ItemJnlTemplate@1002 : Record 82;
     BEGIN
-      // Fashion: Zusätzlicher OptionsWert für FormTemplate (Verkauf=8) wegen Verkaufs-Buchblatt
       JnlSelected := TRUE;
 
       ItemJnlTemplate.RESET;
@@ -64,11 +63,7 @@
                   Text005 + FORMAT(ItemJnlTemplate.Type,MAXSTRLEN(ItemJnlTemplate.Name) - STRLEN(Text005));
                 ItemJnlTemplate.Description := Text006 + STRSUBSTNO(Text000,ItemJnlTemplate.Type);
               END;
-            // Fashion... Fehler, wenn Buchblattvorlage mit gleichem Namen aber ohne PageID existiert
-            IF NOT ItemJnlTemplate.INSERT THEN
-              ItemJnlTemplate.MODIFY;
-            // statt: ItemJnlTemplate.INSERT;
-            // ...Fashion
+            ItemJnlTemplate.INSERT;
             COMMIT;
           END;
         1:
@@ -175,7 +170,8 @@
       ItemJnlBatch.FILTERGROUP(0);
     END;
 
-    LOCAL PROCEDURE CheckTemplateName@3(CurrentJnlTemplateName@1000 : Code[10];VAR CurrentJnlBatchName@1001 : Code[10]);
+    [External]
+    PROCEDURE CheckTemplateName@3(CurrentJnlTemplateName@1000 : Code[10];VAR CurrentJnlBatchName@1001 : Code[10]);
     VAR
       ItemJnlBatch@1002 : Record 233;
     BEGIN
@@ -230,7 +226,7 @@
     END;
 
     [External]
-    PROCEDURE GetItem@7(ItemNo@1000 : Code[20];VAR ItemDescription@1001 : Text[50]);
+    PROCEDURE GetItem@7(ItemNo@1000 : Code[20];VAR ItemDescription@1001 : Text[100]);
     VAR
       Item@1002 : Record 27;
     BEGIN
@@ -244,7 +240,7 @@
     END;
 
     [External]
-    PROCEDURE GetConsump@13(VAR ItemJnlLine@1000 : Record 83;VAR ProdOrderDescription@1001 : Text[50]);
+    PROCEDURE GetConsump@13(VAR ItemJnlLine@1000 : Record 83;VAR ProdOrderDescription@1001 : Text[100]);
     VAR
       ProdOrder@1002 : Record 5405;
     BEGIN
@@ -257,7 +253,7 @@
     END;
 
     [External]
-    PROCEDURE GetOutput@11(VAR ItemJnlLine@1000 : Record 83;VAR ProdOrderDescription@1001 : Text[50];VAR OperationDescription@1002 : Text[50]);
+    PROCEDURE GetOutput@11(VAR ItemJnlLine@1000 : Record 83;VAR ProdOrderDescription@1001 : Text[100];VAR OperationDescription@1002 : Text[100]);
     VAR
       ProdOrder@1003 : Record 5405;
       ProdOrderRtngLine@1004 : Record 5409;
@@ -318,11 +314,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-        Anp. in Fkt. "TemplateSelection"
-        Fehler, wenn Buchblattvorlage mit geichem Namen aber ohne PageID existiert
-    }
     END.
   }
 }

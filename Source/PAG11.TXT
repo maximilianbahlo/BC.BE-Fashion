@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02,FK;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,18 +51,17 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Calculate Freight" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -72,11 +71,6 @@
   {
 
     BEGIN
-    {
-      Fashion FK
-
-      BEDAV SF 26.02.16 Frachtkosten
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -65,7 +65,7 @@
     { 15  ;   ;G/L Costs Applied Account;Code20   ;TableRelation="G/L Account";
                                                    CaptionML=[DEU=Konto für ausgeglichene Fibu-Kosten;
                                                               ENU=G/L Costs Applied Account] }
-    { 20  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 20  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS

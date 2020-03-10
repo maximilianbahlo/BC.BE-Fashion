@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -99,6 +99,7 @@
       ServiceHeaderOrder.INSERT(TRUE);
       ServiceHeaderOrder."Document Date" := ServiceHeaderQuote."Document Date";
       ServiceHeaderOrder."Location Code" := ServiceHeaderQuote."Location Code";
+      OnBeforeServiceHeaderOrderModify(ServiceHeaderOrder,ServiceHeaderQuote);
       ServiceHeaderOrder.MODIFY;
 
       OnAfterInsertServHeader(ServiceHeaderOrder,ServiceHeaderQuote);
@@ -248,6 +249,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeServLineDeleteAll@6(VAR ServiceHeader@1000 : Record 5900;VAR NewServiceHeader@1002 : Record 5900;VAR SkipDelete@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServiceHeaderOrderModify@8(VAR ServiceOrderHeader@1000 : Record 5900;ServiceQuoteHeader@1001 : Record 5900);
     BEGIN
     END;
 

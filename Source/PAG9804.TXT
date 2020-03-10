@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,20 +24,23 @@
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Art des Objekts an, für das die Berechtigungen in der aktuellen Datenbank gelten.;
-                           ENU=Specifies the type of object that the permissions apply to in the current database.];
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Typ des Objekts an, für das die Berechtigungen gelten.;
+                           ENU=Specifies the type of the object that the permissions apply to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Object Type" }
 
     { 4   ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt die ID des Objekts an, für das die Berechtigungen gelten.;
-                           ENU=Specifies the ID of the object to which the permissions apply.];
+                           ENU=Specifies the ID of the object to which the permissions apply to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Object ID" }
 
     { 5   ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Objekts an, für das die Berechtigungen gelten.;
-                           ENU=Specifies the name of the object to which the permissions apply.];
+                           ENU=Specifies the name of the object to which the permissions apply to.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Object Name" }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       AverageCost@1011 : Decimal;
       AverageCostACY@1010 : Decimal;
       UnitCostUpdated@1012 : Boolean;
+      IsHandled@1013 : Boolean;
     BEGIN
       OnBeforeUpdateUnitCost(
         Item,LocationCode,VariantCode,LastDirectCost,NewStdCost,UpdateSKU,FilterSKU,RecalcStdCost,CalledByFieldNo,UnitCostUpdated);
@@ -61,7 +62,9 @@
           END ELSE
             IF ("Unit Cost" = 0) OR ((InvoicedQty > 0) AND (LastDirectCost <> 0)) THEN BEGIN
               CALCFIELDS("Net Invoiced Qty.");
-              IF ("Net Invoiced Qty." > 0) AND ("Net Invoiced Qty." <= InvoicedQty) THEN
+              IsHandled := FALSE;
+              OnUpdateUnitCostOnBeforeNetInvoiceQtyCheck(Item,IsHandled);
+              IF ("Net Invoiced Qty." > 0) AND ("Net Invoiced Qty." <= InvoicedQty) AND NOT IsHandled THEN
                 "Unit Cost" := LastDirectCost;
             END;
 
@@ -107,6 +110,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateUnitCostSKU@4(Item@1010 : Record 27;VAR SKU@1001 : Record 5700;LastDirectCost@1007 : Decimal;NewStdCost@1006 : Decimal;MatchSKU@1000 : Boolean;CalledByFieldNo@1004 : Integer);
     VAR
       ValueEntry@1005 : Record 5802;
@@ -477,6 +481,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateUnitCostSKU@17(Item@1005 : Record 27;VAR SKU@1004 : Record 5700;LastDirectCost@1003 : Decimal;NewStdCost@1002 : Decimal;MatchSKU@1001 : Boolean;CalledByFieldNo@1000 : Integer;VAR UnitCostUpdated@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateUnitCostOnBeforeNetInvoiceQtyCheck@21(Item@1000 : Record 27;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

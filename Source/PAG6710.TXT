@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -83,6 +83,7 @@
       CheckFieldErr@1008 : TextConst 'DEU=Sie können aufgrund des angewendeten Filters kein Feld von der Auswahl ausschließen.;ENU=You cannot exclude field from selection because of applied filter for it.';
       CalledForExcelExport@1009 : Boolean;
 
+    [Internal]
     PROCEDURE InitColumns@1(ObjectType@1000 : ',,,,,,,,Page,Query';ObjectID@1005 : Integer;InActionType@1003 : 'Create a new data set,Create a copy of an existing data set,Edit an existing data set';InSourceServiceName@1004 : Text;DestinationServiceName@1006 : Text);
     VAR
       ObjectMetadata@1001 : Record 2000000071;
@@ -114,6 +115,7 @@
       CurrPage.UPDATE;
     END;
 
+    [External]
     PROCEDURE GetColumns@2(VAR TempTenantWebServiceColumns@1000 : TEMPORARY Record 6711);
     BEGIN
       SETRANGE(Include,TRUE);
@@ -128,8 +130,8 @@
 
     LOCAL PROCEDURE InitColumnsForQuery@3(queryStream@1000 : InStream);
     VAR
-      queryField@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryFields";
-      metaData@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader";
+      queryField@1003 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryFields";
+      metaData@1002 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader";
       i@1001 : Integer;
       OldTableNo@1004 : Integer;
     BEGIN
@@ -263,6 +265,7 @@
       ColumnList.Add(FieldNo);
     END;
 
+    [External]
     PROCEDURE DeleteColumns@5();
     BEGIN
       CLEAR(Rec);
@@ -285,6 +288,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE IncludeIsChanged@8() : Boolean;
     VAR
       LocalDirty@1000 : Boolean;
@@ -294,6 +298,7 @@
       EXIT(LocalDirty);
     END;
 
+    [External]
     PROCEDURE SetCalledForExcelExport@6(VAR SourceRecRef@1000 : RecordRef);
     BEGIN
       CalledForExcelExport := TRUE;

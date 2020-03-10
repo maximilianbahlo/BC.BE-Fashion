@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
                                 ENU=New,Process,Report,Manage];
     OnOpenPage=BEGIN
-                 IsPhone := ClientTypeManagement.IsPhoneClientType;
+                 IsPhone := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                  IF IsPhone THEN
                    CameraAvailable := CurrPage.PhoneIncomingDocAttachFactBox.PAGE.GetCameraAvailable
                  ELSE
@@ -121,7 +121,7 @@
   CODE
   {
     VAR
-      ClientTypeManagement@1002 : Codeunit 4;
+      ClientTypeManagement@1002 : Codeunit 4030;
       CameraAvailable@1000 : Boolean;
       IsPhone@1001 : Boolean;
 

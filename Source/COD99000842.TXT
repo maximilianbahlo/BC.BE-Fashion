@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
       Text004@1007 : TextConst 'DEU=darf nicht ausgefüllt sein, wenn eine Menge reserviert ist;ENU=must not be filled in when a quantity is reserved';
 
     [External]
-    PROCEDURE CreateReservation@1(ServiceLine@1000 : Record 5902;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
+    PROCEDURE CreateReservation@1(ServiceLine@1000 : Record 5902;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -79,7 +79,7 @@
       SetFromType := 0;
     END;
 
-    LOCAL PROCEDURE CreateBindingReservation@15(ServiceLine@1000 : Record 5902;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal);
+    LOCAL PROCEDURE CreateBindingReservation@15(ServiceLine@1000 : Record 5902;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal);
     BEGIN
       CreateReservation(ServiceLine,Description,ExpectedReceiptDate,Quantity,QuantityBase,'','');
     END;

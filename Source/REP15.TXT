@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,7 @@
     OnPreReport=VAR
                   BusUnit2@1006 : Record 220;
                   GLSetup@1007 : Record 98;
+                  ConfirmManagement@1000 : Codeunit 27;
                 BEGIN
                   IF ServerFileName = '' THEN
                     ERROR(Text000);
@@ -60,9 +61,10 @@
 
                   BusUnit2."File Format" := FileFormat;
                   IF BusUnit."File Format" <> FileFormat THEN
-                    IF NOT CONFIRM(
-                         Text037 + Text038,FALSE,
-                         BusUnit.FIELDCAPTION("File Format"),BusUnit2."File Format",BusUnit.TABLECAPTION,BusUnit."File Format")
+                    IF NOT ConfirmManagement.ConfirmProcess(
+                         STRSUBSTNO(
+                           FileFormatQst,BusUnit.FIELDCAPTION("File Format"),BusUnit2."File Format",
+                           BusUnit.TABLECAPTION,BusUnit."File Format"),TRUE)
                     THEN
                       CurrReport.QUIT
                     ELSE
@@ -385,12 +387,12 @@
       NextErrorIndex@1005 : Integer;
       ErrorText@1002 : ARRAY [100] OF Text[250];
       Text037@1009 : TextConst 'DEU=Der eingegebene %1, %2 stimmt nicht mit dem %1 in diesem %3, %4 überein.;ENU=The entered %1, %2, does not equal the %1 on this %3, %4.';
-      Text038@1010 : TextConst 'DEU=\ Möchten Sie fortfahren?;ENU=\ Do you want to continue?';
       Text039@1012 : TextConst 'DEU=Die Datei wurde erfolgreich auf den Server hochgeladen.;ENU=The file was successfully uploaded to server.';
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
       Consolidation___Test_FileCaptionLbl@9552 : TextConst 'DEU=Konsolidieren - Datei prüfen;ENU=Consolidation - Test File';
       Errors_in_Business_Unit_CaptionLbl@4945 : TextConst 'DEU=Fehler in Konzernmandant:;ENU=Errors in Business Unit:';
       Errors_in_this_G_L_Account_CaptionLbl@7882 : TextConst 'DEU=Fehler in diesem Sachkonto:;ENU=Errors in this G/L Account:';
+      FileFormatQst@1013 : TextConst '@@@=%1 - field caption, %2 - field value, %3 - table caption, %4 - field value;DEU=Die eingegebene %1, %2 stimmt nicht mit der %1 dieser %3, %4 überein.\Möchten Sie fortfahren?;ENU=The entered %1, %2, does not equal the %1 on this %3, %4.\ Do you want to continue?';
 
     LOCAL PROCEDURE AddError@7(Text@1000 : Text[250]);
     BEGIN

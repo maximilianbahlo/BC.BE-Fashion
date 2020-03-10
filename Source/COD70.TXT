@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       CurrencyDate@1009 : Date;
       UpdateHeader@1010 : Boolean;
 
+    [External]
     PROCEDURE CalculateInvoiceDiscount@1(VAR PurchHeader@1000 : Record 38;VAR PurchLine2@1001 : Record 39);
     VAR
       TempVATAmountLine@1002 : TEMPORARY Record 290;
@@ -183,6 +184,7 @@
       EXIT(VendInvDisc.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE CalculateIncDiscForHeader@2(VAR PurchHeader@1002 : Record 38);
     VAR
       PurchSetup@1000 : Record 312;
@@ -198,6 +200,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CalculateInvoiceDiscountOnLine@24(VAR PurchLineToUpdate@1001 : Record 39);
     VAR
       PurchHeaderTemp@1003 : Record 38;

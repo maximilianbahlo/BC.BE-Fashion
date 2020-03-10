@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -183,9 +183,9 @@
     { 33  ;   ;Time Series Model   ;Option        ;CaptionML=[DEU=Zeitreihenmodell;
                                                               ENU=Time Series Model];
                                                    OptionCaptionML=[@@@={Locked};
-                                                                    DEU=ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL;
-                                                                    ENU=ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL];
-                                                   OptionString=ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL }
+                                                                    DEU=ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL,TBATS;
+                                                                    ENU=ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL,TBATS];
+                                                   OptionString=ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL,TBATS }
   }
   KEYS
   {
@@ -198,7 +198,6 @@
   {
     VAR
       Text001@1000 : TextConst '@@@=Cash Flow <No.> <Description> is shown in the chart on the Role Center.;DEU=Im Diagramm im Rollencenter wird die Cashflowplanung ''%1 %2'' angezeigt. Soll stattdessen diese Cashflowplanung angezeigt werden?;ENU=Cash Flow Forecast %1 %2 is shown in the chart on the Role Center. Do you want to show this Cash Flow Forecast instead?';
-      AzureKeyVaultManagement@1001 : Codeunit 2200;
 
     LOCAL PROCEDURE CheckAccType@1(Code@1000 : Code[20]);
     VAR
@@ -264,6 +263,7 @@
       EXIT(CALCDATE('<1D>',GetTaxPeriodEndDate(TaxDueDate)));
     END;
 
+    [External]
     PROCEDURE GetTaxPeriodEndDate@7(TaxDueDate@1000 : Date) : Date;
     VAR
       ReverseDateFormula@1001 : DateFormula;
@@ -415,6 +415,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetMLCredentials@13(VAR APIURL@1003 : Text[250];VAR APIKey@1002 : Text[200];VAR LimitValue@1001 : Decimal;VAR UsingStandardCredentials@1005 : Boolean) : Boolean;
     VAR
       ServicePassword@1000 : Record 1261;
@@ -439,9 +440,10 @@
 
     LOCAL PROCEDURE RetrieveSaaSMLCredentials@55(VAR APIURL@1003 : Text[250];VAR APIKey@1002 : Text[200];VAR LimitValue@1001 : Decimal) : Boolean;
     VAR
+      TimeSeriesManagement@1004 : Codeunit 2000;
       LimitType@1000 : Option;
     BEGIN
-      IF NOT AzureKeyVaultManagement.GetMLForecastCredentials(APIURL,APIKey,LimitType,LimitValue) THEN
+      IF NOT TimeSeriesManagement.GetMLForecastCredentials(APIURL,APIKey,LimitType,LimitValue) THEN
         EXIT(FALSE);
       APIURL := APIURL + '/execute?api-version=2.0&details=true';
       EXIT(TRUE);

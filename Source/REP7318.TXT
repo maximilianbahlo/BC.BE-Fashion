@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,8 @@
                      END;
                    END ELSE
                      ERROR(NothingToHandleErr);
+
+                   OnAfterPostReport(FirstActivityNo,LastActivityNo);
                  END;
 
   }
@@ -79,6 +81,7 @@
                                     CALCFIELDS("Pick Qty. (Base)","Pick Qty.");
                                     QtyToPickBase := "Qty. (Base)" - ("Qty. Picked (Base)" + "Pick Qty. (Base)");
                                     QtyToPick := Quantity - ("Qty. Picked" + "Pick Qty.");
+                                    OnAfterCalculateQuantityToPick("Warehouse Shipment Line",QtyToPick,QtyToPickBase);
                                     IF QtyToPick > 0 THEN BEGIN
                                       IF "Destination Type" = "Destination Type"::Customer THEN BEGIN
                                         TESTFIELD("Destination No.");
@@ -346,6 +349,16 @@
       PrintDoc := PrintDoc2;
       DoNotFillQtytoHandle := DoNotFillQtytoHandle2;
       BreakbulkFilter := BreakbulkFilter2;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalculateQuantityToPick@4(VAR WarehouseShipmentLine@1000 : Record 7321;VAR QtyToPick@1001 : Decimal;VAR QtyToPickBase@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostReport@5(VAR FirstActivityNo@1000 : Code[20];VAR LastActivityNo@1001 : Code[20]);
+    BEGIN
     END;
 
     [Integration]

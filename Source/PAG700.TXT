@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -44,8 +44,12 @@
                       PromotedIsBig=Yes;
                       Image=View;
                       PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 PageManagement.PageRun("Record ID");
+                      OnAction=VAR
+                                 IsHandled@1000 : Boolean;
+                               BEGIN
+                                 OnOpenRelatedRecord(Rec,IsHandled);
+                                 IF NOT IsHandled THEN
+                                   PageManagement.PageRun("Record ID");
                                END;
                                 }
     }
@@ -74,18 +78,44 @@
                 Enabled=EnableOpenRelatedEntity;
                 StyleExpr=StyleText;
                 OnDrillDown=BEGIN
-                              PageManagement.PageRun("Record ID");
+                              HandleDrillDown(FIELDNO("Context Record ID"));
                             END;
                              }
 
-    { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Tabelle an, in der der Fehler aufgetreten ist.;
-                           ENU=Specifies the table where the error occurred.];
+    { 9   ;2   ;Field     ;
+                Name=Context;
+                CaptionML=[DEU=Kontext;
+                           ENU=Context];
+                ToolTipML=[DEU=Gibt den Kontextdatensatz an.;
+                           ENU=Specifies the context record.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Table Name" }
+                SourceExpr=FORMAT("Context Record ID") }
 
     { 8   ;2   ;Field     ;
+                DrillDown=No;
+                CaptionML=[DEU=Feldname;
+                           ENU=Field Name];
                 ToolTipML=[DEU=Gibt das Feld an, in der der Fehler aufgetreten ist.;
+                           ENU=Specifies the field where the error occurred.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Context Field Name" }
+
+    { 4   ;2   ;Field     ;
+                Name=Source;
+                CaptionML=[DEU=Quelle;
+                           ENU=Source];
+                ToolTipML=[DEU=Gibt die Datensatzquelle des Fehlers an.;
+                           ENU=Specifies the record source of the error.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=FORMAT("Record ID");
+                OnDrillDown=BEGIN
+                              HandleDrillDown(FIELDNO("Record ID"));
+                            END;
+                             }
+
+    { 10  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt das Feld an, in dem der Fehler aufgetreten ist.;
                            ENU=Specifies the field where the error occurred.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Field Name" }
@@ -138,6 +168,30 @@
     BEGIN
       RecID := "Record ID";
       EnableOpenRelatedEntity := RecID.TABLENO <> 0;
+    END;
+
+    LOCAL PROCEDURE HandleDrillDown@5(SourceFieldNo@1000 : Integer);
+    VAR
+      IsHandled@1001 : Boolean;
+    BEGIN
+      OnDrillDown(Rec,SourceFieldNo,IsHandled);
+      IF NOT IsHandled THEN
+        CASE SourceFieldNo OF
+          FIELDNO("Context Record ID"):
+            PageManagement.PageRunAtField("Context Record ID","Context Field Number",FALSE);
+          FIELDNO("Record ID"):
+            PageManagement.PageRunAtField("Record ID","Field Number",FALSE);
+        END
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDrillDown@4(ErrorMessage@1000 : Record 700;SourceFieldNo@1002 : Integer;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnOpenRelatedRecord@6(ErrorMessage@1000 : Record 700;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

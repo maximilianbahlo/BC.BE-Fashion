@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
     { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS
@@ -75,6 +75,7 @@
       IF LastItemJnlLine.FINDLAST THEN;
     END;
 
+    [External]
     PROCEDURE CreateItemJnlFromStdJnl@1(StdItemJnl@1005 : Record 752;JnlBatchName@1003 : Code[10]);
     VAR
       StdItemJnlLine@1002 : Record 753;

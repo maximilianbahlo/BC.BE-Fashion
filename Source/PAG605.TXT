@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,9 +43,10 @@
                       OnAction=VAR
                                  ICGLAcc@1001 : Record 410;
                                  ICMapping@1000 : Codeunit 428;
+                                 ConfirmManagement@1002 : Codeunit 27;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(ICGLAcc);
-                                 IF ICGLAcc.FIND('-') AND CONFIRM(Text000) THEN
+                                 IF ICGLAcc.FIND('-') AND ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
                                    REPEAT
                                      ICMapping.MapAccounts(ICGLAcc);
                                    UNTIL ICGLAcc.NEXT = 0;
@@ -168,11 +169,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -194,12 +197,13 @@
     VAR
       GLAcc@1000 : Record 15;
       ICGLAcc@1001 : Record 410;
+      ConfirmManagement@1006 : Codeunit 27;
       ChartofAcc@1005 : Page 16;
       ICGLAccEmpty@1002 : Boolean;
       ICGLAccExists@1003 : Boolean;
       PrevIndentation@1004 : Integer;
     BEGIN
-      IF NOT CONFIRM(Text004,FALSE,ChartofAcc.CAPTION) THEN
+      IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text004,ChartofAcc.CAPTION),TRUE) THEN
         EXIT;
 
       ICGLAccEmpty := NOT ICGLAcc.FINDFIRST;
@@ -216,7 +220,7 @@
             ICGLAcc.Name := GLAcc.Name;
             ICGLAcc."Account Type" := GLAcc."Account Type";
             ICGLAcc."Income/Balance" := GLAcc."Income/Balance";
-            ICGLAcc.Indentation := PrevIndentation;
+            ICGLAcc.VALIDATE(Indentation,PrevIndentation);
             ICGLAcc.INSERT;
           END;
           PrevIndentation := GLAcc.Indentation;

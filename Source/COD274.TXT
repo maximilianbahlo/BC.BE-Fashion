@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW13.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,13 +31,18 @@
       JnlWithErrors@1009 : Boolean;
 
     LOCAL PROCEDURE Code@1();
+    VAR
+      HideDialog@1000 : Boolean;
     BEGIN
       WITH ResJnlBatch DO BEGIN
         ResJnlTemplate.GET("Journal Template Name");
         ResJnlTemplate.TESTFIELD("Posting Report ID");
 
-        IF NOT CONFIRM(Text000) THEN
-          EXIT;
+        HideDialog := FALSE;
+        OnBeforePostJournalBatch(ResJnlBatch,HideDialog);
+        IF NOT HideDialog THEN
+          IF NOT CONFIRM(Text000) THEN
+            EXIT;
 
         FIND('-');
         REPEAT
@@ -48,7 +53,6 @@
           IF ResJnlPostBatch.RUN(ResJnlLine) THEN BEGIN
             MARK(FALSE);
             IF ResReg.GET(ResJnlLine."Line No.") THEN BEGIN
-              COMMIT; //BEDAV TK 16.10.2016 Ticket 559
               ResReg.SETRECFILTER;
               REPORT.RUN(ResJnlTemplate."Posting Report ID",FALSE,FALSE,ResReg);
             END;
@@ -72,10 +76,12 @@
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostJournalBatch@2(VAR ResJournalBatch@1000 : Record 236;VAR HideDialog@1001 : Boolean);
     BEGIN
-    {
-      BEDAV TK 16.10.2016 Ticket 559
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

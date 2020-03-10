@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -615,7 +615,7 @@
       PlanningBuffer."Buffer No." := BufferCounter;
     END;
 
-    LOCAL PROCEDURE NewRecordWithDetails@2(NewDate@1000 : Date;NewItemNo@1001 : Code[20];NewDescription@1002 : Text[50]);
+    LOCAL PROCEDURE NewRecordWithDetails@2(NewDate@1000 : Date;NewItemNo@1001 : Code[20];NewDescription@1002 : Text[100]);
     BEGIN
       NewRecord;
       PlanningBuffer.Date := NewDate;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,26 +37,69 @@
       DimValueMustNotBeErr@1017 : TextConst '@@@="%1 = Dimension Value table caption, %2 = Dim Code, %3 = Dim Value, %4 = Dimension Value Type value";DEU=Dimensionswertart für %1 %2 - %3 darf nicht %4 sein.;ENU=Dimension Value Type for %1 %2 - %3 must not be %4.';
       DimValueMissingErr@1018 : TextConst '@@@="%1 = Dimension Value table caption, %2 = Dim Code";DEU=Der %1 für %2 fehlt.;ENU=%1 for %2 is missing.';
       Text019@1028 : TextConst 'DEU=Sie haben eine Dimension geändert.\\Möchten Sie die Zeilen aktualisieren?;ENU=You have changed a dimension.\\Do you want to update the lines?';
-      TempDimBuf1@1019 : TEMPORARY Record 360;
-      TempDimBuf2@1020 : TEMPORARY Record 360;
-      ObjTransl@1027 : Record 377;
-      DimValComb@1032 : Record 351;
-      JobTaskDimTemp@1033 : TEMPORARY Record 1002;
-      DefaultDim@1035 : Record 352;
-      DimSetEntry@1034 : Record 480;
-      TempDimSetEntry2@1029 : TEMPORARY Record 480;
+      LastErrorMessage@1022 : Record 700;
+      TempJobTaskDimBuffer@1033 : TEMPORARY Record 1002;
+      TempDimSetEntryBuffer@1029 : TEMPORARY Record 480;
+      ErrorMessageMgt@1021 : Codeunit 28;
       TempDimCombInitialized@1031 : Boolean;
       TempDimCombEmpty@1030 : Boolean;
-      DimCombErr@1021 : Text[250];
-      DimValuePostingErr@1022 : Text[250];
-      DimErr@1023 : Text[250];
-      DocDimConsistencyErr@1024 : Text[250];
       HasGotGLSetup@1025 : Boolean;
       GLSetupShortcutDimCode@1026 : ARRAY [8] OF Code[20];
       DimSetFilterCtr@1036 : Integer;
+      IsCollectErrorsMode@1020 : Boolean;
+      SourceCode@1019 : Code[10];
+
+    [External]
+    PROCEDURE SetCollectErrorsMode@81();
+    BEGIN
+      IsCollectErrorsMode := TRUE;
+    END;
+
+    [External]
+    PROCEDURE SetSourceCode@84(TableID@1000 : Integer);
+    VAR
+      SourceCodeSetup@1001 : Record 242;
+    BEGIN
+      SourceCodeSetup.GET;
+      CASE TableID OF
+        DATABASE::"Sales Header",
+        DATABASE::"Sales Line":
+          SourceCode := SourceCodeSetup.Sales;
+        DATABASE::"Purchase Header",
+        DATABASE::"Purchase Line",
+        DATABASE::"Requisition Line":
+          SourceCode := SourceCodeSetup.Purchases;
+        DATABASE::"Bank Acc. Reconciliation",
+        DATABASE::"Bank Acc. Reconciliation Line":
+          SourceCode := SourceCodeSetup."Payment Reconciliation Journal";
+        DATABASE::"Reminder Header":
+          SourceCode := SourceCodeSetup.Reminder;
+        DATABASE::"Finance Charge Memo Header":
+          SourceCode := SourceCodeSetup."Finance Charge Memo";
+        DATABASE::"Assembly Header",
+        DATABASE::"Assembly Line":
+          SourceCode := SourceCodeSetup.Assembly;
+        DATABASE::"Transfer Line":
+          SourceCode := SourceCodeSetup.Transfer;
+        DATABASE::"Service Header",
+        DATABASE::"Service Item Line",
+        DATABASE::"Service Line",
+        DATABASE::"Service Contract Header",
+        DATABASE::"Standard Service Line":
+          SourceCode := SourceCodeSetup."Service Management";
+      END;
+    END;
+
+    [External]
+    PROCEDURE GetSourceCode@95() : Code[10];
+    BEGIN
+      EXIT(SourceCode);
+    END;
 
     [External]
     PROCEDURE GetDimensionSetID@123(VAR DimSetEntry2@1000 : Record 480) : Integer;
+    VAR
+      DimSetEntry@1002 : Record 480;
     BEGIN
       EXIT(DimSetEntry.GetDimensionSetID(DimSetEntry2));
     END;
@@ -64,14 +107,14 @@
     [External]
     PROCEDURE GetDimensionSet@124(VAR TempDimSetEntry@1000 : TEMPORARY Record 480;DimSetID@1001 : Integer);
     VAR
-      DimSetEntry2@1002 : Record 480;
+      DimSetEntry@1002 : Record 480;
     BEGIN
       TempDimSetEntry.DELETEALL;
-      WITH DimSetEntry2 DO BEGIN
+      WITH DimSetEntry DO BEGIN
         SETRANGE("Dimension Set ID",DimSetID);
         IF FINDSET THEN
           REPEAT
-            TempDimSetEntry := DimSetEntry2;
+            TempDimSetEntry := DimSetEntry;
             TempDimSetEntry.INSERT;
           UNTIL NEXT = 0;
       END;
@@ -80,6 +123,7 @@
     [External]
     PROCEDURE ShowDimensionSet@125(DimSetID@1000 : Integer;NewCaption@1003 : Text[250]);
     VAR
+      DimSetEntry@1001 : Record 480;
       DimSetEntries@1002 : Page 479;
     BEGIN
       DimSetEntry.RESET;
@@ -88,13 +132,13 @@
       DimSetEntry.FILTERGROUP(0);
       DimSetEntries.SETTABLEVIEW(DimSetEntry);
       DimSetEntries.SetFormCaption(NewCaption);
-      DimSetEntry.RESET;
       DimSetEntries.RUNMODAL;
     END;
 
     [External]
     PROCEDURE EditDimensionSet@128(DimSetID@1000 : Integer;NewCaption@1003 : Text[250]) : Integer;
     VAR
+      DimSetEntry@1001 : Record 480;
       EditDimSetEntries@1002 : Page 480;
       NewDimSetID@1004 : Integer;
     BEGIN
@@ -107,13 +151,13 @@
       EditDimSetEntries.SetFormCaption(NewCaption);
       EditDimSetEntries.RUNMODAL;
       NewDimSetID := EditDimSetEntries.GetDimensionID;
-      DimSetEntry.RESET;
       EXIT(NewDimSetID);
     END;
 
     [External]
     PROCEDURE EditDimensionSet2@131(DimSetID@1000 : Integer;NewCaption@1003 : Text[250];VAR GlobalDimVal1@1006 : Code[20];VAR GlobalDimVal2@1005 : Code[20]) : Integer;
     VAR
+      DimSetEntry@1001 : Record 480;
       EditDimSetEntries@1002 : Page 480;
       NewDimSetID@1004 : Integer;
     BEGIN
@@ -127,7 +171,6 @@
       EditDimSetEntries.RUNMODAL;
       NewDimSetID := EditDimSetEntries.GetDimensionID;
       UpdateGlobalDimFromDimSetID(NewDimSetID,GlobalDimVal1,GlobalDimVal2);
-      DimSetEntry.RESET;
       EXIT(NewDimSetID);
     END;
 
@@ -157,6 +200,7 @@
     [External]
     PROCEDURE GetCombinedDimensionSetID@132(DimensionSetIDArr@1000 : ARRAY [10] OF Integer;VAR GlobalDimVal1@1004 : Code[20];VAR GlobalDimVal2@1005 : Code[20]) : Integer;
     VAR
+      DimSetEntry@1002 : Record 480;
       TempDimSetEntry@1003 : TEMPORARY Record 480;
       i@1001 : Integer;
     BEGIN
@@ -247,35 +291,55 @@
       END;
     END;
 
-    [External]
-    PROCEDURE CheckDimIDComb@138(DimSetID@1002 : Integer) : Boolean;
+    LOCAL PROCEDURE GetLastDimErrorID@72() : Integer;
     BEGIN
-      TempDimBuf1.RESET;
-      TempDimBuf1.DELETEALL;
+      IF ErrorMessageMgt.IsActive THEN
+        EXIT(ErrorMessageMgt.GetLastErrorID);
+      EXIT(LastErrorMessage.ID);
+    END;
+
+    LOCAL PROCEDURE FindLastErrorMessage@42(VAR Message@1000 : Text[250]);
+    BEGIN
+      IF ErrorMessageMgt.IsActive THEN
+        ErrorMessageMgt.FindFirstErrorMessage(Message)
+      ELSE
+        Message := LastErrorMessage.Description;
+    END;
+
+    LOCAL PROCEDURE GetDimBufForDimSetID@44(DimSetID@1001 : Integer;VAR TempDimBuf@1000 : TEMPORARY Record 360);
+    VAR
+      DimSetEntry@1002 : Record 480;
+    BEGIN
       DimSetEntry.RESET;
       DimSetEntry.SETRANGE("Dimension Set ID",DimSetID);
       IF DimSetEntry.FINDSET THEN
         REPEAT
-          TempDimBuf1.INIT;
-          TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
-          TempDimBuf1."Entry No." := 0;
-          TempDimBuf1."Dimension Code" := DimSetEntry."Dimension Code";
-          TempDimBuf1."Dimension Value Code" := DimSetEntry."Dimension Value Code";
-          TempDimBuf1.INSERT;
+          TempDimBuf.INIT;
+          TempDimBuf."Table ID" := DATABASE::"Dimension Buffer";
+          TempDimBuf."Entry No." := 0;
+          TempDimBuf."Dimension Code" := DimSetEntry."Dimension Code";
+          TempDimBuf."Dimension Value Code" := DimSetEntry."Dimension Value Code";
+          TempDimBuf.INSERT;
         UNTIL DimSetEntry.NEXT = 0;
+    END;
 
-      DimSetEntry.RESET;
-      EXIT(CheckDimComb);
+    [External]
+    PROCEDURE CheckDimIDComb@138(DimSetID@1002 : Integer) : Boolean;
+    VAR
+      TempDimBuf@1001 : TEMPORARY Record 360;
+    BEGIN
+      GetDimBufForDimSetID(DimSetID,TempDimBuf);
+      EXIT(CheckDimComb(TempDimBuf));
     END;
 
     [External]
     PROCEDURE CheckDimValuePosting@14(TableID@1000 : ARRAY [10] OF Integer;No@1001 : ARRAY [10] OF Code[20];DimSetID@1003 : Integer) : Boolean;
     VAR
-      i@1004 : Integer;
-      j@1005 : Integer;
-      NoFilter@1006 : ARRAY [2] OF Text[250];
+      DimSetEntry@1009 : Record 480;
+      TempDefaultDim@1012 : TEMPORARY Record 352;
       IsHandled@1002 : Boolean;
       IsChecked@1007 : Boolean;
+      LastErrorID@1004 : Integer;
     BEGIN
       IsChecked := FALSE;
       IsHandled := FALSE;
@@ -284,143 +348,72 @@
         EXIT(IsChecked);
 
       IF NOT CheckBlockedDimAndValues(DimSetID) THEN
-        EXIT(FALSE);
+        IF NOT IsCollectErrorsMode THEN
+          EXIT(FALSE);
 
-      DefaultDim.SETFILTER("Value Posting",'<>%1',DefaultDim."Value Posting"::" ");
+      LastErrorID := GetLastDimErrorID;
       DimSetEntry.RESET;
       DimSetEntry.SETRANGE("Dimension Set ID",DimSetID);
-      NoFilter[2] := '';
-      FOR i := 1 TO ARRAYLEN(TableID) DO BEGIN
-        IF (TableID[i] <> 0) AND (No[i] <> '') THEN BEGIN
-          DefaultDim.SETRANGE("Table ID",TableID[i]);
-          NoFilter[1] := No[i];
-          FOR j := 1 TO 2 DO BEGIN
-            DefaultDim.SETRANGE("No.",NoFilter[j]);
-            IF DefaultDim.FINDSET THEN
-              REPEAT
-                DimSetEntry.SETRANGE("Dimension Code",DefaultDim."Dimension Code");
-                CASE DefaultDim."Value Posting" OF
-                  DefaultDim."Value Posting"::"Code Mandatory":
-                    BEGIN
-                      IF NOT DimSetEntry.FINDFIRST OR (DimSetEntry."Dimension Value Code" = '') THEN BEGIN
-                        IF DefaultDim."No." = '' THEN
-                          DimValuePostingErr :=
-                            STRSUBSTNO(
-                              Text004,
-                              DefaultDim.FIELDCAPTION("Dimension Value Code"),
-                              DefaultDim.FIELDCAPTION("Dimension Code"),DefaultDim."Dimension Code")
-                        ELSE
-                          DimValuePostingErr :=
-                            STRSUBSTNO(
-                              Text005,
-                              DefaultDim.FIELDCAPTION("Dimension Value Code"),
-                              DefaultDim.FIELDCAPTION("Dimension Code"),
-                              DefaultDim."Dimension Code",
-                              ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DefaultDim."Table ID"),
-                              DefaultDim."No.");
-                        EXIT(FALSE);
-                      END;
-                    END;
-                  DefaultDim."Value Posting"::"Same Code":
-                    BEGIN
-                      IF DefaultDim."Dimension Value Code" <> '' THEN BEGIN
-                        IF NOT DimSetEntry.FINDFIRST OR
-                           (DefaultDim."Dimension Value Code" <> DimSetEntry."Dimension Value Code")
-                        THEN BEGIN
-                          IF DefaultDim."No." = '' THEN
-                            DimValuePostingErr :=
-                              STRSUBSTNO(
-                                Text006,
-                                DefaultDim.FIELDCAPTION("Dimension Value Code"),DefaultDim."Dimension Value Code",
-                                DefaultDim.FIELDCAPTION("Dimension Code"),DefaultDim."Dimension Code")
-                          ELSE
-                            DimValuePostingErr :=
-                              STRSUBSTNO(
-                                Text007,
-                                DefaultDim.FIELDCAPTION("Dimension Value Code"),
-                                DefaultDim."Dimension Value Code",
-                                DefaultDim.FIELDCAPTION("Dimension Code"),
-                                DefaultDim."Dimension Code",
-                                ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DefaultDim."Table ID"),
-                                DefaultDim."No.");
-                          EXIT(FALSE);
-                        END;
-                      END ELSE BEGIN
-                        IF DimSetEntry.FINDFIRST THEN BEGIN
-                          IF DefaultDim."No." = '' THEN
-                            DimValuePostingErr :=
-                              STRSUBSTNO(
-                                Text008,
-                                DimSetEntry.FIELDCAPTION("Dimension Code"),DimSetEntry."Dimension Code")
-                          ELSE
-                            DimValuePostingErr :=
-                              STRSUBSTNO(
-                                Text009,
-                                DimSetEntry.FIELDCAPTION("Dimension Code"),
-                                DimSetEntry."Dimension Code",
-                                ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DefaultDim."Table ID"),
-                                DefaultDim."No.");
-                          EXIT(FALSE);
-                        END;
-                      END;
-                    END;
-                  DefaultDim."Value Posting"::"No Code":
-                    BEGIN
-                      IF DimSetEntry.FINDFIRST THEN BEGIN
-                        IF DefaultDim."No." = '' THEN
-                          DimValuePostingErr :=
-                            STRSUBSTNO(
-                              Text010,
-                              DimSetEntry.FIELDCAPTION("Dimension Code"),DimSetEntry."Dimension Code")
-                        ELSE
-                          DimValuePostingErr :=
-                            STRSUBSTNO(
-                              Text011,
-                              DimSetEntry.FIELDCAPTION("Dimension Code"),
-                              DimSetEntry."Dimension Code",
-                              ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DefaultDim."Table ID"),
-                              DefaultDim."No.");
-                        EXIT(FALSE);
-                      END;
-                    END;
-                END;
-              UNTIL DefaultDim.NEXT = 0;
-          END;
-        END;
+      CollectDefaultDimsToCheck(TableID,No,TempDefaultDim);
+      WITH TempDefaultDim DO BEGIN
+        RESET;
+        IF FINDSET THEN
+          REPEAT
+            DimSetEntry.SETRANGE("Dimension Code","Dimension Code");
+            CASE "Value Posting" OF
+              "Value Posting"::"Code Mandatory":
+                IF NOT DimSetEntry.FINDFIRST OR (DimSetEntry."Dimension Value Code" = '') THEN
+                  LogError(RECORDID,FIELDNO("Value Posting"),GetMissedMandatoryDimErr(TempDefaultDim),'');
+              "Value Posting"::"Same Code":
+                IF "Dimension Value Code" <> '' THEN BEGIN
+                  IF NOT DimSetEntry.FINDFIRST OR
+                     ("Dimension Value Code" <> DimSetEntry."Dimension Value Code")
+                  THEN
+                    LogError(RECORDID,FIELDNO("Value Posting"),GetSameCodeWrongDimErr(TempDefaultDim),'');
+                END ELSE
+                  IF DimSetEntry.FINDFIRST THEN
+                    LogError(RECORDID,FIELDNO("Value Posting"),GetSameCodeBlankDimErr(TempDefaultDim),'');
+              "Value Posting"::"No Code":
+                IF DimSetEntry.FINDFIRST THEN
+                  LogError(RECORDID,FIELDNO("Value Posting"),GetNoCodeFilledDimErr(TempDefaultDim),'');
+            END;
+            IF NOT IsCollectErrorsMode THEN
+              IF LastErrorID <> GetLastDimErrorID THEN
+                EXIT(FALSE);
+          UNTIL NEXT = 0;
       END;
-      DimSetEntry.RESET;
-      EXIT(TRUE);
+      EXIT(GetLastDimErrorID = LastErrorID);
     END;
 
     [External]
     PROCEDURE CheckDimBuffer@64(VAR DimBuffer@1000 : Record 360) : Boolean;
     VAR
+      TempDimBuf@1002 : TEMPORARY Record 360;
       i@1001 : Integer;
     BEGIN
-      TempDimBuf1.RESET;
-      TempDimBuf1.DELETEALL;
       IF DimBuffer.FINDSET THEN BEGIN
         i := 1;
         REPEAT
-          TempDimBuf1.INIT;
-          TempDimBuf1."Table ID" := DATABASE::"Dimension Buffer";
-          TempDimBuf1."Entry No." := i;
-          TempDimBuf1."Dimension Code" := DimBuffer."Dimension Code";
-          TempDimBuf1."Dimension Value Code" := DimBuffer."Dimension Value Code";
-          TempDimBuf1.INSERT;
+          TempDimBuf.INIT;
+          TempDimBuf."Table ID" := DATABASE::"Dimension Buffer";
+          TempDimBuf."Entry No." := i;
+          TempDimBuf."Dimension Code" := DimBuffer."Dimension Code";
+          TempDimBuf."Dimension Value Code" := DimBuffer."Dimension Value Code";
+          TempDimBuf.INSERT;
           i := i + 1;
         UNTIL DimBuffer.NEXT = 0;
       END;
-      EXIT(CheckDimComb);
+      EXIT(CheckDimComb(TempDimBuf));
     END;
 
-    LOCAL PROCEDURE CheckDimComb@3() : Boolean;
+    LOCAL PROCEDURE CheckDimComb@3(VAR TempDimBuf@1001 : TEMPORARY Record 360) : Boolean;
     VAR
       DimComb@1000 : Record 350;
       CurrentDimCode@1002 : Code[20];
       CurrentDimValCode@1003 : Code[20];
-      DimFilter@1004 : Text[1024];
-      FilterTooLong@1005 : Boolean;
+      DimFilter@1004 : Text;
+      Separator@1005 : Text;
+      LastErrorID@1006 : Integer;
     BEGIN
       IF NOT TempDimCombInitialized THEN BEGIN
         TempDimCombInitialized := TRUE;
@@ -431,110 +424,177 @@
       IF TempDimCombEmpty THEN
         EXIT(TRUE);
 
-      IF NOT TempDimBuf1.FINDSET THEN
+      IF NOT TempDimBuf.FINDSET THEN
         EXIT(TRUE);
 
       REPEAT
-        IF STRLEN(DimFilter) + 1 + STRLEN(TempDimBuf1."Dimension Code") > MAXSTRLEN(DimFilter) THEN
-          FilterTooLong := TRUE
-        ELSE
-          IF DimFilter = '' THEN
-            DimFilter := TempDimBuf1."Dimension Code"
-          ELSE
-            DimFilter := DimFilter + '|' + TempDimBuf1."Dimension Code";
-      UNTIL FilterTooLong OR (TempDimBuf1.NEXT = 0);
+        DimFilter += Separator + TempDimBuf."Dimension Code";
+        Separator := '|';
+      UNTIL TempDimBuf.NEXT = 0;
 
-      IF NOT FilterTooLong THEN BEGIN
-        DimComb.SETFILTER("Dimension 1 Code",DimFilter);
-        DimComb.SETFILTER("Dimension 2 Code",DimFilter);
-        IF DimComb.FINDSET THEN
-          REPEAT
-            IF DimComb."Combination Restriction" = DimComb."Combination Restriction"::Blocked THEN BEGIN
-              DimCombErr := STRSUBSTNO(Text000,DimComb."Dimension 1 Code",DimComb."Dimension 2 Code");
+      LastErrorID := GetLastDimErrorID;
+      DimComb.SETFILTER("Dimension 1 Code",DimFilter);
+      DimComb.SETFILTER("Dimension 2 Code",DimFilter);
+      IF DimComb.FINDSET THEN
+        REPEAT
+          IF DimComb."Combination Restriction" = DimComb."Combination Restriction"::Blocked THEN
+            LogError(
+              DimComb.RECORDID,DimComb.FIELDNO("Combination Restriction"),
+              STRSUBSTNO(Text000,DimComb."Dimension 1 Code",DimComb."Dimension 2 Code"),'')
+          ELSE BEGIN
+            TempDimBuf.SETRANGE("Dimension Code",DimComb."Dimension 1 Code");
+            TempDimBuf.FINDFIRST;
+            CurrentDimCode := TempDimBuf."Dimension Code";
+            CurrentDimValCode := TempDimBuf."Dimension Value Code";
+            TempDimBuf.SETRANGE("Dimension Code",DimComb."Dimension 2 Code");
+            TempDimBuf.FINDFIRST;
+            CheckDimValueComb(
+              TempDimBuf."Dimension Code",TempDimBuf."Dimension Value Code",
+              CurrentDimCode,CurrentDimValCode);
+            CheckDimValueComb(
+              CurrentDimCode,CurrentDimValCode,
+              TempDimBuf."Dimension Code",TempDimBuf."Dimension Value Code");
+          END;
+          IF NOT IsCollectErrorsMode THEN
+            IF LastErrorID <> GetLastDimErrorID THEN
               EXIT(FALSE);
-            END ELSE BEGIN
-              TempDimBuf1.SETRANGE("Dimension Code",DimComb."Dimension 1 Code");
-              TempDimBuf1.FINDFIRST;
-              CurrentDimCode := TempDimBuf1."Dimension Code";
-              CurrentDimValCode := TempDimBuf1."Dimension Value Code";
-              TempDimBuf1.SETRANGE("Dimension Code",DimComb."Dimension 2 Code");
-              TempDimBuf1.FINDFIRST;
-              IF NOT
-                 CheckDimValueComb(
-                   TempDimBuf1."Dimension Code",TempDimBuf1."Dimension Value Code",
-                   CurrentDimCode,CurrentDimValCode)
-              THEN
-                EXIT(FALSE);
-              IF NOT
-                 CheckDimValueComb(
-                   CurrentDimCode,CurrentDimValCode,
-                   TempDimBuf1."Dimension Code",TempDimBuf1."Dimension Value Code")
-              THEN
-                EXIT(FALSE);
-            END;
-          UNTIL DimComb.NEXT = 0;
-        EXIT(TRUE);
-      END;
-
-      WHILE TempDimBuf1.FINDFIRST DO BEGIN
-        CurrentDimCode := TempDimBuf1."Dimension Code";
-        CurrentDimValCode := TempDimBuf1."Dimension Value Code";
-        TempDimBuf1.DELETE;
-        IF TempDimBuf1.FINDSET THEN
-          REPEAT
-            IF CurrentDimCode > TempDimBuf1."Dimension Code" THEN BEGIN
-              IF DimComb.GET(TempDimBuf1."Dimension Code",CurrentDimCode) THEN BEGIN
-                IF DimComb."Combination Restriction" = DimComb."Combination Restriction"::Blocked THEN BEGIN
-                  DimCombErr :=
-                    STRSUBSTNO(
-                      Text000,
-                      TempDimBuf1."Dimension Code",CurrentDimCode);
-                  EXIT(FALSE);
-                END;
-                IF NOT
-                   CheckDimValueComb(
-                     TempDimBuf1."Dimension Code",TempDimBuf1."Dimension Value Code",
-                     CurrentDimCode,CurrentDimValCode)
-                THEN
-                  EXIT(FALSE);
-              END;
-            END ELSE BEGIN
-              IF DimComb.GET(CurrentDimCode,TempDimBuf1."Dimension Code") THEN BEGIN
-                IF DimComb."Combination Restriction" = DimComb."Combination Restriction"::Blocked THEN BEGIN
-                  DimCombErr :=
-                    STRSUBSTNO(
-                      Text000,
-                      CurrentDimCode,TempDimBuf1."Dimension Code");
-                  EXIT(FALSE);
-                END;
-                IF NOT
-                   CheckDimValueComb(
-                     CurrentDimCode,CurrentDimValCode,TempDimBuf1."Dimension Code",
-                     TempDimBuf1."Dimension Value Code")
-                THEN
-                  EXIT(FALSE);
-              END;
-            END;
-          UNTIL TempDimBuf1.NEXT = 0;
-      END;
-      EXIT(TRUE);
+        UNTIL DimComb.NEXT = 0;
+      EXIT(GetLastDimErrorID = LastErrorID);
     END;
 
     LOCAL PROCEDURE CheckDimValueComb@9(Dim1@1000 : Code[20];Dim1Value@1001 : Code[20];Dim2@1002 : Code[20];Dim2Value@1003 : Code[20]) : Boolean;
+    VAR
+      DimValueCombination@1004 : Record 351;
     BEGIN
-      IF DimValComb.GET(Dim1,Dim1Value,Dim2,Dim2Value) THEN BEGIN
-        DimCombErr :=
-          STRSUBSTNO(Text001,
-            Dim1,Dim1Value,Dim2,Dim2Value);
+      IF DimValueCombination.GET(Dim1,Dim1Value,Dim2,Dim2Value) THEN BEGIN
+        LogError(
+          DimValueCombination.RECORDID,0,STRSUBSTNO(Text001,Dim1,Dim1Value,Dim2,Dim2Value),'');
         EXIT(FALSE);
       END;
       EXIT(TRUE);
     END;
 
-    [External]
-    PROCEDURE GetDimCombErr@41() : Text[250];
+    LOCAL PROCEDURE CollectDefaultDimsToCheck@82(TableID@1003 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20];VAR TempDefaultDim@1000 : TEMPORARY Record 352);
+    VAR
+      DefaultDim@1001 : Record 352;
+      DefaultDimPriority@1004 : ARRAY [2] OF Record 354;
+      NoFilter@1007 : ARRAY [2] OF Code[20];
+      i@1005 : Integer;
+      j@1006 : Integer;
     BEGIN
-      EXIT(DimCombErr);
+      NoFilter[2] := '';
+      FOR i := 1 TO ARRAYLEN(TableID) DO
+        IF (TableID[i] <> 0) AND (No[i] <> '') THEN BEGIN
+          DefaultDim.SETFILTER("Value Posting",'<>%1',DefaultDim."Value Posting"::" ");
+          DefaultDim.SETRANGE("Table ID",TableID[i]);
+          NoFilter[1] := No[i];
+          FOR j := 1 TO 2 DO BEGIN
+            DefaultDim.SETRANGE("No.",NoFilter[j]);
+            IF DefaultDim.FINDSET THEN
+              REPEAT
+                TempDefaultDim.SETRANGE("Dimension Code",DefaultDim."Dimension Code");
+                IF NOT TempDefaultDim.FINDFIRST THEN BEGIN
+                  TempDefaultDim := DefaultDim;
+                  TempDefaultDim.INSERT;
+                END ELSE
+                  IF DefaultDimPriority[1].GET(SourceCode,DefaultDim."Table ID") THEN
+                    IF DefaultDimPriority[2].GET(SourceCode,TempDefaultDim."Table ID") THEN BEGIN
+                      IF DefaultDimPriority[1].Priority < DefaultDimPriority[2].Priority THEN BEGIN
+                        TempDefaultDim.DELETE;
+                        TempDefaultDim := DefaultDim;
+                        TempDefaultDim.INSERT;
+                      END
+                    END ELSE BEGIN
+                      TempDefaultDim.DELETE;
+                      TempDefaultDim := DefaultDim;
+                      TempDefaultDim.INSERT;
+                    END;
+              UNTIL DefaultDim.NEXT = 0;
+          END;
+        END;
+    END;
+
+    LOCAL PROCEDURE GetMissedMandatoryDimErr@86(DefaultDim@1000 : Record 352) : Text;
+    VAR
+      ObjectTranslation@1001 : Record 377;
+    BEGIN
+      IF DefaultDim."No." = '' THEN
+        EXIT(
+          STRSUBSTNO(
+            Text004,
+            DefaultDim.FIELDCAPTION("Dimension Value Code"),
+            DefaultDim.FIELDCAPTION("Dimension Code"),DefaultDim."Dimension Code"));
+      EXIT(
+        STRSUBSTNO(
+          Text005,
+          DefaultDim.FIELDCAPTION("Dimension Value Code"),
+          DefaultDim.FIELDCAPTION("Dimension Code"),
+          DefaultDim."Dimension Code",
+          ObjectTranslation.TranslateTable(DefaultDim."Table ID"),
+          DefaultDim."No."));
+    END;
+
+    LOCAL PROCEDURE GetNoCodeFilledDimErr@91(DefaultDim@1000 : Record 352) : Text;
+    VAR
+      ObjectTranslation@1001 : Record 377;
+    BEGIN
+      IF DefaultDim."No." = '' THEN
+        EXIT(
+          STRSUBSTNO(
+            Text010,
+            DefaultDim.FIELDCAPTION("Dimension Code"),DefaultDim."Dimension Code"));
+      EXIT(
+        STRSUBSTNO(
+          Text011,
+          DefaultDim.FIELDCAPTION("Dimension Code"),
+          DefaultDim."Dimension Code",
+          ObjectTranslation.TranslateTable(DefaultDim."Table ID"),
+          DefaultDim."No."));
+    END;
+
+    LOCAL PROCEDURE GetSameCodeBlankDimErr@90(DefaultDim@1000 : Record 352) : Text;
+    VAR
+      ObjectTranslation@1001 : Record 377;
+    BEGIN
+      IF DefaultDim."No." = '' THEN
+        EXIT(
+          STRSUBSTNO(
+            Text008,
+            DefaultDim.FIELDCAPTION("Dimension Code"),DefaultDim."Dimension Code"));
+      EXIT(
+        STRSUBSTNO(
+          Text009,
+          DefaultDim.FIELDCAPTION("Dimension Code"),
+          DefaultDim."Dimension Code",
+          ObjectTranslation.TranslateTable(DefaultDim."Table ID"),
+          DefaultDim."No."));
+    END;
+
+    LOCAL PROCEDURE GetSameCodeWrongDimErr@88(DefaultDim@1000 : Record 352) : Text;
+    VAR
+      ObjectTranslation@1001 : Record 377;
+    BEGIN
+      IF DefaultDim."No." = '' THEN
+        EXIT(
+          STRSUBSTNO(
+            Text006,
+            DefaultDim.FIELDCAPTION("Dimension Value Code"),DefaultDim."Dimension Value Code",
+            DefaultDim.FIELDCAPTION("Dimension Code"),DefaultDim."Dimension Code"));
+      EXIT(
+        STRSUBSTNO(
+          Text007,
+          DefaultDim.FIELDCAPTION("Dimension Value Code"),
+          DefaultDim."Dimension Value Code",
+          DefaultDim.FIELDCAPTION("Dimension Code"),
+          DefaultDim."Dimension Code",
+          ObjectTranslation.TranslateTable(DefaultDim."Table ID"),
+          DefaultDim."No."));
+    END;
+
+    [External]
+    PROCEDURE GetDimCombErr@41() ErrorMessage : Text[250];
+    BEGIN
+      FindLastErrorMessage(ErrorMessage);
     END;
 
     [External]
@@ -560,6 +620,7 @@
       DefaultDimPriority1@1005 : Record 354;
       DefaultDimPriority2@1006 : Record 354;
       DefaultDim@1007 : Record 352;
+      TempDimBuf@1017 : TEMPORARY Record 360;
       TempDimSetEntry@1011 : TEMPORARY Record 480;
       TempDimSetEntry0@1016 : TEMPORARY Record 480;
       i@1010 : Integer;
@@ -573,16 +634,14 @@
       GetGLSetup;
       IF InheritFromDimSetID > 0 THEN
         GetDimensionSet(TempDimSetEntry0,InheritFromDimSetID);
-      TempDimBuf2.RESET;
-      TempDimBuf2.DELETEALL;
       IF TempDimSetEntry0.FINDSET THEN
         REPEAT
-          TempDimBuf2.INIT;
-          TempDimBuf2."Table ID" := InheritFromTableNo;
-          TempDimBuf2."Entry No." := 0;
-          TempDimBuf2."Dimension Code" := TempDimSetEntry0."Dimension Code";
-          TempDimBuf2."Dimension Value Code" := TempDimSetEntry0."Dimension Value Code";
-          TempDimBuf2.INSERT;
+          TempDimBuf.INIT;
+          TempDimBuf."Table ID" := InheritFromTableNo;
+          TempDimBuf."Entry No." := 0;
+          TempDimBuf."Dimension Code" := TempDimSetEntry0."Dimension Code";
+          TempDimBuf."Dimension Value Code" := TempDimSetEntry0."Dimension Value Code";
+          TempDimBuf.INSERT;
         UNTIL TempDimSetEntry0.NEXT = 0;
 
       NoFilter[2] := '';
@@ -590,7 +649,7 @@
         IF (TableID[i] <> 0) AND (No[i] <> '') THEN BEGIN
           IsHandled := FALSE;
           OnGetDefaultDimOnBeforeCreate(
-            TempDimBuf2,TableID[i],No[i],GLSetupShortcutDimCode,GlobalDim1Code,GlobalDim2Code,IsHandled);
+            TempDimBuf,TableID[i],No[i],GLSetupShortcutDimCode,GlobalDim1Code,GlobalDim2Code,IsHandled);
           IF NOT IsHandled THEN BEGIN
             DefaultDim.SETRANGE("Table ID",TableID[i]);
             NoFilter[1] := No[i];
@@ -599,50 +658,50 @@
               IF DefaultDim.FINDSET THEN
                 REPEAT
                   IF DefaultDim."Dimension Value Code" <> '' THEN BEGIN
-                    TempDimBuf2.SETRANGE("Dimension Code",DefaultDim."Dimension Code");
-                    IF NOT TempDimBuf2.FINDFIRST THEN BEGIN
-                      TempDimBuf2.INIT;
-                      TempDimBuf2."Table ID" := DefaultDim."Table ID";
-                      TempDimBuf2."Entry No." := 0;
-                      TempDimBuf2."Dimension Code" := DefaultDim."Dimension Code";
-                      TempDimBuf2."Dimension Value Code" := DefaultDim."Dimension Value Code";
-                      TempDimBuf2.INSERT;
+                    TempDimBuf.SETRANGE("Dimension Code",DefaultDim."Dimension Code");
+                    IF NOT TempDimBuf.FINDFIRST THEN BEGIN
+                      TempDimBuf.INIT;
+                      TempDimBuf."Table ID" := DefaultDim."Table ID";
+                      TempDimBuf."Entry No." := 0;
+                      TempDimBuf."Dimension Code" := DefaultDim."Dimension Code";
+                      TempDimBuf."Dimension Value Code" := DefaultDim."Dimension Value Code";
+                      TempDimBuf.INSERT;
                     END ELSE
                       IF DefaultDimPriority1.GET(SourceCode,DefaultDim."Table ID") THEN
-                        IF DefaultDimPriority2.GET(SourceCode,TempDimBuf2."Table ID") THEN BEGIN
+                        IF DefaultDimPriority2.GET(SourceCode,TempDimBuf."Table ID") THEN BEGIN
                           IF DefaultDimPriority1.Priority < DefaultDimPriority2.Priority THEN BEGIN
-                            TempDimBuf2.DELETE;
-                            TempDimBuf2."Table ID" := DefaultDim."Table ID";
-                            TempDimBuf2."Entry No." := 0;
-                            TempDimBuf2."Dimension Value Code" := DefaultDim."Dimension Value Code";
-                            TempDimBuf2.INSERT;
+                            TempDimBuf.DELETE;
+                            TempDimBuf."Table ID" := DefaultDim."Table ID";
+                            TempDimBuf."Entry No." := 0;
+                            TempDimBuf."Dimension Value Code" := DefaultDim."Dimension Value Code";
+                            TempDimBuf.INSERT;
                           END;
                         END ELSE BEGIN
-                          TempDimBuf2.DELETE;
-                          TempDimBuf2."Table ID" := DefaultDim."Table ID";
-                          TempDimBuf2."Entry No." := 0;
-                          TempDimBuf2."Dimension Value Code" := DefaultDim."Dimension Value Code";
-                          TempDimBuf2.INSERT;
+                          TempDimBuf.DELETE;
+                          TempDimBuf."Table ID" := DefaultDim."Table ID";
+                          TempDimBuf."Entry No." := 0;
+                          TempDimBuf."Dimension Value Code" := DefaultDim."Dimension Value Code";
+                          TempDimBuf.INSERT;
                         END;
-                    IF GLSetupShortcutDimCode[1] = TempDimBuf2."Dimension Code" THEN
-                      GlobalDim1Code := TempDimBuf2."Dimension Value Code";
-                    IF GLSetupShortcutDimCode[2] = TempDimBuf2."Dimension Code" THEN
-                      GlobalDim2Code := TempDimBuf2."Dimension Value Code";
+                    IF GLSetupShortcutDimCode[1] = TempDimBuf."Dimension Code" THEN
+                      GlobalDim1Code := TempDimBuf."Dimension Value Code";
+                    IF GLSetupShortcutDimCode[2] = TempDimBuf."Dimension Code" THEN
+                      GlobalDim2Code := TempDimBuf."Dimension Value Code";
                   END;
                 UNTIL DefaultDim.NEXT = 0;
             END;
           END;
         END;
 
-      TempDimBuf2.RESET;
-      IF TempDimBuf2.FINDSET THEN BEGIN
+      TempDimBuf.RESET;
+      IF TempDimBuf.FINDSET THEN BEGIN
         REPEAT
-          DimVal.GET(TempDimBuf2."Dimension Code",TempDimBuf2."Dimension Value Code");
-          TempDimSetEntry."Dimension Code" := TempDimBuf2."Dimension Code";
-          TempDimSetEntry."Dimension Value Code" := TempDimBuf2."Dimension Value Code";
+          DimVal.GET(TempDimBuf."Dimension Code",TempDimBuf."Dimension Value Code");
+          TempDimSetEntry."Dimension Code" := TempDimBuf."Dimension Code";
+          TempDimSetEntry."Dimension Value Code" := TempDimBuf."Dimension Value Code";
           TempDimSetEntry."Dimension Value ID" := DimVal."Dimension Value ID";
           TempDimSetEntry.INSERT;
-        UNTIL TempDimBuf2.NEXT = 0;
+        UNTIL TempDimBuf.NEXT = 0;
         NewDimSetID := GetDimensionSetID(TempDimSetEntry);
       END;
       EXIT(NewDimSetID);
@@ -655,6 +714,7 @@
       EXIT(GetDefaultDimID(TableID,No,SourceCode,GlobalDim1Code,GlobalDim2Code,InheritFromDimSetID,InheritFromTableNo));
     END;
 
+    [External]
     PROCEDURE AddFirstToTableIdArray@256(VAR TableID@1000 : ARRAY [10] OF Integer;VAR No@1001 : ARRAY [10] OF Code[20];NewTableId@1002 : Integer;NewNo@1003 : Code[20]);
     VAR
       Index@1004 : Integer;
@@ -669,6 +729,7 @@
       No[1] := NewNo;
     END;
 
+    [External]
     PROCEDURE AddLastToTableIdArray@257(VAR TableID@1000 : ARRAY [10] OF Integer;VAR No@1001 : ARRAY [10] OF Code[20];NewTableId@1002 : Integer;NewNo@1003 : Code[20]);
     VAR
       Index@1004 : Integer;
@@ -784,6 +845,21 @@
     END;
 
     [External]
+    PROCEDURE RenameDefaultDim@83(TableID@1000 : Integer;OldNo@1001 : Code[20];NewNo@1003 : Code[20]);
+    VAR
+      DefaultDim@1002 : Record 352;
+      DefaultDimToRename@1004 : Record 352;
+    BEGIN
+      DefaultDim.SETRANGE("Table ID",TableID);
+      DefaultDim.SETRANGE("No.",OldNo);
+      IF DefaultDim.FINDSET(TRUE) THEN
+        REPEAT
+          DefaultDimToRename := DefaultDim;
+          DefaultDimToRename.RENAME(DefaultDim."Table ID",NewNo,DefaultDim."Dimension Code");
+        UNTIL DefaultDim.NEXT = 0;
+    END;
+
+    [External]
     PROCEDURE LookupDimValueCode@21(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
     VAR
       DimVal@1002 : Record 349;
@@ -889,32 +965,30 @@
     [External]
     PROCEDURE CheckDimBufferValuePosting@68(VAR DimBuffer@1000 : Record 360;TableID@1001 : ARRAY [10] OF Integer;No@1002 : ARRAY [10] OF Code[20]) : Boolean;
     VAR
+      TempDimBuf@1003 : TEMPORARY Record 360;
       i@1005 : Integer;
     BEGIN
-      TempDimBuf2.RESET;
-      TempDimBuf2.DELETEALL;
       IF DimBuffer.FINDSET THEN BEGIN
         i := 1;
         REPEAT
           IF (NOT CheckDimValue(
                 DimBuffer."Dimension Code",DimBuffer."Dimension Value Code")) OR
              (NOT CheckDim(DimBuffer."Dimension Code"))
-          THEN BEGIN
-            DimValuePostingErr := DimErr;
+          THEN
             EXIT(FALSE);
-          END;
-          TempDimBuf2.INIT;
-          TempDimBuf2."Entry No." := i;
-          TempDimBuf2."Dimension Code" := DimBuffer."Dimension Code";
-          TempDimBuf2."Dimension Value Code" := DimBuffer."Dimension Value Code";
-          TempDimBuf2.INSERT;
+
+          TempDimBuf.INIT;
+          TempDimBuf."Entry No." := i;
+          TempDimBuf."Dimension Code" := DimBuffer."Dimension Code";
+          TempDimBuf."Dimension Value Code" := DimBuffer."Dimension Value Code";
+          TempDimBuf.INSERT;
           i := i + 1;
         UNTIL DimBuffer.NEXT = 0;
       END;
-      EXIT(CheckValuePosting(TableID,No));
+      EXIT(CheckValuePosting(TableID,No,TempDimBuf));
     END;
 
-    LOCAL PROCEDURE CheckValuePosting@36(TableID@1000 : ARRAY [10] OF Integer;No@1001 : ARRAY [10] OF Code[20]) : Boolean;
+    LOCAL PROCEDURE CheckValuePosting@36(TableID@1000 : ARRAY [10] OF Integer;No@1001 : ARRAY [10] OF Code[20];VAR TempDimBuf@1007 : TEMPORARY Record 360) : Boolean;
     VAR
       DefaultDim@1002 : Record 352;
       i@1004 : Integer;
@@ -923,7 +997,7 @@
     BEGIN
       DefaultDim.SETFILTER("Value Posting",'<>%1',DefaultDim."Value Posting"::" ");
       NoFilter[2] := '';
-      FOR i := 1 TO ARRAYLEN(TableID) DO BEGIN
+      FOR i := 1 TO ARRAYLEN(TableID) DO
         IF (TableID[i] <> 0) AND (No[i] <> '') THEN BEGIN
           DefaultDim.SETRANGE("Table ID",TableID[i]);
           NoFilter[1] := No[i];
@@ -931,107 +1005,48 @@
             DefaultDim.SETRANGE("No.",NoFilter[j]);
             IF DefaultDim.FINDSET THEN BEGIN
               REPEAT
-                TempDimBuf2.SETRANGE("Dimension Code",DefaultDim."Dimension Code");
+                TempDimBuf.SETRANGE("Dimension Code",DefaultDim."Dimension Code");
                 CASE DefaultDim."Value Posting" OF
                   DefaultDim."Value Posting"::"Code Mandatory":
-                    BEGIN
-                      IF (NOT TempDimBuf2.FINDFIRST) OR
-                         (TempDimBuf2."Dimension Value Code" = '')
-                      THEN BEGIN
-                        IF DefaultDim."No." = '' THEN
-                          DimValuePostingErr :=
-                            STRSUBSTNO(
-                              Text004,
-                              DefaultDim.FIELDCAPTION("Dimension Value Code"),
-                              DefaultDim.FIELDCAPTION("Dimension Code"),DefaultDim."Dimension Code")
-                        ELSE
-                          DimValuePostingErr :=
-                            STRSUBSTNO(
-                              Text005,
-                              DefaultDim.FIELDCAPTION("Dimension Value Code"),
-                              DefaultDim.FIELDCAPTION("Dimension Code"),
-                              DefaultDim."Dimension Code",
-                              ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DefaultDim."Table ID"),
-                              DefaultDim."No.");
-                        EXIT(FALSE);
-                      END;
+                    IF (NOT TempDimBuf.FINDFIRST) OR (TempDimBuf."Dimension Value Code" = '') THEN BEGIN
+                      LogError(
+                        DefaultDim.RECORDID,DefaultDim.FIELDNO("Value Posting"),GetMissedMandatoryDimErr(DefaultDim),'');
+                      EXIT(FALSE);
                     END;
                   DefaultDim."Value Posting"::"Same Code":
-                    BEGIN
-                      IF DefaultDim."Dimension Value Code" <> '' THEN BEGIN
-                        IF (NOT TempDimBuf2.FINDFIRST) OR
-                           (DefaultDim."Dimension Value Code" <> TempDimBuf2."Dimension Value Code")
-                        THEN BEGIN
-                          IF DefaultDim."No." = '' THEN
-                            DimValuePostingErr :=
-                              STRSUBSTNO(
-                                Text006,
-                                DefaultDim.FIELDCAPTION("Dimension Value Code"),DefaultDim."Dimension Value Code",
-                                DefaultDim.FIELDCAPTION("Dimension Code"),DefaultDim."Dimension Code")
-                          ELSE
-                            DimValuePostingErr :=
-                              STRSUBSTNO(
-                                Text007,
-                                DefaultDim.FIELDCAPTION("Dimension Value Code"),
-                                DefaultDim."Dimension Value Code",
-                                DefaultDim.FIELDCAPTION("Dimension Code"),
-                                DefaultDim."Dimension Code",
-                                ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DefaultDim."Table ID"),
-                                DefaultDim."No.");
-                          EXIT(FALSE);
-                        END;
-                      END ELSE BEGIN
-                        IF TempDimBuf2.FINDFIRST THEN BEGIN
-                          IF DefaultDim."No." = '' THEN
-                            DimValuePostingErr :=
-                              STRSUBSTNO(
-                                Text008,
-                                TempDimBuf2.FIELDCAPTION("Dimension Code"),TempDimBuf2."Dimension Code")
-                          ELSE
-                            DimValuePostingErr :=
-                              STRSUBSTNO(
-                                Text009,
-                                TempDimBuf2.FIELDCAPTION("Dimension Code"),
-                                TempDimBuf2."Dimension Code",
-                                ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DefaultDim."Table ID"),
-                                DefaultDim."No.");
-                          EXIT(FALSE);
-                        END;
-                      END;
-                    END;
-                  DefaultDim."Value Posting"::"No Code":
-                    BEGIN
-                      IF TempDimBuf2.FINDFIRST THEN BEGIN
-                        IF DefaultDim."No." = '' THEN
-                          DimValuePostingErr :=
-                            STRSUBSTNO(
-                              Text010,
-                              TempDimBuf2.FIELDCAPTION("Dimension Code"),TempDimBuf2."Dimension Code")
-                        ELSE
-                          DimValuePostingErr :=
-                            STRSUBSTNO(
-                              Text011,
-                              TempDimBuf2.FIELDCAPTION("Dimension Code"),
-                              TempDimBuf2."Dimension Code",
-                              ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DefaultDim."Table ID"),
-                              DefaultDim."No.");
+                    IF DefaultDim."Dimension Value Code" <> '' THEN BEGIN
+                      IF (NOT TempDimBuf.FINDFIRST) OR
+                         (DefaultDim."Dimension Value Code" <> TempDimBuf."Dimension Value Code")
+                      THEN BEGIN
+                        LogError(
+                          DefaultDim.RECORDID,DefaultDim.FIELDNO("Value Posting"),GetSameCodeWrongDimErr(DefaultDim),'');
+                        EXIT(FALSE);
+                      END
+                    END ELSE
+                      IF TempDimBuf.FINDFIRST THEN BEGIN
+                        LogError(
+                          DefaultDim.RECORDID,DefaultDim.FIELDNO("Value Posting"),GetSameCodeBlankDimErr(DefaultDim),'');
                         EXIT(FALSE);
                       END;
+                  DefaultDim."Value Posting"::"No Code":
+                    IF TempDimBuf.FINDFIRST THEN BEGIN
+                      LogError(
+                        DefaultDim.RECORDID,DefaultDim.FIELDNO("Value Posting"),GetNoCodeFilledDimErr(DefaultDim),'');
+                      EXIT(FALSE);
                     END;
                 END;
               UNTIL DefaultDim.NEXT = 0;
-              TempDimBuf2.RESET;
+              TempDimBuf.RESET;
             END;
           END;
         END;
-      END;
       EXIT(TRUE);
     END;
 
     [External]
-    PROCEDURE GetDimValuePostingErr@98() : Text[250];
+    PROCEDURE GetDimValuePostingErr@98() ErrorMessage : Text[250];
     BEGIN
-      EXIT(DimValuePostingErr);
+      FindLastErrorMessage(ErrorMessage);
     END;
 
     [External]
@@ -1061,7 +1076,7 @@
         REPEAT
           TempDimSetIDField.SETRANGE(TableNo,TempDimField.TableNo);
           IF TempDimSetIDField.ISEMPTY THEN
-            InsertObject(TempAllObjWithCaption,TempDimField.TableNo);
+            DefaultDimInsertTempObject(TempAllObjWithCaption,TempDimField.TableNo);
         UNTIL TempDimField.NEXT = 0;
       OnAfterSetupObjectNoList(TempAllObjWithCaption);
     END;
@@ -1073,15 +1088,31 @@
       DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"Service Item Group");
       DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"Service Item");
       DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"Service Contract Template");
-      DefaultDimInsertTempObject(TempAllObjWithCaption,DATABASE::"Service Contract Header");
     END;
 
     LOCAL PROCEDURE DefaultDimInsertTempObject@51(VAR TempAllObjWithCaption@1001 : TEMPORARY Record 2000000058;TableID@1000 : Integer);
     BEGIN
-      TempAllObjWithCaption.INIT;
-      TempAllObjWithCaption."Object Type" := TempAllObjWithCaption."Object Type"::Table;
-      TempAllObjWithCaption."Object ID" := TableID;
-      TempAllObjWithCaption.INSERT;
+      IF KeyContainsOneCodeField(TableID) OR IsDefaultDimTable(TableID) THEN
+        InsertObject(TempAllObjWithCaption,TableID);
+    END;
+
+    LOCAL PROCEDURE IsDefaultDimTable@89(TableID@1000 : Integer) : Boolean;
+    BEGIN
+      // Local versions should add exceptions here
+      EXIT(TableID = 0);
+    END;
+
+    LOCAL PROCEDURE KeyContainsOneCodeField@92(TableID@1000 : Integer) Result : Boolean;
+    VAR
+      FieldRef@1003 : FieldRef;
+      KeyRef@1002 : KeyRef;
+      RecRef@1001 : RecordRef;
+    BEGIN
+      RecRef.OPEN(TableID);
+      KeyRef := RecRef.KEYINDEX(1);
+      FieldRef := KeyRef.FIELDINDEX(1);
+      Result := (KeyRef.FIELDCOUNT = 1) AND (FORMAT(FieldRef.TYPE) = 'Code');
+      RecRef.CLOSE;
     END;
 
     [External]
@@ -1162,9 +1193,9 @@
     END;
 
     [External]
-    PROCEDURE GetDocDimConsistencyErr@56() : Text[250];
+    PROCEDURE GetDocDimConsistencyErr@56() ErrorMessage : Text[250];
     BEGIN
-      EXIT(DocDimConsistencyErr);
+      FindLastErrorMessage(ErrorMessage);
     END;
 
     [External]
@@ -1174,13 +1205,13 @@
     BEGIN
       IF Dim.GET(DimCode) THEN BEGIN
         IF Dim.Blocked THEN BEGIN
-          DimErr :=
-            STRSUBSTNO(Text014,Dim.TABLECAPTION,DimCode);
+          LogError(
+            Dim.RECORDID,Dim.FIELDNO(Blocked),STRSUBSTNO(Text014,Dim.TABLECAPTION,DimCode),'');
           EXIT(FALSE);
         END;
       END ELSE BEGIN
-        DimErr :=
-          STRSUBSTNO(Text015,Dim.TABLECAPTION,DimCode);
+        LogError(
+          DATABASE::Dimension,0,STRSUBSTNO(Text015,Dim.TABLECAPTION,DimCode),'');
         EXIT(FALSE);
       END;
       EXIT(TRUE);
@@ -1191,26 +1222,29 @@
     VAR
       DimVal@1002 : Record 349;
     BEGIN
-      IF (DimCode <> '') AND (DimValCode <> '') THEN BEGIN
+      IF (DimCode <> '') AND (DimValCode <> '') THEN
         IF DimVal.GET(DimCode,DimValCode) THEN BEGIN
           IF DimVal.Blocked THEN BEGIN
-            DimErr := STRSUBSTNO(DimValueBlockedErr,DimVal.TABLECAPTION,DimCode,DimValCode);
+            LogError(
+              DimVal.RECORDID,DimVal.FIELDNO(Blocked),
+              STRSUBSTNO(DimValueBlockedErr,DimVal.TABLECAPTION,DimCode,DimValCode),'');
             EXIT(FALSE);
           END;
           IF NOT CheckDimValueAllowed(DimVal) THEN
             EXIT(FALSE);
         END ELSE BEGIN
-          DimErr :=
-            STRSUBSTNO(DimValueMissingErr,DimVal.TABLECAPTION,DimCode);
+          LogError(
+            DATABASE::"Dimension Value",0,
+            STRSUBSTNO(DimValueMissingErr,DimVal.TABLECAPTION,DimCode),'');
           EXIT(FALSE);
         END;
-      END;
       EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE CheckDimValueAllowed@66(DimVal@1001 : Record 349) : Boolean;
     VAR
       DimValueAllowed@1000 : Boolean;
+      DimErr@1002 : Text[250];
     BEGIN
       DimValueAllowed :=
         (DimVal."Dimension Value Type" IN [DimVal."Dimension Value Type"::Standard,DimVal."Dimension Value Type"::"Begin-Total"]);
@@ -1221,33 +1255,49 @@
       ELSE
         OnCheckDimValueAllowed(DimVal,DimValueAllowed,DimErr);
 
+      IF NOT DimValueAllowed THEN
+        LogError(DimVal.RECORDID,DimVal.FIELDNO("Dimension Value Type"),DimErr,'');
       EXIT(DimValueAllowed);
     END;
 
     LOCAL PROCEDURE CheckBlockedDimAndValues@6(DimSetID@1000 : Integer) : Boolean;
     VAR
       DimSetEntry@1001 : Record 480;
+      LastErrorID@1002 : Integer;
     BEGIN
       IF DimSetID = 0 THEN
         EXIT(TRUE);
+      LastErrorID := GetLastDimErrorID;
       DimSetEntry.RESET;
       DimSetEntry.SETRANGE("Dimension Set ID",DimSetID);
       IF DimSetEntry.FINDSET THEN
         REPEAT
           IF NOT CheckDim(DimSetEntry."Dimension Code") OR
              NOT CheckDimValue(DimSetEntry."Dimension Code",DimSetEntry."Dimension Value Code")
-          THEN BEGIN
-            DimValuePostingErr := DimErr;
-            EXIT(FALSE);
-          END;
+          THEN
+            IF NOT IsCollectErrorsMode THEN
+              EXIT(FALSE);
         UNTIL DimSetEntry.NEXT = 0;
-      EXIT(TRUE);
+      EXIT(GetLastDimErrorID = LastErrorID);
     END;
 
     [External]
-    PROCEDURE GetDimErr@71() : Text[250];
+    PROCEDURE GetDimErr@71() ErrorMessage : Text[250];
     BEGIN
-      EXIT(DimErr);
+      FindLastErrorMessage(ErrorMessage);
+    END;
+
+    LOCAL PROCEDURE LogError@24(SourceRecVariant@1000 : Variant;SourceFieldNo@1003 : Integer;Message@1001 : Text;SupportURL@1002 : Code[20]) IsLogged : Boolean;
+    BEGIN
+      IF ErrorMessageMgt.IsActive THEN BEGIN
+        ErrorMessageMgt.LogContextFieldError(0,Message,SourceRecVariant,SourceFieldNo,SupportURL);
+        IsLogged := TRUE;
+      END ELSE BEGIN
+        LastErrorMessage.INIT;
+        LastErrorMessage.ID += 1;
+        LastErrorMessage.Description := COPYSTR(Message,1,MAXSTRLEN(LastErrorMessage.Description));
+        IsLogged := FALSE;
+      END;
     END;
 
     [External]
@@ -1465,23 +1515,29 @@
     VAR
       ICDimVal@1002 : Record 412;
     BEGIN
-      IF (ICDimCode <> '') AND (ICDimValCode <> '') THEN BEGIN
+      IF (ICDimCode <> '') AND (ICDimValCode <> '') THEN
         IF ICDimVal.GET(ICDimCode,ICDimValCode) THEN BEGIN
           IF ICDimVal.Blocked THEN BEGIN
-            DimErr := STRSUBSTNO(DimValueBlockedErr,ICDimVal.TABLECAPTION,ICDimCode,ICDimValCode);
+            LogError(
+              ICDimVal.RECORDID,ICDimVal.FIELDNO(Blocked),
+              STRSUBSTNO(DimValueBlockedErr,ICDimVal.TABLECAPTION,ICDimCode,ICDimValCode),'');
             EXIT(FALSE);
           END;
           IF NOT CheckICDimValueAllowed(ICDimVal) THEN BEGIN
-            DimErr :=
-              STRSUBSTNO(DimValueMustNotBeErr,ICDimVal.TABLECAPTION,ICDimCode,ICDimValCode,FORMAT(ICDimVal."Dimension Value Type"));
+            LogError(
+              ICDimVal.RECORDID,ICDimVal.FIELDNO("Dimension Value Type"),
+              STRSUBSTNO(
+                DimValueMustNotBeErr,ICDimVal.TABLECAPTION,ICDimCode,ICDimValCode,
+                FORMAT(ICDimVal."Dimension Value Type")),
+              '');
             EXIT(FALSE);
           END;
         END ELSE BEGIN
-          DimErr :=
-            STRSUBSTNO(DimValueMissingErr,ICDimVal.TABLECAPTION,ICDimCode);
+          LogError(
+            DATABASE::"IC Dimension Value",0,
+            STRSUBSTNO(DimValueMissingErr,ICDimVal.TABLECAPTION,ICDimCode),'');
           EXIT(FALSE);
         END;
-      END;
       EXIT(TRUE);
     END;
 
@@ -1504,13 +1560,13 @@
     BEGIN
       IF ICDim.GET(ICDimCode) THEN BEGIN
         IF ICDim.Blocked THEN BEGIN
-          DimErr :=
-            STRSUBSTNO(Text014,ICDim.TABLECAPTION,ICDimCode);
+          LogError(
+            ICDim.RECORDID,ICDim.FIELDNO(Blocked),STRSUBSTNO(Text014,ICDim.TABLECAPTION,ICDimCode),'');
           EXIT(FALSE);
         END;
       END ELSE BEGIN
-        DimErr :=
-          STRSUBSTNO(Text015,ICDim.TABLECAPTION,ICDimCode);
+        LogError(
+          DATABASE::"IC Dimension",0,STRSUBSTNO(Text015,ICDim.TABLECAPTION,ICDimCode),'');
         EXIT(FALSE);
       END;
       EXIT(TRUE);
@@ -1545,19 +1601,19 @@
     BEGIN
       GetGLSetup;
       IF ShortcutDimCode <> '' THEN BEGIN
-        IF JobTaskDimTemp.GET('','',GLSetupShortcutDimCode[FieldNumber])
+        IF TempJobTaskDimBuffer.GET('','',GLSetupShortcutDimCode[FieldNumber])
         THEN BEGIN
-          JobTaskDimTemp."Dimension Value Code" := ShortcutDimCode;
-          JobTaskDimTemp.MODIFY;
+          TempJobTaskDimBuffer."Dimension Value Code" := ShortcutDimCode;
+          TempJobTaskDimBuffer.MODIFY;
         END ELSE BEGIN
-          JobTaskDimTemp.INIT;
-          JobTaskDimTemp."Dimension Code" := GLSetupShortcutDimCode[FieldNumber];
-          JobTaskDimTemp."Dimension Value Code" := ShortcutDimCode;
-          JobTaskDimTemp.INSERT;
+          TempJobTaskDimBuffer.INIT;
+          TempJobTaskDimBuffer."Dimension Code" := GLSetupShortcutDimCode[FieldNumber];
+          TempJobTaskDimBuffer."Dimension Value Code" := ShortcutDimCode;
+          TempJobTaskDimBuffer.INSERT;
         END;
       END ELSE
-        IF JobTaskDimTemp.GET('','',GLSetupShortcutDimCode[FieldNumber]) THEN
-          JobTaskDimTemp.DELETE;
+        IF TempJobTaskDimBuffer.GET('','',GLSetupShortcutDimCode[FieldNumber]) THEN
+          TempJobTaskDimBuffer.DELETE;
     END;
 
     [External]
@@ -1585,29 +1641,30 @@
           END;
         UNTIL DefaultDim.NEXT = 0;
 
-      JobTaskDimTemp.RESET;
-      IF JobTaskDimTemp.FINDSET THEN
+      TempJobTaskDimBuffer.RESET;
+      IF TempJobTaskDimBuffer.FINDSET THEN
         REPEAT
-          IF NOT JobTaskDim.GET(JobNo,JobTaskNo,JobTaskDimTemp."Dimension Code") THEN BEGIN
+          IF NOT JobTaskDim.GET(JobNo,JobTaskNo,TempJobTaskDimBuffer."Dimension Code") THEN BEGIN
             JobTaskDim.INIT;
             JobTaskDim."Job No." := JobNo;
             JobTaskDim."Job Task No." := JobTaskNo;
-            JobTaskDim."Dimension Code" := JobTaskDimTemp."Dimension Code";
-            JobTaskDim."Dimension Value Code" := JobTaskDimTemp."Dimension Value Code";
+            JobTaskDim."Dimension Code" := TempJobTaskDimBuffer."Dimension Code";
+            JobTaskDim."Dimension Value Code" := TempJobTaskDimBuffer."Dimension Value Code";
             JobTaskDim.INSERT;
             IF JobTaskDim."Dimension Code" = GLSetupShortcutDimCode[1] THEN
               GlobalDim1Code := JobTaskDim."Dimension Value Code";
             IF JobTaskDim."Dimension Code" = GLSetupShortcutDimCode[2] THEN
               GlobalDim2Code := JobTaskDim."Dimension Value Code";
           END;
-        UNTIL JobTaskDimTemp.NEXT = 0;
-      JobTaskDimTemp.DELETEALL;
+        UNTIL TempJobTaskDimBuffer.NEXT = 0;
+      TempJobTaskDimBuffer.DELETEALL;
     END;
 
     LOCAL PROCEDURE UpdateJobTaskDim@15(DefaultDimension@1000 : Record 352;FromOnDelete@1003 : Boolean);
     VAR
       JobTaskDimension@1001 : Record 1002;
       JobTask@1002 : Record 1001;
+      ConfirmManagement@1004 : Codeunit 27;
     BEGIN
       IF DefaultDimension."Table ID" <> DATABASE::Job THEN
         EXIT;
@@ -1616,7 +1673,7 @@
       IF JobTask.ISEMPTY THEN
         EXIT;
 
-      IF NOT CONFIRM(Text019,TRUE) THEN
+      IF NOT ConfirmManagement.ConfirmProcess(Text019,TRUE) THEN
         EXIT;
 
       JobTaskDimension.SETRANGE("Job No.",DefaultDimension."No.");
@@ -1643,8 +1700,8 @@
     [External]
     PROCEDURE DeleteJobTaskTempDim@76();
     BEGIN
-      JobTaskDimTemp.RESET;
-      JobTaskDimTemp.DELETEALL;
+      TempJobTaskDimBuffer.RESET;
+      TempJobTaskDimBuffer.DELETEALL;
     END;
 
     [External]
@@ -1683,6 +1740,8 @@
 
     [External]
     PROCEDURE CheckDimIDConsistency@10(VAR DimSetEntry@1000 : Record 480;VAR PostedDimSetEntry@1001 : Record 480;DocTableID@1002 : Integer;PostedDocTableID@1003 : Integer) : Boolean;
+    VAR
+      ObjectTranslation@1004 : Record 377;
     BEGIN
       IF DimSetEntry.FINDSET THEN;
       IF PostedDimSetEntry.FINDSET THEN;
@@ -1690,37 +1749,41 @@
         CASE TRUE OF
           DimSetEntry."Dimension Code" > PostedDimSetEntry."Dimension Code":
             BEGIN
-              DocDimConsistencyErr :=
+              LogError(
+                DimSetEntry.RECORDID,0,
                 STRSUBSTNO(
                   Text012,
                   DimSetEntry.FIELDCAPTION("Dimension Code"),
-                  ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DocTableID),
-                  ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,PostedDocTableID));
+                  ObjectTranslation.TranslateTable(DocTableID),
+                  ObjectTranslation.TranslateTable(PostedDocTableID)),
+                '');
               EXIT(FALSE);
             END;
           DimSetEntry."Dimension Code" < PostedDimSetEntry."Dimension Code":
             BEGIN
-              DocDimConsistencyErr :=
+              LogError(
+                DimSetEntry.RECORDID,0,
                 STRSUBSTNO(
                   Text012,
                   PostedDimSetEntry.FIELDCAPTION("Dimension Code"),
-                  ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,PostedDocTableID),
-                  ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DocTableID));
+                  ObjectTranslation.TranslateTable(PostedDocTableID),
+                  ObjectTranslation.TranslateTable(DocTableID))
+                ,'');
               EXIT(FALSE);
             END;
           DimSetEntry."Dimension Code" = PostedDimSetEntry."Dimension Code":
-            BEGIN
-              IF DimSetEntry."Dimension Value Code" <> PostedDimSetEntry."Dimension Value Code" THEN BEGIN
-                DocDimConsistencyErr :=
-                  STRSUBSTNO(
-                    Text013,
-                    DimSetEntry.FIELDCAPTION("Dimension Value Code"),
-                    DimSetEntry.FIELDCAPTION("Dimension Code"),
-                    DimSetEntry."Dimension Code",
-                    ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,DocTableID),
-                    ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,PostedDocTableID));
-                EXIT(FALSE);
-              END;
+            IF DimSetEntry."Dimension Value Code" <> PostedDimSetEntry."Dimension Value Code" THEN BEGIN
+              LogError(
+                DimSetEntry.RECORDID,0,
+                STRSUBSTNO(
+                  Text013,
+                  DimSetEntry.FIELDCAPTION("Dimension Value Code"),
+                  DimSetEntry.FIELDCAPTION("Dimension Code"),
+                  DimSetEntry."Dimension Code",
+                  ObjectTranslation.TranslateTable(DocTableID),
+                  ObjectTranslation.TranslateTable(PostedDocTableID)),
+                '');
+              EXIT(FALSE);
             END;
         END;
       UNTIL (DimSetEntry.NEXT = 0) AND (PostedDimSetEntry.NEXT = 0);
@@ -1898,15 +1961,15 @@
     [External]
     PROCEDURE GetDimSetIDsForFilter@23(DimCode@1000 : Code[20];DimValueFilter@1001 : Text);
     VAR
-      DimSetEntry2@1002 : Record 480;
+      DimSetEntry@1002 : Record 480;
     BEGIN
-      DimSetEntry2.SETCURRENTKEY("Dimension Code","Dimension Value Code","Dimension Set ID");
-      DimSetEntry2.SETFILTER("Dimension Code",'%1',DimCode);
-      DimSetEntry2.SETFILTER("Dimension Value Code",DimValueFilter);
-      IF DimSetEntry2.FINDSET THEN
+      DimSetEntry.SETCURRENTKEY("Dimension Code","Dimension Value Code","Dimension Set ID");
+      DimSetEntry.SETFILTER("Dimension Code",'%1',DimCode);
+      DimSetEntry.SETFILTER("Dimension Value Code",DimValueFilter);
+      IF DimSetEntry.FINDSET THEN
         REPEAT
-          AddDimSetIDtoTempEntry(TempDimSetEntry2,DimSetEntry2."Dimension Set ID");
-        UNTIL DimSetEntry2.NEXT = 0;
+          AddDimSetIDtoTempEntry(TempDimSetEntryBuffer,DimSetEntry."Dimension Set ID");
+        UNTIL DimSetEntry.NEXT = 0;
       IF FilterIncludesBlank(DimCode,DimValueFilter) THEN
         GetDimSetIDsForBlank(DimCode);
       DimSetFilterCtr += 1;
@@ -1915,41 +1978,41 @@
     LOCAL PROCEDURE GetDimSetIDsForBlank@27(DimCode@1000 : Code[20]);
     VAR
       TempDimSetEntry@1001 : TEMPORARY Record 480;
-      DimSetEntry2@1002 : Record 480;
+      DimSetEntry@1002 : Record 480;
       PrevDimSetID@1004 : Integer;
       i@1003 : Integer;
     BEGIN
       AddDimSetIDtoTempEntry(TempDimSetEntry,0);
       FOR i := 1 TO 2 DO BEGIN
         IF i = 2 THEN
-          DimSetEntry2.SETFILTER("Dimension Code",'%1',DimCode);
-        IF DimSetEntry2.FINDSET THEN BEGIN
+          DimSetEntry.SETFILTER("Dimension Code",'%1',DimCode);
+        IF DimSetEntry.FINDSET THEN BEGIN
           PrevDimSetID := 0;
           REPEAT
-            IF DimSetEntry2."Dimension Set ID" <> PrevDimSetID THEN BEGIN
-              AddDimSetIDtoTempEntry(TempDimSetEntry,DimSetEntry2."Dimension Set ID");
-              PrevDimSetID := DimSetEntry2."Dimension Set ID";
+            IF DimSetEntry."Dimension Set ID" <> PrevDimSetID THEN BEGIN
+              AddDimSetIDtoTempEntry(TempDimSetEntry,DimSetEntry."Dimension Set ID");
+              PrevDimSetID := DimSetEntry."Dimension Set ID";
             END;
-          UNTIL DimSetEntry2.NEXT = 0;
+          UNTIL DimSetEntry.NEXT = 0;
         END;
       END;
       TempDimSetEntry.SETFILTER("Dimension Value ID",'%1',1);
       IF TempDimSetEntry.FINDSET THEN
         REPEAT
-          AddDimSetIDtoTempEntry(TempDimSetEntry2,TempDimSetEntry."Dimension Set ID");
+          AddDimSetIDtoTempEntry(TempDimSetEntryBuffer,TempDimSetEntry."Dimension Set ID");
         UNTIL TempDimSetEntry.NEXT = 0;
     END;
 
     [External]
     PROCEDURE GetDimSetFilter@43() DimSetFilter : Text;
     BEGIN
-      TempDimSetEntry2.SETFILTER("Dimension Value ID",'%1',DimSetFilterCtr);
-      IF TempDimSetEntry2.FINDSET THEN BEGIN
-        DimSetFilter := FORMAT(TempDimSetEntry2."Dimension Set ID");
-        IF TempDimSetEntry2.NEXT <> 0 THEN
+      TempDimSetEntryBuffer.SETFILTER("Dimension Value ID",'%1',DimSetFilterCtr);
+      IF TempDimSetEntryBuffer.FINDSET THEN BEGIN
+        DimSetFilter := FORMAT(TempDimSetEntryBuffer."Dimension Set ID");
+        IF TempDimSetEntryBuffer.NEXT <> 0 THEN
           REPEAT
-            DimSetFilter += '|' + FORMAT(TempDimSetEntry2."Dimension Set ID");
-          UNTIL TempDimSetEntry2.NEXT = 0;
+            DimSetFilter += '|' + FORMAT(TempDimSetEntryBuffer."Dimension Set ID");
+          UNTIL TempDimSetEntryBuffer.NEXT = 0;
       END;
     END;
 
@@ -1978,15 +2041,15 @@
     [External]
     PROCEDURE ClearDimSetFilter@26();
     BEGIN
-      TempDimSetEntry2.RESET;
-      TempDimSetEntry2.DELETEALL;
+      TempDimSetEntryBuffer.RESET;
+      TempDimSetEntryBuffer.DELETEALL;
       DimSetFilterCtr := 0;
     END;
 
     [External]
     PROCEDURE GetTempDimSetEntry@31(VAR TempDimSetEntry@1000 : TEMPORARY Record 480);
     BEGIN
-      TempDimSetEntry.COPY(TempDimSetEntry2,TRUE);
+      TempDimSetEntry.COPY(TempDimSetEntryBuffer,TRUE);
     END;
 
     LOCAL PROCEDURE UpdateCostType@28(DefaultDimension@1000 : Record 352;CallingTrigger@1004 : 'OnInsert,OnModify,OnDelete');
@@ -2056,22 +2119,10 @@
     END;
 
     [External]
-    PROCEDURE GetDimSetEntryDefaultDim@45(VAR DimSetEntry2@1001 : Record 480);
-    VAR
-      DimValue@1000 : Record 349;
+    PROCEDURE GetDimSetEntryDefaultDim@45(VAR DimSetEntry@1001 : Record 480);
     BEGIN
-      IF NOT DimSetEntry2.ISEMPTY THEN
-        DimSetEntry2.DELETEALL;
-      IF TempDimBuf2.FINDSET THEN
-        REPEAT
-          DimValue.GET(TempDimBuf2."Dimension Code",TempDimBuf2."Dimension Value Code");
-          DimSetEntry2."Dimension Code" := TempDimBuf2."Dimension Code";
-          DimSetEntry2."Dimension Value Code" := TempDimBuf2."Dimension Value Code";
-          DimSetEntry2."Dimension Value ID" := DimValue."Dimension Value ID";
-          DimSetEntry2.INSERT;
-        UNTIL TempDimBuf2.NEXT = 0;
-      TempDimBuf2.RESET;
-      TempDimBuf2.DELETEALL;
+      // Obsolete method
+      DimSetEntry.DELETEALL;
     END;
 
     [External]
@@ -2079,10 +2130,18 @@
     VAR
       AllObjWithCaption@1002 : Record 2000000058;
     BEGIN
-      IF AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Table,TableID) THEN BEGIN
+      IF AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Table,TableID) AND NOT IsObsolete(TableID) THEN BEGIN
         TempAllObjWithCaption := AllObjWithCaption;
         IF TempAllObjWithCaption.INSERT THEN;
       END;
+    END;
+
+    LOCAL PROCEDURE IsObsolete@94(TableID@1000 : Integer) : Boolean;
+    VAR
+      TableMetadata@1001 : Record 2000000136;
+    BEGIN
+      IF TableMetadata.GET(TableID) THEN
+        EXIT(TableMetadata.ObsoleteState <> TableMetadata.ObsoleteState::No);
     END;
 
     [External]
@@ -2185,8 +2244,24 @@
         UNTIL DimensionValue.NEXT = 0;
     END;
 
+    [External]
+    PROCEDURE UseShortcutDims@70(VAR DimVisible1@1008 : Boolean;VAR DimVisible2@1007 : Boolean;VAR DimVisible3@1006 : Boolean;VAR DimVisible4@1005 : Boolean;VAR DimVisible5@1004 : Boolean;VAR DimVisible6@1003 : Boolean;VAR DimVisible7@1002 : Boolean;VAR DimVisible8@1000 : Boolean);
+    VAR
+      GLSetup@1001 : Record 98;
+    BEGIN
+      GLSetup.GET;
+      DimVisible1 := GLSetup."Shortcut Dimension 1 Code" <> '';
+      DimVisible2 := GLSetup."Shortcut Dimension 2 Code" <> '';
+      DimVisible3 := GLSetup."Shortcut Dimension 3 Code" <> '';
+      DimVisible4 := GLSetup."Shortcut Dimension 4 Code" <> '';
+      DimVisible5 := GLSetup."Shortcut Dimension 5 Code" <> '';
+      DimVisible6 := GLSetup."Shortcut Dimension 6 Code" <> '';
+      DimVisible7 := GLSetup."Shortcut Dimension 7 Code" <> '';
+      DimVisible8 := GLSetup."Shortcut Dimension 8 Code" <> '';
+    END;
+
     [Integration]
-    PROCEDURE OnAfterSetupObjectNoList@2(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    LOCAL PROCEDURE OnAfterSetupObjectNoList@2(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
     BEGIN
     END;
 

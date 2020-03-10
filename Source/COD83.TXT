@@ -2,19 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN10.06;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=36;
     OnRun=VAR
             OfficeMgt@1000 : Codeunit 1630;
-            SalesOrder@1002 : Page 5079400;
+            SalesOrder@1002 : Page 42;
             OpenPage@1001 : Boolean;
           BEGIN
-            // Fashion Variable SalesOrder geändert auf Page Fashion Sales Order
             IF IsOnRunHandled(Rec) THEN
               EXIT;
 
@@ -31,6 +30,8 @@
             SalesQuoteToOrder.RUN(Rec);
             SalesQuoteToOrder.GetSalesOrderHeader(SalesHeader2);
             COMMIT;
+
+            OnAfterSalesQuoteToOrderRun(SalesHeader2);
 
             IF GUIALLOWED THEN
               IF OfficeMgt.AttachAvailable THEN
@@ -63,14 +64,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSalesQuoteToOrderRun@3(VAR SalesHeader2@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeRun@2(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

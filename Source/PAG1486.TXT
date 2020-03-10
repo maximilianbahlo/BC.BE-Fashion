@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -49,17 +49,20 @@
       AcceptAction@1003 : Boolean;
       CurrRoleCenterID@1002 : Integer;
 
+    [External]
     PROCEDURE DelaySessionUpdateRequest@1();
     BEGIN
       SkipSessionUpdateRequest := TRUE;
     END;
 
+    [External]
     PROCEDURE SetSelectedProfile@3(SelectedScope@1001 : Option;SelectedAppId@1002 : GUID;SelectedProfileID@1000 : Code[30]);
     BEGIN
       IF CurrAllProfile.GET(SelectedScope,SelectedAppId,SelectedProfileID) THEN
         IF CurrAllProfile.FINDFIRST THEN;
     END;
 
+    [External]
     PROCEDURE GetSelectedProfile@2(VAR ProfileScope@1000 : Option;VAR ProfileAppId@1001 : GUID;VAR ProfileId@1002 : Code[30]);
     BEGIN
       ProfileScope := CurrAllProfile.Scope;
@@ -102,6 +105,7 @@
       CurrPage.ControlAddin.LoadRoleCenterFromJson(Json);
     END;
 
+    [External]
     PROCEDURE GetAcceptAction@7() : Boolean;
     BEGIN
       EXIT(AcceptAction);

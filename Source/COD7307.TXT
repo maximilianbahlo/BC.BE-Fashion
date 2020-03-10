@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN11.00,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,6 @@
       PostedWhseRcptHeader@1014 : Record 7318;
       WhseInternalPickHeader@1017 : Record 7333;
       WhseInternalPutAwayHeader@1021 : Record 7331;
-      WhseShptLine@1011 : Record 7321;
       PostedWhseRcptLine@1013 : Record 7319;
       WhseInternalPickLine@1018 : Record 7334;
       WhseInternalPutAwayLine@1022 : Record 7332;
@@ -204,11 +203,8 @@
         END;
         IF NOT HideDialog THEN
           Window.CLOSE;
-
-        // Fashion WHS...
-        // COMMIT;
-        // ...Fashion WHS
-
+        OnBeforeCommit(WhseActivHeader);
+        COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
 
@@ -219,9 +215,6 @@
     VAR
       WhseJnlLine@1001 : Record 7311;
       WMSMgt@1002 : Codeunit 7302;
-      "---FN WHS---"@5232650 : Integer;
-      Item_LT@5232651 : Record 27;
-      "-----FN WHS-----"@5232652 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -289,18 +282,6 @@
         IF "Serial No." <> '' THEN
           TESTFIELD("Qty. per Unit of Measure",1);
         WhseJnlLine.SetTracking("Serial No.","Lot No.","Warranty Date","Expiration Date");
-
-        // Fashion WHS...
-        Item_LT.GET(WhseJnlLine."Item No.");
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
-        // ...Fashion WHS
-
         OnBeforeWhseJnlRegisterLine(WhseJnlLine,WhseActivLine);
         WhseJnlRegisterLine.RUN(WhseJnlLine);
       END;
@@ -314,9 +295,6 @@
       TableNameTo@1004 : Option;
       RegisteredType@1005 : Option;
       RegisteredNo@1006 : Code[20];
-      "----WHS----"@5079200 : Integer;
-      WarehouseActivityRequest_LT@5079201 : Record 5407674;
-      RegistWhseActivityRequest_LT@5079202 : Record 5407675;
       IsHandled@1007 : Boolean;
     BEGIN
       OnBeforeCreateRegActivHeader(WhseActivHeader,IsHandled,RegisteredWhseActivHeader,RegisteredInvtMovementHdr);
@@ -329,7 +307,9 @@
         RegisteredInvtMovementHdr.TRANSFERFIELDS(WhseActivHeader);
         RegisteredInvtMovementHdr."No." := WhseActivHeader."Registering No.";
         RegisteredInvtMovementHdr."Invt. Movement No." := WhseActivHeader."No.";
+        OnBeforeRegisteredInvtMovementHdrInsert(RegisteredInvtMovementHdr,WhseActivHeader);
         RegisteredInvtMovementHdr.INSERT;
+        OnAfterRegisteredInvtMovementHdrInsert(RegisteredInvtMovementHdr,WhseActivHeader);
 
         TableNameTo := WhseCommentLine."Table Name"::"Registered Invt. Movement";
         RegisteredType := 0;
@@ -341,14 +321,10 @@
         RegisteredWhseActivHeader."No." := WhseActivHeader."Registering No.";
         RegisteredWhseActivHeader."Whse. Activity No." := WhseActivHeader."No.";
         RegisteredWhseActivHeader."Registering Date" := WORKDATE;
-
-        // Fashion WHS...
-        RegisteredWhseActivHeader."Registering Time" := TIME;
-        RegisteredWhseActivHeader."Registering by User" := USERID;
-        // ...Fashion WHS
-
         RegisteredWhseActivHeader."No. Series" := WhseActivHeader."Registering No. Series";
+        OnBeforeRegisteredWhseActivHeaderInsert(RegisteredWhseActivHeader,WhseActivHeader);
         RegisteredWhseActivHeader.INSERT;
+        OnAfterRegisteredWhseActivHeaderInsert(RegisteredWhseActivHeader,WhseActivHeader);
 
         TableNameTo := WhseCommentLine2."Table Name"::"Rgstrd. Whse. Activity Header";
         RegisteredType := RegisteredWhseActivHeader.Type;
@@ -369,21 +345,6 @@
           WhseCommentLine2."No." := RegisteredNo;
           WhseCommentLine2.INSERT;
         UNTIL WhseCommentLine.NEXT = 0;
-
-      // Fashion BEDAV FL 14.04.16...
-      WarehouseActivityRequest_LT.RESET;
-      WarehouseActivityRequest_LT.SETRANGE("Activity Type",WhseActivHeader.Type);
-      WarehouseActivityRequest_LT.SETRANGE("No.",WhseActivHeader."No.");
-      IF WarehouseActivityRequest_LT.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          RegistWhseActivityRequest_LT.INIT;
-          RegistWhseActivityRequest_LT.TRANSFERFIELDS(WarehouseActivityRequest_LT);
-          RegistWhseActivityRequest_LT."Activity Type" := WhseActivHeader.Type;
-          RegistWhseActivityRequest_LT."No." := WhseActivHeader."Registering No.";
-          RegistWhseActivityRequest_LT."Whse. Activity No." := WhseActivHeader."No.";
-          RegistWhseActivityRequest_LT.INSERT;
-        UNTIL WarehouseActivityRequest_LT.NEXT = 0;
-      // ...Fashion BEDAV FL 14.04.16
     END;
 
     LOCAL PROCEDURE CreateRegActivLine@6(WhseActivLine@1000 : Record 5767);
@@ -394,7 +355,9 @@
         RegisteredInvtMovementLine."No." := RegisteredInvtMovementHdr."No.";
         OnAfterInitRegInvtMovementLine(WhseActivLine,RegisteredInvtMovementLine);
         RegisteredInvtMovementLine.VALIDATE(Quantity,WhseActivLine."Qty. to Handle");
+        OnBeforeRegisteredInvtMovementLineInsert(RegisteredInvtMovementLine,WhseActivLine);
         RegisteredInvtMovementLine.INSERT;
+        OnAfterRegisteredInvtMovementLineInsert(RegisteredInvtMovementLine,WhseActivLine);
       END ELSE BEGIN
         RegisteredWhseActivLine.INIT;
         RegisteredWhseActivLine.TRANSFERFIELDS(WhseActivLine);
@@ -403,7 +366,9 @@
         OnAfterInitRegActLine(WhseActivLine,RegisteredWhseActivLine);
         RegisteredWhseActivLine.Quantity := WhseActivLine."Qty. to Handle";
         RegisteredWhseActivLine."Qty. (Base)" := WhseActivLine."Qty. to Handle (Base)";
+        OnBeforeRegisteredWhseActivLineInsert(RegisteredWhseActivLine,WhseActivLine);
         RegisteredWhseActivLine.INSERT;
+        OnAfterRegisteredWhseActivLineInsert(RegisteredWhseActivLine,WhseActivLine);
       END;
     END;
 
@@ -567,9 +532,13 @@
         END;
     END;
 
-    LOCAL PROCEDURE UpdateWhseShptLine@8(WhseDocNo@1000 : Code[20];WhseDocLineNo@1001 : Integer;QtyToHandle@1002 : Decimal;QtyToHandleBase@1003 : Decimal;QtyPerUOM@1004 : Decimal);
+    [External]
+    PROCEDURE UpdateWhseShptLine@8(WhseDocNo@1000 : Code[20];WhseDocLineNo@1001 : Integer;QtyToHandle@1002 : Decimal;QtyToHandleBase@1003 : Decimal;QtyPerUOM@1004 : Decimal);
+    VAR
+      WhseShptLine@1005 : Record 7321;
     BEGIN
       WhseShptLine.GET(WhseDocNo,WhseDocLineNo);
+      OnBeforeUpdateWhseShptLine(WhseShptLine,QtyToHandle,QtyToHandleBase,QtyPerUOM);
       WhseShptLine."Qty. Picked (Base)" :=
         WhseShptLine."Qty. Picked (Base)" + QtyToHandleBase;
       IF QtyPerUOM = WhseShptLine."Qty. per Unit of Measure" THEN
@@ -1024,6 +993,7 @@
             WhseActivLine2."Serial No.",WhseActivLine2."Lot No.",
             WhseActivLine2."Warranty Date",WhseActivLine2."Expiration Date");
           TempTrackingSpecification."Quantity (Base)" := QtyToRegisterBase;
+          OnBeforeRegWhseItemTrkgLine(WhseActivLine2,TempTrackingSpecification);
           TempTrackingSpecification.INSERT;
           OnAfterRegWhseItemTrkgLine(WhseActivLine2,TempTrackingSpecification);
         END;
@@ -1528,6 +1498,7 @@
           TempTrackingSpecification."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
           TempTrackingSpecification.SetTracking("Serial No.","Lot No.","Warranty Date","Expiration Date");
           TempTrackingSpecification.Correction := TRUE;
+          OnBeforeTempTrackingSpecificationInsert(TempTrackingSpecification,WhseActivLine2);
           TempTrackingSpecification.INSERT;
           Inserted := TRUE;
           TempTrackingSpecification.RESET;
@@ -1837,12 +1808,62 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterRegisteredInvtMovementHdrInsert@72(VAR RegisteredInvtMovementHdr@1000 : Record 7344;WarehouseActivityHeader@1001 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRegisteredInvtMovementLineInsert@68(VAR RegisteredInvtMovementLine@1000 : Record 7345;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRegisteredWhseActivHeaderInsert@73(VAR RegisteredWhseActivityHdr@1000 : Record 5772;WarehouseActivityHeader@1001 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRegisteredWhseActivLineInsert@69(VAR RegisteredWhseActivityLine@1000 : Record 5773;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRegWhseItemTrkgLine@62(VAR WhseActivLine2@1001 : Record 5767;VAR TempTrackingSpecification@1000 : TEMPORARY Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRegisteredInvtMovementHdrInsert@64(VAR RegisteredInvtMovementHdr@1000 : Record 7344;WarehouseActivityHeader@1001 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRegisteredInvtMovementLineInsert@60(VAR RegisteredInvtMovementLine@1000 : Record 7345;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRegisteredWhseActivHeaderInsert@65(VAR RegisteredWhseActivityHdr@1000 : Record 5772;WarehouseActivityHeader@1001 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRegisteredWhseActivLineInsert@61(VAR RegisteredWhseActivityLine@1000 : Record 5773;WarehouseActivityLine@1001 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCheckQtyAvailToInsertBase@42(VAR TempWhseActivLine@1000 : TEMPORARY Record 5767;VAR QtyAvailToInsertBase@1001 : Decimal);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdWhseActivHeader@53(VAR WhseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateWhseShptLine@63(VAR WarehouseShipmentLine@1000 : Record 7321;QtyToHandle@1001 : Decimal;QtyToHandleBase@1002 : Decimal;QtyPerUOM@1003 : Decimal);
     BEGIN
     END;
 
@@ -1862,6 +1883,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCommit@90(VAR WarehouseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCreateRegActivHeader@50(VAR WhseActivityHeader@1000 : Record 5766;VAR IsHandled@1001 : Boolean;VAR RegisteredWhseActivityHdr@1002 : Record 5772;VAR RegisteredInvtMovementHdr@1003 : Record 7344);
     BEGIN
     END;
@@ -1871,12 +1897,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempTrackingSpecificationInsert@59(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;WarehouseActivityLine@1001 : Record 5767);
     BEGIN
-    {
-      Fashion WHS
+    END;
 
-      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
-    }
+    BEGIN
     END.
   }
 }

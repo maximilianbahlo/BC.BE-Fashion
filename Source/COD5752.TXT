@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.03,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,8 @@
       GetSourceDocuments.SETTABLEVIEW(WarehouseRequest);
       GetSourceDocuments.SetHideDialog(TRUE);
       GetSourceDocuments.RUNMODAL;
+
+      OnAfterCreateWhseShipmentHeaderFromWhseRequest(WarehouseRequest);
 
       EXIT(TRUE);
     END;
@@ -71,17 +73,6 @@
       WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
       WhseRqst.SETRANGE("Completely Handled",FALSE);
 
-      // Fashion...
-      IF (WhseShptHeader."Destination Type" = WhseShptHeader."Destination Type"::Customer) AND
-        (WhseShptHeader."Destination No." <> '')
-      THEN BEGIN
-        WhseRqst.FILTERGROUP(2);
-        WhseRqst.SETRANGE("Destination Type",WhseRqst."Destination Type"::Customer);
-        WhseRqst.SETRANGE("Destination No.",WhseShptHeader."Destination No.");
-        WhseRqst.FILTERGROUP(0);
-      END;
-      // ...Fashion
-
       SourceDocSelection.LOOKUPMODE(TRUE);
       SourceDocSelection.SETTABLEVIEW(WhseRqst);
       IF SourceDocSelection.RUNMODAL <> ACTION::LookupOK THEN
@@ -94,8 +85,6 @@
       WhseRqst.SETRANGE("Location Code",WhseShptHeader."Location Code");
       GetSourceDocuments.SETTABLEVIEW(WhseRqst);
       GetSourceDocuments.RUNMODAL;
-
-      WhseShptHeader.GET(WhseShptHeader."No.");   // Fashion
 
       WhseShptHeader."Document Status" :=
         WhseShptHeader.GetDocumentStatus(0);
@@ -130,6 +119,7 @@
     [External]
     PROCEDURE CreateFromPurchaseReturnOrder@6(PurchHeader@1000 : Record 38);
     BEGIN
+      OnBeforeCreateFromPurchaseReturnOrder(PurchHeader);
       ShowResult(CreateFromPurchReturnOrderHideDialog(PurchHeader));
     END;
 
@@ -145,6 +135,7 @@
     [External]
     PROCEDURE CreateFromOutbndTransferOrder@4(TransHeader@1000 : Record 5740);
     BEGIN
+      OnBeforeCreateFromOutbndTransferOrder(TransHeader);
       ShowResult(CreateFromOutbndTransferOrderHideDialog(TransHeader));
     END;
 
@@ -160,6 +151,7 @@
     [External]
     PROCEDURE CreateFromServiceOrder@10(ServiceHeader@1000 : Record 5900);
     BEGIN
+      OnBeforeCreateFromServiceOrder(ServiceHeader);
       ShowResult(CreateFromServiceOrderHideDialog(ServiceHeader));
     END;
 
@@ -212,6 +204,8 @@
       TotalNoOfRecords@1008 : Integer;
       LocationCode@1005 : Code[10];
     BEGIN
+      OnBeforeCheckSalesHeader(SalesHeader,ShowError);
+
       WITH SalesHeader DO BEGIN
         IF NOT ("Shipping Advice" = "Shipping Advice"::Complete) THEN
           EXIT(FALSE);
@@ -379,43 +373,6 @@
       EXIT((CurrItemVariant."Item No." = ItemNo) AND (CurrItemVariant.Code = VariantCode));
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    PROCEDURE CreateFromSalesOrderForLogist_FN@5079201(SalesHeader@5079201 : Record 36;VAR WarehouseShipmentHeader_RPT@5079200 : Record 7320);
-    VAR
-      WhseRqst@5079204 : Record 5765;
-      WhseShptHeader@5079203 : Record 7320;
-      GetSourceDocuments@5079202 : Report 5753;
-      Text001_L@5079205 : TextConst 'DEU=Auftrag nicht freigegeben (%1).';
-    BEGIN
-      // Fashion WHS...
-      WITH SalesHeader DO BEGIN
-        //!!TESTFIELD(Status,Status::Released);     //FN WHS Auskommentiert
-
-        IF WhseShpmntConflict("Document Type","No.","Shipping Advice") THEN
-          ERROR(Text003,FORMAT("Shipping Advice"));
-        CheckSalesHeader(SalesHeader,TRUE);
-        WhseRqst.SETRANGE(Type,WhseRqst.Type::Outbound);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Sales Line");
-        WhseRqst.SETRANGE("Source Subtype","Document Type");
-        WhseRqst.SETRANGE("Source No.","No.");
-        WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
-        GetRequireShipRqst(WhseRqst);
-      END;
-
-      IF WhseRqst.FINDFIRST THEN BEGIN
-        GetSourceDocuments.USEREQUESTPAGE(FALSE);
-        GetSourceDocuments.SETTABLEVIEW(WhseRqst);
-        GetSourceDocuments.RUNMODAL;
-        GetSourceDocuments.GetLastShptHeader(WhseShptHeader);
-
-        WarehouseShipmentHeader_RPT := WhseShptHeader;
-      END;
-      // ...Fashion WHS
-    END;
-
     LOCAL PROCEDURE FindWarehouseRequestForSalesOrder@17(VAR WhseRqst@1000 : Record 5765;SalesHeader@1001 : Record 36);
     BEGIN
       WITH SalesHeader DO BEGIN
@@ -476,6 +433,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCreateWhseShipmentHeaderFromWhseRequest@24(VAR WarehouseRequest@1000 : Record 5765);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterGetOutboundDocs@18(VAR WarehouseShipmentHeader@1000 : Record 7320);
     BEGIN
     END;
@@ -485,10 +447,27 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckSalesHeader@21(VAR SalesHeader@1000 : Record 36;ShowError@1001 : Boolean);
     BEGIN
-    {
-      Fashion WHS
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateFromPurchaseReturnOrder@25(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateFromOutbndTransferOrder@29(VAR TransferHeader@1000 : Record 5740);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateFromServiceOrder@31(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

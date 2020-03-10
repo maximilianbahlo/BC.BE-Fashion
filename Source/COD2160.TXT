@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,10 @@
   }
   CODE
   {
+    VAR
+      JobQueueEntryDescTxt@1000 : TextConst 'DEU=Automatisch erstellt zur Kommunikation mit Microsoft Invoicing. Kann bei Bedarf gelöscht werden. Wird neu erstellt, wenn die Funktion aktiviert wird.;ENU=Auto-created for communicating with Microsoft Invoicing. Can be deleted if not used. Will be recreated when the feature is activated.';
 
+    [External]
     PROCEDURE CreateCalendarEvent@6(ScheduledDate@1003 : Date;Description@1000 : Text[50];CodeunitNo@1001 : Integer;RecId@1002 : RecordID;QueueEvent@1005 : Boolean) : Integer;
     VAR
       CalendarEvent@1004 : Record 2160;
@@ -33,6 +36,7 @@
       EXIT(CalendarEvent."No.")
     END;
 
+    [External]
     PROCEDURE CreateCalendarEventForCodeunit@18(ScheduledDate@1003 : Date;Description@1000 : Text[50];CodeunitNo@1001 : Integer) : Integer;
     VAR
       CalendarEvent@1004 : Record 2160;
@@ -47,6 +51,7 @@
       EXIT(CalendarEvent."No.")
     END;
 
+    [External]
     PROCEDURE QueueBackgroundSystemEvent@8(Description@1000 : Text[50];CodeunitNo@1001 : Integer;RecId@1002 : RecordID) : Integer;
     VAR
       CalendarEvent@1004 : Record 2160;
@@ -62,6 +67,7 @@
       EXIT(CalendarEvent."No.")
     END;
 
+    [External]
     PROCEDURE CreateOrUpdateJobQueueEntry@1(CalendarEvent@1000 : Record 2160);
     VAR
       JobQueueEntry@1001 : Record 472;
@@ -70,6 +76,7 @@
       UpdateJobQueueWithSuggestedDate(JobQueueEntry,CalendarEvent);
     END;
 
+    [External]
     PROCEDURE DescheduleCalendarEvent@9(VAR CalendarEvent@1001 : Record 2160);
     VAR
       JobQueueEntry@1000 : Record 472;
@@ -83,6 +90,7 @@
         UpdateJobQueue(JobQueueEntry);
     END;
 
+    [External]
     PROCEDURE DescheduleCalendarEventForCodeunit@16(CodeunitID@1001 : Integer);
     VAR
       CalendarEvent@1000 : Record 2160;
@@ -92,6 +100,7 @@
       CalendarEvent.DELETEALL(TRUE);
     END;
 
+    [External]
     PROCEDURE FindJobQueue@3(VAR JobQueueEntry@1000 : Record 472) : Boolean;
     VAR
       CalendarEventUserConfig@1001 : Record 2161;
@@ -104,6 +113,7 @@
       EXIT(JobQueueEntry.GET(CalendarEventUserConfig."Current Job Queue Entry"));
     END;
 
+    [External]
     PROCEDURE SetJobQueueOnHold@2(VAR JobQueueEntry@1000 : Record 472);
     BEGIN
       JobQueueEntry.LOCKTABLE(TRUE);
@@ -117,6 +127,7 @@
       JobQueueEntry.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE UpdateJobQueue@7(VAR JobQueueEntry@1000 : Record 472);
     VAR
       CalendarEvent@1001 : Record 2160;
@@ -181,6 +192,7 @@
       JobQueueEntry."Recurring Job" := TRUE;
       JobQueueEntry.Status := JobQueueEntry.Status::"On Hold";
       JobQueueEntry."Manual Recurrence" := TRUE;
+      JobQueueEntry.Description := COPYSTR(JobQueueEntryDescTxt,1,MAXSTRLEN(JobQueueEntry.Description));
       JobQueueEntry.INSERT(TRUE);
 
       GetCalendarEventUserConfiguration(CalendarEventUserConfig);

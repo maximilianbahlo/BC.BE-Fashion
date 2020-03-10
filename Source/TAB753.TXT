@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -144,7 +144,7 @@
                                                    OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang,Umlagerung,Verbrauch,Istmeldung, ,Verbrauch für Montage,Montage-Istmeldung;
                                                                     ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output];
                                                    OptionString=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output }
-    { 8   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 8   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 9   ;   ;Location Code       ;Code10        ;TableRelation=Location;
                                                    OnValidate=BEGIN
@@ -522,11 +522,10 @@
                                                               ENU=Purchasing Code] }
     { 5707;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
-                                                              ENU=Product Group Code];
-                                                   Description=beterna CLI 09.12.2018 }
+                                                              ENU=Product Group Code] }
     { 5800;   ;Value Entry Type    ;Option        ;CaptionML=[DEU=Wertpostenart;
                                                               ENU=Value Entry Type];
                                                    OptionCaptionML=[DEU=Direkte Kosten,Neubewertung,Rundung,Indirekte Kosten,Abweichung;
@@ -745,14 +744,11 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR StandardItemJournalLine@1000 : Record 753;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR StandardItemJournalLine@1000 : Record 753;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
 
     BEGIN
-    {
-      beterna CLI 09.12.2018 - Feld 5707 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    }
     END.
   }
 }

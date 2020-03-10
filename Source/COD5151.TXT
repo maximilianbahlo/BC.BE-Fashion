@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    EventSubscriberInstance=Manual;
     OnRun=BEGIN
           END;
 
@@ -81,6 +82,12 @@
     PROCEDURE GetVersion@7() : Text[30];
     BEGIN
       EXIT('1.0.0.0');
+    END;
+
+    [EventSubscriber(Codeunit,5465,OnForceIsApiEnabledVerification)]
+    LOCAL PROCEDURE SetOnForceIsApiEnabledVerification@21(VAR ForceIsApiEnabledVerification@1000 : Boolean);
+    BEGIN
+      ForceIsApiEnabledVerification := TRUE;
     END;
 
     BEGIN

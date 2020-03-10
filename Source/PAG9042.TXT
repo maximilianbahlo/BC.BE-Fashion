@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
                  END;
 
                  RoleCenterNotificationMgt.ShowNotifications;
-                 ConfPersonalizationMgt.OnRoleCenterOpen;
+                 ConfPersonalizationMgt.RaiseOnOpenRoleCenterEvent;
 
                  IF PageNotifier.IsAvailable THEN BEGIN
                    PageNotifier := PageNotifier.Create;
@@ -118,7 +118,7 @@
   CODE
   {
     VAR
-      PageNotifier@1003 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      PageNotifier@1003 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       ShowTimeSheetsToApprove@1004 : Boolean;
 
     EVENT PageNotifier@1003::PageReady@9();

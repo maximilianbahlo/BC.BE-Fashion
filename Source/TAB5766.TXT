@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.04,MDE,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,12 +15,6 @@
                END;
 
                NoSeriesMgt.SetDefaultSeries("Registering No. Series",GetRegisteringNoSeriesCode);
-
-               // Fashion WHS...
-               "Created Date" := WORKDATE;
-               "Created Time" := TIME;
-               "Created by user" := USERID;
-               // ...Fashion WHS
              END;
 
     OnDelete=BEGIN
@@ -34,7 +28,6 @@
     CaptionML=[DEU=Lageraktivitätskopf;
                ENU=Warehouse Activity Header];
     LookupPageID=Page5774;
-    DrillDownPageID=Page5774;
   }
   FIELDS
   {
@@ -342,203 +335,13 @@
                                                               ENU=Shipment Date] }
     { 7315;   ;External Document No.2;Code35      ;CaptionML=[DEU=Externe Belegnummer 2;
                                                               ENU=External Document No.2] }
-    { 5232650;;Process Type        ;Option        ;OnValidate=BEGIN
-                                                                // Fashion WHS...
-                                                                UpdateLines_FN(Rec,FIELDNO("Process Type"));
-
-                                                                // BEDAV FL 07.04.16...
-                                                                IF "Process Type" <> "Process Type"::Pick THEN
-                                                                  VALIDATE("Pick to Bin Code",'');
-                                                                // ... BEDAV FL 07.04.16
-                                                                // ...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Prozesstyp;
-                                                              ENU=Process Type];
-                                                   OptionCaptionML=[DEU=" ,Einlagerung,Nachschub,Umlagerung,Kommissionierung";
-                                                                    ENU=" ,Stacking,Whse. Replenishment,Transfer,Picking"];
-                                                   OptionString=[ ,Stacking,Whse. Replenishment,Transfer,Pick];
-                                                   Description=FN WHS }
-    { 5232651;;Created Date        ;Date          ;CaptionML=[DEU=Errichtet Datum;
-                                                              ENU=Created Date];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232652;;Created Time        ;Time          ;CaptionML=[DEU=Errichtet Zeit;
-                                                              ENU=Created Time];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232653;;Created by user     ;Code20        ;CaptionML=[DEU=Errichtet von Benutzer;
-                                                              ENU=Created by user];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232654;;Transport Medium    ;Code20        ;TableRelation="Transport Medium".Code;
-                                                   CaptionML=[DEU=Transport Medium;
-                                                              ENU=Transport Medium];
-                                                   Description=FN MDE }
-    { 5232655;;Transport Medium Description;Text30;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Transport Medium".Description WHERE (Code=FIELD(Transport Medium)));
-                                                   CaptionML=[DEU=Transport Medium Beschreibung;
-                                                              ENU=Transport Medium Description];
-                                                   Description=FN MDE;
-                                                   Editable=No }
-    { 5232656;;Whse. Status        ;Option        ;OnValidate=VAR
-                                                                WarehouseActivityRequest_LT@5079200 : Record 5407674;
-                                                              BEGIN
-                                                                // Fashion BEDAV FL 30.03.16...
-                                                                IF (xRec."Whse. Status" = xRec."Whse. Status"::"Released for Stacking") AND ("Whse. Status" = "Whse. Status"::"Released for Destacking") THEN
-                                                                  WarehouseActivityRequest_LT.CancelQuantities(Rec,'','','','',CurrFieldNo = FIELDNO("Whse. Status"));
-                                                                // ...Fashion BEDAV FL 30.03.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Logistik Status;
-                                                              ENU=Whse. Status];
-                                                   OptionCaptionML=[DEU=Offen,Bereit für Aufstapeln,Bereit für Abstapeln;
-                                                                    ENU=Open,Released for Stacking,Released for Destacking];
-                                                   OptionString=Open,Released for Stacking,Released for Destacking;
-                                                   Description=FN MDE }
-    { 5232657;;No. of Whse. Activity Requests;Integer;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Count("Warehouse Activity Request" WHERE (Activity Type=FIELD(Type),
-                                                                                                         No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Lagerplatzumlagerungsanforderungen;
-                                                              ENU=No. of Whse. Activity Requests];
-                                                   BlankZero=Yes;
-                                                   Description=FN MDE;
-                                                   Editable=No }
-    { 5232658;;Whse. Replenishment No.;Code20     ;CaptionML=[DEU=Logistik Nachschub Nr.;
-                                                              ENU=Whse. Replenishment No.];
-                                                   Description=FN WHS }
-    { 5232659;;Whse. Replenishment from Zone;Code10;
-                                                   TableRelation=Zone.Code WHERE (Location Code=FIELD(Location Code));
-                                                   OnValidate=VAR
-                                                                WarehouseActivityRequest_LT@5079200 : Record 5407674;
-                                                              BEGIN
-                                                                // Fashion WHS BEDAV FL 21.03.16...
-                                                                WarehouseActivityRequest_LT.UpdateWhseActivityRequestLine(Rec,FIELDNO("Whse. Replenishment from Zone"));
-                                                                // ...Fashion WhS BEDAV FL 21.03.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Logistik Nachschub von Zone;
-                                                              ENU=Whse. Replenishment from Zone];
-                                                   Description=FN WHS }
-    { 5232660;;Qty. of Whse. Activity Req.;Decimal;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Request"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                          No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Menge Lagerplatzumlagerungsanforderungen;
-                                                              ENU=Qty. of Whse. Activity Req.];
-                                                   DecimalPlaces=0:2;
-                                                   BlankZero=Yes;
-                                                   Description=FN MDE;
-                                                   Editable=No }
-    { 5407518;;MDE Sorting Sequence;Integer       ;CaptionML=[DEU=MDE Sortierung;
-                                                              ENU=MDE Sorting Sequence];
-                                                   BlankZero=Yes;
-                                                   Description=FN BEDAV MDE FL 09.03.16 --> nur in Temp. Fkt. verwenden!!! }
-    { 5407519;;Total Quantity Outstanding;Decimal ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                       No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge Rest;
-                                                              ENU=Total Quantity Outstanding];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407520;;Total Quantity      ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line".Quantity WHERE (Activity Type=FIELD(Type),
-                                                                                                             No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge;
-                                                              ENU=Total Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407521;;Total Quantity Outstanding Rep;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Request"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                          No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Nachsortierung Gesamtmenge Rest;
-                                                              ENU=Total Quantity Outstanding Rep];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407522;;Total Quantity Repl.;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Request".Quantity WHERE (Activity Type=FIELD(Type),
-                                                                                                                No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Nachsortierung Gesamtmenge;
-                                                              ENU=Total Quantity Repl.];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407523;;Total Quantity Take ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line".Quantity WHERE (Activity Type=FIELD(Type),
-                                                                                                             No.=FIELD(No.),
-                                                                                                             Action Type=CONST(Take)));
-                                                   CaptionML=[DEU=Gesamtmenge Lagerentnahme;
-                                                              ENU=Total Quantity Take];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407524;;Total Quantity Place;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line".Quantity WHERE (Activity Type=FIELD(Type),
-                                                                                                             No.=FIELD(No.),
-                                                                                                             Action Type=CONST(Place)));
-                                                   CaptionML=[DEU=Gesamtmenge Einlagerung;
-                                                              ENU=Total Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407525;;Total Quantity Outstand. Take;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                       No.=FIELD(No.),
-                                                                                                                       Action Type=CONST(Take)));
-                                                   CaptionML=[DEU=Gesamtrestmenge Lagerentnahme;
-                                                              ENU=Total Quantity Outstand. Take];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407526;;Total Quantity Outstand. Place;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                       No.=FIELD(No.),
-                                                                                                                       Action Type=CONST(Place)));
-                                                   CaptionML=[DEU=Gesamtrestmenge Einlagerung;
-                                                              ENU=Total Quantity Outstand. Place];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407527;;Pick to Bin Code    ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
-                                                   OnValidate=BEGIN
-                                                                // Fashion WHS BEDAV FL 07.04.16...
-                                                                IF "Pick to Bin Code" <> '' THEN
-                                                                  TESTFIELD("Process Type","Process Type"::Pick);
-                                                                // ...Fashion BEDAV WHS FL 07.04.16
-                                                              END;
-
-                                                   AccessByPermission=TableData 5771=R;
-                                                   CaptionML=[DEU=Kommissionierung an Lagerplatzcode;
-                                                              ENU=Pick to Bin Code];
-                                                   Description=FN WHS }
-    { 5407528;;No. of 2. Step Whse. Shpt. Doc;Integer;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Count("Warehouse Shipment Header" WHERE (2 Step Multip. Whse. Act. Doc.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl WA Belege - 2 Stufige Kommissionierung;
-                                                              ENU=No. of 2. Step Whse. Shpt. Doc];
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
   }
   KEYS
   {
     {    ;Type,No.                                ;Clustered=Yes }
-    {    ;Location Code                            }
+    {    ;Location Code,Shipment Date              }
     {    ;Source Document,Source No.,Location Code }
-    {    ;MDE Sorting Sequence                     }
-    {    ;Location Code,Created Date               }
+    {    ;Assigned User ID                         }
   }
   FIELDGROUPS
   {
@@ -554,7 +357,6 @@
       NoSeriesMgt@1010 : Codeunit 396;
       Text001@1001 : TextConst 'DEU=Sie müssen den Benutzer %1 erst als Lagermitarbeiter einrichten.;ENU=You must first set up user %1 as a warehouse employee.';
       Text002@1003 : TextConst 'DEU=''%1'' kann nicht geändert werden, da mindestens eine Zeile vorhanden ist.;ENU=You cannot change %1 because one or more lines exist.';
-      DontShowDeleteMessage_G@5232651 : Boolean;
 
     [External]
     PROCEDURE AssistEdit@8(OldWhseActivHeader@1000 : Record 5766) : Boolean;
@@ -668,11 +470,14 @@
     VAR
       WhseActivLine2@1001 : Record 5767;
       WhseActivLine3@1002 : Record 5767;
-      BreakBulkWhseActivLine@1003 : Record 5767;
-      TempWhseActivLine@1004 : TEMPORARY Record 5767;
       SequenceNo@1000 : Integer;
-      SortingOrder@1005 : 'Bin,Shelf';
+      IsHandled@1006 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSortWhseDoc(Rec,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WhseActivLine2.LOCKTABLE;
       WhseActivLine2.SETRANGE("Activity Type",Type);
       WhseActivLine2.SETRANGE("No.","No.");
@@ -680,133 +485,20 @@
         "Sorting Method"::Item:
           WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Item No.");
         "Sorting Method"::Document:
-          WhseActivLine2.SETCURRENTKEY(
-            "Activity Type","No.","Location Code","Source Document","Source No.");
+          WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Location Code","Source Document","Source No.");
         "Sorting Method"::"Shelf or Bin":
-          BEGIN
-            GetLocation("Location Code");
-            IF Location."Bin Mandatory" THEN BEGIN
-              WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Bin Code");
-              IF WhseActivLine2.FIND('-') THEN
-                IF WhseActivLine2."Activity Type" <> WhseActivLine2."Activity Type"::Pick
-                THEN BEGIN
-                  SequenceNo := 10000;
-                  WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Place);
-                  WhseActivLine2.SETRANGE("Breakbulk No.",0);
-                  IF WhseActivLine2.FIND('-') THEN
-                    REPEAT
-                      TempWhseActivLine.INIT;
-                      TempWhseActivLine.COPY(WhseActivLine2);
-                      TempWhseActivLine.INSERT;
-                    UNTIL WhseActivLine2.NEXT = 0;
-                  TempWhseActivLine.SETRANGE("Breakbulk No.",0);
-                  IF TempWhseActivLine.FIND('-') THEN
-                    REPEAT
-                      WhseActivLine2.SETRANGE("Breakbulk No.",0);
-                      WhseActivLine2.SETRANGE(
-                        "Action Type",WhseActivLine2."Action Type"::Take);
-                      WhseActivLine2.SETRANGE(
-                        "Whse. Document Type",TempWhseActivLine."Whse. Document Type");
-                      WhseActivLine2.SETRANGE(
-                        "Whse. Document No.",TempWhseActivLine."Whse. Document No.");
-                      WhseActivLine2.SETRANGE(
-                        "Whse. Document Line No.",TempWhseActivLine."Whse. Document Line No.");
-                      IF WhseActivLine2.FIND('-') THEN
-                        REPEAT
-                          SortTakeLines(WhseActivLine2,SequenceNo);
-                          WhseActivLine3.GET(
-                            TempWhseActivLine."Activity Type",
-                            TempWhseActivLine."No.",TempWhseActivLine."Line No.");
-                          WhseActivLine3."Sorting Sequence No." := SequenceNo;
-                          WhseActivLine3.MODIFY;
-                          SequenceNo := SequenceNo + 10000;
-                        UNTIL WhseActivLine2.NEXT = 0;
-                    UNTIL TempWhseActivLine.NEXT = 0;
-                END ELSE BEGIN
-                  SortLinesBinShelf(WhseActivLine2,SequenceNo,SortingOrder::Bin);
-                  WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Sorting Sequence No.");
-                END;
-            END ELSE BEGIN
-              SortLinesBinShelf(WhseActivLine2,SequenceNo,SortingOrder::Shelf);
-              WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Sorting Sequence No.");
-            END;
-          END;
+          SortWhseDocByShelfOrBin(WhseActivLine2,SequenceNo);
         "Sorting Method"::"Due Date":
           WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Due Date");
         "Sorting Method"::"Ship-To":
           WhseActivLine2.SETCURRENTKEY(
             "Activity Type","No.","Destination Type","Destination No.");
         "Sorting Method"::"Bin Ranking":
-          BEGIN
-            WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Bin Ranking");
-            WhseActivLine2.SETRANGE("Breakbulk No.",0);
-            IF WhseActivLine2.FIND('-') THEN BEGIN
-              SequenceNo := 10000;
-              WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Take);
-              IF WhseActivLine2.FIND('-') THEN
-                REPEAT
-                  SetActivityFilter(WhseActivLine2,WhseActivLine3);
-                  IF WhseActivLine3.FIND('-') THEN
-                    REPEAT
-                      WhseActivLine3."Sorting Sequence No." := SequenceNo;
-                      WhseActivLine3.MODIFY;
-                      SequenceNo := SequenceNo + 10000;
-                      BreakBulkWhseActivLine.COPY(WhseActivLine3);
-                      BreakBulkWhseActivLine.SETRANGE("Action Type",WhseActivLine3."Action Type"::Place);
-                      BreakBulkWhseActivLine.SETRANGE("Breakbulk No.",WhseActivLine3."Breakbulk No.");
-                      IF BreakBulkWhseActivLine.FIND('-') THEN
-                        REPEAT
-                          BreakBulkWhseActivLine."Sorting Sequence No." := SequenceNo;
-                          BreakBulkWhseActivLine.MODIFY;
-                          SequenceNo := SequenceNo + 10000;
-                        UNTIL BreakBulkWhseActivLine.NEXT = 0;
-                    UNTIL WhseActivLine3.NEXT = 0;
-                  WhseActivLine2."Sorting Sequence No." := SequenceNo;
-                  WhseActivLine2.MODIFY;
-                  SequenceNo := SequenceNo + 10000;
-                UNTIL WhseActivLine2.NEXT = 0;
-              WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Place);
-              WhseActivLine2.SETRANGE("Breakbulk No.",0);
-              IF WhseActivLine2.FIND('-') THEN
-                REPEAT
-                  WhseActivLine2."Sorting Sequence No." := SequenceNo;
-                  WhseActivLine2.MODIFY;
-                  SequenceNo := SequenceNo + 10000;
-                UNTIL WhseActivLine2.NEXT = 0;
-            END;
-          END;
+          SortWhseDocByBinRanking(WhseActivLine2,SequenceNo);
         "Sorting Method"::"Action Type":
-          BEGIN
-            WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Action Type","Bin Code");
-            WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Take);
-            IF WhseActivLine2.FIND('-') THEN BEGIN
-              SequenceNo := 10000;
-              REPEAT
-                WhseActivLine2."Sorting Sequence No." := SequenceNo;
-                WhseActivLine2.MODIFY;
-                SequenceNo := SequenceNo + 10000;
-                IF WhseActivLine2."Breakbulk No." <> 0 THEN BEGIN
-                  WhseActivLine3.COPY(WhseActivLine2);
-                  WhseActivLine3.SETRANGE("Action Type",WhseActivLine2."Action Type"::Place);
-                  WhseActivLine3.SETRANGE("Breakbulk No.",WhseActivLine2."Breakbulk No.");
-                  IF WhseActivLine3.FIND('-') THEN
-                    REPEAT
-                      WhseActivLine3."Sorting Sequence No." := SequenceNo;
-                      WhseActivLine3.MODIFY;
-                      SequenceNo := SequenceNo + 10000;
-                    UNTIL WhseActivLine3.NEXT = 0;
-                END;
-              UNTIL WhseActivLine2.NEXT = 0;
-            END;
-            WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Place);
-            WhseActivLine2.SETRANGE("Breakbulk No.",0);
-            IF WhseActivLine2.FIND('-') THEN
-              REPEAT
-                WhseActivLine2."Sorting Sequence No." := SequenceNo;
-                WhseActivLine2.MODIFY;
-                SequenceNo := SequenceNo + 10000;
-              UNTIL WhseActivLine2.NEXT = 0;
-          END;
+          SortWhseDocByActionType(WhseActivLine2,SequenceNo);
+        ELSE
+          OnCaseSortWhseDoc(Rec,WhseActivLine2);
       END;
 
       IF SequenceNo = 0 THEN BEGIN
@@ -828,6 +520,134 @@
           UNTIL WhseActivLine2.NEXT = 0;
         END;
       END;
+    END;
+
+    LOCAL PROCEDURE SortWhseDocByShelfOrBin@20(VAR WhseActivLine2@1000 : Record 5767;VAR SequenceNo@1001 : Integer);
+    VAR
+      WhseActivLine3@1003 : Record 5767;
+      TempWhseActivLine@1002 : TEMPORARY Record 5767;
+      SortingOrder@1004 : 'Bin,Shelf';
+    BEGIN
+      GetLocation("Location Code");
+      IF Location."Bin Mandatory" THEN BEGIN
+        WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Bin Code");
+        IF WhseActivLine2.FIND('-') THEN
+          IF WhseActivLine2."Activity Type" <> WhseActivLine2."Activity Type"::Pick
+          THEN BEGIN
+            SequenceNo := 10000;
+            WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Place);
+            WhseActivLine2.SETRANGE("Breakbulk No.",0);
+            IF WhseActivLine2.FIND('-') THEN
+              REPEAT
+                TempWhseActivLine.INIT;
+                TempWhseActivLine.COPY(WhseActivLine2);
+                TempWhseActivLine.INSERT;
+              UNTIL WhseActivLine2.NEXT = 0;
+            TempWhseActivLine.SETRANGE("Breakbulk No.",0);
+            IF TempWhseActivLine.FIND('-') THEN
+              REPEAT
+                WhseActivLine2.SETRANGE("Breakbulk No.",0);
+                WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Take);
+                WhseActivLine2.SETRANGE("Whse. Document Type",TempWhseActivLine."Whse. Document Type");
+                WhseActivLine2.SETRANGE("Whse. Document No.",TempWhseActivLine."Whse. Document No.");
+                WhseActivLine2.SETRANGE("Whse. Document Line No.",TempWhseActivLine."Whse. Document Line No.");
+                IF WhseActivLine2.FIND('-') THEN
+                  REPEAT
+                    SortTakeLines(WhseActivLine2,SequenceNo);
+                    WhseActivLine3.GET(
+                      TempWhseActivLine."Activity Type",
+                      TempWhseActivLine."No.",TempWhseActivLine."Line No.");
+                    WhseActivLine3."Sorting Sequence No." := SequenceNo;
+                    WhseActivLine3.MODIFY;
+                    SequenceNo := SequenceNo + 10000;
+                  UNTIL WhseActivLine2.NEXT = 0;
+              UNTIL TempWhseActivLine.NEXT = 0;
+          END ELSE BEGIN
+            SortLinesBinShelf(WhseActivLine2,SequenceNo,SortingOrder::Bin);
+            WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Sorting Sequence No.");
+          END;
+      END ELSE BEGIN
+        SortLinesBinShelf(WhseActivLine2,SequenceNo,SortingOrder::Shelf);
+        WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Sorting Sequence No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE SortWhseDocByBinRanking@23(VAR WhseActivLine2@1000 : Record 5767;VAR SequenceNo@1001 : Integer);
+    VAR
+      WhseActivLine3@1004 : Record 5767;
+      BreakBulkWhseActivLine@1005 : Record 5767;
+    BEGIN
+      WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Bin Ranking");
+      WhseActivLine2.SETRANGE("Breakbulk No.",0);
+      IF WhseActivLine2.FIND('-') THEN BEGIN
+        SequenceNo := 10000;
+        WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Take);
+        IF WhseActivLine2.FIND('-') THEN
+          REPEAT
+            SetActivityFilter(WhseActivLine2,WhseActivLine3);
+            IF WhseActivLine3.FIND('-') THEN
+              REPEAT
+                WhseActivLine3."Sorting Sequence No." := SequenceNo;
+                WhseActivLine3.MODIFY;
+                SequenceNo := SequenceNo + 10000;
+                BreakBulkWhseActivLine.COPY(WhseActivLine3);
+                BreakBulkWhseActivLine.SETRANGE("Action Type",WhseActivLine3."Action Type"::Place);
+                BreakBulkWhseActivLine.SETRANGE("Breakbulk No.",WhseActivLine3."Breakbulk No.");
+                IF BreakBulkWhseActivLine.FIND('-') THEN
+                  REPEAT
+                    BreakBulkWhseActivLine."Sorting Sequence No." := SequenceNo;
+                    BreakBulkWhseActivLine.MODIFY;
+                    SequenceNo := SequenceNo + 10000;
+                  UNTIL BreakBulkWhseActivLine.NEXT = 0;
+              UNTIL WhseActivLine3.NEXT = 0;
+            WhseActivLine2."Sorting Sequence No." := SequenceNo;
+            WhseActivLine2.MODIFY;
+            SequenceNo := SequenceNo + 10000;
+          UNTIL WhseActivLine2.NEXT = 0;
+        WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Place);
+        WhseActivLine2.SETRANGE("Breakbulk No.",0);
+        IF WhseActivLine2.FIND('-') THEN
+          REPEAT
+            WhseActivLine2."Sorting Sequence No." := SequenceNo;
+            WhseActivLine2.MODIFY;
+            SequenceNo := SequenceNo + 10000;
+          UNTIL WhseActivLine2.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE SortWhseDocByActionType@25(VAR WhseActivLine2@1000 : Record 5767;VAR SequenceNo@1002 : Integer);
+    VAR
+      WhseActivLine3@1005 : Record 5767;
+    BEGIN
+      WhseActivLine2.SETCURRENTKEY("Activity Type","No.","Action Type","Bin Code");
+      WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Take);
+      IF WhseActivLine2.FIND('-') THEN BEGIN
+        SequenceNo := 10000;
+        REPEAT
+          WhseActivLine2."Sorting Sequence No." := SequenceNo;
+          WhseActivLine2.MODIFY;
+          SequenceNo := SequenceNo + 10000;
+          IF WhseActivLine2."Breakbulk No." <> 0 THEN BEGIN
+            WhseActivLine3.COPY(WhseActivLine2);
+            WhseActivLine3.SETRANGE("Action Type",WhseActivLine2."Action Type"::Place);
+            WhseActivLine3.SETRANGE("Breakbulk No.",WhseActivLine2."Breakbulk No.");
+            IF WhseActivLine3.FIND('-') THEN
+              REPEAT
+                WhseActivLine3."Sorting Sequence No." := SequenceNo;
+                WhseActivLine3.MODIFY;
+                SequenceNo := SequenceNo + 10000;
+              UNTIL WhseActivLine3.NEXT = 0;
+          END;
+        UNTIL WhseActivLine2.NEXT = 0;
+      END;
+      WhseActivLine2.SETRANGE("Action Type",WhseActivLine2."Action Type"::Place);
+      WhseActivLine2.SETRANGE("Breakbulk No.",0);
+      IF WhseActivLine2.FIND('-') THEN
+        REPEAT
+          WhseActivLine2."Sorting Sequence No." := SequenceNo;
+          WhseActivLine2.MODIFY;
+          SequenceNo := SequenceNo + 10000;
+        UNTIL WhseActivLine2.NEXT = 0;
     END;
 
     LOCAL PROCEDURE SortTakeLines@10(VAR NewWhseActivLine2@1000 : Record 5767;VAR NewSequenceNo@1001 : Integer);
@@ -913,7 +733,8 @@
         WhseActivLine.MODIFYALL(Breakbulk,FALSE)
     END;
 
-    LOCAL PROCEDURE SetActivityFilter@18(VAR WhseActivLineFrom@1000 : Record 5767;VAR WhseActivLineTo@1001 : Record 5767);
+    [External]
+    PROCEDURE SetActivityFilter@18(VAR WhseActivLineFrom@1000 : Record 5767;VAR WhseActivLineTo@1001 : Record 5767);
     BEGIN
       WhseActivLineTo.COPY(WhseActivLineFrom);
       WhseActivLineTo.SETRANGE("Bin Code",WhseActivLineFrom."Bin Code");
@@ -927,30 +748,16 @@
     VAR
       WhseActivLine2@1000 : Record 5767;
       WhseCommentLine@1001 : Record 5770;
-      "---FN----"@5079201 : Integer;
-      WarehouseActivityRequest_LT@5079200 : Record 5407674;
     BEGIN
       WhseActivLine2.SETRANGE("Activity Type",Type);
       WhseActivLine2.SETRANGE("No.","No.");
-      IF WhseActivLine2.FINDFIRST THEN BEGIN
-        // Fashion WHS...
-        SetDontShowDeleteMessage_FN(TRUE);
-        WhseActivLine2.SetDontShowMessage_FN(DontShowDeleteMessage_G);
-        // ...Fashion WHS
+      IF WhseActivLine2.FINDFIRST THEN
         WhseActivLine2.DeleteRelatedWhseActivLines(WhseActivLine2,TRUE);
-      END;
 
       WhseCommentLine.SETRANGE("Table Name",WhseCommentLine."Table Name"::"Whse. Activity Header");
       WhseCommentLine.SETRANGE(Type,Type);
       WhseCommentLine.SETRANGE("No.","No.");
       WhseCommentLine.DELETEALL;
-
-      // Fashion BEDAV FL 18.03.16...
-      WarehouseActivityRequest_LT.RESET;
-      WarehouseActivityRequest_LT.SETRANGE("Activity Type",Type);
-      WarehouseActivityRequest_LT.SETRANGE("No.","No.");
-      WarehouseActivityRequest_LT.DELETEALL;
-      // ...Fashion BEDAV FL 18.03.16
     END;
 
     LOCAL PROCEDURE GetLocation@4(LocationCode@1000 : Code[10]);
@@ -1045,34 +852,28 @@
     PROCEDURE ErrorIfUserIsNotWhseEmployee@15();
     VAR
       WhseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        IF USERID <> '' THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          IF WhseEmployee.ISEMPTY THEN
-            ERROR(Text001,USERID);
-        END;
-      END;  // Fashion BEDAV CLI 06.04.16
+      IF USERID <> '' THEN BEGIN
+        WhseEmployee.SETRANGE("User ID",USERID);
+        IF WhseEmployee.ISEMPTY THEN
+          ERROR(Text001,USERID);
+      END;
     END;
 
     [External]
     PROCEDURE GetUserLocation@17() : Code[10];
     VAR
       WarehouseEmployee@1000 : Record 7301;
-      WMSManagement_LC@5079200 : Codeunit 7302;
     BEGIN
-      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
-        WarehouseEmployee.SETCURRENTKEY(Default);
-        WarehouseEmployee.SETRANGE("User ID",USERID);
-        WarehouseEmployee.SETRANGE(Default,TRUE);
-        IF WarehouseEmployee.FINDFIRST THEN
-          EXIT(WarehouseEmployee."Location Code");
-
-        WarehouseEmployee.SETRANGE(Default);
-        WarehouseEmployee.FINDFIRST;
+      WarehouseEmployee.SETCURRENTKEY(Default);
+      WarehouseEmployee.SETRANGE("User ID",USERID);
+      WarehouseEmployee.SETRANGE(Default,TRUE);
+      IF WarehouseEmployee.FINDFIRST THEN
         EXIT(WarehouseEmployee."Location Code");
-      END;  // Fashion BEDAV CLI 06.04.16
+
+      WarehouseEmployee.SETRANGE(Default);
+      WarehouseEmployee.FINDFIRST;
+      EXIT(WarehouseEmployee."Location Code");
     END;
 
     LOCAL PROCEDURE ClearDestinationFields@16();
@@ -1081,76 +882,17 @@
       "Destination No." := '';
     END;
 
-    PROCEDURE "###Fashion###"@5079202();
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSortWhseDoc@19(VAR WarehouseActivityHeader@1000 : Record 5766;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
-    PROCEDURE UpdateLines_FN@5079201(WarehouseActivityHeader_PT@5079201 : Record 5766;FieldNo_P@5079200 : Integer);
-    VAR
-      WarehouseActivityLine_LT@5079202 : Record 5767;
-    BEGIN
-      // Fashion WHS...
-      WarehouseActivityLine_LT.RESET;
-      WarehouseActivityLine_LT.SETRANGE("Activity Type",WarehouseActivityHeader_PT.Type);
-      WarehouseActivityLine_LT.SETRANGE("No.",WarehouseActivityHeader_PT."No.");
-      IF WarehouseActivityLine_LT.FINDSET(TRUE,FALSE) THEN
-        REPEAT
-          CASE FieldNo_P OF
-            WarehouseActivityHeader_PT.FIELDNO("Process Type"):
-              WarehouseActivityLine_LT."Process Type" := WarehouseActivityHeader_PT."Process Type";
-          END;
-          WarehouseActivityLine_LT.MODIFY;
-        UNTIL WarehouseActivityLine_LT.NEXT = 0;
-      // ...Fashion WHS
-    END;
-
-    PROCEDURE SetDontShowDeleteMessage_FN@5079200(DontShowDeleteMessage_P@5079200 : Boolean);
-    BEGIN
-      // Fashion WHS...
-      DontShowDeleteMessage_G := DontShowDeleteMessage_P;
-      // ...Fashion WHS
-    END;
-
-    LOCAL PROCEDURE "###WHS###"@5079203();
+    [Integration]
+    LOCAL PROCEDURE OnCaseSortWhseDoc@33(WarehouseActivityHeader@1000 : Record 5766;VAR WarehouseActivityLine@1001 : Record 5767);
     BEGIN
     END;
 
-    PROCEDURE ReleaseStackingDocument_FN@5079204(VAR WarehouseActivityHeader_LP@5079200 : Record 5766);
     BEGIN
-      // Fashion WHS...
-      WarehouseActivityHeader_LP."Whse. Status" := WarehouseActivityHeader_LP."Whse. Status"::"Released for Stacking";
-      WarehouseActivityHeader_LP."Assigned User ID" := '';
-      WarehouseActivityHeader_LP.MODIFY;
-      // ...Fashion WHS
-    END;
-
-    PROCEDURE ReleaseDeStackingDocument_FN@5079206(VAR WarehouseActivityHeader_LP@5079200 : Record 5766);
-    BEGIN
-      // Fashion WHS...
-      WarehouseActivityHeader_LP."Whse. Status" := WarehouseActivityHeader_LP."Whse. Status"::"Released for Destacking";
-      WarehouseActivityHeader_LP."Assigned User ID" := '';
-      WarehouseActivityHeader_LP.MODIFY;
-      // ...Fashion WHS
-    END;
-
-    PROCEDURE ReopenDocument_FN@5079205(VAR WarehouseActivityHeader_LP@5079200 : Record 5766);
-    BEGIN
-      // Fashion WHS...
-      WarehouseActivityHeader_LP."Whse. Status" := WarehouseActivityHeader_LP."Whse. Status"::Open;
-      WarehouseActivityHeader_LP."Assigned User ID" := '';
-      WarehouseActivityHeader_LP.MODIFY;
-      // ...Fashion WHS
-    END;
-
-    BEGIN
-    {
-      Fashion WHS
-      Fashion MDE BEDAV FL 09.02.16 Felder 5232654f
-
-      BEDAV FL 18.03.16 Löschen Nachschubzeilen
-      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-      beterna USC 11.04.2017 in Fkt. DeleteWhseActivHeader fehlendes BEGIN und END ergänzt (#898)
-    }
     END.
   }
 }

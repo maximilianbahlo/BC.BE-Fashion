@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,9 @@
                                  WHERE(Contract Type=CONST(Contract),
                                        Status=CONST(Signed),
                                        Change Status=CONST(Locked));
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               ConfirmManagement@1000 : Codeunit 27;
+                             BEGIN
                                IF CreateInvoices = CreateInvoices::"Print Only" THEN BEGIN
                                  CLEAR(ContractInvoicingTest);
                                  ContractInvoicingTest.InitVariables(PostingDate,InvoiceToDate);
@@ -42,7 +44,7 @@
 
                                IF NOT HideDialog THEN
                                  IF PostingDate > WORKDATE THEN
-                                   IF NOT CONFIRM(Text001) THEN
+                                   IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
                                      ERROR(Text002);
 
                                IF InvoiceToDate = 0D THEN
@@ -50,7 +52,7 @@
 
                                IF NOT HideDialog THEN
                                  IF InvoiceToDate > WORKDATE THEN
-                                   IF NOT CONFIRM(Text004) THEN
+                                   IF NOT ConfirmManagement.ConfirmProcess(Text004,TRUE) THEN
                                      ERROR(Text002);
 
                                LastCustomer := '';
@@ -231,6 +233,7 @@
       EXIT(ServContract2.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE SetOptions@2(NewPostingDate@1000 : Date;NewInvoiceToDate@1001 : Date;NewCreateInvoices@1002 : 'Create Invoices,Print Only');
     BEGIN
       SetOptionsCalled := TRUE;
@@ -239,6 +242,7 @@
       CreateInvoices := NewCreateInvoices;
     END;
 
+    [External]
     PROCEDURE SetHideDialog@3(NewHideDialog@1000 : Boolean);
     BEGIN
       HideDialog := NewHideDialog;

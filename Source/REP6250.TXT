@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -144,7 +144,6 @@
                                GenJnlLine2.COPYFILTERS("Gen. Journal Line");
 
                                TempGLAccNetChange.DELETEALL;
-                               CurrReport.CREATETOTALS("Amount (LCY)","Balance (LCY)");
                              END;
 
                OnAfterGetRecord=VAR
@@ -597,7 +596,7 @@
       Text058Txt@1055 : TextConst '@@@="%1=FA Posting Type field caption";DEU=%1 darf nicht festgelegt werden.;ENU=%1 must not be specified.';
       Text059Txt@1056 : TextConst 'DEU=Die Kombination von Debitor und Buchungsart Einkauf ist nicht zulässig.;ENU=The combination of Customer and Gen. Posting Type Purchase is not allowed.';
       Text060Txt@1057 : TextConst 'DEU=Die Kombination von Kreditor und Buchungsart Verkauf ist nicht zulässig.;ENU=The combination of Vendor and Gen. Posting Type Sales is not allowed.';
-      Text061Txt@1058 : TextConst 'DEU=Die Wiederholungsart Ausgleich und umgekehrter Ausgleich kann nur für Verteilungen verwendet werden.;ENU=The Balance and Reversing Balance recurring methods can be used only with Allocations.';
+      Text061Txt@1058 : TextConst 'DEU=Die Wiederholungsarten Ausgleich und umgekehrter Ausgleich können nur für Verteilungen verwendet werden.;ENU=The Balance and Reversing Balance recurring methods can be used only with Allocations.';
       Text062Txt@1059 : TextConst '@@@="%1=GenJnlLine  Amount";DEU=Die %1 darf nicht 0 sein.;ENU=%1 must not be 0.';
       GLSetup@1060 : Record 98;
       SalesSetup@1061 : Record 311;
@@ -646,7 +645,7 @@
       DateBalanceReverse@1098 : Decimal;
       TotalBalance@1099 : Decimal;
       TotalBalanceReverse@1100 : Decimal;
-      AccName@1101 : Text[50];
+      AccName@1101 : Text[100];
       LastLineNo@1102 : Integer;
       Day@1104 : Integer;
       Week@1105 : Integer;
@@ -656,7 +655,7 @@
       ErrorCounter@1109 : Integer;
       ErrorText@1110 : ARRAY [50] OF Text[250];
       TempErrorText@1111 : Text[250];
-      BalAccName@1112 : Text[50];
+      BalAccName@1112 : Text[100];
       VATEntryCreated@1114 : Boolean;
       CustPosting@1115 : Boolean;
       VendPosting@1116 : Boolean;
@@ -955,7 +954,7 @@
       TempGLAccNetChange.MODIFY;
     END;
 
-    LOCAL PROCEDURE CheckGLAcc@4(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckGLAcc@4(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT GLAcc.GET("Account No.") THEN
@@ -1013,7 +1012,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckCust@9(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckCust@9(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT Cust.GET("Account No.") THEN
@@ -1103,7 +1102,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckVend@10(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckVend@10(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT Vend.GET("Account No.") THEN
@@ -1194,7 +1193,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckEmployee@297(VAR GenJnlLine@1001 : Record 81;VAR AccName@1000 : Text[50]);
+    LOCAL PROCEDURE CheckEmployee@297(VAR GenJnlLine@1001 : Record 81;VAR AccName@1000 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT Employee.GET("Account No.") THEN
@@ -1206,7 +1205,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckBankAcc@11(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckBankAcc@11(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT BankAcc.GET("Account No.") THEN
@@ -1252,7 +1251,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckFixedAsset@23(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckFixedAsset@23(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT FA.GET("Account No.") THEN
@@ -1292,7 +1291,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckICPartner@26(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckICPartner@26(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT ICPartner.GET("Account No.") THEN
@@ -1452,6 +1451,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TestPostingType@15();
     BEGIN
       CASE TRUE OF
@@ -1681,6 +1681,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@21(NewShowDim@1000 : Boolean);
     BEGIN
       ShowDim := NewShowDim;
@@ -1708,7 +1709,7 @@
       EXIT(DimensionText);
     END;
 
-    LOCAL PROCEDURE CheckAccountTypes@299(AccountType@1000 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';VAR Name@1001 : Text[50]);
+    LOCAL PROCEDURE CheckAccountTypes@299(AccountType@1000 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';VAR Name@1001 : Text[100]);
     BEGIN
       CASE AccountType OF
         AccountType::"G/L Account":

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -97,6 +97,7 @@
     VAR
       DataExchColumnDef@1000 : Record 1223;
       TransformationRule@1001 : Record 1237;
+      TempBlob@1005 : Record 99008535;
       FieldRef@1008 : FieldRef;
       TransformedValue@1003 : Text;
     BEGIN
@@ -107,7 +108,7 @@
 
       FieldRef := RecRef.FIELD(DataExchFieldMapping."Field ID");
 
-      TransformedValue := DELCHR(DataExchField.Value,'>'); // We shoud use the trim transformation rule instead of this
+      TransformedValue := DELCHR(DataExchField.GetValue,'>'); // We shoud use the trim transformation rule instead of this
       IF TransformationRule.GET(DataExchFieldMapping."Transformation Rule") THEN
         TransformedValue := TransformationRule.TransformText(DataExchField.Value);
 
@@ -126,6 +127,11 @@
               SaveNegativeSignForField(DataExchFieldMapping."Field ID",TempFieldIdsToNegate);
         'Option':
           SetOptionField(TransformedValue,FieldRef);
+        'BLOB':
+          BEGIN
+            TempBlob.WriteAsText(TransformedValue,TEXTENCODING::Windows);
+            FieldRef.VALUE := TempBlob.Blob;
+          END;
         ELSE
           ERROR(DataTypeNotSupportedErr,DataExchColumnDef.Description,DataExchFieldMapping."Data Exch. Def Code",FieldRef.TYPE);
       END;
@@ -257,6 +263,7 @@
       TempFieldIdsToNegate.INSERT;
     END;
 
+    [External]
     PROCEDURE NegateAmounts@15(RecRef@1000 : RecordRef;VAR TempFieldIdsToNegate@1001 : TEMPORARY Record 2000000026);
     VAR
       FieldRef@1002 : FieldRef;

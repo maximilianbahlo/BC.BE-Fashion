@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,16 +32,6 @@
                DataItemTable=Table27;
                DataItemTableView=SORTING(Inventory Posting Group)
                                  WHERE(Type=CONST(Inventory));
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 StartingExpectedQty,IncreaseExpectedQty,DecreaseExpectedQty,
-                                 StartingInvoicedQty,IncreaseInvoicedQty,DecreaseInvoicedQty);
-                               CurrReport.CREATETOTALS(
-                                 StartingExpectedValue,IncreaseExpectedValue,DecreaseExpectedValue,
-                                 StartingInvoicedValue,IncreaseInvoicedValue,DecreaseInvoicedValue,
-                                 CostPostedToGL,ExpCostPostedToGL,InvCostPostedToGL);
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   CALCFIELDS("Assembly BOM");
 
@@ -426,16 +416,19 @@
       EXIT(NOT ItemLedgEntry.FIND);
     END;
 
+    [External]
     PROCEDURE SetStartDate@5(DateValue@1001 : Date);
     BEGIN
       StartDate := DateValue;
     END;
 
+    [External]
     PROCEDURE SetEndDate@6(DateValue@1001 : Date);
     BEGIN
       EndDate := DateValue;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@15(NewStartDate@1002 : Date;NewEndDate@1001 : Date;NewShowExpected@1000 : Boolean);
     BEGIN
       StartDate := NewStartDate;
@@ -444,13 +437,15 @@
     END;
 
     LOCAL PROCEDURE GetUrlForReportDrilldown@3(ItemNumber@1001 : Code[20]) : Text;
+    VAR
+      ClientTypeManagement@1000 : Codeunit 4030;
     BEGIN
       // Generates a URL to the report which sets tab "Item" and field "Field1" on the request page, such as
       // dynamicsnav://hostname:port/instance/company/runreport?report=5801<&Tenant=tenantId>&filter=Item.Field1:1100.
       // TODO
       // Eventually leverage parameters 5 and 6 of GETURL by adding ",Item,TRUE)" and
       // use filter Item.SETFILTER("No.",'=%1',ItemNumber);.
-      EXIT(GETURL(CURRENTCLIENTTYPE,COMPANYNAME,OBJECTTYPE::Report,REPORT::"Invt. Valuation - Cost Spec.") +
+      EXIT(GETURL(ClientTypeManagement.GetCurrentClientType,COMPANYNAME,OBJECTTYPE::Report,REPORT::"Invt. Valuation - Cost Spec.") +
         STRSUBSTNO('&filter=Item.Field1:%1',ItemNumber));
     END;
 

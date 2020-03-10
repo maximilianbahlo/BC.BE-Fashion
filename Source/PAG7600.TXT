@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -72,7 +72,11 @@
                 ToolTipML=[DEU=Gibt einen Code für den Basiskalender an, den Sie einrichten.;
                            ENU=Specifies a code for the base calendar you are setting up.];
                 ApplicationArea=#Suite;
-                SourceExpr=Code }
+                SourceExpr=Code;
+                OnValidate=BEGIN
+                             CurrPage.BaseCalendarEntries.PAGE.SetCalendarCode(Code);
+                           END;
+                            }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Basiskalenders im Posten an.;
@@ -98,11 +102,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

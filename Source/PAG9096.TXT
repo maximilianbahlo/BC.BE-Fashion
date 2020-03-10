@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -236,7 +236,7 @@
   CODE
   {
     VAR
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       RegularFastTabVisible@1012 : Boolean;
       CuesVisible@1011 : Boolean;
       ShowVendorNo@1010 : Boolean;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   {
     { 1   ;   ;No.                 ;Code10        ;CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Filter              ;Text30        ;FieldClass=FlowField;
+    { 2   ;   ;Filter              ;Text128       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.Name);
                                                    CaptionML=[DEU=Filter;
                                                               ENU=Filter];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -50,12 +50,19 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="App Name" }
 
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bereich des Berechtigungssatzes an.;
+                           ENU=Specifies the scope of the permission set.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Scope }
+
   }
   CODE
   {
     VAR
       SelectedRecord@1000 : Record 2000000167;
 
+    [External]
     PROCEDURE GetSelectedRecord@5(VAR CurrSelectedRecord@1000 : Record 2000000167);
     BEGIN
       CurrSelectedRecord := SelectedRecord;

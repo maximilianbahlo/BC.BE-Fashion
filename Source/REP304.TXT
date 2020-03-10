@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Vendor - Detail Trial Balance];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
                   VendDateFilter := Vendor.GETFILTER("Date Filter");
 
                   WITH "Vendor Ledger Entry" DO
@@ -40,7 +40,10 @@
                                SumCorrections := 0;
 
                                CurrReport.NEWPAGEPERRECORD := PrintOnlyOnePerPage;
-                               CurrReport.CREATETOTALS("Vendor Ledger Entry"."Amount (LCY)",StartBalanceLCY,StartBalAdjLCY,Correction,ApplicationRounding);
+                               CLEAR(StartBalanceLCY);
+                               CLEAR(StartBalAdjLCY);
+                               CLEAR(Correction);
+                               CLEAR(ApplicationRounding);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -186,7 +189,7 @@
                DataItemTableView=SORTING(Vendor No.,Posting Date);
                OnPreDataItem=BEGIN
                                VendLedgEntryExists := FALSE;
-                               CurrReport.CREATETOTALS(VendAmount,"Amount (LCY)");
+                               CLEAR(VendAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -422,6 +425,7 @@
       TotalLCYBeforePeriodCaptionLbl@6275 : TextConst 'DEU=Gesamt (MW) vor Periode;ENU=Total (LCY) Before Period';
       ExternalDocNoCaptionLbl@1021 : TextConst 'DEU=Externe Belegnr.;ENU=External Doc. No.';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPrintAmountsInLCY@1000 : Boolean;NewPrintOnlyOnePerPage@1001 : Boolean;NewExcludeBalanceOnly@1002 : Boolean);
     BEGIN
       PrintAmountsInLCY := NewPrintAmountsInLCY;

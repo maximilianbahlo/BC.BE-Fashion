@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -707,7 +707,7 @@
       MediaRepositoryDone@1004 : Record 9400;
       MediaResourcesStandard@1026 : Record 2000000182;
       MediaResourcesDone@1025 : Record 2000000182;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       DataPrivacyMgmt@1009 : Codeunit 1180;
       CurrentPage@1000 : Integer;
       TopBannerVisible@1006 : Boolean;
@@ -771,6 +771,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetEntitityType@6(VAR DataPrivacyEntities2@1002 : Record 1180;EntityTypeText@1000 : Text[80]);
     BEGIN
       EntityType := EntityTypeText;

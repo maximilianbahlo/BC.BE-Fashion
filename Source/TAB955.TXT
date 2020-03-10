@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
     { 9   ;   ;Cause of Absence Code;Code10       ;TableRelation="Cause of Absence";
                                                    CaptionML=[DEU=Code Abwesenheitsgrund;
                                                               ENU=Cause of Absence Code] }
-    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 10  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 11  ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
                                                    CaptionML=[DEU=Arbeitstypencode;

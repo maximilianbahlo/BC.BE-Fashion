@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,11 @@
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verwalten;
                                 ENU=New,Process,Report,Manage];
+    OnInit=BEGIN
+             IsDevice := ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone];
+             FieldsVisible := TRUE;
+           END;
+
     OnOpenPage=VAR
                  O365SalesInitialSetup@6115 : Record 2110;
                  NoFilter@1001 : Text;
@@ -40,7 +45,6 @@
                  END;
 
     OnNewRecord=BEGIN
-                  CLEAR(Rec);
                   CustomerName := '';
                   CustomerEmail := '';
                   WorkDescription := '';
@@ -79,6 +83,9 @@
                            O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
 
                            O365SalesInvoiceMgmt.CalcInvoiceDiscountAmount(Rec,SubTotalAmount,DiscountTxt,InvoiceDiscountAmount,InvDiscAmountVisible);
+
+                           IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone THEN
+                             FieldsVisible := CustomerName <> '';
 
                            IsCustomerBlocked := O365SalesInvoiceMgmt.IsCustomerBlocked("Sell-to Customer No.");
                            IF IsCustomerBlocked THEN
@@ -188,8 +195,10 @@
                 ContainerType=ContentArea }
 
     { 25  ;1   ;Group     ;
+                Name=SellToWeb;
                 CaptionML=[DEU=Verkauf an;
                            ENU=Sell to];
+                Visible=NOT IsDevice;
                 GroupType=Group }
 
     { 9   ;2   ;Field     ;
@@ -336,9 +345,133 @@
                            END;
                             }
 
+    { 45  ;1   ;Group     ;
+                Name=SellToDevice;
+                CaptionML=[DEU=Verkauf an;
+                           ENU=Sell to];
+                Visible=IsDevice AND NOT FieldsVisible;
+                GroupType=Group }
+
+    { 38  ;2   ;Field     ;
+                Name=EnterNewSellToCustomerName;
+                Lookup=No;
+                CaptionML=[DEU=Neuen Debitor hinzufügen;
+                           ENU=Add new customer];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the customer's name.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Sell-to Customer Name";
+                Importance=Promoted;
+                OnValidate=VAR
+                             Customer@1000 : Record 18;
+                           BEGIN
+                             O365SalesInvoiceMgmt.CreateCustomer(Rec,Customer,CustomerName,CustomerEmail);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
+
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                QuickEntry=FALSE }
+
+    { 46  ;2   ;Group     ;
+                CaptionML=[DEU=Oder;
+                           ENU=Or];
+                GroupType=Group }
+
+    { 4   ;3   ;Field     ;
+                Name=PickExistingCustomer;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=PickExistingCustomerLbl;
+                Editable=FALSE;
+                LookupPageID=BC O365 Contact Lookup;
+                OnDrillDown=BEGIN
+                              IF O365SalesInvoiceMgmt.LookupContactFromSalesHeader(Rec) THEN
+                                CurrPage.UPDATE(TRUE);
+                            END;
+
+                ShowCaption=No;
+                QuickEntry=FALSE }
+
+    { 69  ;1   ;Group     ;
+                Name=SellToDeviceWithCustomerName;
+                CaptionML=[DEU=Verkauf an;
+                           ENU=Sell to];
+                Visible=IsDevice AND FieldsVisible;
+                GroupType=Group }
+
+    { 42  ;2   ;Field     ;
+                Name=PhoneSellToCustomerName;
+                CaptionML=[DEU=Debitorenname;
+                           ENU=Customer Name];
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the customer's name.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Sell-to Customer Name";
+                Importance=Promoted;
+                Visible=IsDevice;
+                LookupPageID=BC O365 Contact Lookup;
+                OnValidate=BEGIN
+                             O365SalesInvoiceMgmt.ValidateCustomerName(Rec,CustomerName,CustomerEmail);
+                             O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
+
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           IF O365SalesInvoiceMgmt.LookupContactFromSalesHeader(Rec) THEN
+                             CurrPage.UPDATE(TRUE);
+                         END;
+
+                ShowMandatory=TRUE;
+                QuickEntry=FALSE }
+
+    { 41  ;2   ;Field     ;
+                Name=PhoneCustomerEmail;
+                ExtendedDatatype=E-Mail;
+                CaptionML=[DEU=E-Mail-Adresse;
+                           ENU=Email Address];
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
+                           ENU=Specifies the customer's email address.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=CustomerEmail;
+                Editable=CurrPageEditable AND (CustomerName <> '');
+                OnValidate=BEGIN
+                             O365SalesInvoiceMgmt.ValidateCustomerEmail(Rec,CustomerEmail);
+                           END;
+                            }
+
+    { 68  ;2   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an.;
+                           ENU=Specifies the address of the customer.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=FullAddress;
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               TempStandardAddress@1000 : TEMPORARY Record 730;
+                             BEGIN
+                               IF NOT CurrPageEditable THEN
+                                 EXIT;
+                               IF CustomerName = '' THEN
+                                 EXIT;
+
+                               CurrPage.SAVERECORD;
+                               COMMIT;
+                               TempStandardAddress.CopyFromSalesHeaderSellTo(Rec);
+                               IF PAGE.RUNMODAL(PAGE::"O365 Address",TempStandardAddress) = ACTION::LookupOK THEN BEGIN
+                                 FIND;
+                                 O365SalesInvoiceMgmt.UpdateAddress(Rec,FullAddress,CountryRegionCode);
+                                 // UpdateAddress changes Bill-To address without MODIFYing: make sure the next line is either MODIFY or CurrPage.UPDATE(TRUE);
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                             END;
+                              }
+
     { 20  ;1   ;Group     ;
                 CaptionML=[DEU=Rechnungsdetails;
                            ENU=Invoice Details];
+                Visible=FieldsVisible;
                 GroupType=Group }
 
     { 44  ;2   ;Field     ;
@@ -452,6 +585,7 @@
                 OnAssistEdit=VAR
                                TaxArea@1000 : Record 318;
                              BEGIN
+                               IF TaxArea.GET("Tax Area Code") THEN;
                                IF PAGE.RUNMODAL(PAGE::"O365 Tax Area List",TaxArea) = ACTION::LookupOK THEN BEGIN
                                  VALIDATE("Tax Area Code",TaxArea.Code);
                                  TaxAreaDescription := TaxArea.GetDescriptionInCurrentLanguage;
@@ -475,6 +609,7 @@
                 SubPageLink=Document Type=FIELD(Document Type),
                             Document No.=FIELD(No.);
                 PagePartID=Page2311;
+                Visible=FieldsVisible;
                 Enabled=CustomerName <> '';
                 Editable=CustomerName <> '';
                 PartType=Page }
@@ -482,7 +617,7 @@
     { 40  ;1   ;Group     ;
                 CaptionML=[DEU=Summen;
                            ENU=Totals];
-                Visible=NOT InvDiscAmountVisible;
+                Visible=FieldsVisible AND NOT InvDiscAmountVisible;
                 GroupType=Group }
 
     { 39  ;2   ;Group     ;
@@ -535,7 +670,7 @@
     { 30  ;1   ;Group     ;
                 CaptionML=[DEU=Summen;
                            ENU=Totals];
-                Visible=InvDiscAmountVisible;
+                Visible=FieldsVisible AND InvDiscAmountVisible;
                 GroupType=Group }
 
     { 32  ;2   ;Group     ;
@@ -602,6 +737,7 @@
     { 7   ;1   ;Group     ;
                 CaptionML=[DEU=Hinweis und Anhänge;
                            ENU=Note and attachments];
+                Visible=FieldsVisible;
                 GroupType=Group }
 
     { 10  ;2   ;Group     ;
@@ -636,7 +772,7 @@
 
                 ShowCaption=No }
 
-    { 990 ;0   ;Container ;
+    { 990 ;    ;Container ;
                 ContainerType=FactBoxArea }
 
     { 999 ;1   ;Part      ;
@@ -654,9 +790,10 @@
     VAR
       SalesReceivablesSetup@1027 : Record 311;
       O365SalesAttachmentMgt@1006 : Codeunit 2112;
+      ClientTypeManagement@1048 : Codeunit 4030;
       O365SalesInvoiceMgmt@1023 : Codeunit 2310;
       NoSeriesManagement@1028 : Codeunit 396;
-      CustomerName@1000 : Text[50];
+      CustomerName@1000 : Text[100];
       CustomerEmail@1004 : Text[80];
       WorkDescription@1002 : Text;
       FullAddress@1016 : Text;
@@ -675,16 +812,20 @@
       ViewContactDetailsLbl@1007 : TextConst 'DEU=Debitorendetails öffnen;ENU=Open customer details';
       TestInvoiceVisible@1019 : Boolean;
       IsNew@1021 : Boolean;
+      IsDevice@1049 : Boolean;
       CountryRegionCode@1022 : Code[10];
       PaymentInstructionsName@1095 : Text[20];
       NextInvoiceNo@1026 : Code[20];
+      PickExistingCustomerLbl@1014 : TextConst 'DEU=Vorhandenen Debitor auswählen;ENU=Choose existing customer';
       TestInvTypeTxt@1025 : TextConst 'DEU=Testrechnung;ENU=Test Invoice';
       DraftInvTypeTxt@1029 : TextConst 'DEU=Rechnungsentwurf;ENU=Draft Invoice';
       IsCustomerBlocked@1031 : Boolean;
       PaymentInstrCategoryLbl@1020 : TextConst '@@@={LOCKED};DEU=AL Payment Instructions;ENU=AL Payment Instructions';
       PaymentInstrChangedTelemetryTxt@1030 : TextConst '@@@={LOCKED};DEU=Payment instructions were changed for an invoice.;ENU=Payment instructions were changed for an invoice.';
       DocumentDatePastWorkdateNotificationGuidTok@1010 : TextConst '@@@={Locked};DEU=cfa9edd9-03d7-4bbb-ba07-a90660c28772;ENU=cfa9edd9-03d7-4bbb-ba07-a90660c28772';
+      FieldsVisible@1009 : Boolean;
 
+    [External]
     PROCEDURE SuppressExitPrompt@5();
     BEGIN
       ForceExit := TRUE;

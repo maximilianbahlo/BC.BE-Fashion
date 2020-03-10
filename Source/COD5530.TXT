@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     VAR
       TempInvtEventBuf@1005 : TEMPORARY Record 5530;
       EntryNo@1000 : Integer;
-      Text0000@1001 : TextConst 'DEU=Die Tabelle ''%1'' wird von der ShowDocument-Funktion nicht unterstützt.;ENU=Table %1 is not supported by the ShowDocument function.';
+      TableNotSupportedErr@1001 : TextConst '@@@="%1 = table name";DEU=Die Tabelle ''%1'' wird von der ShowDocument-Funktion nicht unterstützt.;ENU=Table %1 is not supported by the ShowDocument function.';
 
     [External]
     PROCEDURE CalcNewInvtEventBuf@5(VAR Item@1008 : Record 27;ForecastName@1001 : Code[10];IncludeBlanketOrders@1006 : Boolean;ExcludeForecastBefore@1005 : Date;IncludePlan@1002 : Boolean);
@@ -746,6 +746,7 @@
       AssemblyHeader@1018 : Record 900;
       AssemblyLine@1019 : Record 901;
       RecRef@1001 : RecordRef;
+      IsHandled@1020 : Boolean;
     BEGIN
       SourceType := 0;
       SourceSubtype := 0;
@@ -862,8 +863,14 @@
             SourceID := AssemblyLine."Document No.";
             SourceRefNo := AssemblyLine."Line No.";
           END
-        ELSE
-          EXIT(FALSE);
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnAfterGetSourceReferences(
+            FromRecordID,TransferDirection,SourceType,SourceSubtype,SourceID,SourceBatchName,SourceProdOrderLine,SourceRefNo,
+            IsHandled);
+          IF NOT IsHandled THEN
+            EXIT(FALSE);
+        END;
       END;
       EXIT(TRUE);
     END;
@@ -898,6 +905,7 @@
       DemandForecast@1015 : Page 99000919;
       PlanningWorksheet@1003 : Page 99000852;
       RecRef@1014 : RecordRef;
+      IsHandled@1005 : Boolean;
     BEGIN
       IF FORMAT(RecordID) = '' THEN
         EXIT;
@@ -1048,14 +1056,12 @@
         DATABASE::"Planning Component":
           BEGIN
             RecRef.SETTABLE(PlanningComponent);
-
             RequisitionLine.GET(
               PlanningComponent."Worksheet Template Name",PlanningComponent."Worksheet Batch Name",
               PlanningComponent."Worksheet Line No.");
             PlanningWorksheet.SETTABLEVIEW(RequisitionLine);
             PlanningWorksheet.SETRECORD(RequisitionLine);
             PlanningWorksheet.RUN;
-
             PlanningWorksheet.OpenPlanningComponent(PlanningComponent);
           END;
         DATABASE::"Assembly Header":
@@ -1069,13 +1075,27 @@
             AssemblyHeader.GET(AssemblyLine."Document Type",AssemblyLine."Document No.");
             PAGE.RUNMODAL(PAGE::"Assembly Order",AssemblyHeader);
           END
-        ELSE
-          ERROR(Text0000,RecordID.TABLENO);
+        ELSE BEGIN
+          IsHandled := FALSE;
+          OnAfterShowDocument(RecordID,IsHandled);
+          IF NOT IsHandled THEN
+            ERROR(TableNotSupportedErr,RecordID.TABLENO);
+        END;
       END;
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterGetDocumentEntries@30(VAR InvtEventBuf@1000 : Record 5530;VAR Item@1001 : Record 27;VAR CurrEntryNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSourceReferences@22(FromRecordID@1007 : RecordID;TransferDirection@1006 : 'Outbound,Inbound';VAR SourceType@1005 : Integer;VAR SourceSubtype@1004 : Integer;VAR SourceID@1003 : Code[20];VAR SourceBatchName@1002 : Code[10];VAR SourceProdOrderLine@1001 : Integer;VAR SourceRefNo@1000 : Integer;VAR IsHandled@1008 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterShowDocument@25(RecordID@1000 : RecordID;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

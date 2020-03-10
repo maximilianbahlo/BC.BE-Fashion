@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=CAL Test Result;
                ENU=CAL Test Result];
   }
@@ -60,6 +61,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=User ID;
                                                               ENU=User ID] }
     { 16  ;   ;Start Time          ;DateTime      ;CaptionML=[DEU=Start Time;

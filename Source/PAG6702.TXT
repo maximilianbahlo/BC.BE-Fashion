@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -279,6 +279,7 @@
       SetSyncUserQst@1008 : TextConst 'DEU=Durch das Festlegen des Synchronisierungsbenutzers werden Ihre Exchange-E-Mail-Adresse und Ihr Kennwort als Anmeldeinformationen zugewiesen, die für die Synchronisierung von Debitoren und Dienstartikeln mit Bookings für dieses Unternehmen verwendet werden. Jeder bereits als Synchronisierungsbenutzer zugewiesene Benutzer wird durch Ihre Benutzer-ID ersetzt. Möchten Sie fortfahren?;ENU=Setting the synchronization user will assign your Exchange email and password as the credentials that are used to synchronize customers and service items to Bookings for this company. Any user already assigned as the synchronization user will be replaced with your User ID. Do you want to continue?';
       ExchangeSyncErr@1007 : TextConst 'DEU=Die Exchange-Synchronisierung muss vor der Bookings-Synchronisierung eingerichtet werden.;ENU=Exchange sync. must be setup before using Bookings Sync.';
       NoMailboxErr@1010 : TextConst 'DEU=Es wurden keine übereinstimmenden Postfächer gefunden.;ENU=No matching mailboxes found.';
+      BookingsSetupErr@1011 : TextConst 'DEU=Die Seite "Einrichtung der Booking-Synchronisierung" kann nicht geöffnet werden. Stellen Sie sicher, dass Ihr Unternehmen in der Bookings-Anwendung in Office 365 eingerichtet ist.;ENU=Cannot open the Bookings Sync. Setup page. Make sure that your company is set up in the Bookings application in Office 365.';
       IsSyncUser@1005 : Boolean;
       GraphSyncEnabled@1006 : Boolean;
       IsSaaS@1009 : Boolean;
@@ -292,6 +293,10 @@
         INIT;
         "User ID" := USERID;
         O365SyncManagement.GetBookingMailboxes(Rec,TempBookingMailbox,'');
+
+        IF TempBookingMailbox.COUNT = 0 THEN
+          ERROR(BookingsSetupErr);
+
         IF TempBookingMailbox.COUNT = 1 THEN BEGIN
           "Booking Mailbox Address" := TempBookingMailbox.SmtpAddress;
           "Booking Mailbox Name" := TempBookingMailbox."Display Name";

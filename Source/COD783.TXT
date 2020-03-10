@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE SendCreateOpportunityNotification@35(SegmentLine@1003 : Record 5077);
     VAR
       InteractionLogEntry@1001 : Record 5065;
@@ -85,6 +86,7 @@
       CreateOpportunityNotification.SEND;
     END;
 
+    [Internal]
     PROCEDURE CreateOpportunityFromSegmentLineNotification@32(VAR CreateOpportunityNotification@1002 : Notification);
     VAR
       TempSegmentLine@1001 : TEMPORARY Record 5077;

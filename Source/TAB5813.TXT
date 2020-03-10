@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,36 +26,46 @@
                                                    NotBlank=Yes }
     { 6   ;   ;Inventory Account   ;Code20        ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount(
-                                                                  "Inventory Account",FALSE,FALSE,GLAccountCategory."Account Category"::Assets,GLAccountCategoryMgt.GetInventory);
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Inventory Account",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount(
+                                                                    "Inventory Account",FALSE,FALSE,GLAccountCategory."Account Category"::Assets,GLAccountCategoryMgt.GetInventory);
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Inventory Account",GLAccountCategory."Account Category"::Assets,GLAccountCategoryMgt.GetInventory);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Inventory Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Inventory Account",GLAccountCategory."Account Category"::Assets,GLAccountCategoryMgt.GetInventory);
+
+                                                              VALIDATE("Inventory Account");
                                                             END;
 
                                                    CaptionML=[DEU=Lagerkonto;
                                                               ENU=Inventory Account] }
-    { 20  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 20  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 40  ;   ;Used in Ledger Entries;Integer     ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Value Entry" WHERE (Location Code=FIELD(Location Code),
-                                                                                          Inventory Posting Group=FIELD(Invt. Posting Group Code)));
-                                                   ObsoleteState=Removed;
-                                                   ObsoleteReason=Replaced by code;
-                                                   CaptionML=[DEU=In Posten verwendet;
-                                                              ENU=Used in Ledger Entries];
-                                                   Editable=No }
+    { 21  ;   ;View All Accounts on Lookup;Boolean;CaptionML=[DEU=Alle Konten in Lookup anzeigen;
+                                                              ENU=View All Accounts on Lookup] }
     { 5800;   ;Inventory Account (Interim);Code20 ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
-                                                                GLAccountCategoryMgt.CheckGLAccount(
-                                                                  "Inventory Account (Interim)",FALSE,FALSE,GLAccountCategory."Account Category"::Assets,GLAccountCategoryMgt.GetInventory);
+                                                                IF "View All Accounts on Lookup" THEN
+                                                                  GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Inventory Account (Interim)",FALSE,FALSE)
+                                                                ELSE
+                                                                  GLAccountCategoryMgt.CheckGLAccount(
+                                                                    "Inventory Account (Interim)",FALSE,FALSE,GLAccountCategory."Account Category"::Assets,GLAccountCategoryMgt.GetInventory);
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Inventory Account",GLAccountCategory."Account Category"::Assets,GLAccountCategoryMgt.GetInventory);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Inventory Account (Interim)")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Inventory Account (Interim)",GLAccountCategory."Account Category"::Assets,GLAccountCategoryMgt.GetInventory);
+
+                                                              VALIDATE("Inventory Account (Interim)");
                                                             END;
 
                                                    CaptionML=[DEU=Lagerkonto (Interim);
@@ -181,6 +191,7 @@
       EXIT("WIP Account");
     END;
 
+    [External]
     PROCEDURE SuggestSetupAccounts@2();
     VAR
       RecRef@1000 : RecordRef;
@@ -202,10 +213,12 @@
         SuggestAccount(RecRef,FIELDNO("Cap. Overhead Variance Account"));
       IF "Subcontracted Variance Account" = '' THEN
         SuggestAccount(RecRef,FIELDNO("Subcontracted Variance Account"));
+      OnAfterSuggestSetupAccount(Rec,RecRef);
       RecRef.MODIFY;
     END;
 
-    LOCAL PROCEDURE SuggestAccount@34(VAR RecRef@1000 : RecordRef;AccountFieldNo@1001 : Integer);
+    [External]
+    PROCEDURE SuggestAccount@34(VAR RecRef@1000 : RecordRef;AccountFieldNo@1001 : Integer);
     VAR
       TempAccountUseBuffer@1002 : TEMPORARY Record 63;
       RecFieldRef@1003 : FieldRef;
@@ -229,6 +242,11 @@
         RecFieldRef := RecRef.FIELD(AccountFieldNo);
         RecFieldRef.VALUE(TempAccountUseBuffer."Account No.");
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSuggestSetupAccount@11(VAR InventoryPostingSetup@1000 : Record 5813;RecRef@1001 : RecordRef);
+    BEGIN
     END;
 
     BEGIN

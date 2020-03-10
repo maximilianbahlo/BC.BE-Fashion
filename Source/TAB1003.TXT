@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -206,7 +206,7 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 8   ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 8   ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 ValidateModification(xRec.Description <> Description);
                                                               END;
 
@@ -604,11 +604,11 @@
                                                    MinValue=0;
                                                    Editable=No }
     { 1026;   ;Schedule Line       ;Boolean       ;InitValue=Yes;
-                                                   CaptionML=[DEU=Schemazeile;
-                                                              ENU=Schedule Line];
+                                                   CaptionML=[DEU=Budgetposition;
+                                                              ENU=Budget Line];
                                                    Editable=No }
-    { 1027;   ;Contract Line       ;Boolean       ;CaptionML=[DEU=<Fakturierbare Zeile>;
-                                                              ENU=<Billable Line>];
+    { 1027;   ;Contract Line       ;Boolean       ;CaptionML=[DEU=Fakturierbare Position;
+                                                              ENU=Billable Line];
                                                    Editable=No }
     { 1030;   ;Job Contract Entry No.;Integer     ;CaptionML=[DEU=Projektvertragspostennr.;
                                                               ENU=Job Contract Entry No.];
@@ -1119,6 +1119,8 @@
       UpdateCurrencyFactor;
       IF LastJobPlanningLine."Planning Date" <> 0D THEN
         VALIDATE("Planning Date",LastJobPlanningLine."Planning Date");
+
+      OnAfterSetupNewLine(Rec,LastJobPlanningLine);
     END;
 
     [External]
@@ -1140,6 +1142,8 @@
       "Last Date Modified" := 0D;
       Status := Job.Status;
       ControlUsageLink;
+
+      OnAfterInitJobPlanningLine(Rec);
     END;
 
     LOCAL PROCEDURE DeleteAmounts@10();
@@ -1210,6 +1214,8 @@
 
     LOCAL PROCEDURE UpdateAllAmounts@11();
     BEGIN
+      OnBeforeUpdateAllAmounts(Rec);
+
       InitRoundingPrecisions;
 
       UpdateUnitCost;
@@ -1264,8 +1270,8 @@
             ResCost.INIT;
             ResCost.Code := "No.";
             ResCost."Work Type Code" := "Work Type Code";
-            // ResourceFindCost.RUN(ResCost);
             CODEUNIT.RUN(CODEUNIT::"Resource-Find Cost",ResCost);
+            OnAfterResourceFindCost(Rec,ResCost);
             "Direct Unit Cost (LCY)" := ROUND(ResCost."Direct Unit Cost" * "Qty. per Unit of Measure",UnitAmountRoundingPrecision);
             RetrievedCost := ResCost."Unit Cost" * "Qty. per Unit of Measure";
             "Unit Cost" := ROUND(
@@ -1281,29 +1287,35 @@
     END;
 
     LOCAL PROCEDURE RetrieveCostPrice@13() : Boolean;
+    VAR
+      ShouldRetrieveCostPrice@1000 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      ShouldRetrieveCostPrice := FALSE;
+      OnBeforeRetrieveCostPrice(Rec,xRec,ShouldRetrieveCostPrice,IsHandled);
+      IF IsHandled THEN
+        EXIT(ShouldRetrieveCostPrice);
+
       CASE Type OF
         Type::Item:
-          IF ("No." <> xRec."No.") OR
-             ("Location Code" <> xRec."Location Code") OR
-             ("Variant Code" <> xRec."Variant Code") OR
-             (NOT BypassQtyValidation AND (Quantity <> xRec.Quantity)) OR
-             ("Unit of Measure Code" <> xRec."Unit of Measure Code")
-          THEN
-            EXIT(TRUE);
+          ShouldRetrieveCostPrice :=
+            ("No." <> xRec."No.") OR
+            ("Location Code" <> xRec."Location Code") OR
+            ("Variant Code" <> xRec."Variant Code") OR
+            (NOT BypassQtyValidation AND (Quantity <> xRec.Quantity)) OR
+            ("Unit of Measure Code" <> xRec."Unit of Measure Code");
         Type::Resource:
-          IF ("No." <> xRec."No.") OR
-             ("Work Type Code" <> xRec."Work Type Code") OR
-             ("Unit of Measure Code" <> xRec."Unit of Measure Code")
-          THEN
-            EXIT(TRUE);
+          ShouldRetrieveCostPrice :=
+            ("No." <> xRec."No.") OR
+            ("Work Type Code" <> xRec."Work Type Code") OR
+            ("Unit of Measure Code" <> xRec."Unit of Measure Code");
         Type::"G/L Account":
-          IF "No." <> xRec."No." THEN
-            EXIT(TRUE);
+          ShouldRetrieveCostPrice := "No." <> xRec."No.";
         ELSE
           EXIT(FALSE);
       END;
-      EXIT(FALSE);
+      EXIT(ShouldRetrieveCostPrice);
     END;
 
     LOCAL PROCEDURE UpdateTotalCost@24();
@@ -1421,6 +1433,7 @@
           AmountRoundingPrecision);
     END;
 
+    [External]
     PROCEDURE Use@30(PostedQty@1001 : Decimal;PostedTotalCost@1000 : Decimal;PostedLineAmount@1002 : Decimal);
     BEGIN
       IF "Usage Link" THEN BEGIN
@@ -1782,6 +1795,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE ClearValues@46();
     BEGIN
       VALIDATE("Remaining Qty.",0);
@@ -1833,6 +1847,7 @@
       EXIT(JobPlanningLine."Line No." + 10000);
     END;
 
+    [External]
     PROCEDURE IsNonInventoriableItem@69() : Boolean;
     BEGIN
       IF Type <> Type::Item THEN
@@ -1844,7 +1859,32 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInitJobPlanningLine@47(VAR JobPlanningLine@1000 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterResourceFindCost@49(VAR JobPlanningLine@1000 : Record 1003;VAR ResourceCost@1001 : Record 202);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetupNewLine@43(VAR JobPlanningLine@1000 : Record 1003;LastJobPlanningLine@1001 : Record 1003);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterValidateModification@40(VAR JobPlanningLine@1000 : Record 1003;FieldChanged@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRetrieveCostPrice@45(VAR JobPlanningLine@1000 : Record 1003;xJobPlanningLine@1001 : Record 1003;VAR ShouldRetrieveCostPrice@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateAllAmounts@48(VAR JobPlanningLine@1000 : Record 1003);
     BEGIN
     END;
 

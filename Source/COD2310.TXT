@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE FindCountryCodeFromInput@44(UserInput@1000 : Text) : Code[10];
     VAR
       CountryRegion@1001 : Record 9;
@@ -118,6 +119,7 @@
       SalesHeader."Bill-to County" := SalesHeader."Sell-to County";
     END;
 
+    [External]
     PROCEDURE UpdateSellToAddress@28(VAR SalesHeader@1000 : Record 36;Customer@1001 : Record 18);
     BEGIN
       SalesHeader."Sell-to Address" := Customer.Address;
@@ -184,7 +186,7 @@
     END;
 
     [External]
-    PROCEDURE LookupCustomerName@5(VAR SalesHeader@1003 : Record 36;Text@1000 : Text;VAR CustomerName@1005 : Text[50];VAR CustomerEmail@1004 : Text[80]) : Boolean;
+    PROCEDURE LookupCustomerName@5(VAR SalesHeader@1003 : Record 36;Text@1000 : Text;VAR CustomerName@1005 : Text[100];VAR CustomerEmail@1004 : Text[80]) : Boolean;
     VAR
       Customer@1002 : Record 18;
       BCO365CustomerList@1001 : Page 2316;
@@ -211,7 +213,7 @@
     END;
 
     [External]
-    PROCEDURE UpdateCustomerFields@11(SalesHeader@1000 : Record 36;VAR CustomerName@1002 : Text[50];VAR CustomerEmail@1001 : Text[80];VAR IsCompanyContact@1003 : Boolean);
+    PROCEDURE UpdateCustomerFields@11(SalesHeader@1000 : Record 36;VAR CustomerName@1002 : Text[100];VAR CustomerEmail@1001 : Text[80];VAR IsCompanyContact@1003 : Boolean);
     BEGIN
       CustomerName := SalesHeader."Sell-to Customer Name";
       CustomerEmail := GetCustomerEmail(SalesHeader."Sell-to Customer No.");
@@ -219,7 +221,7 @@
     END;
 
     [External]
-    PROCEDURE ValidateCustomerName@12(VAR SalesHeader@1001 : Record 36;VAR CustomerName@1003 : Text[50];VAR CustomerEmail@1002 : Text[80]);
+    PROCEDURE ValidateCustomerName@12(VAR SalesHeader@1001 : Record 36;VAR CustomerName@1003 : Text[100];VAR CustomerEmail@1002 : Text[80]);
     VAR
       Customer@1000 : Record 18;
       Contact@1004 : Record 5050;
@@ -249,6 +251,15 @@
       // (e.g. a new customer is created from lookup and immediately deleted from customer card)
       IF (Customer."No." <> '') AND Customer.IsBlocked THEN
         ERROR('');
+
+      // When no customer or contact is found, create a new and notify the user
+      CreateCustomer(SalesHeader,Customer,CustomerName,CustomerEmail);
+    END;
+
+    PROCEDURE CreateCustomer@6(VAR SalesHeader@1001 : Record 36;Customer@1005 : Record 18;VAR CustomerName@1003 : Text[100];VAR CustomerEmail@1002 : Text[80]);
+    BEGIN
+      IF SalesHeader."Sell-to Customer Name" = '' THEN
+        EXIT;
 
       // When no customer or contact is found, create a new and notify the user
       IF Customer."No." = '' THEN BEGIN
@@ -284,7 +295,8 @@
       END;
     END;
 
-    PROCEDURE ValidateCustomerAddress@20(Address@1000 : Text[50];CustomerNo@1002 : Code[20]);
+    [External]
+    PROCEDURE ValidateCustomerAddress@20(Address@1000 : Text[100];CustomerNo@1002 : Code[20]);
     VAR
       Customer@1003 : Record 18;
     BEGIN
@@ -298,6 +310,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateCustomerAddress2@21(Address2@1000 : Text[50];CustomerNo@1002 : Code[20]);
     VAR
       Customer@1003 : Record 18;
@@ -312,6 +325,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateCustomerCity@24(City@1000 : Text[30];CustomerNo@1002 : Code[20]);
     VAR
       Customer@1003 : Record 18;
@@ -326,6 +340,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateCustomerPostCode@23(PostCode@1000 : Code[20];CustomerNo@1002 : Code[20]);
     VAR
       Customer@1003 : Record 18;
@@ -340,6 +355,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateCustomerCounty@22(County@1000 : Text[30];CustomerNo@1002 : Code[20]);
     VAR
       Customer@1003 : Record 18;
@@ -354,6 +370,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValidateCustomerCountryRegion@25(CountryCode@1000 : Code[10];CustomerNo@1002 : Code[20]);
     VAR
       Customer@1003 : Record 18;
@@ -368,6 +385,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE EditCustomerCardFromSalesHeader@394(VAR SalesHeader@1000 : Record 36;VAR FullAddress@1003 : Text;VAR CountryRegionCode@1004 : Code[10]);
     VAR
       BeforeCustomer@1002 : Record 18;
@@ -411,7 +429,7 @@
     END;
 
     [External]
-    PROCEDURE OnQueryCloseForSalesHeader@14(VAR SalesHeader@1001 : Record 36;ForceExit@1000 : Boolean;CustomerName@1002 : Text[50]) : Boolean;
+    PROCEDURE OnQueryCloseForSalesHeader@14(VAR SalesHeader@1001 : Record 36;ForceExit@1000 : Boolean;CustomerName@1002 : Text[100]) : Boolean;
     BEGIN
       IF ForceExit THEN
         EXIT(TRUE);
@@ -497,6 +515,7 @@
       EXIT(Value);
     END;
 
+    [External]
     PROCEDURE OpenNewPaymentInstructionsCard@300() IsDefault : Boolean;
     VAR
       BCO365PaymentInstrCard@1000 : Page 2343;
@@ -508,6 +527,7 @@
         IsDefault := FALSE;
     END;
 
+    [External]
     PROCEDURE GetPaymentInstructionsName@284(PaymentInstructionsId@1000 : Integer;VAR Name@1001 : Text[20]);
     VAR
       O365PaymentInstructions@1002 : Record 2155;
@@ -517,6 +537,7 @@
         Name := O365PaymentInstructions.GetNameInCurrentLanguage;
     END;
 
+    [External]
     PROCEDURE GetDefaultPaymentInstructionsId@344() : Integer;
     VAR
       O365PaymentInstructions@1000 : Record 2155;
@@ -558,19 +579,21 @@
       AmountOutsideOfBoundsNotificationSend := TRUE;
     END;
 
+    [External]
     PROCEDURE LookupContactFromSalesHeader@143(VAR SalesHeader@1004 : Record 36) : Boolean;
     VAR
       Customer@1002 : Record 18;
       Contact@1000 : Record 5050;
-      O365ContactLookup@1001 : Page 2179;
+      BCO365ContactLookup@1001 : Page 2379;
     BEGIN
       IF SalesHeader."Sell-to Contact No." <> '' THEN BEGIN
         Contact.GET(SalesHeader."Sell-to Contact No.");
-        O365ContactLookup.SETRECORD(Contact);
+        BCO365ContactLookup.SETRECORD(Contact);
       END;
-      O365ContactLookup.LOOKUPMODE(TRUE);
-      IF O365ContactLookup.RUNMODAL = ACTION::LookupOK THEN BEGIN
-        O365ContactLookup.GETRECORD(Contact);
+
+      BCO365ContactLookup.LOOKUPMODE(TRUE);
+      IF BCO365ContactLookup.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        BCO365ContactLookup.GETRECORD(Contact);
         IF SalesHeader."Sell-to Contact No." <> Contact."No." THEN BEGIN
           IF NOT FindCustomerByContactNo(Contact."No.",Customer) THEN
             Customer.GET(CreateCustomerFromContact(Contact));
@@ -634,7 +657,8 @@
       NotificationLifecycleMgt.SendNotification(CustomerCreatedNotification,SalesHeader.RECORDID);
     END;
 
-    PROCEDURE SendCustomerHasBeenBlockedNotification@34(CustomerName@1000 : Text[50]);
+    [External]
+    PROCEDURE SendCustomerHasBeenBlockedNotification@34(CustomerName@1000 : Text[100]);
     VAR
       DummyCustomer@1001 : Record 18;
       NotificationLifecycleMgt@1003 : Codeunit 1511;
@@ -663,6 +687,7 @@
       NotificationLifecycleMgt.SendNotification(ItemCreatedNotification,SalesLine.RECORDID);
     END;
 
+    [External]
     PROCEDURE UndoItemCreation@36(VAR CreateItemNotification@1000 : Notification);
     VAR
       SalesLine@1003 : Record 37;
@@ -678,6 +703,7 @@
         Item.DELETE(TRUE);
     END;
 
+    [External]
     PROCEDURE UndoCustomerCreation@31(VAR CreateCustomerNotification@1000 : Notification);
     VAR
       Customer@1002 : Record 18;
@@ -698,6 +724,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetInvoiceDiscountCaption@19(InvoiceDiscountValue@1000 : Decimal) : Text;
     BEGIN
       IF InvoiceDiscountValue = 0 THEN
@@ -705,6 +732,7 @@
       EXIT(STRSUBSTNO('%1 (%2%)',InvoiceDiscountLbl,ROUND(InvoiceDiscountValue,0.1)));
     END;
 
+    [External]
     PROCEDURE EnforceCustomerTemplateIntegrity@33(VAR Customer@1000 : Record 18);
     VAR
       ConfigTemplateLine@1002 : Record 8619;
@@ -760,7 +788,7 @@
       Item@1002 : Record 27;
       ItemTemplate@1005 : Record 1301;
       O365SalesManagement@1006 : Codeunit 2107;
-      ReturnValue@1000 : Text[50];
+      ReturnValue@1000 : Text[100];
       Found@1001 : Boolean;
     BEGIN
       IF SalesLine.Description = '' THEN
@@ -788,6 +816,7 @@
       DescriptionSelected := SalesLine.Description <> '';
     END;
 
+    [External]
     PROCEDURE ValidateItemUnitOfMeasure@50(VAR SalesLine@1000 : Record 37);
     VAR
       TempUOM@1001 : TEMPORARY Record 204;
@@ -797,8 +826,8 @@
     BEGIN
       TempUOM.CreateListInCurrentLanguage(TempUOM);
       IF NOT TryFindUnitOfMeasure(TempUOM,SalesLine."Unit of Measure") THEN BEGIN
-        CreateUnitOfMeasure(SalesLine."Unit of Measure",SalesLine."Unit of Measure");
-        TempUOM.Code := SalesLine."Unit of Measure";
+        CreateUnitOfMeasure(SalesLine."Unit of Measure Code",SalesLine."Unit of Measure");
+        TempUOM.Code := SalesLine."Unit of Measure Code";
       END;
 
       IF Item.WRITEPERMISSION THEN
@@ -817,7 +846,8 @@
         SalesLine.VALIDATE("Line Discount %",OriginalLineDiscount);
     END;
 
-    PROCEDURE CreateUnitOfMeasure@32(CodeToSet@1000 : Code[10];DescriptionToSet@1001 : Text[10]);
+    [External]
+    PROCEDURE CreateUnitOfMeasure@32(CodeToSet@1000 : Code[10];DescriptionToSet@1001 : Text[50]);
     VAR
       UOM@1002 : Record 204;
     BEGIN
@@ -831,12 +861,14 @@
     END;
 
     [TryFunction]
-    PROCEDURE TryFindUnitOfMeasure@48(VAR TempUOM@1000 : TEMPORARY Record 204;Description@1001 : Text[10]);
+    [External]
+    PROCEDURE TryFindUnitOfMeasure@48(VAR TempUOM@1000 : TEMPORARY Record 204;Description@1001 : Text[50]);
     BEGIN
       TempUOM.SETFILTER(Description,'@' + Description);
       TempUOM.FINDFIRST;
     END;
 
+    [External]
     PROCEDURE ValidateItemPrice@38(VAR SalesLine@1003 : Record 37);
     VAR
       Item@1002 : Record 27;
@@ -866,6 +898,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE ValidateVATRate@37(VAR SalesLine@1003 : Record 37);
     VAR
       Item@1002 : Record 27;
@@ -880,6 +913,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE IsCustomerBlocked@30(CustomerNo@1000 : Code[20]) : Boolean;
     VAR
       Customer@1001 : Record 18;
@@ -889,6 +923,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetCustomerStatus@39(Customer@1001 : Record 18;VAR BlockedStatus@1000 : Text);
     BEGIN
       IF Customer.IsBlocked THEN
@@ -897,9 +932,10 @@
         BlockedStatus := '';
     END;
 
+    [External]
     PROCEDURE IsBusinessCenterExperience@40() : Boolean;
     VAR
-      ClientTypeManagement@1000 : Codeunit 4;
+      ClientTypeManagement@1000 : Codeunit 4030;
     BEGIN
       EXIT(ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Tablet);
     END;

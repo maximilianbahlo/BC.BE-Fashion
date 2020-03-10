@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,17 +19,18 @@
       MultipleConfigsErr@1001 : TextConst 'DEU=Mehr als eine Online-Dokument-Konfiguration wurde gefunden.;ENU=More than one online document configuration was found.';
       SourceFileNotFoundErr@1002 : TextConst '@@@="%1=Full path to the file on disk;%2=the detailed error describing why the document could not be accessed.";DEU=Das angegebene Dokument kann über den Speicherort %1 aufgrund des folgenden Fehlers nicht geöffnet werden: %2.;ENU=Cannot open the specified document from the following location: %1 due to the following error: %2.';
       RequiredSourceNameErr@1004 : TextConst 'DEU=Sie müssen einen Quellpfad für das Dokument angeben.;ENU=You must specify a source path for the document.';
-      DocumentService@1007 : DotNet "'Microsoft.Dynamics.Nav.DocumentService.Types, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentService.Types.IDocumentService";
-      DocumentServiceFactory@1008 : DotNet "'Microsoft.Dynamics.Nav.DocumentService, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentService.DocumentServiceFactory";
+      DocumentService@1007 : DotNet "'Microsoft.Dynamics.Nav.DocumentService.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentService.Types.IDocumentService";
+      DocumentServiceFactory@1008 : DotNet "'Microsoft.Dynamics.Nav.DocumentService, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentService.DocumentServiceFactory";
       ServiceType@1006 : Text;
       LastServiceType@1009 : Text;
       RequiredTargetNameErr@1005 : TextConst 'DEU=Sie müssen einen Namen für das Dokument angeben.;ENU=You must specify a name for the document.';
       RequiredTargetURIErr@1011 : TextConst 'DEU=Sie müssen den URI angeben, den Sie öffnen möchten.;ENU=You must specify the URI that you want to open.';
       ValidateConnectionErr@1003 : TextConst 'DEU=Es kann keine Verbindung hergestellt werden, da Benutzername und Kennwort nicht angegeben wurden oder da die Verbindung abgebrochen wurde.;ENU=Cannot connect because the user name and password have not been specified, or because the connection was canceled.';
 
+    [Internal]
     PROCEDURE TestConnection@9();
     VAR
-      DocumentServiceHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavDocumentService.NavDocumentServiceHelper";
+      DocumentServiceHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavDocumentService.NavDocumentServiceHelper";
     BEGIN
       // Tests connectivity to the Document Service using the current configuration in Dynamics NAV.
       // An error occurrs if unable to successfully connect.
@@ -44,6 +45,7 @@
       CheckError;
     END;
 
+    [Internal]
     PROCEDURE SaveFile@10(SourcePath@1000 : Text;TargetName@1002 : Text;Overwrite@1001 : Boolean) : Text;
     VAR
       SourceFile@1003 : File;
@@ -94,6 +96,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE IsServiceUri@3(TargetURI@1000 : Text) : Boolean;
     VAR
       DocumentServiceRec@1001 : Record 2000000114;
@@ -118,9 +121,10 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE SetServiceType@6(RequestedServiceType@1000 : Text);
     VAR
-      DocumentServiceHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavDocumentService.NavDocumentServiceHelper";
+      DocumentServiceHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavDocumentService.NavDocumentServiceHelper";
     BEGIN
       // Sets the type name of the Document Service.
       // The type must match the DocumentServiceMetadata attribute value on the IDocumentServiceHandler interface
@@ -156,7 +160,7 @@
     LOCAL PROCEDURE SetProperties@34();
     VAR
       DocumentServiceRec@1000 : Record 2000000114;
-      DocumentServiceHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavDocumentService.NavDocumentServiceHelper";
+      DocumentServiceHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavDocumentService.NavDocumentServiceHelper";
     BEGIN
       WITH DocumentServiceRec DO BEGIN
         IF NOT FINDFIRST THEN

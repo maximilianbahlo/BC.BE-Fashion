@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -87,7 +87,9 @@
                 ApplicationArea=#All;
                 SourceExpr="Line No.";
                 OnValidate=BEGIN
-                             IF xRec."Line No." <> "Line No." THEN
+                             IF (xRec."Line No." <> "Line No.") AND
+                                (xRec."Line No." <> 0)
+                             THEN
                                ERROR(CannotChangeLineNoErr);
 
                              RegisterFieldSet(FIELDNO("Line No."));
@@ -378,7 +380,13 @@
                                RegisterItemFieldSet(Item.FIELDNO("Tax Group Code"));
                              END;
 
-                             RegisterFieldSet(FIELDNO("Tax Group Code"));
+                             IF GeneralLedgerSetup.UseVat THEN BEGIN
+                               VALIDATE("VAT Prod. Posting Group",COPYSTR("Tax Code",1,20));
+                               RegisterFieldSet(FIELDNO("VAT Prod. Posting Group"));
+                             END ELSE BEGIN
+                               VALIDATE("Tax Group Code",COPYSTR("Tax Code",1,20));
+                               RegisterFieldSet(FIELDNO("Tax Group Code"));
+                             END;
                            END;
                             }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     DelayedInsert=Yes;
     PageType=List;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Zahlungszuordnungsregeln,Automatischer Zahlungsausgleich;
+                             ENU=payment matching rules,automatic payment application];
     OnOpenPage=BEGIN
                  SETCURRENTKEY(Score);
                  ASCENDING(FALSE);
@@ -89,9 +91,9 @@
                 SourceExpr="Amount Incl. Tolerance Matched" }
 
     { 10  ;2   ;Field     ;
-                CaptionML=[DEU=Direct Debit Collection Matched;
+                CaptionML=[DEU=Übereinstimmende Lastschrift;
                            ENU=Direct Debit Collection Matched];
-                ToolTipML=[DEU=Specifies if the Transaction ID value on the payment reconciliation journal line must match with the value in the related Transaction ID field in the Direct Debit Collect. Entries window.;
+                ToolTipML=[DEU=Gibt an, ob der Transaktions-ID-Wert in der Zahlungsabstimmungsbuch.-Blattzeilen mit dem Wert im zugehörigen Feld "Transaktions-ID" im Fenster "Lastschriftposten" übereinstimmen muss.;
                            ENU=Specifies if the Transaction ID value on the payment reconciliation journal line must match with the value in the related Transaction ID field in the Direct Debit Collect. Entries window.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Debit Collect. Matched" }

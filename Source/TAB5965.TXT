@@ -2,14 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     DataCaptionFields=Contract No.,Description;
-    OnInsert=BEGIN
+    OnInsert=VAR
+               ConfirmManagement@1000 : Codeunit 27;
+             BEGIN
                ServMgtSetup.GET;
                IF "Contract No." = '' THEN BEGIN
                  ServMgtSetup.TESTFIELD("Service Contract Nos.");
@@ -20,7 +22,7 @@
                "First Service Date" := WORKDATE;
                ServContractTmplt.RESET;
                IF ServContractTmplt.FINDFIRST THEN
-                 IF CONFIRM(Text000,TRUE) THEN BEGIN
+                 IF ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN BEGIN
                    COMMIT;
                    CLEAR(ServContrQuoteTmplUpd);
                    ServContrQuoteTmplUpd.RUN(Rec);
@@ -50,6 +52,7 @@
 
     OnDelete=VAR
                ServLedgEntry@1000 : Record 5907;
+               ConfirmManagement@1001 : Codeunit 27;
              BEGIN
                IF NOT UserMgt.CheckRespCenter(2,"Responsibility Center") THEN
                  ERROR(
@@ -67,10 +70,8 @@
                  ServLedgEntry.SETRANGE(Prepaid,FALSE);
                  ServLedgEntry.SETRANGE(Open,TRUE);
                  IF NOT ServLedgEntry.ISEMPTY THEN
-                   IF NOT CONFIRM(
-                        Text052,
-                        FALSE,
-                        ServLedgEntry.FIELDCAPTION(Open))
+                   IF NOT ConfirmManagement.ConfirmProcess(
+                        STRSUBSTNO(Text052,ServLedgEntry.FIELDCAPTION(Open)),TRUE)
                    THEN
                      ERROR(Text053);
                END;
@@ -127,12 +128,13 @@
                                                    OptionCaptionML=[DEU=Angebot,Vertrag;
                                                                     ENU=Quote,Contract];
                                                    OptionString=Quote,Contract }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 4   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
     { 5   ;   ;Status              ;Option        ;OnValidate=VAR
                                                                 ServLedgEntry@1001 : Record 5907;
+                                                                ConfirmManagement@1002 : Codeunit 27;
                                                                 AnyServItemInOtherContract@1000 : Boolean;
                                                               BEGIN
                                                                 IF Status <> xRec.Status THEN BEGIN
@@ -147,17 +149,17 @@
                                                                         CALCFIELDS("No. of Unposted Invoices","No. of Unposted Credit Memos");
                                                                         CASE TRUE OF
                                                                           ("No. of Unposted Invoices" <> 0) AND ("No. of Unposted Credit Memos" = 0):
-                                                                            IF NOT CONFIRM(Text048) THEN BEGIN
+                                                                            IF NOT ConfirmManagement.ConfirmProcess(Text048,TRUE) THEN BEGIN
                                                                               Status := xRec.Status;
                                                                               EXIT;
                                                                             END;
                                                                           ("No. of Unposted Invoices" = 0) AND ("No. of Unposted Credit Memos" <> 0):
-                                                                            IF NOT CONFIRM(Text049) THEN BEGIN
+                                                                            IF NOT ConfirmManagement.ConfirmProcess(Text049,TRUE) THEN BEGIN
                                                                               Status := xRec.Status;
                                                                               EXIT;
                                                                             END;
                                                                           ("No. of Unposted Invoices" <> 0) AND ("No. of Unposted Credit Memos" <> 0):
-                                                                            IF NOT CONFIRM(Text055) THEN BEGIN
+                                                                            IF NOT ConfirmManagement.ConfirmProcess(Text055,TRUE) THEN BEGIN
                                                                               Status := xRec.Status;
                                                                               EXIT;
                                                                             END;
@@ -174,7 +176,9 @@
                                                                         ServLedgEntry.CALCSUMS("Amount (LCY)");
                                                                         IF ServLedgEntry."Amount (LCY)" <> 0 THEN
                                                                           StrToInsert := OpenPrepaymentEntriesExistTxt;
-                                                                        IF NOT CONFIRM(CancelTheContractQst,FALSE,StrToInsert) THEN BEGIN
+                                                                        IF NOT ConfirmManagement.ConfirmProcess(
+                                                                             STRSUBSTNO(CancelTheContractQst,StrToInsert),TRUE)
+                                                                        THEN BEGIN
                                                                           Status := xRec.Status;
                                                                           EXIT;
                                                                         END;
@@ -202,7 +206,9 @@
                                                                             "Change Status" := "Change Status"::Open;
 
                                                                             IF AnyServItemInOtherContract THEN
-                                                                              IF CONFIRM(Text062,TRUE,FORMAT(xRec.Status),FIELDCAPTION(Status)) THEN BEGIN
+                                                                              IF ConfirmManagement.ConfirmProcessUI(
+                                                                                   STRSUBSTNO(Text062,FORMAT(xRec.Status),FIELDCAPTION(Status)),TRUE)
+                                                                              THEN BEGIN
                                                                                 ServContractLine.MARKEDONLY(TRUE);
                                                                                 PAGE.RUNMODAL(PAGE::"Service Contract Line List",ServContractLine);
                                                                               END;
@@ -212,9 +218,7 @@
                                                                             Text009,
                                                                             FIELDCAPTION(Status),Status,FIELDCAPTION("Contract Type"),"Contract Type");
                                                                         Status::Canceled:
-                                                                          IF NOT CONFIRM(STRSUBSTNO(
-                                                                                 Text010,"Contract No."),FALSE)
-                                                                          THEN BEGIN
+                                                                          IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text010,"Contract No."),TRUE) THEN BEGIN
                                                                             Status := xRec.Status;
                                                                             EXIT;
                                                                           END;
@@ -296,12 +300,12 @@
                                                    CaptionML=[DEU=Debitorennr.;
                                                               ENU=Customer No.];
                                                    NotBlank=Yes }
-    { 8   ;   ;Name                ;Text50        ;FieldClass=FlowField;
+    { 8   ;   ;Name                ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Customer No.)));
                                                    CaptionML=[DEU=Name;
                                                               ENU=Name];
                                                    Editable=No }
-    { 9   ;   ;Address             ;Text50        ;FieldClass=FlowField;
+    { 9   ;   ;Address             ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.Address WHERE (No.=FIELD(Customer No.)));
                                                    CaptionML=[DEU=Adresse;
                                                               ENU=Address];
@@ -321,7 +325,7 @@
                                                    CaptionML=[DEU=Ort;
                                                               ENU=City];
                                                    Editable=No }
-    { 13  ;   ;Contact Name        ;Text50        ;CaptionML=[DEU=Kontaktname;
+    { 13  ;   ;Contact Name        ;Text100       ;CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name] }
     { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
@@ -345,6 +349,7 @@
     { 16  ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
                                                    OnValidate=VAR
                                                                 CustCheckCrLimit@1000 : Codeunit 312;
+                                                                ConfirmManagement@1001 : Codeunit 27;
                                                               BEGIN
                                                                 CheckChangeStatus;
                                                                 IF xRec."Bill-to Customer No." <> "Bill-to Customer No." THEN
@@ -352,7 +357,9 @@
                                                                     IF HideValidationDialog THEN
                                                                       Confirmed := TRUE
                                                                     ELSE
-                                                                      Confirmed := CONFIRM(Text014,FALSE,FIELDCAPTION("Bill-to Customer No."));
+                                                                      Confirmed :=
+                                                                        ConfirmManagement.ConfirmProcess(
+                                                                          STRSUBSTNO(Text014,FIELDCAPTION("Bill-to Customer No.")),TRUE);
                                                                   END ELSE
                                                                     Confirmed := TRUE;
 
@@ -405,12 +412,12 @@
 
                                                    CaptionML=[DEU=Rech. an Deb.-Nr.;
                                                               ENU=Bill-to Customer No.] }
-    { 17  ;   ;Bill-to Name        ;Text50        ;FieldClass=FlowField;
+    { 17  ;   ;Bill-to Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Bill-to Customer No.)));
                                                    CaptionML=[DEU=Rech. an Name;
                                                               ENU=Bill-to Name];
                                                    Editable=No }
-    { 18  ;   ;Bill-to Address     ;Text50        ;FieldClass=FlowField;
+    { 18  ;   ;Bill-to Address     ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Customer.Address WHERE (No.=FIELD(Bill-to Customer No.)));
                                                    CaptionML=[DEU=Rech. an Adresse;
                                                               ENU=Bill-to Address];
@@ -443,13 +450,13 @@
 
                                                    CaptionML=[DEU=Lief. an Code;
                                                               ENU=Ship-to Code] }
-    { 23  ;   ;Ship-to Name        ;Text50        ;FieldClass=FlowField;
+    { 23  ;   ;Ship-to Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Ship-to Address".Name WHERE (Customer No.=FIELD(Customer No.),
                                                                                                     Code=FIELD(Ship-to Code)));
                                                    CaptionML=[DEU=Lief. an Name;
                                                               ENU=Ship-to Name];
                                                    Editable=No }
-    { 24  ;   ;Ship-to Address     ;Text50        ;FieldClass=FlowField;
+    { 24  ;   ;Ship-to Address     ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Ship-to Address".Address WHERE (Customer No.=FIELD(Customer No.),
                                                                                                        Code=FIELD(Ship-to Code)));
                                                    CaptionML=[DEU=Lief. an Adresse;
@@ -681,7 +688,9 @@
 
                                                    CaptionML=[DEU=Startdatum;
                                                               ENU=Starting Date] }
-    { 36  ;   ;Expiration Date     ;Date          ;OnValidate=BEGIN
+    { 36  ;   ;Expiration Date     ;Date          ;OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 CheckChangeStatus;
 
                                                                 IF "Expiration Date" <> xRec."Expiration Date" THEN BEGIN
@@ -705,12 +714,10 @@
                                                                     IF "Contract Type" = "Contract Type"::Contract THEN BEGIN
                                                                       ServContractLine.SETFILTER("Contract Expiration Date",'>%1',"Expiration Date");
                                                                       IF ServContractLine.FIND('-') THEN
-                                                                        IF NOT CONFIRM(
-                                                                             Text056,
-                                                                             TRUE,
-                                                                             FIELDCAPTION("Expiration Date"),
-                                                                             TABLECAPTION,
-                                                                             "Expiration Date")
+                                                                        IF NOT ConfirmManagement.ConfirmProcess(
+                                                                             STRSUBSTNO(
+                                                                               Text056,FIELDCAPTION("Expiration Date"),
+                                                                               TABLECAPTION,"Expiration Date"),TRUE)
                                                                         THEN
                                                                           ERROR('');
                                                                       ServContractLine.SETFILTER("Contract Expiration Date",'>%1 | %2',"Expiration Date",0D);
@@ -846,7 +853,9 @@
                                                               ENU=Last Price Update %];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 55  ;   ;Response Time (Hours);Decimal      ;OnValidate=BEGIN
+    { 55  ;   ;Response Time (Hours);Decimal      ;OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 CheckChangeStatus;
 
                                                                 IF "Response Time (Hours)" <> xRec."Response Time (Hours)" THEN BEGIN
@@ -855,10 +864,8 @@
                                                                   ServContractLine.SETRANGE("Contract No.","Contract No.");
                                                                   ServContractLine.SETFILTER("Response Time (Hours)",'>%1',"Response Time (Hours)");
                                                                   IF ServContractLine.FIND('-') THEN
-                                                                    IF CONFIRM(
-                                                                         Text034,
-                                                                         TRUE,
-                                                                         FIELDCAPTION("Response Time (Hours)"))
+                                                                    IF ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(Text034,FIELDCAPTION("Response Time (Hours)")),TRUE)
                                                                     THEN
                                                                       ServContractLine.MODIFYALL("Response Time (Hours)","Response Time (Hours)",TRUE);
                                                                 END;
@@ -1240,9 +1247,12 @@
                                                    OnValidate=VAR
                                                                 Cont@1001 : Record 5050;
                                                                 ContBusinessRelation@1000 : Record 5054;
+                                                                ConfirmManagement@1002 : Codeunit 27;
                                                               BEGIN
                                                                 IF ("Contact No." <> xRec."Contact No.") AND (xRec."Contact No." <> '') THEN
-                                                                  IF NOT CONFIRM(Text014,FALSE,FIELDCAPTION("Contact No.")) THEN BEGIN
+                                                                  IF NOT ConfirmManagement.ConfirmProcess(
+                                                                       STRSUBSTNO(Text014,FIELDCAPTION("Contact No.")),TRUE)
+                                                                  THEN BEGIN
                                                                     "Contact No." := xRec."Contact No.";
                                                                     EXIT;
                                                                   END;
@@ -1284,11 +1294,14 @@
                                                    OnValidate=VAR
                                                                 Cont@1001 : Record 5050;
                                                                 ContBusinessRelation@1000 : Record 5054;
+                                                                ConfirmManagement@1002 : Codeunit 27;
                                                               BEGIN
                                                                 IF ("Bill-to Contact No." <> xRec."Bill-to Contact No.") AND
                                                                    (xRec."Bill-to Contact No." <> '')
                                                                 THEN
-                                                                  IF NOT CONFIRM(Text014,FALSE,FIELDCAPTION("Bill-to Contact No.")) THEN BEGIN
+                                                                  IF NOT ConfirmManagement.ConfirmProcess(
+                                                                       STRSUBSTNO(Text014,FIELDCAPTION("Bill-to Contact No.")),TRUE)
+                                                                  THEN BEGIN
                                                                     "Bill-to Contact No." := xRec."Bill-to Contact No.";
                                                                     EXIT;
                                                                   END;
@@ -1326,7 +1339,7 @@
 
                                                    CaptionML=[DEU=Rech. an Kontaktnr.;
                                                               ENU=Bill-to Contact No.] }
-    { 5052;   ;Bill-to Contact     ;Text50        ;CaptionML=[DEU=Rech. an Kontakt;
+    { 5052;   ;Bill-to Contact     ;Text100       ;CaptionML=[DEU=Rech. an Kontakt;
                                                               ENU=Bill-to Contact] }
     { 5053;   ;Last Invoice Period End;Date       ;CaptionML=[DEU=Letztes Fakt.-Interv. Ende;
                                                               ENU=Last Invoice Period End] }
@@ -1343,6 +1356,7 @@
     {    ;Template No.                             }
     {    ;Customer No.,Bill-to Customer No.       ;MaintainSQLIndex=No }
     {    ;Customer No.,Currency Code,Ship-to Code ;MaintainSQLIndex=No }
+    {    ;Expiration Date                          }
   }
   FIELDGROUPS
   {
@@ -1642,6 +1656,8 @@
           "Contract No.",0,FIELDCAPTION("Allow Unbalanced Amounts"),0,
           FORMAT(OldServContractHeader."Allow Unbalanced Amounts"),FORMAT("Allow Unbalanced Amounts"),
           '',0);
+
+      OnAfterUpdContractChangeLog(Rec,OldServContractHeader);
     END;
 
     [External]
@@ -2151,6 +2167,7 @@
             SalesPersonCodeToAssign := SalesPersonCodeToCheck;
     END;
 
+    [External]
     PROCEDURE ValidateSalesPersonOnServiceContractHeader@218(ServiceContractHeader2@1000 : Record 5965;IsTransaction@1001 : Boolean;IsPostAction@1002 : Boolean);
     BEGIN
       IF ServiceContractHeader2."Salesperson Code" <> '' THEN
@@ -2164,7 +2181,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ServiceContractHeader@1000 : Record 5965;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@138(VAR ServiceContractHeader@1000 : Record 5965;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdContractChangeLog@10(VAR ServiceContractHeader@1000 : Record 5965;OldServiceContractHeader@1001 : Record 5965);
     BEGIN
     END;
 

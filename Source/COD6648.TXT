@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.02,IC;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,11 +17,7 @@
             ReturnShptLine.SETCURRENTKEY("Pay-to Vendor No.");
             ReturnShptLine.SETRANGE("Pay-to Vendor No.",PurchHeader."Pay-to Vendor No.");
             ReturnShptLine.SETFILTER("Return Qty. Shipped Not Invd.",'<>0');
-
-            // Fashion...
-            // statt: ReturnShptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
-            ReturnShptLine.SETRANGE("Currency Code Normal",PurchHeader."Currency Code");
-            // ...Fashion
+            ReturnShptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
 
             GetReturnShptLines.SETTABLEVIEW(ReturnShptLine);
             GetReturnShptLines.LOOKUPMODE := TRUE;
@@ -66,6 +62,7 @@
                   ReturnShptHeader.TABLECAPTION,ReturnShptHeader."No.");
                 DifferentCurrencies := TRUE;
               END;
+              OnBeforeTransferLineToPurchaseDoc(ReturnShptHeader,ReturnShptLine2,PurchHeader,DifferentCurrencies);
             END;
             IF NOT DifferentCurrencies THEN BEGIN
               ReturnShptLine := ReturnShptLine2;
@@ -180,17 +177,12 @@
       END;
     END;
 
-    PROCEDURE GetSinglePurchLine@5079201(VAR PurchLine_PT@5079200 : Record 39);
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferLineToPurchaseDoc@3(ReturnShipmentHeader@1000 : Record 6650;ReturnShipmentLine@1001 : Record 6651;VAR PurchaseHeader@1002 : Record 38;VAR TransferLine@1003 : Boolean);
     BEGIN
-      // Fashion IC
-      CLEAR(PurchLine_PT);
-      IF PurchLine_PT.GET(PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.") THEN;
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

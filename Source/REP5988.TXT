@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -247,6 +247,7 @@
       Customer_No_CaptionLbl@6073 : TextConst 'DEU=Debitorennr.;ENU=Customer No.';
       Customer_NameCaptionLbl@2383 : TextConst 'DEU=Debitor Name;ENU=Customer Name';
 
+    [External]
     PROCEDURE InitVariables@1(LocalStartDate@1000 : Date;LocalEndDate@1001 : Date);
     BEGIN
       StartDate := LocalStartDate;

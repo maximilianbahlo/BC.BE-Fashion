@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,7 +14,9 @@
     DeleteAllowed=No;
     SourceTable=Table5080;
     PageType=Card;
-    OnInit=BEGIN
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
              CalcDueDateFromEnable := TRUE;
              RecurringDateIntervalEnable := TRUE;
              CompletedByEnable := TRUE;
@@ -29,6 +31,7 @@
              CalcDueDateFromEditable := TRUE;
              RecurringDateIntervalEditable := TRUE;
              ContactNoEditable := TRUE;
+             IsSoftwareAsAService := PermissionManager.SoftwareAsAService;
            END;
 
     OnAfterGetRecord=BEGIN
@@ -195,6 +198,7 @@
                            ENU=Specifies the location where the meeting will take place.];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Location;
+                Visible=NOT IsSoftwareAsAService;
                 Enabled=LocationEnable }
 
     { 6   ;2   ;Field     ;
@@ -313,12 +317,32 @@
                 SourceExpr=Priority }
 
     { 12  ;2   ;Field     ;
+                Name=TypeSaaS;
+                CaptionML=[DEU=Typ;
+                           ENU=Type];
                 ToolTipML=[DEU=Gibt die Art der Aufgabe an.;
                            ENU=Specifies the type of the task.];
                 OptionCaptionML=[DEU=" ,,Telefonanruf";
                                  ENU=" ,,Phone Call"];
                 ApplicationArea=#RelationshipMgmt;
                 SourceExpr=Type;
+                Visible=IsSoftwareAsAService;
+                OnValidate=BEGIN
+                             TypeOnAfterValidate;
+                           END;
+                            }
+
+    { 3   ;2   ;Field     ;
+                Name=TypeOnPrem;
+                CaptionML=[DEU=Typ;
+                           ENU=Type];
+                ToolTipML=[DEU=Gibt die Art der Aufgabe an.;
+                           ENU=Specifies the type of the task.];
+                OptionCaptionML=[DEU=" ,Besprechung,Telefonat";
+                                 ENU=" ,Meeting,Phone Call"];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Type;
+                Visible=NOT IsSoftwareAsAService;
                 OnValidate=BEGIN
                              TypeOnAfterValidate;
                            END;
@@ -479,11 +503,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -512,6 +538,7 @@
       CompletedByEnable@19024761 : Boolean INDATASET;
       RecurringDateIntervalEnable@19019953 : Boolean INDATASET;
       CalcDueDateFromEnable@19036769 : Boolean INDATASET;
+      IsSoftwareAsAService@1001 : Boolean;
 
     [External]
     PROCEDURE SetRecurringEditable@1();

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -284,7 +284,8 @@
       { 68      ;1   ;ActionGroup;
                       CaptionML=[DEU=Datenschutz;
                                  ENU=Data Privacy];
-                      ToolTipML=DEU=Verwaltet Datenschutzklassifizierungen und reagiert auf Anforderungen von Datensubjekten.;
+                      ToolTipML=[DEU=Verwaltet Datenschutzklassifizierungen und reagiert auf Anforderungen von Datensubjekten.;
+                                 ENU=Manage data privacy classifications, and respond to requests from data subjects.];
                       Image=HumanResources }
       { 127     ;2   ;Action    ;
                       Name=Page Data Classifications;
@@ -416,13 +417,6 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 118;
                       Image=Setup }
-      { 1140001 ;2   ;Action    ;
-                      CaptionML=[DEU=Elektronische Umsatzsteuererklärung Einr.;
-                                 ENU=Electronic VAT Decl. Setup];
-                      ToolTipML=[DEU=Die Authentifizierung Ihres Unternehmens und andere Einstellungen für die Übermittlung der elektronischen MwSt.-Anmeldung an das Onlineportal ELSTER (Elektronische Steuererklärungen) einrichten.;
-                                 ENU=Configure your company's authentication and other settings for submitting electronic VAT declarations to the German tax authorities' Elektronische Steuererklärungen (ELSTER) online portal.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 11019 }
       { 41      ;2   ;Action    ;
                       CaptionML=[DEU=De&bitoren && Verkauf Einr.;
                                  ENU=Sales && Re&ceivables Setup];
@@ -626,6 +620,14 @@
                                  ENU=View or edit the list of reports that can be printed when you work with inventory.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 5754;
+                      Image=SelectReport }
+      { 129     ;2   ;Action    ;
+                      CaptionML=[DEU=Berichtsaus&wahl - Lager;
+                                 ENU=Report Selection - &Warehouse];
+                      ToolTipML=[DEU=Die Liste der Berichte anzeigen oder bearbeiten, die bei der Arbeit mit Verkäufen gedruckt werden können.;
+                                 ENU=View or edit the list of reports that can be printed when you work with warehouse.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 7401;
                       Image=SelectReport }
       { 1140002 ;2   ;Action    ;
                       CaptionML=[DEU=Berichtsauswahl - Intrastat;

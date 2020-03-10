@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -120,7 +120,9 @@
                                                    CaptionML=[DEU=Zuordnungsdatum;
                                                               ENU=Allocation Date] }
     { 5   ;   ;Resource No.        ;Code20        ;TableRelation=Resource;
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF "Resource No." <> '' THEN BEGIN
                                                                   ServmgtSetup.GET;
                                                                   Res.GET("Resource No.");
@@ -142,13 +144,13 @@
                                                                     Res.CALCFIELDS("In Customer Zone");
 
                                                                     IF NOT Res."In Customer Zone" THEN
-                                                                      IF NOT CONFIRM(
+                                                                      IF NOT ConfirmManagement.ConfirmProcess(
                                                                            STRSUBSTNO(
                                                                              Text004,
                                                                              FIELDCAPTION("Resource No."),
                                                                              "Resource No.",
                                                                              ServHeader.FIELDCAPTION("Service Zone Code"),
-                                                                             ServHeader."Service Zone Code"),FALSE)
+                                                                             ServHeader."Service Zone Code"),TRUE)
                                                                       THEN
                                                                         ERROR('');
                                                                   END;
@@ -216,7 +218,7 @@
 
                                                    CaptionML=[DEU=Endzeit;
                                                               ENU=Finishing Time] }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
                                                    CaptionML=[DEU=Ursachencode;

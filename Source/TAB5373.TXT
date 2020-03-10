@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -202,24 +202,29 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE FullSynchFinished@26(IntegrationTableMapping@1002 : Record 5335;SynchDirection@1001 : Option);
     BEGIN
       IF IntegrationTableMapping.IsFullSynch THEN
         UpdateAsSynchJobFinished(IntegrationTableMapping."Parent Name",SynchDirection);
     END;
 
+    [External]
     PROCEDURE FullSynchStarted@25(IntegrationTableMapping@1000 : Record 5335;JobID@1001 : GUID;SynchDirection@1002 : Option);
     BEGIN
       IF IntegrationTableMapping.IsFullSynch THEN
         UpdateAsSynchJobStarted(IntegrationTableMapping."Parent Name",JobID,SynchDirection);
     END;
 
+    [External]
     PROCEDURE OnBeforeModifyJobQueueEntry@9(JobQueueEntry@1000 : Record 472);
+    VAR
+      NameToGet@1001 : Code[20];
     BEGIN
-      RESET;
-      IF ISEMPTY THEN
+      NameToGet := GetIntTableMappingNameJobQueueEntry(JobQueueEntry);
+      IF NameToGet = '' THEN
         EXIT;
-      IF GET(GetIntTableMappingNameJobQueueEntry(JobQueueEntry)) THEN BEGIN
+      IF GET(NameToGet) THEN BEGIN
         SetJobQueueEntryStatus(JobQueueEntry.Status);
         MODIFY;
 
@@ -234,6 +239,8 @@
       RecID@1003 : RecordID;
       RecRef@1002 : RecordRef;
     BEGIN
+      IF FORMAT(JobQueueEntry."Record ID to Process") = '' THEN
+        EXIT;
       RecID := JobQueueEntry."Record ID to Process";
       IF RecID.TABLENO = DATABASE::"Integration Table Mapping" THEN BEGIN
         RecRef := RecID.GETRECORD;
@@ -255,11 +262,13 @@
         (xJobQueueEntry.Status <> JobQueueEntry.Status));
     END;
 
+    [External]
     PROCEDURE IsActiveSession@13() : Boolean;
     BEGIN
       EXIT(ISSESSIONACTIVE("Session ID"));
     END;
 
+    [External]
     PROCEDURE IsThereActiveSessionInProgress@16() : Boolean;
     VAR
       CRMFullSynchReviewLine@1000 : Record 5373;
@@ -274,6 +283,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE IsThereBlankStatusLine@14() : Boolean;
     VAR
       CRMFullSynchReviewLine@1000 : Record 5373;
@@ -288,6 +298,7 @@
       VALIDATE("Job Queue Entry Status",Status + 1);
     END;
 
+    [External]
     PROCEDURE ShowJobQueueLogEntry@4();
     VAR
       JobQueueLogEntry@1000 : Record 474;
@@ -296,6 +307,7 @@
       PAGE.RUNMODAL(PAGE::"Job Queue Log Entries",JobQueueLogEntry);
     END;
 
+    [External]
     PROCEDURE ShowSynchJobLog@15(ID@1000 : GUID);
     VAR
       IntegrationSynchJob@1001 : Record 5338;
@@ -304,6 +316,7 @@
       PAGE.RUNMODAL(PAGE::"Integration Synch. Job List",IntegrationSynchJob);
     END;
 
+    [External]
     PROCEDURE GetStatusStyleExpression@12(StatusText@1000 : Text) : Text;
     BEGIN
       CASE StatusText OF

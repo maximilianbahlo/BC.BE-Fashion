@@ -2,15 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Bedarfsplanungsposten;
                ENU=Demand Forecast Entries];
-    ApplicationArea=#Planning;
     InsertAllowed=No;
     SourceTable=Table99000852;
     DelayedInsert=Yes;
@@ -31,8 +30,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen des Absatzplans an, zu dem der Posten gehört.;
-                           ENU=Specifies the name of the production forecast to which the entry belongs.];
+                ToolTipML=[DEU=Gibt den Namen des Bedarfsplans an, zu dem der Posten gehört.;
+                           ENU=Specifies the name of the demand forecast to which the entry belongs.];
                 ApplicationArea=#Planning;
                 SourceExpr="Production Forecast Name";
                 Editable=FALSE }
@@ -58,15 +57,15 @@
                 Editable=FALSE }
 
     { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum des Absatzplans an, zu dem der Posten gehört.;
-                           ENU=Specifies the date of the production forecast to which the entry belongs.];
+                ToolTipML=[DEU=Gibt das Datum des Bedarfsplans an, zu dem der Posten gehört.;
+                           ENU=Specifies the date of the demand forecast to which the entry belongs.];
                 ApplicationArea=#Planning;
                 SourceExpr="Forecast Date";
                 Editable=FALSE }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Mengen an, die Sie in den Produktionsplan in dem gewählten Zeitintervall eingegeben haben.;
-                           ENU=Specifies the quantities you have entered in the production forecast within the selected time interval.];
+                ToolTipML=[DEU=Gibt die Mengen an, die Sie in den Bedarfsplan in dem gewählten Zeitintervall eingegeben haben.;
+                           ENU=Specifies the quantities you have entered in the demand forecast within the selected time interval.];
                 ApplicationArea=#Planning;
                 SourceExpr="Forecast Quantity";
                 Editable=FALSE }
@@ -79,8 +78,8 @@
                 Editable=FALSE }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die derzeit gültige Anzahl von Einheiten an, die der Einheitencode für den Absatzplanungsposten darstellt.;
-                           ENU=Specifies the valid number of units that the unit of measure code represents for the production forecast entry.];
+                ToolTipML=[DEU=Gibt die derzeit gültige Anzahl von Einheiten an, die der Einheitencode für den Bedarfsplanungsposten darstellt.;
+                           ENU=Specifies the valid number of units that the unit of measure code represents for the demand forecast entry.];
                 ApplicationArea=#Planning;
                 SourceExpr="Qty. per Unit of Measure";
                 Editable=FALSE }
@@ -111,11 +110,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -364,16 +364,16 @@
     END;
 
     [External]
-    PROCEDURE SetItemJournalLineItemTracking@56(SerialNumber@1001 : Code[20];LotNumber@1000 : Code[20]);
+    PROCEDURE SetItemJournalLineItemTracking@56(SerialNo@1001 : Code[50];LotNo@1000 : Code[50]);
     BEGIN
       IF NOT ItemJournalLineIsSet THEN
         ERROR(InternalItemJnlLIneNotSetErr);
 
-      IF (SerialNumber <> '') OR (LotNumber <> '') THEN
-        CreateItemTracking(GlobalItemJournalLine,SerialNumber,LotNumber);
+      IF (SerialNo <> '') OR (LotNo <> '') THEN
+        CreateItemTracking(GlobalItemJournalLine,SerialNo,LotNo);
     END;
 
-    LOCAL PROCEDURE CreateItemTracking@54(ItemJournalLine@1001 : Record 83;SerialNumber@1003 : Code[20];LotNumber@1004 : Code[20]);
+    LOCAL PROCEDURE CreateItemTracking@54(ItemJournalLine@1001 : Record 83;SerialNo@1003 : Code[50];LotNo@1004 : Code[50]);
     VAR
       ReservationEntry@1002 : Record 337;
       CreateReservEntry@1000 : Codeunit 99000830;
@@ -388,7 +388,7 @@
         ItemJournalLine."Qty. per Unit of Measure",
         ABS(ItemJournalLine.Quantity),
         ABS(ItemJournalLine."Quantity (Base)"),
-        SerialNumber,LotNumber);
+        SerialNo,LotNo);
       CreateReservEntry.CreateEntry(
         ItemJournalLine."Item No.",
         ItemJournalLine."Variant Code",

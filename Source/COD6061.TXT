@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 6060=rimd;
     SingleInstance=Yes;
     OnRun=BEGIN
           END;
@@ -23,10 +24,12 @@
     VAR
       HybridDeploymentSetup@1000 : Record 6060;
     BEGIN
-      IF HybridDeploymentSetup.GET THEN
-        EXIT(HybridDeploymentSetup."Handler Codeunit ID" = CODEUNIT::"Hybrid Deployment Handler");
+      IF NOT HybridDeploymentSetup.GET THEN BEGIN
+        HybridDeploymentSetup.INIT;
+        HybridDeploymentSetup.INSERT;
+      END;
 
-      EXIT(FALSE);
+      EXIT(HybridDeploymentSetup."Handler Codeunit ID" = CODEUNIT::"Hybrid Deployment Handler");
     END;
 
     [EventSubscriber(Codeunit,6060,OnCreateIntegrationRuntime)]
@@ -48,14 +51,15 @@
     END;
 
     [EventSubscriber(Codeunit,6060,OnEnableReplication)]
-    LOCAL PROCEDURE HandleEnableReplication@11(OnPremiseConnectionString@1000 : Text;DatabaseType@1001 : Text;IntegrationRuntimeName@1002 : Text;NotificationUrl@1003 : Text;ClientState@1004 : Text;SubscriptionId@1005 : Text;VAR InstanceId@1006 : Text);
+    LOCAL PROCEDURE HandleEnableReplication@11(OnPremiseConnectionString@1000 : Text;DatabaseType@1001 : Text;IntegrationRuntimeName@1002 : Text;NotificationUrl@1003 : Text;ClientState@1004 : Text;SubscriptionId@1005 : Text;ServiceNotificationUrl@1007 : Text;ServiceClientState@1008 : Text;ServiceSubscriptionId@1009 : Text;VAR InstanceId@1010 : Text);
     BEGIN
       IF NOT CanHandle THEN
         EXIT;
 
       InstanceId :=
         DotNet_HybridDeployment.EnableReplication(
-          SourceProduct,OnPremiseConnectionString,DatabaseType,IntegrationRuntimeName,NotificationUrl,ClientState,SubscriptionId);
+          SourceProduct,OnPremiseConnectionString,DatabaseType,IntegrationRuntimeName,NotificationUrl,ClientState,SubscriptionId,
+          ServiceNotificationUrl,ServiceClientState,ServiceSubscriptionId);
     END;
 
     [EventSubscriber(Codeunit,6060,OnGetIntegrationRuntimeKeys)]
@@ -67,13 +71,13 @@
       InstanceId := DotNet_HybridDeployment.GetIntegrationRuntimeKey(SourceProduct);
     END;
 
-    [EventSubscriber(Codeunit,6060,OnGetReplicationRunErrors)]
-    LOCAL PROCEDURE HandleGetReplicationRunErrors@8(VAR InstanceId@1000 : Text;RunId@1001 : Text);
+    [EventSubscriber(Codeunit,6060,OnGetReplicationRunStatus)]
+    LOCAL PROCEDURE HandleGetReplicationRunStatus@8(VAR InstanceId@1000 : Text;RunId@1001 : Text);
     BEGIN
       IF NOT CanHandle THEN
         EXIT;
 
-      InstanceId := DotNet_HybridDeployment.GetReplicationRunErrors(SourceProduct,RunId);
+      InstanceId := DotNet_HybridDeployment.GetReplicationRunStatus(SourceProduct,RunId);
     END;
 
     [EventSubscriber(Codeunit,6060,OnGetRequestStatus)]
@@ -85,6 +89,15 @@
       Status := DotNet_HybridDeployment.GetRequestStatus(InstanceId,JsonOutput);
     END;
 
+    [EventSubscriber(Codeunit,6060,OnGetVersionInformation)]
+    LOCAL PROCEDURE HandleGetVersionInformation@14(VAR InstanceId@1000 : Text);
+    BEGIN
+      IF NOT CanHandle THEN
+        EXIT;
+
+      InstanceId := DotNet_HybridDeployment.GetVersionInformation(SourceProduct);
+    END;
+
     [EventSubscriber(Codeunit,6060,OnInitialize)]
     LOCAL PROCEDURE HandleInitialize@7(SourceProductId@1000 : Text);
     BEGIN
@@ -93,6 +106,20 @@
 
       SourceProduct := SourceProductId;
       DotNet_HybridDeployment.Initialize;
+    END;
+
+    [EventSubscriber(Codeunit,6060,OnPrepareTablesForReplication)]
+    LOCAL PROCEDURE HandlePrepareTables@12();
+    VAR
+      PermissionManager@1000 : Codeunit 9002;
+    BEGIN
+      IF NOT CanHandle THEN
+        EXIT;
+
+      IF PermissionManager.SoftwareAsAService THEN
+        EXIT;
+
+      DotNet_HybridDeployment.PrepareTablesForReplication;
     END;
 
     [EventSubscriber(Codeunit,6060,OnRegenerateIntegrationRuntimeKeys)]
@@ -111,6 +138,15 @@
         EXIT;
 
       InstanceId := DotNet_HybridDeployment.RunReplication(SourceProduct)
+    END;
+
+    [EventSubscriber(Codeunit,6060,OnRunUpgrade)]
+    LOCAL PROCEDURE HandleRunUpgrade@13(VAR InstanceId@1000 : Text);
+    BEGIN
+      IF NOT CanHandle THEN
+        EXIT;
+
+      InstanceId := DotNet_HybridDeployment.RunUpgrade(SourceProduct)
     END;
 
     [EventSubscriber(Codeunit,6060,OnSetReplicationSchedule)]

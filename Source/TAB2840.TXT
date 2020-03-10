@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
                                                    CaptionML=[DEU=ID für Standardsteuernummer;
                                                               ENU=Default Tax ID];
                                                    Editable=No }
-    { 51  ;   ;Defauilt Tax Description;Text50    ;DataClassification=SystemMetadata;
+    { 51  ;   ;Defauilt Tax Description;Text100   ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Beschreibung für Standardsteuer;
                                                               ENU=Defauilt Tax Description];
                                                    Editable=No }
@@ -101,6 +101,7 @@
       SyncNotAllowedInDemoCompanyErr@1005 : TextConst 'DEU=Die Microsoft Graph-Synchronisierung ist in einer Demo nicht zulässig.;ENU=Microsoft Graph synchronization is not allowed in a demo company.';
       SyncNotAllowedErr@1006 : TextConst 'DEU=Die Microsoft Graph-Synchronisierung ist nicht zulässig.;ENU=Microsoft Graph synchronization is not allowed.';
 
+    [External]
     PROCEDURE LoadRecord@2();
     VAR
       CompanyInformation@1001 : Record 79;
@@ -117,7 +118,7 @@
       CLEAR(Rec);
 
       CompanyInformation.GET;
-      "Country/Region Code" := CompanyInformation."Country/Region Code";
+      "Country/Region Code" := CompanyInformation.GetCompanyCountryRegionCode;
 
       GeneralLedgerSetup.GET;
       "Currency Symbol" := GeneralLedgerSetup.GetCurrencySymbol;
@@ -153,6 +154,7 @@
       INSERT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE SaveRecord@1();
     VAR
       PaypalAccountProxy@1000 : Codeunit 1060;
@@ -214,11 +216,8 @@
     LOCAL PROCEDURE UpdateSync@7();
     VAR
       MarketingSetup@1001 : Record 5079;
-      O365SalesBackgroundSetup@1000 : Codeunit 2111;
     BEGIN
       CheckSyncAllowed;
-
-      O365SalesBackgroundSetup.InitializeGraphSync(EnableSync,FALSE);
 
       MarketingSetup.GET;
       EnableSync := MarketingSetup."Sync with Microsoft Graph";
@@ -262,6 +261,7 @@
       EXIT(Count);
     END;
 
+    [External]
     PROCEDURE GetPaymentInfo@12();
     VAR
       O365SalesInitialSetup@1001 : Record 2110;
@@ -286,16 +286,23 @@
     VAR
       UserPersonalization@1001 : Record 2000000073;
       WindowsLanguage@1000 : Record 2000000045;
-      CultureInfo@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
+      LanguageManagement@1003 : Codeunit 43;
     BEGIN
-      UserPersonalization.GET(USERSECURITYID);
+      IF NOT UserPersonalization.GET(USERSECURITYID) THEN
+        EXIT;
+
       "Language Locale ID" := UserPersonalization."Language ID";
-      CultureInfo := CultureInfo.CultureInfo("Language Locale ID");
-      "Language Code" := CultureInfo.Name;
+
+      IF UserPersonalization."Language ID" = 0 THEN
+        "Language Locale ID" := LanguageManagement.ApplicationLanguage;
+
+      IF LanguageManagement.TryGetCultureName("Language Locale ID","Language Code") THEN;
+
       IF WindowsLanguage.GET("Language Locale ID") THEN
         "Language Display Name" := WindowsLanguage.Name;
     END;
 
+    [External]
     PROCEDURE CheckSyncAllowed@8();
     VAR
       CompanyInformation@1003 : Record 79;

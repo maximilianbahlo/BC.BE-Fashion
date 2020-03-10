@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,11 +25,13 @@
     { 9020;    ;DataItem;                    ;
                DataItemTable=Table5912;
                DataItemTableView=SORTING(Change Date);
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               ConfirmManagement@1000 : Codeunit 27;
+                             BEGIN
                                CounterTotal := COUNT;
                                IF ProcessDeletedOnly THEN BEGIN
                                  IF NOT HideConfirmationDlg THEN
-                                   IF NOT CONFIRM(Text006) THEN
+                                   IF NOT ConfirmManagement.ConfirmProcess(Text006,TRUE) THEN
                                      CurrReport.BREAK;
                                  Window.OPEN(Text007 + Text008 + Text009);
                                  EXIT;
@@ -40,7 +42,9 @@
                                  CurrReport.BREAK;
                                END;
                                IF NOT HideConfirmationDlg THEN
-                                 IF NOT CONFIRM(STRSUBSTNO(Text001,CounterTotal,TABLECAPTION),FALSE) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(
+                                      STRSUBSTNO(Text001,CounterTotal,TABLECAPTION),TRUE)
+                                 THEN
                                    ERROR(Text003);
 
                                DELETEALL;
@@ -141,21 +145,25 @@
       Text009@1011 : TextConst 'DEU=@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
       OnPostReportStatus@1022 : Boolean;
 
+    [External]
     PROCEDURE SetHideConfirmationDlg@17(HideDlg@1000 : Boolean);
     BEGIN
       HideConfirmationDlg := HideDlg;
     END;
 
+    [External]
     PROCEDURE SetProcessDeletedOnly@1(DeletedOnly@1000 : Boolean);
     BEGIN
       ProcessDeletedOnly := DeletedOnly;
     END;
 
+    [External]
     PROCEDURE GetServDocLog@2(VAR ServDocLog@1000 : Record 5912);
     BEGIN
       ServDocLog.COPY("Service Document Log");
     END;
 
+    [External]
     PROCEDURE GetOnPostReportStatus@3() : Boolean;
     BEGIN
       EXIT(OnPostReportStatus AND NOT ProcessDeletedOnly);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,7 @@
                                                    ExternalType=String;
                                                    CaptionML=[DEU=E-Mail;
                                                               ENU=E-Mail] }
-    { 33  ;   ;CompanyName         ;Text50        ;CaptionML=[DEU=CompanyName;
+    { 33  ;   ;CompanyName         ;Text100       ;CaptionML=[DEU=CompanyName;
                                                               ENU=CompanyName] }
     { 34  ;   ;BusinessHomePage    ;Text80        ;CaptionML=[DEU=BusinessHomePage;
                                                               ENU=BusinessHomePage] }

@@ -2,16 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Permissions=TableData 21=rm,
                 TableData 25=rm,
                 TableData 271=rm,
-                TableData 272=rim;
+                TableData 272=rim,
+                TableData 5222=rm;
     OnRun=BEGIN
           END;
 
@@ -30,6 +31,7 @@
       CustLedgEntry@1011 : Record 21;
       FALedgEntry@1012 : Record 5601;
       BankAccLedgEntry3@1013 : Record 271;
+      EmployeeLedgerEntry@1005 : Record 5222;
       GenJnlPostLine@1014 : Codeunit 12;
       UpdateAnalysisView@1018 : Codeunit 410;
       NextCheckEntryNo@1016 : Integer;
@@ -151,6 +153,7 @@
       OnAfterVoidCheck(GenJnlLine,CheckLedgEntry2);
     END;
 
+    [External]
     PROCEDURE FinancialVoidCheck@5(VAR CheckLedgEntry@1000 : Record 272);
     VAR
       VATPostingSetup@1002 : Record 325;
@@ -158,25 +161,10 @@
       AmountToVoid@1003 : Decimal;
       CheckAmountLCY@1004 : Decimal;
       BalanceAmountLCY@1005 : Decimal;
-      TransactionBalance@1001 : Decimal;
     BEGIN
       OnBeforeFinancialVoidCheck(CheckLedgEntry);
 
-      CheckLedgEntry.TESTFIELD("Entry Status",CheckLedgEntry."Entry Status"::Posted);
-      CheckLedgEntry.TESTFIELD("Statement Status",CheckLedgEntry."Statement Status"::Open);
-      CheckLedgEntry.TESTFIELD("Bal. Account No.");
-      BankAcc.GET(CheckLedgEntry."Bank Account No.");
-      BankAccLedgEntry2.GET(CheckLedgEntry."Bank Account Ledger Entry No.");
-      SourceCodeSetup.GET;
-      WITH GLEntry DO BEGIN
-        SETCURRENTKEY("Transaction No.");
-        SETRANGE("Transaction No.",BankAccLedgEntry2."Transaction No.");
-        SETRANGE("Document No.",BankAccLedgEntry2."Document No.");
-        CALCSUMS(Amount);
-        TransactionBalance := Amount;
-      END;
-      IF TransactionBalance <> 0 THEN
-        ERROR(VoidingCheckErr);
+      FinancialVoidCheckPreValidation(CheckLedgEntry);
 
       CLEAR(ConfirmFinancialVoid);
       ConfirmFinancialVoid.SetCheckLedgerEntry(CheckLedgEntry);
@@ -199,14 +187,8 @@
       GenJnlPostLine.RunWithCheck(GenJnlLine2);
 
       // Mark newly posted entry as cleared for bank reconciliation purposes.
-      IF ConfirmFinancialVoid.GetVoidDate = CheckLedgEntry."Check Date" THEN BEGIN
-        BankAccLedgEntry3.RESET;
-        BankAccLedgEntry3.FINDLAST;
-        BankAccLedgEntry3.Open := FALSE;
-        BankAccLedgEntry3."Remaining Amount" := 0;
-        BankAccLedgEntry3."Statement Status" := BankAccLedgEntry2."Statement Status"::Closed;
-        BankAccLedgEntry3.MODIFY;
-      END;
+      IF ConfirmFinancialVoid.GetVoidDate = CheckLedgEntry."Check Date" THEN
+        ClearBankLedgerEntry(BankAccLedgEntry3);
 
       InitGenJnlLine(
         GenJnlLine2,CheckLedgEntry."Document No.",ConfirmFinancialVoid.GetVoidDate,
@@ -255,7 +237,7 @@
               SETRANGE("Posting Date",BankAccLedgEntry2."Posting Date");
               IF FINDSET THEN
                 REPEAT
-                  OnFinancialVoidCheckOnBeforePostCust(GenJnlLine2,CustLedgEntry);
+                  OnFinancialVoidCheckOnBeforePostCust(GenJnlLine2,CustLedgEntry,BalanceAmountLCY);
                   CALCFIELDS("Original Amount");
                   SetGenJnlLine(
                     GenJnlLine2,-"Original Amount","Currency Code",CheckLedgEntry."Document No.",
@@ -278,7 +260,7 @@
               SETRANGE("Posting Date",BankAccLedgEntry2."Posting Date");
               IF FINDSET THEN
                 REPEAT
-                  OnFinancialVoidCheckOnBeforePostVend(GenJnlLine2,VendorLedgEntry);
+                  OnFinancialVoidCheckOnBeforePostVend(GenJnlLine2,VendorLedgEntry,BalanceAmountLCY);
                   CALCFIELDS("Original Amount");
                   SetGenJnlLine(
                     GenJnlLine2,-"Original Amount","Currency Code",CheckLedgEntry."Document No.",
@@ -320,6 +302,29 @@
                 GenJnlLine2."Dimension Set ID" := "Dimension Set ID";
                 GenJnlPostLine.RunWithCheck(GenJnlLine2);
               UNTIL NEXT = 0;
+          END;
+        CheckLedgEntry."Bal. Account Type"::Employee:
+          BEGIN
+            IF ConfirmFinancialVoid.GetVoidType = 0 THEN BEGIN    // Unapply entry
+              IF UnApplyEmpInvoices(CheckLedgEntry,ConfirmFinancialVoid.GetVoidDate) THEN
+                GenJnlLine2."Applies-to ID" := CheckLedgEntry."Document No.";
+            END;
+            WITH EmployeeLedgerEntry DO BEGIN
+              SETCURRENTKEY("Transaction No.");
+              SETRANGE("Transaction No.",BankAccLedgEntry2."Transaction No.");
+              SETRANGE("Document No.",BankAccLedgEntry2."Document No.");
+              SETRANGE("Posting Date",BankAccLedgEntry2."Posting Date");
+              IF FINDSET THEN
+                REPEAT
+                  OnFinancialVoidCheckOnBeforePostEmp(GenJnlLine2,EmployeeLedgerEntry);
+                  CALCFIELDS("Original Amount");
+                  SetGenJnlLine(
+                    GenJnlLine2,-"Original Amount","Currency Code",CheckLedgEntry."Document No.",
+                    "Global Dimension 1 Code","Global Dimension 2 Code","Dimension Set ID");
+                  BalanceAmountLCY := BalanceAmountLCY + GenJnlLine2."Amount (LCY)";
+                  GenJnlPostLine.RunWithCheck(GenJnlLine2);
+                UNTIL NEXT = 0;
+            END;
           END;
         ELSE BEGIN
           GenJnlLine2."Bal. Account Type" := CheckLedgEntry."Bal. Account Type";
@@ -385,6 +390,7 @@
         GenJournalLine3."Posting Date" := VoidDate;
         GenJournalLine3.Description := STRSUBSTNO(VoidingCheckMsg,CheckLedgEntry."Check No.");
         GenJournalLine3."Source Code" := SourceCodeSetup."Financially Voided Check";
+        OnUnApplyVendInvoicesOnBeforePost(GenJournalLine3,VendorLedgEntry,PayDetailedVendorLedgEntry);
         GenJnlPostLine.UnapplyVendLedgEntry(GenJournalLine3,PayDetailedVendorLedgEntry);
       UNTIL PayDetailedVendorLedgEntry.NEXT = 0;
 
@@ -439,6 +445,7 @@
         GenJournalLine3."Posting Date" := VoidDate;
         GenJournalLine3.Description := STRSUBSTNO(VoidingCheckMsg,CheckLedgEntry."Check No.");
         GenJournalLine3."Source Code" := SourceCodeSetup."Financially Voided Check";
+        OnUnApplyCustInvoicesOnBeforePost(GenJournalLine3,CustLedgEntry,PayDetailedCustLedgEntry);
         GenJnlPostLine.UnapplyCustLedgEntry(GenJournalLine3,PayDetailedCustLedgEntry);
       UNTIL PayDetailedCustLedgEntry.NEXT = 0;
 
@@ -451,6 +458,58 @@
           "Amount to Apply" := "Remaining Amount";
           "Accepted Pmt. Disc. Tolerance" := FALSE;
           "Accepted Payment Tolerance" := 0;
+          MODIFY;
+        UNTIL NEXT = 0;
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE UnApplyEmpInvoices@42(VAR CheckLedgEntry@1000 : Record 272;VoidDate@1008 : Date) : Boolean;
+    VAR
+      BankAccountLedgerEntry@1001 : Record 271;
+      OrigPaymentEmployeeLedgerEntry@1002 : Record 5222;
+      PayDetailedEmployeeLedgEntry@1003 : Record 5223;
+      GenJournalLine3@1004 : Record 81;
+      AppliesID@1005 : Code[50];
+    BEGIN
+      // first, find first original payment line, if any
+      BankAccountLedgerEntry.GET(CheckLedgEntry."Bank Account Ledger Entry No.");
+      IF CheckLedgEntry."Bal. Account Type" <> CheckLedgEntry."Bal. Account Type"::Employee THEN
+        EXIT(FALSE);
+
+      WITH OrigPaymentEmployeeLedgerEntry DO BEGIN
+        SETCURRENTKEY("Transaction No.");
+        SETRANGE("Transaction No.",BankAccountLedgerEntry."Transaction No.");
+        SETRANGE("Document No.",BankAccountLedgerEntry."Document No.");
+        SETRANGE("Posting Date",BankAccountLedgerEntry."Posting Date");
+        IF NOT FINDFIRST THEN
+          EXIT(FALSE);
+      END;
+
+      AppliesID := CheckLedgEntry."Document No.";
+
+      PayDetailedEmployeeLedgEntry.SETCURRENTKEY("Employee Ledger Entry No.","Entry Type","Posting Date");
+      PayDetailedEmployeeLedgEntry.SETRANGE("Employee Ledger Entry No.",OrigPaymentEmployeeLedgerEntry."Entry No.");
+      PayDetailedEmployeeLedgEntry.SETRANGE(Unapplied,FALSE);
+      PayDetailedEmployeeLedgEntry.SETFILTER("Applied Empl. Ledger Entry No.",'<>%1',0);
+      PayDetailedEmployeeLedgEntry.SETRANGE("Entry Type",PayDetailedEmployeeLedgEntry."Entry Type"::Application);
+      IF NOT PayDetailedEmployeeLedgEntry.FINDSET THEN
+        ERROR(NoAppliedEntryErr);
+      REPEAT
+        GenJournalLine3.CopyFromPaymentEmpLedgEntry(OrigPaymentEmployeeLedgerEntry);
+        GenJournalLine3."Posting Date" := VoidDate;
+        GenJournalLine3.Description := STRSUBSTNO(VoidingCheckMsg,CheckLedgEntry."Check No.");
+        GenJournalLine3."Source Code" := SourceCodeSetup."Financially Voided Check";
+        GenJnlPostLine.UnapplyEmplLedgEntry(GenJournalLine3,PayDetailedEmployeeLedgEntry);
+      UNTIL PayDetailedEmployeeLedgEntry.NEXT = 0;
+
+      WITH OrigPaymentEmployeeLedgerEntry DO BEGIN
+        FINDSET(TRUE,FALSE);  // re-get the now-modified payment entry.
+        REPEAT                // set up to be applied by upcoming voiding entry.
+          MakeAppliesID(AppliesID,CheckLedgEntry."Document No.");
+          "Applies-to ID" := AppliesID;
+          CALCFIELDS("Remaining Amount");
+          "Amount to Apply" := "Remaining Amount";
           MODIFY;
         UNTIL NEXT = 0;
       END;
@@ -508,7 +567,7 @@
         COPYSTR(FORMAT(AppliesIDCounter) + CheckDocNo,1,MAXSTRLEN(AppliesID));
     END;
 
-    LOCAL PROCEDURE CalcAmountToVoid@16(CheckLedgEntry@1000 : Record 272) : Decimal;
+    LOCAL PROCEDURE CalcAmountToVoid@16(CheckLedgEntry@1000 : Record 272) AmountToVoid : Decimal;
     VAR
       CheckLedgEntry2@1001 : Record 272;
     BEGIN
@@ -520,8 +579,10 @@
         SETRANGE("Check No.",CheckLedgEntry."Check No.");
         SETRANGE("Check Date",CheckLedgEntry."Check Date");
         CALCSUMS(Amount);
-        EXIT(Amount);
+        AmountToVoid := Amount;
       END;
+
+      OnAfterCalcAmountToVoid(CheckLedgEntry,AmountToVoid);
     END;
 
     LOCAL PROCEDURE InitGenJnlLine@2(VAR GenJnlLine@1000 : Record 81;DocumentNo@1001 : Code[20];PostingDate@1002 : Date;AccountType@1005 : Option;AccountNo@1003 : Code[20];Description@1004 : Text[50]);
@@ -548,6 +609,7 @@
       GenJnlLine."Source Currency Code" := CurrencyCode;
     END;
 
+    [External]
     PROCEDURE ProcessElectronicPayment@10(VAR GenJournalLine@1000 : Record 81;WhichProcess@1001 : ',Void,Transmit');
     VAR
       CheckLedgEntry2@1004 : Record 272;
@@ -656,6 +718,42 @@
         CheckLedgerEntry.MODIFYALL("Record ID to Print",DummyRecordID);
     END;
 
+    LOCAL PROCEDURE FinancialVoidCheckPreValidation@22(VAR CheckLedgEntry@1000 : Record 272);
+    VAR
+      TransactionBalance@1001 : Decimal;
+    BEGIN
+      CheckLedgEntry.TESTFIELD("Entry Status",CheckLedgEntry."Entry Status"::Posted);
+      CheckLedgEntry.TESTFIELD("Statement Status",CheckLedgEntry."Statement Status"::Open);
+      CheckLedgEntry.TESTFIELD("Bal. Account No.");
+      BankAcc.GET(CheckLedgEntry."Bank Account No.");
+      BankAccLedgEntry2.GET(CheckLedgEntry."Bank Account Ledger Entry No.");
+      SourceCodeSetup.GET;
+      WITH GLEntry DO BEGIN
+        SETCURRENTKEY("Transaction No.");
+        SETRANGE("Transaction No.",BankAccLedgEntry2."Transaction No.");
+        SETRANGE("Document No.",BankAccLedgEntry2."Document No.");
+        CALCSUMS(Amount);
+        TransactionBalance := Amount;
+      END;
+      IF TransactionBalance <> 0 THEN
+        ERROR(VoidingCheckErr);
+    END;
+
+    LOCAL PROCEDURE ClearBankLedgerEntry@25(VAR BankAccountLedgerEntry@1000 : Record 271);
+    BEGIN
+      BankAccountLedgerEntry.RESET;
+      BankAccountLedgerEntry.FINDLAST;
+      BankAccountLedgerEntry.Open := FALSE;
+      BankAccountLedgerEntry."Remaining Amount" := 0;
+      BankAccountLedgerEntry."Statement Status" := BankAccLedgEntry2."Statement Status"::Closed;
+      BankAccountLedgerEntry.MODIFY;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcAmountToVoid@23(VAR CheckLedgerEntry@1000 : Record 272;VAR AmountToVoid@1001 : Decimal);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterVoidCheck@13(VAR GenJnlLine@1000 : Record 81;VAR CheckLedgerEntry@1001 : Record 272);
     BEGIN
@@ -682,12 +780,27 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnFinancialVoidCheckOnBeforePostCust@19(VAR GenJournalLine@1000 : Record 81;VAR CustLedgerEntry@1001 : Record 21);
+    LOCAL PROCEDURE OnFinancialVoidCheckOnBeforePostCust@19(VAR GenJournalLine@1000 : Record 81;VAR CustLedgerEntry@1001 : Record 21;VAR BalanceAmountLCY@1002 : Decimal);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnFinancialVoidCheckOnBeforePostVend@21(VAR GenJournalLine@1000 : Record 81;VAR VendorLedgerEntry@1001 : Record 25);
+    LOCAL PROCEDURE OnFinancialVoidCheckOnBeforePostVend@21(VAR GenJournalLine@1000 : Record 81;VAR VendorLedgerEntry@1001 : Record 25;VAR BalanceAmountLCY@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFinancialVoidCheckOnBeforePostEmp@40(VAR GenJournalLine@1000 : Record 81;VAR EmployeeLedgerEntry@1001 : Record 5222);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUnApplyCustInvoicesOnBeforePost@26(VAR GenJournalLine@1000 : Record 81;VAR CustLedgerEntry@1001 : Record 21;VAR DetailedCustLedgEntry@1002 : Record 379);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUnApplyVendInvoicesOnBeforePost@24(VAR GenJournalLine@1000 : Record 81;VAR VendorLedgerEntry@1001 : Record 25;VAR DetailedVendorLedgEntry@1002 : Record 380);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -101,11 +101,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -144,7 +146,7 @@
     END;
 
     [External]
-    PROCEDURE SetCaption@1() : Text[80];
+    PROCEDURE SetCaption@1() : Text;
     BEGIN
       IF ProdBOM."No." <> '' THEN
         EXIT(ProdBOM."No." + ' ' + ProdBOM.Description);

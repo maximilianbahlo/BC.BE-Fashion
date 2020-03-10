@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -131,7 +131,7 @@
       MediaRepositoryDone@1008 : Record 9400;
       MediaResourcesStandard@1007 : Record 2000000182;
       MediaResourcesDone@1006 : Record 2000000182;
-      ClientTypeManagement@1012 : Codeunit 4;
+      ClientTypeManagement@1012 : Codeunit 4030;
       TopBannerVisible@1010 : Boolean;
       EnvironmentErr@1011 : TextConst 'DEU=Dieses Feature ist nur in der Onlineproduktionsversion des Produkts verfügbar.;ENU=This feature is only available in the online production version of the product.';
       CreateSandboxUrlTxt@1013 : TextConst '@@@={Locked};DEU="/sandbox?redirectedFromSignup=false";ENU="/sandbox?redirectedFromSignup=false"';

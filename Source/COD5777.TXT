@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -104,10 +104,9 @@
       OnAfterServiceLineDelete(ServiceLine);
     END;
 
-    LOCAL PROCEDURE VerifyFieldNotChanged@17(NewRecRef@1000 : RecordRef;OldRecRef@1001 : RecordRef;FieldNumber@1002 : Integer);
+    [External]
+    PROCEDURE VerifyFieldNotChanged@17(NewRecRef@1000 : RecordRef;OldRecRef@1001 : RecordRef;FieldNumber@1002 : Integer);
     VAR
-      NewFieldRef@1004 : FieldRef;
-      OldFieldRef@1003 : FieldRef;
       IsHandled@1005 : Boolean;
     BEGIN
       IsHandled := FALSE;
@@ -115,10 +114,19 @@
       IF IsHandled THEN
         EXIT;
 
-      NewFieldRef := NewRecRef.FIELD(FieldNumber);
-      OldFieldRef := OldRecRef.FIELD(FieldNumber);
-      IF FORMAT(OldFieldRef.VALUE) <> FORMAT(NewFieldRef.VALUE) THEN
-        NewFieldRef.FIELDERROR(STRSUBSTNO(Text000,TableCaptionValue,NewRecRef.CAPTION));
+      VerifyFieldHasSameValue(NewRecRef,OldRecRef,FieldNumber,STRSUBSTNO(Text000,TableCaptionValue,NewRecRef.CAPTION));
+    END;
+
+    LOCAL PROCEDURE VerifyFieldHasSameValue@30(FirstRecordRef@1000 : RecordRef;SecondRecordRef@1001 : RecordRef;FieldNumber@1002 : Integer;ErrorMessage@1003 : Text);
+    VAR
+      FirstFieldRef@1004 : FieldRef;
+      SecondFieldRef@1005 : FieldRef;
+    BEGIN
+      FirstFieldRef := FirstRecordRef.FIELD(FieldNumber);
+      SecondFieldRef := SecondRecordRef.FIELD(FieldNumber);
+
+      IF FORMAT(FirstFieldRef.VALUE) <> FORMAT(SecondFieldRef.VALUE) THEN
+        FirstFieldRef.FIELDERROR(ErrorMessage);
     END;
 
     [External]
@@ -259,6 +267,16 @@
 
       TableCaptionValue := '';
       EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE WhseLinesExistWithTableCaptionOut@39(SourceType@1000 : Integer;SourceSubType@1001 : Option;SourceNo@1002 : Code[20];SourceLineNo@1003 : Integer;SourceSublineNo@1004 : Integer;SourceQty@1007 : Decimal;VAR TableCaptionValueOut@1005 : Text[100]) : Boolean;
+    VAR
+      Success@1006 : Boolean;
+    BEGIN
+      Success := WhseLinesExist(SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSublineNo,SourceQty);
+      TableCaptionValueOut := TableCaptionValue;
+      EXIT(Success);
     END;
 
     [External]

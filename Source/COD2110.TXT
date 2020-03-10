@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,9 +16,6 @@
             EnableCompanyInvoicingApplicationArea;
             CreatePaymentRegistrationSetupForCurrentUser; // payment registration setup needs to be initialized per user
             ValidateUserLocale;
-            DisableGraphSync;
-            DisableCoupons;
-            DisableKPIs;
           END;
 
   }
@@ -51,6 +48,7 @@
       CompanyRead@1021 : Boolean;
       O365SalesInitSetupRead@1024 : Boolean;
 
+    [External]
     PROCEDURE HideConfirmDialog@5();
     BEGIN
       HideDialogs := TRUE;
@@ -94,6 +92,7 @@
       InitializeVAT;
       InitializeVATRegService;
       InitializeTax;
+      SetFinancialsJobQueueEntriesOnHold;
 
       O365SalesInitialSetup."Is initialized" := TRUE;
       O365SalesInitialSetup.MODIFY;
@@ -153,6 +152,7 @@
       ConfigTmplSelectionRules@1002 : Record 8620;
       Customer@1001 : Record 18;
       CompanyInformation@1004 : Record 79;
+      CountryRegion@1003 : Record 9;
     BEGIN
       ConfigTemplateHeader.SETFILTER(Code,'<>%1',O365SalesInitialSetup."Default Customer Template");
       ConfigTemplateHeader.SETRANGE("Table ID",DATABASE::Customer);
@@ -164,9 +164,9 @@
         DATABASE::Customer,Customer.FIELDNO("Payment Terms Code"),O365SalesInitialSetup."Default Payment Terms Code");
 
       IF CompanyInformation.GET THEN
-        IF CompanyInformation."Country/Region Code" <> '' THEN
+        IF CountryRegion.GET(CompanyInformation.GetCompanyCountryRegionCode) THEN
           ConfigTemplateManagement.ReplaceDefaultValueForAllTemplates(
-            DATABASE::Customer,Customer.FIELDNO("Country/Region Code"),CompanyInformation."Country/Region Code");
+            DATABASE::Customer,Customer.FIELDNO("Country/Region Code"),CountryRegion.Code);
 
       ConfigTmplSelectionRules.SETRANGE("Table ID",DATABASE::Customer);
       IF NOT ConfigTmplSelectionRules.FINDFIRST THEN BEGIN
@@ -569,62 +569,27 @@
       VATRegistrationLogMgt.EnableService;
     END;
 
-    LOCAL PROCEDURE DisableGraphSync@40();
+    LOCAL PROCEDURE SetFinancialsJobQueueEntriesOnHold@30();
     VAR
-      CompanyInformation@1000 : Record 79;
-      O365SalesBackgroundSetup@1001 : Codeunit 2111;
+      DummyJobQueueEntry@1000 : Record 472;
     BEGIN
-      IF NOT CompanyInformation.WRITEPERMISSION THEN
-        EXIT;
-
-      IF NOT CompanyInformation.GET THEN
-        EXIT;
-      IF NOT CompanyInformation."Sync with O365 Bus. profile" THEN
-        EXIT;
-
-      CompanyInformation.LOCKTABLE;
-      IF NOT CompanyInformation.GET THEN
-        EXIT;
-      IF NOT CompanyInformation."Sync with O365 Bus. profile" THEN
-        EXIT;
-
-      CompanyInformation.VALIDATE("Sync with O365 Bus. profile",FALSE);
-      CompanyInformation.MODIFY(TRUE);
-      O365SalesBackgroundSetup.InitializeGraphSync(FALSE,FALSE);
+      SetJobQueueEntriesOnHoldForObject(DummyJobQueueEntry."Object Type to Run"::Report,REPORT::"Delegate Approval Requests");
+      SetJobQueueEntriesOnHoldForObject(DummyJobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"O365 Sync. Management");
     END;
 
-    LOCAL PROCEDURE DisableCoupons@41();
-    BEGIN
-      IF NOT O365SalesInitialSetup.WRITEPERMISSION THEN
-        EXIT;
-
-      IF NOT O365SalesInitialSetup.GET THEN
-        EXIT;
-      IF NOT O365SalesInitialSetup."Coupons Integration Enabled" THEN
-        EXIT;
-
-      O365SalesInitialSetup.LOCKTABLE;
-      IF NOT O365SalesInitialSetup.GET THEN
-        EXIT;
-      IF NOT O365SalesInitialSetup."Coupons Integration Enabled" THEN
-        EXIT;
-
-      O365SalesInitialSetup."Coupons Integration Enabled" := FALSE;
-      O365SalesInitialSetup.MODIFY(TRUE);
-    END;
-
-    LOCAL PROCEDURE DisableKPIs@42();
+    LOCAL PROCEDURE SetJobQueueEntriesOnHoldForObject@31(ObjectTypeToRun@1002 : Option;ObjectIdToRun@1001 : Integer);
     VAR
-      O365C2GraphEventSettings@1000 : Record 2162;
+      JobQueueEntry@1000 : Record 472;
     BEGIN
-      IF NOT O365C2GraphEventSettings.WRITEPERMISSION THEN
-        EXIT;
+      WITH JobQueueEntry DO BEGIN
+        SETRANGE("Object Type to Run",ObjectTypeToRun);
+        SETRANGE("Object ID to Run",ObjectIdToRun);
+        SETFILTER(Status,'<>%1',Status::"On Hold");
+        IF ISEMPTY THEN
+          EXIT;
 
-      IF NOT O365C2GraphEventSettings.GET THEN
-        EXIT;
-
-      O365C2GraphEventSettings.SetEventsEnabled(FALSE);
-      O365C2GraphEventSettings.MODIFY(TRUE);
+        MODIFYALL(Status,Status::"On Hold",TRUE);
+      END;
     END;
 
     LOCAL PROCEDURE ValidateUserLocale@37();
@@ -696,6 +661,7 @@
       BccEmail := COPYSTR(User."Authentication Email",1,MAXSTRLEN(BccEmail));
     END;
 
+    [External]
     PROCEDURE NotifySetupComplete@10(SalesInvoiceNo@1001 : Code[20]);
     VAR
       SalesHeader@1004 : Record 36;
@@ -715,6 +681,7 @@
       NotificationLifecycleMgt.SendNotification(SetupCompletedNotification,InvoiceRecordId);
     END;
 
+    [External]
     PROCEDURE ViewInitialDraftInvoice@28(SenderNotification@1002 : Notification);
     VAR
       SalesHeader@1000 : Record 36;
@@ -730,6 +697,7 @@
       O365SalesInvoice.RUN;
     END;
 
+    [External]
     PROCEDURE RemoveInitialDraftInvoice@27(SenderNotification@1002 : Notification);
     VAR
       SalesHeader@1000 : Record 36;
@@ -840,9 +808,10 @@
     LOCAL PROCEDURE OnAfterCompanyOpen@26();
     VAR
       CompanyInformationMgt@1003 : Codeunit 1306;
+      ClientTypeManagement@1000 : Codeunit 4030;
       FinancialsCompanyName@1002 : Text;
     BEGIN
-      IF CURRENTCLIENTTYPE = CLIENTTYPE::Background THEN
+      IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Background THEN
         EXIT;
 
       IF NOT IdentityManagement.IsInvAppId THEN
@@ -921,6 +890,7 @@
       PaymentMethod.MODIFYALL("Bal. Account No.",'');
     END;
 
+    [External]
     PROCEDURE EnsureConfigurationTemplatateSelectionRuleExists@32(TableId@1001 : Integer);
     VAR
       ConfigTmplSelectionRules@1000 : Record 8620;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,21 +16,31 @@
   {
     VAR
       EvaluationNotificationIdTxt@1013 : TextConst '@@@={Locked};DEU=cb28c63d-4daf-453a-b41b-a8de9963d563;ENU=cb28c63d-4daf-453a-b41b-a8de9963d563';
-      TrialNotificationIdTxt@1012 : TextConst '@@@={Locked};DEU=2751b488-ca52-42ef-b6d7-d7b4ba841e80;ENU=2751b488-ca52-42ef-b6d7-d7b4ba841e80';
-      TrialSuspendedNotificationIdTxt@1022 : TextConst '@@@={Locked};DEU=2751b488-ca52-42ef-b6d7-d7b4ba841e80;ENU=2751b488-ca52-42ef-b6d7-d7b4ba841e80';
+      TrialNotificationIdTxt@1012 : TextConst '@@@={Locked};DEU=9e359b60-3d2e-40c7-8680-3365d51937f7;ENU=9e359b60-3d2e-40c7-8680-3365d51937f7';
+      TrialSuspendedNotificationIdTxt@1022 : TextConst '@@@={Locked};DEU=9e359b60-3d2e-40c7-8680-3365d51937f7;ENU=9e359b60-3d2e-40c7-8680-3365d51937f7';
+      TrialExtendedNotificationIdTxt@1025 : TextConst 'DEU=9e359b60-3d2e-40c7-8680-3365d51937f7;ENU=9e359b60-3d2e-40c7-8680-3365d51937f7';
+      TrialExtendedSuspendedNotificationIdTxt@1035 : TextConst 'DEU=9e359b60-3d2e-40c7-8680-3365d51937f7;ENU=9e359b60-3d2e-40c7-8680-3365d51937f7';
       PaidWarningNotificationIdTxt@1011 : TextConst '@@@={Locked};DEU=2751b488-ca52-42ef-b6d7-d7b4ba841e80;ENU=2751b488-ca52-42ef-b6d7-d7b4ba841e80';
       PaidSuspendedNotificationIdTxt@1009 : TextConst '@@@={Locked};DEU=2751b488-ca52-42ef-b6d7-d7b4ba841e80;ENU=2751b488-ca52-42ef-b6d7-d7b4ba841e80';
       SandboxNotificationIdTxt@1015 : TextConst '@@@={Locked};DEU=d82835d9-a005-451a-972b-0d6532de2071;ENU=d82835d9-a005-451a-972b-0d6532de2071';
       ChangeToPremiumExpNotificationIdTxt@1029 : TextConst '@@@={Locked};DEU=58982418-e1d1-4879-bda2-6033ca151b83;ENU=58982418-e1d1-4879-bda2-6033ca151b83';
-      TrialNotificationDaysSinceStartTxt@1014 : TextConst '@@@={Locked};DEU=1;ENU=1';
+      TrialNotificationDaysSinceStartTxt@1014 : TextConst '@@@={Locked};DEU=15;ENU=15';
       EvaluationNotificationLinkTxt@1007 : TextConst 'DEU=Test starten ...;ENU=Start trial...';
-      TrialNotificationLinkTxt@1003 : TextConst 'DEU=Abonnement erwerben ...;ENU=Buy subscription...';
+      TrialNotificationLinkTxt@1003 : TextConst 'DEU=Jetzt abonnieren ...;ENU=Subscribe now...';
+      TrialNotificationExtendLinkTxt@1023 : TextConst 'DEU=Testphase verlängern ...;ENU=Extend trial...';
       TrialSuspendedNotificationLinkTxt@1020 : TextConst 'DEU=Jetzt abonnieren ...;ENU=Subscribe now...';
+      TrialSuspendedNotificationExtendLinkTxt@1031 : TextConst 'DEU=Testphase verlängern ...;ENU=Extend trial...';
+      TrialExtendedNotificationSubscribeLinkTxt@1027 : TextConst 'DEU=Jetzt abonnieren ...;ENU=Subscribe now...';
+      TrialExtendedNotificationPartnerLinkTxt@1030 : TextConst 'DEU=Partner kontaktieren ...;ENU=Contact a partner...';
+      TrialExtendedSuspendedNotificationSubscribeLinkTxt@1037 : TextConst 'DEU=Jetzt abonnieren ...;ENU=Subscribe now...';
+      TrialExtendedSuspendedNotificationPartnerLinkTxt@1038 : TextConst 'DEU=Partner kontaktieren ...;ENU=Contact a partner...';
       PaidWarningNotificationLinkTxt@1008 : TextConst 'DEU=Abonnement verlängern ...;ENU=Renew subscription...';
       PaidSuspendedNotificationLinkTxt@1005 : TextConst 'DEU=Abonnement verlängern ...;ENU=Renew subscription...';
       EvaluationNotificationMsg@1000 : TextConst '@@@="%1=Trial duration in days";DEU=Sie möchten mehr? Starten Sie einen kostenlosen %1-Tage-Test, um erweiterte Funktionen freizuschalten und Ihre eigenen Unternehmensdaten zu verwenden.;ENU=Want more? Start a free, %1-day trial to unlock advanced features and use your own company data.';
-      TrialNotificationMsg@1001 : TextConst '@@@="%1=Count of days until trial expires";DEU=Ihr Testzeitraum läuft in %1 Tagen ab. Möchten Sie ein Abonnement erwerben?;ENU=Your trial period expires in %1 days. Do you want to get a subscription?';
-      TrialSuspendedNotificationMsg@1019 : TextConst '@@@="%1=Count of days until block of access";DEU=Ihr Testzeitraum ist abgelaufen. Schließen Sie innerhalb von %1 Tagen ein Abonnement ab, um Ihre Unternehmensdaten zu behalten.;ENU=Your trial period has expired. Subscribe within %1 days and keep your company data.';
+      TrialNotificationMsg@1001 : TextConst '@@@="%1=Count of days until trial expires";DEU=Die Testphase endet in %1 Tagen. Möchten Sie abonnieren, oder benötigen Sie mehr Zeit?;ENU=Your trial period expires in %1 days. Ready to subscribe, or do you need more time?';
+      TrialSuspendedNotificationMsg@1019 : TextConst 'DEU=Die Testphase ist abgelaufen. Sie können abonnieren oder die Testphase verlängern, um mehr Zeit zum Testen zu erhalten.;ENU=Your trial period has expired. You can subscribe or extend the period to get more time.';
+      TrialExtendedNotificationMsg@1026 : TextConst '@@@="%1=Count of days until trial expires";DEU=Die erweiterte Testphase läuft in %1 Tagen ab. Nachdem sie abläuft, können Sie abonnieren, oder wenden Sie sich an einen Partner, um mehr Zeit zu erhalten.;ENU=Your extended trial period will expire in %1 days. If it expires you can subscribe or contact a partner to get more time.';
+      TrialExtendedSuspendedNotificationMsg@1033 : TextConst 'DEU=Die erweiterte Testphase ist abgelaufen. Sie können abonnieren oder einen Partner kontaktieren, um mehr Zeit zum Testen zu erhalten.;ENU=Your extended trial period has expired. You can subscribe or contact a partner to get more time.';
       PaidWarningNotificationMsg@1004 : TextConst '@@@="%1=Count of days until block of access";DEU=Ihr Abonnement läuft in %1 Tagen ab. Erneuern Sie es, um Ihre Daten zu erhalten.;ENU=Your subscription expires in %1 days. Renew soon to keep your work.';
       PaidSuspendedNotificationMsg@1017 : TextConst '@@@="%1=Count of days until data deletion";DEU=Ihr Abonnement ist abgelaufen. Ohne Verlängerung werden wir Ihre Daten in %1 Tagen löschen.;ENU=Your subscription has expired. Unless you renew, we will delete your data in %1 days.';
       ChooseCompanyMsg@1002 : TextConst 'DEU=Wählen Sie ein Unternehmen, das keine Testfirma ist, um Ihren Test zu starten.;ENU=Choose a non-evaluation company to start your trial.';
@@ -43,6 +53,7 @@
       ChangeToPremiumExpNotificationDescTok@1028 : TextConst 'DEU=Eine Benachrichtigung anzeigen, um dem Benutzer vorzuschlagen, zur Premium-Erfahrung zu wechseln.;ENU=Show a notification suggesting the user to change to Premium experience.';
       ChangeToPremiumExpNotificationNameTok@1046 : TextConst 'DEU=Schlägt vor, die Einstellung Erfahrung zu ändern.;ENU=Suggest to change the Experience setting.';
       NoAccessToCompanyErr@1010 : TextConst '@@@="%1 = Company name";DEU=Testunternehmen %1 kann nicht gestartet werden, da Sie keinen Zugriff auf das Unternehmen haben.;ENU=Cannot start trial company %1 because you do not have access to the company.';
+      ContactAPartnerURLTxt@1034 : TextConst '@@@=Locked;DEU="https://go.microsoft.com/fwlink/?linkid=2038439";ENU="https://go.microsoft.com/fwlink/?linkid=2038439"';
 
     LOCAL PROCEDURE CreateAndSendEvaluationNotification@10();
     VAR
@@ -69,21 +80,65 @@
       TrialNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
       TrialNotification.ADDACTION(
         TrialNotificationLinkTxt,CODEUNIT::"Role Center Notification Mgt.",'TrialNotificationAction');
+      TrialNotification.ADDACTION(
+        TrialNotificationExtendLinkTxt,CODEUNIT::"Role Center Notification Mgt.",'TrialNotificationExtendAction');
       TrialNotification.SEND;
     END;
 
     LOCAL PROCEDURE CreateAndSendTrialSuspendedNotification@70();
     VAR
       TrialSuspendedNotification@1001 : Notification;
-      RemainingDays@1000 : Integer;
     BEGIN
-      RemainingDays := GetLicenseRemainingDays;
       TrialSuspendedNotification.ID := GetTrialSuspendedNotificationId;
-      TrialSuspendedNotification.MESSAGE := STRSUBSTNO(TrialSuspendedNotificationMsg,RemainingDays);
+      TrialSuspendedNotification.MESSAGE := TrialSuspendedNotificationMsg;
       TrialSuspendedNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
       TrialSuspendedNotification.ADDACTION(
-        TrialSuspendedNotificationLinkTxt,CODEUNIT::"Role Center Notification Mgt.",'TrialSuspendedNotificationAction');
+        TrialSuspendedNotificationLinkTxt,
+        CODEUNIT::"Role Center Notification Mgt.",
+        'TrialSuspendedNotificationAction');
+      TrialSuspendedNotification.ADDACTION(
+        TrialSuspendedNotificationExtendLinkTxt,
+        CODEUNIT::"Role Center Notification Mgt.",
+        'TrialSuspendedNotificationExtendAction');
       TrialSuspendedNotification.SEND;
+    END;
+
+    LOCAL PROCEDURE CreateAndSendTrialExtendedNotification@81();
+    VAR
+      TrialExtendedNotification@1000 : Notification;
+      RemainingDays@1001 : Integer;
+    BEGIN
+      RemainingDays := GetLicenseRemainingDays;
+      TrialExtendedNotification.ID := GetTrialExtendedNotificationId;
+      TrialExtendedNotification.MESSAGE := STRSUBSTNO(TrialExtendedNotificationMsg,RemainingDays);
+      TrialExtendedNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
+      TrialExtendedNotification.ADDACTION(
+        TrialExtendedNotificationSubscribeLinkTxt,
+        CODEUNIT::"Role Center Notification Mgt.",
+        'TrialExtendedNotificationSubscribeAction');
+      TrialExtendedNotification.ADDACTION(
+        TrialExtendedNotificationPartnerLinkTxt,
+        CODEUNIT::"Role Center Notification Mgt.",
+        'TrialExtendedNotificationPartnerAction');
+      TrialExtendedNotification.SEND;
+    END;
+
+    LOCAL PROCEDURE CreateAndSendTrialExtendedSuspendedNotification@55();
+    VAR
+      TrialExtendedSuspendedNotification@1001 : Notification;
+    BEGIN
+      TrialExtendedSuspendedNotification.ID := GetTrialExtendedSuspendedNotificationId;
+      TrialExtendedSuspendedNotification.MESSAGE := TrialExtendedSuspendedNotificationMsg;
+      TrialExtendedSuspendedNotification.SCOPE := NOTIFICATIONSCOPE::LocalScope;
+      TrialExtendedSuspendedNotification.ADDACTION(
+        TrialExtendedSuspendedNotificationSubscribeLinkTxt,
+        CODEUNIT::"Role Center Notification Mgt.",
+        'TrialExtendedNotificationSubscribeAction');
+      TrialExtendedSuspendedNotification.ADDACTION(
+        TrialExtendedSuspendedNotificationPartnerLinkTxt,
+        CODEUNIT::"Role Center Notification Mgt.",
+        'TrialExtendedNotificationPartnerAction');
+      TrialExtendedSuspendedNotification.SEND;
     END;
 
     LOCAL PROCEDURE CreateAndSendPaidWarningNotification@26();
@@ -153,6 +208,7 @@
       EvaluationNotification.RECALL;
     END;
 
+    [External]
     PROCEDURE GetEvaluationNotificationId@8() : GUID;
     VAR
       EvaluationNotificationId@1000 : GUID;
@@ -161,6 +217,7 @@
       EXIT(EvaluationNotificationId);
     END;
 
+    [External]
     PROCEDURE GetTrialNotificationId@19() : GUID;
     VAR
       TrialNotificationId@1000 : GUID;
@@ -169,6 +226,7 @@
       EXIT(TrialNotificationId);
     END;
 
+    [External]
     PROCEDURE GetTrialSuspendedNotificationId@63() : GUID;
     VAR
       TrialSuspendedNotificationId@1000 : GUID;
@@ -177,6 +235,25 @@
       EXIT(TrialSuspendedNotificationId);
     END;
 
+    [External]
+    PROCEDURE GetTrialExtendedNotificationId@82() : GUID;
+    VAR
+      TrialExtendedNotificationId@1000 : GUID;
+    BEGIN
+      EVALUATE(TrialExtendedNotificationId,TrialExtendedNotificationIdTxt);
+      EXIT(TrialExtendedNotificationId);
+    END;
+
+    [External]
+    PROCEDURE GetTrialExtendedSuspendedNotificationId@48() : GUID;
+    VAR
+      TrialExtendedSuspendedNotificationId@1000 : GUID;
+    BEGIN
+      EVALUATE(TrialExtendedSuspendedNotificationId,TrialExtendedSuspendedNotificationIdTxt);
+      EXIT(TrialExtendedSuspendedNotificationId);
+    END;
+
+    [External]
     PROCEDURE GetPaidWarningNotificationId@31() : GUID;
     VAR
       PaidWarningNotificationId@1000 : GUID;
@@ -185,6 +262,7 @@
       EXIT(PaidWarningNotificationId);
     END;
 
+    [External]
     PROCEDURE GetPaidSuspendedNotificationId@28() : GUID;
     VAR
       PaidSuspendedNotificationId@1000 : GUID;
@@ -193,6 +271,7 @@
       EXIT(PaidSuspendedNotificationId);
     END;
 
+    [External]
     PROCEDURE GetSandboxNotificationId@36() : GUID;
     VAR
       SandboxNotificationId@1000 : GUID;
@@ -201,6 +280,7 @@
       EXIT(SandboxNotificationId);
     END;
 
+    [External]
     PROCEDURE GetChangeToPremiumExpNotificationId@76() : GUID;
     VAR
       ChangeToPremiumExpNotificationId@1000 : GUID;
@@ -255,7 +335,7 @@
     LOCAL PROCEDURE IsEvaluationNotificationEnabled@24() : Boolean;
     VAR
       RoleCenterNotifications@1000 : Record 1430;
-      ClientTypeManagement@1001 : Codeunit 4;
+      ClientTypeManagement@1001 : Codeunit 4030;
       TenantLicenseState@1002 : Codeunit 2300;
     BEGIN
       IF NOT TenantLicenseState.IsEvaluationMode THEN
@@ -264,7 +344,7 @@
       IF NOT AreNotificationsSupported THEN
         EXIT(FALSE);
 
-      IF ClientTypeManagement.IsDeviceClientType THEN
+      IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
         EXIT(FALSE);
 
       RoleCenterNotifications.Initialize;
@@ -279,8 +359,7 @@
 
     LOCAL PROCEDURE IsTrialNotificationEnabled@12() : Boolean;
     VAR
-      RoleCenterNotifications@1000 : Record 1430;
-      ClientTypeManagement@1001 : Codeunit 4;
+      ClientTypeManagement@1001 : Codeunit 4030;
       TenantLicenseState@1002 : Codeunit 2300;
     BEGIN
       IF NOT TenantLicenseState.IsTrialMode THEN
@@ -289,37 +368,70 @@
       IF NOT AreNotificationsSupported THEN
         EXIT(FALSE);
 
-      IF ClientTypeManagement.IsDeviceClientType THEN
-        EXIT(FALSE);
-
-      IF RoleCenterNotifications.IsFirstLogon THEN
+      IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
         EXIT(FALSE);
 
       IF GetLicenseFullyUsedDays < GetTrialNotificationDaysSinceStart THEN
         EXIT(FALSE);
 
-      EXIT(IsBuyNotificationEnabled);
+      EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE IsTrialSuspendedNotificationEnabled@65() : Boolean;
     VAR
-      RoleCenterNotifications@1000 : Record 1430;
-      ClientTypeManagement@1001 : Codeunit 4;
+      ClientTypeManagement@1001 : Codeunit 4030;
       TenantLicenseState@1002 : Codeunit 2300;
     BEGIN
       IF NOT TenantLicenseState.IsTrialSuspendedMode THEN
         EXIT(FALSE);
 
+      IF TenantLicenseState.IsTrialExtendedSuspendedMode THEN
+        EXIT(FALSE);
+
       IF NOT AreNotificationsSupported THEN
         EXIT(FALSE);
 
-      IF ClientTypeManagement.IsDeviceClientType THEN
+      IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
         EXIT(FALSE);
 
-      IF RoleCenterNotifications.IsFirstLogon THEN
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE IsTrialExtendedNotificationEnabled@54() : Boolean;
+    VAR
+      ClientTypeManagement@1001 : Codeunit 4030;
+      TenantLicenseState@1000 : Codeunit 2300;
+    BEGIN
+      IF NOT TenantLicenseState.IsTrialExtendedMode THEN
         EXIT(FALSE);
 
-      EXIT(IsBuyNotificationEnabled);
+      IF NOT AreNotificationsSupported THEN
+        EXIT(FALSE);
+
+      IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
+        EXIT(FALSE);
+
+      IF GetLicenseFullyUsedDays < GetTrialNotificationDaysSinceStart THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE IsTrialExtendedSuspendedNotificationEnabled@47() : Boolean;
+    VAR
+      TenantLicenseState@1000 : Codeunit 2300;
+      ClientTypeManagement@1001 : Codeunit 4030;
+    BEGIN
+      IF NOT TenantLicenseState.IsTrialExtendedSuspendedMode THEN
+        EXIT(FALSE);
+
+      IF NOT AreNotificationsSupported THEN
+        EXIT(FALSE);
+
+      IF ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone] THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE IsPaidWarningNotificationEnabled@35() : Boolean;
@@ -364,6 +476,8 @@
       ResultEvaluation@1001 : Boolean;
       ResultTrial@1000 : Boolean;
       ResultTrialSuspended@1003 : Boolean;
+      ResultTrialExtended@1008 : Boolean;
+      ResultTrialExtendedSuspended@1009 : Boolean;
       ResultPaidWarning@1005 : Boolean;
       ResultPaidSuspended@1004 : Boolean;
       ResultSandbox@1002 : Boolean;
@@ -373,6 +487,8 @@
       ResultEvaluation := ShowEvaluationNotification;
       ResultTrial := ShowTrialNotification;
       ResultTrialSuspended := ShowTrialSuspendedNotification;
+      ResultTrialExtended := ShowTrialExtendedNotification;
+      ResultTrialExtendedSuspended := ShowTrialExtendedSuspendedNotification;
       ResultPaidWarning := ShowPaidWarningNotification;
       ResultPaidSuspended := ShowPaidSuspendedNotification;
       ResultSandbox := ShowSandboxNotification;
@@ -384,6 +500,7 @@
       EXIT(
         ResultEvaluation OR
         ResultTrial OR ResultTrialSuspended OR
+        ResultTrialExtended OR ResultTrialExtendedSuspended OR
         ResultPaidWarning OR ResultPaidSuspended OR
         ResultSandbox);
     END;
@@ -421,6 +538,26 @@
         EXIT(FALSE);
 
       CreateAndSendTrialSuspendedNotification;
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE ShowTrialExtendedNotification@53() : Boolean;
+    BEGIN
+      IF NOT IsTrialExtendedNotificationEnabled THEN
+        EXIT(FALSE);
+
+      CreateAndSendTrialExtendedNotification;
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE ShowTrialExtendedSuspendedNotification@51() : Boolean;
+    BEGIN
+      IF NOT IsTrialExtendedSuspendedNotificationEnabled THEN
+        EXIT(FALSE);
+
+      CreateAndSendTrialExtendedSuspendedNotification;
       EXIT(TRUE);
     END;
 
@@ -488,9 +625,39 @@
     END;
 
     [External]
+    PROCEDURE TrialNotificationExtendAction@6(TrialNotification@1000 : Notification);
+    BEGIN
+      ExtendTrial;
+    END;
+
+    [External]
     PROCEDURE TrialSuspendedNotificationAction@38(TrialSuspendedNotification@1001 : Notification);
     BEGIN
       BuySubscription;
+    END;
+
+    [External]
+    PROCEDURE TrialSuspendedNotificationExtendAction@57(TrialSuspendedNotification@1000 : Notification);
+    BEGIN
+      ExtendTrial;
+    END;
+
+    [External]
+    PROCEDURE TrialSuspendedNotificationPartnerAction@5(TrialSuspendedNotification@1000 : Notification);
+    BEGIN
+      ContactAPartner;
+    END;
+
+    [External]
+    PROCEDURE TrialExtendedNotificationSubscribeAction@86(TrialExtendedNotification@1000 : Notification);
+    BEGIN
+      BuySubscription;
+    END;
+
+    [External]
+    PROCEDURE TrialExtendedNotificationPartnerAction@88(TrialExtendedNotification@1001 : Notification);
+    BEGIN
+      ContactAPartner;
     END;
 
     [External]
@@ -593,10 +760,22 @@
       SessionSetting.REQUESTSESSIONUPDATE(TRUE)
     END;
 
+    LOCAL PROCEDURE ExtendTrial@60();
+    BEGIN
+      DisableBuyNotification;
+      PAGE.RUN(PAGE::"Extend Trial Wizard");
+    END;
+
     LOCAL PROCEDURE BuySubscription@44();
     BEGIN
       DisableBuyNotification;
       PAGE.RUN(PAGE::"Buy Subscription");
+    END;
+
+    LOCAL PROCEDURE ContactAPartner@64();
+    BEGIN
+      DisableBuyNotification;
+      HYPERLINK(ContactAPartnerURLTxt);
     END;
 
     LOCAL PROCEDURE ClickEvaluationNotification@1();
@@ -606,6 +785,7 @@
       RoleCenterNotifications.SetEvaluationNotificationState(RoleCenterNotifications."Evaluation Notification State"::Clicked);
     END;
 
+    [External]
     PROCEDURE DisableEvaluationNotification@29();
     VAR
       RoleCenterNotifications@1000 : Record 1430;
@@ -613,6 +793,7 @@
       RoleCenterNotifications.SetEvaluationNotificationState(RoleCenterNotifications."Evaluation Notification State"::Disabled);
     END;
 
+    [External]
     PROCEDURE EnableEvaluationNotification@80();
     VAR
       RoleCenterNotifications@1000 : Record 1430;
@@ -620,6 +801,7 @@
       RoleCenterNotifications.SetEvaluationNotificationState(RoleCenterNotifications."Evaluation Notification State"::Enabled);
     END;
 
+    [External]
     PROCEDURE IsEvaluationNotificationClicked@30() : Boolean;
     VAR
       RoleCenterNotifications@1000 : Record 1430;
@@ -627,6 +809,7 @@
       EXIT(RoleCenterNotifications.GetEvaluationNotificationState = RoleCenterNotifications."Evaluation Notification State"::Clicked);
     END;
 
+    [External]
     PROCEDURE DisableBuyNotification@20();
     VAR
       RoleCenterNotifications@1000 : Record 1430;
@@ -634,6 +817,7 @@
       RoleCenterNotifications.SetBuyNotificationState(RoleCenterNotifications."Buy Notification State"::Disabled);
     END;
 
+    [External]
     PROCEDURE EnableBuyNotification@79();
     VAR
       RoleCenterNotifications@1000 : Record 1430;
@@ -648,6 +832,7 @@
       EXIT(RoleCenterNotifications.GetBuyNotificationState <> RoleCenterNotifications."Buy Notification State"::Disabled);
     END;
 
+    [External]
     PROCEDURE DisableSandboxNotification@46(Notification@1000 : Notification);
     VAR
       MyNotifications@1001 : Record 1518;
@@ -656,6 +841,7 @@
         MyNotifications.InsertDefault(GetSandboxNotificationId,SandboxNotificationNameTok,SandboxNotificationDescTok,FALSE);
     END;
 
+    [External]
     PROCEDURE DisableChangeToPremiumExpNotification@66(Notification@1000 : Notification);
     VAR
       MyNotifications@1001 : Record 1518;
@@ -665,46 +851,67 @@
           GetChangeToPremiumExpNotificationId,ChangeToPremiumExpNotificationNameTok,ChangeToPremiumExpNotificationDescTok,FALSE);
     END;
 
+    [External]
     PROCEDURE CompanyNotSelectedMessage@14() : Text;
     BEGIN
       EXIT('');
     END;
 
+    [External]
     PROCEDURE EvaluationNotificationMessage@61() : Text;
     BEGIN
       EXIT(EvaluationNotificationMsg);
     END;
 
+    [External]
     PROCEDURE TrialNotificationMessage@68() : Text;
     BEGIN
       EXIT(TrialNotificationMsg);
     END;
 
+    [External]
     PROCEDURE TrialSuspendedNotificationMessage@71() : Text;
     BEGIN
       EXIT(TrialSuspendedNotificationMsg);
     END;
 
+    [External]
+    PROCEDURE TrialExtendedNotificationMessage@78() : Text;
+    BEGIN
+      EXIT(TrialExtendedNotificationMsg);
+    END;
+
+    [External]
+    PROCEDURE TrialExtendedSuspendedNotificationMessage@69() : Text;
+    BEGIN
+      EXIT(TrialExtendedSuspendedNotificationMsg);
+    END;
+
+    [External]
     PROCEDURE PaidWarningNotificationMessage@74() : Text;
     BEGIN
       EXIT(PaidWarningNotificationMsg);
     END;
 
+    [External]
     PROCEDURE PaidSuspendedNotificationMessage@75() : Text;
     BEGIN
       EXIT(PaidSuspendedNotificationMsg);
     END;
 
+    [External]
     PROCEDURE SandboxNotificationMessage@15() : Text;
     BEGIN
       EXIT(SandboxNotificationMsg);
     END;
 
+    [External]
     PROCEDURE ChangeToPremiumExpNotificationMessage@49() : Text;
     BEGIN
       EXIT(ChangeToPremiumExpNotificationMsg);
     END;
 
+    [External]
     PROCEDURE ChangeToPremiumExpURL@59(Notification@1000 : Notification);
     BEGIN
       HYPERLINK(ChangeToPremiumExpURLTxt);

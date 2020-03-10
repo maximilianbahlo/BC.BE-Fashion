@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     SourceTable=Table1205;
     PageType=List;
     UsageCategory=History;
+    AdditionalSearchTermsML=[DEU=Zahlungsdateiexport,Bankdateiexport,Zahlungsdatei erneut exportieren,Zahlungshistorie;
+                             ENU=payment file export,bank file export,re-export payment file,payment history];
     ActionList=ACTIONS
     {
       { 11      ;    ;ActionContainer;
@@ -132,10 +134,12 @@
                 ContainerType=FactBoxArea }
 
     { 9   ;1   ;Part      ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
     { 10  ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
                 PartType=System;
                 SystemPartID=RecordLinks }
 

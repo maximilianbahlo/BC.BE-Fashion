@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -93,8 +93,8 @@
     { 18  ;2   ;Field     ;
                 CaptionML=[DEU=Verfügbarkeitssaldo;
                            ENU=Projected Available Balance];
-                ToolTipML=[DEU=Gibt die Artikelverfügbarkeit an. Die Menge beinhaltet alle bekannten Angebote und Nachfragen, jedoch nicht den voraussichtlichen Bedarf aus der Absatzplanung oder aus Rahmenaufträgen oder vorgeschlagenen Lieferungen aus Planungs- oder Bestellvorschlägen.;
-                           ENU=Specifies the item's availability. This quantity includes all known supply and demand but does not include anticipated demand from production forecasts or blanket sales orders or suggested supplies from planning or requisition worksheets.];
+                ToolTipML=[DEU=Gibt die Artikelverfügbarkeit an. Die Menge beinhaltet alle bekannten Angebote und Nachfragen, jedoch nicht den voraussichtlichen Bedarf aus der Bedarfsplanung oder aus Rahmenaufträgen oder vorgeschlagenen Lieferungen aus Planungs- oder Bestellvorschlägen.;
+                           ENU=Specifies the item's availability. This quantity includes all known supply and demand but does not include anticipated demand from demand forecasts or blanket sales orders or suggested supplies from planning or requisition worksheets.];
                 ApplicationArea=#Planning;
                 DecimalPlaces=0:5;
                 SourceExpr=ProjAvailableBalance;

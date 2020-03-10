@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -95,6 +95,14 @@
     { 23  ;   ;Uninvoiced Bookings ;Integer       ;CaptionML=[DEU=Nicht fakturierte Bookings;
                                                               ENU=Uninvoiced Bookings];
                                                    Editable=No }
+    { 24  ;   ;Coupled Data Synch Errors;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("CRM Integration Record" WHERE (Skipped=CONST(Yes)));
+                                                   CaptionML=[DEU=Gekoppelte Datensynchronisierungsfehler;
+                                                              ENU=Coupled Data Synch Errors] }
+    { 25  ;   ;CDS Integration Errors;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Integration Synch. Job Errors");
+                                                   CaptionML=[DEU=CDS-Integrationsfehler;
+                                                              ENU=CDS Integration Errors] }
   }
   KEYS
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 18      ;1   ;Action    ;
+                      Name=ShowDetails;
                       CaptionML=[DEU=D&etails anzeigen;
                                  ENU=&Show Details];
                       ToolTipML=[DEU=Zeigen Sie mehr Details für den ausgewählten Datensatz an.;
@@ -73,11 +74,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

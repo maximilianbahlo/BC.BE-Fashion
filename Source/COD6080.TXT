@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
       ServPriceGrSetup@1006 : Record 6081;
       ServLinePriceAdjmt@1001 : Record 6084;
       ServLine@1002 : Record 5902;
+      ConfirmManagement@1003 : Codeunit 27;
       ServPriceAdjmtForm@1004 : Page 6084;
     BEGIN
       ServItemLine.TESTFIELD("Service Price Group Code");
@@ -57,7 +58,7 @@
           ERROR(Text004,ServItemLine.TABLECAPTION,ServItemLine."Line No.");
 
         IF NOT ServPriceGrSetup."Include Discounts" THEN
-          IF NOT CONFIRM(Text003,FALSE) THEN
+          IF NOT ConfirmManagement.ConfirmProcess(Text003,TRUE) THEN
             EXIT;
         REPEAT
           IF LineWithinFilter(ServLine,ServItemLine."Serv. Price Adjmt. Gr. Code") AND
@@ -108,7 +109,7 @@
         ServPriceAdjmtForm.SetVars(ServPriceGrSetup.Amount,ServPriceGrSetup."Include VAT");
         ServPriceAdjmtForm.SETTABLEVIEW(ServLinePriceAdjmt);
         IF ServPriceAdjmtForm.RUNMODAL = ACTION::OK THEN
-          IF CONFIRM(Text002,FALSE) THEN
+          IF ConfirmManagement.ConfirmProcess(Text002,TRUE) THEN
             PerformAdjustment(ServLinePriceAdjmt,ServPriceGrSetup."Include VAT");
         WITH ServLinePriceAdjmt DO BEGIN
           RESET;
@@ -125,9 +126,10 @@
     [External]
     PROCEDURE AdjustLines@1(ServLinePriceAdjmt@1000 : Record 6084;ServPriceGrSetup@1003 : Record 6081);
     VAR
+      ConfirmManagement@1001 : Codeunit 27;
       TotalAmount@1004 : Decimal;
     BEGIN
-      IF NOT CONFIRM(Text008,FALSE) THEN
+      IF NOT ConfirmManagement.ConfirmProcess(Text008,TRUE) THEN
         EXIT;
       WITH ServLinePriceAdjmt DO
         IF ServPriceGrSetup."Adjustment Type" = ServPriceGrSetup."Adjustment Type"::Fixed THEN

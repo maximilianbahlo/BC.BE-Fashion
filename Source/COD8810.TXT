@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
     VAR
       ReportSelections@1001 : Record 77;
       CustomLayoutReporting@1000 : Codeunit 8800;
-      StatementFileNameTxt@1002 : TextConst '@@@=Shortened form of ''Customer Statement'';DEU=Kontoauszug;ENU=Statement';
+      StatementFileNameTxt@1002 : TextConst '@@@=Shortened form of ''Customer Statement'';DEU=Auszug;ENU=Statement';
 
     BEGIN
     {

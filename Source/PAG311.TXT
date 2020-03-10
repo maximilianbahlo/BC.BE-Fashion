@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -76,7 +76,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Testbericht;
                                  ENU=Checklist Report];
-                      ToolTipML=DEU=Prüfen der Intrastat-Buch.-Blattzeilen;
+                      ToolTipML=[DEU=Überprüfen Sie einen Testbericht, mit dem Sie die Inhalte des Intrastat Buch.-Blattes prüfen können, bevor Sie die Stapelverarbeitung "Intrastat - Diskette" verwenden.;
+                                 ENU=Review a checklist that you can use to check the contents of the Intrastat journal before you use the Intrastat - Disk Tax Auth batch job.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -106,7 +107,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Datei erstellen;
                                  ENU=Create File];
-                      ToolTipML=DEU=Erstellen der Intrastat-Berichtsdatei;
+                      ToolTipML=[DEU=Erstellen der Intrastat-Berichtsdatei;
+                                 ENU=Create the Intrastat reporting file.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -121,6 +123,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Diskette Etiketten;
                                  ENU=Disk Labels];
+                      ToolTipML=[DEU=Zeigt die Etiketten für die Disketten des Intrastat-Berichts an. Das Etikett beinhaltet die notwendigen Prüfdaten, um zu vergleichen, ob die Daten auf der Diskette fehlerfrei sind.;
+                                 ENU=View the labels for the disks of the intrastat report. The label contains necessary test data in order to compare if data of the disk are accurate.];
                       ApplicationArea=#Basic,#Suite;
                       Image=Description;
                       OnAction=BEGIN
@@ -132,7 +136,8 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=&Posten holen;
                                  ENU=&Get Entries];
-                      ToolTipML=DEU=Schlägt Intrastat-Transaktionen für den Bericht vor und füllt das Intrastat Buch.-Blatt aus.;
+                      ToolTipML=[DEU=Fügt Artikelposten ein, die für Intrastat-Berichte bereit sind.;
+                                 ENU=Insert item ledger entries that are ready for Intrastat reporting.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -382,11 +387,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -399,7 +406,7 @@
       ReportPrint@1002 : Codeunit 228;
       IntraJnlManagement@1003 : Codeunit 350;
       DocPrint@1140000 : Codeunit 229;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       StatisticalValue@1004 : Decimal;
       TotalStatisticalValue@1005 : Decimal;
       CurrentJnlBatchName@1006 : Code[10];

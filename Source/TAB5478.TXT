@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -44,7 +44,7 @@
                                                               ENU=No.] }
     { 10  ;   ;Expected Receipt Date;Date         ;CaptionML=[DEU=Erwartetes Wareneingangsdatum;
                                                               ENU=Expected Receipt Date] }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
@@ -114,6 +114,8 @@
                                                               ENU=Unit of Measure Code] }
     { 8000;   ;Document Id         ;GUID          ;CaptionML=[DEU=Beleg-ID;
                                                               ENU=Document Id] }
+    { 8001;   ;Id                  ;Text50        ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
     { 9020;   ;Tax Code            ;Code50        ;CaptionML=[DEU=Steuercode;
                                                               ENU=Tax Code] }
     { 9021;   ;Tax Amount          ;Decimal       ;CaptionML=[DEU=Steuerbetrag;
@@ -131,14 +133,16 @@
                                                    OptionCaptionML=[DEU=Kommentar,Sachkonto,Artikel,Ressource,Anlage,Zu-/Abschlag;
                                                                     ENU=Comment,Account,Item,Resource,Fixed Asset,Charge];
                                                    OptionString=Comment,Account,Item,Resource,Fixed Asset,Charge }
-    { 9030;   ;Item Id             ;GUID          ;OnValidate=BEGIN
+    { 9030;   ;Item Id             ;GUID          ;TableRelation=Item.Id;
+                                                   OnValidate=BEGIN
                                                                 VALIDATE(Type,Type::Item);
                                                                 UpdateNo;
                                                               END;
 
                                                    CaptionML=[DEU=Artikel-ID;
                                                               ENU=Item Id] }
-    { 9031;   ;Account Id          ;GUID          ;OnValidate=BEGIN
+    { 9031;   ;Account Id          ;GUID          ;TableRelation="G/L Account".Id;
+                                                   OnValidate=BEGIN
                                                                 VALIDATE(Type,Type::"G/L Account");
                                                                 UpdateNo;
                                                               END;
@@ -168,6 +172,7 @@
   KEYS
   {
     {    ;Document Id,Line No.                    ;Clustered=Yes }
+    {    ;Id                                       }
   }
   FIELDGROUPS
   {
@@ -175,6 +180,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE UpdateItemId@1();
     VAR
       Item@1000 : Record 27;
@@ -190,6 +196,7 @@
       "Item Id" := Item.Id;
     END;
 
+    [External]
     PROCEDURE UpdateAccountId@12();
     VAR
       GLAccount@1000 : Record 15;
@@ -205,6 +212,7 @@
       "Account Id" := GLAccount.Id;
     END;
 
+    [External]
     PROCEDURE UpdateNo@5();
     VAR
       Item@1001 : Record 27;
@@ -236,6 +244,7 @@
       "API Type" := Type;
     END;
 
+    [External]
     PROCEDURE UpdateReferencedRecordIds@2();
     BEGIN
       UpdateItemId;

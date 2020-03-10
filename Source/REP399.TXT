@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -456,8 +456,8 @@
       PaidAmount@1046 : Decimal;
       AppliedDebitAmounts@1048 : Decimal;
       VendorTotal@1052 : Decimal;
-      VendorAddr@1035 : ARRAY [8] OF Text[50];
-      CompanyAddr@1034 : ARRAY [8] OF Text[50];
+      VendorAddr@1035 : ARRAY [8] OF Text[100];
+      CompanyAddr@1034 : ARRAY [8] OF Text[100];
       CheckNo@1033 : Code[20];
       RemittanceAdviceCaptionLbl@1888 : TextConst 'DEU=Rimesseavis;ENU=Remittance Advice';
       PhoneNoCaptionLbl@2122 : TextConst 'DEU=Telefonnr.;ENU=Phone No.';

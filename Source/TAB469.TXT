@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -95,6 +95,7 @@
   KEYS
   {
     {    ;Id                                      ;Clustered=Yes }
+    {    ;WF Definition Id,Enabled                 }
   }
   FIELDGROUPS
   {
@@ -109,6 +110,7 @@
       JSONManagement@1006 : Codeunit 5459;
       UnableToParseJsonArrayErr@1001 : TextConst '@@@="%1=conditions property name";DEU="""%1"" konnte nicht analysiert werden, da es sich nicht um ein gültiges JSON-Array handelt.";ENU=Unable to parse ''%1'' because it was not a valid JSON array.';
 
+    [External]
     PROCEDURE SetConditions@5(ConditionsTxt@1000 : Text);
     VAR
       StreamOutObj@1001 : OutStream;
@@ -119,6 +121,7 @@
       StreamOutObj.WRITETEXT(ConditionsTxt);
     END;
 
+    [External]
     PROCEDURE SetNotificationUrl@6(NotificationURLTxt@1001 : Text);
     VAR
       StreamOutObj@1000 : OutStream;
@@ -129,6 +132,7 @@
       StreamOutObj.WRITETEXT(NotificationURLTxt);
     END;
 
+    [External]
     PROCEDURE GetConditions@4() ConditionsText : Text;
     VAR
       ReadStream@1000 : InStream;
@@ -138,6 +142,7 @@
       ReadStream.READTEXT(ConditionsText);
     END;
 
+    [External]
     PROCEDURE GetNotificationUrl@2() NotificationUrlText : Text;
     VAR
       ReadStream@1000 : InStream;
@@ -199,6 +204,7 @@
       EnableWorkflow(WorkflowWebhookSubscriptionRec."WF Definition Id");
     END;
 
+    [Internal]
     PROCEDURE CreateEventConditions@1(ConditionsTxt@1000 : Text;EventCode@1015 : Code[128]) : Text;
     VAR
       WorkflowEventHandling@1013 : Codeunit 1520;
@@ -284,7 +290,7 @@
 
     LOCAL PROCEDURE AddEventConditionsWrapper@8(ConditionsPropertyName@1000 : Text;ConditionsObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";SourcePageNo@1005 : Integer;VAR EventConditions@1003 : FilterPageBuilder;VAR ConditionsCount@1001 : Integer);
     VAR
-      ConditionsCollection@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      ConditionsCollection@1004 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JToken";
     BEGIN
       IF ConditionsObject.TryGetValue(ConditionsPropertyName,ConditionsCollection) THEN BEGIN
         IF NOT TryInitializeCollection(ConditionsCollection) THEN
@@ -295,7 +301,7 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TryInitializeCollection@20(VAR ConditionsCollection@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject");
+    LOCAL PROCEDURE TryInitializeCollection@20(VAR ConditionsCollection@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JToken");
     BEGIN
       JSONManagement.InitializeCollectionFromJArray(ConditionsCollection);
       // need to do some action on the collection to check if it is of Collection type
@@ -309,9 +315,9 @@
       PageControlField@1006 : Record 2000000192;
       RecRef@1003 : RecordRef;
       FieldRef@1002 : FieldRef;
-      ConditionName@1010 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      ConditionName@1010 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JToken";
       Condition@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
-      ConditionValue@1007 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      ConditionValue@1007 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JToken";
       FieldId@1004 : Integer;
       tableNo@1009 : Integer;
     BEGIN
@@ -374,6 +380,7 @@
       ERROR(Description);
     END;
 
+    [External]
     PROCEDURE GetPageName@58(PageId@1000 : Integer) : Text;
     VAR
       AllObj@1001 : Record 2000000038;
@@ -384,21 +391,25 @@
       EXIT(AllObj."Object Name");
     END;
 
+    [External]
     PROCEDURE GetUnableToParseEncodingErr@10() : Text;
     BEGIN
       EXIT(UnableToParseEncodingErr);
     END;
 
+    [External]
     PROCEDURE GetUnableToParseInvalidJsonErr@13() : Text;
     BEGIN
       EXIT(UnableToParseInvalidJsonErr);
     END;
 
+    [External]
     PROCEDURE GetNoControlOnPageErr@14() : Text;
     BEGIN
       EXIT(NoControlOnPageErr);
     END;
 
+    [External]
     PROCEDURE GetUnableToParseJsonArrayErr@15() : Text;
     BEGIN
       EXIT(UnableToParseJsonArrayErr);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -138,6 +138,7 @@
     VAR
       JobLogEntryNo@1000 : Integer;
 
+    [External]
     PROCEDURE FindFilteredRec@63(RecordRef@1001 : RecordRef;VAR OutOfMapFilter@1002 : Boolean) Found : Boolean;
     VAR
       OutlookSynchNAVMgt@1000 : Codeunit 5301;
@@ -176,6 +177,7 @@
       EXIT(FINDFIRST);
     END;
 
+    [External]
     PROCEDURE IsFullSynch@27() : Boolean;
     BEGIN
       EXIT("Full Sync is Running" AND "Delete After Synchronization");
@@ -199,6 +201,7 @@
       EXIT(IntegrationTableMapping.Direction);
     END;
 
+    [External]
     PROCEDURE GetJobLogEntryNo@26() : Integer;
     BEGIN
       EXIT(JobLogEntryNo)
@@ -299,11 +302,13 @@
       END;
     END;
 
+    [External]
     PROCEDURE SetJobLogEntryNo@25(NewJobLogEntryNo@1000 : Integer);
     BEGIN
       JobLogEntryNo := NewJobLogEntryNo;
     END;
 
+    [External]
     PROCEDURE ShowLog@24(JobIDFilter@1001 : Text);
     VAR
       IntegrationSynchJob@1000 : Record 5338;
@@ -390,6 +395,7 @@
         RecordRef.SETVIEW(TableFilter);
     END;
 
+    [External]
     PROCEDURE CopyModifiedOnFilters@28(FromIntegrationTableMapping@1000 : Record 5335);
     BEGIN
       "Synch. Modified On Filter" := FromIntegrationTableMapping."Synch. Modified On Filter";

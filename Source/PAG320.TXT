@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,OPP12.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -19,9 +19,6 @@
 
     OnOpenPage=BEGIN
                  VATStmtManagement.OpenStmtBatch(Rec);
-                 // gbedv TAX ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv TAX ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -58,7 +55,7 @@
       { 3       ;    ;ActionContainer;
                       ActionContainerType=Reports }
       { 5       ;1   ;Action    ;
-                      CaptionML=[DEU=EU-Verkaufsübersicht;
+                      CaptionML=[DEU=Zusammenfassende Meldung;
                                  ENU=EC Sales List];
                       ToolTipML=[DEU=Zeigen Sie eine Übersicht über Ihre Verkäufe an andere EU-Länder/-Regionen an, drucken oder speichern Sie sie. Sie können diese Informationen bei der Berichterstattung an Zoll- und Steuerbehörden nutzen.;
                                  ENU=View, print, or save an overview of your sales to other EU countries/regions. You can use the information when you report to the customs and tax authorities.];
@@ -87,27 +84,17 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
-    { 1140000;2;Field     ;
-                ToolTipML=[DEU=Legt fest, dass ein MwSt.-Abrechnungsname für die Berechnung der Steuer und Bemessungsgrundlagen für die Kennzahlen verwendet wird, die von der Steuerbehörde benötigt werden.;
-                           ENU=Specifies that a VAT Statement Name is used for the calculation of the tax and base amounts for the key figures required by the tax authority.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Sales VAT Adv. Notification" }
-
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr=Affiliation;
-                Visible=OPplusTaxEnabled;
-                Enabled=OPplusTaxEnabled }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -118,8 +105,6 @@
     VAR
       ReportPrint@1000 : Codeunit 228;
       VATStmtManagement@1001 : Codeunit 340;
-      "+++OPplus+++"@5157805 : Integer;
-      OPplusTAXEnabled@5157804 : Boolean INDATASET;
 
     LOCAL PROCEDURE DataCaption@1() : Text[250];
     VAR
@@ -132,30 +117,7 @@
               EXIT(VATStmtTmpl.Name + ' ' + VATStmtTmpl.Description);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv TAX ------------------------------------------------- BEGIN
-      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
-      // gbedv TAX ------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      AFF  01.11.08   Affiliation VAT Statement
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

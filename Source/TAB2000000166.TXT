@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
@@ -27,7 +27,7 @@
                                                               ENU=Role Name] }
     { 4   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
                                                               ENU=Object Type];
-                                                   OptionCaptionML=[DEU=Tabellendaten,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,System;
+                                                   OptionCaptionML=[DEU=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System;
                                                                     ENU=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System];
                                                    OptionString=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System }
     { 5   ;   ;Object ID           ;Integer       ;TableRelation=IF (Object Type=CONST(Table Data)) AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table))

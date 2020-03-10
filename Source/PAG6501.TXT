@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
     SaveValues=Yes;
     SourceTable=Table32;
     PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Posten;
+                                ENU=New,Process,Report,Entry];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -32,7 +34,9 @@
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
                                   Serial No.=FIELD(Serial No.);
-                      Image=SNInfo }
+                      Promoted=Yes;
+                      Image=SNInfo;
+                      PromotedCategory=Category4 }
       { 42      ;2   ;Action    ;
                       CaptionML=[DEU=Chargennr.-Informationskarte;
                                  ENU=Lot No. Information Card];
@@ -43,7 +47,9 @@
                       RunPageLink=Item No.=FIELD(Item No.),
                                   Variant Code=FIELD(Variant Code),
                                   Lot No.=FIELD(Lot No.);
-                      Image=LotInfo }
+                      Promoted=Yes;
+                      Image=LotInfo;
+                      PromotedCategory=Category4 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 39      ;1   ;Action    ;
@@ -54,7 +60,7 @@
                       ApplicationArea=#ItemTracking;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  Navigate.SetDoc("Posting Date","Document No.");
                                  Navigate.RUN;
@@ -161,11 +167,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

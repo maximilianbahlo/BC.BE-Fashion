@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.01,NAVDE13.01;
+    Version List=NAVDACH14.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -46,7 +46,10 @@
                                  WHERE(Country/Region Code=FILTER(<>''));
                OnPreDataItem=BEGIN
                                COPYFILTERS("VAT Entry");
-                               CurrReport.CREATETOTALS(SalesToCust,PurchFromVend,TotalSalesToCust,TotalPurchFromVend);
+                               CLEAR(SalesToCust);
+                               CLEAR(PurchFromVend);
+                               CLEAR(TotalSalesToCust);
+                               CLEAR(TotalPurchFromVend);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -151,7 +154,6 @@
                                  WHERE(Country/Region Code=FILTER(<>''));
                OnPreDataItem=BEGIN
                                COPYFILTERS("VAT Entry");
-                               CurrReport.CREATETOTALS(SalesToCust,PurchFromVend,TotalSalesToCust,TotalPurchFromVend);
                              END;
 
                OnAfterGetRecord=BEGIN

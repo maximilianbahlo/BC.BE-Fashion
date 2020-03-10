@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -79,7 +79,7 @@
                                   IF IntrastatJnlLine2.FINDFIRST THEN
                                     CurrReport.SKIP;
 
-                                  IF NOT HasCrossedBorder("Item Ledger Entry") OR IsService("Item Ledger Entry") THEN
+                                  IF NOT HasCrossedBorder("Item Ledger Entry") OR IsService("Item Ledger Entry") OR IsServiceItem("Item No.") THEN
                                     CurrReport.SKIP;
                                   IF "Entry Type" IN ["Entry Type"::Sale,"Entry Type"::Purchase] THEN BEGIN
                                     ItemLedgEntry.RESET;
@@ -317,6 +317,7 @@
       SkipZeroAmounts@1016 : Boolean;
       ShowItemCharges@1025 : Boolean;
 
+    [External]
     PROCEDURE SetIntrastatJnlLine@1(NewIntrastatJnlLine@1000 : Record 263);
     BEGIN
       IntrastatJnlLine := NewIntrastatJnlLine;
@@ -393,6 +394,7 @@
         "Entry/Exit Point" := "Job Ledger Entry"."Entry/Exit Point";
         Area := "Job Ledger Entry".Area;
         "Transaction Specification" := "Job Ledger Entry"."Transaction Specification";
+        "Shpt. Method Code" := "Job Ledger Entry"."Shpt. Method Code";
 
         IF IntrastatJnlBatch."Amounts in Add. Currency" THEN
           Amount := ROUND(ABS(Amount),Currency."Amount Rounding Precision")
@@ -576,10 +578,7 @@
         "Transaction Specification" := "Item Ledger Entry"."Transaction Specification";
         Amount := ROUND(ABS("Value Entry"."Sales Amount (Actual)"),1);
 
-        IF Quantity < 0 THEN
-          Type := Type::Shipment
-        ELSE
-          Type := Type::Receipt;
+        SetJnlLineType(IntrastatJnlLine,"Value Entry"."Document Type");
 
         IF ("Country/Region Code" = '') OR
            ("Country/Region Code" = CompanyInfo."Country/Region Code")
@@ -808,6 +807,14 @@
       EXIT(FALSE);
     END;
 
+    LOCAL PROCEDURE IsServiceItem@16(ItemNo@1000 : Code[20]) : Boolean;
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      EXIT(Item.GET(ItemNo) AND (Item.Type = Item.Type::Service));
+    END;
+
+    [External]
     PROCEDURE InitializeRequest@10(NewStartDate@1000 : Date;NewEndDate@1001 : Date;NewIndirectCostPctReq@1002 : Decimal);
     BEGIN
       StartDate := NewStartDate;
@@ -845,6 +852,22 @@
             Location.GET(ItemLedgerEntry."Location Code");
             "Country/Region Code" := Location."Country/Region Code"
           END;
+    END;
+
+    LOCAL PROCEDURE SetJnlLineType@12(VAR IntrastatJnlLine@1000 : Record 263;ValueEntryDocumentType@1001 : Option);
+    BEGIN
+      WITH IntrastatJnlLine DO
+        IF Quantity < 0 THEN BEGIN
+          IF ValueEntryDocumentType = "Value Entry"."Document Type"::"Sales Credit Memo" THEN
+            Type := Type::Receipt
+          ELSE
+            Type := Type::Shipment
+        END ELSE BEGIN
+          IF ValueEntryDocumentType = "Value Entry"."Document Type"::"Purchase Credit Memo" THEN
+            Type := Type::Shipment
+          ELSE
+            Type := Type::Receipt;
+        END;
     END;
 
     [Integration]

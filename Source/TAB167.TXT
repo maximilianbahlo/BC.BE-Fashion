@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -88,6 +88,7 @@
 
     OnRename=BEGIN
                UpdateJobNoInReservationEntries;
+               DimMgt.RenameDefaultDim(DATABASE::Job,xRec."No.","No.");
                "Last Date Modified" := TODAY;
              END;
 
@@ -109,9 +110,9 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Search Description  ;Code50        ;CaptionML=[DEU=Suchbegriff;
+    { 2   ;   ;Search Description  ;Code100       ;CaptionML=[DEU=Suchbegriff;
                                                               ENU=Search Description] }
-    { 3   ;   ;Description         ;Text50        ;OnValidate=BEGIN
+    { 3   ;   ;Description         ;Text100       ;OnValidate=BEGIN
                                                                 IF ("Search Description" = UPPERCASE(xRec.Description)) OR ("Search Description" = '') THEN
                                                                   "Search Description" := Description;
                                                               END;
@@ -245,12 +246,14 @@
                                                               ENU=Scheduled Res. Gr. Qty.];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 57  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+    { 57  ;   ;Picture             ;BLOB          ;ObsoleteState=Pending;
+                                                   ObsoleteReason=Replaced by Image field;
+                                                   CaptionML=[DEU=Bild;
                                                               ENU=Picture];
                                                    SubType=Bitmap }
-    { 58  ;   ;Bill-to Name        ;Text50        ;CaptionML=[DEU=Rech. an Name;
+    { 58  ;   ;Bill-to Name        ;Text100       ;CaptionML=[DEU=Rech. an Name;
                                                               ENU=Bill-to Name] }
-    { 59  ;   ;Bill-to Address     ;Text50        ;CaptionML=[DEU=Rech. an Adresse;
+    { 59  ;   ;Bill-to Address     ;Text100       ;CaptionML=[DEU=Rech. an Adresse;
                                                               ENU=Bill-to Address] }
     { 60  ;   ;Bill-to Address 2   ;Text50        ;CaptionML=[DEU=Rech. an Adresse 2;
                                                               ENU=Bill-to Address 2] }
@@ -260,6 +263,10 @@
                                                                 PostCode.ValidateCity(
                                                                   "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode("Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -275,6 +282,10 @@
                                                                   "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode("Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code");
+                                                            END;
+
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Rech. an PLZ-Code;
@@ -284,6 +295,11 @@
                                                               ENU=No. Series];
                                                    Editable=No }
     { 67  ;   ;Bill-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(
+                                                                  "Bill-to City","Bill-to Post Code","Bill-to County","Bill-to Country/Region Code",xRec."Bill-to Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Rech. an Länder-/Regionscode;
                                                               ENU=Bill-to Country/Region Code];
                                                    Editable=Yes }
@@ -327,7 +343,8 @@
                                                                     CurrencyUpdatePurchLines;
                                                                   END ELSE
                                                                     ERROR(AssociatedEntriesExistErr,FIELDCAPTION("Currency Code"),TABLECAPTION);
-                                                                CurrencyCheck;
+                                                                IF "Currency Code" <> '' THEN
+                                                                  VALIDATE("Invoice Currency Code",'');
                                                               END;
 
                                                    CaptionML=[DEU=Währungscode;
@@ -372,7 +389,7 @@
                                                    AccessByPermission=TableData 5050=R;
                                                    CaptionML=[DEU=Rech. an Kontaktnr.;
                                                               ENU=Bill-to Contact No.] }
-    { 1003;   ;Bill-to Contact     ;Text50        ;CaptionML=[DEU=Rech. an Kontakt;
+    { 1003;   ;Bill-to Contact     ;Text100       ;CaptionML=[DEU=Rech. an Kontakt;
                                                               ENU=Bill-to Contact] }
     { 1004;   ;Planning Date Filter;Date          ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Planungsdatumsfilter;
@@ -409,7 +426,8 @@
                                                    Editable=No }
     { 1011;   ;Invoice Currency Code;Code10       ;TableRelation=Currency;
                                                    OnValidate=BEGIN
-                                                                CurrencyCheck;
+                                                                IF "Invoice Currency Code" <> '' THEN
+                                                                  VALIDATE("Currency Code",'');
                                                               END;
 
                                                    CaptionML=[DEU=Währungscode Rechnung;
@@ -656,7 +674,6 @@
       UpdateJobTaskDimQst@1026 : TextConst 'DEU=Sie haben eine Dimension geändert.\\Möchten Sie die Zeilen aktualisieren?;ENU=You have changed a dimension.\\Do you want to update the lines?';
       DocTxt@1027 : TextConst 'DEU=Projektangebot;ENU=Job Quote';
       RunWIPFunctionsQst@1028 : TextConst '@@@="%1 = The name of the Job Calculate WIP report";DEU=Führen Sie die Funktion %1 aus, um Abschlussposten für dieses Projekt zu erstellen. \Möchten Sie diese Funktion jetzt ausführen?;ENU=You must run the %1 function to create completion entries for this job. \Do you want to run this function now?';
-      DifferentCurrenciesErr@1022 : TextConst 'DEU=Sie können ein Projekt nicht in verschiedenen Währungen planen und fakturieren.;ENU=You cannot plan and invoice a job in different currencies.';
 
     [External]
     PROCEDURE AssistEdit@2(OldJob@1000 : Record 167) : Boolean;
@@ -776,8 +793,7 @@
         "Bill-to Country/Region Code" := Cust."Country/Region Code";
         "Invoice Currency Code" := Cust."Currency Code";
         IF "Invoice Currency Code" <> '' THEN
-          IF "Currency Code" <> "Invoice Currency Code" THEN
-            "Currency Code" := '';
+          VALIDATE("Currency Code",'');
         "Customer Disc. Group" := Cust."Customer Disc. Group";
         "Customer Price Group" := Cust."Customer Price Group";
         "Language Code" := Cust."Language Code";
@@ -867,6 +883,7 @@
       OnAfterChangeJobCompletionStatus(Rec,xRec)
     END;
 
+    [External]
     PROCEDURE DisplayMap@8();
     VAR
       OnlineMapSetup@1001 : Record 800;
@@ -951,35 +968,33 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE CopyDefaultDimensionsFromCustomer@37();
     VAR
       CustDefaultDimension@1001 : Record 352;
       JobDefaultDimension@1002 : Record 352;
     BEGIN
-      IF MODIFY THEN BEGIN
-        JobDefaultDimension.SETRANGE("Table ID",DATABASE::Job);
-        JobDefaultDimension.SETRANGE("No.","No.");
-        JobDefaultDimension.DELETEALL(TRUE);
+      JobDefaultDimension.SETRANGE("Table ID",DATABASE::Job);
+      JobDefaultDimension.SETRANGE("No.","No.");
+      IF JobDefaultDimension.FINDSET THEN
+        REPEAT
+          DimMgt.DefaultDimOnDelete(JobDefaultDimension);
+          JobDefaultDimension.DELETE;
+        UNTIL JobDefaultDimension.NEXT = 0;
 
-        CustDefaultDimension.SETRANGE("Table ID",DATABASE::Customer);
-        CustDefaultDimension.SETRANGE("No.","Bill-to Customer No.");
-        IF CustDefaultDimension.FINDSET THEN
-          REPEAT
-            JobDefaultDimension.INIT;
-            JobDefaultDimension.TRANSFERFIELDS(CustDefaultDimension);
-            JobDefaultDimension."Table ID" := DATABASE::Job;
-            JobDefaultDimension."No." := "No.";
-            JobDefaultDimension.INSERT(TRUE);
-          UNTIL CustDefaultDimension.NEXT = 0;
+      CustDefaultDimension.SETRANGE("Table ID",DATABASE::Customer);
+      CustDefaultDimension.SETRANGE("No.","Bill-to Customer No.");
+      IF CustDefaultDimension.FINDSET THEN
+        REPEAT
+          JobDefaultDimension.INIT;
+          JobDefaultDimension.TRANSFERFIELDS(CustDefaultDimension);
+          JobDefaultDimension."Table ID" := DATABASE::Job;
+          JobDefaultDimension."No." := "No.";
+          JobDefaultDimension.INSERT;
+          DimMgt.DefaultDimOnInsert(JobDefaultDimension);
+        UNTIL CustDefaultDimension.NEXT = 0;
 
-        FIND;
-      END;
-    END;
-
-    PROCEDURE CurrencyCheck@36();
-    BEGIN
-      IF ("Invoice Currency Code" <> "Currency Code") AND ("Invoice Currency Code" <> '') AND ("Currency Code" <> '') THEN
-        ERROR(DifferentCurrenciesErr);
+      DimMgt.UpdateDefaultDim(DATABASE::Job,"No.","Global Dimension 1 Code","Global Dimension 2 Code");
     END;
 
     [External]
@@ -1128,6 +1143,7 @@
         UNTIL MyJob.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE SendRecords@34();
     VAR
       DocumentSendingProfile@1001 : Record 60;
@@ -1158,6 +1174,7 @@
         ReportSelections.Usage::JQ,Rec,FIELDNO("Bill-to Customer No."),ShowRequestForm);
     END;
 
+    [Internal]
     PROCEDURE EmailRecords@31(ShowDialog@1000 : Boolean);
     VAR
       DocumentSendingProfile@1003 : Record 60;
@@ -1167,6 +1184,7 @@
         ReportSelections.Usage::JQ,Rec,FIELDNO("No."),DocTxt,FIELDNO("Bill-to Customer No."),ShowDialog);
     END;
 
+    [External]
     PROCEDURE RecalculateJobWIP@48();
     VAR
       Job@1000 : Record 167;

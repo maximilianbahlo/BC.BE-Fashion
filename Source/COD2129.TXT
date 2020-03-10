@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -45,6 +45,7 @@
       ExportInvoicesSuccessTxt@1027 : TextConst '@@@={Locked};DEU=Export Invoices succeeded.;ENU=Export Invoices succeeded.';
       ExportInvoicesFailedSendingTxt@1029 : TextConst '@@@={Locked};DEU=Export Invoices failed sending.;ENU=Export Invoices failed sending.';
 
+    [Internal]
     PROCEDURE ExportInvoicesToExcelandEmail@2(StartDate@1000 : Date;EndDate@1002 : Date;Email@1012 : Text[80]);
     VAR
       TempEmailItem@1011 : TEMPORARY Record 9500;

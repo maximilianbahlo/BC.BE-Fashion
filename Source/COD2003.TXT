@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,8 @@
       DetailedErrorErr@1017 : TextConst 'DEU="Details: ";ENU="Details: "';
       ErrorResponseTxt@1018 : TextConst '@@@={LOCKED};DEU="Error code: ";ENU="Error code: "';
       AzureMachineLearningLimitReachedErr@1020 : TextConst 'DEU=Das Microsoft Azure Maschine Learning-Limit wurde erreicht. Wenden Sie sich an den Systemadministrator.;ENU=The Microsoft Azure Machine Learning limit has been reached. Please contact your system administrator.';
+      DownloadModelPlotLbl@1021 : TextConst 'DEU=Laden Sie die Modellvisualisierung im PDF-Format herunter.;ENU=Download model visualization in pdf format.';
+      MachineLearningSecretNameTxt@1022 : TextConst '@@@={Locked};DEU=machinelearning;ENU=machinelearning';
 
     [External]
     PROCEDURE DefaultInitialize@17();
@@ -61,19 +63,19 @@
     PROCEDURE InitializeWithKeyVaultCredentials@12(TimeOutSeconds@1000 : Integer);
     VAR
       CortanaIntelligenceUsage@1001 : Record 2003;
-      AzureKeyVaultManagement@1002 : Codeunit 2200;
       LimitType@1003 : Option;
       LimitValue@1004 : Decimal;
     BEGIN
       IF CortanaIntelligenceUsage.GetSingleInstance(CortanaIntelligenceUsage.Service::"Machine Learning") THEN
         IF CortanaIntelligenceUsage."Total Resource Usage" > CortanaIntelligenceUsage."Original Resource Limit" THEN
           ERROR(AzureMachineLearningLimitReachedErr);
-      AzureKeyVaultManagement.GetMachineLearningCredentials(ApiUri,ApiKey,LimitType,LimitValue);
+      GetMachineLearningCredentials(ApiUri,ApiKey,LimitType,LimitValue);
       ApiTimeout := TimeOutSeconds;
       UsingKeyvaultCredentials := TRUE;
       DefaultInitialize;
     END;
 
+    [Internal]
     PROCEDURE SetMessageHandler@7(MessageHandler@1000 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpMessageHandler");
     BEGIN
       AzureMLConnector.SetMessageHandler(MessageHandler);
@@ -176,7 +178,7 @@
       AzureMLConnector.GetOutput(1,1,OutputValue);
       Model := OutputValue;
       AzureMLConnector.GetOutput(1,2,OutputValue);
-      EVALUATE(Quality,OutputValue,9);
+      SYSTEM.EVALUATE(Quality,OutputValue,9);
     END;
 
     [External]
@@ -213,12 +215,47 @@
       TestInitialized;
       AzureMLConnector.AddParameter('method','evaluate');
       AzureMLConnector.AddParameter('model',Model);
-      CreateInput;
+      IF CreateInput THEN BEGIN
+        IF NOT AzureMLConnector.SendToAzureMLInternal(UsingKeyvaultCredentials) THEN
+          ERROR(SomethingWentWrongErr,GetLastDetailedError);
+
+        AzureMLConnector.GetOutput(1,1,OutputValue);
+        SYSTEM.EVALUATE(Quality,OutputValue,9);
+      END;
+    END;
+
+    [External]
+    PROCEDURE PlotModel@22(Model@1000 : Text;Features@1002 : Text;Labels@1003 : Text) : Text;
+    VAR
+      Result@1001 : Text;
+    BEGIN
+      AzureMLConnector.Initialize(ApiKey,ApiUri,ApiTimeout);
+      AzureMLConnector.AddParameter('method','plotmodel');
+      AzureMLConnector.AddParameter('model',Model);
+      IF Features <> '' THEN
+        AzureMLConnector.AddParameter('captions',STRSUBSTNO('"%1"',Features));
+      IF Labels <> '' THEN
+        AzureMLConnector.AddParameter('labels',STRSUBSTNO('"%1"',Labels));
+
+      CreateDummyInput;
+
       IF NOT AzureMLConnector.SendToAzureMLInternal(UsingKeyvaultCredentials) THEN
         ERROR(SomethingWentWrongErr,GetLastDetailedError);
 
-      AzureMLConnector.GetOutput(1,1,OutputValue);
-      EVALUATE(Quality,OutputValue,9);
+      AzureMLConnector.GetOutput(1,1,Result);
+      EXIT(Result);
+    END;
+
+    [External]
+    PROCEDURE DownloadPlot@23(PdfDataBase64@1000 : Text;ModelName@1004 : Text);
+    VAR
+      TempBlob@1002 : TEMPORARY Record 99008535;
+      InStr@1003 : InStream;
+    BEGIN
+      TempBlob.FromBase64String(PdfDataBase64);
+      TempBlob.Blob.CREATEINSTREAM(InStr);
+      ModelName := STRSUBSTNO('%1.pdf',ModelName);
+      DOWNLOADFROMSTREAM(InStr,DownloadModelPlotLbl,'','*.pdf',ModelName);
     END;
 
     [External]
@@ -277,6 +314,7 @@
       EXIT(IsDataSufficientBase(RecRef));
     END;
 
+    [External]
     PROCEDURE IsDataSufficientBase@21(VAR RecRef@1000 : RecordRef) : Boolean;
     VAR
       DataTypeManagement@1001 : Codeunit 701;
@@ -351,7 +389,7 @@
         ERROR(NotInitializedErr);
     END;
 
-    LOCAL PROCEDURE CreateInput@9();
+    LOCAL PROCEDURE CreateInput@9() : Boolean;
     VAR
       DataTypeManagement@1001 : Codeunit 701;
       RecRef@1003 : RecordRef;
@@ -363,28 +401,46 @@
       AzureMLConnector.AddInputColumnName('label');
 
       DataTypeManagement.GetRecordRef(RecordVar,RecRef);
-      IF RecRef.FINDSET THEN
-        REPEAT
-          AzureMLConnector.AddInputRow;
-          FOR ColumnNo := 1 TO MaxNoFeatures DO BEGIN
-            IF ColumnNo <= LastFeatureIndex THEN BEGIN
-              FieldRef := RecRef.FIELD(FeatureNumbers[ColumnNo]);
-              IF FORMAT(FieldRef.CLASS) = 'FlowField' THEN
-                FieldRef.CALCFIELD;
-              AzureMLConnector.AddInputValue(FORMAT(FieldRef.VALUE,0,9));
-              AzureMLConnector.AddParameter(STRSUBSTNO('featuretype%1',ColumnNo),FORMAT(FieldRef.TYPE));
-            END ELSE
-              AzureMLConnector.AddInputValue('');
-          END;
+      IF NOT RecRef.FINDSET THEN
+        EXIT(FALSE);
 
-          FieldRef := RecRef.FIELD(LabelNo);
-          IF FORMAT(FieldRef.CLASS) = 'FlowField' THEN
-            FieldRef.CALCFIELD;
-          AzureMLConnector.AddInputValue(FORMAT(FieldRef.VALUE,0,9));
-          AzureMLConnector.AddParameter('labeltype',FORMAT(FieldRef.TYPE));
-        UNTIL RecRef.NEXT = 0;
+      REPEAT
+        AzureMLConnector.AddInputRow;
+        FOR ColumnNo := 1 TO MaxNoFeatures DO BEGIN
+          IF ColumnNo <= LastFeatureIndex THEN BEGIN
+            FieldRef := RecRef.FIELD(FeatureNumbers[ColumnNo]);
+            IF FORMAT(FieldRef.CLASS) = 'FlowField' THEN
+              FieldRef.CALCFIELD;
+            AzureMLConnector.AddInputValue(FORMAT(FieldRef.VALUE,0,9));
+            AzureMLConnector.AddParameter(STRSUBSTNO('featuretype%1',ColumnNo),FORMAT(FieldRef.TYPE));
+          END ELSE
+            AzureMLConnector.AddInputValue('');
+        END;
+
+        FieldRef := RecRef.FIELD(LabelNo);
+        IF FORMAT(FieldRef.CLASS) = 'FlowField' THEN
+          FieldRef.CALCFIELD;
+        AzureMLConnector.AddInputValue(FORMAT(FieldRef.VALUE,0,9));
+        AzureMLConnector.AddParameter('labeltype',FORMAT(FieldRef.TYPE));
+      UNTIL RecRef.NEXT = 0;
+
+      EXIT(TRUE);
     END;
 
+    LOCAL PROCEDURE CreateDummyInput@24();
+    VAR
+      ColumnNo@1000 : Integer;
+    BEGIN
+      FOR ColumnNo := 1 TO MaxNoFeatures DO
+        AzureMLConnector.AddInputColumnName(STRSUBSTNO('feature%1',ColumnNo));
+      AzureMLConnector.AddInputColumnName('label');
+
+      AzureMLConnector.AddInputRow;
+      FOR ColumnNo := 1 TO MaxNoFeatures + 1 DO
+        AzureMLConnector.AddInputValue('0');
+    END;
+
+    [External]
     PROCEDURE GetParameter@14(Name@1000 : Text) : Text;
     VAR
       ParameterValue@1001 : Text;
@@ -393,6 +449,7 @@
       EXIT(ParameterValue);
     END;
 
+    [External]
     PROCEDURE GetInput@3(RowNo@1000 : Integer;ColumnNo@1001 : Integer) : Text;
     VAR
       InputValue@1002 : Text;
@@ -401,6 +458,7 @@
       EXIT(InputValue);
     END;
 
+    [External]
     PROCEDURE GetInputLength@10() : Integer;
     VAR
       Length@1000 : Integer;
@@ -464,6 +522,15 @@
     PROCEDURE MaxNoFeatures@62() : Integer;
     BEGIN
       EXIT(ARRAYLEN(FeatureNumbers));
+    END;
+
+    [TryFunction]
+    [Internal]
+    PROCEDURE GetMachineLearningCredentials@25(VAR ApiUri@1003 : Text[250];VAR ApiKey@1002 : Text[200];VAR LimitType@1001 : Option;VAR Limit@1000 : Decimal);
+    VAR
+      MachineLearningKeyVaultMgmt@1004 : Codeunit 2004;
+    BEGIN
+      MachineLearningKeyVaultMgmt.GetMachineLearningCredentials(MachineLearningSecretNameTxt,ApiUri,ApiKey,LimitType,Limit);
     END;
 
     [Integration]

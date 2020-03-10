@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,8 @@
 
     OnOpenPage=BEGIN
                  MATRIX_NoOfMatrixColumns := ARRAYLEN(MATRIX_CellData);
+                 IF SelectedDimCode <> '' THEN
+                   SETRANGE(Code,SelectedDimCode);
                END;
 
     OnAfterGetRecord=VAR
@@ -463,6 +465,7 @@
       MATRIX_ColumnCaption@1093 : ARRAY [32] OF Text[1024];
       SeeCombinationsQst@1083 : TextConst 'DEU=Möchten Sie die Liste mit den Werten anzeigen?;ENU=Do you want to see the list of values?';
       Text001@1001 : TextConst 'DEU=Keine Einschränkungen,Eingeschränkt,Blockiert;ENU=No limitations,Limited,Blocked';
+      SelectedDimCode@1004 : Code[20];
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
       Field3Visible@19062679 : Boolean INDATASET;
@@ -502,6 +505,12 @@
       COPYARRAY(MATRIX_ColumnCaption,MatrixColumns1,1);
       COPYARRAY(MatrixRecords,MatrixRecords1,1);
       ShowColumnName := _ShowColumnName;
+    END;
+
+    [External]
+    PROCEDURE SetSelectedDimCode@1(DimCode@1000 : Code[20]);
+    BEGIN
+      SelectedDimCode := DimCode;
     END;
 
     LOCAL PROCEDURE SetLimitations@1095(ColumnID@1009 : Integer);

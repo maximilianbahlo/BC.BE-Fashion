@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
     { 2   ;   ;VAT Report Config. Code;Option     ;TableRelation="VAT Reports Configuration"."VAT Report Type";
                                                    CaptionML=[DEU=MwSt.-Bericht - Konfigurationscode;
                                                               ENU=VAT Report Config. Code];
-                                                   OptionCaptionML=[DEU=EU-Verkaufsliste,MwSt.-Bericht;
+                                                   OptionCaptionML=[DEU=Zusammenfassende Meldung,MwSt.-Bericht;
                                                                     ENU=EC Sales List,VAT Report];
                                                    OptionString=EC Sales List,VAT Report;
                                                    Editable=Yes }
@@ -42,7 +42,7 @@
                                                    Editable=No }
     { 4   ;   ;Row No.             ;Code10        ;CaptionML=[DEU=Rubrikennr.;
                                                               ENU=Row No.] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 6   ;   ;Box No.             ;Text30        ;CaptionML=[DEU=Feldnr.;
                                                               ENU=Box No.] }

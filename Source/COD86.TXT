@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
             SalesCalcDiscountByType@1003 : Codeunit 56;
             RecordLinkManagement@1000 : Codeunit 447;
             ShouldRedistributeInvoiceAmount@1004 : Boolean;
+            IsHandled@1006 : Boolean;
           BEGIN
             OnBeforeOnRun(Rec);
 
@@ -63,14 +64,15 @@
             MoveWonLostOpportunites(Rec,SalesOrderHeader);
 
             ApprovalsMgmt.CopyApprovalEntryQuoteToOrder(RECORDID,SalesOrderHeader."No.",SalesOrderHeader.RECORDID);
-            ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
 
-            OnBeforeDeleteSalesQuote(Rec,SalesOrderHeader);
-
-            DELETELINKS;
-            DELETE;
-
-            SalesQuoteLine.DELETEALL;
+            IsHandled := FALSE;
+            OnBeforeDeleteSalesQuote(Rec,SalesOrderHeader,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
+              DELETELINKS;
+              DELETE;
+              SalesQuoteLine.DELETEALL;
+            END;
 
             IF NOT ShouldRedistributeInvoiceAmount THEN
               SalesCalcDiscountByType.ResetRecalculateInvoiceDisc(SalesOrderHeader);
@@ -91,6 +93,8 @@
 
     LOCAL PROCEDURE CreateSalesHeader@6(SalesHeader@1000 : Record 36;PrepmtPercent@1001 : Decimal);
     BEGIN
+      OnBeforeCreateSalesHeader(SalesHeader);
+
       WITH SalesHeader DO BEGIN
         SalesOrderHeader := SalesHeader;
         SalesOrderHeader."Document Type" := SalesOrderHeader."Document Type"::Order;
@@ -157,6 +161,7 @@
     VAR
       Opp@1001 : Record 5092;
       TempOpportunityEntry@1002 : TEMPORARY Record 5093;
+      ConfirmManagement@1003 : Codeunit 27;
     BEGIN
       Opp.RESET;
       Opp.SETCURRENTKEY("Sales Document Type","Sales Document No.");
@@ -164,7 +169,11 @@
       Opp.SETRANGE("Sales Document No.",SalesHeader."No.");
       Opp.SETRANGE(Status,Opp.Status::"In Progress");
       IF Opp.FINDFIRST THEN BEGIN
-        IF NOT CONFIRM(Text000,TRUE,Opp.TABLECAPTION,Opp."Sales Document Type"::Quote,Opp."Sales Document Type"::Order) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(
+               Text000,Opp.TABLECAPTION,Opp."Sales Document Type"::Quote,
+               Opp."Sales Document Type"::Order),TRUE)
+        THEN
           ERROR('');
         TempOpportunityEntry.DELETEALL;
         TempOpportunityEntry.INIT;
@@ -268,7 +277,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeDeleteSalesQuote@4(VAR QuoteSalesHeader@1000 : Record 36;VAR OrderSalesHeader@1001 : Record 36);
+    LOCAL PROCEDURE OnBeforeCreateSalesHeader@13(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteSalesQuote@4(VAR QuoteSalesHeader@1000 : Record 36;VAR OrderSalesHeader@1001 : Record 36;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

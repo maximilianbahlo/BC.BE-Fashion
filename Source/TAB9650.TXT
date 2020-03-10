@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -210,7 +210,7 @@
         InStream.READ(RdlcTxt);
       END;
 
-      OnAfterReportGetCustomRdlc("Report ID",RdlcTxt);
+      OnAfterReportGetCustomRdlc(ReportID,RdlcTxt);
     END;
 
     PROCEDURE CopyRecord@7() : Code[20];
@@ -240,6 +240,7 @@
       EXIT(Code);
     END;
 
+    [Internal]
     PROCEDURE ImportLayout@6(DefaultFileName@1005 : Text);
     VAR
       TempBlob@1000 : Record 99008535;
@@ -320,12 +321,16 @@
         MESSAGE(ErrorMessage);
     END;
 
+    [Internal]
     PROCEDURE ExportLayout@1(DefaultFileName@1003 : Text;ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;
       FileMgt@1000 : Codeunit 419;
     BEGIN
-      UpdateLayout(TRUE,FALSE); // Don't block on errors (return false) as we in all cases want to have an export file to edit.
+      // Update is needed in case of report layout mismatches word layout
+      // Do not update build-in layout as it is read only
+      IF NOT "Built-In" THEN
+        UpdateLayout(TRUE,FALSE); // Don't block on errors (return false) as we in all cases want to have an export file to edit.
 
       GetLayoutBlob(TempBlob);
       IF NOT TempBlob.Blob.HASVALUE THEN
@@ -442,6 +447,7 @@
       OutStr.WRITETEXT(REPORT.WORDXMLPART("Report ID"));
     END;
 
+    [Internal]
     PROCEDURE ExportSchema@9(DefaultFileName@1003 : Text;ShowFileDialog@1002 : Boolean) : Text;
     VAR
       TempBlob@1001 : Record 99008535;
@@ -481,6 +487,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetWordXmlPart@18(ReportID@1000 : Integer) : Text;
     VAR
       WordXmlPart@1001 : Text;
@@ -503,11 +510,11 @@
       ReportLayoutSelection.SetTempLayoutSelected('');
     END;
 
-    PROCEDURE ApplyUpgrade@5(VAR ReportUpgrade@1007 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.ReportUpgradeSet";VAR ReportChangeLogCollection@1001 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";testOnly@1000 : Boolean);
+    PROCEDURE ApplyUpgrade@5(VAR ReportUpgrade@1007 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.ReportUpgradeSet";VAR ReportChangeLogCollection@1001 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";testOnly@1000 : Boolean);
     VAR
       InTempBlob@1005 : Record 99008535;
       OutTempBlob@1010 : Record 99008535;
-      TempReportChangeLogCollection@1008 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";
+      TempReportChangeLogCollection@1008 : DotNet "'Microsoft.Dynamics.Nav.Types.Report, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Types.Report.IReportChangeLogCollection";
       DataInStream@1004 : InStream;
       DataOutStream@1003 : OutStream;
       ModifyLayout@1002 : Boolean;
@@ -556,7 +563,7 @@
     [TryFunction]
     LOCAL PROCEDURE TryValidateRdlcReport@15(VAR InStr@1002 : InStream);
     VAR
-      RdlcReportManager@1001 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.RdlcReportManager";
+      RdlcReportManager@1001 : DotNet "'Microsoft.Dynamics.Nav.DocumentReport, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.DocumentReport.RdlcReportManager";
       RdlcString@1000 : Text;
     BEGIN
       InStr.READ(RdlcString);
@@ -712,6 +719,17 @@
       SetNonBuiltInCustomXmlPart('');
     END;
 
+    LOCAL PROCEDURE CanModify@28() : Boolean;
+    VAR
+      User@1000 : Record 2000000120;
+    BEGIN
+      IF NOT WRITEPERMISSION THEN
+        EXIT(FALSE);
+      IF NOT User.GET(USERSECURITYID) THEN
+        EXIT(TRUE);
+      EXIT(User."License Type" <> User."License Type"::"Limited User");
+    END;
+
     [External]
     PROCEDURE TestLayout@115();
     VAR
@@ -772,7 +790,8 @@
       CLEAR(Layout);
       IF TempBlob.Blob.HASVALUE THEN
         Layout := TempBlob.Blob;
-      MODIFY;
+      IF CanModify THEN
+        MODIFY;
     END;
 
     LOCAL PROCEDURE HasNonBuiltInLayout@35() : Boolean;
@@ -893,7 +912,8 @@
           Layout.CREATEOUTSTREAM(OutStr);
         OutStr.WRITE(Content);
       END;
-      MODIFY;
+      IF CanModify THEN
+        MODIFY;
     END;
 
     LOCAL PROCEDURE SetNonBuiltInCustomXmlPart@51(Content@1001 : Text);
@@ -905,7 +925,8 @@
         "Custom XML Part".CREATEOUTSTREAM(OutStr,TEXTENCODING::UTF16);
         OutStr.WRITE(Content);
       END;
-      MODIFY;
+      IF CanModify THEN
+        MODIFY;
     END;
 
     [Integration]

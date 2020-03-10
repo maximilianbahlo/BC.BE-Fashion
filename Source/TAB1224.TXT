@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
                                                    CaptionML=[DEU=Tabellen-ID;
                                                               ENU=Table ID];
                                                    NotBlank=Yes }
-    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 3   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 4   ;   ;Mapping Codeunit    ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
                                                    CaptionML=[DEU=Zuordnungs-Codeunit;
@@ -74,7 +74,7 @@
       RenameErr@1004 : TextConst 'DEU=Sie können den Datensatz nicht umbenennen, wenn Feldzuordnungszeilen vorhanden sind.;ENU=You cannot rename the record if one or more field mapping lines exist.';
 
     [External]
-    PROCEDURE InsertRec@1(DataExchDefCode@1002 : Code[20];DataExchLineDefCode@1006 : Code[20];TableId@1003 : Integer;NewName@1001 : Text[50];MappingCodeunit@1004 : Integer;DataExchNoFieldId@1000 : Integer;DataExchLineFieldId@1005 : Integer);
+    PROCEDURE InsertRec@1(DataExchDefCode@1002 : Code[20];DataExchLineDefCode@1006 : Code[20];TableId@1003 : Integer;NewName@1001 : Text[250];MappingCodeunit@1004 : Integer;DataExchNoFieldId@1000 : Integer;DataExchLineFieldId@1005 : Integer);
     BEGIN
       INIT;
       VALIDATE("Data Exch. Def Code",DataExchDefCode);
@@ -88,7 +88,7 @@
     END;
 
     [External]
-    PROCEDURE InsertRecForExport@2(DataExchDefCode@1002 : Code[20];DataExchLineDefCode@1006 : Code[20];TableId@1003 : Integer;NewName@1001 : Text[50];ProcessingCodeunit@1004 : Integer);
+    PROCEDURE InsertRecForExport@2(DataExchDefCode@1002 : Code[20];DataExchLineDefCode@1006 : Code[20];TableId@1003 : Integer;NewName@1001 : Text[250];ProcessingCodeunit@1004 : Integer);
     BEGIN
       INIT;
       VALIDATE("Data Exch. Def Code",DataExchDefCode);
@@ -100,7 +100,7 @@
     END;
 
     [External]
-    PROCEDURE InsertRecForImport@3(DataExchDefCode@1002 : Code[20];DataExchLineDefCode@1006 : Code[20];TableId@1003 : Integer;NewName@1001 : Text[50];DataExchNoFieldId@1000 : Integer;DataExchLineFieldId@1005 : Integer);
+    PROCEDURE InsertRecForImport@3(DataExchDefCode@1002 : Code[20];DataExchLineDefCode@1006 : Code[20];TableId@1003 : Integer;NewName@1001 : Text[250];DataExchNoFieldId@1000 : Integer;DataExchLineFieldId@1005 : Integer);
     BEGIN
       INIT;
       VALIDATE("Data Exch. Def Code",DataExchDefCode);
@@ -112,13 +112,14 @@
       INSERT;
     END;
 
+    [External]
     PROCEDURE CreateDataExchMapping@8(TableID@1000 : Integer;CodeunitID@1001 : Integer;DataExchNoFieldID@1002 : Integer;DataExchLineFieldID@1003 : Integer);
     BEGIN
       InsertRec("Data Exch. Def Code","Data Exch. Line Def Code",TableID,
         CreateName(TableID,"Data Exch. Def Code"),CodeunitID,DataExchNoFieldID,DataExchLineFieldID);
     END;
 
-    LOCAL PROCEDURE CreateName@5(TableID@1000 : Integer;Code@1002 : Code[20]) : Text[50];
+    LOCAL PROCEDURE CreateName@5(TableID@1000 : Integer;Code@1002 : Code[20]) : Text[250];
     VAR
       recRef@1001 : RecordRef;
     BEGIN

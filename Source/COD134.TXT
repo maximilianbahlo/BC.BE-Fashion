@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       EmptyFileMsg@1006 : TextConst 'DEU=Sie haben einen eingehenden Beleg auf Basis einer leere Datei erstellt. Versuchen Sie es erneut mit einer Datei, die tatsächlich die zu importierenden Daten enthält.;ENU=You have created an incoming document based on an empty file. Try again with a file that contains data that you want to import.';
       IsTestMode@1007 : Boolean;
 
+    [Internal]
     PROCEDURE UploadFile@2(VAR IncomingDocumentAttachment@1000 : Record 133;VAR FileName@1003 : Text);
     VAR
       TempBlob@1002 : Record 99008535;
@@ -43,6 +44,7 @@
       IncomingDocumentAttachment.Content := TempBlob.Blob;
     END;
 
+    [Internal]
     PROCEDURE ImportAttachment@6(VAR IncomingDocumentAttachment@1003 : Record 133;FileName@1000 : Text) : Boolean;
     VAR
       IncomingDocument@1004 : Record 130;
@@ -286,7 +288,7 @@
       IncomingDocument."Document Type" :=
         GetDocType(IncomingDocumentAttachment,IncomingDocument,PostingDate,DocNo,IncomingDocument.Posted);
       IF RelatedRecordID.TABLENO = 0 THEN
-        IF IncomingDocument.GetNAVRecord(RelatedRecord) THEN
+        IF IncomingDocument.GetRecord(RelatedRecord) THEN
           IF DataTypeManagement.GetRecordRef(RelatedRecord,RelatedRecordRef) THEN
             RelatedRecordID := RelatedRecordRef.RECORDID;
       IncomingDocument."Related Record ID" := RelatedRecordID;
@@ -381,6 +383,7 @@
       EXIT(10000);
     END;
 
+    [Internal]
     PROCEDURE ProcessAndUploadPicture@13(PictureFilePath@1001 : Text;VAR IncomingDocumentAttachmentOriginal@1000 : Record 133);
     VAR
       IncomingDocumentAttachment@1006 : Record 133;

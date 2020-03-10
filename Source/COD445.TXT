@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    EventSubscriberInstance=Manual;
     OnRun=BEGIN
           END;
 
@@ -19,19 +20,21 @@
       Text001@1001 : TextConst 'DEU=Möchten Sie eine Gutschrift für die Vorauszahlungen für %1 %2 buchen?;ENU=Do you want to post a credit memo for the prepayments for %1 %2?';
       PurchInvHeader@1003 : Record 122;
       PurchCrMemoHeader@1002 : Record 124;
+      PrepmtDocumentType@1004 : ',,Invoice,Credit Memo';
+      UnsupportedDocTypeErr@1005 : TextConst 'DEU=Vorauszahlungsbelegtyp wird nicht unterstützt.;ENU=Unsupported prepayment document type.';
 
     [External]
     PROCEDURE PostPrepmtInvoiceYN@1(VAR PurchHeader2@1001 : Record 38;Print@1002 : Boolean);
     VAR
       PurchHeader@1003 : Record 38;
-      PurchPostPrepmt@1000 : Codeunit 444;
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       PurchHeader.COPY(PurchHeader2);
       WITH PurchHeader DO BEGIN
-        IF NOT CONFIRM(Text000,FALSE,"Document Type","No.") THEN
+        IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text000,"Document Type","No."),TRUE) THEN
           EXIT;
 
-        PurchPostPrepmt.Invoice(PurchHeader);
+        PostPrepmtDocument(PurchHeader,"Document Type"::Invoice);
 
         IF Print THEN
           GetReport(PurchHeader,0);
@@ -45,14 +48,14 @@
     PROCEDURE PostPrepmtCrMemoYN@2(VAR PurchHeader2@1001 : Record 38;Print@1002 : Boolean);
     VAR
       PurchHeader@1003 : Record 38;
-      PurchPostPrepmt@1000 : Codeunit 444;
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       PurchHeader.COPY(PurchHeader2);
       WITH PurchHeader DO BEGIN
-        IF NOT CONFIRM(Text001,FALSE,"Document Type","No.") THEN
+        IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text001,"Document Type","No."),TRUE) THEN
           EXIT;
 
-        PurchPostPrepmt.CreditMemo(PurchHeader);
+        PostPrepmtDocument(PurchHeader,"Document Type"::"Credit Memo");
 
         IF Print THEN
           GetReport(PurchHeader,1);
@@ -62,8 +65,39 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetReport@4(VAR PurchHeader@1000 : Record 38;DocumentType@1001 : 'Invoice,Credit Memo');
+    LOCAL PROCEDURE PostPrepmtDocument@3(VAR PurchHeader@1003 : Record 38;PrepmtDocumentType@1000 : Option);
+    VAR
+      PurchPostPrepayments@1002 : Codeunit 444;
+      ErrorMessageHandler@1004 : Codeunit 29;
+      ErrorMessageMgt@1001 : Codeunit 28;
     BEGIN
+      ErrorMessageMgt.Activate(ErrorMessageHandler);
+      PurchPostPrepayments.SetDocumentType(PrepmtDocumentType);
+      COMMIT;
+      IF NOT PurchPostPrepayments.RUN(PurchHeader) THEN
+        ErrorMessageHandler.ShowErrors;
+    END;
+
+    [External]
+    PROCEDURE Preview@7(VAR PurchHeader@1000 : Record 38;DocumentType@1003 : Option);
+    VAR
+      PurchPostPrepmtYesNo@1001 : Codeunit 445;
+      GenJnlPostPreview@1002 : Codeunit 19;
+    BEGIN
+      BINDSUBSCRIPTION(PurchPostPrepmtYesNo);
+      PurchPostPrepmtYesNo.SetDocumentType(DocumentType);
+      GenJnlPostPreview.Preview(PurchPostPrepmtYesNo,PurchHeader);
+    END;
+
+    LOCAL PROCEDURE GetReport@4(VAR PurchHeader@1000 : Record 38;DocumentType@1001 : 'Invoice,Credit Memo');
+    VAR
+      IsHandled@1002 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetReport(PurchHeader,DocumentType,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH PurchHeader DO
         CASE DocumentType OF
           DocumentType::Invoice:
@@ -79,6 +113,36 @@
               PurchCrMemoHeader.PrintRecords(FALSE);
             END;
         END;
+    END;
+
+    PROCEDURE SetDocumentType@9(NewPrepmtDocumentType@1000 : Option);
+    BEGIN
+      PrepmtDocumentType := NewPrepmtDocumentType;
+    END;
+
+    [EventSubscriber(Codeunit,19,OnRunPreview)]
+    LOCAL PROCEDURE OnRunPreview@8(VAR Result@1000 : Boolean;Subscriber@1001 : Variant;RecVar@1002 : Variant);
+    VAR
+      PurchaseHeader@1004 : Record 38;
+      PurchasePostPrepayments@1003 : Codeunit 444;
+    BEGIN
+      WITH PurchaseHeader DO BEGIN
+        COPY(RecVar);
+        Invoice := TRUE;
+
+        IF PrepmtDocumentType IN [PrepmtDocumentType::Invoice,PrepmtDocumentType::"Credit Memo"] THEN
+          PurchasePostPrepayments.SetDocumentType(PrepmtDocumentType)
+        ELSE
+          ERROR(UnsupportedDocTypeErr);
+      END;
+
+      PurchasePostPrepayments.SetPreviewMode(TRUE);
+      Result := PurchasePostPrepayments.RUN(PurchaseHeader);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetReport@5(VAR PurchaseHeader@1000 : Record 38;DocumentType@1002 : 'Invoice,Credit Memo';VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

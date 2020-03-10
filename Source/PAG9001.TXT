@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -189,8 +189,8 @@
                       RunObject=Report 11005;
                       Image=Report }
       { 150     ;1   ;Action    ;
-                      CaptionML=[DEU=MwSt.-Abstimmung;
-                                 ENU=VAT Reconciliation];
+                      CaptionML=[DEU=FIBU - MwSt.-Abstimmung;
+                                 ENU=G/L - VAT Reconciliation];
                       ToolTipML=[DEU=Überprüfen Sie, dass die MwSt.-Beträge in den MwSt.-Abrechnungen mit den Beträgen aus den Hauptbucheinträgen übereinstimmen.;
                                  ENU=Verify that the VAT amounts on the VAT statements match the amounts from the G/L entries.];
                       ApplicationArea=#Basic,#Suite;
@@ -213,7 +213,7 @@
                       RunObject=Report 88;
                       Image=Report }
       { 59      ;1   ;Action    ;
-                      CaptionML=[DEU=EU-Verkaufsüb&ersicht;
+                      CaptionML=[DEU=Zusammenfass&ende Meldung;
                                  ENU=EC Sales &List];
                       ToolTipML=[DEU=MwSt.-Beträge aus den Verkäufen berechnen und die Beträge an eine Steuerbehörde übermitteln.;
                                  ENU=Calculate VAT amounts from sales, and submit the amounts to a tax authority.];
@@ -335,13 +335,6 @@
                                  ENU=View a statement of posted VAT amounts, calculate your VAT settlement amount for a certain period, such as a quarter, and prepare to send the settlement to the tax authorities.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 320 }
-      { 1140009 ;1   ;Action    ;
-                      CaptionML=[DEU=USt.-Voranmeldungen;
-                                 ENU=VAT Advanced Notifications];
-                      ToolTipML=[DEU=Die elektronische Übermittlung von Umsatzsteuervoranmeldungen an das ELSTER-Portal vorbereiten.;
-                                 ENU=Prepare to submit sales VAT advance notifications electronically to the ELSTER portal.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 11017 }
       { 11      ;1   ;Action    ;
                       CaptionML=[DEU=Artikel;
                                  ENU=Items];
@@ -402,9 +395,9 @@
                       RunObject=Page 190;
                       Image=Documents }
       { 112     ;1   ;Action    ;
-                      CaptionML=[DEU=EU-Verkaufsübersicht;
+                      CaptionML=[DEU=Zusammenfassende Meldung;
                                  ENU=EC Sales List];
-                      ToolTipML=[DEU=Vorbereiten des EU-Verkaufsübersichtsberichts zur Übermittlung von MwSt.-Beträgen an eine Steuerbehörde;
+                      ToolTipML=[DEU=Vorbereiten der zusammenfassenden Meldung zur Übermittlung von MwSt.-Beträgen an eine Steuerbehörde;
                                  ENU=Prepare the EC Sales List report so you can submit VAT amounts to a tax authority.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 323 }

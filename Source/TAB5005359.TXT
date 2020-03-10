@@ -2,16 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
+    ObsoleteState=Pending;
+    ObsoleteReason=Merged to W1;
     CaptionML=[DEU=Geb. Inventurverfolgungszeile;
                ENU=Posted Phys. Invt. Track. Line];
-    LookupPageID=Page5005369;
-    DrillDownPageID=Page5005369;
   }
   FIELDS
   {
@@ -35,7 +35,7 @@
                                                    CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
                                                    DecimalPlaces=0:5 }
-    { 15  ;   ;Serial No.          ;Code20        ;TableRelation="Serial No. Information"."Serial No." WHERE (Item No.=FIELD(Item No.),
+    { 15  ;   ;Serial No.          ;Code50        ;TableRelation="Serial No. Information"."Serial No." WHERE (Item No.=FIELD(Item No.),
                                                                                                               Variant Code=FIELD(Variant Code));
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -48,7 +48,7 @@
                                                               ENU=Warranty Date] }
     { 20  ;   ;Expiration Date     ;Date          ;CaptionML=[DEU=Ablaufdatum;
                                                               ENU=Expiration Date] }
-    { 5400;   ;Lot No.             ;Code20        ;TableRelation="Lot No. Information"."Lot No." WHERE (Item No.=FIELD(Item No.),
+    { 5400;   ;Lot No.             ;Code50        ;TableRelation="Lot No. Information"."Lot No." WHERE (Item No.=FIELD(Item No.),
                                                                                                         Variant Code=FIELD(Variant Code));
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;

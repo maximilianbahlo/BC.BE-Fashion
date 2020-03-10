@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Customer - Sales List];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                 END;
 
     PreviewMode=PrintLayout;
@@ -24,10 +24,6 @@
   {
     { 6836;    ;DataItem;                    ;
                DataItemTable=Table18;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(AmtSalesLCY);
-                             END;
-
                OnAfterGetRecord=VAR
                                   FormatAddr@1000 : Codeunit 365;
                                 BEGIN
@@ -159,7 +155,7 @@
       MinAmtLCY@1002 : Decimal;
       HideAddress@1003 : Boolean;
       AmtSalesLCY@1000 : Decimal;
-      CustAddr@1004 : ARRAY [8] OF Text[50];
+      CustAddr@1004 : ARRAY [8] OF Text[100];
       CustFilter@1001 : Text;
       Customer___Sales_ListCaptionLbl@5820 : TextConst 'DEU=Debitor - Verkaufsübersicht;ENU=Customer - Sales List';
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';

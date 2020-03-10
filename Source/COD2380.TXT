@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,6 +36,7 @@
       GeneralLedgerSetupLoaded@1016 : Boolean;
       NotImplementedErr@1019 : TextConst '@@@="%1 = a number. The text will never be shown to a user. Serves as an internal test.";DEU=Kein Handler für Tabellennr. %1 implementiert.;ENU=No handler implemented for table no. %1.';
 
+    [Internal]
     PROCEDURE ExportDataToExcelAndEmail@2(VAR Customer@1000 : Record 18;SendToEmail@1012 : Text);
     VAR
       TempEmailItem@1011 : TEMPORARY Record 9500;
@@ -61,6 +62,7 @@
         MESSAGE(ExportedMsg);
     END;
 
+    [Internal]
     PROCEDURE CreateExcelBook@22(VAR Customer@1000 : Record 18) : Text;
     VAR
       FileManagement@1001 : Codeunit 419;

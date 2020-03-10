@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
     SourceTableView=WHERE(Use As In-Transit=CONST(No));
     PageType=Card;
     UsageCategory=Administration;
+    AdditionalSearchTermsML=[DEU=Transitroute,Transit;
+                             ENU=transit route,in-transit];
     OnOpenPage=BEGIN
                  MATRIX_MatrixRecord.SETRANGE("Use As In-Transit",FALSE);
                  MATRIX_GenerateColumnCaptions(MATRIX_SetWanted::First);

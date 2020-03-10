@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,14 +12,16 @@
                ENU=Contact Card];
     SourceTable=Table5050;
     PageType=ListPlus;
-    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Verknüpfte Informationen;
-                                ENU=New,Process,Report,Related Information];
-    OnInit=BEGIN
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren;
+                                ENU=New,Process,Report,Navigate];
+    OnInit=VAR
+             ClientTypeManagement@1000 : Codeunit 4030;
+           BEGIN
              OrganizationalLevelCodeEnable := TRUE;
              CompanyNameEnable := TRUE;
              VATRegistrationNoEnable := TRUE;
              CurrencyCodeEnable := TRUE;
-             ActionVisible := CURRENTCLIENTTYPE = CLIENTTYPE::Windows;
+             ActionVisible := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
            END;
 
     OnOpenPage=VAR
@@ -575,6 +577,22 @@
                                  ConfigTemplateMgt.UpdateFromTemplateSelection(RecRef);
                                END;
                                 }
+      { 47      ;2   ;Action    ;
+                      Name=MergeDuplicate;
+                      AccessByPermission=TableData 64=RIMD;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Zusammenführen mit;
+                                 ENU=Merge With];
+                      ToolTipML=[DEU=Führen Sie zwei Kontaktdatensätze zu einem zusammen. Überprüfen Sie vor dem Zusammenführen, welche Feldwerte Sie behalten oder außer Kraft setzen möchten. Die Zusammenführung kann nicht rückgängig gemacht werden.;
+                                 ENU=Merge two contact records into one. Before merging, review which field values you want to keep or override. The merge action cannot be undone.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ItemSubstitution;
+                      OnAction=VAR
+                                 TempMergeDuplicatesBuffer@1000 : TEMPORARY Record 64;
+                               BEGIN
+                                 TempMergeDuplicatesBuffer.Show(DATABASE::Contact,"No.");
+                               END;
+                                }
       { 17      ;2   ;Action    ;
                       Name=CreateAsCustomer;
                       CaptionML=[DEU=Als Debitor erstellen;
@@ -672,7 +690,7 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
-                Importance=Additional;
+                Importance=Standard;
                 Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
@@ -1048,10 +1066,12 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 

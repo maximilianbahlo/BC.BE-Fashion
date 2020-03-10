@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -163,6 +163,8 @@
              END;
 
       OnOpenPage=BEGIN
+                   OnBeforeOpenPage;
+
                    EnableFieldsInPage;
                  END;
 
@@ -375,6 +377,11 @@
     BEGIN
       MovementsCreated := MovementCounter;
       TotalMovementsToBeCreated := TotalMovementCounter;
+    END;
+
+    [Integration(DEFAULT,TRUE)]
+    LOCAL PROCEDURE OnBeforeOpenPage@8();
+    BEGIN
     END;
 
     BEGIN

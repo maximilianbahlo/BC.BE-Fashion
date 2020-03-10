@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -312,12 +312,24 @@
         TransferReservEntryToTempRec(TempReservEntry,TrackingSpecification);
         TransferItemLedgToTempRec(ItemLedgEntry,TrackingSpecification);
       END ELSE BEGIN
-        IF TrackingSpecification.FIND('-') THEN
+        IF TrackingSpecification.FINDSET THEN
           REPEAT
-            ItemLedgEntry.SetTrackingFilterFromSpec(TrackingSpecification);
-            ReservEntry.SetTrackingFilterFromSpec(TrackingSpecification);
-            TransferReservEntryToTempRec(TempReservEntry,TrackingSpecification);
-            TransferItemLedgToTempRec(ItemLedgEntry,TrackingSpecification);
+            ItemLedgEntry.ClearTrackingFilter;
+            TempReservEntry.ClearTrackingFilter;
+
+            IF TrackingSpecification."Lot No." <> '' THEN BEGIN
+              ItemLedgEntry.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+              TempReservEntry.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+              TransferReservEntryToTempRec(TempReservEntry,TrackingSpecification);
+              TransferItemLedgToTempRec(ItemLedgEntry,TrackingSpecification);
+            END;
+
+            IF TrackingSpecification."Serial No." <> '' THEN BEGIN
+              ItemLedgEntry.SetTrackingFilterFromSpec(TrackingSpecification);
+              TempReservEntry.SetTrackingFilterFromSpec(TrackingSpecification);
+              TransferReservEntryToTempRec(TempReservEntry,TrackingSpecification);
+              TransferItemLedgToTempRec(ItemLedgEntry,TrackingSpecification);
+            END;
           UNTIL TrackingSpecification.NEXT = 0;
       END;
 
@@ -338,7 +350,9 @@
     BEGIN
       IF ItemLedgEntry.FINDSET THEN
         REPEAT
-          IF ItemLedgEntry.TrackingExists THEN BEGIN
+          IF ItemLedgEntry.TrackingExists AND
+             NOT TempGlobalReservEntry.GET(-ItemLedgEntry."Entry No.",ItemLedgEntry.Positive)
+          THEN BEGIN
             TempGlobalReservEntry.INIT;
             TempGlobalReservEntry."Entry No." := -ItemLedgEntry."Entry No.";
             TempGlobalReservEntry."Reservation Status" := TempGlobalReservEntry."Reservation Status"::Surplus;
@@ -361,9 +375,10 @@
 
             IsHandled := FALSE;
             OnTransferItemLedgToTempRecOnBeforeInsert(TempGlobalReservEntry,ItemLedgEntry,TrackingSpecification,IsHandled);
-            IF NOT IsHandled THEN
-              IF TempGlobalReservEntry.INSERT THEN
-                CreateEntrySummary(TrackingSpecification,TempGlobalReservEntry);
+            IF NOT IsHandled THEN BEGIN
+              TempGlobalReservEntry.INSERT;
+              CreateEntrySummary(TrackingSpecification,TempGlobalReservEntry);
+            END;
           END;
         UNTIL ItemLedgEntry.NEXT = 0;
     END;
@@ -372,11 +387,13 @@
     BEGIN
       IF TempReservEntry.FINDSET THEN
         REPEAT
-          TempGlobalReservEntry := TempReservEntry;
-          TempGlobalReservEntry."Transferred from Entry No." := 0;
-          OnAfterTransferReservEntryToTempRec(TempGlobalReservEntry,TempReservEntry);
-          IF TempGlobalReservEntry.INSERT THEN
+          IF NOT TempGlobalReservEntry.GET(TempReservEntry."Entry No.",TempReservEntry.Positive) THEN BEGIN
+            TempGlobalReservEntry := TempReservEntry;
+            TempGlobalReservEntry."Transferred from Entry No." := 0;
+            OnAfterTransferReservEntryToTempRec(TempGlobalReservEntry,TempReservEntry);
+            TempGlobalReservEntry.INSERT;
             CreateEntrySummary(TrackingSpecification,TempGlobalReservEntry);
+          END;
         UNTIL TempReservEntry.NEXT = 0;
     END;
 
@@ -394,6 +411,8 @@
     VAR
       DoInsert@1000 : Boolean;
     BEGIN
+      OnBeforeCreateEntrySummary2(TempGlobalEntrySummary,TempReservEntry,TrackingSpecification);
+
       TempGlobalEntrySummary.RESET;
       TempGlobalEntrySummary.SETCURRENTKEY("Lot No.","Serial No.");
 
@@ -557,25 +576,11 @@
 
       TempGlobalEntrySummary.RESET;
       TempGlobalEntrySummary.SETCURRENTKEY("Lot No.","Serial No.");
-
-      CASE LookupMode OF
-        LookupMode::"Serial No.":
-          BEGIN
-            TempGlobalEntrySummary.SETRANGE("Serial No.",TempTrackingSpecification."Serial No.");
-            TempGlobalEntrySummary.SETFILTER("Total Available Quantity",'< %1',0);
-            IF CheckJobInPurchLine(TempTrackingSpecification) THEN
-              EXIT(TempGlobalEntrySummary.FINDFIRST);
-            EXIT(TempGlobalEntrySummary.ISEMPTY);
-          END;
-        LookupMode::"Lot No.":
-          BEGIN
-            TempGlobalEntrySummary.SetTrackingFilter('',TempTrackingSpecification."Lot No.");
-            TempGlobalEntrySummary.CALCSUMS("Total Available Quantity");
-            IF CheckJobInPurchLine(TempTrackingSpecification) THEN
-              EXIT(TempGlobalEntrySummary.FINDFIRST);
-            EXIT(TempGlobalEntrySummary."Total Available Quantity" >= 0);
-          END;
-      END;
+      TempGlobalEntrySummary.SetTrackingFilter(TempTrackingSpecification."Serial No.",TempTrackingSpecification."Lot No.");
+      TempGlobalEntrySummary.CALCSUMS("Total Available Quantity");
+      IF CheckJobInPurchLine(TempTrackingSpecification) THEN
+        EXIT(TempGlobalEntrySummary.FINDFIRST);
+      EXIT(TempGlobalEntrySummary."Total Available Quantity" >= 0);
     END;
 
     [External]
@@ -1062,9 +1067,9 @@
     END;
 
     [External]
-    PROCEDURE FindLotNoBySN@11(TrackingSpecification@1000 : Record 336) : Code[20];
+    PROCEDURE FindLotNoBySN@11(TrackingSpecification@1000 : Record 336) : Code[50];
     VAR
-      LotNo@1001 : Code[20];
+      LotNo@1001 : Code[50];
     BEGIN
       IF FindLotNoBySNSilent(LotNo,TrackingSpecification) THEN
         EXIT(LotNo);
@@ -1171,6 +1176,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterTransferReservEntryToTempRec@18(VAR GlobalReservEntry@1000 : Record 337;ReservEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateEntrySummary2@25(VAR TempGlobalEntrySummary@1000 : TEMPORARY Record 338;VAR TempReservationEntry@1002 : TEMPORARY Record 337;TrackingSpecification@1001 : Record 336);
     BEGIN
     END;
 

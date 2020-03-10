@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -124,12 +124,40 @@
     LOCAL PROCEDURE CalculateAgedAccReceivablePerGroup@12(StartDate@1001 : Date;PeriodLength@1000 : Text[1];NoOfPeriods@1003 : Integer;VAR TempEntryNoAmountBuffer@1004 : TEMPORARY Record 386);
     VAR
       CustPostingGroup@1009 : Record 92;
+      TempEntryNoAmtBuf@1005 : TEMPORARY Record 386;
+      CustRemainAmtByDueDate@1002 : Query 22;
+      EntryNo@1006 : Integer;
+      Index@1007 : Integer;
+      RemainingAmountLCY@1008 : Decimal;
+      PeriodStartDate@1011 : Date;
+      PeriodEndDate@1010 : Date;
     BEGIN
+      CustRemainAmtByDueDate.SETRANGE(IsOpen,TRUE);
+      CustRemainAmtByDueDate.OPEN;
+      WHILE CustRemainAmtByDueDate.READ DO BEGIN
+        EntryNo += 1;
+        TempEntryNoAmtBuf."Entry No." := EntryNo;
+        TempEntryNoAmtBuf."Business Unit Code" := CustRemainAmtByDueDate.Customer_Posting_Group;
+        TempEntryNoAmtBuf.Amount := CustRemainAmtByDueDate.Sum_Remaining_Amt_LCY;
+        TempEntryNoAmtBuf."Start Date" := CustRemainAmtByDueDate.Due_Date;
+        TempEntryNoAmtBuf.INSERT;
+      END;
+
       IF CustPostingGroup.FINDSET THEN
         REPEAT
-          CalculateAgedAccReceivable(
-            '',CustPostingGroup.Code,StartDate,PeriodLength,NoOfPeriods,
-            TempEntryNoAmountBuffer);
+          PeriodStartDate := StartDate;
+          TempEntryNoAmtBuf.SETRANGE("Business Unit Code",CustPostingGroup.Code);
+
+          FOR Index := 0 TO NoOfPeriods - 1 DO BEGIN
+            RemainingAmountLCY := 0;
+            TempEntryNoAmtBuf.SETFILTER("Start Date",DateFilterByAge(Index,PeriodStartDate,PeriodLength,NoOfPeriods,PeriodEndDate));
+            IF TempEntryNoAmtBuf.FINDSET THEN
+              REPEAT
+                RemainingAmountLCY += TempEntryNoAmtBuf.Amount;
+              UNTIL TempEntryNoAmtBuf.NEXT = 0;
+
+            InsertAmountBuffer(Index,CustPostingGroup.Code,RemainingAmountLCY,PeriodStartDate,PeriodEndDate,TempEntryNoAmountBuffer)
+          END;
         UNTIL CustPostingGroup.NEXT = 0;
     END;
 

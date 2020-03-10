@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table8617;
-    DataCaptionExpr=FormCaption;
+    DataCaptionExpr="Table Caption";
     PageType=List;
     OnAfterGetRecord=BEGIN
                        RecordIDValue := FORMAT("Record ID");
@@ -35,16 +35,32 @@
                 SourceExpr="Error Text" }
 
     { 6   ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt die Caption des Migrationsfelds an, auf das sich der Fehler bezieht.;
                            ENU=Specifies the caption of the migration field to which the error applies.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Field Caption" }
 
     { 2   ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt den Namen des Felds in der Migrationstabelle an, auf das sich der Fehler bezieht.;
                            ENU=Specifies the name of the field in the migration table to which the error applies.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Field Name";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Migrationstabelle an, auf die sich der Fehler bezieht.;
+                           ENU=Specifies the number of the migration table to which the error applies.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table ID" }
+
+    { 7   ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt die Beschriftung der Migrationstabelle an, auf die sich der Fehler bezieht.;
+                           ENU=Specifies the caption of the migration table to which the error applies.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Caption";
                 Visible=FALSE }
 
     { 3   ;2   ;Field     ;
@@ -53,17 +69,23 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=RecordIDValue;
                 CaptionClass=FIELDCAPTION("Record ID");
-                Editable=FALSE }
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              ShowRecord;
+                            END;
+                             }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -73,18 +95,6 @@
   {
     VAR
       RecordIDValue@1000 : Text;
-
-    LOCAL PROCEDURE FormCaption@1() : Text[1024];
-    VAR
-      ConfigPackageTable@1000 : Record 8613;
-    BEGIN
-      ConfigPackageTable.SETRANGE("Package Code","Package Code");
-      ConfigPackageTable.SETRANGE("Table ID","Table ID");
-      IF ConfigPackageTable.FINDFIRST THEN
-        ConfigPackageTable.CALCFIELDS("Table Caption");
-
-      EXIT(ConfigPackageTable."Table Caption");
-    END;
 
     BEGIN
     END.

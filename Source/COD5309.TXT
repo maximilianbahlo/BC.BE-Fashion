@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,8 +21,8 @@
       OSynchTypeConversion@1010 : Codeunit 5302;
       OSynchProcessLine@1011 : Codeunit 5305;
       OsynchOutlookMgt@1000 : Codeunit 5304;
-      ErrorXMLWriter@1007 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
-      OResponseXMLTextReader@1005 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
+      ErrorXMLWriter@1007 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
+      OResponseXMLTextReader@1005 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
       StartDateTime@1003 : DateTime;
       RootIterator@1001 : Text[38];
       Text001@1002 : TextConst 'DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten aus Microsoft Outlook nicht verarbeitet werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data from Microsoft Outlook cannot be processed. Try again later and if the problem persists contact your system administrator.';
@@ -32,6 +32,7 @@
       Text005@1023 : TextConst 'DEU=Ein Outlook-Eintrag in der %1-Einheit wurde nicht synchronisiert, weil die Synchronisierungsdaten von Microsoft Outlook nicht verarbeitet werden können. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=An Outlook item in the %1 entity was not synchronized because the synchronization data from Microsoft Outlook cannot be processed. Try again later and if the problem persists contact your system administrator.';
       Text006@1022 : TextConst '@@@=%1 - product name;DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten nicht von %1 versendet werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data could not be sent from %1. Try again later and if the problem persists contact your system administrator.';
 
+    [Internal]
     PROCEDURE ProcessOutlookEntryIDResponse@28(UserID@1000 : Code[50];VAR XMLMessage@1005 : Text);
     VAR
       EntityRecRef@1013 : RecordRef;
@@ -182,6 +183,7 @@
         ERROR(Text006,PRODUCTNAME.FULL);
     END;
 
+    [Internal]
     PROCEDURE GetEntryIDHash@63(VAR Container@1000 : Text;EntityIterator@1002 : Text[38]) EntryIDHash : Text[32];
     BEGIN
       IF (OResponseXMLTextReader.GetName(EntityIterator) = 'EntryID') OR

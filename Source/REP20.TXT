@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,8 +12,10 @@
     CaptionML=[DEU=MwSt. abrechnen und buchen;
                ENU=Calculate and Post VAT Settlement];
     ApplicationArea=#Basic,#Suite;
-    OnPreReport=BEGIN
-                  OnBeforePreReport;
+    OnPreReport=VAR
+                  ConfirmManagement@1000 : Codeunit 27;
+                BEGIN
+                  OnBeforePreReport("VAT Posting Setup");
 
                   IF PostingDate = 0D THEN
                     ERROR(Text000);
@@ -24,7 +26,7 @@
                   GLAccSettle.FIND;
 
                   IF PostSettlement AND NOT Initialized THEN
-                    IF NOT CONFIRM(Text003,FALSE) THEN
+                    IF NOT ConfirmManagement.ConfirmProcess(Text003,TRUE) THEN
                       CurrReport.QUIT;
 
                   VATPostingSetupFilter := "VAT Posting Setup".GETFILTERS;
@@ -38,7 +40,13 @@
                   OnAfterPreReport;
                 END;
 
+    OnPostReport=BEGIN
+                   OnAfterPostReport;
+                 END;
+
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Hinzugefügten MwSt.-Wert ausgleichen,Hinzugefügten MwSt.-Wert übermitteln;
+                             ENU=settle vat value added tax,report vat value added tax];
   }
   DATASET
   {
@@ -64,8 +72,6 @@
                                  GLSetup.TESTFIELD("LCY Code");
                                  HeaderText := STRSUBSTNO(AllAmountsAreInTxt,GLSetup."LCY Code");
                                END;
-
-                               OnAfterPostReport;
                              END;
 
                OnPostDataItem=BEGIN
@@ -707,6 +713,7 @@
       PostingDateCaptionLbl@4591 : TextConst 'DEU=Buchungsdatum;ENU=Posting Date';
       SettlementCaptionLbl@6937 : TextConst 'DEU=Ausgleich;ENU=Settlement';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewStartDate@1000 : Date;NewEndDate@1001 : Date;NewPostingDate@1002 : Date;NewDocNo@1003 : Code[20];NewSettlementAcc@1004 : Code[20];ShowVATEntries@1005 : Boolean;Post@1006 : Boolean);
     BEGIN
       EntrdStartDate := NewStartDate;
@@ -719,6 +726,7 @@
       Initialized := TRUE;
     END;
 
+    [External]
     PROCEDURE InitializeRequest2@5(NewUseAmtsInAddCurr@1007 : Boolean);
     BEGIN
       UseAmtsInAddCurr := NewUseAmtsInAddCurr;
@@ -749,6 +757,7 @@
       GenJnlPostLine.RUN(GenJnlLine);
     END;
 
+    [External]
     PROCEDURE SetInitialized@4(Initialize@1000 : Boolean);
     BEGIN
       Initialized := Initialize;
@@ -795,7 +804,7 @@
     END;
 
     [Integration(DEFAULT,TRUE)]
-    LOCAL PROCEDURE OnBeforePreReport@10();
+    LOCAL PROCEDURE OnBeforePreReport@10(VAR VATPostingSetup@1000 : Record 325);
     BEGIN
     END;
 

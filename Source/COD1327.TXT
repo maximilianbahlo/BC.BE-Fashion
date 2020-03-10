@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,6 +35,7 @@
       LastErrorText := PostItemJnlLines(ItemJnlLine);
     END;
 
+    [External]
     PROCEDURE PostMultipleAdjustmentsToItemLedger@97(VAR TempItemJournalLine@1004 : TEMPORARY Record 83) LastErrorText : Text;
     VAR
       Item@1002 : Record 27;
@@ -68,6 +69,7 @@
       LastErrorText := PostItemJnlLines(ItemJnlLine);
     END;
 
+    [External]
     PROCEDURE CreateItemJnlLine@1(VAR ItemJnlLine@1000 : Record 83;VAR Item@1003 : Record 27;ItemTemplate@1001 : Code[10];ItemBatch@1002 : Code[10];NewInventory@1004 : Decimal);
     BEGIN
       ItemJnlLine.INIT;
@@ -86,6 +88,7 @@
       ItemJnlLine.VALIDATE(Quantity,ABS(NewInventory - Item.Inventory));
     END;
 
+    [External]
     PROCEDURE PostItemJnlLines@8(VAR ItemJournalLine@1001 : Record 83) LastErrorText : Text;
     VAR
       Completed@1000 : Boolean;
@@ -102,6 +105,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SelectItemTemplateForAdjustment@95() : Code[10];
     VAR
       ItemJnlTemplate@1002 : Record 82;
@@ -133,6 +137,7 @@
       EXIT(ItemJnlBatch.Name);
     END;
 
+    [External]
     PROCEDURE FindOrCreateItemBatchWithCustomNameDesc@3(TemplateName@1002 : Code[10];BatchName@1000 : Code[10];BatchDescription@1003 : Text[50]) : Code[10];
     VAR
       ItemJnlBatch@1001 : Record 233;

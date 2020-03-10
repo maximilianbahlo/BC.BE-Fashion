@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.00,IC;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,10 +18,11 @@
     CardPageID=IC Partner Card;
     OnOpenPage=VAR
                  CompanyInformation@1000 : Record 79;
+                 ConfirmManagement@1001 : Codeunit 27;
                BEGIN
                  CompanyInformation.GET;
                  IF CompanyInformation."IC Partner Code" = '' THEN
-                   IF CONFIRM(SetupICQst) THEN
+                   IF ConfirmManagement.ConfirmProcessUI(SetupICQst,TRUE) THEN
                      PAGE.RUNMODAL(PAGE::"IC Setup");
 
                  CompanyInformation.FIND;
@@ -110,6 +111,18 @@
                 ApplicationArea=#Intercompany;
                 SourceExpr="Auto. Accept Transactions" }
 
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Debitorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
+                           ENU=Specifies the customer number that this intercompany partner is linked to.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Customer No." }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kreditorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
+                           ENU=Specifies the vendor number that this intercompany partner is linked to.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="Vendor No." }
+
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Forderungen von Debitoren in dieser Buchungsgruppe verwendet werden soll.;
                            ENU=Specifies the general ledger account to use when you post receivables from customers in this posting group.];
@@ -128,27 +141,17 @@
                 ApplicationArea=#Intercompany;
                 SourceExpr=Blocked }
 
-    { 5   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Debitorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
-                           ENU=Specifies the customer number that this intercompany partner is linked to.];
-                ApplicationArea=#Intercompany;
-                SourceExpr="Customer No." }
-
-    { 7   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Kreditorennummer an, mit der dieser Intercompanypartner verknüpft ist.;
-                           ENU=Specifies the vendor number that this intercompany partner is linked to.];
-                ApplicationArea=#Intercompany;
-                SourceExpr="Vendor No." }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -159,6 +162,7 @@
     VAR
       SetupICQst@1000 : TextConst 'DEU=Für Ihr Unternehmen sind keine Intercompanyinformationen eingerichtet.\\Möchten Sie diese jetzt einrichten?;ENU=Intercompany information is not set up for your company.\\Do you want to set it up now?';
 
+    [External]
     PROCEDURE GetSelectionFilter@4() : Text;
     VAR
       Partner@1001 : Record 413;
@@ -169,9 +173,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC: Felder Debitor/Kreditor eingeblendet
-    }
     END.
   }
 }

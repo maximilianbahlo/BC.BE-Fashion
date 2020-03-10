@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -102,6 +102,7 @@
       FileTypeCannotBeSelectedErr@1006 : TextConst '@@@="%1 is XML, JSON, etc, %2 is simlar to %1, and %3 will be Data Exch. Definition. ";DEU=" Die Auswahl von %1 ist nicht möglich, wenn der Dateityp in %3 %2 ist.";ENU=" You cannot select %1 when File Type is %2 in %3."';
       FileTypeNotSupportedErr@1007 : TextConst '@@@=%1 is XML, JSON, etc;DEU=" Dateityp ''%1'' wird nicht unterstützt.";ENU=" File type %1 is not supported."';
 
+    [External]
     PROCEDURE Initialize@3(NewDataExchLineDef@1001 : Record 1227);
     BEGIN
       DataExchLineDef := NewDataExchLineDef;

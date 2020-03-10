@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Customer/Item Sales];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                   ValueEntryFilter := "Value Entry".GETFILTERS;
                   PeriodText := "Value Entry".GETFILTER("Posting Date");
                 END;
@@ -29,11 +29,7 @@
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
                                CurrReport.NEWPAGEPERRECORD := PrintOnlyOnePerPage;
-
-                               CurrReport.CREATETOTALS(
-                                 ValueEntryBuffer."Sales Amount (Actual)",
-                                 ValueEntryBuffer."Discount Amount",
-                                 Profit);
+                               CLEAR(Profit);
                              END;
 
                ReqFilterFields=No.,Search Name,Customer Posting Group }
@@ -191,13 +187,9 @@
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 ValueEntryBuffer."Sales Amount (Actual)",
-                                 ValueEntryBuffer."Discount Amount",
-                                 Profit);
-
                                ValueEntryBuffer.RESET;
                                SETRANGE(Number,1,ValueEntryBuffer.COUNT);
+                               CLEAR(Profit);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -5989,7 +5981,6 @@
                               </Group>
                               <DataElementName>Detail_Collection</DataElementName>
                               <DataElementOutput>Output</DataElementOutput>
-                              <KeepTogether>true</KeepTogether>
                             </TablixMember>
                             <TablixMember>
                               <KeepWithGroup>Before</KeepWithGroup>
@@ -6012,10 +6003,8 @@
                               <KeepTogether>true</KeepTogether>
                             </TablixMember>
                           </TablixMembers>
-                          <KeepTogether>true</KeepTogether>
                         </TablixMember>
                       </TablixMembers>
-                      <KeepTogether>true</KeepTogether>
                     </TablixMember>
                     <TablixMember>
                       <Visibility>

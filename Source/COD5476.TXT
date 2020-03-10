@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE GetUnitOfMeasureJSON@1(VAR SalesInvoiceLineAggregate@1002 : Record 5476) : Text;
     VAR
       Item@1003 : Record 27;
@@ -40,28 +41,9 @@
       EXIT(UnitOfMeasureJSON);
     END;
 
-    [EventSubscriber(Codeunit,5150,OnUpdateReferencedIdField)]
-    LOCAL PROCEDURE HandleUpdateReferencedIdFieldOnSalesInvoiceHeader@19(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
+    PROCEDURE GetDocumentIdFilterFromIdFilter@47(IdFilter@1000 : Text) : Text;
     BEGIN
-      IF Handled THEN
-        EXIT;
-
-      IF RecRef.NUMBER <> DATABASE::"Sales Invoice Line" THEN
-        EXIT;
-
-      Handled := TRUE;
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnGetPredefinedIdValue)]
-    LOCAL PROCEDURE HandleGetPredefinedIdValue@21(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean);
-    BEGIN
-      IF Handled THEN
-        EXIT;
-
-      IF RecRef.NUMBER <> DATABASE::"Sales Invoice Line" THEN
-        EXIT;
-
-      Handled := TRUE;
+      EXIT(COPYSTR(IdFilter,1,36));
     END;
 
     BEGIN

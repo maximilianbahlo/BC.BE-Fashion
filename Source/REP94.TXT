@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -83,6 +83,8 @@
                  END;
 
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Jahresabschlussabrechnung,Buchhaltungsperiodenabrechnung,Geschäftsjahresabschlussabrechnung;
+                             ENU=year closing statement,close accounting period statement,close fiscal year statement];
   }
   DATASET
   {
@@ -104,7 +106,9 @@
                                 END;
 
                OnPostDataItem=BEGIN
-                                IF (TotalAmount <> 0) OR ((TotalAmountAddCurr <> 0) AND (GLSetup."Additional Reporting Currency" <> '')) THEN BEGIN
+                                IF ((TotalAmount <> 0) OR ((TotalAmountAddCurr <> 0) AND (GLSetup."Additional Reporting Currency" <> ''))) AND
+                                   (PostToRetainedEarningsAcc = PostToRetainedEarningsAcc::Balance)
+                                THEN BEGIN
                                   GenJnlLine."Business Unit Code" := '';
                                   GenJnlLine."Shortcut Dimension 1 Code" := '';
                                   GenJnlLine."Shortcut Dimension 2 Code" := '';
@@ -256,6 +260,11 @@
                                       IF ClosePerGlobalDim2 THEN
                                         GenJnlLine."Shortcut Dimension 2 Code" := GlobalDimVal2;
 
+                                      IF PostToRetainedEarningsAcc = PostToRetainedEarningsAcc::Details THEN BEGIN
+                                        GenJnlLine."Bal. Account Type" := GenJnlLine."Bal. Account Type"::"G/L Account";
+                                        GenJnlLine."Bal. Account No." := RetainedEarningsGLAcc."No.";
+                                      END;
+
                                       HandleGenJnlLine;
                                     END;
                                   UNTIL EntryNoAmountBuf.NEXT = 0;
@@ -400,6 +409,17 @@
                              END;
                               }
 
+      { 6   ;2   ;Field     ;
+                  Name=PostToRetainedEarningsAccount;
+                  CaptionML=[DEU=Zu Gewinnrücklagenkonto buchen;
+                             ENU=Post to Retained Earnings Acc.];
+                  ToolTipML=[DEU=Gibt an, ob die resultierenden Einträge im Gewinnrücklagenkonto als Gegenkonto in jeder Position (Details) gebucht werden oder ob Gewinnrücklagen als zusätzliche Position mit einem zusammengefassten Betrag (Saldo) gebucht werden.;
+                             ENU=Specifies if the resulting entries are posted with the Retained Earnings account as a balancing account on each line (Details) or if retained earnings are posted as an extra line with a summarized amount (Balance).];
+                  OptionCaptionML=[DEU=Saldo,Details;
+                                   ENU=Balance,Details];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=PostToRetainedEarningsAcc }
+
       { 4   ;2   ;Field     ;
                   Name=PostingDescription;
                   CaptionML=[DEU=Buchungsbeschreibung;
@@ -481,7 +501,7 @@
       FiscYearClosingDate@1033 : Date;
       EndDateReq@1034 : Date;
       DocNo@1035 : Code[20];
-      PostingDescription@1036 : Text[50];
+      PostingDescription@1036 : Text[100];
       ClosePerBusUnit@1037 : Boolean;
       ClosePerGlobalDim1@1038 : Boolean;
       ClosePerGlobalDim2@1039 : Boolean;
@@ -514,6 +534,7 @@
       EntryCount@1057 : Integer;
       LastWindowUpdateDateTime@1044 : DateTime;
       NoFiscalYearsErr@1009 : TextConst 'DEU=Keine abgeschlossenen Geschäftsjahre vorhanden.;ENU=No closed fiscal year exists.';
+      PostToRetainedEarningsAcc@1017 : 'Balance,Details';
 
     LOCAL PROCEDURE ValidateEndDate@1(RealMode@1000 : Boolean) : Boolean;
     VAR

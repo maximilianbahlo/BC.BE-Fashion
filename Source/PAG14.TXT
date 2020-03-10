@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,9 +14,11 @@
     SourceTable=Table13;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Vertriebsmitarbeiter;
+                             ENU=sales representative];
     CardPageID=Salesperson/Purchaser Card;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,PDM;
-                                ENU=New,Process,Report,PDM];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verkäufer;
+                                ENU=New,Process,Report,Salesperson];
     OnInit=VAR
              SegmentLine@1000 : Record 5077;
            BEGIN
@@ -78,7 +80,9 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(13),
                                   No.=FIELD(Code);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 27      ;3   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       CaptionML=[DEU=Zuordnung für &markierte Datensätze;
@@ -86,13 +90,15 @@
                       ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
                                  ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=DimensionSets;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  SalespersonPurchaser@1001 : Record 13;
                                  DefaultDimMultiple@1002 : Page 542;
                                BEGIN
                                  CurrPage.SETSELECTIONFILTER(SalespersonPurchaser);
-                                 DefaultDimMultiple.SetMultiSalesperson(SalespersonPurchaser);
+                                 DefaultDimMultiple.SetMultiRecord(SalespersonPurchaser,FIELDNO(Code));
                                  DefaultDimMultiple.RUNMODAL;
                                END;
                                 }
@@ -106,8 +112,9 @@
                       RunObject=Page 5117;
                       RunPageLink=Code=FIELD(Code);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 20      ;2   ;Action    ;
                       CaptionML=[DEU=Ka&mpagnen;
                                  ENU=C&ampaigns];
@@ -173,34 +180,6 @@
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
                       Image=OpportunitiesList }
-      { 5079200 ;1   ;ActionGroup;
-                      CaptionML=[DEU=PDM;
-                                 ENU=PDM];
-                      Description=FN }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Kalender;
-                                 ENU=Calendar];
-                      Description=FN;
-                      RunObject=Page 5079447;
-                      Promoted=Yes;
-                      Image=Calendar;
-                      PromotedCategory=Category4 }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Mitarbeiter Aufgaben;
-                                 ENU=Employees To-Do List];
-                      Description=FN;
-                      RunObject=Page 5079439;
-                      Promoted=Yes;
-                      Image=Task;
-                      PromotedCategory=Category4 }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Vorgangsüberwachung Modelle;
-                                 ENU=Model Status Matrix];
-                      Description=FN;
-                      RunObject=Page 5138690;
-                      Promoted=Yes;
-                      Image=Status;
-                      PromotedCategory=Category4 }
       { 5       ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
                       CaptionML=[DEU=Dynamics 365 for Sales;
@@ -363,11 +342,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -379,6 +360,16 @@
       CreateInteractionVisible@1000 : Boolean INDATASET;
       CRMIntegrationEnabled@1002 : Boolean;
       CRMIsCoupledToRecord@1001 : Boolean;
+
+    [External]
+    PROCEDURE GetSelectionFilter@1() : Text;
+    VAR
+      SalespersonPurchaser@1000 : Record 13;
+      SelectionFilterManagement@1001 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(SalespersonPurchaser);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForSalesPersonPurchaser(SalespersonPurchaser));
+    END;
 
     BEGIN
     END.

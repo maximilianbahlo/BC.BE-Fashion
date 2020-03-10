@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,9 +13,9 @@
     SourceTable=Table9063;
     PageType=CardPart;
     OnOpenPage=VAR
-                 BookingSync@1000 : Record 6702;
+                 CRMConnectionSetup@1001 : Record 5330;
+                 IntegrationSynchJobErrors@1002 : Record 5339;
                BEGIN
-                 IsWebMobile := ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone];
                  RESET;
                  IF NOT GET THEN BEGIN
                    INIT;
@@ -24,13 +24,11 @@
 
                  SETFILTER("Due Date Filter",'<>%1&%2..%3',0D,WORKDATE,WORKDATE + 7);
                  SETFILTER("Overdue Date Filter",'<>%1&..%2',0D,WORKDATE - 1);
-                 ShowBookings := BookingSync.IsSetup;
                  ShowIntelligentCloud := NOT PermissionManager.SoftwareAsAService;
+                 IntegrationSynchJobErrors.SetDataIntegrationUIElementsVisible(ShowDataIntegrationCues);
+                 ShowD365SIntegrationCues := CRMConnectionSetup.IsEnabled;
+                 ShowIntegrationErrorsCue := ShowDataIntegrationCues AND (NOT ShowD365SIntegrationCues);
                END;
-
-    OnAfterGetRecord=BEGIN
-                       CalculateCueFieldValues;
-                     END;
 
     ActionList=ACTIONS
     {
@@ -68,16 +66,22 @@
                 ActionList=ACTIONS
                 {
                   { 23      ;    ;Action    ;
+                                  Name=Learn More;
                                   CaptionML=[DEU=Weitere Informationen;
                                              ENU=Learn More];
                                   ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
                                              ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
                                   ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 4010;
                                   Image=TileInfo;
-                                  RunPageMode=View }
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudLearnMoreUrl);
+                                           END;
+                                            }
                   { 24      ;    ;Action    ;
-                                  Name=<Intelligent Cloud Insights>;
+                                  Name=Intelligent Cloud Insights;
                                   CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
                                              ENU=Intelligent Cloud Insights];
                                   ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
@@ -86,9 +90,9 @@
                                   Image=TileCloud;
                                   RunPageMode=View;
                                   OnAction=VAR
-                                             IntelligentCloud@1000 : Page 4010;
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
                                            BEGIN
-                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudInsightsUrl);
                                            END;
                                             }
                 }
@@ -183,90 +187,41 @@
                 SourceExpr="Active Campaigns";
                 DrillDownPageID=Campaign List }
 
-    { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt nicht fakturierte Buchungen an.;
-                           ENU=Specifies non-invoiced bookings.];
-                ApplicationArea=#RelationshipMgmt;
-                SourceExpr="Uninvoiced Bookings";
-                Visible=ShowBookings;
-                OnDrillDown=VAR
-                              BookingManager@1000 : Codeunit 6721;
-                            BEGIN
-                              BookingManager.InvoiceBookingItems;
-                            END;
-                             }
+    { 29  ;1   ;Group     ;
+                CaptionML=[DEU=Datenintegration;
+                           ENU=Data Integration];
+                Visible=ShowDataIntegrationCues;
+                GroupType=CueGroup }
 
-    { 15  ;1   ;Group     ;
-                CaptionML=[DEU=Neu;
-                           ENU=New];
-                Visible=IsWebMobile;
-                GroupType=CueGroup;
-                ActionList=ACTIONS
-                {
-                  { 16      ;    ;Action    ;
-                                  Name=NewContact;
-                                  AccessByPermission=TableData 5050=IMD;
-                                  CaptionML=[DEU=Neuer Kontakt;
-                                             ENU=New Contact];
-                                  ToolTipML=[DEU=Erstellt einen neuen Kontakt.;
-                                             ENU=Create a new contact.];
-                                  ApplicationArea=#RelationshipMgmt;
-                                  RunObject=Page 5050;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                  { 17      ;    ;Action    ;
-                                  Name=NewOpportunity;
-                                  AccessByPermission=TableData 5092=IMD;
-                                  CaptionML=[DEU=Neue Verkaufschance;
-                                             ENU=New Opportunity];
-                                  ToolTipML=[DEU=Erstellt ein neues Verkaufsangebot.;
-                                             ENU=Create a new opportunity.];
-                                  ApplicationArea=#RelationshipMgmt;
-                                  RunObject=Page 5124;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                  { 19      ;    ;Action    ;
-                                  Name=NewSegment;
-                                  AccessByPermission=TableData 5076=IMD;
-                                  CaptionML=[DEU=Neues Segment;
-                                             ENU=New Segment];
-                                  ToolTipML=[DEU=Erstellt ein neues Segment, für das Sie Interaktionen und Kampagnen verwalten.;
-                                             ENU=Create a new segment for which you manage interactions and campaigns.];
-                                  ApplicationArea=#RelationshipMgmt;
-                                  RunObject=Page 5091;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                  { 18      ;    ;Action    ;
-                                  Name=NewCampaign;
-                                  AccessByPermission=TableData 5071=IMD;
-                                  CaptionML=[DEU=Neue Kampagne;
-                                             ENU=New Campaign];
-                                  ToolTipML=[DEU=Erstellen Sie eine neue Kampagne.;
-                                             ENU=Create a new campaign.];
-                                  ApplicationArea=#RelationshipMgmt;
-                                  RunObject=Page 5086;
-                                  Image=TileNew;
-                                  RunPageMode=Create }
-                }
-                 }
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Integrationsfehler;
+                           ENU=Integration Errors];
+                ToolTipML=[DEU=Gibt die Anzahl der Fehler in Verbindung mit der Datenintegration an.;
+                           ENU=Specifies the number of errors related to data integration.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="CDS Integration Errors";
+                Visible=ShowIntegrationErrorsCue;
+                DrillDownPageID=Integration Synch. Error List }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Gekoppelte Datensynchronisierungsfehler;
+                           ENU=Coupled Data Synchronization Errors];
+                ToolTipML=[DEU=Gibt die Anzahl der Fehler an, die bei der letzten Synchronisierung gekoppelter Daten zwischen Business Central und Dynamics 365 for Sales aufgetreten sind.;
+                           ENU=Specifies the number of errors that occurred in the latest synchronization of coupled data between Business Central and Dynamics 365 for Sales.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Coupled Data Synch Errors";
+                Visible=ShowD365SIntegrationCues;
+                DrillDownPageID=CRM Skipped Records }
 
   }
   CODE
   {
     VAR
-      ClientTypeManagement@1077 : Codeunit 4;
       PermissionManager@1003 : Codeunit 9002;
-      IsWebMobile@1000 : Boolean;
-      ShowBookings@1001 : Boolean;
       ShowIntelligentCloud@1002 : Boolean;
-
-    LOCAL PROCEDURE CalculateCueFieldValues@6();
-    VAR
-      ActivitiesMgt@1000 : Codeunit 1311;
-    BEGIN
-      IF FIELDACTIVE("Uninvoiced Bookings") THEN
-        "Uninvoiced Bookings" := ActivitiesMgt.CalcUninvoicedBookings;
-    END;
+      ShowD365SIntegrationCues@1004 : Boolean;
+      ShowDataIntegrationCues@1005 : Boolean;
+      ShowIntegrationErrorsCue@1006 : Boolean;
 
     BEGIN
     END.

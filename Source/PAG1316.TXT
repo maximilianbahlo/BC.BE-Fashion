@@ -2,29 +2,28 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Buchhaltungsportal-Benutzeraufgaben;
                ENU=Accountant Portal User Tasks];
     SourceTable=Table1170;
-    SourceTableView=SORTING(ID)
-                    WHERE(Percent Complete=FILTER(<100));
+    SourceTableView=SORTING(ID);
     PageType=List;
     OnOpenPage=BEGIN
                  RESET;
-
-                 SETRANGE("Assigned To",USERSECURITYID);
-                 SETFILTER("Percent Complete",'< 100');
+                 UserTaskManagement.SetFiltersToShowMyUserTasks(Rec,DueDateFilterOptions::NONE);
                END;
 
     OnAfterGetRecord=BEGIN
                        CALCFIELDS("Created By User Name");
                        CreatedByName := "Created By User Name";
                        Link := GETURL(CLIENTTYPE::Web,COMPANYNAME,OBJECTTYPE::Page,1171,Rec) + '&Mode=Edit';
+                       IF ISNULLGUID("Assigned To") THEN
+                         "Assigned To" := USERSECURITYID;
                      END;
 
   }
@@ -138,12 +137,23 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Link }
 
+    { 13  ;2   ;Field     ;
+                CaptionML=[@@@={Locked};
+                           DEU=User Task Group Assigned To;
+                           ENU=User Task Group Assigned To];
+                ToolTipML=[DEU=Gibt die Gruppe an, wenn die Aufgabe einer Personengruppe zugewiesen wurde.;
+                           ENU=Specifies the group if the task has been assigned to a group of people.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User Task Group Assigned To" }
+
   }
   CODE
   {
     VAR
+      UserTaskManagement@1002 : Codeunit 1174;
       CreatedByName@1000 : Code[50];
       Link@1001 : Text;
+      DueDateFilterOptions@1003 : 'NONE,TODAY,THIS_WEEK';
 
     BEGIN
     END.

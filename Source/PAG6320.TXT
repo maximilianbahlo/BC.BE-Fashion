@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
                       ActionContainerType=NewDocumentItems }
       { 8       ;1   ;Action    ;
                       Name=Upload Report;
-                      CaptionML=[DEU=Upload Report;
+                      CaptionML=[DEU=Bericht hochladen;
                                  ENU=Upload Report];
                       ApplicationArea=#Basic, #Suite;
                       Visible=TRUE;
@@ -137,7 +137,7 @@
     VAR
       ReportNameErr@1005 : TextConst 'DEU=Sie müssen einen Berichtsnamen eingeben.;ENU=You must enter a report name.';
       FileNameErr@1007 : TextConst 'DEU=Sie müssen einen Dateinamen eingeben.;ENU=You must enter a file name.';
-      NotReadyErr@1012 : TextConst 'DEU=The Power BI Service is currently unavailable.;ENU=The Power BI Service is currently unavailable.';
+      NotReadyErr@1012 : TextConst 'DEU=Der Power BI-Dienst ist derzeit nicht verfügbar.;ENU=The Power BI Service is currently unavailable.';
       FileExistErr@1013 : TextConst '@@@=asdf;DEU=Die Datei %1 ist nicht vorhanden.;ENU=The file %1 does not exist.';
       BlobIdErr@1010 : TextConst 'DEU=Ein Blob mit dieser ID ist bereits vorhanden.;ENU=A blob with this ID already exists.';
       TempBlob@1000 : Record 99008535;
@@ -155,8 +155,8 @@
       MaxReportLimit@1002 : Integer;
       UploadedReportCount@1011 : Integer;
       TableLimitMsg@1021 : TextConst 'DEU=Die Debitorenberichtstabelle ist voll. Entfernen Sie einen Bericht, und versuchen Sie es erneut.;ENU=The Customer Report table is full. Remove a report and try again.';
-      BlobNameErr@1001 : TextConst 'DEU=A blob with this name already exists.;ENU=A blob with this name already exists.';
-      UploadMsg@1022 : TextConst 'DEU=The report has been added for deployment. Once deployed, it will appear in the select reports list.;ENU=The report has been added for deployment. Once deployed, it will appear in the select reports list.';
+      BlobNameErr@1001 : TextConst 'DEU=Ein Blob mit diesem Namen ist bereits vorhanden.;ENU=A blob with this name already exists.';
+      UploadMsg@1022 : TextConst 'DEU=Der Bericht wurde für die Bereitstellung hinzugefügt. Nach der Bereitstellung erscheint er in der Liste "Berichte auswählen".;ENU=The report has been added for deployment. Once deployed, it will appear in the select reports list.';
 
     BEGIN
     {

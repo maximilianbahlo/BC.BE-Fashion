@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,7 @@
                       Name=Filtering;
                       ActionContainerType=ActionItems }
       { 7       ;1   ;Action    ;
-                      Name=Filter;
+                      Name=SalesLineDiscountsFilter;
                       CaptionML=[DEU=Filter;
                                  ENU=Filter];
                       ToolTipML=[DEU=Filter anwenden.;
@@ -341,11 +341,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -359,7 +361,7 @@
       Campaign@1008 : Record 5071;
       Item@1004 : Record 27;
       ItemDiscGr@1013 : Record 341;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       SalesTypeFilter@1000 : 'Customer,Customer Discount Group,All Customers,Campaign,None';
       SalesCodeFilter@1003 : Text;
       ItemTypeFilter@1012 : 'Item,Item Discount Group,None';

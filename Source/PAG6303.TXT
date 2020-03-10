@@ -2,16 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Power BI-Berichte;
                ENU=Power BI Reports];
     PageType=CardPart;
-    SourceTableTemporary=Yes;
     OnInit=BEGIN
              // Variables used by PingPong timer when deploying default PBI reports.
              TimerDelay := 30000; // 30 seconds
@@ -246,13 +245,16 @@
                 Editable=FALSE;
                 ShowCaption=No }
 
-    { 17  ;4   ;Field     ;
+    { 17  ;4   ;Group     ;
+                Visible=IsGetReportsVisible;
+                GroupType=Group }
+
+    { 32  ;5   ;Field     ;
                 Name=GetReportsLink;
                 ToolTipML=[DEU=Gibt die Berichte an.;
                            ENU=Specifies the reports.];
                 ApplicationArea=#All;
                 SourceExpr='Get reports';
-                Visible=IsGetReportsVisible;
                 Editable=FALSE;
                 Style=StrongAccent;
                 StyleExpr=TRUE;
@@ -263,7 +265,7 @@
                 ShowCaption=No }
 
     { 12  ;3   ;Group     ;
-                Visible=NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND NOT HasReports AND NOT IsDeployingReports;
+                Visible=NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND NOT HasReports AND NOT IsDeployingReports AND NOT IsLicenseTimerActive AND NOT CheckingLicenseInBackground;
                 GroupType=Group }
 
     { 9   ;4   ;Field     ;
@@ -291,6 +293,20 @@
                 Editable=FALSE;
                 ShowCaption=No }
 
+    { 31  ;3   ;Group     ;
+                Visible=IsLicenseTimerActive OR CheckingLicenseInBackground;
+                GroupType=Group }
+
+    { 29  ;4   ;Field     ;
+                Name=CheckLicenseMessage;
+                CaptionML=[DEU=Überprüfen Ihrer Power BI-Lizenz.;
+                           ENU=Verifying your Power BI license.];
+                ToolTipML=[DEU=Gibt an, dass die Seite nach der Power BI-Lizenz sucht.;
+                           ENU=Specifies that the page is checking for Power BI license.];
+                ApplicationArea=#All;
+                Editable=FALSE;
+                ShowCaption=No }
+
     { 30  ;3   ;Group     ;
                 Visible=IsDeploymentUnavailable AND NOT IsDeployingReports AND NOT HasReports;
                 GroupType=Group }
@@ -309,8 +325,16 @@
     { 22  ;4   ;Field     ;
                 Name=DeployTimer;
                 OptionCaptionML=[@@@={Locked};
-                                 DEU="Height=1;";
-                                 ENU="Height=1;"];
+                                 DEU="Height=1; Width=1;";
+                                 ENU="Height=1; Width=1;"];
+                ApplicationArea=#All;
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PowerBIManagement;PublicKeyToken=31bf3856ad364e35] }
+
+    { 28  ;4   ;Field     ;
+                Name=LicenseTimer;
+                OptionCaptionML=[@@@={Locked};
+                                 DEU="Height=1; Width=1;";
+                                 ENU="Height=1; Width=1;"];
                 ApplicationArea=#All;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.PowerBIManagement;PublicKeyToken=31bf3856ad364e35] }
 
@@ -319,14 +343,13 @@
   {
     VAR
       NoReportsAvailableErr@1004 : TextConst 'DEU=Es sind keine Berichte aus Power BI verfügbar.;ENU=There are no reports available from Power BI.';
-      ResetReportsQst@1030 : TextConst 'DEU=Durch diese Aktivität werden alle Power BI-Beichte in der Datenbank für alle Benutzer entfernt. Berichte in Ihrem Power BI-Arbeitsbereich müssen manuell entfernt werden. Fortfahren?;ENU=This action will remove all Power BI reports in the database for all users. Reports in your Power BI workspace need to be removed manually. Continue?';
+      ResetReportsQst@1030 : TextConst 'DEU=Durch diese Aktivität werden alle Power BI-Berichte in der Datenbank für alle Benutzer entfernt. Berichte in Ihrem Power BI-Arbeitsbereich müssen manuell entfernt werden. Fortfahren?;ENU=This action will remove all Power BI reports in the database for all users. Reports in your Power BI workspace need to be removed manually. Continue?';
       TempPowerBiReportBuffer@1031 : TEMPORARY Record 6302;
       PowerBIUserConfiguration@1029 : Record 6304;
       SetPowerBIUserConfig@1032 : Codeunit 6305;
-      ConfPersonalizationMgt@1028 : Codeunit 9170;
       PowerBiServiceMgt@1026 : Codeunit 6301;
       AzureAdMgt@1025 : Codeunit 6300;
-      ClientTypeManagement@1024 : Codeunit 4;
+      ClientTypeManagement@1024 : Codeunit 4030;
       PermissionManager@1023 : Codeunit 9002;
       LastOpenedReportID@1022 : GUID;
       Context@1021 : Text[30];
@@ -351,6 +374,9 @@
       IsSaaSUser@1001 : Boolean;
       IsAdmin@1000 : Boolean;
       HasUploads@1027 : Boolean;
+      IsLicenseTimerReady@1033 : Boolean;
+      IsLicenseTimerActive@1028 : Boolean;
+      CheckingLicenseInBackground@1034 : Boolean;
 
     LOCAL PROCEDURE GetMessage@1() : Text;
     VAR
@@ -397,7 +423,12 @@
 
       // Always call this function after calling TryLoadPart to log exceptions to ActivityLog table
       PowerBiServiceMgt.LogException(ExceptionMessage,ExceptionDetails);
+
+      IF NOT IsGettingStartedVisible THEN
+        CheckPowerBILicense;
+
       CurrPage.UPDATE;
+
       DeployDefaultReports;
     END;
 
@@ -414,10 +445,6 @@
         TempPowerBiReportBuffer.INSERT // Hack to display Get Started link.
       END ELSE BEGIN
         PowerBiServiceMgt.GetReportsForUserContext(TempPowerBiReportBuffer,ExceptionMessage,ExceptionDetails,Context);
-
-        IF TempPowerBiReportBuffer.ISEMPTY THEN
-          PowerBiServiceMgt.CheckForPowerBILicense(ExceptionMessage,ExceptionDetails);
-
         RefreshAvailableReports;
       END;
     END;
@@ -474,13 +501,11 @@
     END;
 
     LOCAL PROCEDURE UpdateContext@8();
-    VAR
-      ConfPersonalizationMgt@1000 : Codeunit 9170;
     BEGIN
       // Automatically sets the parent page ID based on the user's selected role center (role centers can't
       // have codebehind, so they have no other way to set the context for their reports).
       IF Context = '' THEN
-        SetContext(ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+        SetContext(PowerBiServiceMgt.GetEnglishContext);
     END;
 
     [External]
@@ -537,13 +562,14 @@
       CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
     END;
 
+    [External]
     PROCEDURE SetLastOpenedReportID@14(LastOpenedReportIDInputValue@1000 : GUID);
     BEGIN
       LastOpenedReportID := LastOpenedReportIDInputValue;
       // filter to find the proper record
       PowerBIUserConfiguration.RESET;
       PowerBIUserConfiguration.SETFILTER("Page ID",'%1',Context);
-      PowerBIUserConfiguration.SETFILTER("Profile ID",'%1',ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+      PowerBIUserConfiguration.SETFILTER("Profile ID",'%1',PowerBiServiceMgt.GetEnglishContext);
       PowerBIUserConfiguration.SETFILTER("User Security ID",'%1',USERSECURITYID);
 
       // update the last loaded report field (the record at this point should already exist bacause it was created OnOpenPage)
@@ -586,11 +612,11 @@
       // those processes. The page will refresh when the timer control runs later.
       DeleteMarkedReports;
       FinishPartialUploads;
-      IF NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
-         PowerBiServiceMgt.UserNeedsToDeployReports AND NOT PowerBiServiceMgt.IsUserDeployingReports
+      IF NOT CheckingLicenseInBackground AND NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
+         PowerBiServiceMgt.UserNeedsToDeployReports(Context) AND NOT PowerBiServiceMgt.IsUserDeployingReports
       THEN BEGIN
         IsDeployingReports := TRUE;
-        PowerBiServiceMgt.UploadDefaultReportsInBackground;
+        PowerBiServiceMgt.UploadDefaultReportInBackground;
         StartDeploymentTimer;
       END;
     END;
@@ -599,7 +625,7 @@
     BEGIN
       // Checks if there are any default reports whose uploads only partially completed, and begins a
       // background process for those reports. The page will refresh when the timer control runs later.
-      IF NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
+      IF NOT CheckingLicenseInBackground AND NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
          PowerBiServiceMgt.UserNeedsToRetryUploads AND NOT PowerBiServiceMgt.IsUserRetryingUploads
       THEN BEGIN
         IsDeployingReports := TRUE;
@@ -612,7 +638,7 @@
     BEGIN
       // Checks if there are any default reports that have been marked to be deleted on page 6321, and begins
       // a background process for those reports. The page will refresh when the timer control runs later.
-      IF NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
+      IF NOT CheckingLicenseInBackground AND NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
          PowerBiServiceMgt.UserNeedsToDeleteReports AND NOT PowerBiServiceMgt.IsUserDeletingReports
       THEN BEGIN
         IsDeployingReports := TRUE;
@@ -626,10 +652,27 @@
     BEGIN
       // Resets the timer for refreshing the page during OOB report deployment, if the add-in is
       // ready to go and the timer isn't already going.
-      IF IsTimerReady AND NOT IsTimerActive THEN BEGIN
+      IF IsTimerReady AND NOT IsTimerActive AND NOT IsLicenseTimerActive THEN BEGIN
         CurrentTimerCount := 0;
         IsTimerActive := TRUE;
         CurrPage.DeployTimer.Ping(TimerDelay);
+      END;
+    END;
+
+    LOCAL PROCEDURE StartLicenseTimer@24();
+    BEGIN
+      IF CheckingLicenseInBackground AND IsLicenseTimerReady AND NOT IsLicenseTimerActive AND NOT IsTimerActive THEN BEGIN
+        CurrentTimerCount := 0;
+        IsLicenseTimerActive := TRUE;
+        CurrPage.LicenseTimer.Ping(TimerDelay);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckPowerBILicense@53();
+    BEGIN
+      IF NOT PowerBiServiceMgt.CheckForPowerBILicense THEN BEGIN
+        CheckingLicenseInBackground := TRUE;
+        StartLicenseTimer;
       END;
     END;
 
@@ -661,7 +704,7 @@
       // Timer for refreshing the page during OOB report deployment - usually deployment will
       // start on page load before the add-in is ready.
       IsTimerReady := TRUE;
-      IF IsDeployingReports AND NOT IsErrorMessageVisible THEN
+      IF NOT CheckingLicenseInBackground AND IsDeployingReports AND NOT IsErrorMessageVisible THEN
         StartDeploymentTimer;
     END;
 
@@ -685,6 +728,28 @@
 
       IF NOT IsDeployingReports THEN
         CurrPage.DeployTimer.Stop;
+    END;
+
+    EVENT LicenseTimer@-28::AddInReady@5();
+    BEGIN
+      IsLicenseTimerReady := TRUE;
+      StartLicenseTimer;
+    END;
+
+    EVENT LicenseTimer@-28::Pong@6();
+    VAR
+      HasPowerBILicense@1000 : Boolean;
+    BEGIN
+      HasPowerBILicense := PowerBiServiceMgt.CheckForPowerBILicense;
+      CurrentTimerCount := 0;
+      CurrPage.LicenseTimer.Stop;
+      IsLicenseTimerActive := FALSE;
+      CheckingLicenseInBackground := FALSE;
+
+      IF HasPowerBILicense THEN
+        RefreshPart
+      ELSE
+        ShowErrorMessage(PowerBiServiceMgt.GetUnauthorizedErrorText);
     END;
 
     BEGIN

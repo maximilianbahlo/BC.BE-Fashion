@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
     UsageCategory=Administration;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
@@ -34,8 +34,8 @@
                            ENU=Usage];
                 ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
                            ENU=Specifies which type of document the report is used for.];
-                OptionCaptionML=[DEU=Anfrage,Rahmenbestellung,Bestellung,Rechnung,Reklamation,Gutschrift,Lieferung,Rücklieferung,Einkaufsbeleg - Test,Vorauszahlungsbeleg - Test,Arch. E.Angebot,Arch. E.Auftrag,Arch. E.Reklamation,Arch. Rahmenauftrag;
-                                 ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,P.Arch. Quote,P.Arch. Order,P. Arch. Return Order,P. Arch. Blanket Order];
+                OptionCaptionML=[DEU=Angebot,Rahmenbestellung,Bestellung,Rechnung,Reklamation,Gutschrift,Lieferung,Rücklieferung,Einkaufsbeleg - Test,Vorauszahlungsbeleg - Test,Archiviertes Angebot,Archivierter Auftrag,Archivierte Reklamation,Archivierter Rahmenauftrag,Kreditorenremisse,Kreditor;
+                                 ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,Archived Quote,Archived Order,Archived Return Order,Archived Blanket Order,Vendor Remittance,Vendor Remittance - Posted Entries];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ReportUsage2;
                 OnValidate=BEGIN
@@ -102,11 +102,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -115,7 +117,7 @@
   CODE
   {
     VAR
-      ReportUsage2@1000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,P.Arch. Quote,P.Arch. Order,P. Arch. Return Order,P. Arch. Blanket Order';
+      ReportUsage2@1000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,Archived Quote,Archived Order,Archived Return Order,Archived Blanket Order,Vendor Remittance,Vendor Remittance - Posted Entries';
 
     LOCAL PROCEDURE SetUsageFilter@1(ModifyRec@1000 : Boolean);
     BEGIN
@@ -143,23 +145,24 @@
           SETRANGE(Usage,Usage::"P.Test");
         ReportUsage2::"Prepayment Document - Test":
           SETRANGE(Usage,Usage::"P.Test Prepmt.");
-        ReportUsage2::"P.Arch. Quote":
-          SETRANGE(Usage,Usage::"P.Arch. Quote");
-        ReportUsage2::"P.Arch. Order":
-          SETRANGE(Usage,Usage::"P.Arch. Order");
-        ReportUsage2::"P. Arch. Return Order":
-          SETRANGE(Usage,Usage::"P. Arch. Return Order");
-        ReportUsage2::"P. Arch. Blanket Order":
-          SETRANGE(Usage,Usage::"P. Arch. Blanket Order");
+        ReportUsage2::"Archived Quote":
+          SETRANGE(Usage,Usage::"P.Arch.Quote");
+        ReportUsage2::"Archived Order":
+          SETRANGE(Usage,Usage::"P.Arch.Order");
+        ReportUsage2::"Archived Return Order":
+          SETRANGE(Usage,Usage::"P.Arch.Return");
+        ReportUsage2::"Archived Blanket Order":
+          SETRANGE(Usage,Usage::"P.Arch.Blanket");
+        ReportUsage2::"Vendor Remittance":
+          SETRANGE(Usage,Usage::"V.Remittance");
+        ReportUsage2::"Vendor Remittance - Posted Entries":
+          SETRANGE(Usage,Usage::"P.V.Remit.");
       END;
       FILTERGROUP(0);
       CurrPage.UPDATE;
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

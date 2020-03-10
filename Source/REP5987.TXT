@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -189,6 +189,7 @@
       Reason_CodeCaptionLbl@3102 : TextConst 'DEU=Ursachencode;ENU=Reason Code';
       Service_Contract_Line__Contract_Expiration_Date_CaptionLbl@3978 : TextConst 'DEU=Vertragsablaufdatum;ENU=Contract Expiration Date';
 
+    [External]
     PROCEDURE InitVariables@2(LocalDelToDate@1000 : Date;LocalReasonCode@1001 : Code[10]);
     BEGIN
       DelToDate := LocalDelToDate;

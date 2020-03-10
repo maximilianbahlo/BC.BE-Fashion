@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -112,8 +112,10 @@
                                  ENU=Cancel the reservation that exists for the document line that you opened this window for.];
                       ApplicationArea=#Reservation;
                       Image=Cancel;
-                      OnAction=BEGIN
-                                 IF NOT CONFIRM(Text001,FALSE) THEN
+                      OnAction=VAR
+                                 ConfirmManagement@1000 : Codeunit 27;
+                               BEGIN
+                                 IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
                                    EXIT;
 
                                  ReservEntry2.COPY(ReservEntry);

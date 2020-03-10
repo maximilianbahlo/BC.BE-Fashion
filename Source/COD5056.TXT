@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
       ContBusRel@1005 : Record 5054;
       Cont@1001 : Record 5050;
       OldCont@1002 : Record 5050;
+      IdentityManagement@1006 : Codeunit 9801;
       ContNo@1003 : Code[20];
       NoSeries@1004 : Code[20];
     BEGIN
@@ -53,6 +54,8 @@
       OnAfterTransferFieldsFromCustToCont(Cont,Cust);
       Cont."No." := ContNo ;
       Cont."No. Series" := NoSeries;
+      IF NOT IdentityManagement.IsInvAppId THEN
+        Cont.Type := OldCont.Type;
       Cont.VALIDATE(Name);
       Cont.OnModify(OldCont);
       Cont.MODIFY(TRUE);
@@ -111,6 +114,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InsertNewContactPerson@4(VAR Cust@1001 : Record 18;LocalCall@1003 : Boolean);
     VAR
       ContComp@1000 : Record 5050;
@@ -158,6 +162,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ContactNameIsBlank@7(CustomerNo@1000 : Code[20]) : Boolean;
     VAR
       Contact@1001 : Record 5050;

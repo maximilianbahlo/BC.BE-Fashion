@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
@@ -10,19 +10,31 @@
   {
     DataPerCompany=No;
     ReplicateData=No;
+    CaptionML=[DEU=NAV-App Veröffentlichte App;
+               ENU=NAV App Published App];
   }
   FIELDS
   {
-    { 1   ;   ;App ID              ;GUID           }
-    { 2   ;   ;Version Major       ;Integer        }
-    { 3   ;   ;Version Minor       ;Integer        }
-    { 4   ;   ;Version Build       ;Integer        }
-    { 5   ;   ;Version Revision    ;Integer        }
-    { 6   ;   ;Package ID          ;GUID           }
-    { 7   ;   ;Name                ;Text250        }
-    { 8   ;   ;Publisher           ;Text250        }
-    { 9   ;   ;Content Hash        ;Text250        }
-    { 10  ;   ;Hash Algorithm      ;Integer        }
+    { 1   ;   ;App ID              ;GUID          ;CaptionML=[DEU=App-ID;
+                                                              ENU=App ID] }
+    { 2   ;   ;Version Major       ;Integer       ;CaptionML=[DEU=Hauptversion;
+                                                              ENU=Version Major] }
+    { 3   ;   ;Version Minor       ;Integer       ;CaptionML=[DEU=Nebenversion;
+                                                              ENU=Version Minor] }
+    { 4   ;   ;Version Build       ;Integer       ;CaptionML=[DEU=Versions-Build;
+                                                              ENU=Version Build] }
+    { 5   ;   ;Version Revision    ;Integer       ;CaptionML=[DEU=Versionsrevision;
+                                                              ENU=Version Revision] }
+    { 6   ;   ;Package ID          ;GUID          ;CaptionML=[DEU=Paket-ID;
+                                                              ENU=Package ID] }
+    { 7   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 8   ;   ;Publisher           ;Text250       ;CaptionML=[DEU=Herausgeber;
+                                                              ENU=Publisher] }
+    { 9   ;   ;Content Hash        ;Text250       ;CaptionML=[DEU=Inhaltshash;
+                                                              ENU=Content Hash] }
+    { 10  ;   ;Hash Algorithm      ;Integer       ;CaptionML=[DEU=Hashalgorithmus;
+                                                              ENU=Hash Algorithm] }
   }
   KEYS
   {

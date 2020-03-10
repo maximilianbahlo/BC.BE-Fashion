@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
       WebhooksAdapterResourceUriTxt@1003 : TextConst '@@@={locked};DEU=webhooksadapterresourceuri;ENU=webhooksadapterresourceuri';
       WebhooksAdapterAuthorityTxt@1002 : TextConst '@@@={locked};DEU=webhooksadapterauthority;ENU=webhooksadapterauthority';
 
+    [Internal]
     PROCEDURE GetAccessToken@2(ThrowErrors@1000 : Boolean) Token : Text;
     VAR
       AzureADMgt@1001 : Codeunit 6300;
@@ -54,6 +55,7 @@
           WebhooksAdapterClientId,WebhooksAdapterClientSecret,WebhooksAdapterAuthority,WebhooksAdapterResourceUri);
     END;
 
+    [Internal]
     PROCEDURE GetWebhooksAdapterUri@20(ThrowError@1000 : Boolean) : Text;
     VAR
       WebhooksAdapterUri@1001 : Text;
@@ -64,6 +66,7 @@
       EXIT(WebhooksAdapterUri);
     END;
 
+    [External]
     PROCEDURE FindWebhookSubscription@17(VAR WebhookSubscription@1004 : Record 2000000199;SubscriptionUri@1000 : Text[250]) : Boolean;
     VAR
       WebhookManagement@1002 : Codeunit 5377;
@@ -73,6 +76,7 @@
       EXIT(WebhookManagement.FindWebhookSubscriptionMatchingEndPoint(WebhookSubscription,EndpointUri,0,0));
     END;
 
+    [External]
     PROCEDURE DeleteWebhookSubscription@14(SubscriptionUri@1002 : Text[250]);
     VAR
       WebhookSubscription@1001 : Record 2000000199;
@@ -81,6 +85,7 @@
         WebhookSubscription.DELETE(TRUE);
     END;
 
+    [External]
     PROCEDURE SetAzureKeyVaultManagement@3(NewAzureKeyVaultManagement@1000 : Codeunit 2200);
     BEGIN
       AzureKeyVaultManagement := NewAzureKeyVaultManagement;

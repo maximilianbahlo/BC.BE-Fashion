@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
       LastProcessedSourceID@1007 : Text;
 
     [External]
-    PROCEDURE CreateEntry@5(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];Description@1004 : Text[50];ExpectedReceiptDate@1005 : Date;ShipmentDate@1006 : Date;TransferredFromEntryNo@1007 : Integer;Status@1008 : 'Reservation,Tracking,Surplus,Prospect');
+    PROCEDURE CreateEntry@5(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];Description@1004 : Text[100];ExpectedReceiptDate@1005 : Date;ShipmentDate@1006 : Date;TransferredFromEntryNo@1007 : Integer;Status@1008 : 'Reservation,Tracking,Surplus,Prospect');
     VAR
       ReservEntry@1009 : Record 337;
       ReservEntry2@1010 : Record 337;
@@ -71,6 +71,7 @@
         ReservEntry."Qty. to Handle (Base)" := ReservEntry."Quantity (Base)";
         ReservEntry."Qty. to Invoice (Base)" := ReservEntry."Quantity (Base)";
       END;
+      ReservEntry."Untracked Surplus" := InsertReservEntry."Untracked Surplus" AND NOT ReservEntry.Positive;
 
       OnCreateEntryOnBeforeSurplusCondition(ReservEntry);
 
@@ -92,6 +93,7 @@
         ReservEntry2."Serial No." := InsertReservEntry2."Serial No.";
         ReservEntry2."Lot No." := InsertReservEntry2."Lot No.";
         ReservEntry2."Qty. per Unit of Measure" := InsertReservEntry2."Qty. per Unit of Measure";
+        ReservEntry2."Untracked Surplus" := InsertReservEntry2."Untracked Surplus" AND NOT ReservEntry2.Positive;
 
         OnAfterCopyFromInsertReservEntry(InsertReservEntry2,ReservEntry2);
 
@@ -130,10 +132,12 @@
       WHILE SplitReservEntry(ReservEntry,ReservEntry2,TrackingSpecificationExists,FirstSplit) DO BEGIN
         ReservEntry."Entry No." := 0;
         ReservEntry.UpdateItemTracking;
+        OnBeforeReservEntryInsert(ReservEntry);
         ReservEntry.INSERT;
         IF Status < Status::Surplus THEN BEGIN
           ReservEntry2."Entry No." := ReservEntry."Entry No.";
           ReservEntry2.UpdateItemTracking;
+          OnBeforeReservEntryInsertNonSurplus(ReservEntry2);
           ReservEntry2.INSERT;
         END;
       END;
@@ -146,7 +150,7 @@
     END;
 
     [External]
-    PROCEDURE CreateReservEntry@6(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];Description@1004 : Text[50];ExpectedReceiptDate@1005 : Date;ShipmentDate@1006 : Date);
+    PROCEDURE CreateReservEntry@6(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];Description@1004 : Text[100];ExpectedReceiptDate@1005 : Date;ShipmentDate@1006 : Date);
     BEGIN
       CreateEntry(ItemNo,VariantCode,LocationCode,Description,
         ExpectedReceiptDate,ShipmentDate,0,0);
@@ -241,6 +245,7 @@
         OldReservEntry."Serial No.",OldReservEntry."Lot No.");
       InsertReservEntry."Warranty Date" := OldReservEntry."Warranty Date";
       InsertReservEntry."Expiration Date" := OldReservEntry."Expiration Date";
+      OnBeforeCreateRemainingReservEntry(InsertReservEntry,OldReservEntry);
 
       IF OldReservEntry."Reservation Status" < OldReservEntry."Reservation Status"::Surplus THEN
         IF OldReservEntry2.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive) THEN BEGIN // Get the related entry
@@ -251,7 +256,9 @@
             OldReservEntry2."Serial No.",OldReservEntry2."Lot No.");
           InsertReservEntry2."Warranty Date" := OldReservEntry2."Warranty Date";
           InsertReservEntry2."Expiration Date" := OldReservEntry2."Expiration Date";
+          OnBeforeCreateRemainingNonSurplusReservEntry(InsertReservEntry2,OldReservEntry2);
         END;
+
       CreateEntry(
         OldReservEntry."Item No.",OldReservEntry."Variant Code",
         OldReservEntry."Location Code",OldReservEntry.Description,
@@ -483,11 +490,12 @@
             EXIT(-1);
         DATABASE::"Job Planning Line":
           EXIT(-1);
-        DATABASE::"Phys. Inventory Order Line":
-          IF ReservEntry.Positive  THEN
-            EXIT(1)
-          ELSE
+        DATABASE::"Phys. Invt. Order Line":
+          BEGIN
+            IF ReservEntry.Positive THEN
+              EXIT(1);
             EXIT(-1);
+          END;
       END;
 
       OnAfterSignFactor(ReservEntry,Sign);
@@ -524,6 +532,8 @@
           IsError := ReservEntry.Binding = ReservEntry.Binding::"Order-to-Order";
         DATABASE::"Job Planning Line":
           IsError := ReservEntry."Source Subtype" <> 2;
+        ELSE
+          OnAfterCheckValidity(ReservEntry,IsError);
       END;
 
       IF IsError THEN
@@ -735,6 +745,8 @@
       IF NOT TempTrkgSpec1.FINDFIRST THEN
         EXIT(FALSE);
 
+      OnBeforeSplitReservEntry(TempTrkgSpec1,ReservEntry);
+
       ReservEntry.CopyTrackingFromSpec(TempTrkgSpec1);
       OldReservEntryQty := ReservEntry.Quantity;
       ReservEntry.VALIDATE("Quantity (Base)",TempTrkgSpec1."Quantity (Base)");
@@ -744,6 +756,8 @@
 
       IF ReservEntry."Reservation Status" < ReservEntry."Reservation Status"::Surplus THEN BEGIN
         TempTrkgSpec2.GET(TempTrkgSpec1."Entry No.");
+        OnBeforeSplitNonSurplusReservEntry(TempTrkgSpec2,ReservEntry);
+
         ReservEntry2.CopyTrackingFromSpec(TempTrkgSpec2);
         OldReservEntryQty := ReservEntry2.Quantity;
         ReservEntry2.VALIDATE("Quantity (Base)",TempTrkgSpec2."Quantity (Base)");
@@ -816,6 +830,12 @@
       UseQtyToInvoice := UseQtyToInvoice2;
     END;
 
+    PROCEDURE SetUntrackedSurplus@24(OrderTracking@1000 : Boolean);
+    BEGIN
+      InsertReservEntry."Untracked Surplus" := OrderTracking;
+      InsertReservEntry2."Untracked Surplus" := OrderTracking;
+    END;
+
     [External]
     PROCEDURE UpdateItemTrackingAfterPosting@23(VAR ReservEntry@1000 : Record 337);
     VAR
@@ -838,41 +858,6 @@
 
         // iterate over each set of Source Ref No.
       UNTIL ReservEntry."Source Ref. No." = CurrSourceRefNo;
-    END;
-
-    [External]
-    PROCEDURE UpdReservEntryAfterPostingPick@24(TransHeader@1000 : Record 5740);
-    VAR
-      ReservEntry@1008 : Record 337;
-      ReservEntryFrom@1007 : Record 337;
-      SurplusReservEntry@1006 : Record 337;
-      ReservEntryTo@1005 : Record 337;
-    BEGIN
-      // obsolete
-      ReservEntryFrom.RESET;
-      ReservEntryFrom.SetSourceFilter(DATABASE::"Transfer Line",1,TransHeader."No.",-1,FALSE);
-      ReservEntryFrom.SetSourceFilter2('',0);
-      ReservEntryFrom.SetTrackingFilterBlank;
-      IF ReservEntryFrom.FINDSET THEN
-        REPEAT
-          ReservEntry := ReservEntryFrom;
-          WITH SurplusReservEntry DO BEGIN
-            SETRANGE(Positive,ReservEntry.Positive);
-            SETRANGE("Item No.",ReservEntry."Item No.");
-            SETRANGE("Location Code",ReservEntry."Location Code");
-            SetSourceFilter(ReservEntry."Source Type",ReservEntry."Source Subtype",ReservEntry."Source ID",-1,FALSE);
-            SETRANGE("Reservation Status","Reservation Status"::Surplus);
-            SETRANGE("Source Prod. Order Line",ReservEntry."Source Ref. No.");
-            IF FINDFIRST AND ReservEntryTo.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive) THEN BEGIN
-              ReservEntry."Source Prod. Order Line" := "Source Prod. Order Line";
-              ReservEntry."Source Ref. No." := "Source Ref. No.";
-              ReservEntry.CopyTrackingFromReservEntry(SurplusReservEntry);
-              ReservEntry.UpdateItemTracking;
-              ReservEntry.MODIFY;
-              DELETE;
-            END;
-          END;
-        UNTIL ReservEntryFrom.NEXT = 0;
     END;
 
     LOCAL PROCEDURE SynchronizeTransferOutboundToInboundItemTracking@28(ReservationEntryNo@1001 : Integer);
@@ -911,12 +896,47 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCheckValidity@44(ReservEntry@1000 : Record 337;VAR IsError@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCopyFromInsertReservEntry@29(VAR InsertReservEntry@1000 : Record 337;VAR ReservEntry@1001 : Record 337);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterSignFactor@27(ReservationEntry@1000 : Record 337;VAR Sign@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateRemainingReservEntry@31(VAR ReservationEntry@1000 : Record 337;FromReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateRemainingNonSurplusReservEntry@33(VAR ReservationEntry@1000 : Record 337;FromReservationEntry@1001 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReservEntryInsert@37(VAR ReservationEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReservEntryInsertNonSurplus@38(VAR ReservationEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSplitNonSurplusReservEntry@36(VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;VAR ReservationEntry@1000 : Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSplitReservEntry@34(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;VAR ReservationEntry@1001 : Record 337);
     BEGIN
     END;
 

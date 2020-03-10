@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=O365-Standard-E-Mail-Nachricht;
                ENU=O365 Default Email Message];
   }
@@ -60,6 +61,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetMessage@1(Type@1004 : Option) : Text;
     BEGIN
       SETFILTER("Document Type",'%1',Type);
@@ -71,6 +73,7 @@
       EXIT(ReadMessage);
     END;
 
+    [External]
     PROCEDURE ReadMessage@9() : Text;
     VAR
       TempBlob@1000 : Record 99008535;
@@ -82,6 +85,7 @@
       EXIT(TempBlob.ReadAsText(LineSeparator,TEXTENCODING::Windows));
     END;
 
+    [External]
     PROCEDURE SetMessage@3(NewMessage@1000 : Text);
     VAR
       OutStr@1002 : OutStream;
@@ -92,6 +96,7 @@
       MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE ReportUsageToDocumentType@18(VAR DocumentType@1000 : Option;ReportUsage@1001 : Integer);
     VAR
       ReportSelections@1002 : Record 77;
@@ -104,6 +109,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetTestInvoiceMessage@10() : Text;
     VAR
       CR@1000 : Text[1];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       MaximumHistoricalPeriods@1014 : Integer;
       TimeSeriesModelOption@1016 : 'ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL';
       UseStandardCredentials@1017 : Boolean;
+      ForecastSecretNameTxt@1020 : TextConst '@@@={Locked};DEU=ml-forecast;ENU=ml-forecast';
 
     [External]
     PROCEDURE Initialize@9(Uri@1000 : Text;Key@1001 : Text;TimeOutSeconds@1002 : Integer;UseStdCredentials@1003 : Boolean);
@@ -52,6 +53,7 @@
       TimeSeriesCalculationState := TimeSeriesCalculationState::Initialized;
     END;
 
+    [Internal]
     PROCEDURE SetMessageHandler@19(MessageHandler@1000 : DotNet "'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Net.Http.HttpMessageHandler");
     BEGIN
       AzureMLConnector.SetMessageHandler(MessageHandler);
@@ -295,7 +297,7 @@
         UNTIL TempTimeSeriesBuffer.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE CreateTimeSeriesParameters@11(ForecastingPeriods@1000 : Integer;ConfidenceLevel@1002 : Integer;TimeSeriesModel@1001 : 'ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL');
+    LOCAL PROCEDURE CreateTimeSeriesParameters@11(ForecastingPeriods@1000 : Integer;ConfidenceLevel@1002 : Integer;TimeSeriesModel@1001 : 'ARIMA,ETS,STL,ETS+ARIMA,ETS+STL,ALL,TBATS');
     BEGIN
       AzureMLConnector.AddParameter('horizon',FORMAT(ForecastingPeriods));
       AzureMLConnector.AddParameter('seasonality',FORMAT(TimeSeriesFrequency));
@@ -403,7 +405,7 @@
       IF SourceRecordRef.FINDSET THEN;
       PeriodFieldRef := SourceRecordRef.FIELD(PeriodFieldNo);
       HistoryStartDate := PeriodFieldRef.VALUE;
-      IF NOT HistoryStartDate.ISDATE THEN
+      IF NOT (HistoryStartDate.ISDATE OR HistoryStartDate.ISDATETIME) THEN
         ERROR(NotADateErr);
       NumberOfPeriodsWithHistory :=
         CalculatePeriodsWithHistory(HistoryStartDate,HistoryEndDate,PeriodType);
@@ -443,6 +445,15 @@
     BEGIN
       EVALUATE(TimeSeriesModelOption,TimeSeriesModel);
       EXIT(TimeSeriesModelOption);
+    END;
+
+    [TryFunction]
+    [Internal]
+    PROCEDURE GetMLForecastCredentials@47(VAR ApiUri@1003 : Text[250];VAR ApiKey@1002 : Text[200];VAR LimitType@1001 : Option;VAR Limit@1000 : Decimal);
+    VAR
+      MachineLearningKeyVaultMgmt@1004 : Codeunit 2004;
+    BEGIN
+      MachineLearningKeyVaultMgmt.GetMachineLearningCredentials(ForecastSecretNameTxt,ApiUri,ApiKey,LimitType,Limit);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
       Text004@1006 : TextConst 'DEU=Aktivitäten;ENU=Interactions';
       InterTemplateSalesInvoicesNotSpecifiedErr@1007 : TextConst 'DEU=Im Fenster "Aktivitätenvorlage Einrichtung" muss im Inforegister "Verkauf" das Feld "Rechnungen" ausgefüllt werden.;ENU=The Invoices field on the Sales FastTab in the Interaction Template Setup window must be filled in.';
 
+    [Internal]
     PROCEDURE LogSegment@3(SegHeader@1000 : Record 5076;Deliver@1001 : Boolean;Followup@1002 : Boolean);
     VAR
       SegLine@1003 : Record 5077;
@@ -198,7 +199,7 @@
     END;
 
     [External]
-    PROCEDURE LogDocument@2(DocumentType@1000 : Integer;DocumentNo@1001 : Code[20];DocNoOccurrence@1015 : Integer;VersionNo@1016 : Integer;AccountTableNo@1002 : Integer;AccountNo@1003 : Code[20];SalespersonCode@1004 : Code[20];CampaignNo@1018 : Code[20];Description@1005 : Text[50];OpportunityNo@1019 : Code[20]);
+    PROCEDURE LogDocument@2(DocumentType@1000 : Integer;DocumentNo@1001 : Code[20];DocNoOccurrence@1015 : Integer;VersionNo@1016 : Integer;AccountTableNo@1002 : Integer;AccountNo@1003 : Code[20];SalespersonCode@1004 : Code[20];CampaignNo@1018 : Code[20];Description@1005 : Text[100];OpportunityNo@1019 : Code[20]);
     VAR
       InteractTmpl@1006 : Record 5064;
       SegLine@1007 : TEMPORARY Record 5077;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -458,6 +458,7 @@
         SETRANGE("Date Filter",0D,MatrixRecords[ColumnID]."Period End");
     END;
 
+    [External]
     PROCEDURE Load@1093(MatrixColumns1@1007 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1008 : ARRAY [32] OF Record 2000000007;CauseOfAbsenceFilter1@1000 : Code[10];AbsenceAmountType1@1001 : 'Balance at Date,Net Change');
     VAR
       i@1002 : Integer;

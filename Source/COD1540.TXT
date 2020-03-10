@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       UnsupportedWorkflowEventCodeErr@1003 : TextConst '@@@="%1=Workflow event code";DEU=Nicht unterstützter Workflowereignis-Code "%1".;ENU=Unsupported workflow event code ''%1''.';
       VendorApprovalDescriptionTxt@1011 : TextConst '@@@={Locked};DEU=Vendor Approval Workflow;ENU=Vendor Approval Workflow';
 
+    [Internal]
     PROCEDURE CreateWorkflowDefinition@5(EventCode@1000 : Code[128];Name@1003 : Text[100];EventConditions@1001 : Text;ResponseUserID@1004 : Code[50]) : Code[20];
     VAR
       WorkflowEventHandling@1002 : Codeunit 1520;
@@ -453,31 +454,37 @@
       Workflow.INSERT;
     END;
 
+    [External]
     PROCEDURE GetSalesDocCategoryTxt@1() : Code[20];
     BEGIN
       EXIT(SalesDocCategoryTxt);
     END;
 
+    [External]
     PROCEDURE GetPurchaseDocCategoryTxt@6() : Code[20];
     BEGIN
       EXIT(PurchaseDocCategoryTxt);
     END;
 
+    [External]
     PROCEDURE GetPurchPayCategoryTxt@18() : Code[20];
     BEGIN
       EXIT(PurchaseDocCategoryTxt);
     END;
 
+    [External]
     PROCEDURE GetFinCategoryTxt@14() : Code[20];
     BEGIN
       EXIT(FinCategoryTxt);
     END;
 
+    [External]
     PROCEDURE GetSalesMktCategoryTxt@19() : Code[20];
     BEGIN
       EXIT(SalesMktCategoryTxt);
     END;
 
+    [External]
     PROCEDURE GetUnsupportedWorkflowEventCodeErr@3() : Text;
     BEGIN
       EXIT(UnsupportedWorkflowEventCodeErr);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -49,9 +49,9 @@
                                                    OptionCaptionML=[DEU=" ,Intern,Extern,Vorherige Position";
                                                                     ENU=" ,Internal,External,Previous Position"];
                                                    OptionString=[ ,Internal,External,Previous Position] }
-    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 7   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 8   ;   ;Institution/Company ;Text50        ;CaptionML=[DEU=Institution/Firma;
+    { 8   ;   ;Institution/Company ;Text100       ;CaptionML=[DEU=Institution/Firma;
                                                               ENU=Institution/Company] }
     { 9   ;   ;Cost                ;Decimal       ;CaptionML=[DEU=Einstandspreis;
                                                               ENU=Cost];

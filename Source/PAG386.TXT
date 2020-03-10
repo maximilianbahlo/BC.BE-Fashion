@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,FN7.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -14,44 +14,6 @@
     DataCaptionExpr=GetCaption;
     PopulateAllFields=Yes;
     PageType=ListPlus;
-    ActionList=ACTIONS
-    {
-      { 5079200 ;    ;ActionContainer;
-                      ActionContainerType=NewDocumentItems }
-      { 5079201 ;1   ;Action    ;
-                      ShortCutKey=Ctrl+E;
-                      CaptionML=[DEU=Text bearbeiten;
-                                 ENU=Edit Text];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=EditLines;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 // Fashion...
-                                 CurrPage.SAVERECORD;
-                                 IF "Text No." = 0 THEN BEGIN  // Page ist noch im Insert-Modus, DS noch nicht gespeichert -> erzwingen
-                                   "Starting Date" := TODAY;
-                                   CurrPage.UPDATE(TRUE);
-                                 END;
-                                 COMMIT;
-                                 EditTextLines_FN;
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079202 ;1   ;Action    ;
-                      CaptionML=[DEU=Text übersetzen;
-                                 ENU=Translate Text];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=SNInfo;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 TranslateTextLines_FN;  // Fashion
-                               END;
-                                }
-    }
   }
   CONTROLS
   {
@@ -260,11 +222,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

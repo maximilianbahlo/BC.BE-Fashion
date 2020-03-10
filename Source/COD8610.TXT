@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
       Text007@1026 : TextConst 'DEU=Antworten werden angewendet...;ENU=Applying answers';
       Text008@1025 : TextConst 'DEU=Fragebogen wird aktualisiert...;ENU=Updating questionnaire';
       TypeHelper@1001 : Codeunit 10;
-      WrkBkWriter@1012 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
+      WrkBkWriter@1012 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
       FieldNameCaptionList@1007 : Text;
       ExportToExcel@1018 : Boolean;
       Text022@1005 : TextConst 'DEU=Excel-Arbeitsblatt wird erstellt...;ENU=Creating Excel worksheet';
@@ -40,6 +40,7 @@
       Text029@1004 : TextConst '@@@="Only translate ''XML Files'' {Split=r""[\|\(]\*\.[^ |)]*[|) ]?""}";DEU=XML-Datei (*.xml)|*.xml;ENU=XML file (*.xml)|*.xml';
       CreateWrkBkFailedErr@1017 : TextConst 'DEU=Die Excel-Arbeitsmappe konnte nicht erstellt werden.;ENU=Could not create the Excel workbook.';
 
+    [External]
     PROCEDURE UpdateQuestions@1(ConfigQuestionArea@1000 : Record 8611);
     VAR
       ConfigQuestion@1002 : Record 8612;
@@ -90,6 +91,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateQuestionnaire@3(ConfigQuestionnaire@1000 : Record 8610) : Boolean;
     VAR
       ConfigQuestionArea@1001 : Record 8611;
@@ -123,6 +125,7 @@
       EXIT(NOT ConfigQuestion2.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE BuildAnswerOption@8(TableID@1007 : Integer;FieldID@1006 : Integer) : Text[250];
     VAR
       Field@1008 : Record 2000000041;
@@ -150,6 +153,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ApplyAnswers@30(ConfigQuestionnaire@1001 : Record 8610) : Boolean;
     VAR
       ConfigQuestionArea@1000 : Record 8611;
@@ -168,6 +172,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ApplyAnswer@7(ConfigQuestionArea@1001 : Record 8611);
     VAR
       RecRef@1000 : RecordRef;
@@ -240,6 +245,7 @@
       RecRef.MODIFY(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportQuestionnaireAsXML@4(XMLDataFile@1000 : Text;VAR ConfigQuestionnaire@1001 : Record 8610) : Boolean;
     VAR
       QuestionnaireXML@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -269,6 +275,7 @@
       EXIT(Exported);
     END;
 
+    [Internal]
     PROCEDURE GenerateQuestionnaireXMLDocument@1100(QuestionnaireXML@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";VAR ConfigQuestionnaire@1001 : Record 8610);
     VAR
       ConfigQuestionArea@1005 : Record 8611;
@@ -294,6 +301,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportQuestionnaireAsXMLFromClient@15() : Boolean;
     VAR
       ServerFileName@1000 : Text;
@@ -305,6 +313,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ImportQuestionnaireAsXML@5(XMLDataFile@1000 : Text) : Boolean;
     VAR
       QuestionnaireXML@1100 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
@@ -314,6 +323,7 @@
       EXIT(ImportQuestionnaireXMLDocument(QuestionnaireXML));
     END;
 
+    [Internal]
     PROCEDURE ImportQuestionnaireXMLDocument@1108(QuestionnaireXML@1104 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument") : Boolean;
     VAR
       ConfigQuestionnaire@1003 : Record 8610;
@@ -353,6 +363,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportQuestionnaireToExcel@9(ExcelFile@1001 : Text;VAR ConfigQuestionnaire@1000 : Record 8610) : Boolean;
     VAR
       TempBlob@1011 : Record 99008535;
@@ -365,7 +376,7 @@
       QuestionNodes@1009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
       QuestionnaireNode@1008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       Table@1014 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Table";
-      WorksheetWriter@1010 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
+      WorksheetWriter@1010 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
       RootElementName@1003 : Text;
       TempConfigQuestionnaireFileName@1006 : Text;
       TempSchemaFileName@1005 : Text;
@@ -668,6 +679,7 @@
       RecRef.MODIFY(TRUE);
     END;
 
+    [External]
     PROCEDURE ModifyConfigQuestionAnswer@23(VAR ConfigQuestion@1000 : Record 8612;Field@1001 : Record 2000000041);
     VAR
       DateFormula@1003 : DateFormula;
@@ -740,7 +752,7 @@
       WrkBkWriter.DeleteWorksheet(WrkBkWriter.FirstWorksheet.Name);
     END;
 
-    LOCAL PROCEDURE WriteData@28(VAR WorksheetWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";ColumnNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";QuestionNodes@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList");
+    LOCAL PROCEDURE WriteData@28(VAR WorksheetWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";ColumnNodes@1001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";QuestionNodes@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList");
     VAR
       ColumnNode@1003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       QuestionNode@1006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -760,7 +772,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE AddColumns@85(VAR WorksheetWriter@1008 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";Table@1016 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Table";ColumnNodes@1025 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";QuestionNodes@1022 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList");
+    LOCAL PROCEDURE AddColumns@85(VAR WorksheetWriter@1008 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";Table@1016 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.Table";ColumnNodes@1025 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";QuestionNodes@1022 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList");
     VAR
       FieldNode@1009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
       QuestionNode@1000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
@@ -784,7 +796,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE FillQuestionnaireHeader@29(VAR WorksheetWriter@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";QuestionnaireNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
+    LOCAL PROCEDURE FillQuestionnaireHeader@29(VAR WorksheetWriter@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";QuestionnaireNode@1004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
     VAR
       ConfigQuestionnaire@1002 : Record 8610;
       SingleXMLCells@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.SingleXmlCells";
@@ -803,7 +815,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE FillQuestionAreaHeader@96(VAR WorksheetWriter@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";QuestionAreaNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
+    LOCAL PROCEDURE FillQuestionAreaHeader@96(VAR WorksheetWriter@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";QuestionAreaNode@1002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
     VAR
       ConfigQuestionArea@1000 : Record 8611;
       SingleXMLCells@1003 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.SingleXmlCells";
@@ -824,7 +836,7 @@
         OpenXMLManagement.SetSingleCellValue(WorksheetWriter,SingleXMLCells,1,GetXLColumnID(i),Description[i],XPath[i]);
     END;
 
-    LOCAL PROCEDURE AddSingleXMLCells@102(VAR WrkShtWriter@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";VAR SingleXMLCells@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.SingleXmlCells");
+    LOCAL PROCEDURE AddSingleXMLCells@102(VAR WrkShtWriter@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";VAR SingleXMLCells@1000 : DotNet "'DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.DocumentFormat.OpenXml.Spreadsheet.SingleXmlCells");
     BEGIN
       WrkShtWriter.AddSingleCellTablePart;
       SingleXMLCells := SingleXMLCells.SingleXmlCells;

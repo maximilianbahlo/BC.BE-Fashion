@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   CODE
   {
     VAR
-      ClientTypeManagement@1000 : Codeunit 4;
+      ClientTypeManagement@1000 : Codeunit 4030;
 
     [External]
     PROCEDURE LaunchWizard@4(UserInitiated@1000 : Boolean;TourCompleted@1003 : Boolean) : Boolean;
@@ -209,19 +209,8 @@
     PROCEDURE WizardShouldBeOpenedForDevices@17() : Boolean;
     VAR
       O365GettingStarted@1002 : Record 1309;
-      PermissionManager@1001 : Codeunit 9002;
-      CompanyInformationMgt@1000 : Codeunit 1306;
     BEGIN
-      IF NOT (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone,CLIENTTYPE::Desktop]) THEN
-        EXIT(FALSE);
-
-      IF NOT UserHasPermissionsToRunGettingStarted THEN
-        EXIT(FALSE);
-
-      IF NOT PermissionManager.SoftwareAsAService THEN
-        EXIT(FALSE);
-
-      IF NOT CompanyInformationMgt.IsDemoCompany THEN
+      IF NOT WizardCanBeOpenedForDevices THEN
         EXIT(FALSE);
 
       EXIT(NOT O365GettingStarted.GET(USERID,ClientTypeManagement.GetCurrentClientType));
@@ -251,6 +240,7 @@
       EXIT(PAGE::"O365 Getting Started");
     END;
 
+    [External]
     PROCEDURE UserHasPermissionsToRunGettingStarted@21() : Boolean;
     VAR
       DummyO365GettingStarted@1001 : Record 1309;
@@ -262,6 +252,27 @@
         EXIT(FALSE);
 
       EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE WizardCanBeOpenedForDevices@12() : Boolean;
+    VAR
+      PermissionManager@1001 : Codeunit 9002;
+      CompanyInformationMgt@1000 : Codeunit 1306;
+    BEGIN
+      IF NOT (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone,CLIENTTYPE::Desktop]) THEN
+        EXIT(FALSE);
+
+      IF NOT UserHasPermissionsToRunGettingStarted THEN
+        EXIT(FALSE);
+
+      IF NOT PermissionManager.SoftwareAsAService THEN
+        EXIT(FALSE);
+
+      IF NOT CompanyInformationMgt.IsDemoCompany THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE)
     END;
 
     BEGIN

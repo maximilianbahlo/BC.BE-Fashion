@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -82,18 +82,6 @@
                 SourceExpr="Special Equipment Code";
                 Visible=FALSE }
 
-    { 5232650;2;Field     ;
-                SourceExpr=Fixed }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Picking Zone" }
-
-    { 5232652;2;Field     ;
-                SourceExpr="Reserve Zone" }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Short Name" }
-
     { 14  ;2   ;Field     ;
                 CaptionML=[DEU=Zonenpriorität;
                            ENU=Zone Ranking];
@@ -103,27 +91,17 @@
                 SourceExpr="Zone Ranking";
                 Visible=FALSE }
 
-    { 5079201;2;Field     ;
-                SourceExpr=Replenish }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Replenish from Location" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Replenish from Zone" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="2 Step Multip. Taget Zone" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -133,9 +111,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

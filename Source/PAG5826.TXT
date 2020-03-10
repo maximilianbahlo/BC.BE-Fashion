@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass bei der Suche über ein Feld alle möglichen Konten angezeigt werden. Wenn das Kontrollkästchen nicht aktiviert ist, werden nur Konten im Zusammenhang mit der beteiligten Kontokategorie angezeigt.;
+                           ENU=Specifies that all possible accounts are shown when you look up from a field. If the check box is not selected, then only accounts related to the involved account category are shown.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="View All Accounts on Lookup" }
+
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Artikeltransaktionen mit dieser Kombination von Lagerort und Lagerbuchungsgruppe gebucht werden.;
                            ENU=Specifies the number of the G/L account that item transactions with this combination of location and inventory posting group are posted to.];
@@ -117,11 +123,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

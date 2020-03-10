@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,7 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Warranty Date Formula;DateFormula  ;CaptionML=[DEU=Garantiedatumsformel;
                                                               ENU=Warranty Date Formula] }
@@ -329,7 +329,8 @@
       Text001@1001 : TextConst 'DEU=Die %1 ist für den Artikel %3 %2. Das Feld %4 kann nicht geändert werden.;ENU=%1 is %2 for item %3. The field %4 cannot be changed.';
       Text002@1005 : TextConst 'DEU=%1 %2 kann nicht gelöscht werden, da mindestens ein Element darauf zugreift.;ENU=You cannot delete %1 %2 because it is used on one or more items.';
 
-    LOCAL PROCEDURE TestSetSpecific@2(CurrentFieldname@1000 : Text[100]);
+    [External]
+    PROCEDURE TestSetSpecific@2(CurrentFieldname@1000 : Text[100]);
     VAR
       ItemLedgEntry@1001 : Record 32;
     BEGIN
@@ -345,7 +346,8 @@
         UNTIL Item.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE TestRemoveSpecific@3(CurrentFieldname@1000 : Text[100]);
+    [External]
+    PROCEDURE TestRemoveSpecific@3(CurrentFieldname@1000 : Text[100]);
     VAR
       ItemLedgEntry@1001 : Record 32;
     BEGIN

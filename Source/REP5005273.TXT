@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -295,8 +295,8 @@
       IssuedDelivRemindPrintCounter@1140002 : Codeunit 5005273;
       FormatAddr@1140003 : Codeunit 365;
       FormatAdrProfessional@1140004 : Codeunit 5005397;
-      VendAddr@1140005 : ARRAY [8] OF Text[50];
-      CompanyAddr@1140006 : ARRAY [8] OF Text[50];
+      VendAddr@1140005 : ARRAY [8] OF Text[100];
+      CompanyAddr@1140006 : ARRAY [8] OF Text[100];
       ReferenceText@1140007 : Text[35];
       StartLineNo@1140010 : Integer;
       EndLineNo@1140011 : Integer;

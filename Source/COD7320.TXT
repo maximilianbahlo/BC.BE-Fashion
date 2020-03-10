@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -300,6 +300,7 @@
             WhseRcptHeader."Document Status" := WhseRcptHeader."Document Status"::" ";
             WhseRcptHeader.MODIFY;
           END;
+          OnBeforeWhseRcptLineModify(WhseRcptLine,PostedWhseRcptLine);
           WhseRcptLine.MODIFY;
         END;
       END;
@@ -321,6 +322,7 @@
             WhseShptHeader."Document Status" := WhseShptHeader."Document Status"::" ";
             WhseShptHeader.MODIFY;
           END;
+          OnBeforeWhseShptLineModify(WhseShptLine,PostedWhseShptLine);
           WhseShptLine.MODIFY;
         END;
       END;
@@ -366,7 +368,7 @@
                 EXIT;
             END;
         END;
-        UpdateWhseRequest("Source Type","Source Subtype","Source No.");
+        UpdateWhseRequest("Source Type","Source Subtype","Source No.","Location Code");
       END;
     END;
 
@@ -390,11 +392,11 @@
                 EXIT;
             END;
         END;
-        UpdateWhseRequest("Source Type","Source Subtype","Source No.");
+        UpdateWhseRequest("Source Type","Source Subtype","Source No.","Location Code");
       END;
     END;
 
-    LOCAL PROCEDURE UpdateWhseRequest@26(SourceType@1006 : Integer;SourceSubType@1005 : Integer;SourceNo@1004 : Code[20]);
+    LOCAL PROCEDURE UpdateWhseRequest@26(SourceType@1006 : Integer;SourceSubType@1005 : Integer;SourceNo@1004 : Code[20];LocationCode@1000 : Code[10]);
     VAR
       WhseRequest@1001 : Record 5765;
     BEGIN
@@ -403,6 +405,7 @@
         SETRANGE("Source Type",SourceType);
         SETRANGE("Source Subtype",SourceSubType);
         SETRANGE("Source No.",SourceNo);
+        SETRANGE("Location Code",LocationCode);
         IF FINDFIRST AND "Completely Handled" THEN BEGIN
           "Completely Handled" := FALSE;
           MODIFY;
@@ -429,6 +432,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeTempWhseJnlLineInsert@22(VAR WarehouseJournalLine@1000 : Record 7311;WarehouseEntry@1001 : Record 7312;ItemJournalLine@1002 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseRcptLineModify@24(VAR WarehouseReceiptLine@1000 : Record 7317;VAR PostedWhseReceiptLine@1001 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseShptLineModify@23(VAR WarehouseShipmentLine@1000 : Record 7321;VAR PostedWhseShipmentLine@1001 : Record 7323);
     BEGIN
     END;
 

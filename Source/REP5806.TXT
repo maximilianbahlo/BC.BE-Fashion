@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
                 END;
 
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Beförderungsgebühren Frachtverarbeitung Kostenspezifikation;
+                             ENU=fee transportation freight handling landed cost specification];
   }
   DATASET
   {
@@ -36,7 +38,6 @@
                                  SETRANGE("Item Ledger Entry Type","Item Ledger Entry Type"::Purchase);
                                END;
 
-                               CurrReport.CREATETOTALS("Cost Amount (Actual)","Valued Quantity","Sales Amount (Actual)");
                                SourceTypePurch := SourceType = SourceType::Purchase;
                              END;
 
@@ -211,13 +212,14 @@
       ValueEntrySourceType@1015 : Text[80];
       ValueEntrySourceNo@1016 : Text[80];
       ValueEntryQuantity@1018 : Text[80];
-      ItemDescription@1019 : Text[50];
+      ItemDescription@1019 : Text[100];
       SourceType@1020 : 'Sale,Purchase';
       SourceTypePurch@1021 : Boolean;
       CurrReportPageNoCaptionLbl@2595 : TextConst 'DEU=Seite;ENU=Page';
       ValueEntryCostAmtActlCptnLbl@8861 : TextConst 'DEU=Betrag;ENU=Amount';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPrintDetails@1001 : Boolean;NewSourceType@1000 : Option);
     BEGIN
       PrintDetails := NewPrintDetails;

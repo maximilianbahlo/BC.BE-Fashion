@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -128,7 +128,7 @@
       TempDataExportRecordSource@1140014 : TEMPORARY Record 11004;
       FileMgt@1140049 : Codeunit 419;
       PathHelper@1140057 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path";
-      StreamArr@1140011 : ARRAY [100] OF DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StringWriter";
+      StreamArr@1140011 : ARRAY [100] OF DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamWriter";
       StartDate@1140020 : Date;
       EndDate@1140021 : Date;
       Window@1140022 : Dialog;

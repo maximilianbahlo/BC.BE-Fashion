@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     DataCaptionFields=Description;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Elektronischer Beleg,E-Rechnung,OCR,eCommerce,Belegaustausch,Rechnung importieren;
+                             ENU=electronic document,e-invoice,ocr,ecommerce,document exchange,import invoice];
     CardPageID=Incoming Document;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Freigeben,Status,Anzeigen;
@@ -69,7 +71,7 @@
                       Image=Camera;
                       PromotedCategory=New;
                       OnAction=VAR
-                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
                                BEGIN
                                  IF NOT HasCamera THEN
                                    EXIT;
@@ -375,7 +377,7 @@
                       Image=ViewDetails;
                       Scope=Repeater;
                       OnAction=BEGIN
-                                 ShowNAVRecord;
+                                 ShowRecord;
                                END;
                                 }
       { 40      ;2   ;Action    ;
@@ -785,6 +787,7 @@
                 ShowFilter=No }
 
     { 19  ;1   ;Part      ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -796,6 +799,7 @@
                 SystemPartID=MyNotes }
 
     { 21  ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
@@ -806,8 +810,8 @@
     VAR
       IncomingDocumentsSetup@1001 : Record 131;
       AutomaticProcessingQst@1005 : TextConst 'DEU=Das Feld "Datenaustauschtyp" ist bei mindestens einem der ausgewählten eingehenden Belege ausgefüllt.\\Möchten Sie Dokumente wirklich manuell erstellen?;ENU=The Data Exchange Type field is filled on at least one of the selected Incoming Documents.\\Are you sure you want to create documents manually?';
-      ClientTypeManagement@1015 : Codeunit 4;
-      CameraProvider@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      ClientTypeManagement@1015 : Codeunit 4030;
+      CameraProvider@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
       HasCamera@1003 : Boolean;
       URL@1006 : Text;
       StatusStyleText@1004 : Text;

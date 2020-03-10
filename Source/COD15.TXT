@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -47,6 +47,8 @@
                   PAGE.RUN(PAGE::"IC Partner Card",ICPartner);
                 END;
             END;
+
+            OnAfterRun(Rec);
           END;
 
   }
@@ -60,6 +62,11 @@
       BankAcc@1003 : Record 270;
       FA@1004 : Record 5600;
       ICPartner@1005 : Record 413;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRun@1(GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
 
     BEGIN
     END.

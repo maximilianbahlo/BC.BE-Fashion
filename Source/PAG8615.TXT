@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     SourceTable=Table8623;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Schnellstartimplementierung - Migrationseinrichtungspakete;
+                             ENU=rapid start implementation migrate setup packages];
     CardPageID=Config. Package Card;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten,Paket;
                                 ENU=New,Process,Report,Manage,Package];
@@ -34,6 +36,7 @@
                       CaptionML=[DEU=Paket;
                                  ENU=Package] }
       { 22      ;2   ;Action    ;
+                      Name=ExportPackage;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Paket exportieren;
                                  ENU=Export Package];
@@ -51,6 +54,7 @@
                                END;
                                 }
       { 13      ;2   ;Action    ;
+                      Name=ImportPackage;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Paket importieren;
                                  ENU=Import Package];
@@ -67,6 +71,7 @@
                                END;
                                 }
       { 7       ;2   ;Action    ;
+                      Name=ImportPredefinedPackage;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Vordefiniertes Paket importieren;
                                  ENU=Import Predefined Package];
@@ -98,6 +103,7 @@
                                END;
                                 }
       { 11      ;2   ;Action    ;
+                      Name=ExportToExcel;
                       CaptionML=[DEU=In Excel exportieren;
                                  ENU=Export to Excel];
                       ToolTipML=[DEU=Exportiert die Daten im Paket in Excel.;
@@ -110,15 +116,17 @@
                       OnAction=VAR
                                  ConfigPackageTable@1000 : Record 8613;
                                  ConfigExcelExchange@1001 : Codeunit 8618;
+                                 ConfirmManagement@1002 : Codeunit 27;
                                BEGIN
                                  TESTFIELD(Code);
 
                                  ConfigPackageTable.SETRANGE("Package Code",Code);
-                                 IF CONFIRM(Text004,TRUE,Code) THEN
+                                 IF ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text004,Code),TRUE) THEN
                                    ConfigExcelExchange.ExportExcelFromTables(ConfigPackageTable);
                                END;
                                 }
       { 15      ;2   ;Action    ;
+                      Name=ImportFromExcel;
                       CaptionML=[DEU=Aus Excel importieren;
                                  ENU=Import from Excel];
                       ToolTipML=[DEU=Beginnt die Migration der Stammdaten.;
@@ -138,6 +146,7 @@
                       CaptionML=[DEU=F&unktionen;
                                  ENU=F&unctions] }
       { 19      ;2   ;Action    ;
+                      Name=GetTables;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Tabellen abrufen;
                                  ENU=Get Tables];
@@ -158,6 +167,7 @@
                                END;
                                 }
       { 3       ;2   ;Action    ;
+                      Name=ApplyPackage;
                       CaptionML=[DEU=Paket übernehmen;
                                  ENU=Apply Package];
                       ToolTipML=[DEU=Importiert das Konfigurationspaket und übernimmt gleichzeitig die Paketdatenbankdaten.;
@@ -170,15 +180,17 @@
                       OnAction=VAR
                                  ConfigPackageTable@1002 : Record 8613;
                                  ConfigPackageMgt@1000 : Codeunit 8611;
+                                 ConfirmManagement@1001 : Codeunit 27;
                                BEGIN
                                  TESTFIELD(Code);
-                                 IF CONFIRM(Text003,TRUE,Code) THEN BEGIN
+                                 IF ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text003,Code),TRUE) THEN BEGIN
                                    ConfigPackageTable.SETRANGE("Package Code",Code);
                                    ConfigPackageMgt.ApplyPackage(Rec,ConfigPackageTable,TRUE);
                                  END;
                                END;
                                 }
       { 14      ;2   ;Action    ;
+                      Name=CopyPackage;
                       CaptionML=[DEU=Paket kopieren;
                                  ENU=Copy Package];
                       ToolTipML=[DEU=Kopiert ein vorhandenes Konfigurationspaket, um ein neues Paket auf Grundlage desselben Inhalts zu erstellen.;
@@ -210,9 +222,10 @@
                                  ActiveSession@1004 : Record 2000000110;
                                  SessionEvent@1005 : Record 2000000111;
                                  ConfigProgressBar@1001 : Codeunit 8615;
+                                 ConfirmManagement@1003 : Codeunit 27;
                                  Canceled@1002 : Boolean;
                                BEGIN
-                                 IF CONFIRM(Text002,TRUE,"Package Name") THEN BEGIN
+                                 IF ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text002,"Package Name"),TRUE) THEN BEGIN
                                    ConfigPackageTable.SETRANGE("Package Code",Code);
                                    ConfigProgressBar.Init(ConfigPackageTable.COUNT,1,ValidatingTableRelationsMsg);
 
@@ -245,8 +258,8 @@
                                  END;
                                END;
                                 }
-      { 12      ;2   ;Separator  }
       { 21      ;2   ;Action    ;
+                      Name=ExportToTranslation;
                       CaptionML=[DEU=In Übersetzung exportieren;
                                  ENU=Export to Translation];
                       ToolTipML=[DEU=Die Daten in eine Datei, die sich zur Übersetzung eignet, exportieren.;
@@ -256,11 +269,12 @@
                       Image=Export;
                       OnAction=VAR
                                  ConfigPackageTable@1001 : Record 8613;
+                                 ConfirmManagement@1000 : Codeunit 27;
                                BEGIN
                                  TESTFIELD(Code);
                                  ConfigXMLExchange.SetAdvanced(TRUE);
                                  ConfigPackageTable.SETRANGE("Package Code",Code);
-                                 IF CONFIRM(Text004,TRUE,Code) THEN
+                                 IF ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text004,Code),TRUE) THEN
                                    ConfigXMLExchange.ExportPackageXML(ConfigPackageTable,'');
                                END;
                                 }

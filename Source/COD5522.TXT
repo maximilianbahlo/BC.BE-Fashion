@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,7 @@
       Text004@1016 : TextConst 'DEU=Alle Artikel sind verfügbar, und es werden keine Planungszeilen erstellt.;ENU=All items are available and no planning lines are created.';
       DelReqLine@1017 : Boolean;
 
+    [External]
     PROCEDURE GetOrdersToPlan@1(VAR ReqLine@1000 : Record 246);
     BEGIN
       PrepareRequisitionRecord(ReqLine);
@@ -33,6 +34,7 @@
       TransformUnplannedDemandToRequisitionLines(ReqLine);
     END;
 
+    [External]
     PROCEDURE PlanSpecificSalesOrder@32(VAR ReqLine@1000 : Record 246;SalesOrderNo@1002 : Code[20]);
     VAR
       SalesHeader@1004 : Record 36;
@@ -50,19 +52,18 @@
       ReqLine.SETRANGE("Demand Subtype",SalesHeader."Document Type"::Order);
     END;
 
-    LOCAL PROCEDURE PrepareRequisitionRecord@23(VAR RequisitionLine@1000 : Record 246);
+    [External]
+    PROCEDURE PrepareRequisitionRecord@23(VAR RequisitionLine@1000 : Record 246);
     BEGIN
-      WITH TempUnplannedDemand DO BEGIN
-        RequisitionLine.LOCKTABLE;
-        RequisitionLine.SETCURRENTKEY("User ID","Worksheet Template Name");
-        RequisitionLine.SETRANGE("User ID",USERID);
-        RequisitionLine.SETRANGE("Worksheet Template Name",'');
-        RequisitionLine.DELETEALL(TRUE);
+      RequisitionLine.LOCKTABLE;
+      RequisitionLine.SETCURRENTKEY("User ID","Worksheet Template Name");
+      RequisitionLine.SETRANGE("User ID",USERID);
+      RequisitionLine.SETRANGE("Worksheet Template Name",'');
+      RequisitionLine.DELETEALL(TRUE);
 
-        RequisitionLine.RESET;
-        RequisitionLine.SETRANGE("Worksheet Template Name",'');
-        IF RequisitionLine.FINDLAST THEN;
-      END;
+      RequisitionLine.RESET;
+      RequisitionLine.SETRANGE("Worksheet Template Name",'');
+      IF RequisitionLine.FINDLAST THEN;
     END;
 
     LOCAL PROCEDURE TransformUnplannedDemandToRequisitionLines@24(VAR RequisitionLine@1000 : Record 246);
@@ -136,6 +137,7 @@
             ReqLine.TransferFromUnplannedDemand(TempUnplannedDemand);
             ReqLine.SetSupplyQty("Quantity (Base)","Needed Qty. (Base)");
             ReqLine.SetSupplyDates("Demand Date");
+            OnInsertDemandLinesOnBeforeReqLineInsert(ReqLine);
             ReqLine.INSERT;
 
             IF Item."No." <> "Item No." THEN
@@ -307,6 +309,7 @@
       DemandType := DemandType::Assembly;
     END;
 
+    [External]
     PROCEDURE InsertAltSupplySubstitution@16(VAR ReqLine@1000 : Record 246);
     VAR
       TempItemSub@1007 : TEMPORARY Record 5715;
@@ -514,6 +517,11 @@
         UNTIL Location.NEXT = 0;
 
       EXIT(AvailableQtyBaseTotal);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertDemandLinesOnBeforeReqLineInsert@17(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
     END;
 
     BEGIN

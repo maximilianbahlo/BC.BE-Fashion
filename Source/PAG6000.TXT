@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -53,6 +53,7 @@
                       PromotedIsBig=Yes;
                       Image=View;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  PageManagement@1000 : Codeunit 700;
                                BEGIN
@@ -77,14 +78,18 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=ResourcePlanning;
-                      PromotedCategory=Process }
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
       { 55      ;2   ;Action    ;
                       CaptionML=[DEU=Bedarfsübersicht;
                                  ENU=Demand Overview];
                       ToolTipML=[DEU=Ruft einen Überblick über den Bedarf für Ihre Artikel ab, wenn Vertrieb, Fertigung, Projekte oder die Serviceverwaltung geplant werden und wenn die Artikel verfügbar sind.;
                                  ENU=Get an overview of demand for your items when planning sales, production, jobs, or service management and when they will be available.];
                       ApplicationArea=#Service;
+                      Promoted=Yes;
                       Image=Forecast;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  DemandOverview@1000 : Page 5830;
                                BEGIN
@@ -435,11 +440,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

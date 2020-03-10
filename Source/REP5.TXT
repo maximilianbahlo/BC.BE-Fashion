@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -208,6 +208,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewStartDate@1000 : Date;NewNoOfPeriods@1001 : Integer;NewPeriodLength@1002 : DateFormula);
     BEGIN
       StartDate := NewStartDate;

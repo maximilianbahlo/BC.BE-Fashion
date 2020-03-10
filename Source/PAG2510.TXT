@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -131,6 +131,7 @@
       OperationResult@1010 : 'UserNotAuthorized,DeploymentFailedDueToPackage,DeploymentFailed,Successful,UserCancel,UserTimeOut';
       RestartActivityInstallMsg@1005 : TextConst '@@@="Indicates that users need to restart their activity to pick up new menusuite items. %1=Name of Extension";DEU=Die Erweiterung %1 wurde installiert. Alle aktiven Benutzer müssen sich abmelden und wieder anmelden, um die Änderungen an der Navigation zu sehen.;ENU=The extension %1 was successfully installed. All active users must log out and log in again to see the navigation changes.';
 
+    [External]
     PROCEDURE SetAppIDAndTelemetryUrl@1(AppID@1000 : GUID;Url@1001 : Text);
     BEGIN
       ExtensionAppId := AppID;

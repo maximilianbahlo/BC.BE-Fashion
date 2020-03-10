@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
       TempNotificationContext@1000 : TEMPORARY Record 1519;
       NotificationSentCategoryTxt@1003 : TextConst '@@@={LOCKED};DEU=AL Notification Sent;ENU=AL Notification Sent';
       NotificationSentTelemetryMsg@1001 : TextConst '@@@={LOCKED};DEU=A notification with ID %1 was sent for a record of table %2.;ENU=A notification with ID %1 was sent for a record of table %2.';
+      SubscribersDisabled@1002 : Boolean;
 
     [External]
     PROCEDURE SendNotification@10(NotificationToSend@1000 : Notification;RecId@1002 : RecordID);
@@ -37,6 +38,7 @@
       IF ISNULLGUID(NotificationToSend.ID) THEN
         NotificationToSend.ID := CREATEGUID;
 
+      OnBeforeSendNotification(NotificationToSend,RecId,AdditionalContextId);
       NotificationToSend.SEND;
       OnAfterNotificationSent(NotificationToSend,RecId.TABLENO);
       CreateNotificationContextWithAdditionalContext(NotificationToSend.ID,RecId,AdditionalContextId);
@@ -98,11 +100,13 @@
       TempNotificationContextToUpdate@1002 : TEMPORARY Record 1519;
       Exists@1004 : Boolean;
     BEGIN
-      IF NOT TryFctThrowsErrorIfRecordExists(NewRecId,Exists) THEN
-        Exists := TRUE;
+      IF HandleDelayedInsert THEN BEGIN
+        IF NOT TryFctThrowsErrorIfRecordExists(NewRecId,Exists) THEN
+          Exists := TRUE;
 
-      IF NOT Exists THEN
-        EXIT;
+        IF NOT Exists THEN
+          EXIT;
+      END;
 
       IF GetNotificationsForRecord(CurrentRecId,TempNotificationContextToUpdate,HandleDelayedInsert) THEN
         REPEAT
@@ -146,6 +150,8 @@
       GetUsableRecordId(RecId,TRUE);
       TempNotificationContext."Record ID" := RecId;
       TempNotificationContext.INSERT(TRUE);
+
+      OnAfterInsertNotificationContext(TempNotificationContext);
     END;
 
     LOCAL PROCEDURE CreateNotificationContextWithAdditionalContext@1(NotificationId@1000 : GUID;RecId@1001 : RecordID;AdditionalContextId@1002 : GUID);
@@ -157,14 +163,18 @@
       TempNotificationContext."Record ID" := RecId;
       TempNotificationContext."Additional Context ID" := AdditionalContextId;
       TempNotificationContext.INSERT(TRUE);
+
+      OnAfterInsertNotificationContext(TempNotificationContext);
     END;
 
     LOCAL PROCEDURE DeleteAlreadyRegisteredNotificationBeforeInsert@26(NotificationId@1000 : GUID);
     BEGIN
       TempNotificationContext.RESET;
       TempNotificationContext.SETRANGE("Notification ID",NotificationId);
-      IF TempNotificationContext.FINDFIRST THEN
+      IF TempNotificationContext.FINDFIRST THEN BEGIN
         TempNotificationContext.DELETE(TRUE);
+        OnAfterDeleteNotificationContext(TempNotificationContext);
+      END;
     END;
 
     LOCAL PROCEDURE RecallNotifications@6(VAR TempNotificationContextToRecall@1000 : TEMPORARY Record 1519);
@@ -176,6 +186,7 @@
         NotificationToRecall.RECALL;
 
         TempNotificationContextToRecall.DELETE(TRUE);
+        OnAfterDeleteNotificationContext(TempNotificationContextToRecall);
       UNTIL TempNotificationContextToRecall.NEXT = 0
     END;
 
@@ -203,6 +214,39 @@
     BEGIN
       SENDTRACETAG('00001KO',NotificationSentCategoryTxt,VERBOSITY::Normal,
         STRSUBSTNO(NotificationSentTelemetryMsg,CurrentNotification.ID,TableNo),DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertNotificationContext@24(NotificationContext@1000 : Record 1519);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteNotificationContext@28(NotificationContext@1000 : Record 1519);
+    BEGIN
+    END;
+
+    [External]
+    PROCEDURE EnableSubscribers@19();
+    BEGIN
+      SubscribersDisabled := FALSE;
+    END;
+
+    [External]
+    PROCEDURE DisableSubscribers@20();
+    BEGIN
+      SubscribersDisabled := TRUE;
+    END;
+
+    [External]
+    PROCEDURE AreSubscribersDisabled@22() : Boolean;
+    BEGIN
+      EXIT(SubscribersDisabled);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSendNotification@21(VAR NotificationToSend@1002 : Notification;RecId@1001 : RecordID;AdditionalContextId@1000 : GUID);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -286,6 +286,7 @@
       PurchInvEntityAggregate.SetIsRenameAllowed(IsRenameAllowed);
     END;
 
+    [External]
     PROCEDURE PropagateOnInsert@15(VAR PurchInvEntityAggregate@1000 : Record 5477;VAR TempFieldBuffer@1003 : TEMPORARY Record 8450);
     VAR
       PurchaseHeader@1001 : Record 38;
@@ -314,6 +315,7 @@
       PurchInvEntityAggregate.FIND;
     END;
 
+    [External]
     PROCEDURE PropagateOnModify@16(VAR PurchInvEntityAggregate@1000 : Record 5477;VAR TempFieldBuffer@1004 : TEMPORARY Record 8450);
     VAR
       PurchaseHeader@1001 : Record 38;
@@ -340,6 +342,7 @@
         TargetRecordRef.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE PropagateOnDelete@17(VAR PurchInvEntityAggregate@1000 : Record 5477);
     VAR
       PurchInvHeader@1001 : Record 122;
@@ -359,6 +362,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateAggregateTableRecords@35();
     VAR
       PurchaseHeader@1000 : Record 38;
@@ -490,6 +494,7 @@
       UpdateStatusIfChanged(PurchInvEntityAggregate);
     END;
 
+    [External]
     PROCEDURE UpdateUnitOfMeasure@43(VAR Item@1004 : Record 27;JSONUnitOfMeasureTxt@1001 : Text);
     VAR
       TempFieldSet@1000 : TEMPORARY Record 2000000041;
@@ -708,11 +713,14 @@
         IF TargetTableRecRef.FIELDEXIST(TempFieldBuffer."Field ID") THEN BEGIN
           SourceFieldRef := SourceRecRef.FIELD(TempFieldBuffer."Field ID");
           TargetFieldRef := TargetTableRecRef.FIELD(TempFieldBuffer."Field ID");
-          TargetFieldRef.VALIDATE(SourceFieldRef.VALUE);
+          IF FORMAT(TargetFieldRef.CLASS) = 'Normal' THEN
+            IF TargetFieldRef.VALUE <> SourceFieldRef.VALUE THEN
+              TargetFieldRef.VALIDATE(SourceFieldRef.VALUE);
         END;
       UNTIL TempFieldBuffer.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE RedistributeInvoiceDiscounts@31(VAR PurchInvEntityAggregate@1002 : Record 5477);
     VAR
       PurchaseLine@1001 : Record 39;
@@ -729,6 +737,7 @@
       PurchInvEntityAggregate.FIND;
     END;
 
+    [External]
     PROCEDURE LoadLines@1(VAR PurchInvLineAggregate@1000 : Record 5478;DocumentIdFilter@1007 : Text);
     VAR
       PurchInvEntityAggregate@1004 : Record 5477;
@@ -749,6 +758,7 @@
     LOCAL PROCEDURE LoadPurchaseInvoiceLines@4(VAR PurchInvLineAggregate@1001 : Record 5478;VAR PurchInvEntityAggregate@1000 : Record 5477);
     VAR
       PurchInvLine@1002 : Record 123;
+      SalesInvoiceAggregator@1003 : Codeunit 5477;
     BEGIN
       PurchInvLine.SETRANGE("Document No.",PurchInvEntityAggregate."No.");
 
@@ -756,6 +766,8 @@
         REPEAT
           CLEAR(PurchInvLineAggregate);
           PurchInvLineAggregate.TRANSFERFIELDS(PurchInvLine,TRUE);
+          PurchInvLineAggregate.Id :=
+            SalesInvoiceAggregator.GetIdFromDocumentIdAndSequence(PurchInvEntityAggregate.Id,PurchInvLine."Line No.");
           PurchInvLineAggregate."Document Id" := PurchInvEntityAggregate.Id;
           IF PurchInvLine."VAT Calculation Type" = PurchInvLine."VAT Calculation Type"::"Sales Tax" THEN
             PurchInvLineAggregate."Tax Code" := PurchInvLine."Tax Group Code"
@@ -787,10 +799,14 @@
     END;
 
     LOCAL PROCEDURE TransferFromPurchaseLine@40(VAR PurchInvLineAggregate@1002 : Record 5478;VAR PurchInvEntityAggregate@1000 : Record 5477;VAR PurchaseLine@1001 : Record 39);
+    VAR
+      SalesInvoiceAggregator@1003 : Codeunit 5477;
     BEGIN
       CLEAR(PurchInvLineAggregate);
       PurchInvLineAggregate.TRANSFERFIELDS(PurchaseLine,TRUE);
       PurchInvLineAggregate."Document Id" := PurchInvEntityAggregate.Id;
+      PurchInvLineAggregate.Id :=
+        SalesInvoiceAggregator.GetIdFromDocumentIdAndSequence(PurchInvEntityAggregate.Id,PurchaseLine."Line No.");
       IF PurchaseLine."VAT Calculation Type" = PurchaseLine."VAT Calculation Type"::"Sales Tax" THEN
         PurchInvLineAggregate."Tax Code" := PurchaseLine."Tax Group Code"
       ELSE
@@ -803,6 +819,7 @@
       UpdateLineAmountsFromPurchaseLine(PurchInvLineAggregate);
     END;
 
+    [External]
     PROCEDURE PropagateInsertLine@7(VAR PurchInvLineAggregate@1000 : Record 5478;VAR TempFieldBuffer@1005 : TEMPORARY Record 8450);
     VAR
       PurchInvEntityAggregate@1001 : Record 5477;
@@ -836,6 +853,7 @@
       TransferFromPurchaseLine(PurchInvLineAggregate,PurchInvEntityAggregate,PurchaseLine);
     END;
 
+    [External]
     PROCEDURE PropagateModifyLine@24(VAR PurchInvLineAggregate@1000 : Record 5478;VAR TempFieldBuffer@1004 : TEMPORARY Record 8450);
     VAR
       PurchInvEntityAggregate@1001 : Record 5477;
@@ -856,6 +874,7 @@
       TransferFromPurchaseLine(PurchInvLineAggregate,PurchInvEntityAggregate,PurchaseLine);
     END;
 
+    [External]
     PROCEDURE PropagateDeleteLine@6(VAR PurchInvLineAggregate@1000 : Record 5478);
     VAR
       PurchInvEntityAggregate@1003 : Record 5477;
@@ -916,6 +935,7 @@
         PurchInvLineAggregate."Inv. Discount Amount Excl. VAT" := PurchInvLineAggregate."Inv. Discount Amount";
     END;
 
+    [External]
     PROCEDURE VerifyCanUpdateUOM@45(VAR PurchInvLineAggregate@1000 : Record 5478);
     BEGIN
       IF PurchInvLineAggregate."API Type" <> PurchInvLineAggregate."API Type"::Item THEN

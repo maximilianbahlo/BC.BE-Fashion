@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -434,7 +434,8 @@
           TempServiceShipmentLine."No." := SalesShipmentLine."No.";
           TempServiceShipmentLine.Description := SalesShipmentLine.Description;
           TempServiceShipmentLine.Quantity := SalesShipmentLine.Quantity;
-          TempServiceShipmentLine."Unit of Measure Code" := SalesShipmentLine."Unit of Measure";
+          TempServiceShipmentLine."Unit of Measure Code" := SalesShipmentLine."Unit of Measure Code";
+          TempServiceShipmentLine."Unit of Measure" := SalesShipmentLine."Unit of Measure";
           TempServiceShipmentLine.INSERT;
         UNTIL SalesShipmentLine.NEXT = 0;
     END;
@@ -462,7 +463,8 @@
           TempServiceShipmentLine."No." := ReturnShipmentLine."No.";
           TempServiceShipmentLine.Description := ReturnShipmentLine.Description;
           TempServiceShipmentLine.Quantity := ReturnShipmentLine.Quantity;
-          TempServiceShipmentLine."Unit of Measure Code" := ReturnShipmentLine."Unit of Measure";
+          TempServiceShipmentLine."Unit of Measure Code" := ReturnShipmentLine."Unit of Measure Code";
+          TempServiceShipmentLine."Unit of Measure" := ReturnShipmentLine."Unit of Measure";
           TempServiceShipmentLine.INSERT;
         UNTIL ReturnShipmentLine.NEXT = 0;
     END;

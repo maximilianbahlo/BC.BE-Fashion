@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
                                                    OptionCaptionML=[DEU=Angebot,Vertrag;
                                                                     ENU=Quote,Contract];
                                                    OptionString=Quote,Contract }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 4   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
@@ -49,10 +49,10 @@
                                                    CaptionML=[DEU=Debitorennr.;
                                                               ENU=Customer No.];
                                                    NotBlank=Yes }
-    { 8   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 8   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name];
                                                    Editable=No }
-    { 9   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 9   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address];
                                                    Editable=No }
     { 10  ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
@@ -70,7 +70,7 @@
                                                    CaptionML=[DEU=Ort;
                                                               ENU=City];
                                                    Editable=No }
-    { 13  ;   ;Contact Name        ;Text50        ;CaptionML=[DEU=Kontaktname;
+    { 13  ;   ;Contact Name        ;Text100       ;CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name] }
     { 14  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
                                                               ENU=Your Reference] }
@@ -80,10 +80,10 @@
     { 16  ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
                                                    CaptionML=[DEU=Rech. an Deb.-Nr.;
                                                               ENU=Bill-to Customer No.] }
-    { 17  ;   ;Bill-to Name        ;Text50        ;CaptionML=[DEU=Rech. an Name;
+    { 17  ;   ;Bill-to Name        ;Text100       ;CaptionML=[DEU=Rech. an Name;
                                                               ENU=Bill-to Name];
                                                    Editable=No }
-    { 18  ;   ;Bill-to Address     ;Text50        ;CaptionML=[DEU=Rech. an Adresse;
+    { 18  ;   ;Bill-to Address     ;Text100       ;CaptionML=[DEU=Rech. an Adresse;
                                                               ENU=Bill-to Address];
                                                    Editable=No }
     { 19  ;   ;Bill-to Address 2   ;Text50        ;CaptionML=[DEU=Rech. an Adresse 2;
@@ -104,10 +104,10 @@
     { 22  ;   ;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Customer No.));
                                                    CaptionML=[DEU=Lief. an Code;
                                                               ENU=Ship-to Code] }
-    { 23  ;   ;Ship-to Name        ;Text50        ;CaptionML=[DEU=Lief. an Name;
+    { 23  ;   ;Ship-to Name        ;Text100       ;CaptionML=[DEU=Lief. an Name;
                                                               ENU=Ship-to Name];
                                                    Editable=No }
-    { 24  ;   ;Ship-to Address     ;Text50        ;CaptionML=[DEU=Lief. an Adresse;
+    { 24  ;   ;Ship-to Address     ;Text100       ;CaptionML=[DEU=Lief. an Adresse;
                                                               ENU=Ship-to Address];
                                                    Editable=No }
     { 25  ;   ;Ship-to Address 2   ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
@@ -332,7 +332,7 @@
     { 5051;   ;Bill-to Contact No. ;Code20        ;AccessByPermission=TableData 5771=R;
                                                    CaptionML=[DEU=Rech. an Kontaktnr.;
                                                               ENU=Bill-to Contact No.] }
-    { 5052;   ;Bill-to Contact     ;Text50        ;CaptionML=[DEU=Rech. an Kontakt;
+    { 5052;   ;Bill-to Contact     ;Text100       ;CaptionML=[DEU=Rech. an Kontakt;
                                                               ENU=Bill-to Contact] }
   }
   KEYS
@@ -446,6 +446,8 @@
             FiledContractLine.INSERT;
           UNTIL ServContractLine.NEXT = 0;
       END;
+
+      OnAfterFileContract(FiledServContractHeader,ServContractHeader);
     END;
 
     [External]
@@ -474,6 +476,11 @@
     LOCAL PROCEDURE ShowDimensions@2();
     BEGIN
       DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Contract No."));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFileContract@3(VAR FiledServiceContractHeader@1000 : Record 5970;ServiceContractHeader@1001 : Record 5965);
+    BEGIN
     END;
 
     BEGIN

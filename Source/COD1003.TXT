@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -33,6 +33,7 @@
       Text003@1003 : TextConst 'DEU=\\Möchten Sie die Projektaufgaben einrücken?;ENU=\\Do you want to indent the Job Tasks?';
       Text004@1004 : TextConst 'DEU=Einrücken der Projektaufgaben #1##########.;ENU=Indenting the Job Tasks #1##########.';
       Text005@1005 : TextConst 'DEU=Für die Bis-Summe %1 fehlt eine entsprechende Von-Summe.;ENU=End-Total %1 is missing a matching Begin-Total.';
+      ArrayExceededErr@1010 : TextConst '@@@="%1 = A number bigger than 1";DEU=Sie können nur %1 Ebenen für Projektaufgaben des Typs "Von-Summe" einrücken.;ENU=You can only indent %1 levels for job tasks of the type Begin-Total.';
       JT@1006 : Record 1001;
       Window@1007 : Dialog;
       JTNo@1008 : ARRAY [10] OF Code[20];
@@ -62,6 +63,8 @@
 
             IF "Job Task Type" = "Job Task Type"::"Begin-Total" THEN BEGIN
               i := i + 1;
+              IF i > ARRAYLEN(JTNo) THEN
+                ERROR(ArrayExceededErr,ARRAYLEN(JTNo));
               JTNo[i] := "Job Task No.";
             END;
           UNTIL NEXT = 0;

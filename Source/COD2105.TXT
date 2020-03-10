@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,7 @@
       InvoicePartiallyPaidTelemetryTxt@1005 : TextConst '@@@={Locked};DEU=Invoice has been partially paid.;ENU=Invoice has been partially paid.';
       InvoiceFullyPaidTelemetryTxt@1006 : TextConst '@@@={Locked};DEU=Invoice has been fully paid.;ENU=Invoice has been fully paid.';
       InvoicePaymentRemovedTelemetryTxt@1007 : TextConst '@@@={Locked};DEU=Invoice payment has been removed.;ENU=Invoice payment has been removed.';
+      PostingPaymentDialogMsg@1010 : TextConst 'DEU=Ihre Zahlung wird übernommen, dies kann einen Moment dauern.;ENU=We are applying your payment, this will take a moment.';
 
     [External]
     PROCEDURE ShowHistory@5(SalesInvoiceDocumentNo@1000 : Code[20]) : Boolean;
@@ -37,11 +38,13 @@
       EXIT(O365PaymentHistoryList.RecordDeleted);
     END;
 
+    [Internal]
     PROCEDURE MarkAsPaid@4(SalesInvoiceDocumentNo@1000 : Code[20]) : Boolean;
     VAR
       TempPaymentRegistrationBuffer@1002 : TEMPORARY Record 981;
       SalesInvoiceHeader@1001 : Record 112;
       O365MarkAsPaid@1003 : Page 2117;
+      PaymentPostingWindow@1010 : Dialog;
     BEGIN
       IF NOT SalesInvoiceHeader.GET(SalesInvoiceDocumentNo) THEN
         EXIT(FALSE);
@@ -52,7 +55,14 @@
       O365MarkAsPaid.SetPaymentRegistrationBuffer(TempPaymentRegistrationBuffer);
 
       IF O365MarkAsPaid.RUNMODAL = ACTION::OK THEN BEGIN
+        PaymentPostingWindow.HIDESUBSEQUENTDIALOGS(TRUE);
+        PaymentPostingWindow.OPEN('#1#################################');
+        PaymentPostingWindow.UPDATE(1,PostingPaymentDialogMsg);
+
         PaymentRegistrationMgt.Post(TempPaymentRegistrationBuffer,FALSE);
+
+        PaymentPostingWindow.CLOSE;
+
         SalesInvoiceHeader.CALCFIELDS("Amount Including VAT");
         IF TempPaymentRegistrationBuffer."Amount Received" <> SalesInvoiceHeader."Amount Including VAT" THEN
           SENDTRACETAG('0000246',SentInvoiceCategoryLbl,VERBOSITY::Normal,
@@ -68,6 +78,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE CancelSalesInvoicePayment@3(SalesInvoiceDocumentNo@1000 : Code[20]) : Boolean;
     VAR
       TempO365PaymentHistoryBuffer@1001 : TEMPORARY Record 2105;
@@ -85,6 +96,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CancelCustLedgerEntry@6(CustomerLedgerEntry@1004 : Integer);
     VAR
       PaymentCustLedgerEntry@1003 : Record 21;
@@ -133,6 +145,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CalculatePaymentRegistrationBuffer@7(SalesInvoiceDocumentNo@1000 : Code[20];VAR PaymentRegistrationBuffer@1001 : Record 981) : Boolean;
     VAR
       SalesInvoiceHeader@1002 : Record 112;
@@ -151,6 +164,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE CollectRemainingPayments@159(SalesInvoiceDocumentNo@1003 : Code[20];VAR PaymentRegistrationBuffer@1002 : Record 981) : Boolean;
     BEGIN
       PaymentRegistrationBuffer.PopulateTable;
@@ -159,6 +173,7 @@
       EXIT(PaymentRegistrationBuffer.FINDFIRST);
     END;
 
+    [External]
     PROCEDURE SetPaypalDefault@17();
     VAR
       DummyPaymentServiceSetup@1000 : Record 1060;
@@ -169,6 +184,7 @@
       UpdatePaymentServicesForInvoicesQuotesAndOrders;
     END;
 
+    [External]
     PROCEDURE SetMspayDefault@22();
     VAR
       DummyPaymentServiceSetup@1000 : Record 1060;
@@ -179,6 +195,7 @@
       UpdatePaymentServicesForInvoicesQuotesAndOrders;
     END;
 
+    [External]
     PROCEDURE UpdatePaymentServicesForInvoicesQuotesAndOrders@206();
     VAR
       SalesHeader@1005 : Record 36;
@@ -193,6 +210,7 @@
         UNTIL SalesHeader.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE OnPayPalEmailSetToEmpty@19();
     BEGIN
       SetMspayDefault;

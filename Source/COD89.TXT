@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
     BEGIN
       HideDialog := FALSE;
       IsHandled := FALSE;
-      OnBeforePostAndEMail(SalesHeader,HideDialog,IsHandled);
+      OnBeforePostAndEMail(SalesHeader,HideDialog,IsHandled,HideMailDialog);
       IF IsHandled THEN
         EXIT;
 
@@ -55,6 +55,8 @@
       OnAfterConfirmPost(SalesHeader);
 
       CODEUNIT.RUN(CODEUNIT::"Sales-Post",SalesHeader);
+
+      OnAfterPostAndBeforeSend(SalesHeader);
       COMMIT;
       SendDocumentReport(SalesHeader);
     END;
@@ -97,6 +99,7 @@
 
     LOCAL PROCEDURE ConfirmPostAndDistribute@1(VAR SalesHeader@1000 : Record 36) : Boolean;
     VAR
+      ConfirmManagement@1003 : Codeunit 27;
       PostAndDistributeQuestion@1001 : Text;
       ConfirmOK@1002 : Boolean;
     BEGIN
@@ -108,7 +111,9 @@
       ELSE
         PostAndDistributeQuestion := PostAndSendInvoiceQst;
 
-      ConfirmOK := CONFIRM(PostAndDistributeQuestion,FALSE,SalesHeader."Document Type");
+      ConfirmOK :=
+        ConfirmManagement.ConfirmProcess(
+          STRSUBSTNO(PostAndDistributeQuestion,SalesHeader."Document Type"),TRUE);
 
       EXIT(ConfirmOK);
     END;
@@ -131,7 +136,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostAndEMail@5(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    LOCAL PROCEDURE OnAfterPostAndBeforeSend@7(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostAndEMail@5(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean;VAR HideMailDialog@1003 : Boolean);
     BEGIN
     END;
 

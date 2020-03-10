@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,13 +17,13 @@
                                                               ENU=Code] }
     { 2   ;   ;Report Receipts     ;Boolean       ;CaptionML=[DEU=Eingänge melden;
                                                               ENU=Report Receipts] }
-    { 3   ;   ;Report Shipments    ;Boolean       ;CaptionML=[DEU=Lieferungen melden;
+    { 3   ;   ;Report Shipments    ;Boolean       ;CaptionML=[DEU=Versendungen melden;
                                                               ENU=Report Shipments] }
     { 4   ;   ;Default Trans. - Purchase;Code10   ;TableRelation="Transaction Type";
-                                                   CaptionML=[DEU=Standard-Trans. - Einkauf;
+                                                   CaptionML=[DEU=Vorgabe Art des Geschäftes Kauf/Verkauf;
                                                               ENU=Default Trans. - Purchase] }
     { 5   ;   ;Default Trans. - Return;Code10     ;TableRelation="Transaction Type";
-                                                   CaptionML=[DEU=Standard-Trans. - Reklamation;
+                                                   CaptionML=[DEU=Vorgabe Art des Geschäftes Rücksendungen;
                                                               ENU=Default Trans. - Return] }
     { 6   ;   ;Intrastat Contact Type;Option      ;OnValidate=BEGIN
                                                                 IF "Intrastat Contact Type" <> xRec."Intrastat Contact Type" THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
     { 28  ;   ;Sender Bank Name - Data Conv.;Text50;
                                                    CaptionML=[DEU=Name der Absenderbank - Datenkonvertierung;
                                                               ENU=Sender Bank Name - Data Conv.] }
-    { 29  ;   ;Sender Bank Name    ;Text50        ;CaptionML=[DEU=Name der Absenderbank;
+    { 29  ;   ;Sender Bank Name    ;Text100       ;CaptionML=[DEU=Name der Absenderbank;
                                                               ENU=Sender Bank Name] }
     { 30  ;   ;Sender Bank Account Code;Code20    ;TableRelation="Bank Account";
                                                    CaptionML=[DEU=Bankkontocode des Absenders;
@@ -59,15 +59,15 @@
                                                               ENU=Sender Bank Clearing Std.] }
     { 36  ;   ;Sender Bank Clearing Code;Text50   ;CaptionML=[DEU=Clearing-Code Absenderbank;
                                                               ENU=Sender Bank Clearing Code] }
-    { 37  ;   ;Sender Bank Address ;Text50        ;CaptionML=[DEU=Adresse Absenderbank;
+    { 37  ;   ;Sender Bank Address ;Text100       ;CaptionML=[DEU=Adresse Absenderbank;
                                                               ENU=Sender Bank Address] }
     { 38  ;   ;Sender Bank City    ;Text50        ;CaptionML=[DEU=Ort Absenderbank;
                                                               ENU=Sender Bank City] }
     { 39  ;   ;Sender Bank Post Code;Code20       ;CaptionML=[DEU=PLZ-Code Absenderbank;
                                                               ENU=Sender Bank Post Code] }
-    { 40  ;   ;Recipient Name      ;Text50        ;CaptionML=[DEU=Name des Empfängers;
+    { 40  ;   ;Recipient Name      ;Text100       ;CaptionML=[DEU=Name des Empfängers;
                                                               ENU=Recipient Name] }
-    { 41  ;   ;Recipient Address   ;Text50        ;CaptionML=[DEU=Adresse des Empfängers;
+    { 41  ;   ;Recipient Address   ;Text100       ;CaptionML=[DEU=Adresse des Empfängers;
                                                               ENU=Recipient Address] }
     { 42  ;   ;Recipient City      ;Text50        ;CaptionML=[DEU=Ort des Empfängers;
                                                               ENU=Recipient City] }
@@ -93,9 +93,9 @@
                                                               ENU=Recipient Bank Acc. No.] }
     { 53  ;   ;Recipient Bank BIC  ;Code35        ;CaptionML=[DEU=BIC Empfängerbank;
                                                               ENU=Recipient Bank BIC] }
-    { 54  ;   ;Recipient Bank Name ;Text50        ;CaptionML=[DEU=Name Empfängerbank;
+    { 54  ;   ;Recipient Bank Name ;Text100       ;CaptionML=[DEU=Name Empfängerbank;
                                                               ENU=Recipient Bank Name] }
-    { 55  ;   ;Recipient Bank Address;Text50      ;CaptionML=[DEU=Adresse Empfängerbank;
+    { 55  ;   ;Recipient Bank Address;Text100     ;CaptionML=[DEU=Adresse Empfängerbank;
                                                               ENU=Recipient Bank Address] }
     { 56  ;   ;Recipient Bank City ;Text50        ;CaptionML=[DEU=Ort Empfängerbank;
                                                               ENU=Recipient Bank City] }

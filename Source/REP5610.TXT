@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -401,7 +401,7 @@
       GroupCodeName@1014 : Text[80];
       GroupHeadLine@1015 : Text[50];
       FANo@1016 : Text[50];
-      FADescription@1017 : Text[50];
+      FADescription@1017 : Text[100];
       GroupTotals@1018 : ' ,FA Class,FA Subclass,FA Location,Main Asset,Global Dimension 1,Global Dimension 2,FA Posting Group';
       GroupAmounts@1019 : ARRAY [3] OF Decimal;
       TotalAmounts@1020 : ARRAY [3] OF Decimal;
@@ -565,6 +565,7 @@
         ERROR(Text004,PostingType);
     END;
 
+    [External]
     PROCEDURE SetMandatoryFields@2(DepreciationBookCodeFrom@1000 : Code[10];StartingDateFrom@1002 : Date;EndingDateFrom@1001 : Date);
     BEGIN
       DeprBookCode := DepreciationBookCodeFrom;
@@ -572,12 +573,14 @@
       EndingDate := EndingDateFrom;
     END;
 
+    [External]
     PROCEDURE SetDateType@13(DateType1From@1001 : Text[30];DateType2From@1000 : Text[30]);
     BEGIN
       DateType1 := DateType1From;
       DateType2 := DateType2From;
     END;
 
+    [External]
     PROCEDURE SetPostingType@15(PostingType1From@1002 : Text[30];PostingType2From@1001 : Text[30];PostingType3From@1000 : Text[30]);
     BEGIN
       PostingType1 := PostingType1From;
@@ -585,6 +588,7 @@
       PostingType3 := PostingType3From;
     END;
 
+    [External]
     PROCEDURE SetPeriod@17(Period1From@1002 : Option;Period2From@1001 : Option;Period3From@1000 : Option);
     BEGIN
       Period1 := Period1From;
@@ -592,6 +596,7 @@
       Period3 := Period3From;
     END;
 
+    [External]
     PROCEDURE SetTotalFields@19(GroupTotalsFrom@1000 : Option;PrintDetailsFrom@1003 : Boolean;SalesReportFrom@1001 : Boolean);
     BEGIN
       GroupTotals := GroupTotalsFrom;
@@ -599,6 +604,7 @@
       SalesReport := SalesReportFrom;
     END;
 
+    [External]
     PROCEDURE GetFASetup@9();
     BEGIN
       IF DeprBookCode = '' THEN BEGIN

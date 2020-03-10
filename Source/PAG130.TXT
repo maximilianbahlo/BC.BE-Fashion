@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.04,EDI;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,11 +12,10 @@
     CaptionML=[DEU=Geb. Verkaufslieferung;
                ENU=Posted Sales Shipment];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table110;
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,EDI;
-                                ENU=New,Process,Report,EDI];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Lieferung;
+                                ENU=New,Process,Report,Print/Send,Shipment];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
                  IsBillToCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
@@ -47,8 +46,9 @@
                       RunObject=Page 396;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 78      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -59,7 +59,9 @@
                       RunPageLink=Document Type=CONST(Shipment),
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 80      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -68,7 +70,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -80,7 +85,9 @@
                       ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
                                  ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=Approvals;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -115,21 +122,6 @@
                                  CertificateOfSupply.Print;
                                END;
                                 }
-      { 5079200 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079207 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT DESADV;
-                                 ENU=OUT DESADV];
-                      Description=FN;
-                      RunObject=Page 5407768;
-                      RunPageLink=Source Type=CONST(110),
-                                  Source No.=FIELD(No.),
-                                  EDI Document Type=CONST(OUT DESADV);
-                      Promoted=Yes;
-                      Image=View;
-                      PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 74      ;1   ;ActionGroup;
@@ -142,31 +134,11 @@
                       ToolTipML=[DEU="Öffnet die Nachverfolgungsseite des Zustellers, um das Paket nachzuverfolgen. ";
                                  ENU="Open the shipping agent's tracking page to track the package. "];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ItemTracking;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  StartTrackingSite;
-                               END;
-                                }
-      { 5079201 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT DESADV;
-                                 ENU=Create OUT DESADV];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 EDIExportHandler_LT@5079203 : Record 5407710;
-                                 EDIExportMgt_LC@5079200 : Codeunit 5407707;
-                                 Text001_L@5079202 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079201 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                               BEGIN
-                                 // BEDAV CZ 18.04.16
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Shipment Header",0,"No.",EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
                                END;
                                 }
       { 49      ;1   ;Action    ;
@@ -178,7 +150,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(SalesShptHeader);
                                  SalesShptHeader.PrintRecords(TRUE);
@@ -192,7 +164,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  Navigate;
                                END;
@@ -537,9 +509,6 @@
                 SourceExpr="Shipment Method Code";
                 Editable=FALSE }
 
-    { 5079203;3;Field     ;
-                SourceExpr="Shipment Method Description" }
-
     { 62  ;3   ;Field     ;
                 CaptionML=[DEU=Zusteller;
                            ENU=Agent];
@@ -694,21 +663,17 @@
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Amount }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -717,19 +682,12 @@
   {
     VAR
       SalesShptHeader@1000 : Record 110;
-      SalesShipmentHeaderExtended_GT@5079200 : Record 5232541;
       FormatAddress@1004 : Codeunit 365;
       IsBillToCountyVisible@1003 : Boolean;
       IsSellToCountyVisible@1002 : Boolean;
       IsShipToCountyVisible@1001 : Boolean;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 22.02.16 Felder einblenden
-      beterna USC 05.05.2017 SalesShipmentHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

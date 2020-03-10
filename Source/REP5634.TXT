@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -217,6 +217,7 @@
       Maintenance_Ledger_Entry__FA_Posting_Date_CaptionLbl@4654 : TextConst 'DEU=Anlagedatum;ENU=FA Posting Date';
       Maintenance_Ledger_Entry__Posting_Date_CaptionLbl@8131 : TextConst 'DEU=Buchungsdatum;ENU=Posting Date';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewDeprBookCode@1000 : Code[10];NewPrintOnlyOnePerPage@1001 : Boolean;NewPrintReversedEntries@1002 : Boolean);
     BEGIN
       DeprBookCode := NewDeprBookCode;

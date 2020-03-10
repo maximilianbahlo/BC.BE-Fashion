@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -156,12 +156,12 @@
     VAR
       ProcessNewItemOptionQst@1002 : TextConst 'DEU=Weiter bearbeiten,Verwerfen;ENU=Keep editing,Discard';
       ProcessNewItemInstructionTxt@1001 : TextConst 'DEU=Beschreibung ist nicht vorhanden. Preis beibehalten?;ENU=Description is missing. Keep the price?';
-      VATProductPostingGroupDescription@1027 : Text[50];
+      VATProductPostingGroupDescription@1027 : Text[100];
       NewMode@1006 : Boolean;
       IsUsingVAT@6115 : Boolean;
       IsPageEditable@1003 : Boolean;
       Created@1000 : Boolean;
-      UnitOfMeasureDescription@1004 : Text[10];
+      UnitOfMeasureDescription@1004 : Text[50];
 
     LOCAL PROCEDURE CanExitAfterProcessingItem@2() : Boolean;
     VAR

@@ -2,19 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    CaptionML=[DEU=Power BI-Standardauswahl;
+               ENU=Power BI Default Selection];
   }
   FIELDS
   {
-    { 1   ;   ;Id                  ;GUID           }
-    { 2   ;   ;Context             ;Text30         }
-    { 3   ;   ;Selected            ;Boolean        }
+    { 1   ;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+    { 2   ;   ;Context             ;Text30        ;CaptionML=[DEU=Kontext;
+                                                              ENU=Context] }
+    { 3   ;   ;Selected            ;Boolean       ;CaptionML=[DEU=Ausgewählt;
+                                                              ENU=Selected] }
   }
   KEYS
   {

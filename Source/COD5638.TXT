@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -201,7 +201,7 @@
     END;
 
     [External]
-    PROCEDURE GetFA@2(FANo@1000 : Code[20];VAR FADescription@1001 : Text[50]);
+    PROCEDURE GetFA@2(FANo@1000 : Code[20];VAR FADescription@1001 : Text[100]);
     VAR
       FA@1002 : Record 5600;
     BEGIN

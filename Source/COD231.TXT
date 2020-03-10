@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,8 +37,13 @@
       FALedgEntry@1000 : Record 5601;
       SourceCodeSetup@1001 : Record 242;
       GenJnlPostBatch@1002 : Codeunit 13;
+      ConfirmManagement@1006 : Codeunit 27;
       TempJnlBatchName@1003 : Code[10];
+      HideDialog@1007 : Boolean;
     BEGIN
+      HideDialog := FALSE;
+      OnBeforeCode(GenJnlLine,HideDialog);
+
       WITH GenJnlLine DO BEGIN
         GenJnlTemplate.GET("Journal Template Name");
         IF GenJnlTemplate.Type = GenJnlTemplate.Type::Jobs THEN BEGIN
@@ -51,15 +56,15 @@
         IF GenJnlTemplate.Recurring AND (GETFILTER("Posting Date") <> '') THEN
           FIELDERROR("Posting Date",Text000);
 
-        IF (NOT PreviewMode) AND GUIALLOWED THEN
-          IF NOT CONFIRM(Text001,FALSE) THEN
+        IF NOT (PreviewMode OR HideDialog) THEN
+          IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
             EXIT;
 
         IF "Account Type" = "Account Type"::"Fixed Asset" THEN BEGIN
           FALedgEntry.SETRANGE("FA No.","Account No.");
           FALedgEntry.SETRANGE("FA Posting Type","FA Posting Type"::"Acquisition Cost");
-          IF FALedgEntry.FINDFIRST AND "Depr. Acquisition Cost" THEN
-            IF NOT CONFIRM(Text005,FALSE,FIELDCAPTION("Depr. Acquisition Cost")) THEN
+          IF FALedgEntry.FINDFIRST AND "Depr. Acquisition Cost" AND NOT HideDialog THEN
+            IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text005,FIELDCAPTION("Depr. Acquisition Cost")),TRUE) THEN
               EXIT;
         END;
 
@@ -92,6 +97,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE Preview@2(VAR GenJournalLineSource@1003 : Record 81);
     VAR
       GenJnlPostPreview@1002 : Codeunit 19;
@@ -99,6 +105,11 @@
     BEGIN
       BINDSUBSCRIPTION(GenJnlPost);
       GenJnlPostPreview.Preview(GenJnlPost,GenJournalLineSource);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCode@3(VAR GenJournalLine@1000 : Record 81;VAR HideDialog@1001 : Boolean);
+    BEGIN
     END;
 
     [EventSubscriber(Codeunit,19,OnRunPreview)]

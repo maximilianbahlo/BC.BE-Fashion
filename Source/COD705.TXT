@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,47 @@
         COPYSTREAM(out,FileStream);
         NameValueBufferOut.INSERT;
       END;
+    END;
+
+    [External]
+    PROCEDURE InitGzipStreamFromTempBlob@89(VAR TempBlob@1000 : Record 99008535;VAR DotNet_CompressionMode@1001 : Codeunit 3037;VAR DotNet_GzipStream@1002 : Codeunit 3036);
+    VAR
+      DotNet_Stream@1005 : Codeunit 3034;
+      DotNetCompressionMode@1006 : DotNet "'System,Version=4.0.0.0,Culture=neutral,PublicKeyToken=b77a5c561934e089'.System.IO.Compression.CompressionMode";
+      BaseInStream@1003 : InStream;
+      BaseOutStream@1004 : OutStream;
+    BEGIN
+      DotNet_CompressionMode.GetCompressionMode(DotNetCompressionMode);
+
+      IF DotNetCompressionMode.Equals(DotNetCompressionMode.Compress) THEN BEGIN
+        CLEAR(TempBlob.Blob);
+        TempBlob.Blob.CREATEOUTSTREAM(BaseOutStream);
+        DotNet_Stream.FromOutStream(BaseOutStream);
+      END ELSE BEGIN
+        TempBlob.Blob.CREATEINSTREAM(BaseInStream);
+        DotNet_Stream.FromInStream(BaseInStream);
+      END;
+
+      DotNet_GzipStream.GZipStream(DotNet_Stream,DotNet_CompressionMode);
+    END;
+
+    [External]
+    PROCEDURE WriteGzipStreamToTempBlob@90(VAR DotNet_GzipStream@1000 : Codeunit 3036;VAR TempBlob@1001 : Record 99008535);
+    VAR
+      ResultStream@1002 : OutStream;
+    BEGIN
+      CLEAR(TempBlob.Blob);
+      TempBlob.Blob.CREATEOUTSTREAM(ResultStream);
+      DotNet_GzipStream.CopyTo(ResultStream);
+    END;
+
+    [External]
+    PROCEDURE ReadGzipStreamFromTempBlob@91(VAR DotNet_GzipStream@1000 : Codeunit 3036;VAR TempBlob@1001 : Record 99008535);
+    VAR
+      DataStream@1002 : InStream;
+    BEGIN
+      TempBlob.Blob.CREATEINSTREAM(DataStream);
+      DotNet_GzipStream.CopyFrom(DataStream);
     END;
 
     BEGIN

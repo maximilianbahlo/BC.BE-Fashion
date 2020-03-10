@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -339,7 +339,7 @@
       Text029@1073 : TextConst 'DEU="Minoriät ";ENU="Minority "';
       TestMode@1004 : Boolean;
       CurErrorIdx@1012 : Integer;
-      ErrorText@1015 : ARRAY [500] OF Text[250];
+      ErrorText@1015 : ARRAY [500] OF Text;
       Text030@1076 : TextConst 'DEU=Bei der Verwendung von Ultimodaten müssen Start- und Enddatum gleich sein.;ENU=When using closing dates, the starting and ending dates must be the same.';
       Text031@1075 : TextConst 'DEU=Beim Konsolidieren von Nicht-Ultimoposten wurde ein %1 mit einem %2 an einem Ultimodatum (%3) gefunden.;ENU=A %1 with %2 on a closing date (%3) was found while consolidating non-closing entries.';
       Text032@1077 : TextConst 'DEU=%1 liegt nach %2 in Mandant %3.;ENU=The %1 is later than the %2 in company %3.';
@@ -497,6 +497,7 @@
         UNTIL TempSubsidGLEntry.NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE ImportFromXML@7(FileName@1000 : Text);
     VAR
       Consolidation@1003 : XMLport 1;
@@ -524,6 +525,7 @@
       SelectAllImportedDimensions;
     END;
 
+    [Internal]
     PROCEDURE ExportToXML@8(FileName@1000 : Text);
     VAR
       Consolidation@1003 : XMLport 1;
@@ -569,7 +571,7 @@
     END;
 
     [External]
-    PROCEDURE GetAccumulatedErrors@28(VAR NumErrors@1000 : Integer;VAR Errors@1001 : ARRAY [100] OF Text[250]);
+    PROCEDURE GetAccumulatedErrors@28(VAR NumErrors@1000 : Integer;VAR Errors@1001 : ARRAY [100] OF Text);
     VAR
       Idx@1002 : Integer;
     BEGIN
@@ -1258,7 +1260,7 @@
       Result := Yr * 100 + Mon + Day / 100;
     END;
 
-    LOCAL PROCEDURE ReportError@31(ErrorMsg@1000 : Text[250]);
+    LOCAL PROCEDURE ReportError@31(ErrorMsg@1000 : Text);
     BEGIN
       IF TestMode THEN BEGIN
         IF CurErrorIdx = ARRAYLEN(ErrorText) THEN

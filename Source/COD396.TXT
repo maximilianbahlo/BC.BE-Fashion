@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -152,14 +152,23 @@
     [External]
     PROCEDURE GetNextNo@12(NoSeriesCode@1000 : Code[20];SeriesDate@1001 : Date;ModifySeries@1002 : Boolean) : Code[20];
     BEGIN
-      EXIT(GetNextNo3(NoSeriesCode,SeriesDate,ModifySeries,FALSE));
+      EXIT(DoGetNextNo(NoSeriesCode,SeriesDate,ModifySeries,FALSE));
     END;
 
     [External]
     PROCEDURE GetNextNo3@22(NoSeriesCode@1000 : Code[20];SeriesDate@1001 : Date;ModifySeries@1002 : Boolean;NoErrorsOrWarnings@1004 : Boolean) : Code[20];
+    BEGIN
+      // This function is deprecated. Use the function in the line below instead:
+      EXIT(DoGetNextNo(NoSeriesCode,SeriesDate,ModifySeries,NoErrorsOrWarnings));
+    END;
+
+    [External]
+    PROCEDURE DoGetNextNo@33(NoSeriesCode@1000 : Code[20];SeriesDate@1001 : Date;ModifySeries@1002 : Boolean;NoErrorsOrWarnings@1004 : Boolean) : Code[20];
     VAR
       NoSeriesLine@1003 : Record 309;
     BEGIN
+      OnBeforeDoGetNextNo(NoSeriesCode,SeriesDate,ModifySeries,NoErrorsOrWarnings);
+
       IF SeriesDate = 0D THEN
         SeriesDate := WORKDATE;
 
@@ -230,7 +239,7 @@
       ELSE
         LastNoSeriesLine := NoSeriesLine;
 
-      OnAfterGetNextNo3(NoSeriesLine);
+      OnAfterGetNextNo3(NoSeriesLine,ModifySeries);
 
       EXIT(NoSeriesLine."Last No. Used");
     END;
@@ -240,13 +249,20 @@
     VAR
       NoSeriesMgt@1002 : Codeunit 396;
     BEGIN
-      NoSeriesMgt.GetNextNo1(NoSeriesCode,SeriesDate);
+      NoSeriesMgt.SetParametersBeforeRun(NoSeriesCode,SeriesDate);
       IF NoSeriesMgt.RUN THEN
-        EXIT(NoSeriesMgt.GetNextNo2);
+        EXIT(NoSeriesMgt.GetNextNoAfterRun);
     END;
 
     [External]
     PROCEDURE GetNextNo1@19(NoSeriesCode@1000 : Code[20];SeriesDate@1001 : Date);
+    BEGIN
+      // This function is deprecated. Use the function in the line below instead:
+      SetParametersBeforeRun(NoSeriesCode,SeriesDate);
+    END;
+
+    [External]
+    PROCEDURE SetParametersBeforeRun@190(NoSeriesCode@1000 : Code[20];SeriesDate@1001 : Date);
     BEGIN
       TryNoSeriesCode := NoSeriesCode;
       TrySeriesDate := SeriesDate;
@@ -254,6 +270,13 @@
 
     [External]
     PROCEDURE GetNextNo2@17() : Code[20];
+    BEGIN
+      // This function is deprecated. Use the function in the line below instead:
+      EXIT(GetNextNoAfterRun);
+    END;
+
+    [External]
+    PROCEDURE GetNextNoAfterRun@170() : Code[20];
     BEGIN
       EXIT(TryNo);
     END;
@@ -263,6 +286,8 @@
     BEGIN
       IF LastNoSeriesLine."Series Code" <> '' THEN
         LastNoSeriesLine.MODIFY;
+
+      OnAfterSaveNoSeries(LastNoSeriesLine);
     END;
 
     [External]
@@ -439,10 +464,21 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterGetNextNo3@25(VAR NoSeriesLine@1000 : Record 309);
+    LOCAL PROCEDURE OnAfterGetNextNo3@25(VAR NoSeriesLine@1000 : Record 309;ModifySeries@1001 : Boolean);
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterSaveNoSeries@28(VAR NoSeriesLine@1000 : Record 309);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDoGetNextNo@27(VAR NoSeriesCode@1003 : Code[20];VAR SeriesDate@1002 : Date;VAR ModifySeries@1001 : Boolean;VAR NoErrorsOrWarnings@1000 : Boolean);
+    BEGIN
+    END;
+
+    [External]
     PROCEDURE ClearStateAndGetNextNo@98(NoSeriesCode@1002 : Code[20]) : Code[20];
     BEGIN
       CLEAR(LastNoSeriesLine);

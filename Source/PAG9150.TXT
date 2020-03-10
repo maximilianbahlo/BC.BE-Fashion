@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,14 @@
     OnOpenPage=BEGIN
                  SETRANGE("User ID",USERID);
                END;
+
+    OnAfterGetRecord=BEGIN
+                       SyncFieldsWithCustomer;
+                     END;
+
+    OnNewRecord=BEGIN
+                  CLEAR(Customer)
+                END;
 
     ActionList=ACTIONS
     {
@@ -48,7 +56,11 @@
                 ToolTipML=[DEU=Gibt die Debitorennummern an, die im Rollencenter im Stapel "Mein Debitor" angezeigt werden.;
                            ENU=Specifies the customer numbers that are displayed in the My Customer Cue on the Role Center.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Customer No." }
+                SourceExpr="Customer No.";
+                OnValidate=BEGIN
+                             SyncFieldsWithCustomer;
+                           END;
+                            }
 
     { 9   ;2   ;Field     ;
                 Width=20;
@@ -79,8 +91,7 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Balance (LCY)";
                 OnDrillDown=BEGIN
-                              IF Cust.GET("Customer No.") THEN
-                                Cust.OpenCustomerLedgerEntries(FALSE);
+                              Customer.OpenCustomerLedgerEntries(FALSE);
                             END;
                              }
 
@@ -88,7 +99,22 @@
   CODE
   {
     VAR
-      Cust@1000 : Record 18;
+      Customer@1000 : Record 18;
+
+    LOCAL PROCEDURE SyncFieldsWithCustomer@2();
+    VAR
+      MyCustomer@1000 : Record 9150;
+    BEGIN
+      CLEAR(Customer);
+
+      IF Customer.GET("Customer No.") THEN
+        IF (Name <> Customer.Name) OR ("Phone No." <> Customer."Phone No.") THEN BEGIN
+          Name := Customer.Name;
+          "Phone No." := Customer."Phone No.";
+          IF MyCustomer.GET("User ID","Customer No.") THEN
+            MODIFY;
+        END;
+    END;
 
     BEGIN
     END.

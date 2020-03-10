@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       ExtensionElementTypeTok@1000 : TextConst '@@@={Locked};DEU=Extension;ENU=Extension';
       CouldNotFindRelatedSchema@1003 : Boolean;
 
+    [Internal]
     PROCEDURE LoadSchema@1(VAR XMLSchema@1003 : Record 9600);
     BEGIN
       IF XMLSchema.Indentation = 0 THEN
@@ -802,14 +803,10 @@
       XMLSchemaElement."Node Name" := DefinitionXMLSchemaElement."Node Name";
 
       PrefixLength := STRPOS(XMLSchemaElement."Node Name",':');
-      CASE XMLSchemaElement."Node Type" OF
-        XMLSchemaElement."Node Type"::Element:
-          IF (SchemaPrefix <> '') AND (PrefixLength = 0) THEN
-            XMLSchemaElement."Node Name" := STRSUBSTNO('%1:%2',SchemaPrefix,XMLSchemaElement."Node Name");
-        XMLSchemaElement."Node Type"::Element:
-          IF PrefixLength > 0 THEN
-            XMLSchemaElement."Node Name" := COPYSTR(XMLSchemaElement."Node Name",PrefixLength + 1);
-      END;
+
+      IF XMLSchemaElement."Node Type" = XMLSchemaElement."Node Type"::Element THEN
+        IF (SchemaPrefix <> '') AND (PrefixLength = 0) THEN
+          XMLSchemaElement."Node Name" := STRSUBSTNO('%1:%2',SchemaPrefix,XMLSchemaElement."Node Name");
 
       XMLSchemaElement."Parent ID" := ParentXMLSchemaElement.ID;
       XMLSchemaElement.Indentation := ParentXMLSchemaElement.Indentation + 1;
@@ -941,6 +938,7 @@
       TempXMLSchemaRestriction.DELETEALL;
     END;
 
+    [Internal]
     PROCEDURE CreateXMLPortFile@2(VAR XMLSchemaElement@1001 : Record 9610;NewObjectNo@1000 : Integer;NewName@1010 : Text[30];ShowFileDialog@1002 : Boolean;ForImport@1014 : Boolean) : Text;
     VAR
       XMLSchema@1012 : Record 9600;

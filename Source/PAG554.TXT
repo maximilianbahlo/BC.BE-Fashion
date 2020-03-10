@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -81,7 +81,9 @@
                       ToolTipML=[DEU=Ändert die Anzeige der Matrix durch Umkehren der Werte in den Feldern "Zeilenansicht" und "Spaltenansicht".;
                                  ENU=Change the display of the matrix by inverting the values in the Show as Lines and Show as Columns fields.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Undo;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  TempDimCode@1000 : Text[30];
                                BEGIN
@@ -103,9 +105,9 @@
                                  ENU=View the data overview according to the selected filters and options.];
                       ApplicationArea=#Dimensions;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MatrixForm@1000 : Page 9249;
                                BEGIN
@@ -135,6 +137,7 @@
                       PromotedIsBig=Yes;
                       Image=PreviousSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  CreateCaptionSet(Rec,Step::Previous,32,PrimaryKeyFirstColInSet,ColumnCaptions,ColumnsSet);
                                END;
@@ -146,9 +149,9 @@
                                  ENU=Go to the next set of data.];
                       ApplicationArea=#Dimensions;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=NextSet;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  CreateCaptionSet(Rec,Step::Next,32,PrimaryKeyFirstColInSet,ColumnCaptions,ColumnsSet);
                                END;

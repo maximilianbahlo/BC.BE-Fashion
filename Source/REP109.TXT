@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Customer - Summary Aging Simp.];
     ApplicationArea=#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  CustFilter := CaptionManagement.GetRecordFiltersWithCaptions(Customer);
+                  CustFilter := FormatDocument.GetRecordFiltersWithCaptions(Customer);
                   PeriodStartDate[5] := StartDate;
                   PeriodStartDate[6] := DMY2DATE(31,12,9999);
                   FOR i := 4 DOWNTO 2 DO
@@ -22,13 +22,15 @@
                 END;
 
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Debitorensaldo vereinfachen,Zahlungsfälligkeitsdatum vereinfachen;
+                             ENU=customer balance simplify,payment due simplify];
   }
   DATASET
   {
     { 6836;    ;DataItem;                    ;
                DataItemTable=Table18;
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(CustBalanceDueLCY);
+                               CLEAR(CustBalanceDueLCY);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -219,6 +221,7 @@
       CustBalanceDueLCY_1__Control29CaptionLbl@3983 : TextConst 'DEU=Über 90 Tage;ENU=Over 90 days';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
 
+    [External]
     PROCEDURE InitializeRequest@1(StartingDate@1000 : Date);
     BEGIN
       StartDate := StartingDate;

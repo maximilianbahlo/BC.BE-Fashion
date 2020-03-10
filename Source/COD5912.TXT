@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,7 @@
         "From Entry No." := NextServLedgerEntryNo;
         "From Warranty Entry No." := NextWarrantyLedgerEntryNo;
         "Creation Date" := TODAY;
+        "Creation Time" := TIME;
         SrcCodeSetup.GET;
         SrcCode := SrcCodeSetup."Service Management";
         "Source Code" := SrcCode;
@@ -173,7 +174,7 @@
         END;
         IF "Qty. to Consume" <> 0 THEN
           ServLedgEntry."Discount Amount" := 0;
-
+        OnBeforeServLedgerEntryInsert(ServLedgEntry,TempServLine);
         ServLedgEntry.INSERT;
         NextEntryNo := NextEntryNo + 1;
         NextServLedgerEntryNo := NextEntryNo;
@@ -371,6 +372,7 @@
         IF ApplyToServLedgEntry.GET(ServLine."Appl.-to Service Entry") THEN
           "Contract Disc. Amount" := ApplyToServLedgEntry."Contract Disc. Amount";
 
+        OnBeforeServLedgerEntrySaleInsert(ServLedgEntry,ServLine);
         INSERT;
         NextServLedgerEntryNo += 1;
         PassedNextEntryNo := NextServLedgerEntryNo;
@@ -572,9 +574,9 @@
     END;
 
     [External]
-    PROCEDURE InsertWarrantyLedgerEntry@3(VAR PassedWarrantyEntryNo@1001 : Integer;VAR ServHeader@1002 : Record 5900;VAR TempServLine@1000 : Record 5902;VAR ServItemLine@1003 : Record 5901;Qty@1004 : Decimal;GenJnlLineDocNo@1005 : Code[20]) : Integer;
+    PROCEDURE InsertWarrantyLedgerEntry@3(VAR PassedWarrantyEntryNo@1001 : Integer;VAR ServHeader@1002 : Record 5900;VAR ServLine@1000 : Record 5902;VAR ServItemLine@1003 : Record 5901;Qty@1004 : Decimal;GenJnlLineDocNo@1005 : Code[20]) : Integer;
     BEGIN
-      WITH TempServLine DO BEGIN
+      WITH ServLine DO BEGIN
         IF Warranty AND (Type IN [Type::Item,Type::Resource]) AND ("Qty. to Ship" <> 0) THEN BEGIN
           CLEAR(WarrantyLedgEntry);
           WarrantyLedgEntry.LOCKTABLE;
@@ -627,6 +629,7 @@
               WarrantyLedgEntry.Amount := AmountToLCY(ServHeader,"Line Discount Amount");
             WarrantyLedgEntry.Amount := ABS(WarrantyLedgEntry.Amount);
           END;
+          OnBeforeWarrantyLedgerEntryInsert(WarrantyLedgEntry,ServLine);
           WarrantyLedgEntry.INSERT;
 
           NextWarrantyLedgerEntryNo += 1;
@@ -662,6 +665,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReverseCnsmServLedgEntries@13(ServShptLine@1000 : Record 5991);
     VAR
       ServLine@1001 : Record 5902;
@@ -698,6 +702,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReverseServLedgEntry@20(VAR ServShptLine@1000 : Record 5991);
     VAR
       ServLedgEntry@1007 : Record 5907;
@@ -726,6 +731,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ReverseWarrantyEntry@27(VAR ServShptLine@1000 : Record 5991);
     VAR
       WarrantyLedgEntry@1007 : Record 5908;
@@ -1015,6 +1021,21 @@
       IF NOT InclVAT THEN
         VATPct := 0;
       EXIT(ROUND(LineDiscountAmt / (1 + VATPct / 100),AmountRoundingPrecision));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServLedgerEntryInsert@21(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceLine@1001 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServLedgerEntrySaleInsert@16(VAR ServiceLedgerEntry@1000 : Record 5907;ServiceLine@1002 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWarrantyLedgerEntryInsert@22(VAR WarrantyLedgerEntry@1000 : Record 5908;ServiceLine@1001 : Record 5902);
+    BEGIN
     END;
 
     BEGIN

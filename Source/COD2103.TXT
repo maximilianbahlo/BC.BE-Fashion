@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
     VAR
       CancelPostedInvoiceQst@1002 : TextConst 'DEU=Die Rechnung wird storniert. Eine Stornierungs-E-Mail wird an den Debitor gesendet.\ \Möchten Sie fortfahren?;ENU=The invoice will be canceled and a cancelation email will be sent to the customer.\ \Do you want to continue?';
       CancelPostedInvoiceMsg@1000 : TextConst 'DEU=Die Rechnung wurde storniert. Es wurde eine E-Mail an den Debitor gesendet.;ENU=The invoice has been canceled and an email has been sent to the customer.';
+      CancelingInvoiceDialogMsg@1010 : TextConst 'DEU=Die Rechnung wird storniert, und es wird eine E-Mail an den Debitor gesendet. Dies dauert nur einen kurzen Moment.;ENU=We are canceling your invoice and sending an email to your customer. We''ll be done in a moment.';
       OpenPaymentsQst@1001 : TextConst 'DEU=Sie können eine Rechnung nicht stornieren, die teilweise oder vollständig bezahlt ist. Möchten Sie die Zahlungen für diese Rechnung anzeigen, um diese zu entfernen?;ENU=You cannot cancel an invoice that is partially or fully paid. Do you want to see payments for this invoice so you can remove them?';
       EmailNotSentErr@1004 : TextConst 'DEU=Die Debitor-E-Mail-Adresse ist nicht vorhanden. Die Rechnung wurde storniert, aber die Stornierungs-E-Mail wurde nicht an den Debitor gesendet.;ENU=Customer Email does not exist. Invoice has been canceled but a cancelation email has not been sent to the customer.';
       EmailSubjectTxt@1006 : TextConst 'DEU=Die Rechnung wurde storniert.;ENU=Your invoice has been canceled.';
@@ -29,11 +30,14 @@
       SentInvoiceCategoryLbl@1011 : TextConst '@@@={Locked};DEU=AL Sent Invoice;ENU=AL Sent Invoice';
       InvoiceCancelledTelemetryTxt@1009 : TextConst '@@@={Locked};DEU=Invoice cancelled.;ENU=Invoice cancelled.';
 
+    [Internal]
     PROCEDURE CancelInvoice@1(VAR SalesInvoiceHeader@1002 : Record 112);
     VAR
       CorrectPostedSalesInvoice@1003 : Codeunit 1303;
       O365SalesInvoicePayment@1000 : Codeunit 2105;
       GraphMail@1001 : Codeunit 405;
+      CancelingProgressWindow@1005 : Dialog;
+      InvoiceWasCanceled@1004 : Boolean;
     BEGIN
       IF IsInvoiceCanceled(SalesInvoiceHeader) THEN
         ERROR(AlreadyCanceledErr);
@@ -48,7 +52,16 @@
       IF CONFIRM(CancelPostedInvoiceQst) THEN BEGIN
         CODEUNIT.RUN(CODEUNIT::"O365 Setup Email");
         COMMIT;
-        IF CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader) THEN BEGIN
+
+        IF GUIALLOWED THEN BEGIN
+          CancelingProgressWindow.HIDESUBSEQUENTDIALOGS(TRUE);
+          CancelingProgressWindow.OPEN('#1#################################');
+          CancelingProgressWindow.UPDATE(1,CancelingInvoiceDialogMsg);
+        END;
+        InvoiceWasCanceled := CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+        CancelingProgressWindow.CLOSE;
+
+        IF InvoiceWasCanceled THEN BEGIN
           SENDTRACETAG('0000242',SentInvoiceCategoryLbl,VERBOSITY::Normal,
             InvoiceCancelledTelemetryTxt,DATACLASSIFICATION::SystemMetadata);
 
@@ -75,6 +88,7 @@
       CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
     END;
 
+    [Internal]
     PROCEDURE SendInvoiceCancelationEmail@11(SalesInvoiceHeader@1000 : Record 112);
     VAR
       ReportSelections@1004 : Record 77;
@@ -127,6 +141,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetEmailAddress@26(VAR SalesInvoiceHeader@1002 : Record 112) : Text[250];
     VAR
       EmailAddress@1000 : Text[250];
@@ -139,6 +154,7 @@
       EXIT(EmailAddress);
     END;
 
+    [External]
     PROCEDURE GetEmailSubject@7(VAR SalesInvoiceHeader@1002 : Record 112) : Text[250];
     VAR
       EmailSubject@1000 : Text[250];

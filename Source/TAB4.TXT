@@ -2,21 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,FN11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
-               CheckCurrency_FN(Rec);  // Fashion BEDAV LT 20.04.15
-
                "Last Modified Date Time" := CURRENTDATETIME;
              END;
 
     OnModify=BEGIN
-               CheckCurrency_FN(Rec);  // Fashion BEDAV LT 20.04.15
-
                "Last Date Modified" := TODAY;
                "Last Modified Date Time" := CURRENTDATETIME;
              END;
@@ -69,6 +65,30 @@
     { 3   ;   ;Last Date Adjusted  ;Date          ;CaptionML=[DEU=Reguliert am;
                                                               ENU=Last Date Adjusted];
                                                    Editable=No }
+    { 4   ;   ;ISO Code            ;Code3         ;OnValidate=BEGIN
+                                                                IF "ISO Code" = '' THEN
+                                                                  EXIT;
+                                                                IF STRLEN("ISO Code") < MAXSTRLEN("ISO Code") THEN
+                                                                  ERROR(ISOCodeLengthErr,STRLEN("ISO Code"),MAXSTRLEN("ISO Code"),"ISO Code");
+                                                                IF NOT TypeHelper.IsAsciiLetter("ISO Code") THEN
+                                                                  FIELDERROR("ISO Code",ASCIILetterErr);
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=ISO-Code;
+                                                              ENU=ISO Code] }
+    { 5   ;   ;ISO Numeric Code    ;Code3         ;OnValidate=BEGIN
+                                                                IF "ISO Numeric Code" = '' THEN
+                                                                  EXIT;
+                                                                IF STRLEN("ISO Numeric Code") < MAXSTRLEN("ISO Numeric Code") THEN
+                                                                  ERROR(ISOCodeLengthErr,STRLEN("ISO Numeric Code"),MAXSTRLEN("ISO Numeric Code"),"ISO Numeric Code");
+                                                                IF NOT TypeHelper.IsNumeric("ISO Numeric Code") THEN
+                                                                  FIELDERROR("ISO Numeric Code",NumericErr);
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Numerischer ISO-Code;
+                                                              ENU=ISO Numeric Code] }
     { 6   ;   ;Unrealized Gains Acc.;Code20       ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
                                                                 CheckGLAcc("Unrealized Gains Acc.");
@@ -378,36 +398,10 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 5079200;;ISO Code            ;Code3         ;OnValidate=VAR
-                                                                Text001_L@5079200 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
-                                                                Currency_LT@5079201 : Record 4;
-                                                              BEGIN
-                                                                // Fashion ...
-                                                                IF "ISO Code" <> '' THEN BEGIN
-                                                                  Currency_LT.RESET;
-                                                                  Currency_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  Currency_LT.SETRANGE("ISO Code","ISO Code");
-                                                                  IF Currency_LT.FINDFIRST THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("ISO Code"),"ISO Code",TABLECAPTION,Currency_LT.Code);
-                                                                END;
-                                                                // ... Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=ISO Code;
-                                                              ENU=ISO Code];
-                                                   Description=FN }
-    { 5157802;;ECB Import          ;Option        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=EZB Import;
-                                                              ENU=ECB Import];
-                                                   OptionCaptionML=[DEU=Deaktiviert,Einfügen,Aktualisieren,Einfügen+Aktualisieren;
-                                                                    ENU=Deactivated,Insert,Update,Insert+Update];
-                                                   OptionString=Deactivated,Insert,Update,Insert+Update;
-                                                   Description=OPP }
   }
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
-    {    ;ISO Code                                 }
   }
   FIELDGROUPS
   {
@@ -426,6 +420,10 @@
       CanadiandollarDescriptionTxt@1007 : TextConst '@@@=Currency Description;DEU=Kanadische Dollar;ENU=Canadian dollar';
       BritishpoundDescriptionTxt@1008 : TextConst '@@@=Currency Description;DEU=Pfund Sterling;ENU=Pound Sterling';
       USdollarDescriptionTxt@1009 : TextConst '@@@=Currency Description;DEU=US-Dollar;ENU=US dollar';
+      ISOCodeLengthErr@1010 : TextConst '@@@=%1, %2 - numbers, %3 - actual value;DEU=Die Länge der Zeichenfolge beträgt %1, darf aber höchstens %2 Zeichen umfassen. Wert: %3;ENU=The length of the string is %1, but it must be equal to %2 characters. Value: %3.';
+      ASCIILetterErr@1011 : TextConst 'DEU=kann nur ASCII-Zeichen enthalten;ENU=must contain ASCII letters only';
+      NumericErr@1012 : TextConst 'DEU=kann nur Ziffern enthalten;ENU=must contain numbers only';
+      TypeHelper@1013 : Codeunit 10;
 
     [External]
     PROCEDURE InitRoundingPrecision@2();
@@ -662,19 +660,6 @@
         InitRoundingPrecision;
     END;
 
-    LOCAL PROCEDURE CheckCurrency_FN@5079200(Currency_PT@5079200 : Record 4);
-    VAR
-      GeneralLedgerSetup_LT@5079201 : Record 98;
-      Text001_L@5079202 : TextConst 'DEU=%1 ist bereits Mandantenwährung und darf nicht als Währung eingetragen werden.;ENU=%1 is company currency.';
-    BEGIN
-      // Fashion BEDAV LT 20.04.15...
-      GeneralLedgerSetup_LT.GET;
-      GeneralLedgerSetup_LT.TESTFIELD("LCY Code");
-      IF GeneralLedgerSetup_LT."LCY Code" = Currency_PT.Code THEN
-        ERROR(Text001_L,Currency_PT.Code);
-      // ...Fashion BEDAV LT 20.04.15
-    END;
-
     [External]
     PROCEDURE SuggestSetupAccounts@26();
     VAR
@@ -743,19 +728,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.12   OPplus Basic
-                      - New Field
-      -----------------------------------------------------
-
-      Fashion Key: ISO Code
-      BEDAV LT 20.04.15 CheckCurrency_FN
-    }
     END.
   }
 }

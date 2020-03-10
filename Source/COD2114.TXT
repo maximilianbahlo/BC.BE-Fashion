@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -289,7 +289,7 @@
     LOCAL PROCEDURE FillCompanyInfoSection@11(VAR HTMLText@1003 : Text);
     VAR
       FormatAddr@1002 : Codeunit 365;
-      CompanyAddr@1001 : ARRAY [8] OF Text[50];
+      CompanyAddr@1001 : ARRAY [8] OF Text[100];
     BEGIN
       GetCompanyInfo;
       FormatAddr.Company(CompanyAddr,CompanyInformation);
@@ -410,7 +410,7 @@
       FillParameterValueEncoded(PaymentServiceHTMLText,'PrimaryColor',GetPrimaryColorValue);
     END;
 
-    LOCAL PROCEDURE MakeFullCompanyAddress@21(CompanyAddr@1000 : ARRAY [8] OF Text[50]) FullCompanyAddress : Text;
+    LOCAL PROCEDURE MakeFullCompanyAddress@21(CompanyAddr@1000 : ARRAY [8] OF Text[100]) FullCompanyAddress : Text;
     VAR
       i@1001 : Integer;
     BEGIN
@@ -435,6 +435,7 @@
         HTMLText := Regex.Replace(HTMLText,NewValue);
     END;
 
+    [Internal]
     PROCEDURE ReplaceBodyFileSendTo@1(BodyFileName@1000 : Text;OldSendTo@1001 : Text;NewSendTo@1002 : Text);
     VAR
       InStream@1005 : InStream;

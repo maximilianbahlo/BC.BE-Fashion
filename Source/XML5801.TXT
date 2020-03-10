@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -3074,6 +3074,7 @@
       ItemLedgEntryNoExistErr@1006 : TextConst '@@@="%1 = Entry No.";DEU=Artikelposten %1 wird in der Debitoren- und Demodatenbank verwendet.\Löschen Sie alle Wertposten, Artikelposten und Artikelausgleichsposten, um ganzzahligen Daten zu erhalten.;ENU=Item Ledger Entry %1 is used in both, Customer and Demo DB.\Please delete all Value Entries, Item Ledger Entries and Item Application Entries in order to have integer data.';
       ImportTimeMsg@1008 : TextConst '@@@="%1 = Time";DEU=Importzeit %1.;ENU=Import Time %1.';
 
+    [External]
     PROCEDURE CollectItemApplnEntry@1001(ItemLedgEntryNo@1000 : Integer);
     VAR
       ItemApplnEntry@1001 : Record 339;
@@ -3087,6 +3088,7 @@
         UNTIL ItemApplnEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CollectItemApplnEntryHist@1002(ItemLedgEntryNo@1000 : Integer);
     VAR
       ItemApplnEntryHistory@1001 : Record 343;
@@ -3099,6 +3101,7 @@
         UNTIL ItemApplnEntryHistory.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CollectProdOrder@1003(ProdOrderNo@1001 : Code[20]);
     VAR
       ProdOrder@1003 : Record 5405;
@@ -3123,6 +3126,7 @@
         UNTIL ProdOrderLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CollectCapValueEntry@1004(CapEntryNo@1000 : Integer);
     VAR
       ValueEntry@1002 : Record 5802;

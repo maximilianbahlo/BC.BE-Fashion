@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -199,13 +199,16 @@
                 Visible=IsUrlFieldVisible;
                 ShowCaption=No }
 
-    { 2   ;4   ;Field     ;
+    { 30  ;4   ;Group     ;
+                Visible=IsGetReportsVisible;
+                GroupType=Group }
+
+    { 2   ;5   ;Field     ;
                 Name=GetReportsLink;
                 ToolTipML=[DEU=Gibt die Berichte an.;
                            ENU=Specifies the reports.];
                 ApplicationArea=#All;
                 SourceExpr='Get reports';
-                Visible=IsGetReportsVisible;
                 Editable=FALSE;
                 Style=StrongAccent;
                 StyleExpr=TRUE;
@@ -216,7 +219,7 @@
                 ShowCaption=No }
 
     { 6   ;3   ;Group     ;
-                Visible=NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND NOT HasReports AND NOT IsDeployingReports;
+                Visible=NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND NOT HasReports AND NOT IsDeployingReports AND NOT IsLicenseTimerActive AND NOT CheckingLicenseInBackground;
                 GroupType=Group }
 
     { 5   ;4   ;Field     ;
@@ -242,6 +245,20 @@
                            ENU=Specifies that the page is deploying reports to Power BI.];
                 ApplicationArea=#All }
 
+    { 28  ;3   ;Group     ;
+                Visible=IsLicenseTimerActive OR CheckingLicenseInBackground;
+                GroupType=Group }
+
+    { 27  ;4   ;Field     ;
+                Name=CheckLicenseMessage;
+                CaptionML=[DEU=Überprüfen Ihrer Power BI-Lizenz.;
+                           ENU=Verifying your Power BI license.];
+                ToolTipML=[DEU=Gibt an, dass die Seite nach der Power BI-Lizenz sucht.;
+                           ENU=Specifies that the page is checking for Power BI license.];
+                ApplicationArea=#All;
+                Editable=FALSE;
+                ShowCaption=No }
+
     { 26  ;3   ;Group     ;
                 Visible=IsDeploymentUnavailable AND NOT IsDeployingReports AND NOT HasReports;
                 GroupType=Group }
@@ -262,7 +279,14 @@
                                  DEU="Height=1; Width=1;";
                                  ENU="Height=1; Width=1;"];
                 ApplicationArea=#All;
-                Visible=TRUE;
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PowerBIManagement;PublicKeyToken=31bf3856ad364e35] }
+
+    { 29  ;4   ;Field     ;
+                Name=LicenseTimer;
+                OptionCaptionML=[@@@={Locked};
+                                 DEU="Height=1; Width=1;";
+                                 ENU="Height=1; Width=1;"];
+                ApplicationArea=#All;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.PowerBIManagement;PublicKeyToken=31bf3856ad364e35] }
 
   }
@@ -274,9 +298,8 @@
       TempPowerBiReportBuffer@1015 : TEMPORARY Record 6302;
       PowerBiServiceMgt@1013 : Codeunit 6301;
       AzureAdMgt@1012 : Codeunit 6300;
-      ConfPersonalizationMgt@1014 : Codeunit 9170;
       SetPowerBIUserConfig@1017 : Codeunit 6305;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       JObject@1019 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       JObjecttemp@1020 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       LastOpenedReportID@1034 : GUID;
@@ -307,13 +330,16 @@
       IsSaaSUser@1000 : Boolean;
       IsLoaded@1035 : Boolean;
       IsVisible@1036 : Boolean;
+      IsLicenseTimerReady@1038 : Boolean;
+      IsLicenseTimerActive@1037 : Boolean;
+      CheckingLicenseInBackground@1014 : Boolean;
 
     PROCEDURE SetCurrentListSelection@1(CurrentSelection@1000 : Text;IsValueIntInput@1001 : Boolean;PowerBIVisible@1002 : Boolean);
     BEGIN
       IF NOT PowerBIVisible THEN
         EXIT;
       // get the name of the selected element from the corresponding list of the parent page and filter the report
-      CurrentListSelection := CurrentSelection;
+      CurrentListSelection := PowerBiServiceMgt.FormatSpecialChars(CurrentSelection);
       IsValueInt := IsValueIntInput;
       GetAndSetReportFilter(reportLoadData);
     END;
@@ -355,6 +381,10 @@
 
       // Always call this function after calling TryLoadPart to log exceptions to ActivityLog table
       PowerBiServiceMgt.LogException(ExceptionMessage,ExceptionDetails);
+
+      IF NOT IsGettingStartedVisible THEN
+        CheckPowerBILicense;
+
       CurrPage.UPDATE;
 
       DeployDefaultReports;
@@ -373,8 +403,6 @@
         TempPowerBiReportBuffer.INSERT // Hack to display Get Started link.
       END ELSE BEGIN
         PowerBiServiceMgt.GetReportsForUserContext(TempPowerBiReportBuffer,ExceptionMessage,ExceptionDetails,Context);
-        IF NOT TempPowerBiReportBuffer.FINDFIRST THEN
-          PowerBiServiceMgt.CheckForPowerBILicense(ExceptionMessage,ExceptionDetails);
         RefreshAvailableReports;
       END;
     END;
@@ -430,13 +458,11 @@
     END;
 
     LOCAL PROCEDURE UpdateContext@8();
-    VAR
-      ConfPersonalizationMgt@1000 : Codeunit 9170;
     BEGIN
       // Automatically sets the parent page ID based on the user's selected role center (role centers can't
       // have codebehind, so they have no other way to set the context for their reports).
       IF Context = '' THEN
-        SetContext(ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+        SetContext(PowerBiServiceMgt.GetEnglishContext);
     END;
 
     PROCEDURE SetNameFilter@9(ParentFilter@1000 : Text);
@@ -483,6 +509,9 @@
     END;
 
     LOCAL PROCEDURE SetReport@10();
+    VAR
+      JsonArray@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      DotNetString@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
     BEGIN
       IF (ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Phone) AND
          (ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Windows)
@@ -491,6 +520,9 @@
       // subscribe to events
       CurrPage.WebReportViewer.SubscribeToEvent('message',GetEmbedUrl);
       CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
+      JsonArray := JsonArray.CreateInstance(GETDOTNETTYPE(DotNetString),1);
+      JsonArray.SetValue('{"statusCode":202,"headers":{}}',0);
+      CurrPage.WebReportViewer.SetCallbacksFromSubscribedEventToIgnore('message',JsonArray);
     END;
 
     PROCEDURE SetLastOpenedReportID@14(LastOpenedReportIDInput@1000 : GUID);
@@ -500,7 +532,7 @@
       PowerBIUserConfiguration.RESET;
       PowerBIUserConfiguration.SETFILTER("Page ID",'%1',Context);
       PowerBIUserConfiguration.SETFILTER("User Security ID",'%1',USERSECURITYID);
-      PowerBIUserConfiguration.SETFILTER("Profile ID",'%1',ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+      PowerBIUserConfiguration.SETFILTER("Profile ID",'%1',PowerBiServiceMgt.GetEnglishContext);
       IF NOT PowerBIUserConfiguration.ISEMPTY THEN BEGIN
         PowerBIUserConfiguration."Selected Report ID" := LastOpenedReportID;
         PowerBIUserConfiguration.MODIFY;
@@ -518,7 +550,7 @@
       PowerBIUserConfiguration.RESET;
       PowerBIUserConfiguration.SETFILTER("Page ID",'%1',Context);
       PowerBIUserConfiguration.SETFILTER("User Security ID",'%1',USERSECURITYID);
-      PowerBIUserConfiguration.SETFILTER("Profile ID",'%1',ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+      PowerBIUserConfiguration.SETFILTER("Profile ID",'%1',PowerBiServiceMgt.GetEnglishContext);
       IF PowerBIUserConfiguration.FINDFIRST THEN BEGIN
         PowerBIUserConfiguration."Report Visibility" := VisibilityInput;
         PowerBIUserConfiguration.MODIFY;
@@ -527,7 +559,136 @@
         LoadFactBox
     END;
 
-    PROCEDURE GetAndSetReportFilter@64(VAR data@1000 : Text);
+    PROCEDURE GetAndSetReportFilter@64(data@1000 : Text);
+    BEGIN
+      IF NOT TryGetAndSetReportFilter(data) THEN BEGIN
+        ExceptionMessage := GETLASTERRORTEXT;
+        ExceptionDetails := data;
+        PowerBiServiceMgt.LogException(ExceptionMessage,ExceptionDetails);
+        EXIT;
+      END
+    END;
+
+    LOCAL PROCEDURE GetEmbedUrlWithNavigationWithFilters@15() : Text;
+    BEGIN
+      // update last loaded report
+      SetLastOpenedReportID(TempPowerBiReportBuffer.ReportID);
+      // Shows filters and shows navigation tabs.
+      EXIT(TempPowerBiReportBuffer.EmbedUrl);
+    END;
+
+    LOCAL PROCEDURE SelectReports@16();
+    VAR
+      PowerBIReportSelection@1000 : Page 6304;
+      EmbedUrl@1001 : Text;
+      PrevNameFilter@1002 : Text;
+    BEGIN
+      // Opens the report selection page, then updates the onscreen report depending on the user's
+      // subsequent selection and enabled/disabled settings.
+      PowerBIReportSelection.SetContext(Context);
+      PrevNameFilter := NameFilter;
+      IF Context <> '' THEN BEGIN
+        NameFilter := PowerBiServiceMgt.GetFactboxFilterFromID(Context);
+        IF NameFilter = '' THEN
+          NameFilter := PrevNameFilter;
+      END;
+      PowerBIReportSelection.SetNameFilter(NameFilter);
+      PowerBIReportSelection.LOOKUPMODE(TRUE);
+
+      PowerBIReportSelection.RUNMODAL;
+      IF PowerBIReportSelection.IsPageClosedOkay THEN BEGIN
+        PowerBIReportSelection.GETRECORD(TempPowerBiReportBuffer);
+
+        IF TempPowerBiReportBuffer.Enabled THEN BEGIN
+          LastOpenedReportID := TempPowerBiReportBuffer.ReportID; // RefreshAvailableReports handles fallback logic on invalid selection.
+          SetLastOpenedReportID(LastOpenedReportID); // Resolves bug to set last selected report
+        END;
+
+        RefreshPart;
+        EmbedUrl := GetEmbedUrl;
+        IF AddInReady AND (EmbedUrl <> '') THEN
+          CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
+        // At this point, NAV will load the web page viewer since HasReports should be true. WebReportViewer::ControlAddInReady will then fire, calling Navigate()
+      END;
+    END;
+
+    LOCAL PROCEDURE DeployDefaultReports@26();
+    BEGIN
+      IF NOT PowerBiServiceMgt.IsPowerBIDeploymentEnabled THEN
+        EXIT;
+
+      // Checks if there are any default reports the user needs to upload/select, and automatically begins
+      // those processes. The page will refresh when the PingPong control runs later.
+      DeleteMarkedReports;
+      FinishPartialUploads;
+      IF NOT CheckingLicenseInBackground AND NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
+         PowerBiServiceMgt.UserNeedsToDeployReports(Context) AND NOT PowerBiServiceMgt.IsUserDeployingReports
+      THEN BEGIN
+        IsDeployingReports := TRUE;
+        PowerBiServiceMgt.UploadDefaultReportInBackground;
+        StartDeploymentTimer;
+      END;
+    END;
+
+    LOCAL PROCEDURE FinishPartialUploads@18();
+    BEGIN
+      // Checks if there are any default reports whose uploads only partially completed, and begins a
+      // background process for those reports. The page will refresh when the PingPong control runs later.
+      IF NOT CheckingLicenseInBackground AND NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
+         PowerBiServiceMgt.UserNeedsToRetryUploads AND NOT PowerBiServiceMgt.IsUserRetryingUploads
+      THEN BEGIN
+        IsDeployingReports := TRUE;
+        PowerBiServiceMgt.RetryUnfinishedReportsInBackground;
+        StartDeploymentTimer;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteMarkedReports@19();
+    BEGIN
+      // Checks if there are any default reports that have been marked to be deleted on page 6321, and begins
+      // a background process for those reports. The page will refresh when the timer control runs later.
+      IF NOT CheckingLicenseInBackground AND NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
+         PowerBiServiceMgt.UserNeedsToDeleteReports AND NOT PowerBiServiceMgt.IsUserDeletingReports
+      THEN BEGIN
+        IsDeployingReports := TRUE;
+        PowerBiServiceMgt.DeleteDefaultReportsInBackground;
+        StartDeploymentTimer;
+      END;
+    END;
+
+    LOCAL PROCEDURE StartDeploymentTimer@25();
+    BEGIN
+      // Resets the timer for refreshing the page during OOB report deployment, if the add-in is
+      // ready to go and the timer isn't already going. (This page doesn't deploy reports itself,
+      // but it may be opened while another page is deploying reports that would show up here.)
+      IF IsTimerReady AND NOT IsTimerActive AND NOT IsLicenseTimerActive THEN BEGIN
+        CurrentTimerCount := 0;
+        IsTimerActive := TRUE;
+        CurrPage.DeployTimer.Ping(TimerDelay);
+      END;
+    END;
+
+    PROCEDURE InitFactBox@3(PageId@1000 : Text[30];PageCaption@1001 : Text;VAR PowerBIVisible@1004 : Boolean);
+    VAR
+      PowerBIUserConfiguration@1003 : Record 6304;
+      SetPowerBIUserConfig@1002 : Codeunit 6305;
+    BEGIN
+      SetNameFilter(PageCaption);
+      SetContext(PageId);
+      PowerBIVisible := SetPowerBIUserConfig.SetUserConfig(PowerBIUserConfiguration,PageId);
+      IsVisible := PowerBIVisible;
+    END;
+
+    LOCAL PROCEDURE LoadFactBox@28();
+    BEGIN
+      UpdateContext;
+      RefreshPart;
+      IsSaaSUser := AzureAdMgt.IsSaaS;
+      IsLoaded := TRUE;
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE TryGetAndSetReportFilter@21(data@1000 : Text);
     VAR
       firstpage@1002 : Text;
     BEGIN
@@ -592,122 +753,21 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetEmbedUrlWithNavigationWithFilters@15() : Text;
+    LOCAL PROCEDURE StartLicenseTimer@24();
     BEGIN
-      // update last loaded report
-      SetLastOpenedReportID(TempPowerBiReportBuffer.ReportID);
-      // Shows filters and shows navigation tabs.
-      EXIT(TempPowerBiReportBuffer.EmbedUrl);
-    END;
-
-    LOCAL PROCEDURE SelectReports@16();
-    VAR
-      PowerBIReportSelection@1000 : Page 6304;
-      EmbedUrl@1001 : Text;
-      PrevNameFilter@1002 : Text;
-    BEGIN
-      // Opens the report selection page, then updates the onscreen report depending on the user's
-      // subsequent selection and enabled/disabled settings.
-      PowerBIReportSelection.SetContext(Context);
-      PrevNameFilter := NameFilter;
-      IF Context <> '' THEN BEGIN
-        NameFilter := PowerBiServiceMgt.GetFactboxFilterFromID(Context);
-        IF NameFilter = '' THEN
-          NameFilter := PrevNameFilter;
-      END;
-      PowerBIReportSelection.SetNameFilter(NameFilter);
-      PowerBIReportSelection.LOOKUPMODE(TRUE);
-
-      PowerBIReportSelection.RUNMODAL;
-      IF PowerBIReportSelection.IsPageClosedOkay THEN BEGIN
-        PowerBIReportSelection.GETRECORD(TempPowerBiReportBuffer);
-
-        IF TempPowerBiReportBuffer.Enabled THEN BEGIN
-          LastOpenedReportID := TempPowerBiReportBuffer.ReportID; // RefreshAvailableReports handles fallback logic on invalid selection.
-          SetLastOpenedReportID(LastOpenedReportID); // Resolves bug to set last selected report
-        END;
-
-        RefreshPart;
-        EmbedUrl := GetEmbedUrl;
-        IF AddInReady AND (EmbedUrl <> '') THEN
-          CurrPage.WebReportViewer.Navigate(GetEmbedUrl);
-        // At this point, NAV will load the web page viewer since HasReports should be true. WebReportViewer::ControlAddInReady will then fire, calling Navigate()
-      END;
-    END;
-
-    LOCAL PROCEDURE DeployDefaultReports@26();
-    BEGIN
-      IF NOT PowerBiServiceMgt.IsPowerBIDeploymentEnabled THEN
-        EXIT;
-
-      // Checks if there are any default reports the user needs to upload/select, and automatically begins
-      // those processes. The page will refresh when the PingPong control runs later.
-      DeleteMarkedReports;
-      FinishPartialUploads;
-      IF NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
-         PowerBiServiceMgt.UserNeedsToDeployReports AND NOT PowerBiServiceMgt.IsUserDeployingReports
-      THEN BEGIN
-        IsDeployingReports := TRUE;
-        PowerBiServiceMgt.UploadDefaultReportsInBackground;
-        StartDeploymentTimer;
-      END;
-    END;
-
-    LOCAL PROCEDURE FinishPartialUploads@18();
-    BEGIN
-      // Checks if there are any default reports whose uploads only partially completed, and begins a
-      // background process for those reports. The page will refresh when the PingPong control runs later.
-      IF NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
-         PowerBiServiceMgt.UserNeedsToRetryUploads AND NOT PowerBiServiceMgt.IsUserRetryingUploads
-      THEN BEGIN
-        IsDeployingReports := TRUE;
-        PowerBiServiceMgt.RetryUnfinishedReportsInBackground;
-        StartDeploymentTimer;
-      END;
-    END;
-
-    LOCAL PROCEDURE DeleteMarkedReports@19();
-    BEGIN
-      // Checks if there are any default reports that have been marked to be deleted on page 6321, and begins
-      // a background process for those reports. The page will refresh when the timer control runs later.
-      IF NOT IsGettingStartedVisible AND NOT IsErrorMessageVisible AND AzureAdMgt.IsSaaS AND
-         PowerBiServiceMgt.UserNeedsToDeleteReports AND NOT PowerBiServiceMgt.IsUserDeletingReports
-      THEN BEGIN
-        IsDeployingReports := TRUE;
-        PowerBiServiceMgt.DeleteDefaultReportsInBackground;
-        StartDeploymentTimer;
-      END;
-    END;
-
-    LOCAL PROCEDURE StartDeploymentTimer@25();
-    BEGIN
-      // Resets the timer for refreshing the page during OOB report deployment, if the add-in is
-      // ready to go and the timer isn't already going. (This page doesn't deploy reports itself,
-      // but it may be opened while another page is deploying reports that would show up here.)
-      IF IsTimerReady AND NOT IsTimerActive THEN BEGIN
+      IF CheckingLicenseInBackground AND IsLicenseTimerReady AND NOT IsLicenseTimerActive AND NOT IsTimerActive THEN BEGIN
         CurrentTimerCount := 0;
-        IsTimerActive := TRUE;
-        CurrPage.DeployTimer.Ping(TimerDelay);
+        IsLicenseTimerActive := TRUE;
+        CurrPage.LicenseTimer.Ping(TimerDelay);
       END;
     END;
 
-    PROCEDURE InitFactBox@3(PageId@1000 : Text[30];PageCaption@1001 : Text;VAR PowerBIVisible@1004 : Boolean);
-    VAR
-      PowerBIUserConfiguration@1003 : Record 6304;
-      SetPowerBIUserConfig@1002 : Codeunit 6305;
+    LOCAL PROCEDURE CheckPowerBILicense@53();
     BEGIN
-      SetNameFilter(PageCaption);
-      SetContext(PageId);
-      PowerBIVisible := SetPowerBIUserConfig.SetUserConfig(PowerBIUserConfiguration,PageId);
-      IsVisible := PowerBIVisible;
-    END;
-
-    LOCAL PROCEDURE LoadFactBox@28();
-    BEGIN
-      UpdateContext;
-      RefreshPart;
-      IsSaaSUser := AzureAdMgt.IsSaaS;
-      IsLoaded := TRUE;
+      IF NOT PowerBiServiceMgt.CheckForPowerBILicense THEN BEGIN
+        CheckingLicenseInBackground := TRUE;
+        StartLicenseTimer;
+      END;
     END;
 
     EVENT WebReportViewer@-4::ControlAddInReady@9(callbackUrl@1000 : Text);
@@ -734,31 +794,11 @@
         SetReport;
     END;
 
-    EVENT JObject@1019::PropertyChanged@117(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.PropertyChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT JObject@1019::PropertyChanging@118(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.PropertyChangingEventArgs");
-    BEGIN
-    END;
-
-    EVENT JObject@1019::ListChanged@119(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.ListChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT JObject@1019::AddingNew@120(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.AddingNewEventArgs");
-    BEGIN
-    END;
-
-    EVENT JObject@1019::CollectionChanged@121(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NotifyCollectionChangedEventArgs");
-    BEGIN
-    END;
-
     EVENT DeployTimer@-23::AddInReady@5();
     BEGIN
       // Timer for refreshing the page during OOB report deployment started by another page.
       IsTimerReady := TRUE;
-      IF IsDeployingReports AND NOT IsErrorMessageVisible THEN
+      IF NOT CheckingLicenseInBackground AND IsDeployingReports AND NOT IsErrorMessageVisible THEN
         StartDeploymentTimer;
     END;
 
@@ -783,24 +823,26 @@
         CurrPage.DeployTimer.Stop;
     END;
 
-    EVENT JObjecttemp@1020::PropertyChanged@117(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.PropertyChangedEventArgs");
+    EVENT LicenseTimer@-29::AddInReady@5();
     BEGIN
+      IsLicenseTimerReady := TRUE;
+      StartLicenseTimer;
     END;
 
-    EVENT JObjecttemp@1020::PropertyChanging@118(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.PropertyChangingEventArgs");
+    EVENT LicenseTimer@-29::Pong@6();
+    VAR
+      HasPowerBILicense@1000 : Boolean;
     BEGIN
-    END;
+      HasPowerBILicense := PowerBiServiceMgt.CheckForPowerBILicense;
+      CurrentTimerCount := 0;
+      CurrPage.LicenseTimer.Stop;
+      IsLicenseTimerActive := FALSE;
+      CheckingLicenseInBackground := FALSE;
 
-    EVENT JObjecttemp@1020::ListChanged@119(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.ListChangedEventArgs");
-    BEGIN
-    END;
-
-    EVENT JObjecttemp@1020::AddingNew@120(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ComponentModel.AddingNewEventArgs");
-    BEGIN
-    END;
-
-    EVENT JObjecttemp@1020::CollectionChanged@121(sender@1001 : Variant;e@1000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NotifyCollectionChangedEventArgs");
-    BEGIN
+      IF HasPowerBILicense THEN
+        RefreshPart
+      ELSE
+        ShowErrorMessage(PowerBiServiceMgt.GetUnauthorizedErrorText);
     END;
 
     BEGIN

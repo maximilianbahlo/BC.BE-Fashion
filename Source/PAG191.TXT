@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,8 @@
     SourceTable=Table131;
     PageType=Card;
     UsageCategory=Administration;
+    AdditionalSearchTermsML=[DEU=Einrichtung des elektronischen Belegs,E-Rechnungseinrichtung,OCR einrichten,eCommerce-Einrichtung,Belegaustausch einrichten,Rechnungseinrichtung importieren;
+                             ENU=electronic document setup,e-invoice setup,ocr setup,ecommerce setup,document exchange setup,import invoice setup];
     OnOpenPage=BEGIN
                  RESET;
                  IF NOT GET THEN BEGIN

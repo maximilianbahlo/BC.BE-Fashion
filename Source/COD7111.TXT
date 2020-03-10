@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -182,7 +182,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertAnalysisLine@2(VAR AnalysisLine@1001 : Record 7114;VAR AnalysisLineNo@1000 : Integer;Text@1002 : Text[50];No@1003 : Code[20];Type2@1004 : Integer;Bold2@1006 : Boolean;Indent@1008 : Integer);
+    LOCAL PROCEDURE InsertAnalysisLine@2(VAR AnalysisLine@1001 : Record 7114;VAR AnalysisLineNo@1000 : Integer;Text@1002 : Text[100];No@1003 : Code[20];Type2@1004 : Integer;Bold2@1006 : Boolean;Indent@1008 : Integer);
     BEGIN
       WITH AnalysisLine DO BEGIN
         INIT;

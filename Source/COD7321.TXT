@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -75,6 +75,8 @@
       ELSE
         IF NOT AutoCreation THEN
           ERROR(Text000);
+
+      OnAfterCreateInventoryPutaway(WhseRequest,LineCreated);
     END;
 
     LOCAL PROCEDURE GetWhseRequest@1(VAR WhseRequest@1000 : Record 5765) : Boolean;
@@ -609,6 +611,7 @@
           END ELSE
             VALIDATE(Quantity,PutAwayQty);
         VALIDATE("Qty. to Handle",0);
+        OnInsertWhseActivLineOnBeforeAutoCreation(NewWhseActivLine,TempTrackingSpecification,ReservationFound,SNRequired,LNRequired);
       END;
 
       IF AutoCreation AND NOT LineCreated THEN BEGIN
@@ -620,6 +623,7 @@
       END;
       NewWhseActivLine."No." := WhseActivHeader."No.";
       NewWhseActivLine."Line No." := NextLineNo;
+      OnBeforeInsertWhseActivLine(NewWhseActivLine);
       NewWhseActivLine.INSERT;
       OnAfterInsertWhseActivLine(NewWhseActivLine,SNRequired,LNRequired);
 
@@ -734,6 +738,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCreateInventoryPutaway@37(VAR WarehouseRequest@1000 : Record 5765;LineCreated@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInsertWhseActivLine@26(VAR WarehouseActivityLine@1000 : Record 5767;SNRequired@1001 : Boolean;LNRequired@1002 : Boolean);
     BEGIN
     END;
@@ -785,6 +794,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeFindProdOrderComp@35(VAR ProdOrderComp@1000 : Record 5407);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertWhseActivLine@36(VAR WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertWhseActivLineOnBeforeAutoCreation@38(VAR WarehouseActivityLine@1000 : Record 5767;VAR TempTrackingSpecification@1001 : TEMPORARY Record 336;ReservationFound@1002 : Boolean;SNRequired@1003 : Boolean;LNRequired@1004 : Boolean);
     BEGIN
     END;
 

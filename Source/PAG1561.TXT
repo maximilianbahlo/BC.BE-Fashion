@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -103,12 +103,13 @@
       ReportName@1002 : Text;
       UnknownReportErr@1003 : TextConst '@@@=%1 Report object ID (number);DEU=Unbekannter Bericht mit der ID %1;ENU=Unknown report with ID %1';
 
+    [External]
     PROCEDURE GetObjectOptions@11(VAR ObjectOptionsToReturn@1000 : Record 2000000196);
     BEGIN
       ObjectOptionsToReturn := ObjectOptions;
     END;
 
-    [Internal]
+    [External]
     PROCEDURE SetReportObjectId@1(reportObjectId@1000 : Integer);
     BEGIN
       ObjectOptions."Object ID" := reportObjectId;

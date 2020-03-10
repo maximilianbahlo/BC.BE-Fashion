@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -143,21 +143,14 @@
     VAR
       SalesLine@1002 : Record 37;
       Result@1001 : Decimal;
-      DocumentType@1003 : Integer;
     BEGIN
-      DocumentType := -1; // All supported Documents Type
-      SetFilterForUnpostedLines(SalesLine,CustNo,DocumentType,TRUE);
-      WITH SalesLine DO BEGIN
-        IF FINDSET THEN
-          REPEAT
-            CASE "Document Type" OF
-              "Document Type"::Invoice:
-                Result += "Outstanding Amount (LCY)";
-              "Document Type"::"Credit Memo":
-                Result -= "Outstanding Amount (LCY)";
-            END;
-          UNTIL NEXT = 0;
-      END;
+      SetFilterForUnpostedLines(SalesLine,CustNo,SalesLine."Document Type"::Invoice,TRUE);
+      SalesLine.CALCSUMS("Outstanding Amount (LCY)");
+      Result := SalesLine."Outstanding Amount (LCY)";
+
+      SetFilterForUnpostedLines(SalesLine,CustNo,SalesLine."Document Type"::"Credit Memo",TRUE);
+      SalesLine.CALCSUMS("Outstanding Amount (LCY)");
+      Result -= SalesLine."Outstanding Amount (LCY)";
 
       EXIT(Result);
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
     { 3   ;   ;Location Code       ;Code10        ;TableRelation=Location;
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 4   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 21  ;   ;Template Type       ;Option        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Whse. Worksheet Template".Type WHERE (Name=FIELD(Worksheet Template Name)));

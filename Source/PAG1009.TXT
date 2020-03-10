@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,10 @@
     DataCaptionFields=Job No.;
     PageType=List;
     UsageCategory=History;
+    AdditionalSearchTermsML=[DEU=Umlaufbestand auf Sachposten,Unfertige Arbeit auf Sachposten;
+                             ENU=work in process to general ledger entries,work in progress to general ledger entries];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Posten;
+                                ENU=New,Process,Report,Entry];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -35,7 +39,7 @@
                       RunPageLink=Entry No.=FIELD(Job WIP Total Entry No.);
                       Promoted=Yes;
                       Image=EntriesList;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 53      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -44,7 +48,9 @@
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -54,10 +60,12 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Dimensionsfilter festlegen;
                                  ENU=Set Dimension Filter];
-                      ToolTipML=[DEU=Beschränkt die Posten entsprechend den angegebenen Dimensionsfiltern.;
-                                 ENU=Limit the entries according to dimension filters that you specify.];
+                      ToolTipML=[DEU=Grenzen Sie die Posten anhand des angegebenen Dimensionsfilters ein. Hinweis: Wenn Sie eine große Zahl von Dimensionskombinationen verwenden, funktioniert diese Funktion möglicherweise nicht und kann zu einer Meldung führen, dass der SQL Server nur bis zu 2100 Parameter unterstützt.;
+                                 ENU=Limit the entries according to the dimension filters that you specify. NOTE: If you use a high number of dimension combinations, this function may not work and can result in a message that the SQL server only supports a maximum of 2100 parameters.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Filter;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
                                END;
@@ -72,7 +80,7 @@
                       ApplicationArea=#Jobs;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  Navigate.SetDoc("Posting Date","Document No.");
                                  Navigate.RUN;
@@ -225,11 +233,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

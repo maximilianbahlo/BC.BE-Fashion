@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
 
                OnPostDataItem=BEGIN
                                 ProgressWindow.CLOSE;
+                                SetNewNameToNewCompanyInfo;
                                 MESSAGE(CopySuccessMsg,Name);
                               END;
                                }
@@ -97,7 +98,11 @@
                              ENU=Specifies the name of the new company. The name can have a maximum of 30 characters. If the database collation is case-sensitive, you can have one company called COMPANY and another called Company. However, if the database is case-insensitive, you cannot create companies with names that differ only by case.];
                   ApplicationArea=#Basic,#Suite;
                   NotBlank=Yes;
-                  SourceExpr=NewCompanyName }
+                  SourceExpr=NewCompanyName;
+                  OnValidate=BEGIN
+                               NewCompanyName := DELCHR(NewCompanyName,'<>');
+                             END;
+                              }
 
     }
   }
@@ -113,9 +118,26 @@
       ProgressMsg@1010 : TextConst '@@@=Creating new company Contoso Corporation.;DEU=Neuer Mandant %1 wird erstellt.;ENU=Creating new company %1.';
       CopySuccessMsg@1002 : TextConst '@@@=Company CRONUS International Ltd. has been copied successfully.;DEU=Mandant %1 wurde erfolgreich kopiert.;ENU=Company %1 has been copied successfully.';
 
+    [External]
     PROCEDURE GetCompanyName@6() : Text[30];
     BEGIN
       EXIT(NewCompanyName);
+    END;
+
+    LOCAL PROCEDURE SetNewNameToNewCompanyInfo@3();
+    VAR
+      CompanyInformation@1001 : Record 79;
+      Company@1002 : Record 2000000006;
+    BEGIN
+      IF Company.GET(NewCompanyName) THEN;
+      Company."Display Name" := NewCompanyName;
+      Company.MODIFY;
+
+      IF CompanyInformation.CHANGECOMPANY(NewCompanyName) THEN
+        IF CompanyInformation.GET THEN BEGIN
+          CompanyInformation.Name := NewCompanyName;
+          CompanyInformation.MODIFY(TRUE);
+        END;
     END;
 
     BEGIN

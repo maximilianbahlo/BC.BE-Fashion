@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -136,7 +136,6 @@
                 ToolTipML=[DEU=Gibt das Buchungsdatum des offenen Postens an.;
                            ENU=Specifies the posting date of the open entry.];
                 ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
                 SourceExpr=PostingDate;
                 Editable=FALSE }
 
@@ -156,7 +155,6 @@
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum des offenen Postens an.;
                            ENU=Specifies the due date of the open entry.];
                 ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
                 SourceExpr=DueDate;
                 Editable=FALSE }
 
@@ -176,7 +174,6 @@
                 ToolTipML=[DEU=Gibt das Skontodatum des offenen Eintrags an.;
                            ENU=Specifies the payment discount date of the open entry.];
                 ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
                 SourceExpr=PmtDiscDate;
                 Editable=FALSE }
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -174,8 +174,10 @@
                                GenJnlLine2.COPYFILTERS("Gen. Journal Line");
 
                                TempGLAccNetChange.DELETEALL;
-                               CurrReport.CREATETOTALS("Amount (LCY)","Balance (LCY)",
-                                 TotalAmountDiscounted,TotalAmountPmtTolerance,TotalAmountPmtDiscTolerance,AmountApplied);
+                               CLEAR(TotalAmountDiscounted);
+                               CLEAR(TotalAmountPmtTolerance);
+                               CLEAR(TotalAmountPmtDiscTolerance);
+                               CLEAR(AmountApplied);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -854,7 +856,7 @@
       DateBalanceReverse@1097 : Decimal;
       TotalBalance@1096 : Decimal;
       TotalBalanceReverse@1095 : Decimal;
-      AccName@1094 : Text[30];
+      AccName@1094 : Text[100];
       LastLineNo@1093 : Integer;
       Day@1092 : Integer;
       Week@1091 : Integer;
@@ -864,8 +866,8 @@
       ErrorCounter@1087 : Integer;
       ErrorText@1086 : ARRAY [50] OF Text[250];
       TempErrorText@1085 : Text[250];
-      BalAccName@1084 : Text[30];
-      CustVendName@1083 : Text[50];
+      BalAccName@1084 : Text[100];
+      CustVendName@1083 : Text[100];
       CurrentCustomerVendors@1082 : Integer;
       VATEntryCreated@1081 : Boolean;
       CustPosting@1080 : Boolean;
@@ -1150,7 +1152,7 @@
       TempGLAccNetChange.MODIFY;
     END;
 
-    LOCAL PROCEDURE CheckGLAcc@4(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckGLAcc@4(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT GLAcc.GET("Account No.") THEN
@@ -1208,7 +1210,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckCust@9(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckCust@9(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT Cust.GET("Account No.") THEN
@@ -1298,7 +1300,9 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckVend@10(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckVend@10(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
+    VAR
+      VendorMgt@1002 : Codeunit 1312;
     BEGIN
       WITH GenJnlLine DO
         IF NOT Vend.GET("Account No.") THEN
@@ -1378,9 +1382,8 @@
 
                 OldVendLedgEntry.RESET;
                 OldVendLedgEntry.SETCURRENTKEY("External Document No.","Document Type","Vendor No.");
-                OldVendLedgEntry.SETRANGE("Document Type","Document Type");
-                OldVendLedgEntry.SETRANGE("Vendor No.","Account No.");
-                OldVendLedgEntry.SETRANGE("External Document No.","External Document No.");
+                VendorMgt.SetFilterForExternalDocNo(
+                  OldVendLedgEntry,"Document Type","External Document No.","Account No.","Document Date");
                 IF OldVendLedgEntry.FINDFIRST THEN
                   AddError(
                     STRSUBSTNO(
@@ -1392,7 +1395,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckBankAcc@11(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckBankAcc@11(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT BankAcc.GET("Account No.") THEN
@@ -1438,7 +1441,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckFixedAsset@23(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    LOCAL PROCEDURE CheckFixedAsset@23(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT FA.GET("Account No.") THEN
@@ -1478,7 +1481,8 @@
         END;
     END;
 
-    PROCEDURE CheckICPartner@26(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[50]);
+    [External]
+    PROCEDURE CheckICPartner@26(VAR GenJnlLine@1000 : Record 81;VAR AccName@1001 : Text[100]);
     BEGIN
       WITH GenJnlLine DO
         IF NOT ICPartner.GET("Account No.") THEN
@@ -1697,6 +1701,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE TestPostingType@15();
     BEGIN
       CASE TRUE OF
@@ -1792,6 +1797,7 @@
       TempGenJnlLine.INSERT;
     END;
 
+    [External]
     PROCEDURE CheckICDocument@17();
     VAR
       GenJnlLine4@1000 : Record 81;
@@ -1935,7 +1941,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CheckAccountType@33(VAR GenJournalLine@3001 : Record 81;AccName1@3000 : Text[30];AccName2@3002 : Text[30]);
+    LOCAL PROCEDURE CheckAccountType@33(VAR GenJournalLine@3001 : Record 81;AccName1@3000 : Text[100];AccName2@3002 : Text[100]);
     BEGIN
       WITH GenJournalLine DO
         CASE "Account Type" OF
@@ -2368,7 +2374,8 @@
               STRSUBSTNO(
                 E013Err,FIELDCAPTION("Posting Date")));
 
-        UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+        IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+          AddError(TempErrorText);
 
         IF "Gen. Journal Batch"."No. Series" <> '' THEN BEGIN
           IF NoSeries."Date Order" AND ("Posting Date" < LastEntrdDate) THEN

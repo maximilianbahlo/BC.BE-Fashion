@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -48,33 +48,33 @@
             END;
 
             IF PAGE.RUNMODAL(
-                 PAGE::"Phys. Invt. Item Selection",TempPhysInvtItemSel) <> ACTION::LookupOK
+                 PAGE::"Phys. Invt. Item Selection",TempPhysInvtItemSelection) <> ACTION::LookupOK
             THEN
               EXIT;
 
-            TempPhysInvtItemSel.SETRANGE(Selected,TRUE);
-            IF TempPhysInvtItemSel.FIND('-') THEN BEGIN
-              IF SourceJnl = SourceJnl::PhysInvtOrder THEN
-                CreatePhysInvtOrderLines
-              ELSE
-              IF SourceJnl = SourceJnl::ItemJnl THEN
-                CreatePhysInvtItemJnl
-              ELSE
-                CreatePhysInvtWhseJnl;
-            END;
+            TempPhysInvtItemSelection.SETRANGE(Selected,TRUE);
+            IF TempPhysInvtItemSelection.FIND('-') THEN
+              CASE SourceJnl OF
+                SourceJnl::PhysInvtOrder:
+                  CreatePhysInvtOrderLines;
+                SourceJnl::ItemJnl:
+                  CreatePhysInvtItemJnl;
+                ELSE
+                  CreatePhysInvtWhseJnl;
+              END;
           END;
 
   }
   CODE
   {
     VAR
-      TempPhysInvtItemSel@1000 : TEMPORARY Record 7380;
+      TempPhysInvtItemSelection@1000 : TEMPORARY Record 7380;
       PhysInvtCount@1007 : Record 7381;
       ItemJnlLine@1002 : Record 83;
       WhseJnlLine@1003 : Record 7311;
       TempItem@1013 : TEMPORARY Record 27;
       TempSKU@1014 : TEMPORARY Record 5700;
-      PhysInvtOrderHeader@1140000 : Record 5005350;
+      PhysInvtOrderHeader@1015 : Record 5875;
       SourceJnl@1001 : 'ItemJnl,WhseJnl,PhysInvtOrder';
       Text000@1008 : TextConst 'DEU=Artikel werden durchgelesen  #1##########;ENU=Processing items    #1##########';
       SortingMethod@1010 : ' ,Item,Bin';
@@ -82,23 +82,22 @@
       Text002@1011 : TextConst 'DEU=Storniert.;ENU=Cancelled.';
       HideValidationDialog@1012 : Boolean;
 
-    LOCAL PROCEDURE InsertTempPhysCountBuffer@3(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];ShelfBin@1007 : Code[10];PhysInvtCountCode@1003 : Code[10];Description@1004 : Text[50];CountingPeriodStartDate@1005 : Date;CountingPeriodEndDate@1009 : Date;LastCountDate@1006 : Date;SourceType@1008 : 'Item,SKU');
+    LOCAL PROCEDURE InsertTempPhysCountBuffer@3(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];ShelfBin@1007 : Code[10];PhysInvtCountCode@1003 : Code[10];Description@1004 : Text[100];CountingPeriodStartDate@1005 : Date;CountingPeriodEndDate@1009 : Date;LastCountDate@1006 : Date;SourceType@1008 : 'Item,SKU');
     BEGIN
-      TempPhysInvtItemSel.INIT;
-      TempPhysInvtItemSel."Item No." := ItemNo;
-      TempPhysInvtItemSel."Variant Code" := VariantCode;
-      TempPhysInvtItemSel."Location Code" := LocationCode;
-      TempPhysInvtItemSel."Phys Invt Counting Period Code" := PhysInvtCountCode;
-      TempPhysInvtItemSel."Phys Invt Counting Period Type" := SourceType;
-      TempPhysInvtItemSel."Shelf No." := ShelfBin;
-      TempPhysInvtItemSel."Last Counting Date" := LastCountDate;
-      TempPhysInvtItemSel."Next Counting Start Date" := CountingPeriodStartDate;
-      TempPhysInvtItemSel."Next Counting End Date" := CountingPeriodEndDate;
+      TempPhysInvtItemSelection.INIT;
+      TempPhysInvtItemSelection."Item No." := ItemNo;
+      TempPhysInvtItemSelection."Variant Code" := VariantCode;
+      TempPhysInvtItemSelection."Location Code" := LocationCode;
+      TempPhysInvtItemSelection."Phys Invt Counting Period Code" := PhysInvtCountCode;
+      TempPhysInvtItemSelection."Phys Invt Counting Period Type" := SourceType;
+      TempPhysInvtItemSelection."Shelf No." := ShelfBin;
+      TempPhysInvtItemSelection."Last Counting Date" := LastCountDate;
+      TempPhysInvtItemSelection."Next Counting Start Date" := CountingPeriodStartDate;
+      TempPhysInvtItemSelection."Next Counting End Date" := CountingPeriodEndDate;
       GetPhysInvtCount(PhysInvtCountCode);
-      TempPhysInvtItemSel."Count Frequency per Year" :=
-        PhysInvtCount."Count Frequency per Year";
-      TempPhysInvtItemSel.Description := Description;
-      IF TempPhysInvtItemSel.INSERT THEN;
+      TempPhysInvtItemSelection."Count Frequency per Year" := PhysInvtCount."Count Frequency per Year";
+      TempPhysInvtItemSelection.Description := Description;
+      IF TempPhysInvtItemSelection.INSERT THEN;
     END;
 
     LOCAL PROCEDURE CreatePhysInvtItemJnl@6();
@@ -115,37 +114,42 @@
       PrintDocPerItem@1011 : Boolean;
       ZeroQty@1003 : Boolean;
       PrintQtyCalculated@1010 : Boolean;
+      IsHandled@1012 : Boolean;
     BEGIN
-      ItemJnlBatch.GET(
-        ItemJnlLine."Journal Template Name",ItemJnlLine."Journal Batch Name");
+      IsHandled := FALSE;
+      OnBeforeCreatePhysInvtItemJnl(ItemJnlLine,TempPhysInvtItemSelection,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      ItemJnlBatch.GET(ItemJnlLine."Journal Template Name",ItemJnlLine."Journal Batch Name");
       PhysInvtCountRep.SetItemJnlLine(ItemJnlBatch);
       PhysInvtCountRep.RUNMODAL;
 
       IF PhysInvtCountRep.GetRequest(
            PostingDate,DocNo,SortingMethod,PrintDoc,PrintDocPerItem,ZeroQty,PrintQtyCalculated)
       THEN BEGIN
-        Window.OPEN(Text000,TempPhysInvtItemSel."Item No.");
+        Window.OPEN(Text000,TempPhysInvtItemSelection."Item No.");
         REPEAT
           Window.UPDATE;
           CalcQtyOnHand.SetSkipDim(TRUE);
           CalcQtyOnHand.InitializeRequest(PostingDate,DocNo,ZeroQty,FALSE);
           CalcQtyOnHand.SetItemJnlLine(ItemJnlLine);
           CalcQtyOnHand.InitializePhysInvtCount(
-            TempPhysInvtItemSel."Phys Invt Counting Period Code",
-            TempPhysInvtItemSel."Phys Invt Counting Period Type");
+            TempPhysInvtItemSelection."Phys Invt Counting Period Code",
+            TempPhysInvtItemSelection."Phys Invt Counting Period Type");
           CalcQtyOnHand.USEREQUESTPAGE(FALSE);
           CalcQtyOnHand.SetHideValidationDialog(TRUE);
-          Item.SETRANGE("No.",TempPhysInvtItemSel."Item No.");
-          IF TempPhysInvtItemSel."Phys Invt Counting Period Type" =
-             TempPhysInvtItemSel."Phys Invt Counting Period Type"::SKU
+          Item.SETRANGE("No.",TempPhysInvtItemSelection."Item No.");
+          IF TempPhysInvtItemSelection."Phys Invt Counting Period Type" =
+             TempPhysInvtItemSelection."Phys Invt Counting Period Type"::SKU
           THEN BEGIN
-            Item.SETRANGE("Variant Filter",TempPhysInvtItemSel."Variant Code");
-            Item.SETRANGE("Location Filter",TempPhysInvtItemSel."Location Code");
+            Item.SETRANGE("Variant Filter",TempPhysInvtItemSelection."Variant Code");
+            Item.SETRANGE("Location Filter",TempPhysInvtItemSelection."Location Code");
           END;
           CalcQtyOnHand.SETTABLEVIEW(Item);
           CalcQtyOnHand.RUNMODAL;
           CLEAR(CalcQtyOnHand);
-        UNTIL TempPhysInvtItemSel.NEXT = 0;
+        UNTIL TempPhysInvtItemSelection.NEXT = 0;
         Window.CLOSE;
 
         IF PrintDoc THEN BEGIN
@@ -161,7 +165,7 @@
             PhysInvtList.SETTABLEVIEW(ItemJnlLine);
             PhysInvtList.RUN;
           END ELSE BEGIN
-            TempPhysInvtItemSel.FIND('-');
+            TempPhysInvtItemSelection.FIND('-');
             REPEAT
               ItemJnlBatch.SETRECFILTER;
               PhysInvtList.SETTABLEVIEW(ItemJnlBatch);
@@ -169,16 +173,16 @@
                 "Journal Template Name",ItemJnlLine."Journal Template Name");
               ItemJnlLine.SETRANGE(
                 "Journal Batch Name",ItemJnlLine."Journal Batch Name");
-              ItemJnlLine.SETRANGE("Item No.",TempPhysInvtItemSel."Item No.");
+              ItemJnlLine.SETRANGE("Item No.",TempPhysInvtItemSelection."Item No.");
               PhysInvtList.USEREQUESTPAGE(FALSE);
               PhysInvtList.Initialize(PrintQtyCalculated);
               PhysInvtList.SETTABLEVIEW(ItemJnlLine);
               PhysInvtList.RUN;
-              TempPhysInvtItemSel.SETRANGE("Item No.",
-                TempPhysInvtItemSel."Item No.");
-              TempPhysInvtItemSel.FIND('+');
-              TempPhysInvtItemSel.SETRANGE("Item No.");
-            UNTIL TempPhysInvtItemSel.NEXT = 0;
+              TempPhysInvtItemSelection.SETRANGE("Item No.",
+                TempPhysInvtItemSelection."Item No.");
+              TempPhysInvtItemSelection.FIND('+');
+              TempPhysInvtItemSelection.SETRANGE("Item No.");
+            UNTIL TempPhysInvtItemSelection.NEXT = 0;
           END;
           CLEAR(PhysInvtList);
         END;
@@ -208,27 +212,27 @@
       IF PhysInvtCountRep.GetRequest(
            PostingDate,DocNo,SortingMethod,PrintDoc,PrintDocPerItem,ZeroQty,PrintQtyCalculated)
       THEN BEGIN
-        Window.OPEN(Text000,TempPhysInvtItemSel."Item No.");
+        Window.OPEN(Text000,TempPhysInvtItemSelection."Item No.");
         REPEAT
           Window.UPDATE;
           CalcWhseQtyOnHand.InitializeRequest(PostingDate,DocNo,ZeroQty);
 
           CalcWhseQtyOnHand.InitializePhysInvtCount(
-            TempPhysInvtItemSel."Phys Invt Counting Period Code",
-            TempPhysInvtItemSel."Phys Invt Counting Period Type");
+            TempPhysInvtItemSelection."Phys Invt Counting Period Code",
+            TempPhysInvtItemSelection."Phys Invt Counting Period Type");
           CalcWhseQtyOnHand.SetWhseJnlLine(WhseJnlLine);
           CalcWhseQtyOnHand.USEREQUESTPAGE(FALSE);
           CalcWhseQtyOnHand.SetHideValidationDialog(TRUE);
-          BinContent.SETRANGE("Location Code",TempPhysInvtItemSel."Location Code");
-          BinContent.SETRANGE("Item No.",TempPhysInvtItemSel."Item No.");
-          IF TempPhysInvtItemSel."Phys Invt Counting Period Type" =
-             TempPhysInvtItemSel."Phys Invt Counting Period Type"::SKU
+          BinContent.SETRANGE("Location Code",TempPhysInvtItemSelection."Location Code");
+          BinContent.SETRANGE("Item No.",TempPhysInvtItemSelection."Item No.");
+          IF TempPhysInvtItemSelection."Phys Invt Counting Period Type" =
+             TempPhysInvtItemSelection."Phys Invt Counting Period Type"::SKU
           THEN
-            BinContent.SETRANGE("Variant Code",TempPhysInvtItemSel."Variant Code");
+            BinContent.SETRANGE("Variant Code",TempPhysInvtItemSelection."Variant Code");
           CalcWhseQtyOnHand.SETTABLEVIEW(BinContent);
           CalcWhseQtyOnHand.RUNMODAL;
           CLEAR(CalcWhseQtyOnHand);
-        UNTIL TempPhysInvtItemSel.NEXT = 0;
+        UNTIL TempPhysInvtItemSelection.NEXT = 0;
         Window.CLOSE;
 
         IF PrintDoc THEN BEGIN
@@ -255,7 +259,7 @@
             WhsePhysInvtList.SETTABLEVIEW(WhseJnlLine);
             WhsePhysInvtList.RUN;
           END ELSE BEGIN
-            TempPhysInvtItemSel.FIND('-');
+            TempPhysInvtItemSelection.FIND('-');
             REPEAT
               WhseJnlBatch.SETRECFILTER;
               CASE SortingMethod OF
@@ -268,18 +272,18 @@
                 "Journal Template Name",WhseJnlLine."Journal Template Name");
               WhseJnlLine.SETRANGE(
                 "Journal Batch Name",WhseJnlLine."Journal Batch Name");
-              WhseJnlLine.SETRANGE("Item No.",TempPhysInvtItemSel."Item No.");
-              WhseJnlLine.SETRANGE("Location Code",TempPhysInvtItemSel."Location Code");
+              WhseJnlLine.SETRANGE("Item No.",TempPhysInvtItemSelection."Item No.");
+              WhseJnlLine.SETRANGE("Location Code",TempPhysInvtItemSelection."Location Code");
               WhsePhysInvtList.USEREQUESTPAGE(FALSE);
               WhsePhysInvtList.Initialize(PrintQtyCalculated);
               WhsePhysInvtList.SETTABLEVIEW(WhseJnlBatch);
               WhsePhysInvtList.SETTABLEVIEW(WhseJnlLine);
               WhsePhysInvtList.RUN;
-              TempPhysInvtItemSel.SETRANGE("Item No.",
-                TempPhysInvtItemSel."Item No.");
-              TempPhysInvtItemSel.FIND('+');
-              TempPhysInvtItemSel.SETRANGE("Item No.");
-            UNTIL TempPhysInvtItemSel.NEXT = 0;
+              TempPhysInvtItemSelection.SETRANGE("Item No.",
+                TempPhysInvtItemSelection."Item No.");
+              TempPhysInvtItemSelection.FIND('+');
+              TempPhysInvtItemSelection.SETRANGE("Item No.");
+            UNTIL TempPhysInvtItemSelection.NEXT = 0;
           END;
           CLEAR(WhsePhysInvtList);
         END;
@@ -531,46 +535,47 @@
       HideValidationDialog := NewHideValidationDialog;
     END;
 
-    PROCEDURE InitFromPhysInvtOrder@1140000(PhysInvtOrderHeader2@1140000 : Record 5005350);
+    [External]
+    PROCEDURE InitFromPhysInvtOrder@31(PhysInvtOrderHeader2@1000 : Record 5875);
     BEGIN
       PhysInvtOrderHeader := PhysInvtOrderHeader2;
       SourceJnl := SourceJnl::PhysInvtOrder;
     END;
 
-    LOCAL PROCEDURE CreatePhysInvtOrderLines@1140001();
+    LOCAL PROCEDURE CreatePhysInvtOrderLines@32();
     VAR
-      Item@1140000 : Record 27;
-      CalcPhysInvtOrderCountRep@1140001 : Report 5005364;
-      CalcPhysInvtOrderLinesRep@1140002 : Report 5005360;
-      Window@1140003 : Dialog;
-      ZeroQty@1140004 : Boolean;
-      CalcQtyExpected@1140005 : Boolean;
+      Item@1000 : Record 27;
+      CalcPhysInvtOrderCountRep@1001 : Report 5884;
+      CalcPhysInvtOrderLinesRep@1002 : Report 5880;
+      Window@1003 : Dialog;
+      ZeroQty@1004 : Boolean;
+      CalcQtyExpected@1005 : Boolean;
     BEGIN
       CalcPhysInvtOrderCountRep.RUNMODAL;
-      IF NOT CalcPhysInvtOrderCountRep.GetRequest(ZeroQty, CalcQtyExpected) THEN
+      IF NOT CalcPhysInvtOrderCountRep.GetRequest(ZeroQty,CalcQtyExpected) THEN
         EXIT;
 
-      Window.OPEN(Text000,TempPhysInvtItemSel."Item No.");
+      Window.OPEN(Text000,TempPhysInvtItemSelection."Item No.");
       REPEAT
         Window.UPDATE;
         CalcPhysInvtOrderLinesRep.SetPhysInvtOrderHeader(PhysInvtOrderHeader);
-        CalcPhysInvtOrderLinesRep.InitializePhysInvtCount(
-          TempPhysInvtItemSel."Phys Invt Counting Period Code",
-          TempPhysInvtItemSel."Phys Invt Counting Period Type");
+        CalcPhysInvtOrderLinesRep.InitializeInvtCount(
+          TempPhysInvtItemSelection."Phys Invt Counting Period Code",
+          TempPhysInvtItemSelection."Phys Invt Counting Period Type");
         CalcPhysInvtOrderLinesRep.SetHideValidationDialog(TRUE);
-        CalcPhysInvtOrderLinesRep.InitializeRequest(ZeroQty, CalcQtyExpected);
+        CalcPhysInvtOrderLinesRep.InitializeRequest(ZeroQty,CalcQtyExpected);
         CalcPhysInvtOrderLinesRep.USEREQUESTPAGE(FALSE);
-        Item.SETRANGE("No.",TempPhysInvtItemSel."Item No.");
-        IF TempPhysInvtItemSel."Phys Invt Counting Period Type" =
-           TempPhysInvtItemSel."Phys Invt Counting Period Type"::SKU
+        Item.SETRANGE("No.",TempPhysInvtItemSelection."Item No.");
+        IF TempPhysInvtItemSelection."Phys Invt Counting Period Type" =
+           TempPhysInvtItemSelection."Phys Invt Counting Period Type"::SKU
         THEN BEGIN
-          Item.SETRANGE("Variant Filter",TempPhysInvtItemSel."Variant Code");
-          Item.SETRANGE("Location Filter",TempPhysInvtItemSel."Location Code");
+          Item.SETRANGE("Variant Filter",TempPhysInvtItemSelection."Variant Code");
+          Item.SETRANGE("Location Filter",TempPhysInvtItemSelection."Location Code");
         END;
         CalcPhysInvtOrderLinesRep.SETTABLEVIEW(Item);
         CalcPhysInvtOrderLinesRep.RUNMODAL;
         CLEAR(CalcPhysInvtOrderLinesRep);
-      UNTIL TempPhysInvtItemSel.NEXT = 0;
+      UNTIL TempPhysInvtItemSelection.NEXT = 0;
       Window.CLOSE;
     END;
 
@@ -596,6 +601,11 @@
         EndDate := NORMALDATE(Calendar."Period Start") - 1;
       END;
       StartDate := OldStartDate;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePhysInvtItemJnl@14(VAR ItemJournalLine@1000 : Record 83;VAR TempPhysInvtItemSelection@1001 : TEMPORARY Record 7380;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

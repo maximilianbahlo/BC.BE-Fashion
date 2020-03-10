@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01,OPP12.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -20,9 +20,6 @@
     OnOpenPage=VAR
                  StmtSelected@1000 : Boolean;
                BEGIN
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv OPP ------------------------------------------------- END
                  OpenedFromBatch := ("Statement Name" <> '') AND ("Statement Template Name" = '');
                  IF OpenedFromBatch THEN BEGIN
                    CurrentStmtName := "Statement Name";
@@ -67,15 +64,6 @@
                       Image=Report;
                       PromotedCategory=Report;
                       OnAction=BEGIN
-                                 // gbedv AFF -------------------------------------------------- BEGIN
-                                 VATStmtName.GET("Statement Template Name","Statement Name");
-                                 IF VATStmtName.Affiliation THEN BEGIN
-                                   VATStmtName.SETRECFILTER;
-                                   VATStmtName.SETRANGE(Affiliation,TRUE);
-                                   REPORT.RUNMODAL(REPORT::"Sales VAT Advance Notif. Aff.",TRUE,FALSE,VATStmtName);
-                                   VATStmtName.RESET;
-                                 END ELSE
-                                 // gbedv AFF -------------------------------------------------- END
                                  ReportPrint.PrintVATStmtLine(Rec);
                                END;
                                 }
@@ -98,14 +86,6 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  VATStmtName.GET("Statement Template Name","Statement Name");
-                                 // gbedv AFF -------------------------------------------------- BEGIN
-                                 IF VATStmtName.Affiliation THEN BEGIN
-                                   VATStmtName.SETRECFILTER;
-                                   VATStmtName.SETRANGE(Affiliation,TRUE);
-                                   REPORT.RUNMODAL(REPORT::"Sales VAT Advance Notif. Aff.",TRUE,FALSE,VATStmtName);
-                                   VATStmtName.RESET;
-                                 END ELSE
-                                 // gbedv AFF -------------------------------------------------- END
                                  ReportPrint.PrintVATStmtName(VATStmtName);
                                END;
                                 }
@@ -122,10 +102,10 @@
                       Image=SettleOpenTransactions;
                       PromotedCategory=Process }
       { 1140000 ;2   ;Action    ;
-                      Name=SalesVATAdvNotAccProof;
+                      Name=GLVATReconciliation;
                       Ellipsis=Yes;
-                      CaptionML=[DEU=USt.-Kontennachweis;
-                                 ENU=Sales VAT Adv. Not. Acc. Proof];
+                      CaptionML=[DEU=FIBU - MwSt.-Abstimmung;
+                                 ENU=G/L - VAT Reconciliation];
                       ToolTipML=[DEU=Den MwSt.-Betrag auf der Umsatzsteuervoranmeldung prüfen, die an die Steuerbehörde gesendet werden soll. Wenn Sie in den Zeilen Sachkonten ausgewählt haben, wird nur die Betragsspalte gefüllt. Wenn Sie MwSt.-Summen als Art angegeben haben, dann werden sowohl die Bemessungsgrundlagen als auch die Steuerbeträge angezeigt, unabhängig von der gewählten Betragsart.;
                                  ENU=Verify the VAT on the sales VAT advance notification to be sent to the tax authorities. If you selected G/L accounts in the rows, then only the amount column will be filled. If you selected VAT Totals as the type, then both the taxable bases and the tax amounts will be shown, independently of the selected amount type.];
                       ApplicationArea=#Basic,#Suite;
@@ -256,12 +236,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Row Totaling" }
 
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="From Company";
-                Visible=OPplusTaxEnabled;
-                Enabled=OPplusTaxEnabled }
-
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Beträge auf der MwSt.-Abrechnung mit ihrem ursprünglichen oder mit einem umgekehrten Vorzeichen berechnet werden sollen.;
                            ENU=Specifies whether amounts on the VAT statement will be calculated with their original sign or with the sign reversed.];
@@ -290,11 +264,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -309,8 +285,6 @@
       DocPrint@1140001 : Codeunit 229;
       CurrentStmtName@1002 : Code[10];
       OpenedFromBatch@1003 : Boolean;
-      "+++OPplus+++"@5157802 : Integer;
-      OPplusTAXEnabled@5157803 : Boolean INDATASET;
 
     LOCAL PROCEDURE CurrentStmtNameOnAfterValidate@19076269();
     BEGIN
@@ -319,30 +293,7 @@
       CurrPage.UPDATE(FALSE);
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv TAX ------------------------------------------------- BEGIN
-      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
-      // gbedv TAX ------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      AFF  01.11.08   Affiliation VAT Statement
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

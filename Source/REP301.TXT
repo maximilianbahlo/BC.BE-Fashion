@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Vendor List];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
                 END;
 
     UsageCategory=ReportsAndAnalysis;
@@ -23,10 +23,6 @@
   {
     { 3182;    ;DataItem;                    ;
                DataItemTable=Table23;
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Balance (LCY)");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   CALCFIELDS("Balance (LCY)");
                                   FormatAddr.FormatAddr(
@@ -160,7 +156,7 @@
     VAR
       FormatAddr@1002 : Codeunit 365;
       VendFilter@1000 : Text;
-      VendAddr@1001 : ARRAY [8] OF Text[50];
+      VendAddr@1001 : ARRAY [8] OF Text[100];
       Vendor___ListCaptionLbl@8507 : TextConst 'DEU=Kreditor - Liste;ENU=Vendor - List';
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
       VendAddr_1_CaptionLbl@4573 : TextConst 'DEU=Name und Adresse;ENU=Name and Address';

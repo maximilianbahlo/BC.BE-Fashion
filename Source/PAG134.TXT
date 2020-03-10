@@ -2,21 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.04,EDI,EMail;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Verkaufsgutschrift;
                ENU=Posted Sales Credit Memo];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table114;
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Gutschrift,Abbrechen;
-                                ENU=New,Process,Report,Cr. Memo,Cancel];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Gutschrift,Abbrechen,Navigieren,Drucken/Senden;
+                                ENU=New,Process,Report,Credit Memo,Cancel,Navigate,Print/Send];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
                BEGIN
@@ -76,7 +75,6 @@
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ViewComments;
                       PromotedCategory=Category4 }
       { 77      ;2   ;Action    ;
@@ -102,7 +100,9 @@
                       ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
                                  ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
                       ApplicationArea=#Suite;
+                      Promoted=Yes;
                       Image=Approvals;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -117,7 +117,6 @@
                                  ENU=Add a file as an attachment. You can attach images as well as documents.];
                       ApplicationArea=#All;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Attach;
                       PromotedCategory=Category4;
                       OnAction=VAR
@@ -131,35 +130,7 @@
                                 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079201 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT INVOIC;
-                                 ENU=Create OUT INVOIC];
-                      Description=FN EDI;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 Text001_L@5079203 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079202 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                                 EDIExportHandler_LT@5079200 : Record 5407710;
-                                 EDIExportMgt_LC@5079201 : Codeunit 5407707;
-                               BEGIN
-                                 // Fashion...
-                                 // BEDAV BL 17.05.2016
-
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Cr.Memo Header",0,"No.",
-                                                 EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-
-                                 // ... BEDAV BL 17.05.2016
-                                 // ...Fashion
-                               END;
-                                }
-      { 3       ;2   ;Action    ;
+      { 3       ;1   ;Action    ;
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Debitor;
                                  ENU=Customer];
@@ -170,30 +141,7 @@
                       RunPageLink=No.=FIELD(Sell-to Customer No.);
                       Promoted=Yes;
                       Image=Customer;
-                      PromotedCategory=Process }
-      { 5079205 ;2   ;Action    ;
-                      CaptionML=[DEU=E - Mail Posten;
-                                 ENU=E - Mail Entries];
-                      RunObject=Page 5232566;
-                      RunPageLink=Source Type=CONST(114),
-                                  Source No.=FIELD(No.);
-                      Image=Entries }
-      { 507904  ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 507905  ;2   ;Action    ;
-                      CaptionML=[DEU=OUT INVOIC;
-                                 ENU=OUT INVOIC];
-                      Description=FN EDI;
-                      RunObject=Page 5407768;
-                      RunPageView=SORTING(Entry No.);
-                      RunPageLink=Source Type=CONST(114),
-                                  Source Subtype=CONST(0),
-                                  Source No.=FIELD(No.);
-                      Promoted=Yes;
-                      Image=List;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category6 }
       { 8       ;1   ;Action    ;
                       Name=SendCustom;
                       Ellipsis=Yes;
@@ -205,7 +153,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=SendToMultiple;
-                      PromotedCategory=Category4;
+                      PromotedCategory=Category7;
                       OnAction=VAR
                                  SalesCrMemoHeader@1000 : Record 114;
                                BEGIN
@@ -222,11 +170,12 @@
                       ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category7;
                       OnAction=BEGIN
-                                 SalesCrMemoHeader := Rec;  // Fashion BEDAV DP 21.12.15
+                                 SalesCrMemoHeader := Rec;
                                  CurrPage.SETSELECTIONFILTER(SalesCrMemoHeader);
                                  SalesCrMemoHeader.PrintRecords(TRUE);
                                END;
@@ -252,7 +201,6 @@
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
-                      PromotedIsBig=Yes;
                       Image=Navigate;
                       PromotedCategory=Category4;
                       OnAction=BEGIN
@@ -269,19 +217,6 @@
                       Image=Log;
                       OnAction=BEGIN
                                  ShowActivityLog;
-                               END;
-                                }
-      { 5079204 ;1   ;Action    ;
-                      CaptionML=[DEU=Erstelle E-Mail Batch FN;
-                                 ENU=Create E-Mail Batch FN];
-                      Image=MailAttachment;
-                      OnAction=VAR
-                                 EMailDocumentMgt_LC@5079200 : Codeunit 5079207;
-                               BEGIN
-                                 // Fashion BEDAV SF 23.03.16..
-                                 CLEAR(EMailDocumentMgt_LC);
-                                 EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(DATABASE::"Sales Cr.Memo Header",0,"No.");
-                                 // ...Fashion
                                END;
                                 }
       { 39      ;1   ;ActionGroup;
@@ -682,9 +617,6 @@
                 SourceExpr="Payment Method Code";
                 Editable=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Rechnung Teil eines EU-Dreiecksgeschäfts war.;
                            ENU=Specifies whether the invoice was part of an EU 3-party trade transaction.];
@@ -898,11 +830,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -918,7 +852,6 @@
       DocExchStatusStyle@1003 : Text;
       DocExchStatusVisible@1004 : Boolean;
       IsOfficeAddin@1005 : Boolean;
-      SalesCrMemoHeaderExtended_GT@5079200 : Record 5232543;
       IsFoundationEnabled@1007 : Boolean;
       SalesCorrectiveCrMemoExists@1008 : Boolean;
       IsBillToCountyVisible@1011 : Boolean;
@@ -933,13 +866,6 @@
     END;
 
     BEGIN
-    {
-      Fashion EDI,EMail
-
-      BEDAV DP 21.12.15  Aufruf für Druck geändert
-      BEDAV BL 17.05.2016 Aktionen OUT INVOIC angepasst
-      beterna USC 05.05.2017 SalesCrMemoHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

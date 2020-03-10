@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,OPP11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,9 +23,6 @@
       CurrExchRate@1000 : Record 330;
       AccTypeOrBalAccTypeIsIncorrectErr@1002 : TextConst '@@@="%1 = Customer or Vendor";DEU=Der Wert im Feld ''Kontoart'' oder im Feld ''Gegenkontoart'' ist falsch.\\ Der Wert muss %1 sein.;ENU=The value in either the Account Type field or the Bal. Account Type field is wrong.\\ The value must be %1.';
       RefAccountType@1001 : 'Customer,Vendor';
-      "+++OPplus+++"@5157802 : Integer;
-      GlobalGenJnlLine@5157803 : Record 81;
-      OPPTriggerMgt@5157804 : Codeunit 5158001;
 
     [External]
     PROCEDURE PmtTolCust@10(VAR CustLedgEntry@1000 : Record 21) : Boolean;
@@ -171,10 +168,6 @@
     PROCEDURE PmtTolGenJnl@16(VAR NewGenJnlLine@1000 : Record 81) : Boolean;
     VAR
       GenJnlLine@1016 : TEMPORARY Record 81;
-      "+++OPplus+++"@5157803 : Integer;
-      OPplusSetup@5157802 : Record 5157802;
-      OPPLicenseInfo@5157805 : Codeunit 5158000;
-      IsOPplus@5157804 : Boolean;
     BEGIN
       GenJnlLine := NewGenJnlLine;
 
@@ -186,19 +179,6 @@
 
       IF (GenJnlLine."Applies-to Doc. No." = '') AND (GenJnlLine."Applies-to ID" = '') THEN
         EXIT(TRUE);
-
-      // gbedv EA -------------------------------------------------- BEGIN
-      IsOPplus := FALSE;
-      IF (GenJnlLine."ID Applied-Entry" <> 0) THEN
-        IsOPplus := TRUE;
-      IF OPPLicenseInfo.IsBasics THEN
-        IF (GenJnlLine."ID Applied-Entry" <> 0) OR
-           (COPYSTR(GenJnlLine."Applies-to ID",1,STRLEN(OPplusSetup.GetExtendedText)) = OPplusSetup.GetExtendedText)
-        THEN
-          IsOPplus := TRUE;
-      IF IsOPplus THEN
-        EXIT(TRUE);
-      // gbedv EA -------------------------------------------------- END
 
       CASE TRUE OF
         (GenJnlLine."Account Type" = GenJnlLine."Account Type"::Customer) OR
@@ -1114,12 +1094,12 @@
       AppliedVendLedgEntry@1002 : Record 25;
     BEGIN
       IF VendLedgEntry."Applies-to Doc. No." <> '' THEN BEGIN
-        AppliedVendLedgEntry.SETCURRENTKEY("Vendor No.",Open,Positive);
+        AppliedVendLedgEntry.SETCURRENTKEY("Document No.");
         AppliedVendLedgEntry.SETRANGE("Vendor No.",VendLedgEntry."Vendor No.");
         AppliedVendLedgEntry.SETRANGE(Open,TRUE);
         AppliedVendLedgEntry.SETRANGE("Document No.",VendLedgEntry."Applies-to Doc. No.");
         AppliedVendLedgEntry.LOCKTABLE;
-        IF AppliedVendLedgEntry.FIND('-') THEN BEGIN
+        IF AppliedVendLedgEntry.FINDFIRST THEN BEGIN
           AppliedVendLedgEntry."Accepted Payment Tolerance" := 0;
           AppliedVendLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
           AppliedVendLedgEntry.MODIFY;
@@ -1128,17 +1108,14 @@
       END;
 
       IF VendEntryApplID <> '' THEN BEGIN
-        AppliedVendLedgEntry.SETCURRENTKEY("Vendor No.",Open,Positive);
+        AppliedVendLedgEntry.SETCURRENTKEY("Vendor No.","Applies-to ID",Open,Positive,"Due Date");
         AppliedVendLedgEntry.SETRANGE("Vendor No.",VendLedgEntry."Vendor No.");
         AppliedVendLedgEntry.SETRANGE(Open,TRUE);
         AppliedVendLedgEntry.SETRANGE("Applies-to ID",VendEntryApplID);
         AppliedVendLedgEntry.LOCKTABLE;
-        IF AppliedVendLedgEntry.FIND('-') THEN BEGIN
-          REPEAT
-            AppliedVendLedgEntry."Accepted Payment Tolerance" := 0;
-            AppliedVendLedgEntry."Accepted Pmt. Disc. Tolerance" := FALSE;
-            AppliedVendLedgEntry.MODIFY;
-          UNTIL AppliedVendLedgEntry.NEXT = 0;
+        IF NOT AppliedVendLedgEntry.ISEMPTY THEN BEGIN
+          AppliedVendLedgEntry.MODIFYALL("Accepted Payment Tolerance",0);
+          AppliedVendLedgEntry.MODIFYALL("Accepted Pmt. Disc. Tolerance",FALSE);
           COMMIT;
         END;
       END;
@@ -1380,18 +1357,7 @@
     VAR
       AppliedCustLedgEntry@1001 : Record 21;
       AppliedVendLedgEntry@1002 : Record 25;
-      "+++OPplus+++"@5157803 : Integer;
-      OPplusSetup@5157802 : Record 5157802;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
     BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      IF OPPLicenseInfo.IsBasics THEN BEGIN
-        IF (GenJnlLine."ID Applied-Entry" <> 0) OR
-           (COPYSTR(GenJnlLine."Applies-to ID",1,STRLEN(OPplusSetup.GetExtendedText)) = OPplusSetup.GetExtendedText)
-        THEN
-          EXIT;
-      END;
-      // gbedv EA -------------------------------------------------- END
       IF (GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::Customer) OR
          (GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::Vendor)
       THEN
@@ -1790,35 +1756,13 @@
           ((OldCVLedgEntryBuf."Document Type" = OldCVLedgEntryBuf."Document Type"::"Credit Memo") AND
            (OldCVLedgEntryBuf."Remaining Pmt. Disc. Possible" <> 0) AND
            (NewCVLedgEntryBuf."Document Type" <> NewCVLedgEntryBuf."Document Type"::Refund)))
-          // gbedv EA -------------------------------------------------- BEGIN
-          OR (OPPTriggerMgt.ValidOPP_Application(GlobalGenJnlLine,OldCVLedgEntryBuf."Entry No."))
-          // gbedv EA -------------------------------------------------- END
       THEN BEGIN
-        // gbedv EA -------------------------------------------------- BEGIN
-        IF OPPTriggerMgt.ValidOPP_Application(GlobalGenJnlLine,OldCVLedgEntryBuf."Entry No.") THEN BEGIN
-          OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible" +=
-            OPPTriggerMgt.ValidOPP_PmtDiscAmt(GlobalGenJnlLine,OldCVLedgEntryBuf."Entry No.");
-          IF OldCVLedgEntryBuf2."Remaining Amount" * OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible" < 0 THEN
-            OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible" := 0;
-          // only if NAV >= 2013R2
-          CLEAR(GlobalGenJnlLine);
-        END ELSE
-        // gbedv EA -------------------------------------------------- END
         IF OldCVLedgEntryBuf."Remaining Amount" <> 0 THEN
           OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible" :=
             ROUND(OldCVLedgEntryBuf."Remaining Pmt. Disc. Possible" -
               (OldCVLedgEntryBuf."Remaining Pmt. Disc. Possible" *
                (OldCVLedgEntryBuf2."Remaining Amount" - OldCVLedgEntryBuf."Remaining Amount") /
                OldCVLedgEntryBuf2."Remaining Amount"),GLSetup."Amount Rounding Precision");
-        // gbedv EA -------------------------------------------------- BEGIN
-        //IF NewCVLedgEntryBuf."Remaining Amount" = 0 THEN // Original NAV Standard Code
-        IF (NewCVLedgEntryBuf."Remaining Amount" = 0) OR
-           (NewCVLedgEntryBuf."Original Amount" = 0) OR
-           (NewCVLedgEntryBuf."Remaining Amount" - OldCVLedgEntryBuf2."Remaining Amount" + OldCVLedgEntryBuf."Remaining Amount" = 0)
-        THEN
-          NewCVLedgEntryBuf."Remaining Pmt. Disc. Possible" := 0
-        ELSE
-        // gbedv EA -------------------------------------------------- END
         NewCVLedgEntryBuf."Remaining Pmt. Disc. Possible" :=
           ROUND(NewCVLedgEntryBuf."Remaining Pmt. Disc. Possible" +
             (NewCVLedgEntryBuf."Remaining Pmt. Disc. Possible" *
@@ -2192,27 +2136,7 @@
     BEGIN
     END;
 
-    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
-    END;
-
-    PROCEDURE SetGlobalGenJnlLIne@5157803(_GenJnlLine@5157802 : Record 81);
-    BEGIN
-      // gbedv EA -------------------------------------------------- BEGIN
-      GlobalGenJnlLine := _GenJnlLine;
-      // gbedv EA -------------------------------------------------- END
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Extended Application
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
                ENU=Requests to Approve];
     ApplicationArea=#Suite;
     SourceTable=Table454;
-    SourceTableView=SORTING(Due Date)
+    SourceTableView=SORTING(Approver ID,Status,Due Date,Date-Time Sent for Approval)
                     ORDER(Ascending);
     PageType=List;
     UsageCategory=Lists;
@@ -71,7 +71,6 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Enabled=ShowRecCommentsEnabled;
-                      PromotedIsBig=Yes;
                       Image=ViewComments;
                       PromotedCategory=Process;
                       Scope=Repeater;
@@ -232,6 +231,24 @@
                 SourceExpr=Status;
                 Visible=ShowAllEntries }
 
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag (ohne MwSt.) des zu genehmigenden Belegs an.;
+                           ENU=Specifies the total amount (excl. VAT) on the document awaiting approval.];
+                ApplicationArea=#Suite;
+                SourceExpr=Amount }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag in MW (ohne MwSt.) des zu genehmigenden Belegs an.;
+                           ENU=Specifies the total amount in LCY (excl. VAT) on the document awaiting approval.];
+                ApplicationArea=#Suite;
+                SourceExpr="Amount (LCY)" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode der Beträge in den Verkaufs- oder Einkaufszeilen an.;
+                           ENU=Specifies the code of the currency of the amounts on the sales or purchase lines.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -254,11 +271,13 @@
                 UpdatePropagation=SubPart }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

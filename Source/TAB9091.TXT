@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Permissions=TableData 1261=rimd;
+    ReplicateData=No;
     CaptionML=[DEU=Postleitzahl-Servicekonfiguration;
                ENU=Postcode Service Config];
   }
@@ -29,6 +30,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SaveServiceKey@2(ServiceKeyText@1000 : Text);
     VAR
       ServicePassword@1001 : Record 1261;
@@ -48,6 +50,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetServiceKey@3() : Text;
     VAR
       ServicePassword@1001 : Record 1261;

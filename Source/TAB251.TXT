@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,10 +18,12 @@
     { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Def. VAT Prod. Posting Group;Code20;TableRelation="VAT Product Posting Group";
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF CurrFieldNo = 0 THEN
                                                                   EXIT;
 
@@ -30,11 +32,11 @@
                                                                   GLAcc.SETRANGE("Gen. Prod. Posting Group",Code);
                                                                   GLAcc.SETRANGE("VAT Prod. Posting Group",xRec."Def. VAT Prod. Posting Group");
                                                                   IF GLAcc.FIND('-') THEN
-                                                                    IF CONFIRM(
-                                                                         Text000,FALSE,
-                                                                         GLAcc.FIELDCAPTION("VAT Prod. Posting Group"),GLAcc.TABLECAPTION,
-                                                                         GLAcc.FIELDCAPTION("Gen. Prod. Posting Group"),Code,
-                                                                         xRec."Def. VAT Prod. Posting Group")
+                                                                    IF ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(
+                                                                           Text000,GLAcc.FIELDCAPTION("VAT Prod. Posting Group"),
+                                                                           GLAcc.TABLECAPTION,GLAcc.FIELDCAPTION("Gen. Prod. Posting Group"),
+                                                                           Code,xRec."Def. VAT Prod. Posting Group"),TRUE)
                                                                     THEN
                                                                       REPEAT
                                                                         GLAcc2 := GLAcc;
@@ -46,11 +48,11 @@
                                                                   Item.SETRANGE("Gen. Prod. Posting Group",Code);
                                                                   Item.SETRANGE("VAT Prod. Posting Group",xRec."Def. VAT Prod. Posting Group");
                                                                   IF Item.FIND('-') THEN
-                                                                    IF CONFIRM(
-                                                                         Text000,FALSE,
-                                                                         Item.FIELDCAPTION("VAT Prod. Posting Group"),Item.TABLECAPTION,
-                                                                         Item.FIELDCAPTION("Gen. Prod. Posting Group"),Code,
-                                                                         xRec."Def. VAT Prod. Posting Group")
+                                                                    IF ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(
+                                                                           Text000,Item.FIELDCAPTION("VAT Prod. Posting Group"),
+                                                                           Item.TABLECAPTION,Item.FIELDCAPTION("Gen. Prod. Posting Group"),
+                                                                           Code,xRec."Def. VAT Prod. Posting Group"),TRUE)
                                                                     THEN
                                                                       REPEAT
                                                                         Item2 := Item;
@@ -62,11 +64,11 @@
                                                                   Res.SETRANGE("Gen. Prod. Posting Group",Code);
                                                                   Res.SETRANGE("VAT Prod. Posting Group",xRec."Def. VAT Prod. Posting Group");
                                                                   IF Res.FIND('-') THEN
-                                                                    IF CONFIRM(
-                                                                         Text000,FALSE,
-                                                                         Res.FIELDCAPTION("VAT Prod. Posting Group"),Res.TABLECAPTION,
-                                                                         Res.FIELDCAPTION("Gen. Prod. Posting Group"),Code,
-                                                                         xRec."Def. VAT Prod. Posting Group")
+                                                                    IF ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(
+                                                                           Text000,Res.FIELDCAPTION("VAT Prod. Posting Group"),
+                                                                           Res.TABLECAPTION,Res.FIELDCAPTION("Gen. Prod. Posting Group"),
+                                                                           Code,xRec."Def. VAT Prod. Posting Group"),TRUE)
                                                                     THEN
                                                                       REPEAT
                                                                         Res2 := Res;
@@ -78,11 +80,11 @@
                                                                   ItemCharge.SETRANGE("Gen. Prod. Posting Group",Code);
                                                                   ItemCharge.SETRANGE("VAT Prod. Posting Group",xRec."Def. VAT Prod. Posting Group");
                                                                   IF ItemCharge.FIND('-') THEN
-                                                                    IF CONFIRM(
-                                                                         Text000,FALSE,
-                                                                         ItemCharge.FIELDCAPTION("VAT Prod. Posting Group"),ItemCharge.TABLECAPTION,
-                                                                         ItemCharge.FIELDCAPTION("Gen. Prod. Posting Group"),Code,
-                                                                         xRec."Def. VAT Prod. Posting Group")
+                                                                    IF ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(
+                                                                           Text000,ItemCharge.FIELDCAPTION("VAT Prod. Posting Group"),
+                                                                           ItemCharge.TABLECAPTION,ItemCharge.FIELDCAPTION("Gen. Prod. Posting Group"),
+                                                                           Code,xRec."Def. VAT Prod. Posting Group"),TRUE)
                                                                     THEN
                                                                       REPEAT
                                                                         ItemCharge2 := ItemCharge;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -56,6 +56,12 @@
                CommentLine.SETRANGE("Table Name",CommentLine."Table Name"::"IC Partner");
                CommentLine.SETRANGE("No.",Code);
                CommentLine.DELETEALL;
+
+               DimMgt.DeleteDefaultDim(DATABASE::"IC Partner",Code);
+             END;
+
+    OnRename=BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::"IC Partner",xRec.Code,Code);
              END;
 
     CaptionML=[DEU=IC-Partner;
@@ -67,7 +73,7 @@
     { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 2   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 3   ;   ;Currency Code       ;Code10        ;TableRelation=Currency.Code;
                                                    CaptionML=[DEU=Währungscode;
@@ -187,6 +193,7 @@
       Text003@1002 : TextConst 'DEU=Sie können IC-Partner %1 nicht löschen, weil er in %2 verwendet wird.;ENU=You cannot delete IC Partner %1 because it is used in %2';
       Text004@1006 : TextConst 'DEU=%1 %2 ist mit einem gesperrten IC-Partner verknüpft.;ENU=%1 %2 is linked to a blocked IC Partner.';
       Text005@1000 : TextConst 'DEU=Speicherort für IC-Dateien;ENU=File Location for IC files';
+      DimMgt@1007 : Codeunit 408;
 
     [External]
     PROCEDURE CheckICPartner@1();
@@ -201,6 +208,7 @@
         ERROR(Text004,AccountType,AccountNo);
     END;
 
+    [External]
     PROCEDURE PropagateCustomerICPartner@25(PreviousCustomerNo@1000 : Code[20];NewCustomerNo@1001 : Code[20];ICPartnerCode@1002 : Code[20]);
     VAR
       Customer@1003 : Record 18;
@@ -216,6 +224,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PropagateVendorICPartner@26(PreviousVendorNo@1002 : Code[20];NewVendorNo@1001 : Code[20];ICPartnerCode@1000 : Code[20]);
     VAR
       Vendor@1003 : Record 23;

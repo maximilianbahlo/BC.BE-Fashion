@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -615,9 +615,9 @@
       TotalQty@1028 : Decimal;
       OldNo@1040 : Code[20];
       CopyText@1020 : Text[30];
-      CustAddr@1016 : ARRAY [8] OF Text[50];
-      ShipToAddr@1015 : ARRAY [8] OF Text[50];
-      CompanyAddr@1014 : ARRAY [8] OF Text[50];
+      CustAddr@1016 : ARRAY [8] OF Text[100];
+      ShipToAddr@1015 : ARRAY [8] OF Text[100];
+      CompanyAddr@1014 : ARRAY [8] OF Text[100];
       SalesPersonText@1013 : Text[20];
       ReferenceText@1012 : Text[80];
       DimText@1025 : Text[120];
@@ -684,6 +684,7 @@
       UNTIL DimSetEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewShowInternalInfo@1002 : Boolean;NewShowCorrectionLines@1001 : Boolean;NewShowLotSN@1000 : Boolean);
     BEGIN
       ShowInternalInfo := NewShowInternalInfo;

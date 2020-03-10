@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -652,9 +652,9 @@
       ShowShippingAddr@1017 : Boolean;
       Continue@1019 : Boolean;
       CopyText@1010 : Text[30];
-      CompanyAddr@1008 : ARRAY [8] OF Text[50];
-      CustAddr@1006 : ARRAY [8] OF Text[50];
-      ShipToAddr@1014 : ARRAY [8] OF Text[50];
+      CompanyAddr@1008 : ARRAY [8] OF Text[100];
+      CustAddr@1006 : ARRAY [8] OF Text[100];
+      ShipToAddr@1014 : ARRAY [8] OF Text[100];
       DimText@1016 : Text[120];
       OldDimText@1015 : Text[120];
       Amt@1023 : Decimal;

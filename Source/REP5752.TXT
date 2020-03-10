@@ -2,17 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    AccessByPermission=TableData 14=R;
     CaptionML=[DEU=Kommissionierliste;
                ENU=Picking List];
     OnPreReport=BEGIN
                   PickFilter := "Warehouse Activity Header".GETFILTERS;
+                  TypeFilter := "Warehouse Activity Header".GETRANGEMIN(Type);
+                  IF TypeFilter <> "Warehouse Activity Header".GETRANGEMAX(Type) THEN
+                    ERROR(IncorrectTypeFilterErr,"Warehouse Activity Header".TABLECAPTION);
+
+                  IF TypeFilter = "Warehouse Activity Header".Type::"Invt. Pick" THEN
+                    HideOptions := TRUE;
                 END;
 
   }
@@ -25,6 +30,10 @@
                OnAfterGetRecord=BEGIN
                                   GetLocation("Location Code");
                                   InvtPick := Type = Type::"Invt. Pick";
+                                  IF InvtPick THEN
+                                    BreakbulkFilter := FALSE
+                                  ELSE
+                                    BreakbulkFilter := "Breakbulk Filter";
 
                                   IF NOT IsReportInPreviewMode THEN
                                     CODEUNIT.RUN(CODEUNIT::"Whse.-Printed","Warehouse Activity Header");
@@ -152,12 +161,12 @@
                DataItemTable=Table5767;
                DataItemTableView=SORTING(Activity Type,No.,Sorting Sequence No.);
                OnPreDataItem=BEGIN
-                               TmpWhseActLine.SETRANGE("Activity Type","Warehouse Activity Header".Type);
-                               TmpWhseActLine.SETRANGE("No.","Warehouse Activity Header"."No.");
-                               TmpWhseActLine.DELETEALL;
+                               TempWhseActivLine.SETRANGE("Activity Type","Warehouse Activity Header".Type);
+                               TempWhseActivLine.SETRANGE("No.","Warehouse Activity Header"."No.");
+                               TempWhseActivLine.DELETEALL;
                                IF BreakbulkFilter THEN
-                                 TmpWhseActLine.SETRANGE("Original Breakbulk",FALSE);
-                               CLEAR(TmpWhseActLine);
+                                 TempWhseActivLine.SETRANGE("Original Breakbulk",FALSE);
+                               CLEAR(TempWhseActivLine);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -165,40 +174,32 @@
                                      ("Warehouse Activity Header"."Sorting Method" <>
                                       "Warehouse Activity Header"."Sorting Method"::Document)
                                   THEN BEGIN
-                                    IF TmpWhseActLine."No." = '' THEN BEGIN
-                                      TmpWhseActLine := "Warehouse Activity Line";
-                                      TmpWhseActLine.INSERT;
+                                    IF TempWhseActivLine."No." = '' THEN BEGIN
+                                      TempWhseActivLine := "Warehouse Activity Line";
+                                      TempWhseActivLine.INSERT;
                                       MARK(TRUE);
                                     END ELSE BEGIN
-                                      TmpWhseActLine.SETCURRENTKEY("Activity Type","No.","Bin Code","Breakbulk No.","Action Type");
-                                      TmpWhseActLine.SETRANGE("Activity Type","Activity Type");
-                                      TmpWhseActLine.SETRANGE("No.","No.");
-                                      TmpWhseActLine.SETRANGE("Bin Code","Bin Code");
-                                      TmpWhseActLine.SETRANGE("Item No.","Item No.");
-                                      TmpWhseActLine.SETRANGE("Action Type","Action Type");
-                                      TmpWhseActLine.SETRANGE("Variant Code","Variant Code");
-                                      TmpWhseActLine.SETRANGE("Unit of Measure Code","Unit of Measure Code");
-                                      TmpWhseActLine.SETRANGE("Due Date","Due Date");
+                                      TempWhseActivLine.SetSumLinesFilter("Warehouse Activity Line");
                                       IF "Warehouse Activity Header"."Sorting Method" =
                                          "Warehouse Activity Header"."Sorting Method"::"Ship-To"
                                       THEN BEGIN
-                                        TmpWhseActLine.SETRANGE("Destination Type","Destination Type");
-                                        TmpWhseActLine.SETRANGE("Destination No.","Destination No.")
+                                        TempWhseActivLine.SETRANGE("Destination Type","Destination Type");
+                                        TempWhseActivLine.SETRANGE("Destination No.","Destination No.")
                                       END;
-                                      IF TmpWhseActLine.FINDFIRST THEN BEGIN
-                                        TmpWhseActLine."Qty. (Base)" := TmpWhseActLine."Qty. (Base)" + "Qty. (Base)";
-                                        TmpWhseActLine."Qty. to Handle" := TmpWhseActLine."Qty. to Handle" + "Qty. to Handle";
-                                        TmpWhseActLine."Source No." := '';
+                                      IF TempWhseActivLine.FINDFIRST THEN BEGIN
+                                        TempWhseActivLine."Qty. (Base)" := TempWhseActivLine."Qty. (Base)" + "Qty. (Base)";
+                                        TempWhseActivLine."Qty. to Handle" := TempWhseActivLine."Qty. to Handle" + "Qty. to Handle";
+                                        TempWhseActivLine."Source No." := '';
                                         IF "Warehouse Activity Header"."Sorting Method" <>
                                            "Warehouse Activity Header"."Sorting Method"::"Ship-To"
                                         THEN BEGIN
-                                          TmpWhseActLine."Destination Type" := TmpWhseActLine."Destination Type"::" ";
-                                          TmpWhseActLine."Destination No." := '';
+                                          TempWhseActivLine."Destination Type" := TempWhseActivLine."Destination Type"::" ";
+                                          TempWhseActivLine."Destination No." := '';
                                         END;
-                                        TmpWhseActLine.MODIFY;
+                                        TempWhseActivLine.MODIFY;
                                       END ELSE BEGIN
-                                        TmpWhseActLine := "Warehouse Activity Line";
-                                        TmpWhseActLine.INSERT;
+                                        TempWhseActivLine := "Warehouse Activity Line";
+                                        TempWhseActivLine.INSERT;
                                         MARK(TRUE);
                                       END;
                                     END;
@@ -229,9 +230,9 @@
 
                OnAfterGetRecord=BEGIN
                                   IF SumUpLines THEN BEGIN
-                                    TmpWhseActLine.GET("Activity Type","No.","Line No.");
-                                    "Qty. (Base)" := TmpWhseActLine."Qty. (Base)";
-                                    "Qty. to Handle" := TmpWhseActLine."Qty. to Handle";
+                                    TempWhseActivLine.GET("Activity Type","No.","Line No.");
+                                    "Qty. (Base)" := TempWhseActivLine."Qty. (Base)";
+                                    "Qty. to Handle" := TempWhseActivLine."Qty. to Handle";
                                   END;
                                 END;
 
@@ -399,8 +400,9 @@
   {
     VAR
       Location@1005 : Record 14;
-      TmpWhseActLine@1009 : TEMPORARY Record 5767;
+      TempWhseActivLine@1009 : TEMPORARY Record 5767;
       PickFilter@1002 : Text;
+      TypeFilter@1001 : Integer;
       BreakbulkFilter@1008 : Boolean;
       SumUpLines@1010 : Boolean;
       HideOptions@1000 : Boolean;
@@ -414,6 +416,7 @@
       WhseActLineDueDateCaptionLbl@7143 : TextConst 'DEU=Fälligkeitsdatum;ENU=Due Date';
       QtyHandledCaptionLbl@9503 : TextConst 'DEU=Geb. Bewegungsmenge;ENU=Qty. Handled';
       EmptyStringCaptionLbl@5389 : TextConst 'DEU=____________;ENU=____________';
+      IncorrectTypeFilterErr@1006 : TextConst '@@@="%1 = Table Name";DEU=Falscher Filter für den Feldtyp in Tabelle %1.;ENU=Incorrect filter for field Type in table %1.';
 
     LOCAL PROCEDURE GetLocation@2(LocationCode@1000 : Code[10]);
     BEGIN
@@ -431,11 +434,13 @@
       EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
+    [External]
     PROCEDURE SetBreakbulkFilter@1(BreakbulkFilter2@1000 : Boolean);
     BEGIN
       BreakbulkFilter := BreakbulkFilter2;
     END;
 
+    [External]
     PROCEDURE SetInventory@4(SetHideOptions@1000 : Boolean);
     BEGIN
       HideOptions := SetHideOptions;

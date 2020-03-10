@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -201,7 +201,7 @@
     END;
 
     [External]
-    PROCEDURE GetNames@7(VAR JobJnlLine@1000 : Record 210;VAR JobDescription@1001 : Text[50];VAR AccName@1002 : Text[50]);
+    PROCEDURE GetNames@7(VAR JobJnlLine@1000 : Record 210;VAR JobDescription@1001 : Text[100];VAR AccName@1002 : Text[100]);
     VAR
       Job@1003 : Record 167;
       Res@1004 : Record 156;

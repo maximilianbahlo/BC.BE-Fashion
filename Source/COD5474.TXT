@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE UpdateIntegrationRecords@11(OnlyItemsWithoutId@1000 : Boolean);
     VAR
       DummySalesHeader@1002 : Record 36;
@@ -25,8 +26,7 @@
       GraphMgtGeneralTools.UpdateIntegrationRecords(SalesHeaderRecordRef,DummySalesHeader.FIELDNO(Id),OnlyItemsWithoutId);
     END;
 
-    [EventSubscriber(Codeunit,5150,OnUpdateReferencedIdField)]
-    LOCAL PROCEDURE HandleUpdateReferencedIdFieldOnItem@19(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
+    PROCEDURE UpdateReferencedIdFieldOnSalesHeader@19(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
     VAR
       DummySalesHeader@1003 : Record 36;
       GraphMgtGeneralTools@1006 : Codeunit 5465;
@@ -38,8 +38,7 @@
         RecRef.NUMBER,DummySalesHeader.FIELDNO(Id));
     END;
 
-    [EventSubscriber(Codeunit,5150,OnGetPredefinedIdValue)]
-    LOCAL PROCEDURE HandleGetPredefinedIdValue@21(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean);
+    PROCEDURE GetPredefinedIdValue@21(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean);
     VAR
       DummySalesHeader@1003 : Record 36;
       GraphMgtGeneralTools@1007 : Codeunit 5465;
@@ -64,12 +63,16 @@
     BEGIN
       IF RecRef.NUMBER = DATABASE::"Sales Header" THEN BEGIN
         RecRef.SETTABLE(SalesHeader);
-        EXIT((SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) AND
-          (SalesHeader."Document Type" <> SalesHeader."Document Type"::Invoice));
+        IF ((SalesHeader."Document Type" = SalesHeader."Document Type"::"Blanket Order") OR
+            (SalesHeader."Document Type" = SalesHeader."Document Type"::"Return Order"))
+        THEN
+          EXIT(FALSE);
+        EXIT(TRUE);
       END;
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE UpdateIds@6();
     VAR
       SalesInvoiceEntityAggregate@1000 : Record 5475;

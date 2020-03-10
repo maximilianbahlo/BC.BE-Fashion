@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -49,7 +49,7 @@
   CODE
   {
     VAR
-      SyncWithQboLbl@1002 : TextConst 'DEU=For QuickBooks Online, log in and allow Invoicing to access your QuickBooks.;ENU=For QuickBooks Online, log in and allow Invoicing to access your QuickBooks.';
+      SyncWithQboLbl@1002 : TextConst 'DEU=Melden Sie sich zur Verwendung von QuickBooks Online an, und ermöglichen Sie Invoicing auf Ihre QuickBooks zuzugreifen.;ENU=For QuickBooks Online, log in and allow Invoicing to access your QuickBooks.';
       SyncWithQbdLbl@1001 : TextConst 'DEU=Starten Sie bei QuickBooks Desktop die Anleitung.;ENU=For QuickBooks Desktop, launch the setup guide.';
       O365SalesManagement@1004 : Codeunit 2107;
       QBDVisible@1057 : Boolean;

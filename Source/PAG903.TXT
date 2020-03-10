@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.05;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -108,24 +108,6 @@
                 ApplicationArea=#Assembly;
                 SourceExpr="No." }
 
-    { 5079205;2;Field     ;
-                SourceExpr="Item No. 2" }
-
-    { 5079200;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079204;2;Field     ;
-                SourceExpr="EAN-Code" }
-
     { 18  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
@@ -225,11 +207,13 @@
                 ContainerType=FactBoxArea }
 
     { 9   ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 7   ;1   ;Part      ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -239,9 +223,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

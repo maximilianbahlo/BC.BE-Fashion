@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,6 +25,11 @@
     OnModifyRecord=BEGIN
                      TESTFIELD("User SID");
                    END;
+
+    OnQueryClosePage=BEGIN
+                       IF RequiresRestart AND (CloseAction <> ACTION::Cancel) THEN
+                         RestartSession;
+                     END;
 
     OnAfterGetCurrRecord=BEGIN
                            ProfileID := "Profile ID";
@@ -67,7 +72,9 @@
                       ToolTipML=[DEU=Löscht alle Anpassungen, die vom angegebenen Benutzer für die Anzeigezeile vorgenommen wurden.;
                                  ENU=Delete all personalizations made by the specified user across display targets.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Cancel;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  ConfPersMgt.ClearUserPersonalization(Rec);
                                END;
@@ -124,10 +131,6 @@
                 SourceExpr=ProfileID;
                 Editable=False;
                 LookupPageID=Profile List;
-                OnValidate=BEGIN
-                             SetExperienceToEssential("Profile ID");
-                           END;
-
                 OnAssistEdit=VAR
                                AllProfileTable@1000 : Record 2000000178;
                              BEGIN
@@ -136,6 +139,7 @@
                                  "App ID" := AllProfileTable."App ID";
                                  Scope := AllProfileTable.Scope;
                                  ProfileID := "Profile ID";
+                                 SetRestartRequiredIfChangeIsForCurrentUser;
                                END
                              END;
                               }
@@ -152,6 +156,7 @@
                              LanguageManagement@1001 : Codeunit 43;
                            BEGIN
                              LanguageManagement.ValidateApplicationLanguage("Language ID");
+                             SetRestartRequiredIfChangeIsForCurrentUser;
                            END;
 
                 OnLookup=VAR
@@ -159,8 +164,10 @@
                          BEGIN
                            LanguageManagement.LookupApplicationLanguage("Language ID");
 
-                           IF "Language ID" <> xRec."Language ID" THEN
+                           IF "Language ID" <> xRec."Language ID" THEN BEGIN
                              VALIDATE("Language ID","Language ID");
+                             SetRestartRequiredIfChangeIsForCurrentUser;
+                           END;
                          END;
                           }
 
@@ -173,7 +180,25 @@
                 BlankZero=Yes;
                 SourceExpr="Locale ID";
                 TableRelation="Windows Language"."Language ID";
-                Importance=Additional }
+                Importance=Additional;
+                OnValidate=VAR
+                             LanguageManagement@1000 : Codeunit 43;
+                           BEGIN
+                             LanguageManagement.ValidateWindowsLocale("Locale ID");
+                             SetRestartRequiredIfChangeIsForCurrentUser;
+                           END;
+
+                OnLookup=VAR
+                           LanguageManagement@1000 : Codeunit 43;
+                         BEGIN
+                           LanguageManagement.LookupWindowsLocale("Locale ID");
+
+                           IF "Locale ID" <> xRec."Locale ID" THEN BEGIN
+                             VALIDATE("Locale ID","Locale ID");
+                             SetRestartRequiredIfChangeIsForCurrentUser;
+                           END;
+                         END;
+                          }
 
     { 3   ;2   ;Field     ;
                 CaptionML=[DEU=Zeitzone;
@@ -184,7 +209,8 @@
                 SourceExpr="Time Zone";
                 Importance=Additional;
                 OnValidate=BEGIN
-                             ConfPersMgt.ValidateTimeZone("Time Zone")
+                             ConfPersMgt.ValidateTimeZone("Time Zone");
+                             SetRestartRequiredIfChangeIsForCurrentUser;
                            END;
 
                 OnLookup=BEGIN
@@ -204,11 +230,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -224,6 +252,7 @@
       TeamMemberTxt@1001 : TextConst '@@@=Please translate all caps;DEU=TEAMMITGLIED;ENU=TEAM MEMBER';
       ExperienceMsg@1004 : TextConst 'DEU=Sie wechseln zu einem Rollencenter, das mehr Funktionen bietet. Um die volle Funktionalität für diese Rolle anzuzeigen, wird Ihre Einstellung für "Erfahrung" auf "Essential" festgelegt.;ENU=You are changing to a Role Center that has more functionality. To display the full functionality for this role, your Experience setting will be set to Essential.';
       ProfileID@1005 : Code[30];
+      RequiresRestart@1006 : Boolean;
 
     LOCAL PROCEDURE HideExternalUsers@5();
     VAR
@@ -240,6 +269,7 @@
       FILTERGROUP := OriginalFilterGroup;
     END;
 
+    [External]
     PROCEDURE SetExperienceToEssential@8(SelectedProfileID@1003 : Text[30]);
     VAR
       ExperienceTierSetup@1004 : Record 9176;
@@ -256,6 +286,31 @@
               MESSAGE(ExperienceMsg);
               ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
             END;
+    END;
+
+    LOCAL PROCEDURE SetRestartRequiredIfChangeIsForCurrentUser@3();
+    BEGIN
+      IF ((USERSECURITYID = "User SID") OR ISNULLGUID("User SID")) AND (COMPANYNAME = Company) THEN
+        RequiresRestart := TRUE;
+    END;
+
+    LOCAL PROCEDURE RestartSession@1();
+    VAR
+      UserPersonalization@1000 : Record 2000000073;
+      CurrentUserSessionSettings@1001 : SessionSettings;
+      ProfileScope@1002 : 'System,Tenant';
+    BEGIN
+      UserPersonalization.GET(USERSECURITYID);
+
+      CurrentUserSessionSettings.INIT;
+      CurrentUserSessionSettings.PROFILEID := UserPersonalization."Profile ID";
+      CurrentUserSessionSettings.PROFILEAPPID := UserPersonalization."App ID";
+      CurrentUserSessionSettings.PROFILESYSTEMSCOPE := UserPersonalization.Scope = ProfileScope::System;
+      CurrentUserSessionSettings.LANGUAGEID := UserPersonalization."Language ID";
+      CurrentUserSessionSettings.LOCALEID := UserPersonalization."Locale ID";
+      CurrentUserSessionSettings.TIMEZONE := UserPersonalization."Time Zone";
+
+      CurrentUserSessionSettings.REQUESTSESSIONUPDATE(TRUE);
     END;
 
     BEGIN

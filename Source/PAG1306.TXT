@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -108,7 +108,7 @@
       ImageO365GettingStartedPageData@1000 : Record 1308;
       ImagePageDataMediaResources@1006 : Record 2000000182;
       O365GettingStartedMgt@1004 : Codeunit 1309;
-      UserTours@1019 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      UserTours@1019 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
       BodyText@1005 : Text;
       ExitWizardQst@1002 : TextConst 'DEU=Möchten Sie die Erste-Schritte-Tour wirklich beenden?;ENU=Are you sure that you want to exit the Getting Started tour?';
       ExitWizardInstructionTxt@1016 : TextConst 'DEU=\\Sie können die Erste Schritte-Tour später jederzeit über die Startseite fortsetzen.;ENU=\\You can always resume the Getting Started tour later from the Home page.';

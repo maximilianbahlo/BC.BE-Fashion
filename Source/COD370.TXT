@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -391,7 +391,7 @@
         IF NOT PostPaymentsOnly THEN BEGIN
           BankAccountLedgerEntry.SETRANGE(Open,TRUE);
           BankAccountLedgerEntry.SETRANGE("Bank Account No.",BankAcc."No.");
-          BankAccountLedgerEntry.SETRANGE("Document Type",GenJnlLine."Document Type"::Payment);
+          BankAccountLedgerEntry.SETRANGE("Document Type",GenJnlLine."Document Type");
           BankAccountLedgerEntry.SETRANGE("Document No.",BankAccReconLine."Statement No.");
           BankAccountLedgerEntry.SETRANGE("Posting Date",GenJnlLine."Posting Date");
           IF BankAccountLedgerEntry.FINDLAST THEN
@@ -461,6 +461,7 @@
       PostedPmtReconHdr.INSERT;
     END;
 
+    [External]
     PROCEDURE ApplyCustLedgEntry@12(AppliedPmtEntry@1000 : Record 1294;AppliesToID@1001 : Code[50];PostingDate@1004 : Date;PmtDiscDueDate@1007 : Date;PmtDiscToleranceDate@1006 : Date;RemPmtDiscPossible@1003 : Decimal);
     VAR
       CustLedgEntry@1002 : Record 21;
@@ -487,6 +488,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ApplyVendLedgEntry@14(AppliedPmtEntry@1000 : Record 1294;AppliesToID@1001 : Code[50];PostingDate@1003 : Date;PmtDiscDueDate@1007 : Date;PmtDiscToleranceDate@1006 : Date;RemPmtDiscPossible@1004 : Decimal);
     VAR
       VendLedgEntry@1002 : Record 25;

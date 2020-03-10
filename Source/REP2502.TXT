@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Tagesbuchungs-Kreditorenposten Lfd. Nr.;
+    CaptionML=[DEU=Tagesjournal Kreditorenposten;
                ENU=Day Book Vendor Ledger Entry];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=BEGIN
@@ -37,7 +37,10 @@
                                PostingDateStart@1000 : Date;
                                PostingDateEnd@1001 : Date;
                              BEGIN
-                               CurrReport.CREATETOTALS("Vendor Ledger Entry"."Amount (LCY)",VATAmount,PmtDiscRcd,VATBase,ActualAmount);
+                               CLEAR(VATAmount);
+                               CLEAR(PmtDiscRcd);
+                               CLEAR(VATBase);
+                               CLEAR(ActualAmount);
                                ReqVendLedgEntry.COPYFILTER("Posting Date","Period Start");
 
                                IF ReqVendLedgEntry.GETFILTER("Posting Date") = '' THEN
@@ -71,10 +74,10 @@
                SourceExpr=COMPANYPROPERTY.DISPLAYNAME }
 
     { 9   ;1   ;Column  ;All_amounts_are_in___GLSetup__LCY_Code_;
-               SourceExpr='All amounts are in ' + GLSetup."LCY Code" }
+               SourceExpr=STRSUBSTNO(AllAmountsAreInLbl,GLSetup."LCY Code") }
 
     { 7   ;1   ;Column  ;Vendor_Ledger_Entry__TABLENAME__________VendLedgFilter;
-               SourceExpr="Vendor Ledger Entry".TABLENAME + ': ' + VendLedgFilter }
+               SourceExpr="Vendor Ledger Entry".TABLECAPTION + ': ' + VendLedgFilter }
 
     { 1040;1   ;Column  ;VendLedgFilter      ;
                SourceExpr=VendLedgFilter }
@@ -83,7 +86,7 @@
                SourceExpr=PrintCLDetails }
 
     { 36  ;1   ;Column  ;Total_for______Vendor_Ledger_Entry__TABLENAME__________VendLedgFilter;
-               SourceExpr='Total for ' + "Vendor Ledger Entry".TABLENAME + ': ' + VendLedgFilter }
+               SourceExpr=STRSUBSTNO(TotalForVendLedgerEntryLbl,"Vendor Ledger Entry".TABLECAPTION,VendLedgFilter) }
 
     { 63  ;1   ;Column  ;Vendor_Ledger_Entry___Amount__LCY__;
                SourceExpr="Vendor Ledger Entry"."Amount (LCY)";
@@ -175,7 +178,10 @@
                DataItemTable=Table25;
                DataItemTableView=SORTING(Document Type,Vendor No.,Posting Date,Currency Code);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Amount (LCY)",VATAmount,PmtDiscRcd,VATBase,ActualAmount);
+                               CLEAR(VATAmount);
+                               CLEAR(PmtDiscRcd);
+                               CLEAR(VATBase);
+                               CLEAR(ActualAmount);
                                COPYFILTERS(ReqVendLedgEntry);
                                SETRANGE("Posting Date",Date."Period Start");
                              END;
@@ -221,10 +227,10 @@
                                  }
 
     { 10  ;2   ;Column  ;Vendor_Ledger_Entry__FIELDNAME__Posting_Date__________FORMAT_Date__Period_Start__0_4_;
-               SourceExpr=FIELDNAME("Posting Date") + ' ' + FORMAT(Date."Period Start",0,4) }
+               SourceExpr=FIELDCAPTION("Posting Date") + ' ' + FORMAT(Date."Period Start",0,4) }
 
     { 8   ;2   ;Column  ;FIELDNAME__Document_Type___________FORMAT___Document_Type__;
-               SourceExpr=FIELDNAME("Document Type") + ' ' + FORMAT("Document Type") }
+               SourceExpr=FIELDCAPTION("Document Type") + ' ' + FORMAT("Document Type") }
 
     { 14  ;2   ;Column  ;Vendor_Ledger_Entry__Document_No__;
                SourceExpr="Document No." }
@@ -262,7 +268,7 @@
                SourceExpr="Entry No." }
 
     { 31  ;2   ;Column  ;Total_for___FIELDNAME__Document_Type_________FORMAT__Document_Type__;
-               SourceExpr='Total for ' + FIELDNAME("Document Type") + ' ' + FORMAT("Document Type") }
+               SourceExpr=STRSUBSTNO(TotalForVendLedgerEntryLbl,FIELDCAPTION("Document Type"),FORMAT("Document Type")) }
 
     { 46  ;2   ;Column  ;Vendor_Ledger_Entry__Amount__LCY___Control46;
                SourceExpr="Amount (LCY)";
@@ -291,7 +297,7 @@
                SourceExpr=PmtDiscRcd2 }
 
     { 28  ;2   ;Column  ;Total_for_____FORMAT_Date__Period_Start__0_4_;
-               SourceExpr='Total for ' + FORMAT(Date."Period Start",0,4) }
+               SourceExpr=STRSUBSTNO(TotalForDatePeriodStartLbl,FORMAT(Date."Period Start",0,4)) }
 
     { 51  ;2   ;Column  ;Vendor_Ledger_Entry__Amount__LCY___Control51;
                SourceExpr="Amount (LCY)";
@@ -455,7 +461,7 @@
       PmtDiscRcd3@1063 : Decimal;
       PmtDiscRcd4@1064 : Decimal;
       CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
-      Day_Book_Vendor_Ledger_EntryCaptionLbl@1594 : TextConst 'DEU=Tagesbuchungs-Kreditorenposten Lfd. Nr.;ENU=Day Book Vendor Ledger Entry';
+      Day_Book_Vendor_Ledger_EntryCaptionLbl@1594 : TextConst 'DEU=Tagesjournal Kreditorenposten;ENU=Day Book Vendor Ledger Entry';
       VATAmount_Control23CaptionLbl@3354 : TextConst 'DEU=MwSt.- Betrag;ENU=VAT Amount';
       PmtDiscRcd_Control32CaptionLbl@2977 : TextConst 'DEU=Skonto erhalten;ENU=Payment Discount Rcd.';
       Vendor_Ledger_Entry__Amount__LCY__CaptionLbl@1475 : TextConst 'DEU=Postenbetrag;ENU=Ledger Entry Amount';
@@ -470,6 +476,9 @@
       ActualAmount_Control35Caption_Control54Lbl@3527 : TextConst 'DEU=Tatsächlicher Betrag;ENU=Actual Amount';
       MissingDateRangeFilterErr@1002 : TextConst 'DEU=Buchungsdatumsfilter muss festgelegt werden.;ENU=Posting Date filter must be set.';
       MaxPostingDateErr@1000 : TextConst 'DEU=Die Buchungsdatumperiode darf nicht länger als ein Jahr sein.;ENU=Posting Date period must not be longer than 1 year.';
+      TotalForVendLedgerEntryLbl@1003 : TextConst '@@@="Total for Vend. Ledger Entry 3403  ";DEU=Summe für %1 : %2.;ENU=Total for  %1 : %2.';
+      TotalForDatePeriodStartLbl@1001 : TextConst '@@@=Total for posting date 12122012;DEU=Summe für %1.;ENU=Total for %1.';
+      AllAmountsAreInLbl@1004 : TextConst '@@@=All amounts are in GBP;DEU=Alle Beträge sind in %1.;ENU=All amounts are in %1.';
 
     LOCAL PROCEDURE PrintGLDetailsOnAfterValidate@19014577();
     BEGIN

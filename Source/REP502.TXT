@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDE13.01;
+    Version List=NAVW113.00,NAVDE13.00;
   }
   PROPERTIES
   {
@@ -57,7 +57,6 @@
                OnPreDataItem=VAR
                                IntrastatSetup@1000 : Record 247;
                              BEGIN
-                               CurrReport.CREATETOTALS("Statistical Value",Quantity);
                                IntrastatJnlLineTemp.DELETEALL;
                                NoOfRecordsRTC := 0;
 

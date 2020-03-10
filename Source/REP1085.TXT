@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,8 @@
                  END;
 
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Gebuchter WIP in Finanzbuchhaltung,gebuchter WIP in Finanzbuchhaltung;
+                             ENU=posted work in process to general ledger,posted work in progress to general ledger];
   }
   DATASET
   {
@@ -131,6 +133,7 @@
       WIPSuccessfullyPostedMsg@1005 : TextConst 'DEU=WIP wurde auf Sachkonten gebucht.;ENU=WIP was successfully posted to G/L.';
       ReplacePostDate@1006 : Boolean;
 
+    [External]
     PROCEDURE InitializeRequest@1(NewDocNo@1000 : Code[20]);
     BEGIN
       DocNo := NewDocNo;

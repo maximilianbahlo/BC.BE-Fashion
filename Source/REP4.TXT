@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
 
     PreviewMode=PrintLayout;
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Zahlungsfälligkeitsdatum,Auftragsstatus;
+                             ENU=payment due,order status];
   }
   DATASET
   {
@@ -138,7 +140,6 @@
                DataItemTableView=SORTING(G/L Account No.,Posting Date);
                OnPreDataItem=BEGIN
                                GLBalance := StartBalance;
-                               CurrReport.CREATETOTALS(Amount,"Debit Amount","Credit Amount","VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -308,6 +309,7 @@
       GLEntryCreditAmtCaptionLbl@4092 : TextConst 'DEU=Haben;ENU=Credit';
       GLBalCaptionLbl@2356 : TextConst 'DEU=Saldo;ENU=Balance';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPrintOnlyOnePerPage@1000 : Boolean;NewExcludeBalanceOnly@1001 : Boolean;NewPrintClosingEntries@1002 : Boolean;NewPrintReversedEntries@1003 : Boolean;NewPrintOnlyCorrections@1004 : Boolean);
     BEGIN
       PrintOnlyOnePerPage := NewPrintOnlyOnePerPage;

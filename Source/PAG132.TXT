@@ -2,21 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.01,EDI,EMail,PROV;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Verkaufsrechnung;
                ENU=Posted Sales Invoice];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table112;
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Rechnung,Korrigieren;
-                                ENU=New,Process,Report,Invoice,Correct];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,In Rechnung stellen,Korrigieren,Drucken/Senden,Navigieren;
+                                ENU=New,Process,Report,Invoice,Correct,Print/Send,Navigate];
     OnInit=BEGIN
              DocExcStatusVisible := TRUE;
            END;
@@ -88,7 +87,6 @@
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ViewComments;
                       PromotedCategory=Category4 }
       { 89      ;2   ;Action    ;
@@ -104,7 +102,6 @@
                       PromotedIsBig=Yes;
                       Image=Dimensions;
                       PromotedCategory=Category4;
-                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -117,10 +114,8 @@
                                  ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Approvals;
                       PromotedCategory=Category4;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -135,10 +130,8 @@
                                  ENU=Add a file as an attachment. You can attach images as well as documents.];
                       ApplicationArea=#All;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=Attach;
                       PromotedCategory=Category4;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  DocumentAttachmentDetails@1000 : Page 1173;
                                  RecRef@1001 : RecordRef;
@@ -219,33 +212,6 @@
                                 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079201 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT INVOIC;
-                                 ENU=Create OUT INVOIC];
-                      Description=FN EDI;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 Text001_L@5079201 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079200 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                                 EDIExportHandler_LT@5079203 : Record 5407710;
-                                 EDIExportMgt_LC@5079202 : Codeunit 5407707;
-                               BEGIN
-                                 // Fashion...
-                                 // BEDAV BL 17.05.2016 ...
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Invoice Header",0,"No.",
-                                                 EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-
-                                 // ... BEDAV BL 17.05.2016
-                                 // ...Fashion
-                               END;
-                                }
       { 5       ;1   ;Action    ;
                       Name=SendCustom;
                       Ellipsis=Yes;
@@ -257,8 +223,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=SendToMultiple;
-                      PromotedCategory=Category4;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category6;
                       OnAction=VAR
                                  SalesInvHeader@1000 : Record 112;
                                BEGIN
@@ -275,9 +240,10 @@
                       ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
                                  ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  SalesInvHeader := Rec;
                                  CurrPage.SETSELECTIONFILTER(SalesInvHeader);
@@ -291,8 +257,9 @@
                       ToolTipML=[DEU=Bereiten Sie sich vor, den Beleg per E-Mail zu senden. Das Fenster "E-Mail senden" wird mit bereits eingetragener E-Mail-Adresse des Debitors geöffnet. Sie können die Informationen darin hinzufügen oder bearbeiten.;
                                  ENU=Prepare to email the document. The Send Email window opens prefilled with the customer's email address so you can add or edit information.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Email;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  SalesInvHeader := Rec;
                                  CurrPage.SETSELECTIONFILTER(SalesInvHeader);
@@ -305,6 +272,7 @@
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Visible=NOT IsOfficeAddin;
                       Image=Navigate;
                       PromotedCategory=Category4;
@@ -322,18 +290,6 @@
                       Image=Log;
                       OnAction=BEGIN
                                  ShowActivityLog;
-                               END;
-                                }
-      { 5079209 ;1   ;Action    ;
-                      CaptionML=[DEU=Erstelle E-Mail Batch FN;
-                                 ENU=Create E-Mail Batch FN];
-                      Image=MailAttachment;
-                      OnAction=VAR
-                                 EMailDocumentMgt_LC@5079200 : Codeunit 5079207;
-                               BEGIN
-                                 // Fashion BEDAV SF 23.03.16
-                                 CLEAR(EMailDocumentMgt_LC);
-                                 EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(DATABASE::"Sales Invoice Header",0,"No.");
                                END;
                                 }
       { 23      ;1   ;ActionGroup;
@@ -404,7 +360,6 @@
                       PromotedIsBig=Yes;
                       Image=Undo;
                       PromotedCategory=Category5;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  CorrectPstdSalesInvYesNo@1000 : Codeunit 1322;
                                BEGIN
@@ -424,7 +379,6 @@
                       PromotedIsBig=Yes;
                       Image=Cancel;
                       PromotedCategory=Category5;
-                      PromotedOnly=Yes;
                       OnAction=VAR
                                  CancelPstdSalesInvYesNo@1000 : Codeunit 1323;
                                BEGIN
@@ -439,41 +393,33 @@
                       ToolTipML=[DEU=Erstellen Sie eine Gutschrift für diese gebuchte Rechnung, die Sie abschließen und manuell buchen, um die gebuchte Rechnung zu stornieren.;
                                  ENU=Create a credit memo for this posted invoice that you complete and post manually to reverse the posted invoice.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=CreateCreditMemo;
                       PromotedCategory=Category5;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  SalesHeader@1001 : Record 36;
                                  CorrectPostedSalesInvoice@1000 : Codeunit 1303;
                                BEGIN
-                                 CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(Rec,SalesHeader);
-                                 PAGE.RUN(PAGE::"Sales Credit Memo",SalesHeader);
-                                 CurrPage.CLOSE;
+                                 IF CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(Rec,SalesHeader) THEN BEGIN
+                                   PAGE.RUN(PAGE::"Sales Credit Memo",SalesHeader);
+                                   CurrPage.CLOSE;
+                                 END;
                                END;
                                 }
-      { 5079212 ;2   ;Action    ;
-                      CaptionML=[DEU=Keine Provision;
-                                 ENU=No Commission];
-                      Image=DeactivateDiscounts;
-                      OnAction=VAR
-                                 CommissionMgt_LC@73300 : Codeunit 5079326;
-                               BEGIN
-                                 // beterna MTH 07.03.17...
-                                 CLEAR(CommissionMgt_LC);
-                                 CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec,TRUE);
-                                 // ...beterna MTH 07.03.17
-                               END;
-                                }
-      { 5079211 ;2   ;Action    ;
-                      CaptionML=[DEU=Provision erlauben;
-                                 ENU=Commission allowed];
-                      Image=ActivateDiscounts;
-                      OnAction=VAR
-                                 CommissionMgt_LC@73300 : Codeunit 5079326;
-                               BEGIN
-                                 // beterna MTH 07.03.18...
-                                 CLEAR(CommissionMgt_LC);
-                                 CommissionMgt_LC.SetSalesInvoiceCommissionBlocked(Rec,FALSE);
-                                 // ...beterna MTH 07.03.18
+      { 47      ;2   ;Action    ;
+                      Name=ShowCreditMemo;
+                      CaptionML=[DEU=Stornierte Gutschrift/Korrekturgutschrift anzeigen;
+                                 ENU=Show Canceled/Corrective Credit Memo];
+                      ToolTipML=[DEU=Öffnet die gebuchte Verkaufsgutschrift, die erstellt wurde, als Sie die gebuchte Verkaufsrechnung stornierten. Falls die gebuchte Verkaufsrechnung das Ergebnis einer stornierten Verkaufsgutschrift ist, wird die stornierte Verkaufsgutschrift geöffnet.;
+                                 ENU=Open the posted sales credit memo that was created when you canceled the posted sales invoice. If the posted sales invoice is the result of a canceled sales credit memo, then the canceled sales credit memo will open.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=Cancelled OR Corrective;
+                      Image=CreditMemo;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 ShowCanceledOrCorrCrMemo;
                                END;
                                 }
       { 51      ;1   ;ActionGroup;
@@ -492,69 +438,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Customer;
-                      PromotedCategory=Category4;
-                      PromotedOnly=Yes }
-      { 47      ;2   ;Action    ;
-                      Name=ShowCreditMemo;
-                      CaptionML=[DEU=Stornierte Gutschrift/Korrekturgutschrift anzeigen;
-                                 ENU=Show Canceled/Corrective Credit Memo];
-                      ToolTipML=[DEU=Öffnet die gebuchte Verkaufsgutschrift, die erstellt wurde, als Sie die gebuchte Verkaufsrechnung stornierten. Falls die gebuchte Verkaufsrechnung das Ergebnis einer stornierten Verkaufsgutschrift ist, wird die stornierte Verkaufsgutschrift geöffnet.;
-                                 ENU=Open the posted sales credit memo that was created when you canceled the posted sales invoice. If the posted sales invoice is the result of a canceled sales credit memo, then canceled sales credit memo will open.];
-                      ApplicationArea=#Basic,#Suite;
-                      Enabled=Cancelled OR Corrective;
-                      Image=CreditMemo;
-                      PromotedCategory=Category4;
-                      OnAction=BEGIN
-                                 ShowCanceledOrCorrCrMemo;
-                               END;
-                                }
-      { 5079206 ;2   ;Action    ;
-                      CaptionML=[DEU=Aufträge;
-                                 ENU=Sales &Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@1117300000 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowSalesOrdersFromInvoice("No.");  // Fashion
-                               END;
-                                }
-      { 5079207 ;2   ;Action    ;
-                      CaptionML=[DEU=A&rchivierte Aufträge;
-                                 ENU=A&rchived Sales Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowArchSalesOrdersFromInvoice("No.");  // Fashion
-                               END;
-                                }
-      { 5079210 ;2   ;Action    ;
-                      CaptionML=[DEU=E-Mail Posten;
-                                 ENU=E-Mail Entries];
-                      RunObject=Page 5232566;
-                      RunPageLink=Source Type=CONST(112),
-                                  Source No.=FIELD(No.);
-                      Image=Entries }
-      { 5079204 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079205 ;2   ;Action    ;
-                      CaptionML=[DEU=OUT INVOIC;
-                                 ENU=OUT INVOIC];
-                      Description=FN EDI;
-                      RunObject=Page 5407768;
-                      RunPageView=SORTING(Entry No.);
-                      RunPageLink=Source Type=CONST(112),
-                                  Source No.=FIELD(No.),
-                                  Source Subtype=CONST(0);
-                      Promoted=Yes;
-                      Image=List;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category7 }
     }
   }
   CONTROLS
@@ -798,15 +682,12 @@
                              }
 
     { 76  ;2   ;Field     ;
+                DrillDown=No;
                 ToolTipML=[DEU=Gibt an, ob die gebuchte Rechnung bezahlt ist. Das Kontrollkästchen wird auch aktiviert, wenn eine Gutschrift für den Restbetrag ausgeglichen wurde.;
                            ENU=Specifies if the posted invoice is paid. The check box will also be selected if a credit memo for the remaining amount has been applied.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Closed;
                 Importance=Promoted }
-
-    { 5079213;2;Field     ;
-                SourceExpr="No Commission";
-                Editable=false }
 
     { 83  ;2   ;Group     ;
                 CaptionML=[DEU=Arbeitsbeschreibung;
@@ -820,9 +701,6 @@
                 Editable=FALSE;
                 MultiLine=Yes;
                 ShowCaption=No }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 54  ;1   ;Part      ;
                 Name=SalesInvLines;
@@ -878,9 +756,6 @@
                 SourceExpr="Payment Method Code";
                 Importance=Additional;
                 Editable=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Terms Description" }
 
     { 15  ;2   ;Group     ;
                 Visible=PaymentServiceVisible;
@@ -948,9 +823,6 @@
                 SourceExpr="Location Code";
                 Importance=Additional;
                 Editable=FALSE }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 53  ;1   ;Group     ;
                 CaptionML=[DEU=Lieferung und Abrechnung;
@@ -1240,11 +1112,13 @@
                 ShowFilter=No }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -1265,7 +1139,6 @@
       PaymentServiceEnabled@1008 : Boolean;
       DocExcStatusVisible@1006 : Boolean;
       IsOfficeAddin@1009 : Boolean;
-      SalesInvoiceHeaderExtended_GT@5079200 : Record 5232542;
       IsFoundationEnabled@1011 : Boolean;
       IsBillToCountyVisible@1015 : Boolean;
       IsSellToCountyVisible@1014 : Boolean;
@@ -1286,15 +1159,6 @@
     END;
 
     BEGIN
-    {
-      Fashion EDI,EMail
-
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-      BEDAV SF 23.03.16 E-Mail --> Manuellen Posten erzeugen
-      BEDAV BL 17.05.2016 - OUT INVOIC Aktionen beabeitet
-      beterna USC 05.05.2017 - SalesInvoiceHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-      beterna MTH 07.03.18 Provision für Beleg schaltbar
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -351,6 +351,7 @@
       CurrTimeSheetNo@1008 : Code[20];
       SetWanted@1009 : 'Previous,Next';
 
+    [External]
     PROCEDURE SetColumns@11();
     VAR
       Calendar@1003 : Record 2000000007;

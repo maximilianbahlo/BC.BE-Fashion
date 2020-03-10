@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,7 @@
                                   CustPostingGroup@1001 : Record 92;
                                   VATPostingSetup@1000 : Record 325;
                                   UserSetupManagement@1003 : Codeunit 5700;
+                                  TempErrorText@1004 : Text[250];
                                 BEGIN
                                   CALCFIELDS("Remaining Amount");
                                   IF "Customer No." = '' THEN
@@ -56,7 +57,9 @@
                                   IF "Posting Date" = 0D THEN
                                     AddError(STRSUBSTNO(Text000,FIELDCAPTION("Posting Date")))
                                   ELSE
-                                    UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+                                    IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+                                      AddError(TempErrorText);
+
                                   IF "Document Date" = 0D THEN
                                     AddError(STRSUBSTNO(Text000,FIELDCAPTION("Document Date")));
                                   IF "Due Date" = 0D THEN
@@ -328,7 +331,7 @@
                                  UNTIL ((NEXT(-1) = 0) OR NOT Continue);
 
                                VATAmountLine.DELETEALL;
-                               CurrReport.CREATETOTALS("Remaining Amount","VAT Amount",ReminderInterestAmount);
+                               CLEAR(ReminderInterestAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -576,7 +579,8 @@
                                IF TotalVATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBase,VALVATAmount);
+                               CLEAR(VALVATBase);
+                               CLEAR(VALVATAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -663,7 +667,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text011 + Text012
@@ -787,7 +792,7 @@
       CurrExchRate@1043 : Record 330;
       DimMgt@1015 : Codeunit 408;
       FormatAddr@1002 : Codeunit 365;
-      CustAddr@1016 : ARRAY [8] OF Text[50];
+      CustAddr@1016 : ARRAY [8] OF Text[100];
       ReminderHeaderFilter@1017 : Text;
       ReminderInterestAmount@1020 : Decimal;
       Continue@1023 : Boolean;
@@ -862,6 +867,7 @@
       ErrorText[ErrorCounter] := Text;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewShowDim@1000 : Boolean);
     BEGIN
       ShowDim := NewShowDim;

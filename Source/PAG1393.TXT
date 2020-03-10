@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,10 +26,7 @@
            END;
 
     OnOpenPage=BEGIN
-                 IF TryLoadTrialBalanceData THEN
-                   SetStyles
-                 ELSE
-                   IsError := TRUE;
+                 LoadTrialBalanceData;
                END;
 
     ActionList=ACTIONS
@@ -46,6 +43,10 @@
                       Visible=NOT IsError;
                       Image=PreviousRecord;
                       OnAction=BEGIN
+                                 IF LoadedFromCache THEN BEGIN
+                                   TrialBalanceMgt.LoadData(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
+                                   LoadedFromCache := FALSE;
+                                 END;
                                  TrialBalanceMgt.PreviousPeriod(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
 
                                  SetStyles;
@@ -62,6 +63,11 @@
                       Visible=NOT IsError;
                       Image=NextRecord;
                       OnAction=BEGIN
+                                 IF LoadedFromCache THEN BEGIN
+                                   TrialBalanceMgt.LoadData(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
+                                   LoadedFromCache := FALSE;
+                                 END;
+
                                  TrialBalanceMgt.NextPeriod(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
                                  SetStyles;
                                  CurrPage.UPDATE;
@@ -209,7 +215,7 @@
                 SourceExpr=Values[1,1];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[1],PeriodCaptionTxt[1]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(1,1);
+                              DrillDown(1,1);
                             END;
 
                 ShowCaption=No }
@@ -221,7 +227,7 @@
                 SourceExpr=Values[2,1];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[2],PeriodCaptionTxt[1]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(2,1);
+                              DrillDown(2,1);
                             END;
 
                 ShowCaption=No }
@@ -233,7 +239,7 @@
                 SourceExpr=Values[3,1];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[3],PeriodCaptionTxt[1]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(3,1);
+                              DrillDown(3,1);
                             END;
 
                 ShowCaption=No }
@@ -246,7 +252,7 @@
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[4],PeriodCaptionTxt[1]);
                 StyleExpr=GrossMarginPct1;
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(4,1);
+                              DrillDown(4,1);
                             END;
 
                 ShowCaption=No }
@@ -258,7 +264,7 @@
                 SourceExpr=Values[5,1];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[5],PeriodCaptionTxt[1]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(5,1);
+                              DrillDown(5,1);
                             END;
 
                 ShowCaption=No }
@@ -270,7 +276,7 @@
                 SourceExpr=Values[6,1];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[6],PeriodCaptionTxt[1]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(6,1);
+                              DrillDown(6,1);
                             END;
 
                 ShowCaption=No }
@@ -283,7 +289,7 @@
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[7],PeriodCaptionTxt[1]);
                 StyleExpr=OperatingMarginPct1;
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(7,1);
+                              DrillDown(7,1);
                             END;
 
                 ShowCaption=No }
@@ -295,7 +301,7 @@
                 SourceExpr=Values[8,1];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[8],PeriodCaptionTxt[1]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(8,1);
+                              DrillDown(8,1);
                             END;
 
                 ShowCaption=No }
@@ -308,7 +314,7 @@
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[9],PeriodCaptionTxt[1]);
                 StyleExpr=IncomeBeforeInterestAndTax1;
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(9,1);
+                              DrillDown(9,1);
                             END;
 
                 ShowCaption=No }
@@ -331,7 +337,7 @@
                 SourceExpr=Values[1,2];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[1],PeriodCaptionTxt[2]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(1,2);
+                              DrillDown(1,2);
                             END;
 
                 ShowCaption=No }
@@ -343,7 +349,7 @@
                 SourceExpr=Values[2,2];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[2],PeriodCaptionTxt[2]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(2,2);
+                              DrillDown(2,2)
                             END;
 
                 ShowCaption=No }
@@ -355,7 +361,7 @@
                 SourceExpr=Values[3,2];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[3],PeriodCaptionTxt[2]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(3,2);
+                              DrillDown(3,2);
                             END;
 
                 ShowCaption=No }
@@ -368,7 +374,7 @@
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[4],PeriodCaptionTxt[2]);
                 StyleExpr=GrossMarginPct2;
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(4,2);
+                              DrillDown(4,2);
                             END;
 
                 ShowCaption=No }
@@ -380,7 +386,7 @@
                 SourceExpr=Values[5,2];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[5],PeriodCaptionTxt[2]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(5,2);
+                              DrillDown(5,2);
                             END;
 
                 ShowCaption=No }
@@ -392,7 +398,7 @@
                 SourceExpr=Values[6,2];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[6],PeriodCaptionTxt[2]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(6,2);
+                              DrillDown(6,2);
                             END;
 
                 ShowCaption=No }
@@ -405,7 +411,7 @@
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[7],PeriodCaptionTxt[2]);
                 StyleExpr=OperatingMarginPct2;
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(7,2);
+                              DrillDown(7,2);
                             END;
 
                 ShowCaption=No }
@@ -417,7 +423,7 @@
                 SourceExpr=Values[8,2];
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[8],PeriodCaptionTxt[2]);
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(8,2);
+                              DrillDown(8,2);
                             END;
 
                 ShowCaption=No }
@@ -430,7 +436,7 @@
                 CaptionClass=GetCaptionForDrillDownTooltip(Descriptions[9],PeriodCaptionTxt[2]);
                 StyleExpr=IncomeBeforeInterestAndTax2;
                 OnDrillDown=BEGIN
-                              TrialBalanceMgt.DrillDown(9,2);
+                              DrillDown(9,2);
                             END;
 
                 ShowCaption=No }
@@ -440,7 +446,8 @@
   {
     VAR
       TrialBalanceMgt@1014 : Codeunit 1318;
-      ClientTypeManagement@1015 : Codeunit 4;
+      ClientTypeManagement@1015 : Codeunit 4030;
+      TrialBalanceCacheMgt@1017 : Codeunit 1331;
       Descriptions@1013 : ARRAY [9] OF Text[80];
       Values@1012 : ARRAY [9,2] OF Decimal;
       PeriodCaptionTxt@1011 : ARRAY [2] OF Text;
@@ -456,6 +463,7 @@
       PeriodsMsg@1001 : TextConst 'DEU=, angezeigt in zwei Perioden;ENU=, displayed in two periods';
       NoOfColumns@1005 : Integer;
       IsError@1008 : Boolean;
+      LoadedFromCache@1018 : Boolean;
 
     LOCAL PROCEDURE SetStyles@5();
     BEGIN
@@ -486,6 +494,37 @@
     LOCAL PROCEDURE TryLoadTrialBalanceData@11();
     BEGIN
       TrialBalanceMgt.LoadData(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
+    END;
+
+    LOCAL PROCEDURE LoadTrialBalanceData@12();
+    VAR
+      DataLoaded@1000 : Boolean;
+    BEGIN
+      IF (NOT TrialBalanceCacheMgt.IsCacheStale) AND (NoOfColumns <> 1) THEN BEGIN
+        DataLoaded := TrialBalanceCacheMgt.LoadFromCache(Descriptions,Values,PeriodCaptionTxt);
+        LoadedFromCache := TRUE;
+      END;
+
+      IF NOT DataLoaded THEN BEGIN
+        DataLoaded := TryLoadTrialBalanceData;
+        IF DataLoaded AND (NoOfColumns <> 1) THEN
+          TrialBalanceCacheMgt.SaveToCache(Descriptions,Values,PeriodCaptionTxt);
+      END;
+
+      IF DataLoaded THEN
+        SetStyles
+      ELSE
+        IsError := TRUE;
+    END;
+
+    LOCAL PROCEDURE DrillDown@3(RowNo@1000 : Integer;ColumnNo@1001 : Integer);
+    BEGIN
+      IF LoadedFromCache THEN BEGIN
+        TrialBalanceMgt.LoadData(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
+        LoadedFromCache := FALSE;
+      END;
+
+      TrialBalanceMgt.DrillDown(RowNo,ColumnNo);
     END;
 
     BEGIN

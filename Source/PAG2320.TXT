@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -101,6 +101,7 @@
       MustSpecifyCodeErr@1007 : TextConst 'DEU=Geben Sie einen Kurznamen für diese Zahlungsbedingungen ein.;ENU=You must specify a short name for these payment terms.';
       NewPaymentTermTxt@1009 : TextConst 'DEU=Neue Zahlungsbedingung;ENU=New payment term';
 
+    [External]
     PROCEDURE SetPaymentTerms@1(NewPaymentTerms@1000 : Record 3);
     BEGIN
       PaymentTerms := NewPaymentTerms;

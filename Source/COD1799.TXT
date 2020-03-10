@@ -2,21 +2,43 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=2000000170;
-    OnRun=BEGIN
+    OnRun=VAR
+            JobQueueEntry@1000 : Record 472;
+            AssistedCompanySetupStatus@1001 : Record 1802;
+            JobQueueLogEntry@1002 : Record 474;
+          BEGIN
             SETRECFILTER;
-            CODEUNIT.RUN(CODEUNIT::"Import Config. Package Files",Rec);
+            IF NOT CODEUNIT.RUN(CODEUNIT::"Import Config. Package Files",Rec) THEN BEGIN
+              AssistedCompanySetupStatus.GET(COMPANYNAME);
+              WITH JobQueueEntry DO BEGIN
+                INIT;
+                ID := AssistedCompanySetupStatus."Task ID";
+                "User ID" := USERID;
+                "Object Type to Run" := "Object Type to Run"::Codeunit;
+                "Object ID to Run" := CODEUNIT::"Import Config. Package Files";
+                Status := Status::Error;
+                "Error Message" := GETLASTERRORTEXT;
+                Description := DescriptionTxt;
+                InsertLogEntry(JobQueueLogEntry);
+                FinalizeLogEntry(JobQueueLogEntry);
+              END;
+              COMMIT;
+              ERROR(GETLASTERRORTEXT);
+            END;
           END;
 
   }
   CODE
   {
+    VAR
+      DescriptionTxt@1000 : TextConst 'DEU=Die Unternehmenseinrichtung konnte nicht abgeschlossen werden.;ENU=Could not complete the company setup.';
 
     BEGIN
     END.

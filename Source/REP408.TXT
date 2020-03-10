@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Purchase - Receipt];
     OnInitReport=BEGIN
                    CompanyInfo.GET;
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -47,6 +49,10 @@
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
                                 END;
+
+               OnPostDataItem=BEGIN
+                                OnAfterPostDataItem("Purch. Rcpt. Header");
+                              END;
 
                ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }
 
@@ -487,9 +493,9 @@
       FormatAddr@1021 : Codeunit 365;
       FormatDocument@1029 : Codeunit 368;
       SegManagement@1011 : Codeunit 5051;
-      VendAddr@1012 : ARRAY [8] OF Text[50];
-      ShipToAddr@1013 : ARRAY [8] OF Text[50];
-      CompanyAddr@1014 : ARRAY [8] OF Text[50];
+      VendAddr@1012 : ARRAY [8] OF Text[100];
+      ShipToAddr@1013 : ARRAY [8] OF Text[100];
+      CompanyAddr@1014 : ARRAY [8] OF Text[100];
       PurchaserText@1015 : Text[30];
       ReferenceText@1016 : Text[80];
       MoreLines@1017 : Boolean;
@@ -522,6 +528,7 @@
       PaytoVenNoCaptionLbl@7136 : TextConst 'DEU=Zahlung an Kred.-Nr.;ENU=Pay-to Vendor No.';
       EmailCaptionLbl@7682 : TextConst 'DEU=E-Mail;ENU=Email';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewNoOfCopies@1000 : Integer;NewShowInternalInfo@1001 : Boolean;NewLogInteraction@1002 : Boolean;NewShowCorrectionLines@1003 : Boolean);
     BEGIN
       NoOfCopies := NewNoOfCopies;
@@ -556,6 +563,16 @@
 
         ReferenceText := FormatDocument.SetText("Your Reference" <> '',FIELDCAPTION("Your Reference"));
       END;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@4();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@5(VAR PurchRcptHeader@1000 : Record 120);
+    BEGIN
     END;
 
     BEGIN

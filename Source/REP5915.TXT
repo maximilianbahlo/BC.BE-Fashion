@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -604,7 +604,6 @@
                OnPreDataItem=BEGIN
                                VATNoError := FALSE;
                                ApplNoError := FALSE;
-                               CurrReport.CREATETOTALS(TempServiceLine."Line Amount",TempServiceLine."Inv. Discount Amount");
 
                                MoreLines := TempServiceLine.FIND('+');
                                WHILE MoreLines AND (TempServiceLine.Description = '') AND (TempServiceLine."Description 2" = '') AND
@@ -970,10 +969,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."VAT Base",VATAmountLine."VAT Amount",VATAmountLine."Amount Including VAT",
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -1199,9 +1194,9 @@
       DimMgt@1060 : Codeunit 408;
       ServAmountsMgt@1097 : Codeunit 5986;
       ServiceHeaderFilter@1061 : Text;
-      SellToAddr@1062 : ARRAY [8] OF Text[50];
-      BillToAddr@1063 : ARRAY [8] OF Text[50];
-      ShipToAddr@1064 : ARRAY [8] OF Text[50];
+      SellToAddr@1062 : ARRAY [8] OF Text[100];
+      BillToAddr@1063 : ARRAY [8] OF Text[100];
+      ShipToAddr@1064 : ARRAY [8] OF Text[100];
       TotalText@1065 : Text[50];
       TotalExclVATText@1066 : Text[50];
       TotalInclVATText@1067 : Text[50];
@@ -1370,6 +1365,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindDimTxt@1102601000(DimSetID@1000 : Integer);
     VAR
       i@1102601002 : Integer;
@@ -1398,6 +1394,7 @@
       UNTIL DimSetEntry.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CheckQuantity@2(VAR ServiceLine@1000 : Record 5902);
     BEGIN
       WITH ServiceLine DO BEGIN
@@ -1413,6 +1410,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(ShipReceiveOnNextPostReqFrom@1000 : Boolean;InvOnNextPostReqFrom@1001 : Boolean;ShowDimFrom@1002 : Boolean);
     BEGIN
       ShipReceiveOnNextPostReq := ShipReceiveOnNextPostReqFrom;
@@ -1550,6 +1548,7 @@
     LOCAL PROCEDURE VerifyPostingDate@52(ServiceHeader@1000 : Record 5900);
     VAR
       UserSetupManagement@1001 : Codeunit 5700;
+      TempErrorText@1002 : Text[250];
     BEGIN
       WITH ServiceHeader DO
         IF "Posting Date" = 0D THEN
@@ -1558,7 +1557,8 @@
           IF "Posting Date" <> NORMALDATE("Posting Date") THEN
             AddError(STRSUBSTNO(Text009,FIELDCAPTION("Posting Date")))
           ELSE
-            UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+            IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+              AddError(TempErrorText);
     END;
 
     BEGIN

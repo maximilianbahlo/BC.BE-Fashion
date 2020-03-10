@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
     { 1   ;   ;Name                ;Code20        ;CaptionML=[DEU=Name;
                                                               ENU=Name];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;xmlns:xbrli         ;Text250       ;CaptionML=[DEU=xmlns:xbrli;
                                                               ENU=xmlns:xbrli] }

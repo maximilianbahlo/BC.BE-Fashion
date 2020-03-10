@@ -2,57 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN7.04;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Neubewertung buchen - Test;
                ENU=Revaluation Posting - Test];
-    OnInitReport=BEGIN
-                   // Fashion ...
-                   InvtSetup.GET;
-                   ShowPrintCompanyLogo_G := NOT (InvtSetup."Logo Position on Documents" = InvtSetup."Logo Position on Documents"::"No Logo");
-                   IF NOT ShowPrintCompanyLogo_G THEN
-                     PrintCompanyLogo_G := FALSE;
-                   // ... Fashion
-                 END;
-
     OnPreReport=BEGIN
                   ItemJnlLineFilter := "Item Journal Line".GETFILTERS;
                   GLSetup.GET;
                   InvtSetup.GET;
-                  // Fashion ...
-                  ShowP1_G := FALSE;
-                  ShowP2_G := FALSE;
-                  ShowP3_G := FALSE;
-                  IF PrintCompanyLogo_G THEN BEGIN
-                    CASE InvtSetup."Logo Position on Documents" OF
-                      InvtSetup."Logo Position on Documents"::Center:
-                        BEGIN
-                          CompanyInfo1.GET;
-                          ShowP1_G := TRUE;
-                        END;
-                      InvtSetup."Logo Position on Documents"::Right:
-                        BEGIN
-                          CompanyInfo2.GET;
-                          ShowP2_G := TRUE;
-                        END;
-                      InvtSetup."Logo Position on Documents"::Left:
-                        BEGIN
-                          CompanyInfo3.GET;
-                          ShowP3_G := TRUE;
-                        END;
-                    END;
-                  END;
-                  CompanyInfo1.CALCFIELDS(Picture);
-                  CompanyInfo2.CALCFIELDS(Picture);
-                  CompanyInfo3.CALCFIELDS(Picture);
-                  // ... Fashion
                 END;
 
-    PreviewMode=PrintLayout;
   }
   DATASET
   {
@@ -75,32 +38,6 @@
     { 41  ;1   ;Column  ;Item_Journal_Batch_Name;
                SourceExpr=Name }
 
-    { 5079207;1;DataItem;SendHeaderFields    ;
-               DataItemTable=Table2000000026;
-               DataItemTableView=SORTING(Number)
-                                 WHERE(Number=CONST(1)) }
-
-    { 5079205;2;Column  ;IsHeaderInfo        ;
-               SourceExpr=TRUE }
-
-    { 5079206;2;Column  ;ShowP1              ;
-               SourceExpr=ShowP1_G }
-
-    { 5079204;2;Column  ;ShowP2              ;
-               SourceExpr=ShowP2_G }
-
-    { 5079202;2;Column  ;ShowP3              ;
-               SourceExpr=ShowP3_G }
-
-    { 5079203;2;Column  ;CompanyInfoPictureRight;
-               SourceExpr=CompanyInfo2.Picture }
-
-    { 5079200;2;Column  ;CompanyInfoPictureCenter;
-               SourceExpr=CompanyInfo1.Picture }
-
-    { 5079201;2;Column  ;CompanyInfoPictureLeft;
-               SourceExpr=CompanyInfo3.Picture }
-
     { 8280;1   ;DataItem;                    ;
                DataItemTable=Table83;
                DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Line No.);
@@ -108,9 +45,6 @@
                                IF ItemJnlTemplate.Recurring THEN
                                  AddError(STRSUBSTNO(Text000));
 
-                               CurrReport.CREATETOTALS(
-                                 Amount,"Unit Cost (Calculated)","Unit Cost (Revalued)","Inventory Value (Calculated)",
-                                 "Inventory Value (Revalued)");
                                IF "Item Journal Batch"."No. Series" <> '' THEN
                                  NoSeries.GET("Item Journal Batch"."No. Series");
                                LastPostingDate := 0D;
@@ -120,6 +54,7 @@
                OnAfterGetRecord=VAR
                                   UserSetupManagement@1001 : Codeunit 5700;
                                   InvtPeriodEndDate@1000 : Date;
+                                  TempErrorText@1002 : Text[250];
                                 BEGIN
                                   IF ("Item No." = '') AND (Quantity = 0) THEN
                                     EXIT;
@@ -151,7 +86,8 @@
                                         AddError(Text005);
                                     LastPostingDate := "Posting Date";
 
-                                    UserSetupManagement.CheckAllowedPostingDate("Posting Date");
+                                    IF NOT UserSetupManagement.TestAllowedPostingDate("Posting Date",TempErrorText) THEN
+                                      AddError(TempErrorText);
 
                                     InvtPeriodEndDate := "Posting Date";
                                     IF NOT InvtPeriod.IsValidDate(InvtPeriodEndDate) THEN
@@ -224,38 +160,14 @@
     { 25  ;2   ;Column  ;Item_Journal_Line__Item_No__;
                SourceExpr="Item No." }
 
-    { 5079224;2;Column  ;Item_Journal_Line__Item_No2;
-               IncludeCaption=Yes;
-               SourceExpr="Item No. 2" }
-
     { 26  ;2   ;Column  ;Item_Journal_Line_Description;
                SourceExpr=Description }
 
     { 27  ;2   ;Column  ;Item_Journal_Line_Quantity;
                SourceExpr=Quantity }
 
-    { 5079225;2;Column  ;SizeRun_ItemJournalLine;
-               SourceExpr="Size Run" }
-
-    { 5079226;2;Column  ;Size_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr=Size }
-
-    { 5079227;2;Column  ;Colour_ItemJournalLine;
-               SourceExpr=Colour }
-
-    { 5079228;2;Column  ;ColourDescription_ItemJournalLine;
-               SourceExpr="Colour Description" }
-
-    { 5079229;2;Column  ;LocationCode_ItemJournalLine;
-               SourceExpr="Location Code" }
-
     { 30  ;2   ;Column  ;Item_Journal_Line_Amount;
                SourceExpr=Amount }
-
-    { 5079230;2;Column  ;GrossSalesPriceLCY_ItemJournalLine;
-               IncludeCaption=Yes;
-               SourceExpr="Gross Sales Price (LCY)" }
 
     { 12  ;2   ;Column  ;Item_Journal_Line__Unit_Cost__Calculated__;
                SourceExpr="Unit Cost (Calculated)" }
@@ -405,50 +317,10 @@
                   ApplicationArea=#Dimensions;
                   SourceExpr=ShowDim }
 
-      { 5079201;2;Field     ;
-                  Name=PrintCompanyLogo;
-                  CaptionML=[DEU=Drucke Firmenlogo;
-                             ENU=Print Company Logo];
-                  SourceExpr=PrintCompanyLogo_G;
-                  Visible=ShowPrintCompanyLogo_G }
-
     }
   }
   LABELS
   {
-    { 5079215;PurchaseAmount_lbl;
-                                CaptionML=[DEU=Einstands- betrag;
-                                           ENU=Purchase Amount] }
-    { 5079214;SalesAmount_lbl  ;CaptionML=[DEU=Verkaufs- betrag;
-                                           ENU=Sales Amount] }
-    { 5079213;PurchaseCost_lbl ;CaptionML=[DEU=Einstands- preis;
-                                           ENU=Purchase Cost] }
-    { 5079212;SalesPrice_lbl   ;CaptionML=[DEU=Verkaufs- preis;
-                                           ENU=Sales Price] }
-    { 5079211;SizeRun_lbl      ;CaptionML=[DEU=Größen- gang;
-                                           ENU=Size Run] }
-    { 5079210;Location_lbl     ;CaptionML=[DEU=Lager;
-                                           ENU=Location] }
-    { 5079209;PostDat_lbl      ;CaptionML=[DEU=Buchungs- datum;
-                                           ENU=Posting Date] }
-    { 5079216;Colour_lbl       ;CaptionML=[DEU=Farbe Code;
-                                           ENU=Colour Code] }
-    { 5079208;ColourDescr_lbl  ;CaptionML=[DEU=Farb- beschr.;
-                                           ENU=Colour Description] }
-    { 5079217;Total_lbl        ;CaptionML=[DEU=Summe;
-                                           ENU=Total] }
-    { 5079218;ItemNo2_lbl      ;CaptionML=[DEU=Artikelnr. 2;
-                                           ENU=Item No. 2] }
-    { 5079223;InvQty_lbl       ;CaptionML=[DEU=Fakt. Menge;
-                                           ENU=Invoiced Qty.] }
-    { 5079222;PurchAmtReal_lbl ;CaptionML=[DEU=Einst.- Betrag (tats.);
-                                           ENU=Purch. Amt. (real)] }
-    { 5079221;PurchAmtExp_lbl  ;CaptionML=[DEU=Einst.- Betrag (erw.);
-                                           ENU=Purch. Amt. (exp.)] }
-    { 5079220;ItemEntryType_lbl;CaptionML=[DEU=Art.- Postenart;
-                                           ENU=Item Entry Type] }
-    { 5079219;ItemEntryNo_lbl  ;CaptionML=[DEU=Art.- Postennr.;
-                                           ENU=Item Entry No.] }
   }
   CODE
   {
@@ -488,14 +360,6 @@
       Item_Journal_Line_Amount_Control43CaptionLbl@5555 : TextConst 'DEU=Gesamt;ENU=Total';
       DimensionsCaptionLbl@2995 : TextConst 'DEU=Dimensionen;ENU=Dimensions';
       ErrorText_Number_CaptionLbl@5070 : TextConst 'DEU=Warnung!;ENU=Warning!';
-      PrintCompanyLogo_G@5079200 : Boolean;
-      ShowPrintCompanyLogo_G@5079204 : Boolean INDATASET;
-      CompanyInfo1@5079203 : Record 79;
-      CompanyInfo2@5079202 : Record 79;
-      CompanyInfo3@5079201 : Record 79;
-      ShowP1_G@5079207 : Boolean;
-      ShowP2_G@5079206 : Boolean;
-      ShowP3_G@5079205 : Boolean;
 
     LOCAL PROCEDURE AddError@1(Text@1000 : Text[250]);
     BEGIN
@@ -503,6 +367,7 @@
       ErrorText[ErrorCounter] := Text;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewShowDim@1000 : Boolean);
     BEGIN
       ShowDim := NewShowDim;

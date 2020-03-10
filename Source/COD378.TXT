@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -79,6 +79,7 @@
           SalesLine."Document Type"::"Credit Memo":
             ExtTextHeader.SETRANGE("Sales Credit Memo",TRUE);
         END;
+        OnSalesCheckIfAnyExtTextAutoText(ExtTextHeader,SalesHeader,SalesLine);
         EXIT(ReadLines(ExtTextHeader,SalesHeader."Document Date",SalesHeader."Language Code"));
       END;
     END;
@@ -110,6 +111,7 @@
         ExtTextHeader.SETRANGE("Table Name",ReminderLine.Type);
         ExtTextHeader.SETRANGE("No.",ReminderLine."No.");
         ExtTextHeader.SETRANGE(Reminder,TRUE);
+        OnReminderCheckIfAnyExtTextAutoText(ExtTextHeader,ReminderHeader,ReminderLine);
         EXIT(ReadLines(ExtTextHeader,ReminderHeader."Document Date",ReminderHeader."Language Code"));
       END;
     END;
@@ -141,6 +143,7 @@
         ExtTextHeader.SETRANGE("Table Name",FinChrgMemoLine.Type);
         ExtTextHeader.SETRANGE("No.",FinChrgMemoLine."No.");
         ExtTextHeader.SETRANGE("Finance Charge Memo",TRUE);
+        OnFinChrgMemoCheckIfAnyExtTextAutoText(ExtTextHeader,FinChrgMemoHeader,FinChrgMemoLine);
         EXIT(ReadLines(ExtTextHeader,FinChrgMemoHeader."Document Date",FinChrgMemoHeader."Language Code"));
       END;
     END;
@@ -194,6 +197,7 @@
           PurchLine."Document Type"::"Credit Memo":
             ExtTextHeader.SETRANGE("Purchase Credit Memo",TRUE);
         END;
+        OnPurchCheckIfAnyExtTextAutoText(ExtTextHeader,PurchHeader,PurchLine);
         EXIT(ReadLines(ExtTextHeader,PurchHeader."Document Date",PurchHeader."Language Code"));
       END;
     END;
@@ -222,7 +226,9 @@
         DATABASE::"Purch. Cr. Memo Line":
           ExtTextHeader.SETRANGE("Prepmt. Purchase Credit Memo",TRUE);
       END;
+      OnPrepmtGetAnyExtTextBeforeReadLines(ExtTextHeader,DocumentDate,LanguageCode);
       IF ReadLines(ExtTextHeader,DocumentDate,LanguageCode) THEN BEGIN
+        OnPrepmtGetAnyExtTextAfterReadLines(ExtTextHeader,TempExtTextLine);
         TempExtTextLine.FIND('-');
         REPEAT
           ExtTextLine := TempExtTextLine;
@@ -298,6 +304,7 @@
           ToReminderLine.Description := TempExtTextLine.Text;
           ToReminderLine."Attached to Line No." := ReminderLine."Line No.";
           ToReminderLine."Line Type" := ReminderLine."Line Type";
+          OnBeforeToReminderLineInsert(ToReminderLine,ReminderLine,TempExtTextLine);
           ToReminderLine.INSERT;
         UNTIL TempExtTextLine.NEXT = 0;
         MakeUpdateRequired := TRUE;
@@ -449,7 +456,13 @@
     LOCAL PROCEDURE ReadLines@10(VAR ExtTextHeader@1000 : Record 279;DocDate@1001 : Date;LanguageCode@1002 : Code[10]) Result : Boolean;
     VAR
       ExtTextLine@1003 : Record 280;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeReadLines(ExtTextHeader,DocDate,LanguageCode,IsHandled,Result);
+      IF IsHandled THEN
+        EXIT(Result);
+
       ExtTextHeader.SETCURRENTKEY(
         "Table Name","No.","Language Code","All Language Codes","Starting Date","Ending Date");
       ExtTextHeader.SETRANGE("Starting Date",0D,DocDate);
@@ -563,8 +576,8 @@
           ServiceLine."Document Type"::"Credit Memo":
             ExtTextHeader.SETRANGE("Service Credit Memo",TRUE);
         END;
-
         ServHeader.GET(ServiceLine."Document Type",ServiceLine."Document No.");
+        OnServCheckIfAnyExtTextAutoText(ExtTextHeader,ServHeader,ServiceLine);
         EXIT(ReadLines(ExtTextHeader,ServHeader."Order Date",ServHeader."Language Code"));
       END;
     END;
@@ -631,6 +644,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeReadLines@30(VAR ExtendedTextHeader@1000 : Record 279;DocDate@1002 : Date;LanguageCode@1001 : Code[10];VAR IsHandled@1003 : Boolean;VAR Result@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeToPurchLineInsert@20(VAR ToPurchLine@1000 : Record 39;PurchLine@1001 : Record 39;TempExtTextLine@1002 : TEMPORARY Record 280;VAR NextLineNo@1003 : Integer;LineSpacing@1004 : Integer);
     BEGIN
     END;
@@ -642,6 +660,46 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeToServiceLineInsert@23(VAR ToServLine@1000 : Record 5902;ServLine@1001 : Record 5902;TempExtTextLine@1002 : TEMPORARY Record 280;VAR NextLineNo@1003 : Integer;LineSpacing@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeToReminderLineInsert@21(VAR ToReminderLine@1000 : Record 296;ReminderLine@1001 : Record 296;TempExtTextLine@1002 : TEMPORARY Record 280);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFinChrgMemoCheckIfAnyExtTextAutoText@24(VAR ExtendedTextHeader@1000 : Record 279;VAR FinanceChargeMemoHeader@1001 : Record 302;VAR FinanceChargeMemoLine@1002 : Record 303);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPrepmtGetAnyExtTextAfterReadLines@31(VAR ExtendedTextHeader@1000 : Record 279;VAR TempExtendedTextLine@1001 : TEMPORARY Record 280);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPrepmtGetAnyExtTextBeforeReadLines@29(VAR ExtendedTextHeader@1000 : Record 279;DocumentDate@1002 : Date;LanguageCode@1001 : Code[10]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPurchCheckIfAnyExtTextAutoText@27(VAR ExtendedTextHeader@1000 : Record 279;VAR PurchaseHeader@1001 : Record 38;VAR PurchaseLine@1002 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnReminderCheckIfAnyExtTextAutoText@26(VAR ExtendedTextHeader@1000 : Record 279;VAR ReminderHeader@1001 : Record 295;VAR ReminderLine@1002 : Record 296);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSalesCheckIfAnyExtTextAutoText@25(VAR ExtendedTextHeader@1000 : Record 279;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1002 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnServCheckIfAnyExtTextAutoText@28(VAR ExtendedTextHeader@1000 : Record 279;VAR ServiceHeader@1001 : Record 5900;VAR ServiceLine@1002 : Record 5902);
     BEGIN
     END;
 

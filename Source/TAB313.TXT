@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,FN7.04;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,12 @@
                                                    OptionString=Never,Day,Week,Month,Quarter,Year,Always }
     { 40  ;   ;Prevent Negative Inventory;Boolean ;CaptionML=[DEU=Negativen Lagerbestand verhindern;
                                                               ENU=Prevent Negative Inventory] }
+    { 50  ;   ;Skip Prompt to Create Item;Boolean ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Aufforderung zur Artikelerstellung überspringen;
+                                                              ENU=Skip Prompt to Create Item] }
+    { 51  ;   ;Copy Item Descr. to Entries;Boolean;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Artikelbeschreibung in Posten kopieren;
+                                                              ENU=Copy Item Descr. to Entries] }
     { 5700;   ;Transfer Order Nos. ;Code20        ;TableRelation="No. Series";
                                                    AccessByPermission=TableData 5740=R;
                                                    CaptionML=[DEU=Umlag.-Auftragsnummern;
@@ -142,6 +148,15 @@
                                                                     ENU=" ,Day,Week,Month,Quarter,Year,Accounting Period"];
                                                    OptionString=[ ,Day,Week,Month,Quarter,Year,Accounting Period];
                                                    NotBlank=Yes }
+    { 5875;   ;Phys. Invt. Order Nos.;Code20      ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 5875=R;
+                                                   CaptionML=[DEU=Inventurauftrag Nummern;
+                                                              ENU=Phys. Invt. Order Nos.] }
+    { 5876;   ;Posted Phys. Invt. Order Nos.;Code20;
+                                                   TableRelation="No. Series";
+                                                   AccessByPermission=TableData 5875=R;
+                                                   CaptionML=[DEU=Geb. Inventurauftrag Nummern;
+                                                              ENU=Posted Phys. Invt. Order Nos.] }
     { 7101;   ;Item Group Dimension Code;Code20   ;TableRelation=Dimension;
                                                    CaptionML=[DEU=Artikelgruppen-Dimensionscode;
                                                               ENU=Item Group Dimension Code] }
@@ -175,17 +190,15 @@
                                                    CaptionML=[DEU=Interne Umlagerungsnummern;
                                                               ENU=Internal Movement Nos.] }
     { 5005350;;Phys. Inv. Order Nos.;Code20       ;TableRelation="No. Series";
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Inventurauftrag Nummern;
                                                               ENU=Phys. Inv. Order Nos.] }
     { 5005352;;Posted Phys. Inv. Order Nos.;Code20;TableRelation="No. Series";
+                                                   ObsoleteState=Pending;
+                                                   ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Geb. Inventurauftrag Nummern;
                                                               ENU=Posted Phys. Inv. Order Nos.] }
-    { 5079200;;Logo Position on Documents;Option  ;CaptionML=[DEU=Logoposition auf Belegen;
-                                                              ENU=Logo Position on Documents];
-                                                   OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
-                                                                    ENU=No Logo,Left,Center,Right];
-                                                   OptionString=No Logo,Left,Center,Right;
-                                                   Description=FN }
   }
   KEYS
   {
@@ -201,13 +214,11 @@
       Text000@1001 : TextConst 'DEU=Einige nicht regulierte Wertposten werden mit der neuen Einstellung nicht abgedeckt. Führen Sie zu deren Regulierung einmalig den Batchauftrag ''Lagerreg. fakt. Einst. Preise'' aus.;ENU=Some unadjusted value entries will not be covered with the new setting. You must run the Adjust Cost - Item Entries batch job once to adjust these.';
       Item@1002 : Record 27;
       InvtAdjmtEntryOrder@1003 : Record 5896;
-      Text001@1005 : TextConst 'DEU=Wenn Sie die %1 ändern, muss das Programm alle Artikelposten regulieren.;ENU=If you change the %1, the program must adjust all item entries.';
-      Text002@1006 : TextConst 'DEU=Die Regulierung aller Artikel kann mehrere Stunden in Anspruch nehmen.\;ENU=The adjustment of all entries can take several hours.\';
-      Text003@1007 : TextConst 'DEU=Möchten Sie die %1 wirklich ändern?;ENU=Do you really want to change the %1?';
       Text004@1008 : TextConst 'DEU=Das Programm hat die Änderung abgebrochen, die zu einer Regulierung aller Artikel geführt hätte.;ENU=The program has cancelled the change that would have caused an adjustment of all items.';
       Text005@1009 : TextConst 'DEU=%1 wurde zu %2 geändert. Sie sollten jetzt %3 ausführen.;ENU=%1 has been changed to %2. You should now run %3.';
       ObjTransl@1011 : Record 377;
       Text006@1004 : TextConst 'DEU=Das Feld ''%1'' darf nicht auf ''%2'' festgelegt werden, wenn das Feld ''%3'' in der Tabelle ''%4'' auf ''%5'' festgelegt ist, da dies zu einem Deadlock führen kann.;ENU=The field %1 should not be set to %2 if field %3 in %4 table is set to %5 because of possibility of deadlocks.';
+      ItemEntriesAdjustQst@1010 : TextConst '@@@=%1 - field caption;DEU=Wenn Sie %1 ändern, muss das Programm alle Artikelposten anpassen. Die Anpassung aller Artikel kann mehrere Stunden dauern.\Möchten Sie %1 wirklich ändern?;ENU=If you change the %1, the program must adjust all item entries.The adjustment of all entries can take several hours.\Do you really want to change the %1?';
 
     LOCAL PROCEDURE UpdateInvtAdjmtEntryOrder@2();
     VAR
@@ -222,13 +233,11 @@
     END;
 
     LOCAL PROCEDURE UpdateAvgCostItemSettings@1(FieldCaption@1000 : Text[80];FieldValue@1001 : Text[80]);
+    VAR
+      ConfirmManagement@1002 : Codeunit 27;
     BEGIN
-      IF NOT
-         CONFIRM(
-           STRSUBSTNO(
-             Text001 +
-             Text002 +
-             Text003,FieldCaption),FALSE)
+      IF NOT ConfirmManagement.ConfirmProcess(
+           STRSUBSTNO(ItemEntriesAdjustQst,FieldCaption),FALSE)
       THEN
         ERROR(Text004);
 

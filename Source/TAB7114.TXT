@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,14 @@
              BEGIN
                LOCKTABLE;
                AnalysisLineTemplate.GET("Analysis Area","Analysis Line Template Name");
+
+               IF Indentation < 0 THEN
+                 Indentation := 0;
+             END;
+
+    OnModify=BEGIN
+               IF Indentation < 0 THEN
+                 Indentation := 0;
              END;
 
     CaptionML=[DEU=Analysezeile;
@@ -39,7 +47,7 @@
 
                                                    CaptionML=[DEU=Zeilenref.-Nr.;
                                                               ENU=Row Ref. No.] }
-    { 5   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 6   ;   ;Type                ;Option        ;OnValidate=VAR
                                                                 InventorySetup@1000 : Record 313;
@@ -182,7 +190,12 @@
     { 25  ;   ;Group Dimension Code;Code20        ;TableRelation=Dimension;
                                                    CaptionML=[DEU=Gruppendimensionscode;
                                                               ENU=Group Dimension Code] }
-    { 26  ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+    { 26  ;   ;Indentation         ;Integer       ;OnValidate=BEGIN
+                                                                IF Indentation < 0 THEN
+                                                                  Indentation := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einrückung;
                                                               ENU=Indentation];
                                                    MinValue=0 }
   }
@@ -297,6 +310,7 @@
       UNTIL FormulaAnalysisLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE LookupTotalingRange@3(VAR Text@1000 : Text) : Boolean;
     VAR
       InventorySetup@1007 : Record 313;
@@ -351,6 +365,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE LookupDimTotalingRange@4(VAR Text@1000 : Text;GroupDimCode@1003 : Code[20]) : Boolean;
     VAR
       DimVal@1002 : Record 349;

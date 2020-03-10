@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
       Text003@1018 : TextConst '@@@=starts with some field name;DEU=darf nicht geändert werden, wenn eine Menge reserviert ist.;ENU=must not be changed when a quantity is reserved';
 
     [External]
-    PROCEDURE CreateReservation@1(VAR AssemblyHeader@1000 : Record 900;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
+    PROCEDURE CreateReservation@1(VAR AssemblyHeader@1000 : Record 900;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1004 : Code[50];ForLotNo@1005 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
     BEGIN
@@ -81,7 +81,7 @@
     END;
 
     [External]
-    PROCEDURE CreateReservation2@6(VAR AssemblyHeader@1000 : Record 900;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal);
+    PROCEDURE CreateReservation2@6(VAR AssemblyHeader@1000 : Record 900;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal);
     BEGIN
       CreateReservation(AssemblyHeader,Description,ExpectedReceiptDate,Quantity,QuantityBase,'','');
     END;
@@ -220,6 +220,8 @@
         HasError := TRUE;
       END;
 
+      OnVerifyChangeOnBeforeHasError(NewAssemblyHeader,OldAssemblyHeader,HasError,ShowError);
+
       IF HasError THEN
         IF (NewAssemblyHeader."Item No." <> OldAssemblyHeader."Item No.") OR
            FindReservEntry(NewAssemblyHeader,ReservEntry)
@@ -355,6 +357,11 @@
         CheckApplToItemEntry := FALSE;
       END;
       EXIT(TransferQty);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnVerifyChangeOnBeforeHasError@8(NewAssemblyHeader@1000 : Record 900;OldAssemblyHeader@1001 : Record 900;VAR HasError@1002 : Boolean;VAR ShowError@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

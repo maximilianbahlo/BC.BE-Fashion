@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -59,6 +59,8 @@
     {    ;Entry No.                               ;Clustered=Yes }
     {    ;Workflow Step Instance ID                }
     {    ;Data ID                                  }
+    {    ;Response,Record ID                       }
+    {    ;Record ID                                }
   }
   FIELDGROUPS
   {
@@ -69,6 +71,7 @@
       UserMgt@1000 : Codeunit 418;
       PageManagement@1001 : Codeunit 700;
 
+    [External]
     PROCEDURE SetDefaultFilter@1(VAR WorkflowWebhookEntry@1000 : Record 467);
     VAR
       UserSetup@1002 : Record 91;
@@ -122,6 +125,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE ShowRecord@2();
     VAR
       RecRef@1000 : RecordRef;

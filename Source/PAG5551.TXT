@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -194,9 +194,6 @@
                            END;
                             }
 
-    { 5483220;3;Field     ;
-                SourceExpr=Quantity }
-
     { 16  ;3   ;Field     ;
                 Name=AcquisitionDate;
                 CaptionML=[DEU=Anschaffungsdatum;
@@ -357,7 +354,7 @@
       MediaResourcesDone@1004 : Record 2000000182;
       TempBalancingGenJournalLine@1002 : TEMPORARY Record 81;
       FixedAssetAcquisitionWizard@1005 : Codeunit 5550;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       Step@1015 : 'Intro,FA Details,Register Details,Done,Already In Journal';
       TopBannerVisible@1042 : Boolean;
       AcquisitionOptions@1000 : 'G/L Account,Vendor,Bank Account';
@@ -439,15 +436,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

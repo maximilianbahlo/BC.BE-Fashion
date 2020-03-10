@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -50,7 +50,6 @@
           ServiceLine.SETRANGE("Document No.",ServiceHeader."No.");
           ServiceLine."Document Type" := ServiceHeader."Document Type";
           ServiceLine."Document No." := ServiceHeader."No.";
-
           REPEAT
             IF ServiceShptHeader."No." <> "Document No." THEN BEGIN
               ServiceShptHeader.GET("Document No.");
@@ -74,10 +73,10 @@
             END;
             IF TransferLine THEN BEGIN
               ServiceShptLine := ServiceShptLine2;
-
               ServiceShptLine.InsertInvLineFromShptLine(ServiceLine);
             END;
           UNTIL NEXT = 0;
+          OnAfterCreateInvLines(ServiceHeader);
         END;
       END;
     END;
@@ -87,6 +86,11 @@
     BEGIN
       ServiceHeader.GET(ServiceHeader2."Document Type",ServiceHeader2."No.");
       ServiceHeader.TESTFIELD("Document Type",ServiceHeader."Document Type"::Invoice);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateInvLines@3(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
     END;
 
     BEGIN

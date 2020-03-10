@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Contact Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Kontakt;
+                                ENU=New,Process,Report,Contact];
     OnInit=BEGIN
              ActionVisible := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
            END;
@@ -28,15 +30,15 @@
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
                END;
 
-    OnAfterGetRecord=VAR
-                       CRMCouplingManagement@1001 : Codeunit 5331;
-                     BEGIN
-                       EnableFields;
+    OnAfterGetRecord=BEGIN
                        StyleIsStrong := Type = Type::Company;
-
-                       IF CRMIntegrationEnabled THEN
-                         CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
                      END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           EnableFields;
+                           IF CRMIntegrationEnabled THEN
+                             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                         END;
 
     ActionList=ACTIONS
     {
@@ -131,7 +133,9 @@
                       RunPageLink=Table Name=CONST(Contact),
                                   No.=FIELD(No.),
                                   Sub No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 45      ;2   ;ActionGroup;
                       CaptionML=[DEU=Al&ternative Adressen;
                                  ENU=Alternati&ve Address];
@@ -434,8 +438,9 @@
                       RunObject=Page 5053;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 30      ;1   ;ActionGroup;
@@ -553,6 +558,15 @@
                                  CreateBankAccountLink;
                                END;
                                 }
+      { 57      ;1   ;Action    ;
+                      Name=Export Contact;
+                      CaptionML=[DEU=Kontakt exportieren;
+                                 ENU=Export Contact];
+                      ToolTipML=[DEU=Kontakt exportieren;
+                                 ENU=Export Contact];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=XMLport 5050;
+                      Image=Export }
       { 31      ;1   ;Action    ;
                       AccessByPermission=TableData 5062=R;
                       CaptionML=[DEU=Akt&ivität erstellen;
@@ -588,7 +602,9 @@
                       ToolTipML=[DEU=Synchronisiert mit Office 365 basierend auf dem Datum der letzten Synchronisierung und dem Datum der letzten Änderung. Alle Änderungen in Office 365 seit dem Datum der letzten Synchronisierung werden zurücksynchronisiert.;
                                  ENU=Synchronize with Office 365 based on last sync date and last modified date. All changes in Office 365 since the last sync date will be synchronized back.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=Refresh;
+                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  SyncExchangeContacts(FALSE);
                                END;
@@ -684,10 +700,8 @@
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Post Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr=City }
+                SourceExpr="Post Code";
+                Visible=FALSE }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
@@ -791,10 +805,12 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -802,7 +818,8 @@
   CODE
   {
     VAR
-      ClientTypeManagement@1000 : Codeunit 4;
+      ClientTypeManagement@1000 : Codeunit 4030;
+      CRMCouplingManagement@1002 : Codeunit 5331;
       StyleIsStrong@1001 : Boolean INDATASET;
       CompanyGroupEnabled@1004 : Boolean;
       PersonGroupEnabled@1003 : Boolean;
@@ -816,6 +833,7 @@
       PersonGroupEnabled := Type = Type::Person;
     END;
 
+    [Internal]
     PROCEDURE SyncExchangeContacts@2(FullSync@1001 : Boolean);
     VAR
       ExchangeSync@1002 : Record 6700;

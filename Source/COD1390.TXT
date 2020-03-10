@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE CopySellToCustomerAddressFieldsFromSalesDocument@2(VAR ModifyCustomerAddressNotification@1001 : Notification);
     VAR
       Customer@1000 : Record 18;
@@ -41,6 +42,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyBillToCustomerAddressFieldsFromSalesDocument@4(ModifyCustomerAddressNotification@1001 : Notification);
     VAR
       Customer@1000 : Record 18;
@@ -126,6 +128,7 @@
       EXIT(FullAddress);
     END;
 
+    [External]
     PROCEDURE HideNotificationForCurrentUser@52(Notification@1000 : Notification);
     VAR
       SalesHeader@1001 : Record 36;
@@ -149,6 +152,7 @@
       SalesHeader.SetModifyBillToCustomerAddressNotificationDefaultState;
     END;
 
+    [External]
     PROCEDURE CopyBuyFromVendorAddressFieldsFromSalesDocument@55(VAR ModifyVendorAddressNotification@1001 : Notification);
     VAR
       Vendor@1000 : Record 23;
@@ -175,6 +179,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE CopyPayToVendorAddressFieldsFromSalesDocument@56(ModifyVendorAddressNotification@1001 : Notification);
     VAR
       Vendor@1000 : Record 23;
@@ -200,6 +205,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ShowVendorLedgerEntry@1(Notification@1000 : Notification);
     VAR
       VendorLedgerEntry@1001 : Record 25;
@@ -215,6 +221,7 @@
       PAGE.RUNMODAL(PAGE::"Vendor Ledger Entries",VendorLedgerEntry);
     END;
 
+    [External]
     PROCEDURE ShowGLSetup@8(Notification@1000 : Notification);
     VAR
       GeneralLedgerSetup@1001 : Record 98;
@@ -223,6 +230,7 @@
       PAGE.RUNMODAL(PAGE::"General Ledger Setup",GeneralLedgerSetup);
     END;
 
+    [External]
     PROCEDURE ShowUserSetup@7(Notification@1000 : Notification);
     VAR
       UserSetup@1001 : Record 91;
@@ -276,6 +284,7 @@
       EXIT(FormatAddress(AddressArray));
     END;
 
+    [External]
     PROCEDURE HidePurchaseNotificationForCurrentUser@60(Notification@1000 : Notification);
     VAR
       PurchaseHeader@1001 : Record 38;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     SourceTable=Table11004;
     DelayedInsert=Yes;
     PopulateAllFields=Yes;
-    DataCaptionFields=Data Exp. Rec. Type Code,Data Exp. Rec. Type Code;
+    DataCaptionFields=Data Exp. Rec. Type Code;
     PageType=List;
     AutoSplitKey=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrückung;
@@ -227,6 +227,7 @@
                 ContainerType=FactBoxArea }
 
     { 1140006;1;Part      ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 

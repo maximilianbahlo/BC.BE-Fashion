@@ -2,18 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.02.07;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW15.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=5900;
-    OnRun=BEGIN
+    OnRun=VAR
+            ConfirmManagement@1000 : Codeunit 27;
+          BEGIN
             TESTFIELD("Document Type","Document Type"::Quote);
             TESTFIELD("Customer No.");
             TESTFIELD("Bill-to Customer No.");
-            IF NOT CONFIRM(Text000,FALSE) THEN
+            IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
               EXIT;
 
             ServQuoteToOrder.RUN(Rec);

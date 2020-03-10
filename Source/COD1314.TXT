@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
       END;
 
       IF SelectVendor(Vendor,SalesLine) THEN BEGIN
+        OnBeforeCreatePurchaseInvoice(SalesHeader,SalesLine);
         CreatePurchaseHeader(PurchaseHeader,SalesHeader,Vendor);
         CopySalesLinesToPurchaseLines(PurchaseHeader,SalesLine);
         PAGE.RUN(PAGE::"Purchase Invoice",PurchaseHeader);
@@ -61,6 +62,7 @@
       PurchaseHeader@1004 : Record 38;
       TempDocumentEntry@1006 : TEMPORARY Record 265;
       MakeSupplyOrdersYesNo@1005 : Codeunit 5521;
+      OrderPlanningMgt@1007 : Codeunit 5522;
       PurchOrderFromSalesOrder@1008 : Page 1328;
       NoFilter@1001 : Text;
     BEGIN
@@ -76,8 +78,10 @@
 
       PurchOrderFromSalesOrder.LOOKUPMODE(TRUE);
       PurchOrderFromSalesOrder.SetSalesOrderNo(SalesHeader."No.");
-      IF PurchOrderFromSalesOrder.RUNMODAL <> ACTION::LookupOK THEN
+      IF PurchOrderFromSalesOrder.RUNMODAL <> ACTION::LookupOK THEN BEGIN
+        OrderPlanningMgt.PrepareRequisitionRecord(RequisitionLine);
         EXIT;
+      END;
 
       PurchOrderFromSalesOrder.GETRECORD(RequisitionLine);
       RequisitionLine.SETRANGE("Demand Order No.",SalesHeader."No.");
@@ -213,6 +217,11 @@
           InitialFilter += '|';
         InitialFilter += NewValue;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePurchaseInvoice@4(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
     END;
 
     BEGIN

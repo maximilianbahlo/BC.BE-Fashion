@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -135,7 +135,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE DrillDown@1();
+    PROCEDURE DrillDown@1();
     VAR
       TempGLEntry@1000 : TEMPORARY Record 17;
       TempCFForecastEntry@1002 : TEMPORARY Record 847;
@@ -158,6 +158,8 @@
         AnalysisViewEntryToGLEntries.GetCFLedgEntries(Rec,TempCFForecastEntry);
         PAGE.RUNMODAL(PAGE::"Cash Flow Forecast Entries",TempCFForecastEntry);
       END;
+
+      OnAfterDrillDown(Rec);
     END;
 
     [External]
@@ -179,7 +181,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeDrilldown@4(AnalysisViewEntry@1000 : Record 365;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterDrillDown@5(VAR AnalysisViewEntry@1000 : Record 365);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDrilldown@4(VAR AnalysisViewEntry@1000 : Record 365;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

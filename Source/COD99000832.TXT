@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -44,7 +44,7 @@
       ItemTrkgAlreadyOverruled@1025 : Boolean;
 
     [External]
-    PROCEDURE CreateReservation@1(SalesLine@1000 : Record 37;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
+    PROCEDURE CreateReservation@1(SalesLine@1000 : Record 37;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50]);
     VAR
       ShipmentDate@1007 : Date;
       SignFactor@1006 : Integer;
@@ -90,7 +90,7 @@
       SetFromType := 0;
     END;
 
-    LOCAL PROCEDURE CreateBindingReservation@32(SalesLine@1000 : Record 37;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal);
+    LOCAL PROCEDURE CreateBindingReservation@32(SalesLine@1000 : Record 37;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1008 : Decimal;QuantityBase@1003 : Decimal);
     BEGIN
       CreateReservation(SalesLine,Description,ExpectedReceiptDate,Quantity,QuantityBase,'','');
     END;
@@ -152,6 +152,8 @@
             QtyToReserveBase := -SalesLine."Outstanding Qty. (Base)"
           END;
       END;
+
+      OnAfterReservQuantity(SalesLine,QtyToReserve,QtyToReserveBase);
     END;
 
     [External]
@@ -252,6 +254,7 @@
     VAR
       OldReservEntry@1003 : Record 337;
       OppositeReservEntry@1006 : Record 337;
+      NotFullyReserved@1007 : Boolean;
     BEGIN
       IF NOT FindReservEntry(SalesLine,OldReservEntry) THEN
         EXIT(TransferQty);
@@ -290,9 +293,19 @@
             OldReservEntry."Appl.-to Item Entry" :=
               SalesLine.FindOpenATOEntry(OldReservEntry."Lot No.",OldReservEntry."Serial No.");
 
-          IF CheckApplFromItemEntry AND (OldReservEntry."Item Tracking" <> OldReservEntry."Item Tracking"::None) THEN BEGIN
-            OldReservEntry.TESTFIELD("Appl.-from Item Entry");
-            CreateReservEntry.SetApplyFromEntryNo(OldReservEntry."Appl.-from Item Entry");
+          IF CheckApplFromItemEntry THEN BEGIN
+            IF OldReservEntry."Reservation Status" = OldReservEntry."Reservation Status"::Reservation THEN BEGIN
+              OppositeReservEntry.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive);
+              IF OppositeReservEntry."Source Type" <> DATABASE::"Item Ledger Entry" THEN
+                NotFullyReserved := TRUE;
+            END ELSE
+              NotFullyReserved := TRUE;
+
+            IF OldReservEntry."Item Tracking" <> OldReservEntry."Item Tracking"::None THEN BEGIN
+              OldReservEntry.TESTFIELD("Appl.-from Item Entry");
+              CreateReservEntry.SetApplyFromEntryNo(OldReservEntry."Appl.-from Item Entry");
+              CheckApplFromItemEntry := FALSE;
+            END;
           END;
 
           IF NOT (ItemJnlLine."Assemble to Order" XOR OldReservEntry."Disallow Cancellation") THEN
@@ -309,7 +322,7 @@
                     ItemJnlLine."Journal Batch Name",0,ItemJnlLine."Line No.",
                     ItemJnlLine."Qty. per Unit of Measure",OldReservEntry,TransferQty);
         UNTIL (ReservEngineMgt.NEXTRecord(OldReservEntry) = 0) OR (TransferQty = 0);
-        CheckApplFromItemEntry := FALSE;
+        CheckApplFromItemEntry := CheckApplFromItemEntry AND NotFullyReserved;
       END;
       EXIT(TransferQty);
     END;
@@ -743,6 +756,42 @@
     PROCEDURE SetDeleteItemTracking@36(NewDeleteItemTracking@1000 : Boolean);
     BEGIN
       DeleteItemTracking := NewDeleteItemTracking
+    END;
+
+    PROCEDURE CopyReservEntryToTemp@39(VAR TempReservationEntry@1002 : TEMPORARY Record 337;OldSalesLine@1000 : Record 37);
+    VAR
+      ReservationEntry@1001 : Record 337;
+    BEGIN
+      ReservationEntry.RESET;
+      ReservationEntry.SetSourceFilter(
+        DATABASE::"Sales Line",OldSalesLine."Document Type",OldSalesLine."Document No.",OldSalesLine."Line No.",TRUE);
+      IF ReservationEntry.FINDSET THEN
+        REPEAT
+          TempReservationEntry := ReservationEntry;
+          TempReservationEntry.INSERT;
+        UNTIL ReservationEntry.NEXT = 0;
+      ReservationEntry.DELETEALL;
+    END;
+
+    PROCEDURE CopyReservEntryFromTemp@133(VAR TempReservationEntry@1002 : TEMPORARY Record 337;OldSalesLine@1000 : Record 37;NewSourceRefNo@1001 : Integer);
+    VAR
+      ReservationEntry@1003 : Record 337;
+    BEGIN
+      TempReservationEntry.RESET;
+      TempReservationEntry.SetSourceFilter(
+        DATABASE::"Sales Line",OldSalesLine."Document Type",OldSalesLine."Document No.",OldSalesLine."Line No.",TRUE);
+      IF TempReservationEntry.FINDSET THEN
+        REPEAT
+          ReservationEntry := TempReservationEntry;
+          ReservationEntry."Source Ref. No." := NewSourceRefNo;
+          ReservationEntry.INSERT;
+        UNTIL TempReservationEntry.NEXT = 0;
+      TempReservationEntry.DELETEALL;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReservQuantity@38(SalesLine@1002 : Record 37;VAR QtyToReserve@1001 : Decimal;VAR QtyToReserveBase@1000 : Decimal);
+    BEGIN
     END;
 
     [Integration]

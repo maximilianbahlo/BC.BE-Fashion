@@ -2,15 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikelverfügbarkeit nach Zeitachse;
                ENU=Item Availability by Timeline];
-    ApplicationArea=#Advanced;
+    ApplicationArea=#Basic,#Suite;
     InsertAllowed=No;
     DeleteAllowed=No;
     LinksAllowed=No;
@@ -239,8 +239,8 @@
                 Name=<ForecastName>;
                 CaptionML=[DEU=Planungsname;
                            ENU=Forecast Name];
-                ToolTipML=[DEU=Gibt eine Absatzplanung an, die Sie als voraussichtlichen Bedarf in die grafische Ansicht des Verfügbarkeitssaldos aufnehmen können.;
-                           ENU=Specifies a production forecast you want to include as anticipated demand in the graphical view of projected available balance.];
+                ToolTipML=[DEU=Gibt eine Bedarfsplanung an, die Sie als voraussichtlichen Bedarf in die grafische Ansicht des Verfügbarkeitssaldos aufnehmen können.;
+                           ENU=Specifies a demand forecast you want to include as anticipated demand in the graphical view of projected available balance.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ForecastName;
                 TableRelation="Production Forecast Name";
@@ -458,8 +458,8 @@
 
     LOCAL PROCEDURE ExportDataToTimeline@19(VAR TimelineEvent@1003 : Record 5540);
     VAR
-      transactionTable@1002 : DotNet "'Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.Timeline, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.TimelineVisualization.DataModel+TransactionDataTable";
-      visualizationScenarios@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.TimelineVisualization, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.TimelineVisualization.VisualizationScenarios";
+      transactionTable@1002 : DotNet "'Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.Timeline, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.TimelineVisualization.DataModel+TransactionDataTable";
+      visualizationScenarios@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.TimelineVisualization, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.TimelineVisualization.VisualizationScenarios";
       WithForecast@1001 : Integer;
       WithForecastAndAdjustments@1004 : Integer;
     BEGIN
@@ -473,7 +473,7 @@
 
     LOCAL PROCEDURE ImportChangesFromTimeline@18();
     VAR
-      changeTable@1003 : DotNet "'Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.Timeline, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.TimelineVisualization.DataModel+TransactionChangesDataTable";
+      changeTable@1003 : DotNet "'Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.Timeline, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Framework.UI.WinForms.DataVisualization.TimelineVisualization.DataModel+TransactionChangesDataTable";
     BEGIN
       BlockCurrRecNotifications := TRUE;
 
@@ -553,7 +553,7 @@
 
     LOCAL PROCEDURE SetScenarioTitles@6();
     VAR
-      visualizationScenarios@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.TimelineVisualization, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.TimelineVisualization.VisualizationScenarios";
+      visualizationScenarios@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.TimelineVisualization, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.TimelineVisualization.VisualizationScenarios";
     BEGIN
       CurrPage.Visualization.SetScenarioTitle(visualizationScenarios.CoreTransactionsWithForecast,Text004);
       CurrPage.Visualization.SetScenarioTitle(visualizationScenarios.CoreTransactionsWithForecastAndAdjustments,Text005);

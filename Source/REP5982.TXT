@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,9 @@
                                IF CurrentDate = 0D THEN
                                  ERROR(Text000);
 
-                               CurrReport.CREATETOTALS(AnnualAmount,ExpectedAmount,ActualAmount);
+                               CLEAR(AnnualAmount);
+                               CLEAR(ExpectedAmount);
+                               CLEAR(ActualAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -224,6 +226,7 @@
       EXIT(0);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(CurrentDateFrom@1000 : Date);
     BEGIN
       CurrentDate := CurrentDateFrom;

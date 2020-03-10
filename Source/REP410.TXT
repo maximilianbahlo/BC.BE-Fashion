@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00,FN7.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
 
                                   IF NOT IsReportInPreviewMode THEN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction,FALSE);  // Fashion: last FALSE added
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
                                 END;
 
                ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }
@@ -603,9 +603,9 @@
       FormatDocument@1003 : Codeunit 368;
       SegManagement@1032 : Codeunit 5051;
       ArchiveManagement@1081 : Codeunit 5063;
-      VendAddr@1017 : ARRAY [8] OF Text[50];
-      ShipToAddr@1018 : ARRAY [8] OF Text[50];
-      CompanyAddr@1019 : ARRAY [8] OF Text[50];
+      VendAddr@1017 : ARRAY [8] OF Text[100];
+      ShipToAddr@1018 : ARRAY [8] OF Text[100];
+      CompanyAddr@1019 : ARRAY [8] OF Text[100];
       PurchaserText@1020 : Text[30];
       VATNoText@1021 : Text[80];
       ReferenceText@1022 : Text[80];
@@ -638,6 +638,7 @@
       ShipmentMethod_DescriptionCaptionLbl@1316 : TextConst 'DEU=Lieferbedingung;ENU=Shipment Method';
       Ship_to_AddressCaptionLbl@7560 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewNoOfCopies@1002 : Integer;NewShowInternalInfo@1001 : Boolean;NewLogInteraction@1000 : Boolean);
     BEGIN
       NoOfCopies := NewNoOfCopies;

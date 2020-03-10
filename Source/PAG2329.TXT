@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,7 @@
 
     { 12  ;1   ;Group     ;
                 GroupType=Group;
-                InstructionalTextML=[DEU=You can add email addresses to include your accountant or yourself for all sent invoices and estimates.;
+                InstructionalTextML=[DEU=Sie können E-Mail-Adressen hinzufügen, um Ihren Buchhalter oder sich selbst für alle gesendeten Rechnungen und Voranschläge einzubeziehen.;
                                      ENU=You can add email addresses to include your accountant or yourself for all sent invoices and estimates.] }
 
     { 2   ;1   ;Part      ;

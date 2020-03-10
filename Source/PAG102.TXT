@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -89,6 +89,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reason Code" }
 
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Stapelnamen, die diese Vorlage verwenden, automatisch erhöht werden. Beispiel: Die auf STAPEL001 folgende Buchung wird automatisch STAPEL002 genannt.;
+                           ENU=Specifies if batch names using this template are automatically incremented. Example: The posting following BATCH001 is automatically named BATCH002.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Increment Batch Name" }
+
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Seite an, die verwendet wird, um das Buch.-Blatt oder Arbeitsblatt anzuzeigen, das die Vorlage verwendet.;
                            ENU=Specifies the number of the page that is used to show the journal or worksheet that uses the template.];
@@ -163,11 +169,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

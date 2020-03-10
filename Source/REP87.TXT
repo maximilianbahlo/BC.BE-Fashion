@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -22,9 +22,11 @@
                                SETRANGE("Gen. Prod. Posting Group",UseGenPostingSetup."Gen. Prod. Posting Group");
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  ConfirmManagement@1000 : Codeunit 27;
+                                BEGIN
                                   GenPostingSetup.FIND;
-                                  IF Sales THEN BEGIN
+                                  IF CopySales THEN BEGIN
                                     "Sales Account" := GenPostingSetup."Sales Account";
                                     "Sales Credit Memo Account" := GenPostingSetup."Sales Credit Memo Account";
                                     "Sales Line Disc. Account" := GenPostingSetup."Sales Line Disc. Account";
@@ -36,7 +38,7 @@
                                     "Sales Prepayments Account" := GenPostingSetup."Sales Prepayments Account";
                                   END;
 
-                                  IF Purch THEN BEGIN
+                                  IF CopyPurchases THEN BEGIN
                                     "Purch. Account" := GenPostingSetup."Purch. Account";
                                     "Purch. Credit Memo Account" := GenPostingSetup."Purch. Credit Memo Account";
                                     "Purch. Line Disc. Account" := GenPostingSetup."Purch. Line Disc. Account";
@@ -49,20 +51,22 @@
                                     "Purch. Prepayments Account" := GenPostingSetup."Purch. Prepayments Account";
                                   END;
 
-                                  IF Invt THEN BEGIN
+                                  IF CopyInventory THEN BEGIN
                                     "COGS Account" := GenPostingSetup."COGS Account";
                                     "COGS Account (Interim)" := GenPostingSetup."COGS Account (Interim)";
                                     "Inventory Adjmt. Account" := GenPostingSetup."Inventory Adjmt. Account";
                                     "Invt. Accrual Acc. (Interim)" := GenPostingSetup."Invt. Accrual Acc. (Interim)";
                                   END;
 
-                                  IF Manufacturing THEN BEGIN
+                                  IF CopyManufacturing THEN BEGIN
                                     "Direct Cost Applied Account" := GenPostingSetup."Direct Cost Applied Account";
                                     "Overhead Applied Account" := GenPostingSetup."Overhead Applied Account";
                                     "Purchase Variance Account" := GenPostingSetup."Purchase Variance Account";
                                   END;
 
-                                  IF CONFIRM(Text000,FALSE) THEN
+                                  OnAfterCopyGenPostingSetup("General Posting Setup",GenPostingSetup);
+
+                                  IF ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
                                     MODIFY;
                                 END;
                                  }
@@ -75,10 +79,10 @@
       SaveValues=Yes;
       OnOpenPage=BEGIN
                    IF Selection = Selection::"All fields" THEN BEGIN
-                     Sales := TRUE;
-                     Purch := TRUE;
-                     Invt := TRUE;
-                     Manufacturing := TRUE;
+                     CopySales := TRUE;
+                     CopyPurchases := TRUE;
+                     CopyInventory := TRUE;
+                     CopyManufacturing := TRUE;
                    END;
                  END;
 
@@ -124,7 +128,7 @@
                   SourceExpr=Selection;
                   OnValidate=BEGIN
                                IF Selection = Selection::"All fields" THEN
-                                 AllfieldsSelectionOnValidate;
+                                 AllFieldsSelectionOnValidate;
                              END;
                               }
 
@@ -135,7 +139,7 @@
                   ToolTipML=[DEU=Gibt an, ob Sie Verkaufskonten kopieren möchten.;
                              ENU=Specifies if you want to copy sales accounts.];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=Sales;
+                  SourceExpr=CopySales;
                   OnValidate=BEGIN
                                Selection := Selection::"Selected fields";
                              END;
@@ -148,7 +152,7 @@
                   ToolTipML=[DEU=Gibt an, ob Sie Einkaufskonten kopieren möchten.;
                              ENU=Specifies if you want to copy purchase accounts.];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=Purch;
+                  SourceExpr=CopyPurchases;
                   OnValidate=BEGIN
                                Selection := Selection::"Selected fields";
                              END;
@@ -161,7 +165,7 @@
                   ToolTipML=[DEU=Gibt an, ob Sie Lagerkonten kopieren möchten.;
                              ENU=Specifies if you want to copy inventory accounts.];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=Invt;
+                  SourceExpr=CopyInventory;
                   OnValidate=BEGIN
                                Selection := Selection::"Selected fields";
                              END;
@@ -174,7 +178,7 @@
                   ToolTipML=[DEU=Gibt an, ob Sie Produktionskonten kopieren möchten.;
                              ENU=Specifies if you want to copy manufacturing accounts.];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=Manufacturing;
+                  SourceExpr=CopyManufacturing;
                   OnValidate=BEGIN
                                Selection := Selection::"Selected fields";
                              END;
@@ -191,10 +195,10 @@
       Text000@1000 : TextConst 'DEU=Buchungsmatrix Einrichtung kopieren?;ENU=Copy General Posting Setup?';
       UseGenPostingSetup@1001 : Record 252;
       GenPostingSetup@1002 : Record 252;
-      Sales@1003 : Boolean;
-      Purch@1004 : Boolean;
-      Invt@1005 : Boolean;
-      Manufacturing@1007 : Boolean;
+      CopySales@1003 : Boolean;
+      CopyPurchases@1004 : Boolean;
+      CopyInventory@1005 : Boolean;
+      CopyManufacturing@1007 : Boolean;
       Selection@1008 : 'All fields,Selected fields';
 
     [External]
@@ -203,17 +207,22 @@
       UseGenPostingSetup := GenPostingSetup2;
     END;
 
-    LOCAL PROCEDURE AllfieldsSelectionOnPush@19052427();
+    LOCAL PROCEDURE AllFieldsSelectionOnPush@19052427();
     BEGIN
-      Sales := TRUE;
-      Purch := TRUE;
-      Invt := TRUE;
-      Manufacturing := TRUE;
+      CopySales := TRUE;
+      CopyPurchases := TRUE;
+      CopyInventory := TRUE;
+      CopyManufacturing := TRUE;
     END;
 
-    LOCAL PROCEDURE AllfieldsSelectionOnValidate@19034152();
+    LOCAL PROCEDURE AllFieldsSelectionOnValidate@19034152();
     BEGIN
-      AllfieldsSelectionOnPush;
+      AllFieldsSelectionOnPush;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterCopyGenPostingSetup@2(VAR ToGeneralPostingSetup@1000 : Record 252;FromGeneralPostingSetup@1001 : Record 252);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,8 @@
     DataCaptionExpr='';
     PageType=Card;
     UsageCategory=ReportsAndAnalysis;
+    AdditionalSearchTermsML=[DEU=Finanzbuchhaltung - Lagerabstimmung;
+                             ENU=general ledger reconcile inventory];
     OnInit=BEGIN
              ShowEditable := TRUE;
            END;
@@ -78,9 +80,9 @@
                                  ENU=View the data overview according to the selected filters and options.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ShowMatrix;
                       PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=VAR
                                  MatrixForm@1157 : Page 9297;
                                  i@1001 : Integer;
@@ -232,7 +234,7 @@
       InvtReportEntry@1001 : TEMPORARY Record 5846;
       RowIntegerLine@1005 : Record 2000000026;
       ColIntegerLine@1032 : Record 2000000026;
-      MATRIX_CaptionSet@1004 : ARRAY [32] OF Text[80];
+      MATRIX_CaptionSet@1004 : ARRAY [32] OF Text[100];
       MATRIX_CurrentNoOfColumns@1003 : Integer;
       LineDimCode@1031 : Text[20];
       ColumnDimCode@1020 : Text[20];

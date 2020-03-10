@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
                ENU=Posted Inventory Put-aways];
     ApplicationArea=#Warehouse;
     SourceTable=Table7340;
+    SourceTableView=SORTING(Posting Date)
+                    ORDER(Descending);
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Invt. Put-away;
@@ -100,11 +102,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       GLBudgetName@1002 : Record 95;
       SearchForName@1003 : Boolean;
 
+    [External]
     PROCEDURE SetupFiltersOnGLAccBudgetPage@43(VAR GlobalDim1Filter@1001 : Text;VAR GlobalDim2Filter@1002 : Text;VAR GlobalDim1FilterEnable@1003 : Boolean;VAR GlobalDim2FilterEnable@1004 : Boolean;VAR PeriodType@1006 : 'Day,Week,Month,Quarter,Year,Accounting Period';VAR DateFilter@1007 : Text;VAR GLAccount@1000 : Record 15);
     VAR
       GLSetup@1005 : Record 98;

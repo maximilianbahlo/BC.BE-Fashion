@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDE13.00;
+    Version List=NAVW114.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
                       Image=Action }
       { 22      ;2   ;Action    ;
                       Name=SuggestLines;
-                      CaptionML=[DEU=&Vorschlagszeilen;
+                      CaptionML=[DEU=&Zeilen vorschlagen;
                                  ENU=&Suggest Lines];
                       ToolTipML=[DEU=Schlägt Steuerzeilen vor.;
                                  ENU=Suggest Tax lines.];
@@ -125,6 +125,7 @@
                               }
 
     { 6   ;2   ;Field     ;
+                CaptionML=DEU=Fälligkeitsdatum;
                 ToolTipML=[DEU=Gibt an, ob es sich bei dem MwSt.-Bericht um einen Standardbericht handelt oder er mit einem zuvor übermittelten MwSt.-Bericht zusammenhängt.;
                            ENU=Specifies if the VAT report is a standard report, or if it is related to a previously submitted VAT report.];
                 ApplicationArea=#Basic,#Suite;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -409,6 +409,7 @@
       Previous_Year_toCaptionLbl@5898 : TextConst 'DEU=Vorjahr bis;ENU=Previous Year to';
       Previous_Year_PeriodCaptionLbl@4064 : TextConst 'DEU=Periode Vorjahr;ENU=Previous Year Period';
 
+    [External]
     PROCEDURE SetEndingDate@1102();
     BEGIN
       AccountingPeriod.RESET;
@@ -417,6 +418,7 @@
       PeriodEndingDate := AccountingPeriod."Starting Date" - 1;
     END;
 
+    [External]
     PROCEDURE SetPreviousDates@1103();
     BEGIN
       PreviousStartingDate := CALCDATE(Text006,PeriodStartingDate);
@@ -453,11 +455,13 @@
         ERROR(Text014,PreviousStartingDate,PreviousEndingDate);
     END;
 
+    [External]
     PROCEDURE RoundAmount@1107(Value@1107 : Decimal) : Text[30];
     BEGIN
       EXIT(MatrixMgt.FormatValue(Value,RoundingFactor,FALSE));
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewPeriodStartingDate@1000 : Date;NewPeriodEndingDate@1001 : Date;NewPreviousStartingDate@1002 : Date;NewPreviousEndingDate@1003 : Date;NewRoundingFactor@1004 : Option;NewIndent@1005 : Option);
     BEGIN
       IF NewPeriodStartingDate <> 0D THEN BEGIN

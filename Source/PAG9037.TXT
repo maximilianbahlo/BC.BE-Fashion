@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -41,7 +41,7 @@
                  ShowIntelligentCloud := NOT PermissionManager.SoftwareAsAService;
 
                  RoleCenterNotificationMgt.ShowNotifications;
-                 ConfPersonalizationMgt.OnRoleCenterOpen;
+                 ConfPersonalizationMgt.RaiseOnOpenRoleCenterEvent;
 
                  IF PageNotifier.IsAvailable THEN BEGIN
                    PageNotifier := PageNotifier.Create;
@@ -98,16 +98,22 @@
                 ActionList=ACTIONS
                 {
                   { 8       ;    ;Action    ;
+                                  Name=Learn More;
                                   CaptionML=[DEU=Weitere Informationen;
                                              ENU=Learn More];
                                   ToolTipML=[DEU=" Erfahren Sie mehr über die intelligente Cloud und die Vorteile für Ihr Unternehmen.";
                                              ENU=" Learn more about the Intelligent Cloud and how it can help your business."];
                                   ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 4010;
                                   Image=TileInfo;
-                                  RunPageMode=View }
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
+                                           BEGIN
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudLearnMoreUrl);
+                                           END;
+                                            }
                   { 39      ;    ;Action    ;
-                                  Name=<Intelligent Cloud Insights>;
+                                  Name=Intelligent Cloud Insights;
                                   CaptionML=[DEU=Einblicke aus der intelligenten Cloud;
                                              ENU=Intelligent Cloud Insights];
                                   ToolTipML=[DEU=Sehen Sie sich Ihre Einblicke aus der intelligenten Cloud an.;
@@ -116,9 +122,9 @@
                                   Image=TileCloud;
                                   RunPageMode=View;
                                   OnAction=VAR
-                                             IntelligentCloud@1000 : Page 4010;
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
                                            BEGIN
-                                             HYPERLINK(IntelligentCloud.GetIntelligentCloudInsightsUrl);
+                                             HYPERLINK(IntelligentCloudManagement.GetIntelligentCloudInsightsUrl);
                                            END;
                                             }
                 }
@@ -325,39 +331,18 @@
     { 34  ;2   ;Field     ;
                 CaptionML=[DEU=Ausstehende Benutzeraufgaben;
                            ENU=Pending User Tasks];
-                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
-                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen oder der Gruppe, deren Mitglied Sie sind, zugewiesen wurden.;
+                           ENU=Specifies the number of pending tasks that are assigned to you or to a group that you are a member of.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Pending Tasks";
-                DrillDownPageID=User Task List;
-                Image=Checklist }
+                SourceExpr=UserTaskManagement.GetMyPendingUserTasksCount;
+                OnDrillDown=VAR
+                              UserTaskList@1000 : Page 1170;
+                            BEGIN
+                              UserTaskList.SetPageToShowMyPendingUserTasks;
+                              UserTaskList.RUN;
+                            END;
 
-    { 18  ;1   ;Group     ;
-                CaptionML=[DEU=Neue Buch.-Blatteinträge;
-                           ENU=New Journal Entries];
-                GroupType=CueGroup;
-                ActionList=ACTIONS
-                {
-                  { 21      ;    ;Action    ;
-                                  AccessByPermission=TableData 17=IMD;
-                                  CaptionML=[DEU=Neuer Fibu Buch.-Blatteintrag;
-                                             ENU=New G/L Journal Entry];
-                                  ToolTipML=[DEU=Bereitet das Buchen von Transaktionen in die Firmenbücher vor.;
-                                             ENU=Prepare to post any transaction to the company books.];
-                                  ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 39;
-                                  Image=TileNew }
-                  { 28      ;    ;Action    ;
-                                  AccessByPermission=TableData 232=IMD;
-                                  CaptionML=[DEU=Neuer Zahlungsausgangs Buch.-Blatteintrag;
-                                             ENU=New Payment Journal Entry];
-                                  ToolTipML=[DEU=Bezahlt Ihre Kreditoren durch das automatische Ausfüllen des Zahlungsausgangs Buch.-Blatt entsprechend den fälligen Zahlungen und exportiert unter Umständen alle Zahlungen zur automatischen Verarbeitung an Ihre Bank.;
-                                             ENU=Pay your vendors by filling the payment journal automatically according to payments due, and potentially export all payment to your bank for automatic processing.];
-                                  ApplicationArea=#Basic,#Suite;
-                                  RunObject=Page 256;
-                                  Image=TileNew }
-                }
-                 }
+                Image=Checklist }
 
     { 33  ;1   ;Group     ;
                 CaptionML=[DEU=Produktvideos;
@@ -427,11 +412,12 @@
   {
     VAR
       O365GettingStartedMgt@1002 : Codeunit 1309;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       PermissionManager@1099 : Codeunit 9002;
       OCRServiceMgt@1008 : Codeunit 1294;
-      PageNotifier@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
-      UserTours@1003 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      UserTaskManagement@1910 : Codeunit 1174;
+      PageNotifier@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      UserTours@1003 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
       ShowProductVideosActivities@1005 : Boolean;
       HideNpsDialog@1006 : Boolean;
       ReplayGettingStartedVisible@1001 : Boolean;

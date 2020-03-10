@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -186,7 +186,7 @@
       Text000@1000 : TextConst 'DEU=unbenannt;ENU=untitled';
       Cont@1004 : Record 5050;
       Opp@1009 : Record 5092;
-      ClientTypeManagement@1002 : Codeunit 4;
+      ClientTypeManagement@1002 : Codeunit 4030;
       CalcdCurrentValueLCYEnable@19043799 : Boolean INDATASET;
       SalesQuoteEnable@19040029 : Boolean INDATASET;
       OptionWonEnable@19038038 : Boolean INDATASET;

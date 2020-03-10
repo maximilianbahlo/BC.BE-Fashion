@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,7 @@
                DataItemTableView=SORTING(Item No.,Serial No.)
                                  WHERE(Type Filter=CONST(Resource));
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Usage (Cost)","Usage (Amount)","Total Quantity",OrderProfit);
+                               CLEAR(OrderProfit);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -166,6 +166,7 @@
       TotalQtyCaptionLbl@7322 : TextConst 'DEU=Gesamtmenge;ENU=Total Quantity';
       ServItemNoCaptionLbl@7338 : TextConst 'DEU=Serviceartikelnr.;ENU=Service Item No.';
 
+    [External]
     PROCEDURE InitializeRequest@1(ShowDetailFrom@1000 : Boolean);
     BEGIN
       ShowDetail := ShowDetailFrom;

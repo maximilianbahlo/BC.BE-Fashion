@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -95,6 +95,8 @@
 
                                             IF HASLINKS THEN
                                               DELETELINKS;
+
+                                            OnBeforeDeleteSalesHeader("Sales Header");
                                             DELETE;
                                           END;
                                           COMMIT;
@@ -164,6 +166,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterDeleteSalesLine@1000(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteSalesHeader@1(VAR SalesHeader@1000 : Record 36);
     BEGIN
     END;
 

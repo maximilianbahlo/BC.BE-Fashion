@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -379,6 +379,7 @@
           Item.ItemSKUGet(Item,"Location Code","Variant Code");
           "Shelf No." := Item."Shelf No.";
         END;
+        OnCreateWhseWkshLineOnBeforeInsert(WhseWkshLine);
         IF INSERT THEN BEGIN
           Created := TRUE;
           ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.",SNRequired,LNRequired,FALSE);
@@ -419,6 +420,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterFromWhseRcptLineCreateWhseWkshLine@16(VAR WhseWorksheetLine@1000 : Record 7326;PostedWhseReceiptLine@1001 : Record 7319);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateWhseWkshLineOnBeforeInsert@15(VAR WhseWorksheetLine@1000 : Record 7326);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,9 +32,12 @@
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Sales Account",GLAccountCategory."Account Category"::Income,
-                                                                STRSUBSTNO('%1|%2',GLAccountCategoryMgt.GetIncomeProdSales,GLAccountCategoryMgt.GetIncomeService));
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Sales Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Sales Account",GLAccountCategory."Account Category"::Income,
+                                                                  STRSUBSTNO('%1|%2',GLAccountCategoryMgt.GetIncomeProdSales,GLAccountCategoryMgt.GetIncomeService));
                                                             END;
 
                                                    CaptionML=[DEU=Warenverkaufskonto;
@@ -45,9 +48,12 @@
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Sales Line Disc. Account",GLAccountCategory."Account Category"::Income,
-                                                                GLAccountCategoryMgt.GetIncomeSalesDiscounts);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Sales Line Disc. Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Sales Line Disc. Account",GLAccountCategory."Account Category"::Income,
+                                                                  GLAccountCategoryMgt.GetIncomeSalesDiscounts);
                                                             END;
 
                                                    CaptionML=[DEU=Verk.-Zeilenrabattkonto;
@@ -58,9 +64,12 @@
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Sales Inv. Disc. Account",GLAccountCategory."Account Category"::Income,
-                                                                GLAccountCategoryMgt.GetIncomeSalesDiscounts);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Sales Inv. Disc. Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Sales Inv. Disc. Account",GLAccountCategory."Account Category"::Income,
+                                                                  GLAccountCategoryMgt.GetIncomeSalesDiscounts);
                                                             END;
 
                                                    CaptionML=[DEU=Verk.-Rechnungsrabattkonto;
@@ -82,9 +91,12 @@
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Purch. Account",GLAccountCategory."Account Category"::"Cost of Goods Sold",
-                                                                STRSUBSTNO('%1|%2',GLAccountCategoryMgt.GetCOGSMaterials,GLAccountCategoryMgt.GetCOGSLabor));
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Purch. Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Purch. Account",GLAccountCategory."Account Category"::"Cost of Goods Sold",
+                                                                  STRSUBSTNO('%1|%2',GLAccountCategoryMgt.GetCOGSMaterials,GLAccountCategoryMgt.GetCOGSLabor));
                                                             END;
 
                                                    CaptionML=[DEU=Wareneinkaufskonto;
@@ -95,9 +107,12 @@
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Purch. Line Disc. Account",GLAccountCategory."Account Category"::"Cost of Goods Sold",
-                                                                GLAccountCategoryMgt.GetCOGSDiscountsGranted);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Purch. Line Disc. Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Purch. Line Disc. Account",GLAccountCategory."Account Category"::"Cost of Goods Sold",
+                                                                  GLAccountCategoryMgt.GetCOGSDiscountsGranted);
                                                             END;
 
                                                    CaptionML=[DEU=Eink.-Zeilenrabattkonto;
@@ -108,9 +123,12 @@
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "Purch. Inv. Disc. Account",GLAccountCategory."Account Category"::Income,
-                                                                GLAccountCategoryMgt.GetCOGSDiscountsGranted);
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Purch. Inv. Disc. Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Purch. Inv. Disc. Account",GLAccountCategory."Account Category"::"Cost of Goods Sold",
+                                                                  GLAccountCategoryMgt.GetCOGSDiscountsGranted);
                                                             END;
 
                                                    CaptionML=[DEU=Eink.-Rechnungsrabattkonto;
@@ -133,9 +151,12 @@
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              GLAccountCategoryMgt.LookupGLAccount(
-                                                                "COGS Account",GLAccountCategory."Account Category"::"Cost of Goods Sold",
-                                                                STRSUBSTNO('%1|%2',GLAccountCategoryMgt.GetCOGSMaterials,GLAccountCategoryMgt.GetCOGSLabor));
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("COGS Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "COGS Account",GLAccountCategory."Account Category"::"Cost of Goods Sold",
+                                                                  STRSUBSTNO('%1|%2',GLAccountCategoryMgt.GetCOGSMaterials,GLAccountCategoryMgt.GetCOGSLabor));
                                                             END;
 
                                                    CaptionML=[DEU=Lagerverbrauchskonto;
@@ -144,6 +165,15 @@
                                                    OnValidate=BEGIN
                                                                 CheckGLAcc("Inventory Adjmt. Account");
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Inventory Adjmt. Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Inventory Adjmt. Account",GLAccountCategory."Account Category"::"Cost of Goods Sold",
+                                                                  STRSUBSTNO('%1|%2',GLAccountCategoryMgt.GetCOGSMaterials,GLAccountCategoryMgt.GetCOGSLabor));
+                                                            END;
 
                                                    CaptionML=[DEU=Lagerkorrekturkonto;
                                                               ENU=Inventory Adjmt. Account] }
@@ -241,17 +271,10 @@
 
                                                    CaptionML=[DEU=Einkaufsvorauszahlungs-Konto;
                                                               ENU=Purch. Prepayments Account] }
-    { 40  ;   ;Used in Ledger Entries;Integer     ;FieldClass=FlowField;
-                                                   CalcFormula=Count("G/L Entry" WHERE (Gen. Bus. Posting Group=FIELD(Gen. Bus. Posting Group),
-                                                                                        Gen. Prod. Posting Group=FIELD(Gen. Prod. Posting Group)));
-                                                   ObsoleteState=Removed;
-                                                   ObsoleteReason=Replaced by code;
-                                                   CaptionML=[DEU=In Posten verwendet;
-                                                              ENU=Used in Ledger Entries];
-                                                   BlankZero=Yes;
-                                                   Editable=No }
-    { 50  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 50  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
+    { 51  ;   ;View All Accounts on Lookup;Boolean;CaptionML=[DEU=Alle Konten in Lookup anzeigen;
+                                                              ENU=View All Accounts on Lookup] }
     { 5600;   ;Purch. FA Disc. Account;Code20     ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
                                                                 CheckGLAcc("Purch. FA Disc. Account");
@@ -264,12 +287,30 @@
                                                                 CheckGLAcc("Invt. Accrual Acc. (Interim)");
                                                               END;
 
+                                                   OnLookup=BEGIN
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("Inventory Adjmt. Account")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "Inventory Adjmt. Account",GLAccountCategory."Account Category"::"Cost of Goods Sold",
+                                                                  STRSUBSTNO('%1|%2',GLAccountCategoryMgt.GetCOGSMaterials,GLAccountCategoryMgt.GetCOGSLabor));
+                                                            END;
+
                                                    CaptionML=[DEU=Lagerzugangskonto (Interim);
                                                               ENU=Invt. Accrual Acc. (Interim)] }
     { 5803;   ;COGS Account (Interim);Code20      ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
                                                                 CheckGLAcc("COGS Account (Interim)");
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              IF "View All Accounts on Lookup" THEN
+                                                                GLAccountCategoryMgt.LookupGLAccountWithoutCategory("COGS Account (Interim)")
+                                                              ELSE
+                                                                GLAccountCategoryMgt.LookupGLAccount(
+                                                                  "COGS Account (Interim)",GLAccountCategory."Account Category"::"Cost of Goods Sold",
+                                                                  STRSUBSTNO('%1|%2',GLAccountCategoryMgt.GetCOGSMaterials,GLAccountCategoryMgt.GetCOGSLabor));
+                                                            END;
 
                                                    CaptionML=[DEU=Lagerverbrauchskonto (Interim);
                                                               ENU=COGS Account (Interim)] }
@@ -555,6 +596,7 @@
       EXIT("Purchase Variance Account");
     END;
 
+    [External]
     PROCEDURE SetAccountsVisibility@25(VAR PmtToleranceVisible@1000 : Boolean;VAR PmtDiscountVisible@1007 : Boolean;VAR SalesInvDiscVisible@1001 : Boolean;VAR SalesLineDiscVisible@1002 : Boolean;VAR PurchInvDiscVisible@1003 : Boolean;VAR PurchLineDiscVisible@1004 : Boolean);
     VAR
       SalesSetup@1005 : Record 311;
@@ -583,6 +625,7 @@
                                           PurchSetup."Discount Posting"::"Invoice Discounts"];
     END;
 
+    [External]
     PROCEDURE SuggestSetupAccounts@26();
     VAR
       RecRef@1000 : RecordRef;

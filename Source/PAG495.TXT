@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Currency Card];
     SourceTable=Table4;
     PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren;
+                                ENU=New,Process,Report,Navigate];
     OnOpenPage=BEGIN
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
                END;
@@ -60,7 +62,7 @@
                       RunPageLink=Currency Code=FIELD(Code);
                       Promoted=Yes;
                       Image=CurrencyExchangeRates;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1901143306;1 ;Action    ;
@@ -232,6 +234,18 @@
                 SourceExpr=Description;
                 Importance=Promoted }
 
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen in ISO 4217 definierten Währungscode mit drei Buchstaben an.;
+                           ENU=Specifies a three-letter currency code defined in ISO 4217.];
+                ApplicationArea=#Suite;
+                SourceExpr="ISO Code" }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen in ISO 4217 definierten Währungscode mit drei Ziffern an.;
+                           ENU=Specifies a three-digit code number defined in ISO 4217.];
+                ApplicationArea=#Suite;
+                SourceExpr="ISO Numeric Code" }
+
     { 19  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt das Symbol für diese Währung fest, das auf Schecks und in Diagrammen angezeigt werden soll: $ für USD, CAD oder MXP.;
                            ENU=Specifies the symbol for this currency that you wish to appear on checks and charts, $ for USD, CAD or MXP for example.];
@@ -293,10 +307,6 @@
                            ENU=Specifies the maximum allowed amount that the payment or refund can differ from the amount on the invoice or credit memo.];
                 ApplicationArea=#Suite;
                 SourceExpr="Max. Payment Tolerance Amount" }
-
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="ECB Import" }
 
     { 1907140501;1;Group  ;
                 CaptionML=[DEU=Rundung;
@@ -408,11 +418,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -426,16 +438,6 @@
       CRMIsCoupledToRecord@1000 : Boolean;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  24.11.17   OPplus Modules
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

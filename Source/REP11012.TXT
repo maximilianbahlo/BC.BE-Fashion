@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVDACH13.01;
+    Version List=NAVDACH13.00;
   }
   PROPERTIES
   {
@@ -55,10 +55,6 @@
     { 9905;1   ;DataItem;                    ;
                DataItemTable=Table263;
                DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Type,Country/Region Code,Tariff No.,Transaction Type,Transport Method,Area,Transaction Specification,Country/Region of Origin Code);
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Statistical Value",Quantity,"Total Weight");
-                             END;
-
                OnAfterGetRecord=VAR
                                   OldTariffNo@1140000 : Code[10];
                                 BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -73,9 +73,15 @@
                 SourceExpr=Res.Capacity;
                 OnDrillDown=VAR
                               ResCapacityEntry@1001 : Record 160;
+                              IsHandled@1000 : Boolean;
                             BEGIN
                               ResCapacityEntry.SETRANGE("Resource No.",Res."No.");
                               ResCapacityEntry.SETRANGE(Date,"Period Start","Period End");
+                              IsHandled := FALSE;
+                              OnAfterCapacityOnDrillDown(ResCapacityEntry,IsHandled);
+                              IF IsHandled THEN
+                                EXIT;
+
                               PAGE.RUNMODAL(0,ResCapacityEntry);
                             END;
                              }
@@ -136,6 +142,11 @@
         Res.SETRANGE("Date Filter","Period Start","Period End")
       ELSE
         Res.SETRANGE("Date Filter",0D,"Period End");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCapacityOnDrillDown@2(VAR ResCapacityEntry@1000 : Record 160;VAR IsHandled@1001 : Boolean);
+    BEGIN
     END;
 
     BEGIN

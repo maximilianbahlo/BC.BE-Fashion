@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
     LOCAL PROCEDURE Code@1(VAR PassedServLine@1003 : Record 5902;VAR PassedServiceHeader@1005 : Record 5900);
     VAR
       ServicePost@1004 : Codeunit 5980;
+      ConfirmManagement@1008 : Codeunit 27;
       Ship@1000 : Boolean;
       Consume@1001 : Boolean;
       Invoice@1002 : Boolean;
@@ -40,7 +41,7 @@
 
       HideDialog := FALSE;
       IsHandled := FALSE;
-      OnBeforeConfirmServPost(PassedServiceHeader,HideDialog,Ship,Consume,Invoice,IsHandled);
+      OnBeforeConfirmServPost(PassedServiceHeader,HideDialog,Ship,Consume,Invoice,IsHandled,PreviewMode);
       IF IsHandled THEN
         EXIT;
 
@@ -61,7 +62,9 @@
               END
             ELSE
               IF NOT PreviewMode THEN
-                IF NOT CONFIRM(PostConfirmQst,FALSE,"Document Type") THEN
+                IF NOT ConfirmManagement.ConfirmProcess(
+                     STRSUBSTNO(PostConfirmQst,"Document Type"),TRUE)
+                THEN
                   EXIT;
           END;
 
@@ -73,8 +76,11 @@
         IF NOT PreviewMode THEN
           COMMIT;
       END;
+
+      OnAfterPost(PassedServiceHeader);
     END;
 
+    [External]
     PROCEDURE PostDocument@2(VAR ServiceHeaderSource@1000 : Record 5900);
     VAR
       DummyServLine@1001 : TEMPORARY Record 5902;
@@ -92,6 +98,7 @@
       ServiceHeaderSource := ServiceHeader;
     END;
 
+    [External]
     PROCEDURE PreviewDocument@4(VAR ServHeader@1000 : Record 5900);
     VAR
       TempServLine@1001 : TEMPORARY Record 5902;
@@ -103,6 +110,7 @@
       GenJnlPostPreview.Preview(ServicePostYesNo,TempServLine);
     END;
 
+    [External]
     PROCEDURE PreviewDocumentWithLines@5(VAR ServHeader@1000 : Record 5900;VAR PassedServLine@1004 : Record 5902);
     VAR
       GenJnlPostPreview@1003 : Codeunit 19;
@@ -124,6 +132,11 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterPost@10(VAR PassedServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
     [EventSubscriber(Codeunit,19,OnRunPreview)]
     LOCAL PROCEDURE OnRunPreview@6(VAR Result@1000 : Boolean;Subscriber@1001 : Variant;RecVar@1002 : Variant);
     VAR
@@ -135,7 +148,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmServPost@8(VAR ServiceHeader@1000 : Record 5900;VAR HideDialog@1001 : Boolean;VAR Ship@1004 : Boolean;VAR Consume@1003 : Boolean;VAR Invoice@1002 : Boolean;VAR IsHandled@1005 : Boolean);
+    LOCAL PROCEDURE OnBeforeConfirmServPost@8(VAR ServiceHeader@1000 : Record 5900;VAR HideDialog@1001 : Boolean;VAR Ship@1004 : Boolean;VAR Consume@1003 : Boolean;VAR Invoice@1002 : Boolean;VAR IsHandled@1005 : Boolean;PreviewMode@1006 : Boolean);
     BEGIN
     END;
 

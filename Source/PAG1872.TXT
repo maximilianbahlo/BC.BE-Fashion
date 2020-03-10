@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -48,7 +48,7 @@
                       Promoted=Yes;
                       PromotedIsBig=No;
                       Image=Item;
-                      PromotedCategory=Category4;
+                      PromotedCategory=Process;
                       PromotedOnly=Yes;
                       RunPageMode=View }
       { 9       ;1   ;ActionGroup;
@@ -64,7 +64,7 @@
                       Promoted=Yes;
                       PromotedIsBig=No;
                       Image=NewPurchaseInvoice;
-                      PromotedCategory=New;
+                      PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ShowNewPurchaseDocument(DummyPurchaseHeader."Document Type"::Invoice);
@@ -80,7 +80,7 @@
                       Promoted=Yes;
                       PromotedIsBig=No;
                       Image=NewOrder;
-                      PromotedCategory=New;
+                      PromotedCategory=Process;
                       PromotedOnly=Yes;
                       OnAction=BEGIN
                                  ShowNewPurchaseDocument(DummyPurchaseHeader."Document Type"::Order);

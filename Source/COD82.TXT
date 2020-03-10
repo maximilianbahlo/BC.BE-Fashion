@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN12.00,IC;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
       ReceiveInvoiceQst@1002 : TextConst 'DEU=&Liefern,&Fakturieren,Liefern &und fakturieren;ENU=&Receive,&Invoice,Receive &and Invoice';
       SendReportAsEmail@1009 : Boolean;
 
+    [Internal]
     PROCEDURE PostAndEmail@10(VAR ParmSalesHeader@1000 : Record 36);
     VAR
       SalesHeader@1001 : Record 36;
@@ -41,18 +42,19 @@
     VAR
       SalesSetup@1001 : Record 311;
       SalesPostViaJobQueue@1000 : Codeunit 88;
-      ReleaseSalesDocument_LC@5079200 : Codeunit 414;
       HideDialog@1003 : Boolean;
       IsHandled@1004 : Boolean;
+      DefaultOption@1005 : Integer;
     BEGIN
       HideDialog := FALSE;
       IsHandled := FALSE;
-      OnBeforeConfirmPost(SalesHeader,HideDialog,IsHandled);
+      DefaultOption := 3;
+      OnBeforeConfirmPost(SalesHeader,HideDialog,IsHandled,SendReportAsEmail,DefaultOption);
       IF IsHandled THEN
         EXIT;
 
       IF NOT HideDialog THEN
-        IF NOT ConfirmPost(SalesHeader) THEN
+        IF NOT ConfirmPost(SalesHeader,DefaultOption) THEN
           EXIT;
 
       OnAfterConfirmPost(SalesHeader);
@@ -71,16 +73,22 @@
 
     [External]
     PROCEDURE GetReport@3(VAR SalesHeader@1000 : Record 36);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetReport(SalesHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH SalesHeader DO
         CASE "Document Type" OF
           "Document Type"::Order:
             BEGIN
               IF Ship THEN
                 PrintShip(SalesHeader);
-              IF NOT "Transfer Customer" THEN   // beterna MTH 14.09.18
-                IF Invoice THEN
-                  PrintInvoice(SalesHeader);
+              IF Invoice THEN
+                PrintInvoice(SalesHeader);
             END;
           "Document Type"::Invoice:
             PrintInvoice(SalesHeader);
@@ -96,47 +104,38 @@
         END;
     END;
 
-    LOCAL PROCEDURE ConfirmPost@9(VAR SalesHeader@1000 : Record 36) : Boolean;
+    LOCAL PROCEDURE ConfirmPost@9(VAR SalesHeader@1000 : Record 36;DefaultOption@1003 : Integer) : Boolean;
     VAR
+      ConfirmManagement@1002 : Codeunit 27;
       Selection@1001 : Integer;
-      Text001_L@5079200 : TextConst 'DEU=Möchten Sie die Umlagerung von %1 an %2 buchen?;ENU=Post Transfer from %1 to %2?';
     BEGIN
+      IF DefaultOption > 3 THEN
+        DefaultOption := 3;
+      IF DefaultOption <= 0 THEN
+        DefaultOption := 1;
+
       WITH SalesHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
             BEGIN
-              // beterna MTH 14.09.18... #1206
-              IF "Transfer Customer" THEN BEGIN
-                IF NOT CONFIRM(Text001_L,FALSE,"Location Code","Transfer Cust. Location Code") THEN
-                  EXIT;
-              END ELSE BEGIN
-              // ...beterna MTH 14.09.18
-                Selection := STRMENU(ShipInvoiceQst,3);
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-                Ship := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-              END;    // beterna MTH 14.09.18
+              Selection := STRMENU(ShipInvoiceQst,DefaultOption);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Ship := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
             END;
           "Document Type"::"Return Order":
             BEGIN
-              // beterna MTH 14.09.18... #1206
-              TESTFIELD("IC Source Company",'');  // IC
-
-              IF "Transfer Customer" THEN BEGIN
-                IF NOT CONFIRM(Text001_L,FALSE,"Transfer Cust. Location Code","Location Code") THEN
-                  EXIT;
-              END ELSE BEGIN
-                // ...beterna MTH 14.09.18
-                Selection := STRMENU(ReceiveInvoiceQst,3);
-                IF Selection = 0 THEN
-                  EXIT(FALSE);
-                Receive := Selection IN [1,3];
-                Invoice := Selection IN [2,3];
-              END;
-            END;    // beterna MTH 14.09.18
+              Selection := STRMENU(ReceiveInvoiceQst,DefaultOption);
+              IF Selection = 0 THEN
+                EXIT(FALSE);
+              Receive := Selection IN [1,3];
+              Invoice := Selection IN [2,3];
+            END
           ELSE
-            IF NOT CONFIRM(ConfirmationMessage,FALSE,"Document Type") THEN
+            IF NOT ConfirmManagement.ConfirmProcess(
+                 STRSUBSTNO(ConfirmationMessage,"Document Type"),TRUE)
+            THEN
               EXIT(FALSE);
         END;
         "Print Posted Documents" := TRUE;
@@ -155,8 +154,6 @@
     VAR
       ReturnRcptHeader@1000 : Record 6660;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
-
       ReturnRcptHeader."No." := SalesHeader."Last Return Receipt No.";
       IF ReturnRcptHeader.FIND THEN;
       ReturnRcptHeader.SETRECFILTER;
@@ -171,7 +168,6 @@
     VAR
       SalesInvHeader@1003 : Record 112;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF SalesHeader."Last Posting No." = '' THEN
         SalesInvHeader."No." := SalesHeader."No."
       ELSE
@@ -189,7 +185,6 @@
     VAR
       SalesShptHeader@1001 : Record 110;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       SalesShptHeader."No." := SalesHeader."Last Shipping No.";
       IF SalesShptHeader.FIND THEN;
       SalesShptHeader.SETRECFILTER;
@@ -204,7 +199,6 @@
     VAR
       SalesCrMemoHeader@1003 : Record 114;
     BEGIN
-      COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
       IF SalesHeader."Last Posting No." = '' THEN
         SalesCrMemoHeader."No." := SalesHeader."No."
       ELSE
@@ -229,16 +223,16 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeConfirmPost@6(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforeConfirmPost@6(VAR SalesHeader@1000 : Record 36;VAR HideDialog@1001 : Boolean;VAR IsHandled@1002 : Boolean;VAR SendReportAsEmail@1003 : Boolean;VAR DefaultOption@1004 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetReport@13(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      Fashion IC
-      BEDAV TK 16.10.2016 Ticket 559
-      beterna MTH 14.09.18 #1206
-    }
     END.
   }
 }

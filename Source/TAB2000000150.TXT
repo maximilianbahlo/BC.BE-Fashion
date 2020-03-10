@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
     Version List=;
   }
@@ -19,8 +19,8 @@
                                                               ENU=App Package ID] }
     { 2   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
                                                               ENU=Object Type];
-                                                   OptionCaptionML=[DEU=,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,,,,,PageExtension;
-                                                                    ENU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension];
+                                                   OptionCaptionML=[DEU=,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,,,,,PageExtension,TableExtension;
+                                                                    ENU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension];
                                                    OptionString=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension }
     { 3   ;   ;Object ID           ;Integer       ;CaptionML=[DEU=Objekt-ID;
                                                               ENU=Object ID] }
@@ -41,8 +41,12 @@
                                                               ENU=Object Subtype] }
     { 10  ;   ;Object Name         ;Text30        ;CaptionML=[DEU=Objektname;
                                                               ENU=Object Name] }
-    { 11  ;   ;Metadata Hash       ;Text50        ;CaptionML=[DEU=Metadatenhash;
+    { 11  ;   ;Metadata Hash       ;Text64        ;CaptionML=[DEU=Metadatenhash;
                                                               ENU=Metadata Hash] }
+    { 12  ;   ;User Code Hash      ;Text64        ;CaptionML=[DEU=Benutzercodehash;
+                                                              ENU=User Code Hash] }
+    { 13  ;   ;Object Flags        ;Integer       ;CaptionML=[DEU=Objekt-Kennzeichen;
+                                                              ENU=Object Flags] }
   }
   KEYS
   {

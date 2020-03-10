@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -88,13 +88,13 @@
                                                                  ELSE IF (Link to Table=CONST(Bank Account)) "Bank Account";
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 5   ;   ;Business Relation Description;Text50;
+    { 5   ;   ;Business Relation Description;Text100;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Lookup("Business Relation".Description WHERE (Code=FIELD(Business Relation Code)));
                                                    CaptionML=[DEU=Geschäftsbez.-Beschreibung;
                                                               ENU=Business Relation Description];
                                                    Editable=No }
-    { 6   ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+    { 6   ;   ;Contact Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.)));
                                                    CaptionML=[DEU=Kontaktname;
                                                               ENU=Contact Name];
@@ -133,6 +133,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FindByContact@3(LinkType@1000 : Option;ContactNo@1001 : Code[20]) : Boolean;
     BEGIN
       RESET;
@@ -142,6 +143,7 @@
       EXIT(FINDFIRST);
     END;
 
+    [External]
     PROCEDURE FindByRelation@4(LinkType@1000 : Option;LinkNo@1001 : Code[20]) : Boolean;
     BEGIN
       RESET;
@@ -151,6 +153,7 @@
       EXIT(FINDFIRST);
     END;
 
+    [External]
     PROCEDURE GetContactNo@1(LinkType@1000 : Option;LinkNo@1001 : Code[20]) : Code[20];
     BEGIN
       IF FindByRelation(LinkType,LinkNo) THEN
@@ -158,6 +161,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE CreateRelation@5(ContactNo@1002 : Code[20];LinkNo@1004 : Code[20];LinkToTable@1003 : Option);
     BEGIN
       INIT;
@@ -168,6 +172,7 @@
       INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE FindOrRestoreContactBusinessRelation@7(VAR Cont@1000 : Record 5050;RecVar@1006 : Variant;LinkToTable@1002 : Option);
     VAR
       ContCompany@1004 : Record 5050;

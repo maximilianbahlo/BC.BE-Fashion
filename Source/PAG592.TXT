@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -77,11 +77,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -95,12 +97,13 @@
     LOCAL PROCEDURE ConfirmActivationOfChangeLog@1();
     VAR
       PermissionManager@1000 : Codeunit 9002;
+      ConfirmManagement@1001 : Codeunit 27;
     BEGIN
       IF NOT "Change Log Activated" THEN
         EXIT;
       IF NOT PermissionManager.SoftwareAsAService THEN
         EXIT;
-      IF NOT CONFIRM(ActivateChangeLogQst,TRUE) THEN
+      IF NOT ConfirmManagement.ConfirmProcess(ActivateChangeLogQst,TRUE) THEN
         ERROR('');
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -66,9 +66,9 @@
 
                                                    CaptionML=[DEU=Typ;
                                                               ENU=Type];
-                                                   OptionCaptionML=[DEU=Option,Text,Ganzzahl,Dezimalzahl;
-                                                                    ENU=Option,Text,Integer,Decimal];
-                                                   OptionString=Option,Text,Integer,Decimal }
+                                                   OptionCaptionML=[DEU=Option,Text,Ganzzahl,Dezimalzahl,Datum;
+                                                                    ENU=Option,Text,Integer,Decimal,Date];
+                                                   OptionString=Option,Text,Integer,Decimal,Date }
     { 8   ;   ;Unit of Measure     ;Text30        ;OnValidate=BEGIN
                                                                 IF (xRec."Unit of Measure" <> '') AND (xRec."Unit of Measure" <> "Unit of Measure") THEN
                                                                   IF HasBeenUsed THEN

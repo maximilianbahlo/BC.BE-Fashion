@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -58,6 +58,10 @@
                                                               ENU=Error Message 3] }
     { 17  ;   ;Error Message 4     ;Text250       ;CaptionML=[DEU=Fehlermeldung 4;
                                                               ENU=Error Message 4] }
+    { 18  ;   ;Sender User ID      ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Absender-Benutzer-ID;
+                                                              ENU=Sender User ID] }
   }
   KEYS
   {
@@ -81,15 +85,33 @@
       IF NOT DataTypeManagement.GetRecordRef(NewRecord,NewRecRef) THEN
         EXIT;
 
+      InsertRec(NewType,NewUserID,NewRecRef.RECORDID,NewLinkTargetPage,NewCustomLink,'');
+      NotificationSchedule.ScheduleNotification(Rec);
+    END;
+
+    [External]
+    PROCEDURE CreateNewEntry@4(NewType@1003 : 'New Record,Approval,Overdue';NewUserID@1002 : Code[50];NewRecord@1000 : Variant;NewLinkTargetPage@1004 : Integer;NewCustomLink@1005 : Text[250];NewSenderUserID@1007 : Code[50]);
+    VAR
+      NotificationSchedule@1006 : Record 1513;
+      NewRecRef@1001 : RecordRef;
+    BEGIN
+      IF NOT DataTypeManagement.GetRecordRef(NewRecord,NewRecRef) THEN
+        EXIT;
+
+      InsertRec(NewType,NewUserID,NewRecRef.RECORDID,NewLinkTargetPage,NewCustomLink,NewSenderUserID);
+      NotificationSchedule.ScheduleNotification(Rec);
+    END;
+
+    LOCAL PROCEDURE InsertRec@6(NewType@1005 : 'New Record,Approval,Overdue';NewUserID@1004 : Code[50];NewRecordID@1006 : RecordID;NewLinkTargetPage@1002 : Integer;NewCustomLink@1001 : Text[250];NewSenderUserID@1000 : Code[50]);
+    BEGIN
       CLEAR(Rec);
       Type := NewType;
       "Recipient User ID" := NewUserID;
-      "Triggered By Record" := NewRecRef.RECORDID;
+      "Triggered By Record" := NewRecordID;
       "Link Target Page" := NewLinkTargetPage;
       "Custom Link" := NewCustomLink;
+      "Sender User ID" := NewSenderUserID;
       INSERT(TRUE);
-
-      NotificationSchedule.ScheduleNotification(Rec);
     END;
 
     [External]

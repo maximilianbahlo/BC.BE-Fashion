@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -421,6 +421,7 @@
       OpenWorksheet(BankAccReconciliation);
     END;
 
+    [External]
     PROCEDURE ImportAndProcessToNewStatement@8();
     VAR
       BankAccount@1000 : Record 270;
@@ -467,6 +468,7 @@
       COMMIT;
     END;
 
+    [External]
     PROCEDURE ImportStatement@13(VAR BankAccReconciliation@1000 : Record 273;DataExch@1002 : Record 1220) : Boolean;
     VAR
       ProcessBankAccRecLines@1001 : Codeunit 1248;
@@ -495,6 +497,7 @@
       BankAccReconciliation.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE SelectBankAccountToUse@4(VAR BankAccount@1000 : Record 270;OnlyWithImportFormatSet@1002 : Boolean) : Boolean;
     VAR
       TempBankAccount@1003 : TEMPORARY Record 270;

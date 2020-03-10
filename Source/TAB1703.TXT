@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -73,13 +73,13 @@
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
-    { 18  ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+    { 18  ;   ;Description         ;Text100       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 19  ;   ;Deferral Account    ;Code20        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Abgrenzungskonto;
                                                               ENU=Deferral Account] }
-    { 20  ;   ;Period Description  ;Text50        ;DataClassification=SystemMetadata;
+    { 20  ;   ;Period Description  ;Text100       ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Periodenbeschreibung;
                                                               ENU=Period Description] }
     { 21  ;   ;Deferral Doc. Type  ;Option        ;DataClassification=SystemMetadata;

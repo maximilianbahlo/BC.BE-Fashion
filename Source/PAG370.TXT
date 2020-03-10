@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,8 +12,8 @@
                ENU=Bank Account Card];
     SourceTable=Table270;
     PageType=Card;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bankauszugsservice,Bankkonto;
-                                ENU=New,Process,Report,Bank Statement Service,Bank Account];
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bankauszugsservice,Bankkonto,Navigieren;
+                                ENU=New,Process,Report,Bank Statement Service,Bank Account,Navigate];
     OnOpenPage=VAR
                  Contact@1001 : Record 5050;
                BEGIN
@@ -39,26 +39,6 @@
                       CaptionML=[DEU=Bank&konto;
                                  ENU=&Bank Acc.];
                       Image=Bank }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 42      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
@@ -74,8 +54,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Category5;
-                      PromotedOnly=Yes }
+                      PromotedCategory=Category5 }
       { 43      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -85,7 +64,9 @@
                       RunObject=Page 124;
                       RunPageLink=Table Name=CONST(Bank Account),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 84      ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+D;
                       CaptionML=[DEU=Dimensionen;
@@ -97,9 +78,9 @@
                       RunPageLink=Table ID=CONST(270),
                                   No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
-                      PromotedCategory=Category5;
-                      PromotedOnly=Yes }
+                      PromotedCategory=Category5 }
       { 52      ;2   ;Action    ;
                       CaptionML=[DEU=Saldo;
                                  ENU=Balance];
@@ -112,8 +93,7 @@
                                   Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter);
                       Promoted=Yes;
                       Image=Balance;
-                      PromotedCategory=Category5;
-                      PromotedOnly=Yes }
+                      PromotedCategory=Category6 }
       { 53      ;2   ;Action    ;
                       Name=Statements;
                       CaptionML=[DEU=&Auszüge;
@@ -139,8 +119,10 @@
                       RunPageView=SORTING(Bank Account No.)
                                   ORDER(Descending);
                       RunPageLink=Bank Account No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=BankAccountLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 46      ;2   ;Action    ;
                       CaptionML=[DEU=S&checkposten;
                                  ENU=Chec&k Ledger Entries];
@@ -151,15 +133,19 @@
                       RunPageView=SORTING(Bank Account No.)
                                   ORDER(Descending);
                       RunPageLink=Bank Account No.=FIELD(No.);
-                      Image=CheckLedger }
+                      Promoted=Yes;
+                      Image=CheckLedger;
+                      PromotedCategory=Category5 }
       { 56      ;2   ;Action    ;
                       CaptionML=[DEU=Ko&ntakt;
                                  ENU=C&ontact];
                       ToolTipML=[DEU=Zeigt detaillierte Informationen über die Kontaktperson bei der Bank an, oder ermöglicht deren Bearbeitung.;
                                  ENU=View or edit detailed information about the contact person at the bank.];
                       ApplicationArea=#All;
+                      Promoted=Yes;
                       Visible=ContactActionVisible;
                       Image=ContactPerson;
+                      PromotedCategory=Category6;
                       OnAction=BEGIN
                                  ShowContact;
                                END;
@@ -209,7 +195,7 @@
                       RunObject=Page 355;
                       Promoted=Yes;
                       Image=ReceivablesPayables;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category6 }
       { 39      ;1   ;Action    ;
                       Name=LinkToOnlineBankAccount;
                       CaptionML=[DEU=Verknüpfen mit Onlinebankkonto;
@@ -288,8 +274,7 @@
                       RunObject=Page 255;
                       Promoted=Yes;
                       Image=Journals;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes }
+                      PromotedCategory=Category6 }
       { 1906045504;1 ;Action    ;
                       CaptionML=[DEU=Zlg.-Ausg. Buch.-Blätter;
                                  ENU=Payment Journals];
@@ -299,8 +284,7 @@
                       RunObject=Page 256;
                       Promoted=Yes;
                       Image=Journals;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes }
+                      PromotedCategory=Category6 }
       { 37      ;1   ;Action    ;
                       Name=PagePosPayExport;
                       CaptionML=[DEU=Positive Pay-Export;
@@ -322,22 +306,25 @@
                       ToolTipML=[DEU=Zeigt eine Liste allgemeiner Informationen zu Bankkonten wie Buchungsgruppe, Währungscode, Mindestsaldo und Saldo an.;
                                  ENU=View a list of general information about bank accounts, such as posting group, currency code, minimum balance, and balance.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Report 1402;
-                      Promoted=Yes;
                       Image=Report;
-                      PromotedCategory=Report;
-                      PromotedOnly=Yes }
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"Bank Account - List","No.");
+                               END;
+                                }
       { 1900670506;1 ;Action    ;
                       CaptionML=[DEU=Sachkonto - Kontoblatt;
                                  ENU=Detail Trial Balance];
                       ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für ausgewählte Schecks an.;
                                  ENU=View a detailed trial balance for selected checks.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Report 1404;
                       Promoted=Yes;
                       Image=Report;
                       PromotedCategory=Report;
-                      PromotedOnly=Yes }
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"Bank Acc. - Detail Trial Bal.","No.");
+                               END;
+                                }
       { 1906306806;1 ;Action    ;
                       CaptionML=[DEU=Liquidität;
                                  ENU=Receivables-Payables];
@@ -353,11 +340,14 @@
                       ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für ausgewählte Schecks an.;
                                  ENU=View a detailed trial balance for selected checks.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Report 1406;
                       Promoted=Yes;
                       Image=Report;
                       PromotedCategory=Report;
-                      PromotedOnly=Yes }
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 RunReport(REPORT::"Bank Account - Check Details","No.");
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -375,7 +365,7 @@
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No.";
-                Importance=Additional;
+                Importance=Standard;
                 Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
                                IF AssistEdit(xRec) THEN
@@ -465,7 +455,7 @@
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Nummernserie fest, die in der Lastschriftdatei verwendet wird, die Sie für einen Lastschriftposten im Fenster "Lastschriftposten" exportieren.;
                            ENU=Specifies the number series that will be used on the direct debit file that you export for a direct-debit collection entry in the Direct Debit Collect. Entries window.];
-                ApplicationArea=#Suite;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Debit Msg. Nos.";
                 Importance=Additional }
 
@@ -750,11 +740,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
@@ -778,17 +770,15 @@
       NoFieldVisible := DocumentNoVisibility.BankAccountNoIsVisible;
     END;
 
+    LOCAL PROCEDURE RunReport@109(ReportNumber@1001 : Integer;BankActNumber@1002 : Code[20]);
+    VAR
+      BankAccount@1000 : Record 270;
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
+      BankAccount.SETRANGE("No.",BankActNumber);
+      REPORT.RUNMODAL(ReportNumber,TRUE,TRUE,BankAccount);
+    END;
 
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
+    BEGIN
     END.
   }
 }

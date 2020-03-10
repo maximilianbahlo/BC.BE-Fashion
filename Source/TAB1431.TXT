@@ -1,0 +1,53 @@
+﻿OBJECT Table 1431 Named Forward Link
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benannte Weiterleitungsverknüpfung;
+               ENU=Named Forward Link];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Name                ;Code30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Link                ;Text250       ;ExtendedDatatype=URL;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verknüpfung;
+                                                              ENU=Link] }
+  }
+  KEYS
+  {
+    {    ;Name                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    [External]
+    PROCEDURE Load@1();
+    BEGIN
+      OnLoad;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLoad@2();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -77,7 +77,7 @@
                 GroupType=Group }
 
     { 3   ;3   ;Field     ;
-                ApplicationArea=#Advanced;
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr=County }
 
     { 18  ;2   ;Field     ;
@@ -93,7 +93,9 @@
                 SourceExpr=City }
 
     { 7   ;2   ;Field     ;
-                ApplicationArea=#Advanced;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
                 SourceExpr="Country/Region Code";
                 OnValidate=BEGIN
                              IsCountyVisible := FormatAddress.UseCounty("Country/Region Code");
@@ -134,11 +136,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

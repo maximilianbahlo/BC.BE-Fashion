@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,16 +28,24 @@
       ItemChargesNotAssignedErr@1006 : TextConst 'DEU=Es wurden keine Artikelzu-/-abschläge zugewiesen.;ENU=No item charges were assigned.';
 
     [External]
-    PROCEDURE InsertItemChargeAssgnt@1(ItemChargeAssgntSales@1000 : Record 5809;ApplToDocType@1001 : Option;ApplToDocNo2@1002 : Code[20];ApplToDocLineNo2@1003 : Integer;ItemNo2@1004 : Code[20];Description2@1005 : Text[50];VAR NextLineNo@1006 : Integer);
+    PROCEDURE InsertItemChargeAssgnt@1(ItemChargeAssgntSales@1000 : Record 5809;ApplToDocType@1001 : Option;ApplToDocNo2@1002 : Code[20];ApplToDocLineNo2@1003 : Integer;ItemNo2@1004 : Code[20];Description2@1005 : Text[100];VAR NextLineNo@1006 : Integer);
     BEGIN
       InsertItemChargeAssgntWithAssignValues(
         ItemChargeAssgntSales,ApplToDocType,ApplToDocNo2,ApplToDocLineNo2,ItemNo2,Description2,0,0,NextLineNo);
     END;
 
     [External]
-    PROCEDURE InsertItemChargeAssgntWithAssignValues@19(FromItemChargeAssgntSales@1000 : Record 5809;ApplToDocType@1001 : Option;FromApplToDocNo@1002 : Code[20];FromApplToDocLineNo@1003 : Integer;FromItemNo@1004 : Code[20];FromDescription@1005 : Text[50];QtyToAssign@1008 : Decimal;AmountToAssign@1009 : Decimal;VAR NextLineNo@1006 : Integer);
+    PROCEDURE InsertItemChargeAssgntWithAssignValues@19(FromItemChargeAssgntSales@1000 : Record 5809;ApplToDocType@1001 : Option;FromApplToDocNo@1002 : Code[20];FromApplToDocLineNo@1003 : Integer;FromItemNo@1004 : Code[20];FromDescription@1005 : Text[100];QtyToAssign@1008 : Decimal;AmountToAssign@1009 : Decimal;VAR NextLineNo@1006 : Integer);
     VAR
       ItemChargeAssgntSales@1007 : Record 5809;
+    BEGIN
+      InsertItemChargeAssgntWithAssignValuesTo(
+        FromItemChargeAssgntSales,ApplToDocType,FromApplToDocNo,FromApplToDocLineNo,FromItemNo,FromDescription,
+        QtyToAssign,AmountToAssign,NextLineNo,ItemChargeAssgntSales);
+    END;
+
+    [External]
+    PROCEDURE InsertItemChargeAssgntWithAssignValuesTo@22(FromItemChargeAssgntSales@1000 : Record 5809;ApplToDocType@1001 : Option;FromApplToDocNo@1002 : Code[20];FromApplToDocLineNo@1003 : Integer;FromItemNo@1004 : Code[20];FromDescription@1005 : Text[100];QtyToAssign@1008 : Decimal;AmountToAssign@1009 : Decimal;VAR NextLineNo@1006 : Integer;VAR ItemChargeAssgntSales@1007 : Record 5809);
     BEGIN
       NextLineNo := NextLineNo + 10000;
 
@@ -58,6 +66,31 @@
       END;
       OnBeforeInsertItemChargeAssgntWithAssignValues(ItemChargeAssgntSales);
       ItemChargeAssgntSales.INSERT;
+    END;
+
+    [External]
+    PROCEDURE Summarize@28(VAR TempToItemChargeAssignmentSales@1001 : TEMPORARY Record 5809;VAR ToItemChargeAssignmentSales@1000 : Record 5809);
+    BEGIN
+      WITH TempToItemChargeAssignmentSales DO BEGIN
+        SETCURRENTKEY("Applies-to Doc. Type","Applies-to Doc. No.","Applies-to Doc. Line No.");
+        IF FINDSET THEN
+          REPEAT
+            IF ("Item Charge No." <> ToItemChargeAssignmentSales."Item Charge No.") OR
+               ("Applies-to Doc. No." <> ToItemChargeAssignmentSales."Applies-to Doc. No.") OR
+               ("Applies-to Doc. Line No." <> ToItemChargeAssignmentSales."Applies-to Doc. Line No.")
+            THEN BEGIN
+              IF ToItemChargeAssignmentSales."Line No." <> 0 THEN
+                ToItemChargeAssignmentSales.INSERT;
+              ToItemChargeAssignmentSales := TempToItemChargeAssignmentSales;
+              ToItemChargeAssignmentSales."Qty. to Assign" := 0;
+              ToItemChargeAssignmentSales."Amount to Assign" := 0;
+            END;
+            ToItemChargeAssignmentSales."Qty. to Assign" += "Qty. to Assign";
+            ToItemChargeAssignmentSales."Amount to Assign" += "Amount to Assign";
+          UNTIL NEXT = 0;
+        IF ToItemChargeAssignmentSales."Line No." <> 0 THEN
+          ToItemChargeAssignmentSales.INSERT;
+      END;
     END;
 
     [External]
@@ -146,6 +179,7 @@
       UNTIL FromReturnRcptLine.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SuggestAssignment@5(SalesLine@1000 : Record 37;TotalQtyToAssign@1001 : Decimal;TotalAmtToAssign@1002 : Decimal);
     VAR
       ItemChargeAssgntSales@1013 : Record 5809;
@@ -226,21 +260,25 @@
         END;
     END;
 
+    [External]
     PROCEDURE AssignEquallyMenuText@23() : Text;
     BEGIN
       EXIT(EquallyTok)
     END;
 
+    [External]
     PROCEDURE AssignByAmountMenuText@24() : Text;
     BEGIN
       EXIT(ByAmountTok)
     END;
 
+    [External]
     PROCEDURE AssignByWeightMenuText@25() : Text;
     BEGIN
       EXIT(ByWeightTok)
     END;
 
+    [External]
     PROCEDURE AssignByVolumeMenuText@26() : Text;
     BEGIN
       EXIT(ByVolumeTok)
@@ -459,6 +497,7 @@
       ItemChargeAssignmentSales.MODIFY;
     END;
 
+    [External]
     PROCEDURE GetItemValues@35(TempItemChargeAssgntSales@1000 : TEMPORARY Record 5809;VAR DecimalArray@1001 : ARRAY [3] OF Decimal);
     VAR
       SalesLine@1002 : Record 37;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,9 @@
                                  WHERE(Contract Type=CONST(Contract),
                                        Status=CONST(Signed),
                                        Change Status=CONST(Locked));
-               OnPreDataItem=BEGIN
+               OnPreDataItem=VAR
+                               ConfirmManagement@1000 : Codeunit 27;
+                             BEGIN
                                IF PerformUpd = PerformUpd::"Print Only" THEN BEGIN
                                  CLEAR(ContractPriceUpdateTest);
                                  ContractPriceUpdateTest.InitVariables(PriceUpdPct,UpdateToDate);
@@ -42,7 +44,7 @@
                                  ERROR(Text000);
 
                                IF PriceUpdPct > 10 THEN
-                                 IF NOT CONFIRM(Text001) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN
                                    ERROR(Text002);
 
                                IF UpdateToDate = 0D THEN
@@ -190,6 +192,7 @@
       PerformUpd@1019 : 'Update Contract Prices,Print Only';
       UpdateServContract@1020 : Boolean;
 
+    [External]
     PROCEDURE InitializeRequest@2(UpdateToDateFrom@1000 : Date;PricePercentage@1001 : Decimal;PerformUpdate@1002 : Option);
     BEGIN
       UpdateToDate := UpdateToDateFrom;

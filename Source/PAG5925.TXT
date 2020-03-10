@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,20 @@
     SourceTable=Table5915;
     PageType=List;
     UsageCategory=Administration;
+    ActionList=ACTIONS
+    {
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=Import IRIS to Area/Symptom Code;
+                      CaptionML=[DEU=IRIS in Bereichs-/Symptomcode importieren;
+                                 ENU=Import IRIS to Area/Symptom Code];
+                      ToolTipML=[DEU=Das internationale Reparaturcodierungssystem importieren, um Bereichs- und Symptomcodes für Serviceartikel zu definieren.;
+                                 ENU=Import the International Repair Coding System to define area and symptom codes for service items.];
+                      ApplicationArea=#Service;
+                      RunObject=XMLport 5900;
+                      Image=Import }
+    }
   }
   CONTROLS
   {
@@ -39,11 +53,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP12.00,FN7.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
     SourceTable=Table4;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Mehrere Fremdwährungen;
+                             ENU=multiple foreign currency];
     CardPageID=Currency Card;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Wechselkurs-Dienst;
                                 ENU=New,Process,Report,Exchange Rate Service];
@@ -33,7 +35,9 @@
     OnAfterGetCurrRecord=VAR
                            CRMCouplingManagement@1001 : Codeunit 5331;
                          BEGIN
-                           CRMIsCoupledToRecord := CRMIntegrationEnabled AND CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                           CRMIsCoupledToRecord := CRMIntegrationEnabled;
+                           IF CRMIsCoupledToRecord THEN
+                             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
                          END;
 
     ActionList=ACTIONS
@@ -266,8 +270,17 @@
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
 
-    { 1117300000;2;Field  ;
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen in ISO 4217 definierten Währungscode mit drei Buchstaben an.;
+                           ENU=Specifies a three-letter currency code defined in ISO 4217.];
+                ApplicationArea=#Suite;
                 SourceExpr="ISO Code" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen in ISO 4217 definierten Währungscode mit drei Ziffern an.;
+                           ENU=Specifies a three-digit code number defined in ISO 4217.];
+                ApplicationArea=#Suite;
+                SourceExpr="ISO Numeric Code" }
 
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Datum des Wechselkurses;
@@ -461,19 +474,17 @@
                            END;
                             }
 
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="ECB Import" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -514,15 +525,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.12   New Field (ECB Import)
-      -----------------------------------------------------
-    }
     END.
   }
 }

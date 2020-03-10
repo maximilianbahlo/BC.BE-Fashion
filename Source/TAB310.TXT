@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -31,12 +31,12 @@
                                                    CaptionML=[DEU=Seriencode;
                                                               ENU=Series Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Description         ;Text50        ;FieldClass=FlowField;
+    { 3   ;   ;Description         ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("No. Series".Description WHERE (Code=FIELD(Code)));
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    Editable=No }
-    { 4   ;   ;Series Description  ;Text50        ;FieldClass=FlowField;
+    { 4   ;   ;Series Description  ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("No. Series".Description WHERE (Code=FIELD(Series Code)));
                                                    CaptionML=[DEU=Serienbeschreibung;
                                                               ENU=Series Description];

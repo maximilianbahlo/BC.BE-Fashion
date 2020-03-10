@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -80,45 +80,6 @@
                       Image=Report }
       { 1900000011;0 ;ActionContainer;
                       ActionContainerType=HomeItems }
-      { 7       ;1   ;Action    ;
-                      CaptionML=[DEU=Servicevertragsangebote;
-                                 ENU=Service Contract Quotes];
-                      ToolTipML=[DEU=Die Liste laufender Servicevertragsangebote anzeigen.;
-                                 ENU=View the list of ongoing service contract quotes.];
-                      ApplicationArea=#Service;
-                      RunObject=Page 9322 }
-      { 11      ;1   ;Action    ;
-                      CaptionML=[DEU=Serviceverträge;
-                                 ENU=Service Contracts];
-                      ToolTipML=[DEU=Die Liste laufender Serviceverträge anzeigen.;
-                                 ENU=View the list of ongoing service contracts.];
-                      ApplicationArea=#Service;
-                      RunObject=Page 9321;
-                      Image=ServiceAgreement }
-      { 12      ;1   ;Action    ;
-                      CaptionML=[DEU=Serviceangebote;
-                                 ENU=Service Quotes];
-                      ToolTipML=[DEU=Die Liste laufender Serviceangebote anzeigen.;
-                                 ENU=View the list of ongoing service quotes.];
-                      ApplicationArea=#Service;
-                      RunObject=Page 9317;
-                      Image=Quote }
-      { 15      ;1   ;Action    ;
-                      CaptionML=[DEU=Serviceaufträge;
-                                 ENU=Service Orders];
-                      ToolTipML=[DEU=Öffnet die Liste laufender Serviceaufträge.;
-                                 ENU=Open the list of ongoing service orders.];
-                      ApplicationArea=#Service;
-                      RunObject=Page 9318;
-                      Image=Document }
-      { 54      ;1   ;Action    ;
-                      CaptionML=[DEU=Standard Servicecodes;
-                                 ENU=Standard Service Codes];
-                      ToolTipML=[DEU="Serviceauftragszeilen, die Sie für wiederkehrende Services eingerichtet haben, anzeigen oder bearbeiten. ";
-                                 ENU="View or edit service order lines that you have set up for recurring services. "];
-                      ApplicationArea=#Service;
-                      RunObject=Page 5958;
-                      Image=ServiceCode }
       { 55      ;1   ;Action    ;
                       CaptionML=[DEU=Leihgeräte;
                                  ENU=Loaners];
@@ -171,6 +132,48 @@
                                         Recurring=CONST(No)) }
       { 1900000012;0 ;ActionContainer;
                       ActionContainerType=ActivityButtons }
+      { 27      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Service;
+                                 ENU=Service Management] }
+      { 7       ;2   ;Action    ;
+                      CaptionML=[DEU=Servicevertragsangebote;
+                                 ENU=Service Contract Quotes];
+                      ToolTipML=[DEU=Die Liste laufender Servicevertragsangebote anzeigen.;
+                                 ENU=View the list of ongoing service contract quotes.];
+                      ApplicationArea=#Service;
+                      RunObject=Page 9322 }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Serviceverträge;
+                                 ENU=Service Contracts];
+                      ToolTipML=[DEU=Die Liste laufender Serviceverträge anzeigen.;
+                                 ENU=View the list of ongoing service contracts.];
+                      ApplicationArea=#Service;
+                      RunObject=Page 9321;
+                      Image=ServiceAgreement }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Serviceangebote;
+                                 ENU=Service Quotes];
+                      ToolTipML=[DEU=Die Liste laufender Serviceangebote anzeigen.;
+                                 ENU=View the list of ongoing service quotes.];
+                      ApplicationArea=#Service;
+                      RunObject=Page 9317;
+                      Image=Quote }
+      { 15      ;2   ;Action    ;
+                      CaptionML=[DEU=Serviceaufträge;
+                                 ENU=Service Orders];
+                      ToolTipML=[DEU=Öffnet die Liste laufender Serviceaufträge.;
+                                 ENU=Open the list of ongoing service orders.];
+                      ApplicationArea=#Service;
+                      RunObject=Page 9318;
+                      Image=Document }
+      { 54      ;2   ;Action    ;
+                      CaptionML=[DEU=Standard Servicecodes;
+                                 ENU=Standard Service Codes];
+                      ToolTipML=[DEU="Serviceauftragszeilen, die Sie für wiederkehrende Services eingerichtet haben, anzeigen oder bearbeiten. ";
+                                 ENU="View or edit service order lines that you have set up for recurring services. "];
+                      ApplicationArea=#Service;
+                      RunObject=Page 5958;
+                      Image=ServiceCode }
       { 39      ;1   ;ActionGroup;
                       CaptionML=[DEU=Gebuchte Belege;
                                  ENU=Posted Documents];
@@ -362,43 +365,44 @@
     { 1900000008;0;Container;
                 ContainerType=RoleCenterArea }
 
-    { 1900724808;1;Group   }
-
-    { 18  ;2   ;Part      ;
+    { 18  ;1   ;Part      ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page1448;
                 PartType=Page }
 
-    { 1904652008;2;Part   ;
+    { 1904652008;1;Part   ;
                 ApplicationArea=#Service;
                 PagePartID=Page9057;
                 PartType=Page }
 
-    { 1900724708;1;Group   }
-
-    { 21  ;2   ;Part      ;
+    { 21  ;1   ;Part      ;
                 ApplicationArea=#Service;
                 PagePartID=Page675;
                 Visible=false;
                 PartType=Page }
 
-    { 1907692008;2;Part   ;
+    { 1907692008;1;Part   ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9150;
                 PartType=Page }
 
-    { 1905989608;2;Part   ;
+    { 1905989608;1;Part   ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9152;
                 PartType=Page }
 
-    { 31  ;2   ;Part      ;
+    { 31  ;1   ;Part      ;
                 ApplicationArea=#Service;
                 PagePartID=Page681;
                 Visible=FALSE;
                 PartType=Page }
 
-    { 1901377608;2;Part   ;
+    { 32  ;1   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9042;
+                PartType=Page }
+
+    { 1901377608;1;Part   ;
                 ApplicationArea=#Service;
                 PartType=System;
                 SystemPartID=MyNotes }

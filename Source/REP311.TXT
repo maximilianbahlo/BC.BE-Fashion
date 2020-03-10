@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Vendor - Top 10 List];
     ApplicationArea=#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
                   VendDateFilter := Vendor.GETFILTER("Date Filter");
                 END;
 
@@ -29,7 +29,6 @@
                                Window.OPEN(Text000);
                                VendAmount.DELETEALL;
                                i := 0;
-                               CurrReport.CREATETOTALS("Purchases (LCY)","Balance (LCY)");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -67,7 +66,6 @@
                OnPreDataItem=BEGIN
                                VendPurchLCY := Vendor."Purchases (LCY)";
                                Window.CLOSE;
-                               CurrReport.CREATETOTALS(Vendor."Purchases (LCY)",Vendor."Balance (LCY)");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -250,6 +248,7 @@
       VendPurchLCYCaptionLbl@5090 : TextConst 'DEU=Einkäufe gesamt;ENU=Total Purchases';
       PurchPctCaptionLbl@8251 : TextConst 'DEU=% der gesamten Einkäufe;ENU=% of Total Purchases';
 
+    [External]
     PROCEDURE InitializeRequest@2(NewShowType@1000 : Option;NewNoOfRecordsToPrint@1001 : Integer);
     BEGIN
       ShowType := NewShowType;

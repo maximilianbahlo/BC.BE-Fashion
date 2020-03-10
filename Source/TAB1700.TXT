@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
     { 1   ;   ;Deferral Code       ;Code10        ;CaptionML=[DEU=Abgrenzungscode;
                                                               ENU=Deferral Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Deferral Account    ;Code20        ;TableRelation="G/L Account" WHERE (Account Type=CONST(Posting),
                                                                                       Blocked=CONST(No));
@@ -73,7 +73,7 @@
                                                               ENU=No. of Periods];
                                                    MinValue=1;
                                                    BlankZero=Yes }
-    { 8   ;   ;Period Description  ;Text50        ;CaptionML=[DEU=Periodenbeschreibung;
+    { 8   ;   ;Period Description  ;Text100       ;CaptionML=[DEU=Periodenbeschreibung;
                                                               ENU=Period Description] }
   }
   KEYS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   CODE
   {
     VAR
-      ErrorAcquiringTokenTxt@1000 : TextConst '@@@={Locked};DEU=Failed to acquire an access token.  This is necessary to invite the external accountant.  Contact your administrator.;ENU=Failed to acquire an access token.  This is necessary to invite the external accountant.  Contact your administrator.';
+      ErrorAcquiringTokenErr@1000 : TextConst '@@@={Locked};DEU=Failed to acquire an access token.  This is necessary to invite the external accountant.  Contact your administrator.;ENU=Failed to acquire an access token.  This is necessary to invite the external accountant.  Contact your administrator.';
       InviteReedemUrlTxt@1001 : TextConst '@@@={Locked};DEU=inviteRedeemUrl;ENU=inviteRedeemUrl';
       InvitedUserIdTxt@1002 : TextConst '@@@={Locked};DEU=invitedUser;ENU=invitedUser';
       IdTxt@1003 : TextConst '@@@={Locked};DEU=id;ENU=id';
@@ -49,6 +49,7 @@
       WidsClaimNameTok@1032 : TextConst '@@@={Locked};DEU=WIDS;ENU=WIDS';
       ExternalAccountantLicenseAvailabilityErr@1033 : TextConst 'DEU=Fehler beim Ermitteln, ob eine Lizenz für externe Buchhalter verfügbar ist. Bitte versuchen Sie es später erneut.;ENU=Failed to determine if an External Accountant license is available. Please try again later.';
 
+    [Internal]
     PROCEDURE InvokeInvitationsRequest@2(DisplayName@1007 : Text;EmailAddress@1026 : Text;WebClientUrl@1027 : Text;VAR InvitedUserId@1000 : GUID;VAR InviteReedemUrl@1009 : Text;VAR ErrorMessage@1001 : Text) : Boolean;
     VAR
       JSONManagement@1002 : Codeunit 5459;
@@ -90,6 +91,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE InvokeUserProfileUpdateRequest@12(VAR GuestGraphUser@1002 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";CountryLetterCode@1008 : Text;VAR ErrorMessage@1003 : Text) : Boolean;
     VAR
       Body@1004 : Text;
@@ -107,6 +109,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE InvokeUserAssignLicenseRequest@22(VAR GraphUser@1003 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo";VAR ErrorMessage@1007 : Text) : Boolean;
     VAR
       Body@1004 : Text;
@@ -131,6 +134,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE InvokeIsExternalAccountantLicenseAvailable@23(VAR ErrorMessage@1001 : Text) : Boolean;
     VAR
       JSONManagement@1002 : Codeunit 5459;
@@ -182,6 +186,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE VerifySMTPIsEnabledAndSetup@36() : Boolean;
     VAR
       SMTPMail@1010 : Codeunit 400;
@@ -192,6 +197,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE InvokeEmailAddressIsAADAccount@38(EmailAddress@1010 : Text;VAR ErrorMessage@1011 : Text) : Boolean;
     VAR
       JSONManagement@1012 : Codeunit 5459;
@@ -222,6 +228,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE InvokeIsUserAdministrator@3() : Boolean;
     VAR
       AzureADUserManagement@1008 : Codeunit 9010;
@@ -239,6 +246,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE CreateNewUser@42(InvitedUserId@1003 : GUID);
     VAR
       AzureADUserManagement@1001 : Codeunit 9010;
@@ -261,6 +269,7 @@
         OnInvitationCreateNewUser(FALSE);
     END;
 
+    [Internal]
     PROCEDURE TryGetGuestGraphUser@46(InvitedUserId@1001 : GUID;VAR GuestGraphUser@1002 : DotNet "'Microsoft.Dynamics.Nav.LicensingService.Model, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.LicensingService.Model.UserInfo") : Boolean;
     VAR
       Graph@1003 : DotNet "'Microsoft.Dynamics.Nav.AzureADGraphClient, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.AzureADGraphClient.GraphQuery";
@@ -278,6 +287,7 @@
       EXIT(FoundUser);
     END;
 
+    [External]
     PROCEDURE UpdateAssistedSetup@37();
     VAR
       AssistedSetup@1010 : Record 1803;
@@ -317,10 +327,8 @@
     BEGIN
       AccessToken := AzureADMgt.GetGuestAccessToken(AuthResourceUrl,IdentityManagement.GetAadTenantId);
 
-      IF AccessToken = '' THEN BEGIN
-        ResponseContent := ErrorAcquiringTokenTxt;
-        EXIT(FALSE);
-      END;
+      IF AccessToken = '' THEN
+        ERROR(ErrorAcquiringTokenErr);
 
       HttpWebRequestMgt.Initialize(Url);
       HttpWebRequestMgt.DisableUI;
@@ -407,6 +415,7 @@
       EXIT('https://signup.microsoft.com/');
     END;
 
+    [External]
     PROCEDURE IsPPE@29() : Boolean;
     VAR
       EnvironmentMgt@1000 : Codeunit 9005;

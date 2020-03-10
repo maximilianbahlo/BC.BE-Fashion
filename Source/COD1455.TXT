@@ -1,0 +1,32 @@
+﻿OBJECT Codeunit 1455 Headline RC Whse. Basic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            HeadlineRCWhseBasic@1000 : Record 1455;
+          BEGIN
+            HeadlineRCWhseBasic.GET;
+            WORKDATE := HeadlineRCWhseBasic."Workdate for computations";
+            OnComputeHeadlines;
+          END;
+
+  }
+  CODE
+  {
+
+    [Integration]
+    LOCAL PROCEDURE OnComputeHeadlines@1();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

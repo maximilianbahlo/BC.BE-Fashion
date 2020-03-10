@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -52,6 +52,12 @@
                                BEGIN
                                  IncomingDocumentAttachment.SETRANGE("Incoming Document Entry No.","Incoming Document Entry No.");
                                  IncomingDocumentAttachment.SetFiltersFromMainRecord(MainRecordRef,IncomingDocumentAttachment);
+
+                                 // check MainRecordRef is initialized
+                                 IF MainRecordRef.NUMBER <> 0 THEN
+                                   IF NOT MainRecordRef.GET(MainRecordRef.RECORDID) THEN
+                                     ERROR(CreateMainDocumentFirstErr);
+
                                  IF IncomingDocumentAttachment.Import THEN
                                    IF IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.") THEN
                                      LoadDataFromIncomingDocument(IncomingDocument);
@@ -120,6 +126,7 @@
     VAR
       MainRecordRef@1000 : RecordRef;
       StyleExpressionTxt@1001 : Text;
+      CreateMainDocumentFirstErr@1002 : TextConst 'DEU=Sie müssen ein beliebiges Feld ausfüllen, um einen Hauptdatensatz zu erstellen, bevor Sie versuchen, ein Dokument anzufügen. Aktualisieren Sie die Seite, und versuchen Sie es erneut.;ENU=You must fill in any field to create a main record before you try to attach a document. Refresh the page and try again.';
 
     [External]
     PROCEDURE LoadDataFromRecord@3(MainRecordVariant@1003 : Variant);

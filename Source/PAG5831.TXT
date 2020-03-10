@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,6 +23,9 @@
                       ToolTipML=[DEU=Sachkonten für die ausgewählte Einrichtung vorschlagen.;
                                  ENU=Suggest G/L Accounts for selected setup.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
                       OnAction=BEGIN
                                  SuggestSetupAccounts;
                                END;

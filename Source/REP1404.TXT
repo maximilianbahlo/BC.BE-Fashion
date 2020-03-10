@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
                                CurrReport.NEWPAGEPERRECORD := PrintOnlyOnePerPage;
-                               CurrReport.CREATETOTALS("Bank Account Ledger Entry"."Amount (LCY)",StartBalanceLCY);
+                               CLEAR(StartBalanceLCY);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -122,7 +122,6 @@
                DataItemTableView=SORTING(Bank Account No.,Posting Date);
                OnPreDataItem=BEGIN
                                BankAccLedgEntryExists := FALSE;
-                               CurrReport.CREATETOTALS(Amount,"Amount (LCY)");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -270,6 +269,7 @@
       BankAccBalanceLCYCaptionLbl@9965 : TextConst 'DEU=Saldo (MW);ENU=Balance (LCY)';
       ContinuedCaptionLbl@2842 : TextConst 'DEU=Fortsetzung;ENU=Continued';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPrintOnlyOnePerPage@1000 : Boolean;NewExcludeBalanceOnly@1001 : Boolean;NewPrintReversedEntries@1002 : Boolean);
     BEGIN
       PrintOnlyOnePerPage := NewPrintOnlyOnePerPage;

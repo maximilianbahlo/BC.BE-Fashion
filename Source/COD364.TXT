@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -270,6 +270,9 @@
           PurchCrMemoHdrPrepmt."Prepayment Credit Memo" := TRUE;
         END;
       END;
+
+      OnAfterInitDeleteHeader(
+        PurchHeader,PurchRcptHeader,PurchInvHeader,PurchCrMemoHdr,ReturnShptHeader,PurchInvHeaderPrepmt,PurchCrMemoHdrPrepmt);
     END;
 
     [External]
@@ -285,6 +288,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterDeleteHeader@9(VAR PurchaseHeader@1000 : Record 38;VAR PurchRcptHeader@1001 : Record 120;VAR PurchInvHeader@1002 : Record 122;VAR PurchCrMemoHdr@1003 : Record 124;VAR ReturnShipmentHeader@1004 : Record 6650;VAR PurchInvHeaderPrepmt@1005 : Record 122;VAR PurchCrMemoHdrPrepmt@1006 : Record 124);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitDeleteHeader@11(VAR PurchHeader@1007 : Record 38;VAR PurchRcptHeader@1006 : Record 120;VAR PurchInvHeader@1005 : Record 122;VAR PurchCrMemoHdr@1004 : Record 124;VAR ReturnShptHeader@1003 : Record 6650;VAR PurchInvHeaderPrepmt@1002 : Record 122;VAR PurchCrMemoHdrPrepmt@1001 : Record 124);
     BEGIN
     END;
 

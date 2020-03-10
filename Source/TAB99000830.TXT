@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -123,7 +123,7 @@
                                                    CaptionML=[DEU=Abteilungscode;
                                                               ENU=Work Center Group Code];
                                                    Editable=No }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Setup Time          ;Decimal       ;OnValidate=BEGIN
                                                                 CalcStartingEndingDates;
@@ -773,6 +773,26 @@
         HasGLSetup := TRUE;
         GLSetup.GET;
       END;
+    END;
+
+    PROCEDURE SetPreviousAndNext@18();
+    VAR
+      PlanningRoutingLine@1001 : Record 99000830;
+    BEGIN
+      IF PlanningRoutingLine.GET("Worksheet Template Name","Worksheet Batch Name","Worksheet Line No.","Previous Operation No.") THEN BEGIN
+        PlanningRoutingLine."Next Operation No." := "Next Operation No.";
+        PlanningRoutingLine.MODIFY;
+      END;
+      IF PlanningRoutingLine.GET("Worksheet Template Name","Worksheet Batch Name","Worksheet Line No.","Next Operation No.") THEN BEGIN
+        PlanningRoutingLine."Previous Operation No." := "Previous Operation No.";
+        PlanningRoutingLine.MODIFY;
+      END;
+    END;
+
+    PROCEDURE IsSerial@8() : Boolean;
+    BEGIN
+      GetLine;
+      EXIT(ReqLine."Routing Type" = ReqLine."Routing Type"::Serial)
     END;
 
     [Integration]

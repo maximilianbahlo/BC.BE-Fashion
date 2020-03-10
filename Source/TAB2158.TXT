@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Permissions=TableData 2158=rimd;
+    ReplicateData=No;
     CaptionML=[DEU=O365-Beleg-Sendeverlauf;
                ENU=O365 Document Sent History];
   }
@@ -84,6 +85,7 @@
       UnrecognizedParentRecordErr@1010 : TextConst '@@@={LOCKED};DEU=Unsupported parent record: Table %1;ENU=Unsupported parent record: Table %1';
       StatusSetTelemetryMsg@1002 : TextConst '@@@={LOCKED};DEU=Document Sent History status set to %1.;ENU=Document Sent History status set to %1.';
 
+    [External]
     PROCEDURE NewInProgressFromJobQueue@2(VAR JobQueueEntry@1000 : Record 472) : Boolean;
     VAR
       RecRef@1040 : RecordRef;
@@ -107,6 +109,7 @@
       EXIT(MODIFY(TRUE));
     END;
 
+    [External]
     PROCEDURE DeleteSentHistoryForDocument@1(DocType@1000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';DocNo@1001 : Code[20];DocPosted@1002 : Boolean);
     VAR
       O365DocumentSentHistory@1003 : Record 2158;
@@ -118,6 +121,7 @@
       O365DocumentSentHistory.DELETEALL;
     END;
 
+    [External]
     PROCEDURE ShowJobQueueErrorMessage@3();
     VAR
       JobQueueLogEntry@1000 : Record 474;
@@ -129,6 +133,7 @@
       JobQueueLogEntry.ShowErrorMessage;
     END;
 
+    [External]
     PROCEDURE GetJobQueueErrorMessage@4() : Text;
     VAR
       JobQueueLogEntry@1000 : Record 474;
@@ -140,6 +145,7 @@
       EXIT(JobQueueLogEntry.GetErrorMessage);
     END;
 
+    [External]
     PROCEDURE NewInProgressFromSalesHeader@5(SalesHeader@1000 : Record 36) : Boolean;
     BEGIN
       SetHistoryForDocumentAsNotified(SalesHeader."Document Type",SalesHeader."No.",FALSE);
@@ -155,6 +161,7 @@
       EXIT(INSERT(TRUE));
     END;
 
+    [External]
     PROCEDURE NewInProgressFromSalesInvoiceHeader@6(SalesInvoiceHeader@1000 : Record 112) : Boolean;
     BEGIN
       SetHistoryForDocumentAsNotified("Document Type"::Invoice,SalesInvoiceHeader."No.",TRUE);
@@ -170,6 +177,7 @@
       EXIT(INSERT(TRUE));
     END;
 
+    [External]
     PROCEDURE NewInProgressFromRecRef@9(RecRef@1000 : RecordRef) : Boolean;
     VAR
       SalesHeader@1001 : Record 36;
@@ -206,6 +214,7 @@
       O365DocumentSentHistory.MODIFYALL(NotificationCleared,TRUE);
     END;
 
+    [External]
     PROCEDURE SetStatusAsFailed@8() : Boolean;
     BEGIN
       VALIDATE("Job Last Status","Job Last Status"::Error);
@@ -223,6 +232,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE SetStatusAsSuccessfullyFinished@10() : Boolean;
     BEGIN
       VALIDATE("Job Last Status","Job Last Status"::Finished);

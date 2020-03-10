@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -646,6 +646,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE RollUpPrice@22(SalesHeader@1005 : Record 36;VAR SalesLine@1000 : Record 37);
     VAR
       AsmLine@1001 : Record 901;

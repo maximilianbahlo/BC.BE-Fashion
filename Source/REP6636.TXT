@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Purchase - Return Shipment];
     OnInitReport=BEGIN
                    CompanyInfo.GET;
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -48,6 +50,10 @@
 
                                   DimSetEntry1.SETRANGE("Dimension Set ID","Dimension Set ID");
                                 END;
+
+               OnPostDataItem=BEGIN
+                                OnAfterPostDataItem("Return Shipment Header");
+                              END;
 
                ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }
 
@@ -486,9 +492,9 @@
       FormatAddr@1010 : Codeunit 365;
       FormatDocument@1027 : Codeunit 368;
       SegManagement@1026 : Codeunit 5051;
-      ShptShipToAddr@1011 : ARRAY [8] OF Text[50];
-      ShptBuyFromAddr@1012 : ARRAY [8] OF Text[50];
-      CompanyAddr@1013 : ARRAY [8] OF Text[50];
+      ShptShipToAddr@1011 : ARRAY [8] OF Text[100];
+      ShptBuyFromAddr@1012 : ARRAY [8] OF Text[100];
+      CompanyAddr@1013 : ARRAY [8] OF Text[100];
       PurchaserText@1014 : Text[30];
       ReferenceText@1015 : Text[80];
       CopyText@1016 : Text[30];
@@ -520,6 +526,7 @@
       LineDimensionsCaptionLbl@3801 : TextConst 'DEU=Zeilendimensionen;ENU=Line Dimensions';
       ShptShipToAddrCaptionLbl@9251 : TextConst 'DEU=Lieferadresse;ENU=Ship-to Address';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewNoOfCopies@1000 : Decimal;NewShowInternalInfo@1001 : Boolean;NewShowCorrectionLines@1002 : Boolean;NewLogInteraction@1003 : Boolean);
     BEGIN
       NoOfCopies := NewNoOfCopies;
@@ -554,6 +561,16 @@
 
         ReferenceText := FormatDocument.SetText("Your Reference" <> '',FIELDCAPTION("Your Reference"));
       END;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@4();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@5(VAR ReturnShipmentHeader@1000 : Record 6650);
+    BEGIN
     END;
 
     BEGIN

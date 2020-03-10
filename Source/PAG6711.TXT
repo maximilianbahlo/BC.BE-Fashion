@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -488,7 +488,7 @@
       TempTenantWebServiceColumns@1001 : TEMPORARY Record 6711;
       TempTenantWebServiceFilter@1003 : TEMPORARY Record 6712;
       AssistedSetup@1020 : Record 1803;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       CurrentPage@1000 : Integer;
       PublishFlag@1002 : Boolean;
       TopBannerVisible@1006 : Boolean;

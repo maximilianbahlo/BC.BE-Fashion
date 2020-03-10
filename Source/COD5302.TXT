@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -435,6 +435,7 @@
         OutputText := SELECTSTR(InputInteger + 1,OptionString);
     END;
 
+    [External]
     PROCEDURE FieldOptionValueToText@26(InputInteger@1000 : Integer;OptionRecordId@1001 : Integer;OptionFieldId@1002 : Integer) OutputText : Text;
     VAR
       OptionString@1003 : Text;
@@ -855,6 +856,7 @@
       OptionRecordRef.CLOSE;
     END;
 
+    [External]
     PROCEDURE RunningUTC@29() : Boolean;
     VAR
       DateTimeNow@1000 : DateTime;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -211,6 +211,7 @@
       ItemDescriptionCaptionLbl@5694 : TextConst 'DEU=Beschreibung;ENU=Description';
       ItemNoCaptionLbl@7986 : TextConst 'DEU=Artikelnr.;ENU=Item No.';
 
+    [External]
     PROCEDURE InitializeRequest@4(NewEndingDate@1000 : Date;NewPeriodLength@1001 : DateFormula);
     BEGIN
       PeriodStartDate[5] := NewEndingDate;

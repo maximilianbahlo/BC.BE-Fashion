@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,7 @@
                                                    CaptionML=[DEU=Feldnr.;
                                                               ENU=Field No.];
                                                    Editable=No }
-    { 2   ;   ;Application Area    ;Text30        ;DataClassification=SystemMetadata;
+    { 2   ;   ;Application Area    ;Text80        ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Anwendungsbereich;
                                                               ENU=Application Area];
                                                    Editable=No }

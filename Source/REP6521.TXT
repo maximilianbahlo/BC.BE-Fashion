@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -258,8 +258,8 @@
       FormatAddr@1008 : Codeunit 365;
       DocNo@1016 : Code[20];
       DocType@1015 : 'Sales Quote,Sales Order,Sales Invoice,Sales Credit Memo,Sales Return Order,Sales Post. Shipment,Sales Post. Invoice,Purch. Quote,Purch. Order,Purch. Invoice,Purch. Credit Memo,Purch. Return Order';
-      Addr@1005 : ARRAY [8] OF Text[50];
-      Addr2@1000 : ARRAY [8] OF Text[50];
+      Addr@1005 : ARRAY [8] OF Text[100];
+      Addr2@1000 : ARRAY [8] OF Text[100];
       SourceCaption@1001 : Text;
       Addr2Caption@1006 : Text;
       ShowAddr2@1004 : Boolean;

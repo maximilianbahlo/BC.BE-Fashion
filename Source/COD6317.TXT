@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,15 +16,33 @@
   CODE
   {
     VAR
+      PowerBIUserLicense@1001 : Record 6311;
       HasPowerBILicense@1000 : Boolean;
 
     PROCEDURE SetHasPowerBILicense@3(Value@1000 : Boolean);
     BEGIN
       HasPowerBILicense := Value;
+
+      IF PowerBIUserLicense.GET(USERSECURITYID) THEN BEGIN
+        PowerBIUserLicense."Has Power BI License" := Value;
+        PowerBIUserLicense.MODIFY;
+        EXIT;
+      END;
+
+      PowerBIUserLicense.INIT;
+      PowerBIUserLicense."Has Power BI License" := Value;
+      PowerBIUserLicense."User Security ID" := USERSECURITYID;
+      PowerBIUserLicense.INSERT;
     END;
 
     PROCEDURE GetHasPowerBILicense@4() : Boolean;
     BEGIN
+      IF HasPowerBILicense THEN
+        EXIT(TRUE);
+
+      IF PowerBIUserLicense.GET(USERSECURITYID) THEN
+        HasPowerBILicense := PowerBIUserLicense."Has Power BI License";
+
       EXIT(HasPowerBILicense);
     END;
 

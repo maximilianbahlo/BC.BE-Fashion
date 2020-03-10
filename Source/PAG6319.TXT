@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -95,7 +95,7 @@
                 CaptionML=[DEU=Keine Unterstützung für mobile Clients auf dieser Seite;
                            ENU=Mobile clients unsupport for this page];
                 ToolTipML=[DEU=Gibt an, dass mobile Clients auf dieser Seite nicht unterstützt werden.;
-                           ENU=Specifies mobile clients are not suppported for this page.];
+                           ENU=Specifies mobile clients are not supported for this page.];
                 ApplicationArea=#Basic, #Suite;
                 Visible=IsInvalidClient }
 
@@ -105,7 +105,7 @@
     VAR
       AzureADMgt@1006 : Codeunit 6300;
       PowerBIServiceMgt@1005 : Codeunit 6301;
-      ClientTypeManagement@1008 : Codeunit 4;
+      ClientTypeManagement@1008 : Codeunit 4030;
       HasSelectedReport@1001 : Boolean;
       IsInvalidClient@1000 : Boolean;
       TargetReportId@1002 : GUID;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,10 +13,15 @@
                ENU=Balance Sheet];
     ApplicationArea=#Basic,#Suite;
     ProcessingOnly=Yes;
-    OnInitReport=BEGIN
-                   CODEUNIT.RUN(CODEUNIT::"Run Acc. Sched. Balance Sheet");
+    OnInitReport=VAR
+                   GeneralLedgerSetup@1001 : Record 98;
+                   GLAccountCategoryMgt@1000 : Codeunit 570;
+                 BEGIN
+                   GLAccountCategoryMgt.GetGLSetup(GeneralLedgerSetup);
+                   GLAccountCategoryMgt.RunAccountScheduleReport(GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
                  END;
 
+    UseRequestPage=No;
     UsageCategory=ReportsAndAnalysis;
   }
   DATASET

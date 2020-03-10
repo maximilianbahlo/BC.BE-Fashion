@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,12 +36,13 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
                                                    OnValidate=VAR
                                                                 Currency@1000 : Record 4;
                                                                 Currency2@1001 : Record 4;
+                                                                ConfirmManagement@1002 : Codeunit 27;
                                                               BEGIN
                                                                 IF NOT Currency.GET("Currency Code") THEN
                                                                   Currency.InitRoundingPrecision;
@@ -54,7 +55,7 @@
                                                                   StdServiceLine.SETRANGE(Type,StdServiceLine.Type::"G/L Account");
                                                                   StdServiceLine.SETFILTER("Amount Excl. VAT",'<>%1',0);
                                                                   IF StdServiceLine.FIND('-') THEN BEGIN
-                                                                    IF NOT CONFIRM(
+                                                                    IF NOT ConfirmManagement.ConfirmProcess(
                                                                          STRSUBSTNO(
                                                                            Text001,FIELDCAPTION("Currency Code"),StdServiceLine.FIELDCAPTION("Amount Excl. VAT"),
                                                                            FIELDCAPTION("Currency Code")),TRUE)

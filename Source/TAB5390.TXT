@@ -1,0 +1,61 @@
+﻿OBJECT Table 5390 CRM Systemuserroles
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    TableType=CRM;
+    ExternalName=systemuserroles;
+    CaptionML=[DEU=CRM Systemuserroles;
+               ENU=CRM Systemuserroles];
+  }
+  FIELDS
+  {
+    { 1   ;   ;SystemUserId        ;GUID          ;ExternalName=systemuserid;
+                                                   ExternalType=Uniqueidentifier;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=SystemUserId;
+                                                              ENU=SystemUserId] }
+    { 2   ;   ;RoleId              ;GUID          ;ExternalName=roleid;
+                                                   ExternalType=Uniqueidentifier;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=RoleId;
+                                                              ENU=RoleId] }
+    { 3   ;   ;SystemUserRoleId    ;GUID          ;ExternalName=systemuserroleid;
+                                                   ExternalType=Uniqueidentifier;
+                                                   ExternalAccess=Insert;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=SystemUserRoleId;
+                                                              ENU=SystemUserRoleId];
+                                                   Description=For internal use only. }
+    { 4   ;   ;VersionNumber       ;BigInteger    ;ExternalName=versionnumber;
+                                                   ExternalType=BigInt;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=VersionNumber;
+                                                              ENU=VersionNumber] }
+  }
+  KEYS
+  {
+    {    ;SystemUserRoleId                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Dynamics CRM Version: 9.1.0.1450
+    }
+    END.
+  }
+}
+

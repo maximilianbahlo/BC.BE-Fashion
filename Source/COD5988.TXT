@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -118,6 +118,7 @@
       OnAfterInitialize(PassedServiceHeader,PassedServiceLine);
     END;
 
+    [External]
     PROCEDURE CalcInvDiscount@39();
     BEGIN
       IF SalesSetup."Calc. Inv. Discount" THEN BEGIN
@@ -126,6 +127,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PostDocumentLines@10(VAR Window@1000 : Dialog);
     VAR
       ServiceLineACY@1010 : Record 5902;
@@ -474,6 +476,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateDocumentLines@17();
     BEGIN
       WITH ServHeader DO BEGIN
@@ -673,9 +676,9 @@
 
           CALCFIELDS("Service Item Line Description");
           ServShptLine."Service Item Line Description" := "Service Item Line Description";
-          OnBeforeServShptLineInsert(ServShptLine,ServLine);
+          OnBeforeServShptLineInsert(ServShptLine,ServLine,ServShptHeader);
           ServShptLine.INSERT;
-          OnAfterServShptLineInsert(ServShptLine,ServLine);
+          OnAfterServShptLineInsert(ServShptLine,ServLine,ServShptHeader);
           CheckCertificateOfSupplyStatus(ServShptHeader,ServShptLine);
         END;
         // end inserting Service Shipment Line
@@ -824,7 +827,7 @@
     [External]
     PROCEDURE Finalize@9(VAR PassedServHeader@1000 : Record 5900);
     BEGIN
-      OnBeforeFinalize(PassedServHeader);
+      OnBeforeFinalize(PassedServHeader,CloseCondition);
 
       // finalize codeunits calls
       ServPostingJnlsMgt.Finalize;
@@ -842,7 +845,7 @@
         FinalizeDeleteLines;
         FinalizeDeleteServOrdAllocat;
         FinalizeDeleteItemLines;
-        FinalizeDeleteComments;
+        FinalizeDeleteComments(PassedServHeader."Document Type");
         FinalizeDeleteHeader(PassedServHeader);
       END ELSE BEGIN
         // Service Lines, Service Item Lines, Service Header
@@ -968,6 +971,8 @@
           PServShptLine.INSERT;
         UNTIL ServShptLine.NEXT = 0;
       ServShptLine.DELETEALL;
+
+      OnAfterFinalizeShipmentDocument(ServShptHeader);
     END;
 
     LOCAL PROCEDURE FinalizeInvoiceDocument@42();
@@ -993,6 +998,8 @@
           PServInvLine.INSERT;
         UNTIL ServInvLine.NEXT = 0;
       ServInvLine.DELETEALL;
+
+      OnAfterFinalizeInvoiceDocument(ServInvHeader);
     END;
 
     LOCAL PROCEDURE FinalizeCrMemoDocument@41();
@@ -1018,6 +1025,8 @@
           PServCrMemoLine.INSERT;
         UNTIL ServCrMemoLine.NEXT = 0;
       ServCrMemoLine.DELETEALL;
+
+      OnAfterFinalizeCrMemoDocument(ServCrMemoHeader);
     END;
 
     LOCAL PROCEDURE GetAndCheckCustomer@6();
@@ -1402,12 +1411,15 @@
     PROCEDURE CheckAdjustedLines@18();
     VAR
       ServPriceMgt@1001 : Codeunit 6080;
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       WITH ServLine DO BEGIN
         IF ServItemLine.GET("Document Type","Document No.","Service Item Line No.") THEN
           IF ServItemLine."Service Price Group Code" <> '' THEN
             IF ServPriceMgt.IsLineToAdjustFirstInvoiced(ServLine) THEN
-              IF NOT CONFIRM(STRSUBSTNO(Text015,TABLECAPTION,FIELDCAPTION("Service Price Group Code"))) THEN
+              IF NOT ConfirmManagement.ConfirmProcess(
+                   STRSUBSTNO(Text015,TABLECAPTION,FIELDCAPTION("Service Price Group Code")),TRUE)
+              THEN
                 ERROR('');
         RESET;
       END;
@@ -1487,10 +1499,7 @@
     BEGIN
       GenJnlLineDocType := DocType;
       GenJnlLineDocNo := DocNo;
-      IF SalesSetup."Ext. Doc. No. Mandatory" THEN
-        GenJnlLineExtDocNo := ExtDocNo
-      ELSE
-        GenJnlLineExtDocNo := '';
+      GenJnlLineExtDocNo := ExtDocNo;
       ServPostingJnlsMgt.SetGenJnlLineDocNos(GenJnlLineDocNo,GenJnlLineExtDocNo);
     END;
 
@@ -1581,9 +1590,7 @@
               END;
 
               IF TrackingSpecificationExists THEN
-                ServITRMgt.AdjustQuantityRounding(
-                  RemQtyToBeInvoiced,QtyToBeInvoiced,
-                  RemQtyToBeInvoicedBase,QtyToBeInvoicedBase);
+                ServITRMgt.AdjustQuantityRounding(RemQtyToBeInvoiced,QtyToBeInvoiced,RemQtyToBeInvoicedBase,QtyToBeInvoicedBase);
 
               RemQtyToBeInvoiced := RemQtyToBeInvoiced - QtyToBeInvoiced;
               RemQtyToBeInvoicedBase := RemQtyToBeInvoicedBase - QtyToBeInvoicedBase;
@@ -1604,9 +1611,7 @@
               END;
 
               IF TrackingSpecificationExists THEN
-                ServITRMgt.AdjustQuantityRounding(
-                  RemQtyToBeConsumed,QtyToBeConsumed,
-                  RemQtyToBeConsumedBase,QtyToBeConsumedBase);
+                ServITRMgt.AdjustQuantityRounding(RemQtyToBeConsumed,QtyToBeConsumed,RemQtyToBeConsumedBase,QtyToBeConsumedBase);
 
               RemQtyToBeConsumed := RemQtyToBeConsumed - QtyToBeConsumed;
               RemQtyToBeConsumedBase := RemQtyToBeConsumedBase - QtyToBeConsumedBase;
@@ -1622,6 +1627,10 @@
             ServiceShptLine."Qty. Shipped Not Invd. (Base)" :=
               ServiceShptLine."Quantity (Base)" - ServiceShptLine."Qty. Invoiced (Base)" - ServiceShptLine."Qty. Consumed (Base)";
             ServiceShptLine.MODIFY;
+
+            OnUpdateShptLinesOnInvOnAfterServiceShptLineModify(
+              ServLine,ServInvHeader,ServShptHeader,ServiceShptLine,TempInvoicingSpecification,TrackingSpecificationExists,
+              QtyToBeInvoiced,QtyToBeInvoicedBase,QtyToBeConsumed,QtyToBeConsumedBase);
 
             IF ServiceLine.Type = ServiceLine.Type::Item THEN BEGIN
               IF Consume THEN
@@ -1822,9 +1831,12 @@
           UNTIL NEXT = 0;
     END;
 
-    LOCAL PROCEDURE FinalizeDeleteComments@48();
+    LOCAL PROCEDURE FinalizeDeleteComments@48(TableSubType@1000 : Option);
     BEGIN
       ServiceCommentLine.SETRANGE("No.",ServHeader."No.");
+      ServiceCommentLine.SETRANGE(Type,ServiceCommentLine.Type::General);
+      ServiceCommentLine.SETRANGE("Table Name",ServiceCommentLine."Table Name"::"Service Header");
+      ServiceCommentLine.SETRANGE("Table Subtype",TableSubType);
       ServiceCommentLine.DELETEALL;
     END;
 
@@ -2006,6 +2018,21 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterFinalizeCrMemoDocument@90(VAR ServiceCrMemoHeader@1000 : Record 5994);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFinalizeInvoiceDocument@89(VAR ServiceInvoiceHeader@1000 : Record 5992);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFinalizeShipmentDocument@86(VAR ServiceShipmentHeader@1000 : Record 5990);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInitialize@81(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902);
     BEGIN
     END;
@@ -2036,7 +2063,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterServShptLineInsert@75(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902);
+    LOCAL PROCEDURE OnAfterServShptLineInsert@75(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902;ServiceShipmentHeader@1002 : Record 5990);
     BEGIN
     END;
 
@@ -2066,7 +2093,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeFinalize@63(VAR ServiceHeader@1000 : Record 5900);
+    LOCAL PROCEDURE OnBeforeFinalize@63(VAR ServiceHeader@1000 : Record 5900;VAR CloseCondition@1001 : Boolean);
     BEGIN
     END;
 
@@ -2111,12 +2138,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeServShptLineInsert@67(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902);
+    LOCAL PROCEDURE OnBeforeServShptLineInsert@67(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902;ServiceShipmentHeader@1002 : Record 5990);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeServShptItemLineInsert@73(VAR ServiceShptItemLine@1000 : Record 5989;ServiceItemLine@1001 : Record 5901);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateShptLinesOnInvOnAfterServiceShptLineModify@91(ServiceLine@1000 : Record 5902;ServiceInvoiceHeader@1001 : Record 5992;ServiceShipmentHeader@1002 : Record 5990;ServiceShipmentLine@1003 : Record 5991;TempTrackingSpecification@1004 : TEMPORARY Record 336;TrackingSpecificationExists@1005 : Boolean;QtyToBeInvoiced@1006 : Decimal;QtyToBeInvoicedBase@1007 : Decimal;QtyToBeConsumed@1008 : Decimal;QtyToBeConsumedBase@1009 : Decimal);
     BEGIN
     END;
 

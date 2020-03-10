@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,10 @@
                            AppRoleName := PermissionSetRec.Name
                        END
                      END;
+
+    OnNewRecord=BEGIN
+                  AppRoleName := '';
+                END;
 
     OnInsertRecord=BEGIN
                      EXIT("Role ID" <> '');
@@ -60,6 +64,7 @@
                              Scope := AggregatePermissionSet.Scope;
                              "App ID" := AggregatePermissionSet."App ID";
                              CALCFIELDS("Extension Name","Role Name");
+                             AppRoleName := AggregatePermissionSet.Name;
                            END;
 
                 OnLookup=VAR
@@ -74,6 +79,7 @@
                              "App ID" := TempPermissionSetBuffer."App ID";
                              CALCFIELDS("Extension Name","Role Name");
                              Text := "Role ID";
+                             AppRoleName := TempPermissionSetBuffer.Name;
                            END;
                          END;
                           }

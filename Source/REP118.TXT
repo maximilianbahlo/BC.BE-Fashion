@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -64,11 +64,7 @@
                                FormatAddr.Company(CompanyAddr,CompanyInfo);
                              END;
 
-               OnAfterGetRecord=VAR
-                                  GLAcc@1002 : Record 15;
-                                  CustPostingGroup@1001 : Record 92;
-                                  VATPostingSetup@1000 : Record 325;
-                                BEGIN
+               OnAfterGetRecord=BEGIN
                                   CurrReport.LANGUAGE := Language.GetLanguageID("Language Code");
                                   DimSetEntry.SETRANGE("Dimension Set ID","Dimension Set ID");
 
@@ -92,14 +88,6 @@
                                   CurrReport.PAGENO := 1;
                                   IF NOT IsReportInPreviewMode THEN
                                     IncrNoPrinted;
-
-                                  CALCFIELDS("Additional Fee");
-                                  CustPostingGroup.GET("Customer Posting Group");
-                                  GLAcc.GET(CustPostingGroup."Additional Fee Account");
-                                  VATPostingSetup.GET("VAT Bus. Posting Group",GLAcc."VAT Prod. Posting Group");
-
-                                  GLAcc.GET(CustPostingGroup."Interest Account");
-                                  VATPostingSetup.GET("VAT Bus. Posting Group",GLAcc."VAT Prod. Posting Group");
                                 END;
 
                ReqFilterFields=No. }
@@ -455,7 +443,8 @@
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBase,VALVATAmount,VATAmountLine."Amount Including VAT");
+                               CLEAR(VALVATBase);
+                               CLEAR(VALVATAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -497,7 +486,6 @@
                OnPreDataItem=BEGIN
                                CLEAR(VATClause);
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -545,7 +533,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text007 + Text008
@@ -643,7 +632,7 @@
                   CaptionML=[DEU=MIR-Details anzeigen;
                              ENU=Show MIR Detail];
                   ToolTipML=[DEU=Gibt an, ob der gedruckte Bericht Details zu mehreren Zinssätzen enthalten soll.;
-                             ENU=Specifies if you want the printed report to show multiple iterest reates detail.];
+                             ENU=Specifies if you want the printed report to show multiple interest rate detail.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowMIRLines }
 
@@ -671,8 +660,8 @@
       CurrExchRate@1031 : Record 330;
       SegManagement@1022 : Codeunit 5051;
       FormatAddr@1008 : Codeunit 365;
-      CustAddr@1009 : ARRAY [8] OF Text[50];
-      CompanyAddr@1010 : ARRAY [8] OF Text[50];
+      CustAddr@1009 : ARRAY [8] OF Text[100];
+      CompanyAddr@1010 : ARRAY [8] OF Text[100];
       VATNoText@1011 : Text[30] INDATASET;
       ReferenceText@1012 : Text[35];
       TotalText@1013 : Text[50];
@@ -734,11 +723,13 @@
       EXIT(CurrReport.PREVIEW OR MailManagement.IsHandlingGetEmailBody);
     END;
 
+    [External]
     PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(19) <> '';
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewShowInternalInfo@1000 : Boolean;NewLogInteraction@1001 : Boolean);
     BEGIN
       ShowInternalInfo := NewShowInternalInfo;

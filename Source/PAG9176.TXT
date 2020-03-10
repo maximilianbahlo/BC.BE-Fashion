@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -224,6 +224,7 @@
                 ApplicationArea=#All;
                 SourceExpr=GetLanguage;
                 Importance=Promoted;
+                Visible=NOT NotRunningOnSaaS;
                 Editable=FALSE;
                 OnAssistEdit=VAR
                                LanguageManagement@1001 : Codeunit 43;
@@ -305,6 +306,10 @@
                             }
 
     { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Benachrichtigungen;
+                           ENU=Notifications];
+                ToolTipML=[DEU=Gibt die Benachrichtigungen an, die vom Benutzer aktiviert werden können.;
+                           ENU=Specifies the notifications that can be enabled by the user.];
                 ApplicationArea=#All;
                 SourceExpr=MyNotificationsLbl;
                 Visible=IsNotOnMobile;
@@ -328,7 +333,7 @@
   {
     VAR
       PermissionManager@1008 : Codeunit 9002;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       LanguageID@1001 : Integer;
       LocaleID@1000 : Integer;
       TimeZoneID@1002 : Text[180];

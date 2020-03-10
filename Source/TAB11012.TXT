@@ -2,12 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
+    ObsoleteState=Pending;
+    ObsoleteReason=Moved to Elster extension, new table Elster Transm. Log Entry.;
     CaptionML=[DEU=Übertragungsprotokollposten;
                ENU=Transmission Log Entry];
   }

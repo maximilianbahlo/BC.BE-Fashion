@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
                DataItemTableView=SORTING(Responsibility Center,Service Zone Code,Status,Contract Group Code)
                                  WHERE(Contract Type=CONST(Quote));
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(ForecastAmount);
+                               CLEAR(ForecastAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -244,6 +244,7 @@
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
       TotalCaption_Control26Lbl@7104 : TextConst 'DEU=Gesamt;ENU=Total';
 
+    [External]
     PROCEDURE InitializeRequest@1(ForecastIncludedFrom@1000 : Boolean);
     BEGIN
       ForecastIncluded := ForecastIncludedFrom;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -280,6 +280,22 @@
     END;
 
     [External]
+    PROCEDURE IsRecordLinksEnabled@90() : Boolean;
+    VAR
+      ApplicationAreaMgmt@1000 : Codeunit 9178;
+    BEGIN
+      EXIT(ApplicationAreaMgmt.IsRecordLinksEnabled)
+    END;
+
+    [External]
+    PROCEDURE IsNotesEnabled@91() : Boolean;
+    VAR
+      ApplicationAreaMgmt@1000 : Codeunit 9178;
+    BEGIN
+      EXIT(ApplicationAreaMgmt.IsNotesEnabled)
+    END;
+
+    [External]
     PROCEDURE IsSuiteEnabled@16() : Boolean;
     VAR
       ApplicationAreaMgmt@1000 : Codeunit 9178;
@@ -341,6 +357,17 @@
       ApplicationAreaMgmt@1001 : Codeunit 9178;
     BEGIN
       EXIT(ApplicationAreaMgmt.GetExperienceTierCurrentCompany(ExperienceTier))
+    END;
+
+    [External]
+    PROCEDURE RefreshExperienceTierCurrentCompany@11();
+    VAR
+      ExperienceTierSetup@1001 : Record 9176;
+      ApplicationAreaMgmt@1000 : Codeunit 9178;
+    BEGIN
+      IF NOT ExperienceTierSetup.GET(COMPANYNAME) THEN
+        EXIT;
+      ApplicationAreaMgmt.SetExperienceTierCurrentCompany(ExperienceTierSetup);
     END;
 
     [External]
@@ -457,6 +484,7 @@
       ApplicationAreaMgmt.SetHideApplicationAreaError(NewHideApplicationAreaError)
     END;
 
+    [External]
     PROCEDURE DeprecatedGetExperienceTierCurrentCompany@2(VAR ExperienceTier@1000 : ',,,,,Basic,,,,,,,,,,Essential,,,,,Custom,,,,,Advanced');
     VAR
       ApplicationAreaMgmt@1002 : Codeunit 9178;
@@ -474,6 +502,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeprecatedSetExperienceTierCurrentCompany@3(ExperienceTier@1000 : ',,,,,Basic,,,,,,,,,,Essential,,,,,Custom,,,,,Advanced');
     VAR
       SaveGlobalLanguage@1002 : Integer;

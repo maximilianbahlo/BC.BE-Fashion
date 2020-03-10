@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -327,7 +327,7 @@
       MediaResourcesStandard@1033 : Record 2000000182;
       MediaResourcesDone@1032 : Record 2000000182;
       ExchangeAddinSetup@1018 : Codeunit 5323;
-      ClientTypeManagement@1034 : Codeunit 4;
+      ClientTypeManagement@1034 : Codeunit 4030;
       Step@1008 : 'Intro,DeploymentMode,UseO365,Credentials,Email,Done';
       Email@1000 : Text[80];
       UserName@1020 : Text[80];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -250,7 +250,7 @@
       MediaRepositoryDone@1041 : Record 9400;
       MediaResourcesStandard@1020 : Record 2000000182;
       MediaResourcesDone@1019 : Record 2000000182;
-      ClientTypeManagement@1021 : Codeunit 4;
+      ClientTypeManagement@1021 : Codeunit 4030;
       Step@1015 : 'Intro,Approver Selection,Done';
       BatchSelection@1008 : 'Current Batch Only,All Batches';
       BackEnabled@1014 : Boolean;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -361,7 +361,7 @@
       MediaResourcesStandard@1037 : Record 2000000182;
       MediaResourcesDone@1036 : Record 2000000182;
       SetupEmailLogging@1015 : Codeunit 1641;
-      ClientTypeManagement@1039 : Codeunit 4;
+      ClientTypeManagement@1039 : Codeunit 4030;
       Window@1030 : Dialog;
       Step@1008 : 'Intro,LoginPass,PublicFolders,EmailRules,Done';
       Email@1000 : Text[80];

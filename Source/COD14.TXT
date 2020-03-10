@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -65,6 +65,8 @@
               "Account Type"::"IC Partner":
                 ERROR(Text001);
             END;
+
+            OnAfterRun(Rec);
           END;
 
   }
@@ -79,6 +81,11 @@
       FALedgEntry@1004 : Record 5601;
       MaintenanceLedgEntry@1005 : Record 5625;
       Text001@1006 : TextConst 'DEU=Intercompanypartner verfügen nicht über Posten.;ENU=Intercompany partners do not have ledger entries.';
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRun@1(GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
 
     BEGIN
     END.

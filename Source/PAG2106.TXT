@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
              O365SalesInitialSetup@6115 : Record 2110;
            BEGIN
              IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
-             IsPhoneApp := ClientTypeManagement.IsPhoneClientType;
+             IsPhoneApp := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
            END;
 
     OnOpenPage=BEGIN
@@ -165,15 +165,15 @@
   CODE
   {
     VAR
-      ClientTypeManagement@1007 : Codeunit 4;
+      ClientTypeManagement@1007 : Codeunit 4030;
       ItemCardStatus@1000 : 'Keep,Delete,Prompt';
       ProcessNewItemOptionQst@1002 : TextConst 'DEU=Weiter bearbeiten,verwerfen;ENU=Keep editing,Discard';
       ProcessNewItemInstructionTxt@1001 : TextConst 'DEU=Beschreibung ist nicht vorhanden. Preis beibehalten?;ENU=Description is missing. Keep the price?';
-      VATProductPostingGroupDescription@1027 : Text[50];
+      VATProductPostingGroupDescription@1027 : Text[100];
       NewMode@1006 : Boolean;
       IsUsingVAT@6115 : Boolean;
       IsPageEditable@1003 : Boolean;
-      UnitOfMeasureDescription@1004 : Text[10];
+      UnitOfMeasureDescription@1004 : Text[50];
       IsPhoneApp@1005 : Boolean;
 
     LOCAL PROCEDURE OnNewRec@16();

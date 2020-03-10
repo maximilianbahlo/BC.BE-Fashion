@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -79,9 +79,10 @@
     VAR
       OnlineMapParameterSetup@1001 : Record 801;
       OnlineMapMgt@1000 : Codeunit 802;
+      ConfirmManagement@1002 : Codeunit 27;
     BEGIN
       IF NOT OnlineMapParameterSetup.ISEMPTY THEN
-        IF NOT CONFIRM(Text001,FALSE) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(Text001,FALSE) THEN
           EXIT;
       OnlineMapMgt.SetupDefault;
     END;

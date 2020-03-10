@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -41,6 +41,8 @@
           EXIT(LookupCRMUomschedule(SavedCRMId,CRMId,IntTableFilter));
         DATABASE::"CRM Opportunity":
           EXIT(LookupCRMOpportunity(SavedCRMId,CRMId,IntTableFilter));
+        DATABASE::"CRM Quote":
+          EXIT(LookupCRMQuote(SavedCRMId,CRMId,IntTableFilter));
       END;
       EXIT(FALSE);
     END;
@@ -237,6 +239,31 @@
       EXIT(FALSE);
     END;
 
+    LOCAL PROCEDURE LookupCRMQuote@12(SavedCRMId@1004 : GUID;VAR CRMId@1003 : GUID;IntTableFilter@1005 : Text) : Boolean;
+    VAR
+      CRMQuote@1002 : Record 5351;
+      OriginalCRMQuote@1001 : Record 5351;
+      CRMQuoteList@1000 : Page 5351;
+    BEGIN
+      IF NOT ISNULLGUID(CRMId) THEN BEGIN
+        IF CRMQuote.GET(CRMId) THEN
+          CRMQuoteList.SETRECORD(CRMQuote);
+        IF NOT ISNULLGUID(SavedCRMId) THEN
+          IF OriginalCRMQuote.GET(SavedCRMId) THEN
+            CRMQuoteList.SetCurrentlyCoupledCRMQuote(OriginalCRMQuote);
+      END;
+      CRMQuote.SETVIEW(IntTableFilter);
+      CRMQuoteList.SETTABLEVIEW(CRMQuote);
+      CRMQuoteList.LOOKUPMODE(TRUE);
+      IF CRMQuoteList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        CRMQuoteList.GETRECORD(CRMQuote);
+        CRMId := CRMQuote.QuoteId;
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    [External]
     PROCEDURE GetIntegrationTableFilter@9(CRMTableId@1001 : Integer;NAVTableId@1000 : Integer) : Text;
     VAR
       IntegrationTableMapping@1002 : Record 5335;
@@ -250,6 +277,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE GetIntegrationTableMappingView@11(TableId@1001 : Integer) : Text;
     VAR
       Field@1004 : Record 2000000041;

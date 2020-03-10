@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Service Invoice;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen,In Rechnung stellen;
+                                ENU=New,Process,Report,Posting,Invoice];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
 
@@ -41,8 +43,9 @@
                                  ENU=View statistical information, such as the value of posted entries, for the record.];
                       ApplicationArea=#Service;
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  CalcInvDiscForHeader;
                                  COMMIT;
@@ -60,7 +63,9 @@
                                   Table Subtype=FIELD(Document Type),
                                   No.=FIELD(No.),
                                   Type=CONST(General);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 1102601027;2 ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -69,7 +74,10 @@
                       ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa Bereich, Projekt oder Abteilung, die Sie Buch.-Bl.-Zeilen zuweisen können, um die Kosten zu verteilen und die Transaktionshistorie zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to journal lines to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDocDim;
                                END;
@@ -80,7 +88,9 @@
                       ToolTipML=[DEU=Zeigt eine Übersicht der Servicebelegänderungen, die protokolliert wurden. Die Anwendung erstellt Posten im Fenster, wenn z. B. die Reaktionszeit oder der Serviceauftragsstatus geändert oder eine Ressource zugewiesen, ein Serviceauftrag ausgeliefert oder fakturiert wurde usw. Jede Zeile in diesem Fenster kennzeichnet das Ereignis, das für den Servicebeleg aufgetreten ist. Die Zeile enthält die Informationen zum geänderten Feld, seinen alten und neuen Wert, das Datum und die Uhrzeit der Änderung und die ID des Benutzers, der die Änderungen durchgeführt hat.;
                                  ENU=View a list of the service document changes that have been logged. The program creates entries in the window when, for example, the response time or service order status changed, a resource was allocated, a service order was shipped or invoiced, and so on. Each line in this window identifies the event that occurred to the service document. The line contains the information about the field that was changed, its old and new value, the date and time when the change took place, and the ID of the user who actually made the changes.];
                       ApplicationArea=#Service;
+                      Promoted=Yes;
                       Image=Log;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  TempServDocLog@1001 : TEMPORARY Record 5912;
                                BEGIN
@@ -111,7 +121,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ServPostYesNo@1000 : Codeunit 5981;
                                BEGIN
@@ -125,7 +135,9 @@
                       ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
                                  ENU=Review the different types of entries that will be created when you post the document or journal.];
                       ApplicationArea=#Service;
+                      Promoted=Yes;
                       Image=ViewPostedOrder;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ServPostYesNo@1000 : Codeunit 5981;
                                BEGIN
@@ -143,7 +155,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostSendTo;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Service-Post and Send",Rec);
                                END;
@@ -158,7 +170,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  ServPostPrint@1000 : Codeunit 5982;
                                BEGIN
@@ -172,7 +184,9 @@
                       ToolTipML=[DEU=Bucht mehrere Belege gleichzeitig. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, welche Belege gebucht werden sollen.;
                                  ENU=Post several documents at once. A report request window opens where you can specify which documents to post.];
                       ApplicationArea=#Service;
+                      Promoted=Yes;
                       Image=PostBatch;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  REPORT.RUNMODAL(REPORT::"Batch Post Service Invoices",TRUE,TRUE,Rec);
                                  CurrPage.UPDATE(FALSE);
@@ -317,11 +331,13 @@
                 PartType=Page }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

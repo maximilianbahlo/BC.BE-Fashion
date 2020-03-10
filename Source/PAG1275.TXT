@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     SourceTable=Table1275;
     PageType=Card;
     UsageCategory=Administration;
+    AdditionalSearchTermsML=[DEU=Elektronischer Beleg,E-Rechnung,Eingehender Beleg,OCR,eCommerce;
+                             ENU=electronic document,e-invoice,incoming document,ocr,ecommerce];
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Seite,Verschlüsselung;
                                 ENU=New,Process,Page,Encryption];
     ShowFilter=No;

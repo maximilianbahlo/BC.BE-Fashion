@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -116,6 +116,8 @@
                                       RemainingAmountTxt := STRSUBSTNO(PartiallyPaidLbl,FORMAT(RemainingAmount,0,'<Precision,2><Standard Format,0>'))
                                     ELSE
                                       RemainingAmountTxt := '';
+
+                                  OnAfterGetSalesHeader(Header);
 
                                   TotalSubTotal := 0;
                                   TotalInvDiscAmount := 0;
@@ -397,6 +399,12 @@
     { 176 ;1   ;Column  ;GlobalLocationNumber_Lbl;
                SourceExpr=GetCustomerGlobalLocationNumberLbl }
 
+    { 247 ;1   ;Column  ;SellToFaxNo         ;
+               SourceExpr=GetSellToCustomerFaxNo }
+
+    { 98  ;1   ;Column  ;SellToPhoneNo       ;
+               SourceExpr="Sell-to Phone No." }
+
     { 177 ;1   ;Column  ;PaymentReference    ;
                SourceExpr=GetPaymentReference }
 
@@ -528,7 +536,6 @@
                                IF NOT MoreLines THEN
                                  CurrReport.BREAK;
                                SETRANGE("Line No.",0,"Line No.");
-                               CurrReport.CREATETOTALS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount");
                                TransHeaderAmount := 0;
                                PrevLineAmount := 0;
                                FirstLineHasBeenOutput := FALSE;
@@ -794,11 +801,13 @@
                                IF NOT ShowWorkDescription THEN
                                  CurrReport.BREAK;
                                TempBlobWorkDescription.Blob := Header."Work Description";
+                               TempBlobWorkDescription.StartReadingTextLines(TEXTENCODING::UTF8);
                              END;
 
                OnAfterGetRecord=BEGIN
                                   IF NOT TempBlobWorkDescription.MoreTextLines THEN
                                     CurrReport.BREAK;
+
                                   WorkDescriptionLine := TempBlobWorkDescription.ReadTextLine;
                                 END;
 
@@ -817,10 +826,8 @@
                DataItemTable=Table290;
                DataItemTableView=SORTING(VAT Identifier,VAT Calculation Type,Tax Group Code,Use Tax,Positive);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 "Line Amount","Inv. Disc. Base Amount",
-                                 "Invoice Discount Amount","VAT Base","VAT Amount",
-                                 VATBaseLCY,VATAmountLCY);
+                               CLEAR(VATBaseLCY);
+                               CLEAR(VATAmountLCY);
 
                                TotalVATBaseLCY := 0;
                                TotalVATAmountLCY := 0;
@@ -1263,10 +1270,10 @@
       JobNo@1098 : Code[20];
       JobTaskNo@1099 : Code[20];
       WorkDescriptionLine@1092 : Text;
-      CustAddr@1021 : ARRAY [8] OF Text[90];
+      CustAddr@1021 : ARRAY [8] OF Text[100];
       ChecksPayableText@1120 : Text;
-      ShipToAddr@1022 : ARRAY [8] OF Text[90];
-      CompanyAddr@1023 : ARRAY [8] OF Text[90];
+      ShipToAddr@1022 : ARRAY [8] OF Text[100];
+      CompanyAddr@1023 : ARRAY [8] OF Text[100];
       SalesPersonText@1025 : Text[30];
       TotalText@1028 : Text[50];
       TotalExclVATText@1029 : Text[50];
@@ -1380,6 +1387,7 @@
       EXIT(SalesInvoiceLbl);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(NewLogInteraction@1002 : Boolean;DisplayAsmInfo@1003 : Boolean);
     BEGIN
       LogInteraction := NewLogInteraction;
@@ -1545,6 +1553,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeGetDocumentCaption@17(SalesInvoiceHeader@1000 : Record 112;VAR DocCaption@1001 : Text);
+    BEGIN
+    END;
+
+    [Integration(TRUE,FALSE)]
+    LOCAL PROCEDURE OnAfterGetSalesHeader@16(SalesInvoiceHeader@1000 : Record 112);
     BEGIN
     END;
 

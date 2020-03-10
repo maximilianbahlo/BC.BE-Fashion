@@ -1,0 +1,60 @@
+﻿OBJECT Table 1263 No. Series Tenant
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    Permissions=TableData 1263=rimd;
+    ReplicateData=No;
+    CaptionML=[DEU=Nummernserien-Tenant;
+               ENU=No. Series Tenant];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Last Used number    ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zuletzt verwendete Nummer;
+                                                              ENU=Last Used number] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE InitNoSeries@3(NoSeriesCode@1005 : Code[10];NoSeriesDescription@1006 : Text[50];LastUsedNo@1007 : Code[10]);
+    VAR
+      NoSeriesTenant@1000 : Record 1263;
+    BEGIN
+      NoSeriesTenant.VALIDATE(Code,NoSeriesCode);
+      NoSeriesTenant.VALIDATE(Description,NoSeriesDescription);
+      NoSeriesTenant.VALIDATE("Last Used number",LastUsedNo);
+      NoSeriesTenant.INSERT(TRUE);
+    END;
+
+    PROCEDURE GetNextAvailableCode@5() NextAvailableCode : Code[20];
+    BEGIN
+      NextAvailableCode := INCSTR(Code + "Last Used number");
+      VALIDATE("Last Used number",INCSTR("Last Used number"));
+      MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

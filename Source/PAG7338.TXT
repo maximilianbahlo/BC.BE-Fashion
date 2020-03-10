@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00,FN9.02;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -55,19 +55,6 @@
                       Image=BinContent;
                       OnAction=BEGIN
                                  ShowBinContents;
-                               END;
-                                }
-      { 5079208 ;2   ;Action    ;
-                      CaptionML=[DEU=Lagerplatzbuchungen;
-                                 ENU=Whse. Entries];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=WarehouseRegisters;
-                      PromotedCategory=Report;
-                      OnAction=VAR
-                                 WhseShipmentMDE_LC@5079200 : Codeunit 5407678;
-                               BEGIN
-                                 WhseShipmentMDE_LC.ShowWarehouseEntriesForWhseShipment("No.","Item No.","Variant Code","Location Code");
                                END;
                                 }
     }
@@ -162,18 +149,6 @@
                 SourceExpr="Shelf No.";
                 Visible=FALSE }
 
-    { 5079203;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079200;2;Field     ;
-                SourceExpr=Size }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Menge an, die geliefert wurde.;
                            ENU=Specifies the quantity that was shipped.];
@@ -185,18 +160,6 @@
                            ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Unit of Measure Code" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Unit Price" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Line Discount %" }
-
-    { 5079205;2;Field     ;
-                SourceExpr=Amount }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Amount (LCY)" }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Versandanweisung für die gebuchte Warenausgangszeile an.;
@@ -229,9 +192,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

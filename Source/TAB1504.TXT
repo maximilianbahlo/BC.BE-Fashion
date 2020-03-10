@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,7 +28,8 @@
              BEGIN
                WorkflowTableRelationValue.SETRANGE("Workflow Step Instance ID",ID);
                WorkflowTableRelationValue.SETRANGE("Workflow Code","Workflow Code");
-               WorkflowTableRelationValue.DELETEALL(TRUE);
+               IF NOT WorkflowTableRelationValue.ISEMPTY THEN
+                 WorkflowTableRelationValue.DELETEALL;
                DeleteStepInstanceRules;
              END;
 
@@ -102,6 +103,9 @@
   KEYS
   {
     {    ;ID,Workflow Code,Workflow Step ID       ;Clustered=Yes }
+    {    ;Sequence No.                             }
+    {    ;Workflow Code,ID,Workflow Step ID        }
+    {    ;Function Name                            }
   }
   FIELDGROUPS
   {
@@ -226,8 +230,8 @@
     VAR
       WorkflowRule@1000 : Record 1524;
     BEGIN
-      FindWorkflowRules(WorkflowRule);
-      WorkflowRule.DELETEALL;
+      IF FindWorkflowRules(WorkflowRule) THEN
+        WorkflowRule.DELETEALL;
     END;
 
     [External]

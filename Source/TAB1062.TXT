@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 1062=rimd;
     CaptionML=[DEU=Argument in Zahlungsberichterstellung;
                ENU=Payment Reporting Argument];
   }
@@ -71,6 +72,13 @@
       MODIFY;
     END;
 
+    [TryFunction]
+    [External]
+    PROCEDURE TrySetTargetURL@7(ServiceURL@1000 : Text);
+    BEGIN
+      SetTargetURL(ServiceURL);
+    END;
+
     [External]
     PROCEDURE GetCurrencyCode@5(CurrencyCode@1000 : Code[10]) : Code[10];
     VAR
@@ -102,16 +110,19 @@
       EXIT(PaymentServiceID::WorldPay);
     END;
 
+    [External]
     PROCEDURE GetPayPalLogoFile@4() : Text;
     BEGIN
       EXIT('Payment service - PayPal-logo.png');
     END;
 
+    [External]
     PROCEDURE GetMSWalletLogoFile@3() : Text;
     BEGIN
       EXIT('Payment service - Microsoft-logo.png');
     END;
 
+    [External]
     PROCEDURE GetWorldPayLogoFile@1() : Text;
     BEGIN
       EXIT('Payment service - WorldPay-logo.png');

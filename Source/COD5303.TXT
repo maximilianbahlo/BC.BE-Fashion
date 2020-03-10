@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,8 @@
       Text100@1010 : TextConst 'DEU=Ein gelöschter Outlook-Eintrag kann nicht synchronisiert werden, weil beim Verarbeiten des %1-Eintrag ein Konflikt aufgetreten ist.;ENU=A deleted Outlook item cannot be synchronized because a conflict has occurred when processing the %1 entity.';
       Text101@1011 : TextConst 'DEU=Ein Outlook-Eintrag aus der %1-Einheit kann nicht synchronisiert werden, weil das Löschen der %2-Sammlung dieser Einheit nicht unterstützt wird. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=An Outlook item from the %1 entity cannot be synchronized because the deleting of the %2 collection of this entity is not supported. Try again later and if the problem persists contact your system administrator.';
 
-    PROCEDURE ProcessItem@8(OSynchUserSetup@1000 : Record 5305;EntityRecID@1001 : RecordID;VAR ErrorLogXMLWriter@1004 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";StartSynchTime@1002 : DateTime);
+    [Internal]
+    PROCEDURE ProcessItem@8(OSynchUserSetup@1000 : Record 5305;EntityRecID@1001 : RecordID;VAR ErrorLogXMLWriter@1004 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";StartSynchTime@1002 : DateTime);
     VAR
       EntityRecRef@1003 : RecordRef;
       Container@1005 : Text;
@@ -77,6 +78,7 @@
       ProcessTask(EntityRecRef);
     END;
 
+    [External]
     PROCEDURE ProcessCollectionElements@11(VAR CollectionElementsBuffer@1001 : Record 5302;OSynchEntityElement@1000 : Record 5301;EntityRecID@1004 : RecordID);
     VAR
       EntityRecRef@1005 : RecordRef;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,9 @@
     { 2   ;1   ;Group     ;
                 CaptionML=[DEU=Allgemein;
                            ENU=General];
-                GroupType=Group }
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie aus, auf welchem Gegenkonto die Zahlung registriert und welche Buch.-Blattvorlage dazu verwendet werden soll.;
+                                     ENU=Select which balancing account you want to register the payment to, as well as which journal template to use.] }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Buch.-Blattvorlage an, auf der das Fenster "Zahlungsregistrierung" basiert.;

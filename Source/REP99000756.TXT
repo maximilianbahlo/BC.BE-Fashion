@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -108,9 +108,7 @@
                DataItemTable=Table99000764;
                DataItemTableView=SORTING(Routing No.,Version Code,Operation No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 ProdTotalCost);
-
+                               CLEAR(ProdTotalCost);
                                SETRANGE("Version Code",RtngVersionCode);
 
                                InRouting := TRUE;
@@ -200,7 +198,7 @@
                                IF Item."Production BOM No." = '' THEN
                                  CurrReport.BREAK;
 
-                               CurrReport.CREATETOTALS(CostTotal);
+                               CLEAR(CostTotal);
                                Level := 1;
 
                                ProdBOMHeader.GET(PBOMNoList[Level]);
@@ -300,7 +298,6 @@
                SourceExpr=FORMAT(ProdBOMLine[Level].Type) }
 
     { 21  ;3   ;Column  ;ProdBOMLineLevelNo  ;
-               DecimalPlaces=0:5;
                SourceExpr=ProdBOMLine[Level]."No." }
 
     { 22  ;3   ;Column  ;ProdBOMLineLevelDesc;

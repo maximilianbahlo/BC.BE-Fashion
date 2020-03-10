@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,12 +13,12 @@
                ENU=Manage Flows];
     ApplicationArea=#Suite;
     LinksAllowed=No;
-    SourceTable=Table467;
     UsageCategory=Lists;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Konfiguration;
                                 ENU=New,Process,Report,Configuration];
     OnOpenPage=BEGIN
-                 IF FlowServiceManagement.IsPPE THEN BEGIN
+                 IsPPE := FlowServiceManagement.IsPPE;
+                 IF IsPPE THEN BEGIN
                    ShowErrorMessage(FlowServiceManagement.GetFlowPPEError);
                    EXIT;
                  END;
@@ -68,6 +68,7 @@
                                  ENU=View and configure Flows on the Flow website.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=NOT IsPPE;
                       PromotedIsBig=Yes;
                       Image=Flow;
                       PromotedCategory=Process;
@@ -84,6 +85,7 @@
                                  ENU=Select your Flow environment.];
                       ApplicationArea=#Basic,#Suite;
                       Promoted=Yes;
+                      Visible=NOT IsPPE;
                       PromotedIsBig=Yes;
                       Image=CheckList;
                       PromotedCategory=Category4;
@@ -124,6 +126,7 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 6316;
                       Promoted=Yes;
+                      Visible=NOT IsPPE;
                       PromotedIsBig=Yes;
                       Image=Setup;
                       PromotedCategory=Category4;
@@ -177,6 +180,7 @@
       AddInReady@1005 : Boolean;
       EnvironmentNameText@1006 : Text;
       IsSaaS@1007 : Boolean;
+      IsPPE@1008 : Boolean;
 
     LOCAL PROCEDURE Initialize@1();
     BEGIN

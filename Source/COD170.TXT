@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,10 +19,13 @@
       GetSalesRecurringLinesQst@1003 : TextConst '@@@=%1 - customer number;DEU=Wiederkehrende Verkaufszeilen sind für Debitor %1 vorhanden. Möchten Sie sie in diesen Beleg einfügen?;ENU=Recurring sales lines exist for customer %1. Do you want to insert them on this document?';
       GetPurchRecurringLinesQst@1000 : TextConst '@@@=%1 - vendor number;DEU=Wiederkehrende Einkaufszeilen sind für Kreditor %1 vorhanden. Möchten Sie sie in diesen Beleg einfügen?;ENU=Recurring purchase lines exist for vendor %1. Do you want to insert them on this document?';
 
+    [External]
     PROCEDURE GetSalesRecurringLines@3(SalesHeader@1000 : Record 36);
     VAR
       StandardCustomerSalesCode@1002 : Record 172;
     BEGIN
+      OnBeforeGetSalesRecurringLines(SalesHeader);
+
       StandardCustomerSalesCode.SetFilterByAutomaticAndAlwaysAskCodes(SalesHeader);
       StandardCustomerSalesCode.SETRANGE("Customer No.",SalesHeader."Sell-to Customer No.");
       StandardCustomerSalesCode.FINDFIRST;
@@ -34,10 +37,13 @@
         StandardCustomerSalesCode.InsertSalesLines(SalesHeader);
     END;
 
+    [External]
     PROCEDURE GetPurchRecurringLines@4(PurchHeader@1010 : Record 38);
     VAR
       StandardVendorPurchaseCode@1012 : Record 175;
     BEGIN
+      OnBeforeGetPurchRecurringLines(PurchHeader);
+
       StandardVendorPurchaseCode.SetFilterByAutomaticAndAlwaysAskCodes(PurchHeader);
       StandardVendorPurchaseCode.SETRANGE("Vendor No.",PurchHeader."Buy-from Vendor No.");
       StandardVendorPurchaseCode.FINDFIRST;
@@ -67,18 +73,21 @@
       EXIT(PurchaseLine.ISEMPTY);
     END;
 
+    [External]
     PROCEDURE CheckShowSalesRecurringLinesNotification@2(VAR SalesHeader@1000 : Record 36);
     BEGIN
       IF CanGetSalesRecurringLines(SalesHeader) THEN
         ShowGetSalesRecurringLinesNotification(SalesHeader);
     END;
 
+    [External]
     PROCEDURE CheckShowPurchRecurringLinesNotification@11(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
       IF CanGetPurchRecurringLines(PurchaseHeader) THEN
         ShowGetPurchRecurringLinesNotification(PurchaseHeader);
     END;
 
+    [External]
     PROCEDURE ShowGetSalesRecurringLinesNotification@7(SalesHeader@1001 : Record 36);
     VAR
       NotificationLifecycleMgt@1002 : Codeunit 1511;
@@ -95,6 +104,7 @@
         StandardCodesExistNotification,SalesHeader.RECORDID,GetSalesRecurringLinesNotificationId);
     END;
 
+    [External]
     PROCEDURE ShowGetPurchRecurringLinesNotification@12(PurchHeader@1001 : Record 38);
     VAR
       NotificationLifecycleMgt@1002 : Codeunit 1511;
@@ -111,16 +121,19 @@
         StandardCodesExistNotification,PurchHeader.RECORDID,GetPurchRecurringLinesNotificationId);
     END;
 
+    [External]
     PROCEDURE GetSalesRecurringLinesNotificationId@18() : GUID;
     BEGIN
       EXIT('5FBC61D4-9344-4BA4-A977-5C0E3A8E3BB9');
     END;
 
+    [External]
     PROCEDURE GetPurchRecurringLinesNotificationId@1() : GUID;
     BEGIN
       EXIT('4C35449A-FA4C-4BA2-9982-3F9D08529052');
     END;
 
+    [External]
     PROCEDURE GetSalesRecurringLinesFromNotification@20(Notification@1000 : Notification);
     VAR
       SalesHeader@1001 : Record 36;
@@ -137,6 +150,7 @@
       GetSalesRecurringLines(SalesHeader);
     END;
 
+    [External]
     PROCEDURE GetPurchRecurringLinesFromNotification@10(Notification@1000 : Notification);
     VAR
       PurchHeader@1001 : Record 38;
@@ -197,6 +211,16 @@
       StandardVendorPurchaseCode.SetFilterByAutomaticAndAlwaysAskCodes(PurchHeader);
       StandardVendorPurchaseCode.SETRANGE("Vendor No.",PurchHeader."Buy-from Vendor No.");
       EXIT(NOT StandardVendorPurchaseCode.ISEMPTY);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetPurchRecurringLines@14(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSalesRecurringLines@8(VAR SalesHeader@1000 : Record 36);
+    BEGIN
     END;
 
     BEGIN

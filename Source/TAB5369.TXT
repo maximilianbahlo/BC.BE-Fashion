@@ -1,0 +1,229 @@
+﻿OBJECT Table 5369 CRM Appmodule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    TableType=CRM;
+    ExternalName=appmodule;
+    CaptionML=[DEU=Modellgesteuerte App;
+               ENU=Model-driven App];
+    Description=A role-based, modular business app that provides task-based functionality for a particular area of work.;
+  }
+  FIELDS
+  {
+    { 1   ;   ;AppModuleId         ;GUID          ;ExternalName=appmoduleid;
+                                                   ExternalType=Uniqueidentifier;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=AppModuleId;
+                                                              ENU=AppModuleId];
+                                                   Description=Unique identifier for entity instances }
+    { 2   ;   ;Name                ;Text100       ;ExternalName=name;
+                                                   ExternalType=String;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Description=Name of App Module }
+    { 3   ;   ;Description         ;Text250       ;ExternalName=description;
+                                                   ExternalType=String;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Description=Description for entity }
+    { 4   ;   ;VersionNumber       ;BigInteger    ;ExternalName=versionnumber;
+                                                   ExternalType=BigInt;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Versionsnummer;
+                                                              ENU=VersionNumber] }
+    { 5   ;   ;FormFactor          ;Integer       ;ExternalName=formfactor;
+                                                   ExternalType=Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Formfaktor;
+                                                              ENU=Form Factor];
+                                                   MinValue=1;
+                                                   MaxValue=8;
+                                                   Description=Form Factor }
+    { 6   ;   ;ComponentState      ;Option        ;InitValue=[ ];
+                                                   ExternalName=componentstate;
+                                                   ExternalType=Picklist;
+                                                   ExternalAccess=Read;
+                                                   OptionOrdinalValues=[-1;0;1;2;3];
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Komponentenstatus;
+                                                              ENU=Component State];
+                                                   OptionCaptionML=[DEU=" ,Veröffentlicht,Nicht veröffentlicht,Gelöscht,Gelöscht und nicht veröffentlicht";
+                                                                    ENU=" ,Published,Unpublished,Deleted,Deleted Unpublished"];
+                                                   OptionString=[ ,Published,Unpublished,Deleted,DeletedUnpublished];
+                                                   Description=For internal use only }
+    { 7   ;   ;IntroducedVersion   ;Text100       ;ExternalName=introducedversion;
+                                                   ExternalType=String;
+                                                   ExternalAccess=Insert;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Eingeführte Version;
+                                                              ENU=Introduced Version];
+                                                   Description=Version in which the similarity rule is introduced. }
+    { 8   ;   ;SolutionId          ;GUID          ;ExternalName=solutionid;
+                                                   ExternalType=Uniqueidentifier;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lösung;
+                                                              ENU=Solution];
+                                                   Description=Unique identifier of the associated solution. }
+    { 9   ;   ;CreatedOn           ;DateTime      ;ExternalName=createdon;
+                                                   ExternalType=DateTime;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Erstellt am;
+                                                              ENU=Created On];
+                                                   Description=Date and time when the record was created. }
+    { 10  ;   ;ModifiedOn          ;DateTime      ;ExternalName=modifiedon;
+                                                   ExternalType=DateTime;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geändert am;
+                                                              ENU=Modified On];
+                                                   Description=Date and time when the record was modified. }
+    { 11  ;   ;OverwriteTime       ;DateTime      ;ExternalName=overwritetime;
+                                                   ExternalType=DateTime;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Überschreibungszeit;
+                                                              ENU=Overwrite Time];
+                                                   Description=Internal use only }
+    { 12  ;   ;IsManaged           ;Boolean       ;ExternalName=ismanaged;
+                                                   ExternalType=Boolean;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=IsManaged;
+                                                              ENU=IsManaged];
+                                                   Description=Is Managed }
+    { 13  ;   ;AppModuleVersion    ;Text48        ;ExternalName=appmoduleversion;
+                                                   ExternalType=String;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=App-Modulversion;
+                                                              ENU=App Module Version];
+                                                   Description=App Module Version }
+    { 14  ;   ;IsFeatured          ;Boolean       ;ExternalName=isfeatured;
+                                                   ExternalType=Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=IsFeatured;
+                                                              ENU=IsFeatured];
+                                                   Description=Is Featured }
+    { 15  ;   ;IsDefault           ;Boolean       ;ExternalName=isdefault;
+                                                   ExternalType=Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ist Standard;
+                                                              ENU=Is Default];
+                                                   Description=Is Default }
+    { 16  ;   ;AppModuleXmlManaged ;BLOB          ;ExternalName=appmodulexmlmanaged;
+                                                   ExternalType=Memo;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=AppModuleXmlManaged;
+                                                              ENU=AppModuleXmlManaged];
+                                                   Description=App Module Xml Managed;
+                                                   SubType=Memo }
+    { 17  ;   ;PublishedOn         ;DateTime      ;ExternalName=publishedon;
+                                                   ExternalType=DateTime;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Veröffentlicht am;
+                                                              ENU=Published On];
+                                                   Description=Date and time when the record was published. }
+    { 18  ;   ;URL                 ;Text200       ;ExternalName=url;
+                                                   ExternalType=String;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=URL;
+                                                              ENU=URL];
+                                                   Description=Contains URL }
+    { 19  ;   ;AppModuleIdUnique   ;GUID          ;ExternalName=appmoduleidunique;
+                                                   ExternalType=Uniqueidentifier;
+                                                   ExternalAccess=Insert;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Eindeutige App-Modul-ID;
+                                                              ENU=App Module Unique Id];
+                                                   Description=Unique identifier of the App Module used when synchronizing customizations for the Microsoft Dynamics 365 client for Outlook }
+    { 20  ;   ;ImportSequenceNumber;Integer       ;ExternalName=importsequencenumber;
+                                                   ExternalType=Integer;
+                                                   ExternalAccess=Insert;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Laufende Importnummer;
+                                                              ENU=Import Sequence Number];
+                                                   Description=Unique identifier of the data import or data migration that created this record. }
+    { 21  ;   ;OverriddenCreatedOn ;DateTime      ;ExternalName=overriddencreatedon;
+                                                   ExternalType=DateTime;
+                                                   ExternalAccess=Insert;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz erstellt am;
+                                                              ENU=Record Created On];
+                                                   Description=Date and time that the record was migrated. }
+    { 22  ;   ;WebResourceId       ;GUID          ;ExternalName=webresourceid;
+                                                   ExternalType=Uniqueidentifier;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Webressourcen-ID;
+                                                              ENU=Web Resource Id];
+                                                   Description=Unique identifier of the Web Resource }
+    { 23  ;   ;ConfigXML           ;BLOB          ;ExternalName=configxml;
+                                                   ExternalType=Memo;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ConfigXML;
+                                                              ENU=ConfigXML];
+                                                   Description=Contains configuration XML;
+                                                   SubType=Memo }
+    { 24  ;   ;ClientType          ;Integer       ;ExternalName=clienttype;
+                                                   ExternalType=Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Clientart;
+                                                              ENU=Client Type];
+                                                   MinValue=1;
+                                                   MaxValue=31;
+                                                   Description=Client Type such as Web or UCI }
+    { 25  ;   ;UniqueName          ;Text100       ;ExternalName=uniquename;
+                                                   ExternalType=String;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Eindeutiger Name;
+                                                              ENU=Unique Name];
+                                                   Description=Unique Name of App Module }
+    { 26  ;   ;WelcomePageId       ;GUID          ;ExternalName=welcomepageid;
+                                                   ExternalType=Uniqueidentifier;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Begrüßungsseiten-ID;
+                                                              ENU=Welcome Page Id];
+                                                   Description=Unique identifier of the Web Resource as Welcome Page Id }
+    { 27  ;   ;Descriptor          ;Text250       ;ExternalName=descriptor;
+                                                   ExternalType=String;
+                                                   ExternalAccess=Read;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Deskriptor;
+                                                              ENU=Descriptor];
+                                                   Description=App Module Descriptor }
+    { 28  ;   ;EventHandlers       ;Text250       ;ExternalName=eventhandlers;
+                                                   ExternalType=String;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ereignishandler;
+                                                              ENU=Event Handlers];
+                                                   Description=App Module Event Handlers }
+  }
+  KEYS
+  {
+    {    ;AppModuleId                             ;Clustered=Yes }
+    {    ;Name                                     }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Name                                     }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Dynamics CRM Version: 9.1.0.853
+    }
+    END.
+  }
+}
+

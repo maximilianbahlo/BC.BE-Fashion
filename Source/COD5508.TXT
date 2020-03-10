@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -292,6 +292,7 @@
       SalesCrMemoEntityBuffer.SetIsRenameAllowed(IsRenameAllowed);
     END;
 
+    [External]
     PROCEDURE PropagateOnInsert@15(VAR SalesCrMemoEntityBuffer@1000 : Record 5507;VAR TempFieldBuffer@1003 : TEMPORARY Record 8450);
     VAR
       SalesHeader@1001 : Record 36;
@@ -321,6 +322,7 @@
       SalesCrMemoEntityBuffer.FIND;
     END;
 
+    [External]
     PROCEDURE PropagateOnModify@16(VAR SalesCrMemoEntityBuffer@1000 : Record 5507;VAR TempFieldBuffer@1004 : TEMPORARY Record 8450);
     VAR
       SalesHeader@1001 : Record 36;
@@ -348,6 +350,7 @@
         TargetRecordRef.INSERT(TRUE);
     END;
 
+    [External]
     PROCEDURE PropagateOnDelete@17(VAR SalesCrMemoEntityBuffer@1000 : Record 5507);
     VAR
       SalesCrMemoHeader@1001 : Record 114;
@@ -367,6 +370,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateBufferTableRecords@35();
     VAR
       SalesHeader@1000 : Record 36;
@@ -716,6 +720,7 @@
       IntegrationManagement.InsertUpdateIntegrationRecord(SalesCrMemoHeaderRecordRef,CURRENTDATETIME);
     END;
 
+    [External]
     PROCEDURE RedistributeCreditMemoDiscounts@31(VAR SalesCrMemoEntityBuffer@1002 : Record 5507);
     VAR
       SalesLine@1001 : Record 37;
@@ -732,6 +737,7 @@
       SalesCrMemoEntityBuffer.FIND;
     END;
 
+    [External]
     PROCEDURE LoadLines@1(VAR SalesInvoiceLineAggregate@1000 : Record 5476;DocumentIdFilter@1007 : Text);
     VAR
       SalesCrMemoEntityBuffer@1004 : Record 5507;
@@ -760,6 +766,8 @@
         REPEAT
           CLEAR(SalesInvoiceLineAggregate);
           SalesInvoiceLineAggregate.TRANSFERFIELDS(SalesCrMemoLine,TRUE);
+          SalesInvoiceLineAggregate.Id :=
+            SalesInvoiceAggregator.GetIdFromDocumentIdAndSequence(SalesCrMemoEntityBuffer.Id,SalesCrMemoLine."Line No.");
           SalesInvoiceLineAggregate."Document Id" := SalesCrMemoEntityBuffer.Id;
           SalesInvoiceAggregator.SetTaxGroupIdAndCode(
             SalesInvoiceLineAggregate,
@@ -798,6 +806,7 @@
         SalesInvoiceLineAggregate,SalesLine,SalesCrMemoEntityBuffer.Id,SalesCrMemoEntityBuffer."Prices Including VAT");
     END;
 
+    [External]
     PROCEDURE PropagateInsertLine@7(VAR SalesInvoiceLineAggregate@1000 : Record 5476;VAR TempFieldBuffer@1005 : TEMPORARY Record 8450);
     VAR
       SalesCrMemoEntityBuffer@1001 : Record 5507;
@@ -831,6 +840,7 @@
       TransferFromSalesLine(SalesInvoiceLineAggregate,SalesLine,SalesCrMemoEntityBuffer);
     END;
 
+    [External]
     PROCEDURE PropagateModifyLine@24(VAR SalesInvoiceLineAggregate@1000 : Record 5476;VAR TempFieldBuffer@1004 : TEMPORARY Record 8450);
     VAR
       SalesCrMemoEntityBuffer@1001 : Record 5507;
@@ -851,6 +861,7 @@
       TransferFromSalesLine(SalesInvoiceLineAggregate,SalesLine,SalesCrMemoEntityBuffer);
     END;
 
+    [External]
     PROCEDURE PropagateDeleteLine@6(VAR SalesInvoiceLineAggregate@1000 : Record 5476);
     VAR
       SalesCrMemoEntityBuffer@1003 : Record 5507;
@@ -883,6 +894,9 @@
       SearchSalesCrMemoEntityBuffer.COPY(SalesCrMemoEntityBuffer);
       IF SearchSalesCrMemoEntityBuffer.NEXT <> 0 THEN
         ERROR(MultipleDocumentsFoundForIdErr);
+
+      IF SalesCrMemoEntityBuffer.Posted THEN
+        ERROR(CannotModifyPostedCrMemoErr);
     END;
 
     LOCAL PROCEDURE UpdateCompletelyShipped@61(VAR SalesLine@1000 : Record 37);

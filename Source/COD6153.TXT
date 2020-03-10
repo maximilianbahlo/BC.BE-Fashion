@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,19 +21,29 @@
       APIWebhookCategoryLbl@1001 : TextConst '@@@={Locked};DEU=AL API Webhook;ENU=AL API Webhook';
       JobQueueCategoryCodeLbl@1015 : TextConst '@@@={Locked};DEU=APIWEBHOOK;ENU=APIWEBHOOK';
       JobQueueCategoryDescLbl@1016 : TextConst 'DEU=API-Webhook-Benachrichtigungen senden;ENU=Send API Webhook Notifications';
-      CreateNotificationMsg@1002 : TextConst '@@@={Locked};DEU=Create new notification.;ENU=Create new notification.';
-      CannotCreateNotificationErr@1017 : TextConst '@@@={Locked};DEU=Cannot create new notification.;ENU=Cannot create new notification.';
+      CreateNotificationMsg@1002 : TextConst '@@@={Locked};DEU=Create new notification. Subscription expiration time: %1. Source table: %2. Last modified time: %3. Change type: %4. Notification ID: %5.;ENU=Create new notification. Subscription expiration time: %1. Source table: %2. Last modified time: %3. Change type: %4. Notification ID: %5.';
+      CannotCreateNotificationErr@1017 : TextConst '@@@={Locked};DEU=Cannot create new notification. Subscription expiration time: %1. Source table: %2. Last modified time: %3. Change type: %4.;ENU=Cannot create new notification. Subscription expiration time: %1. Source table: %2. Last modified time: %3. Change type: %4.';
+      FilterMatchingMsg@1021 : TextConst '@@@={Locked};DEU=The record in table %1 is matching the filter in %2 %3.;ENU=The record in table %1 is matching the filter in %2 %3.';
+      FilterMismatchingMsg@1020 : TextConst '@@@={Locked};DEU=The record in table %1 is mismatching the filter in %2 %3.;ENU=The record in table %1 is mismatching the filter in %2 %3.';
+      DeleteSubscriptionMsg@1019 : TextConst '@@@={Locked};DEU=Delete subscription. Subscription expiration time: %1. Source table: %2.;ENU=Delete subscription. Subscription expiration time: %1. Source table: %2.';
       DeleteObsoleteOrUnsupportedSubscriptionMsg@1004 : TextConst '@@@={Locked};DEU=Delete subscription for an obsolete or unsupported entity.;ENU=Delete subscription for an obsolete or unsupported entity.';
       UnsupportedFieldTypeErr@1007 : TextConst '@@@={Locked};DEU=The %1 field in the %2 table is of an unsupported type.;ENU=The %1 field in the %2 table is of an unsupported type.';
       ChangeTypeOption@1006 : 'Created,Updated,Deleted,Collection';
       CachedApiSubscriptionEnabled@1023 : Boolean;
-      CannotFindEntityErr@1000 : TextConst '@@@={Locked};DEU=Cannot find entity.;ENU=Cannot find entity.';
-      TemporarySourceTableErr@1009 : TextConst '@@@={Locked};DEU=No support for entities with a temporary source table (table %1).;ENU=No support for entities with a temporary source table (table %1).';
-      CompositeEntityKeyErr@1003 : TextConst '@@@={Locked};DEU=No support for entities with a composite key (fields: %1, table: %2).;ENU=No support for entities with a composite key (fields: %1, table: %2).';
-      IncorrectEntityKeyErr@1018 : TextConst '@@@={Locked};DEU=Incorrect entity key (fields: %1, table: %2).;ENU=Incorrect entity key (fields: %1, table: %2).';
-      JobModifiedMsg@1014 : TextConst '@@@={Locked};DEU=The job has been modified from outside.;ENU=The job has been modified from outside.';
-      RecreateJobMsg@1013 : TextConst '@@@={Locked};DEU=Re-create API Webhook Notification job with correct parameters.;ENU=Re-create API Webhook Notification job with correct parameters.';
+      FindingEntityMsg@1022 : TextConst '@@@={Locked};DEU=Finding entity for subscription. Subscription expiration time: %1. Source table: %2.;ENU=Finding entity for subscription. Subscription expiration time: %1. Source table: %2.';
+      CannotFindEntityErr@1000 : TextConst '@@@={Locked};DEU=Cannot find entity. Table: %1.;ENU=Cannot find entity. Table: %1.';
+      TemporarySourceTableErr@1009 : TextConst '@@@={Locked};DEU=No support for entities with a temporary source table. Table: %1.;ENU=No support for entities with a temporary source table. Table: %1.';
+      CompositeEntityKeyErr@1003 : TextConst '@@@={Locked};DEU=No support for entities with a composite key. Fields: %1. Table: %2.;ENU=No support for entities with a composite key. Fields: %1. Table: %2.';
+      IncorrectEntityKeyErr@1018 : TextConst '@@@={Locked};DEU=Incorrect entity key. Fields: %1. Table: %2.;ENU=Incorrect entity key. Fields: %1. Table: %2.';
+      ScheduleJobMsg@1024 : TextConst '@@@={Locked};DEU=Schedule job. Processing time: %1. Earliest start time: %2.;ENU=Schedule job. Processing time: %1. Earliest start time: %2.';
+      ReadyJobExistsMsg@1027 : TextConst '@@@={Locked};DEU=Ready job exists. Earliest start time: %1.;ENU=Ready job exists. Earliest start time: %1.';
+      CreateJobCategoryMsg@1012 : TextConst '@@@={Locked};DEU=Create new job category.;ENU=Create new job category.';
+      CreateJobMsg@1011 : TextConst '@@@={Locked};DEU=Create new job. Earliest start time: %1.;ENU=Create new job. Earliest start time: %1.';
       UseCachedApiSubscriptionEnabled@1005 : Boolean;
+      TooManyJobsMsg@1013 : TextConst '@@@={Locked};DEU=New job is not created. Count of jobs cannot exceed %1.;ENU=New job is not created. Count of jobs cannot exceed %1.';
+      FieldTok@1030 : TextConst '@@@={Locked};DEU=Field;ENU=Field';
+      EqConstTok@1029 : TextConst '@@@={Locked};DEU="=CONST(";ENU="=CONST("';
+      EqFilterTok@1028 : TextConst '@@@={Locked};DEU="=FILTER(";ENU="=FILTER("';
 
     PROCEDURE OnDatabaseInsert@2(VAR RecRef@1000 : RecordRef);
     BEGIN
@@ -59,6 +69,7 @@
     VAR
       APIWebhookSubscription@1000 : Record 2000000095;
       ScheduleJobQueue@1003 : Boolean;
+      EarliestStartDateTime@1002 : DateTime;
     BEGIN
       IF RecRef.ISTEMPORARY THEN
         EXIT;
@@ -71,8 +82,10 @@
           ScheduleJobQueue := TRUE;
       UNTIL APIWebhookSubscription.NEXT = 0;
 
-      IF ScheduleJobQueue THEN
-        ScheduleJob;
+      IF ScheduleJobQueue THEN BEGIN
+        EarliestStartDateTime := CURRENTDATETIME + GetDelayTime;
+        ScheduleJob(EarliestStartDateTime);
+      END;
     END;
 
     LOCAL PROCEDURE ProcessSubscription@13(VAR RecRef@1000 : RecordRef;VAR APIWebhookSubscription@1001 : Record 2000000095;ChangeType@1003 : Option) : Boolean;
@@ -80,9 +93,8 @@
       ApiWebhookEntity@1002 : Record 2000000097;
     BEGIN
       IF NOT GetEntity(APIWebhookSubscription,ApiWebhookEntity) THEN BEGIN
-        DeleteSubscription(APIWebhookSubscription);
-        SENDTRACETAG('000024M',APIWebhookCategoryLbl,VERBOSITY::Normal,
-          DeleteObsoleteOrUnsupportedSubscriptionMsg,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG('000024M',APIWebhookCategoryLbl,VERBOSITY::Warning,DeleteObsoleteOrUnsupportedSubscriptionMsg,
+          DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
       END;
 
@@ -96,6 +108,7 @@
     VAR
       APIWebhookSubscription@1000 : Record 2000000095;
       ScheduleJobQueue@1003 : Boolean;
+      EarliestStartDateTime@1004 : DateTime;
     BEGIN
       IF RecRef.ISTEMPORARY THEN
         EXIT;
@@ -108,8 +121,10 @@
           ScheduleJobQueue := TRUE;
       UNTIL APIWebhookSubscription.NEXT = 0;
 
-      IF ScheduleJobQueue THEN
-        ScheduleJob;
+      IF ScheduleJobQueue THEN BEGIN
+        EarliestStartDateTime := CURRENTDATETIME + GetDelayTime;
+        ScheduleJob(EarliestStartDateTime);
+      END;
     END;
 
     LOCAL PROCEDURE ProcessSubscriptionOnRename@19(VAR RecRef@1000 : RecordRef;VAR xRecRef@1004 : RecordRef;VAR APIWebhookSubscription@1001 : Record 2000000095) : Boolean;
@@ -119,9 +134,8 @@
       RegisteredNotificationCreated@1006 : Boolean;
     BEGIN
       IF NOT GetEntity(APIWebhookSubscription,ApiWebhookEntity) THEN BEGIN
-        DeleteSubscription(APIWebhookSubscription);
-        SENDTRACETAG('000024N',APIWebhookCategoryLbl,VERBOSITY::Normal,
-          DeleteObsoleteOrUnsupportedSubscriptionMsg,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG('000024N',APIWebhookCategoryLbl,VERBOSITY::Warning,DeleteObsoleteOrUnsupportedSubscriptionMsg,
+          DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
       END;
 
@@ -151,7 +165,7 @@
       APIWebhookSubscription.SETFILTER("Expiration Date Time",'>%1',CURRENTDATETIME);
       APIWebhookSubscription.SETFILTER("Company Name",'%1|%2',COMPANYNAME,'');
       APIWebhookSubscription.SETRANGE("Source Table Id",TableId);
-      EXIT(APIWebhookSubscription.FINDSET(TRUE));
+      EXIT(APIWebhookSubscription.FINDSET);
     END;
 
     [EventSubscriber(Codeunit,5150,OnEnabledDatabaseTriggersSetup)]
@@ -173,24 +187,28 @@
 
     PROCEDURE GetEntity@14(VAR APIWebhookSubscription@1000 : Record 2000000095;VAR ApiWebhookEntity@1002 : Record 2000000097) : Boolean;
     BEGIN
+      SENDTRACETAG('00006ZN',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(FindingEntityMsg,DateTimeToString(APIWebhookSubscription."Expiration Date Time"),
+          APIWebhookSubscription."Source Table Id"),
+        DATACLASSIFICATION::SystemMetadata);
       ApiWebhookEntity.SETRANGE(Publisher,APIWebhookSubscription."Entity Publisher");
       ApiWebhookEntity.SETRANGE(Group,APIWebhookSubscription."Entity Group");
       ApiWebhookEntity.SETRANGE(Version,APIWebhookSubscription."Entity Version");
       ApiWebhookEntity.SETRANGE(Name,APIWebhookSubscription."Entity Set Name");
       ApiWebhookEntity.SETRANGE("Table No.",APIWebhookSubscription."Source Table Id");
       IF NOT ApiWebhookEntity.FINDFIRST THEN BEGIN
-        SENDTRACETAG('000029S',APIWebhookCategoryLbl,VERBOSITY::Normal,
-          CannotFindEntityErr,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG('000029S',APIWebhookCategoryLbl,VERBOSITY::Warning,
+          STRSUBSTNO(CannotFindEntityErr,APIWebhookSubscription."Source Table Id"),DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
       END;
       IF ApiWebhookEntity."Table Temporary" THEN BEGIN
-        SENDTRACETAG('000029T',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        SENDTRACETAG('000029T',APIWebhookCategoryLbl,VERBOSITY::Warning,
           STRSUBSTNO(TemporarySourceTableErr,ApiWebhookEntity."Table No."),
           DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
       END;
       IF STRPOS(ApiWebhookEntity."Key Fields",',') > 0 THEN BEGIN
-        SENDTRACETAG('000029U',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        SENDTRACETAG('000029U',APIWebhookCategoryLbl,VERBOSITY::Warning,
           STRSUBSTNO(CompositeEntityKeyErr,ApiWebhookEntity."Key Fields",ApiWebhookEntity."Table No."),
           DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
@@ -200,13 +218,89 @@
 
     LOCAL PROCEDURE CheckTableFilters@93(VAR ApiWebhookEntity@1002 : Record 2000000097;VAR RecRef@1001 : RecordRef) : Boolean;
     VAR
-      FilterRecRef@1010 : RecordRef;
+      TempRecRef@1010 : RecordRef;
       TableFilters@1000 : Text;
     BEGIN
       TableFilters := TypeHelper.GetBlobString(ApiWebhookEntity,ApiWebhookEntity.FIELDNO("Table Filters"));
-      FilterRecRef := RecRef;
-      FilterRecRef.SETVIEW(TableFilters);
-      EXIT(NOT FilterRecRef.ISEMPTY);
+      IF TableFilters <> '' THEN BEGIN
+        TempRecRef.OPEN(RecRef.NUMBER,TRUE);
+        TempRecRef.INIT;
+        CopyPrimaryKeyFields(RecRef,TempRecRef);
+        CopyFilterFields(RecRef,TempRecRef,TableFilters);
+        TempRecRef.INSERT;
+        TempRecRef.SETVIEW(TableFilters);
+        IF TempRecRef.ISEMPTY THEN BEGIN
+          SENDTRACETAG('00006ZO',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(FilterMismatchingMsg,RecRef.NUMBER,ApiWebhookEntity."Object Type",ApiWebhookEntity."Object ID"),
+            DATACLASSIFICATION::SystemMetadata);
+          EXIT(FALSE);
+        END;
+      END;
+      SENDTRACETAG('00006ZP',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(FilterMatchingMsg,RecRef.NUMBER,ApiWebhookEntity."Object Type",ApiWebhookEntity."Object ID"),
+        DATACLASSIFICATION::SystemMetadata);
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CopyPrimaryKeyFields@53(VAR FromRecRef@1012 : RecordRef;VAR ToRecRef@1013 : RecordRef);
+    VAR
+      KeyRef@1001 : KeyRef;
+      FromFieldRef@1017 : FieldRef;
+      I@1006 : Integer;
+    BEGIN
+      KeyRef := FromRecRef.KEYINDEX(1);
+      FOR I := 1 TO KeyRef.FIELDCOUNT DO BEGIN
+        FromFieldRef := KeyRef.FIELDINDEX(I);
+        CopyFieldValue(FromFieldRef,ToRecRef);
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyFilterFields@28(VAR FromRecRef@1012 : RecordRef;VAR ToRecRef@1013 : RecordRef;TableFilters@1001 : Text);
+    VAR
+      FromFieldRef@1017 : FieldRef;
+      RemainingTableFilters@1000 : Text;
+      FieldNoTxt@1002 : Text;
+      FieldNo@1003 : Integer;
+      FieldTokLen@1004 : Integer;
+      Pos@1005 : Integer;
+      EqPos@1008 : Integer;
+      I@1006 : Integer;
+      N@1007 : Integer;
+    BEGIN
+      FieldTokLen := STRLEN(FieldTok);
+      N := STRLEN(TableFilters);
+      RemainingTableFilters := TableFilters;
+      FOR I := 0 TO N DO
+        IF STRLEN(RemainingTableFilters) > 0 THEN BEGIN
+          Pos := STRPOS(RemainingTableFilters,FieldTok);
+          IF Pos > 0 THEN BEGIN
+            RemainingTableFilters := COPYSTR(RemainingTableFilters,Pos + FieldTokLen);
+            EqPos := STRPOS(RemainingTableFilters,EqConstTok);
+            // At least one digit must be before "=" sign
+            IF EqPos < 2 THEN
+              EqPos := STRPOS(RemainingTableFilters,EqFilterTok);
+            // Integer max value is 2,147,483,647 so no more then Text[10]
+            IF (EqPos > 1) AND (EqPos < 12) THEN BEGIN
+              FieldNoTxt := COPYSTR(RemainingTableFilters,1,EqPos - 1);
+              IF EVALUATE(FieldNo,FieldNoTxt) THEN
+                IF FieldNo <= ToRecRef.FIELDCOUNT THEN BEGIN
+                  FromFieldRef := FromRecRef.FIELD(FieldNo);
+                  CopyFieldValue(FromFieldRef,ToRecRef);
+                END;
+            END;
+          END;
+        END ELSE
+          I := N;
+    END;
+
+    LOCAL PROCEDURE CopyFieldValue@60(VAR FromFieldRef@1000 : FieldRef;VAR ToRecordRef@1013 : RecordRef);
+    VAR
+      ToFieldRef@1001 : FieldRef;
+    BEGIN
+      IF FORMAT(FromFieldRef.CLASS) = 'Normal' THEN BEGIN
+        ToFieldRef := ToRecordRef.FIELD(FromFieldRef.NUMBER);
+        ToFieldRef.VALUE := FromFieldRef.VALUE;
+      END;
     END;
 
     PROCEDURE DeleteSubscription@30(VAR APIWebhookSubscription@1000 : Record 2000000095);
@@ -214,6 +308,10 @@
       APIWebhookNotification@1001 : Record 2000000096;
       APIWebhookNotificationAggr@1002 : Record 2000000098;
     BEGIN
+      SENDTRACETAG('00006ZQ',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(DeleteSubscriptionMsg,
+          DateTimeToString(APIWebhookSubscription."Expiration Date Time"),APIWebhookSubscription."Source Table Id"),
+        DATACLASSIFICATION::SystemMetadata);
       APIWebhookNotification.SETRANGE("Subscription ID",APIWebhookSubscription."Subscription Id");
       IF NOT APIWebhookNotification.ISEMPTY THEN
         APIWebhookNotification.DELETEALL(TRUE);
@@ -222,7 +320,7 @@
       IF NOT APIWebhookNotificationAggr.ISEMPTY THEN
         APIWebhookNotificationAggr.DELETEALL(TRUE);
 
-      IF NOT APIWebhookSubscription.DELETE(TRUE) THEN ;
+      IF NOT APIWebhookSubscription.DELETE THEN ;
     END;
 
     LOCAL PROCEDURE RegisterNotification@33(VAR ApiWebhookEntity@1002 : Record 2000000097;VAR APIWebhookSubscription@1000 : Record 2000000095;VAR RecRef@1001 : RecordRef;ChangeType@1005 : Option) : Boolean;
@@ -236,15 +334,27 @@
         APIWebhookNotification."Subscription ID" := APIWebhookSubscription."Subscription Id";
         APIWebhookNotification."Created By User SID" := USERSECURITYID;
         APIWebhookNotification."Change Type" := ChangeType;
-        APIWebhookNotification."Last Modified Date Time" := GetLastModifiedDateTime(RecRef,FieldRef);
+        IF APIWebhookNotification."Change Type" = APIWebhookNotification."Change Type"::Deleted THEN
+          APIWebhookNotification."Last Modified Date Time" := CURRENTDATETIME
+        ELSE
+          APIWebhookNotification."Last Modified Date Time" := GetLastModifiedDateTime(RecRef,FieldRef);
         APIWebhookNotification."Entity Key Value" := COPYSTR(FieldValue,1,MAXSTRLEN(APIWebhookNotification."Entity Key Value"));
         IF APIWebhookNotification.INSERT(TRUE) THEN BEGIN
-          SENDTRACETAG('000024P',APIWebhookCategoryLbl,VERBOSITY::Normal,CreateNotificationMsg,DATACLASSIFICATION::SystemMetadata);
+          SENDTRACETAG('000024P',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(CreateNotificationMsg,
+              DateTimeToString(APIWebhookSubscription."Expiration Date Time"),APIWebhookSubscription."Source Table Id",
+              DateTimeToString(APIWebhookNotification."Last Modified Date Time"),
+              APIWebhookNotification."Change Type",APIWebhookNotification.ID),
+            DATACLASSIFICATION::SystemMetadata);
           EXIT(TRUE);
         END;
       END;
 
-      SENDTRACETAG('000029L',APIWebhookCategoryLbl,VERBOSITY::Error,CannotCreateNotificationErr,DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('000029L',APIWebhookCategoryLbl,VERBOSITY::Error,
+        STRSUBSTNO(CannotCreateNotificationErr,
+          DateTimeToString(APIWebhookSubscription."Expiration Date Time"),APIWebhookSubscription."Source Table Id",
+          DateTimeToString(APIWebhookNotification."Last Modified Date Time"),APIWebhookNotification."Change Type"),
+        DATACLASSIFICATION::SystemMetadata);
       EXIT(FALSE);
     END;
 
@@ -255,7 +365,7 @@
     BEGIN
       IF STRPOS(ApiWebhookEntity."Key Fields",',') > 0 THEN BEGIN
         ErrorMessage := STRSUBSTNO(CompositeEntityKeyErr,ApiWebhookEntity."Key Fields",RecRef.NUMBER);
-        SENDTRACETAG('000029M',APIWebhookCategoryLbl,VERBOSITY::Error,ErrorMessage,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG('000029M',APIWebhookCategoryLbl,VERBOSITY::Warning,ErrorMessage,DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
       END;
 
@@ -362,7 +472,7 @@
       OutTime := CONVERTSTR(FORMAT(InTime,0,'<Hours24,2>:<Minutes,2>:<Seconds,2>'),' ','0');
     END;
 
-    PROCEDURE SetDateTimeFormat@68(InDateTime@1000 : DateTime) OutDateTime : Text;
+    LOCAL PROCEDURE SetDateTimeFormat@68(InDateTime@1000 : DateTime) OutDateTime : Text;
     BEGIN
       IF InDateTime = 0DT THEN
         OutDateTime := SetDateFormat(0D) + 'T' + SetTimeFormat(0T) + 'Z'
@@ -416,86 +526,69 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE ScheduleJob@8();
+    PROCEDURE ScheduleJob@8(EarliestStartDateTime@1001 : DateTime);
     VAR
       JobQueueEntry@1000 : Record 472;
+      ProcessingDateTime@1002 : DateTime;
     BEGIN
+      ProcessingDateTime := CURRENTDATETIME;
+
+      SENDTRACETAG('000070M',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(ScheduleJobMsg,DateTimeToString(ProcessingDateTime),DateTimeToString(EarliestStartDateTime)),
+        DATACLASSIFICATION::SystemMetadata);
+
       JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
       JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"API Webhook Notification Send");
-      JobQueueEntry.SETFILTER(Status,'<>%1',JobQueueEntry.Status::"In Process");
-
+      JobQueueEntry.SETRANGE("Job Queue Category Code",JobQueueCategoryCodeLbl);
+      JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::Ready);
+      JobQueueEntry.SETFILTER("Earliest Start Date/Time",'<=%1',EarliestStartDateTime);
       IF JobQueueEntry.FINDFIRST THEN BEGIN
-        RestartJob(JobQueueEntry);
+        JobQueueEntry.CALCFIELDS(Scheduled);
+        IF JobQueueEntry.Scheduled THEN BEGIN
+          SENDTRACETAG('000070O',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(ReadyJobExistsMsg,DateTimeToString(JobQueueEntry."Earliest Start Date/Time")),
+            DATACLASSIFICATION::SystemMetadata);
+          EXIT;
+        END;
+      END;
+
+      JobQueueEntry.SETRANGE(Status);
+      JobQueueEntry.SETRANGE("Earliest Start Date/Time");
+      IF JobQueueEntry.COUNT >= GetMaxNumberOfJobs THEN BEGIN
+        SENDTRACETAG('000070P',APIWebhookCategoryLbl,VERBOSITY::Normal,STRSUBSTNO(TooManyJobsMsg,GetMaxNumberOfJobs),
+          DATACLASSIFICATION::SystemMetadata);
         EXIT;
       END;
 
-      CreateJob(CURRENTDATETIME + GetDelayTime);
+      CreateJob(EarliestStartDateTime);
     END;
 
-    LOCAL PROCEDURE CancelJob@26();
+    LOCAL PROCEDURE CreateJob@38(EarliestStartDateTime@1001 : DateTime);
     VAR
       JobQueueEntry@1000 : Record 472;
     BEGIN
-      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
-      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"API Webhook Notification Send");
-      WHILE JobQueueEntry.FindJobQueueEntry(JobQueueEntry."Object Type to Run"::Codeunit,CODEUNIT::"API Webhook Notification Send") DO
-        JobQueueEntry.Cancel;
+      IF EarliestStartDateTime = 0DT THEN
+        EarliestStartDateTime := CURRENTDATETIME + GetDelayTime;
+
+      SENDTRACETAG('00006ZR',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(CreateJobMsg,DateTimeToString(EarliestStartDateTime)),DATACLASSIFICATION::SystemMetadata);
+
+      SetJobParameters(JobQueueEntry,EarliestStartDateTime);
+      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
     END;
 
-    LOCAL PROCEDURE RestartJob@20(VAR JobQueueEntry@1001 : Record 472);
-    BEGIN
-      IF NOT AreJobParametersCorrect(JobQueueEntry) THEN BEGIN
-        SENDTRACETAG('000029P',APIWebhookCategoryLbl,VERBOSITY::Normal,RecreateJobMsg,DATACLASSIFICATION::SystemMetadata);
-        CancelJob;
-        CreateJob(CURRENTDATETIME + GetDelayTime);
-        EXIT;
-      END;
-
-      IF (JobQueueEntry.Status = JobQueueEntry.Status::Ready) AND JobQueueEntry.Scheduled THEN
-        EXIT;
-
-      JobQueueEntry.VALIDATE("Earliest Start Date/Time",CURRENTDATETIME + GetDelayTime);
-      JobQueueEntry.SetStatus(JobQueueEntry.Status::Ready);
-    END;
-
-    LOCAL PROCEDURE AreJobParametersCorrect@31(VAR JobQueueEntry@1001 : Record 472) : Boolean;
-    VAR
-      JobQueueModified@1000 : Boolean;
-    BEGIN
-      CASE TRUE OF
-        JobQueueEntry."Job Queue Category Code" <> JobQueueCategoryCodeLbl:
-          JobQueueModified := TRUE;
-        JobQueueEntry."Recurring Job" <> FALSE:
-          JobQueueModified := TRUE;
-      END;
-
-      IF JobQueueModified THEN BEGIN
-        SENDTRACETAG('000029Q',APIWebhookCategoryLbl,VERBOSITY::Warning,JobModifiedMsg,DATACLASSIFICATION::SystemMetadata);
-        EXIT(FALSE);
-      END;
-
-      // The codeunit API Webhook Notification Aggr is scheduling the job for the future, we need to move it one minute.
-      JobQueueModified := JobQueueEntry."Earliest Start Date/Time" > CURRENTDATETIME + GetDelayTime;
-      EXIT(NOT JobQueueModified);
-    END;
-
-    PROCEDURE CreateJob@38(EarliestStartDateTime@1001 : DateTime);
-    VAR
-      JobQueueEntry@1000 : Record 472;
+    LOCAL PROCEDURE SetJobParameters@15(VAR JobQueueEntry@1000 : Record 472;EarliestStartDateTime@1001 : DateTime);
     BEGIN
       CreateApiWebhookJobCategoryIfMissing;
 
-      JobQueueEntry.LOCKTABLE;
       JobQueueEntry."Object Type to Run" := JobQueueEntry."Object Type to Run"::Codeunit;
       JobQueueEntry."Object ID to Run" := CODEUNIT::"API Webhook Notification Send";
-      JobQueueEntry."Job Queue Category Code" := COPYSTR(JobQueueCategoryCodeLbl,1,MAXSTRLEN(JobQueueEntry."Job Queue Category Code"));
-      IF EarliestStartDateTime = 0DT THEN
-        EarliestStartDateTime := CURRENTDATETIME + GetDelayTime;
+      JobQueueEntry."Job Queue Category Code" :=
+        COPYSTR(JobQueueCategoryCodeLbl,1,MAXSTRLEN(JobQueueEntry."Job Queue Category Code"));
       JobQueueEntry."Earliest Start Date/Time" := EarliestStartDateTime;
       JobQueueEntry."Recurring Job" := FALSE;
       JobQueueEntry."Maximum No. of Attempts to Run" := 2;
       JobQueueEntry."Rerun Delay (sec.)" := GetDelayTime DIV 1000;
-      CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
     END;
 
     LOCAL PROCEDURE CreateApiWebhookJobCategoryIfMissing@41();
@@ -503,6 +596,7 @@
       JobQueueCategory@1001 : Record 471;
     BEGIN
       IF NOT JobQueueCategory.GET(JobQueueCategoryCodeLbl) THEN BEGIN
+        SENDTRACETAG('00006ZS',APIWebhookCategoryLbl,VERBOSITY::Normal,CreateJobCategoryMsg,DATACLASSIFICATION::SystemMetadata);
         JobQueueCategory.VALIDATE(Code,COPYSTR(JobQueueCategoryCodeLbl,1,MAXSTRLEN(JobQueueCategory.Code)));
         JobQueueCategory.VALIDATE(Description,COPYSTR(JobQueueCategoryDescLbl,1,MAXSTRLEN(JobQueueCategory.Description)));
         JobQueueCategory.INSERT(TRUE);
@@ -545,6 +639,16 @@
     BEGIN
       UseCachedApiSubscriptionEnabled := FALSE;
       CLEAR(CachedApiSubscriptionEnabled);
+    END;
+
+    LOCAL PROCEDURE GetMaxNumberOfJobs@104() : Integer;
+    BEGIN
+      EXIT(20);
+    END;
+
+    LOCAL PROCEDURE DateTimeToString@11(Value@1000 : DateTime) : Text;
+    BEGIN
+      EXIT(FORMAT(Value,0,'<Year4>-<Month,2>-<Day,2> <Hours24>:<Minutes,2>:<Seconds,2><Second dec.><Comma,.>'));
     END;
 
     BEGIN

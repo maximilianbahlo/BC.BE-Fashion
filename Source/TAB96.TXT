@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
                UpdateDimSet(TempDimSetEntry,GLBudgetName."Budget Dimension 2 Code","Budget Dimension 2 Code");
                UpdateDimSet(TempDimSetEntry,GLBudgetName."Budget Dimension 3 Code","Budget Dimension 3 Code");
                UpdateDimSet(TempDimSetEntry,GLBudgetName."Budget Dimension 4 Code","Budget Dimension 4 Code");
+               OnInsertOnAfterUpdateDimSets(TempDimSetEntry,Rec);
                VALIDATE("Dimension Set ID",DimMgt.GetDimensionSetID(TempDimSetEntry));
              END;
 
@@ -104,7 +105,7 @@
                                                    CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1 }
-    { 9   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 9   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 10  ;   ;Business Unit Code  ;Code20        ;TableRelation="Business Unit";
                                                    CaptionML=[DEU=Konzernmandantencode;
@@ -398,6 +399,8 @@
         "Budget Dimension 3 Code" := DimSetEntry."Dimension Value Code";
       IF DimSetEntry.GET("Dimension Set ID",GLBudgetName."Budget Dimension 4 Code") THEN
         "Budget Dimension 4 Code" := DimSetEntry."Dimension Value Code";
+
+      OnAfterShowDimensions(Rec);
     END;
 
     [External]
@@ -425,6 +428,7 @@
     BEGIN
       DimMgt.GetDimensionSet(TempDimSetEntry,"Dimension Set ID");
       UpdateDimSet(TempDimSetEntry,DimCode,DimValueCode);
+      OnAfterUpdateDimensionSetId(TempDimSetEntry,Rec,xRec);
       "Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
     END;
 
@@ -447,6 +451,21 @@
       AnalysisViewBudgetEntry.SETRANGE("Business Unit Code",GLBudgetEntry."Business Unit Code");
       IF NOT AnalysisViewBudgetEntry.ISEMPTY THEN
         ERROR(AnalysisViewBudgetEntryExistsErr);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterShowDimensions@12(VAR GLBudgetEntry@1000 : Record 96);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateDimensionSetId@14(VAR TempDimensionSetEntry@1000 : TEMPORARY Record 480;VAR GLBudgetEntry@1001 : Record 96;xGLBudgetEntry@1002 : Record 96);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertOnAfterUpdateDimSets@13(VAR TempDimensionSetEntry@1000 : TEMPORARY Record 480;VAR GLBudgetEntry@1001 : Record 96);
+    BEGIN
     END;
 
     BEGIN

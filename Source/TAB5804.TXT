@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ValuationExists@8(ValueEntry@1000 : Record 5802) : Boolean;
     VAR
       CalendarPeriod@1001 : Record 2000000007;
@@ -163,6 +164,7 @@
       NextFiscalYearAccPeriod.SETFILTER("Average Cost Calc. Type",'<>%1',FiscalYearAccPeriod."Average Cost Calc. Type");
     END;
 
+    [External]
     PROCEDURE GetValuationPeriod@2(VAR CalendarPeriod@1000 : Record 2000000007);
     VAR
       PeriodMgt@1001 : Codeunit 359;

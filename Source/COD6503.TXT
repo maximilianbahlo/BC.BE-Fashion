@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -90,7 +90,7 @@
       TempItemLedgEntry.RESET;
     END;
 
-    LOCAL PROCEDURE FillTrackingSpecBuffer@69(VAR TempTrackingSpecBuffer@1011 : TEMPORARY Record 336;Type@1007 : Integer;Subtype@1006 : Integer;ID@1005 : Code[20];BatchName@1004 : Code[10];ProdOrderLine@1003 : Integer;RefNo@1002 : Integer;Description@1010 : Text[50];ItemNo@1009 : Code[20];LN@1001 : Code[50];SN@1000 : Code[50];Qty@1008 : Decimal;Correction@1013 : Boolean);
+    LOCAL PROCEDURE FillTrackingSpecBuffer@69(VAR TempTrackingSpecBuffer@1011 : TEMPORARY Record 336;Type@1007 : Integer;Subtype@1006 : Integer;ID@1005 : Code[20];BatchName@1004 : Code[10];ProdOrderLine@1003 : Integer;RefNo@1002 : Integer;Description@1010 : Text[100];ItemNo@1009 : Code[20];LN@1001 : Code[50];SN@1000 : Code[50];Qty@1008 : Decimal;Correction@1013 : Boolean);
     VAR
       LastEntryNo@1012 : Integer;
     BEGIN
@@ -112,20 +112,22 @@
       END;
     END;
 
-    LOCAL PROCEDURE FillTrackingSpecBufferFromILE@59(VAR TempItemLedgEntry@1000 : TEMPORARY Record 32;VAR TempTrackingSpecBuffer@1008 : TEMPORARY Record 336;Type@1007 : Integer;Subtype@1006 : Integer;ID@1005 : Code[20];BatchName@1004 : Code[10];ProdOrderLine@1003 : Integer;RefNo@1002 : Integer;Description@1001 : Text[50]);
+    LOCAL PROCEDURE FillTrackingSpecBufferFromILE@59(VAR TempItemLedgEntry@1000 : TEMPORARY Record 32;VAR TempTrackingSpecBuffer@1008 : TEMPORARY Record 336;Type@1007 : Integer;Subtype@1006 : Integer;ID@1005 : Code[20];BatchName@1004 : Code[10];ProdOrderLine@1003 : Integer;RefNo@1002 : Integer;Description@1001 : Text[100]);
     BEGIN
       // creates a new record in TempTrackingSpecBuffer (used for Posted Shipments/Receipts/Invoices)
 
       IF TempItemLedgEntry.FINDSET THEN
         REPEAT
-          IF TempItemLedgEntry.TrackingExists THEN
+          IF TempItemLedgEntry.TrackingExists THEN BEGIN
             FillTrackingSpecBuffer(TempTrackingSpecBuffer,Type,Subtype,ID,BatchName,
               ProdOrderLine,RefNo,Description,TempItemLedgEntry."Item No.",TempItemLedgEntry."Lot No.",
               TempItemLedgEntry."Serial No.",TempItemLedgEntry.Quantity,TempItemLedgEntry.Correction);
+            OnAfterFillTrackingSpecBufferFromItemLedgEntry(TempTrackingSpecBuffer,TempItemLedgEntry);
+          END;
         UNTIL TempItemLedgEntry.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE FindReservEntries@62(VAR TempTrackingSpecBuffer@1002 : TEMPORARY Record 336;Type@1010 : Integer;Subtype@1009 : Integer;ID@1008 : Code[20];BatchName@1007 : Code[10];ProdOrderLine@1006 : Integer;RefNo@1005 : Integer;Description@1004 : Text[50]);
+    LOCAL PROCEDURE FindReservEntries@62(VAR TempTrackingSpecBuffer@1002 : TEMPORARY Record 336;Type@1010 : Integer;Subtype@1009 : Integer;ID@1008 : Code[20];BatchName@1007 : Code[10];ProdOrderLine@1006 : Integer;RefNo@1005 : Integer;Description@1004 : Text[100]);
     VAR
       ReservEntry@1001 : Record 337;
     BEGIN
@@ -142,7 +144,7 @@
         UNTIL ReservEntry.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE FindTrackingEntries@85(VAR TempTrackingSpecBuffer@1002 : TEMPORARY Record 336;Type@1008 : Integer;Subtype@1007 : Integer;ID@1006 : Code[20];BatchName@1005 : Code[10];ProdOrderLine@1004 : Integer;RefNo@1003 : Integer;Description@1000 : Text[50]);
+    LOCAL PROCEDURE FindTrackingEntries@85(VAR TempTrackingSpecBuffer@1002 : TEMPORARY Record 336;Type@1008 : Integer;Subtype@1007 : Integer;ID@1006 : Code[20];BatchName@1005 : Code[10];ProdOrderLine@1004 : Integer;RefNo@1003 : Integer;Description@1000 : Text[100]);
     VAR
       TrackingSpec@1001 : Record 336;
     BEGIN
@@ -159,7 +161,8 @@
         UNTIL TrackingSpec.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE FindShptRcptEntries@83(VAR TempTrackingSpecBuffer@1011 : TEMPORARY Record 336;Type@1005 : Integer;Subtype@1004 : Integer;ID@1003 : Code[20];BatchName@1002 : Code[10];ProdOrderLine@1001 : Integer;RefNo@1000 : Integer;Description@1009 : Text[50]);
+    [External]
+    PROCEDURE FindShptRcptEntries@83(VAR TempTrackingSpecBuffer@1011 : TEMPORARY Record 336;Type@1005 : Integer;Subtype@1004 : Integer;ID@1003 : Code[20];BatchName@1002 : Code[10];ProdOrderLine@1001 : Integer;RefNo@1000 : Integer;Description@1009 : Text[100]);
     VAR
       TempItemLedgEntry@1007 : TEMPORARY Record 32;
     BEGIN
@@ -170,7 +173,8 @@
         TempItemLedgEntry,TempTrackingSpecBuffer,Type,Subtype,ID,BatchName,ProdOrderLine,RefNo,Description);
     END;
 
-    LOCAL PROCEDURE FindInvoiceEntries@84(VAR TempTrackingSpecBuffer@1013 : TEMPORARY Record 336;Type@1008 : Integer;Subtype@1007 : Integer;ID@1006 : Code[20];BatchName@1005 : Code[10];ProdOrderLine@1004 : Integer;RefNo@1003 : Integer;Description@1002 : Text[50]);
+    [External]
+    PROCEDURE FindInvoiceEntries@84(VAR TempTrackingSpecBuffer@1013 : TEMPORARY Record 336;Type@1008 : Integer;Subtype@1007 : Integer;ID@1006 : Code[20];BatchName@1005 : Code[10];ProdOrderLine@1004 : Integer;RefNo@1003 : Integer;Description@1002 : Text[100]);
     VAR
       TempItemLedgEntry@1010 : TEMPORARY Record 32;
       InvoiceRowID@1000 : Text[250];
@@ -181,7 +185,7 @@
         TempItemLedgEntry,TempTrackingSpecBuffer,Type,Subtype,ID,BatchName,ProdOrderLine,RefNo,Description);
     END;
 
-    LOCAL PROCEDURE InitTrackingSpecBuffer@64(VAR TempTrackingSpecBuffer@1010 : TEMPORARY Record 336;EntryNo@1011 : Integer;Type@1006 : Integer;Subtype@1005 : Integer;ID@1004 : Code[20];BatchName@1003 : Code[10];ProdOrderLine@1002 : Integer;RefNo@1000 : Integer;Description@1001 : Text[50];ItemNo@1007 : Code[20];LN@1009 : Code[50];SN@1008 : Code[50];Correction@1012 : Boolean);
+    LOCAL PROCEDURE InitTrackingSpecBuffer@64(VAR TempTrackingSpecBuffer@1010 : TEMPORARY Record 336;EntryNo@1011 : Integer;Type@1006 : Integer;Subtype@1005 : Integer;ID@1004 : Code[20];BatchName@1003 : Code[10];ProdOrderLine@1002 : Integer;RefNo@1000 : Integer;Description@1001 : Text[100];ItemNo@1007 : Code[20];LN@1009 : Code[50];SN@1008 : Code[50];Correction@1012 : Boolean);
     BEGIN
       // initializes a new record for TempTrackingSpecBuffer
 
@@ -285,12 +289,15 @@
         SignFactor := TableSignFactor2(InvoiceRowID);
         REPEAT
           ValueEntry.GET(ValueEntryRelation."Value Entry No.");
-          ItemLedgEntry.GET(ValueEntry."Item Ledger Entry No.");
-          TempItemLedgEntry := ItemLedgEntry;
-          TempItemLedgEntry.Quantity := ValueEntry."Invoiced Quantity";
-          IF TempItemLedgEntry."Entry Type" IN [TempItemLedgEntry."Entry Type"::Purchase,TempItemLedgEntry."Entry Type"::Sale] THEN
+          IF ValueEntry."Item Ledger Entry Type" IN
+             [ValueEntry."Item Ledger Entry Type"::Purchase,ValueEntry."Item Ledger Entry Type"::Sale]
+          THEN BEGIN
+            ItemLedgEntry.GET(ValueEntry."Item Ledger Entry No.");
+            TempItemLedgEntry := ItemLedgEntry;
+            TempItemLedgEntry.Quantity := ValueEntry."Invoiced Quantity";
             IF TempItemLedgEntry.Quantity <> 0 THEN
               AddTempRecordToSet(TempItemLedgEntry,SignFactor);
+          END;
         UNTIL ValueEntryRelation.NEXT = 0;
       END;
     END;
@@ -299,7 +306,7 @@
     VAR
       PurchaseLine@1005 : Record 39;
       Item@1006 : Record 27;
-      Descr@1004 : Text[50];
+      Descr@1004 : Text[100];
     BEGIN
       PurchaseLine.SETRANGE("Document Type",SourceSubType);
       PurchaseLine.SETRANGE("Document No.",SourceID);
@@ -324,7 +331,7 @@
     VAR
       PurchRcptLine@1002 : Record 121;
       Item@1003 : Record 27;
-      Descr@1004 : Text[50];
+      Descr@1004 : Text[100];
     BEGIN
       PurchRcptLine.SETRANGE("Document No.",SourceID);
       IF PurchRcptLine.FINDSET THEN BEGIN
@@ -347,7 +354,7 @@
     VAR
       SalesLine@1007 : Record 37;
       Item@1006 : Record 27;
-      Descr@1004 : Text[50];
+      Descr@1004 : Text[100];
     BEGIN
       SalesLine.SETRANGE("Document Type",SourceSubType);
       SalesLine.SETRANGE("Document No.",SourceID);
@@ -373,7 +380,7 @@
     VAR
       ServLine@1013 : Record 5902;
       Item@1006 : Record 27;
-      Descr@1004 : Text[50];
+      Descr@1004 : Text[100];
     BEGIN
       ServLine.SETRANGE("Document Type",SourceSubType);
       ServLine.SETRANGE("Document No.",SourceID);
@@ -401,7 +408,7 @@
       Item@1006 : Record 27;
       PostedAsmHeader@1001 : Record 910;
       PostedAsmLine@1002 : Record 911;
-      Descr@1004 : Text[50];
+      Descr@1004 : Text[100];
     BEGIN
       SalesShipmentLine.SETRANGE("Document No.",SourceID);
       IF NOT SalesShipmentLine.ISEMPTY THEN BEGIN
@@ -434,7 +441,7 @@
     VAR
       SalesInvoiceLine@1002 : Record 113;
       Item@1003 : Record 27;
-      Descr@1004 : Text[50];
+      Descr@1004 : Text[100];
     BEGIN
       SalesInvoiceLine.SETRANGE("Document No.",SourceID);
       IF NOT SalesInvoiceLine.ISEMPTY THEN BEGIN
@@ -457,7 +464,7 @@
     VAR
       ServShptLine@1011 : Record 5991;
       Item@1006 : Record 27;
-      Descr@1004 : Text[50];
+      Descr@1004 : Text[100];
     BEGIN
       ServShptLine.SETRANGE("Document No.",SourceID);
       IF NOT ServShptLine.ISEMPTY THEN BEGIN
@@ -480,7 +487,7 @@
     VAR
       ServInvLine@1012 : Record 5993;
       Item@1006 : Record 27;
-      Descr@1004 : Text[50];
+      Descr@1004 : Text[100];
     BEGIN
       ServInvLine.SETRANGE("Document No.",SourceID);
       IF NOT ServInvLine.ISEMPTY THEN BEGIN
@@ -648,6 +655,11 @@
         EXIT(TableSignFactor(TableNo));
 
       EXIT(1);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFillTrackingSpecBufferFromItemLedgEntry@3(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;VAR TempItemLedgerEntry@1001 : TEMPORARY Record 32);
+    BEGIN
     END;
 
     [Integration]

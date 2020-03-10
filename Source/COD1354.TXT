@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,9 +17,8 @@
   {
     VAR
       AlCompanyActivityCategoryTxt@1000 : TextConst '@@@=Locked;DEU=AL Company Activity;ENU=AL Company Activity';
-      GLEntryTelemetryMsg@1002 : TextConst '@@@=Locked;DEU=G/L Entries: %1;ENU=G/L Entries: %1';
-      OpenDocsTelemetryMsg@1001 : TextConst '@@@=Locked;DEU=Open documents (sales+purchase): %1;ENU=Open documents (sales+purchase): %1';
-      PostedDocsTelemetryMsg@1003 : TextConst '@@@=Locked;DEU=Posted documents (sales+purchase): %1;ENU=Posted documents (sales+purchase): %1';
+      TraceTagTelemetryMsg@1004 : TextConst '@@@="%1 = Record Name; %2 = Record Count";DEU=%1: %2;ENU=%1: %2';
+      TableInformation@1005 : Record 2000000028;
 
     [EventSubscriber(Codeunit,1354,OnActivityTelemetry,"",Skip,Skip)]
     LOCAL PROCEDURE SendTelemetryOnActivityTelemetry@5();
@@ -29,23 +28,112 @@
       PurchaseHeader@1004 : Record 38;
       SalesInvoiceHeader@1005 : Record 112;
       PurchInvHeader@1006 : Record 122;
-      GLEntriesMsg@1001 : Text;
-      OpenInvoicesMsg@1000 : Text;
-      PostedInvoicesMsg@1007 : Text;
+      SalesInvoiceLine@1012 : Record 113;
+      PurchInvLine@1016 : Record 123;
+      Dimension@1019 : Record 348;
+      DimensionValue@1020 : Record 349;
+      Location@1021 : Record 14;
+      FixedAsset@1022 : Record 5600;
+      Employee@1023 : Record 5200;
+      Resource@1024 : Record 156;
+      Job@1025 : Record 167;
+      ServiceItem@1026 : Record 5940;
+      ProductionOrder@1027 : Record 5405;
+      MachineCenter@1008 : Record 99000758;
+      Bin@1013 : Record 7354;
+      ItemTrackingCode@1018 : Record 6502;
+      GLRegister@1028 : Record 45;
+      ItemRegister@1029 : Record 46;
+      ResourceRegister@1030 : Record 240;
+      JobRegister@1031 : Record 241;
+      CostRegister@1032 : Record 1105;
+      CreditTransferRegister@1033 : Record 1205;
+      DataMigratorRegistration@1034 : Record 1800;
+      FARegister@1035 : Record 5617;
+      RegisteredWhseActivityHdr@1036 : Record 5772;
+      ServiceRegister@1037 : Record 5934;
+      ServiceDocumentRegister@1038 : Record 5936;
+      WarehouseRegister@1039 : Record 7313;
+      ICPartner@1000 : Record 413;
+      GLBudgetName@1001 : Record 95;
+      ServiceContractHeader@1007 : Record 5965;
+      ServiceHeader@1009 : Record 5900;
+      UserGroup@1010 : Record 9000;
+      PermissionSetBuffer@1011 : Record 9009;
+      BOMComponent@1014 : Record 90;
     BEGIN
-      GLEntriesMsg := STRSUBSTNO(GLEntryTelemetryMsg,GLEntry.COUNT);
-      SENDTRACETAG('000018W',AlCompanyActivityCategoryTxt,VERBOSITY::Normal,GLEntriesMsg,DATACLASSIFICATION::SystemMetadata);
+      TableInformation.SETRANGE("Company Name",COMPANYNAME);
 
-      OpenInvoicesMsg := STRSUBSTNO(OpenDocsTelemetryMsg,SalesHeader.COUNT + PurchaseHeader.COUNT);
-      SENDTRACETAG('000018X',AlCompanyActivityCategoryTxt,VERBOSITY::Normal,OpenInvoicesMsg,DATACLASSIFICATION::SystemMetadata);
+      EmitTelemetryOnRecordCount(GLEntry.TABLENAME,'0000861');
+      EmitTelemetryOnRecordCount(SalesHeader.TABLENAME,'0000862');
+      EmitTelemetryOnRecordCount(PurchaseHeader.TABLENAME,'0000863');
+      EmitTelemetryOnRecordCount(SalesInvoiceHeader.TABLENAME,'0000864');
+      EmitTelemetryOnRecordCount(PurchInvHeader.TABLENAME,'0000865');
 
-      PostedInvoicesMsg := STRSUBSTNO(PostedDocsTelemetryMsg,SalesInvoiceHeader.COUNT + PurchInvHeader.COUNT);
-      SENDTRACETAG('000018Y',AlCompanyActivityCategoryTxt,VERBOSITY::Normal,PostedInvoicesMsg,DATACLASSIFICATION::SystemMetadata);
+      EmitTelemetryOnRecordCount(SalesInvoiceLine.TABLENAME,'0000866');
+      EmitTelemetryOnRecordCount(PurchInvLine.TABLENAME,'0000867');
+      EmitTelemetryOnRecordCount(Dimension.TABLENAME,'0000868');
+      EmitTelemetryOnRecordCount(DimensionValue.TABLENAME,'0000869');
+      EmitTelemetryOnRecordCount(Location.TABLENAME,'000086A');
+      EmitTelemetryOnRecordCount(FixedAsset.TABLENAME,'000086B');
+      EmitTelemetryOnRecordCount(Employee.TABLENAME,'000086C');
+      EmitTelemetryOnRecordCount(Resource.TABLENAME,'000086D');
+      EmitTelemetryOnRecordCount(Job.TABLENAME,'000086E');
+      EmitTelemetryOnRecordCount(ServiceItem.TABLENAME,'000086F');
+      EmitTelemetryOnRecordCount(ProductionOrder.TABLENAME,'000086G');
+      EmitTelemetryOnRecordCount(MachineCenter.TABLENAME,'000086H');
+      EmitTelemetryOnRecordCount(Bin.TABLENAME,'000086I');
+      EmitTelemetryOnRecordCount(ItemTrackingCode.TABLENAME,'000086J');
+
+      EmitTelemetryOnRecordCount(GLRegister.TABLENAME,'000086K');
+      EmitTelemetryOnRecordCount(ItemRegister.TABLENAME,'000086L');
+      EmitTelemetryOnRecordCount(ResourceRegister.TABLENAME,'000086M');
+      EmitTelemetryOnRecordCount(JobRegister.TABLENAME,'000086N');
+      EmitTelemetryOnRecordCount(CostRegister.TABLENAME,'000086O');
+      EmitTelemetryOnRecordCount(CreditTransferRegister.TABLENAME,'000086P');
+      EmitTelemetryOnRecordCount(DataMigratorRegistration.TABLENAME,'000086Q');
+      EmitTelemetryOnRecordCount(FARegister.TABLENAME,'000086R');
+      EmitTelemetryOnRecordCount(RegisteredWhseActivityHdr.TABLENAME,'000086S');
+      EmitTelemetryOnRecordCount(ServiceRegister.TABLENAME,'000086T');
+      EmitTelemetryOnRecordCount(ServiceDocumentRegister.TABLENAME,'000086U');
+      EmitTelemetryOnRecordCount(WarehouseRegister.TABLENAME,'000086V');
+
+      EmitTelemetryOnRecordCount(ICPartner.TABLENAME,'000086W');
+      EmitTelemetryOnRecordCount(GLBudgetName.TABLENAME,'000086X');
+      EmitTelemetryOnRecordCount(ServiceContractHeader.TABLENAME,'000086Y');
+      EmitTelemetryOnRecordCount(ServiceHeader.TABLENAME,'000086Z');
+      EmitTelemetryOnRecordCount(UserGroup.TABLENAME,'0000870');
+      EmitTelemetryOnRecordCount(PermissionSetBuffer.TABLENAME,'0000871');
+      EmitTelemetryOnRecordCount(BOMComponent.TABLENAME,'0000872');
+    END;
+
+    LOCAL PROCEDURE GetNoOfRecords@1(TableName@1002 : Text[30]) : Integer;
+    BEGIN
+      TableInformation.SETRANGE("Table Name",TableName);
+      IF TableInformation.FINDFIRST THEN
+        EXIT(TableInformation."No. of Records");
+      EXIT(-1);
     END;
 
     [Integration]
     LOCAL PROCEDURE OnActivityTelemetry@3();
     BEGIN
+    END;
+
+    LOCAL PROCEDURE EmitTraceTag@4(RecordCount@1001 : Integer;RecordName@1003 : Text;Tag@1005 : Text);
+    VAR
+      TraceTagMessage@1002 : Text;
+    BEGIN
+      TraceTagMessage := STRSUBSTNO(TraceTagTelemetryMsg,RecordName,RecordCount);
+      SENDTRACETAG(Tag,AlCompanyActivityCategoryTxt,VERBOSITY::Normal,TraceTagMessage,DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    LOCAL PROCEDURE EmitTelemetryOnRecordCount@11(RecordName@1001 : Text[30];Tag@1002 : Text);
+    VAR
+      RecordCount@1000 : Integer;
+    BEGIN
+      RecordCount := GetNoOfRecords(RecordName);
+      EmitTraceTag(RecordCount,RecordName,Tag);
     END;
 
     BEGIN

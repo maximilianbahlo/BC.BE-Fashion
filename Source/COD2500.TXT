@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,7 @@
       EXIT(NAVAppInstalledApp.FINDFIRST);
     END;
 
+    [Internal]
     PROCEDURE InstallNavExtension@2(PackageID@1000 : GUID;Lcid@1001 : Integer);
     BEGIN
       AssertIsInitialized;
@@ -69,12 +70,14 @@
       EXIT(NotInstalledTxt);
     END;
 
+    [Internal]
     PROCEDURE GetDependenciesForExtensionToInstall@3(PackageID@1000 : GUID) : Text;
     BEGIN
       AssertIsInitialized;
       EXIT(DotNet_NavAppALInstaller.ALGetAppDependenciesToInstallString(PackageID));
     END;
 
+    [Internal]
     PROCEDURE GetDependentForExtensionToUninstall@4(PackageID@1000 : GUID) : Text;
     BEGIN
       AssertIsInitialized;
@@ -89,6 +92,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UninstallNavExtension@7(PackageID@1000 : GUID);
     BEGIN
       AssertIsInitialized;
@@ -132,6 +136,7 @@
       EXIT(NAVAppInstalledApp.FINDFIRST);
     END;
 
+    [Internal]
     PROCEDURE UnpublishNavTenantExtension@11(PackageID@1000 : GUID);
     BEGIN
       AssertIsInitialized;

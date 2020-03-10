@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Table ID            ;Integer       ;OnValidate=BEGIN
                                                                 TestXRec;
@@ -85,6 +85,7 @@
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
+    {    ;Table ID                                 }
   }
   FIELDGROUPS
   {
@@ -136,6 +137,39 @@
     BEGIN
       VALIDATE("Instance No. Series",NoSeries);
       MODIFY(TRUE);
+    END;
+
+    PROCEDURE CopyConfigTemplate@5(FromConfigTemplateCode@1000 : Code[10]);
+    BEGIN
+      CopyConfigTemplateHeader(FromConfigTemplateCode);
+      CopyConfigTemplateLines(FromConfigTemplateCode,Code);
+    END;
+
+    LOCAL PROCEDURE CopyConfigTemplateHeader@7(FromConfigTemplateCode@1000 : Code[10]);
+    VAR
+      FromConfigTemplateHeader@1001 : Record 8618;
+    BEGIN
+      FromConfigTemplateHeader.GET(FromConfigTemplateCode);
+      VALIDATE("Table ID",FromConfigTemplateHeader."Table ID");
+      Enabled := FromConfigTemplateHeader.Enabled;
+      MODIFY;
+    END;
+
+    LOCAL PROCEDURE CopyConfigTemplateLines@8(FromConfigTemplateCode@1000 : Code[10];ConfigTemplateCode@1003 : Code[10]);
+    VAR
+      FromConfigTemplateLine@1001 : Record 8619;
+      ConfigTemplateLine@1002 : Record 8619;
+    BEGIN
+      ConfigTemplateLine.SETRANGE("Data Template Code",ConfigTemplateCode);
+      ConfigTemplateLine.DELETEALL;
+      FromConfigTemplateLine.SETRANGE("Data Template Code",FromConfigTemplateCode);
+      IF FromConfigTemplateLine.FINDSET THEN
+        REPEAT
+          ConfigTemplateLine.INIT;
+          ConfigTemplateLine.TRANSFERFIELDS(FromConfigTemplateLine);
+          ConfigTemplateLine."Data Template Code" := ConfigTemplateCode;
+          ConfigTemplateLine.INSERT;
+        UNTIL FromConfigTemplateLine.NEXT = 0;
     END;
 
     BEGIN

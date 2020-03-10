@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,11 +15,11 @@
   CODE
   {
     VAR
-      UserAccountHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=13.0.*.*, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
+      UserAccountHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=14.0.*.*, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
       DialogFormatMsg@1001 : TextConst 'DEU=Objekte werden gelesen...@1@@@@@@@@@@@@@@@@@@;ENU=Reading objects...@1@@@@@@@@@@@@@@@@@@';
       ChangeAffectsOthersMsg@1002 : TextConst '@@@="%1 = permission set ID that was changed";DEU=Ihre Änderung am Berechtigungssatz %1 wirkt sich auch auf andere Benutzer aus, denen der Berechtigungssatz zugewiesen wurde.;ENU=Your change in permission set %1 will affect other users that the permission set is assigned to.';
       ChangeAffectsOthersNameTxt@1007 : TextConst 'DEU=Berechtigungssätze für andere Benutzer ändern;ENU=Changing permission sets for other users';
-      ChangeAffectsOthersDescTxt@1008 : TextConst 'DEU=Zeigt eine Warnung an, wenn ein Berechtigungssatz geändert wird, der anderen Benutzer zugewiesen ist.;ENU=Show a warning when changing a permission set that is assigned to other users.';
+      ChangeAffectsOthersDescTxt@1008 : TextConst 'DEU=Zeigt eine Warnung an, wenn ein Berechtigungssatz geändert wird, der anderen Benutzern zugewiesen ist.;ENU=Show a warning when changing a permission set that is assigned to other users.';
       UserListLbl@1004 : TextConst 'DEU=Andere betroffene Benutzer anzeigen;ENU=See users affected';
       UndoChangeLbl@1003 : TextConst 'DEU=Änderung rückgängig machen;ENU=Undo change';
       DontShowAgainLbl@1005 : TextConst 'DEU=Nicht mehr anzeigen;ENU=Never show again';
@@ -62,22 +62,25 @@
       AccessControl.SETFILTER("Company Name",'%1|%2','',PassedCompanyName);
       IF AccessControl.FINDSET THEN
         REPEAT
-          PermissionBuffer.INIT;
-          PermissionBuffer.Source := PermissionBuffer.Source::Normal;
-          PermissionBuffer."Permission Set" := AccessControl."Role ID";
-          PermissionBuffer.Type := PermissionSetBuffer.GetType(AccessControl.Scope,AccessControl."App ID");
-          IF AccessControl.Scope = AccessControl.Scope::System THEN BEGIN
-            Permission.SETRANGE("Role ID",AccessControl."Role ID");
-            IF Permission.FINDFIRST THEN BEGIN
-              FillPermissionBufferFromPermission(PermissionBuffer,Permission);
-              PermissionBuffer.INSERT;
-            END;
-          END ELSE BEGIN
-            TenantPermission.SETRANGE("App ID",AccessControl."App ID");
-            TenantPermission.SETRANGE("Role ID",AccessControl."Role ID");
-            IF TenantPermission.FINDFIRST THEN BEGIN
-              FillPermissionBufferFromTenantPermission(PermissionBuffer,TenantPermission);
-              PermissionBuffer.INSERT;
+          // do not show permission sets for hidden extensions
+          IF STRPOS(UPPERCASE(AccessControl."App Name"),UPPERCASE('_Exclude_')) <> 1 THEN BEGIN
+            PermissionBuffer.INIT;
+            PermissionBuffer.Source := PermissionBuffer.Source::Normal;
+            PermissionBuffer."Permission Set" := AccessControl."Role ID";
+            PermissionBuffer.Type := PermissionSetBuffer.GetType(AccessControl.Scope,AccessControl."App ID");
+            IF AccessControl.Scope = AccessControl.Scope::System THEN BEGIN
+              Permission.SETRANGE("Role ID",AccessControl."Role ID");
+              IF Permission.FINDFIRST THEN BEGIN
+                FillPermissionBufferFromPermission(PermissionBuffer,Permission);
+                PermissionBuffer.INSERT;
+              END;
+            END ELSE BEGIN
+              TenantPermission.SETRANGE("App ID",AccessControl."App ID");
+              TenantPermission.SETRANGE("Role ID",AccessControl."Role ID");
+              IF TenantPermission.FINDFIRST THEN BEGIN
+                FillPermissionBufferFromTenantPermission(PermissionBuffer,TenantPermission);
+                PermissionBuffer.INSERT;
+              END;
             END;
           END;
         UNTIL AccessControl.NEXT = 0;
@@ -106,6 +109,7 @@
       Window@1006 : Dialog;
       TotalCount@1007 : Integer;
       NumObjectsProcessed@1008 : Integer;
+      TimesToUpdate@1010 : Integer;
     BEGIN
       Permission.RESET;
       Permission.DELETEALL;
@@ -126,11 +130,14 @@
           FilterOnlyObjectsPresentInUserPermissionSets(AllObj,PassedUserID,PassedCompanyName);
         IF AllObj.FINDSET THEN BEGIN
           TotalCount := AllObj.COUNT;
+          // Only update every 10 %
+          TimesToUpdate := TotalCount DIV 10;
           REPEAT
             InsertEffectivePermissionForObject(Permission,PassedUserID,PassedCompanyName,
               AllObj."Object Type",AllObj."Object ID");
             NumObjectsProcessed += 1;
-            Window.UPDATE(1,ROUND(NumObjectsProcessed * 10000 / TotalCount,1));
+            IF (NumObjectsProcessed MOD TimesToUpdate) = 0 THEN
+              Window.UPDATE(1,ROUND(NumObjectsProcessed * 10000 / TotalCount,1));
           UNTIL AllObj.NEXT = 0;
           Permission.FINDFIRST;
         END;

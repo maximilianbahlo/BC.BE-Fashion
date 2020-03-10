@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,7 @@
       INSERT;
     END;
 
+    [Internal]
     PROCEDURE LoadData@1(CSVFileName@1000 : Text;CSVFieldSeparator@1001 : Text[1]);
     BEGIN
       InitializeReader(CSVFileName,CSVFieldSeparator);
@@ -64,6 +65,7 @@
       StreamReader.Close;
     END;
 
+    [Internal]
     PROCEDURE SaveData@10(CSVFileName@1000 : Text;CSVFieldSeparator@1001 : Text[1]);
     VAR
       FileMode@1002 : DotNet "'mscorlib'.System.IO.FileMode";
@@ -101,6 +103,7 @@
         UNTIL NEXT = 0;
     END;
 
+    [Internal]
     PROCEDURE InitializeReader@2(CSVFileName@1000 : Text;CSVFieldSeparator@1001 : Text[1]);
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -118,6 +121,7 @@
       Separator := CSVFieldSeparator;
     END;
 
+    [Internal]
     PROCEDURE ReadLines@3(NumberOfLines@1000 : Integer) : Boolean;
     VAR
       String@1004 : DotNet "'mscorlib'.System.String";

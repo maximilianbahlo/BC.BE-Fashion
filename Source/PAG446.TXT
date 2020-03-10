@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Finance Charge Memo];
     SourceTable=Table302;
     PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Gutschrift,Navigieren;
+                                ENU=New,Process,Report,Memo,Navigate];
     OnOpenPage=BEGIN
                  SetDocNoVisible;
                END;
@@ -57,7 +59,9 @@
                       RunObject=Page 454;
                       RunPageLink=Type=CONST(Finance Charge Memo),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 37      ;2   ;Action    ;
                       CaptionML=[DEU=D&ebitor;
                                  ENU=C&ustomer];
@@ -66,7 +70,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 22;
                       RunPageLink=No.=FIELD(Customer No.);
-                      Image=Customer }
+                      Promoted=Yes;
+                      Image=Customer;
+                      PromotedCategory=Category5 }
       { 27      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -75,8 +81,11 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Enabled="No." <> '';
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDocDim;
                                  CurrPage.SAVERECORD;
@@ -93,8 +102,9 @@
                       RunObject=Page 449;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 30      ;1   ;ActionGroup;
@@ -156,9 +166,7 @@
                       ToolTipML=[DEU=Zeigt einen Testbericht an, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
                       ApplicationArea=#Basic,#Suite;
-                      Promoted=Yes;
                       Image=TestReport;
-                      PromotedCategory=Process;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(FinChrgMemoHeader);
                                  FinChrgMemoHeader.PrintRecords;
@@ -266,19 +274,22 @@
                 ToolTipML=[DEU=Gibt die Adresse des Debitors an, für den die Zinsrechnung bestimmt ist.;
                            ENU=Specifies the address of the customer the finance charge memo is for.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Address }
+                SourceExpr=Address;
+                QuickEntry=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
                            ENU=Specifies additional address information.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Address 2" }
+                SourceExpr="Address 2";
+                QuickEntry=FALSE }
 
     { 41  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl an.;
                            ENU=Specifies the postal code.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Post Code" }
+                SourceExpr="Post Code";
+                QuickEntry=FALSE }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ort des Debitors an, für den die Zinsrechnung bestimmt ist.;
@@ -371,11 +382,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

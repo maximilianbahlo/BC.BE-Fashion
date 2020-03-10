@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -23,7 +23,10 @@
                DataItemTable=Table156;
                DataItemTableView=SORTING(No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(Values[1],Values[2],Values[3],Values[5]);
+                               CLEAR(Values[1]);
+                               CLEAR(Values[2]);
+                               CLEAR(Values[3]);
+                               CLEAR(Values[5]);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -201,6 +204,7 @@
       PriceCaptionLbl@7889 : TextConst 'DEU=(Preis);ENU=(Price)';
       ReporttotalCaptionLbl@3789 : TextConst 'DEU=Bericht gesamt;ENU=Report total';
 
+    [External]
     PROCEDURE InitializeRequest@1(NewSelection@1000 : Option);
     BEGIN
       Selection := NewSelection;

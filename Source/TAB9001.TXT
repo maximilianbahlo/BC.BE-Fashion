@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -84,7 +84,13 @@
   }
   CODE
   {
+    VAR
+      ConfirmPersonalizationChangeQst@1002 : TextConst '@@@="%1 = User Group Code";DEU=Möchten Sie das aktuelle Anpassungsprofil des Benutzers als Standardprofil für die Benutzergruppe %1 festlegen?;ENU=Do you want to change the user''s current personalization profile to the default profile used by user group %1?';
+      ConfirmPersonalizationChangeDefaultQst@1001 : TextConst 'DEU=Möchten Sie das aktuelle Anpassungsprofil des Benutzers als Standardprofil festlegen?;ENU=Do you want to change the user''s current personalization profile to the default value?';
+      UserProfileChangeMsg@1000 : TextConst '@@@="%1 = Profile ID";DEU=Das Anpassungsprofil des Benutzers wurde in %1 geändert.;ENU=The user''s personalization profile was changed to %1.';
+      UserProfileChangeFailedMsg@1003 : TextConst '@@@="%1 = User Group Code";DEU=Für Benutzergruppe %1 ist kein Standardprofil definiert.;ENU=User group %1 has no default profile defined.';
 
+    [External]
     PROCEDURE AddUsers@1(SelectedCompany@1002 : Text[30]);
     VAR
       User@1001 : Record 2000000120;
@@ -112,25 +118,40 @@
       UserGroupMember@1003 : Record 9001;
       DefaultProfile@1004 : Record 2000000178;
       ConfPersonalizationMgt@1002 : Codeunit 9170;
+      NewProfileID@1000 : Code[30];
     BEGIN
       IF ISNULLGUID("User Security ID") OR ("User Group Code" = '') THEN
         EXIT;
       UserGroupAccessControl.RemoveUserGroupMember(xRec."User Group Code",xRec."User Security ID",xRec."Company Name");
       UserGroupAccessControl.AddUserGroupMember("User Group Code","User Security ID","Company Name");
-
+      IF (xRec."User Group Code" = "User Group Code") AND (xRec."User Security ID" = "User Security ID") THEN
+        EXIT;
       // If there is more than one User group assigned to a user, then use the company default profile
       UserGroupMember.SETRANGE("User Security ID","User Security ID");
       UserGroupMember.SETFILTER("User Group Code",'<>%1',xRec."User Group Code");
       IF NOT UserGroupMember.ISEMPTY THEN BEGIN
         // When there are more than two user groups assigned to this user, assign to him the default profile
+        IF NOT UserGroupIsAssociatedWithProfile(xRec."User Group Code",xRec."User Security ID") THEN
+          EXIT;
+        IF UserHasOtherUserGroupsSupportingProfile(UserGroupMember,xRec."User Security ID") THEN
+          EXIT;
+        IF NOT CONFIRM(ConfirmPersonalizationChangeDefaultQst) THEN
+          EXIT;
         ConfPersonalizationMgt.GetDefaultProfile(DefaultProfile);
         CopyDefaultProfileToUser(DefaultProfile,TRUE);
+        MESSAGE(UserProfileChangeMsg,DefaultProfile."Profile ID");
         EXIT;
       END;
 
-      // Else assign the profile of the current user group
-      UpdateDefaultProfileOfUser(xRec."User Group Code");
-      CopyDefaultProfileFromUserGroupToUser("User Group Code",FALSE);
+      // Else ask confirmation whether to change personalization
+      IF CONFIRM(STRSUBSTNO(ConfirmPersonalizationChangeQst,"User Group Code")) THEN BEGIN
+        UpdateDefaultProfileOfUser(xRec."User Group Code");
+        NewProfileID := CopyDefaultProfileFromUserGroupToUser("User Group Code",TRUE);
+        IF NewProfileID <> '' THEN
+          MESSAGE(UserProfileChangeMsg,NewProfileID)
+        ELSE
+          MESSAGE(UserProfileChangeFailedMsg,"User Group Code");
+      END;
     END;
 
     LOCAL PROCEDURE UpdateDefaultProfileOfUser@12(UserGroupCode@1003 : Code[20]);
@@ -149,24 +170,23 @@
         CopyDefaultProfileFromUserGroupToUser(UserGroupMember."User Group Code",TRUE);
     END;
 
-    LOCAL PROCEDURE CopyDefaultProfileFromUserGroupToUser@16(UserGroupCode@1003 : Code[20];Force@1000 : Boolean);
+    LOCAL PROCEDURE CopyDefaultProfileFromUserGroupToUser@16(UserGroupCode@1003 : Code[20];Force@1000 : Boolean) : Code[30];
     VAR
       UserGroup@1001 : Record 9000;
       DefaultProfile@1002 : Record 2000000178;
     BEGIN
       // Updates the user's personalization, if empty, with the current default profile
-      IF NOT UserGroup.GET(UserGroupCode) THEN
-        EXIT; // there is no default profile to add
-      IF DefaultProfile.GET(UserGroup."Default Profile Scope",UserGroup."Default Profile App ID",UserGroup."Default Profile ID") THEN
-        CopyDefaultProfileToUser(DefaultProfile,Force);
+      IF UserGroup.GET(UserGroupCode) THEN
+        IF DefaultProfile.GET(UserGroup."Default Profile Scope",UserGroup."Default Profile App ID",UserGroup."Default Profile ID") THEN
+          EXIT(CopyDefaultProfileToUser(DefaultProfile,Force));
     END;
 
-    LOCAL PROCEDURE CopyDefaultProfileToUser@9(DefaultProfile@1003 : Record 2000000178;Force@1000 : Boolean);
+    LOCAL PROCEDURE CopyDefaultProfileToUser@9(DefaultProfile@1003 : Record 2000000178;Force@1000 : Boolean) : Code[30];
     VAR
       UserPersonalization@1002 : Record 2000000073;
     BEGIN
       IF DefaultProfile."Profile ID" = '' THEN
-        EXIT;
+        EXIT('');
       // Force = TRUE overwrites the current default profile
       IF NOT UserPersonalization.GET("User Security ID") THEN BEGIN
         UserPersonalization.INIT;
@@ -175,13 +195,45 @@
         UserPersonalization."App ID" := DefaultProfile."App ID";
         UserPersonalization.Scope := DefaultProfile.Scope;
         UserPersonalization.INSERT(TRUE);
-      END ELSE
-        IF (UserPersonalization."Profile ID" = '') OR Force THEN BEGIN
-          UserPersonalization."Profile ID" := DefaultProfile."Profile ID";
-          UserPersonalization."App ID" := DefaultProfile."App ID";
-          UserPersonalization.Scope := DefaultProfile.Scope;
-          UserPersonalization.MODIFY(TRUE);
-        END;
+        EXIT(DefaultProfile."Profile ID");
+      END;
+      IF (UserPersonalization."Profile ID" = '') OR Force THEN BEGIN
+        UserPersonalization."Profile ID" := DefaultProfile."Profile ID";
+        UserPersonalization."App ID" := DefaultProfile."App ID";
+        UserPersonalization.Scope := DefaultProfile.Scope;
+        UserPersonalization.MODIFY(TRUE);
+        EXIT(DefaultProfile."Profile ID");
+      END;
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE UserGroupIsAssociatedWithProfile@8(UserGroupCode@1000 : Code[20];UserSecurityID@1001 : GUID) : Boolean;
+    VAR
+      UserPersonalization@1002 : Record 2000000073;
+      UserGroup@1003 : Record 9000;
+    BEGIN
+      IF UserPersonalization.GET(UserSecurityID) THEN BEGIN
+        IF UserGroup.GET(UserGroupCode) THEN
+          EXIT(UserPersonalization."Profile ID" = UserGroup."Default Profile ID");
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE UserHasOtherUserGroupsSupportingProfile@11(VAR UserGroupMember@1000 : Record 9001;UserSecurityID@1001 : GUID) : Boolean;
+    VAR
+      UserPersonalization@1002 : Record 2000000073;
+      UserGroup@1003 : Record 9000;
+    BEGIN
+      IF UserPersonalization.GET(UserSecurityID) THEN BEGIN
+        UserGroupMember.FINDSET;
+        REPEAT
+          IF UserGroup.GET(UserGroupMember."User Group Code") AND
+             (UserGroup."Default Profile ID" = UserPersonalization."Profile ID")
+          THEN
+            EXIT(TRUE);
+        UNTIL UserGroupMember.NEXT = 0
+      END;
+      EXIT(FALSE);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
   {
     VAR
       CRMEntityUrlTemplateTxt@1001 : TextConst '@@@={Locked};DEU="%1/main.aspx?pagetype=entityrecord&etn=%2&id=%3";ENU="%1/main.aspx?pagetype=entityrecord&etn=%2&id=%3"';
+      NewestUIAppIdParameterTxt@1032 : TextConst '@@@={Locked};DEU="&appId=%1";ENU="&appId=%1"';
       UnableToResolveCRMEntityNameFrmTableIDErr@1002 : TextConst '@@@="%1 = table ID (numeric), %2 = CRM Product Name";DEU=Die Anwendung ist nicht für die Integration der Tabelle %1 in %2 vorgesehen.;ENU=The application is not designed to integrate table %1 with %2.';
       CouplingNotFoundErr@1000 : TextConst '@@@="%1 = CRM Product Name";DEU=Der Datensatz ist nicht mit %1 gekoppelt.;ENU=The record is not coupled to %1.';
       NoCardPageActionDefinedForTableIdErr@1022 : TextConst '@@@="%1 = Table ID";DEU=Die Aktion mit der offenen Seite wird nicht für die Tabelle %1 unterstützt.;ENU=The open page action is not supported for Table %1.';
@@ -107,6 +108,7 @@
     BEGIN
     END;
 
+    [External]
     PROCEDURE IsCRMSolutionInstalled@19() : Boolean;
     BEGIN
       IF TryTouchCRMSolutionEntities THEN
@@ -277,6 +279,7 @@
       UpdateMultipleNow(RecordID)
     END;
 
+    [External]
     PROCEDURE UpdateSkippedNow@71(VAR CRMIntegrationRecord@1000 : Record 5331);
     VAR
       IntegrationRecord@1001 : Record 5151;
@@ -381,6 +384,7 @@
       SendSyncNotification(RecordCounter);
     END;
 
+    [External]
     PROCEDURE CreateNewRecordsFromCRM@15(RecVariant@1001 : Variant);
     VAR
       IntegrationTableMapping@1002 : Record 5335;
@@ -463,6 +467,7 @@
         EXIT(CRMIntegrationRecord.Skipped);
     END;
 
+    [External]
     PROCEDURE EnqueueFullSyncJob@78(Name@1001 : Code[20]) : GUID;
     VAR
       IntegrationTableMapping@1000 : Record 5335;
@@ -603,9 +608,13 @@
     PROCEDURE GetCRMEntityUrlFromCRMID@6(TableId@1001 : Integer;CRMId@1006 : GUID) : Text;
     VAR
       CRMConnectionSetup@1003 : Record 5330;
+      CRMEntityUrl@1000 : Text;
     BEGIN
       CRMConnectionSetup.GET;
-      EXIT(STRSUBSTNO(CRMEntityUrlTemplateTxt,CRMConnectionSetup."Server Address",GetCRMEntityTypeName(TableId),CRMId));
+      CRMEntityUrl := STRSUBSTNO(CRMEntityUrlTemplateTxt,CRMConnectionSetup."Server Address",GetCRMEntityTypeName(TableId),CRMId);
+      IF CRMConnectionSetup."Use Newest UI" AND (CRMConnectionSetup."Newest UI AppModuleId" <> '') THEN
+        CRMEntityUrl += STRSUBSTNO(NewestUIAppIdParameterTxt,CRMConnectionSetup."Newest UI AppModuleId");
+      EXIT(CRMEntityUrl);
     END;
 
     [External]
@@ -1046,9 +1055,10 @@
     END;
 
     [TryFunction]
+    [Internal]
     PROCEDURE ImportCRMSolution@34(ServerAddress@1006 : Text;IntegrationUserEmail@1017 : Text;AdminUserEmail@1000 : Text;AdminUserPassword@1001 : Text;ProxyVersion@1007 : Integer);
     VAR
-      CRMHelper@1003 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
+      CRMHelper@1003 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
       UserGUID@1005 : GUID;
       IntegrationAdminRoleGUID@1013 : GUID;
       IntegrationUserRoleGUID@1014 : GUID;
@@ -1077,7 +1087,7 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE ImportDefaultCRMSolution@45(VAR CRMHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper");
+    LOCAL PROCEDURE ImportDefaultCRMSolution@45(VAR CRMHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper");
     BEGIN
       CRMHelper.ImportDefaultCrmSolution;
     END;
@@ -1124,6 +1134,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetOrganizationFromUrl@76(ServerAddress@1006 : Text[250]) orgName : Text;
     VAR
       UriHelper@1004 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";
@@ -1168,7 +1179,7 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE InitializeCRMConnection@47(VAR CRMHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";ConnectionString@1002 : Text);
+    LOCAL PROCEDURE InitializeCRMConnection@47(VAR CRMHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";ConnectionString@1002 : Text);
     VAR
       CRMConnectionSetup@1001 : Record 5330;
     BEGIN
@@ -1187,7 +1198,7 @@
       FaultException@1001 : DotNet "'System.ServiceModel, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ServiceModel.FaultException";
       FileNotFoundException@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileNotFoundException";
       ArgumentNullException@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.ArgumentNullException";
-      CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
+      CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
     BEGIN
       DotNetExceptionHandler.Collect;
 
@@ -1209,6 +1220,7 @@
       DotNetExceptionHandler.Rethrow;
     END;
 
+    [External]
     PROCEDURE SetupItemAvailabilityService@100();
     VAR
       TenantWebService@1000 : Record 2000000168;
@@ -1228,11 +1240,13 @@
       EXIT('6f960e32-a72b-e511-80d9-3863bb349780');
     END;
 
+    [External]
     PROCEDURE GetCommonNotificationID@82() : GUID;
     BEGIN
       EXIT('63428E33-54E4-42A6-82EE-3EEF268340BA');
     END;
 
+    [External]
     PROCEDURE GetSkippedNotificationID@84() : GUID;
     BEGIN
       EXIT('B523E8EA-56B3-4E79-837E-F812CFB74DD4');
@@ -1395,16 +1409,17 @@
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE TestCRMConnection@92(VAR CRMHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper");
+    LOCAL PROCEDURE TestCRMConnection@92(VAR CRMHelper@1001 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper");
     BEGIN
       CRMHelper.CheckCredentials;
       CRMHelper.GetConnectedCrmVersion;
     END;
 
+    [Internal]
     PROCEDURE InitializeProxyVersionList@40(VAR TempStack@1000 : TEMPORARY Record 9160);
     VAR
-      CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
-      IList@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IList";
+      CRMHelper@1005 : DotNet "'Microsoft.Dynamics.Nav.CrmCustomizationHelper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.CrmCustomizationHelper.CrmHelper";
+      IList@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1";
       i@1003 : Integer;
       ProxyCount@1002 : Integer;
     BEGIN
@@ -1416,6 +1431,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetLastProxyVersionItem@41() : Integer;
     VAR
       TempStack@1000 : TEMPORARY Record 9160;
@@ -1437,6 +1453,7 @@
         END
     END;
 
+    [External]
     PROCEDURE ClearConnectionDisableReason@87(VAR CRMConnectionSetup@1000 : Record 5330);
     VAR
       CRMIntegrationManagement@1001 : Codeunit 5330;
@@ -1448,12 +1465,14 @@
       CRMConnectionSetup.MODIFY;
     END;
 
+    [External]
     PROCEDURE GetCRMDisabledErrorReasonNotificationId@86() CRMDisabledErrorReasonNotificationId : GUID;
     BEGIN
       EVALUATE(CRMDisabledErrorReasonNotificationId,CRMDisabledErrorReasonNotificationIdTxt);
       EXIT(CRMDisabledErrorReasonNotificationId);
     END;
 
+    [External]
     PROCEDURE IsWorkingConnection@90() : Boolean;
     VAR
       CRMConnectionSetup@1000 : Record 5330;
@@ -1482,6 +1501,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SendConnectionDisabledNotification@89(DisableReason@1001 : Text[250]);
     VAR
       Notification@1000 : Notification;
@@ -1492,6 +1512,7 @@
       Notification.SEND;
     END;
 
+    [External]
     PROCEDURE IsItemAvailabilityWebServiceEnabled@43() : Boolean;
     VAR
       TenantWebService@1000 : Record 2000000168;
@@ -1501,6 +1522,7 @@
       EXIT(FALSE);
     END;
 
+    [External]
     PROCEDURE GetItemAvailabilityWebServiceURL@44() : Text[250];
     VAR
       TenantWebService@1000 : Record 2000000168;
@@ -1514,6 +1536,7 @@
       EXIT(COPYSTR(TempWebServiceAggregate.GetODataUrl,1,MAXSTRLEN(CRMConnectionSetup."Dynamics NAV OData URL")));
     END;
 
+    [External]
     PROCEDURE UnPublishOnWebService@54(VAR CRMConnectionSetup@1001 : Record 5330);
     VAR
       TenantWebService@1000 : Record 2000000168;
@@ -1528,6 +1551,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE PublishWebService@49(VAR CRMConnectionSetup@1004 : Record 5330);
     VAR
       CRMIntegrationManagement@1000 : Codeunit 5330;
@@ -1545,6 +1569,30 @@
     LOCAL PROCEDURE GetProductItemAvailabilityServiceName@55() : Text[250];
     BEGIN
       EXIT('ProductItemAvailability');
+    END;
+
+    [EventSubscriber(Table,5339,OnIsDataIntegrationEnabled)]
+    LOCAL PROCEDURE IsDataIntegrationEnabled@58(VAR IsIntegrationEnabled@1000 : Boolean);
+    VAR
+      CRMConnectionSetup@1001 : Record 5330;
+    BEGIN
+      IF NOT IsIntegrationEnabled THEN
+        IsIntegrationEnabled := CRMConnectionSetup.IsEnabled;
+    END;
+
+    [EventSubscriber(Table,5339,OnForceSynchronizeDataIntegration)]
+    LOCAL PROCEDURE ForceSynchronizeDataIntegration@64(LocalRecordID@1000 : RecordID;VAR SynchronizeHandled@1002 : Boolean);
+    VAR
+      CRMConnectionSetup@1001 : Record 5330;
+    BEGIN
+      IF NOT CRMConnectionSetup.IsEnabled THEN
+        EXIT;
+
+      IF SynchronizeHandled THEN
+        EXIT;
+
+      UpdateOneNow(LocalRecordID);
+      SynchronizeHandled := TRUE;
     END;
 
     BEGIN

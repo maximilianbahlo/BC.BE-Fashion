@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,10 +20,10 @@
                       ActionContainerType=ActionItems }
       { 9       ;1   ;Action    ;
                       ShortCutKey=Return;
-                      CaptionML=[DEU=Absatzplanung bearbeiten;
-                                 ENU=Edit Production Forecast];
-                      ToolTipML=[DEU=Öffnen Sie die zugehörige Absatzplanung.;
-                                 ENU=Open the related production forecast.];
+                      CaptionML=[DEU=Bedarfsplanung bearbeiten;
+                                 ENU=Edit Demand Forecast];
+                      ToolTipML=[DEU=Öffnen Sie die zugehörige Bedarfsplanung.;
+                                 ENU=Open the related demand forecast.];
                       ApplicationArea=#Planning;
                       Promoted=Yes;
                       Image=EditForecast;
@@ -46,14 +46,14 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Namen der Absatzplanung an.;
-                           ENU=Specifies the name of the production forecast.];
+                ToolTipML=[DEU=Gibt den Namen der Bedarfsplanung an.;
+                           ENU=Specifies the name of the demand forecast.];
                 ApplicationArea=#Planning;
                 SourceExpr=Name }
 
     { 4   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt eine kurze Beschreibung der Absatzplanung an.;
-                           ENU=Specifies a brief description of the production forecast.];
+                ToolTipML=[DEU=Gibt eine kurze Beschreibung der Bedarfsplanung an.;
+                           ENU=Specifies a brief description of the demand forecast.];
                 ApplicationArea=#Planning;
                 SourceExpr=Description }
 
@@ -61,11 +61,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

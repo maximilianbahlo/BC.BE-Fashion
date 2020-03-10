@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP11.00,FN11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    TableNo=36;
     Permissions=TableData 37=imd,
                 TableData 49=imd,
                 TableData 112=imd,
@@ -16,6 +17,7 @@
                 TableData 115=imd,
                 TableData 252=imd;
     OnRun=BEGIN
+            Execute(Rec);
           END;
 
   }
@@ -24,6 +26,7 @@
     VAR
       Text000@1000 : TextConst 'DEU=liegt nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=is not within your range of allowed posting dates';
       GLSetup@1024 : Record 98;
+      SalesSetup@1011 : Record 311;
       GenPostingSetup@1002 : Record 252;
       Text001@1003 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=There is nothing to post.';
       Text002@1006 : TextConst 'DEU=Vorauszahlungszeilen werden gebucht   #2######\;ENU=Posting Prepayment Lines   #2######\';
@@ -31,11 +34,8 @@
       Text004@1005 : TextConst 'DEU=Verkauf und MwSt. buchen              #3######\;ENU=Posting sales and VAT      #3######\';
       Text005@1007 : TextConst 'DEU=Debitor buchen                        #4######\;ENU=Posting to customers       #4######\';
       Text006@1022 : TextConst 'DEU=Buchung an Gegenkonto                 #5######;ENU=Posting to bal. account    #5######';
-      Text007@1009 : TextConst 'DEU=Die Dimensionskombination, die im Dokument vom Typ ''%1'' mit der Nummer %2 verwendet wird, ist gesperrt. %3.;ENU=The combination of dimensions that is used in the document of type %1 with the number %2 is blocked. %3.';
-      Text008@1008 : TextConst 'DEU=Die Dimensionskombination, die im Dokument vom Typ ''%1'' mit der Nummer %2 (Zeilennr. %3) verwendet wird, ist gesperrt. %4.;ENU=The combination of dimensions that is used in the document of type %1 with the number %2, line no. %3 is blocked. %4.';
-      Text009@1011 : TextConst 'DEU=Die Dimensionen, die im Dokument vom Typ ''%1'' mit der Nummer %2 verwendet werden, sind ungültig. %3.;ENU=The dimensions that are used in the document of type %1 with the number %2 are not valid. %3.';
-      Text010@1010 : TextConst 'DEU=Die Dimensionen, die im Dokument vom Typ ''%1'' mit der Nummer %2 (Zeilennr. %3) verwendet werden, sind ungültig. %4.;ENU=The dimensions that are used in the document of type %1 with the number %2, line no. %3 are not valid. %4.';
       TempGlobalPrepmtInvLineBuf@1025 : TEMPORARY Record 461;
+      ErrorMessageMgt@1009 : Codeunit 28;
       GenJnlPostLine@1013 : Codeunit 12;
       Text011@1001 : TextConst 'DEU=%1 %2 -> Gutschrift %3;ENU=%1 %2 -> Credit Memo %3';
       Text012@1015 : TextConst 'DEU=Vorauszahlung %1, %2 %3.;ENU=Prepayment %1, %2 %3.';
@@ -46,7 +46,25 @@
       Text017@1020 : TextConst 'DEU=Mindestens eine Zeile muss %1 > 0 aufweisen, um den Vorauszahlungsbetrag zu verteilen.;ENU=At least one line must have %1 > 0 to distribute prepayment amount.';
       Text018@1021 : TextConst 'DEU=muss positiv sein, wenn %1 nicht 0 ist.;ENU=must be positive when %1 is not 0';
       Text019@1014 : TextConst 'DEU=Rechnung,Gutschrift;ENU=Invoice,Credit Memo';
+      PrepmtDocumentType@1008 : ',,Invoice,Credit Memo';
       SuppressCommit@1012 : Boolean;
+      PreviewMode@1010 : Boolean;
+
+    [External]
+    PROCEDURE SetDocumentType@28(DocumentType@1000 : ',,Invoice,Credit Memo');
+    BEGIN
+      PrepmtDocumentType := DocumentType;
+    END;
+
+    LOCAL PROCEDURE Execute@30(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      CASE PrepmtDocumentType OF
+        PrepmtDocumentType::Invoice:
+          Invoice(SalesHeader);
+        PrepmtDocumentType::"Credit Memo":
+          CreditMemo(SalesHeader);
+      END;
+    END;
 
     [External]
     PROCEDURE Invoice@9(VAR SalesHeader@1000 : Record 36);
@@ -70,7 +88,6 @@
 
     LOCAL PROCEDURE Code@2(VAR SalesHeader2@1013 : Record 36;DocumentType@1022 : 'Invoice,Credit Memo');
     VAR
-      SalesSetup@1010 : Record 311;
       SourceCodeSetup@1027 : Record 242;
       SalesHeader@1000 : Record 36;
       SalesLine@1001 : Record 37;
@@ -84,24 +101,20 @@
       TempVATAmountLineDeduct@1015 : TEMPORARY Record 290;
       CustLedgEntry@1031 : Record 21;
       TempSalesLines@1032 : TEMPORARY Record 37;
+      GenJnlPostPreview@1009 : Codeunit 19;
       Window@1000000003 : Dialog;
       GenJnlLineDocNo@1006 : Code[20];
       GenJnlLineExtDocNo@1005 : Code[35];
       SrcCode@1004 : Code[10];
       PostingNoSeriesCode@1007 : Code[20];
+      ModifyHeader@1008 : Boolean;
       CalcPmtDiscOnCrMemos@1011 : Boolean;
-      PostingDescription@1028 : Text[50];
+      PostingDescription@1028 : Text[100];
       GenJnlLineDocType@1003 : Integer;
       PrevLineNo@1016 : Integer;
       LineCount@1000000004 : Integer;
       PostedDocTabNo@1025 : Integer;
       LineNo@1026 : Integer;
-      WindowsLanguage_L@5079202 : Integer;
-      Text001_1031_L@5079204 : TextConst 'DEU=Auftragsnr.: %1 (%2);ENU=Order No. %1 (%2):';
-      Text001_1033_L@5079203 : TextConst 'DEU=Order No.: %1 (%2)';
-      SalesInvLine_LT@5079200 : Record 113;
-      SalesCrMemoLine_LT@5079205 : Record 115;
-      Language_LT@5079201 : Record 8;
     BEGIN
       OnBeforePostPrepayments(SalesHeader2,DocumentType,SuppressCommit);
 
@@ -111,7 +124,13 @@
       WITH SalesHeader DO BEGIN
         CheckPrepmtDoc(SalesHeader,DocumentType);
 
-        UpdateDocNos(SalesHeader,DocumentType,GenJnlLineDocNo,PostingNoSeriesCode);
+        UpdateDocNos(SalesHeader,DocumentType,GenJnlLineDocNo,PostingNoSeriesCode,ModifyHeader);
+
+        IF NOT PreviewMode AND ModifyHeader THEN BEGIN
+          MODIFY;
+          IF NOT SuppressCommit THEN
+            COMMIT;
+        END;
 
         Window.OPEN(
           '#1#################################\\' +
@@ -248,6 +267,11 @@
         MODIFY;
       END;
 
+      IF PreviewMode THEN BEGIN
+        Window.CLOSE;
+        GenJnlPostPreview.ThrowError;
+      END;
+
       SalesHeader2 := SalesHeader;
 
       OnAfterPostPrepayments(SalesHeader2,DocumentType,SuppressCommit,SalesInvHeader,SalesCrMemoHeader);
@@ -258,6 +282,7 @@
     VAR
       Cust@1003 : Record 18;
       GenJnlCheckLine@1001 : Codeunit 11;
+      CheckDimensions@1004 : Codeunit 481;
     BEGIN
       WITH SalesHeader DO BEGIN
         TESTFIELD("Document Type","Document Type"::Order);
@@ -271,7 +296,8 @@
         IF NOT CheckOpenPrepaymentLines(SalesHeader,DocumentType) THEN
           ERROR(Text001);
 
-        CheckDim(SalesHeader);
+        CheckDimensions.CheckSalesPrepmtDim(SalesHeader);
+        ErrorMessageMgt.Finish;
         OnCheckSalesPostRestrictions;
         Cust.GET("Sell-to Customer No.");
         Cust.CheckBlockedCustOnDocs(Cust,PrepmtDocTypeToDocType(DocumentType),FALSE,TRUE);
@@ -283,36 +309,37 @@
       END;
     END;
 
-    LOCAL PROCEDURE UpdateDocNos@31(VAR SalesHeader@1001 : Record 36;DocumentType@1000 : 'Invoice,Credit Memo';VAR DocNo@1002 : Code[20];VAR NoSeriesCode@1003 : Code[20]);
+    LOCAL PROCEDURE UpdateDocNos@31(VAR SalesHeader@1001 : Record 36;DocumentType@1000 : 'Invoice,Credit Memo';VAR DocNo@1002 : Code[20];VAR NoSeriesCode@1003 : Code[20];VAR ModifyHeader@1006 : Boolean);
     VAR
       NoSeriesMgt@1004 : Codeunit 396;
     BEGIN
+      ModifyHeader := FALSE;
       WITH SalesHeader DO
         CASE DocumentType OF
           DocumentType::Invoice:
             BEGIN
               TESTFIELD("Prepayment Due Date");
               TESTFIELD("Prepmt. Cr. Memo No.",'');
-              IF "Prepayment No." = '' THEN BEGIN
-                TESTFIELD("Prepayment No. Series");
-                "Prepayment No." := NoSeriesMgt.GetNextNo("Prepayment No. Series","Posting Date",TRUE);
-                MODIFY;
-                IF NOT SuppressCommit THEN;
-                  // Fashion : COMMIT;
-              END;
+              IF "Prepayment No." = '' THEN
+                IF NOT PreviewMode THEN BEGIN
+                  TESTFIELD("Prepayment No. Series");
+                  "Prepayment No." := NoSeriesMgt.GetNextNo("Prepayment No. Series","Posting Date",TRUE);
+                  ModifyHeader := TRUE;
+                END ELSE
+                  "Prepayment No." := '***';
               DocNo := "Prepayment No.";
               NoSeriesCode := "Prepayment No. Series";
             END;
           DocumentType::"Credit Memo":
             BEGIN
               TESTFIELD("Prepayment No.",'');
-              IF "Prepmt. Cr. Memo No." = '' THEN BEGIN
-                TESTFIELD("Prepmt. Cr. Memo No. Series");
-                "Prepmt. Cr. Memo No." := NoSeriesMgt.GetNextNo("Prepmt. Cr. Memo No. Series","Posting Date",TRUE);
-                MODIFY;
-                IF NOT SuppressCommit THEN;
-                  // Fashion : COMMIT;
-              END;
+              IF "Prepmt. Cr. Memo No." = '' THEN
+                IF NOT PreviewMode THEN BEGIN
+                  TESTFIELD("Prepmt. Cr. Memo No. Series");
+                  "Prepmt. Cr. Memo No." := NoSeriesMgt.GetNextNo("Prepmt. Cr. Memo No. Series","Posting Date",TRUE);
+                  ModifyHeader := TRUE;
+                END ELSE
+                  "Prepmt. Cr. Memo No." := '***';
               DocNo := "Prepmt. Cr. Memo No.";
               NoSeriesCode := "Prepmt. Cr. Memo No. Series";
             END;
@@ -585,10 +612,6 @@
         IF NOT SalesHeader."Compress Prepayment" THEN BEGIN
           "Line No." := SalesLine."Line No.";
           Description := SalesLine.Description;
-          // Fashion BEDAV SF 15.03.16...
-          "Source Document No." := SalesLine."Document No.";
-          "Source Document Line No." := SalesLine."Line No.";
-          // ...Fashion BEDAV SF 15.03.16
         END;
 
         CopyFromSalesLine(SalesLine);
@@ -957,24 +980,6 @@
       END;
     END;
 
-    LOCAL PROCEDURE CheckDim@34(SalesHeader@1001 : Record 36);
-    VAR
-      SalesLine@1003 : Record 37;
-    BEGIN
-      SalesLine."Line No." := 0;
-      CheckDimValuePosting(SalesHeader,SalesLine);
-      CheckDimComb(SalesHeader,SalesLine);
-
-      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
-      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
-      SalesLine.SETFILTER(Type,'<>%1',SalesLine.Type::" ");
-      IF SalesLine.FIND('-') THEN
-        REPEAT
-          CheckDimComb(SalesHeader,SalesLine);
-          CheckDimValuePosting(SalesHeader,SalesLine);
-        UNTIL SalesLine.NEXT = 0;
-    END;
-
     LOCAL PROCEDURE ApplyFilter@20(SalesHeader@1000 : Record 36;DocumentType@1001 : 'Invoice,Credit Memo,Statistic';VAR SalesLine@1002 : Record 37);
     BEGIN
       WITH SalesLine DO BEGIN
@@ -1003,53 +1008,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CheckDimComb@30(SalesHeader@1001 : Record 36;SalesLine@1000 : Record 37);
-    VAR
-      DimMgt@1002 : Codeunit 408;
-    BEGIN
-      IF SalesLine."Line No." = 0 THEN
-        IF NOT DimMgt.CheckDimIDComb(SalesHeader."Dimension Set ID") THEN
-          ERROR(Text007,SalesHeader."Document Type",SalesHeader."No.",DimMgt.GetDimCombErr);
-
-      IF SalesLine."Line No." <> 0 THEN
-        IF NOT DimMgt.CheckDimIDComb(SalesLine."Dimension Set ID") THEN
-          ERROR(Text008,SalesHeader."Document Type",SalesHeader."No.",SalesLine."Line No.",DimMgt.GetDimCombErr);
-    END;
-
-    LOCAL PROCEDURE CheckDimValuePosting@28(SalesHeader@1004 : Record 36;VAR SalesLine@1000 : Record 37);
-    VAR
-      DimMgt@1005 : Codeunit 408;
-      TableIDArr@1002 : ARRAY [10] OF Integer;
-      NumberArr@1003 : ARRAY [10] OF Code[20];
-    BEGIN
-      IF SalesLine."Line No." = 0 THEN BEGIN
-        TableIDArr[1] := DATABASE::Customer;
-        NumberArr[1] := SalesHeader."Bill-to Customer No.";
-        TableIDArr[2] := DATABASE::Job;
-        // NumberArr[2] := SalesHeader."Job No.";
-        TableIDArr[3] := DATABASE::"Salesperson/Purchaser";
-        NumberArr[3] := SalesHeader."Salesperson Code";
-        TableIDArr[4] := DATABASE::Campaign;
-        NumberArr[4] := SalesHeader."Campaign No.";
-        TableIDArr[5] := DATABASE::"Responsibility Center";
-        NumberArr[5] := SalesHeader."Responsibility Center";
-        IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,SalesHeader."Dimension Set ID") THEN
-          ERROR(
-            Text009,
-            SalesHeader."Document Type",SalesHeader."No.",DimMgt.GetDimValuePostingErr);
-      END ELSE BEGIN
-        TableIDArr[1] := DimMgt.TypeToTableID3(SalesLine.Type);
-        NumberArr[1] := SalesLine."No.";
-        TableIDArr[2] := DATABASE::Job;
-        NumberArr[2] := SalesLine."Job No.";
-        IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,SalesLine."Dimension Set ID") THEN
-          ERROR(
-            Text010,
-            SalesHeader."Document Type",SalesHeader."No.",SalesLine."Line No.",DimMgt.GetDimValuePostingErr);
-      END;
-    END;
-
-    LOCAL PROCEDURE PostPrepmtInvLineBuffer@38(SalesHeader@1000 : Record 36;PrepmtInvLineBuffer@1003 : Record 461;DocumentType@1008 : 'Invoice,Credit Memo';PostingDescription@1007 : Text[50];DocType@1006 : Option;DocNo@1005 : Code[20];ExtDocNo@1004 : Text[35];SrcCode@1002 : Code[10];PostingNoSeriesCode@1009 : Code[20]);
+    LOCAL PROCEDURE PostPrepmtInvLineBuffer@38(SalesHeader@1000 : Record 36;PrepmtInvLineBuffer@1003 : Record 461;DocumentType@1008 : 'Invoice,Credit Memo';PostingDescription@1007 : Text[100];DocType@1006 : Option;DocNo@1005 : Code[20];ExtDocNo@1004 : Text[35];SrcCode@1002 : Code[10];PostingNoSeriesCode@1009 : Code[20]);
     VAR
       GenJnlLine@1001 : Record 81;
     BEGIN
@@ -1070,15 +1029,13 @@
 
         OnBeforePostPrepmtInvLineBuffer(GenJnlLine,PrepmtInvLineBuffer,SuppressCommit);
         RunGenJnlPostLine(GenJnlLine);
-        OnAfterPostPrepmtInvLineBuffer(GenJnlLine,PrepmtInvLineBuffer,SuppressCommit);
+        OnAfterPostPrepmtInvLineBuffer(GenJnlLine,PrepmtInvLineBuffer,SuppressCommit,GenJnlPostLine);
       END;
     END;
 
-    LOCAL PROCEDURE PostCustomerEntry@33(SalesHeader@1000 : Record 36;TotalPrepmtInvLineBuffer@1008 : Record 461;TotalPrepmtInvLineBufferLCY@1009 : Record 461;DocumentType@1010 : 'Invoice,Credit Memo';PostingDescription@1002 : Text[50];DocType@1003 : Option;DocNo@1004 : Code[20];ExtDocNo@1005 : Text[35];SrcCode@1006 : Code[10];PostingNoSeriesCode@1007 : Code[20];CalcPmtDisc@1011 : Boolean);
+    LOCAL PROCEDURE PostCustomerEntry@33(SalesHeader@1000 : Record 36;TotalPrepmtInvLineBuffer@1008 : Record 461;TotalPrepmtInvLineBufferLCY@1009 : Record 461;DocumentType@1010 : 'Invoice,Credit Memo';PostingDescription@1002 : Text[100];DocType@1003 : Option;DocNo@1004 : Code[20];ExtDocNo@1005 : Text[35];SrcCode@1006 : Code[10];PostingNoSeriesCode@1007 : Code[20];CalcPmtDisc@1011 : Boolean);
     VAR
       GenJnlLine@1001 : Record 81;
-      "+++OPplus+++"@5157803 : Integer;
-      OPPTriggerMgt@5157802 : Codeunit 5158001;
     BEGIN
       WITH GenJnlLine DO BEGIN
         InitNewLine(
@@ -1097,9 +1054,6 @@
         "Profit (LCY)" := -TotalPrepmtInvLineBufferLCY.Amount;
 
         Correction := (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
-        // gbedv OPP -------------------------------------------------- BEGIN
-        OPPTriggerMgt.SalesPostPrePmt(SalesHeader,GenJnlLine);
-        // gbedv OPP -------------------------------------------------- END
 
         OnBeforePostCustomerEntry(GenJnlLine,TotalPrepmtInvLineBuffer,TotalPrepmtInvLineBufferLCY,SuppressCommit);
         GenJnlPostLine.RunWithCheck(GenJnlLine);
@@ -1107,7 +1061,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE PostBalancingEntry@40(SalesHeader@1000 : Record 36;TotalPrepmtInvLineBuffer@1003 : Record 461;TotalPrepmtInvLineBufferLCY@1004 : Record 461;CustLedgEntry@1002 : Record 21;DocumentType@1011 : 'Invoice,Credit Memo';PostingDescription@1010 : Text[50];DocType@1009 : Option;DocNo@1008 : Code[20];ExtDocNo@1007 : Text[35];SrcCode@1006 : Code[10];PostingNoSeriesCode@1005 : Code[20]);
+    LOCAL PROCEDURE PostBalancingEntry@40(SalesHeader@1000 : Record 36;TotalPrepmtInvLineBuffer@1003 : Record 461;TotalPrepmtInvLineBufferLCY@1004 : Record 461;CustLedgEntry@1002 : Record 21;DocumentType@1011 : 'Invoice,Credit Memo';PostingDescription@1010 : Text[100];DocType@1009 : Option;DocNo@1008 : Code[20];ExtDocNo@1007 : Text[35];SrcCode@1006 : Code[10];PostingNoSeriesCode@1005 : Code[20]);
     VAR
       GenJnlLine@1001 : Record 81;
     BEGIN
@@ -1339,7 +1293,7 @@
       OnAfterUpdatePostedSalesDocument(DocumentType,DocumentNo,SuppressCommit);
     END;
 
-    LOCAL PROCEDURE InsertSalesInvHeader@11(VAR SalesInvHeader@1001 : Record 112;SalesHeader@1002 : Record 36;PostingDescription@1003 : Text[50];GenJnlLineDocNo@1004 : Code[20];SrcCode@1005 : Code[10];PostingNoSeriesCode@1000 : Code[20]);
+    LOCAL PROCEDURE InsertSalesInvHeader@11(VAR SalesInvHeader@1001 : Record 112;SalesHeader@1002 : Record 36;PostingDescription@1003 : Text[100];GenJnlLineDocNo@1004 : Code[20];SrcCode@1005 : Code[10];PostingNoSeriesCode@1000 : Code[20]);
     BEGIN
       WITH SalesHeader DO BEGIN
         SalesInvHeader.INIT;
@@ -1366,7 +1320,6 @@
     LOCAL PROCEDURE InsertSalesInvLine@18(SalesInvHeader@1001 : Record 112;LineNo@1004 : Integer;PrepmtInvLineBuffer@1000 : Record 461);
     VAR
       SalesInvLine@1002 : Record 113;
-      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesInvLine.INIT;
@@ -1406,7 +1359,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertSalesCrMemoHeader@27(VAR SalesCrMemoHeader@1001 : Record 114;SalesHeader@1002 : Record 36;PostingDescription@1003 : Text[50];GenJnlLineDocNo@1004 : Code[20];SrcCode@1005 : Code[10];PostingNoSeriesCode@1000 : Code[20];CalcPmtDiscOnCrMemos@1006 : Boolean);
+    LOCAL PROCEDURE InsertSalesCrMemoHeader@27(VAR SalesCrMemoHeader@1001 : Record 114;SalesHeader@1002 : Record 36;PostingDescription@1003 : Text[100];GenJnlLineDocNo@1004 : Code[20];SrcCode@1005 : Code[10];PostingNoSeriesCode@1000 : Code[20];CalcPmtDiscOnCrMemos@1006 : Boolean);
     BEGIN
       WITH SalesHeader DO BEGIN
         SalesCrMemoHeader.INIT;
@@ -1438,7 +1391,6 @@
     LOCAL PROCEDURE InsertSalesCrMemoLine@32(SalesCrMemoHeader@1001 : Record 114;LineNo@1002 : Integer;PrepmtInvLineBuffer@1003 : Record 461);
     VAR
       SalesCrMemoLine@1000 : Record 115;
-      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesCrMemoLine.INIT;
@@ -1494,6 +1446,11 @@
       SuppressCommit := NewSuppressCommit;
     END;
 
+    PROCEDURE SetPreviewMode@76(NewPreviewMode@1000 : Boolean);
+    BEGIN
+      PreviewMode := NewPreviewMode;
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterCalcVATAmountLines@75(SalesHeader@1003 : Record 36;VAR SalesLine@1002 : Record 37;VAR VATAmountLine@1001 : Record 290;DocumentType@1000 : 'Invoice,Credit Memo,Statistic');
     BEGIN
@@ -1530,7 +1487,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostPrepmtInvLineBuffer@55(VAR GenJnlLine@1000 : Record 81;PrepmtInvLineBuffer@1001 : Record 461;CommitIsSuppressed@1002 : Boolean);
+    LOCAL PROCEDURE OnAfterPostPrepmtInvLineBuffer@55(VAR GenJnlLine@1000 : Record 81;PrepmtInvLineBuffer@1001 : Record 461;CommitIsSuppressed@1002 : Boolean;VAR GenJnlPostLine@1003 : Codeunit 12);
     BEGIN
     END;
 
@@ -1620,19 +1577,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  14.04.11   OPplus Payment
-      -----------------------------------------------------
-      Fashion
-
-      BEDAV SF 15.03.16 + 16.03.16 Vorauszahlung
-      BEDAV LT 17.03.16 Commit auskommentiert
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -119,7 +119,7 @@
                                                               ENU=Unit Cost Factor] }
     { 9   ;   ;Line Discount %     ;Decimal       ;CaptionML=[DEU=Zeilenrabatt %;
                                                               ENU=Line Discount %] }
-    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 10  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    Editable=No }
     { 11  ;   ;Apply Job Price     ;Boolean       ;InitValue=Yes;

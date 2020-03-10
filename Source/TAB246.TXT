@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -95,11 +95,7 @@
                                                    OptionString=[ ,G/L Account,Item] }
     { 5   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(G/L Account)) "G/L Account"
                                                                  ELSE IF (Type=CONST(Item)) Item WHERE (Type=CONST(Inventory));
-                                                   OnValidate=VAR
-                                                                SizeRunAssi_LT@5079201 : Record 5079206;
-                                                                ColourAssi_LT@5079200 : Record 5079216;
-                                                                TempSKU@1000 : TEMPORARY Record 5700;
-                                                              BEGIN
+                                                   OnValidate=BEGIN
                                                                 CheckActionMessageNew;
                                                                 ReserveReqLine.VerifyChange(Rec,xRec);
                                                                 DeleteRelations;
@@ -122,55 +118,9 @@
                                                                 TESTFIELD(Type);
                                                                 CASE Type OF
                                                                   Type::"G/L Account":
-                                                                    BEGIN
-                                                                      GLAcc.GET("No.");
-                                                                      GLAcc.CheckGLAcc;
-                                                                      GLAcc.TESTFIELD("Direct Posting",TRUE);
-                                                                      Description := GLAcc.Name;
-                                                                    END;
+                                                                    CopyFromGLAcc;
                                                                   Type::Item:
-                                                                    BEGIN
-                                                                      GetItem;
-                                                                      VALIDATE("Vendor No.",Item."Vendor No.");
-                                                                      IF PlanningResiliency AND Item.Blocked THEN
-                                                                        TempPlanningErrorLog.SetError(
-                                                                          STRSUBSTNO(Text031,Item.TABLECAPTION,Item."No."),
-                                                                          DATABASE::Item,Item.GETPOSITION);
-                                                                      Item.TESTFIELD(Blocked,FALSE);
-                                                                      UpdateDescription;
-                                                                      "Low-Level Code" := Item."Low-Level Code";
-                                                                      "Scrap %" := Item."Scrap %";
-                                                                      "Item Category Code" := Item."Item Category Code";
-                                                                      "Gen. Prod. Posting Group" := Item."Gen. Prod. Posting Group";
-                                                                      "Gen. Business Posting Group" := '';
-                                                                      IF PlanningResiliency AND (Item."Base Unit of Measure" = '') THEN
-                                                                        TempPlanningErrorLog.SetError(
-                                                                          STRSUBSTNO(Text032,Item.TABLECAPTION,Item."No.",
-                                                                            Item.FIELDCAPTION("Base Unit of Measure")),
-                                                                          DATABASE::Item,Item.GETPOSITION);
-                                                                      Item.TESTFIELD("Base Unit of Measure");
-                                                                      "Indirect Cost %" := Item."Indirect Cost %";
-                                                                      GetPlanningParameters.AtSKU(TempSKU,"No.","Variant Code","Location Code");
-                                                                      IF Subcontracting THEN
-                                                                        TempSKU."Replenishment System" := TempSKU."Replenishment System"::"Prod. Order";
-                                                                      VALIDATE("Replenishment System",TempSKU."Replenishment System");
-                                                                      "Accept Action Message" := TRUE;
-                                                                      GetDirectCost(FIELDNO("No."));
-                                                                      SetFromBinCode;
-
-                                                                      // Fashion...
-                                                                      VALIDATE("Ident Numbers Type",Item."Ident Numbers Type");
-                                                                      "Item Category Code":=Item."Item Category Code";
-                                                                      SizeRunAssi_LT.RESET;
-                                                                      SizeRunAssi_LT.SETRANGE("Item No.","No.");
-                                                                      IF SizeRunAssi_LT.FIND('-') AND (SizeRunAssi_LT.NEXT = 0) THEN
-                                                                        VALIDATE("Size Run",SizeRunAssi_LT."Size Run");
-                                                                      ColourAssi_LT.RESET;
-                                                                      ColourAssi_LT.SETRANGE("Item No.","No.");
-                                                                      IF ColourAssi_LT.FIND('-') AND (ColourAssi_LT.NEXT = 0) THEN
-                                                                        VALIDATE(Colour,ColourAssi_LT."Colour Code");
-                                                                    // ...Fashion
-                                                                    END;
+                                                                    CopyFromItem;
                                                                 END;
 
                                                                 IF "Planning Line Origin" <> "Planning Line Origin"::"Order Planning" THEN
@@ -188,7 +138,7 @@
 
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 6   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 6   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 7   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
@@ -204,6 +154,7 @@
 
                                                                   "Net Quantity (Base)" := (Quantity - "Original Quantity") * "Qty. per Unit of Measure";
 
+                                                                  OnValidateQuantityOnBeforeUnitCost(Rec,CurrFieldNo);
                                                                   VALIDATE("Unit Cost");
                                                                   IF ValidateFields THEN
                                                                     IF "Ending Date" <> 0D THEN
@@ -222,9 +173,12 @@
                                                    DecimalPlaces=0:5 }
     { 9   ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    OnValidate=VAR
+                                                                Vend@1001 : Record 23;
+                                                                ItemVend@1002 : Record 99;
                                                                 TempSKU@1000 : TEMPORARY Record 5700;
                                                               BEGIN
                                                                 CheckActionMessageNew;
+                                                                "Order Address Code" := '';
                                                                 IF "Vendor No." <> '' THEN
                                                                   IF Vend.GET("Vendor No.") THEN BEGIN
                                                                     IF Vend."Privacy Blocked" THEN BEGIN
@@ -258,8 +212,6 @@
 
                                                                 GetLocationCode;
 
-                                                                "Order Address Code" := '';
-
                                                                 IF (Type = Type::Item) AND ("No." <> '') AND ("Prod. Order No." = '') THEN BEGIN
                                                                   IF ItemVend.GET("Vendor No.","No.","Variant Code") THEN BEGIN
                                                                     "Vendor Item No." := ItemVend."Vendor Item No.";
@@ -280,7 +232,9 @@
                                                                   DimMgt.TypeToTableID3(Type),"No.");
                                                               END;
 
-                                                   OnLookup=BEGIN
+                                                   OnLookup=VAR
+                                                              Vend@1000 : Record 23;
+                                                            BEGIN
                                                               IF LookupVendor(Vend,TRUE) THEN
                                                                 VALIDATE("Vendor No.",Vend."No.");
                                                             END;
@@ -352,7 +306,7 @@
                                                    CaptionClass='1,2,2' }
     { 17  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
                                                    OnValidate=VAR
-                                                                TempSKU@1000 : TEMPORARY Record 5700;
+                                                                ItemVend@1001 : Record 99;
                                                               BEGIN
                                                                 ValidateLocationChange;
                                                                 CheckActionMessageNew;
@@ -360,10 +314,7 @@
                                                                 ReserveReqLine.VerifyChange(Rec,xRec);
 
                                                                 IF Type = Type::Item THEN BEGIN
-                                                                  GetPlanningParameters.AtSKU(TempSKU,"No.","Variant Code","Location Code");
-                                                                  IF Subcontracting THEN
-                                                                    TempSKU."Replenishment System" := TempSKU."Replenishment System"::"Prod. Order";
-                                                                  VALIDATE("Replenishment System",TempSKU."Replenishment System");
+                                                                  UpdateReplenishmentSystem;
                                                                   IF "Location Code" <> xRec."Location Code" THEN
                                                                     IF ("Location Code" <> '') AND ("No." <> '') AND NOT IsDropShipment THEN BEGIN
                                                                       GetLocation("Location Code");
@@ -399,13 +350,8 @@
 
                                                    CaptionML=[DEU=Bestelldatum;
                                                               ENU=Order Date] }
-    { 22  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
-                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.];
-                                                   Description=FN Text20 -> Text35 }
+    { 22  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
     { 23  ;   ;Sales Order No.     ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
                                                    OnValidate=BEGIN
                                                                 ReserveReqLine.VerifyChange(Rec,xRec);
@@ -435,7 +381,10 @@
                                                               ENU=Sell-to Customer No.];
                                                    Editable=No }
     { 26  ;   ;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Sell-to Customer No.));
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                Cust@1001 : Record 18;
+                                                                ShipToAddr@1000 : Record 222;
+                                                              BEGIN
                                                                 IF "Ship-to Code" <> '' THEN BEGIN
                                                                   ShipToAddr.GET("Sell-to Customer No.","Ship-to Code");
                                                                   "Location Code" := ShipToAddr."Location Code";
@@ -452,23 +401,28 @@
                                                    CaptionML=[DEU=Bestelladresscode;
                                                               ENU=Order Address Code] }
     { 29  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
-                                                   OnValidate=BEGIN
-                                                                GetCurrency;
+                                                   OnValidate=VAR
+                                                                Currency@1000 : Record 4;
+                                                                CurrExchRate@1001 : Record 330;
+                                                              BEGIN
+                                                                Currency.Initialize("Currency Code");
                                                                 IF "Currency Code" <> '' THEN BEGIN
                                                                   TESTFIELD("Order Date");
                                                                   IF PlanningResiliency THEN
-                                                                    CheckExchRate;
+                                                                    CheckExchRate(Currency);
                                                                   VALIDATE(
-                                                                    "Currency Factor",CurrExchRate.ExchangeRate(
-                                                                      "Order Date","Currency Code"));
+                                                                    "Currency Factor",CurrExchRate.ExchangeRate("Order Date","Currency Code"));
                                                                 END ELSE
                                                                   VALIDATE("Currency Factor",0);
+
                                                                 GetDirectCost(FIELDNO("Currency Code"));
                                                               END;
 
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 30  ;   ;Currency Factor     ;Decimal       ;OnValidate=BEGIN
+    { 30  ;   ;Currency Factor     ;Decimal       ;OnValidate=VAR
+                                                                CurrExchRate@1000 : Record 330;
+                                                              BEGIN
                                                                 IF "Currency Code" <> '' THEN
                                                                   TESTFIELD("Currency Factor");
                                                                 IF "Currency Factor" <> xRec."Currency Factor" THEN BEGIN
@@ -524,7 +478,7 @@
                                                    Editable=No }
     { 5402;   ;Variant Code        ;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Variant".Code WHERE (Item No.=FIELD(No.));
                                                    OnValidate=VAR
-                                                                TempSKU@1000 : TEMPORARY Record 5700;
+                                                                ItemVend@1001 : Record 99;
                                                               BEGIN
                                                                 IF "Variant Code" <> '' THEN
                                                                   TESTFIELD(Type,Type::Item);
@@ -537,10 +491,7 @@
                                                                 GetDirectCost(FIELDNO("Variant Code"));
                                                                 IF "Variant Code" <> '' THEN BEGIN
                                                                   UpdateDescription;
-                                                                  GetPlanningParameters.AtSKU(TempSKU,"No.","Variant Code","Location Code");
-                                                                  IF Subcontracting THEN
-                                                                    TempSKU."Replenishment System" := TempSKU."Replenishment System"::"Prod. Order";
-                                                                  VALIDATE("Replenishment System",TempSKU."Replenishment System");
+                                                                  UpdateReplenishmentSystem;
                                                                   IF "Variant Code" <> xRec."Variant Code" THEN BEGIN
                                                                     "Bin Code" := '';
                                                                     IF ("Location Code" <> '') AND ("No." <> '') THEN BEGIN
@@ -551,15 +502,6 @@
                                                                   END;
                                                                   IF ItemVend.GET("Vendor No.","No.","Variant Code") THEN
                                                                     "Vendor Item No." := ItemVend."Vendor Item No.";
-
-                                                                // Fashion...
-                                                                VALIDATE(Colour,ItemVariant.Colour);
-                                                                VALIDATE("Size Run",ItemVariant."Size Run");
-                                                                VALIDATE(Size,ItemVariant.Size);
-                                                                IF ("Ident Numbers Type" = "Ident Numbers Type"::EAN) AND ("EAN-Code" = '') THEN
-                                                                  GetEANCode_FN();
-                                                                // ...Fashion
-
                                                                 END ELSE
                                                                   VALIDATE("No.");
                                                               END;
@@ -647,7 +589,7 @@
                                                               ENU=Reserved Qty. (Base)];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 5520;   ;Demand Type         ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
+    { 5520;   ;Demand Type         ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
                                                    CaptionML=[DEU=Bedarfsart;
                                                               ENU=Demand Type];
                                                    Editable=No }
@@ -693,7 +635,9 @@
                                                    DecimalPlaces=0:5;
                                                    BlankZero=Yes;
                                                    Editable=No }
-    { 5540;   ;Reserve             ;Boolean       ;OnValidate=BEGIN
+    { 5540;   ;Reserve             ;Boolean       ;OnValidate=VAR
+                                                                ProdOrderCapNeed@1000 : Record 5410;
+                                                              BEGIN
                                                                 GetItem;
                                                                 IF Item.Reserve <> Item.Reserve::Optional THEN
                                                                   TESTFIELD(Reserve,Item.Reserve = Item.Reserve::Always);
@@ -728,7 +672,9 @@
                                                                 END;
                                                               END;
 
-                                                   OnLookup=BEGIN
+                                                   OnLookup=VAR
+                                                              Vend@1000 : Record 23;
+                                                            BEGIN
                                                               CASE "Replenishment System" OF
                                                                 "Replenishment System"::Purchase:
                                                                   IF LookupVendor(Vend,TRUE) THEN
@@ -778,7 +724,7 @@
                                                               ENU=Purchasing Code] }
     { 5705;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
                                                               ENU=Product Group Code] }
@@ -807,87 +753,10 @@
                                                    CaptionML=[DEU=Rahmenbestellung vorhanden;
                                                               ENU=Blanket Purch. Order Exists];
                                                    Editable=No }
-    { 5079204;;Ident Numbers Type  ;Option        ;OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF ("No."<>'') THEN BEGIN
-                                                                  GetItem();
-                                                                  TESTFIELD("Ident Numbers Type",Item."Ident Numbers Type");
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Identnummerntyp;
-                                                              ENU=Ident Numbers Type];
-                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
-                                                                    ENU=Default,Single Ident,Group Ident,EAN];
-                                                   OptionString=Default,Single Ident,Group Ident,EAN;
-                                                   Description=FN }
-    { 5079205;;Size Run            ;Code10        ;TableRelation=IF (Type=CONST(Item),
-                                                                     No.=FILTER(<>'')) "Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(No.))
-                                                                     ELSE IF (Type=CONST(Item),
-                                                                              No.=FILTER(='')) "Size Runs Total";
-                                                   OnValidate=VAR
-                                                                SizesAssi_LT@5079200 : Record 5079208;
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Size Run" <> '' THEN BEGIN
-                                                                  SizesAssi_LT.RESET;
-                                                                  SizesAssi_LT.SETRANGE("Size Run","Size Run");
-                                                                  IF SizesAssi_LT.FIND('-') AND (SizesAssi_LT.NEXT = 0) THEN
-                                                                    VALIDATE(Size,SizesAssi_LT.Size);
-                                                                END;
-                                                                GetVariant_FN(Rec);
-                                                                CheckChangeOK_FN();
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größengangcode;
-                                                              ENU=Size Run Code];
-                                                   Description=FN }
-    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                GetVariant_FN(Rec);
-                                                                CheckChangeOK_FN();
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Größe;
-                                                              ENU=Size];
-                                                   Description=FN }
-    { 5079215;;Colour              ;Code35        ;TableRelation=IF (Type=CONST(Item),
-                                                                     No.=FILTER(<>'')) "Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(No.))
-                                                                     ELSE IF (Type=CONST(Item),
-                                                                              No.=FILTER(='')) Colour;
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                GetVariant_FN(Rec);
-                                                                CheckChangeOK_FN();
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Farbcode;
-                                                              ENU=Colour Code];
-                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
-    { 5079217;;Lot Code            ;Code10        ;TableRelation="Lot Header"."Lot Code" WHERE (Item No.=FIELD(No.));
-                                                   CaptionML=[DEU=Lotcode;
-                                                              ENU=Lot Code];
-                                                   Description=FN }
-    { 5079220;;EAN-Code            ;Code20        ;TableRelation="Item Identifier".Code WHERE (Item No.=FIELD(No.));
-                                                   OnValidate=BEGIN
-                                                                // Fashion...
-                                                                IF "EAN-Code" <> '' THEN
-                                                                  GetEANValues_FN("EAN-Code",Rec);
-                                                                // ...Fashion
-                                                              END;
-
-                                                   ValidateTableRelation=No;
-                                                   CaptionML=[DEU=EAN-Code;
-                                                              ENU=EAN Code];
-                                                   Description=FN }
     { 99000750;;Routing No.        ;Code20        ;TableRelation="Routing Header";
                                                    OnValidate=VAR
-                                                                RtngDate@1000 : Date;
+                                                                RoutingHeader@1001 : Record 99000763;
+                                                                RoutingDate@1000 : Date;
                                                               BEGIN
                                                                 CheckActionMessageNew;
                                                                 "Routing Version Code" := '';
@@ -896,21 +765,21 @@
                                                                   EXIT;
 
                                                                 IF CurrFieldNo = FIELDNO("Starting Date") THEN
-                                                                  RtngDate := "Starting Date"
+                                                                  RoutingDate := "Starting Date"
                                                                 ELSE
-                                                                  RtngDate := "Ending Date";
-                                                                IF RtngDate = 0D THEN
-                                                                  RtngDate := "Order Date";
+                                                                  RoutingDate := "Ending Date";
+                                                                IF RoutingDate = 0D THEN
+                                                                  RoutingDate := "Order Date";
 
-                                                                VALIDATE("Routing Version Code",VersionMgt.GetRtngVersion("Routing No.",RtngDate,TRUE));
+                                                                VALIDATE("Routing Version Code",VersionMgt.GetRtngVersion("Routing No.",RoutingDate,TRUE));
                                                                 IF "Routing Version Code" = '' THEN BEGIN
-                                                                  RtngHeader.GET("Routing No.");
-                                                                  IF PlanningResiliency AND (RtngHeader.Status <> RtngHeader.Status::Certified) THEN
+                                                                  RoutingHeader.GET("Routing No.");
+                                                                  IF PlanningResiliency AND (RoutingHeader.Status <> RoutingHeader.Status::Certified) THEN
                                                                     TempPlanningErrorLog.SetError(
-                                                                      STRSUBSTNO(Text033,RtngHeader.TABLECAPTION,RtngHeader.FIELDCAPTION("No."),RtngHeader."No."),
-                                                                      DATABASE::"Routing Header",RtngHeader.GETPOSITION);
-                                                                  RtngHeader.TESTFIELD(Status,RtngHeader.Status::Certified);
-                                                                  "Routing Type" := RtngHeader.Type;
+                                                                      STRSUBSTNO(Text033,RoutingHeader.TABLECAPTION,RoutingHeader.FIELDCAPTION("No."),RoutingHeader."No."),
+                                                                      DATABASE::"Routing Header",RoutingHeader.GETPOSITION);
+                                                                  RoutingHeader.TESTFIELD(Status,RoutingHeader.Status::Certified);
+                                                                  "Routing Type" := RoutingHeader.Type;
                                                                 END;
                                                               END;
 
@@ -987,7 +856,9 @@
                                                               ENU=Low-Level Code];
                                                    Editable=No }
     { 99000885;;Production BOM Version Code;Code20;TableRelation="Production BOM Version"."Version Code" WHERE (Production BOM No.=FIELD(Production BOM No.));
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ProdBOMVersion@1000 : Record 99000779;
+                                                              BEGIN
                                                                 CheckActionMessageNew;
                                                                 IF "Production BOM Version Code" = '' THEN
                                                                   EXIT;
@@ -1006,21 +877,23 @@
                                                    CaptionML=[DEU=Fert.-Stücklistenversionscode;
                                                               ENU=Production BOM Version Code] }
     { 99000886;;Routing Version Code;Code20       ;TableRelation="Routing Version"."Version Code" WHERE (Routing No.=FIELD(Routing No.));
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                RoutingVersion@1000 : Record 99000786;
+                                                              BEGIN
                                                                 CheckActionMessageNew;
                                                                 IF "Routing Version Code" = '' THEN
                                                                   EXIT;
 
-                                                                RtngVersion.GET("Routing No.","Routing Version Code");
-                                                                IF PlanningResiliency AND (RtngVersion.Status <> RtngVersion.Status::Certified) THEN
+                                                                RoutingVersion.GET("Routing No.","Routing Version Code");
+                                                                IF PlanningResiliency AND (RoutingVersion.Status <> RoutingVersion.Status::Certified) THEN
                                                                   TempPlanningErrorLog.SetError(
                                                                     STRSUBSTNO(
-                                                                      Text034,RtngVersion.TABLECAPTION,
-                                                                      RtngVersion.FIELDCAPTION("Routing No."),RtngVersion."Routing No.",
-                                                                      RtngVersion.FIELDCAPTION("Version Code"),RtngVersion."Version Code"),
-                                                                    DATABASE::"Routing Version",RtngVersion.GETPOSITION);
-                                                                RtngVersion.TESTFIELD(Status,RtngVersion.Status::Certified);
-                                                                "Routing Type" := RtngVersion.Type;
+                                                                      Text034,RoutingVersion.TABLECAPTION,
+                                                                      RoutingVersion.FIELDCAPTION("Routing No."),RoutingVersion."Routing No.",
+                                                                      RoutingVersion.FIELDCAPTION("Version Code"),RoutingVersion."Version Code"),
+                                                                    DATABASE::"Routing Version",RoutingVersion.GETPOSITION);
+                                                                RoutingVersion.TESTFIELD(Status,RoutingVersion.Status::Certified);
+                                                                "Routing Type" := RoutingVersion.Type;
                                                               END;
 
                                                    CaptionML=[DEU=Arbeitsplanversionscode;
@@ -1068,7 +941,7 @@
     { 99000895;;Starting Time      ;Time          ;OnValidate=BEGIN
                                                                 TESTFIELD(Type,Type::Item);
                                                                 IF ReqLine.GET("Worksheet Template Name","Journal Batch Name","Line No.") THEN
-                                                                  PlngLnMgt.Recalculate(Rec,0)
+                                                                  PlanningLineMgt.Recalculate(Rec,0)
                                                                 ELSE
                                                                   CalcEndingDate('');
 
@@ -1098,7 +971,7 @@
     { 99000897;;Ending Time        ;Time          ;OnValidate=BEGIN
                                                                 TESTFIELD(Type,Type::Item);
                                                                 IF ReqLine.GET("Worksheet Template Name","Journal Batch Name","Line No.") THEN
-                                                                  PlngLnMgt.RecalculateWithOptionalModify(Rec,1,FALSE)
+                                                                  PlanningLineMgt.RecalculateWithOptionalModify(Rec,1,FALSE)
                                                                 ELSE
                                                                   CalcStartingDate('');
 
@@ -1116,6 +989,7 @@
                                                               ENU=Ending Time] }
     { 99000898;;Production BOM No. ;Code20        ;TableRelation="Production BOM Header".No.;
                                                    OnValidate=VAR
+                                                                ProdBOMHeader@1001 : Record 99000771;
                                                                 BOMDate@1000 : Date;
                                                               BEGIN
                                                                 TESTFIELD(Type,Type::Item);
@@ -1180,9 +1054,7 @@
                                                    Editable=No;
                                                    AutoFormatType=1 }
     { 99000903;;Replenishment System;Option       ;OnValidate=VAR
-                                                                TempSKU@1002 : TEMPORARY Record 5700;
-                                                                AsmHeader@1000 : Record 900;
-                                                                NoSeriesMgt@1001 : Codeunit 396;
+                                                                StockkeepingUnit@1002 : Record 5700;
                                                               BEGIN
                                                                 TESTFIELD(Type,Type::Item);
                                                                 CheckActionMessageNew;
@@ -1197,113 +1069,21 @@
                                                                 TESTFIELD(Type,Type::Item);
                                                                 TESTFIELD("No.");
                                                                 GetItem;
-                                                                GetPlanningParameters.AtSKU(TempSKU,"No.","Variant Code","Location Code");
+                                                                GetPlanningParameters.AtSKU(StockkeepingUnit,"No.","Variant Code","Location Code");
                                                                 IF Subcontracting THEN
-                                                                  TempSKU."Replenishment System" := TempSKU."Replenishment System"::"Prod. Order";
+                                                                  StockkeepingUnit."Replenishment System" := StockkeepingUnit."Replenishment System"::"Prod. Order";
 
                                                                 "Supply From" := '';
 
                                                                 CASE "Replenishment System" OF
                                                                   "Replenishment System"::Purchase:
-                                                                    BEGIN
-                                                                      "Ref. Order Type" := "Ref. Order Type"::Purchase;
-                                                                      CLEAR("Ref. Order Status");
-                                                                      "Ref. Order No." := '';
-                                                                      DeleteRelations;
-                                                                      VALIDATE("Production BOM No.",'');
-                                                                      VALIDATE("Routing No.",'');
-                                                                      IF Item."Purch. Unit of Measure" <> '' THEN
-                                                                        VALIDATE("Unit of Measure Code",Item."Purch. Unit of Measure");
-                                                                      VALIDATE("Transfer-from Code",'');
-                                                                      IF TempSKU."Vendor No." = '' THEN
-                                                                        VALIDATE("Vendor No.")
-                                                                      ELSE
-                                                                        VALIDATE("Vendor No.",TempSKU."Vendor No.");
-                                                                    END;
+                                                                    SetReplenishmentSystemFromPurchase(StockkeepingUnit);
                                                                   "Replenishment System"::"Prod. Order":
-                                                                    BEGIN
-                                                                      IF ReqWkshTmpl.GET("Worksheet Template Name") AND (ReqWkshTmpl.Type = ReqWkshTmpl.Type::"Req.") AND
-                                                                         (ReqWkshTmpl.Name <> '') AND NOT SourceDropShipment
-                                                                      THEN
-                                                                        ERROR(ReplenishmentErr);
-                                                                      IF PlanningResiliency AND (Item."Base Unit of Measure" = '') THEN
-                                                                        TempPlanningErrorLog.SetError(
-                                                                          STRSUBSTNO(
-                                                                            Text032,Item.TABLECAPTION,Item."No.",
-                                                                            Item.FIELDCAPTION("Base Unit of Measure")),
-                                                                          DATABASE::Item,Item.GETPOSITION);
-                                                                      Item.TESTFIELD("Base Unit of Measure");
-                                                                      IF "Ref. Order No." = '' THEN BEGIN
-                                                                        "Ref. Order Type" := "Ref. Order Type"::"Prod. Order";
-                                                                        "Ref. Order Status" := "Ref. Order Status"::Planned;
-
-                                                                        MfgSetup.GET;
-                                                                        IF PlanningResiliency AND (MfgSetup."Planned Order Nos." = '') THEN
-                                                                          TempPlanningErrorLog.SetError(
-                                                                            STRSUBSTNO(Text032,MfgSetup.TABLECAPTION,'',
-                                                                              MfgSetup.FIELDCAPTION("Planned Order Nos.")),
-                                                                            DATABASE::"Manufacturing Setup",MfgSetup.GETPOSITION);
-                                                                        MfgSetup.TESTFIELD("Planned Order Nos.");
-
-                                                                        IF PlanningResiliency THEN
-                                                                          CheckNoSeries(MfgSetup."Planned Order Nos.","Due Date");
-                                                                        IF NOT Subcontracting THEN
-                                                                          NoSeriesMgt.InitSeries(
-                                                                            MfgSetup."Planned Order Nos.",xRec."No. Series","Due Date","Ref. Order No.","No. Series");
-                                                                      END;
-                                                                      VALIDATE("Vendor No.",'');
-
-                                                                      IF NOT Subcontracting THEN BEGIN
-                                                                        VALIDATE("Production BOM No.",Item."Production BOM No.");
-                                                                        VALIDATE("Routing No.",Item."Routing No.");
-                                                                      END ELSE BEGIN
-                                                                        "Production BOM No." := Item."Production BOM No.";
-                                                                        "Routing No." := Item."Routing No.";
-                                                                      END;
-                                                                      VALIDATE("Transfer-from Code",'');
-                                                                      VALIDATE("Unit of Measure Code",Item."Base Unit of Measure");
-
-                                                                      IF ("Planning Line Origin" = "Planning Line Origin"::"Order Planning") AND
-                                                                         ValidateFields
-                                                                      THEN
-                                                                        PlngLnMgt.Calculate(Rec,1,TRUE,TRUE,0);
-                                                                    END;
+                                                                    SetReplenishmentSystemFromProdOrder;
                                                                   "Replenishment System"::Assembly:
-                                                                    BEGIN
-                                                                      IF PlanningResiliency AND (Item."Base Unit of Measure" = '') THEN
-                                                                        TempPlanningErrorLog.SetError(
-                                                                          STRSUBSTNO(
-                                                                            Text032,Item.TABLECAPTION,Item."No.",
-                                                                            Item.FIELDCAPTION("Base Unit of Measure")),
-                                                                          DATABASE::Item,Item.GETPOSITION);
-                                                                      Item.TESTFIELD("Base Unit of Measure");
-                                                                      IF "Ref. Order No." = '' THEN BEGIN
-                                                                        "Ref. Order Type" := "Ref. Order Type"::Assembly;
-                                                                        "Ref. Order Status" := AsmHeader."Document Type"::Order;
-                                                                      END;
-                                                                      VALIDATE("Vendor No.",'');
-                                                                      VALIDATE("Production BOM No.",'');
-                                                                      VALIDATE("Routing No.",'');
-                                                                      VALIDATE("Transfer-from Code",'');
-                                                                      VALIDATE("Unit of Measure Code",Item."Base Unit of Measure");
-
-                                                                      IF ("Planning Line Origin" = "Planning Line Origin"::"Order Planning") AND
-                                                                         ValidateFields
-                                                                      THEN
-                                                                        PlngLnMgt.Calculate(Rec,1,TRUE,TRUE,0);
-                                                                    END;
+                                                                    SetReplenishmentSystemFromAssembly;
                                                                   "Replenishment System"::Transfer:
-                                                                    BEGIN
-                                                                      "Ref. Order Type" := "Ref. Order Type"::Transfer;
-                                                                      CLEAR("Ref. Order Status");
-                                                                      "Ref. Order No." := '';
-                                                                      DeleteRelations;
-                                                                      VALIDATE("Vendor No.",'');
-                                                                      VALIDATE("Production BOM No.",'');
-                                                                      VALIDATE("Routing No.",'');
-                                                                      VALIDATE("Transfer-from Code",TempSKU."Transfer-from Code");
-                                                                      VALIDATE("Unit of Measure Code",Item."Base Unit of Measure");
-                                                                    END;
+                                                                    SetReplenishmentSystemFromTransfer(StockkeepingUnit);
                                                                 END;
                                                               END;
 
@@ -1510,29 +1290,10 @@
       ReqWkshName@1007 : Record 245;
       ReqLine@1008 : Record 246;
       Item@1010 : Record 27;
-      GLAcc@1012 : Record 15;
-      Vend@1013 : Record 23;
-      ItemVend@1015 : Record 99;
-      ItemTranslation@1016 : Record 30;
-      Cust@1017 : Record 18;
-      ShipToAddr@1018 : Record 222;
-      Currency@1019 : Record 4;
-      CurrExchRate@1020 : Record 330;
-      ReservEntry@1021 : Record 337;
-      ItemVariant@1022 : Record 5401;
       WorkCenter@1023 : Record 99000754;
-      TransHeader@1024 : Record 5740;
-      PlanningComponent@1047 : Record 99000829;
-      PlanningRtngLine@1046 : Record 99000830;
-      ProdOrderCapNeed@1045 : Record 5410;
-      ProdBOMHeader@1044 : Record 99000771;
-      ProdBOMVersion@1043 : Record 99000779;
-      RtngHeader@1042 : Record 99000763;
-      RtngVersion@1041 : Record 99000786;
       MfgSetup@1040 : Record 99000765;
       Location@1056 : Record 14;
       Bin@1058 : Record 7354;
-      PlanningElement@1070 : Record 99000855;
       TempPlanningErrorLog@1030 : TEMPORARY Record 5430;
       PurchPriceCalcMgt@1014 : Codeunit 7010;
       ReservEngineMgt@1031 : Codeunit 99000831;
@@ -1543,9 +1304,8 @@
       LeadTimeMgt@1038 : Codeunit 5404;
       GetPlanningParameters@1039 : Codeunit 99000855;
       VersionMgt@1048 : Codeunit 99000756;
-      PlngLnMgt@1049 : Codeunit 99000809;
+      PlanningLineMgt@1049 : Codeunit 99000809;
       WMSManagement@1057 : Codeunit 7302;
-      Reservation@1009 : Page 498;
       CurrentFieldNo@1000 : Integer;
       BlockReservation@1052 : Boolean;
       Text028@1055 : TextConst 'DEU=Der %1 in dieser %2 muss mit dem %1 in der verknüpften Verkaufsauftragszeile übereinstimmen.;ENU=The %1 on this %2 must match the %1 on the sales order line it is associated with.';
@@ -1577,14 +1337,44 @@
       EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
     END;
 
-    LOCAL PROCEDURE GetCurrency@3();
+    LOCAL PROCEDURE CopyFromGLAcc@73();
+    VAR
+      GLAcc@1000 : Record 15;
     BEGIN
-      IF "Currency Code" = '' THEN BEGIN
-        CLEAR(Currency);
-        Currency.InitRoundingPrecision;
-      END ELSE
-        IF "Currency Code" <> Currency.Code THEN
-          Currency.GET("Currency Code");
+      GLAcc.GET("No.");
+      GLAcc.CheckGLAcc;
+      GLAcc.TESTFIELD("Direct Posting",TRUE);
+      Description := GLAcc.Name;
+    END;
+
+    LOCAL PROCEDURE CopyFromItem@78();
+    BEGIN
+      GetItem;
+      OnBeforeCopyFromItem(Rec,Item,xRec,CurrFieldNo);
+
+      IF PlanningResiliency AND Item.Blocked THEN
+        TempPlanningErrorLog.SetError(
+          STRSUBSTNO(Text031,Item.TABLECAPTION,Item."No."),
+          DATABASE::Item,Item.GETPOSITION);
+      Item.TESTFIELD(Blocked,FALSE);
+      "Low-Level Code" := Item."Low-Level Code";
+      "Scrap %" := Item."Scrap %";
+      "Item Category Code" := Item."Item Category Code";
+      "Gen. Prod. Posting Group" := Item."Gen. Prod. Posting Group";
+      "Gen. Business Posting Group" := '';
+      IF PlanningResiliency AND (Item."Base Unit of Measure" = '') THEN
+        TempPlanningErrorLog.SetError(
+          STRSUBSTNO(Text032,Item.TABLECAPTION,Item."No.",
+            Item.FIELDCAPTION("Base Unit of Measure")),
+          DATABASE::Item,Item.GETPOSITION);
+      Item.TESTFIELD("Base Unit of Measure");
+      "Indirect Cost %" := Item."Indirect Cost %";
+      UpdateReplenishmentSystem;
+      "Accept Action Message" := TRUE;
+      GetDirectCost(FIELDNO("No."));
+      SetFromBinCode;
+
+      OnAfterCopyFromItem(Rec,Item);
     END;
 
     LOCAL PROCEDURE GetItem@1();
@@ -1596,16 +1386,20 @@
 
     [External]
     PROCEDURE ShowReservation@4();
+    VAR
+      ReservationPage@1000 : Page 498;
     BEGIN
       TESTFIELD(Type,Type::Item);
       TESTFIELD("No.");
-      CLEAR(Reservation);
-      Reservation.SetReqLine(Rec);
-      Reservation.RUNMODAL;
+      CLEAR(ReservationPage);
+      ReservationPage.SetReqLine(Rec);
+      ReservationPage.RUNMODAL;
     END;
 
     [External]
     PROCEDURE ShowReservationEntries@6(Modal@1000 : Boolean);
+    VAR
+      ReservEntry@1001 : Record 337;
     BEGIN
       TESTFIELD(Type,Type::Item);
       TESTFIELD("No.");
@@ -1648,8 +1442,17 @@
     [External]
     PROCEDURE LookupVendor@43(VAR Vend@1000 : Record 23;PreferItemVendorCatalog@1002 : Boolean) : Boolean;
     VAR
+      ItemVend@1003 : Record 99;
       LookupThroughItemVendorCatalog@1001 : Boolean;
+      IsHandled@1004 : Boolean;
+      IsVendorSelected@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      IsVendorSelected := FALSE;
+      OnBeforeLookupVendor(Rec,Vend,PreferItemVendorCatalog,IsHandled,IsVendorSelected);
+      IF IsHandled THEN
+        EXIT(IsVendorSelected);
+
       IF (Type = Type::Item) AND ItemVend.READPERMISSION THEN BEGIN
         ItemVend.INIT;
         ItemVend.SETRANGE("Item No.","No.");
@@ -1681,9 +1484,13 @@
       EXIT(PAGE.RUNMODAL(0,Location) = ACTION::LookupOK);
     END;
 
+    [External]
     PROCEDURE UpdateDescription@8();
     VAR
+      Vend@1002 : Record 23;
       ItemCrossRef@1001 : Record 5717;
+      ItemTranslation@1003 : Record 30;
+      ItemVariant@1004 : Record 5401;
       SalesLine@1000 : Record 37;
     BEGIN
       IF (Type <> Type::Item) OR ("No." = '') THEN
@@ -1787,9 +1594,15 @@
 
     [External]
     PROCEDURE DeleteRelations@35();
+    VAR
+      PlanningComponent@1001 : Record 99000829;
+      PlanningRtngLine@1003 : Record 99000830;
+      UntrackedPlanningElement@1000 : Record 99000855;
+      ProdOrderCapNeed@1002 : Record 5410;
     BEGIN
       IF Type <> Type::Item THEN
         EXIT;
+
       PlanningComponent.SETRANGE("Worksheet Template Name","Worksheet Template Name");
       PlanningComponent.SETRANGE("Worksheet Batch Name","Journal Batch Name");
       PlanningComponent.SETRANGE("Worksheet Line No.","Line No.");
@@ -1802,7 +1615,7 @@
       PlanningRtngLine.SETRANGE("Worksheet Template Name","Worksheet Template Name");
       PlanningRtngLine.SETRANGE("Worksheet Batch Name","Journal Batch Name");
       PlanningRtngLine.SETRANGE("Worksheet Line No.","Line No.");
-      IF PlanningRtngLine.FINDFIRST THEN
+      IF NOT PlanningRtngLine.ISEMPTY THEN
         PlanningRtngLine.DELETEALL;
 
       ProdOrderCapNeed.RESET;
@@ -1810,21 +1623,24 @@
       ProdOrderCapNeed.SETRANGE("Worksheet Template Name","Worksheet Template Name");
       ProdOrderCapNeed.SETRANGE("Worksheet Batch Name","Journal Batch Name");
       ProdOrderCapNeed.SETRANGE("Worksheet Line No.","Line No.");
-      IF ProdOrderCapNeed.FINDFIRST THEN
+      IF NOT ProdOrderCapNeed.ISEMPTY THEN
         ProdOrderCapNeed.DELETEALL;
+
       ProdOrderCapNeed.RESET;
       ProdOrderCapNeed.SETCURRENTKEY(Status,"Prod. Order No.",Active);
       ProdOrderCapNeed.SETRANGE(Status,"Ref. Order Status");
       ProdOrderCapNeed.SETRANGE("Prod. Order No.","Ref. Order No.");
       ProdOrderCapNeed.SETRANGE(Active,FALSE);
-      IF ProdOrderCapNeed.FINDFIRST THEN
+      IF NOT ProdOrderCapNeed.ISEMPTY THEN
         ProdOrderCapNeed.MODIFYALL(Active,TRUE);
 
-      PlanningElement.SETRANGE("Worksheet Template Name","Worksheet Template Name");
-      PlanningElement.SETRANGE("Worksheet Batch Name","Journal Batch Name");
-      PlanningElement.SETRANGE("Worksheet Line No.","Line No.");
-      IF NOT PlanningElement.ISEMPTY THEN
-        PlanningElement.DELETEALL;
+      UntrackedPlanningElement.SETRANGE("Worksheet Template Name","Worksheet Template Name");
+      UntrackedPlanningElement.SETRANGE("Worksheet Batch Name","Journal Batch Name");
+      UntrackedPlanningElement.SETRANGE("Worksheet Line No.","Line No.");
+      IF NOT UntrackedPlanningElement.ISEMPTY THEN
+        UntrackedPlanningElement.DELETEALL;
+
+      OnAfterDeleteRelations(Rec);
     END;
 
     [External]
@@ -1986,6 +1802,8 @@
 
     [External]
     PROCEDURE GetTransLine@27(TransLine@1000 : Record 5741);
+    VAR
+      TransHeader@1001 : Record 5740;
     BEGIN
       TransLine.CALCFIELDS(
         "Reserved Quantity Inbnd.",
@@ -2190,6 +2008,8 @@
 
     [External]
     PROCEDURE TransferFromTransLine@28(VAR TransLine@1000 : Record 5741);
+    VAR
+      TransHeader@1001 : Record 5740;
     BEGIN
       TransHeader.GET(TransLine."Document No.");
       Item.GET(TransLine."Item No.");
@@ -2303,27 +2123,19 @@
         DATABASE::"Assembly Header":
           "Ending Date" :=
             LeadTimeMgt.PlannedEndingDate(
-              ReservEntry."Item No.",
-              ReservEntry."Location Code",
-              ReservEntry."Variant Code",
-              "Due Date",
-              "Vendor No.",
-              "Ref. Order Type");
+              ReservEntry."Item No.",ReservEntry."Location Code",ReservEntry."Variant Code",
+              "Due Date","Vendor No.","Ref. Order Type");
       END;
     END;
 
     [External]
     PROCEDURE TransferToTrackingEntry@16(VAR TrkgReservEntry@1000 : Record 337;PointerOnly@1001 : Boolean);
     BEGIN
-      TrkgReservEntry."Source Type" := DATABASE::"Requisition Line";
-      TrkgReservEntry."Source Subtype" := 0;
-      TrkgReservEntry."Source ID" := "Worksheet Template Name";
-      TrkgReservEntry."Source Batch Name" := "Journal Batch Name";
-      TrkgReservEntry."Source Prod. Order Line" := 0;
-      TrkgReservEntry."Source Ref. No." := "Line No.";
-
+      TrkgReservEntry.SetSource(
+        DATABASE::"Requisition Line",0,"Worksheet Template Name","Line No.","Journal Batch Name",0);
       IF PointerOnly THEN
         EXIT;
+
       TrkgReservEntry."Item No." := "No.";
       TrkgReservEntry."Location Code" := "Location Code";
       TrkgReservEntry.Description := '';
@@ -2334,14 +2146,11 @@
       CALCFIELDS("Reserved Quantity");
       TrkgReservEntry.Quantity := "Remaining Quantity" - "Reserved Quantity";
       TrkgReservEntry."Quantity (Base)" := TrkgReservEntry.Quantity * TrkgReservEntry."Qty. per Unit of Measure";
-
       TrkgReservEntry.Positive := TrkgReservEntry."Quantity (Base)" > 0;
-
       IF "Planning Level" > 0 THEN
         TrkgReservEntry."Reservation Status" := TrkgReservEntry."Reservation Status"::Reservation
       ELSE
         TrkgReservEntry."Reservation Status" := TrkgReservEntry."Reservation Status"::Tracking;
-
       IF TrkgReservEntry.Positive THEN
         TrkgReservEntry."Expected Receipt Date" := "Due Date"
       ELSE
@@ -2358,12 +2167,21 @@
     END;
 
     LOCAL PROCEDURE GetDirectCost@12(CalledByFieldNo@1000 : Integer);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetDirectCost(Rec,xRec,CalledByFieldNo,CurrFieldNo,Subcontracting,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       GetWorkCenter;
       IF ("Replenishment System" = "Replenishment System"::Purchase) AND NOT Subcontracting THEN BEGIN
         PurchPriceCalcMgt.FindReqLineDisc(Rec);
         PurchPriceCalcMgt.FindReqLinePrice(Rec,CalledByFieldNo);
       END;
+
+      OnAfterGetDirectCost(Rec,CalledByFieldNo);
     END;
 
     LOCAL PROCEDURE ValidateLocationChange@33();
@@ -2394,8 +2212,9 @@
     VAR
       ItemTrackingMgt@1000 : Codeunit 6500;
     BEGIN
-      EXIT(ItemTrackingMgt.ComposeRowID(DATABASE::"Requisition Line",0,"Worksheet Template Name",
-          "Journal Batch Name",0,"Line No."));
+      EXIT(
+        ItemTrackingMgt.ComposeRowID(
+          DATABASE::"Requisition Line",0,"Worksheet Template Name","Journal Batch Name",0,"Line No."));
     END;
 
     [External]
@@ -2410,6 +2229,7 @@
           BEGIN
             IF RoutingLineExists THEN
               EXIT;
+
             IF LeadTime = '' THEN
               LeadTime := LeadTimeMgt.ManufacturingLeadTime("No.","Location Code","Variant Code");
           END;
@@ -2529,6 +2349,8 @@
       Level := 1;
       "Action Message" := ReqLine."Action Message"::New;
       "User ID" := USERID;
+
+      OnAfterTransferFromUnplannedDemand(Rec,UnplannedDemand);
     END;
 
     [External]
@@ -2592,7 +2414,7 @@
       TempPlanningErrorLog.SetError(TheError,TheTableID,TheTablePosition);
     END;
 
-    LOCAL PROCEDURE CheckExchRate@50();
+    LOCAL PROCEDURE CheckExchRate@50(Currency@1000 : Record 4);
     VAR
       CurrExchRate@1001 : Record 330;
     BEGIN
@@ -2775,6 +2597,8 @@
       Item.COPYFILTER("Global Dimension 2 Filter","Shortcut Dimension 2 Code");
       SETRANGE("Planning Line Origin","Planning Line Origin"::" ");
       SETFILTER("Quantity (Base)",'<>0');
+
+      OnAfterFilterLinesWithItemToPlan(Rec,Item);
     END;
 
     [External]
@@ -2877,12 +2701,16 @@
     END;
 
     LOCAL PROCEDURE GetLocationCode@75();
+    VAR
+      Vend@1000 : Record 23;
     BEGIN
       IF IsLocationCodeAlterable THEN BEGIN
         IF NOT IsDropShipmentOrSpecialOrder THEN
-          IF "Vendor No." <> '' THEN
-            "Location Code" := Vend."Location Code"
-          ELSE
+          IF "Vendor No." <> '' THEN BEGIN
+            Vend.GET("Vendor No.");
+            IF Vend."Location Code" <> '' THEN
+              "Location Code" := Vend."Location Code";
+          END ELSE
             "Location Code" := '';
       END;
     END;
@@ -2937,87 +2765,132 @@
       EXIT(FALSE);
     END;
 
-    PROCEDURE "###Fashion###"@5079200();
+    LOCAL PROCEDURE SetReplenishmentSystemFromPurchase@79(StockkeepingUnit@1000 : Record 5700);
     BEGIN
+      "Ref. Order Type" := "Ref. Order Type"::Purchase;
+      CLEAR("Ref. Order Status");
+      "Ref. Order No." := '';
+      DeleteRelations;
+      VALIDATE("Production BOM No.",'');
+      VALIDATE("Routing No.",'');
+      IF Item."Purch. Unit of Measure" <> '' THEN
+        VALIDATE("Unit of Measure Code",Item."Purch. Unit of Measure");
+      VALIDATE("Transfer-from Code",'');
+      IF StockkeepingUnit."Vendor No." = '' THEN
+        VALIDATE("Vendor No.")
+      ELSE
+        VALIDATE("Vendor No.",StockkeepingUnit."Vendor No.");
+
+      OnAfterSetReplenishmentSystemFromPurchase(Rec,Item,StockkeepingUnit);
     END;
 
-    PROCEDURE GetVariant_FN@5079201(VAR ReqLine_PT@5079203 : Record 246);
+    LOCAL PROCEDURE SetReplenishmentSystemFromProdOrder@81();
     VAR
-      Variant_LT@5079200 : Record 5401;
+      NoSeriesMgt@1000 : Codeunit 396;
     BEGIN
-      // Fashion...
-      IF (ReqLine_PT."Ident Numbers Type" <> ReqLine_PT."Ident Numbers Type"::Default) THEN BEGIN
-        IF ReqLine_PT."No." <> '' THEN
-          IF (ReqLine_PT.Colour = '') OR (ReqLine_PT."Size Run" = '') OR (ReqLine_PT.Size = '') THEN BEGIN
-            IF ReqLine_PT."Variant Code" <> '' THEN
-              ReqLine_PT."Variant Code" := '';
-          END ELSE BEGIN
-            IF ReqLine_PT."Variant Code" <> '' THEN BEGIN
-              Variant_LT.GET("No.",ReqLine_PT."Variant Code");
-              ReqLine_PT.TESTFIELD(Colour,Variant_LT.Colour);
-              ReqLine_PT.TESTFIELD("Size Run",Variant_LT."Size Run");
-              ReqLine_PT.TESTFIELD(Size,Variant_LT.Size);
-            END ELSE BEGIN
-              Variant_LT.SETRANGE("Item No.",ReqLine_PT."No.");
-              Variant_LT.SETRANGE(Colour,ReqLine_PT.Colour);
-              Variant_LT.SETRANGE("Size Run",ReqLine_PT."Size Run");
-              Variant_LT.SETRANGE(Size,ReqLine_PT.Size);
-              Variant_LT.FINDFIRST;
-              ReqLine_PT."Variant Code" := Variant_LT.Code;
-            END;
-          END;
+      IF ReqWkshTmpl.GET("Worksheet Template Name") AND
+         (ReqWkshTmpl.Type = ReqWkshTmpl.Type::"Req.") AND (ReqWkshTmpl.Name <> '') AND NOT SourceDropShipment
+      THEN
+        ERROR(ReplenishmentErr);
+
+      IF PlanningResiliency AND (Item."Base Unit of Measure" = '') THEN
+        TempPlanningErrorLog.SetError(
+          STRSUBSTNO(Text032,Item.TABLECAPTION,Item."No.",Item.FIELDCAPTION("Base Unit of Measure")),
+          DATABASE::Item,Item.GETPOSITION);
+
+      Item.TESTFIELD("Base Unit of Measure");
+      IF "Ref. Order No." = '' THEN BEGIN
+        "Ref. Order Type" := "Ref. Order Type"::"Prod. Order";
+        "Ref. Order Status" := "Ref. Order Status"::Planned;
+        MfgSetup.GET;
+        IF PlanningResiliency AND (MfgSetup."Planned Order Nos." = '') THEN
+          TempPlanningErrorLog.SetError(
+            STRSUBSTNO(Text032,MfgSetup.TABLECAPTION,'',
+              MfgSetup.FIELDCAPTION("Planned Order Nos.")),
+            DATABASE::"Manufacturing Setup",MfgSetup.GETPOSITION);
+        MfgSetup.TESTFIELD("Planned Order Nos.");
+        IF PlanningResiliency THEN
+          CheckNoSeries(MfgSetup."Planned Order Nos.","Due Date");
+        IF NOT Subcontracting THEN
+          NoSeriesMgt.InitSeries(
+            MfgSetup."Planned Order Nos.",xRec."No. Series","Due Date","Ref. Order No.","No. Series");
       END;
-      // ...Fashion
+      VALIDATE("Vendor No.",'');
+
+      IF NOT Subcontracting THEN BEGIN
+        VALIDATE("Production BOM No.",Item."Production BOM No.");
+        VALIDATE("Routing No.",Item."Routing No.");
+      END ELSE BEGIN
+        "Production BOM No." := Item."Production BOM No.";
+        "Routing No." := Item."Routing No.";
+      END;
+
+      OnSetReplenishmentSystemFromProdOrderOnAfterSetProdFields(Rec,Item,Subcontracting);
+
+      VALIDATE("Transfer-from Code",'');
+      VALIDATE("Unit of Measure Code",Item."Base Unit of Measure");
+
+      IF ("Planning Line Origin" = "Planning Line Origin"::"Order Planning") AND ValidateFields THEN
+        PlanningLineMgt.Calculate(Rec,1,TRUE,TRUE,0);
+
+      OnAfterSetReplenishmentSystemFromProdOrder(Rec,Item);
     END;
 
-    PROCEDURE CheckChangeOK_FN@5079202();
+    LOCAL PROCEDURE SetReplenishmentSystemFromAssembly@83();
     VAR
-      Text001_L@5079200 : TextConst 'DEU=Änderung der Attribute ist nicht mehr erlaubt.;ENU=Changing Attributes not allowed.';
+      AssemblyHeader@1000 : Record 900;
     BEGIN
-      // Fashion...
-      IF ("Finished Quantity"<>0) THEN BEGIN
-        IF (Colour <> xRec.Colour) OR ("Size Run" <> xRec."Size Run") OR (Size <> xRec.Size) THEN
-          ERROR(Text001_L);
+      IF PlanningResiliency AND (Item."Base Unit of Measure" = '') THEN
+        TempPlanningErrorLog.SetError(
+          STRSUBSTNO(
+            Text032,Item.TABLECAPTION,Item."No.",
+            Item.FIELDCAPTION("Base Unit of Measure")),
+          DATABASE::Item,Item.GETPOSITION);
+      Item.TESTFIELD("Base Unit of Measure");
+      IF "Ref. Order No." = '' THEN BEGIN
+        "Ref. Order Type" := "Ref. Order Type"::Assembly;
+        "Ref. Order Status" := AssemblyHeader."Document Type"::Order;
       END;
-      // ...Fashion
+      VALIDATE("Vendor No.",'');
+      VALIDATE("Production BOM No.",'');
+      VALIDATE("Routing No.",'');
+      VALIDATE("Transfer-from Code",'');
+      VALIDATE("Unit of Measure Code",Item."Base Unit of Measure");
+
+      IF ("Planning Line Origin" = "Planning Line Origin"::"Order Planning") AND ValidateFields THEN
+        PlanningLineMgt.Calculate(Rec,1,TRUE,TRUE,0);
+
+      OnAfterSetReplenishmentSystemFromAssembly(Rec,Item);
     END;
 
-    PROCEDURE GetEANValues_FN@5079203(EANNo_P@5079200 : Code[20];VAR ReqLine_PT@5079204 : Record 246);
-    VAR
-      EANCard_LT@5079203 : Record 5079220;
+    LOCAL PROCEDURE SetReplenishmentSystemFromTransfer@84(StockkeepingUnit@1000 : Record 5700);
     BEGIN
-      // Fashion...
-      IF EANCard_LT.GET(EANNo_P) THEN BEGIN
-        WITH ReqLine_PT DO BEGIN
-          "No." := EANCard_LT."Item No.";
-          VALIDATE("No.");
-          "EAN-Code" := EANNo_P;
-          Colour := EANCard_LT."Colour Code";  // BEDAV USC 15.10.15
-          "Size Run" := EANCard_LT."Size Run";
-          Size := EANCard_LT.Size     ;
-          "Unit Cost" := EANCard_LT."Unit Cost (LCY)";
-          "Ident Numbers Type" := "Ident Numbers Type"::EAN;
-        END;
-        VALIDATE(Size);
-      END;
-      // ...Fashion
+      "Ref. Order Type" := "Ref. Order Type"::Transfer;
+      CLEAR("Ref. Order Status");
+      "Ref. Order No." := '';
+      DeleteRelations;
+      VALIDATE("Vendor No.",'');
+      VALIDATE("Production BOM No.",'');
+      VALIDATE("Routing No.",'');
+      VALIDATE("Transfer-from Code",StockkeepingUnit."Transfer-from Code");
+      VALIDATE("Unit of Measure Code",Item."Base Unit of Measure");
+
+      OnAfterSetReplenishmentSystemFromTransfer(Rec,Item,StockkeepingUnit);
     END;
 
-    PROCEDURE GetEANCode_FN@5079204();
+    LOCAL PROCEDURE UpdateReplenishmentSystem@93();
     VAR
-      EAN_LT@5079200 : Record 5079220;
+      StockkeepingUnit@1000 : Record 5700;
     BEGIN
-      // Fashion...
-      EAN_LT.SETCURRENTKEY("Item No.");
-      EAN_LT.SETRANGE("Item No.","No.");
-      EAN_LT.SETRANGE("Size Run","Size Run");
-      EAN_LT.SETRANGE(Size,Size);
-      EAN_LT.SETRANGE("Colour Code",Colour);  // BEDAV USC 15.10.15
-      EAN_LT.SETRANGE("Vendor No.","Vendor No.");
-      IF EAN_LT.FINDFIRST THEN BEGIN
-        "EAN-Code" := EAN_LT.Code;
-      END;
-      // ...Fashion
+      GetPlanningParameters.AtSKU(StockkeepingUnit,"No.","Variant Code","Location Code");
+      IF Subcontracting THEN
+        StockkeepingUnit."Replenishment System" := StockkeepingUnit."Replenishment System"::"Prod. Order";
+      VALIDATE("Replenishment System",StockkeepingUnit."Replenishment System");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFromItem@96(VAR RequisitionLine@1000 : Record 246;Item@1001 : Record 27);
+    BEGIN
     END;
 
     [Integration]
@@ -3027,6 +2900,46 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCreateDimTableIDs@164(VAR RequisitionLine@1000 : Record 246;VAR FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterDeleteRelations@77(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFilterLinesWithItemToPlan@217(VAR RequisitionLine@1000 : Record 246;VAR Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetDirectCost@92(VAR RequisitionLine@1000 : Record 246;CalledByFieldNo@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetReplenishmentSystemFromPurchase@87(VAR RequisitionLine@1000 : Record 246;Item@1001 : Record 27;StockkeepingUnit@1002 : Record 5700);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetReplenishmentSystemFromProdOrder@89(VAR RequisitionLine@1000 : Record 246;Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSetReplenishmentSystemFromProdOrderOnAfterSetProdFields@86(VAR RequisitionLine@1000 : Record 246;Item@1001 : Record 27;Subcontracting@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetReplenishmentSystemFromAssembly@90(VAR RequisitionLine@1000 : Record 246;Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetReplenishmentSystemFromTransfer@91(VAR RequisitionLine@1000 : Record 246;Item@1001 : Record 27;StockkeepingUnit@1002 : Record 5700);
     BEGIN
     END;
 
@@ -3051,15 +2964,36 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTransferFromUnplannedDemand@80(VAR RequisitionLine@1000 : Record 246;UnplannedDemand@1001 : Record 5520);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterTransferToTrackingEntry@69(VAR ReservationEntry@1000 : Record 337;RequisitionLine@1001 : Record 246);
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyFromItem@94(VAR RequisitionLine@1000 : Record 246;Item@1001 : Record 27;xRequisitionLine@1002 : Record 246;FieldNo@1003 : Integer);
     BEGIN
-    {
-      Fashion
-      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetDirectCost@3(VAR ReqLine@1000 : Record 246;xReqLine@1001 : Record 246;CalledByFieldNo@1002 : Integer;FieldNo@1003 : Integer;Subcontracting@1005 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupVendor@85(VAR RequisitionLine@1000 : Record 246;VAR Vendor@1001 : Record 23;VAR PreferItemVendorCatalog@1002 : Boolean;VAR IsHandled@1003 : Boolean;VAR IsVendorSelected@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateQuantityOnBeforeUnitCost@82(VAR RequisitionLine@1000 : Record 246;CallingFieldNo@1001 : Integer);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

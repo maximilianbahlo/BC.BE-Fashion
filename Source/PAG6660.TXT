@@ -2,29 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gebuchte Rücksendung;
                ENU=Posted Return Receipt];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table6660;
     PageType=Document;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Eingang;
+                                ENU=New,Process,Report,Print/Send,Receipt];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
 
                  ActivateFields;
                END;
-
-    OnModifyRecord=BEGIN
-                     CODEUNIT.RUN(CODEUNIT::"Return Receipt - Printed",Rec);
-                     EXIT(FALSE);
-                   END;
 
     ActionList=ACTIONS
     {
@@ -44,8 +40,9 @@
                       RunObject=Page 6665;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 78      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -56,7 +53,9 @@
                       RunPageLink=Document Type=CONST(Posted Return Receipt),
                                   No.=FIELD(No.),
                                   Document Line No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 80      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
                       ShortCutKey=Shift+Ctrl+D;
@@ -65,7 +64,10 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -77,7 +79,9 @@
                       ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
                                  ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
                       ApplicationArea=#SalesReturnOrder;
+                      Promoted=Yes;
                       Image=Approvals;
+                      PromotedCategory=Category5;
                       OnAction=VAR
                                  ApprovalsMgmt@1000 : Codeunit 1535;
                                BEGIN
@@ -111,7 +115,7 @@
                       ApplicationArea=#SalesReturnOrder;
                       Promoted=Yes;
                       Image=Print;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(ReturnRcptHeader);
                                  ReturnRcptHeader.PrintRecords(TRUE);
@@ -125,7 +129,7 @@
                       ApplicationArea=#SalesReturnOrder;
                       Promoted=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  Navigate;
                                END;
@@ -204,7 +208,8 @@
                 CaptionML=[DEU=Bundesregion;
                            ENU=County];
                 ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Sell-to County" }
+                SourceExpr="Sell-to County";
+                Editable=FALSE }
 
     { 8   ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -228,7 +233,8 @@
                 CaptionML=[DEU=Land/Region;
                            ENU=Country/Region];
                 ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Sell-to Country/Region Code" }
+                SourceExpr="Sell-to Country/Region Code";
+                Editable=FALSE }
 
     { 60  ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -457,7 +463,8 @@
                 CaptionML=[DEU=Bundesregion;
                            ENU=County];
                 ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Ship-to County" }
+                SourceExpr="Ship-to County";
+                Editable=FALSE }
 
     { 69  ;3   ;Field     ;
                 CaptionML=[DEU=PLZ;
@@ -481,7 +488,8 @@
                 CaptionML=[DEU=Land/Region;
                            ENU=Country/Region];
                 ApplicationArea=#SalesReturnOrder;
-                SourceExpr="Ship-to Country/Region Code" }
+                SourceExpr="Ship-to Country/Region Code";
+                Editable=FALSE }
 
     { 40  ;3   ;Field     ;
                 CaptionML=[DEU=Kontakt;
@@ -542,11 +550,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -569,10 +579,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-    }
     END.
   }
 }

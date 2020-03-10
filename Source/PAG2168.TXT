@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Sales per month;
+    CaptionML=[DEU=Umsatz pro Monat;
                ENU=Sales per month];
     InsertAllowed=No;
     DeleteAllowed=No;
@@ -37,7 +37,7 @@
 
     { 5   ;1   ;Field     ;
                 Name=Chart;
-                ToolTipML=[DEU=Specifies a chart showing a summarized view of invoices.;
+                ToolTipML=[DEU=Legt ein Diagramm fest, das eine zusammenfassende Ansicht der Rechnungen zeigt.;
                            ENU=Specifies a chart showing a summarized view of invoices.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 ControlAddIn=[Microsoft.Dynamics.Nav.Client.BusinessChart;PublicKeyToken=31bf3856ad364e35] }
@@ -47,18 +47,18 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                CaptionML=[DEU=Month;
+                CaptionML=[DEU=Monat;
                            ENU=Month];
-                ToolTipML=[DEU=Specifies the month;
+                ToolTipML=[DEU=Gibt den Monat an.;
                            ENU=Specifies the month];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Name;
                 Editable=False }
 
     { 3   ;2   ;Field     ;
-                CaptionML=[DEU=Amount;
+                CaptionML=[DEU=Betrag;
                            ENU=Amount];
-                ToolTipML=[DEU=Specifies the summarized amount;
+                ToolTipML=[DEU=Gibt den zusammengefassten Betrag an.;
                            ENU=Specifies the summarized amount];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=Value;
@@ -68,8 +68,8 @@
   CODE
   {
     VAR
-      MonthTxt@1001 : TextConst 'DEU=Month;ENU=Month';
-      AmountTxt@1003 : TextConst '@@@="%1=Currency Symbol (e.g. $)";DEU=Amount (%1);ENU=Amount (%1)';
+      MonthTxt@1001 : TextConst 'DEU=Monat;ENU=Month';
+      AmountTxt@1003 : TextConst '@@@="%1=Currency Symbol (e.g. $)";DEU=Betrag (%1);ENU=Amount (%1)';
       MonthlyDataVisible@1000 : Boolean;
 
     LOCAL PROCEDURE ShowMonth@1(Month@1000 : Text);
@@ -83,17 +83,18 @@
       PAGE.RUN(PAGE::"O365 Sales Month Summary",TempNameValueBuffer);
     END;
 
+    [External]
     PROCEDURE ShowMonthlyDataPart@2();
     BEGIN
       MonthlyDataVisible := TRUE;
     END;
 
-    EVENT Chart@-5::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT Chart@-5::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       ShowMonth(point.XValueString);
     END;
 
-    EVENT Chart@-5::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT Chart@-5::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 

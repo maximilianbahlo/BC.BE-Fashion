@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -129,6 +129,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE CarryOutAsmOrder@26(ReqLine@1003 : Record 246;AsmOrderChoice@1002 : ' ,Make Assembly Orders,Make Assembly Orders & Print') : Boolean;
     VAR
       AsmHeader@1000 : Record 900;
@@ -206,11 +207,11 @@
           PlanningComp2 := PlanningComp;
           PlanningComp2."Worksheet Template Name" := ReqWkshTempName;
           PlanningComp2."Worksheet Batch Name" := ReqJournalName;
-
           IF PlanningComp2."Planning Line Origin" = PlanningComp2."Planning Line Origin"::"Order Planning" THEN
             PlanningComp2."Planning Line Origin" := PlanningComp2."Planning Line Origin"::" ";
           PlanningComp2."Dimension Set ID" := ReqLine2."Dimension Set ID";
           PlanningComp2.INSERT;
+          OnCarryOutToReqWkshOnAfterPlanningCompInsert(PlanningComp2,PlanningComp);
         UNTIL PlanningComp.NEXT = 0;
 
       PlanningRoutingLine.SETRANGE("Worksheet Template Name",ReqLine."Worksheet Template Name");
@@ -221,7 +222,7 @@
           PlanningRoutingLine2 := PlanningRoutingLine;
           PlanningRoutingLine2."Worksheet Template Name" := ReqWkshTempName;
           PlanningRoutingLine2."Worksheet Batch Name" := ReqJournalName;
-
+          OnCarryOutToReqWkshOnAfterPlanningRoutingLineInsert(PlanningRoutingLine2,PlanningRoutingLine);
           PlanningRoutingLine2.INSERT;
         UNTIL PlanningRoutingLine.NEXT = 0;
 
@@ -233,10 +234,11 @@
           ProdOrderCapNeed2 := ProdOrderCapNeed;
           ProdOrderCapNeed2."Worksheet Template Name" := ReqWkshTempName;
           ProdOrderCapNeed2."Worksheet Batch Name" := ReqJournalName;
-
           ProdOrderCapNeed.DELETE;
           ProdOrderCapNeed2.INSERT;
         UNTIL ProdOrderCapNeed.NEXT = 0;
+
+      OnAfterCarryOutToReqWksh(ReqLine2,ReqLine);
     END;
 
     [External]
@@ -563,6 +565,7 @@
     PROCEDURE InsertProdOrderLine@9(ReqLine@1000 : Record 246;ProdOrder@1001 : Record 5405;Item@1002 : Record 27);
     VAR
       ProdOrderLine@1004 : Record 5406;
+      CalculateProdOrder@1003 : Codeunit 99000773;
       NextLineNo@1005 : Integer;
     BEGIN
       ProdOrderLine.SETRANGE("Prod. Order No.",ProdOrder."No.");
@@ -615,6 +618,7 @@
       ProdOrderLine."Dimension Set ID" := ReqLine."Dimension Set ID";
       OnInsertProdOrderLineWithReqLine(ProdOrderLine,ReqLine);
       ProdOrderLine.INSERT;
+      CalculateProdOrder.CalculateProdOrderDates(ProdOrderLine,FALSE);
 
       ReqLineReserve.TransferPlanningLineToPOLine(ReqLine,ProdOrderLine,ReqLine."Net Quantity (Base)",FALSE);
       IF ReqLine.Reserve AND NOT (ProdOrderLine.Status = ProdOrderLine.Status::Planned) THEN
@@ -636,6 +640,7 @@
       FinalizeOrderHeader(ProdOrder);
     END;
 
+    [Internal]
     PROCEDURE InsertAsmHeader@28(ReqLine@1000 : Record 246;VAR AsmHeader@1001 : Record 900);
     VAR
       BOMComp@1006 : Record 90;
@@ -890,7 +895,7 @@
       IF PrintOrder AND (AsmHeader."Item No." <> '') THEN BEGIN
         AsmHeader2 := AsmHeader;
         AsmHeader2.SETRECFILTER;
-        ReportSelections.PrintWithGUIYesNoWithCheck(ReportSelections.Usage::"Asm. Order",AsmHeader2,FALSE,0);
+        ReportSelections.PrintWithGUIYesNoWithCheck(ReportSelections.Usage::"Asm.Order",AsmHeader2,FALSE,0);
       END;
     END;
 
@@ -902,7 +907,7 @@
       IF PrintOrder AND (ProdOrder."No." <> '') THEN BEGIN
         ProdOrder2 := ProdOrder;
         ProdOrder2.SETRECFILTER;
-        ReportSelection.PrintWithGUIYesNoWithCheck(ReportSelection.Usage::"Prod. Order",ProdOrder2,FALSE,0);
+        ReportSelection.PrintWithGUIYesNoWithCheck(ReportSelection.Usage::"Prod.Order",ProdOrder2,FALSE,0);
       END;
     END;
 
@@ -926,48 +931,7 @@
           ProdOrderRtngLine."Prod. Order No." := ProdOrder."No.";
           ProdOrderRtngLine."Routing No." := RoutingNo;
           ProdOrderRtngLine."Routing Reference No." := RoutingRefNo;
-          ProdOrderRtngLine."Operation No." := PlanningRtngLine."Operation No.";
-          ProdOrderRtngLine."Next Operation No." := PlanningRtngLine."Next Operation No.";
-          ProdOrderRtngLine."Previous Operation No." := PlanningRtngLine."Previous Operation No.";
-          ProdOrderRtngLine.Type := PlanningRtngLine.Type;
-          ProdOrderRtngLine."No." := PlanningRtngLine."No.";
-          ProdOrderRtngLine."Work Center No." := PlanningRtngLine."Work Center No.";
-          ProdOrderRtngLine."Work Center Group Code" := PlanningRtngLine."Work Center Group Code";
-          ProdOrderRtngLine.Description := PlanningRtngLine.Description;
-          ProdOrderRtngLine."Setup Time" := PlanningRtngLine."Setup Time";
-          ProdOrderRtngLine."Run Time" := PlanningRtngLine."Run Time";
-          ProdOrderRtngLine."Wait Time" := PlanningRtngLine."Wait Time";
-          ProdOrderRtngLine."Move Time" := PlanningRtngLine."Move Time";
-          ProdOrderRtngLine."Fixed Scrap Quantity" := PlanningRtngLine."Fixed Scrap Quantity";
-          ProdOrderRtngLine."Lot Size" := PlanningRtngLine."Lot Size";
-          ProdOrderRtngLine."Scrap Factor %" := PlanningRtngLine."Scrap Factor %";
-          ProdOrderRtngLine."Setup Time Unit of Meas. Code" := PlanningRtngLine."Setup Time Unit of Meas. Code";
-          ProdOrderRtngLine."Run Time Unit of Meas. Code" := PlanningRtngLine."Run Time Unit of Meas. Code";
-          ProdOrderRtngLine."Wait Time Unit of Meas. Code" := PlanningRtngLine."Wait Time Unit of Meas. Code";
-          ProdOrderRtngLine."Move Time Unit of Meas. Code" := PlanningRtngLine."Move Time Unit of Meas. Code";
-          ProdOrderRtngLine."Minimum Process Time" := PlanningRtngLine."Minimum Process Time";
-          ProdOrderRtngLine."Maximum Process Time" := PlanningRtngLine."Maximum Process Time";
-          ProdOrderRtngLine."Concurrent Capacities" := PlanningRtngLine."Concurrent Capacities";
-          ProdOrderRtngLine."Send-Ahead Quantity" := PlanningRtngLine."Send-Ahead Quantity";
-          ProdOrderRtngLine."Routing Link Code" := PlanningRtngLine."Routing Link Code";
-          ProdOrderRtngLine."Standard Task Code" := PlanningRtngLine."Standard Task Code";
-          ProdOrderRtngLine."Unit Cost per" := PlanningRtngLine."Unit Cost per";
-          ProdOrderRtngLine.Recalculate := PlanningRtngLine.Recalculate;
-          ProdOrderRtngLine."Sequence No. (Forward)" := PlanningRtngLine."Sequence No.(Forward)";
-          ProdOrderRtngLine."Sequence No. (Backward)" := PlanningRtngLine."Sequence No.(Backward)";
-          ProdOrderRtngLine."Fixed Scrap Qty. (Accum.)" := PlanningRtngLine."Fixed Scrap Qty. (Accum.)";
-          ProdOrderRtngLine."Scrap Factor % (Accumulated)" := PlanningRtngLine."Scrap Factor % (Accumulated)";
-          ProdOrderRtngLine."Sequence No. (Actual)" := PlanningRtngLine."Sequence No. (Actual)";
-          ProdOrderRtngLine."Starting Time" := PlanningRtngLine."Starting Time";
-          ProdOrderRtngLine."Starting Date" := PlanningRtngLine."Starting Date";
-          ProdOrderRtngLine."Ending Time" := PlanningRtngLine."Ending Time";
-          ProdOrderRtngLine."Ending Date" := PlanningRtngLine."Ending Date";
-          ProdOrderRtngLine."Unit Cost Calculation" := PlanningRtngLine."Unit Cost Calculation";
-          ProdOrderRtngLine."Input Quantity" := PlanningRtngLine."Input Quantity";
-          ProdOrderRtngLine."Critical Path" := PlanningRtngLine."Critical Path";
-          ProdOrderRtngLine."Direct Unit Cost" := PlanningRtngLine."Direct Unit Cost";
-          ProdOrderRtngLine."Indirect Cost %" := PlanningRtngLine."Indirect Cost %";
-          ProdOrderRtngLine."Overhead Rate" := PlanningRtngLine."Overhead Rate";
+          ProdOrderRtngLine.CopyFromPlanningRoutingLine(PlanningRtngLine);
           CASE ProdOrderRtngLine.Type OF
             ProdOrderRtngLine.Type::"Work Center":
               BEGIN
@@ -980,10 +944,6 @@
                 ProdOrderRtngLine."Flushing Method" := MachineCenter."Flushing Method";
               END;
           END;
-          ProdOrderRtngLine."Expected Operation Cost Amt." := PlanningRtngLine."Expected Operation Cost Amt.";
-          ProdOrderRtngLine."Expected Capacity Ovhd. Cost" := PlanningRtngLine."Expected Capacity Ovhd. Cost";
-          ProdOrderRtngLine."Expected Capacity Need" := PlanningRtngLine."Expected Capacity Need";
-
           ProdOrderRtngLine."Location Code" := ReqLine."Location Code";
           ProdOrderRtngLine."From-Production Bin Code" :=
             WMSManagement.GetProdCenterBinCode(PlanningRtngLine.Type,PlanningRtngLine."No.",ReqLine."Location Code",FALSE,0);
@@ -1023,54 +983,7 @@
           ProdOrderComp2.Status := ProdOrder.Status;
           ProdOrderComp2."Prod. Order No." := ProdOrder."No.";
           ProdOrderComp2."Prod. Order Line No." := ProdOrderLineNo;
-          ProdOrderComp2."Line No." := PlanningComponent."Line No.";
-          ProdOrderComp2."Item No." := PlanningComponent."Item No.";
-          ProdOrderComp2.Description := PlanningComponent.Description;
-          ProdOrderComp2."Unit of Measure Code" := PlanningComponent."Unit of Measure Code";
-          ProdOrderComp2."Quantity per" := PlanningComponent."Quantity per";
-          ProdOrderComp2.Quantity := PlanningComponent.Quantity;
-          ProdOrderComp2.Position := PlanningComponent.Position;
-          ProdOrderComp2."Position 2" := PlanningComponent."Position 2";
-          ProdOrderComp2."Position 3" := PlanningComponent."Position 3";
-          ProdOrderComp2."Lead-Time Offset" := PlanningComponent."Lead-Time Offset";
-          ProdOrderComp2."Routing Link Code" := PlanningComponent."Routing Link Code";
-          ProdOrderComp2."Scrap %" := PlanningComponent."Scrap %";
-          ProdOrderComp2."Variant Code" := PlanningComponent."Variant Code";
-          ProdOrderComp2."Flushing Method" := PlanningComponent."Flushing Method";
-          ProdOrderComp2."Location Code" := PlanningComponent."Location Code";
-          IF  PlanningComponent."Bin Code" <> '' THEN
-            ProdOrderComp2."Bin Code" := PlanningComponent."Bin Code"
-          ELSE
-            ProdOrderComp2.GetDefaultBin;
-          ProdOrderComp2.Length := PlanningComponent.Length;
-          ProdOrderComp2.Width := PlanningComponent.Width;
-          ProdOrderComp2.Weight := PlanningComponent.Weight;
-          ProdOrderComp2.Depth := PlanningComponent.Depth;
-          ProdOrderComp2."Calculation Formula" := PlanningComponent."Calculation Formula";
-          ProdOrderComp2."Qty. per Unit of Measure" := PlanningComponent."Qty. per Unit of Measure";
-          ProdOrderComp2."Quantity (Base)" := PlanningComponent."Quantity (Base)";
-          ProdOrderComp2."Due Date" := PlanningComponent."Due Date";
-          ProdOrderComp2."Due Time" := PlanningComponent."Due Time";
-          ProdOrderComp2."Unit Cost" := PlanningComponent."Unit Cost";
-          ProdOrderComp2."Direct Unit Cost" := PlanningComponent."Direct Unit Cost";
-          ProdOrderComp2."Indirect Cost %" := PlanningComponent."Indirect Cost %";
-          ProdOrderComp2."Variant Code" := PlanningComponent."Variant Code";
-          ProdOrderComp2."Overhead Rate" := PlanningComponent."Overhead Rate";
-          ProdOrderComp2."Expected Quantity" := PlanningComponent."Expected Quantity";
-          ProdOrderComp2."Expected Qty. (Base)" := PlanningComponent."Expected Quantity (Base)";
-          ProdOrderComp2."Cost Amount" := PlanningComponent."Cost Amount";
-          ProdOrderComp2."Overhead Amount" := PlanningComponent."Overhead Amount";
-          ProdOrderComp2."Direct Cost Amount" := PlanningComponent."Direct Cost Amount";
-          ProdOrderComp2."Planning Level Code" := PlanningComponent."Planning Level Code";
-          IF ProdOrderComp2.Status IN [ProdOrderComp2.Status::Released,ProdOrderComp2.Status::Finished] THEN
-            ProdOrderComp2.CALCFIELDS("Act. Consumption (Qty)");
-          ProdOrderComp2."Remaining Quantity" :=
-            ProdOrderComp2."Expected Quantity" - ProdOrderComp2."Act. Consumption (Qty)";
-          ProdOrderComp2."Remaining Qty. (Base)" :=
-            ROUND(ProdOrderComp2."Remaining Quantity" * ProdOrderComp2."Qty. per Unit of Measure",0.00001);
-          ProdOrderComp2."Shortcut Dimension 1 Code" := PlanningComponent."Shortcut Dimension 1 Code";
-          ProdOrderComp2."Shortcut Dimension 2 Code" := PlanningComponent."Shortcut Dimension 2 Code";
-          ProdOrderComp2."Dimension Set ID" := PlanningComponent."Dimension Set ID";
+          ProdOrderComp2.CopyFromPlanningComp(PlanningComponent);
           ProdOrderComp2.UpdateDatetime;
           OnAfterTransferPlanningComp(PlanningComponent,ProdOrderComp2);
           ProdOrderComp2.INSERT;
@@ -1126,6 +1039,7 @@
         UNTIL ProdOrderComp.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetCreatedDocumentBuffer@37(VAR TempDocumentEntryNew@1000 : TEMPORARY Record 265);
     BEGIN
       TempDocumentEntry.COPY(TempDocumentEntryNew,TRUE);
@@ -1363,6 +1277,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCarryOutToReqWksh@53(VAR RequisitionLine@1000 : Record 246;RequisitionLine2@1001 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterInsertProdOrder@38(VAR ProductionOrder@1000 : Record 5405;ProdOrderChoice@1002 : Integer;VAR RequisitionLine@1001 : Record 246);
     BEGIN
     END;
@@ -1399,6 +1318,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterProdOrderChgAndReshedule@39(VAR RequisitionLine@1000 : Record 246;VAR ProdOrderLine@1001 : Record 5406);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCarryOutToReqWkshOnAfterPlanningCompInsert@43(VAR PlanningComponent@1000 : Record 99000829;PlanningComponent2@1001 : Record 99000829);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCarryOutToReqWkshOnAfterPlanningRoutingLineInsert@44(VAR PlanningRoutingLine@1000 : Record 99000830;PlanningRoutingLine2@1001 : Record 99000830);
     BEGIN
     END;
 

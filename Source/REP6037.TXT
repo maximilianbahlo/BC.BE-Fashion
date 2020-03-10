@@ -2,16 +2,18 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Debitor in Vertrag ändern;
                ENU=Change Customer in Contract];
     ProcessingOnly=Yes;
-    OnPreReport=BEGIN
+    OnPreReport=VAR
+                  ConfirmManagement@1000 : Codeunit 27;
+                BEGIN
                   IF NewCustomerNo = '' THEN
                     ERROR(Text000);
                   Cust.GET(NewCustomerNo);
@@ -22,14 +24,12 @@
                   THEN
                     ERROR(Text011);
 
-                  IF NOT CONFIRM(Text002,FALSE) THEN
+                  IF NOT ConfirmManagement.ConfirmProcess(Text002,TRUE) THEN
                     CurrReport.QUIT;
 
                   IF TempServContract.COUNT > 1 THEN
-                    IF NOT CONFIRM(
-                         Text009,FALSE,
-                         TempServContract.COUNT,
-                         TempServItem.COUNT)
+                    IF NOT ConfirmManagement.ConfirmProcess(
+                         STRSUBSTNO(Text009,TempServContract.COUNT,TempServItem.COUNT),TRUE)
                     THEN
                       CurrReport.QUIT;
                 END;
@@ -267,6 +267,7 @@
       Text010@1016 : TextConst 'DEU=Sie können keinen gesperrten Debitor auswählen.;ENU=You cannot select a customer with the status Blocked.';
       Text011@1003 : TextConst 'DEU=Die Debitorennr. und der Lief. an Code, die Sie ausgewählt haben, sind mit den Daten dieses Belegs identisch.;ENU=The customer number and the ship-to code that you have selected are the same as the ones on this document.';
 
+    [External]
     PROCEDURE SetRecord@1(ContrNo@1000 : Code[20]);
     BEGIN
       ContractNo := ContrNo;
@@ -287,6 +288,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewCustomerNoFrom@1000 : Code[20];NewShipToCodeFrom@1001 : Code[10]);
     BEGIN
       NewCustomerNo := NewCustomerNoFrom;

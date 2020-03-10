@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -25,7 +25,8 @@
     BEGIN
       IF RecRef.ISTEMPORARY THEN
         EXIT;
-
+      IF DocumentAttachment.ISEMPTY THEN
+        EXIT;
       DocumentAttachment.SETRANGE("Table ID",RecRef.NUMBER);
       CASE RecRef.NUMBER OF
         DATABASE::Customer,
@@ -803,6 +804,7 @@
       DeleteAttachedDocuments(RecRef);
     END;
 
+    [External]
     PROCEDURE IsDuplicateFile@3(TableID@1000 : Integer;DocumentNo@1001 : Code[20];RecDocType@1005 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';RecLineNo@1006 : Integer;FileName@1002 : Text;FileExtension@1003 : Text) : Boolean;
     VAR
       DocumentAttachment@1004 : Record 1173;
@@ -834,7 +836,8 @@
       ToLineNo@1009 : Integer;
     BEGIN
       FromDocumentAttachment.SETRANGE("Table ID",FromRecRef.NUMBER);
-
+      IF FromDocumentAttachment.ISEMPTY THEN
+        EXIT;
       CASE FromRecRef.NUMBER OF
         DATABASE::Customer,
         DATABASE::Vendor,

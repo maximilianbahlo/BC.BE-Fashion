@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,7 @@
       ServerFileName@1016 : Text;
       SkipDownload@1015 : Boolean;
 
+    [Internal]
     PROCEDURE ExportData@3(VAR ItemAnalysisViewEntry@1000 : Record 7154;ShowName@1011 : Boolean;DateFilter@1013 : Text;ItemFilter@1004 : Text;BudgetFilter@1014 : Text;Dim1Filter@1015 : Text;Dim2Filter@1017 : Text;Dim3Filter@1018 : Text;ShowActualBudg@1024 : 'Actual Amounts,Budgeted Amounts,Variance,Variance%,Index%';LocationFilter@1031 : Text;Sign@1006 : Boolean);
     BEGIN
       IF (ShowActualBudg <> 0) AND (ShowActualBudg <> 1) THEN
@@ -604,11 +605,13 @@
         UNTIL TempDimValue2.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetServerFileName@22() : Text;
     BEGIN
       EXIT(ServerFileName);
     END;
 
+    [External]
     PROCEDURE SetSkipDownload@43();
     BEGIN
       SkipDownload := TRUE;

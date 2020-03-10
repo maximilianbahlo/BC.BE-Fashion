@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,8 @@
                ENU=Work Center Card];
     SourceTable=Table99000754;
     PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Arbeitsplatzgruppe;
+                                ENU=New,Process,Report,Work Center];
     OnInit=BEGIN
              FromProductionBinCodeEnable := TRUE;
              ToProductionBinCodeEnable := TRUE;
@@ -56,7 +58,10 @@
                       RunObject=Page 540;
                       RunPageLink=Table ID=CONST(99000754),
                                   No.=FIELD(No.);
-                      Image=Dimensions }
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
       { 46      ;2   ;Action    ;
                       CaptionML=[DEU=Be&merkungen;
                                  ENU=Co&mments];
@@ -66,7 +71,9 @@
                       RunObject=Page 99000784;
                       RunPageView=WHERE(Table Name=CONST(Work Center));
                       RunPageLink=No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 48      ;2   ;Action    ;
                       CaptionML=[DEU=&Auslastung;
                                  ENU=Lo&ad];
@@ -91,8 +98,9 @@
                                   Date Filter=FIELD(Date Filter),
                                   Work Shift Filter=FIELD(Work Shift Filter);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 53      ;1   ;ActionGroup;
                       CaptionML=[DEU=Pla&nung;
                                  ENU=Pla&nning];
@@ -318,6 +326,13 @@
                 SourceExpr="Shop Calendar Code";
                 Importance=Promoted }
 
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Kalendereinträge gerundet werden, beispielsweise ob Minuten auf Stunden gerundet werden.;
+                           ENU=Specifies how calendar entries are rounded, such as whether minutes are rounded to hours.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Calendar Rounding Precision";
+                Visible=FALSE }
+
     { 60  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Warteschlangenzeit der Arbeitsplatzgruppe an.;
                            ENU=Specifies the queue time of the work center.];
@@ -369,11 +384,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

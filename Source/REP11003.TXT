@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.01;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -49,8 +49,13 @@
                DataItemTable=Table18;
                DataItemTableView=SORTING(No.);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 StartBalance,PeriodDebitAmount,PeriodCreditAmount,PeriodEndBalance,YearDebitAmount,YearCreditAmount,EndBalance);
+                               CLEAR(StartBalance);
+                               CLEAR(PeriodDebitAmount);
+                               CLEAR(PeriodCreditAmount);
+                               CLEAR(PeriodEndBalance);
+                               CLEAR(YearDebitAmount);
+                               CLEAR(YearCreditAmount);
+                               CLEAR(EndBalance);
                              END;
 
                OnAfterGetRecord=BEGIN

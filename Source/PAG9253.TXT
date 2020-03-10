@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -55,6 +55,8 @@
                  FILTERGROUP(2);
                  SETRANGE("Dimension Code",Row);
                  FILTERGROUP(0);
+                 IF SelectedDimValueCode <> '' THEN
+                   SETRANGE(Code,SelectedDimValueCode);
                END;
 
     OnAfterGetRecord=VAR
@@ -452,6 +454,7 @@
       MATRIX_ColumnCaption@1092 : ARRAY [32] OF Text[1024];
       Text000@1001 : TextConst 'DEU=Offen,Blockiert;ENU=Open,Blocked';
       Row@1004 : Code[20];
+      SelectedDimValueCode@1000 : Code[20];
       Field1Visible@19069335 : Boolean INDATASET;
       Field2Visible@19014807 : Boolean INDATASET;
       Field3Visible@19062679 : Boolean INDATASET;
@@ -484,6 +487,12 @@
       Field30Visible@19010597 : Boolean INDATASET;
       Field31Visible@19056564 : Boolean INDATASET;
       Field32Visible@19017135 : Boolean INDATASET;
+
+    [External]
+    PROCEDURE SetSelectedDimValue@4(DimValueCode@1000 : Code[20]);
+    BEGIN
+      SelectedDimValueCode := DimValueCode;
+    END;
 
     [External]
     PROCEDURE Load@1093(MatrixColumns1@1007 : ARRAY [32] OF Text[1024];VAR MatrixRecords1@1008 : ARRAY [32] OF Record 349;_Row@1001 : Code[20];CurrentNoOfMatrixColumn@1004 : Integer);

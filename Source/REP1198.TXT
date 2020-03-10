@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -325,6 +325,7 @@
       ResReg.INIT;
       ResReg."No." := ResReg."No." + 1;
       ResReg."Creation Date" := TODAY;
+      ResReg."Creation Time" := TIME;
       ResReg."Source Code" := SourceCodeSetup."Compress Res. Ledger";
       ResReg."User ID" := USERID;
       ResReg."From Entry No." := LastEntryNo + 1;
@@ -407,6 +408,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE ComprCollectedEntries@12();
     VAR
       ResLedgEntry@1000 : Record 203;
@@ -433,6 +435,7 @@
       DimBufMgt.DeleteAllDimEntryNo;
     END;
 
+    [External]
     PROCEDURE InitNewEntry@7(VAR NewResLedgEntry@1000 : Record 203);
     BEGIN
       LastEntryNo := LastEntryNo + 1;

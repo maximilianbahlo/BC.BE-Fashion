@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Item No. Filter     ;Code100       ;TableRelation=Item;
                                                    ValidateTableRelation=No;
@@ -349,7 +349,7 @@
       TransLine.SETFILTER("Shipping Agent Code","Shipping Agent Code Filter");
       TransLine.SETFILTER("Shipping Agent Service Code","Shipping Agent Service Filter");
 
-      OnBeforeSetTableView(WhseRequest,SalesHeader,SalesLine,PurchLine,TransLine,ServiceHeader,ServiceLine);
+      OnBeforeSetTableView(WhseRequest,SalesHeader,SalesLine,PurchLine,TransLine,ServiceHeader,ServiceLine,Rec);
 
       GetSourceBatch.SETTABLEVIEW(WhseRequest);
       GetSourceBatch.SETTABLEVIEW(SalesHeader);
@@ -382,7 +382,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSetTableView@4(VAR WarehouseRequest@1000 : Record 5765;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1002 : Record 37;VAR PurchaseLine@1003 : Record 39;VAR TransferLine@1004 : Record 5741;VAR ServiceHeader@1005 : Record 5900;VAR ServiceLine@1006 : Record 5902);
+    LOCAL PROCEDURE OnBeforeSetTableView@4(VAR WarehouseRequest@1000 : Record 5765;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1002 : Record 37;VAR PurchaseLine@1003 : Record 39;VAR TransferLine@1004 : Record 5741;VAR ServiceHeader@1005 : Record 5900;VAR ServiceLine@1006 : Record 5902;VAR WarehouseSourceFilter@1007 : Record 5771);
     BEGIN
     END;
 

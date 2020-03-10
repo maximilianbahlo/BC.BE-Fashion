@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,10 +37,11 @@
                       PromotedOnly=Yes;
                       OnAction=VAR
                                  VendEntryApplyPostedEntries@1000 : Codeunit 227;
+                                 ConfirmManagement@1001 : Codeunit 27;
                                BEGIN
                                  IF ISEMPTY THEN
                                    ERROR(Text010);
-                                 IF NOT CONFIRM(Text011,FALSE) THEN
+                                 IF NOT ConfirmManagement.ConfirmProcess(Text011,TRUE) THEN
                                    EXIT;
 
                                  VendEntryApplyPostedEntries.PostUnApplyVendor(DtldVendLedgEntry2,DocNo,PostingDate);

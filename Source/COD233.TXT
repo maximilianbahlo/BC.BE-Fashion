@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,6 +32,7 @@
 
     LOCAL PROCEDURE Code@1();
     VAR
+      ConfirmManagement@1001 : Codeunit 27;
       OrderByDocNoAndLineNo@1000 : Boolean;
     BEGIN
       // If simple view is used then order gen. journal lines by doc no. and line no.
@@ -42,7 +43,7 @@
         GenJnlTemplate.GET("Journal Template Name");
         GenJnlTemplate.TESTFIELD("Force Posting Report",FALSE);
 
-        IF NOT CONFIRM(Text000,FALSE) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
           EXIT;
 
         FIND('-');

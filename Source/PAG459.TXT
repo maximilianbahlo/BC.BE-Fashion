@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -162,8 +162,8 @@
                 SourceExpr="Stockout Warning" }
 
     { 16  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass eine gebuchte Lieferung und eine gebuchte Rechnung automatisch erstellt werden, wenn Sie eine Rechnung buchen.;
-                           ENU=Specifies that a posted shipment and a posted invoice are automatically created when you post an invoice.];
+                ToolTipML=[DEU=Gibt an, ob eine gebuchte Lieferung und eine gebuchte Rechnung automatisch erstellt werden, wenn Sie eine Rechnung buchen.;
+                           ENU=Specifies if a posted shipment and a posted invoice are automatically created when you post an invoice.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipment on Invoice";
                 Importance=Additional }
@@ -176,8 +176,8 @@
                 Importance=Additional }
 
     { 8   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass Beträge für Verkaufsrechnungen gerundet werden.;
-                           ENU=Specifies that amounts are rounded for sales invoices.];
+                ToolTipML=[DEU="Gibt an, ob Beträge für Verkaufsrechnungen gerundet werden. Die Rundung wird wie im Fenster 'Finanzbuchhaltung Einrichtung' im Feld 'Rechnungsrundungspräz. (MW)' angegeben vorgenommen. ";
+                           ENU="Specifies if amounts are rounded for sales invoices. Rounding is applied as specified in the Inv. Rounding Precision (LCY) field in the General Ledger Setup window. "];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Invoice Rounding" }
 
@@ -185,28 +185,39 @@
                 Name=DefaultItemQuantity;
                 CaptionML=[DEU=Standardartikelmenge;
                            ENU=Default Item Quantity];
-                ToolTipML=[DEU=Gibt an, dass das Feld "Menge" auf 1 gesetzt wird, wenn Sie das Feld "Artikelnummer" ausfüllen.;
-                           ENU=Specifies that the Quantity field is set to 1 when you fill the Item No. field.];
+                ToolTipML=[DEU=Gibt an, dass das Feld 'Menge' auf 1 gesetzt wird, wenn Sie das Feld 'Artikelnummer' ausfüllen.;
+                           ENU=Specifies that the Quantity field is set to 1 when you fill in the Item No. field.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Default Item Quantity" }
 
-    { 41  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob vom System vorgeschlagen wird, ein neues Element zu erstellen, wenn kein Element mit der Beschreibung übereinstimmt. HINWEIS: Wenn diese Einstellung aktiviert ist, können Sie ausschließlich transaktionale Textzeilen über das Feld "Beschreibung" hinzufügen.;
-                           ENU=Specifies whether the system will suggest to create a new item when no item matches the description. NOTE: With this setting, you cannot add a non-transactional text line by filling in the Description field only.];
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob vom System vorgeschlagen wird, einen neuen Artikel zu erstellen, wenn kein Artikel mit der Nummer im Feld "Nummer" von Verkaufszeilen übereinstimmt.;
+                           ENU=Specifies if the system will suggest to create a new item when no item matches the number that you enter in the No. Field on sales lines.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Create Item from Description";
-                Visible=FALSE }
+                SourceExpr="Create Item from Item No." }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob vom System vorgeschlagen wird, einen neuen Artikel zu erstellen, wenn kein Artikel mit der Beschreibung im Feld "Beschreibung" von Verkaufszeilen übereinstimmt.;
+                           ENU=Specifies if the system will suggest to create a new item when no item matches the description that you enter in the Description field on sales lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Create Item from Description" }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Beschreibung auf Debitorenkarten bei der Buchung in Debitorenposteneinträge kopiert werden soll.;
+                           ENU=Specifies if you want the name on customer cards to be copied to customer ledger entries during posting.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Copy Customer Name to Entries" }
 
     { 9   ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob es Pflicht sein soll, eine externe Belegnummer in dem Feld "Externe Belegnummer" im Verkaufskopf oder dem Feld "Externe Belegnummer" in einer Fibu Buch.-Blattzeile einzugeben.;
-                           ENU=Specifies whether it is mandatory to enter an external document number in the External Document No. field on a sales header or the External Document No. field on a general journal line.];
+                ToolTipML=[DEU=Legt fest, ob es Pflicht sein soll, eine externe Belegnummer in dem Feld 'Externe Belegnummer' im Verkaufskopf oder dem Feld 'Externe Belegnummer' in einer Fibu Buch.-Blattzeile einzugeben.;
+                           ENU=Specifies if it is mandatory to enter an external document number in the External Document No. field on a sales header or the External Document No. field on a general journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ext. Doc. No. Mandatory";
                 Importance=Additional }
 
     { 44  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob es zulässig ist, Debitorenzahlungen in verschiedenen Währungen auszugleichen.;
-                           ENU=Specifies whether it is allowed to apply customer payments in different currencies.];
+                ToolTipML=[DEU=Legt fest, ob es zulässig ist, Debitorenzahlungen in verschiedenen Währungen auszugleichen. Kein: Alle Posten, die an einem Ausgleich beteiligt sind, müssen in derselben Währung sein. EWU: Sie können nur Posten in Euro und in den alten nationalen EWU-Währungen miteinander ausgleichen. Alle: Sie können Posten in verschiedenen Währungen miteinander ausgleichen. Die Posten können in beliebigen Währungen sein.;
+                           ENU=Specifies whether it is allowed to apply customer payments in different currencies. None: All entries involved in one application must be in the same currency. EMU: You can apply entries in euro and one of the old national currencies (for EMU countries/regions) to one another. All: You can apply entries in different currencies to one another. The entries can be in any currency.];
                 ApplicationArea=#Suite;
                 SourceExpr="Appln. between Currencies" }
 
@@ -214,7 +225,8 @@
                 ToolTipML=[DEU=Legt die Position des Firmenlogos auf Geschäftsbriefen und -dokumenten fest.;
                            ENU=Specifies the position of your company logo on business letters and documents.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Logo Position on Documents" }
+                SourceExpr="Logo Position on Documents";
+                Importance=Additional }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Sachkonto an, das für Frachtkosten verwendet werden muss.;
@@ -237,7 +249,7 @@
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob Kommentare aus Rahmenaufträgen in Verkaufsaufträge kopiert werden sollen.;
-                           ENU=Specifies whether to copy comments from blanket orders to sales orders.];
+                           ENU=Specifies whether to copy comments from blanket sales orders to sales orders.];
                 ApplicationArea=#Suite;
                 SourceExpr="Copy Comments Blanket to Order";
                 Importance=Additional }
@@ -264,8 +276,8 @@
                 Importance=Additional }
 
     { 48  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, dass Kommentare aus der Verkaufsgutschrift in die gebuchte Rücksendung kopiert werden.;
-                           ENU=Specifies that comments are copied from the sales credit memo to the posted return receipt.];
+                ToolTipML=[DEU=Legt fest, dass Kommentare aus der Verkaufsreklamation in die gebuchte Rücksendung kopiert werden.;
+                           ENU=Specifies that comments are copied from the sales return order to the posted return receipt.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Copy Cmts Ret.Ord. to Ret.Rcpt";
                 Importance=Additional }
@@ -277,27 +289,27 @@
                 SourceExpr="Allow VAT Difference" }
 
     { 22  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag automatisch bei Verkaufsbelegen berechnet wird.;
-                           ENU=Specifies whether the invoice discount amount is automatically calculated with sales documents.];
+                ToolTipML=[DEU=Gibt an, ob der Rechnungsrabattbetrag automatisch bei Verkaufsbelegen berechnet wird. Wenn dieses Kontrollkästchen aktiviert ist, wird der Rechnungsrabattbetrag automatisch berechnet, wenn Sie eine der folgenden Aktionen auf den Verkaufsbelegen durchführen: Statistiken anzeigen, einen Testbericht anzeigen, drucken, buchen.;
+                           ENU=Specifies if the invoice discount amount is automatically calculated with sales documents. If this check box is selected, then the invoice discount amount is calculated automatically when you do either of the following on a sales document: View statistics, View a test report, Print, Post.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calc. Inv. Discount" }
 
     { 52  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass der Rechnungsrabatt dem MwSt.-Kennzeichen entsprechend berechnet wird.;
-                           ENU=Specifies that the invoice discount is calculated according to VAT Identifier.];
+                ToolTipML=[DEU=Gibt an, ob der Rechnungsrabatt dem MwSt.-Kennzeichen entsprechend berechnet wird, das in der MwSt.-Buchungseinrichtung definiert ist. Falls Sie dieses Kontrollkästchen nicht aktivieren, wird der Rechnungsrabatt auf Grundlage der Rechnungssumme berechnet.;
+                           ENU=Specifies whether the invoice discount is calculated according to the VAT identifier that is defined in the VAT posting setup. If you choose not to select this check box, the invoice discount will be calculated based on the invoice total.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Calc. Inv. Disc. per VAT ID";
                 Visible=FALSE }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine MwSt.-Geschäftsbuchungsgruppe für Debitoren an, denen Sie den auszugleichenden Artikelpreis einschließlich MwSt. zuweisen möchten.;
-                           ENU=Specifies a VAT business posting group for customers for whom you want the item price including VAT, to apply.];
+                           ENU=Specifies a VAT business posting group for customers for whom you want the item price including VAT to apply.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="VAT Bus. Posting Gr. (Price)" }
 
     { 59  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass eine Rücksendung erst gebucht werden kann, wenn im Feld "Ausgegl. von Artikelposten" in der Verkaufszeile ein Posten angegeben wird.;
-                           ENU=Specifies that a return transaction cannot be posted unless the Appl.-from Item Entry field on the sales order line Specifies an entry.];
+                ToolTipML=[DEU=Gibt an, dass eine Rücksendung erst gebucht werden kann, wenn im Feld 'Ausgegl. von Artikelposten' in der Verkaufszeile ein Posten angegeben wird.;
+                           ENU=Specifies that a return transaction cannot be posted unless the Appl.-from Item Entry field on the sales order line specifies an entry.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Exact Cost Reversing Mandatory";
                 Importance=Additional }
@@ -329,6 +341,8 @@
                 SourceExpr="Ignore Updated Addresses" }
 
     { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Reservierungsbestätigung nicht in der Verkaufszeile angezeigt wird. Dies ist nützlich, um Störungen zu vermeiden, wenn viele Zeilen verarbeitet werden.;
+                           ENU=Specifies that the reservation confirmation message is not shown on sales lines. This is useful to avoid noise when you are processing many lines.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Skip Manual Reservation" }
 
@@ -385,8 +399,8 @@
                 SourceExpr="Order Nos." }
 
     { 55  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummernserie an, die zum Zuweisen von Nummern zu neuen Verkaufsreklamationen verwendet wird.;
-                           ENU=Specifies the number series that is used to assign numbers to new sales return orders.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu neuen Verkaufsreklamationen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to new sales return orders.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Return Order Nos." }
 
@@ -397,8 +411,8 @@
                 SourceExpr="Invoice Nos." }
 
     { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Verkaufsrechnungen Nummern zuzuordnen, wenn sie gebucht werden.;
-                           ENU=Specifies the code for the number series that will be used to assign numbers to sales invoices when they are posted.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Verkaufsrechnungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted sales invoices.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posted Invoice Nos." }
 
@@ -409,14 +423,14 @@
                 SourceExpr="Credit Memo Nos." }
 
     { 32  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Verkaufsgutschriften Nummern zuzuordnen, wenn sie gebucht werden.;
-                           ENU=Specifies the code for the number series that will be used to assign numbers to sales credit memos when they are posted.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Verkaufsgutschriften verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted sales credit memos.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posted Credit Memo Nos." }
 
     { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Lieferungen verwendet wird.;
-                           ENU=Specifies the code for the number series that will be used to assign numbers to shipments.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Lieferungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted shipments.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Posted Shipment Nos." }
 
@@ -433,8 +447,8 @@
                 SourceExpr="Reminder Nos." }
 
     { 10  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Mahnungen Nummern zuzuordnen, wenn sie ausgestellt werden.;
-                           ENU=Specifies the code for the number series that will be used to assign numbers to reminders when they are issued.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu registrierten Mahnungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to issued reminders.];
                 ApplicationArea=#Suite;
                 SourceExpr="Issued Reminder Nos." }
 
@@ -445,26 +459,26 @@
                 SourceExpr="Fin. Chrg. Memo Nos." }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Zinsrechnungen Nummern zuzuordnen, wenn sie ausgestellt werden.;
-                           ENU=Specifies the code for the number series that will be used to assign numbers to finance charge memos when they are issued.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu registrierten Zinsrechnungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to issued finance charge memos.];
                 ApplicationArea=#Suite;
                 SourceExpr="Issued Fin. Chrg. M. Nos." }
 
     { 69  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Vorauszahlungsrechnungen verwendet wird.;
-                           ENU=Specifies the code for the number series that will be used to assign numbers to sales prepayment invoices.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Vorauszahlungsrechnungen verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted sales prepayment invoices.];
                 ApplicationArea=#Prepayments;
                 SourceExpr="Posted Prepmt. Inv. Nos." }
 
     { 67  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die verwendet werden soll, um Vorauszahlungsgutschriften Nummern zuzuordnen, wenn sie gebucht werden.;
-                           ENU=Specifies the code for the number series that is used to assign numbers to sales prepayment credit memos when they are posted.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu gebuchten Vorauszahlungsgutschriften für Verkäufe verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to posted sales prepayment credit memos.];
                 ApplicationArea=#Prepayments;
                 SourceExpr="Posted Prepmt. Cr. Memo Nos." }
 
     { 25  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummernserie für Lastschrift-Mandate an.;
-                           ENU=Specifies the number series for direct-debit mandates.];
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Lastschrift-Mandaten verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to direct-debit mandates.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Direct Debit Mandate Nos." }
 
@@ -474,14 +488,14 @@
                 GroupType=Group }
 
     { 19  ;2   ;Field     ;
-                ToolTipML=[DEU=Legt fest, ob Ihr Geschäftsprozess Aufgabenwarteschlangen im Hintergrund verwendet, um Verkaufs- und Einkaufsbelege zu buchen, einschließlich Aufträgen, Rechnungen, Reklamationen und Gutschriften.;
-                           ENU=Specifies if your business process uses job queues in the background to post sales and purchase documents, including orders, invoices, return orders, and credit memos.];
+                ToolTipML=[DEU=Gibt an, ob Sie Aufgabenwarteschlangen zum Buchen von Verkaufsbelegen im Hintergrund verwenden.;
+                           ENU=Specifies if you use job queues to post sales documents in the background.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post with Job Queue" }
 
     { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, ob Ihr Geschäftsprozess Aufgabenwarteschlangen verwendet, um Verkaufsbelege zu buchen und zu drucken.;
-                           ENU=Specifies if your business process uses job queues to post and print sales documents.];
+                ToolTipML=[DEU=Gibt an, ob Sie Aufgabenwarteschlangen zum Buchen und Drucken von Verkaufsbelegen im Hintergrund verwenden.;
+                           ENU=Specifies if you use job queues to post and print sales documents in the background.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Post & Print with Job Queue" }
 
@@ -503,27 +517,31 @@
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Verkaufsangebote archiviert werden sollen, wenn sie gelöscht werden.;
-                           ENU=Specifies if you want to archive sales quotes, when they are deleted.];
+                           ENU=Specifies if you want to archive sales quotes when they are deleted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Archive Quotes" }
 
     { 68  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob gelöschte Verkaufsangebote mit der Stapelverarbeitung 'Archivierte Verkaufsangebote' manuell archiviert werden können.;
+                           ENU=Specifies if deleted sales quotes can be manually archived with the Archived Sales Quotes batch job.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Batch Archiving Quotes" }
 
     { 66  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass Belege archiviert werden sollen, wenn Rahmenaufträge gelöscht werden.;
-                           ENU=Specifies that you want to archive the documents, when you delete blanket sales orders.];
+                ToolTipML=[DEU=Gibt an, dass Rahmenaufträge archiviert werden sollen, wenn sie gelöscht werden.;
+                           ENU=Specifies that you want to archive sales blanket orders when they are deleted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Archive Blanket Orders" }
 
     { 64  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, dass Belege archiviert werden sollen, wenn Verkaufsaufträge oder Reklamationen gelöscht werden.;
-                           ENU=Specifies that you want to archive the documents, when you delete sales orders or return orders.];
+                ToolTipML=[DEU=Gibt an, dass Verkaufsaufträge archiviert werden sollen, wenn sie gelöscht werden.;
+                           ENU=Specifies that you want to archive sales orders when they are deleted.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Archive Orders" }
 
     { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Verkaufsreklamationen archiviert werden sollen, wenn sie gelöscht werden.;
+                           ENU=Specifies if you want to archive sales return orders when they are deleted.];
                 ApplicationArea=#SalesReturnOrder;
                 SourceExpr="Archive Return Orders" }
 
@@ -548,11 +566,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -562,9 +582,6 @@
   {
 
     BEGIN
-    {
-      beterna CLI 02.11.18 - #1117: Hide field 51 "Create Item from Description"
-    }
     END.
   }
 }

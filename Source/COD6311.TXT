@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     OnRun=BEGIN
-            PowerBIServiceMgt.UploadAllDefaultReports;
+            PowerBIServiceMgt.UploadDefaultReport;
           END;
 
   }
@@ -21,7 +21,7 @@
     BEGIN
     {
       // For triggering background sessions for asynchronous deployment of default Power BI reports.
-      // Called by UploadDefaultReportsInBackground method of codeunit 6301.
+      // Called by UploadDefaultReportInBackground method of codeunit 6301.
     }
     END.
   }

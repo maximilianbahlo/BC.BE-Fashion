@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,6 +14,8 @@
     SourceTable=Table1006;
     PageType=List;
     UsageCategory=Administration;
+    AdditionalSearchTermsML=[DEU=Umlaufbestand auf Sachpostenmethoden,Unfertige Arbeit auf Sachpostenmethoden;
+                             ENU=work in process  to general ledger methods,work in progress to general ledger methods];
   }
   CONTROLS
   {

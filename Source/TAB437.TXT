@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,7 +32,7 @@
     { 4   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.];
                                                    Editable=No }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 15  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
@@ -129,8 +129,7 @@
     { 5407;   ;Unit of Measure Code;Code10        ;CaptionML=[DEU=Einheitencode;
                                                               ENU=Unit of Measure Code];
                                                    Editable=No }
-    { 5790;   ;Requested Receipt Date;Date        ;AccessByPermission=TableData 99000880=R;
-                                                   CaptionML=[DEU=Gewünschtes Wareneingangsdatum;
+    { 5790;   ;Requested Receipt Date;Date        ;CaptionML=[DEU=Gewünschtes Wareneingangsdatum;
                                                               ENU=Requested Receipt Date];
                                                    Editable=No }
     { 5791;   ;Promised Receipt Date;Date         ;CaptionML=[DEU=Zugesagtes Wareneingangsdatum;

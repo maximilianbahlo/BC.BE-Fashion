@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
       NextState@1050 : 'StartOver,MatchDates,MatchQty,CreateSupply,ReduceSupply,CloseDemand,CloseSupply,CloseLoop';
       LotAccumulationPeriodStartDate@1051 : Date;
 
+    [External]
     PROCEDURE CalculatePlanFromWorksheet@3(VAR Item@1000 : Record 27;ManufacturingSetup2@1001 : Record 99000765;TemplateName@1002 : Code[10];WorksheetName@1003 : Code[10];OrderDate@1004 : Date;ToDate@1005 : Date;MRPPlanning@1006 : Boolean;RespectPlanningParm@1008 : Boolean);
     VAR
       InventoryProfile@1007 : ARRAY [2] OF TEMPORARY Record 99000853;
@@ -87,6 +88,8 @@
       FindCombination(InventoryProfile[1],InventoryProfile[2],Item);
       PlanItem(InventoryProfile[1],InventoryProfile[2],OrderDate,ToDate,RespectPlanningParm);
       CommitTracking;
+
+      OnAfterCalculatePlanFromWorksheet(Item);
     END;
 
     LOCAL PROCEDURE InitVariables@12(VAR InventoryProfile@1000 : Record 99000853;ManufacturingSetup2@1001 : Record 99000765;Item@1006 : Record 27;TemplateName@1002 : Code[10];WorksheetName@1003 : Code[10];MRPPlanning@1005 : Boolean);
@@ -134,7 +137,13 @@
     LOCAL PROCEDURE DemandToInvtProfile@6(VAR InventoryProfile@1000 : Record 99000853;VAR Item@1001 : Record 27;ToDate@1003 : Date);
     VAR
       CopyOfItem@1002 : Record 27;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeDemandToInvProfile(InventoryProfile,Item,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       InventoryProfile.SETCURRENTKEY("Line No.");
 
       CopyOfItem.COPY(Item);
@@ -1014,6 +1023,7 @@
     VAR
       Item@1002 : Record 27;
       IsReservedForProdComponent@1003 : Boolean;
+      DeleteCondition@1004 : Boolean;
     BEGIN
       IsReservedForProdComponent := ReservedForProdComponent(ReservEntry);
       IF IsReservedForProdComponent AND IsProdOrderPlanned(ReservEntry) AND
@@ -1023,14 +1033,17 @@
 
       Item.GET(ReservEntry."Item No.");
       WITH ReservEntry DO
-        EXIT(
+        DeleteCondition :=
           (("Reservation Status" <> "Reservation Status"::Reservation) AND
            ("Expected Receipt Date" <= ToDate) AND
            ("Shipment Date" <= ToDate)) OR
           ((Binding = Binding::"Order-to-Order") AND ("Shipment Date" <= ToDate) AND
            (Item."Manufacturing Policy" = Item."Manufacturing Policy"::"Make-to-Stock") AND
            (Item."Replenishment System" = Item."Replenishment System"::"Prod. Order") AND
-           (NOT IsReservedForProdComponent)));
+           (NOT IsReservedForProdComponent));
+
+      OnAfterShouldDeleteReservEntry(ReservEntry,ToDate,DeleteCondition);
+      EXIT(DeleteCondition);
     END;
 
     LOCAL PROCEDURE IsProdOrderPlanned@133(ReservationEntry@1000 : Record 337) : Boolean;
@@ -1396,19 +1409,15 @@
 
               IF LastProjectedInventory + SupplyWithinLeadtime <= TempSKU."Reorder Point" THEN BEGIN
                 InitSupply(SupplyInvtProfile,0,0D);
-                IF LastAvailableInventory < TempSKU."Safety Stock Quantity" THEN
-                  CreateSupplyForward(SupplyInvtProfile,PlanningStartDate,
-                    TempSKU."Safety Stock Quantity" - LastAvailableInventory + LastProjectedInventory,
-                    NewSupplyHasTakenOver,DemandInvtProfile."Due Date")
-                ELSE
-                  CreateSupplyForward(
-                    SupplyInvtProfile,PlanningStartDate,LastProjectedInventory,NewSupplyHasTakenOver,DemandInvtProfile."Due Date");
+                CreateSupplyForward(
+                  SupplyInvtProfile,PlanningStartDate,LastProjectedInventory,NewSupplyHasTakenOver,DemandInvtProfile."Due Date");
 
                 NeedOfPublishSurplus := SupplyInvtProfile."Due Date" > ToDate;
               END;
             END;
 
             // Common balancing
+            OnBeforeCommonBalancing(TempSKU,SupplyInvtProfile,DemandInvtProfile,PlanningStartDate,ToDate);
             DemandInvtProfile.SETRANGE("Due Date",PlanningStartDate,ToDate);
 
             DemandExists := DemandInvtProfile.FINDSET;
@@ -2314,8 +2323,7 @@
             "Location Code" := SupplyInvtProfile."Location Code";
             "Bin Code" := SupplyInvtProfile."Bin Code";
             "Planning Line Origin" := "Planning Line Origin"::Planning;
-            IF SupplyInvtProfile."Action Message" = SupplyInvtProfile."Action Message"::New
-            THEN BEGIN
+            IF SupplyInvtProfile."Action Message" = SupplyInvtProfile."Action Message"::New THEN BEGIN
               "Order Date" := SupplyInvtProfile."Due Date";
               "Planning Level" := SupplyInvtProfile."Planning Level Code";
               CASE TempSKU."Replenishment System" OF
@@ -2335,7 +2343,6 @@
                   "Ref. Order Type" := "Ref. Order Type"::Transfer;
               END;
               VALIDATE("No.");
-              VALIDATE("Variant Code");
               VALIDATE("Unit of Measure Code",SupplyInvtProfile."Unit of Measure Code");
               "Starting Time" := ManufacturingSetup."Normal Starting Time";
               "Ending Time" := ManufacturingSetup."Normal Ending Time";
@@ -2355,7 +2362,9 @@
             "Routing Reference No." := "Line No.";
             UpdateDatetime;
             "MPS Order" := SupplyInvtProfile."MPS Order";
+            OnMaintainPlanningLineOnBeforeReqLineInsert(ReqLine,SupplyInvtProfile,PlanToDate,CurrForecast,NewPhase,Direction);
             INSERT;
+            OnMaintainPlanningLineOnAfterReqLineInsert(ReqLine);
             SupplyInvtProfile."Planning Line No." := "Line No.";
             IF NewPhase = NewPhase::"Line Created" THEN
               SupplyInvtProfile."Planning Line Phase" := SupplyInvtProfile."Planning Line Phase"::"Line Created";
@@ -2430,7 +2439,11 @@
       END;
 
       IF RecalculationRequired THEN BEGIN
-        Recalculate(ReqLine,Direction);
+        Recalculate(
+          ReqLine,Direction,
+          ((SupplyInvtProfile."Planning Line Phase" < SupplyInvtProfile."Planning Line Phase"::"Routing Created") OR
+           (ReqLine."Action Message" = ReqLine."Action Message"::New)) AND
+          (ReqLine."Ref. Order Type" = ReqLine."Ref. Order Type"::"Prod. Order"));
         ReqLine.UpdateDatetime;
         ReqLine.MODIFY;
 
@@ -2590,6 +2603,8 @@
 
     LOCAL PROCEDURE AdjustPlanLine@24(VAR Supply@1000 : Record 99000853);
     BEGIN
+      OnBeforeAdjustPlanLine(ReqLine,Supply);
+
       WITH Supply DO BEGIN
         ReqLine."Action Message" := "Action Message";
         ReqLine.BlockDynamicTracking(TRUE);
@@ -3286,6 +3301,17 @@
         EXIT;
       END;
 
+      // If found supply only covers ROP partialy, then we need to adjust quantity.
+      IF TempSKU."Reordering Policy" = TempSKU."Reordering Policy"::"Fixed Reorder Qty." THEN
+        IF SupplyWithinLeadtime > 0 THEN BEGIN
+          QtyToOrder -= SupplyWithinLeadtime;
+          IF QtyToOrder < TempSKU."Reorder Quantity" THEN
+            QtyToOrder := TempSKU."Reorder Quantity";
+          PlanningTransparency.ModifyLogEntry(
+            TempSupplyInvtProfile."Line No.",0,DATABASE::Item,TempSKU."Item No.",-SupplyWithinLeadtime,
+            SurplusType::ReorderPoint);
+        END;
+
       // If Max: Deduct found supply in order to stay below max inventory and adjust transparency log
       IF TempSKU."Reordering Policy" = TempSKU."Reordering Policy"::"Maximum Qty." THEN
         IF SupplyWithinLeadtime <> 0 THEN BEGIN
@@ -3497,6 +3523,8 @@
 
       IF ToInvProfile.TrackingExists THEN
         ToInvProfile."Planning Flexibility" := ToInvProfile."Planning Flexibility"::None;
+
+      OnAfterTransferAttributes(ToInvProfile,FromInvProfile,TempSKU);
     END;
 
     LOCAL PROCEDURE AllocateSafetystock@77(VAR SupplyInvtProfile@1000 : Record 99000853;QtyToAllocate@1001 : Decimal;AtDate@1003 : Date);
@@ -4036,14 +4064,14 @@
       END;
     END;
 
-    PROCEDURE Recalculate@117(VAR ReqLine@1000 : Record 246;Direction@1001 : 'Forward,Backward');
-    VAR
-      RefreshRouting@1003 : Boolean;
+    [External]
+    PROCEDURE Recalculate@117(VAR ReqLine@1000 : Record 246;Direction@1001 : 'Forward,Backward';RefreshRouting@1002 : Boolean);
     BEGIN
       WITH ReqLine DO BEGIN
-        RefreshRouting := ("Action Message" = "Action Message"::New) OR ("Ref. Order Type" = "Ref. Order Type"::Purchase);
-
-        PlngLnMgt.Calculate(ReqLine,Direction,RefreshRouting,"Action Message" = "Action Message"::New,-1);
+        PlngLnMgt.Calculate(
+          ReqLine,Direction,RefreshRouting,
+          ("Action Message" = "Action Message"::New) AND
+          ("Ref. Order Type" IN ["Ref. Order Type"::"Prod. Order","Ref. Order Type"::Assembly]),-1);
         IF "Action Message" = "Action Message"::New THEN
           PlngLnMgt.GetPlanningCompList(TempPlanningCompList);
       END;
@@ -4508,6 +4536,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCalculatePlanFromWorksheet@155(VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterTransToChildInvProfile@132(VAR ReservEntry@1000 : Record 337;VAR ChildInvtProfile@1001 : Record 99000853);
     BEGIN
     END;
@@ -4533,6 +4566,21 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterShouldDeleteReservEntry@163(ReservationEntry@1000 : Record 337;ToDate@1001 : Date;VAR DeleteCondition@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferAttributes@162(VAR ToInventoryProfile@1001 : Record 99000853;VAR FromInventoryProfile@1000 : Record 99000853;VAR TempSKU@1002 : TEMPORARY Record 5700);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAdjustPlanLine@157(VAR RequisitionLine@1000 : Record 246;VAR SupplyInventoryProfile@1001 : Record 99000853);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeBlanketOrderConsumpFind@134(VAR BlanketSalesLine@1000 : Record 37);
     BEGIN
     END;
@@ -4543,7 +4591,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCommonBalancing@164(VAR TempSKU@1000 : TEMPORARY Record 5700;VAR DemandInvtProfile@1004 : Record 99000853;VAR SupplyInvtProfile@1003 : Record 99000853;PlanningStartDate@1002 : Date;ToDate@1001 : Date);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeDemandInvtProfileInsert@152(VAR InventoryProfile@1000 : Record 99000853;StockkeepingUnit@1001 : Record 5700);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDemandToInvProfile@161(VAR InventoryProfile@1000 : Record 99000853;VAR Item@1001 : Record 27;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
@@ -4619,6 +4677,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnEndOfPrePlanDateApplicationLoop@160(VAR SupplyInventoryProfile@1002 : Record 99000853;VAR DemandInventoryProfile@1001 : Record 99000853;VAR SupplyExists@1000 : Boolean;VAR DemandExists@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnMaintainPlanningLineOnAfterReqLineInsert@153(VAR RequisitionLine@1000 : Record 246);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnMaintainPlanningLineOnBeforeReqLineInsert@165(VAR RequisitionLine@1000 : Record 246;VAR SupplyInvtProfile@1003 : Record 99000853;PlanToDate@1004 : Date;CurrentForecast@1005 : Code[10];NewPhase@1002 : ' ,Line Created,Routing Created,Exploded,Obsolete';Direction@1001 : 'Forward,Backward');
     BEGIN
     END;
 

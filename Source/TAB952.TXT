@@ -2,18 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
                TimeSheetMgt.CheckAccPeriod(Date);
+               SetLastModifiedDateTime;
              END;
 
     OnModify=BEGIN
                TimeSheetMgt.CheckAccPeriod(Date);
+               SetLastModifiedDateTime;
+             END;
+
+    OnRename=BEGIN
+               SetLastModifiedDateTime;
              END;
 
     CaptionML=[DEU=Arbeitszeitnachweisdetails;
@@ -67,6 +73,10 @@
                                                    OptionString=Open,Submitted,Rejected,Approved }
     { 23  ;   ;Posted              ;Boolean       ;CaptionML=[DEU=Gebucht;
                                                               ENU=Posted] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+    { 8001;   ;Last Modified DateTime;DateTime    ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified DateTime] }
   }
   KEYS
   {
@@ -108,6 +118,11 @@
     [Integration]
     LOCAL PROCEDURE OnAfterCopyFromTimeSheetLine@1(VAR TimeSheetDetail@1000 : Record 952;TimeSheetLine@1001 : Record 951);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE SetLastModifiedDateTime@1165();
+    BEGIN
+      "Last Modified DateTime" := CURRENTDATETIME;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -518,6 +518,7 @@
       Col31Visible@19075182 : Boolean INDATASET;
       Col32Visible@19075033 : Boolean INDATASET;
 
+    [External]
     PROCEDURE Load@1(VAR NewVerticalRec@1000 : Record 167;VAR NewHorizontalRec@1001 : Record 1003;NewMatrixColumnCaptions@1002 : ARRAY [32] OF Text[100];VAR NewMatrixDateFilters@1003 : ARRAY [32] OF Record 2000000007);
     BEGIN
       COPY(NewVerticalRec);
@@ -539,8 +540,9 @@
 
       FOR I := 1 TO ARRAYLEN(MatrixColumnDateFilters) DO BEGIN
         MatrixCellQuantity := 0;
-        MatrixRec.SETRANGE("Planning Date",MatrixColumnDateFilters[I]."Period Start",
-          MatrixColumnDateFilters[I]."Period End");
+        MatrixRec.SETRANGE(
+          "Planning Date",MatrixColumnDateFilters[I]."Period Start",MatrixColumnDateFilters[I]."Period End");
+        OnMatrixOnAfterGetRecordOnBeforeMatrixRecLoop(MatrixRec,MatrixCellQuantity);
         IF MatrixRec.FIND('-') THEN
           REPEAT
             MatrixCellQuantity += ROUND(MatrixRec.Quantity * MatrixRec."Qty. per Unit of Measure",0.00001)
@@ -557,16 +559,21 @@
 
     LOCAL PROCEDURE MatrixOnDrillDown@7(Column@1000 : Integer);
     VAR
-      PlanningLine@1001 : Record 1003;
+      JobPlanningLine@1001 : Record 1003;
+      IsHandled@1002 : Boolean;
     BEGIN
-      PlanningLine.SETFILTER("Resource Group No.",GETRANGEMIN("Resource Gr. Filter"),GETRANGEMAX("Resource Gr. Filter"));
-      PlanningLine.SETRANGE("Planning Date",MatrixColumnDateFilters[Column]."Period Start",
-        MatrixColumnDateFilters[Column]."Period End");
-      PlanningLine.SETRANGE("Job No.","No.");
-      PlanningLine.SETRANGE(Type,PlanningLine.Type::Resource);
-      PlanningLine.SETRANGE("Schedule Line",TRUE);
+      JobPlanningLine.SETFILTER("Resource Group No.",GETRANGEMIN("Resource Gr. Filter"),GETRANGEMAX("Resource Gr. Filter"));
+      JobPlanningLine.SETRANGE(
+        "Planning Date",MatrixColumnDateFilters[Column]."Period Start",MatrixColumnDateFilters[Column]."Period End");
+      JobPlanningLine.SETRANGE("Job No.","No.");
+      JobPlanningLine.SETRANGE(Type,JobPlanningLine.Type::Resource);
+      JobPlanningLine.SETRANGE("Schedule Line",TRUE);
+      IsHandled := FALSE;
+      OnAfterMatrixOnDrillDown(JobPlanningLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
-      PAGE.RUNMODAL(PAGE::"Job Planning Lines",PlanningLine);
+      PAGE.RUNMODAL(PAGE::"Job Planning Lines",JobPlanningLine);
     END;
 
     [External]
@@ -604,6 +611,16 @@
       Col30Visible := MatrixColumnCaptions[30] <> '';
       Col31Visible := MatrixColumnCaptions[31] <> '';
       Col32Visible := MatrixColumnCaptions[32] <> '';
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterMatrixOnDrillDown@3(VAR JobPlanningLine@1000 : Record 1003;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnMatrixOnAfterGetRecordOnBeforeMatrixRecLoop@2(VAR JobPlanningLine@1000 : Record 1003;VAR MatrixCellQuantity@1001 : Decimal);
+    BEGIN
     END;
 
     BEGIN

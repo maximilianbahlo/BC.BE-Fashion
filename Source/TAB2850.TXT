@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,6 +12,7 @@
                DeleteRecord;
              END;
 
+    ReplicateData=No;
     CaptionML=[DEU=Nativ - API-Steuer-Einrichtung;
                ENU=Native - API Tax Setup];
   }
@@ -19,7 +20,7 @@
   {
     { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
                                                               ENU=Code] }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Total Tax Percentage;Decimal       ;CaptionML=[DEU=Gesamter Steuerprozentsatz;
                                                               ENU=Total Tax Percentage] }
@@ -101,6 +102,7 @@
       CannotDeleteSetupErr@1002 : TextConst 'DEU=Sie können die Steuereinrichtung nicht entfernen.;ENU=You cannot remove the tax setup.';
       CannotRemoveDefaultTaxAreaErr@1003 : TextConst 'DEU=Sie können das Standardsteuergebiet nicht entfernen.;ENU=You cannot remove the default tax area.';
 
+    [External]
     PROCEDURE LoadSetupRecords@2();
     VAR
       TempTaxAreaBuffer@1000 : TEMPORARY Record 5504;
@@ -114,6 +116,7 @@
       LoadFromTaxArea(TempTaxAreaBuffer);
     END;
 
+    [External]
     PROCEDURE ReloadRecord@3();
     VAR
       TempTaxAreaBuffer@1002 : TEMPORARY Record 5504;
@@ -172,6 +175,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SaveChanges@12(VAR PreviousNativeAPITaxSetup@1000 : Record 2850);
     BEGIN
       CASE Type OF
@@ -182,6 +186,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE DeleteRecord@7();
     VAR
       TaxArea@1000 : Record 318;
@@ -301,6 +306,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetTaxAreaDisplayName@1(TaxAreaId@1000 : GUID) : Text;
     VAR
       TaxArea@1001 : Record 318;

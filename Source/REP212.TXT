@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -548,7 +548,6 @@
                DataItemTableView=SORTING(Number)
                                  WHERE(Number=FILTER(1..));
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Prepayment Inv. Line Buffer".Amount);
                                SumPrepaymInvLineBufferAmount := 0;
                              END;
 
@@ -725,9 +724,6 @@
                                IF VATAmount = 0 THEN
                                  CurrReport.BREAK;
                                SETRANGE(Number,1,TempVATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 TempVATAmountLine."VAT Base",TempVATAmountLine."VAT Amount",TempVATAmountLine."Amount Including VAT",
-                                 TempVATAmountLine."Line Amount",TempVATAmountLine."Invoice Discount Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -838,9 +834,9 @@
       SalesHeaderFilter@1000 : Text;
       Text000@1013 : TextConst 'DEU=%1 muss ''Auftrag'' sein.;ENU=%1 must be Order.';
       Text001@1001 : TextConst 'DEU=Verkaufsbeleg: %1;ENU=Sales Document: %1';
-      SellToAddr@1005 : ARRAY [8] OF Text[50];
-      BillToAddr@1004 : ARRAY [8] OF Text[50];
-      ShipToAddr@1003 : ARRAY [8] OF Text[50];
+      SellToAddr@1005 : ARRAY [8] OF Text[100];
+      BillToAddr@1004 : ARRAY [8] OF Text[100];
+      ShipToAddr@1003 : ARRAY [8] OF Text[100];
       PrepmtDocText@1037 : Text[50];
       TotalText@1009 : Text[50];
       TotalExclVATText@1008 : Text[50];

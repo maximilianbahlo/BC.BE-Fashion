@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -144,6 +144,7 @@
           FADeprBook.FIELDNO("Depreciable Basis"):
             SETRANGE("Part of Depreciable Basis",TRUE);
         END;
+        OnBeforeCalcFAPostedAmount(FALedgEntry,PostingType);
         CASE Period OF
           Period::"Before Starting Date":
             SETRANGE("FA Posting Date",0D,StartingDate - 1);
@@ -288,6 +289,11 @@
     PROCEDURE SetExclReclEntries@1140000(ExclReclEntries1@1140000 : Boolean);
     BEGIN
       ExclReclEntries := ExclReclEntries1;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcFAPostedAmount@9(VAR FALedgerEntry@1001 : Record 5601;PostingType@1000 : Integer);
+    BEGIN
     END;
 
     BEGIN

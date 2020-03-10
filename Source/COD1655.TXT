@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -44,6 +44,7 @@
       CloseParenTxt@1009 : TextConst 'DEU=);ENU=)';
       BrandingFolderTxt@1010 : TextConst '@@@={Locked};DEU=ProjectMadeira/;ENU=ProjectMadeira/';
 
+    [External]
     PROCEDURE GetHTMLSampleMsg@2() HTMLBody : Text;
     VAR
       ItemRec@1001 : Record 27;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=16.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,OPP12.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -55,7 +55,7 @@
     { 10  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
@@ -92,7 +92,7 @@
                                                               ENU=Document No.] }
     { 22  ;   ;Account No.         ;Code20        ;CaptionML=[DEU=Kontonr.;
                                                               ENU=Account No.] }
-    { 23  ;   ;Account Name        ;Text50        ;CaptionML=[DEU=Kontoname;
+    { 23  ;   ;Account Name        ;Text100       ;CaptionML=[DEU=Kontoname;
                                                               ENU=Account Name] }
     { 25  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
                                                               ENU=Bal. Account Type];
@@ -171,10 +171,6 @@
       HideDialog@1030 : Boolean;
       UnrealizedVATReverseErr@1027 : TextConst 'DEU=Sie können %1 Nr. %2 nicht stornieren, da dem Posten ein Posten für unreal. MwSt.-Posten zugeordnet ist.;ENU=You cannot reverse %1 No. %2 because the entry has an associated Unrealized VAT Entry.';
       HideWarningDialogs@1029 : Boolean;
-      "+++OPplus+++"@5157803 : Integer;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
-      OPPGlTools@5157802 : Codeunit 5157852;
-      OPplusTriggerMgt@5157805 : Codeunit 5158001;
 
     [External]
     PROCEDURE ReverseTransaction@8(TransactionNo@1000 : Integer);
@@ -232,11 +228,6 @@
       InsertFromVATEntry(TempRevertTransactionNo,Number,RevType,NextLineNo);
       InsertFromGLEntry(TempRevertTransactionNo,Number,RevType,NextLineNo);
       OnAfterInsertReversalEntry(TempRevertTransactionNo,Number,RevType,NextLineNo);
-      // gbedv FA -------------------------------------------------- BEGIN
-      // only NAV 2018 / NAV 2017 CU 04 / NAV 2016 CU 17 / NAV 2015 CU 29 / NAV 2013 R2 CU 40 and higher
-      IF OPPLicenseInfo.IsFA THEN
-        OPplusTriggerMgt.ReverseInsertFromFAEntry(TempReversalEntry,TempRevertTransactionNo,FALedgEntry,Number,RevType,NextLineNo);
-      // gbedv FA -------------------------------------------------- END
       IF TempReversalEntry.FIND('-') THEN;
     END;
 
@@ -367,10 +358,6 @@
         BalanceCheckAddCurrAmount := BalanceCheckAddCurrAmount + GLEntry."Additional-Currency Amount";
 
       OnAfterCheckGLAcc(GLAcc,GLEntry);
-      // gbedv GLOE -------------------------------------------------- BEGIN
-      IF OPPLicenseInfo.IsGLOE THEN
-        OPPGlTools.CheckDtldGLEntry(GLEntry);
-      // gbedv GLOE -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE CheckCust@16(CustLedgEntry@1001 : Record 21);
@@ -522,7 +509,7 @@
       IF NOT DtldCustLedgEntry.ISEMPTY THEN
         ERROR(Text013,CustLedgEntry.TABLECAPTION,CustLedgEntry."Entry No.");
 
-      OnAfterCheckDtldCustLedgEntry(DtldCustLedgEntry);
+      OnAfterCheckDtldCustLedgEntry(DtldCustLedgEntry,CustLedgEntry);
     END;
 
     LOCAL PROCEDURE CheckDtldVendLedgEntry@28(VendLedgEntry@1000 : Record 25);
@@ -545,7 +532,7 @@
       IF NOT DtldVendLedgEntry.ISEMPTY THEN
         ERROR(Text013,VendLedgEntry.TABLECAPTION,VendLedgEntry."Entry No.");
 
-      OnAfterCheckDtldVendLedgEntry(DtldVendLedgEntry);
+      OnAfterCheckDtldVendLedgEntry(DtldVendLedgEntry,VendLedgEntry);
     END;
 
     LOCAL PROCEDURE CheckDtldEmplLedgEntry@72(EmployeeLedgerEntry@1000 : Record 5222);
@@ -558,7 +545,7 @@
       IF NOT DetailedEmployeeLedgerEntry.ISEMPTY THEN
         ERROR(ReversalErrorForChangedEntry(EmployeeLedgerEntry.TABLECAPTION,EmployeeLedgerEntry."Entry No."));
 
-      OnAfterCheckDtldEmplLedgEntry(DetailedEmployeeLedgerEntry);
+      OnAfterCheckDtldEmplLedgEntry(DetailedEmployeeLedgerEntry,EmployeeLedgerEntry);
     END;
 
     LOCAL PROCEDURE CheckRegister@81(RegisterNo@1000 : Integer);
@@ -613,7 +600,7 @@
         VATEntry.SETRANGE("Entry No.",GLReg."From VAT Entry No.",GLReg."To VAT Entry No.");
       END;
 
-      OnAfterSetReverseFilter(Number,RevType);
+      OnAfterSetReverseFilter(Number,RevType,GLReg);
     END;
 
     [External]
@@ -787,6 +774,7 @@
       ERROR(Text011,Caption,EntryNo);
     END;
 
+    [External]
     PROCEDURE VerifyReversalEntries@25(VAR ReversalEntry2@1000 : Record 179;Number@1002 : Integer;RevType@1001 : 'Transaction,Register') : Boolean;
     BEGIN
       InsertReversalEntry(Number,RevType);
@@ -1061,6 +1049,7 @@
       TempReversalEntry.INSERT;
     END;
 
+    [External]
     PROCEDURE CopyFromCustLedgEntry@57(CustLedgEntry@1001 : Record 21);
     BEGIN
       "Entry No." := CustLedgEntry."Entry No.";
@@ -1086,6 +1075,7 @@
       OnAfterCopyFromCustLedgEntry(Rec,CustLedgEntry);
     END;
 
+    [External]
     PROCEDURE CopyFromBankAccLedgEntry@53(BankAccLedgEntry@1001 : Record 271);
     BEGIN
       "Entry No." := BankAccLedgEntry."Entry No.";
@@ -1109,6 +1099,7 @@
       OnAfterCopyFromBankAccLedgEntry(Rec,BankAccLedgEntry);
     END;
 
+    [External]
     PROCEDURE CopyFromFALedgEntry@51(FALedgEntry@1001 : Record 5601);
     BEGIN
       "Entry No." := FALedgEntry."Entry No.";
@@ -1131,6 +1122,7 @@
       OnAfterCopyFromFALedgEntry(Rec,FALedgEntry);
     END;
 
+    [External]
     PROCEDURE CopyFromGLEntry@42(GLEntry@1000 : Record 17);
     BEGIN
       "Entry No." := GLEntry."Entry No.";
@@ -1153,6 +1145,7 @@
       OnAfterCopyFromGLEntry(Rec,GLEntry);
     END;
 
+    [External]
     PROCEDURE CopyFromMaintenanceEntry@49(MaintenanceLedgEntry@1001 : Record 5625);
     BEGIN
       "Entry No." := MaintenanceLedgEntry."Entry No.";
@@ -1173,6 +1166,7 @@
       OnAfterCopyFromMaintenanceEntry(Rec,MaintenanceLedgEntry);
     END;
 
+    [External]
     PROCEDURE CopyFromVATEntry@47(VATEntry@1001 : Record 254);
     BEGIN
       "Entry No." := VATEntry."Entry No.";
@@ -1187,6 +1181,7 @@
       OnAfterCopyFromVATEntry(Rec,VATEntry);
     END;
 
+    [External]
     PROCEDURE CopyFromVendLedgEntry@55(VendLedgEntry@1001 : Record 25);
     BEGIN
       "Entry No." := VendLedgEntry."Entry No.";
@@ -1212,6 +1207,7 @@
       OnAfterCopyFromVendLedgEntry(Rec,VendLedgEntry);
     END;
 
+    [External]
     PROCEDURE CopyFromEmployeeLedgerEntry@62(EmployeeLedgerEntry@1000 : Record 5222);
     BEGIN
       "Entry No." := EmployeeLedgerEntry."Entry No.";
@@ -1331,17 +1327,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCheckDtldCustLedgEntry@82(DetailedCustLedgEntry@1000 : Record 379);
+    LOCAL PROCEDURE OnAfterCheckDtldCustLedgEntry@82(DetailedCustLedgEntry@1000 : Record 379;CustLedgerEntry@1001 : Record 21);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCheckDtldVendLedgEntry@83(DetailedVendorLedgEntry@1000 : Record 380);
+    LOCAL PROCEDURE OnAfterCheckDtldVendLedgEntry@83(DetailedVendorLedgEntry@1000 : Record 380;VendorLedgerEntry@1001 : Record 25);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCheckDtldEmplLedgEntry@84(DetailedEmployeeLedgerEntry@1000 : Record 5223);
+    LOCAL PROCEDURE OnAfterCheckDtldEmplLedgEntry@84(DetailedEmployeeLedgerEntry@1000 : Record 5223;EmployeeLedgerEntry@1001 : Record 5222);
     BEGIN
     END;
 
@@ -1391,7 +1387,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSetReverseFilter@48(Number@1001 : Integer;RevType@1000 : 'Transaction,Register');
+    LOCAL PROCEDURE OnAfterSetReverseFilter@48(Number@1001 : Integer;RevType@1000 : 'Transaction,Register';GLRegister@1002 : Record 45);
     BEGIN
     END;
 
@@ -1411,17 +1407,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      GLOE 01.11.08   Gen. Ledger Open Entries
-                      - New Function added
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

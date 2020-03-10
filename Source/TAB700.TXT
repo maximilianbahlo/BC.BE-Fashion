@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,17 +18,19 @@
     { 1   ;   ;ID                  ;Integer       ;AutoIncrement=Yes;
                                                    CaptionML=[DEU=ID;
                                                               ENU=ID] }
-    { 2   ;   ;Record ID           ;RecordID      ;OnValidate=VAR
-                                                                RecordRef@1000 : RecordRef;
-                                                              BEGIN
-                                                                IF RecordRef.GET("Record ID") THEN
-                                                                  "Table Number" := RecordRef.NUMBER;
+    { 2   ;   ;Record ID           ;RecordID      ;OnValidate=BEGIN
+                                                                "Table Number" := GetTableNo("Record ID");
                                                               END;
 
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
-    { 3   ;   ;Field Number        ;Integer       ;CaptionML=[DEU=Feldnummer;
+    { 3   ;   ;Field Number        ;Integer       ;OnValidate=BEGIN
+                                                                IF "Table Number" = 0 THEN
+                                                                  "Field Number" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldnummer;
                                                               ENU=Field Number] }
     { 4   ;   ;Message Type        ;Option        ;CaptionML=[DEU=Nachrichtentyp;
                                                               ENU=Message Type];
@@ -47,18 +49,41 @@
                                                    Editable=No }
     { 8   ;   ;Table Number        ;Integer       ;CaptionML=[DEU=Tabellennummer;
                                                               ENU=Table Number] }
-    { 10  ;   ;Context Record ID   ;RecordID      ;DataClassification=SystemMetadata;
+    { 10  ;   ;Context Record ID   ;RecordID      ;OnValidate=BEGIN
+                                                                "Context Table Number" := GetTableNo("Context Record ID");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kontextdatensatz-ID;
                                                               ENU=Context Record ID] }
     { 11  ;   ;Field Name          ;Text80        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table Number),
                                                                                                    No.=FIELD(Field Number)));
                                                    CaptionML=[DEU=Feldname;
-                                                              ENU=Field Name] }
+                                                              ENU=Field Name];
+                                                   Editable=No }
     { 12  ;   ;Table Name          ;Text80        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Table Metadata".Caption WHERE (ID=FIELD(Table Number)));
                                                    CaptionML=[DEU=Tabellenname;
-                                                              ENU=Table Name] }
+                                                              ENU=Table Name];
+                                                   Editable=No }
+    { 13  ;   ;Context Field Number;Integer       ;OnValidate=BEGIN
+                                                                IF "Context Table Number" = 0 THEN
+                                                                  "Context Field Number" := 0;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontext Feldnummer;
+                                                              ENU=Context Field Number] }
+    { 14  ;   ;Context Table Number;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontext Tabellennummer;
+                                                              ENU=Context Table Number] }
+    { 15  ;   ;Context Field Name  ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Context Table Number),
+                                                                                                   No.=FIELD(Context Field Number)));
+                                                   CaptionML=[DEU=Kontext Feldname;
+                                                              ENU=Context Field Name];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -81,9 +106,10 @@
       IfEqualToErr@1010 : TextConst '@@@="%1=caption of a field, %2=key of record, %3=integer";DEU=''%1'' in ''%2'' darf nicht %3 entsprechen.;ENU=''%1'' in ''%2'' must not be equal to %3.';
       IfNotEqualToErr@1009 : TextConst '@@@="%1=caption of a field, %2=key of record, %3=integer";DEU=''%1'' in ''%2'' muss %3 entsprechen.;ENU=''%1'' in ''%2'' must be equal to %3.';
       HasErrorsMsg@1003 : TextConst 'DEU=Mindestens ein Fehler wurde gefunden. Sie müssen sämtliche Fehler beheben, um fortzufahren.;ENU=One or more errors were found. You must resolve all the errors before you can proceed.';
+      ContextErrorMessage@1013 : Record 700;
+      TempContextErrorMessage@1011 : TEMPORARY Record 700;
       DataTypeManagement@1004 : Codeunit 701;
       DevMsgNotTemporaryErr@1005 : TextConst 'DEU=Diese Funktion kann nur verwendet werden, wenn es sich um einen temporären Datensatz handelt.;ENU=This function can only be used when the record is temporary.';
-      ContextRecordID@1011 : RecordID;
 
     [External]
     PROCEDURE LogIfEmpty@19(RecRelatedVariant@1000 : Variant;FieldNumber@1001 : Integer;MessageType@1002 : Option) : Integer;
@@ -222,19 +248,38 @@
     END;
 
     [External]
+    PROCEDURE LogContextFieldError@36(ContextFieldNumber@1007 : Integer;NewDescription@1003 : Text;RecRelatedVariant@1000 : Variant;SourceFieldNumber@1002 : Integer;SupportURL@1004 : Text[250]) : Integer;
+    VAR
+      RecordRef@1001 : RecordRef;
+    BEGIN
+      LogSimpleMessage("Message Type"::Error,NewDescription);
+      VALIDATE("Support Url",SupportURL);
+      VALIDATE("Context Field Number",ContextFieldNumber);
+      CASE TRUE OF
+        RecRelatedVariant.ISINTEGER:
+          VALIDATE("Table Number",RecRelatedVariant);
+        DataTypeManagement.GetRecordRef(RecRelatedVariant,RecordRef):
+          VALIDATE("Record ID",RecordRef.RECORDID);
+      END;
+      VALIDATE("Field Number",SourceFieldNumber);
+      MODIFY(TRUE);
+
+      EXIT(ID);
+    END;
+
+    [External]
     PROCEDURE LogSimpleMessage@10(MessageType@1003 : Option;NewDescription@1004 : Text) : Integer;
     BEGIN
       AssertRecordTemporaryOrInContext;
 
-      ID := 1;
-      ClearFilters;
-      IF FINDLAST THEN
-        ID += 1;
+      ID := GetLastID + 1;
 
       INIT;
       VALIDATE("Message Type",MessageType);
       VALIDATE(Description,COPYSTR(NewDescription,1,MAXSTRLEN(Description)));
-      VALIDATE("Context Record ID",ContextRecordID);
+      VALIDATE("Context Record ID",ContextErrorMessage."Context Record ID");
+      VALIDATE("Context Field Number",ContextErrorMessage."Context Field Number");
+      VALIDATE("Additional Information",ContextErrorMessage."Additional Information");
       INSERT(TRUE);
 
       EXIT(ID);
@@ -245,16 +290,24 @@
     VAR
       RecordRef@1001 : RecordRef;
       ErrorMessageID@1005 : Integer;
+      TableNumber@1006 : Integer;
     BEGIN
-      IF NOT DataTypeManagement.GetRecordRef(RecRelatedVariant,RecordRef) THEN
-        EXIT(0);
+      IF RecRelatedVariant.ISINTEGER THEN
+        TableNumber := RecRelatedVariant
+      ELSE BEGIN
+        IF NOT DataTypeManagement.GetRecordRef(RecRelatedVariant,RecordRef) THEN
+          EXIT(0);
 
-      ErrorMessageID := FindRecord(RecordRef.RECORDID,FieldNumber,MessageType,NewDescription);
-      IF ErrorMessageID <> 0 THEN
-        EXIT(ErrorMessageID);
+        ErrorMessageID := FindRecord(RecordRef.RECORDID,FieldNumber,MessageType,NewDescription);
+        IF ErrorMessageID <> 0 THEN
+          EXIT(ErrorMessageID);
+      END;
 
       LogSimpleMessage(MessageType,NewDescription);
-      VALIDATE("Record ID",RecordRef.RECORDID);
+      IF TableNumber = 0 THEN
+        VALIDATE("Record ID",RecordRef.RECORDID)
+      ELSE
+        VALIDATE("Table Number",TableNumber);
       VALIDATE("Field Number",FieldNumber);
       MODIFY(TRUE);
 
@@ -273,6 +326,15 @@
     END;
 
     [External]
+    PROCEDURE LogLastError@34();
+    BEGIN
+      IF (GETLASTERRORCODE <> '') AND (GETLASTERRORTEXT <> '') THEN BEGIN
+        LogSimpleMessage("Message Type"::Error,GETLASTERRORTEXT);
+        CLEARLASTERROR;
+      END;
+    END;
+
+    [External]
     PROCEDURE AddMessageDetails@6(MessageID@1000 : Integer;AdditionalInformation@1002 : Text[250];SupportUrl@1001 : Text[250]);
     BEGIN
       IF MessageID = 0 THEN
@@ -285,18 +347,66 @@
     END;
 
     [External]
+    PROCEDURE GetLastID@35() : Integer;
+    BEGIN
+      ClearFilters;
+      IF FINDLAST THEN
+        EXIT(ID);
+    END;
+
+    LOCAL PROCEDURE GetTableNo@28(RecordID@1000 : RecordID) : Integer;
+    BEGIN
+      EXIT(RecordID.TABLENO);
+    END;
+
+    [External]
     PROCEDURE SetContext@25(ContextRecordVariant@1002 : Variant);
     VAR
       RecordRef@1000 : RecordRef;
     BEGIN
-      IF DataTypeManagement.GetRecordRef(ContextRecordVariant,RecordRef) THEN
-        ContextRecordID := RecordRef.RECORDID;
+      CLEAR(ContextErrorMessage);
+      CASE TRUE OF
+        ContextRecordVariant.ISRECORDID:
+          ContextErrorMessage.VALIDATE("Context Record ID",ContextRecordVariant);
+        ContextRecordVariant.ISINTEGER:
+          ContextErrorMessage."Context Table Number" := ContextRecordVariant;
+        DataTypeManagement.GetRecordRef(ContextRecordVariant,RecordRef):
+          ContextErrorMessage.VALIDATE("Context Record ID",RecordRef.RECORDID)
+      END;
+    END;
+
+    [External]
+    PROCEDURE PushContext@39(ContextRecordVariant@1002 : Variant;ContextFieldNo@1001 : Integer;AdditionalInfo@1003 : Text[250]) : Integer;
+    BEGIN
+      SetContext(ContextRecordVariant);
+      ContextErrorMessage."Context Field Number" := ContextFieldNo;
+      ContextErrorMessage."Additional Information" := AdditionalInfo;
+
+      IF TempContextErrorMessage.FINDLAST THEN;
+      TempContextErrorMessage.ID += 1;
+      TempContextErrorMessage.TRANSFERFIELDS(ContextErrorMessage,FALSE);
+      TempContextErrorMessage.INSERT;
+      EXIT(TempContextErrorMessage.ID);
+    END;
+
+    [External]
+    PROCEDURE PopContext@37() : Integer;
+    BEGIN
+      IF TempContextErrorMessage.FINDLAST THEN
+        TempContextErrorMessage.DELETE;
+      IF TempContextErrorMessage.FINDLAST THEN
+        ContextErrorMessage := TempContextErrorMessage
+      ELSE
+        ClearContext;
+      EXIT(ContextErrorMessage.ID);
     END;
 
     [External]
     PROCEDURE ClearContext@22();
     BEGIN
-      CLEAR(ContextRecordID);
+      CLEAR(ContextErrorMessage);
+      TempContextErrorMessage.DELETEALL;
+      CLEAR(TempContextErrorMessage);
     END;
 
     [External]
@@ -357,6 +467,31 @@
         MESSAGE(HasErrorsMsg);
 
       EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE ShowErrors@29() IsPageOpen : Boolean;
+    VAR
+      ErrorMessages@1000 : Page 700;
+    BEGIN
+      AssertRecordTemporaryOrInContext;
+
+      ClearFilters;
+      IF ISEMPTY THEN
+        ERROR(GETLASTERRORTEXT);
+
+      LogLastError;
+
+      IF GUIALLOWED THEN BEGIN
+        ErrorMessages.SetRecords(Rec);
+        ErrorMessages.RUN;
+        IsPageOpen := TRUE;
+      END ELSE BEGIN
+        SETRANGE("Message Type","Message Type"::Error);
+        IF FINDFIRST THEN
+          ERROR(Description);
+        IsPageOpen := FALSE;
+      END;
     END;
 
     [External]
@@ -454,10 +589,8 @@
     END;
 
     LOCAL PROCEDURE AssertRecordTemporaryOrInContext@27();
-    VAR
-      DummyEmptyRecordID@1000 : RecordID;
     BEGIN
-      IF ContextRecordID = DummyEmptyRecordID THEN
+      IF ContextErrorMessage."Context Table Number" = 0 THEN
         AssertRecordTemporary;
     END;
 
@@ -516,21 +649,19 @@
 
     LOCAL PROCEDURE ClearFilters@31();
     VAR
-      LocalContextRecordID@1000 : RecordID;
+      LocalContextErrorMessage@1000 : Record 700;
     BEGIN
-      LocalContextRecordID := ContextRecordID;
+      LocalContextErrorMessage := ContextErrorMessage;
       RESET;
-      ContextRecordID := LocalContextRecordID;
+      ContextErrorMessage := LocalContextErrorMessage;
     END;
 
     LOCAL PROCEDURE SetContextFilter@33();
-    VAR
-      DummyEmptyContextRecordID@1000 : RecordID;
     BEGIN
-      IF ContextRecordID = DummyEmptyContextRecordID THEN
+      IF ContextErrorMessage."Context Table Number" = 0 THEN
         SETRANGE("Context Record ID")
       ELSE
-        SETRANGE("Context Record ID",ContextRecordID);
+        SETRANGE("Context Record ID",ContextErrorMessage."Context Record ID");
     END;
 
     LOCAL PROCEDURE SetRecordFilter@26(RecordVariant@1000 : Variant);

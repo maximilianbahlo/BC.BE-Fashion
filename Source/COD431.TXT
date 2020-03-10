@@ -2,15 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN7.02,IC;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     TableNo=414;
-    OnRun=BEGIN
-            IF NOT CONFIRM(Text003,FALSE) THEN
+    OnRun=VAR
+            ConfirmManagement@1000 : Codeunit 27;
+          BEGIN
+            IF NOT ConfirmManagement.ConfirmProcess(Text003,TRUE) THEN
               EXIT;
             RunOutboxTransactions(Rec);
           END;
@@ -28,6 +30,7 @@
       FolderPathMissingErr@1006 : TextConst '@@@="%1=Intercompany Code";DEU="""Ordnerpfad"" muss in ""IC-Partner: Code=%1"" einen Wert enthalten. Der Wert darf nicht null oder leer sein.";ENU="Folder Path must have a value in IC Partner: Code=%1. It cannot be zero or empty."';
       EmailAddressMissingErr@1007 : TextConst '@@@="%1=Intercompany Code";DEU="""E-Mail-Adresse"" muss in ""IC-Partner: Code=%1"" einen Wert enthalten. Der Wert darf nicht null oder leer sein.";ENU="Email Address must have a value in IC Partner: Code=%1. It cannot be zero or empty."';
 
+    [Internal]
     PROCEDURE RunOutboxTransactions@6(VAR ICOutboxTransaction@1002 : Record 414);
     VAR
       CopyICOutboxTransaction@1001 : Record 414;
@@ -57,6 +60,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ProcessAutoSendOutboxTransactionNo@9(ICOutboxTransactionNo@1002 : Integer);
     BEGIN
       CompanyInfo.GET;
@@ -262,15 +266,9 @@
         UNTIL ICOutboxTransaction.NEXT = 0
     END;
 
-    PROCEDURE CallSendToInternalPartner_FN@5079200(VAR ICOutboxTransaction_PT@5079200 : Record 414);
-    BEGIN
-      // Fashion IC
-      SendToInternalPartner(ICOutboxTransaction_PT);
-    END;
-
     LOCAL PROCEDURE CreateEmailItem@8(VAR EmailItem@1000 : Record 9500;SendTo@1001 : Text[250];Subject@1002 : Text[250];AttachmentFilePath@1003 : Text[250];AttachmentFileName@1004 : Text[250]);
     BEGIN
-      EmailItem.Init;
+      EmailItem.Initialize;
       EmailItem.INSERT;
       EmailItem."Send to" := SendTo;
       EmailItem.Subject := Subject;
@@ -283,9 +281,6 @@
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

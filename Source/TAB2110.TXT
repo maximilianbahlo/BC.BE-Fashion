@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    ReplicateData=No;
     CaptionML=[DEU=Anfängliche Einrichtung O365-Verkauf;
                ENU=O365 Sales Initial Setup];
   }
@@ -83,18 +84,21 @@
   CODE
   {
 
+    [External]
     PROCEDURE IsUsingSalesTax@1000() : Boolean;
     BEGIN
       IF GET THEN;
       EXIT("Tax Type" = "Tax Type"::"Sales Tax");
     END;
 
+    [External]
     PROCEDURE IsUsingVAT@1001() : Boolean;
     BEGIN
       IF GET THEN;
       EXIT("Tax Type" = "Tax Type"::VAT);
     END;
 
+    [External]
     PROCEDURE UpdateDefaultPaymentTerms@3(PaymentTermsCode@1003 : Code[10]);
     VAR
       Customer@1002 : Record 18;
@@ -117,28 +121,39 @@
       END;
     END;
 
+    [External]
     PROCEDURE UpdateDefaultPaymentMethod@4(PaymentMethodCode@1003 : Code[10]);
+    VAR
+      PaymentMethod@1005 : Record 289;
+    BEGIN
+      IF PaymentMethod.GET(PaymentMethodCode) THEN
+        UpdateDefaultPaymentMethodFromRec(PaymentMethod);
+    END;
+
+    [External]
+    PROCEDURE UpdateDefaultPaymentMethodFromRec@44(VAR PaymentMethod@1003 : Record 289);
     VAR
       Customer@1002 : Record 18;
       O365SalesInitialSetup@1004 : Record 2110;
-      PaymentMethod@1005 : Record 289;
+      LocalPaymentMethod@1020 : Record 289;
       ConfigTemplateManagement@1000 : Codeunit 8612;
     BEGIN
       IF NOT O365SalesInitialSetup.GET THEN
         O365SalesInitialSetup.INSERT(TRUE);
 
       ConfigTemplateManagement.ReplaceDefaultValueForAllTemplates(
-        DATABASE::Customer,Customer.FIELDNO("Payment Method Code"),PaymentMethodCode);
-      O365SalesInitialSetup."Default Payment Method Code" := PaymentMethodCode;
+        DATABASE::Customer,Customer.FIELDNO("Payment Method Code"),PaymentMethod.Code);
+      O365SalesInitialSetup."Default Payment Method Code" := PaymentMethod.Code;
       O365SalesInitialSetup.MODIFY(TRUE);
 
       // Update last modified date time, so users of web services can pick up an update
-      IF PaymentMethod.GET(PaymentMethodCode) THEN BEGIN
+      IF LocalPaymentMethod.GET(PaymentMethod.Code) THEN BEGIN // Do only if the record still/already exists
         PaymentMethod."Last Modified Date Time" := CURRENTDATETIME;
         PaymentMethod.MODIFY(TRUE);
       END;
     END;
 
+    [External]
     PROCEDURE IsDefaultPaymentMethod@2(VAR PaymentMethod@1000 : Record 289) : Boolean;
     BEGIN
       IF NOT GET THEN
@@ -147,6 +162,7 @@
       EXIT("Default Payment Method Code" = PaymentMethod.Code);
     END;
 
+    [External]
     PROCEDURE IsDefaultPaymentTerms@5(VAR PaymentTerms@1000 : Record 3) : Boolean;
     BEGIN
       IF NOT GET THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,11 +15,16 @@
     DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table1170;
-    PageType=CardPart;
-    OnOpenPage=BEGIN
-                 SETFILTER("Assigned To User Name",USERID);
-                 SETFILTER("Percent Complete",'<>100');
-               END;
+    PageType=ListPart;
+    OnFindRecord=BEGIN
+                   SetFilterBasedOnMode;
+                   EXIT(FIND(Which));
+                 END;
+
+    OnNextRecord=BEGIN
+                   SetFilterBasedOnMode;
+                   EXIT(NEXT(Steps));
+                 END;
 
     OnAfterGetRecord=BEGIN
                        StyleTxt := SetStyle;
@@ -35,6 +40,8 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Aufgabe an.;
+                           ENU=Specifies the name of the task.];
                 ApplicationArea=#All;
                 SourceExpr=Title;
                 OnDrillDown=VAR
@@ -51,43 +58,69 @@
                              }
 
     { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Aufgabe abgeschlossen sein muss.;
+                           ENU=Specifies when the task must be completed.];
                 ApplicationArea=#All;
                 SourceExpr="Due DateTime";
                 StyleExpr=StyleTxt }
 
     { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Priorität der Aufgabe im Vergleich zu anderen Aufgaben an. Geben Sie eine Zahl ein.;
+                           ENU=Specifies the priority of the task compared to other tasks. Enter any number.];
                 ApplicationArea=#All;
                 SourceExpr=Priority }
 
     { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Anteil der Aufgabe bereits abgeschlossen wurde.;
+                           ENU=Specifies how much of the task has been completed.];
                 ApplicationArea=#All;
                 SourceExpr="Percent Complete";
                 StyleExpr=StyleTxt }
 
     { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wer die Aufgabe ausführt.;
+                           ENU=Specifies who performs the task.];
                 ApplicationArea=#All;
                 SourceExpr="Assigned To User Name" }
 
     { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Aufgabe erstellt wurde.;
+                           ENU=Specifies when the task was created.];
                 ApplicationArea=#All;
                 SourceExpr="Created DateTime" }
 
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Benutzeraufgabengruppe;
+                           ENU=User Task Group];
+                ToolTipML=[DEU=Gibt die Gruppe an, zu der die Aufgabe gehört.;
+                           ENU=Specifies the group that the task belongs to.];
+                ApplicationArea=#All;
+                SourceExpr="User Task Group Assigned To" }
+
     { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Aufgabe abgeschlossen wurde.;
+                           ENU=Specifies when the task was completed.];
                 ApplicationArea=#All;
                 SourceExpr="Completed DateTime";
                 Visible=FALSE }
 
     { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Aufgabe begonnen wurde.;
+                           ENU=Specifies when the task was started.];
                 ApplicationArea=#All;
                 SourceExpr="Start DateTime";
                 Visible=FALSE }
 
     { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wer die Aufgabe erstellt hat.;
+                           ENU=Specifies who created the task.];
                 ApplicationArea=#All;
                 SourceExpr="Created By User Name";
                 Visible=FALSE }
 
     { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wer die Aufgabe abgeschlossen hat.;
+                           ENU=Specifies who completed the task.];
                 ApplicationArea=#All;
                 SourceExpr="Completed By User Name";
                 Visible=FALSE }
@@ -96,38 +129,54 @@
   CODE
   {
     VAR
+      UserTaskManagement@1001 : Codeunit 1174;
       StyleTxt@1000 : Text;
+      PageMode@1003 : Integer;
+      DueDateFilterOptions@1004 : 'NONE,TODAY,THIS_WEEK';
 
+    [External]
     PROCEDURE SetFilterForPendingTasks@1();
     BEGIN
-      // Sets filter to show all pending tasks assigned to logged in user
-      RESET;
-      SETFILTER("Assigned To User Name",USERID);
-      SETFILTER("Percent Complete",'<>100');
+      // Sets filter to show all pending tasks assigned to logged in user or their groups.
+      PageMode := DueDateFilterOptions::NONE;
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE SetFilterForTasksDueToday@2();
     BEGIN
-      // Sets filter to show all pending tasks assigned to logged in user due today
-      RESET;
-      SETFILTER("Assigned To User Name",USERID);
-      SETFILTER("Percent Complete",'<>100');
-      SETFILTER("Due DateTime",'<=%1',CURRENTDATETIME);
+      // Sets filter to show all pending tasks assigned to logged in user or their groups that are due today.
+      PageMode := DueDateFilterOptions::TODAY;
       CurrPage.UPDATE(FALSE);
     END;
 
+    [External]
     PROCEDURE SetFilterForTasksDueThisWeek@3();
     BEGIN
-      // Sets filter to show all pending tasks assigned to logged in user due today
-      RESET;
-      SETFILTER("Assigned To User Name",USERID);
-      SETFILTER("Percent Complete",'<>100');
-      SETFILTER("Due DateTime",'<=%1',CREATEDATETIME(CALCDATE('<CW>'),0T));
+      // Sets filter to show all pending tasks assigned to logged in user or their groups that are due this week.
+      PageMode := DueDateFilterOptions::THIS_WEEK;
       CurrPage.UPDATE(FALSE);
     END;
 
+    LOCAL PROCEDURE SetFilterBasedOnMode@9();
     BEGIN
+      CASE PageMode OF
+        DueDateFilterOptions::NONE:
+          UserTaskManagement.SetFiltersToShowMyUserTasks(Rec,DueDateFilterOptions::NONE);
+        DueDateFilterOptions::THIS_WEEK:
+          UserTaskManagement.SetFiltersToShowMyUserTasks(Rec,DueDateFilterOptions::THIS_WEEK);
+        DueDateFilterOptions::TODAY:
+          UserTaskManagement.SetFiltersToShowMyUserTasks(Rec,DueDateFilterOptions::TODAY);
+      END;
+    END;
+
+    BEGIN
+    {
+      // Supports 3 modes. Default mode is NONE.
+      // NONE :- All pending tasks assigned to logged in user or their groups.
+      // TODAY :- All pending tasks assigned to logged in user or their groups due today.
+      // THIS_WEEK :- All pending tasks assigned to logged in user or their groups due this week.
+    }
     END.
   }
 }

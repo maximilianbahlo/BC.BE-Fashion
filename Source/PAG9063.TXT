@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -168,16 +168,24 @@
     { 2   ;2   ;Field     ;
                 CaptionML=[DEU=Ausstehende Benutzeraufgaben;
                            ENU=Pending User Tasks];
-                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen zugewiesen sind.;
-                           ENU=Specifies the number of pending tasks that are assigned to you.];
+                ToolTipML=[DEU=Gibt die Anzahl der ausstehenden Aufgaben an, die Ihnen oder der Gruppe, deren Mitglied Sie sind, zugewiesen wurden.;
+                           ENU=Specifies the number of pending tasks that are assigned to you or to a group that you are a member of.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Pending Tasks";
-                DrillDownPageID=User Task List;
+                SourceExpr=UserTaskManagement.GetMyPendingUserTasksCount;
+                OnDrillDown=VAR
+                              UserTaskList@1000 : Page 1170;
+                            BEGIN
+                              UserTaskList.SetPageToShowMyPendingUserTasks;
+                              UserTaskList.RUN;
+                            END;
+
                 Image=Checklist }
 
   }
   CODE
   {
+    VAR
+      UserTaskManagement@1910 : Codeunit 1174;
 
     LOCAL PROCEDURE CalculateCueFieldValues@6();
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -158,6 +158,7 @@
       OverUnderInsuredCaptionLbl@4777 : TextConst 'DEU=Über-/Unterversichert;ENU=Over-/Underinsured';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
 
+    [External]
     PROCEDURE InitializeRequest@1(PrintDetailsFrom@1000 : Boolean);
     BEGIN
       PrintDetails := PrintDetailsFrom;

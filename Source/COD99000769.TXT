@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -68,7 +68,7 @@
         UNTIL Item.NEXT = 0;
       END;
 
-      OnAfterCode(ProdBOMHeader);
+      OnAfterCode(ProdBOMHeader,VersionCode);
     END;
 
     LOCAL PROCEDURE CheckBOMStructure@2(BOMHeaderNo@1000 : Code[20];VersionCode@1001 : Code[20];Level@1002 : Integer);
@@ -128,7 +128,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCode@4(VAR ProductionBOMHeader@1000 : Record 99000771);
+    LOCAL PROCEDURE OnAfterCode@4(VAR ProductionBOMHeader@1000 : Record 99000771;VersionCode@1001 : Code[20]);
     BEGIN
     END;
 

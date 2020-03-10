@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -106,11 +106,13 @@
         UNTIL NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetShowBalance@7(ShowBalances@1000 : Boolean);
     BEGIN
       ShowBalance := ShowBalances;
     END;
 
+    [External]
     PROCEDURE SetPostingInfromation@3(PostJournals@1000 : Boolean;PostingDate@1001 : Date);
     VAR
       TempDataMigrationEntity@1040 : TEMPORARY Record 1801;
@@ -120,6 +122,7 @@
       TempDataMigrationEntity.MODIFYALL("Posting Date",PostingDate);
     END;
 
+    [External]
     PROCEDURE SetHideSelected@4(HideCheckBoxes@1000 : Boolean);
     BEGIN
       HideSelected := HideCheckBoxes;

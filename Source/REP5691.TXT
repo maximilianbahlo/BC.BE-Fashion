@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -157,10 +157,11 @@
       IndexFigure@1014 : Decimal;
       DocumentNo@1015 : Code[20];
       NoSeries@1016 : Code[20];
-      PostingDescription@1017 : Text[50];
+      PostingDescription@1017 : Text[100];
       NextLineNo@1018 : Integer;
 
-    PROCEDURE InitializeRequest@1(DocumentNoFrom@1003 : Code[20];PostingDescriptionFrom@1002 : Text[50];PostingDateFrom@1001 : Date;IndexFigureFrom@1000 : Decimal);
+    [External]
+    PROCEDURE InitializeRequest@1(DocumentNoFrom@1003 : Code[20];PostingDescriptionFrom@1002 : Text[100];PostingDateFrom@1001 : Date;IndexFigureFrom@1000 : Decimal);
     BEGIN
       DocumentNo := DocumentNoFrom;
       PostingDescription := PostingDescriptionFrom;

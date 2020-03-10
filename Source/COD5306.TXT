@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,11 +21,12 @@
       OSynchSetupDetail@1006 : Record 5310;
       OSynchTypeConversion@1007 : Codeunit 5302;
       OsynchOutlookMgt@1011 : Codeunit 5304;
-      XMLWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
+      XMLWriter@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";
       Text001@1003 : TextConst '@@@=%1 - product name;DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten nicht von %1 versendet werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data could not be sent from %1. Try again later and if the problem persists contact your system administrator.';
       Text002@1008 : TextConst 'DEU=Fehler bei der Synchronisierung , weil der %1-Benutzer keine Einheiten zum Synchronisieren aufweist. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the %1 user has no entities to synchronize. Try again later and if the problem persists contact your system administrator.';
       Text003@1009 : TextConst 'DEU=Fehler bei der Synchronisierung, weil die Synchronisierungsdaten aus Microsoft Outlook nicht verarbeitet werden konnten. Wiederholen Sie den Vorgang zu einem späteren Zeitpunkt, und wenden Sie sich an den Systemadministrator, wenn das Problem weiterhin besteht.;ENU=The synchronization failed because the synchronization data from Microsoft Outlook cannot be processed. Try again later and if the problem persists contact your system administrator.';
 
+    [Internal]
     PROCEDURE Export@2(UserID@1000 : Text[50];VAR XMLMessage@1001 : Text);
     VAR
       OsynchNAVMgt@1002 : Codeunit 5301;
@@ -34,9 +35,10 @@
       SendMappingScheme(UserID,XMLMessage);
     END;
 
+    [Internal]
     PROCEDURE SendMappingScheme@36(UserID@1002 : Code[50];VAR XMLMessage@1000 : Text);
     VAR
-      XMLTextReader@1003 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
+      XMLTextReader@1003 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
       TempDateTime@1007 : DateTime;
       OutlookCheckSum@1005 : Text[250];
       CurrentCheckSum@1006 : Text[250];
@@ -291,7 +293,7 @@
       XMLWriter.WriteEndElement;
     END;
 
-    LOCAL PROCEDURE GetOutlookSchemaCheckSum@1(XmlTextReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader") CheckSum : Text[250];
+    LOCAL PROCEDURE GetOutlookSchemaCheckSum@1(XmlTextReader@1000 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader") CheckSum : Text[250];
     VAR
       Container@1003 : Text;
       RootIterator@1002 : Text[38];
@@ -308,9 +310,9 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetCurrentSchemaCheckSum@37(VAR XMLTextWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter") CheckSum : Text[250];
+    LOCAL PROCEDURE GetCurrentSchemaCheckSum@37(VAR XMLTextWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter") CheckSum : Text[250];
     VAR
-      XmlTextReader@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
+      XmlTextReader@1002 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextReader";
       Container@1000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
       CarriageChar@1004 : Char;
       ReturnChar@1001 : Char;
@@ -329,7 +331,7 @@
       CLEAR(XmlTextReader);
     END;
 
-    LOCAL PROCEDURE PutCurrentSchemaCheckSum@3(VAR XMLTextWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";CheckSumText@1002 : Text[250];StartDateTime@1000 : DateTime);
+    LOCAL PROCEDURE PutCurrentSchemaCheckSum@3(VAR XMLTextWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OLSync.Common, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.NAV.OLSync.Common.XmlTextWriter";CheckSumText@1002 : Text[250];StartDateTime@1000 : DateTime);
     VAR
       TempOSynchLink@1001 : TEMPORARY Record 5302;
       OutStrm@1004 : OutStream;

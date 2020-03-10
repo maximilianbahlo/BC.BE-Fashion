@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -227,6 +227,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetActionMessages@10(ActionMsgEntry@1000 : Record 99000849);
     VAR
       ReqLine@1003 : Record 246;
@@ -373,7 +374,7 @@
     BEGIN
       InvtProfileOffsetting.GetRouting(ReqLine);
       InvtProfileOffsetting.GetComponents(ReqLine);
-      InvtProfileOffsetting.Recalculate(ReqLine,Direction::Backward);
+      InvtProfileOffsetting.Recalculate(ReqLine,Direction::Backward,TRUE);
     END;
 
     BEGIN

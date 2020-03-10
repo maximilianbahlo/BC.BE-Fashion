@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -229,9 +229,9 @@
   {
     VAR
       AccSchedLineRowNo@1004 : Code[10];
-      AccSchedLineDescription@1005 : Text[80];
+      AccSchedLineDescription@1005 : Text[100];
       ChartType@1000 : ARRAY [12] OF ' ,Line,StepLine,Column,StackedColumn';
-      ColumnCaptions@1001 : ARRAY [12] OF Text[80];
+      ColumnCaptions@1001 : ARRAY [12] OF Text[100];
       ColumnLineNos@1002 : ARRAY [12] OF Integer;
       MaxColumns@1003 : Integer;
       Text001@1006 : TextConst 'DEU=Ungültiges Spaltenlayout.;ENU=Invalid Column Layout.';

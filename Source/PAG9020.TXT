@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -22,7 +22,7 @@
                       ToolTipML=[DEU=Zeigt alle Posten der ausgewählten Debitoren für eine ausgewählte Periode an. Sie können sich auch dazu entscheiden, alle fälligen Salden anzuzeigen, unabhängig von der angegebenen Periode. Zudem haben Sie die Möglichkeit, einen Saldenrückblick zu berücksichtigen. Für jede Währung zeigt der Bericht die offenen Posten und - wenn Sie es so festlegen - die fälligen Posten. Der Kontoauszug kann den Kunden zugeschickt werden, z. B. am Ende einer Buchhaltungsperiode oder als Mahnung bei einem fälligen Saldo.;
                                  ENU=View all entries for selected customers for a selected period. You can choose to have all overdue balances displayed, regardless of the period specified. You can also choose to include an aging band. For each currency, the report displays open entries and, if specified in the report, overdue entries. The statement can be sent to customers, for example, at the close of an accounting period or as a reminder of overdue balances.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Report 116;
+                      RunObject=Report 153;
                       Image=Report }
       { 61      ;1   ;Separator  }
       { 62      ;1   ;Action    ;
@@ -175,8 +175,8 @@
                       RunObject=Report 11005;
                       Image=Report }
       { 180     ;1   ;Action    ;
-                      CaptionML=[DEU=MwSt.-Abstimmung;
-                                 ENU=VAT Reconciliation];
+                      CaptionML=[DEU=FIBU - MwSt.-Abstimmung;
+                                 ENU=G/L - VAT Reconciliation];
                       ToolTipML=[DEU=Überprüfen Sie, dass die MwSt.-Beträge in den MwSt.-Abrechnungen mit den Beträgen aus den Hauptbucheinträgen übereinstimmen.;
                                  ENU=Verify that the VAT amounts on the VAT statements match the amounts from the G/L entries.];
                       ApplicationArea=#Basic,#Suite;
@@ -199,7 +199,7 @@
                       RunObject=Report 88;
                       Image=Report }
       { 59      ;1   ;Action    ;
-                      CaptionML=[DEU=EU-Verkaufsüber&sicht;
+                      CaptionML=[DEU=Zusammenfas&sende Meldung;
                                  ENU=EC Sal&es List];
                       ToolTipML=[DEU=MwSt.-Beträge aus den Verkäufen berechnen und die Beträge an eine Steuerbehörde übermitteln.;
                                  ENU=Calculate VAT amounts from sales, and submit the amounts to a tax authority.];
@@ -470,13 +470,6 @@
                                  ENU=View a statement of posted VAT amounts, calculate your VAT settlement amount for a certain period, such as a quarter, and prepare to send the settlement to the tax authorities.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 320 }
-      { 1140004 ;2   ;Action    ;
-                      CaptionML=[DEU=USt.-Voranmeldung;
-                                 ENU=VAT Advanced Notification];
-                      ToolTipML=[DEU=Die elektronische Übermittlung von Umsatzsteuervoranmeldungen an das ELSTER-Portal vorbereiten.;
-                                 ENU=Prepare to submit sales VAT advance notifications electronically to the ELSTER portal.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 11017 }
       { 154     ;2   ;Action    ;
                       CaptionML=[DEU=Kontenplan;
                                  ENU=Chart of Accounts];
@@ -923,13 +916,6 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 459;
                       Image=Setup }
-      { 11040007;1   ;Action    ;
-                      CaptionML=[DEU=Elektronische Umsatzsteuererklärung Einr.;
-                                 ENU=Electronic VAT Decl. Setup];
-                      ToolTipML=[DEU=Die Authentifizierung Ihres Unternehmens und andere Einstellungen für die Übermittlung der elektronischen MwSt.-Anmeldung an das Onlineportal ELSTER (Elektronische Steuererklärungen) einrichten.;
-                                 ENU=Configure your company's authentication and other settings for submitting electronic VAT declarations to the German tax authorities' Elektronische Steuererklärungen (ELSTER) online portal.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 11019 }
       { 41      ;1   ;Separator ;
                       CaptionML=[DEU=Historie;
                                  ENU=History];

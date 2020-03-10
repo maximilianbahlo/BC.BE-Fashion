@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       GraphMgtJournal@1000 : Codeunit 5482;
 
+    [External]
     PROCEDURE SetCustomerPaymentsTemplateAndBatch@1(VAR GenJournalLine@1001 : Record 81;CustomerPaymentBatchName@1003 : Code[10]);
     BEGIN
       GenJournalLine.VALIDATE("Journal Template Name",GraphMgtJournal.GetDefaultCustomerPaymentsTemplateName);
@@ -26,6 +27,7 @@
       GenJournalLine.SETRANGE("Journal Batch Name",CustomerPaymentBatchName);
     END;
 
+    [External]
     PROCEDURE SetCustomerPaymentsFilters@9(VAR GenJournalLine@1000 : Record 81);
     BEGIN
       GenJournalLine.SETRANGE("Document Type",GenJournalLine."Document Type"::Payment);
@@ -34,6 +36,7 @@
       GenJournalLine.SETRANGE("Journal Template Name",GraphMgtJournal.GetDefaultCustomerPaymentsTemplateName);
     END;
 
+    [External]
     PROCEDURE SetCustomerPaymentsValues@10(VAR GenJournalLine@1000 : Record 81;TempGenJournalLine@1001 : TEMPORARY Record 81);
     VAR
       GenJournalBatch@1003 : Record 232;
@@ -65,6 +68,7 @@
       END
     END;
 
+    [External]
     PROCEDURE UpdateIntegrationRecords@2(OnlyItemsWithoutId@1000 : Boolean);
     VAR
       GenJnlLine@1003 : Record 81;
@@ -80,26 +84,6 @@
       UpdateIntegrationRecords(FALSE);
     END;
 
-    [EventSubscriber(Codeunit,5150,OnUpdateReferencedIdField)]
-    LOCAL PROCEDURE HandleUpdateReferencedIdFieldOnCustomerPayments@1016(VAR RecRef@1000 : RecordRef;NewId@1001 : GUID;VAR Handled@1002 : Boolean);
-    VAR
-      DummyGenJnlLine@1004 : Record 81;
-      GraphMgtGeneralTools@1003 : Codeunit 5465;
-    BEGIN
-      GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
-        RecRef,NewId,Handled,DATABASE::"Gen. Journal Line",DummyGenJnlLine.FIELDNO(Id));
-    END;
-
-    [EventSubscriber(Codeunit,5150,OnGetPredefinedIdValue)]
-    LOCAL PROCEDURE HandleGetPredefinedIdValue@1017(VAR Id@1000 : GUID;VAR RecRef@1001 : RecordRef;VAR Handled@1002 : Boolean);
-    VAR
-      DummyGenJnlLine@1004 : Record 81;
-      GraphMgtGeneralTools@1003 : Codeunit 5465;
-    BEGIN
-      GraphMgtGeneralTools.HandleGetPredefinedIdValue(
-        Id,RecRef,Handled,DATABASE::"Gen. Journal Line",DummyGenJnlLine.FIELDNO(Id));
-    END;
-
     [EventSubscriber(Codeunit,5465,ApiSetup)]
     LOCAL PROCEDURE HandleApiSetup@1003();
     BEGIN
@@ -107,6 +91,7 @@
       UpdateIds;
     END;
 
+    [External]
     PROCEDURE UpdateIds@4();
     VAR
       GenJournalLine@1000 : Record 81;

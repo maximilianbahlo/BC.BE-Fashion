@@ -1,0 +1,163 @@
+﻿OBJECT Page 8617 Config. Package Import Preview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Vorschau des Konfigurationspaketimports;
+               ENU=Config. Package Import Preview];
+    SourceTable=Table8613;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 IsImportEnabled := NOT ISEMPTY;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       PackageStyleExpr := GetStyle("Delayed Insert");
+                       TableStyleExpr := GetStyle(Validated);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 7       ;    ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 8       ;1   ;Action    ;
+                      Name=Import;
+                      ToolTipML=[DEU=Importiert die ausgewählten Blätter mit Konfigurationspaketdaten aus einer Excel-Datei.;
+                                 ENU=Import the selected sheets with configuration package data from an Excel file.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=IsImportEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ImportExcel;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 VerifyPackageCode;
+                                 ImportConfirmed := TRUE;
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 6   ;1   ;Group     ;
+                CaptionML=[DEU=Konfigurationspaketdaten aus Excel importieren;
+                           ENU=Import Configuration Package Data from Excel];
+                GroupType=Group }
+
+    { 11  ;2   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Die Daten werden für die folgenden Pakete und Tabellen aus der Excel-Datei importiert:;
+                                     ENU=Data in the Excel file will be imported for the following packages and tables:] }
+
+    { 10  ;3   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Prüfen Sie die Paketcodes und Tabellen in der Liste. Wenn kein Konfigurationspaket mit diesem Code vorhanden ist, wird dieses erstellt. Wenn es vorhanden ist, werden die Daten möglicherweise überschrieben.;
+                                     ENU=Review the package codes and tables in the list. If a configuration package with this code does not exist, it will be created. If it does exist, its data may be overwritten.] }
+
+    { 9   ;4   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie die Aktion "Importieren" aus, um den Vorgang fortzusetzen.;
+                                     ENU=Choose the Import action to proceed.] }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für das Paket an, in das Daten importiert werden.;
+                           ENU=Specifies the code for the package that data will be imported to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Package Code";
+                StyleExpr=PackageStyleExpr }
+
+    { 12  ;2   ;Field     ;
+                Name=New Package;
+                CaptionML=[DEU=Neues Paket;
+                           ENU=New Package];
+                ToolTipML=[DEU=Gibt an, ob ein Paket mit diesem Code nicht bereits vorhanden ist.;
+                           ENU=Specifies if a package with this code does not exist already.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Delayed Insert" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Tabelle an.;
+                           ENU=Specifies the table ID.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table ID";
+                StyleExpr=TableStyleExpr }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an.;
+                           ENU=Specifies the table name.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Name";
+                StyleExpr=TableStyleExpr }
+
+    { 13  ;2   ;Field     ;
+                Name=New Table;
+                ToolTipML=[DEU=Gibt an, ob das Paket keine Daten für diese Tabelle enthält.;
+                           ENU=Specifies if the package does not include data for this table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Validated }
+
+  }
+  CODE
+  {
+    VAR
+      ImportConfirmed@1000 : Boolean;
+      IsImportEnabled@1001 : Boolean;
+      PackageStyleExpr@1004 : Text;
+      SelectedPackageCode@1002 : Code[20];
+      TableStyleExpr@1003 : Text;
+      PackageCodeMustMatchErr@1006 : TextConst '@@@=%1 - package code;DEU=Der Paketcode muss in allen Blättern der Excel-Datei mit dem ausgewählten Paketcode %1 übereinstimmen. Ändern Sie den Paketcode in der Excel-Datei, oder importieren Sie diese Datei über die Seite "Konfigurationspakete", um ein neues Paket zu erstellen.;ENU=The package code in all sheets of the Excel file must match the selected package code, %1. Modify the package code in the Excel file or import this file from the Configuration Packages page to create a new package.';
+
+    LOCAL PROCEDURE GetStyle@3(New@1000 : Boolean) : Text;
+    BEGIN
+      IF New THEN
+        EXIT('Favorable');
+      EXIT('Unfavorable');
+    END;
+
+    [External]
+    PROCEDURE SetData@2(NewSelectedPackageCode@1001 : Code[20];VAR TempConfigPackageTable@1000 : TEMPORARY Record 8613);
+    BEGIN
+      SelectedPackageCode := NewSelectedPackageCode;
+      COPY(TempConfigPackageTable,TRUE);
+    END;
+
+    [External]
+    PROCEDURE IsImportConfirmed@1() : Boolean;
+    BEGIN
+      EXIT(ImportConfirmed);
+    END;
+
+    LOCAL PROCEDURE VerifyPackageCode@4();
+    VAR
+      TempConfigPackageTable@1000 : TEMPORARY Record 8613;
+    BEGIN
+      IF SelectedPackageCode <> '' THEN BEGIN
+        TempConfigPackageTable.COPY(Rec,TRUE);
+        TempConfigPackageTable.SETFILTER("Package Code",'<>%1',SelectedPackageCode);
+        IF NOT TempConfigPackageTable.ISEMPTY THEN
+          ERROR(PackageCodeMustMatchErr,SelectedPackageCode);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

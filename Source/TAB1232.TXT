@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
                                                               ENU=Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 10  ;   ;Payee               ;Text50        ;CaptionML=[DEU=Zahlungsempfänger;
+    { 10  ;   ;Payee               ;Text100       ;CaptionML=[DEU=Zahlungsempfänger;
                                                               ENU=Payee] }
     { 11  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
                                                    TestTableRelation=No;

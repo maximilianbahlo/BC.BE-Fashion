@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     PageType=List;
     RefreshOnActivate=Yes;
     OnOpenPage=BEGIN
-                 IsPhone := ClientTypeManagement.IsPhoneClientType;
+                 IsPhone := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
                END;
 
     ActionList=ACTIONS
@@ -80,7 +80,7 @@
   CODE
   {
     VAR
-      ClientTypeManagement@1001 : Codeunit 4;
+      ClientTypeManagement@1001 : Codeunit 4030;
       IsPhone@1000 : Boolean;
 
     BEGIN

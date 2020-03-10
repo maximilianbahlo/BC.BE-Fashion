@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE SetAddressList@1004(VAR TempAddressListNameValueBuffer@1020 : TEMPORARY Record 823);
     BEGIN
       IF TempAddressListNameValueBuffer.FINDSET THEN
@@ -49,6 +50,7 @@
       FINDFIRST; // Move selection to the first one
     END;
 
+    [External]
     PROCEDURE GetSelectedAddress@1015(VAR TempSelectedAddressNameValueBuffer@1020 : TEMPORARY Record 823);
     BEGIN
       CurrPage.SETSELECTIONFILTER(TempSelectedAddressNameValueBuffer);

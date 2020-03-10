@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Vendor - Order Summary];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
                   FOR i := 1 TO 3 DO
                     PeriodStartDate[i + 1] := CALCDATE('<1M>',PeriodStartDate[i]);
                   PeriodStartDate[5] := DMY2DATE(31,12,9999);
@@ -29,8 +29,13 @@
                DataItemTableView=SORTING(No.);
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(PurchOrderAmountLCY,PurchAmtOnOrderLCY);
+                               CLEAR(PurchOrderAmountLCY);
+                               CLEAR(PurchAmtOnOrderLCY);
                              END;
+
+               OnAfterGetRecord=BEGIN
+                                  NewVendor := TRUE;
+                                END;
 
                ReqFilterFields=No.,Search Name,Vendor Posting Group,Currency Filter }
 
@@ -125,7 +130,10 @@
                                  WHERE(Document Type=CONST(Order),
                                        Outstanding Quantity=FILTER(<>0));
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(PurchOrderAmount,PurchOrderAmountLCY,PurchAmtOnOrder,PurchAmtOnOrderLCY);
+                               CLEAR(PurchOrderAmount);
+                               CLEAR(PurchOrderAmountLCY);
+                               CLEAR(PurchAmtOnOrder);
+                               CLEAR(PurchAmtOnOrderLCY);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -145,6 +153,12 @@
                                         "Outstanding Amount" / (1 + "VAT %" / 100),
                                         Currency."Amount Rounding Precision");
                                   PurchOrderAmountLCY := PurchOrderAmount;
+
+                                  FOR i := 1 TO ARRAYLEN(PurchAmtOnOrder) DO BEGIN
+                                    PurchAmtOnOrder[i] := 0;
+                                    PurchAmtOnOrderLCY[i] := 0;
+                                  END;
+
                                   IF "Currency Code" <> '' THEN BEGIN
                                     PurchOrderHeader.GET(1,"Document No.");
                                     IF PurchOrderHeader."Currency Factor" <> 0 THEN
@@ -157,6 +171,14 @@
 
                                   PurchAmtOnOrder[PeriodNo] := PurchOrderAmount;
                                   PurchAmtOnOrderLCY[PeriodNo] := PurchOrderAmountLCY;
+
+                                  IF NewVendor THEN
+                                    GroupNumber += 1
+                                  ELSE
+                                    IF NOT PrintAmountsInLCY AND ("Currency Code" <> LastCurrencyCode) THEN
+                                      GroupNumber += 1;
+                                  NewVendor := FALSE;
+                                  LastCurrencyCode := "Currency Code";
                                 END;
 
                DataItemLink=Pay-to Vendor No.=FIELD(No.),
@@ -203,6 +225,9 @@
 
     { 54  ;2   ;Column  ;PurchaseLinePaytoNo_Vendor;
                SourceExpr="Pay-to Vendor No." }
+
+    { 6   ;2   ;Column  ;GroupNumber         ;
+               SourceExpr=GroupNumber }
 
   }
   REQUESTPAGE
@@ -275,7 +300,11 @@
       AfterCaptionLbl@7202 : TextConst 'DEU=Neuer Inhalt...;ENU=After...';
       TotalCaptionLbl@1909 : TextConst 'DEU=Gesamt;ENU=Total';
       TotalLCYCaptionLbl@5808 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY)';
+      GroupNumber@1013 : Integer;
+      NewVendor@1014 : Boolean;
+      LastCurrencyCode@1015 : Code[10];
 
+    [External]
     PROCEDURE InitializeRequest@1(NewPeriodStartDate@1000 : Date;NewPrintAmountsInLCY@1001 : Boolean);
     BEGIN
       PeriodStartDate[1] := NewPeriodStartDate;
@@ -447,6 +476,9 @@
         </Field>
         <Field Name="PurchaseLinePaytoNo_Vendor">
           <DataField>PurchaseLinePaytoNo_Vendor</DataField>
+        </Field>
+        <Field Name="GroupNumber">
+          <DataField>GroupNumber</DataField>
         </Field>
       </Fields>
       <rd:DataSetInfo>
@@ -2431,7 +2463,7 @@
                     <TablixMember>
                       <Group Name="Table1_Group2">
                         <GroupExpressions>
-                          <GroupExpression>=Fields!No_Vendor.Value</GroupExpression>
+                          <GroupExpression>=Fields!GroupNumber.Value</GroupExpression>
                         </GroupExpressions>
                       </Group>
                       <TablixMembers>

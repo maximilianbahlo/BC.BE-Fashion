@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                                  ENU=&Analysis];
                       Image=AnalysisView }
       { 14      ;2   ;Action    ;
+                      Name=PageItemAnalysisViewFilter;
                       CaptionML=[DEU=Filter;
                                  ENU=Filter];
                       ToolTipML=[DEU=Filter anwenden.;
@@ -122,11 +123,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

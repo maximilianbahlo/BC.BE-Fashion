@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,12 @@
     { 9   ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
+    { 10  ;   ;Table Caption       ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Table ID)));
+                                                   CaptionML=[DEU=Tabellenbezeichnung;
+                                                              ENU=Table Caption];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -68,6 +74,43 @@
   }
   CODE
   {
+
+    [External]
+    PROCEDURE ShowRecord@5();
+    VAR
+      ConfigPackageField@1000 : Record 8616;
+      ConfigPackageRecord@1001 : Record 8614;
+      ConfigPackageTable@1006 : Record 8613;
+      ConfigPackageRecords@1002 : Page 8626;
+      MatrixColumnCaptions@1005 : ARRAY [1000] OF Text[100];
+      i@1007 : Integer;
+    BEGIN
+      ConfigPackageField.SETRANGE("Package Code","Package Code");
+      ConfigPackageField.SETRANGE("Table ID","Table ID");
+      ConfigPackageField.SETRANGE("Primary Key",TRUE);
+      i := 1;
+      CLEAR(MatrixColumnCaptions);
+      IF ConfigPackageField.FINDSET THEN
+        REPEAT
+          MatrixColumnCaptions[i] := ConfigPackageField."Field Name";
+          i := i + 1;
+        UNTIL ConfigPackageField.NEXT = 0;
+      ConfigPackageField.GET("Package Code","Table ID","Field ID");
+      MatrixColumnCaptions[i] := ConfigPackageField."Field Name";
+
+      ConfigPackageTable.GET("Package Code","Table ID");
+      ConfigPackageTable.CALCFIELDS("Table Caption");
+      CLEAR(ConfigPackageRecords);
+      ConfigPackageRecord.SETRANGE("Package Code","Package Code");
+      ConfigPackageRecord.SETRANGE("Table ID","Table ID");
+      ConfigPackageRecord.SETRANGE("No.","Record No.");
+      ConfigPackageRecords.SETTABLEVIEW(ConfigPackageRecord);
+      ConfigPackageRecords.LOOKUPMODE(TRUE);
+      ConfigPackageRecords.SetErrorFieldNo("Field ID");
+      ConfigPackageRecords.Load(
+        MatrixColumnCaptions,ConfigPackageTable."Table Caption","Package Code","Table ID",ConfigPackageField.Dimension);
+      ConfigPackageRecords.RUNMODAL;
+    END;
 
     BEGIN
     END.

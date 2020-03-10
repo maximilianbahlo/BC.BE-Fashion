@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -56,6 +56,8 @@
     { 11  ;   ;To Maintenance Entry No.;Integer   ;TableRelation="Maintenance Ledger Entry";
                                                    CaptionML=[DEU=Bis Wartungsposten Lfd. Nr.;
                                                               ENU=To Maintenance Entry No.] }
+    { 13  ;   ;Creation Time       ;Time          ;CaptionML=[DEU=Erstellungszeit;
+                                                              ENU=Creation Time] }
   }
   KEYS
   {

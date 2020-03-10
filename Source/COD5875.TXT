@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5875 Phys. Invt. Rec.-Finish (Y/N)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    TableNo=5877;
+    OnRun=VAR
+            PhysInvtRecordHeader@1000 : Record 5877;
+          BEGIN
+            PhysInvtRecordHeader.COPY(Rec);
+
+            IF CONFIRM(ConfirmFinishQst,FALSE) THEN
+              CODEUNIT.RUN(CODEUNIT::"Phys. Invt. Rec.-Finish",PhysInvtRecordHeader);
+
+            Rec := PhysInvtRecordHeader;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ConfirmFinishQst@1000 : TextConst 'DEU=Wollen Sie den Erfassungsbeleg beenden?;ENU=Do you want to finish the recording?';
+
+    BEGIN
+    END.
+  }
+}
+

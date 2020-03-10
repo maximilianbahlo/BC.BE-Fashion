@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -81,10 +81,6 @@
                                        Qty. to Receive=FILTER(<>0));
                ReqFilterHeadingML=[DEU=Bestellzeile;
                                    ENU=Purchase Order Line];
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS("Qty. to Receive (Base)","Reserved Qty. (Base)");
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   Vendor.GET("Buy-from Vendor No.");
                                   CALCFIELDS("Reserved Qty. (Base)");

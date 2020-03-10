@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,7 +37,6 @@
       EXIT(AppsourceTxt + EmbedRelativeTxt);
     END;
 
-    [External]
     PROCEDURE GetMessageType@3(JObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject") : Text;
     BEGIN
       // Extracts the 'msgType' property from the
@@ -67,7 +66,6 @@
       GlobalPropertyValue := JToken.ToString;
     END;
 
-    [External]
     PROCEDURE GetApplicationIdFromData@10(JObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject") : Text;
     VAR
       TempObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
@@ -99,7 +97,6 @@
       EXIT(NullGuidTok);
     END;
 
-    [External]
     PROCEDURE GetTelementryUrlFromData@9(JObject@1000 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject") : Text;
     VAR
       TempObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
@@ -213,6 +210,7 @@
       EXIT(NullGuidTok);
     END;
 
+    [Internal]
     PROCEDURE MakeMarketplaceTelemetryCallback@13(TelemetryUrl@1000 : Text;OperationResult@1001 : 'UserNotAuthorized,DeploymentFailedDueToPackage,DeploymentFailed,Successful,UserCancel,UserTimeOut';PackageId@1007 : Text);
     VAR
       ActivityLog@1006 : Record 710;
@@ -225,6 +223,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE GetLoadMarketplaceMessage@20() Message : Text;
     VAR
       User@1002 : Record 2000000120;
@@ -263,6 +262,7 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE InstallExtension@14(ApplicationID@1000 : Text;TelemetryUrl@1001 : Text);
     VAR
       MarketplaceExtnDeployment@1008 : Page 2510;
@@ -274,6 +274,7 @@
       MarketplaceExtnDeployment.RUNMODAL;
     END;
 
+    [Internal]
     PROCEDURE IsMarketplaceEnabled@11() : Boolean;
     VAR
       AzureKeyVaultManagement@1000 : Codeunit 2200;

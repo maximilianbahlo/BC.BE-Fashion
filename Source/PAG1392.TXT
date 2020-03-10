@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,9 +30,10 @@
                      IF SelectedChartDefinition.GET(LastUsedChart."Code Unit ID",LastUsedChart."Chart Name") THEN;
 
                    InitializeSelectedChart;
+                 END ELSE BEGIN
+                   Initialize;
+                   AssistedSetupInitialized := TRUE;
                  END;
-
-                 Initialize;
                END;
 
     ActionList=ACTIONS
@@ -218,6 +219,11 @@
                       ApplicationArea=#Basic,#Suite,#Invoicing;
                       Visible=ShowChart AND IsSaaS;
                       OnAction=BEGIN
+                                 IF NOT AssistedSetupInitialized THEN BEGIN
+                                   Initialize;
+                                   AssistedSetupInitialized := TRUE;
+                                 END;
+
                                  PersistChartVisibility(FALSE);
                                  MESSAGE(RefreshPageMsg)
                                END;
@@ -324,7 +330,7 @@
       SelectedChartDefinition@1004 : Record 1310;
       BusinessChartBuffer@1008 : Record 485;
       ChartManagement@1002 : Codeunit 1315;
-      ClientTypeManagement@1011 : Codeunit 4;
+      ClientTypeManagement@1011 : Codeunit 4030;
       StatusText@1001 : Text;
       Period@1005 : ' ,Next,Previous';
       PreviousNextActionEnabled@6000 : Boolean INDATASET;
@@ -334,9 +340,11 @@
       RefreshPageMsg@1003 : TextConst 'DEU=Aktualisieren Sie die Seite, damit die Änderung übernommen wird.;ENU=Refresh the page for the change to take effect.';
       IsSaaS@1007 : Boolean;
       SignInAgainMsg@1009 : TextConst 'DEU=Melden Sie sich ab und anschließend wieder an, damit die Änderungen wirksam werden.;ENU=Sign out and sign in for the change to take effect.';
+      AssistedSetupInitialized@1012 : Boolean;
 
     LOCAL PROCEDURE InitializeSelectedChart@7000();
     BEGIN
+      OnBeforeInitializeSelectedChart(SelectedChartDefinition);
       ChartManagement.SetDefaultPeriodLength(SelectedChartDefinition,BusinessChartBuffer);
       ChartManagement.UpdateChart(SelectedChartDefinition,BusinessChartBuffer,Period::" ");
       PreviousNextActionEnabled := ChartManagement.UpdateNextPrevious(SelectedChartDefinition);
@@ -368,17 +376,24 @@
         CompanyInformation.INSERT;
       END;
 
-      CompanyInformation.VALIDATE("Show Chart On RoleCenter",VisibilityStatus);
-      CompanyInformation.MODIFY;
+      IF CompanyInformation."Show Chart On RoleCenter" <> VisibilityStatus THEN BEGIN
+        CompanyInformation.VALIDATE("Show Chart On RoleCenter",VisibilityStatus);
+        CompanyInformation.MODIFY;
+      END;
     END;
 
-    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitializeSelectedChart@3(VAR ChartDefinition@1000 : Record 1310);
+    BEGIN
+    END;
+
+    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       BusinessChartBuffer.SetDrillDownIndexes(point);
       ChartManagement.DataPointClicked(BusinessChartBuffer,SelectedChartDefinition);
     END;
 
-    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
     END;
 

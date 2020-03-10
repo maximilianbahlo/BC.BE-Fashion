@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -152,6 +152,7 @@
       TempItemJournalLine@1001 : TEMPORARY Record 83;
       LocationCount@1002 : Integer;
 
+    [External]
     PROCEDURE SetItem@3(ItemNo@1000 : Code[20]);
     BEGIN
       Item.GET(ItemNo);

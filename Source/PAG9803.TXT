@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,7 +24,10 @@
     ShowFilter=No;
     OnOpenPage=VAR
                  PermissionSet@1000 : Record 2000000004;
+                 PermissionPagesMgt@1001 : Codeunit 9001;
                BEGIN
+                 PermissionPagesMgt.RaiseNotificationThatSecurityFilterNotEditableForSystemAndExtension;
+
                  IF CurrentRoleID = '' THEN
                    IF GETFILTER("Role ID") <> '' THEN
                      CurrentRoleID := GETRANGEMIN("Role ID")
@@ -38,64 +41,8 @@
     OnAfterGetRecord=BEGIN
                        SetObjectZeroName(Rec);
                        ZeroObjStyleExpr := "Object ID" = 0;
-                       IsValidatedObjectID := FALSE;
                        IsNewRecord := FALSE;
                      END;
-
-    OnNewRecord=BEGIN
-                  ActivateControls;
-                  PermissionRecExists := FALSE;
-                  IsNewRecord := TRUE;
-                  IsValidatedObjectID := FALSE;
-                END;
-
-    OnInsertRecord=VAR
-                     Permission@1000 : Record 2000000005;
-                   BEGIN
-                     IF ("Object ID" = 0) AND ((Show = Show::All) OR IsValidatedObjectID) THEN
-                       EXIT(FALSE);
-                     IF ("Execute Permission" = "Execute Permission"::" ") AND
-                        ("Read Permission" = "Read Permission"::" ") AND
-                        ("Insert Permission" = "Insert Permission"::" ") AND
-                        ("Modify Permission" = "Modify Permission"::" ") AND
-                        ("Delete Permission" = "Delete Permission"::" ")
-                     THEN
-                       EXIT(FALSE);
-
-                     IF "Object Type" = "Object Type"::"Table Data" THEN
-                       "Execute Permission" := "Execute Permission"::" "
-                     ELSE BEGIN
-                       "Read Permission" := "Read Permission"::" ";
-                       "Insert Permission" := "Insert Permission"::" ";
-                       "Modify Permission" := "Modify Permission"::" ";
-                       "Delete Permission" := "Delete Permission"::" ";
-                     END;
-                     Permission := Rec;
-                     Permission.INSERT;
-                     Rec := Permission;
-                     SetObjectZeroName(Rec);
-                     PermissionRecExists := TRUE;
-                     IsNewRecord := FALSE;
-                     ZeroObjStyleExpr := "Object ID" = 0;
-                     EXIT(TRUE);
-                   END;
-
-    OnModifyRecord=BEGIN
-                     ModifyRecord(Rec);
-                     PermissionRecExists := TRUE;
-                     IsNewRecord := FALSE;
-                     EXIT(MODIFY);
-                   END;
-
-    OnDeleteRecord=VAR
-                     Permission@1000 : Record 2000000005;
-                   BEGIN
-                     IF (Show = Show::All) AND ("Object ID" <> 0) THEN
-                       EXIT(FALSE);
-                     Permission := Rec;
-                     Permission.FIND;
-                     EXIT(Permission.DELETE);
-                   END;
 
     OnAfterGetCurrRecord=VAR
                            Permission@1000 : Record 2000000005;
@@ -141,11 +88,7 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=CurrentRoleID;
                 Importance=Promoted;
-                Editable=FALSE;
-                OnValidate=BEGIN
-                             FillTempPermissions;
-                           END;
-                            }
+                Editable=FALSE }
 
     { 2   ;1   ;Group     ;
                 Name=Group;
@@ -160,12 +103,7 @@
                 SourceExpr="Object Type";
                 Enabled=AllowChangePrimaryKey;
                 Style=Strong;
-                StyleExpr=ZeroObjStyleExpr;
-                OnValidate=BEGIN
-                             ActivateControls;
-                             SetObjectZeroName(Rec);
-                           END;
-                            }
+                StyleExpr=ZeroObjStyleExpr }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Objekts an, für das die Berechtigungen gelten.;
@@ -175,13 +113,7 @@
                 Enabled=AllowChangePrimaryKey;
                 LookupPageID=All Objects with Caption;
                 Style=Strong;
-                StyleExpr=ZeroObjStyleExpr;
-                OnValidate=BEGIN
-                             IsValidatedObjectID := FALSE;
-                             ActivateControls;
-                             SetObjectZeroName(Rec);
-                           END;
-                            }
+                StyleExpr=ZeroObjStyleExpr }
 
     { 9   ;2   ;Field     ;
                 Name=ObjectName;
@@ -252,6 +184,11 @@
                                PermissionPagesMgt@1000 : Codeunit 9001;
                                OutputSecurityFilter@1001 : Text;
                              BEGIN
+                               // User cannot edit Security filter field for Systems.
+                               // Since this field is empty for System type it can be used as a flag it.
+                               IF FORMAT("Security Filter") = '' THEN
+                                 EXIT;
+
                                IF PermissionPagesMgt.ShowSecurityFilterForPermission(OutputSecurityFilter,Rec) THEN
                                  EVALUATE("Security Filter",OutputSecurityFilter);
                              END;
@@ -265,7 +202,6 @@
       Show@1002 : 'Only In Permission Set,All';
       IsTableData@1001 : Boolean INDATASET;
       IsNewRecord@1010 : Boolean;
-      IsValidatedObjectID@1012 : Boolean;
       PermissionRecExists@1008 : Boolean;
       AllowChangePrimaryKey@1004 : Boolean;
       AllObjTxt@1009 : TextConst '@@@="%1= type name, e.g. Table Data or Report or Page";DEU=Alle Objekte vom Typ %1;ENU=All objects of type %1';
@@ -323,35 +259,6 @@
     LOCAL PROCEDURE ActivateControls@1();
     BEGIN
       IsTableData := "Object Type" = "Object Type"::"Table Data"
-    END;
-
-    LOCAL PROCEDURE ModifyRecord@59(VAR ModifiedPermission@1000 : Record 2000000005);
-    VAR
-      Permission@1001 : Record 2000000005;
-      IsNewPermission@1003 : Boolean;
-    BEGIN
-      Permission.LOCKTABLE;
-      IsNewPermission :=
-        NOT Permission.GET(ModifiedPermission."Role ID",ModifiedPermission."Object Type",ModifiedPermission."Object ID");
-      IF IsNewPermission THEN BEGIN
-        Permission.TRANSFERFIELDS(ModifiedPermission,TRUE);
-        Permission.INSERT;
-      END ELSE BEGIN
-        Permission.TRANSFERFIELDS(ModifiedPermission,FALSE);
-        Permission.MODIFY;
-      END;
-
-      IF (Permission."Read Permission" = 0) AND
-         (Permission."Insert Permission" = 0) AND
-         (Permission."Modify Permission" = 0) AND
-         (Permission."Delete Permission" = 0) AND
-         (Permission."Execute Permission" = 0)
-      THEN BEGIN
-        Permission.DELETE;
-        IF Show = Show::"Only In Permission Set" THEN
-          ModifiedPermission.DELETE;
-        IsNewPermission := FALSE;
-      END;
     END;
 
     LOCAL PROCEDURE SetObjectZeroName@9(VAR Permission@1000 : Record 2000000005);

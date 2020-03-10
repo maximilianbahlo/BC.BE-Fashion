@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -141,9 +141,9 @@
                 StyleExpr=OutStandingStatusStyle }
 
     { 8   ;2   ;Field     ;
-                CaptionML=[DEU=Outstanding Amount;
+                CaptionML=[DEU=Restbetrag;
                            ENU=Outstanding Amount];
-                ToolTipML=[DEU=Specifies the total outstanding amount.;
+                ToolTipML=[DEU=Gibt den ausstehenden Restbetrag an.;
                            ENU=Specifies the total outstanding amount.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr="Outstanding Amount";

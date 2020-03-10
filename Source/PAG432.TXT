@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -185,8 +185,8 @@
                 Enabled=AddFeeFieldsEnabled }
 
     { 26  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt an, wie die Zusatzgebühren berechnet werden.;
-                           ENU=Specifies how the additional fees are calculated.];
+                ToolTipML=[DEU=Gibt an, wie die zusätzlichen Gebühren berechnet werden. Fixiert: Es werden die Werte der Zeile unter "Zusätzliche Gebühr" auf der Seite "Mahnstufen" verwendet. Einzeln dynamisch: Die Werte pro Zeile auf der Seite "Einrichtung zusätzliche Gebühr" werden verwendet. Kumuliert dynamisch: Es werden die Werte auf der Seite "Einrichtung zusätzliche Gebühr" verwendet.;
+                           ENU=Specifies how the additional fee is calculated. Fixed: The Additional Fee values on the line on the Reminder Levels page are used. Dynamics Single: The per-line values on the Additional Fee Setup page are used. Accumulated Dynamic: The values on the Additional Fee Setup page are used.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Add. Fee Calculation Type";
                 OnValidate=BEGIN
@@ -204,11 +204,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

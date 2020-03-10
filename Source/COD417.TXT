@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
   CODE
   {
     VAR
-      NavTenantSettingsHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavTenantSettingsHelper";
+      NavTenantSettingsHelper@1000 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavTenantSettingsHelper";
       DISPLAYNAMEKEYTxt@1001 : TextConst '@@@={Locked};DEU=DISPLAYNAME;ENU=DISPLAYNAME';
       AADTENANTIDKEYTxt@1002 : TextConst '@@@={Locked};DEU=AADTENANTID;ENU=AADTENANTID';
       TENANTIDKEYTxt@1003 : TextConst '@@@={Locked};DEU=TENANTID;ENU=TENANTID';
@@ -73,9 +73,16 @@
 
     [External]
     PROCEDURE GetEnvironmentName@9() : Text;
+    VAR
+      EnvironmentName@1000 : Text[30];
     BEGIN
+      EnvironmentName := NavTenantSettingsHelper.GetEnvironmentName();
+      IF EnvironmentName <> '' THEN
+        EXIT(EnvironmentName);
+
       IF IsProduction THEN
         EXIT(ENVIRONMENTNAMEPRODUCTIONTxt);
+
       EXIT(ENVIRONMENTNAMESANDBOXTxt);
     END;
 
@@ -88,6 +95,16 @@
       IF AzureADUserManagement.GetTenantDetail(TenantInfo) THEN
         EXIT(TenantInfo.InitialDomain);
       ERROR(AAD_TENANT_DOMAIN_NAME_FAILUTRE_Err);
+    END;
+
+    [External]
+    PROCEDURE GenerateTenantIdBasedRandomNumber@17(MaxNumber@1000 : Integer) : Integer;
+    VAR
+      TenantIdString@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+    BEGIN
+      TenantIdString := TENANTID;
+      RANDOMIZE(TenantIdString.GetHashCode);
+      EXIT(RANDOM(MaxNumber));
     END;
 
     BEGIN

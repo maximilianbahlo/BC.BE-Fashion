@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN6.02,EDI;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -36,7 +36,7 @@
     { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text10        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;International Standard Code;Code10 ;CaptionML=[DEU=Internationaler Standardcode;
                                                               ENU=International Standard Code] }
@@ -47,30 +47,11 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 5079440;;EDI Unit of Measure Code;Text3     ;OnValidate=VAR
-                                                                UnitOfMeasure_LT@5079200 : Record 204;
-                                                                Text001_L@5079201 : TextConst 'DEU=%1 %2 wird bereits für %3 %4 verwendet.;ENU=%1 %2 is already in use for %3 %4.';
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "EDI Unit of Measure Code" <> '' THEN BEGIN
-                                                                  UnitOfMeasure_LT.RESET;
-                                                                  UnitOfMeasure_LT.SETFILTER(Code,'<>%1',Code);
-                                                                  UnitOfMeasure_LT.SETRANGE("EDI Unit of Measure Code","EDI Unit of Measure Code");
-                                                                  IF UnitOfMeasure_LT.FINDFIRST THEN
-                                                                    ERROR(Text001_L,FIELDCAPTION("EDI Unit of Measure Code"),"EDI Unit of Measure Code",TABLECAPTION,UnitOfMeasure_LT.Code);
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=EDI Einheitencode;
-                                                              ENU=EDI Unit of Measure Code];
-                                                   Description=FN EDI }
   }
   KEYS
   {
     {    ;Code                                    ;Clustered=Yes }
     {    ;Description                              }
-    {    ;EDI Unit of Measure Code                ;MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -91,6 +72,7 @@
         Item.MODIFYALL("Base Unit of Measure",Code,TRUE);
     END;
 
+    [External]
     PROCEDURE GetDescriptionInCurrentLanguage@2() : Text[10];
     VAR
       Language@1000 : Record 8;
@@ -101,6 +83,7 @@
       EXIT(Description);
     END;
 
+    [External]
     PROCEDURE CreateListInCurrentLanguage@3(VAR TempUnitOfMeasure@1000 : TEMPORARY Record 204);
     VAR
       UnitOfMeasure@1001 : Record 204;
@@ -121,9 +104,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  EDI Unit of Measure Code
-    }
     END.
   }
 }

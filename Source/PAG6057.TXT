@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -147,11 +147,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -195,6 +197,8 @@
     END;
 
     LOCAL PROCEDURE CheckServContractLine@3();
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       TempServItem := Rec;
 
@@ -215,7 +219,9 @@
       ServContractLine.SETRANGE("Contract Type",ServContractLine."Contract Type"::Contract);
       ServContractLine.SETFILTER("Contract No.",'<>%1',ServContract."Contract No.");
       IF ServContractLine.FINDFIRST THEN BEGIN
-        IF NOT CONFIRM(Text001,TRUE,TempServItem.TABLECAPTION,TempServItem."No.") THEN
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text001,TempServItem.TABLECAPTION,TempServItem."No."),TRUE)
+        THEN
           EXIT;
       END ELSE BEGIN
         ServContractLine.RESET;
@@ -224,12 +230,16 @@
         ServContractLine.SETRANGE("Contract Type",ServContractLine."Contract Type"::Quote);
         ServContractLine.SETFILTER("Contract No.",'<>%1',ServContract."Contract No.");
         IF ServContractLine.FINDFIRST THEN
-          IF NOT CONFIRM(Text001,TRUE,TempServItem.TABLECAPTION,TempServItem."No.") THEN
+          IF NOT ConfirmManagement.ConfirmProcess(
+               STRSUBSTNO(Text001,TempServItem.TABLECAPTION,TempServItem."No."),TRUE)
+          THEN
             EXIT;
       END;
 
       IF TempServItem."Ship-to Code" <> ServContract."Ship-to Code" THEN
-        IF NOT CONFIRM(Text002,FALSE,TempServItem.TABLECAPTION,TempServItem."No.") THEN
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text002,TempServItem.TABLECAPTION,TempServItem."No."),TRUE)
+        THEN
           EXIT;
 
       TempServItem.INSERT;

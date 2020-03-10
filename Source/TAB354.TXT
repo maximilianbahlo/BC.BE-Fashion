@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
                                                                 TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058;
                                                               BEGIN
                                                                 CALCFIELDS("Table Caption");
-                                                                DimMgt.DefaultDimObjectNoList(TempAllObjWithCaption);
+                                                                GetDefaultDimTableList(TempAllObjWithCaption);
                                                                 IF NOT TempAllObjWithCaption.GET(TempAllObjWithCaption."Object Type"::Table,"Table ID") THEN
                                                                   FIELDERROR("Table ID");
                                                               END;
@@ -34,7 +34,7 @@
                                                    OnLookup=VAR
                                                               TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058;
                                                             BEGIN
-                                                              DimMgt.DefaultDimObjectNoList(TempAllObjWithCaption);
+                                                              GetDefaultDimTableList(TempAllObjWithCaption);
                                                               IF PAGE.RUNMODAL(PAGE::Objects,TempAllObjWithCaption) = ACTION::LookupOK THEN BEGIN
                                                                 "Table ID" := TempAllObjWithCaption."Object ID";
                                                                 VALIDATE("Table ID");
@@ -66,6 +66,12 @@
   {
     VAR
       DimMgt@1000 : Codeunit 408;
+
+    LOCAL PROCEDURE GetDefaultDimTableList@1(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
+    BEGIN
+      DimMgt.DefaultDimObjectNoList(TempAllObjWithCaption);
+      DimMgt.InsertObject(TempAllObjWithCaption,DATABASE::"Service Contract Header");
+    END;
 
     BEGIN
     END.

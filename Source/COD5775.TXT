@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -75,12 +75,6 @@
           END;
         DATABASE::"Job Journal Line":
           EXIT(SourceDocument::"Job Jnl.");
-
-        // Fashion...
-        DATABASE::"Advice Line":
-          EXIT(SourceDocument::"Outb. Transfer");
-        // ...Fashion
-
       END;
       ERROR(Text000);
     END;
@@ -117,10 +111,10 @@
         SETRANGE("Source No.",SourceNo);
         SETRANGE("Source Line No.",SourceLineNo);
         IF FINDFIRST THEN BEGIN
-          CALCSUMS("Qty. Outstanding (Base)","Qty. Outstanding");
           CALCFIELDS("Pick Qty. (Base)","Pick Qty.");
-          QtyOutstanding := "Qty. Outstanding" - "Pick Qty." - "Qty. to Ship";
-          QtyBaseOutstanding := "Qty. Outstanding (Base)" - "Pick Qty. (Base)" - "Qty. to Ship (Base)";
+          CALCSUMS(Quantity,"Qty. (Base)");
+          QtyOutstanding := Quantity - "Pick Qty." - "Qty. Picked";
+          QtyBaseOutstanding := "Qty. (Base)" - "Pick Qty. (Base)" - "Qty. Picked (Base)";
         END ELSE
           GetSrcDocLineQtyOutstanding(SourceType,SourceSubType,SourceNo,
             SourceLineNo,SourceSubLineNo,QtyOutstanding,QtyBaseOutstanding);

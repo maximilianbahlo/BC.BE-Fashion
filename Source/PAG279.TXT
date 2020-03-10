@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,NAVDACH13.00;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -273,6 +273,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Phys. Inventory Journal" }
 
+    { 108 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der in Inventuraufträgen verwendet werden soll.;
+                           ENU=Specifies the source code to use in physical inventory orders.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Phys. Invt. Orders" }
+
     { 107 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der mit den Posten verknüpft ist, die aus einem Neubewertungs Buch.-Blatt gebucht werden.;
                            ENU=Specifies the code linked to entries that are posted from a Revaluation Journal.];
@@ -521,11 +527,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,8 +14,18 @@
     DeleteAllowed=No;
     SourceTable=Table5050;
     PageType=Card;
+    OnOpenPage=BEGIN
+                 Contact := Rec;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction IN [ACTION::OK,ACTION::LookupOK] THEN
+                         MODIFY;
+                     END;
+
     OnAfterGetCurrRecord=BEGIN
                            CurrPage.EDITABLE(Type = Type::Person);
+                           Rec := Contact;
                          END;
 
     ActionList=ACTIONS
@@ -91,11 +101,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -103,6 +115,8 @@
   }
   CODE
   {
+    VAR
+      Contact@1000 : Record 5050;
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -104,7 +104,7 @@
       MediaRepositoryStandard@1000 : Record 9400;
       MediaResourcesDone@1001 : Record 2000000182;
       MediaResourcesStandard@1003 : Record 2000000182;
-      ClientTypeManagement@1004 : Codeunit 4;
+      ClientTypeManagement@1004 : Codeunit 4030;
       TenantManagement@1006 : Codeunit 417;
       EnvironmentErr@1008 : TextConst 'DEU=Dieses Feature ist nur in der Onlineproduktionsversion des Produkts verfügbar.;ENU=This feature is only available in the online production version of the product.';
       Uri@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri";

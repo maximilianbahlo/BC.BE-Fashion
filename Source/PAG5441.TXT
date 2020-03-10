@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -122,7 +122,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE install@3(VAR ActionContext@1002 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE install@3(VAR ActionContext@1002 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       NavExtensionInstallationMgmt@1001 : Codeunit 2500;
       ODataActionManagement@1000 : Codeunit 6711;
@@ -138,7 +138,7 @@
 
     [ServiceEnabled]
     [External]
-    PROCEDURE uninstall@2(VAR ActionContext@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
+    PROCEDURE uninstall@2(VAR ActionContext@1001 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.WebServiceActionContext");
     VAR
       NavExtensionInstallationMgmt@1000 : Codeunit 2500;
       ODataActionManagement@1002 : Codeunit 6711;

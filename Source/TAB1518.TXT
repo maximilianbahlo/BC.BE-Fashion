@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -148,6 +148,7 @@
       RequestPageParametersHelper.ConvertParametersToFilters(RecordRef,TempBlob);
     END;
 
+    [Internal]
     PROCEDURE GetFiltersAsDisplayText@1() : Text;
     VAR
       RecordRef@1002 : RecordRef;
@@ -198,6 +199,7 @@
       EXIT(XmlDoc.InnerXml);
     END;
 
+    [Internal]
     PROCEDURE OpenFilterSettings@17() Changed : Boolean;
     VAR
       DummyMyNotifications@1003 : Record 1518;
@@ -248,6 +250,7 @@
       FiltersSet := TRUE;
     END;
 
+    [Internal]
     PROCEDURE InsertNotificationWithDefaultFilter@25(NotificationId@1000 : GUID);
     VAR
       InstructionMgt@1002 : Codeunit 1330;

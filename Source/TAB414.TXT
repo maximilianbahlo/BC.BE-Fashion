@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.02,IC;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -71,10 +71,9 @@
                                                    Editable=No }
     { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
-                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation,Geb. Lieferung,Geb. Rücklieferung";
-                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt"];
-                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt];
-                                                   Description=FN IC: Posted Shipment/Receipt,Posted Return Shipment/Receipt added;
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Erstattung,Auftrag,Reklamation";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Refund,Order,Return Order"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Refund,Order,Return Order];
                                                    Editable=No }
     { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.];
@@ -109,18 +108,6 @@
                                                               ENU=IC Partner G/L Acc. No.] }
     { 13  ;   ;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
                                                               ENU=Source Line No.] }
-    { 5232600;;Delete Sales Order No.;Code20      ;CaptionML=[DEU=Lösche Verkaufsauftragsnr.;
-                                                              ENU=Delete Sales Order No.];
-                                                   Description=FN IC }
-    { 5232601;;Undo Return Shipment No.;Code20    ;CaptionML=[DEU=Storniere Rücklieferungsnr.;
-                                                              ENU=Undo Return Shipment No.];
-                                                   Description=FN IC }
-    { 5232602;;Park                ;Boolean       ;CaptionML=[DEU=Parken;
-                                                              ENU=Park];
-                                                   Description=FN IC }
-    { 5232603;;Delete Purch. Order No.;Code20     ;CaptionML=[DEU=Lösche Einkaufsbestellungsnr.;
-                                                              ENU=Delete Purch. Order No.];
-                                                   Description=FN IC }
   }
   KEYS
   {
@@ -181,12 +168,13 @@
       ICOutboxTransaction2@1002 : Record 414;
       Text001@1003 : TextConst 'DEU=Transaktion Nr. %2 ist eine Kopie von Transaktion Nr. %1, für die bereits ''Senden an IC-Partner'' festgelegt wurde.\Soll Transaktion Nr. %2 ebenfalls gesendet werden?;ENU=Transaction No. %2 is a copy of Transaction No. %1, which has already been set to Send to IC Partner.\Do you also want to send Transaction No. %2?';
       Text002@1000 : TextConst 'DEU=Eine Kopie von Transaktion Nr. %1 wurde bereits an den IC-Partner gesendet und befindet sich jetzt im Fenster ''Bearbeitete IC-Ausgangstrans.''.\Möchten Sie Transaktion Nr. %1 ebenfalls senden?;ENU=A copy of Transaction No. %1 has already been sent to IC Partner and is now in the Handled IC Outbox Transactions window.\Do you also want to send Transaction No. %1?';
+      ConfirmManagement@1004 : Codeunit 27;
     BEGIN
       HandledICOutboxTrans.SETRANGE("Source Type","Source Type");
       HandledICOutboxTrans.SETRANGE("Document Type","Document Type");
       HandledICOutboxTrans.SETRANGE("Document No.","Document No.");
       IF HandledICOutboxTrans.FINDFIRST THEN
-        IF NOT CONFIRM(STRSUBSTNO(Text002,"Transaction No."),FALSE) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text002,"Transaction No."),TRUE) THEN
           ERROR('');
 
       ICOutboxTransaction2.SETRANGE("Source Type","Source Type");
@@ -197,14 +185,13 @@
       ICOutboxTransaction2.SETRANGE("Source Line No.","Source Line No.");
       ICOutboxTransaction2.SETRANGE("Line Action","Line Action"::"Send to IC Partner");
       IF ICOutboxTransaction2.FINDFIRST THEN
-        IF NOT CONFIRM(STRSUBSTNO(Text001,ICOutboxTransaction2."Transaction No.","Transaction No."),FALSE) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text001,ICOutboxTransaction2."Transaction No.","Transaction No."),TRUE)
+        THEN
           ERROR('');
     END;
 
     BEGIN
-    {
-      Fashion IC
-    }
     END.
   }
 }

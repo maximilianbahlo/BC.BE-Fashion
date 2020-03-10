@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVDACH13.00;
+    Version List=NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,7 @@
                            ENU=Usage];
                 ToolTipML=[DEU=Gibt das Berichtsobjekt an, die beim Drucken ausgeführt werden muss.;
                            ENU=Specifies the report object that must run when you print.];
-                OptionCaptionML=[DEU=MwSt.-Abrechnung,USt.-Kontennachweis,MwSt.-Abrechnungsschema;
+                OptionCaptionML=[DEU=MwSt.-Abrechnung,UVA Kontennachweis,MwSt.-Abrechnungsschema;
                                  ENU=VAT Statement,Sales VAT Adv. Not. Acc. Proof,VAT Statement Schedule];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=ReportUsage2;

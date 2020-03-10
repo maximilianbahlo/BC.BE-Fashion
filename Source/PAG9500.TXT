@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -343,6 +343,40 @@
 
                                    SaveConfiguration;
                                  END;
+                               END;
+                                }
+      { 17      ;2   ;Action    ;
+                      Name=BreakOnErrorIsOn;
+                      CaptionML=[DEU=Abbruch bei Fehler ist aktiviert;
+                                 ENU=Break On Error is On];
+                      ToolTipML=[DEU=Der Debugger unterbricht die Codeausführung bei einem Fehler.;
+                                 ENU=The debugger breaks code execution on error.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=BreakOnError;
+                      PromotedIsBig=Yes;
+                      Image=BreakRulesOn;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 BreakOnError := FALSE;
+                                 DEBUGGER.BREAKONERROR(BreakOnError);
+                               END;
+                                }
+      { 18      ;2   ;Action    ;
+                      Name=BreakOnErrorIsOff;
+                      CaptionML=[DEU=Abbruch bei Fehler ist deaktiviert;
+                                 ENU=Break On Error is Off];
+                      ToolTipML=[DEU=Der Debugger unterbricht die Codeausführung bei einem Fehler nicht.;
+                                 ENU=The debugger does not break code execution on error.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=NOT BreakOnError;
+                      PromotedIsBig=Yes;
+                      Image=BreakRulesOff;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 BreakOnError := TRUE;
+                                 DEBUGGER.BREAKONERROR(BreakOnError);
                                END;
                                 }
       { 22      ;1   ;Separator  }

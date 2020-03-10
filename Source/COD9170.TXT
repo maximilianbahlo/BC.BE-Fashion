@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -71,6 +71,7 @@
       AccountantDescriptionTxt@1107 : TextConst 'DEU=Buchhalter;ENU=Accountant';
       BusinessManagerIDTxt@1085 : TextConst 'DEU=Geschäftsführer;ENU=Business Manager';
       BusinessManagerDescriptionTxt@1086 : TextConst 'DEU=Geschäftsführer;ENU=Business Manager';
+      SalesRelationManagerIDTxt@1112 : TextConst 'DEU=Marketing- u. Vertriebsmanager;ENU=Sales and Relationship Manager';
       CannotDeleteDefaultUserProfileErr@1047 : TextConst 'DEU=Sie können dieses Profil nicht löschen, da es als Standardprofil für mindestens einen Benutzer oder mindestens eine Benutzergruppe eingerichtet ist.;ENU=You cannot delete this profile because it is set up as a default profile for one or more users or user groups.';
       XMLDOMManagement@1067 : Codeunit 6224;
       RegEx@1056 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
@@ -130,7 +131,7 @@
       TeamMemberDescriptionTxt@1111 : TextConst 'DEU=Teammitglied;ENU=Team Member';
       TenantProfileCantBeExportedErr@1114 : TextConst 'DEU=Der Export wird vom Tenant-Bereichsprofil nicht unterstützt.;ENU=A Tenant Scope Profile does not support Export operation.';
 
-    [External]
+    [Internal]
     PROCEDURE InitializeProfiles@20();
     VAR
       Profile@1100 : Record 2000000072;
@@ -402,6 +403,7 @@
       UserPageMetadata.DELETEALL(TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportProfilesInZipFile@37(VAR Profile@1000 : Record 2000000178);
     VAR
       FileMgt@1003 : Codeunit 419;
@@ -431,6 +433,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ExportProfiles@3(FileName@1000 : Text;Profile@1001 : Record 2000000178);
     VAR
       SystemProfile@1004 : Record 2000000072;
@@ -448,6 +451,7 @@
       ProfileFile.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE ImportProfiles@4(FileName@1000 : Text);
     VAR
       FileInStream@1001 : InStream;
@@ -459,34 +463,11 @@
       ProfileFile.CLOSE;
     END;
 
-    [External]
+    [Internal]
     PROCEDURE ChangeDefaultRoleCenter@24(Profile@1000 : Record 2000000178);
-    VAR
-      SystemProfile@1002 : Record 2000000072;
-      TenantProfile@1003 : Record 2000000177;
     BEGIN
-      IF Profile.Scope = Profile.Scope::System THEN BEGIN
-        SystemProfile.SETRANGE("Default Role Center",TRUE);
-        IF SystemProfile.FINDSET THEN
-          REPEAT
-            IF NOT (SystemProfile."Profile ID" = Profile."Profile ID") THEN BEGIN
-              SystemProfile."Default Role Center" := FALSE;
-              SystemProfile.MODIFY;
-            END;
-          UNTIL SystemProfile.NEXT = 0;
-      END;
-
-      TenantProfile.SETRANGE("Default Role Center",TRUE);
-      IF TenantProfile.FINDSET THEN
-        REPEAT
-          IF NOT ((TenantProfile."App ID" = Profile."App ID") AND
-                  (TenantProfile."Profile ID" = Profile."Profile ID") AND
-                  (Profile.Scope = Profile.Scope::Tenant))
-          THEN BEGIN
-            TenantProfile."Default Role Center" := FALSE;
-            TenantProfile.MODIFY;
-          END;
-        UNTIL TenantProfile.NEXT = 0;
+      ChangeSystemProfileDefaultRoleCenter(Profile);
+      ChangeTenantProfileDefaultRoleCenter(Profile);
     END;
 
     [External]
@@ -513,6 +494,7 @@
         ERROR(CannotDeleteDefaultUserProfileErr);
     END;
 
+    [Internal]
     PROCEDURE ImportTranslatedResources@7(VAR Profile@1002 : Record 2000000178;ResourcesZipFileOrFolder@1000 : Text;ShowCompletionMessage@1003 : Boolean);
     VAR
       BaseProfile@1005 : Record 2000000072;
@@ -537,6 +519,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ImportTranslatedResourcesWithFolderSelection@12(VAR Profile@1000 : Record 2000000178);
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -548,6 +531,7 @@
         ImportTranslatedResources(Profile,ResourceFolder,TRUE);
     END;
 
+    [Internal]
     PROCEDURE ExportTranslatedResources@13(VAR Profile@1002 : Record 2000000178;ResourceFolder@1003 : Text);
     VAR
       SystemProfile@1004 : Record 2000000072;
@@ -571,6 +555,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE ExportTranslatedResourcesWithFolderSelection@9(VAR Profile@1000 : Record 2000000178);
     VAR
       FileManagement@1002 : Codeunit 419;
@@ -584,6 +569,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE RemoveTranslatedResources@15(VAR Profile@1002 : Record 2000000178;Language@1001 : Text[3]);
     VAR
       BaseProfile@1000 : Record 2000000072;
@@ -601,6 +587,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE RemoveTranslatedResourcesWithLanguageSelection@23(VAR Profile@1000 : Record 2000000178);
     VAR
       LanguageToRemove@1001 : Text[3];
@@ -649,6 +636,7 @@
         FileManagement.SelectFolderDialog(SelectExportFolderMsg,Folder);
     END;
 
+    [External]
     PROCEDURE SelectLanguageToRemove@29() : Text[3];
     VAR
       WindowsLanguage@1000 : Record 2000000045;
@@ -669,6 +657,7 @@
       EXIT('');
     END;
 
+    [External]
     PROCEDURE FilterToInstalledLanguages@32(VAR WindowsLanguage@1000 : Record 2000000045);
     BEGIN
       // Filter is the same used by the Select Language dialog in the Windows client
@@ -757,6 +746,7 @@
       WindowsLanguage.GET(TempLanguage); // Other profiles will match same language
     END;
 
+    [External]
     PROCEDURE TranslateProfileID@10(ProfileID@1001 : Code[30];VAR WindowsLanguage@1002 : Record 2000000045;TranslateToLanguageID@1003 : Integer) TranslatedProfileID : Code[30];
     VAR
       CurrentLanguage@1000 : Integer;
@@ -1189,6 +1179,7 @@
         DetectedLanguages.Add(AbbreviatedLanguageName);
     END;
 
+    [External]
     PROCEDURE GetCompletionMessage@30(ShowAsMessage@1001 : Boolean) CompleteMessage : Text;
     VAR
       AdditionalInfo@1000 : Text;
@@ -1270,6 +1261,7 @@
       EXIT(TimeZone."No.");
     END;
 
+    [External]
     PROCEDURE CopyProfilePageMetadata@63(OldProfile@1000 : Record 2000000178;NewProfile@1001 : Record 2000000178);
     VAR
       ProfilePageMetadata@1002 : Record 2000000186;
@@ -1319,6 +1311,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE HideSandboxProfiles@54(VAR AllProfile@1000 : Record 2000000178);
     VAR
       PermissionManager@1001 : Codeunit 9002;
@@ -1332,6 +1325,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetBuiltInSaaSProfilesFilter@55() RoleCenterFilter : Text;
     VAR
       PageNos@1000 : ARRAY [12] OF Integer;
@@ -1360,6 +1354,12 @@
     PROCEDURE GetSettingsPageID@64() : Integer;
     BEGIN
       EXIT(PAGE::"My Settings");
+    END;
+
+    [External]
+    PROCEDURE RaiseOnOpenRoleCenterEvent@72();
+    BEGIN
+      OnRoleCenterOpen;
     END;
 
     [EventSubscriber(Codeunit,2000000006,GetDefaultRoleCenterID)]
@@ -1401,7 +1401,7 @@
     END;
 
     [Integration]
-    PROCEDURE OnRoleCenterOpen@58();
+    LOCAL PROCEDURE OnRoleCenterOpen@58();
     BEGIN
     END;
 
@@ -1413,6 +1413,71 @@
     [Integration]
     LOCAL PROCEDURE OnGetBuiltInRoleCenterFilter@70(VAR RoleCenterFilter@1000 : Text);
     BEGIN
+    END;
+
+    PROCEDURE GetSalesAndRelationshipMgrProfile@78() : Code[30];
+    BEGIN
+      EXIT(SalesRelationManagerIDTxt);
+    END;
+
+    PROCEDURE GetBusinessManagerProfile@73() : Code[30];
+    BEGIN
+      EXIT(BusinessManagerIDTxt);
+    END;
+
+    PROCEDURE GetAccountantProfile@74() : Code[30];
+    BEGIN
+      EXIT(AccountantTxt);
+    END;
+
+    PROCEDURE GetProjectManagerProfile@75() : Code[30];
+    BEGIN
+      EXIT(ProjectManagerProfileTxt);
+    END;
+
+    PROCEDURE GetOrderProcessorProfile@76() : Code[30];
+    BEGIN
+      EXIT(OrderProcessorProfileTxt);
+    END;
+
+    PROCEDURE GetProductionPlannerProfile@77() : Code[30];
+    BEGIN
+      EXIT(ProductionPlannerProfileTxt);
+    END;
+
+    [Internal]
+    PROCEDURE ChangeSystemProfileDefaultRoleCenter@79(Profile@1000 : Record 2000000178);
+    VAR
+      SystemProfile@1001 : Record 2000000072;
+    BEGIN
+      IF Profile.Scope = Profile.Scope::System THEN BEGIN
+        SystemProfile.SETRANGE("Default Role Center",TRUE);
+        IF SystemProfile.FINDSET THEN
+          REPEAT
+            IF NOT (SystemProfile."Profile ID" = Profile."Profile ID") THEN BEGIN
+              SystemProfile."Default Role Center" := FALSE;
+              SystemProfile.MODIFY;
+            END;
+          UNTIL SystemProfile.NEXT = 0;
+      END;
+    END;
+
+    [External]
+    PROCEDURE ChangeTenantProfileDefaultRoleCenter@80(Profile@1001 : Record 2000000178);
+    VAR
+      TenantProfile@1000 : Record 2000000177;
+    BEGIN
+      TenantProfile.SETRANGE("Default Role Center",TRUE);
+      IF TenantProfile.FINDSET THEN
+        REPEAT
+          IF NOT ((TenantProfile."App ID" = Profile."App ID") AND
+                  (TenantProfile."Profile ID" = Profile."Profile ID") AND
+                  (Profile.Scope = Profile.Scope::Tenant))
+          THEN BEGIN
+            TenantProfile."Default Role Center" := FALSE;
+            TenantProfile.MODIFY;
+          END;
+        UNTIL TenantProfile.NEXT = 0;
     END;
 
     BEGIN

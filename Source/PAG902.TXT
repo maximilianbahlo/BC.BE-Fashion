@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.05;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,11 @@
     DataCaptionFields=No.;
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Kitting-Auftrag,Kit-Verkauf;
+                             ENU=kitting order,kit sale];
     CardPageID=Assembly Order;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen,Zeile;
+                                ENU=New,Process,Report,Posting,Line];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -106,7 +110,9 @@
                       RunObject=Page 900;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(No.);
-                      Image=ViewOrder }
+                      Promoted=Yes;
+                      Image=ViewOrder;
+                      PromotedCategory=Category5 }
       { 40      ;2   ;ActionGroup;
                       CaptionML=[DEU=Artikelverfügbarkeit nach;
                                  ENU=Item Availability by];
@@ -180,7 +186,7 @@
                       RunPageOnRec=Yes;
                       Promoted=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 5       ;2   ;Action    ;
                       Name=Dimensions;
                       AccessByPermission=TableData 348=R;
@@ -190,7 +196,9 @@
                       ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category5;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -204,7 +212,9 @@
                       ApplicationArea=#Assembly;
                       RunObject=Page 36;
                       RunPageLink=Parent Item No.=FIELD(Item No.);
-                      Image=AssemblyBOM }
+                      Promoted=Yes;
+                      Image=AssemblyBOM;
+                      PromotedCategory=Category5 }
       { 3       ;2   ;Action    ;
                       Name=Comments;
                       CaptionML=[DEU=Be&merkungen;
@@ -216,7 +226,9 @@
                       RunPageLink=Document Type=FIELD(Document Type),
                                   Document No.=FIELD(No.),
                                   Document Line No.=CONST(0);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category5 }
       { 19      ;    ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 26      ;1   ;ActionGroup;
@@ -277,7 +289,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  CODEUNIT.RUN(CODEUNIT::"Assembly-Post (Yes/No)",Rec);
                                END;
@@ -292,7 +304,7 @@
                       ApplicationArea=#Assembly;
                       Promoted=Yes;
                       Image=PostBatch;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  REPORT.RUNMODAL(REPORT::"Batch Post Assembly Orders",TRUE,TRUE,Rec);
                                  CurrPage.UPDATE(FALSE);
@@ -356,29 +368,11 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Item No." }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels voraussichtlich mit dem Montageauftrag montiert werden.;
                            ENU=Specifies how many units of the assembly item that you expect to assemble with the assembly order.];
                 ApplicationArea=#Assembly;
                 SourceExpr=Quantity }
-
-    { 5079200;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;2;Field     ;
-                SourceExpr=Size }
-
-    { 5079204;2;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 29  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
@@ -416,11 +410,13 @@
     { 1900383207;1;Part   ;
                 CaptionML=[DEU=RecordLinks;
                            ENU=RecordLinks];
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -432,9 +428,6 @@
       ItemAvailFormsMgt@1000 : Codeunit 353;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

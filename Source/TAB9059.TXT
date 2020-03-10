@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -44,11 +44,14 @@
     { 23  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Benutzer-ID-Filter;
                                                               ENU=User ID Filter] }
-    { 24  ;   ;Pending Tasks       ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("User Task" WHERE (Assigned To User Name=FIELD(User ID Filter),
-                                                                                        Percent Complete=FILTER(<>100)));
-                                                   CaptionML=[DEU=Ausstehende Aufgaben;
-                                                              ENU=Pending Tasks] }
+    { 25  ;   ;CDS Integration Errors;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Integration Synch. Job Errors");
+                                                   CaptionML=[DEU=CDS-Integrationsfehler;
+                                                              ENU=CDS Integration Errors] }
+    { 26  ;   ;Coupled Data Synch Errors;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("CRM Integration Record" WHERE (Skipped=CONST(Yes)));
+                                                   CaptionML=[DEU=Gekoppelte Datensynchronisierungsfehler;
+                                                              ENU=Coupled Data Synch Errors] }
   }
   KEYS
   {

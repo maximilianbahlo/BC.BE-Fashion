@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -75,6 +75,7 @@
         InsuranceReg.INIT;
         InsuranceReg."From Entry No." := NextEntryNo + 1;
         InsuranceReg."Creation Date" := TODAY;
+        InsuranceReg."Creation Time" := TIME;
         InsuranceReg."Source Code" := InsuranceJnlLine."Source Code";
         InsuranceReg."Journal Batch Name" := InsuranceJnlLine."Journal Batch Name";
         InsuranceReg."User ID" := USERID;

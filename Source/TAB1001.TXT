@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -84,7 +84,7 @@
                                                    CaptionML=[DEU=Projektaufgabennr.;
                                                               ENU=Job Task No.];
                                                    NotBlank=Yes }
-    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 3   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 4   ;   ;Job Task Type       ;Option        ;OnValidate=BEGIN
                                                                 IF (xRec."Job Task Type" = "Job Task Type"::Posting) AND
@@ -468,15 +468,15 @@
     END;
 
     [External]
-    PROCEDURE ApplyPurchaseLineFilters@4(VAR PurchLine@1000 : Record 39);
+    PROCEDURE ApplyPurchaseLineFilters@4(VAR PurchLine@1000 : Record 39;JobNo@1002 : Code[20];JobTaskNo@1001 : Code[20]);
     BEGIN
       PurchLine.SETCURRENTKEY("Document Type","Job No.","Job Task No.");
       PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
-      PurchLine.SETRANGE("Job No.","Job No.");
+      PurchLine.SETRANGE("Job No.",JobNo);
       IF "Job Task Type" IN ["Job Task Type"::Total,"Job Task Type"::"End-Total"] THEN
         PurchLine.SETFILTER("Job Task No.",Totaling)
       ELSE
-        PurchLine.SETRANGE("Job Task No.","Job Task No.");
+        PurchLine.SETRANGE("Job Task No.",JobTaskNo);
     END;
 
     BEGIN

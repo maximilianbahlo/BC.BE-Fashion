@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,29 @@
                                    RecRef.OPEN("Table ID");
                                    ConfigTemplateMgt.UpdateRecord(Rec,RecRef);
                                    ConfirmNewInstance(RecRef);
+                                 END;
+                               END;
+                                }
+      { 3       ;2   ;Action    ;
+                      Name=CopyConfigTemplate;
+                      CaptionML=[DEU=Konfigurationsvorlage kopieren;
+                                 ENU=Copy Config. Template];
+                      ToolTipML=[DEU=Kopiert alle Informationen aus der ausgewählten in die aktuelle Konfigurationsvorlage.;
+                                 ENU=Copies all information to the current configuration template from the selected one.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      OnAction=VAR
+                                 ConfigTemplateHeader@1001 : Record 8618;
+                                 ConfigTemplateList@1000 : Page 8620;
+                               BEGIN
+                                 ConfigTemplateHeader.SETFILTER(Code,'<>%1',Code);
+                                 ConfigTemplateList.LOOKUPMODE(TRUE);
+                                 ConfigTemplateList.SETTABLEVIEW(ConfigTemplateHeader);
+                                 IF ConfigTemplateList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   ConfigTemplateList.GETRECORD(ConfigTemplateHeader);
+                                   CopyConfigTemplate(ConfigTemplateHeader.Code);
                                  END;
                                END;
                                 }
@@ -89,11 +112,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

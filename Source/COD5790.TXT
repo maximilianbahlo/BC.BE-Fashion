@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -21,6 +21,9 @@
       ChangedAssemblyLine@1002 : Record 901;
       OldRecordExists@1000 : Boolean;
       ReqShipDate@1006 : Date;
+      AllFieldCalculated@1003 : Boolean;
+      PrevItemNo@1004 : Code[20];
+      PrevItemFilters@1005 : Text;
 
     [External]
     PROCEDURE QtyAvailabletoPromise@1(VAR Item@1000 : Record 27;VAR GrossRequirement@1001 : Decimal;VAR ScheduledReceipt@1002 : Decimal;AvailabilityDate@1003 : Date;PeriodType@1004 : 'Day,Week,Month,Quarter,Year';LookaheadDateFormula@1005 : DateFormula) AvailableToPromise : Decimal;
@@ -53,7 +56,7 @@
     VAR
       AvailableInventory@1001 : Decimal;
     BEGIN
-      Item.CALCFIELDS(Inventory,"Reserved Qty. on Inventory");
+      CalcAllItemFields(Item);
       AvailableInventory := Item.Inventory - Item."Reserved Qty. on Inventory";
       OnAfterCalcAvailableInventory(Item,AvailableInventory);
       EXIT(AvailableInventory);
@@ -62,18 +65,8 @@
     [External]
     PROCEDURE CalcGrossRequirement@4(VAR Item@1000 : Record 27) GrossRequirement : Decimal;
     BEGIN
+      CalcAllItemFields(Item);
       WITH Item DO BEGIN
-        CALCFIELDS(
-          "Scheduled Need (Qty.)",
-          "Planning Issues (Qty.)",
-          "Planning Transfer Ship. (Qty).",
-          "Qty. on Sales Order",
-          "Qty. on Service Order",
-          "Qty. on Job Order",
-          "Trans. Ord. Shipment (Qty.)",
-          "Qty. on Asm. Component",
-          "Qty. on Purch. Return");
-
         GrossRequirement :=
           "Scheduled Need (Qty.)" +
           "Planning Issues (Qty.)" +
@@ -94,16 +87,8 @@
     [External]
     PROCEDURE CalcReservedRequirement@12(VAR Item@1000 : Record 27) ReservedRequirement : Decimal;
     BEGIN
+      CalcAllItemFields(Item);
       WITH Item DO BEGIN
-        CALCFIELDS(
-          "Res. Qty. on Prod. Order Comp.",
-          "Reserved Qty. on Sales Orders",
-          "Res. Qty. on Service Orders",
-          "Res. Qty. on Job Order",
-          "Res. Qty. on Outbound Transfer",
-          "Res. Qty. on  Asm. Comp.",
-          "Res. Qty. on Purch. Returns");
-
         ReservedRequirement :=
           "Res. Qty. on Prod. Order Comp." +
           "Reserved Qty. on Sales Orders" +
@@ -122,16 +107,8 @@
     [External]
     PROCEDURE CalcScheduledReceipt@8(VAR Item@1000 : Record 27) ScheduledReceipt : Decimal;
     BEGIN
+      CalcAllItemFields(Item);
       WITH Item DO BEGIN
-        CALCFIELDS(
-          "Scheduled Receipt (Qty.)",
-          "Planned Order Receipt (Qty.)",
-          "Qty. on Purch. Order",
-          "Trans. Ord. Receipt (Qty.)",
-          "Qty. in Transit",
-          "Qty. on Assembly Order",
-          "Qty. on Sales Return");
-
         ScheduledReceipt :=
           "Scheduled Receipt (Qty.)" +
           "Planned Order Receipt (Qty.)" +
@@ -150,13 +127,9 @@
     [External]
     PROCEDURE CalcReservedReceipt@13(VAR Item@1000 : Record 27) ReservedReceipt : Decimal;
     BEGIN
-      WITH Item DO BEGIN
-        CALCFIELDS("Reserved Qty. on Prod. Order",
-          "Reserved Qty. on Purch. Orders",
-          "Res. Qty. on Inbound Transfer",
-          "Res. Qty. on Assembly Order",
-          "Res. Qty. on Sales Returns");
+      CalcAllItemFields(Item);
 
+      WITH Item DO BEGIN
         ReservedReceipt :=
           "Reserved Qty. on Prod. Order" +
           "Reserved Qty. on Purch. Orders" +
@@ -411,6 +384,7 @@
         UNTIL AvailabilityAtDate.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE GetLookAheadPeriodEndDate@45(LookaheadDateFormula@1000 : DateFormula;PeriodType@1002 : Option;StartDate@1003 : Date) : Date;
     VAR
       CalendarManagement@1001 : Codeunit 7600;
@@ -441,11 +415,13 @@
       ReqShipDate := OrderPromisingLine."Requested Shipment Date";
     END;
 
+    [External]
     PROCEDURE SetChangedSalesLine@27(SalesLine@1000 : Record 37);
     BEGIN
       ChangedSalesLine := SalesLine;
     END;
 
+    [External]
     PROCEDURE SetChangedAsmLine@20(AssemblyLine@1000 : Record 901);
     BEGIN
       ChangedAssemblyLine := AssemblyLine;
@@ -462,6 +438,48 @@
       ELSE
         SalesLine."Planned Shipment Date" := SalesLine.CalcPlannedShptDate(SalesLine.FIELDNO("Planned Delivery Date"));
       EXIT(SalesLine.CalcShipmentDate);
+    END;
+
+    LOCAL PROCEDURE CalcAllItemFields@33(VAR Item@1000 : Record 27);
+    BEGIN
+      IF AllFieldCalculated AND (PrevItemNo = Item."No.") AND (PrevItemFilters = Item.GETFILTERS) THEN
+        EXIT;
+
+      Item.CALCFIELDS(
+        Inventory,"Reserved Qty. on Inventory",
+        "Scheduled Need (Qty.)",
+        "Planning Issues (Qty.)",
+        "Planning Transfer Ship. (Qty).",
+        "Qty. on Sales Order",
+        "Qty. on Service Order",
+        "Qty. on Job Order",
+        "Trans. Ord. Shipment (Qty.)",
+        "Qty. on Asm. Component",
+        "Qty. on Purch. Return",
+        "Res. Qty. on Prod. Order Comp.",
+        "Reserved Qty. on Sales Orders",
+        "Res. Qty. on Service Orders",
+        "Res. Qty. on Job Order",
+        "Res. Qty. on Outbound Transfer",
+        "Res. Qty. on  Asm. Comp.",
+        "Res. Qty. on Purch. Returns");
+      // Max function parameters is 20, hence split in 2
+      Item.CALCFIELDS(
+        "Scheduled Receipt (Qty.)",
+        "Planned Order Receipt (Qty.)",
+        "Qty. on Purch. Order",
+        "Trans. Ord. Receipt (Qty.)",
+        "Qty. in Transit",
+        "Qty. on Assembly Order",
+        "Qty. on Sales Return",
+        "Reserved Qty. on Purch. Orders",
+        "Res. Qty. on Inbound Transfer",
+        "Res. Qty. on Assembly Order",
+        "Res. Qty. on Sales Returns");
+
+      AllFieldCalculated := TRUE;
+      PrevItemNo := Item."No.";
+      PrevItemFilters := Item.GETFILTERS;
     END;
 
     LOCAL PROCEDURE UpdateSchedRcptAvail@14(VAR AvailabilityAtDate@1000 : Record 390;VAR Item@1001 : Record 27);

@@ -2,12 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 2160=rimd;
     OnRun=VAR
             GraphMailSetup@1000 : Record 407;
           BEGIN
@@ -37,6 +38,7 @@
       Err403Msg@1013 : TextConst '@@@={Locked};DEU=(403) Forbidden;ENU=(403) Forbidden';
       Err413Msg@1010 : TextConst '@@@={Locked};DEU=(413) Request Entity Too Large;ENU=(413) Request Entity Too Large';
 
+    [Internal]
     PROCEDURE PrepareMessage@1(TempEmailItem@1000 : TEMPORARY Record 9500) : Text;
     VAR
       JSONManagement@1004 : Codeunit 5459;
@@ -115,6 +117,7 @@
       EXIT(JSONManagement.WriteObjectToString);
     END;
 
+    [Internal]
     PROCEDURE SetupGraph@4(ShowSetup@1000 : Boolean) : Boolean;
     VAR
       GraphMailSetup@1001 : Record 407;
@@ -133,6 +136,7 @@
       EXIT(IsEnabled);
     END;
 
+    [Internal]
     PROCEDURE SendMail@13(TempEmailItem@1000 : TEMPORARY Record 9500) : Boolean;
     BEGIN
       EXIT(SendMailWithRetry(TempEmailItem,0));
@@ -141,14 +145,14 @@
     LOCAL PROCEDURE SendMailWithRetry@20(TempEmailItem@1000 : TEMPORARY Record 9500;RetryCount@1003 : Integer) MailSent : Boolean;
     VAR
       GraphMailSetup@1002 : Record 407;
-      RefreshToken@1001 : Text;
+      TokenCacheState@1001 : Text;
     BEGIN
       IF RetryCount > 2 THEN BEGIN
         SENDTRACETAG('00001TY',GraphMailCategoryTxt,VERBOSITY::Error,RetryExceededMsg,DATACLASSIFICATION::SystemMetadata);
         EXIT;
       END;
 
-      MailSent := TrySendMail(TempEmailItem,RefreshToken);
+      MailSent := TrySendMail(TempEmailItem,TokenCacheState);
 
       IF NOT MailSent THEN BEGIN
         LastErrorMsg := GETLASTERRORTEXT;
@@ -162,20 +166,22 @@
       END;
 
       IF GraphMailSetup.GET THEN BEGIN
-        GraphMailSetup.SetRefreshToken(RefreshToken);
+        GraphMailSetup.SetRefreshToken(TokenCacheState);
         IF GraphMailSetup.MODIFY THEN;
       END;
     END;
 
     [TryFunction]
-    PROCEDURE TrySendMail@2(TempEmailItem@1000 : TEMPORARY Record 9500;VAR RefreshToken@1002 : Text);
+    [Internal]
+    PROCEDURE TrySendMail@2(TempEmailItem@1000 : TEMPORARY Record 9500;VAR TokenCacheState@1002 : Text);
     VAR
       GraphMailSetup@1001 : Record 407;
     BEGIN
       GraphMailSetup.GET;
-      GraphMailSetup.SendMail(TempEmailItem,RefreshToken);
+      GraphMailSetup.SendMail(TempEmailItem,TokenCacheState);
     END;
 
+    [External]
     PROCEDURE GetGraphError@10() : Text;
     VAR
       IdentityManagement@1000 : Codeunit 9801;
@@ -195,6 +201,7 @@
       EXIT(LastErrorMsg);
     END;
 
+    [External]
     PROCEDURE GetGraphDomain@14() : Text;
     VAR
       EnvironmentMgt@1000 : Codeunit 9005;
@@ -213,6 +220,7 @@
       EXIT(Domain);
     END;
 
+    [External]
     PROCEDURE GetTestMessageBody@6() : Text;
     VAR
       User@1000 : Record 2000000120;
@@ -238,6 +246,9 @@
       IF GraphMailSetup."Sender Email" = '' THEN
         EXIT(FALSE);
 
+      IF GraphMailSetup."Sender AAD ID" = '' THEN
+        EXIT(FALSE);
+
       IF NOT GraphMailSetup."Refresh Code".HASVALUE THEN
         EXIT(FALSE);
 
@@ -247,6 +258,7 @@
       EXIT(TRUE);
     END;
 
+    [Internal]
     PROCEDURE HasConfiguration@15() : Boolean;
     VAR
       AzureKeyVaultManagement@1000 : Codeunit 2200;
@@ -412,8 +424,9 @@
       GraphMailSetup@1000 : Record 407;
       CalendarEvent@1002 : Record 2160;
       CalendarEventMangement@1001 : Codeunit 2160;
+      ClientTypeManagement@1003 : Codeunit 4030;
     BEGIN
-      IF CURRENTCLIENTTYPE = CLIENTTYPE::Background THEN
+      IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Background THEN
         EXIT;
 
       IF NOT CalendarEvent.WRITEPERMISSION THEN

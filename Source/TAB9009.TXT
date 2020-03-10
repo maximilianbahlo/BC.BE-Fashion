@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Berechtigungssatzpuffer;
                ENU=Permission Set Buffer];
   }
@@ -51,6 +52,7 @@
     VAR
       IsTempErr@1000 : TextConst '@@@=%1 table caption;DEU=%1 sollte nur als temporärer Datensatz verwendet werden.;ENU=%1 should only be used as a temperory record.';
 
+    [External]
     PROCEDURE SetType@7();
     BEGIN
       Type := GetType(Scope,"App ID");
@@ -69,24 +71,34 @@
       END;
     END;
 
+    [External]
     PROCEDURE FillRecordBuffer@4();
     VAR
       AggregatePermissionSet@1000 : Record 2000000167;
+      RoleIDFilter@1001 : Text;
     BEGIN
       IF NOT ISTEMPORARY THEN
         ERROR(IsTempErr,TABLECAPTION);
 
+      RoleIDFilter := GETFILTER("Role ID");
+      SETRANGE("Role ID");
       DELETEALL;
+      IF RoleIDFilter <> '' THEN
+        SETFILTER("Role ID",RoleIDFilter);
+
       IF AggregatePermissionSet.FINDSET THEN
         REPEAT
-          INIT;
-          "App ID" := AggregatePermissionSet."App ID";
-          "Role ID" := AggregatePermissionSet."Role ID";
-          Name := AggregatePermissionSet.Name;
-          "App Name" := AggregatePermissionSet."App Name";
-          Scope := AggregatePermissionSet.Scope;
-          SetType;
-          INSERT;
+          // do not show permission sets for hidden extensions
+          IF STRPOS(UPPERCASE(AggregatePermissionSet."App Name"),UPPERCASE('_Exclude_')) <> 1 THEN BEGIN
+            INIT;
+            "App ID" := AggregatePermissionSet."App ID";
+            "Role ID" := AggregatePermissionSet."Role ID";
+            Name := AggregatePermissionSet.Name;
+            "App Name" := AggregatePermissionSet."App Name";
+            Scope := AggregatePermissionSet.Scope;
+            SetType;
+            INSERT;
+          END;
         UNTIL AggregatePermissionSet.NEXT = 0;
     END;
 

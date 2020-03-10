@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDE13.01;
+    Version List=NAVW114.00,NAVDE14.00;
   }
   PROPERTIES
   {
@@ -156,8 +156,6 @@
                              ENU=File Version];
                   ToolTipML=[DEU=Gibt die Dateiversion an. Weitere Informationen finden Sie unter "https://www.elsteronline.de/hilfe/eop/private/formulare/leitfaden/zm_import.html".;
                              ENU=Specifies the file version. For more information, see https://www.elsteronline.de/hilfe/eop/private/formulare/leitfaden/zm_import.html];
-                  OptionCaptionML=[DEU=Dateiversion (Elster online);
-                                   ENU=File version (Elster online)];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=FileVersion }
 

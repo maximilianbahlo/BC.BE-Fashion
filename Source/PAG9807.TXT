@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -292,7 +292,7 @@
                            END;
 
                 OnAssistEdit=VAR
-                               DSOP@1000 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
+                               DSOP@1000 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
                                result@1001 : Text;
                              BEGIN
                                DSOP := DSOP.DSObjectPickerWrapper;
@@ -475,10 +475,12 @@
                 ContainerType=FactBoxArea }
 
     { 17  ;1   ;Part      ;
+                ApplicationArea=#Notes;
                 PartType=System;
                 SystemPartID=Notes }
 
     { 18  ;1   ;Part      ;
+                ApplicationArea=#RecordLinks;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
@@ -488,7 +490,7 @@
     VAR
       UserSecID@1007 : Record 2000000120;
       IdentityManagement@1011 : Codeunit 9801;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       WindowsUserName@1000 : Text[208];
       Text001@1003 : TextConst 'DEU=Das Konto ''%1'' ist kein gültiges Windows-Konto.;ENU=The account %1 is not a valid Windows account.';
       Text002@1002 : TextConst 'DEU=Das Konto ''%1'' ist bereits vorhanden.;ENU=The account %1 already exists.';

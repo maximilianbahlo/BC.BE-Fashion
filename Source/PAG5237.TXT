@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     SourceTable=Table5222;
     PageType=List;
     UsageCategory=History;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Posten;
+                                ENU=New,Process,Report,Entry];
     ActionList=ACTIONS
     {
       { 22      ;0   ;ActionContainer;
@@ -36,7 +38,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Approve;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       Scope=Repeater }
       { 17      ;2   ;Action    ;
                       AccessByPermission=TableData 348=R;
@@ -46,7 +48,9 @@
                       ToolTipML=[DEU=Dimensionen anzeigen oder bearbeiten, z. B. einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
                                  ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
                       ApplicationArea=#Dimensions;
+                      Promoted=Yes;
                       Image=Dimensions;
+                      PromotedCategory=Category4;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  ShowDimensions;
@@ -66,7 +70,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=View;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       Scope=Repeater }
       { 30      ;2   ;Action    ;
                       Name=Navigate;
@@ -78,7 +82,7 @@
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Navigate;
-                      PromotedCategory=Process;
+                      PromotedCategory=Category4;
                       OnAction=VAR
                                  Navigate@1000 : Page 344;
                                BEGIN
@@ -170,7 +174,9 @@
                       ToolTipML=[DEU=Stornieren Sie einen fehlerhaften Mitarbeiter-Sachkontoeintrag.;
                                  ENU=Reverse an erroneous employee ledger entry.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=ReverseRegister;
+                      PromotedCategory=Process;
                       Scope=Repeater;
                       OnAction=VAR
                                  ReversalEntry@1000 : Record 179;

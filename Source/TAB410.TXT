@@ -2,12 +2,22 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
+    OnInsert=BEGIN
+               IF Indentation < 0 THEN
+                 Indentation := 0;
+             END;
+
+    OnModify=BEGIN
+               IF Indentation < 0 THEN
+                 Indentation := 0;
+             END;
+
     CaptionML=[DEU=IC-Sachkonto;
                ENU=IC G/L Account];
     LookupPageID=Page607;
@@ -17,7 +27,7 @@
     { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
                                                               ENU=No.];
                                                    NotBlank=Yes }
-    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 2   ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
                                                               ENU=Name] }
     { 3   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
                                                               ENU=Account Type];
@@ -34,8 +44,14 @@
     { 6   ;   ;Map-to G/L Acc. No. ;Code20        ;TableRelation="G/L Account".No.;
                                                    CaptionML=[DEU=Zuordnen zu Sachkontonr.;
                                                               ENU=Map-to G/L Acc. No.] }
-    { 7   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
-                                                              ENU=Indentation] }
+    { 7   ;   ;Indentation         ;Integer       ;OnValidate=BEGIN
+                                                                IF Indentation < 0 THEN
+                                                                  Indentation := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation];
+                                                   MinValue=0 }
   }
   KEYS
   {

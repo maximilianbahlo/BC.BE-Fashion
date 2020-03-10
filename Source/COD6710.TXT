@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Permissions=TableData 6710=rimd,
                 TableData 6711=rimd,
-                TableData 6712=rimd;
+                TableData 6712=rimd,
+                TableData 2000000168=r;
     OnRun=BEGIN
           END;
 
@@ -20,8 +21,8 @@
     VAR
       ODataWizardTxt@1000 : TextConst 'DEU=Berichtdaten einrichten;ENU=Set Up Reporting Data';
       TypeHelper@1064 : Codeunit 10;
-      WorksheetWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
-      WorkbookWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
+      WorksheetWriter@1014 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
+      WorkbookWriter@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
       ODataProtocolVersion@1001 : 'V3,V4';
       BalanceSheetHeadingTxt@1005 : TextConst 'DEU=Kontenplan;ENU=Balance Sheet';
       BalanceSheetNameTxt@1012 : TextConst '@@@={Locked};DEU=BalanceSheet;ENU=BalanceSheet';
@@ -113,6 +114,7 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE GenerateODataV3FilterText@33(ServiceNameParam@1000 : Text;ObjectTypeParam@1003 : ',,,,,Codeunit,,,Page,Query';VAR FilterTextParam@1001 : Text);
     BEGIN
       ODataProtocolVersion := ODataProtocolVersion::V3;
@@ -122,6 +124,7 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE GenerateODataV4FilterText@26(ServiceNameParam@1000 : Text;ObjectTypeParam@1003 : ',,,,,Codeunit,,,Page,Query';VAR FilterTextParam@1001 : Text);
     BEGIN
       ODataProtocolVersion := ODataProtocolVersion::V4;
@@ -206,7 +209,7 @@
     LOCAL PROCEDURE CombineFiltersFromTables@41(VAR TenantWebService@1001 : Record 2000000168;TableItemFilterTextDictionaryParam@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.Dictionary`2";ODataClientType@1023 : ClientType) : Text;
     VAR
       KeyValuePair@1013 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.KeyValuePair`2";
-      ODataFilterGenerator@1005 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.ODataFilterGenerator";
+      ODataFilterGenerator@1005 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.ODataFilterGenerator";
       Filter@1021 : Text;
       Conjunction@1022 : Text;
       DataItemFilterText@1002 : Text;
@@ -356,16 +359,8 @@
 
     [External]
     PROCEDURE ConvertNavFieldNameToOdataName@10(NavFieldName@1000 : Text) : Text;
-    VAR
-      i@1001 : Integer;
     BEGIN
-      i := STRPOS(NavFieldName,'%');
-      IF i > 0 THEN
-        NavFieldName := INSSTR(NavFieldName,'Percent',i);
-      NavFieldName := DELCHR(NavFieldName,'=','(.)<>%');
-      NavFieldName := CONVERTSTR(NavFieldName,' ,:;?&"/-','_________');
-      NavFieldName := RemoveTrailingUnderscore(NavFieldName);
-      EXIT(NavFieldName);
+      EXIT(ExternalizeODataObjectName(NavFieldName));
     END;
 
     PROCEDURE GetColumnsFromFilter@4(VAR TenantWebService@1004 : Record 2000000168;FilterText@1000 : Text;VAR ColumnList@1001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1");
@@ -431,12 +426,14 @@
       OnEditInExcel(PageCaption,Filter);
     END;
 
+    [External]
     PROCEDURE EditWorksheetInExcel@36(PageCaption@1000 : Text[240];PageId@1001 : Text;Filter@1002 : Text);
     BEGIN
       CreateWorksheetWebService(PageCaption,PageId);
       OnEditInExcel(PageCaption,Filter);
     END;
 
+    [Internal]
     PROCEDURE GenerateExcelWorkBook@37(ObjectTypeParm@1000 : ',,,,,Codeunit,,,Page,Query';ServiceNameParm@1001 : Text;ShowDialogParm@1003 : Boolean);
     VAR
       TenantWebService@1002 : Record 2000000168;
@@ -451,6 +448,7 @@
       GenerateExcelWorkBookWithColumns(ObjectTypeParm,ServiceNameParm,ShowDialogParm,TenantWebServiceColumns)
     END;
 
+    [Internal]
     PROCEDURE GenerateExcelWorkBookWithColumns@24(ObjectTypeParm@1000 : ',,,,,Codeunit,,,Page,Query';ServiceNameParm@1001 : Text;ShowDialogParm@1003 : Boolean;VAR TenantWebServiceColumns@1006 : Record 6711);
     VAR
       TenantWebService@1002 : Record 2000000168;
@@ -474,6 +472,7 @@
       FileManagement.BLOBExport(TempBlob,FileName,ShowDialogParm);
     END;
 
+    [Internal]
     PROCEDURE GenerateExcelTemplateWorkBook@39(ObjectTypeParm@1002 : ',,,,,Codeunit,,,Page,Query';ServiceNameParm@1001 : Text[50];ShowDialogParm@1000 : Boolean;StatementType@1012 : 'BalanceSheet,SummaryTrialBalance,CashFlowStatement,StatementOfRetainedEarnings,AgedAccountsReceivable,AgedAccountsPayable,IncomeStatement');
     VAR
       TenantWebService@1009 : Record 2000000168;
@@ -549,18 +548,22 @@
       FileManagement.BLOBExport(TempBlob,FileName,ShowDialogParm);
     END;
 
-    [TryFunction]
     LOCAL PROCEDURE GetConjunctionString@48(VAR localFilterSegments@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";VAR ConjunctionStringParam@1001 : Text;VAR IndexParam@1002 : Integer);
     BEGIN
-      ConjunctionStringParam := localFilterSegments.GetValue(IndexParam);
-      IndexParam += 1;
+      IF IndexParam < localFilterSegments.Length THEN BEGIN
+        ConjunctionStringParam := localFilterSegments.GetValue(IndexParam);
+        IndexParam += 1;
+      END ELSE
+        ConjunctionStringParam := '';
     END;
 
-    [TryFunction]
     LOCAL PROCEDURE GetNextFieldString@23(VAR localFilterSegments@1000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";VAR NextFieldStringParam@1001 : Text;VAR IndexParam@1002 : Integer);
     BEGIN
-      NextFieldStringParam := localFilterSegments.GetValue(IndexParam);
-      IndexParam += 1;
+      IF IndexParam < localFilterSegments.Length THEN BEGIN
+        NextFieldStringParam := localFilterSegments.GetValue(IndexParam);
+        IndexParam += 1;
+      END ELSE
+        NextFieldStringParam := '';
     END;
 
     LOCAL PROCEDURE TrimFilterClause@22(VAR FilterClauseParam@1000 : Text);
@@ -685,7 +688,7 @@
       DataEntityExportInfoParam.RefreshOnOpen := TRUE;
       DataEntityExportInfoParam.Headers.Add('Company',TenantWebService.CURRENTCOMPANY);
       DataEntityInfo := DataEntityInfo.DataEntityInfo;
-      ServiceName := ExternalizeName(TenantWebService."Service Name");
+      ServiceName := ExternalizeODataObjectName(TenantWebService."Service Name");
       DataEntityInfo.Name := ServiceName;
       DataEntityInfo.PublicName := ServiceName;
       DataEntityExportInfoParam.Entities.Add(DataEntityInfo);
@@ -776,11 +779,9 @@
 
             TrimPos := STRPOS(FilterClause,ValueString) + STRLEN(ValueString) + NumberOfCharsTrimmed;
 
-            IF NOT GetConjunctionString(FilterSegments,ConjunctionString,Index) THEN
-              ConjunctionString := '';
+            GetConjunctionString(FilterSegments,ConjunctionString,Index);
 
-            IF NOT GetNextFieldString(FilterSegments,NextFieldString,Index) THEN
-              NextFieldString := '';
+            GetNextFieldString(FilterSegments,NextFieldString,Index);
 
             TrimPos := TrimPos + STRLEN(ConjunctionString) + STRLEN(NextFieldString);
 
@@ -917,7 +918,6 @@
     VAR
       FieldsTable@1014 : Record 2000000041;
       PageControlField@1019 : Record 2000000192;
-      ODataUtility@1018 : Codeunit 6710;
       FieldNameText@1015 : Text;
     BEGIN
       PageControlField.SETRANGE(PageNo,TenantWebService."Object ID");
@@ -930,7 +930,7 @@
               EXIT;
 
             // Convert to OData compatible name.
-            FieldNameText := ODataUtility.ConvertNavFieldNameToOdataName(PageControlField.ControlName);
+            FieldNameText := ConvertNavFieldNameToOdataName(PageControlField.ControlName);
             ColumnDictionary.Add(FieldsTable."No.",FieldNameText);
           END;
         UNTIL PageControlField.NEXT = 0;
@@ -1032,37 +1032,37 @@
       GetEndPointAndCreateWorkbook(ServiceName,ODataFilter);
     END;
 
-    LOCAL PROCEDURE ExternalizeName@45(Name@1000 : Text) : Text;
-    BEGIN
-      // Service names are externalized by replacing some special characters with '_'
-      // We should do the same here
-      Name := CONVERTSTR(Name,' ','_');
-      Name := CONVERTSTR(Name,'\','_');
-      Name := CONVERTSTR(Name,'/','_');
-      Name := CONVERTSTR(Name,'''','_');
-      Name := CONVERTSTR(Name,'"','_');
-      Name := CONVERTSTR(Name,'.','_');
-      Name := CONVERTSTR(Name,'(','_');
-      Name := CONVERTSTR(Name,')','_');
-      Name := CONVERTSTR(Name,'-','_');
-      Name := CONVERTSTR(Name,':','_');
-
-      Name := RemoveDoubleUnderscore(Name);
-      Name := RemoveTrailingUnderscore(Name);
-
-      EXIT(Name);
-    END;
-
-    LOCAL PROCEDURE RemoveDoubleUnderscore@29(Input@1000 : Text) : Text;
+    PROCEDURE ExternalizeODataObjectName@45(Name@1000 : Text) ConvertedName : Text;
     VAR
-      UnderscorePos@1001 : Integer;
+      CurrentPosition@1001 : Integer;
     BEGIN
-      WHILE STRPOS(Input,'__') <> 0 DO BEGIN
-        UnderscorePos := STRPOS(Input,'__');
-        Input := DELSTR(Input,UnderscorePos,2);
-        Input := INSSTR(Input,'_',UnderscorePos);
+      ConvertedName := Name;
+
+      // Mimics the behavior of the compiler when converting a field or web service name to OData.
+      CurrentPosition := STRPOS(ConvertedName,'%');
+      WHILE CurrentPosition > 0 DO BEGIN
+        ConvertedName := DELSTR(ConvertedName,CurrentPosition,1);
+        ConvertedName := INSSTR(ConvertedName,'Percent',CurrentPosition);
+        CurrentPosition := STRPOS(ConvertedName,'%');
       END;
-      EXIT(Input);
+
+      CurrentPosition := 1;
+
+      WHILE CurrentPosition <= STRLEN(ConvertedName) DO BEGIN
+        IF ConvertedName[CurrentPosition] IN [' ','\','/','''','"','.','(',')','-',':'] THEN
+          IF CurrentPosition > 1 THEN BEGIN
+            IF ConvertedName[CurrentPosition - 1] = '_' THEN BEGIN
+              ConvertedName := DELSTR(ConvertedName,CurrentPosition,1);
+              CurrentPosition -= 1;
+            END ELSE
+              ConvertedName[CurrentPosition] := '_';
+          END ELSE
+            ConvertedName[CurrentPosition] := '_';
+
+        CurrentPosition += 1;
+      END;
+
+      ConvertedName := RemoveTrailingUnderscore(ConvertedName);
     END;
 
     LOCAL PROCEDURE RemoveTrailingUnderscore@46(Input@1000 : Text) : Text;
@@ -1076,7 +1076,6 @@
     VAR
       TenantWebServiceColumns@1001 : Record 6711;
       FieldTable@1004 : Record 2000000041;
-      ODataUtility@1005 : Codeunit 6710;
       FieldNameConverted@1006 : Text;
     BEGIN
       TenantWebServiceColumns.INIT;
@@ -1087,17 +1086,16 @@
       TenantWebServiceColumns.Include := TRUE;
 
       IF FieldTable.GET(DataItem,FieldNumber) THEN
-        FieldNameConverted := ODataUtility.ConvertNavFieldNameToOdataName(FieldTable.FieldName);
+        FieldNameConverted := ConvertNavFieldNameToOdataName(FieldTable.FieldName);
 
       TenantWebServiceColumns."Field Name" := COPYSTR(FieldNameConverted,1,250);
       TenantWebServiceColumns.INSERT;
     END;
 
-    [External]
-    PROCEDURE CreateTenantWebServiceColumnForQuery@16(TenantWebServiceRecordId@1002 : RecordID;FieldNumber@1001 : Integer;DataItem@1000 : Integer;MetaData@1007 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader");
+    PROCEDURE CreateTenantWebServiceColumnForQuery@16(TenantWebServiceRecordId@1002 : RecordID;FieldNumber@1001 : Integer;DataItem@1000 : Integer;MetaData@1007 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader");
     VAR
       TenantWebServiceColumns@1006 : Record 6711;
-      queryField@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryFields";
+      queryField@1004 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryFields";
       FieldNameConverted@1003 : Text;
       i@1009 : Integer;
     BEGIN
@@ -1108,11 +1106,12 @@
       TenantWebServiceColumns.TenantWebServiceID := TenantWebServiceRecordId;
       TenantWebServiceColumns.Include := TRUE;
 
-      FOR i := 0 TO MetaData.Fields.Count - 1 DO BEGIN
-        queryField := MetaData.Fields.Item(i);
-        IF (queryField.FieldNo = FieldNumber) AND (queryField.TableNo = DataItem) THEN
-          FieldNameConverted := queryField.FieldName;
-      END;
+      IF NOT ISNULL(MetaData) THEN
+        FOR i := 0 TO MetaData.Fields.Count - 1 DO BEGIN
+          queryField := MetaData.Fields.Item(i);
+          IF (queryField.FieldNo = FieldNumber) AND (queryField.TableNo = DataItem) THEN
+            FieldNameConverted := queryField.FieldName;
+        END;
 
       TenantWebServiceColumns."Field Name" := COPYSTR(FieldNameConverted,1,250);
       TenantWebServiceColumns.INSERT;
@@ -1271,8 +1270,7 @@
       WorksheetWriter.UpdateTableColumnHeader('CashFlowTable',NetChangeStaticTxt,NetChangeTxt);
     END;
 
-    [External]
-    PROCEDURE GetTenantWebServiceMetadata@7(TenantWebService@1005 : Record 2000000168;VAR TenantWebServiceMetadata@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader");
+    PROCEDURE GetTenantWebServiceMetadata@7(TenantWebService@1005 : Record 2000000168;VAR TenantWebServiceMetadata@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.QueryMetadataReader");
     VAR
       ObjectMetadata@1003 : Record 2000000071;
       inStream@1002 : InStream;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -77,6 +77,8 @@
                                                                                   EVALUATE(OnlyLicenseVar,onlyLicenseTxt);
                                                                                 END;
                                                                                  }
+
+    { [{10F9FDAF-E4A7-458C-A46B-B6A53E9FC542}];2 ;licenseGroup        ;Element ;Text     }
 
   }
   EVENTS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,6 +16,8 @@
     SourceTableView=SORTING(Sorting Order);
     PageType=List;
     UsageCategory=Lists;
+    AdditionalSearchTermsML=[DEU=Kostenrechnungsverteilungsobjekte;
+                             ENU=cost accounting allocation objects];
     CardPageID=Cost Object Card;
     OnAfterGetRecord=BEGIN
                        NameIndent := 0;

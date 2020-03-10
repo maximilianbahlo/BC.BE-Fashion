@@ -1,0 +1,252 @@
+﻿OBJECT Table 5880 Pstd. Phys. Invt. Order Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PstdExpPhysInvtTrack@1000 : Record 5887;
+             BEGIN
+               PstdExpPhysInvtTrack.RESET;
+               PstdExpPhysInvtTrack.SETRANGE("Order No","Document No.");
+               PstdExpPhysInvtTrack.SETRANGE("Order Line No.","Line No.");
+               PstdExpPhysInvtTrack.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Geb. Inventurauftragszeile;
+               ENU=Pstd. Phys. Invt. Order Line];
+    LookupPageID=Page5886;
+    DrillDownPageID=Page5886;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Pstd. Phys. Invt. Order Hdr";
+                                                   CaptionML=[DEU=Belegnummer;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Line No.] }
+    { 12  ;   ;On Recording Lines  ;Boolean       ;CaptionML=[DEU=In Erfassungszeilen;
+                                                              ENU=On Recording Lines];
+                                                   Editable=No }
+    { 20  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnummer;
+                                                              ENU=Item No.] }
+    { 21  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 22  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 23  ;   ;Bin Code            ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
+                                                   CaptionML=[DEU=Lagerplatzcode;
+                                                              ENU=Bin Code] }
+    { 30  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 31  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 32  ;   ;Unit of Measure     ;Text50        ;CaptionML=[DEU=Maßeinheit;
+                                                              ENU=Unit of Measure] }
+    { 40  ;   ;Base Unit of Measure Code;Code10   ;TableRelation="Unit of Measure";
+                                                   CaptionML=[DEU=Basiseinheitencode;
+                                                              ENU=Base Unit of Measure Code];
+                                                   Editable=No }
+    { 50  ;   ;Qty. Expected (Base);Decimal       ;CaptionML=[DEU=Erwartete Menge (Basis);
+                                                              ENU=Qty. Expected (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 51  ;   ;Qty. Exp. Calculated;Boolean       ;CaptionML=[DEU=Berechnete erw. Menge;
+                                                              ENU=Qty. Exp. Calculated];
+                                                   Editable=No }
+    { 52  ;   ;Qty. Exp. Item Tracking (Base);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Pstd. Exp. Phys. Invt. Track"."Quantity (Base)" WHERE (Order No=FIELD(Document No.),
+                                                                                                                           Order Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Erwartete Menge Artikelverfolgung (Basis);
+                                                              ENU=Qty. Exp. Item Tracking (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 53  ;   ;Use Item Tracking   ;Boolean       ;CaptionML=[DEU=Artikelverfolgung verwenden;
+                                                              ENU=Use Item Tracking] }
+    { 55  ;   ;Last Item Ledger Entry No.;Integer ;TableRelation="Item Ledger Entry";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Letzte Artikelposten Lfd. Nr.;
+                                                              ENU=Last Item Ledger Entry No.];
+                                                   Editable=No }
+    { 60  ;   ;Unit Amount         ;Decimal       ;CaptionML=[DEU=Stückpreis;
+                                                              ENU=Unit Amount];
+                                                   AutoFormatType=2 }
+    { 62  ;   ;Unit Cost           ;Decimal       ;CaptionML=[DEU=Einstandspreis;
+                                                              ENU=Unit Cost];
+                                                   AutoFormatType=2 }
+    { 70  ;   ;No. Finished Rec.-Lines;Integer    ;CaptionML=[DEU=Anzahl beendete Erfassungszeilen;
+                                                              ENU=No. Finished Rec.-Lines];
+                                                   Editable=No }
+    { 71  ;   ;Qty. Recorded (Base);Decimal       ;CaptionML=[DEU=Erfasste Menge (Basis);
+                                                              ENU=Qty. Recorded (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 72  ;   ;Quantity (Base)     ;Decimal       ;CaptionML=[DEU=Menge (Basis);
+                                                              ENU=Quantity (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 73  ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=" ,Zugang,Abgang";
+                                                                    ENU=" ,Positive Adjmt.,Negative Adjmt."];
+                                                   OptionString=[ ,Positive Adjmt.,Negative Adjmt.];
+                                                   Editable=No }
+    { 74  ;   ;Pos. Qty. (Base)    ;Decimal       ;CaptionML=[DEU=Positive Menge (Basis);
+                                                              ENU=Pos. Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 75  ;   ;Neg. Qty. (Base)    ;Decimal       ;CaptionML=[DEU=Negative Menge (Basis);
+                                                              ENU=Neg. Qty. (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 76  ;   ;Without Difference  ;Boolean       ;CaptionML=[DEU=Ohne Differenz;
+                                                              ENU=Without Difference];
+                                                   Editable=No }
+    { 80  ;   ;Recorded Without Order;Boolean     ;CaptionML=[DEU=Ohne Auftrag erfasst;
+                                                              ENU=Recorded Without Order];
+                                                   Editable=No }
+    { 90  ;   ;Shortcut Dimension 1 Code;Code20   ;OnLookup=BEGIN
+                                                              DimManagement.LookupDimValueCode(1,"Shortcut Dimension 1 Code");
+                                                            END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 91  ;   ;Shortcut Dimension 2 Code;Code20   ;OnLookup=BEGIN
+                                                              DimManagement.LookupDimValueCode(2,"Shortcut Dimension 2 Code");
+                                                            END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 100 ;   ;Shelf No.           ;Code10        ;CaptionML=[DEU=Regalnr.;
+                                                              ENU=Shelf No.] }
+    { 110 ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 111 ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 112 ;   ;Inventory Posting Group;Code20     ;TableRelation="Inventory Posting Group";
+                                                   CaptionML=[DEU=Lagerbuchungsgruppe;
+                                                              ENU=Inventory Posting Group] }
+    { 130 ;   ;Intern Item Track. Pos. Qut.;Integer;
+                                                   CaptionML=[DEU=Intern Art.-Verfolg. Pos. Menge;
+                                                              ENU=Intern Item Track. Pos. Qut.];
+                                                   Editable=No }
+    { 131 ;   ;Intern Item Track. Neg. Qut.;Integer;
+                                                   CaptionML=[DEU=Intern Art.-Verfolg. Neg. Menge;
+                                                              ENU=Intern Item Track. Neg. Qut.] }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 5704;   ;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Objektkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 7380;   ;Phys Invt Counting Period Code;Code10;
+                                                   TableRelation="Phys. Invt. Counting Period";
+                                                   CaptionML=[DEU=Inventurhäufigkeitscode;
+                                                              ENU=Phys Invt Counting Period Code];
+                                                   Editable=No }
+    { 7381;   ;Phys Invt Counting Period Type;Option;
+                                                   CaptionML=[DEU=Inventurhäufigk.-Codeherkunft;
+                                                              ENU=Phys Invt Counting Period Type];
+                                                   OptionCaptionML=[DEU=" ,Artikel,Lagerhaltungsdaten";
+                                                                    ENU=" ,Item,SKU"];
+                                                   OptionString=[ ,Item,SKU];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Document No.,Entry Type,Without Difference }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      DimManagement@1002 : Codeunit 408;
+
+    [External]
+    PROCEDURE EmptyLine@1() : Boolean;
+    BEGIN
+      EXIT(
+        ("Item No." = '') AND
+        ("Variant Code" = '') AND
+        ("Location Code" = '') AND
+        ("Bin Code" = '') );
+    END;
+
+    [External]
+    PROCEDURE ShowDimensions@2();
+    BEGIN
+      DimManagement.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2 %3',TABLECAPTION,"Document No.","Line No."));
+    END;
+
+    [External]
+    PROCEDURE ShowPostPhysInvtRecordingLines@3();
+    VAR
+      PstdPhysInvtRecordLine@1000 : Record 5882;
+    BEGIN
+      IF EmptyLine THEN
+        EXIT;
+
+      TESTFIELD("Item No.");
+
+      PstdPhysInvtRecordLine.RESET;
+      PstdPhysInvtRecordLine.SETCURRENTKEY("Order No.","Order Line No.");
+      PstdPhysInvtRecordLine.SETRANGE("Order No.","Document No.");
+      PstdPhysInvtRecordLine.SETRANGE("Order Line No.","Line No.");
+      PAGE.RUNMODAL(0,PstdPhysInvtRecordLine);
+    END;
+
+    [External]
+    PROCEDURE ShowPostedItemTrackingLines@4();
+    VAR
+      ItemTrackingDocMgt@1000 : Codeunit 6503;
+    BEGIN
+      IF EmptyLine THEN
+        EXIT;
+
+      TESTFIELD("Item No.");
+
+      ItemTrackingDocMgt.ShowItemTrackingForShptRcptLine(
+        DATABASE::"Pstd. Phys. Invt. Order Line",0,"Document No.",'',0,"Line No.");
+    END;
+
+    [External]
+    PROCEDURE ShowPostExpPhysInvtTrackLines@5();
+    VAR
+      PstdExpPhysInvtTrack@1000 : Record 5887;
+    BEGIN
+      IF EmptyLine THEN
+        EXIT;
+
+      TESTFIELD("Item No.");
+
+      PstdExpPhysInvtTrack.RESET;
+      PstdExpPhysInvtTrack.SETRANGE("Order No","Document No.");
+      PstdExpPhysInvtTrack.SETRANGE("Order Line No.","Line No.");
+      PAGE.RUNMODAL(0,PstdExpPhysInvtTrack);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

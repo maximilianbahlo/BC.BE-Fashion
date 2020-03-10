@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -84,7 +84,13 @@
       CreatingCreditMemoFailedNothingCreatedErr@1022 : TextConst 'DEU=Das Stornieren der Rechnung schlug aufgrund des folgenden Fehlers fehl: \\%1;ENU=Canceling the invoice failed because of the following error: \\%1.';
       ErrorType@1024 : 'IsPaid,VendorBlocked,ItemBlocked,AccountBlocked,IsCorrected,IsCorrective,SerieNumInv,SerieNumCM,SerieNumPostCM,ItemIsReturned,FromOrder,PostingNotAllowed,LineFromOrder,WrongItemType,LineFromJob,DimErr,DimCombErr,DimCombHeaderErr,ExtDocErr,InventoryPostClosed';
       WrongDocumentTypeForCopyDocumentErr@1043 : TextConst 'DEU=Sie können diesen Belegtyp nicht korrigieren oder stornieren.;ENU=You cannot correct or cancel this type of document.';
+      InvoicePartiallyPaidMsg@1047 : TextConst '@@@=%1 - invoice no.;DEU=Rechnung %1 wurde teilweise bezahlt oder gutgeschrieben. Die Korrekturgutschrift kann durch die Rechnung möglicherweise nicht vollständig abgeschlossen werden.;ENU=Invoice %1 is partially paid or credited. The corrective credit memo may not be fully closed by the invoice.';
+      InvoiceClosedMsg@1048 : TextConst '@@@=%1 - invoice no.;DEU=Rechnung %1 ist abgeschlossen. Die Korrekturgutschrift wird nicht auf die Rechnung angewendet.;ENU=Invoice %1 is closed. The corrective credit memo will not be applied to the invoice.';
+      SkipLbl@1049 : TextConst 'DEU=Überspringen;ENU=Skip';
+      CreateCreditMemoLbl@1050 : TextConst 'DEU=Gutschrift trotzdem erstellen;ENU=Create credit memo anyway';
+      ShowEntriesLbl@1051 : TextConst 'DEU=Ausgeglichene Posten anzeigen;ENU=Show applied entries';
 
+    [External]
     PROCEDURE CancelPostedInvoice@4(VAR PurchInvHeader@1000 : Record 122) : Boolean;
     BEGIN
       CancellingOnly := TRUE;
@@ -138,11 +144,47 @@
     END;
 
     [External]
-    PROCEDURE CreateCreditMemoCopyDocument@11(VAR PurchInvHeader@1001 : Record 122;VAR PurchaseHeader@1000 : Record 38);
+    PROCEDURE CreateCreditMemoCopyDocument@11(VAR PurchInvHeader@1001 : Record 122;VAR PurchaseHeader@1000 : Record 38) : Boolean;
     BEGIN
+      IF NOT PurchInvHeader.IsFullyOpen THEN BEGIN
+        ShowInvoiceAppliedNotification(PurchInvHeader);
+        EXIT(FALSE);
+      END;
       CreateCopyDocument(PurchInvHeader,PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",FALSE);
+      EXIT(TRUE);
     END;
 
+    [External]
+    PROCEDURE CreateCorrectiveCreditMemo@48(VAR InvoiceNotification@1000 : Notification);
+    VAR
+      PurchHeader@1002 : Record 38;
+      PurchInvHeader@1001 : Record 122;
+    BEGIN
+      PurchInvHeader.GET(InvoiceNotification.GETDATA(PurchInvHeader.FIELDNAME("No.")));
+      InvoiceNotification.RECALL;
+
+      CreateCopyDocument(PurchInvHeader,PurchHeader,PurchHeader."Document Type"::"Credit Memo",FALSE);
+      PAGE.RUN(PAGE::"Purchase Credit Memo",PurchHeader);
+    END;
+
+    [External]
+    PROCEDURE ShowAppliedEntries@43(VAR InvoiceNotification@1000 : Notification);
+    VAR
+      VendLedgerEntry@1002 : Record 25;
+      PurchInvHeader@1001 : Record 122;
+    BEGIN
+      PurchInvHeader.GET(InvoiceNotification.GETDATA(PurchInvHeader.FIELDNAME("No.")));
+      VendLedgerEntry.GET(PurchInvHeader."Vendor Ledger Entry No.");
+      PAGE.RUNMODAL(PAGE::"Applied Vendor Entries",VendLedgerEntry);
+    END;
+
+    [External]
+    PROCEDURE SkipCorrectiveCreditMemo@50(VAR InvoiceNotification@1000 : Notification);
+    BEGIN
+      InvoiceNotification.RECALL;
+    END;
+
+    [External]
     PROCEDURE CancelPostedInvoiceStartNewInvoice@1(VAR PurchInvHeader@1000 : Record 122;VAR PurchaseHeader@1002 : Record 38);
     BEGIN
       CancellingOnly := FALSE;
@@ -172,6 +214,27 @@
       TestIfAnyFreeNumberSeries(PurchInvHeader);
       TestExternalDocument(PurchInvHeader);
       TestInventoryPostingClosed(PurchInvHeader);
+    END;
+
+    LOCAL PROCEDURE ShowInvoiceAppliedNotification@42(PurchInvHeader@1000 : Record 122);
+    VAR
+      NotificationLifecycleMgt@1001 : Codeunit 1511;
+      InvoiceNotification@1002 : Notification;
+      NotificationText@1004 : Text;
+    BEGIN
+      InvoiceNotification.ID := CREATEGUID;
+      InvoiceNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+      InvoiceNotification.SETDATA(PurchInvHeader.FIELDNAME("No."),PurchInvHeader."No.");
+      PurchInvHeader.CALCFIELDS(Closed);
+      IF PurchInvHeader.Closed THEN
+        NotificationText := STRSUBSTNO(InvoiceClosedMsg,PurchInvHeader."No.")
+      ELSE
+        NotificationText := STRSUBSTNO(InvoicePartiallyPaidMsg,PurchInvHeader."No.");
+      InvoiceNotification.MESSAGE(NotificationText);
+      InvoiceNotification.ADDACTION(ShowEntriesLbl,CODEUNIT::"Correct Posted Purch. Invoice",'ShowAppliedEntries');
+      InvoiceNotification.ADDACTION(SkipLbl,CODEUNIT::"Correct Posted Purch. Invoice",'SkipCorrectiveCreditMemo');
+      InvoiceNotification.ADDACTION(CreateCreditMemoLbl,CODEUNIT::"Correct Posted Purch. Invoice",'CreateCorrectiveCreditMemo');
+      NotificationLifecycleMgt.SendNotification(InvoiceNotification,PurchInvHeader.RECORDID);
     END;
 
     LOCAL PROCEDURE SetTrackInfoForCancellation@2(VAR PurchInvHeader@1000 : Record 122);

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.04,PROV;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,14 @@
            BEGIN
              IsFoundation := ApplicationAreaMgmtFacade.IsFoundationEnabled;
            END;
+
+    OnOpenPage=BEGIN
+                 SetDimensionsVisibility;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                     END;
 
     OnAfterGetCurrRecord=BEGIN
                            DocumentTotals.CalculatePostedSalesCreditMemoTotals(TotalSalesCrMemoHeader,VATAmount,Rec);
@@ -108,15 +116,6 @@
                                  ShowDocumentLineTracking;
                                END;
                                 }
-      { 5079201 ;2   ;Action    ;
-                      Name=DocCommissionLines;
-                      CaptionML=[DEU=Provisionszeilen;
-                                 ENU=Commission Lines];
-                      RunObject=Page 5232632;
-                      RunPageLink=Type=CONST(Sale),
-                                  Posted Document No.=FIELD(Document No.),
-                                  Posted Document Line No.=FIELD(Line No.);
-                      RunPageMode=View }
       { 13      ;2   ;Action    ;
                       Name=DocAttach;
                       CaptionML=[DEU=Anhänge;
@@ -166,9 +165,6 @@
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
-    { 5079200;2;Field     ;
-                SourceExpr="No. 2" }
-
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
                            ENU=Specifies the cross-referenced item number. If you enter a cross reference between yours and your vendor's or customer's item number, then this number will override the standard item number when you enter the cross-reference number on a sales or purchase document.];
@@ -200,18 +196,6 @@
                            ENU=Specifies the code explaining why the item was returned.];
                 ApplicationArea=#Suite;
                 SourceExpr="Return Reason Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels in der Zeile an.;
@@ -313,14 +297,68 @@
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 1 Code";
-                Visible=FALSE }
+                Visible=DimVisible1 }
 
     { 70  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
                 ApplicationArea=#Dimensions;
                 SourceExpr="Shortcut Dimension 2 Code";
-                Visible=FALSE }
+                Visible=DimVisible2 }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible3 }
+
+    { 30  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible4 }
+
+    { 28  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible5 }
+
+    { 27  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible6 }
+
+    { 19  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible7 }
+
+    { 21  ;2   ;Field     ;
+                ApplicationArea=#Dimensions;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=DimVisible8 }
 
     { 29  ;1   ;Group     ;
                 GroupType=Group }
@@ -393,7 +431,16 @@
       TotalSalesCrMemoHeader@1002 : Record 114;
       DocumentTotals@1001 : Codeunit 57;
       VATAmount@1000 : Decimal;
-      IsFoundation@1020 : Boolean;
+      ShortcutDimCode@1012 : ARRAY [8] OF Code[20];
+      IsFoundation@1011 : Boolean;
+      DimVisible1@1010 : Boolean;
+      DimVisible2@1009 : Boolean;
+      DimVisible3@1008 : Boolean;
+      DimVisible4@1007 : Boolean;
+      DimVisible5@1006 : Boolean;
+      DimVisible6@1005 : Boolean;
+      DimVisible7@1004 : Boolean;
+      DimVisible8@1003 : Boolean;
 
     LOCAL PROCEDURE PageShowItemReturnRcptLines@1();
     BEGIN
@@ -402,6 +449,7 @@
       ShowItemReturnRcptLines;
     END;
 
+    [External]
     PROCEDURE ShowDocumentLineTracking@14();
     VAR
       DocumentLineTracking@1000 : Page 6560;
@@ -412,10 +460,26 @@
       DocumentLineTracking.RUNMODAL;
     END;
 
+    LOCAL PROCEDURE SetDimensionsVisibility@3();
+    VAR
+      DimMgt@1000 : Codeunit 408;
     BEGIN
-    {
-       Fashion PROV
-    }
+      DimVisible1 := FALSE;
+      DimVisible2 := FALSE;
+      DimVisible3 := FALSE;
+      DimVisible4 := FALSE;
+      DimVisible5 := FALSE;
+      DimVisible6 := FALSE;
+      DimVisible7 := FALSE;
+      DimVisible8 := FALSE;
+
+      DimMgt.UseShortcutDims(
+        DimVisible1,DimVisible2,DimVisible3,DimVisible4,DimVisible5,DimVisible6,DimVisible7,DimVisible8);
+
+      CLEAR(DimMgt);
+    END;
+
+    BEGIN
     END.
   }
 }

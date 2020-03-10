@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP11.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -29,12 +29,9 @@
                DataItemTableView=SORTING(G/L Account No.,Posting Date);
                OnPreDataItem=VAR
                                GLSetup@1000 : Record 98;
+                               ConfirmManagement@1001 : Codeunit 27;
                              BEGIN
-                               IF NOT
-                                  CONFIRM(
-                                    Text000 +
-                                    Text002,FALSE)
-                               THEN
+                               IF NOT ConfirmManagement.ConfirmProcess(CompressEntriesQst,TRUE) THEN
                                  CurrReport.BREAK;
 
                                IF EntrdDateComprReg."Ending Date" = 0D THEN
@@ -74,9 +71,7 @@
                                NextTransactionNo := GLEntry2."Transaction No." + 1;
                                SETRANGE("Entry No.",0,LastEntryNo);
                                SETRANGE("Posting Date",EntrdDateComprReg."Starting Date",EntrdDateComprReg."Ending Date");
-                               // gbedv GLOE ------------------------------------------------ BEGIN
-                               SETRANGE(Open,FALSE);
-                               // gbedv GLOE ------------------------------------------------ END
+
                                InitRegisters;
                              END;
 
@@ -282,8 +277,6 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Durch diesen Batchauftrag werden Posten gelöscht. Daher muss vor dem Ausführen des Batchauftrags eine Datenbanksicherung erstellt werden.\\;ENU=This batch job deletes entries. Therefore, it is important that you make a backup of the database before you run the batch job.\\';
-      Text002@1002 : TextConst 'DEU=Möchten Sie die Buchungen datumskomprimieren?;ENU=Do you want to date compress the entries?';
       Text003@1003 : TextConst 'DEU=%1 muss angegeben werden.;ENU=%1 must be specified.';
       Text004@1004 : TextConst 'DEU=Sachposten datumskomprimieren...\\;ENU=Date compressing G/L entries...\\';
       Text005@1005 : TextConst 'DEU=Sachkontonr.         #1##########\;ENU=G/L Account No.      #1##########\';
@@ -320,25 +313,17 @@
       ComprDimEntryNo@1036 : Integer;
       DimEntryNo@1037 : Integer;
       RetainDimText@1038 : Text[250];
+      CompressEntriesQst@1001 : TextConst 'DEU=Durch diesen Batchauftrag werden Posten gelöscht. Daher muss vor dem Ausführen des Batchauftrags eine Datenbanksicherung erstellt werden.\\Möchten Sie die Posten datumskomprimieren?;ENU=This batch job deletes entries. Therefore, it is important that you make a backup of the database before you run the batch job.\\Do you want to date compress the entries?';
 
     LOCAL PROCEDURE InitRegisters@4();
     BEGIN
       IF GLReg.FIND('+') THEN;
-      GLReg.INIT;
-      GLReg."No." := GLReg."No." + 1;
-      GLReg."Creation Date" := TODAY;
-      GLReg."Source Code" := SourceCodeSetup."Compress G/L";
-      GLReg."User ID" := USERID;
-      GLReg."From Entry No." := LastEntryNo + 1;
+      GLReg.Initialize(GLReg."No." + 1,LastEntryNo + 1,0,SourceCodeSetup."Compress G/L",'','');
 
       IF DateComprReg.FINDLAST THEN;
-      DateComprReg.INIT;
-      DateComprReg."No." := DateComprReg."No." + 1;
-      DateComprReg."Table ID" := DATABASE::"G/L Entry";
-      DateComprReg."Creation Date" := TODAY;
-      DateComprReg."Starting Date" := EntrdDateComprReg."Starting Date";
-      DateComprReg."Ending Date" := EntrdDateComprReg."Ending Date";
-      DateComprReg."Period Length" := EntrdDateComprReg."Period Length";
+      DateComprReg.InitRegister(
+        DATABASE::"G/L Entry",DateComprReg."No." + 1,EntrdDateComprReg."Starting Date",EntrdDateComprReg."Ending Date",
+        EntrdDateComprReg."Period Length",'',GLReg."No.",SourceCodeSetup."Compress G/L");
       FOR i := 1 TO NoOfFieldsContents DO
         IF Retain[i] THEN
           DateComprReg."Retain Field Contents" :=
@@ -353,9 +338,6 @@
               DateComprReg."Retain Totals" + ',' + FieldNameArray[i],1,
               MAXSTRLEN(DateComprReg."Retain Totals"));
       DateComprReg."Retain Totals" := COPYSTR(DateComprReg."Retain Totals",2);
-      DateComprReg."Register No." := GLReg."No.";
-      DateComprReg."Source Code" := SourceCodeSetup."Compress G/L";
-      DateComprReg."User ID" := USERID;
 
       GLRegExists := FALSE;
       NoOfDeleted := 0;
@@ -561,15 +543,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      GLOE 29.12.16   Gen. Ledger Open Entries
-      -----------------------------------------------------
-    }
     END.
   }
   RDLDATA

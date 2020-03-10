@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -289,6 +289,7 @@
       FAReg.INIT;
       FAReg."No." := FAReg."No." + 1;
       FAReg."Creation Date" := TODAY;
+      FAReg."Creation Time" := TIME;
       FAReg."Journal Type" := FAReg."Journal Type"::"Fixed Asset";
       FAReg."Source Code" := SourceCodeSetup."Compress Maintenance Ledger";
       FAReg."User ID" := USERID;
@@ -404,6 +405,7 @@
       DimBufMgt.DeleteAllDimEntryNo;
     END;
 
+    [External]
     PROCEDURE InitNewEntry@7(VAR NewMaintenanceLedgEntry@1000 : Record 5625);
     BEGIN
       LastEntryNo := LastEntryNo + 1;
@@ -455,6 +457,7 @@
         FAInsertLedgEntry.SetMaintenanceLastDate(NewMaintenanceLedgEntry);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@8(StartingDateFrom@1000 : Date;EndingDateFrom@1001 : Date;PeriodLengthFrom@1002 : Option;DescriptionFrom@1003 : Text[50];RetainDimTextFrom@1004 : Text[250]);
     BEGIN
       EntrdDateComprReg."Starting Date" := StartingDateFrom;
@@ -472,12 +475,14 @@
         "Maintenance Ledger Entry".FIELDCAPTION("Global Dimension 2 Code"));
     END;
 
+    [External]
     PROCEDURE SetRetainDocumentNo@9(RetainValue@1000 : Boolean);
     BEGIN
       Retain[1] := RetainValue;
       InsertField("Maintenance Ledger Entry".FIELDNO("Document No."),"Maintenance Ledger Entry".FIELDCAPTION("Document No."));
     END;
 
+    [External]
     PROCEDURE SetRetainIndexEntry@10(RetainValue@1000 : Boolean);
     BEGIN
       Retain[3] := RetainValue;

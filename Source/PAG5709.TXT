@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN7.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
                ENU=Get Receipt Lines];
     SourceTable=Table121;
     PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile;
+                                ENU=New,Process,Report,Line];
     OnAfterGetRecord=BEGIN
                        DocumentNoHideValue := FALSE;
                        DocumentNoOnFormat;
@@ -40,8 +42,7 @@
                       ApplicationArea=#Suite;
                       Promoted=Yes;
                       Image=View;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  PurchRcptHeader.GET("Document No.");
                                  PAGE.RUN(PAGE::"Posted Purchase Receipt",PurchRcptHeader);
@@ -57,8 +58,7 @@
                       ApplicationArea=#Dimensions;
                       Promoted=Yes;
                       Image=Dimensions;
-                      PromotedCategory=Process;
-                      PromotedOnly=Yes;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowDimensions;
                                END;
@@ -69,7 +69,9 @@
                       ToolTipML=[DEU=Zeigt Seriennummern oder Chargennummern an, die Artikel zugeordnet sind.;
                                  ENU=View serial or lot numbers that are assigned to items.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=ItemTrackingLedger;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ShowItemTrackingLines;
                                END;
@@ -122,18 +124,6 @@
                            ENU=Specifies a description of additional receipts posted.];
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
-
-    { 5079204;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size }
 
     { 29  ;2   ;Field     ;
                 Lookup=No;
@@ -228,11 +218,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

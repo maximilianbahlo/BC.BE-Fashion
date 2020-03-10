@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,21 +13,23 @@
                ENU=Posted Service Credit Memos];
     ApplicationArea=#Service;
     SourceTable=Table5994;
+    SourceTableView=SORTING(Posting Date)
+                    ORDER(Descending);
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Service Credit Memo;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 ServiceCrMemoHeader@1000 : Record 5994;
+               BEGIN
                  SetSecurityFilterOnRespCenter;
+
+                 ServiceCrMemoHeader.COPYFILTERS(Rec);
+                 ServiceCrMemoHeader.SETFILTER("Document Exchange Status",'<>%1',"Document Exchange Status"::"Not Sent");
+                 DocExchStatusVisible := NOT ServiceCrMemoHeader.ISEMPTY;
                END;
 
-    OnAfterGetRecord=VAR
-                       ServiceCrMemoHeader@1000 : Record 5994;
-                     BEGIN
+    OnAfterGetRecord=BEGIN
                        DocExchStatusStyle := GetDocExchStatusStyle;
-
-                       ServiceCrMemoHeader.COPYFILTERS(Rec);
-                       ServiceCrMemoHeader.SETFILTER("Document Exchange Status",'<>%1',"Document Exchange Status"::"Not Sent");
-                       DocExchStatusVisible := NOT ServiceCrMemoHeader.ISEMPTY;
                      END;
 
     OnAfterGetCurrRecord=BEGIN
@@ -305,11 +307,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -71,6 +71,7 @@
       ElectronicFormatErr@1004 : TextConst '@@@="%1=Specified Electronic Format";DEU=Das elektronische Format %1 existiert nicht.;ENU=The electronic format %1 does not exist.';
       FileManagement@1005 : Codeunit 419;
 
+    [Internal]
     PROCEDURE SendElectronically@1(VAR ServerFilePath@1008 : Text[250];VAR ClientFileName@1009 : Text[250];DocumentVariant@1000 : Variant;ElectronicFormat@1003 : Code[20]);
     VAR
       RecordExportBuffer@1002 : Record 62;
@@ -84,8 +85,10 @@
     BEGIN
       GetDocumentUsage(DocumentUsage,DocumentVariant);
 
-      IF NOT GET(ElectronicFormat,DocumentUsage) THEN
-        ERROR(NonExistingDocumentFormatErr,ElectronicFormat,FORMAT(DocumentUsage));
+      IF NOT GET(ElectronicFormat,DocumentUsage) THEN BEGIN
+        Usage := DocumentUsage;
+        ERROR(NonExistingDocumentFormatErr,ElectronicFormat,FORMAT(Usage));
+      END;
 
       RecRef.GETTABLE(DocumentVariant);
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -158,6 +158,7 @@
       VATDeleteIsNotallowedErr@1004 : TextConst 'DEU=Sie können diesen MwSt.-Datensatz nicht löschen oder ändern, da er mit einem vorhandenen Artikel verbunden ist.;ENU=You can''t delete or modify this VAT record because it is connected to existing item.';
       VATEmptyErrorMsg@1009 : TextConst 'DEU=Der Datensatz kann nicht gelöscht werden, da die MwSt.-Einrichtung dann leer wäre.;ENU=You can''t delete the record because the VAT setup would be empty.';
 
+    [External]
     PROCEDURE ShowVATRates@1();
     BEGIN
       ResetView;
@@ -167,6 +168,7 @@
       CurrPage.UPDATE;
     END;
 
+    [External]
     PROCEDURE ShowVATAccounts@2();
     BEGIN
       ResetView;
@@ -174,6 +176,7 @@
       ShowOnlySelectedSrvItem;
     END;
 
+    [External]
     PROCEDURE ShowVATClauses@3();
     BEGIN
       ResetView;
@@ -202,6 +205,7 @@
       VATNotification.SEND;
     END;
 
+    [External]
     PROCEDURE HideNotification@5();
     VAR
       DummyGuid@1000 : GUID;

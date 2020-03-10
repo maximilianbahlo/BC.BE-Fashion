@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
   {
     VAR
       TempRecordedEventBuffer@1001 : TEMPORARY Record 9804;
-      EventReceiver@1000 : DotNet "'Microsoft.Dynamics.Nav.EtwListener, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.EtwListener.NavEventEventReceiver" WITHEVENTS;
+      EventReceiver@1000 : DotNet "'Microsoft.Dynamics.Nav.EtwListener, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.EtwListener.NavEventEventReceiver" WITHEVENTS;
       RecordingErrorMsg@1003 : TextConst 'DEU=Interner Fehler. Die Aufzeichnung von Ereignissen wurde beendet.;ENU=An internal error has occurred. The recording of events has been stopped.';
       CallOrder@1002 : Integer;
 
@@ -42,7 +42,7 @@
       TempRecordedEventBufferVar.COPY(TempRecordedEventBuffer,TRUE);
     END;
 
-    EVENT EventReceiver@1000::OnEventCheckEvent@9(sender@1001 : Variant;e@1000 : DotNet "'Microsoft.Dynamics.Nav.EtwListener, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.EtwListener.EventCheckEventArgs");
+    EVENT EventReceiver@1000::OnEventCheckEvent@9(sender@1001 : Variant;e@1000 : DotNet "'Microsoft.Dynamics.Nav.EtwListener, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.EtwListener.EventCheckEventArgs");
     VAR
       IsEventLogged@1002 : Boolean;
     BEGIN

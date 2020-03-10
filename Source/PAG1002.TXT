@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -595,8 +595,8 @@
                 OnDrillDown=VAR
                               PurchLine@1000 : Record 39;
                             BEGIN
-                              SetPurchLineFilters(PurchLine);
-                              PurchLine.SETFILTER("Outstanding Amount (LCY)",'<> 0');
+                              SetPurchLineFilters(PurchLine,"Job No.","Job Task No.");
+                              PurchLine.SETFILTER("Outstanding Amt. Ex. VAT (LCY)",'<> 0');
                               PAGE.RUNMODAL(PAGE::"Purchase Lines",PurchLine);
                             END;
                              }
@@ -611,7 +611,7 @@
                 OnDrillDown=VAR
                               PurchLine@1000 : Record 39;
                             BEGIN
-                              SetPurchLineFilters(PurchLine);
+                              SetPurchLineFilters(PurchLine,"Job No.","Job Task No.");
                               PurchLine.SETFILTER("Amt. Rcd. Not Invoiced (LCY)",'<> 0');
                               PAGE.RUNMODAL(PAGE::"Purchase Lines",PurchLine);
                             END;
@@ -621,11 +621,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -638,9 +640,9 @@
       StyleIsStrong@1000 : Boolean INDATASET;
 
     [External]
-    PROCEDURE SetPurchLineFilters@3(VAR PurchLine@1000 : Record 39);
+    PROCEDURE SetPurchLineFilters@3(VAR PurchLine@1002 : Record 39;JobNo@1000 : Code[20];JobTaskNo@1001 : Code[20]);
     BEGIN
-      ApplyPurchaseLineFilters(PurchLine);
+      ApplyPurchaseLineFilters(PurchLine,JobNo,JobTaskNo);
     END;
 
     BEGIN

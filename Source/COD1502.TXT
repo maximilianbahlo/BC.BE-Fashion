@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       MsTemplateTok@1065 : TextConst '@@@={Locked};DEU=MS-;ENU=MS-';
       MsWizardWorkflowTok@1066 : TextConst '@@@={Locked};DEU=WZ-;ENU=WZ-';
+      JobQueueEntryDescTxt@1048 : TextConst 'DEU=Automatisch erstellt zum Senden delegierter Genehmigungsanfragen. Kann bei Bedarf gelöscht werden. Wird neu erstellt, wenn die Funktion aktiviert wird.;ENU=Auto-created for sending of delegated approval requests. Can be deleted if not used. Will be recreated when the feature is activated.';
       PurchInvWorkflowCodeTxt@1002 : TextConst '@@@={Locked};DEU=PIW;ENU=PIW';
       PurchInvWorkflowDescriptionTxt@1001 : TextConst 'DEU=Workflow Einkaufsrechnung;ENU=Purchase Invoice Workflow';
       IncDocOCRWorkflowCodeTxt@1090 : TextConst '@@@={Locked};DEU=INCDOC-OCR;ENU=INCDOC-OCR';
@@ -1820,7 +1821,8 @@
       EXIT(WorkflowStep.ID);
     END;
 
-    LOCAL PROCEDURE InsertEventStep@12(Workflow@1000 : Record 1501;FunctionName@1001 : Code[128];PreviousStepID@1002 : Integer) : Integer;
+    [External]
+    PROCEDURE InsertEventStep@12(Workflow@1000 : Record 1501;FunctionName@1001 : Code[128];PreviousStepID@1002 : Integer) : Integer;
     VAR
       WorkflowStep@1003 : Record 1502;
     BEGIN
@@ -1905,7 +1907,8 @@
       IF WorkflowCategory.INSERT THEN;
     END;
 
-    LOCAL PROCEDURE InsertEventArgument@41(WorkflowStepID@1000 : Integer;EventConditions@1008 : Text);
+    [External]
+    PROCEDURE InsertEventArgument@41(WorkflowStepID@1000 : Integer;EventConditions@1008 : Text);
     VAR
       WorkflowStep@1001 : Record 1502;
       WorkflowStepArgument@1002 : Record 1523;
@@ -2198,11 +2201,16 @@
       JobQueueEntry@1000 : Record 472;
     BEGIN
       IF TASKSCHEDULER.CANCREATETASK THEN
-        CreateJobQueueEntry(JobQueueEntry."Object Type to Run"::Report,REPORT::"Delegate Approval Requests",CURRENTDATETIME,1440);
+        CreateJobQueueEntry(
+          JobQueueEntry."Object Type to Run"::Report,
+          REPORT::"Delegate Approval Requests",
+          COPYSTR(JobQueueEntryDescTxt,1,MAXSTRLEN(JobQueueEntry.Description)),
+          CURRENTDATETIME,
+          1440);
     END;
 
     [External]
-    PROCEDURE CreateJobQueueEntry@17(ObjectTypeToRun@1001 : Option;ObjectIdToRun@1002 : Integer;NotBefore@1004 : DateTime;NoOfMinutesBetweenRuns@1003 : Integer);
+    PROCEDURE CreateJobQueueEntry@17(ObjectTypeToRun@1001 : Option;ObjectIdToRun@1002 : Integer;JobQueueEntryDescription@1005 : Text[250];NotBefore@1004 : DateTime;NoOfMinutesBetweenRuns@1003 : Integer);
     VAR
       JobQueueEntry@1000 : Record 472;
     BEGIN
@@ -2219,6 +2227,7 @@
         "Object ID to Run" := ObjectIdToRun;
         "Report Output Type" := "Report Output Type"::"None (Processing only)";
         "Maximum No. of Attempts to Run" := 3;
+        Description := JobQueueEntryDescription;
         CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry);
       END;
     END;

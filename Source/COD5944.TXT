@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       ToServContractHeader@1007 : Record 5965;
       FiledServContractHeader2@1009 : Record 5970;
       RecordLinkManagement@1001 : Codeunit 447;
+      ConfirmManagement@1002 : Codeunit 27;
     BEGIN
       OnBeforeSignContractQuote(FromServContractHeader);
 
@@ -74,7 +75,7 @@
         CLEARALL;
       CheckServContractQuote(FromServContractHeader);
       IF NOT HideDialog THEN
-        IF NOT CONFIRM(Text011,TRUE) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(Text011,TRUE) THEN
           EXIT;
       IF NOT HideDialog THEN
         IF NOT CheckServContractNextPlannedServiceDate(FromServContractHeader) THEN
@@ -198,6 +199,7 @@
       ServContractLine@1008 : Record 5964;
       ServContractHeader@1007 : Record 5965;
       LockOpenServContract@1001 : Codeunit 5943;
+      ConfirmManagement@1002 : Codeunit 27;
     BEGIN
       OnBeforeSignContract(FromServContractHeader);
 
@@ -205,7 +207,9 @@
         CLEARALL;
 
       IF NOT HideDialog THEN
-        IF NOT CONFIRM(Text010,TRUE,FromServContractHeader."Contract No.") THEN
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text010,FromServContractHeader."Contract No."),TRUE)
+        THEN
           EXIT;
 
       ServContractHeader.GET(FromServContractHeader."Contract Type",FromServContractHeader."Contract No.");
@@ -265,6 +269,8 @@
 
       ServContractHeader.Status := ServContractHeader.Status::Signed;
       ServContractHeader."Change Status" := ServContractHeader."Change Status"::Locked;
+
+      OnBeforeServContractHeaderModify(ServContractHeader,FromServContractHeader);
       ServContractHeader.MODIFY;
 
       ServContractLine.RESET;
@@ -290,10 +296,12 @@
           MESSAGE(Text016,ServHeaderNo);
     END;
 
+    [External]
     PROCEDURE AddendumToContract@4(ServContractHeader@1000 : Record 5965);
     VAR
       Currency@1001 : Record 4;
       ServContractLine@1008 : Record 5964;
+      ConfirmManagement@1002 : Codeunit 27;
       TempDate@1005 : Date;
       StartingDate@1010 : Date;
       RemainingAmt@1011 : Decimal;
@@ -301,13 +309,17 @@
       NonExpiredContractLineExists@1003 : Boolean;
       NoOfMonthsAndMParts@1004 : Decimal;
     BEGIN
+      OnBeforeAddendumToContract(ServContractHeader);
+
       IF NOT HideDialog THEN
         CLEARALL;
+
       FromServContractHeader := ServContractHeader;
       IF (FromServContractHeader."Invoice Period" = FromServContractHeader."Invoice Period"::None) OR
          (FromServContractHeader."Next Invoice Date" = 0D)
       THEN
         EXIT;
+
       FromServContractHeader.TESTFIELD("Serv. Contract Acc. Gr. Code");
       ServContractAccGr.GET(FromServContractHeader."Serv. Contract Acc. Gr. Code");
       ServContractAccGr.TESTFIELD("Non-Prepaid Contract Acc.");
@@ -348,11 +360,8 @@
         ServContractLine.SETRANGE("New Line",TRUE);
         ServContractLine.SETRANGE("Next Planned Service Date",0D);
         IF ServContractLine.FINDFIRST THEN
-          IF NOT
-             CONFIRM(
-               Text022,
-               TRUE,
-               ServContractLine.FIELDCAPTION("Next Planned Service Date"))
+          IF NOT ConfirmManagement.ConfirmProcess(
+               STRSUBSTNO(Text022,ServContractLine.FIELDCAPTION("Next Planned Service Date")),TRUE)
           THEN
             ERROR('');
       END;
@@ -428,10 +437,7 @@
           IF InvoicePrepaid AND (LastPrepaidPostingDate <> 0D)
           THEN
             TempDate := LastPrepaidPostingDate;
-          IF CONFIRM(
-               Text015,TRUE,
-               StartingDate,TempDate)
-          THEN
+          IF ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text015,StartingDate,TempDate),TRUE) THEN
             InvoiceNow := TRUE
           ELSE
             InvoicePrepaid := FALSE;
@@ -602,6 +608,7 @@
 
     LOCAL PROCEDURE SetInvoicing@8(ServContractHeader@1000 : Record 5965);
     VAR
+      ConfirmManagement@1002 : Codeunit 27;
       TempDate@1001 : Date;
     BEGIN
       IF ServContractHeader."Invoice Period" = ServContractHeader."Invoice Period"::None THEN
@@ -612,8 +619,8 @@
           IF HideDialog THEN
             InvoiceNow := TRUE
           ELSE
-            IF CONFIRM(Text015,TRUE,
-                 ServContractHeader."Starting Date",ServContractHeader."Next Invoice Date" - 1)
+            IF ConfirmManagement.ConfirmProcess(
+                 STRSUBSTNO(Text015,ServContractHeader."Starting Date",ServContractHeader."Next Invoice Date" - 1),TRUE)
             THEN
               InvoiceNow := TRUE;
           InvoiceFrom := ServContractHeader."Starting Date";
@@ -630,9 +637,8 @@
           IF HideDialog THEN
             InvoiceNow := TRUE
           ELSE
-            IF CONFIRM(
-                 Text015,TRUE,
-                 ServContractHeader."Starting Date",TempDate)
+            IF ConfirmManagement.ConfirmProcess(
+                 STRSUBSTNO(Text015,ServContractHeader."Starting Date",TempDate),TRUE)
             THEN
               InvoiceNow := TRUE;
           InvoiceFrom := ServContractHeader."Starting Date";
@@ -738,16 +744,7 @@
         GLAcc.TESTFIELD("Direct Posting");
       END;
 
-      ServContractLine.RESET;
-      ServContractLine.SETRANGE("Contract Type",ServContractHeader."Contract Type");
-      ServContractLine.SETRANGE("Contract No.",ServContractHeader."Contract No.");
-      ServContractLine.SETRANGE("Line Amount",0);
-      ServContractLine.SETFILTER("Line Discount %",'<%1',100);
-      IF NOT ServContractLine.ISEMPTY THEN
-        ERROR(
-          Text004,
-          ServContractHeader."Contract No.",
-          ServContractLine.FIELDCAPTION("Line Amount"));
+      CheckServContractHasZeroAmounts(ServContractHeader);
 
       ServContractHeader.TESTFIELD("Starting Date");
       CheckServContractNonZeroAmounts(ServContractHeader);
@@ -773,6 +770,8 @@
     END;
 
     LOCAL PROCEDURE CheckServContractNextInvoiceDate@22(ServContractHeader@1000 : Record 5965);
+    VAR
+      ConfirmManagement@1001 : Codeunit 27;
     BEGIN
       IF ServContractHeader."Invoice Period" <> ServContractHeader."Invoice Period"::None THEN
         IF ServContractHeader.Prepaid THEN BEGIN
@@ -784,10 +783,8 @@
              CALCDATE('<CM>',ServContractHeader."Next Invoice Date") <> ServContractHeader."Next Invoice Date"
           THEN
             IF NOT HideDialog THEN
-              IF NOT CONFIRM(
-                   STRSUBSTNO(
-                     Text005,
-                     ServContractHeader.FIELDCAPTION("Next Invoice Date")))
+              IF NOT ConfirmManagement.ConfirmProcess(
+                   STRSUBSTNO(Text005,ServContractHeader.FIELDCAPTION("Next Invoice Date")),TRUE)
               THEN
                 EXIT;
         END;
@@ -796,17 +793,15 @@
     LOCAL PROCEDURE CheckServContractNextPlannedServiceDate@28(ServContractHeader@1001 : Record 5965) : Boolean;
     VAR
       ServContractLine@1000 : Record 5964;
+      ConfirmManagement@1002 : Codeunit 27;
     BEGIN
       ServContractLine.RESET;
       ServContractLine.SETRANGE("Contract Type",ServContractHeader."Contract Type");
       ServContractLine.SETRANGE("Contract No.",ServContractHeader."Contract No.");
       ServContractLine.SETRANGE("Next Planned Service Date",0D);
       IF ServContractLine.FINDFIRST THEN
-        IF NOT
-           CONFIRM(
-             Text022,
-             TRUE,
-             ServContractLine.FIELDCAPTION("Next Planned Service Date"))
+        IF NOT ConfirmManagement.ConfirmProcess(
+             STRSUBSTNO(Text022,ServContractLine.FIELDCAPTION("Next Planned Service Date")),TRUE)
         THEN
           EXIT(FALSE);
       EXIT(TRUE);
@@ -819,6 +814,28 @@
           ERROR(Text020);
         ServContractHeader.TESTFIELD("Amount per Period");
       END;
+    END;
+
+    LOCAL PROCEDURE CheckServContractHasZeroAmounts@18(ServContractHeader@1000 : Record 5965);
+    VAR
+      ServContractLine@1001 : Record 5964;
+      IsHandled@1002 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckServContractHasZeroAmounts(ServContractHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      ServContractLine.RESET;
+      ServContractLine.SETRANGE("Contract Type",ServContractHeader."Contract Type");
+      ServContractLine.SETRANGE("Contract No.",ServContractHeader."Contract No.");
+      ServContractLine.SETRANGE("Line Amount",0);
+      ServContractLine.SETFILTER("Line Discount %",'<%1',100);
+      IF NOT ServContractLine.ISEMPTY THEN
+        ERROR(
+          Text004,
+          ServContractHeader."Contract No.",
+          ServContractLine.FIELDCAPTION("Line Amount"));
     END;
 
     LOCAL PROCEDURE CreateServiceLinesLedgerEntries@53(VAR ServContractHeader@1000 : Record 5965;NewLine@1004 : Boolean);
@@ -945,6 +962,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterToServContractLineInsert@17(VAR ToServiceContractLine@1000 : Record 5964;FromServiceContractLine@1001 : Record 5964);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAddendumToContract@15(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckServContractHasZeroAmounts@20(ServiceContractHeader@1000 : Record 5965;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeServContractHeaderModify@23(VAR ServiceContractHeader@1000 : Record 5965;FromServiceContractHeader@1001 : Record 5965);
     BEGIN
     END;
 

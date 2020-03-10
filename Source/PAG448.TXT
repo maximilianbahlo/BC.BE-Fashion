@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,8 @@
     UsageCategory=Lists;
     CardPageID=Finance Charge Memo;
     RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Gutschrift,Navigieren;
+                                ENU=New,Process,Report,Memo,Navigate];
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -34,7 +36,9 @@
                       RunObject=Page 454;
                       RunPageLink=Type=CONST(Finance Charge Memo),
                                   No.=FIELD(No.);
-                      Image=ViewComments }
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
       { 18      ;2   ;Action    ;
                       CaptionML=[DEU=D&ebitor;
                                  ENU=C&ustomer];
@@ -43,7 +47,9 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 22;
                       RunPageLink=No.=FIELD(Customer No.);
-                      Image=Customer }
+                      Promoted=Yes;
+                      Image=Customer;
+                      PromotedCategory=Category5 }
       { 8       ;2   ;Separator  }
       { 9       ;2   ;Action    ;
                       ShortCutKey=F7;
@@ -55,8 +61,9 @@
                       RunObject=Page 449;
                       RunPageLink=No.=FIELD(No.);
                       Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=Statistics;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category4 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 17      ;1   ;ActionGroup;
@@ -254,11 +261,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }

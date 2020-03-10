@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
       JobPlanningLine@1049 : Record 1003;
       ReservEntry@1019 : Record 337;
       TempReservEntryList@1020 : TEMPORARY Record 337;
-      TrackingEntry@1022 : TEMPORARY Record 99000799;
+      TempOrderTrackingEntry@1022 : TEMPORARY Record 99000799;
       CreateReservEntry@1023 : Codeunit 99000830;
       ReservEngineMgt@1024 : Codeunit 99000831;
       ReserveSalesLine@1025 : Codeunit 99000832;
@@ -375,22 +375,22 @@
     END;
 
     [External]
-    PROCEDURE FindRecord@9(Which@1000 : Text[250];VAR TrackingEntry2@1001 : Record 99000799) : Boolean;
+    PROCEDURE FindRecord@9(Which@1000 : Text[250];VAR OrderTrackingEntry2@1001 : Record 99000799) : Boolean;
     BEGIN
-      TrackingEntry := TrackingEntry2;
-      IF NOT TrackingEntry.FIND(Which) THEN
+      TempOrderTrackingEntry := OrderTrackingEntry2;
+      IF NOT TempOrderTrackingEntry.FIND(Which) THEN
         EXIT(FALSE);
-      TrackingEntry2 := TrackingEntry;
+      OrderTrackingEntry2 := TempOrderTrackingEntry;
       EXIT(TRUE);
     END;
 
     [External]
-    PROCEDURE GetNextRecord@8(Steps@1001 : Integer;VAR TrackingEntry2@1002 : Record 99000799) CurrentSteps@1000 : Integer;
+    PROCEDURE GetNextRecord@8(Steps@1001 : Integer;VAR OrderTrackingEntry2@1002 : Record 99000799) CurrentSteps@1000 : Integer;
     BEGIN
-      TrackingEntry := TrackingEntry2;
-      CurrentSteps := TrackingEntry.NEXT(Steps);
+      TempOrderTrackingEntry := OrderTrackingEntry2;
+      CurrentSteps := TempOrderTrackingEntry.NEXT(Steps);
       IF CurrentSteps <> 0 THEN
-        TrackingEntry2 := TrackingEntry;
+        OrderTrackingEntry2 := TempOrderTrackingEntry;
       EXIT(CurrentSteps);
     END;
 
@@ -411,10 +411,10 @@
       Window@1021 : Dialog;
     BEGIN
       TempReservEntryList.DELETEALL;
-      TrackingEntry.DELETEALL;
+      TempOrderTrackingEntry.DELETEALL;
       EntryNo := 1;
 
-      WITH TrackingEntry DO BEGIN
+      WITH TempOrderTrackingEntry DO BEGIN
         IF NOT SuppressMessages THEN
           Window.OPEN(Text000);
         INIT;
@@ -442,6 +442,8 @@
       ReservEntry2@1002 : Record 337;
       ReservEntry3@1003 : Record 337;
       FilterReservEntry@1004 : Record 337;
+      ContinueDrillUp@1005 : Boolean;
+      IncludePlanningFilter@1006 : Boolean;
     BEGIN
       IF Level > 20 THEN
         EXIT;
@@ -458,7 +460,7 @@
 
         REPEAT
           ReservEntry3.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive);
-          InsertTrackingEntry(ReservEntry,ReservEntry3,Level);
+          InsertOrderTrackingEntry(ReservEntry,ReservEntry3,Level);
           WITH ReservEntry3 DO
             CASE "Source Type" OF
               DATABASE::"Item Ledger Entry":
@@ -489,8 +491,15 @@
                   IF DerivePlanningFilter(ReservEntry3,FilterReservEntry) THEN
                     DrillOrdersUp(FilterReservEntry,Level + 1);
                 END;
+              ELSE BEGIN
+                OnDrillOrdersUpCaseElse(ReservEntry3,ReservEntry2,SearchUp,ContinueDrillUp,IncludePlanningFilter);
+                IF ContinueDrillUp THEN
+                  DrillOrdersUp(ReservEntry2,Level + 1);
+                IF IncludePlanningFilter THEN
+                  IF DerivePlanningFilter(ReservEntry3,FilterReservEntry) THEN
+                    DrillOrdersUp(FilterReservEntry,Level + 1);
+              END;
             END;
-
         UNTIL ReservEntry.NEXT = 0;
       END;
 
@@ -634,130 +643,128 @@
       END;
     END;
 
-    LOCAL PROCEDURE InsertTrackingEntry@3(VAR ReservEntry@1000 : Record 337;VAR ReservEntry2@1001 : Record 337;Level@1002 : Integer);
+    LOCAL PROCEDURE InsertOrderTrackingEntry@3(VAR ReservEntry@1000 : Record 337;VAR ReservEntry2@1001 : Record 337;Level@1002 : Integer);
     BEGIN
       TempReservEntryList := ReservEntry;
       TempReservEntryList.Positive := FALSE;
       IF NOT TempReservEntryList.INSERT THEN
         EXIT;
 
-      TrackingEntry.RESET;
-      TrackingEntry.INIT;
+      TempOrderTrackingEntry.RESET;
+      TempOrderTrackingEntry.INIT;
 
-      TrackingEntry.Level := Level;
-      TrackingEntry."For Type" := ReservEntry."Source Type";
-      TrackingEntry."For Subtype" := ReservEntry."Source Subtype";
-      TrackingEntry."For ID" := ReservEntry."Source ID";
-      TrackingEntry."For Batch Name" := ReservEntry."Source Batch Name";
-      TrackingEntry."For Prod. Order Line" := ReservEntry."Source Prod. Order Line";
-      TrackingEntry."For Ref. No." := ReservEntry."Source Ref. No.";
+      TempOrderTrackingEntry.Level := Level;
+      TempOrderTrackingEntry."For Type" := ReservEntry."Source Type";
+      TempOrderTrackingEntry."For Subtype" := ReservEntry."Source Subtype";
+      TempOrderTrackingEntry."For ID" := ReservEntry."Source ID";
+      TempOrderTrackingEntry."For Batch Name" := ReservEntry."Source Batch Name";
+      TempOrderTrackingEntry."For Prod. Order Line" := ReservEntry."Source Prod. Order Line";
+      TempOrderTrackingEntry."For Ref. No." := ReservEntry."Source Ref. No.";
 
-      TrackingEntry."From Type" := ReservEntry2."Source Type";
-      TrackingEntry."From Subtype" := ReservEntry2."Source Subtype";
-      TrackingEntry."From ID" := ReservEntry2."Source ID";
-      TrackingEntry."From Batch Name" := ReservEntry2."Source Batch Name";
-      TrackingEntry."From Prod. Order Line" := ReservEntry2."Source Prod. Order Line";
-      TrackingEntry."From Ref. No." := ReservEntry2."Source Ref. No.";
+      TempOrderTrackingEntry."From Type" := ReservEntry2."Source Type";
+      TempOrderTrackingEntry."From Subtype" := ReservEntry2."Source Subtype";
+      TempOrderTrackingEntry."From ID" := ReservEntry2."Source ID";
+      TempOrderTrackingEntry."From Batch Name" := ReservEntry2."Source Batch Name";
+      TempOrderTrackingEntry."From Prod. Order Line" := ReservEntry2."Source Prod. Order Line";
+      TempOrderTrackingEntry."From Ref. No." := ReservEntry2."Source Ref. No.";
 
       IF ReservEntry."Expected Receipt Date" > ReservEntry."Shipment Date" THEN BEGIN
-        TrackingEntry.Warning := TRUE;
+        TempOrderTrackingEntry.Warning := TRUE;
         DateWarning := TRUE;
       END;
 
-      IF TrackingEntryExists THEN BEGIN
-        TrackingEntry.Quantity += ReservEntry."Quantity (Base)";
-        TrackingEntry.MODIFY;
+      IF OrderTrackingEntryExists THEN BEGIN
+        TempOrderTrackingEntry.Quantity += ReservEntry."Quantity (Base)";
+        TempOrderTrackingEntry.MODIFY;
         EXIT;
       END;
 
-      TrackingEntry."Entry No." := EntryNo;
-      TrackingEntry."Demanded by" :=
-        ReservEngineMgt.CreateForText(ReservEntry);
-      TrackingEntry."Supplied by" :=
-        ReservEngineMgt.CreateFromText(ReservEntry);
-      TrackingEntry."Item No." := ReservEntry."Item No.";
-      TrackingEntry."Shipment Date" := ReservEntry."Shipment Date";
-      TrackingEntry."Expected Receipt Date" := ReservEntry."Expected Receipt Date";
+      TempOrderTrackingEntry."Entry No." := EntryNo;
+      TempOrderTrackingEntry."Demanded by" := ReservEngineMgt.CreateForText(ReservEntry);
+      TempOrderTrackingEntry."Supplied by" := ReservEngineMgt.CreateFromText(ReservEntry);
+      TempOrderTrackingEntry."Item No." := ReservEntry."Item No.";
+      TempOrderTrackingEntry."Shipment Date" := ReservEntry."Shipment Date";
+      TempOrderTrackingEntry."Expected Receipt Date" := ReservEntry."Expected Receipt Date";
       IF MultipleItemLedgEntries THEN
-        TrackingEntry.Quantity := MultipleSummedUpQty
+        TempOrderTrackingEntry.Quantity := MultipleSummedUpQty
       ELSE
-        TrackingEntry.Quantity := ReservEntry."Quantity (Base)";
+        TempOrderTrackingEntry.Quantity := ReservEntry."Quantity (Base)";
 
       IF SearchUp THEN
-        TrackingEntry.Name := TrackingEntry."Supplied by"
+        TempOrderTrackingEntry.Name := TempOrderTrackingEntry."Supplied by"
       ELSE
-        TrackingEntry.Name := TrackingEntry."Demanded by";
+        TempOrderTrackingEntry.Name := TempOrderTrackingEntry."Demanded by";
 
       IF Level = 1 THEN
         IF SearchUp THEN
-          TrackingEntry."Demanded by" := Text003
+          TempOrderTrackingEntry."Demanded by" := Text003
         ELSE
-          TrackingEntry."Supplied by" := Text003;
+          TempOrderTrackingEntry."Supplied by" := Text003;
 
-      Type := TrackingEntry."For Type";
-      Subtype := TrackingEntry."For Subtype";
-      ID := TrackingEntry."For ID";
-      BatchName := TrackingEntry."For Batch Name";
-      ProdOrderLineNo := TrackingEntry."For Prod. Order Line";
-      RefNo := TrackingEntry."For Ref. No.";
+      Type := TempOrderTrackingEntry."For Type";
+      Subtype := TempOrderTrackingEntry."For Subtype";
+      ID := TempOrderTrackingEntry."For ID";
+      BatchName := TempOrderTrackingEntry."For Batch Name";
+      ProdOrderLineNo := TempOrderTrackingEntry."For Prod. Order Line";
+      RefNo := TempOrderTrackingEntry."For Ref. No.";
 
       CASE Type OF
         DATABASE::"Sales Line":
           IF SalesLine.GET(Subtype,ID,RefNo) THEN BEGIN
-            TrackingEntry."Starting Date" := SalesLine."Shipment Date";
-            TrackingEntry."Ending Date" := SalesLine."Shipment Date";
+            TempOrderTrackingEntry."Starting Date" := SalesLine."Shipment Date";
+            TempOrderTrackingEntry."Ending Date" := SalesLine."Shipment Date";
           END;
         DATABASE::"Purchase Line":
           IF PurchLine.GET(Subtype,ID,RefNo) THEN BEGIN
-            TrackingEntry."Starting Date" := PurchLine."Expected Receipt Date";
-            TrackingEntry."Ending Date" := PurchLine."Expected Receipt Date";
+            TempOrderTrackingEntry."Starting Date" := PurchLine."Expected Receipt Date";
+            TempOrderTrackingEntry."Ending Date" := PurchLine."Expected Receipt Date";
           END;
         DATABASE::"Requisition Line":
           IF ReqLine.GET(ID,BatchName,RefNo) THEN BEGIN
-            TrackingEntry."Starting Date" := ReqLine."Due Date";
-            TrackingEntry."Ending Date" := ReqLine."Due Date";
+            TempOrderTrackingEntry."Starting Date" := ReqLine."Due Date";
+            TempOrderTrackingEntry."Ending Date" := ReqLine."Due Date";
           END;
         DATABASE::"Item Journal Line":
           IF ItemJnlLine.GET(ID,BatchName,RefNo) THEN BEGIN
-            TrackingEntry."Starting Date" := ItemJnlLine."Posting Date";
-            TrackingEntry."Ending Date" := ItemJnlLine."Posting Date";
+            TempOrderTrackingEntry."Starting Date" := ItemJnlLine."Posting Date";
+            TempOrderTrackingEntry."Ending Date" := ItemJnlLine."Posting Date";
           END;
         DATABASE::"Item Ledger Entry":
           IF ItemLedgEntry.GET(RefNo) THEN BEGIN
-            TrackingEntry."Starting Date" := WORKDATE;
-            TrackingEntry."Ending Date" := WORKDATE;
+            TempOrderTrackingEntry."Starting Date" := WORKDATE;
+            TempOrderTrackingEntry."Ending Date" := WORKDATE;
           END;
         DATABASE::"Prod. Order Line":
           IF ProdOrderLine.GET(Subtype,ID,ProdOrderLineNo) THEN BEGIN
-            TrackingEntry."Starting Date" := ProdOrderLine."Starting Date";
-            TrackingEntry."Ending Date" := ProdOrderLine."Ending Date";
+            TempOrderTrackingEntry."Starting Date" := ProdOrderLine."Starting Date";
+            TempOrderTrackingEntry."Ending Date" := ProdOrderLine."Ending Date";
           END;
         DATABASE::"Prod. Order Component":
           IF ProdOrderComp.GET(Subtype,ID,ProdOrderLineNo,RefNo) THEN BEGIN
-            TrackingEntry."Starting Date" := ProdOrderComp."Due Date";
+            TempOrderTrackingEntry."Starting Date" := ProdOrderComp."Due Date";
             IF ProdOrderLine.GET(Subtype,ID,ProdOrderLineNo) THEN
-              TrackingEntry."Ending Date" := ProdOrderLine."Ending Date";
+              TempOrderTrackingEntry."Ending Date" := ProdOrderLine."Ending Date";
           END;
         DATABASE::"Assembly Header":
           IF AsmHeader.GET(Subtype,ID) THEN BEGIN
-            TrackingEntry."Starting Date" := AsmHeader."Due Date";
-            TrackingEntry."Ending Date" := AsmHeader."Due Date";
+            TempOrderTrackingEntry."Starting Date" := AsmHeader."Due Date";
+            TempOrderTrackingEntry."Ending Date" := AsmHeader."Due Date";
           END;
         DATABASE::"Assembly Line":
           IF AsmLine.GET(Subtype,ID,RefNo) THEN BEGIN
-            TrackingEntry."Starting Date" := AsmLine."Due Date";
-            TrackingEntry."Ending Date" := AsmLine."Due Date";
+            TempOrderTrackingEntry."Starting Date" := AsmLine."Due Date";
+            TempOrderTrackingEntry."Ending Date" := AsmLine."Due Date";
           END;
         DATABASE::"Planning Component":
           IF PlanningComponent.GET(ID,BatchName,ProdOrderLineNo,RefNo) THEN BEGIN
-            TrackingEntry."Starting Date" := PlanningComponent."Due Date";
+            TempOrderTrackingEntry."Starting Date" := PlanningComponent."Due Date";
             IF ReqLine.GET(ID,BatchName,ProdOrderLineNo) THEN
-              TrackingEntry."Ending Date" := ReqLine."Ending Date";
+              TempOrderTrackingEntry."Ending Date" := ReqLine."Ending Date";
           END;
         DATABASE::"Service Line":
           IF ServLine.GET(Subtype,ID,RefNo) THEN BEGIN
-            TrackingEntry."Starting Date" := ServLine."Needed by Date";
-            TrackingEntry."Ending Date" := ServLine."Needed by Date";
+            TempOrderTrackingEntry."Starting Date" := ServLine."Needed by Date";
+            TempOrderTrackingEntry."Ending Date" := ServLine."Needed by Date";
           END;
         DATABASE::"Job Planning Line":
           BEGIN
@@ -765,21 +772,25 @@
             JobPlanningLine.SETRANGE(Status,Subtype);
             JobPlanningLine.SETRANGE("Job Contract Entry No.",RefNo);
             IF JobPlanningLine.FINDFIRST THEN BEGIN
-              TrackingEntry."Starting Date" := JobPlanningLine."Planning Date";
-              TrackingEntry."Ending Date" := JobPlanningLine."Planning Date";
+              TempOrderTrackingEntry."Starting Date" := JobPlanningLine."Planning Date";
+              TempOrderTrackingEntry."Ending Date" := JobPlanningLine."Planning Date";
             END;
           END;
+        ELSE
+          OnInsertOrderTrackingEntry(TempOrderTrackingEntry,Type,Subtype,ID,RefNo,BatchName,ProdOrderLineNo);
       END;
 
-      IF TrackingEntry."From Type" = DATABASE::"Requisition Line" THEN
-        IF ReqLine.GET(TrackingEntry."From ID",TrackingEntry."From Batch Name",
-             TrackingEntry."From Ref. No.")
+      IF TempOrderTrackingEntry."From Type" = DATABASE::"Requisition Line" THEN
+        IF ReqLine.GET(
+             TempOrderTrackingEntry."From ID",TempOrderTrackingEntry."From Batch Name",TempOrderTrackingEntry."From Ref. No.")
         THEN
           IF ReqLine."Action Message" = ReqLine."Action Message"::Cancel THEN
-            TrackingEntry.Name := Text004;
+            TempOrderTrackingEntry.Name := Text004;
 
-      TrackingEntry.INSERT;
+      TempOrderTrackingEntry.INSERT;
       EntryNo := EntryNo + 1;
+
+      OnAfterInsertTrackingEntry(TempOrderTrackingEntry,DateWarning);
     END;
 
     LOCAL PROCEDURE InsertItemLedgTrackEntry@14(Level@1000 : Integer;ToItemLedgEntry@1001 : Record 32;TrackQuantity@1002 : Decimal;FromItemLedgEntry@1003 : Record 32);
@@ -788,21 +799,21 @@
     BEGIN
       IF TrackQuantity = 0 THEN
         EXIT;
-      TrackingEntry.RESET;
-      TrackingEntry.INIT;
-      TrackingEntry."Entry No." := EntryNo;
+      TempOrderTrackingEntry.RESET;
+      TempOrderTrackingEntry.INIT;
+      TempOrderTrackingEntry."Entry No." := EntryNo;
       IF SearchUp THEN BEGIN
-        TrackingEntry."Demanded by" :=
+        TempOrderTrackingEntry."Demanded by" :=
           STRSUBSTNO(
             '%1 %2',FromItemLedgEntry.TABLECAPTION,FromItemLedgEntry."Entry No.");
-        TrackingEntry."Supplied by" :=
+        TempOrderTrackingEntry."Supplied by" :=
           STRSUBSTNO(
             '%1 %2',ToItemLedgEntry.TABLECAPTION,ToItemLedgEntry."Entry No.");
       END ELSE BEGIN
-        TrackingEntry."Supplied by" :=
+        TempOrderTrackingEntry."Supplied by" :=
           STRSUBSTNO(
             '%1 %2',FromItemLedgEntry.TABLECAPTION,FromItemLedgEntry."Entry No.");
-        TrackingEntry."Demanded by" :=
+        TempOrderTrackingEntry."Demanded by" :=
           STRSUBSTNO(
             '%1 %2',ToItemLedgEntry.TABLECAPTION,ToItemLedgEntry."Entry No.");
       END;
@@ -814,62 +825,62 @@
           PeggingText := '';
 
         IF SearchUp THEN
-          TrackingEntry."Demanded by" := PeggingText + Text006
+          TempOrderTrackingEntry."Demanded by" := PeggingText + Text006
         ELSE
-          TrackingEntry."Supplied by" := PeggingText + Text007;
+          TempOrderTrackingEntry."Supplied by" := PeggingText + Text007;
       END;
 
-      TrackingEntry."Item No." := ToItemLedgEntry."Item No.";
-      TrackingEntry.Quantity := TrackQuantity;
-      TrackingEntry.Level := Level;
+      TempOrderTrackingEntry."Item No." := ToItemLedgEntry."Item No.";
+      TempOrderTrackingEntry.Quantity := TrackQuantity;
+      TempOrderTrackingEntry.Level := Level;
 
-      TrackingEntry."For Type" := DATABASE::"Item Ledger Entry";
-      TrackingEntry."For Ref. No." := FromItemLedgEntry."Entry No.";
-      TrackingEntry."From Type" := DATABASE::"Item Ledger Entry";
-      TrackingEntry."From Ref. No." := ToItemLedgEntry."Entry No.";
+      TempOrderTrackingEntry."For Type" := DATABASE::"Item Ledger Entry";
+      TempOrderTrackingEntry."For Ref. No." := FromItemLedgEntry."Entry No.";
+      TempOrderTrackingEntry."From Type" := DATABASE::"Item Ledger Entry";
+      TempOrderTrackingEntry."From Ref. No." := ToItemLedgEntry."Entry No.";
 
       IF SearchUp THEN
-        TrackingEntry.Name := TrackingEntry."Supplied by"
+        TempOrderTrackingEntry.Name := TempOrderTrackingEntry."Supplied by"
       ELSE
-        TrackingEntry.Name := TrackingEntry."Demanded by";
+        TempOrderTrackingEntry.Name := TempOrderTrackingEntry."Demanded by";
 
-      Type := TrackingEntry."For Type";
+      Type := TempOrderTrackingEntry."For Type";
       RefNo := ToItemLedgEntry."Entry No.";
 
-      TrackingEntry."Starting Date" := 0D;
-      TrackingEntry."Ending Date" := 0D;
+      TempOrderTrackingEntry."Starting Date" := 0D;
+      TempOrderTrackingEntry."Ending Date" := 0D;
 
-      TrackingEntry.INSERT;
+      TempOrderTrackingEntry.INSERT;
       EntryNo := EntryNo + 1;
     END;
 
-    LOCAL PROCEDURE TrackingEntryExists@1() : Boolean;
+    LOCAL PROCEDURE OrderTrackingEntryExists@1() : Boolean;
     VAR
-      TrackingEntry2@1000 : Record 99000799;
+      OrderTrackingEntry2@1000 : Record 99000799;
     BEGIN
-      TrackingEntry2 := TrackingEntry;
+      OrderTrackingEntry2 := TempOrderTrackingEntry;
 
-      TrackingEntry.SETRANGE(Level,TrackingEntry.Level);
-      TrackingEntry.SETRANGE("For Type",TrackingEntry."For Type");
-      TrackingEntry.SETRANGE("For Subtype",TrackingEntry."For Subtype");
-      TrackingEntry.SETRANGE("For ID",TrackingEntry."For ID");
-      TrackingEntry.SETRANGE("For Batch Name",TrackingEntry."For Batch Name");
-      TrackingEntry.SETRANGE("For Prod. Order Line",TrackingEntry."For Prod. Order Line");
-      TrackingEntry.SETRANGE("For Ref. No.",TrackingEntry."For Ref. No.");
+      TempOrderTrackingEntry.SETRANGE(Level,TempOrderTrackingEntry.Level);
+      TempOrderTrackingEntry.SETRANGE("For Type",TempOrderTrackingEntry."For Type");
+      TempOrderTrackingEntry.SETRANGE("For Subtype",TempOrderTrackingEntry."For Subtype");
+      TempOrderTrackingEntry.SETRANGE("For ID",TempOrderTrackingEntry."For ID");
+      TempOrderTrackingEntry.SETRANGE("For Batch Name",TempOrderTrackingEntry."For Batch Name");
+      TempOrderTrackingEntry.SETRANGE("For Prod. Order Line",TempOrderTrackingEntry."For Prod. Order Line");
+      TempOrderTrackingEntry.SETRANGE("For Ref. No.",TempOrderTrackingEntry."For Ref. No.");
 
-      TrackingEntry.SETRANGE("From Type",TrackingEntry."From Type");
-      TrackingEntry.SETRANGE("From Subtype",TrackingEntry."From Subtype");
-      TrackingEntry.SETRANGE("From ID",TrackingEntry."From ID");
-      TrackingEntry.SETRANGE("From Batch Name",TrackingEntry."From Batch Name");
-      TrackingEntry.SETRANGE("From Prod. Order Line",TrackingEntry."From Prod. Order Line");
-      TrackingEntry.SETRANGE("From Ref. No.",TrackingEntry."From Ref. No.");
+      TempOrderTrackingEntry.SETRANGE("From Type",TempOrderTrackingEntry."From Type");
+      TempOrderTrackingEntry.SETRANGE("From Subtype",TempOrderTrackingEntry."From Subtype");
+      TempOrderTrackingEntry.SETRANGE("From ID",TempOrderTrackingEntry."From ID");
+      TempOrderTrackingEntry.SETRANGE("From Batch Name",TempOrderTrackingEntry."From Batch Name");
+      TempOrderTrackingEntry.SETRANGE("From Prod. Order Line",TempOrderTrackingEntry."From Prod. Order Line");
+      TempOrderTrackingEntry.SETRANGE("From Ref. No.",TempOrderTrackingEntry."From Ref. No.");
 
-      IF TrackingEntry.FIND('-') THEN BEGIN
-        TrackingEntry.RESET;
+      IF TempOrderTrackingEntry.FIND('-') THEN BEGIN
+        TempOrderTrackingEntry.RESET;
         EXIT(TRUE);
       END;
-      TrackingEntry.RESET;
-      TrackingEntry := TrackingEntry2;
+      TempOrderTrackingEntry.RESET;
+      TempOrderTrackingEntry := OrderTrackingEntry2;
       EXIT(FALSE);
     END;
 
@@ -936,6 +947,21 @@
           END;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertTrackingEntry@17(VAR OrderTrackingEntry@1000 : Record 99000799;VAR DateWarning@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDrillOrdersUpCaseElse@29(VAR ReservationEntry3@1000 : Record 337;VAR ReservationEntry2@1001 : Record 337;SearchUp@1002 : Boolean;VAR ContinueDrillUp@1003 : Boolean;VAR IncludePlanningFilter@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertOrderTrackingEntry@35(OrderTrackingEntry@1000 : Record 99000799;Type@1001 : Option;Subtype@1002 : Integer;ID@1003 : Code[20];RefNo@1004 : Integer;BatchName@1005 : Code[20];ProdOrderLineNo@1006 : Integer);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.12.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -278,11 +278,11 @@
                                                    CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group];
                                                    Editable=No }
-    { 11  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 11  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 12  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
-    { 13  ;   ;Unit of Measure     ;Text10        ;CaptionML=[DEU=Einheit;
+    { 13  ;   ;Unit of Measure     ;Text50        ;CaptionML=[DEU=Einheit;
                                                               ENU=Unit of Measure] }
     { 15  ;   ;Quantity            ;Decimal       ;OnValidate=VAR
                                                                 Item@1001 : Record 27;
@@ -1489,11 +1489,10 @@
                                                    Editable=No }
     { 5712;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
                                                    ValidateTableRelation=No;
-                                                   ObsoleteState=Pending;
+                                                   ObsoleteState=Removed;
                                                    ObsoleteReason=Product Groups became first level children of Item Categories.;
                                                    CaptionML=[DEU=Produktgruppencode;
-                                                              ENU=Product Group Code];
-                                                   Description=beterna CLI 09.12.2018 }
+                                                              ENU=Product Group Code] }
     { 5750;   ;Whse. Outstanding Qty. (Base);Decimal;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Sum("Warehouse Shipment Line"."Qty. Outstanding (Base)" WHERE (Source Type=CONST(5902),
@@ -1695,7 +1694,7 @@
 
                                                    CaptionML=[DEU=Serviceartikelseriennr.;
                                                               ENU=Service Item Serial No.] }
-    { 5906;   ;Service Item Line Description;Text50;
+    { 5906;   ;Service Item Line Description;Text100;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Lookup("Service Item Line".Description WHERE (Document Type=FIELD(Document Type),
                                                                                                              Document No.=FIELD(Document No.),
@@ -1824,7 +1823,9 @@
     { 5932;   ;Resolution Code     ;Code10        ;TableRelation="Resolution Code";
                                                    CaptionML=[DEU=Lösungscode;
                                                               ENU=Resolution Code] }
-    { 5933;   ;Exclude Warranty    ;Boolean       ;OnValidate=BEGIN
+    { 5933;   ;Exclude Warranty    ;Boolean       ;OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF NOT (Type IN [Type::Item,Type::Resource]) THEN
                                                                   IF CurrFieldNo = FIELDNO("Exclude Warranty") THEN
                                                                     FIELDERROR(Type)
@@ -1852,10 +1853,8 @@
                                                                   END;
                                                                 IF HideWarrantyWarning = FALSE THEN
                                                                   IF "Exclude Warranty" <> xRec."Exclude Warranty" THEN
-                                                                    IF NOT
-                                                                       CONFIRM(
-                                                                         Text009,
-                                                                         FALSE,FIELDCAPTION("Exclude Warranty"))
+                                                                    IF NOT ConfirmManagement.ConfirmProcess(
+                                                                         STRSUBSTNO(Text009,FIELDCAPTION("Exclude Warranty")),TRUE)
                                                                     THEN BEGIN
                                                                       "Exclude Warranty" := xRec."Exclude Warranty";
                                                                       EXIT;
@@ -2058,7 +2057,9 @@
                                                                  ELSE IF (Replaced Item Type=CONST(Service Item)) "Service Item";
                                                    CaptionML=[DEU=Ersetzte Artikelnr.;
                                                               ENU=Replaced Item No.] }
-    { 5969;   ;Exclude Contract Discount;Boolean  ;OnValidate=BEGIN
+    { 5969;   ;Exclude Contract Discount;Boolean  ;OnValidate=VAR
+                                                                ConfirmManagement@1000 : Codeunit 27;
+                                                              BEGIN
                                                                 IF Type = Type::"G/L Account" THEN
                                                                   FIELDERROR(Type);
 
@@ -2076,10 +2077,8 @@
                                                                 END;
 
                                                                 IF "Exclude Contract Discount" <> xRec."Exclude Contract Discount" THEN BEGIN
-                                                                  IF NOT
-                                                                     CONFIRM(
-                                                                       STRSUBSTNO(Text009,
-                                                                         FIELDCAPTION("Exclude Contract Discount")),FALSE)
+                                                                  IF NOT ConfirmManagement.ConfirmProcess(
+                                                                       STRSUBSTNO(Text009,FIELDCAPTION("Exclude Contract Discount")),TRUE)
                                                                   THEN BEGIN
                                                                     "Exclude Contract Discount" := xRec."Exclude Contract Discount";
                                                                     EXIT;
@@ -2173,7 +2172,7 @@
                                                    Clustered=Yes }
     {    ;Type,No.,Order Date                      }
     {    ;Service Item No.,Type,Posting Date       }
-    {    ;Document Type,Bill-to Customer No.,Currency Code;
+    {    ;Document Type,Bill-to Customer No.,Currency Code,Document No.;
                                                    SumIndexFields=Outstanding Amount,Shipped Not Invoiced,Outstanding Amount (LCY),Shipped Not Invoiced (LCY) }
     {    ;Document Type,Document No.,Service Item No. }
     {    ;Document Type,Document No.,Service Item Line No.,Serv. Price Adjmt. Gr. Code;
@@ -2184,7 +2183,8 @@
     {    ;Appl.-to Service Entry                   }
     {    ;Document Type,Document No.,Service Item Line No.,Component Line No. }
     {    ;Fault Reason Code                        }
-    {    ;Document Type,Customer No.,Shipment No. ;SumIndexFields=Outstanding Amount (LCY) }
+    {    ;Document Type,Customer No.,Shipment No.,Document No.;
+                                                   SumIndexFields=Outstanding Amount (LCY) }
     {    ;Document Type,Document No.,Location Code }
     {    ;Document Type,Document No.,Type,No.      }
   }
@@ -2360,7 +2360,7 @@
     VAR
       Item@1003 : Record 27;
       ServItemReplacement@1000 : Page 5985;
-      SerialNo@1001 : Code[20];
+      SerialNo@1001 : Code[50];
       VariantCode@1002 : Code[10];
       LocationCode@1004 : Code[10];
     BEGIN
@@ -2403,7 +2403,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE FindSerialNoStorageLocation@86(VAR LocationCode@1004 : Code[10];ItemNo@1000 : Code[20];SerialNo@1001 : Code[20];VariantCode@1003 : Code[10]) : Boolean;
+    LOCAL PROCEDURE FindSerialNoStorageLocation@86(VAR LocationCode@1004 : Code[10];ItemNo@1000 : Code[20];SerialNo@1001 : Code[50];VariantCode@1003 : Code[10]) : Boolean;
     VAR
       ItemLedgerEntry@1002 : Record 32;
     BEGIN
@@ -2504,6 +2504,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE UpdateAmounts@13();
     VAR
       CustCheckCrLimit@1000 : Codeunit 312;
@@ -2624,6 +2625,7 @@
       OnAfterAssignHeaderValues(Rec,ServHeader);
     END;
 
+    [External]
     PROCEDURE UpdateUnitPrice@19(CalledByFieldNo@1000 : Integer);
     VAR
       SalesPriceCalcMgt@1001 : Codeunit 7000;
@@ -2686,6 +2688,7 @@
     VAR
       ServiceMgtSetup@1003 : Record 5911;
       ReservMgt@1002 : Codeunit 99000845;
+      ConfirmManagement@1004 : Codeunit 27;
       QtyToReserve@1000 : Decimal;
       QtyToReserveBase@1001 : Decimal;
     BEGIN
@@ -2701,7 +2704,7 @@
         ServiceMgtSetup.GET;
         IF (NOT FullAutoReservation) AND (NOT ServiceMgtSetup."Skip Manual Reservation") THEN BEGIN
           COMMIT;
-          IF CONFIRM(ManualReserveQst,TRUE) THEN BEGIN
+          IF ConfirmManagement.ConfirmProcessUI(ManualReserveQst,TRUE) THEN BEGIN
             ShowReservation;
             FIND;
           END;
@@ -2786,6 +2789,7 @@
       EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
     END;
 
+    [External]
     PROCEDURE CalcLineAmount@163() : Decimal;
     BEGIN
       EXIT("Line Amount" - "Inv. Discount Amount");
@@ -2795,18 +2799,18 @@
     VAR
       ServCost@1000 : Record 5905;
       GLAcc@1001 : Record 15;
+      ConfirmManagement@1002 : Codeunit 27;
     BEGIN
       ServCost.GET("No.");
       IF ServCost."Cost Type" = ServCost."Cost Type"::Travel THEN
         IF ServHeader."Service Zone Code" <> ServCost."Service Zone Code" THEN
           IF NOT HideCostWarning THEN
-            IF NOT
-               CONFIRM(
+            IF NOT ConfirmManagement.ConfirmProcess(
                  STRSUBSTNO(
                    Text004,ServCost.TABLECAPTION,"No.",
                    ServCost.FIELDCAPTION("Service Zone Code"),
                    ServHeader.FIELDCAPTION("Service Zone Code"),
-                   ServHeader.TABLECAPTION,ServHeader."No."),FALSE)
+                   ServHeader.TABLECAPTION,ServHeader."No."),TRUE)
             THEN
               ERROR(Text005);
       Description := ServCost.Description;
@@ -2901,7 +2905,7 @@
         "Warranty Disc. %" := 0;
       END;
 
-      OnAfterAssignItemValues(Rec,Item,xRec,CurrFieldNo);
+      OnAfterAssignItemValues(Rec,Item,xRec,CurrFieldNo,ServHeader);
     END;
 
     LOCAL PROCEDURE CopyFromServItem@96();
@@ -2985,6 +2989,7 @@
       OnAfterAssignResourceValues(Rec,Res);
     END;
 
+    [Internal]
     PROCEDURE ShowItemSub@30();
     VAR
       ItemSubstMgt@1000 : Codeunit 5701;
@@ -3133,7 +3138,8 @@
         VALIDATE("Unit Cost (LCY)",Item."Unit Cost" * "Qty. per Unit of Measure");
     END;
 
-    LOCAL PROCEDURE FindResUnitCost@54();
+    [External]
+    PROCEDURE FindResUnitCost@54();
     VAR
       ResCost@1000 : Record 202;
     BEGIN
@@ -3319,7 +3325,8 @@
       EXIT(Field."Field Caption");
     END;
 
-    LOCAL PROCEDURE UpdateVATAmounts@38();
+    [External]
+    PROCEDURE UpdateVATAmounts@38();
     VAR
       ServiceLine2@1000 : Record 5902;
       TotalLineAmount@1005 : Decimal;
@@ -3328,6 +3335,8 @@
       TotalAmountInclVAT@1002 : Decimal;
       TotalQuantityBase@1003 : Decimal;
     BEGIN
+      OnBeforeUpdateVATAmounts(Rec);
+
       GetServHeader;
       ServiceLine2.SETRANGE("Document Type","Document Type");
       ServiceLine2.SETRANGE("Document No.","Document No.");
@@ -3441,6 +3450,8 @@
               END;
           END;
       END;
+
+      OnAfterUpdateVATAmounts(Rec);
     END;
 
     [External]
@@ -3883,9 +3894,11 @@
 
     [External]
     PROCEDURE ConfirmAdjPriceLineChange@41();
+    VAR
+      ConfirmManagement@1000 : Codeunit 27;
     BEGIN
       IF "Price Adjmt. Status" = "Price Adjmt. Status"::Adjusted THEN
-        IF CONFIRM(Text033 + Text034,FALSE) THEN
+        IF ConfirmManagement.ConfirmProcess(Text033 + Text034,TRUE) THEN
           "Price Adjmt. Status" := "Price Adjmt. Status"::Modified
         ELSE
           ERROR('');
@@ -3949,6 +3962,7 @@
     [External]
     PROCEDURE SplitResourceLine@43();
     VAR
+      ConfirmManagement@1003 : Codeunit 27;
       SumQty@1002 : Decimal;
       Qty@1001 : Decimal;
       TempDiscount@1005 : Decimal;
@@ -3968,7 +3982,7 @@
       IF NoOfServItems <= 1 THEN
         ERROR(Text041);
 
-      IF CONFIRM(Text044) THEN BEGIN
+      IF ConfirmManagement.ConfirmProcess(Text044,TRUE) THEN BEGIN
         ServiceLine.RESET;
         ServiceLine.SETRANGE("Document Type","Document Type");
         ServiceLine.SETRANGE("Document No.","Document No.");
@@ -4169,6 +4183,8 @@
       SETFILTER("Shortcut Dimension 1 Code",Item.GETFILTER("Global Dimension 1 Filter"));
       SETFILTER("Shortcut Dimension 2 Code",Item.GETFILTER("Global Dimension 2 Filter"));
       SETFILTER("Outstanding Qty. (Base)",'<>0');
+
+      OnAfterFilterLinesWithItemToPlan(Rec,Item);
     END;
 
     [External]
@@ -4498,6 +4514,7 @@
       DELETE;
     END;
 
+    [External]
     PROCEDURE IsNonInventoriableItem@112() : Boolean;
     VAR
       Item@1000 : Record 27;
@@ -4605,7 +4622,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterAssignItemValues@136(VAR ServiceLine@1000 : Record 5902;Item@1001 : Record 27;xServiceLine@1002 : Record 5902;FieldNo@1003 : Integer);
+    LOCAL PROCEDURE OnAfterAssignItemValues@136(VAR ServiceLine@1000 : Record 5902;Item@1001 : Record 27;xServiceLine@1002 : Record 5902;CallingFieldNo@1003 : Integer;ServiceHeader@1004 : Record 5900);
     BEGIN
     END;
 
@@ -4620,12 +4637,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterFilterLinesWithItemToPlan@217(VAR ServiceLine@1000 : Record 5902;VAR Item@1001 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterUpdateUnitPrice@126(VAR ServiceLine@1000 : Record 5902;xServiceLine@1001 : Record 5902;CalledByFieldNo@1002 : Integer;CurrFieldNo@1003 : Integer);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeUpdateUnitPrice@127(VAR ServiceLine@1003 : Record 5902;xServiceLine@1002 : Record 5902;CalledByFieldNo@1001 : Integer;CurrFieldNo@1000 : Integer);
+    LOCAL PROCEDURE OnAfterUpdateVATAmounts@101(VAR ServiceLine@1000 : Record 5902);
     BEGIN
     END;
 
@@ -4660,14 +4682,21 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCreateDimTableIDs@17(VAR ServiceLine@1000 : Record 5902;FieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@17(VAR ServiceLine@1000 : Record 5902;CallingFieldNo@1001 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateUnitPrice@127(VAR ServiceLine@1003 : Record 5902;xServiceLine@1002 : Record 5902;CalledByFieldNo@1001 : Integer;CurrFieldNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateVATAmounts@103(VAR ServiceLine@1000 : Record 5902);
     BEGIN
     END;
 
     BEGIN
-    {
-      beterna CLI 09.12.2018 - Feld 5712 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken
-    }
     END.
   }
 }

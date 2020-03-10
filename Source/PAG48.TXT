@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN7.03,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,8 +30,7 @@
                       ToolTipML=[DEU=Zeigen Sie den ausgewählten Auftrag an.;
                                  ENU=View the selected sales order.];
                       ApplicationArea=#Basic,#Suite;
-                      Description=FN RunObject Page changed;
-                      RunObject=Page 5079400;
+                      RunObject=Page 42;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(Document No.);
                       Image=ViewOrder }
@@ -47,17 +46,6 @@
                                  ShowReservationEntries(TRUE);
                                END;
                                 }
-      { 5       ;0   ;ActionContainer;
-                      ActionContainerType=ActionItems }
-      { 3       ;1   ;Action    ;
-                      Name=Delete Invoiced;
-                      CaptionML=[DEU=Erledigte Aufträge löschen;
-                                 ENU=Delete Invoiced Sales Orders];
-                      ToolTipML=[DEU=Aufträge löschen, die nach dem Abschluss nicht automatisch gelöscht wurden. Beispiel: Wenn mehrere Verkaufsaufträge anhand einer einzigen Rechnung abgeschlossen wurden.;
-                                 ENU=Delete orders that were not automatically deleted after completion. For example, when several sales orders were completed by a single invoice.];
-                      ApplicationArea=#All;
-                      RunObject=Report 299;
-                      Image=Delete }
     }
   }
   CONTROLS
@@ -74,45 +62,17 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Type }
 
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer an.;
-                           ENU=Specifies the document number.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Document No." }
-
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
-    { 5232650;2;Field     ;
-                SourceExpr="No. 2" }
-
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu verkaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufügen, füllen Sie nur das Feld "Beschreibung" aus.;
                            ENU=Specifies a description of the entry of the product to be sold. To add a non-transactional text line, fill in the Description field only.];
                 ApplicationArea=#All;
                 SourceExpr=Description }
-
-    { 5232651;2;Field     ;
-                SourceExpr="Variant Code";
-                Visible=false }
-
-    { 5232652;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5232653;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5232654;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5232655;2;Field     ;
-                SourceExpr=Size }
-
-    { 5232656;2;Field     ;
-                SourceExpr="Location Code" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
@@ -125,6 +85,12 @@
                            ENU=Specifies the number of the customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer an.;
+                           ENU=Specifies the document number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode für den Betrag in dieser Zeile an.;
@@ -179,11 +145,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -193,9 +161,6 @@
   {
 
     BEGIN
-    {
-      Fashion WHS - Felder eingeblendet
-    }
     END.
   }
 }

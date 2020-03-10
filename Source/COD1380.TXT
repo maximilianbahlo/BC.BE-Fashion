@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       BatchCompletedWithErrorsMsg@1003 : TextConst 'DEU=Mindestens einer der Belege konnte nicht gebucht werden.;ENU=One or more of the documents could not be posted.';
       IsCustomProcessingHandled@1004 : Boolean;
 
+    [External]
     PROCEDURE BatchProcess@2(VAR RecRef@1000 : RecordRef);
     VAR
       Window@1003 : Dialog;
@@ -100,6 +101,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE GetErrorMessages@10(VAR TempErrorMessageResult@1000 : TEMPORARY Record 700);
     BEGIN
       TempErrorMessageResult.COPY(TempErrorMessage,TRUE);
@@ -121,6 +123,8 @@
     LOCAL PROCEDURE InvokeProcessing@28(VAR RecRef@1001 : RecordRef) : Boolean;
     VAR
       BatchProcessingMgt@1000 : Codeunit 1380;
+      ErrorMessageHandler@1003 : Codeunit 29;
+      ErrorMessageMgt@1002 : Codeunit 28;
       RecVar@1007 : Variant;
       Result@1005 : Boolean;
     BEGIN
@@ -132,10 +136,13 @@
 
       RecVar := RecRef;
 
-      IF (GETLASTERRORCALLSTACK = '') AND Result AND NOT BatchProcessingMgt.GetIsCustomProcessingHandled THEN
+      IF (GETLASTERRORCALLSTACK = '') AND Result AND NOT BatchProcessingMgt.GetIsCustomProcessingHandled THEN BEGIN
+        ErrorMessageMgt.Activate(ErrorMessageHandler);
+        ErrorMessageMgt.PushContext(RecRef.RECORDID,0,'');
         Result := CODEUNIT.RUN(ProcessingCodeunitID,RecVar);
-
-      LogError(RecVar,Result);
+      END;
+      IF NOT Result THEN
+        LogError(RecVar,ErrorMessageHandler);
 
       RecRef.GETTABLE(RecVar);
 
@@ -156,9 +163,9 @@
         BatchID := CREATEGUID;
     END;
 
-    LOCAL PROCEDURE LogError@1(RecVar@1000 : Variant;RunResult@1001 : Boolean);
+    LOCAL PROCEDURE LogError@1(RecVar@1000 : Variant;ErrorMessageHandler@1002 : Codeunit 29);
     BEGIN
-      IF NOT RunResult THEN
+      IF NOT ErrorMessageHandler.AppendTo(TempErrorMessage) THEN
         TempErrorMessage.LogMessage(RecVar,0,TempErrorMessage."Message Type"::Error,GETLASTERRORTEXT);
     END;
 
@@ -175,6 +182,7 @@
       EXIT(ProcessingResult);
     END;
 
+    [External]
     PROCEDURE ResetBatchID@30();
     VAR
       BatchProcessingParameter@1000 : Record 52;
@@ -191,6 +199,7 @@
       COMMIT;
     END;
 
+    [External]
     PROCEDURE AddParameter@38(ParameterId@1000 : Integer;Value@1003 : Variant);
     VAR
       BatchProcessingParameter@1002 : Record 52;
@@ -204,6 +213,7 @@
       BatchProcessingParameter.INSERT;
     END;
 
+    [External]
     PROCEDURE GetParameterText@34(RecordID@1000 : RecordID;ParameterId@1001 : Integer;VAR ParameterValue@1003 : Text[250]) : Boolean;
     VAR
       BatchProcessingParameter@1002 : Record 52;
@@ -236,6 +246,7 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetParameterInteger@45(RecordID@1000 : RecordID;ParameterId@1005 : Integer;VAR ParameterValue@1003 : Integer) : Boolean;
     VAR
       Result@1002 : Integer;
@@ -267,21 +278,25 @@
       EXIT(TRUE);
     END;
 
+    [External]
     PROCEDURE GetIsCustomProcessingHandled@21() : Boolean;
     BEGIN
       EXIT(IsCustomProcessingHandled);
     END;
 
+    [External]
     PROCEDURE GetRecRefForCustomProcessing@31(VAR RecRef@1000 : RecordRef);
     BEGIN
       RecRef := RecRefCustomerProcessing;
     END;
 
+    [External]
     PROCEDURE SetRecRefForCustomProcessing@18(RecRef@1000 : RecordRef);
     BEGIN
       RecRefCustomerProcessing := RecRef;
     END;
 
+    [External]
     PROCEDURE SetProcessingCodeunit@9(NewProcessingCodeunitID@1000 : Integer);
     BEGIN
       ProcessingCodeunitID := NewProcessingCodeunitID;

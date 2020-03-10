@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Benutzersicherheitsstatus;
                ENU=User Security Status];
     LookupPageID=Page9818;
@@ -53,6 +54,14 @@
                                                                                                     User Security ID=FILTER(<>{00000000-0000-0000-0000-000000000000})))];
                                                    CaptionML=[DEU=Benutzer - Keine Gruppenmitglieder;
                                                               ENU=Users - Not Group Members] }
+    { 25  ;   ;CDS Integration Errors;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Integration Synch. Job Errors");
+                                                   CaptionML=[DEU=CDS-Integrationsfehler;
+                                                              ENU=CDS Integration Errors] }
+    { 26  ;   ;Coupled Data Synch Errors;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("CRM Integration Record" WHERE (Skipped=CONST(Yes)));
+                                                   CaptionML=[DEU=Gekoppelte Datensynchronisierungsfehler;
+                                                              ENU=Coupled Data Synch Errors] }
   }
   KEYS
   {
@@ -85,6 +94,7 @@
       UNTIL User.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE LoadUsers@2();
     VAR
       User@1000 : Record 2000000120;

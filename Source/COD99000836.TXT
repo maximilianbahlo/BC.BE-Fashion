@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
       DeleteItemTracking@1004 : Boolean;
 
     [External]
-    PROCEDURE CreateReservation@4(VAR TransLine@1000 : Record 5741;Description@1001 : Text[50];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50];Direction@1007 : 'Outbound,Inbound');
+    PROCEDURE CreateReservation@4(VAR TransLine@1000 : Record 5741;Description@1001 : Text[100];ExpectedReceiptDate@1002 : Date;Quantity@1006 : Decimal;QuantityBase@1003 : Decimal;ForSerialNo@1005 : Code[50];ForLotNo@1004 : Code[50];Direction@1007 : 'Outbound,Inbound');
     VAR
       ShipmentDate@1008 : Date;
     BEGIN
@@ -132,6 +132,24 @@
     BEGIN
       ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
       FilterReservFor(ReservEntry,TransLine,Direction);
+      EXIT(ReservEntry.FINDLAST);
+    END;
+
+    [External]
+    PROCEDURE FindInboundReservEntry@18(TransLine@1000 : Record 5741;VAR ReservEntry@1001 : Record 337) : Boolean;
+    VAR
+      DerivedTransferLine@1002 : Record 5741;
+      Direction@1003 : 'Outbound,Inbound';
+    BEGIN
+      ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry,FALSE);
+
+      DerivedTransferLine.SETRANGE("Document No.",TransLine."Document No.");
+      DerivedTransferLine.SETRANGE("Derived From Line No.",TransLine."Line No.");
+      IF NOT DerivedTransferLine.ISEMPTY THEN BEGIN
+        ReservEntry.SetSourceFilter(DATABASE::"Transfer Line",Direction::Inbound,TransLine."Document No.",-1,FALSE);
+        ReservEntry.SetSourceFilter2('',TransLine."Line No.");
+      END ELSE
+        FilterReservFor(ReservEntry,TransLine,Direction::Inbound);
       EXIT(ReservEntry.FINDLAST);
     END;
 
@@ -267,6 +285,8 @@
       TransLine@1003 : Record 5741;
       Direction@1002 : 'Outbound,Inbound';
     BEGIN
+      OnBeforeVerifyReserved(NewTransLine,OldTransLine);
+
       IF Blocked THEN
         EXIT;
 
@@ -346,6 +366,7 @@
         UNTIL (ReservEngineMgt.NEXTRecord(OldReservEntry) = 0) OR (TransferQty = 0);
     END;
 
+    [External]
     PROCEDURE TransferWhseShipmentToItemJnlLine@8(VAR TransLine@1000 : Record 5741;VAR ItemJnlLine@1001 : Record 83;VAR WhseShptHeader@1010 : Record 7320;TransferQty@1002 : Decimal);
     VAR
       OldReservEntry@1004 : Record 337;
@@ -595,7 +616,17 @@
           InboundReservEntryShipmentDate := GetInboundReservEntryShipmentDateByServiceLine;
         DATABASE::"Job Planning Line":
           InboundReservEntryShipmentDate := GetInboundReservEntryShipmentDateByJobPlanningLine;
+        DATABASE::"Prod. Order Component":
+          InboundReservEntryShipmentDate := GetInboundReservEntryShipmentDateByProdOrderComponent;
       END;
+    END;
+
+    LOCAL PROCEDURE GetInboundReservEntryShipmentDateByProdOrderComponent@17() : Date;
+    VAR
+      ProdOrderComponent@1000 : Record 5407;
+    BEGIN
+      ProdOrderComponent.GET(SetFromSubtype,SetFromID,SetFromProdOrderLine,SetFromRefNo);
+      EXIT(ProdOrderComponent."Due Date");
     END;
 
     LOCAL PROCEDURE GetInboundReservEntryShipmentDateBySalesLine@130() : Date;
@@ -658,6 +689,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCallItemTracking@172(VAR TransferLine@1000 : Record 5741);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeVerifyReserved@16(VAR NewTransferLine@1000 : Record 5741;OldfTransferLine@1001 : Record 5741);
     BEGIN
     END;
 

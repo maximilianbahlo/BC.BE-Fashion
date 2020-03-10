@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -790,6 +790,7 @@
 
     LOCAL PROCEDURE UpdateInvDiscAmount@3(ModifiedIndexNo@1000 : Integer);
     VAR
+      ConfirmManagement@1006 : Codeunit 27;
       PartialInvoicing@1001 : Boolean;
       MaxIndexNo@1002 : Integer;
       IndexNo@1003 : ARRAY [2] OF Integer;
@@ -801,7 +802,7 @@
         EXIT;
 
       IF InvoicedLineExists THEN
-        IF NOT CONFIRM(UpdateInvDiscountQst,FALSE) THEN
+        IF NOT ConfirmManagement.ConfirmProcess(UpdateInvDiscountQst,TRUE) THEN
           ERROR('');
 
       IF ModifiedIndexNo = 1 THEN
@@ -908,7 +909,8 @@
       EXIT('2,0,' + FieldCaption);
     END;
 
-    LOCAL PROCEDURE UpdateVATOnPurchLines@1();
+    [External]
+    PROCEDURE UpdateVATOnPurchLines@1();
     VAR
       PurchLine@1000 : Record 39;
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -61,6 +61,11 @@
     BEGIN
       TempItemCategory.RESET;
       TempItemCategory.DELETEALL;
+
+      // This is to cleanup wrong created blank entries created by an import mistake
+      IF ItemCategory.GET('') THEN
+        ItemCategory.DELETE;
+
       IF ItemCategory.FINDSET(FALSE,FALSE) THEN
         REPEAT
           TempItemCategory.TRANSFERFIELDS(ItemCategory);

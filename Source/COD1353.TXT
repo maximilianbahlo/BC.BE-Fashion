@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -28,19 +28,42 @@
       GLAccount@1002 : Record 15;
       Contact@1001 : Record 5050;
       Company@1006 : Record 2000000006;
+      TableInformation@1007 : Record 2000000028;
       CompanyInformationMgt@1008 : Codeunit 1306;
+      CustomerCount@1009 : Integer;
+      VendorCount@1010 : Integer;
+      ItemCount@1011 : Integer;
+      GLAccountCount@1012 : Integer;
+      ContactCount@1013 : Integer;
       TelemetryMsg@1000 : Text;
     BEGIN
       IF Company.GET(COMPANYNAME) THEN;
+      TableInformation.SETRANGE("Company Name",COMPANYNAME);
+
+      CustomerCount := GetNoOfRecords(TableInformation,Customer.TABLENAME);
+      VendorCount := GetNoOfRecords(TableInformation,Vendor.TABLENAME);
+      ItemCount := GetNoOfRecords(TableInformation,Item.TABLENAME);
+      GLAccountCount := GetNoOfRecords(TableInformation,GLAccount.TABLENAME);
+      ContactCount := GetNoOfRecords(TableInformation,Contact.TABLENAME);
+
       TelemetryMsg := STRSUBSTNO(MasterdataTelemetryMessageTxt,
-          Company.Id,Company."Evaluation Company",CompanyInformationMgt.IsDemoCompany,
-          Customer.COUNT,Vendor.COUNT,Item.COUNT,GLAccount.COUNT,Contact.COUNT);
+          Company.Id,FORMAT(Company."Evaluation Company",0,9),FORMAT(CompanyInformationMgt.IsDemoCompany,0,9),
+          CustomerCount,VendorCount,ItemCount,GLAccountCount,ContactCount);
+
       SENDTRACETAG('000018V',AlCompanyMasterdataCategoryTxt,VERBOSITY::Normal,TelemetryMsg,DATACLASSIFICATION::SystemMetadata);
     END;
 
     [Integration]
     LOCAL PROCEDURE OnMasterDataTelemetry@3();
     BEGIN
+    END;
+
+    LOCAL PROCEDURE GetNoOfRecords@1(TableInformation@1001 : Record 2000000028;TableName@1002 : Text[30]) : Integer;
+    BEGIN
+      TableInformation.SETRANGE("Table Name",TableName);
+      IF TableInformation.FINDFIRST THEN
+        EXIT(TableInformation."No. of Records");
+      EXIT(-1);
     END;
 
     BEGIN

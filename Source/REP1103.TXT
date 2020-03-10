@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW113.00;
   }
   PROPERTIES
   {
@@ -21,7 +21,6 @@
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
                                ResRegFilter := GETFILTERS;
-                               CurrReport.CREATETOTALS("Res. Ledger Entry"."Total Cost","Res. Ledger Entry"."Total Price");
                                TotalAmount := 0;
                                TotalCost := 0;
                              END;

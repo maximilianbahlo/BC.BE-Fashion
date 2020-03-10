@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN10.00,MDE;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,13 +18,6 @@
     OnOpenPage=BEGIN
                  SetWhseLocationFilter;
                END;
-
-    OnAfterGetRecord=BEGIN
-                       // Fashion MDE FL 17.03.16...
-                       ShowWhseMovRequests_G := (Type = Type::Movement) AND ("Process Type" = "Process Type"::"Whse. Replenishment");
-                       ShowWhsePickRequests_G := (Type = Type::Movement) AND ("Process Type" = "Process Type"::Pick);
-                       // ...Fashion MDE FL 17.03.16
-                     END;
 
     ActionList=ACTIONS
     {
@@ -89,6 +82,13 @@
                 SourceExpr="Location Code";
                 Editable=FALSE }
 
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Zeile registriert wurde.;
+                           ENU=Specifies the date the line is registered.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Registering Date";
+                Editable=FALSE }
+
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
@@ -126,80 +126,6 @@
                 SourceExpr="No. Printed";
                 Editable=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Transport Medium";
-                Editable=false }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Transport Medium Description" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Whse. Status";
-                Editable=false }
-
-    { 5079213;2;Group     ;
-                Name=User;
-                CaptionML=[DEU=Benutzer;
-                           ENU=User];
-                GroupType=Group }
-
-    { 5079215;3;Field     ;
-                SourceExpr="Registering by User";
-                Editable=false }
-
-    { 10  ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt das Datum an, an dem die Zeile registriert wurde.;
-                           ENU=Specifies the date the line is registered.];
-                ApplicationArea=#Warehouse;
-                SourceExpr="Registering Date";
-                Editable=FALSE }
-
-    { 5079212;3;Field     ;
-                SourceExpr="Registering Time";
-                Importance=Additional;
-                Editable=false }
-
-    { 5079209;1;Group     ;
-                CaptionML=[DEU=Nachschub;
-                           ENU=Whse. Replenishment];
-                Visible=ShowWhseMovRequests_G;
-                Editable=false;
-                GroupType=Group }
-
-    { 5079208;2;Field     ;
-                SourceExpr="Whse. Replenishment from Zone";
-                Editable=false }
-
-    { 5079207;1;Group     ;
-                CaptionML=[DEU=2. Stufiges Multipicking;
-                           ENU=Whse. Replenishment];
-                Visible=ShowWhseMovRequests_G;
-                Editable=false;
-                GroupType=Group }
-
-    { 5079206;2;Field     ;
-                Name=Whse. Replenishment from Zone2;
-                CaptionML=[DEU=1. Stufe Kommissionierung von Zone;
-                           ENU=Whse. Replenishment from Zone];
-                SourceExpr="Whse. Replenishment from Zone";
-                Editable=false }
-
-    { 5079202;1;Part      ;
-                Name=WhseMovRequests;
-                SubPageLink=Activity Type=FIELD(Type),
-                            No.=FIELD(No.);
-                PagePartID=Page5407712;
-                Visible=ShowWhseMovRequests_G;
-                Editable=false;
-                PartType=Page }
-
-    { 5079211;1;Part      ;
-                SubPageLink=Activity Type=FIELD(Type),
-                            No.=FIELD(No.);
-                PagePartID=Page5407739;
-                Visible=ShowWhsePickRequests_G;
-                PartType=Page }
-
     { 97  ;1   ;Part      ;
                 Name=WhseActivityLines;
                 ApplicationArea=#Warehouse;
@@ -213,11 +139,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=TRUE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -225,14 +153,8 @@
   }
   CODE
   {
-    VAR
-      ShowWhseMovRequests_G@5079200 : Boolean;
-      ShowWhsePickRequests_G@5079201 : Boolean;
 
     BEGIN
-    {
-      Fashion MDE Felder 5232654f
-    }
     END.
   }
 }

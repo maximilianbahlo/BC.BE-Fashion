@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -35,7 +35,9 @@
 
     LOCAL PROCEDURE Code@1();
     VAR
-      Handled@1000 : Boolean;
+      ConfirmManagement@1002 : Codeunit 27;
+      HideDialog@1003 : Boolean;
+      IsHandled@1000 : Boolean;
       OrderByDocNoAndLineNo@1001 : Boolean;
     BEGIN
       // If simple view is used then order gen. journal lines by doc no. and line no.
@@ -49,8 +51,11 @@
         THEN
           GenJnlTemplate.TESTFIELD("Posting Report ID");
 
-        IF NOT CONFIRM(Text000,FALSE) THEN
-          EXIT;
+        OnBeforePostJournalBatch(GenJnlBatch,HideDialog);
+
+        IF NOT HideDialog THEN
+          IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
+            EXIT;
 
         FIND('-');
         REPEAT
@@ -63,7 +68,6 @@
           IF GenJnlPostBatch.RUN(GenJnlLine) THEN BEGIN
             MARK(FALSE);
             IF GLReg.GET(GenJnlLine."Line No.") THEN BEGIN
-              COMMIT;  // Fashion BEDAV TK 16.10.2016 Ticket 559
               IF GenJnlTemplate."Cust. Receipt Report ID" <> 0 THEN BEGIN
                 CustLedgEntry.SETRANGE("Entry No.",GLReg."From Entry No.",GLReg."To Entry No.");
                 REPORT.RUN(GenJnlTemplate."Cust. Receipt Report ID",FALSE,FALSE,CustLedgEntry);
@@ -74,8 +78,8 @@
               END;
               IF GenJnlTemplate."Posting Report ID" <> 0 THEN BEGIN
                 GLReg.SETRECFILTER;
-                OnBeforeGLRegPostingReportPrint(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg,Handled);
-                IF NOT Handled THEN
+                OnBeforeGLRegPostingReportPrint(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg,IsHandled);
+                IF NOT IsHandled THEN
                   REPORT.RUN(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg);
               END;
             END;
@@ -104,11 +108,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostJournalBatch@3(VAR GenJournalBatch@1000 : Record 232;VAR HideDialog@1001 : Boolean);
     BEGIN
-    {
-      Fashion
-      BEDAV TK 16.10.2016 Ticket 559 - COMMIT auskommentiert
-    }
+    END;
+
+    BEGIN
     END.
   }
 }

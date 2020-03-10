@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -39,8 +39,7 @@
                DataItemTable=Table2000000026;
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(CostDiff);
-
+                               CLEAR(CostDiff);
                                First := TRUE;
                              END;
 

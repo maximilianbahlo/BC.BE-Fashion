@@ -2,20 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Artikeleinheiten;
                ENU=Item Units of Measure];
     SourceTable=Table5404;
+    PopulateAllFields=Yes;
     DataCaptionFields=Item No.;
     PageType=List;
     OnOpenPage=BEGIN
-                 IF Item.GET("Item No.") THEN
-                   ItemBaseUOM := Item."Base Unit of Measure";
+                 IF GETFILTER("Item No.") <> '' THEN BEGIN
+                   COPYFILTER("Item No.",Item."No.");
+                   IF Item.FINDFIRST THEN
+                     ItemBaseUOM := Item."Base Unit of Measure";
+                 END;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -23,6 +27,9 @@
                      END;
 
     OnNewRecord=BEGIN
+                  IF "Item No." = '' THEN
+                    "Item No." := Item."No.";
+                  TESTFIELD("Item No.");
                   SetStyle;
                 END;
 
@@ -107,6 +114,9 @@
                 SourceExpr=ItemBaseUOM;
                 TableRelation="Unit of Measure".Code;
                 OnValidate=BEGIN
+                             Item.TESTFIELD("No.");
+                             Item.LOCKTABLE;
+                             Item.FIND;
                              Item.VALIDATE("Base Unit of Measure",ItemBaseUOM);
                              Item.MODIFY(TRUE);
                              CurrPage.UPDATE;
@@ -117,11 +127,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }

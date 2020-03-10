@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -258,7 +258,7 @@
                                                               ENU=Attachment No.] }
     { 11  ;   ;Campaign Response   ;Boolean       ;CaptionML=[DEU=Kampagnenreaktion;
                                                               ENU=Campaign Response] }
-    { 12  ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+    { 12  ;   ;Contact Name        ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.),
                                                                                           Type=CONST(Person)));
                                                    CaptionML=[DEU=Kontaktname;
@@ -291,7 +291,7 @@
 
                                                    CaptionML=[DEU=Kampagnenziel;
                                                               ENU=Campaign Target] }
-    { 18  ;   ;Contact Company Name;Text50        ;FieldClass=FlowField;
+    { 18  ;   ;Contact Company Name;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact Company No.),
                                                                                           Type=CONST(Company)));
                                                    CaptionML=[DEU=Name Kontaktunternehmen;
@@ -337,7 +337,7 @@
 
                                                    CaptionML=[DEU=Sprachcode;
                                                               ENU=Language Code] }
-    { 22  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 22  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 23  ;   ;Date                ;Date          ;OnValidate=BEGIN
                                                                 IF Cont.GET("Contact No.") THEN
@@ -380,7 +380,7 @@
                                                               ENU=Version No.] }
     { 36  ;   ;Doc. No. Occurrence ;Integer       ;CaptionML=[DEU=Belegnr.-Häufigkeit;
                                                               ENU=Doc. No. Occurrence] }
-    { 37  ;   ;Subject             ;Text50        ;CaptionML=[DEU=Betreff;
+    { 37  ;   ;Subject             ;Text100       ;CaptionML=[DEU=Betreff;
                                                               ENU=Subject] }
     { 44  ;   ;Opportunity No.     ;Code20        ;TableRelation=Opportunity;
                                                    CaptionML=[DEU=Verkaufschancennr.;
@@ -391,11 +391,11 @@
                                                                     ENU=" ,1,2,3,4,5,6"];
                                                    OptionString=[ ,1,2,3,4,5,6];
                                                    Editable=No }
-    { 9502;   ;Wizard Contact Name ;Text50        ;CaptionML=[DEU=Assistent für Kontaktname;
+    { 9502;   ;Wizard Contact Name ;Text100       ;CaptionML=[DEU=Assistent für Kontaktname;
                                                               ENU=Wizard Contact Name] }
-    { 9503;   ;Opportunity Description;Text50     ;CaptionML=[DEU=Verkaufschancenbeschreibung;
+    { 9503;   ;Opportunity Description;Text100    ;CaptionML=[DEU=Verkaufschancenbeschreibung;
                                                               ENU=Opportunity Description] }
-    { 9504;   ;Campaign Description;Text50        ;CaptionML=[DEU=Kampagnenbeschreibung;
+    { 9504;   ;Campaign Description;Text100       ;CaptionML=[DEU=Kampagnenbeschreibung;
                                                               ENU=Campaign Description] }
     { 9505;   ;Interaction Successful;Boolean     ;CaptionML=[DEU=Interaktion erfolgreich;
                                                               ENU=Interaction Successful] }
@@ -432,7 +432,7 @@
       InterLogEntryCommentLine@1017 : Record 5123;
       TempInterLogEntryCommentLine@1018 : TEMPORARY Record 5123;
       AttachmentManagement@1010 : Codeunit 5052;
-      ClientTypeManagement@1077 : Codeunit 4;
+      ClientTypeManagement@1077 : Codeunit 4030;
       Text005@1023 : TextConst 'DEU=Sie müssen das Feld %1 ausfüllen.;ENU=You must fill in the %1 field.';
       Text004@1012 : TextConst 'DEU=Das Programm hat den Import des Dateianhangs auf Ihren Befehl abgebrochen.;ENU=The program has stopped importing the attachment at your request.';
       Text006@1011 : TextConst 'DEU=Das Segment ist nun leer.\Möchten Sie die Anzahl der Kriterienaktionen zurücksetzen?;ENU=Your Segment is now empty.\Do you want to reset number of criteria actions?';
@@ -449,24 +449,26 @@
     [External]
     PROCEDURE InitLine@1();
     BEGIN
-      IF SegHeader.GET("Segment No.") THEN BEGIN
-        Description := SegHeader.Description;
-        "Campaign No." := SegHeader."Campaign No.";
-        "Salesperson Code" := SegHeader."Salesperson Code";
-        "Correspondence Type" := SegHeader."Correspondence Type (Default)";
-        "Interaction Template Code" := SegHeader."Interaction Template Code";
-        "Interaction Group Code" := SegHeader."Interaction Group Code";
-        "Cost (LCY)" := SegHeader."Unit Cost (LCY)";
-        "Duration (Min.)" := SegHeader."Unit Duration (Min.)";
-        "Attachment No." := SegHeader."Attachment No.";
-        Date := SegHeader.Date;
-        "Campaign Target" := SegHeader."Campaign Target";
-        "Information Flow" := SegHeader."Information Flow";
-        "Initiated By" := SegHeader."Initiated By";
-        "Campaign Response" := SegHeader."Campaign Response";
-        "Send Word Doc. As Attmt." := SegHeader."Send Word Docs. as Attmt.";
-        CLEAR(Evaluation);
-      END;
+      IF NOT SegHeader.GET("Segment No.") THEN
+        EXIT;
+
+      Description := SegHeader.Description;
+      "Campaign No." := SegHeader."Campaign No.";
+      "Salesperson Code" := SegHeader."Salesperson Code";
+      "Correspondence Type" := SegHeader."Correspondence Type (Default)";
+      "Interaction Template Code" := SegHeader."Interaction Template Code";
+      "Interaction Group Code" := SegHeader."Interaction Group Code";
+      "Cost (LCY)" := SegHeader."Unit Cost (LCY)";
+      "Duration (Min.)" := SegHeader."Unit Duration (Min.)";
+      "Attachment No." := SegHeader."Attachment No.";
+      Date := SegHeader.Date;
+      "Campaign Target" := SegHeader."Campaign Target";
+      "Information Flow" := SegHeader."Information Flow";
+      "Initiated By" := SegHeader."Initiated By";
+      "Campaign Response" := SegHeader."Campaign Response";
+      "Send Word Doc. As Attmt." := SegHeader."Send Word Docs. as Attmt.";
+      CLEAR(Evaluation);
+      OnAfterInitLine(Rec,SegHeader);
     END;
 
     [External]
@@ -481,6 +483,7 @@
       EXIT('');
     END;
 
+    [Internal]
     PROCEDURE MaintainAttachment@9();
     VAR
       Cont@1000 : Record 5050;
@@ -498,6 +501,7 @@
         CreateAttachment;
     END;
 
+    [Internal]
     PROCEDURE CreateAttachment@8();
     VAR
       SegInteractLanguage@1003 : Record 5104;
@@ -514,6 +518,7 @@
       SegInteractLanguage.CreateAttachment;
     END;
 
+    [Internal]
     PROCEDURE OpenAttachment@2();
     VAR
       Attachment@1004 : Record 5062;
@@ -549,6 +554,7 @@
       END
     END;
 
+    [Internal]
     PROCEDURE ImportAttachment@3();
     VAR
       SegInteractLanguage@1003 : Record 5104;
@@ -564,6 +570,7 @@
       SegInteractLanguage.ImportAttachment;
     END;
 
+    [Internal]
     PROCEDURE ExportAttachment@4();
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -651,6 +658,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE AttachmentInherited@12() : Boolean;
     VAR
       SegInteractLanguage@1000 : Record 5104;
@@ -755,6 +763,7 @@
       OnAfterCopyFromInteractionLogEntry(Rec,InteractLogEntry);
     END;
 
+    [Internal]
     PROCEDURE CreateInteractionFromContact@38(VAR Contact@1000 : Record 5050);
     BEGIN
       DELETEALL;
@@ -877,7 +886,7 @@
       OnAfterCreateFromTask(Rec,Task);
     END;
 
-    LOCAL PROCEDURE GetContactName@41() : Text[50];
+    LOCAL PROCEDURE GetContactName@41() : Text[100];
     VAR
       Cont@1000 : Record 5050;
     BEGIN
@@ -893,6 +902,8 @@
       Opp@1000 : Record 5092;
       RelationshipPerformanceMgt@1001 : Codeunit 783;
     BEGIN
+      OnBeforeStartWizard(Rec);
+
       IF Campaign.GET("Campaign No.") THEN
         "Campaign Description" := Campaign.Description;
       IF Opp.GET("Opportunity No.") THEN
@@ -944,10 +955,13 @@
         ERROR(Text008);
     END;
 
+    [Internal]
     PROCEDURE FinishWizard@18(IsFinish@1000 : Boolean);
     VAR
       InteractionLogEntry@1003 : Record 5065;
       SegManagement@1002 : Codeunit 5051;
+      WordManagement@1008 : Codeunit 5054;
+      WordApplicationHandler@1007 : Codeunit 5068;
       send@1001 : Boolean;
       Flag@1102601000 : Boolean;
       HTMLAttachment@1006 : Boolean;
@@ -967,8 +981,11 @@
         IF "Opportunity No." = '' THEN
           "Wizard Step" := "Wizard Step"::"6";
 
-        IF NOT HTMLAttachment THEN
+        IF NOT HTMLAttachment THEN BEGIN
+          CLEAR(WordManagement);
+          WordManagement.Activate(WordApplicationHandler,5077);
           HandleTrigger;
+        END;
 
         "Attempt Failed" := NOT "Interaction Successful";
         Subject := Description;
@@ -992,6 +1009,7 @@
             IF Mail.GetErrorDesc <> '' THEN
               ERROR(Text025,Mail.GetErrorDesc,PRODUCTNAME.FULL);
         END;
+        WordManagement.Deactivate(5077);
       END;
 
       OnAfterFinishWizard(Rec,InteractionLogEntry,IsFinish,Flag);
@@ -1101,6 +1119,7 @@
           Attachment.RemoveAttachment(FALSE);
     END;
 
+    [Internal]
     PROCEDURE LoadAttachment@24(ForceReload@1000 : Boolean);
     BEGIN
       IF "Line No." <> 0 THEN BEGIN
@@ -1150,6 +1169,8 @@
       InteractionTmplSetup@1000 : Record 5122;
       Campaign@1001 : Record 5071;
     BEGIN
+      OnBeforeStartWizard2(Rec);
+
       InteractionTmplSetup.GET;
       InteractionTmplSetup.TESTFIELD("Outg. Calls");
 
@@ -1184,6 +1205,7 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE LogPhoneCall@23();
     VAR
       TempAttachment@1000 : TEMPORARY Record 5062;
@@ -1228,6 +1250,7 @@
       EXIT(TempAttachment.IsHTML);
     END;
 
+    [Internal]
     PROCEDURE PreviewHTMLContent@30();
     BEGIN
       TempAttachment.FIND;
@@ -1269,6 +1292,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FilterContactCompanyOpportunities@29(VAR Opportunity@1000 : Record 5092);
     BEGIN
       Opportunity.RESET;
@@ -1283,7 +1307,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE FindSalespersonByUserEmail@35() : Code[10];
+    LOCAL PROCEDURE FindSalespersonByUserEmail@35() : Code[20];
     VAR
       User@1002 : Record 2000000120;
       Salesperson@1003 : Record 13;
@@ -1303,6 +1327,7 @@
       EXIT("Salesperson Code");
     END;
 
+    [External]
     PROCEDURE ExportODataFields@36();
     VAR
       TenantWebService@1001 : Record 2000000168;
@@ -1331,7 +1356,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterInitLine@46(VAR SegmentLine@1000 : Record 5077;SegmentHeader@1001 : Record 5076);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterFinishWizard@44(VAR SegmentLine@1000 : Record 5077;InteractionLogEntry@1001 : Record 5065;IsFinish@1002 : Boolean;Flag@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeStartWizard@49(VAR SegmentLine@1000 : Record 5077);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeStartWizard2@50(VAR SegmentLine@1000 : Record 5077);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
             RecordLinkManagement@1004 : Codeunit 447;
             PurchLineReserve@1005 : Codeunit 99000834;
             ShouldRedistributeInvoiceAmount@1003 : Boolean;
+            IsHandled@1008 : Boolean;
           BEGIN
             OnBeforeRun(Rec);
 
@@ -78,14 +79,15 @@
             AssignItemCharges("Document Type","No.",PurchOrderHeader."Document Type",PurchOrderHeader."No.");
 
             ApprovalsMgmt.CopyApprovalEntryQuoteToOrder(RECORDID,PurchOrderHeader."No.",PurchOrderHeader.RECORDID);
-            ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
 
-            OnBeforeDeletePurchQuote(Rec,PurchOrderHeader);
-
-            DELETELINKS;
-            DELETE;
-
-            PurchQuoteLine.DELETEALL;
+            IsHandled := FALSE;
+            OnBeforeDeletePurchQuote(Rec,PurchOrderHeader,IsHandled);
+            IF NOT IsHandled THEN BEGIN
+              ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
+              DELETELINKS;
+              DELETE;
+              PurchQuoteLine.DELETEALL;
+            END;
 
             IF NOT ShouldRedistributeInvoiceAmount THEN
               PurchCalcDiscByType.ResetRecalculateInvoiceDisc(PurchOrderHeader);
@@ -171,7 +173,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeDeletePurchQuote@5(VAR QuotePurchHeader@1000 : Record 38;VAR OrderPurchHeader@1001 : Record 38);
+    LOCAL PROCEDURE OnBeforeDeletePurchQuote@5(VAR QuotePurchHeader@1000 : Record 38;VAR OrderPurchHeader@1001 : Record 38;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

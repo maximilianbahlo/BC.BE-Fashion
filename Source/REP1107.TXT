@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -65,7 +65,8 @@
                DataItemTableView=SORTING(Entry Type,Chargeable,Unit of Measure Code,Resource No.,Posting Date)
                                  WHERE(Entry Type=CONST(Usage));
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(TotalDirectCost,Quantity,"Total Cost");
+                               CLEAR(TotalDirectCost);
+                               CLEAR(Quantity);
                              END;
 
                OnAfterGetRecord=BEGIN

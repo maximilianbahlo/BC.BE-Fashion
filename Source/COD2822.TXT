@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
   CODE
   {
 
+    [External]
     PROCEDURE PostedSalesInvoiceReportId@2() : Integer;
     VAR
       TempReportSelections@1000 : TEMPORARY Record 77;
@@ -22,6 +23,7 @@
       EXIT(TempReportSelections.Usage::"S.Invoice");
     END;
 
+    [External]
     PROCEDURE DraftSalesInvoiceReportId@3() : Integer;
     VAR
       TempReportSelections@1000 : TEMPORARY Record 77;
@@ -29,6 +31,7 @@
       EXIT(TempReportSelections.Usage::"S.Invoice Draft");
     END;
 
+    [External]
     PROCEDURE SalesQuoteReportId@4() : Integer;
     VAR
       TempReportSelections@1000 : TEMPORARY Record 77;
@@ -36,6 +39,7 @@
       EXIT(TempReportSelections.Usage::"S.Quote");
     END;
 
+    [External]
     PROCEDURE SalesCreditMemoReportId@1() : Integer;
     VAR
       TempReportSelections@1000 : TEMPORARY Record 77;
@@ -43,6 +47,7 @@
       EXIT(TempReportSelections.Usage::"S.Cr.Memo");
     END;
 
+    [External]
     PROCEDURE PurchaseInvoiceReportId@5() : Integer;
     VAR
       TempReportSelections@1000 : TEMPORARY Record 77;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,9 +16,12 @@
     OnInit=VAR
              TempPaymentServiceSetup@1000 : TEMPORARY Record 1060;
            BEGIN
-             ReplayGettingStartedVisible := O365SetupMgmt.GettingStartedSupportedForInvoicing;
+             IsDevice := ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Tablet,CLIENTTYPE::Phone];
              TempPaymentServiceSetup.OnRegisterPaymentServiceProviders(TempPaymentServiceSetup);
-             PaymentServicesVisible := NOT TempPaymentServiceSetup.ISEMPTY;
+             PaymentServicesVisible := NOT TempPaymentServiceSetup.ISEMPTY AND NOT IsDevice;
+             ReplayGettingStartedVisible := O365SetupMgmt.GettingStartedSupportedForInvoicing;
+             WantMoreGroupVisible := O365SetupMgmt.GetBusinessCentralTrialVisibility;
+             SetupBusinessInfoVisible := NOT IsDevice;
            END;
 
     OnOpenPage=BEGIN
@@ -33,8 +36,10 @@
                          BEGIN
                            RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
                            O365DocumentSendMgt.ShowRoleCenterEmailNotification(TRUE);
-                           CreateTestInvoiceVisible := NOT O365SetupMgmt.ShowCreateTestInvoice;
                            NumberOfUnpaidInvoices := GetNumberOfUnpaidInvoices;
+                           CreateTestInvoiceVisible := O365SetupMgmt.ShowCreateTestInvoice;
+                           GettingStartedGroupVisible :=
+                             CreateTestInvoiceVisible OR ReplayGettingStartedVisible OR PaymentServicesVisible OR SetupBusinessInfoVisible;
                          END;
 
   }
@@ -147,9 +152,9 @@
 
     { 19  ;2   ;Field     ;
                 Name=NoOfUnpaidInvoices;
-                CaptionML=[DEU=Unpaid invoices;
+                CaptionML=[DEU=Nicht bezahlte Rechnungen;
                            ENU=Unpaid invoices];
-                ToolTipML=[DEU=Specifies the number of invoices that have been sent but not paid yet.;
+                ToolTipML=[DEU=Gibt die Anzahl der Rechnungen an, die gesendet, aber noch nicht bezahlt wurden.;
                            ENU=Specifies the number of invoices that have been sent but not paid yet.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=NumberOfUnpaidInvoices;
@@ -188,6 +193,7 @@
     { 14  ;1   ;Group     ;
                 CaptionML=[DEU=Erste Schritte;
                            ENU=Get started];
+                Visible=GettingStartedGroupVisible;
                 GroupType=CueGroup;
                 ActionList=ACTIONS
                 {
@@ -195,14 +201,18 @@
                                   Name=CreateTestInvoice;
                                   CaptionML=[DEU=Testrechnung senden;
                                              ENU=Send a test invoice];
-                                  ToolTipML=[DEU=Create a new test invoice.;
+                                  ToolTipML=[DEU=Eine neue Testrechnung erstellen.;
                                              ENU=Create a new test invoice.];
                                   ApplicationArea=#Basic,#Suite,#Invoicing;
                                   RunObject=Page 2310;
                                   RunPageLink=No.=CONST('TESTINVOICE');
                                   Visible=CreateTestInvoiceVisible;
                                   Image=TileNew;
-                                  RunPageMode=Create }
+                                  RunPageMode=Create;
+                                  OnAction=BEGIN
+                                             CurrPage.UPDATE;
+                                           END;
+                                            }
                   { 13      ;    ;Action    ;
                                   Name=ReplayGettingStarted;
                                   CaptionML=[DEU=Erste Schritte wiedergeben;
@@ -233,6 +243,7 @@
                                   ToolTipML=[DEU=Wichtige Unternehmensinformationen einrichten;
                                              ENU=Set up your key business information];
                                   ApplicationArea=#Basic,#Suite,#Invoicing;
+                                  Visible=SetupBusinessInfoVisible;
                                   Image=TileSettings;
                                   OnAction=BEGIN
                                              PAGE.RUNMODAL(PAGE::"BC O365 My Settings");
@@ -240,15 +251,41 @@
                                             }
                   { 5       ;    ;Action    ;
                                   Name=SetupPayments;
-                                  CaptionML=[DEU=Set up online payments;
+                                  CaptionML=[DEU=Onlinezahlungen einrichten;
                                              ENU=Set up online payments];
-                                  ToolTipML=[DEU=Set up your online payments service.;
+                                  ToolTipML=[DEU=Ihren Onlinezahlungsdienst einrichten.;
                                              ENU=Set up your online payments service.];
                                   ApplicationArea=#Basic,#Suite,#Invoicing;
                                   Visible=PaymentServicesVisible;
                                   Image=TileCurrency;
                                   OnAction=BEGIN
-                                             PAGE.RUNMODAL(PAGE::"BC O365 Payment Services Card");
+                                             PAGE.RUN(PAGE::"BC O365 Payment Services Card");
+                                           END;
+                                            }
+                }
+                 }
+
+    { 26  ;1   ;Group     ;
+                Name=WantMoreGrp;
+                CaptionML=[DEU=Sie möchten mehr?;
+                           ENU=Want more?];
+                Visible=WantMoreGroupVisible;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 25      ;    ;Action    ;
+                                  Name=TryBusinessCentral;
+                                  CaptionML=[DEU=Business Central testen;
+                                             ENU=Try Business Central];
+                                  ToolTipML=[DEU=Erkunden Sie Dynamics 365 Business Central, und entdecken Sie die Möglichkeiten damit für Ihr Unternehmen.;
+                                             ENU=Explore Dynamics 365 Business Central and see what it can do for your business.];
+                                  ApplicationArea=#Basic,#Suite,#Invoicing;
+                                  RunObject=Page 2355;
+                                  Image=TileReport;
+                                  RunPageMode=View;
+                                  OnAction=BEGIN
+                                             SENDTRACETAG('000081X',InvToBusinessCentralCategoryLbl,VERBOSITY::Normal,
+                                               InvToBusinessCentralTrialTelemetryTxt,DATACLASSIFICATION::SystemMetadata);
                                            END;
                                             }
                 }
@@ -259,14 +296,20 @@
   {
     VAR
       O365SetupMgmt@1002 : Codeunit 2315;
-      ClientTypeManagement@1004 : Codeunit 4;
+      ClientTypeManagement@1004 : Codeunit 4030;
       O365DocumentSendMgt@1003 : Codeunit 2158;
-      PageNotifier@1006 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
+      PageNotifier@1006 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.PageNotifier" WITHEVENTS RUNONCLIENT;
       CurrencyFormatTxt@1000 : Text;
       CreateTestInvoiceVisible@1001 : Boolean;
       ReplayGettingStartedVisible@1007 : Boolean;
       PaymentServicesVisible@1008 : Boolean;
       NumberOfUnpaidInvoices@1009 : Integer;
+      IsDevice@1005 : Boolean;
+      SetupBusinessInfoVisible@1010 : Boolean;
+      GettingStartedGroupVisible@1011 : Boolean;
+      WantMoreGroupVisible@1012 : Boolean;
+      InvToBusinessCentralTrialTelemetryTxt@1013 : TextConst '@@@={Locked};DEU=User clicked the tile to try Business Central from Invoicing.;ENU=User clicked the tile to try Business Central from Invoicing.';
+      InvToBusinessCentralCategoryLbl@1014 : TextConst '@@@={Locked};DEU=AL Invoicing To Business Central;ENU=AL Invoicing To Business Central';
 
     LOCAL PROCEDURE PreparePageNotifier@8();
     BEGIN

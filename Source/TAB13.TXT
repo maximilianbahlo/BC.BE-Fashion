@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN6.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,6 +27,10 @@
                TeamSalesperson.SETRANGE("Salesperson Code",Code);
                TeamSalesperson.DELETEALL;
                DimMgt.DeleteDefaultDim(DATABASE::"Salesperson/Purchaser",Code);
+             END;
+
+    OnRename=BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::"Salesperson/Purchaser",xRec.Code,Code);
              END;
 
     CaptionML=[DEU=Verkäufer/Einkäufer;
@@ -305,22 +309,6 @@
                                                    ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail 2;
                                                               ENU=Email 2] }
-    { 5079200;;First Name          ;Text30        ;CaptionML=[DEU=Vorname;
-                                                              ENU=First Name];
-                                                   Description=FN }
-    { 5079201;;Purchaser Y/N       ;Boolean       ;CaptionML=[DEU=Einkäufer J/N;
-                                                              ENU=Purchaser Y/N];
-                                                   Description=FN }
-    { 5079202;;Regular Branch      ;Code10        ;TableRelation=Location;
-                                                   CaptionML=[DEU=Stammfiliale;
-                                                              ENU=Regular Branch];
-                                                   Description=FN }
-    { 5079203;;Function            ;Option        ;CaptionML=[DEU=Funktion;
-                                                              ENU=Function];
-                                                   OptionCaptionML=[DEU=" ,Kassierer,Verkäufer,Einkäufer,Filialleitung,Bezirksleiter,Innendienst,Gesch.-Führung";
-                                                                    ENU=" ,Cashier,Salesperson,Purchaser,Store Manager,District Manager,Office Representative,Executive"];
-                                                   OptionString=[ ,Kassierer,Verkäufer,Einkäufer,Filialleitung,Bezirksleiter,Innendienst,Gesch.-Führung];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -358,6 +346,7 @@
       MODIFY;
     END;
 
+    [External]
     PROCEDURE GetPrivacyBlockedTransactionText@4(SalespersonPurchaser2@1001 : Record 13;IsPostAction@1000 : Boolean;IsSalesperson@1003 : Boolean) : Text[150];
     VAR
       Action@1002 : Text[30];
@@ -374,6 +363,7 @@
       EXIT(STRSUBSTNO(BlockedSalesPersonPurchErr,Action,Type,SalespersonPurchaser2.Code));
     END;
 
+    [External]
     PROCEDURE GetPrivacyBlockedGenericText@2(SalespersonPurchaser2@1000 : Record 13;IsSalesperson@1001 : Boolean) : Text[150];
     VAR
       Type@1002 : Text[20];
@@ -385,6 +375,7 @@
       EXIT(STRSUBSTNO(PrivacyBlockedGenericTxt,Type,SalespersonPurchaser2.Code));
     END;
 
+    [External]
     PROCEDURE VerifySalesPersonPurchaserPrivacyBlocked@1(SalespersonPurchaser2@1000 : Record 13) : Boolean;
     BEGIN
       IF SalespersonPurchaser2."Privacy Blocked" THEN

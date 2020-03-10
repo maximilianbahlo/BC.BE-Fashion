@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -102,7 +102,7 @@
           "Remaining Amt. Incl. Discount" -= CustLedgerEntry."Remaining Pmt. Disc. Possible";
         UsePaymentDiscounts := TRUE;
       END;
-
+      OnBeforeInsertFromCustomerLedgerEntry(Rec,CustLedgerEntry);
       INSERT(TRUE);
     END;
 
@@ -134,7 +134,7 @@
           "Remaining Amt. Incl. Discount" -= VendorLedgerEntry."Remaining Pmt. Disc. Possible";
         UsePaymentDiscounts := TRUE;
       END;
-
+      OnBeforeInsertFromVendorLedgerEntry(Rec,VendorLedgerEntry);
       INSERT(TRUE);
     END;
 
@@ -153,7 +153,7 @@
       "External Document No." := BankAccountLedgerEntry."External Document No.";
       "Remaining Amount" := BankAccountLedgerEntry."Remaining Amount";
       "Remaining Amt. Incl. Discount" := "Remaining Amount";
-
+      OnBeforeInsertFromBankAccountLedgerEntry(Rec,BankAccountLedgerEntry);
       INSERT(TRUE);
     END;
 
@@ -223,6 +223,21 @@
         EXIT(VendorLedgerEntry."Pmt. Disc. Tolerance Date");
 
       EXIT(VendorLedgerEntry."Pmt. Discount Date");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertFromCustomerLedgerEntry@7(VAR LedgerEntryMatchingBuffer@1000 : Record 1248;CustLedgerEntry@1001 : Record 21);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertFromVendorLedgerEntry@11(VAR LedgerEntryMatchingBuffer@1000 : Record 1248;VendorLedgerEntry@1001 : Record 25);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertFromBankAccountLedgerEntry@12(VAR LedgerEntryMatchingBuffer@1000 : Record 1248;BankAccountLedgerEntry@1001 : Record 271);
+    BEGIN
     END;
 
     BEGIN

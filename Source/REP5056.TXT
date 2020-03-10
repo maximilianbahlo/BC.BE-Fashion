@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -190,6 +190,7 @@
       Counter@1009 : Integer;
       RecPerPageNum@1010 : Integer;
 
+    [External]
     PROCEDURE InitializeRequest@1(LabelFormatFrom@1000 : Option);
     BEGIN
       LabelFormat := LabelFormatFrom;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,9 @@
                ENU=Aged Accounts Payable];
     ApplicationArea=#Basic,#Suite;
     OnPreReport=VAR
-                  CaptionManagement@1000 : Codeunit 42;
+                  FormatDocument@1000 : Codeunit 368;
                 BEGIN
-                  VendorFilter := CaptionManagement.GetRecordFiltersWithCaptions(Vendor);
+                  VendorFilter := FormatDocument.GetRecordFiltersWithCaptions(Vendor);
 
                   GLSetup.GET;
 
@@ -809,6 +809,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@3(NewEndingDate@1004 : Date;NewAgingBy@1003 : Option;NewPeriodLength@1002 : DateFormula;NewPrintAmountInLCY@1006 : Boolean;NewPrintDetails@1001 : Boolean;NewHeadingType@1005 : Option;NewNewPagePerVendor@1000 : Boolean);
     BEGIN
       EndingDate := NewEndingDate;
@@ -1160,7 +1161,7 @@
                   <Width>0.59571in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.659685in</Width>
+                  <Width>0.19685in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.62992in</Width>
@@ -1169,7 +1170,7 @@
                   <Width>0.62492in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.35622in</Width>
+                  <Width>0.23622in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.49994in</Width>
@@ -2108,9 +2109,6 @@
                           </Paragraphs>
                           <ZIndex>256</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -2140,9 +2138,6 @@
                           </Paragraphs>
                           <ZIndex>255</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -2172,9 +2167,6 @@
                           </Paragraphs>
                           <ZIndex>254</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -2204,9 +2196,6 @@
                           </Paragraphs>
                           <ZIndex>253</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -2238,9 +2227,6 @@
                           </Paragraphs>
                           <ZIndex>252</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -2274,9 +2260,6 @@
                           </Paragraphs>
                           <ZIndex>251</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -2307,9 +2290,6 @@
                           </Paragraphs>
                           <ZIndex>250</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingBottom>4pt</PaddingBottom>
@@ -2339,9 +2319,6 @@
                           </Paragraphs>
                           <ZIndex>249</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingBottom>4pt</PaddingBottom>
@@ -2371,9 +2348,6 @@
                           </Paragraphs>
                           <ZIndex>248</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingBottom>4pt</PaddingBottom>
@@ -2403,9 +2377,6 @@
                           </Paragraphs>
                           <ZIndex>247</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>0.075cm</PaddingRight>
                             <PaddingBottom>4pt</PaddingBottom>
@@ -2435,9 +2406,6 @@
                           </Paragraphs>
                           <ZIndex>246</ZIndex>
                           <Style>
-                            <BottomBorder>
-                              <Style>Solid</Style>
-                            </BottomBorder>
                             <PaddingLeft>0.075cm</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingBottom>4pt</PaddingBottom>
@@ -6585,12 +6553,6 @@
                           </Paragraphs>
                           <ZIndex>24</ZIndex>
                           <Style>
-                            <Border>
-                              <Color>Silver</Color>
-                            </Border>
-                            <TopBorder>
-                              <Style>Solid</Style>
-                            </TopBorder>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -6622,12 +6584,6 @@
                           <rd:DefaultName>textbox231</rd:DefaultName>
                           <ZIndex>23</ZIndex>
                           <Style>
-                            <Border>
-                              <Color>Silver</Color>
-                            </Border>
-                            <TopBorder>
-                              <Style>Solid</Style>
-                            </TopBorder>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -6657,12 +6613,6 @@
                           </Paragraphs>
                           <ZIndex>22</ZIndex>
                           <Style>
-                            <Border>
-                              <Color>Silver</Color>
-                            </Border>
-                            <TopBorder>
-                              <Style>Solid</Style>
-                            </TopBorder>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -6695,12 +6645,6 @@
                           <rd:DefaultName>textbox63</rd:DefaultName>
                           <ZIndex>21</ZIndex>
                           <Style>
-                            <Border>
-                              <Color>Silver</Color>
-                            </Border>
-                            <TopBorder>
-                              <Style>Solid</Style>
-                            </TopBorder>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -6732,12 +6676,6 @@
                           </Paragraphs>
                           <ZIndex>20</ZIndex>
                           <Style>
-                            <Border>
-                              <Color>Silver</Color>
-                            </Border>
-                            <TopBorder>
-                              <Style>Solid</Style>
-                            </TopBorder>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -6769,12 +6707,6 @@
                           </Paragraphs>
                           <ZIndex>19</ZIndex>
                           <Style>
-                            <Border>
-                              <Color>Silver</Color>
-                            </Border>
-                            <TopBorder>
-                              <Style>Solid</Style>
-                            </TopBorder>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -6806,12 +6738,6 @@
                           </Paragraphs>
                           <ZIndex>18</ZIndex>
                           <Style>
-                            <Border>
-                              <Color>Silver</Color>
-                            </Border>
-                            <TopBorder>
-                              <Style>Solid</Style>
-                            </TopBorder>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -6843,12 +6769,6 @@
                           </Paragraphs>
                           <ZIndex>17</ZIndex>
                           <Style>
-                            <Border>
-                              <Color>Silver</Color>
-                            </Border>
-                            <TopBorder>
-                              <Style>Solid</Style>
-                            </TopBorder>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -6880,12 +6800,6 @@
                           </Paragraphs>
                           <ZIndex>16</ZIndex>
                           <Style>
-                            <Border>
-                              <Color>Silver</Color>
-                            </Border>
-                            <TopBorder>
-                              <Style>Solid</Style>
-                            </TopBorder>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>

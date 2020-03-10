@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -24,16 +24,16 @@
                PlanningAssignment.AssignOne("Item No.",'',"Location Code","Forecast Date");
              END;
 
-    CaptionML=[DEU=Absatzplanungsposten;
-               ENU=Production Forecast Entry];
+    CaptionML=[DEU=Bedarfsplanungsposten;
+               ENU=Demand Forecast Entry];
     LookupPageID=Page99000922;
     DrillDownPageID=Page99000922;
   }
   FIELDS
   {
     { 1   ;   ;Production Forecast Name;Code10    ;TableRelation="Production Forecast Name";
-                                                   CaptionML=[DEU=Absatzplanungsname;
-                                                              ENU=Production Forecast Name] }
+                                                   CaptionML=[DEU=Bedarfsplanungsname;
+                                                              ENU=Demand Forecast Name] }
     { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
     { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
@@ -79,7 +79,7 @@
                                                               ENU=Location Code] }
     { 12  ;   ;Component Forecast  ;Boolean       ;CaptionML=[DEU=Komponentenabsatzplanung;
                                                               ENU=Component Forecast] }
-    { 13  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 13  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
   }
   KEYS

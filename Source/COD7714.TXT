@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       ADCSManagement@1001 : Codeunit 7700;
 
+    [External]
     PROCEDURE ProcessDocument@1(VAR Document@1000 : Text);
     VAR
       XMLDOMManagement@1002 : Codeunit 6224;

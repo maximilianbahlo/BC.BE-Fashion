@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
       ProgressMsg@1001 : TextConst 'DEU=Zeilennummer #1###### wird verarbeitet...;ENU=Processing line no. #1######.';
       PaymentExportMgt@1003 : Codeunit 1210;
 
+    [Internal]
     PROCEDURE ExportVendorPaymentFileYN@23(VAR VendorLedgerEntry@1000 : Record 25);
     BEGIN
       IF IsVendorLedgerEntryExported(VendorLedgerEntry) OR IsAppliedToVendorPaymentExported(VendorLedgerEntry) THEN
@@ -79,6 +80,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE ExportVendorPaymentFile@115(VAR VendorLedgerEntry@1000 : Record 25);
     BEGIN
       CODEUNIT.RUN(CODEUNIT::"Pmt. Export Vend. Ledger Check",VendorLedgerEntry);
@@ -86,6 +88,7 @@
       SetExportFlagOnVendorLedgerEntries(VendorLedgerEntry);
     END;
 
+    [Internal]
     PROCEDURE ExportVendLedgerEntry@17(VAR VendorLedgerEntry@1000 : Record 25);
     VAR
       VendorLedgerEntry2@1004 : Record 25;

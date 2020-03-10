@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN11.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -58,10 +58,6 @@
         END ELSE
           IF NOT OnlyStopTime THEN
             TESTFIELD("Item No.");
-        // Fashion...
-        IF ("Value Entry Type" <> "Value Entry Type"::Revaluation) THEN  // Revaluation = Neubewertung (des EK)
-          CODEUNIT.RUN(CODEUNIT::"Fashion Check Mgt.",ItemJnlLine);
-        // ...Fashion
 
         IF Item.GET("Item No.") THEN
           Item.TESTFIELD("Base Unit of Measure");
@@ -134,15 +130,8 @@
             IF ("Quantity (Base)" = 0) AND ("Invoiced Qty. (Base)" = 0) THEN
               ERROR(Text007);
           END;
-
-          // Fashion BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll  ...
-          // statt: TESTFIELD("Qty. (Calculated)",0);
-          // statt: TESTFIELD("Qty. (Phys. Inventory)",0);
-          IF NOT "Cr. Phys. Invt. for Con. Item" THEN BEGIN
-            TESTFIELD("Qty. (Calculated)",0);
-            TESTFIELD("Qty. (Phys. Inventory)",0);
-          END;
-          // ... Fashion BEDAV CZ 27.04.16
+          TESTFIELD("Qty. (Calculated)",0);
+          TESTFIELD("Qty. (Phys. Inventory)",0);
         END ELSE
           CheckPhysInventory(ItemJnlLine);
 
@@ -235,7 +224,13 @@
       ReservEngineMgt@1006 : Codeunit 99000831;
       WhseValidateSourceLine@1003 : Codeunit 5777;
       ShowError@1002 : Boolean;
+      IsHandled@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckWarehouse(ItemJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF (ItemJnlLine.Quantity = 0) OR
          (ItemJnlLine."Item Charge No." <> '') OR
          (ItemJnlLine."Value Entry Type" IN
@@ -250,8 +245,8 @@
 
       CASE ItemJnlLine."Entry Type" OF
         ItemJnlLine."Entry Type"::Output:
-          IF WhseOrderHandlingRequired(ItemJnlLine,Location) THEN
-            IF ItemJnlLine."Applies-to Entry" = 0 THEN BEGIN
+          IF WhseOrderHandlingRequired(ItemJnlLine,Location) THEN BEGIN
+            IF (ItemJnlLine.Quantity < 0) AND (ItemJnlLine."Applies-to Entry" = 0) THEN BEGIN
               ReservEngineMgt.InitFilterAndSortingLookupFor(ReservationEntry,FALSE);
               ItemJnlLineReserve.FilterReservFor(ReservationEntry,ItemJnlLine);
               ReservationEntry.ClearTrackingFilter;
@@ -263,6 +258,12 @@
               ELSE
                 ShowError := ItemJnlLine.LastOutputOperation(ItemJnlLine);
             END;
+
+            IF WhseValidateSourceLine.WhseLinesExist(
+                 DATABASE::"Prod. Order Line",3,ItemJnlLine."Order No.",ItemJnlLine."Order Line No.",0,ItemJnlLine.Quantity)
+            THEN
+              ShowError := TRUE;
+          END;
         ItemJnlLine."Entry Type"::Consumption:
           IF WhseOrderHandlingRequired(ItemJnlLine,Location) THEN
             IF WhseValidateSourceLine.WhseLinesExist(
@@ -340,7 +341,13 @@
     LOCAL PROCEDURE CheckBins@4(ItemJnlLine@1000 : Record 83);
     VAR
       WMSManagement@1001 : Codeunit 7302;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckBins(ItemJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ItemJnlLine DO BEGIN
         IF ("Item Charge No." <> '') OR ("Value Entry Type" <> "Value Entry Type"::"Direct Cost") OR (Quantity = 0) THEN
           EXIT;
@@ -405,55 +412,19 @@
           No[2] := "Salespers./Purch. Code";
           TableID[3] := DATABASE::"Work Center";
           No[3] := "Work Center No.";
-          // Fashion...
-          // DIM vom Lagerort
-          TableID[4] := DATABASE::Location;
-          No[4] := "Location Code";
-          // beterna PhK 20.04.18 ... #1040
-          //IF "Entry Type" = "Entry Type"::Transfer THEN BEGIN
-          //  TableID[5] := DATABASE::Location;
-          //  No[5] := "New Location Code";
-          //END;
-          // ... beterna PhK 20.04.18
-          // ...Fashion
           IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN BEGIN
             IF "Line No." <> 0 THEN
               ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
             ERROR(DimMgt.GetDimValuePostingErr);
           END;
-          // beterna PhK 20.04.18 #1040 ...
-          IF ("Entry Type" = "Entry Type"::Transfer) AND ("Value Entry Type" <> "Value Entry Type"::Revaluation) THEN BEGIN
-            IF NOT DimMgt.CheckDimIDComb("New Dimension Set ID") THEN BEGIN
+          IF ("Entry Type" = "Entry Type"::Transfer) AND
+             ("Value Entry Type" <> "Value Entry Type"::Revaluation)
+          THEN
+            IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN BEGIN
               IF "Line No." <> 0 THEN
                 ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
               ERROR(DimMgt.GetDimValuePostingErr);
             END;
-            CLEAR(TableID);
-            CLEAR(No);
-            TableID[1] := DATABASE::Item;
-            No[1] := "Item No.";
-            TableID[2] := DATABASE::"Salesperson/Purchaser";
-            No[2] := "Salespers./Purch. Code";
-            TableID[3] := DATABASE::"Work Center";
-            No[3] := "Work Center No.";
-            TableID[4] := DATABASE::Location;
-            No[4] := "New Location Code";
-            IF NOT DimMgt.CheckDimValuePosting(TableID,No,"New Dimension Set ID") THEN BEGIN
-              IF "Line No." <> 0 THEN
-                ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
-              ERROR(DimMgt.GetDimValuePostingErr);
-            END;
-          END;
-          //statt:
-          //IF ("Entry Type" = "Entry Type"::Transfer) AND
-          //   ("Value Entry Type" <> "Value Entry Type"::Revaluation)
-          //THEN
-          //  IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN BEGIN
-          //    IF "Line No." <> 0 THEN
-          //      ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
-          //    ERROR(DimMgt.GetDimValuePostingErr);
-          //  END;
-          // ... beterna PhK 20.04.18
         END;
     END;
 
@@ -511,12 +482,17 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckBins@13(VAR ItemJournalLine@1001 : Record 83;VAR IsHandled@1000 : Boolean);
     BEGIN
-    {
-      Fashion
-      BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll
-      beterna PhK 20.04.18 #1040 wie im Ticket vermerkt. MOD CheckDimensions
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckWarehouse@2(VAR ItemJournalLine@1000 : Record 83;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
 }

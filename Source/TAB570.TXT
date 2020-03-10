@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -87,6 +87,7 @@
   {
     {    ;Entry No.                               ;Clustered=Yes }
     {    ;Presentation Order,Sibling Sequence No.  }
+    {    ;Parent Entry No.                         }
   }
   FIELDGROUPS
   {
@@ -296,6 +297,7 @@
       GLAccount.MODIFYALL("Account Subcategory Entry No.",0);
     END;
 
+    [External]
     PROCEDURE LookupTotaling@22();
     VAR
       GLAccount@1001 : Record 15;
@@ -329,6 +331,7 @@
       GLAccountCategory@1001 : Record 570;
       Balance@1002 : Decimal;
       TotalingStr@1004 : Text;
+      IsHandled@1003 : Boolean;
     BEGIN
       CALCFIELDS("Has Children");
       IF "Has Children" THEN BEGIN
@@ -341,11 +344,18 @@
       TotalingStr := GetTotaling;
       IF TotalingStr = '' THEN
         EXIT(Balance);
+
+      IsHandled := FALSE;
+      OnGetBalanceOnAfterGetTotaling(Rec,TotalingStr,Balance,IsHandled);
+      IF IsHandled THEN
+        EXIT(Balance);
+
       GLEntry.SETFILTER("G/L Account No.",TotalingStr);
       GLEntry.CALCSUMS(Amount);
       EXIT(Balance + GLEntry.Amount);
     END;
 
+    [External]
     PROCEDURE GetTotaling@2() : Text[250];
     VAR
       GLAccount@1000 : Record 15;
@@ -353,6 +363,11 @@
     BEGIN
       GLAccount.SETRANGE("Account Subcategory Entry No.","Entry No.");
       EXIT(COPYSTR(SelectionFilterManagement.GetSelectionFilterForGLAccount(GLAccount),1,250));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetBalanceOnAfterGetTotaling@18(VAR GLAccountCategory@1000 : Record 570;TotalingStr@1001 : Text;VAR Balance@1002 : Decimal;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

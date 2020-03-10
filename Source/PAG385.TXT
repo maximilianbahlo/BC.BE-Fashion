@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,FN8.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
     UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
@@ -70,11 +70,13 @@
                 ContainerType=FactBoxArea }
 
     { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=RecordLinks }
 
     { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
                 Visible=FALSE;
                 PartType=System;
                 SystemPartID=Notes }
@@ -90,15 +92,19 @@
       IF ModifyRec THEN
         IF MODIFY THEN;
       FILTERGROUP(2);
-      SETRANGE(Usage,Usage::"B.Stmt" + ReportUsage2);
+      CASE ReportUsage2 OF
+        ReportUsage2::Statement:
+          SETRANGE(Usage,Usage::"B.Stmt");
+        ReportUsage2::"Reconciliation - Test":
+          SETRANGE(Usage,Usage::"B.Recon.Test");
+        ReportUsage2::Check:
+          SETRANGE(Usage,Usage::"B.Check");
+      END;
       FILTERGROUP(0);
       CurrPage.UPDATE;
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

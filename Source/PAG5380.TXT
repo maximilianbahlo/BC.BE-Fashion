@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -592,7 +592,9 @@
     VAR
       CRMSalesOrderToSalesOrder@1000 : Codeunit 5343;
     BEGIN
-      CRMIsCoupledToRecord := CRMSalesOrderToSalesOrder.CRMIsCoupledToValidRecord(Rec,DATABASE::"Sales Header");
+      CRMIsCoupledToRecord := CRMIntegrationEnabled;
+      IF CRMIsCoupledToRecord THEN
+        CRMIsCoupledToRecord := CRMSalesOrderToSalesOrder.CRMIsCoupledToValidRecord(Rec,DATABASE::"Sales Header");
     END;
 
     BEGIN

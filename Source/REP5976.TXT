@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -32,9 +32,6 @@
                                ServLedgerEntry.SETCURRENTKEY("Service Contract No.");
                                ServLedgerEntry.SETRANGE("Entry Type",ServLedgerEntry."Entry Type"::Sale);
                                ServLedgerEntry.SETRANGE(Open,FALSE);
-                               CurrReport.CREATETOTALS(
-                                 "Service Ledger Entry"."Amount (LCY)","Service Ledger Entry"."Cost Amount",
-                                 "Service Ledger Entry"."Discount Amount","Service Ledger Entry"."Contract Disc. Amount",ProfitAmount);
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -146,12 +143,6 @@
                DataItemTableView=SORTING(Service Contract No.)
                                  WHERE(Entry Type=CONST(Sale),
                                        Open=CONST(No));
-               OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(
-                                 ServLedgerEntry.Quantity,ServLedgerEntry."Amount (LCY)",ServLedgerEntry."Discount Amount",
-                                 ServLedgerEntry."Cost Amount",ServLedgerEntry."Contract Disc. Amount",ProfitAmount);
-                             END;
-
                OnAfterGetRecord=BEGIN
                                   ProfitAmount := -"Amount (LCY)" + "Cost Amount";
                                 END;
@@ -275,6 +266,7 @@
       CustomerCaptionLbl@6578 : TextConst 'DEU=Debitor:;ENU=Customer:';
       ServiceContractCaptionLbl@9923 : TextConst 'DEU=Servicevertrag:;ENU=Service Contract:';
 
+    [External]
     PROCEDURE InitializeRequest@1(ShowDetailFrom@1000 : Boolean);
     BEGIN
       ShowDetail := ShowDetailFrom;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     DeleteAllowed=No;
     LinksAllowed=No;
     SourceTable=Table5090;
-    PageType=ListPart;
+    PageType=CardPart;
   }
   CONTROLS
   {
@@ -22,8 +22,7 @@
                 ContainerType=ContentArea }
 
     { 1   ;1   ;Group     ;
-                CaptionML=[DEU=Allgemein;
-                           ENU=General] }
+                GroupType=Group }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Verkaufschancen an, die mit dem Verkaufsprozess erzeugt wurden. Dieses Feld kann nicht bearbeitet werden.;

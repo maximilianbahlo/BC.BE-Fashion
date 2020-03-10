@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,7 @@
       Text003@1003 : TextConst 'DEU=Möchten Sie die Dimensionswerte einrücken?;ENU=Do you want to indent the dimension values?';
       Text004@1004 : TextConst 'DEU=Dimensionswerte werden eingerückt @1@@@@@@@@@@@@@@@@@@;ENU=Indenting Dimension Values @1@@@@@@@@@@@@@@@@@@';
       Text005@1005 : TextConst 'DEU=Bis-Summe %1 hat keine passende Von-Summe.;ENU=End-Total %1 is missing a matching Begin-Total.';
+      ArrayExceededErr@1010 : TextConst '@@@="%1 = A number bigger than 1";DEU=Sie können nur %1 Ebenen für Dimensionswerte des Typs "Von-Summe" einrücken.;ENU=You can only indent %1 levels for dimension values of the type Begin-Total.';
       DimVal@1006 : Record 349;
       Window@1007 : Dialog;
       DimValCode@1008 : ARRAY [10] OF Code[20];
@@ -70,6 +71,8 @@
 
             IF "Dimension Value Type" = "Dimension Value Type"::"Begin-Total" THEN BEGIN
               i := i + 1;
+              IF i > ARRAYLEN(DimValCode) THEN
+                ERROR(ArrayExceededErr,ARRAYLEN(DimValCode));
               DimValCode[i] := Code;
             END;
           UNTIL NEXT = 0;

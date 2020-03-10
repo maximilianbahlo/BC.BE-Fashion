@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00,OPP9.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -18,7 +18,9 @@
                 TableData 271=imd,
                 TableData 272=imd,
                 TableData 379=imd,
-                TableData 380=imd;
+                TableData 380=imd,
+                TableData 5222=rimd,
+                TableData 5223=ri;
     OnRun=BEGIN
           END;
 
@@ -31,6 +33,7 @@
       CannotReverseErr@1023 : TextConst 'DEU=Sie können die Transaktion nicht stornieren, weil sie bereits storniert ist.;ENU=You cannot reverse the transaction, because it has already been reversed.';
       DimCombBlockedErr@1027 : TextConst 'DEU=Die Kombination der im Sachposten %1 verwendeten Dimensionen ist gesperrt. %2.;ENU=The combination of dimensions used in general ledger entry %1 is blocked. %2.';
 
+    [External]
     PROCEDURE Reverse@72(VAR ReversalEntry@1002 : Record 179;VAR ReversalEntry2@1000 : Record 179);
     VAR
       SourceCodeSetup@1016 : Record 242;
@@ -683,7 +686,8 @@
         UNTIL BankAccLedgEntry.NEXT = 0;
     END;
 
-    PROCEDURE SetReversalDescription@2(RecVar@1000 : Variant;VAR Description@1002 : Text[50]);
+    [External]
+    PROCEDURE SetReversalDescription@2(RecVar@1000 : Variant;VAR Description@1002 : Text[100]);
     VAR
       ReversalEntry@1005 : Record 179;
     BEGIN
@@ -858,15 +862,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.11.08   Function Extended Application
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -30,7 +30,6 @@
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnRegisterDataMigrator@1(VAR DataMigratorRegistration@1001 : Record 1800);
     BEGIN
       // Event which makes all data migrators register themselves in this table.
@@ -43,7 +42,6 @@
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnGetInstructions@3(VAR DataMigratorRegistration@1001 : Record 1800;VAR Instructions@1002 : Text;VAR Handled@1000 : Boolean);
     BEGIN
       // Event which makes all registered data migrators publish their instructions.
@@ -56,7 +54,6 @@
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnDataImport@12(VAR DataMigratorRegistration@1000 : Record 1800;VAR Handled@1001 : Boolean);
     BEGIN
       // Event which makes all registered data migrators import data.
@@ -69,7 +66,6 @@
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnSelectDataToApply@25(VAR DataMigratorRegistration@1001 : Record 1800;VAR DataMigrationEntity@1002 : Record 1801;VAR Handled@1000 : Boolean);
     BEGIN
       // Event which makes all registered data migrators populate the Data Migration Entities table, which allows the user to choose which imported data should be applied.
@@ -82,7 +78,6 @@
     END;
 
     [Integration(TRUE)]
-    [External]
     PROCEDURE OnApplySelectedData@11(VAR DataMigratorRegistration@1000 : Record 1800;VAR DataMigrationEntity@1002 : Record 1801;VAR Handled@1001 : Boolean);
     BEGIN
       // Event which makes all registered data migrators apply the data, which is selected in the Data Migration Entities table.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,7 +17,11 @@
     SourceTable=Table6520;
     PageType=Worksheet;
     UsageCategory=Tasks;
+    AdditionalSearchTermsML=[DEU=Seriennummer,Chargennummer,Ablaufdatum,FEFO,Artikelverfolgung,FDA,Defekt;
+                             ENU=serial number,lot number,expiration,fefo,item tracking,fda,defect];
     SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile,Artikel;
+                                ENU=New,Process,Report,Line,Item];
     OnInit=BEGIN
              NavigateEnable := TRUE;
              PrintEnable := TRUE;
@@ -53,7 +57,9 @@
                       ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
                                  ENU=Open the document that the selected line exists on.];
                       ApplicationArea=#ItemTracking;
+                      Promoted=Yes;
                       Image=View;
+                      PromotedCategory=Category4;
                       OnAction=BEGIN
                                  ItemTracingMgt.ShowDocument("Record Identifier");
                                END;
@@ -73,7 +79,9 @@
                       ApplicationArea=#ItemTracking;
                       RunObject=Page 30;
                       RunPageLink=No.=FIELD(Item No.);
-                      Image=EditLines }
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Category5 }
       { 19      ;2   ;Action    ;
                       Name=LedgerEntries;
                       ShortCutKey=Ctrl+F7;
@@ -85,9 +93,9 @@
                       RunObject=Page 38;
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(Item No.);
-                      Promoted=No;
+                      Promoted=Yes;
                       Image=CustomerLedger;
-                      PromotedCategory=Process }
+                      PromotedCategory=Category5 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 36      ;1   ;ActionGroup;
@@ -583,6 +591,28 @@
       VariantFilter := ItemTrackingEntry.GETFILTER("Variant Code");
       TraceMethod := TraceMethod::"Usage->Origin";
       ShowComponents := ShowComponents::"Item-tracked Only";
+    END;
+
+    [External]
+    PROCEDURE GetItemFilters@6(VAR TraceMethod2@1005 : 'Origin->Usage,Usage->Origin';VAR ShowComponents2@1004 : 'No,Item-tracked Only,All';VAR SerialNoFilter2@1003 : Text;VAR LotNoFilter2@1002 : Text;VAR ItemNoFilter2@1001 : Text;VAR VariantFilter2@1000 : Text);
+    BEGIN
+      TraceMethod2 := TraceMethod;
+      ShowComponents2 := ShowComponents;
+      SerialNoFilter2 := SerialNoFilter;
+      LotNoFilter2 := LotNoFilter;
+      ItemNoFilter2 := ItemNoFilter;
+      VariantFilter2 := VariantFilter;
+    END;
+
+    [External]
+    PROCEDURE SetItemFilters@8(TraceMethod2@1005 : 'Origin->Usage,Usage->Origin';ShowComponents2@1004 : 'No,Item-tracked Only,All';SerialNoFilter2@1003 : Text;LotNoFilter2@1002 : Text;ItemNoFilter2@1001 : Text;VariantFilter2@1000 : Text);
+    BEGIN
+      TraceMethod := TraceMethod2;
+      ShowComponents := ShowComponents2;
+      SerialNoFilter := SerialNoFilter2;
+      LotNoFilter := LotNoFilter2;
+      ItemNoFilter := ItemNoFilter2;
+      VariantFilter := VariantFilter2;
     END;
 
     LOCAL PROCEDURE RecallHistory@2(Steps@1000 : Integer);

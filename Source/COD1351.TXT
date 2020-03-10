@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     Permissions=TableData 9802=r;
+    SingleInstance=Yes;
     OnRun=BEGIN
           END;
 
@@ -25,9 +26,15 @@
       PermissionSetAddedTelemetryTxt@1006 : TextConst '@@@={LOCKED};DEU=Permission Set %1 was added. Total count of user defined Permission Sets is %2.;ENU=Permission Set %1 was added. Total count of user defined Permission Sets is %2.';
       PermissionSetAssignedToUserTelemetryTxt@1007 : TextConst '@@@={LOCKED};DEU=Permission Set %1 was added to a user.;ENU=Permission Set %1 was added to a user.';
       PermissionSetAssignedToUserGroupTelemetryTxt@1008 : TextConst '@@@={LOCKED};DEU=Permission Set %1 was added to a user group %2.;ENU=Permission Set %1 was added to a user group %2.';
-      EffectivePermsCalculatedTxt@1009 : TextConst '@@@="{LOCKED} %1 = user security ID, %2 = company name, %3 = object type, %4 = object Id";DEU=Effective permissions were calculated for user %1, company %2, object type %3, object ID %4.;ENU=Effective permissions were calculated for user %1, company %2, object type %3, object ID %4.';
+      EffectivePermsCalculatedTxt@1009 : TextConst '@@@="{LOCKED} %1 = company name, %2 = object type, %3 = object Id";DEU=Effective permissions were calculated for company %1, object type %2, object ID %3.;ENU=Effective permissions were calculated for company %1, object type %2, object ID %3.';
       TenantPermissionsChangedFromEffectivePermissionsPageTxt@1011 : TextConst '@@@="{LOCKED} %1 = permission set id";DEU=Tenant permission set %1 was changed.;ENU=Tenant permission set %1 was changed.';
-      AnonymizedTagsTxt@1012 : TextConst '@@@="{LOCKED} %1 = text to anonimyze";DEU=<pi>%1</pi>;ENU=<pi>%1</pi>';
+      TraceTagMsg@1020 : TextConst '@@@={Locked};DEU=Number of Document Lines: %1;ENU=Number of Document Lines: %1';
+      RecordCountCategoryTxt@1021 : TextConst '@@@={Locked};DEU=AL Record Count;ENU=AL Record Count';
+      JobQueueEntriesCategoryTxt@1010 : TextConst '@@@={LOCKED};DEU=AL JobQueueEntries;ENU=AL JobQueueEntries';
+      JobQueueEntryStartedTxt@1013 : TextConst '@@@={LOCKED};DEU="JobID = %1, ObjectType = %2, ObjectID = %3, Status = Started";ENU="JobID = %1, ObjectType = %2, ObjectID = %3, Status = Started"';
+      JobQueueEntryFinishedTxt@1012 : TextConst '@@@={LOCKED};DEU="JobID = %1, ObjectType = %2, ObjectID = %3, Status = Finished,  Result = %4";ENU="JobID = %1, ObjectType = %2, ObjectID = %3, Status = Finished,  Result = %4"';
+      UndoSalesShipmentCategoryTxt@1016 : TextConst '@@@={LOCKED};DEU=AL UndoSalesShipmentNoOfLines;ENU=AL UndoSalesShipmentNoOfLines';
+      UndoSalesShipmentNoOfLinesTxt@1014 : TextConst '@@@={LOCKED};DEU="UndoNoOfLines = %1";ENU="UndoNoOfLines = %1"';
 
     [EventSubscriber(Codeunit,40,OnAfterCompanyOpen,"",Skip,Skip)]
     LOCAL PROCEDURE ScheduleMasterdataTelemetryAfterCompanyOpen@1();
@@ -145,6 +152,50 @@
         DATACLASSIFICATION::SystemMetadata);
     END;
 
+    [EventSubscriber(Codeunit,448,OnBeforeExecuteJob)]
+    LOCAL PROCEDURE SendTraceOnJobQueueEntryStarted@12(VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
+      IF NOT IsSaaS THEN
+        EXIT;
+
+      SENDTRACETAG(
+        '000082B',JobQueueEntriesCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(JobQueueEntryStartedTxt,JobQueueEntry.ID,JobQueueEntry."Object Type to Run",JobQueueEntry."Object ID to Run"),
+        DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [EventSubscriber(Codeunit,448,OnAfterExecuteJob)]
+    LOCAL PROCEDURE SendTraceOnJobQueueEntryFinished@17(VAR JobQueueEntry@1000 : Record 472;WasSuccess@1001 : Boolean);
+    VAR
+      Result@1002 : Text[10];
+    BEGIN
+      IF NOT IsSaaS THEN
+        EXIT;
+
+      IF WasSuccess THEN
+        Result := 'Success'
+      ELSE
+        Result := 'Fail';
+
+      SENDTRACETAG(
+        '000082C',JobQueueEntriesCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(JobQueueEntryFinishedTxt,JobQueueEntry.ID,JobQueueEntry."Object Type to Run",
+          JobQueueEntry."Object ID to Run",Result),
+        DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [EventSubscriber(Codeunit,5815,OnAfterCode)]
+    LOCAL PROCEDURE SendTraceUndoSalesShipmentNoOfLines@108(VAR SalesShipmentLine@1000 : Record 111);
+    BEGIN
+      IF NOT IsSaaS THEN
+        EXIT;
+
+      SalesShipmentLine.SETRANGE(Correction,TRUE);
+      SENDTRACETAG('000085N',UndoSalesShipmentCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(UndoSalesShipmentNoOfLinesTxt,SalesShipmentLine.COUNT),
+        DATACLASSIFICATION::SystemMetadata);
+    END;
+
     [EventSubscriber(Page,9852,OnEffectivePermissionsPopulated,"",Skip,Skip)]
     LOCAL PROCEDURE EffectivePermissionsFetchedInPage@5(CurrUserId@1000 : GUID;CurrCompanyName@1001 : Text[30];CurrObjectType@1002 : Integer;CurrObjectId@1003 : Integer);
     BEGIN
@@ -153,9 +204,8 @@
 
       SENDTRACETAG(
         '000027E',PermissionSetCategoryTxt,VERBOSITY::Normal,
-        STRSUBSTNO(EffectivePermsCalculatedTxt,STRSUBSTNO(AnonymizedTagsTxt,CurrUserId),
-          STRSUBSTNO(AnonymizedTagsTxt,CurrCompanyName),CurrObjectType,CurrObjectId),
-        DATACLASSIFICATION::SystemMetadata);
+        STRSUBSTNO(EffectivePermsCalculatedTxt,CurrCompanyName,CurrObjectType,CurrObjectId),
+        DATACLASSIFICATION::OrganizationIdentifiableInformation);
     END;
 
     [EventSubscriber(Codeunit,9852,OnTenantPermissionModified,"",Skip,Skip)]
@@ -168,6 +218,47 @@
         '000027G',PermissionSetCategoryTxt,VERBOSITY::Normal,
         STRSUBSTNO(TenantPermissionsChangedFromEffectivePermissionsPageTxt,PermissionSetId),
         DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [EventSubscriber(Codeunit,91,OnAfterConfirmPost,"",Skip,Skip)]
+    LOCAL PROCEDURE LogNumberOfPurchaseLines@13(PurchaseHeader@1000 : Record 38);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      SENDTRACETAG('000085T',RecordCountCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(TraceTagMsg,PurchaseLine.COUNT),DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [EventSubscriber(Codeunit,81,OnAfterConfirmPost,"",Skip,Skip)]
+    LOCAL PROCEDURE LogNumberOfSalesLines@6(SalesHeader@1000 : Record 36);
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SENDTRACETAG('000085U',RecordCountCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(TraceTagMsg,SalesLine.COUNT),DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    [EventSubscriber(Report,1306,OnAfterGetSalesHeader,"",Skip,Skip)]
+    LOCAL PROCEDURE LogNumberOfSalesInvoiceLinesForReport1306@20(SalesInvoiceHeader@1002 : Record 112);
+    BEGIN
+      LogNumberOfSalesInvoiceLines(SalesInvoiceHeader);
+    END;
+
+    [EventSubscriber(Report,206,OnAfterGetRecordSalesInvoiceHeader,"",Skip,Skip)]
+    LOCAL PROCEDURE LogNumberOfSalesInvoiceLinesForReport206@18(SalesInvoiceHeader@1000 : Record 112);
+    BEGIN
+      LogNumberOfSalesInvoiceLines(SalesInvoiceHeader);
+    END;
+
+    LOCAL PROCEDURE LogNumberOfSalesInvoiceLines@9(SalesInvoiceHeader@1000 : Record 112);
+    VAR
+      SalesInvoiceLine@1001 : Record 113;
+    BEGIN
+      SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
+      SENDTRACETAG('000085V',RecordCountCategoryTxt,VERBOSITY::Normal,
+        STRSUBSTNO(TraceTagMsg,SalesInvoiceLine.COUNT),DATACLASSIFICATION::SystemMetadata);
     END;
 
     LOCAL PROCEDURE IsSaaS@28() : Boolean;

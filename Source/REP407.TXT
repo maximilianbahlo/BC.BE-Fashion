@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,NAVDACH13.01;
+    Version List=NAVW114.00,NAVDACH14.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
     OnInitReport=BEGIN
                    GLSetup.GET;
                    CompanyInfo.GET;
+
+                   OnAfterInitReport;
                  END;
 
     OnPreReport=BEGIN
@@ -39,6 +41,10 @@
                DataItemTableView=SORTING(No.);
                ReqFilterHeadingML=[DEU=Geb. Einkaufsgutschrift;
                                    ENU=Posted Purchase Cr. Memo];
+               OnPreDataItem=BEGIN
+                               OnAfterPostDataItem("Purch. Cr. Memo Hdr.");
+                             END;
+
                OnAfterGetRecord=BEGIN
                                   CurrReport.LANGUAGE := Language.GetLanguageID("Language Code");
 
@@ -326,7 +332,6 @@
                                IF NOT MoreLines THEN
                                  CurrReport.BREAK;
                                SETRANGE("Line No.",0,"Line No.");
-                               CurrReport.CREATETOTALS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount");
 
                                PurchCrMemoLine.SETRANGE("Document No.","Purch. Cr. Memo Hdr."."No.");
                                PurchCrMemoLine.SETFILTER(Type,'<>%1',0);
@@ -575,9 +580,6 @@
                DataItemTableView=SORTING(Number);
                OnPreDataItem=BEGIN
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(
-                                 VATAmountLine."Line Amount",VATAmountLine."Inv. Disc. Base Amount",
-                                 VATAmountLine."Invoice Discount Amount",VATAmountLine."VAT Base",VATAmountLine."VAT Amount");
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -636,7 +638,8 @@
                                  CurrReport.BREAK;
 
                                SETRANGE(Number,1,VATAmountLine.COUNT);
-                               CurrReport.CREATETOTALS(VALVATBaseLCY,VALVATAmountLCY);
+                               CLEAR(VALVATBaseLCY);
+                               CLEAR(VALVATAmountLCY);
 
                                IF GLSetup."LCY Code" = '' THEN
                                  VALSpecLCYHeader := Text008 + Text009
@@ -804,9 +807,9 @@
       FormatAddr@1017 : Codeunit 365;
       FormatDocument@1006 : Codeunit 368;
       SegManagement@1038 : Codeunit 5051;
-      VendAddr@1018 : ARRAY [8] OF Text[50];
-      ShipToAddr@1019 : ARRAY [8] OF Text[50];
-      CompanyAddr@1020 : ARRAY [8] OF Text[50];
+      VendAddr@1018 : ARRAY [8] OF Text[100];
+      ShipToAddr@1019 : ARRAY [8] OF Text[100];
+      CompanyAddr@1020 : ARRAY [8] OF Text[100];
       ReturnOrderNoText@1036 : Text[80];
       PurchaserText@1021 : Text[30];
       VATNoText@1022 : Text[80];
@@ -878,6 +881,7 @@
       DocumentDateCaptionLbl@1147925 : TextConst 'DEU=DocumentDate;ENU=DocumentDate';
       PageCaptionLbl@1140143 : TextConst 'DEU=Seite;ENU=Page';
 
+    [External]
     PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(16) <> '';
@@ -890,6 +894,7 @@
       EXIT(Text005);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(NewNoOfCopies@1002 : Integer;NewShowInternalInfo@1000 : Boolean;NewLogInteraction@1003 : Boolean);
     BEGIN
       NoOfCopies := NewNoOfCopies;
@@ -925,6 +930,16 @@
           FormatDocument.SetText(
             "Applies-to Doc. No." <> '',FORMAT(STRSUBSTNO(Text003,FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No.")));
       END;
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterInitReport@7();
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterPostDataItem@6(VAR PurchCrMemoHdr@1000 : Record 124);
+    BEGIN
     END;
 
     BEGIN

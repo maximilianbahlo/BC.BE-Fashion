@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=SORTING(Entry No.)
                     ORDER(Descending);
     DataCaptionFields=Vendor No.;
-    PageType=CardPart;
+    PageType=ListPart;
     OnOpenPage=BEGIN
                  SETFILTER("Due Date",'<%1',WORKDATE);
                  SETRANGE("Document Type","Document Type"::Invoice);
@@ -111,6 +111,7 @@
       VendorName@1001 : Text[250];
       FilterForRemAmtDrillDwnTxt@1002 : TextConst '@@@="%1 - Entry No. for Vendor ledger entry. ";DEU="&filter=''Detailed Vendor Ledg. Entry''.''Vendor Ledger Entry No.'' IS ''%1''";ENU="&filter=''Detailed Vendor Ledg. Entry''.''Vendor Ledger Entry No.'' IS ''%1''"';
 
+    [External]
     PROCEDURE SetFilterForOverduePurInvoiceAmount@3();
     BEGIN
       RESET;
@@ -121,6 +122,7 @@
       CurrPage.UPDATE;
     END;
 
+    [External]
     PROCEDURE SetFilterForPurchDocsDueToday@2();
     BEGIN
       RESET;
@@ -131,6 +133,7 @@
       CurrPage.UPDATE;
     END;
 
+    [External]
     PROCEDURE SetFilterForPurchInvoicesDueNextWeek@4();
     BEGIN
       RESET;

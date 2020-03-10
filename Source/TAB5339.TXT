@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -57,6 +57,7 @@
       SETRANGE("Date/Time");
     END;
 
+    [External]
     PROCEDURE LogSynchError@1(IntegrationSynchJobId@1006 : GUID;SourceRecordId@1000 : RecordID;DestinationRecordId@1001 : RecordID;ErrorMessage@1002 : Text);
     VAR
       IntegrationSynchJobErrors@1003 : Record 5339;
@@ -73,6 +74,28 @@
         StackTraceOutStream.WRITE(GETLASTERRORCALLSTACK);
         INSERT(TRUE);
       END;
+    END;
+
+    [External]
+    PROCEDURE SetDataIntegrationUIElementsVisible@5(VAR DataIntegrationCuesVisible@1000 : Boolean);
+    BEGIN
+      OnIsDataIntegrationEnabled(DataIntegrationCuesVisible);
+    END;
+
+    [External]
+    PROCEDURE ForceSynchronizeDataIntegration@8(LocalRecordID@1001 : RecordID;VAR SynchronizeHandled@1000 : Boolean);
+    BEGIN
+      OnForceSynchronizeDataIntegration(LocalRecordID,SynchronizeHandled);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnIsDataIntegrationEnabled@3(VAR IsIntegrationEnabled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnForceSynchronizeDataIntegration@4(LocalRecordID@1001 : RecordID;VAR SynchronizeHandled@1000 : Boolean);
+    BEGIN
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -100,14 +100,15 @@
 
           FAReclassJnlLine3.SETRANGE("Journal Template Name","Journal Template Name");
           FAReclassJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
-          IF NOT FAReclassJnlLine3.FINDLAST THEN
-            IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
-              FAReclassJnlBatch.GET("Journal Template Name","Journal Batch Name");
-              FAReclassJnlBatch.DELETE;
-              FAReclassJnlBatch.Name := INCSTR("Journal Batch Name");
-              IF FAReclassJnlBatch.INSERT THEN;
-              "Journal Batch Name" := FAReclassJnlBatch.Name;
-            END;
+          IF FAReclassJnlTempl."Increment Batch Name" THEN
+            IF NOT FAReclassJnlLine3.FINDLAST THEN
+              IF INCSTR("Journal Batch Name") <> '' THEN BEGIN
+                FAReclassJnlBatch.GET("Journal Template Name","Journal Batch Name");
+                FAReclassJnlBatch.DELETE;
+                FAReclassJnlBatch.Name := INCSTR("Journal Batch Name");
+                IF FAReclassJnlBatch.INSERT THEN;
+                "Journal Batch Name" := FAReclassJnlBatch.Name;
+              END;
 
           FAReclassJnlLine3.SETRANGE("Journal Batch Name","Journal Batch Name");
           IF NOT FAReclassJnlLine3.FINDLAST THEN BEGIN
@@ -117,6 +118,7 @@
             FAReclassJnlLine3."Line No." := 10000;
             FAReclassJnlBatch.GET("Journal Template Name","Journal Batch Name");
             FAReclassJnlLine3."Posting Date" := FAReclassJnlLine2."Posting Date";
+            OnBeforeFAReclassJnlLineInsert(FAReclassJnlLine,FAReclassJnlLine2,FAReclassJnlLine3);
             FAReclassJnlLine3.INSERT;
           END;
         END;
@@ -125,6 +127,11 @@
         CLEAR(FAReclassCheckLine);
         CLEAR(FAReclassTransferLine);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFAReclassJnlLineInsert@2(VAR FAReclassJournalLine@1000 : Record 5624;VAR FAReclassJournalLine2@1001 : Record 5624;VAR FAReclassJournalLine3@1002 : Record 5624);
+    BEGIN
     END;
 
     BEGIN

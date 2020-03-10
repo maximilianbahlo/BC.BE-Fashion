@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,6 @@
     Subtype=TestRunner;
     TestIsolation=Codeunit;
     OnRun=BEGIN
-            IF (GLOBALLANGUAGE <> 1033) AND CALTestMgt.ISTESTMODE THEN
-              ERROR(LanguageErr);
-
             IF CALTestSuite.GET("Test Suite") THEN BEGIN
               CALTestLine.COPY(Rec);
               CALTestLine.SETRANGE("Test Suite","Test Suite");
@@ -58,7 +55,6 @@
       WindowNoOfFunctionTotal@1023 : Integer;
       WindowNoOfTestCodeunit@1025 : Integer;
       WindowNoOfFunction@1024 : Integer;
-      LanguageErr@1026 : TextConst 'DEU=You must change the language to English (US) before you run any test. The tests contain captions in English (US) and not the current language. If you do not change the language, tests will fail because they cannot find the text in English (US).;ENU=You must change the language to English (US) before you run any test. The tests contain captions in English (US) and not the current language. If you do not change the language, tests will fail because they cannot find the text in English (US).';
 
     LOCAL PROCEDURE RunTests@1106000002();
     VAR

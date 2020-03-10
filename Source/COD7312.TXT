@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01,FN11.02;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -76,7 +76,7 @@
       TotalQtyPickedBase@1056 : Decimal;
       BinIsNotForPickTxt@1057 : TextConst '@@@=%1: Field("Bin Code");DEU=Die Menge befindet sich am nicht für die Kommissionierung eingerichteten Lagerplatz %1.;ENU=The quantity to be picked is in bin %1, which is not set up for picking';
       BinIsForReceiveOrShipTxt@1058 : TextConst '@@@=%1: Field("Bin Code");DEU=Die Menge befindet sich am nicht für Empfang oder Lieferung eingerichteten Lagerplatz %1.;ENU=The quantity to be picked is in bin %1, which is set up for receiving or shipping';
-      QtyReservedNotFromInventoryTxt@1060 : TextConst 'DEU=The quantity to be picked is not in inventory yet. You must first post the supply from which the source document is reserved;ENU=The quantity to be picked is not in inventory yet. You must first post the supply from which the source document is reserved';
+      QtyReservedNotFromInventoryTxt@1060 : TextConst 'DEU=Die Menge, die kommissioniert werden soll, befindet sich noch nicht im Lager. Sie müssen zuerst die Lieferung buchen, in der der Herkunftsbeleg reserviert ist.;ENU=The quantity to be picked is not in inventory yet. You must first post the supply from which the source document is reserved';
 
     [External]
     PROCEDURE CreateTempLine@29(LocationCode@1002 : Code[10];ItemNo@1003 : Code[20];VariantCode@1004 : Code[10];UnitofMeasureCode@1005 : Code[10];FromBinCode@1000 : Code[20];ToBinCode@1007 : Code[20];QtyPerUnitofMeasure@1010 : Decimal;VAR TotalQtytoPick@1001 : Decimal;VAR TotalQtytoPickBase@1000000000 : Decimal);
@@ -385,15 +385,19 @@
       QtyToPickBase@1001 : Decimal;
       QtytoPick@1009 : Decimal;
       BinCodeFilterText@1003 : Text[250];
+      IsSetCurrentKeyHandled@1016 : Boolean;
     BEGIN
-      // Basic warehousing
-      WITH FromBinContent DO BEGIN
+      IsSetCurrentKeyHandled := FALSE;
+      OnBeforeFindBWPickBin(FromBinContent,IsSetCurrentKeyHandled);
+      IF NOT IsSetCurrentKeyHandled THEN
         IF CrossDockBin THEN BEGIN
-          SETCURRENTKEY("Location Code","Item No.","Variant Code","Cross-Dock Bin","Qty. per Unit of Measure","Bin Ranking");
-          ASCENDING(FALSE);
+          FromBinContent.SETCURRENTKEY(
+            "Location Code","Item No.","Variant Code","Cross-Dock Bin","Qty. per Unit of Measure","Bin Ranking");
+          FromBinContent.ASCENDING(FALSE);
         END ELSE
-          SETCURRENTKEY(Default,"Location Code","Item No.","Variant Code","Bin Code");
+          FromBinContent.SETCURRENTKEY(Default,"Location Code","Item No.","Variant Code","Bin Code");
 
+      WITH FromBinContent DO BEGIN
         SETRANGE(Default,DefaultBin);
         SETRANGE("Cross-Dock Bin",CrossDockBin);
         SETRANGE("Location Code",LocationCode);
@@ -846,6 +850,22 @@
           UNTIL (ItemUOM.NEXT = 0) OR (TotalQtytoPickBase = 0);
     END;
 
+    LOCAL PROCEDURE FindWhseActivLine@110(VAR TempWhseActivLine@1000 : TEMPORARY Record 5767;Location@1001 : Record 14;VAR FirstWhseDocNo@1003 : Code[20];VAR LastWhseDocNo@1002 : Code[20]) : Boolean;
+    BEGIN
+      TempWhseActivLine.SETRANGE("Location Code",TempWhseActivLine."Location Code");
+      IF Location."Bin Mandatory" THEN
+        TempWhseActivLine.SETRANGE("Action Type",TempWhseActivLine."Action Type"::Take)
+      ELSE
+        TempWhseActivLine.SETRANGE("Action Type",TempWhseActivLine."Action Type"::" ");
+
+      IF NOT TempWhseActivLine.FIND('-') THEN BEGIN
+        OnAfterFindWhseActivLine(FirstWhseDocNo,LastWhseDocNo);
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
     LOCAL PROCEDURE CalcBinAvailQtyToPick@5(VAR QtyToPickBase@1001 : Decimal;VAR BinContent@1002 : Record 7302;VAR TempWhseActivLine@1000 : Record 5767);
     VAR
       AvailableQtyBase@1004 : Decimal;
@@ -1048,14 +1068,20 @@
       OldZoneCode@1000 : Code[10];
       NoOfLines@1004 : Integer;
       NoOfSourceDoc@1005 : Integer;
+      CreateNewHeader@1013 : Boolean;
       WhseDocCreated@1003 : Boolean;
+      IsHandled@1012 : Boolean;
     BEGIN
       TempWhseActivLine.RESET;
       IF NOT TempWhseActivLine.FIND('-') THEN BEGIN
+        OnCreateWhseDocumentOnBeforeShowError(ShowError);
         IF ShowError THEN
           ERROR(Text000,DequeueCannotBeHandledReason);
         EXIT;
       END;
+
+      OnBeforeCreateWhseDocument(TempWhseActivLine,WhseSource);
+
       WhseActivHeader.LOCKTABLE;
       IF WhseActivHeader.FINDLAST THEN;
       WhseActivLine.LOCKTABLE;
@@ -1071,13 +1097,7 @@
 
       REPEAT
         GetLocation(TempWhseActivLine."Location Code");
-        TempWhseActivLine.SETRANGE("Location Code",TempWhseActivLine."Location Code");
-        IF Location."Bin Mandatory" THEN
-          TempWhseActivLine.SETRANGE("Action Type",TempWhseActivLine."Action Type"::Take)
-        ELSE
-          TempWhseActivLine.SETRANGE("Action Type",TempWhseActivLine."Action Type"::" ");
-
-        IF NOT TempWhseActivLine.FIND('-') THEN
+        IF NOT FindWhseActivLine(TempWhseActivLine,Location,FirstWhseDocNo,LastWhseDocNo) THEN
           EXIT;
 
         IF PerBin THEN
@@ -1085,9 +1105,14 @@
         IF PerZone THEN
           TempWhseActivLine.SETRANGE("Zone Code",TempWhseActivLine."Zone Code");
 
+        OnCreateWhseDocumentOnAfterSetFiltersBeforeLoop(TempWhseActivLine,PerBin,PerZone);
+
         REPEAT
-          IF PerBin THEN BEGIN
-            IF TempWhseActivLine."Bin Code" <> OldBinCode THEN BEGIN
+          IsHandled := FALSE;
+          CreateNewHeader := FALSE;
+          OnCreateWhseDocumentOnBeforeCreateDocAndLine(TempWhseActivLine,IsHandled,CreateNewHeader);
+          IF IsHandled THEN BEGIN
+            IF CreateNewHeader THEN BEGIN
               CreateWhseActivHeader(
                 TempWhseActivLine."Location Code",FirstWhseDocNo,LastWhseDocNo,
                 NoOfSourceDoc,NoOfLines,WhseDocCreated);
@@ -1096,9 +1121,9 @@
               CreateNewWhseDoc(
                 OldNo,OldSourceNo,OldLocationCode,FirstWhseDocNo,LastWhseDocNo,
                 NoOfSourceDoc,NoOfLines,WhseDocCreated);
-          END ELSE BEGIN
-            IF PerZone THEN BEGIN
-              IF TempWhseActivLine."Zone Code" <> OldZoneCode THEN BEGIN
+          END ELSE
+            IF PerBin THEN BEGIN
+              IF TempWhseActivLine."Bin Code" <> OldBinCode THEN BEGIN
                 CreateWhseActivHeader(
                   TempWhseActivLine."Location Code",FirstWhseDocNo,LastWhseDocNo,
                   NoOfSourceDoc,NoOfLines,WhseDocCreated);
@@ -1107,30 +1132,49 @@
                 CreateNewWhseDoc(
                   OldNo,OldSourceNo,OldLocationCode,FirstWhseDocNo,LastWhseDocNo,
                   NoOfSourceDoc,NoOfLines,WhseDocCreated);
-            END ELSE
-              CreateNewWhseDoc(
-                OldNo,OldSourceNo,OldLocationCode,FirstWhseDocNo,LastWhseDocNo,
-                NoOfSourceDoc,NoOfLines,WhseDocCreated);
-          END;
+            END ELSE BEGIN
+              IF PerZone THEN BEGIN
+                IF TempWhseActivLine."Zone Code" <> OldZoneCode THEN BEGIN
+                  CreateWhseActivHeader(
+                    TempWhseActivLine."Location Code",FirstWhseDocNo,LastWhseDocNo,
+                    NoOfSourceDoc,NoOfLines,WhseDocCreated);
+                  CreateWhseDocLine;
+                END ELSE
+                  CreateNewWhseDoc(
+                    OldNo,OldSourceNo,OldLocationCode,FirstWhseDocNo,LastWhseDocNo,
+                    NoOfSourceDoc,NoOfLines,WhseDocCreated);
+              END ELSE
+                CreateNewWhseDoc(
+                  OldNo,OldSourceNo,OldLocationCode,FirstWhseDocNo,LastWhseDocNo,
+                  NoOfSourceDoc,NoOfLines,WhseDocCreated);
+            END;
 
           OldZoneCode := TempWhseActivLine."Zone Code";
           OldBinCode := TempWhseActivLine."Bin Code";
           OldNo := TempWhseActivLine."No.";
           OldSourceNo := TempWhseActivLine."Source No.";
           OldLocationCode := TempWhseActivLine."Location Code";
+          OnCreateWhseDocumentOnAfterSaveOldValues(TempWhseActivLine);
         UNTIL TempWhseActivLine.NEXT = 0;
+        OnCreateWhseDocumentOnBeforeClearFilters(TempWhseActivLine);
         TempWhseActivLine.SETRANGE("Bin Code");
         TempWhseActivLine.SETRANGE("Zone Code");
         TempWhseActivLine.SETRANGE("Location Code");
         TempWhseActivLine.SETRANGE("Action Type");
-        IF NOT TempWhseActivLine.FIND('-') THEN
+        OnCreateWhseDocumentOnAfterSetFiltersAfterLoop(TempWhseActivLine);
+        IF NOT TempWhseActivLine.FIND('-') THEN BEGIN
+          OnAfterCreateWhseDocument(FirstWhseDocNo,LastWhseDocNo);
           EXIT;
+        END;
 
       UNTIL FALSE;
     END;
 
     LOCAL PROCEDURE CreateNewWhseDoc@12(OldNo@1001 : Code[20];OldSourceNo@1004 : Code[20];OldLocationCode@1007 : Code[10];VAR FirstWhseDocNo@1005 : Code[20];VAR LastWhseDocNo@1006 : Code[20];VAR NoOfSourceDoc@1002 : Integer;VAR NoOfLines@1000 : Integer;VAR WhseDocCreated@1003 : Boolean);
     BEGIN
+      OnBeforeCreateNewWhseDoc(
+        TempWhseActivLine,OldNo,OldSourceNo,OldLocationCode,FirstWhseDocNo,LastWhseDocNo,NoOfSourceDoc,NoOfLines,WhseDocCreated);
+
       IF (TempWhseActivLine."No." <> OldNo) OR
          (TempWhseActivLine."Location Code" <> OldLocationCode)
       THEN BEGIN
@@ -1158,17 +1202,16 @@
     BEGIN
       WhseActivHeader.INIT;
       WhseActivHeader."No." := '';
-
       IF WhseDocType = WhseDocType::Movement THEN
         WhseActivHeader.Type := WhseActivHeader.Type::Movement
       ELSE
         WhseActivHeader.Type := WhseActivHeader.Type::Pick;
-
       WhseActivHeader."Location Code" := LocationCode;
       IF AssignedID <> '' THEN
         WhseActivHeader.VALIDATE("Assigned User ID",AssignedID);
       WhseActivHeader."Sorting Method" := SortPick;
       WhseActivHeader."Breakbulk Filter" := BreakbulkFilter;
+      OnBeforeWhseActivHeaderInsert(WhseActivHeader);
       WhseActivHeader.INSERT(TRUE);
 
       NoOfLines := 1 ;
@@ -1221,6 +1264,7 @@
           WhseActivLine.Cubage := 0;
           WhseActivLine.Weight := 0;
         END;
+        OnBeforeWhseActivLineInsert(WhseActivLine,WhseActivHeader);
         WhseActivLine.INSERT;
         OnAfterWhseActivLineInsert(WhseActivLine);
       END;
@@ -1266,6 +1310,7 @@
 
       // insert breakbulk lines
       IF Location."Directed Put-away and Pick" THEN BEGIN
+        TempWhseActivLine.ClearSourceFilter;
         TempWhseActivLine.SETRANGE("Line No.");
         TempWhseActivLine.SETRANGE("Unit of Measure Code");
         TempWhseActivLine.SETFILTER("Breakbulk No.",'<>0');
@@ -1716,6 +1761,8 @@
     BEGIN
       WhseInternalPickLine := WhseInternalPickLine2;
       TempNo := TempNo2;
+
+      OnAfterSetWhseInternalPickLine(WhseInternalPickLine);
     END;
 
     [External]
@@ -1825,7 +1872,7 @@
       RemQtyToPickBase@1009 : Decimal;
       QtyToPickBase@1008 : Decimal;
       QtyTracked@1000 : Decimal;
-      FromBinContentQty@1102601000 : Decimal;
+      FromBinContentQty@1102 : Decimal;
       QtyCanBePicked@1003 : Decimal;
     BEGIN
       IF NOT HasExpiryDate THEN
@@ -1953,6 +2000,7 @@
         "Source Prod. Order Line" := SourceWhseItemTrackingLine."Source Prod. Order Line";
         "Source Ref. No." := SourceWhseItemTrackingLine."Source Ref. No.";
         VALIDATE("Quantity (Base)",QuantityBase);
+        OnBeforeTempWhseItemTrkgLineInsert(TempWhseItemTrackingLine,SourceWhseItemTrackingLine,EntrySummary);
         INSERT;
         LastWhseItemTrkgLineNo := "Entry No.";
         WhseItemTrkgExists := TRUE;
@@ -1975,6 +2023,7 @@
               TempWhseItemTrackingLine."Item No.",TempWhseItemTrackingLine."Variant Code",
               TempWhseItemTrackingLine."Lot No.",TempWhseItemTrackingLine."Serial No.",
               FALSE,EntriesExist);
+        OnAfterTransferItemTrkgFields(WhseActivLine2,TempWhseItemTrackingLine,EntriesExist);
       END ELSE
         IF SNRequired THEN
           WhseActivLine2.TESTFIELD("Qty. per Unit of Measure",1);
@@ -2499,14 +2548,14 @@
     END;
 
     [External]
-    PROCEDURE SetCalledFromWksh@117(NewCalledFromWksh@1102601000 : Boolean);
+    PROCEDURE SetCalledFromWksh@117(NewCalledFromWksh@1000 : Boolean);
     BEGIN
       CalledFromWksh := NewCalledFromWksh;
     END;
 
-    LOCAL PROCEDURE GetFromBinContentQty@118(LocCode@1102601006 : Code[10];FromBinCode@1102601005 : Code[20];ItemNo@1102601004 : Code[20];Variant@1102601003 : Code[20];UoMCode@1102601002 : Code[10];LotNo@1102601001 : Code[50];SerialNo@1102601000 : Code[50]) : Decimal;
+    LOCAL PROCEDURE GetFromBinContentQty@118(LocCode@1006 : Code[10];FromBinCode@1005 : Code[20];ItemNo@1004 : Code[20];Variant@1003 : Code[20];UoMCode@1002 : Code[10];LotNo@1001 : Code[50];SerialNo@1000 : Code[50]) : Decimal;
     VAR
-      BinContent@1102601007 : Record 7302;
+      BinContent@1007 : Record 7302;
     BEGIN
       BinContent.GET(LocCode,FromBinCode,ItemNo,Variant,UoMCode);
       BinContent.SETRANGE("Lot No. Filter",LotNo);
@@ -2555,8 +2604,6 @@
           WhseSource::"Movement Worksheet":
             TransferFromMovWkshLine(WhseWkshLine);
         END;
-
-        OnCreateTempActivityLine_FN(TempWhseActivLine);  // beterna USC 07.09.2017 (#978)
 
         IF (WhseSource = WhseSource::Shipment) AND WhseShptLine."Assemble to Order" THEN
           WhseSource2 := WhseSource::Assembly
@@ -2881,13 +2928,6 @@
         END;
         EXIT(QtyOnBreakbulk);
       END;
-    END;
-
-    [External]
-    PROCEDURE GetExpiredItemMessage@32() : Text[100];
-    BEGIN
-      // obsolete
-      EXIT(DequeueCannotBeHandledReason);
     END;
 
     [External]
@@ -3238,46 +3278,12 @@
         EXIT(STRSUBSTNO(BinIsForReceiveOrShipTxt,BinCode));
     END;
 
-    LOCAL PROCEDURE "###Fashion###"@5079200();
-    BEGIN
-    END;
-
-    LOCAL PROCEDURE OnCreateTempActivityLine_FN@5079201(VAR WarehouseActivityLine_PT@5079200 : Record 5767);
-    VAR
-      Zone_LT@5079201 : Record 7300;
-      Bin_LT@5079202 : Record 7354;
-    BEGIN
-      //beterna MTH 31.05.18 VAR
-
-      // beterna USC 07.09.2017 (#978)
-      IF WarehouseActivityLine_PT."Item No." <> '' THEN BEGIN
-        WarehouseActivityLine_PT.VALIDATE("Item No.");
-        IF WarehouseActivityLine_PT."Variant Code" <> '' THEN
-          WarehouseActivityLine_PT.VALIDATE("Variant Code");
-      END;
-
-      IF WarehouseActivityLine_PT."Bin Code" <> '' THEN
-        WarehouseActivityLine_PT.VALIDATE("Bin Code");
-
-      IF Bin_LT.GET(WarehouseActivityLine_PT."Location Code",WarehouseActivityLine_PT."Bin Code") THEN BEGIN
-        IF Zone_LT.GET(WarehouseActivityLine_PT."Location Code",Bin_LT."Zone Code") THEN BEGIN
-          WarehouseActivityLine_PT."Zone Code" := Zone_LT.Code;
-          WarehouseActivityLine_PT."Bin Type Code" := Zone_LT."Bin Type Code";
-        END;
-      END;
-
-      //beterna CB MTH 31.05.18...
-      WarehouseActivityLine_PT."Create Date" := WORKDATE;
-      WarehouseActivityLine_PT."Create Time" := TIME;
-      WarehouseActivityLine_PT."Create from user" := USERID;
-      //...beterna CB MTH 31.05.18
-    END;
-
     LOCAL PROCEDURE GetMessageForUnhandledQtyDueToReserv@112() : Text;
     BEGIN
       EXIT(QtyReservedNotFromInventoryTxt);
     END;
 
+    [External]
     PROCEDURE FilterWhsePickLinesWithUndefinedBin@42(VAR WarehouseActivityLine@1000 : Record 5767;ItemNo@1001 : Code[20];LocationCode@1002 : Code[10];VariantCode@1003 : Code[10];IsLNRequired@1004 : Boolean;LotNo@1006 : Code[50];IsSNRequired@1008 : Boolean;SerialNo@1009 : Code[50]);
     VAR
       LotNoFilter@1007 : Text;
@@ -3355,6 +3361,16 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCreateWhseDocument@122(VAR FirstWhseDocNo@1000 : Code[20];VAR LastWhseDocNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindWhseActivLine@133(VAR FirstWhseDocNo@1001 : Code[20];VAR LastWhseDocNo@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterSetValues@85(VAR AssignedID@1009 : Code[50];VAR SortPick@1007 : ' ,Item,Document,Shelf/Bin No.,Due Date,Ship-To,Bin Ranking,Action Type';VAR MaxNoOfSourceDoc@1005 : Integer;VAR MaxNoOfLines@1004 : Integer;VAR PerBin@1006 : Boolean;VAR PerZone@1003 : Boolean;VAR DoNotFillQtytoHandle@1002 : Boolean;VAR BreakbulkFilter@1001 : Boolean);
     BEGIN
     END;
@@ -3380,12 +3396,37 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterBinContentExistsFilter@88(VAR BinContent@1000 : Record 7302);
+    LOCAL PROCEDURE OnAfterSetWhseInternalPickLine@116(VAR WhseInternalPickLine@1000 : Record 7334);
     BEGIN
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTransferItemTrkgFields@106(VAR WarehouseActivityLine@1000 : Record 5767;WhseItemTrackingLine@1001 : Record 6550;EntriesExist@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterBinContentExistsFilter@88(VAR BinContent@1000 : Record 7302);
+    BEGIN
+    END;
+
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBeforeCalcPickBin@94(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767;VAR TotalQtytoPick@1001 : Decimal;VAR TotalQtytoPickBase@1002 : Decimal;VAR TempWhseItemTrackingLine@1004 : TEMPORARY Record 6550;CrossDock@1003 : Boolean;WhseTrackingExists@1005 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWhseDocument@125(VAR TempWhseActivLine@1000 : TEMPORARY Record 5767;WhseSource@1001 : 'Pick Worksheet,Shipment,Movement Worksheet,Internal Pick,Production,Assembly');
+    BEGIN
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnBeforeCreateNewWhseDoc@113(VAR TempWhseActivLine@1000 : TEMPORARY Record 5767;OldNo@1008 : Code[20];OldSourceNo@1007 : Code[20];OldLocationCode@1006 : Code[10];VAR FirstWhseDocNo@1005 : Code[20];VAR LastWhseDocNo@1004 : Code[20];VAR NoOfSourceDoc@1003 : Integer;VAR NoOfLines@1002 : Integer;VAR WhseDocCreated@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindBWPickBin@126(VAR BinContent@1000 : Record 7302;VAR IsSetCurrentKeyHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -3399,13 +3440,28 @@
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBeforeInsertTempItemTrkgLine@107(VAR EntrySummary@1000 : Record 338;RemQtyToPickBase@1001 : Decimal;VAR TotalAvailQtyToPickBase@1002 : Decimal);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeTempWhseActivLineInsert@111(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767;ActionType@1001 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempWhseItemTrkgLineInsert@32(VAR WhseItemTrackingLine@1000 : Record 6550;FromWhseItemTrackingLine@1001 : Record 6550;EntrySummary@1002 : Record 338);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseActivHeaderInsert@123(VAR WarehouseActivityHeader@1000 : Record 5766);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeWhseActivLineInsert@121(VAR WarehouseActivityLine@1000 : Record 5767;WarehouseActivityHeader@1001 : Record 5766);
     BEGIN
     END;
 
@@ -3430,6 +3486,36 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnCreateWhseDocumentOnAfterSaveOldValues@130(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateWhseDocumentOnAfterSetFiltersAfterLoop@120(VAR TempWhseActivLine@1000 : TEMPORARY Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateWhseDocumentOnAfterSetFiltersBeforeLoop@129(VAR TempWhseActivLine@1000 : TEMPORARY Record 5767;PerBin@1001 : Boolean;PerZone@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateWhseDocumentOnBeforeClearFilters@131(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateWhseDocumentOnBeforeCreateDocAndLine@127(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767;VAR IsHandled@1001 : Boolean;VAR CreateNewHeader@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateWhseDocumentOnBeforeShowError@124(VAR ShowError@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCreateWhseDocTakeLineOnAfterSetFilters@97(VAR TempWarehouseActivityLine@1000 : TEMPORARY Record 5767;WarehouseActivityLine@1001 : Record 5767);
     BEGIN
     END;
@@ -3440,11 +3526,6 @@
     END;
 
     BEGIN
-    {
-      BE.Fashion
-      beterna USC 07.09.2017 (#978) Zone und FN-Attribute in Lageraktivität ergänzt
-      beterna MTH 31.05.18 Setzen Variable in Fkt. OnCreateTempActivityLine_FN auf VAR
-    }
     END.
   }
 }

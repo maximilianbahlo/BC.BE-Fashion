@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,7 +26,7 @@
                DataItemTableView=SORTING(No.);
                PrintOnlyIfDetail=Yes;
                OnPreDataItem=BEGIN
-                               CurrReport.CREATETOTALS(CustAmountLCY,CustDebitAmountLCY,CustCreditAmountLCY);
+                               ClearAmounts;
                              END;
 
                ReqFilterFields=No. }
@@ -120,7 +120,7 @@
                DataItemTableView=SORTING(Entry No.);
                OnPreDataItem=BEGIN
                                SETRANGE("Entry No.","G/L Register"."From Entry No.","G/L Register"."To Entry No.");
-                               CurrReport.CREATETOTALS(CustAmountLCY,CustDebitAmountLCY,CustCreditAmountLCY);
+                               ClearAmounts;
                              END;
 
                OnAfterGetRecord=BEGIN
@@ -260,9 +260,17 @@
       CustCreditAmountLCY_Control68CaptionLbl@3033 : TextConst 'DEU=Haben (MW);ENU=Credit (LCY)';
       CustAmountLCY_Control71CaptionLbl@3123 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY)';
 
+    [External]
     PROCEDURE InitializeRequest@1(ShowAmountInLCY@1002 : Boolean);
     BEGIN
       PrintAmountsInLCY := ShowAmountInLCY;
+    END;
+
+    LOCAL PROCEDURE ClearAmounts@2();
+    BEGIN
+      CLEAR(CustAmountLCY);
+      CLEAR(CustDebitAmountLCY);
+      CLEAR(CustCreditAmountLCY);
     END;
 
     BEGIN

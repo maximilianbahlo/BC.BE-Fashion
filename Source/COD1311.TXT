@@ -2,35 +2,41 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     OnRun=BEGIN
+            IF IsCueDataStale THEN
+              RefreshActivitiesCueData;
           END;
 
   }
   CODE
   {
+    VAR
+      DefaultWorkDate@1001 : Date;
+      RefreshFrequencyErr@1000 : TextConst 'DEU=Aktualisierungsintervalle von weniger als 10 Minuten werden nicht unterstützt.;ENU=Refresh intervals of less than 10 minutes are not supported.';
 
     [External]
     PROCEDURE CalcOverdueSalesInvoiceAmount@11(CalledFromWebService@1002 : Boolean) Amount : Decimal;
     VAR
-      CustLedgerEntry@1001 : Record 21;
-      CustLedgEntryRemainAmtQuery@1000 : Query 21 SECURITYFILTERING(Filtered);
+      DetailedCustLedgEntry@1000 : Record 379;
     BEGIN
-      CustLedgEntryRemainAmtQuery.SETRANGE(Document_Type,CustLedgerEntry."Document Type"::Invoice);
-      CustLedgEntryRemainAmtQuery.SETRANGE(IsOpen,TRUE);
-      IF CalledFromWebService THEN
-        CustLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',TODAY)
-      ELSE
-        CustLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',WORKDATE);
-      CustLedgEntryRemainAmtQuery.OPEN;
+      SetFilterForCalcOverdueSalesInvoiceAmount(DetailedCustLedgEntry,CalledFromWebService);
+      DetailedCustLedgEntry.CALCSUMS("Amount (LCY)");
+      Amount := ABS(DetailedCustLedgEntry."Amount (LCY)");
+    END;
 
-      IF CustLedgEntryRemainAmtQuery.READ THEN
-        Amount := CustLedgEntryRemainAmtQuery.Sum_Remaining_Amt_LCY;
+    PROCEDURE SetFilterForCalcOverdueSalesInvoiceAmount@2(VAR DetailedCustLedgEntry@1000 : Record 379;CalledFromWebService@1002 : Boolean);
+    BEGIN
+      DetailedCustLedgEntry.SETRANGE("Initial Document Type",DetailedCustLedgEntry."Initial Document Type"::Invoice);
+      IF CalledFromWebService THEN
+        DetailedCustLedgEntry.SETFILTER("Initial Entry Due Date",'<%1',TODAY)
+      ELSE
+        DetailedCustLedgEntry.SETFILTER("Initial Entry Due Date",'<%1',GetDefaultWorkDate);
     END;
 
     [External]
@@ -40,7 +46,7 @@
     BEGIN
       CustLedgerEntry.SETRANGE("Document Type",CustLedgerEntry."Document Type"::Invoice);
       CustLedgerEntry.SETRANGE(Open,TRUE);
-      CustLedgerEntry.SETFILTER("Due Date",'<%1',WORKDATE);
+      CustLedgerEntry.SETFILTER("Due Date",'<%1',GetDefaultWorkDate);
       CustLedgerEntry.SETFILTER("Remaining Amt. (LCY)",'<>0');
       CustLedgerEntry.SETCURRENTKEY("Remaining Amt. (LCY)");
       CustLedgerEntry.ASCENDING := FALSE;
@@ -51,19 +57,20 @@
     [External]
     PROCEDURE CalcOverduePurchaseInvoiceAmount@8(CalledFromWebService@1002 : Boolean) Amount : Decimal;
     VAR
-      VendorLedgerEntry@1000 : Record 25;
-      VendLedgEntryRemainAmtQuery@1001 : Query 25 SECURITYFILTERING(Filtered);
+      DetailedVendorLedgEntry@1000 : Record 380;
     BEGIN
-      VendLedgEntryRemainAmtQuery.SETRANGE(Document_Type,VendorLedgerEntry."Document Type"::Invoice);
-      VendLedgEntryRemainAmtQuery.SETRANGE(IsOpen,TRUE);
-      IF CalledFromWebService THEN
-        VendLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',TODAY)
-      ELSE
-        VendLedgEntryRemainAmtQuery.SETFILTER(Due_Date,'<%1',WORKDATE);
-      VendLedgEntryRemainAmtQuery.OPEN;
+      SetFilterForCalcOverduePurchaseInvoiceAmount(DetailedVendorLedgEntry,CalledFromWebService);
+      DetailedVendorLedgEntry.CALCSUMS("Amount (LCY)");
+      Amount := ABS(DetailedVendorLedgEntry."Amount (LCY)");
+    END;
 
-      IF VendLedgEntryRemainAmtQuery.READ THEN
-        Amount := ABS(VendLedgEntryRemainAmtQuery.Sum_Remaining_Amt_LCY);
+    PROCEDURE SetFilterForCalcOverduePurchaseInvoiceAmount@12(VAR DetailedVendorLedgEntry@1000 : Record 380;CalledFromWebService@1002 : Boolean);
+    BEGIN
+      DetailedVendorLedgEntry.SETRANGE("Initial Document Type",DetailedVendorLedgEntry."Initial Document Type"::Invoice);
+      IF CalledFromWebService THEN
+        DetailedVendorLedgEntry.SETFILTER("Initial Entry Due Date",'<%1',TODAY)
+      ELSE
+        DetailedVendorLedgEntry.SETFILTER("Initial Entry Due Date",'<%1',GetDefaultWorkDate);
     END;
 
     [External]
@@ -84,18 +91,20 @@
     PROCEDURE CalcSalesThisMonthAmount@4(CalledFromWebService@1000 : Boolean) Amount : Decimal;
     VAR
       CustLedgerEntry@1001 : Record 21;
-      CustLedgEntrySales@1002 : Query 1310 SECURITYFILTERING(Filtered);
     BEGIN
-      CustLedgEntrySales.SETFILTER(Document_Type,'%1|%2',
+      SetFilterForCalcSalesThisMonthAmount(CustLedgerEntry,CalledFromWebService);
+      CustLedgerEntry.CALCSUMS("Sales (LCY)");
+      Amount := CustLedgerEntry."Sales (LCY)";
+    END;
+
+    PROCEDURE SetFilterForCalcSalesThisMonthAmount@13(VAR CustLedgerEntry@1001 : Record 21;CalledFromWebService@1000 : Boolean);
+    BEGIN
+      CustLedgerEntry.SETFILTER("Document Type",'%1|%2',
         CustLedgerEntry."Document Type"::Invoice,CustLedgerEntry."Document Type"::"Credit Memo");
       IF CalledFromWebService THEN
-        CustLedgEntrySales.SETRANGE(Posting_Date,CALCDATE('<-CM>',TODAY),TODAY)
+        CustLedgerEntry.SETRANGE("Posting Date",CALCDATE('<-CM>',TODAY),TODAY)
       ELSE
-        CustLedgEntrySales.SETRANGE(Posting_Date,CALCDATE('<-CM>',WORKDATE),WORKDATE);
-      CustLedgEntrySales.OPEN;
-
-      IF CustLedgEntrySales.READ THEN
-        Amount := CustLedgEntrySales.Sum_Sales_LCY;
+        CustLedgerEntry.SETRANGE("Posting Date",CALCDATE('<-CM>',GetDefaultWorkDate),GetDefaultWorkDate);
     END;
 
     [External]
@@ -105,7 +114,7 @@
     BEGIN
       CustLedgerEntry.SETFILTER("Document Type",'%1|%2',
         CustLedgerEntry."Document Type"::Invoice,CustLedgerEntry."Document Type"::"Credit Memo");
-      CustLedgerEntry.SETRANGE("Posting Date",CALCDATE('<-CM>',WORKDATE),WORKDATE);
+      CustLedgerEntry.SETRANGE("Posting Date",CALCDATE('<-CM>',GetDefaultWorkDate),GetDefaultWorkDate);
       PAGE.RUN(PAGE::"Customer Ledger Entries",CustLedgerEntry);
     END;
 
@@ -115,7 +124,7 @@
       AccountingPeriod@1002 : Record 50;
       CustLedgEntrySales@1000 : Query 1310 SECURITYFILTERING(Filtered);
     BEGIN
-      CustLedgEntrySales.SETRANGE(Posting_Date,AccountingPeriod.GetFiscalYearStartDate(WORKDATE),WORKDATE);
+      CustLedgEntrySales.SETRANGE(Posting_Date,AccountingPeriod.GetFiscalYearStartDate(GetDefaultWorkDate),GetDefaultWorkDate);
       CustLedgEntrySales.OPEN;
 
       IF CustLedgEntrySales.READ THEN
@@ -129,7 +138,7 @@
       Top10CustomerSales@1005 : Query 1311;
     BEGIN
       // Total Sales (LCY) by top 10 list of customers year-to-date.
-      Top10CustomerSales.SETRANGE(Posting_Date,AccountingPeriod.GetFiscalYearStartDate(WORKDATE),WORKDATE);
+      Top10CustomerSales.SETRANGE(Posting_Date,AccountingPeriod.GetFiscalYearStartDate(GetDefaultWorkDate),GetDefaultWorkDate);
       Top10CustomerSales.OPEN;
 
       WHILE Top10CustomerSales.READ DO
@@ -165,22 +174,12 @@
       END
     END;
 
-    [External]
-    PROCEDURE CalcUninvoicedBookings@2() : Integer;
-    VAR
-      TempBookingItem@1000 : TEMPORARY Record 6707;
-      BookingManager@1001 : Codeunit 6721;
-    BEGIN
-      BookingManager.GetBookingItems(TempBookingItem);
-      EXIT(TempBookingItem.COUNT);
-    END;
-
     LOCAL PROCEDURE GetPaidSalesInvoices@1(VAR CustLedgerEntry@1000 : Record 21);
     BEGIN
       CustLedgerEntry.SETRANGE("Document Type",CustLedgerEntry."Document Type"::Invoice);
       CustLedgerEntry.SETRANGE(Open,FALSE);
-      CustLedgerEntry.SETRANGE("Posting Date",CALCDATE('<CM-3M>',WORKDATE),WORKDATE);
-      CustLedgerEntry.SETRANGE("Closed at Date",CALCDATE('<CM-3M>',WORKDATE),WORKDATE);
+      CustLedgerEntry.SETRANGE("Posting Date",CALCDATE('<CM-3M>',GetDefaultWorkDate),GetDefaultWorkDate);
+      CustLedgerEntry.SETRANGE("Closed at Date",CALCDATE('<CM-3M>',GetDefaultWorkDate),GetDefaultWorkDate);
     END;
 
     [External]
@@ -208,6 +207,81 @@
       GLAccount.SETRANGE("Account Type",GLAccount."Account Type"::Posting);
       GLAccount.SETRANGE("Account Subcategory Entry No.",3);
       PAGE.RUN(PAGE::"Chart of Accounts",GLAccount);
+    END;
+
+    LOCAL PROCEDURE RefreshActivitiesCueData@10();
+    VAR
+      ActivitiesCue@1000 : Record 1313;
+    BEGIN
+      ActivitiesCue.LOCKTABLE;
+
+      ActivitiesCue.GET;
+
+      IF NOT IsPassedCueDataStale(ActivitiesCue) THEN
+        EXIT;
+
+      ActivitiesCue.SETFILTER("Due Date Filter",'>=%1',GetDefaultWorkDate);
+      ActivitiesCue.SETFILTER("Overdue Date Filter",'<%1',GetDefaultWorkDate);
+      ActivitiesCue.SETFILTER("Due Next Week Filter",'%1..%2',CALCDATE('<1D>',GetDefaultWorkDate),CALCDATE('<1W>',GetDefaultWorkDate));
+
+      IF ActivitiesCue.FIELDACTIVE("Overdue Sales Invoice Amount") THEN
+        ActivitiesCue."Overdue Sales Invoice Amount" := CalcOverdueSalesInvoiceAmount(FALSE);
+
+      IF ActivitiesCue.FIELDACTIVE("Overdue Purch. Invoice Amount") THEN
+        ActivitiesCue."Overdue Purch. Invoice Amount" := CalcOverduePurchaseInvoiceAmount(FALSE);
+
+      IF ActivitiesCue.FIELDACTIVE("Sales This Month") THEN
+        ActivitiesCue."Sales This Month" := CalcSalesThisMonthAmount(FALSE);
+
+      IF ActivitiesCue.FIELDACTIVE("Average Collection Days") THEN
+        ActivitiesCue."Average Collection Days" := CalcAverageCollectionDays;
+
+      ActivitiesCue."Last Date/Time Modified" := CURRENTDATETIME;
+      ActivitiesCue.MODIFY;
+      COMMIT;
+    END;
+
+    PROCEDURE IsCueDataStale@17() : Boolean;
+    VAR
+      ActivitiesCue@1000 : Record 1313;
+    BEGIN
+      IF NOT ActivitiesCue.GET THEN
+        EXIT(FALSE);
+
+      EXIT(IsPassedCueDataStale(ActivitiesCue));
+    END;
+
+    LOCAL PROCEDURE IsPassedCueDataStale@19(ActivitiesCue@1000 : Record 1313) : Boolean;
+    BEGIN
+      IF ActivitiesCue."Last Date/Time Modified" = 0DT THEN
+        EXIT(TRUE);
+
+      EXIT(CURRENTDATETIME - ActivitiesCue."Last Date/Time Modified" >= GetActivitiesCueRefreshInterval)
+    END;
+
+    LOCAL PROCEDURE GetDefaultWorkDate@15() : Date;
+    VAR
+      LogInManagement@1000 : Codeunit 40;
+    BEGIN
+      IF DefaultWorkDate = 0D THEN
+        DefaultWorkDate := LogInManagement.GetDefaultWorkDate;
+      EXIT(DefaultWorkDate);
+    END;
+
+    LOCAL PROCEDURE GetActivitiesCueRefreshInterval@9() Interval : Duration;
+    VAR
+      MinInterval@1000 : Duration;
+    BEGIN
+      MinInterval := 10 * 60 * 1000; // 10 minutes
+      Interval := 60 * 60 * 1000; // 1 hr
+      OnGetRefreshInterval(Interval);
+      IF Interval < MinInterval THEN
+        ERROR(RefreshFrequencyErr);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetRefreshInterval@16(VAR Interval@1000 : Duration);
+    BEGIN
     END;
 
     BEGIN

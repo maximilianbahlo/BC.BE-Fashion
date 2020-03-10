@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
       RecognizedAllocationPercentage@1016 : Decimal;
       CannotModifyAssociatedEntriesErr@1009 : TextConst '@@@="%1=The job task table name.";DEU=''%1'' kann nicht geändert werden, da dem Projekt WIP-Projektposten zugeordnet sind.;ENU=The %1 cannot be modified because the job has associated job WIP entries.';
 
+    [External]
     PROCEDURE JobCalcWIP@8(VAR Job@1000 : Record 167;WIPPostingDate2@1007 : Date;DocNo2@1009 : Code[20]);
     VAR
       JobTask@1002 : Record 1001;
@@ -696,6 +697,7 @@
         UNTIL TempJobWIPBuffer[1].NEXT = 0;
     END;
 
+    [External]
     PROCEDURE CalcGLWIP@3(JobNo@1000 : Code[20];JustReverse@1001 : Boolean;DocNo@1007 : Code[20];PostingDate@1008 : Date;NewPostDate@1012 : Boolean);
     VAR
       SourceCodeSetup@1009 : Record 242;
@@ -853,7 +855,7 @@
         GLAmount,JobWIPGLEntry.Description,JobWIPGLEntry."Job No.",JobWIPGLEntry."Dimension Set ID");
     END;
 
-    LOCAL PROCEDURE InsertWIPGL@7(AccNo@1005 : Code[20];BalAccNo@1009 : Code[20];JnlPostingDate@1000 : Date;JnlDocNo@1001 : Code[20];SourceCode@1002 : Code[10];GLAmount@1003 : Decimal;JnlDescription@1010 : Text[50];JobNo@1007 : Code[20];JobWIPGLEntryDimSetID@1008 : Integer);
+    LOCAL PROCEDURE InsertWIPGL@7(AccNo@1005 : Code[20];BalAccNo@1009 : Code[20];JnlPostingDate@1000 : Date;JnlDocNo@1001 : Code[20];SourceCode@1002 : Code[10];GLAmount@1003 : Decimal;JnlDescription@1010 : Text[100];JobNo@1007 : Code[20];JobWIPGLEntryDimSetID@1008 : Integer);
     VAR
       GenJnlLine@1004 : Record 81;
       GLAcc@1006 : Record 15;
@@ -878,6 +880,8 @@
       CLEAR(DimMgt);
       DimMgt.UpdateGlobalDimFromDimSetID(GenJnlLine."Dimension Set ID",GenJnlLine."Shortcut Dimension 1 Code",
         GenJnlLine."Shortcut Dimension 2 Code");
+
+      OnInsertWIPGLOnBeforeGenJnPostLine(GenJnlLine);
       GenJnPostLine.RunWithCheck(GenJnlLine);
     END;
 
@@ -1040,6 +1044,11 @@
       JobWIPEntry.SETRANGE("Job No.",JobNo);
       IF NOT JobWIPEntry.ISEMPTY THEN
         ERROR(CannotModifyAssociatedEntriesErr,JobTask.TABLECAPTION);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertWIPGLOnBeforeGenJnPostLine@18(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
     END;
 
     BEGIN

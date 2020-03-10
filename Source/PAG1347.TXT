@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -26,6 +26,10 @@
                   "Loaded Price Group" := GetLoadedPriceGroup;
                   "Loaded Disc. Group" := GetLoadedDiscGroup;
                 END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           SalesPriceIsEnabled := ("Line Type" = "Line Type"::"Sales Price");
+                         END;
 
     ActionList=ACTIONS
     {
@@ -83,9 +87,12 @@
                                  ENU=Set up different prices for items that you sell to the customer. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 7002;
-                      RunPageView=SORTING(Item No.);
-                      RunPageLink=Item No.=FIELD(Loaded Item No.);
+                      RunPageView=SORTING(Sales Type,Sales Code,Item No.);
+                      RunPageLink=Sales Type=FIELD(Sales Type),
+                                  Sales Code=FIELD(Sales Code),
+                                  Item No.=FIELD(Code);
                       Promoted=Yes;
+                      Enabled=SalesPriceIsEnabled;
                       PromotedIsBig=Yes;
                       Image=Price;
                       PromotedCategory=Process }
@@ -96,9 +103,11 @@
                                  ENU=Set up different discounts for items that you sell to the customer. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 7004;
-                      RunPageView=SORTING(Type,Code);
-                      RunPageLink=Type=CONST(Item),
-                                  Code=FIELD(Loaded Item No.);
+                      RunPageView=SORTING(Sales Type,Sales Code,Type,Code);
+                      RunPageLink=Sales Type=FIELD(Sales Type),
+                                  Sales Code=FIELD(Sales Code),
+                                  Type=FIELD(Type),
+                                  Code=FIELD(Code);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=LineDiscount;
@@ -238,6 +247,7 @@
       loadedDiscGroup@1000 : Code[20];
       CodeIsVisible@1004 : Boolean;
       SalesCodeIsVisible@1005 : Boolean;
+      SalesPriceIsEnabled@1006 : Boolean;
 
     [External]
     PROCEDURE InitPage@4(ForItem@1001 : Boolean);

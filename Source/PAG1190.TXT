@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,14 @@
                ENU=Create Payment];
     SaveValues=Yes;
     PageType=StandardDialog;
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 GenJournalBatch@1000 : Record 232;
+               BEGIN
                  SetJournalTemplate;
-                 SetNextNo;
+                 IF GenJournalBatch.GET(JournalTemplateName,JournalBatchName) THEN
+                   SetNextNo(GenJournalBatch."No. Series")
+                 ELSE
+                   CLEAR(JournalBatchName);
                  PostingDate := WORKDATE;
                END;
 
@@ -49,9 +54,14 @@
                 SourceExpr=JournalBatchName;
                 TableRelation="Gen. Journal Batch".Name WHERE (Template Type=CONST(Payments),
                                                                Recurring=CONST(No));
-                OnValidate=BEGIN
+                OnValidate=VAR
+                             GenJournalBatch@1000 : Record 232;
+                           BEGIN
                              SetJournalTemplate;
-                             SetNextNo;
+                             IF JournalTemplateName <> '' THEN BEGIN
+                               GenJournalBatch.GET(JournalTemplateName,JournalBatchName);
+                               SetNextNo(GenJournalBatch."No. Series");
+                             END;
                            END;
 
                 ShowMandatory=TRUE }
@@ -120,26 +130,31 @@
       SpecifyStartingDocNumErr@1010 : TextConst 'DEU=Geben Sie im Feld "Erste Belegnummer" die erste zu verwendende Belegnummer ein.;ENU=In the Starting Document No. field, specify the first document number to be used.';
       MessageToRecipientMsg@1000 : TextConst '@@@=%1 document type, %2 Document No.;DEU="Zahlung von %1 %2 ";ENU="Payment of %1 %2 "';
 
+    [External]
     PROCEDURE GetPostingDate@2() : Date;
     BEGIN
       EXIT(PostingDate);
     END;
 
+    [External]
     PROCEDURE GetBankAccount@3() : Text;
     BEGIN
       EXIT(FORMAT(BalAccountNo));
     END;
 
+    [External]
     PROCEDURE GetBankPaymentType@4() : Integer;
     BEGIN
       EXIT(BankPaymentType);
     END;
 
+    [External]
     PROCEDURE GetBatchNumber@6() : Code[10];
     BEGIN
       EXIT(JournalBatchName);
     END;
 
+    [External]
     PROCEDURE MakeGenJnlLines@5(VAR VendorLedgerEntry@1012 : Record 25);
     VAR
       GenJnlLine@1004 : Record 81;
@@ -336,19 +351,15 @@
         JournalTemplateName := GenJournalTemplate.Name;
     END;
 
-    LOCAL PROCEDURE SetNextNo@10();
+    LOCAL PROCEDURE SetNextNo@10(GenJournalBatchNoSeries@1002 : Code[20]);
     VAR
-      GenJournalBatch@1000 : Record 232;
       NoSeriesMgt@1001 : Codeunit 396;
     BEGIN
-      IF JournalBatchName <> '' THEN BEGIN
-        GenJournalBatch.GET(JournalTemplateName,JournalBatchName);
-        IF GenJournalBatch."No. Series" = '' THEN
-          NextDocNo := ''
-        ELSE BEGIN
-          NextDocNo := NoSeriesMgt.GetNextNo(GenJournalBatch."No. Series",PostingDate,FALSE);
-          CLEAR(NoSeriesMgt);
-        END;
+      IF GenJournalBatchNoSeries = '' THEN
+        NextDocNo := ''
+      ELSE BEGIN
+        NextDocNo := NoSeriesMgt.GetNextNo(GenJournalBatchNoSeries,PostingDate,FALSE);
+        CLEAR(NoSeriesMgt);
       END;
     END;
 

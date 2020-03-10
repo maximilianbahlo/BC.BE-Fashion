@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -156,6 +156,7 @@
       Text001@1013 : TextConst 'DEU=Sie müssen im Feld ''Erste Anlagennr.'' eine Nummer angeben oder die Anlagennummernserie verwenden.;ENU=You must specify a number in First FA No. field or use the FA No. Series.';
       Text002@1014 : TextConst '@@@="%1: TABLECAPTION(Fixed Asset); %2: Field(No.)";DEU=Sie müssen im Feld "Erste Anlage %1 %2" eine Nummer eingeben.;ENU=You must include a number in the First FA %1 %2 field.';
 
+    [External]
     PROCEDURE SetFANo@1(NewFANo@1000 : Code[20]);
     BEGIN
       FANo2 := NewFANo;

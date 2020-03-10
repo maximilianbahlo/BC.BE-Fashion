@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,7 @@
       SetupCompanyBankAccount(BankAccount);
     END;
 
+    [Internal]
     PROCEDURE GetConfigurationPackageFile@22(ConfigurationPackageFile@1000 : Record 2000000170) ServerTempFileName : Text;
     VAR
       FileManagement@1004 : Codeunit 419;
@@ -96,6 +97,7 @@
       TempFile.CLOSE;
     END;
 
+    [External]
     PROCEDURE CreateAccountingPeriod@4(StartDate@1002 : Date);
     VAR
       AccountingPeriod@1003 : Record 50;
@@ -157,25 +159,34 @@
     BEGIN
       IF NOT AssistedCompanySetupStatus.GET(Name) THEN
         EXIT(FALSE);
+      IF ISNULLGUID(AssistedCompanySetupStatus."Task ID") THEN
+        EXIT(FALSE);
       JobQueueLogEntry.SETRANGE(ID,AssistedCompanySetupStatus."Task ID");
       EXIT(JobQueueLogEntry.FINDLAST);
     END;
 
     LOCAL PROCEDURE GetCompanySetupStatus@25(Name@1000 : Text[30]) : Integer;
     VAR
+      AssistedCompanySetupStatus@1003 : Record 1802;
       JobQueueLogEntry@1002 : Record 474;
       SetupStatus@1001 : ' ,Completed,In Progress,Error,Missing Permission';
     BEGIN
+      IF AssistedCompanySetupStatus.GET(Name) THEN
+        IF ISNULLGUID(AssistedCompanySetupStatus."Task ID") THEN
+          EXIT(SetupStatus::Completed);
+
       IF NOT JobQueueLogEntry.CHANGECOMPANY(Name) THEN
         EXIT(SetupStatus::"Missing Permission");
 
       IF NOT JobQueueLogEntry.READPERMISSION THEN
         EXIT(SetupStatus::"Missing Permission");
 
-      IF FindJobQueueLogEntries(Name,JobQueueLogEntry) THEN
-        EXIT(JobQueueLogEntry.Status + 1);
       IF IsCompanySetupInProgress(Name) THEN
         EXIT(SetupStatus::"In Progress");
+
+      IF FindJobQueueLogEntries(Name,JobQueueLogEntry) THEN
+        EXIT(JobQueueLogEntry.Status + 1);
+
       EXIT(SetupStatus::" ");
     END;
 
@@ -204,6 +215,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE FillCompanyData@28(NewCompanyName@1001 : Text[30];NewCompanyData@1000 : 'Evaluation Data,Standard Data,None,Extended Data,Full No Data');
     VAR
       Company@1002 : Record 2000000006;
@@ -302,17 +314,19 @@
       ApplicationAreaMgmt.SetExperienceTierOtherCompany(ExperienceTierSetup,NewCompanyName);
     END;
 
+    [External]
     PROCEDURE SetUpNewCompany@29(NewCompanyName@1001 : Text[30];NewCompanyData@1000 : 'Evaluation Data,Standard Data,None,Extended Data,Full No Data');
     VAR
       AssistedCompanySetupStatus@1004 : Record 1802;
     BEGIN
       SetApplicationArea(NewCompanyName);
-      IF NOT (NewCompanyData IN [NewCompanyData::None,NewCompanyData::"Full No Data"]) THEN BEGIN
-        AssistedCompanySetupStatus.SetEnabled(NewCompanyName,NewCompanyData = NewCompanyData::"Standard Data",FALSE);
-        FillCompanyData(NewCompanyName,NewCompanyData);
-      END;
+      AssistedCompanySetupStatus.SetEnabled(NewCompanyName,NewCompanyData = NewCompanyData::"Standard Data",FALSE);
+
+      IF NOT (NewCompanyData IN [NewCompanyData::None,NewCompanyData::"Full No Data"]) THEN
+        FillCompanyData(NewCompanyName,NewCompanyData)
     END;
 
+    [External]
     PROCEDURE CreateNewCompany@32(NewCompanyName@1003 : Text[30]);
     VAR
       Company@1001 : Record 2000000006;
@@ -336,10 +350,11 @@
       Window.CLOSE;
     END;
 
+    [Internal]
     PROCEDURE GetAllowedCompaniesForCurrnetUser@34(VAR TempCompany@1002 : TEMPORARY Record 2000000006);
     VAR
       Company@1001 : Record 2000000006;
-      UserAccountHelper@1007 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=13.0.*.*, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
+      UserAccountHelper@1007 : DotNet "'Microsoft.Dynamics.Nav.NavUserAccount, Version=14.0.*.*, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.NavUserAccount.NavUserAccountHelper";
       CompanyName@1008 : Text[30];
     BEGIN
       TempCompany.DELETEALL;
@@ -350,6 +365,7 @@
         END;
     END;
 
+    [Internal]
     PROCEDURE HasCurrentUserAccessToCompany@36(CompanyName@1002 : Text[30]) : Boolean;
     VAR
       TempCompany@1000 : TEMPORARY Record 2000000006;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -27,7 +27,9 @@
                END;
              END;
 
-    OnDelete=BEGIN
+    OnDelete=VAR
+               ConfirmManagement@1000 : Codeunit 27;
+             BEGIN
                IF Active THEN BEGIN
                  ServItemComponent.RESET;
                  ServItemComponent.SETCURRENTKEY(Active,"Parent Service Item No.","From Line No.");
@@ -35,7 +37,7 @@
                  ServItemComponent.SETRANGE("Parent Service Item No.","Parent Service Item No.");
                  ServItemComponent.SETRANGE("From Line No.","Line No.");
                  IF ServItemComponent.FINDFIRST THEN
-                   IF NOT CONFIRM(Text002,FALSE,"No.") THEN
+                   IF NOT ConfirmManagement.ConfirmProcess(STRSUBSTNO(Text002,"No."),TRUE) THEN
                      ERROR('');
                  ServItemComponent.DELETEALL;
                END;
@@ -164,7 +166,7 @@
 
                                                    CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
-    { 12  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 12  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 13  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
@@ -223,6 +225,7 @@
         "Serial No." := ItemLedgEntry."Serial No.";
     END;
 
+    [External]
     PROCEDURE SplitLineNo@2(xServiceItemComponent@1000 : Record 5941;BelowxRec@1002 : Boolean) ResultLineNo : Integer;
     VAR
       ServiceItemComponent@1001 : Record 5941;

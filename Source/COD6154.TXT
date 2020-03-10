@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,12 +17,16 @@
             Initialize;
             DeleteExpiredSubscriptions;
             DeleteObsoleteSubscriptions;
+            DeleteInactiveJobs;
 
             IF NOT GetActiveSubscriptions THEN BEGIN
               SENDTRACETAG('000029W',APIWebhookCategoryLbl,VERBOSITY::Normal,NoActiveSubscriptionsMsg,DATACLASSIFICATION::SystemMetadata);
               EXIT;
             END;
 
+            // Don't roll back the cleanup done
+            // and release any potentional locks before starting of processing
+            COMMIT;
             ProcessNotifications;
           END;
 
@@ -34,6 +38,7 @@
       TempAPIWebhookSubscription@1022 : TEMPORARY Record 2000000095;
       TempSubscriptionIdBySubscriptionNoNameValueBuffer@1029 : TEMPORARY Record 823;
       TempKeyFieldTypeBySubscriptionIdNameValueBuffer@1013 : TEMPORARY Record 823;
+      TempFirstModifiedDateTimeAPIWebhookNotification@1069 : TEMPORARY Record 2000000096;
       TypeHelper@1000 : Codeunit 10;
       APIWebhookNotificationMgt@1005 : Codeunit 6153;
       ResourceUrlBySubscriptionIdDictionaryWrapper@1001 : Codeunit 708;
@@ -41,26 +46,94 @@
       SubscriptionsPerNotificationUrlDictionaryWrapper@1018 : Codeunit 708;
       ProcessingDateTime@1020 : DateTime;
       APIWebhookCategoryLbl@1009 : TextConst '@@@={Locked};DEU=AL API Webhook;ENU=AL API Webhook';
-      SendNotificationMsg@1007 : TextConst '@@@={Locked};DEU=Send notification.;ENU=Send notification.';
-      SucceedNotificationMsg@1008 : TextConst '@@@={Locked};DEU=Notification has been sent successfully.;ENU=Notification has been sent successfully.';
-      FailedNotificationRescheduleMsg@1010 : TextConst '@@@={Locked};DEU=Server was not able to proceess the notification at this point. Response code %1. Notification is rescheduled.;ENU=Server was not able to proceess the notification at this point. Response code %1. Notification is rescheduled.';
-      FailedNotificationRejectedMsg@1012 : TextConst '@@@={Locked};DEU=Server has rejected the notification. Response code %1.;ENU=Server has rejected the notification. Response code %1.';
+      ActivityLogContextLbl@1090 : TextConst '@@@={Locked};DEU=APIWEBHOOK;ENU=APIWEBHOOK';
+      JobQueueCategoryCodeLbl@1088 : TextConst '@@@={Locked};DEU=APIWEBHOOK;ENU=APIWEBHOOK';
+      ProcessNotificationsMsg@1031 : TextConst '@@@={Locked};DEU=Process notifications. Processing time: %1.;ENU=Process notifications. Processing time: %1.';
+      DeleteProcessedNotificationsMsg@1058 : TextConst '@@@={Locked};DEU=Delete processed notifications. Processing time: %1.;ENU=Delete processed notifications. Processing time: %1.';
+      SavedFailedNotificationsMsg@1059 : TextConst '@@@={Locked};DEU=Saved failed notifications. Earliest scheduled time: %1.;ENU=Saved failed notifications. Earliest scheduled time: %1.';
+      SaveFailedNotificationMsg@1060 : TextConst '@@@={Locked};DEU=Save failed notification. Change type: %1. Last modification time: %2. Attempt number: %3.;ENU=Save failed notification. Change type: %1. Last modification time: %2. Attempt number: %3.';
+      GenerateAggregateNotificationMsg@1078 : TextConst '@@@={Locked};DEU=Generate aggregate notification. Change type: %1. Last modification time: %2.;ENU=Generate aggregate notification. Change type: %1. Last modification time: %2.';
+      MergeIntoExistingCollectionAggregateNotificationMsg@1079 : TextConst '@@@={Locked};DEU=Merge into existing collection aggregate notification. Change type: %1. Last modification time: %2.;ENU=Merge into existing collection aggregate notification. Change type: %1. Last modification time: %2.';
+      MergeAllIntoNewCollectionAggregateNotificationMsg@1081 : TextConst '@@@={Locked};DEU=Merge all notifications into new collection aggregate notification. Last modification time: %1.;ENU=Merge all notifications into new collection aggregate notification. Last modification time: %1.';
+      GenerateSingleAggregateNotificationMsg@1082 : TextConst '@@@={Locked};DEU=Generate single aggregate notification. Change type: %1. Last modification time: %2.;ENU=Generate single aggregate notification. Change type: %1. Last modification time: %2.';
+      SendNotificationsMsg@1032 : TextConst '@@@={Locked};DEU=Send notifications. Unique notification URL count: %1.;ENU=Send notifications. Unique notification URL count: %1.';
+      SendNotificationMsg@1007 : TextConst '@@@={Locked};DEU=Send notification. Notification URL number: %1.;ENU=Send notification. Notification URL number: %1.';
+      AllPayloadsEmptyMsg@1075 : TextConst '@@@={Locked};DEU=No one notification has been sent. All the payloads are empty.;ENU=No one notification has been sent. All the payloads are empty.';
+      SucceedNotificationMsg@1008 : TextConst '@@@={Locked};DEU=Notification has been sent successfully. Notification URL number: %1.;ENU=Notification has been sent successfully. Notification URL number: %1.';
+      FailedNotificationRescheduleMsg@1010 : TextConst '@@@={Locked};DEU=Server was not able to proceess the notification at this point. Notification URL number: %1. Response code %2. Notification is rescheduled.;ENU=Server was not able to proceess the notification at this point. Notification URL number: %1. Response code %2. Notification is rescheduled.';
+      FailedNotificationRejectedMsg@1012 : TextConst '@@@={Locked};DEU=Server has rejected the notification. Notification URL number: %1. Response code %2.;ENU=Server has rejected the notification. Notification URL number: %1. Response code %2.';
       NoPendingNotificationsMsg@1014 : TextConst '@@@={Locked};DEU=No pending notifications.;ENU=No pending notifications.';
       NoActiveSubscriptionsMsg@1028 : TextConst '@@@={Locked};DEU=No active subscriptions.;ENU=No active subscriptions.';
       DisabledSubscriptionMsg@1027 : TextConst '@@@={Locked};DEU=API subscription disabled.;ENU=API subscription disabled.';
-      DeleteObsoleteSubscriptionMsg@1011 : TextConst '@@@={Locked};DEU=Delete obsolete subscription.;ENU=Delete obsolete subscription.';
-      DeleteExpiredSubscriptionMsg@1003 : TextConst '@@@={Locked};DEU=Delete expired subscription.;ENU=Delete expired subscription.';
-      DeleteInvalidSubscriptionMsg@1030 : TextConst '@@@={Locked};DEU=Delete invalid subscription.;ENU=Delete invalid subscription.';
-      DeleteSubscriptionWithTooManyFailuresMsg@1002 : TextConst '@@@={Locked};DEU=Delete subscription with too many failures.;ENU=Delete subscription with too many failures.';
-      WrongNumberOfNotificationsMsg@1025 : TextConst '@@@={Locked};DEU=Wrong number of notifications.;ENU=Wrong number of notifications.';
-      EmptyLastModifiedDateTimeMsg@1006 : TextConst '@@@={Locked};DEU=Empty last modified datetime.;ENU=Empty last modified datetime.';
-      EmptyNotificationUrlErr@1015 : TextConst '@@@={Locked};DEU=Empty notification URL.;ENU=Empty notification URL.';
-      EmptyPayloadPerSubscriptionErr@1016 : TextConst '@@@={Locked};DEU=Empty payload per subscription.;ENU=Empty payload per subscription.';
-      EmptyPayloadPerNotificationUrlErr@1004 : TextConst '@@@={Locked};DEU=Empty payload per notification URL.;ENU=Empty payload per notification URL.';
-      CannotGetResponseErr@1019 : TextConst '@@@={Locked};DEU=Cannot get response.;ENU=Cannot get response.';
-      CannotFindValueInCacheErr@1017 : TextConst '@@@={Locked};DEU=Cannot find value in cache.;ENU=Cannot find value in cache.';
-      SendingNotificationFailedErr@1023 : TextConst '@@@=%1 Notification Url, %2 response code, %3 error message that the URL returned, %4 Detailed error message from the site.;DEU=Fehler beim Senden der Benachrichtigung für %1. Antwortcode: %2. Fehlermeldung: %3. Fehlerdetails: %4.;ENU=Sending notification failed for %1. Response code: %2. Error message: %3. Error details: %4.';
-      SendingNotificationFailedDescirptionTxt@1024 : TextConst '@@@={Locked};DEU=Sending notification failed.;ENU=Sending notification failed.';
+      DeleteObsoleteSubscriptionMsg@1011 : TextConst '@@@={Locked};DEU=Delete obsolete subscription. Subscription expiration time: %1. Source table: %2.;ENU=Delete obsolete subscription. Subscription expiration time: %1. Source table: %2.';
+      DeleteExpiredSubscriptionMsg@1003 : TextConst '@@@={Locked};DEU=Delete expired subscription. Subscription expiration time: %1. Source table: %2.;ENU=Delete expired subscription. Subscription expiration time: %1. Source table: %2.';
+      DeleteInvalidSubscriptionsMsg@1057 : TextConst '@@@={Locked};DEU=Delete invalid subscriptions with numbers %1.;ENU=Delete invalid subscriptions with numbers %1.';
+      DeleteInvalidSubscriptionMsg@1030 : TextConst '@@@={Locked};DEU=Delete invalid subscription with number %1.;ENU=Delete invalid subscription with number %1.';
+      DeleteSubscriptionWithTooManyFailuresMsg@1002 : TextConst '@@@={Locked};DEU=Delete subscription with too many failures. Subscription expiration time: %1. Attempt number: %2.;ENU=Delete subscription with too many failures. Subscription expiration time: %1. Attempt number: %2.';
+      DeleteNotificationsForSubscriptionsMsg@1045 : TextConst '@@@={Locked};DEU=Delete notifications for subscriptions with numbers %1.;ENU=Delete notifications for subscriptions with numbers %1.';
+      DeleteNotificationsForSubscriptionMsg@1046 : TextConst '@@@={Locked};DEU=Delete notifications for subscription with number %1.;ENU=Delete notifications for subscription with number %1.';
+      UnexpectedNotificationChangeTypeMsg@1085 : TextConst '@@@={Locked};DEU=Unexpected notification change type. Expected change type: %1. Actual change type: %2.;ENU=Unexpected notification change type. Expected change type: %1. Actual change type: %2.';
+      ManyNotificationsOfTypeCollectionMsg@1025 : TextConst '@@@={Locked};DEU=Many notifications of type collection. Expected count: %1. Actual count: %2.;ENU=Many notifications of type collection. Expected count: %1. Actual count: %2.';
+      FewNotificationsOfTypeCollectionMsg@1074 : TextConst '@@@={Locked};DEU=Few notifications of type collection. Expected count: %1. Actual count: %2.;ENU=Few notifications of type collection. Expected count: %1. Actual count: %2.';
+      UpdateNotificationOfTypeCollectionMsg@1039 : TextConst '@@@={Locked};DEU=Update notification of type collection. First modification time: %1. Last modification time: %2.;ENU=Update notification of type collection. First modification time: %1. Last modification time: %2.';
+      MergeNotificationsOfTypeUpdatedMsg@1033 : TextConst '@@@={Locked};DEU=Merge notifications of type updated. Last modification time: %1.;ENU=Merge notifications of type updated. Last modification time: %1.';
+      MergeNotificationsIntoOneOfTypeCollectionMsg@1050 : TextConst '@@@={Locked};DEU=Merge %1 notifications into one of type collection. First modification time: %2. Last modification time: %3.;ENU=Merge %1 notifications into one of type collection. First modification time: %2. Last modification time: %3.';
+      EmptyLastModifiedDateTimeMsg@1006 : TextConst '@@@={Locked};DEU=Empty last modified time. Notification change type: %1. Attempt number: %2.;ENU=Empty last modified time. Notification change type: %1. Attempt number: %2.';
+      EmptyNotificationUrlErr@1015 : TextConst '@@@={Locked};DEU=Empty notification URL. Notification URL number: %1.;ENU=Empty notification URL. Notification URL number: %1.';
+      EmptySubscriptionIdErr@1036 : TextConst '@@@={Locked};DEU=Empty subscription ID. Subscription number %1.;ENU=Empty subscription ID. Subscription number %1.';
+      EmptyPayloadPerSubscriptionErr@1016 : TextConst '@@@={Locked};DEU=Empty payload per subscription. Subscription number %1.;ENU=Empty payload per subscription. Subscription number %1.';
+      EmptyPayloadPerNotificationUrlErr@1004 : TextConst '@@@={Locked};DEU=Empty payload per notification URL. Notification URL number: %1.;ENU=Empty payload per notification URL. Notification URL number: %1.';
+      CannotGetResponseErr@1019 : TextConst '@@@={Locked};DEU=Cannot get response. Notification URL number: %1.;ENU=Cannot get response. Notification URL number: %1.';
+      CannotFindCachedAggregateNotificationErr@1083 : TextConst '@@@={Locked};DEU=Cannot find cached aggregate notification for subscription ID.;ENU=Cannot find cached aggregate notification for subscription ID.';
+      CannotFindCachedCollectionAggregateNotificationMsg@1084 : TextConst '@@@={Locked};DEU=Cannot find cached collection aggregate notification for subscription ID.;ENU=Cannot find cached collection aggregate notification for subscription ID.';
+      CannotFindCachedSubscriptionIdForSubscriptionNumberErr@1017 : TextConst '@@@={Locked};DEU=Cannot find cached subscription ID for subscription number %1.;ENU=Cannot find cached subscription ID for subscription number %1.';
+      CannotFindCachedEntityKeyFieldTypeForSubscriptionIdErr@1041 : TextConst '@@@={Locked};DEU=Cannot find cached entity key field type for subscription ID.;ENU=Cannot find cached entity key field type for subscription ID.';
+      CannotFindCachedFirstModifiedTimeForSubscriptionIdMsg@1071 : TextConst '@@@={Locked};DEU=Cannot find cached first modified time for subscription ID.;ENU=Cannot find cached first modified time for subscription ID.';
+      CannotFindCachedResourceUrlForSubscriptionIdErr@1042 : TextConst '@@@={Locked};DEU=Cannot find cached resource URL for subscription ID.;ENU=Cannot find cached resource URL for subscription ID.';
+      CannotFindCachedNotificationUrlForSubscriptionIdErr@1043 : TextConst '@@@={Locked};DEU=Cannot find cached notification URL for subscription ID.;ENU=Cannot find cached notification URL for subscription ID.';
+      CannotFindCachedSubscriptionNumbersForNotificationUrlNumberErr@1044 : TextConst '@@@={Locked};DEU=Cannot find cached subscription numbers for notification URL number %1.;ENU=Cannot find cached subscription numbers for notification URL number %1.';
+      CannotFindCachedNotificationUrlForNotificationUrlNumberErr@1040 : TextConst '@@@={Locked};DEU=Cannot find cached notification URL for notification URL number %1.;ENU=Cannot find cached notification URL for notification URL number %1.';
+      FoundCachedSubscriptionIdForSubscriptionNumberMsg@1062 : TextConst '@@@={Locked};DEU=Found cached subscription ID for subscription number %1.;ENU=Found cached subscription ID for subscription number %1.';
+      FoundCachedEntityKeyFieldTypeForSubscriptionIdMsg@1063 : TextConst '@@@={Locked};DEU=Found cached entity key field type %1 for subscription ID.;ENU=Found cached entity key field type %1 for subscription ID.';
+      FoundCachedFirstModifiedTimeForSubscriptionIdMsg@1070 : TextConst '@@@={Locked};DEU=Found cached first modified time %1 for subscription ID.;ENU=Found cached first modified time %1 for subscription ID.';
+      FoundCachedResourceUrlForSubscriptionIdMsg@1064 : TextConst '@@@={Locked};DEU=Found cached resource URL for subscription ID.;ENU=Found cached resource URL for subscription ID.';
+      FoundCachedNotificationUrlForSubscriptionIdMsg@1065 : TextConst '@@@={Locked};DEU=Found cached notification URL for subscription ID.;ENU=Found cached notification URL for subscription ID.';
+      FoundCachedSubscriptionNumbersForNotificationUrlNumberMsg@1061 : TextConst '@@@={Locked};DEU=Found cached subscription numbers %1 for notification URL number %2.;ENU=Found cached subscription numbers %1 for notification URL number %2.';
+      CachedResourceUrlForSubscriptionIdMsg@1048 : TextConst '@@@={Locked};DEU=Resource URL for subscription ID is cached already. Subscription number: %1. Subscription expiration time: %2.;ENU=Resource URL for subscription ID is cached already. Subscription number: %1. Subscription expiration time: %2.';
+      CachedNotificationUrlForSubscriptionIdMsg@1049 : TextConst '@@@={Locked};DEU=Notification URL for subscription ID is cached already. Subscription number: %1. Subscription expiration time: %2.;ENU=Notification URL for subscription ID is cached already. Subscription number: %1. Subscription expiration time: %2.';
+      CachingSubscriptionIdForSubscriptionNumberMsg@1055 : TextConst '@@@={Locked};DEU=Caching subscription ID for subscription number %1. Subscription expiration time: %2.;ENU=Caching subscription ID for subscription number %1. Subscription expiration time: %2.';
+      CachingEntityKeyFieldTypeForSubscriptionIdMsg@1054 : TextConst '@@@={Locked};DEU=Caching entity key field type for subscription ID. Subscription number: %1. Subscription expiration time: %2.;ENU=Caching entity key field type for subscription ID. Subscription number: %1. Subscription expiration time: %2.';
+      CachingFirstModifiedTimeForSubscriptionIdMsg@1072 : TextConst '@@@={Locked};DEU=Caching first modified time for subscription ID. Old value: %1. New value: %2.;ENU=Caching first modified time for subscription ID. Old value: %1. New value: %2.';
+      NewFirstModifiedTimeLaterThanCachedMsg@1053 : TextConst '@@@={Locked};DEU=New first modified time %1 is later than cached time %2.;ENU=New first modified time %1 is later than cached time %2.';
+      CachingResourceUrlForSubscriptionIdMsg@1073 : TextConst '@@@={Locked};DEU=Caching resource URL for subscription ID. Subscription number: %1. Subscription expiration time: %2.;ENU=Caching resource URL for subscription ID. Subscription number: %1. Subscription expiration time: %2.';
+      CachingNotificationUrlForSubscriptionIdMsg@1052 : TextConst '@@@={Locked};DEU=Caching notification URL for subscription ID. Subscription number: %1. Subscription expiration time: %2.;ENU=Caching notification URL for subscription ID. Subscription number: %1. Subscription expiration time: %2.';
+      CachingSubscriptionNumbersForNotificationUrlMsg@1051 : TextConst '@@@={Locked};DEU=Adding subscription with number %1 to the cached list of subscription numbers by notification URL. Subscription expiration time: %2.;ENU=Adding subscription with number %1 to the cached list of subscription numbers by notification URL. Subscription expiration time: %2.';
+      CollectPayloadPerNotificationUrlMsg@1034 : TextConst '@@@={Locked};DEU=Collect payload per notification URL. Notification URL number: %1. Subscription numbers: %2.;ENU=Collect payload per notification URL. Notification URL number: %1. Subscription numbers: %2.';
+      CollectPayloadPerSubscriptionMsg@1035 : TextConst '@@@={Locked};DEU=Collect payload per subscription. Subscription number: %1.;ENU=Collect payload per subscription. Subscription number: %1.';
+      CollectNotificationPayloadMsg@1066 : TextConst '@@@={Locked};DEU=Collect notification payload. Subscription number: %1. Notification number: %2. Change type: %3. Last modification time: %4.;ENU=Collect notification payload. Subscription number: %1. Notification number: %2. Change type: %3. Last modification time: %4.';
+      CannotFindSubscriptionErr@1037 : TextConst '@@@={Locked};DEU=Cannot find subscription. Subscription number: %1.;ENU=Cannot find subscription. Subscription number: %1.';
+      NoNotificationsForSubscriptionMsg@1068 : TextConst '@@@={Locked};DEU=No notifications for subscription. Subscription number: %1.;ENU=No notifications for subscription. Subscription number: %1.';
+      RescheduleBeforeOrEqualToProcessingMsg@1038 : TextConst '@@@={Locked};DEU=Reschedule time %1 is before or equal to processing time %2.;ENU=Reschedule time %1 is before or equal to processing time %2.';
+      IncreaseAttemptNumberForSubscriptionsMsg@1047 : TextConst '@@@={Locked};DEU=Increase attempt number for notifications. Subscription numbers %1. Processing time: %2.;ENU=Increase attempt number for notifications. Subscription numbers %1. Processing time: %2.';
+      IncreaseAttemptNumberForSubscriptionMsg@1056 : TextConst '@@@={Locked};DEU=Increase attempt number for notifications. Subscription number %1. Processing time: %2.;ENU=Increase attempt number for notifications. Subscription number %1. Processing time: %2.';
+      IncreaseAttemptNumberForNotificationMsg@1067 : TextConst '@@@={Locked};DEU=Increase attempt number for notification. Subscription number: %1. Change type: %2. Last modification time: %3. Attempt number: %4. Scheduled time: %5. Processing time: %6.;ENU=Increase attempt number for notification. Subscription number: %1. Change type: %2. Last modification time: %3. Attempt number: %4. Scheduled time: %5. Processing time: %6.';
+      DoNotIncreaseAttemptNumberForNotificationMsg@1080 : TextConst '@@@={Locked};DEU=Do not increase attempt number for notification. Subscription number: %1. Change type: %2. Last modification time: %3. Attempt number: %4. Scheduled time: %5. Processing time: %6.;ENU=Do not increase attempt number for notification. Subscription number: %1. Change type: %2. Last modification time: %3. Attempt number: %4. Scheduled time: %5. Processing time: %6.';
+      SendingNotificationFailedErr@1023 : TextConst '@@@={Locked};DEU=Sending notification failed for %1. Response code: %2. Error message: %3. Error details: %4.;ENU=Sending notification failed for %1. Response code: %2. Error message: %3. Error details: %4.';
+      CannotInsertAggregateNotificationErr@1076 : TextConst '@@@={Locked};DEU=Cannot insert aggregate notification. Notification ID: %1. Change type: %2. Last modification time: %3. Attempt number: %4. Sending scheduled time: %5.;ENU=Cannot insert aggregate notification. Notification ID: %1. Change type: %2. Last modification time: %3. Attempt number: %4. Sending scheduled time: %5.';
+      SendingJobFailedMsg@1086 : TextConst '@@@={Locked};DEU=Sending job failed. Earliest start time: %1.;ENU=Sending job failed. Earliest start time: %1.';
+      FailedJobDetailsMsg@1077 : TextConst '@@@={Locked};DEU=Sending job failed. %1;ENU=Sending job failed. %1';
+      DeleteInactiveJobMsg@1087 : TextConst '@@@={Locked};DEU=Delete inactive job. Status: %1. Earliest start time: %2.;ENU=Delete inactive job. Status: %1. Earliest start time: %2.';
+      DeleteReadyButNotScheduledJobMsg@1024 : TextConst '@@@={Locked};DEU=Delete ready but not scheduled job. Earliest start time: %1.;ENU=Delete ready but not scheduled job. Earliest start time: %1.';
+      DeleteJobWithWrongParametersMsg@1089 : TextConst '@@@={Locked};DEU=Delete job with wrong parameters. Category: %1. Recurring: %2. Earliest start time: %3.;ENU=Delete job with wrong parameters. Category: %1. Recurring: %2. Earliest start time: %3.';
+      SubscriptionDetailsTxt@1094 : TextConst '@@@={Locked};DEU=Subscription ID: %1. Resource URL: %2. Notification URL: %3.;ENU=Subscription ID: %1. Resource URL: %2. Notification URL: %3.';
+      FailedNotificationDetailsTxt@1101 : TextConst '@@@={Locked};DEU=Notification URL: %1. Response code: %2. Error message: %3. Error details: %4.;ENU=Notification URL: %1. Response code: %2. Error message: %3. Error details: %4.';
+      DeleteInvalidSubscriptionTitleTxt@1095 : TextConst '@@@={Locked};DEU=Delete invalid subscription.;ENU=Delete invalid subscription.';
+      DeleteObsoleteSubscriptionTitleTxt@1096 : TextConst '@@@={Locked};DEU=Delete obsolete subscription.;ENU=Delete obsolete subscription.';
+      DeleteExpiredSubscriptionTitleTxt@1097 : TextConst '@@@={Locked};DEU=Delete expired subscription.;ENU=Delete expired subscription.';
+      DeleteSubscriptionWithTooManyFailuresTitleTxt@1098 : TextConst '@@@={Locked};DEU=Delete subscription with too many failures.;ENU=Delete subscription with too many failures.';
+      IncreaseAttemptNumberTitleTxt@1099 : TextConst '@@@={Locked};DEU=Increase attempt number.;ENU=Increase attempt number.';
+      NotificationFailedTitleTxt@1100 : TextConst '@@@={Locked};DEU=Notification failed.;ENU=Notification failed.';
+      JobFailedTitleTxt@1102 : TextConst '@@@={Locked};DEU=Job failed.;ENU=Job failed.';
 
     LOCAL PROCEDURE Initialize@35();
     BEGIN
@@ -84,6 +157,11 @@
       TempKeyFieldTypeBySubscriptionIdNameValueBuffer.SETCURRENTKEY(Name);
       TempKeyFieldTypeBySubscriptionIdNameValueBuffer.ASCENDING(TRUE);
 
+      TempFirstModifiedDateTimeAPIWebhookNotification.RESET;
+      TempFirstModifiedDateTimeAPIWebhookNotification.DELETEALL;
+      TempFirstModifiedDateTimeAPIWebhookNotification.SETCURRENTKEY("Subscription ID");
+      TempFirstModifiedDateTimeAPIWebhookNotification.ASCENDING(TRUE);
+
       ResourceUrlBySubscriptionIdDictionaryWrapper.Clear;
       NotificationUrlBySubscriptionIdDictionaryWrapper.Clear;
       SubscriptionsPerNotificationUrlDictionaryWrapper.Clear;
@@ -94,38 +172,48 @@
     LOCAL PROCEDURE ProcessNotifications@57();
     VAR
       RescheduleDateTime@1000 : DateTime;
-      PendingNotificationsExist@1001 : Boolean;
+      AggregateNotificationsExist@1001 : Boolean;
     BEGIN
+      SENDTRACETAG('00006ZT',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(ProcessNotificationsMsg,DateTimeToString(ProcessingDateTime)),DATACLASSIFICATION::SystemMetadata);
       OnBeforeProcessNotifications;
       TransferAggregateNotificationsToBuffer;
-      PendingNotificationsExist := GenerateAggregateNotifications;
-      IF PendingNotificationsExist THEN BEGIN
+      AggregateNotificationsExist := GenerateAggregateNotifications;
+      IF AggregateNotificationsExist THEN BEGIN
         SendNotifications;
         UpdateTablesFromBuffer(RescheduleDateTime);
         IF RescheduleDateTime > ProcessingDateTime THEN
-          APIWebhookNotificationMgt.CreateJob(RescheduleDateTime);
+          APIWebhookNotificationMgt.ScheduleJob(RescheduleDateTime)
+        ELSE
+          IF RescheduleDateTime <> 0DT THEN
+            SENDTRACETAG('00006ZU',APIWebhookCategoryLbl,VERBOSITY::Normal,
+              STRSUBSTNO(RescheduleBeforeOrEqualToProcessingMsg,
+                DateTimeToString(RescheduleDateTime),DateTimeToString(ProcessingDateTime)),
+              DATACLASSIFICATION::SystemMetadata);
       END;
       OnAfterProcessNotifications;
     END;
 
     LOCAL PROCEDURE SendNotifications@79();
     VAR
-      CachedKey@1006 : Variant;
-      CachedValue@1005 : Variant;
       SubscriptionNumbers@1000 : Text;
       NotificationUrl@1004 : Text;
       PayloadPerNotificationUrl@1002 : Text;
       NotificationUrlCount@1001 : Integer;
       I@1007 : Integer;
       Reschedule@1003 : Boolean;
+      HasPayload@1005 : Boolean;
     BEGIN
       NotificationUrlCount := SubscriptionsPerNotificationUrlDictionaryWrapper.Count;
+      SENDTRACETAG('00006ZV',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(SendNotificationsMsg,NotificationUrlCount),
+        DATACLASSIFICATION::SystemMetadata);
       FOR I := 1 TO NotificationUrlCount DO
-        IF SubscriptionsPerNotificationUrlDictionaryWrapper.TryGetKeyValue(I - 1,CachedKey,CachedValue) THEN BEGIN
-          NotificationUrl := CachedKey;
-          SubscriptionNumbers := CachedValue;
-          PayloadPerNotificationUrl := GetPayloadPerNotificationUrl(SubscriptionNumbers);
-          IF SendNotification(NotificationUrl,PayloadPerNotificationUrl,Reschedule) THEN
+        IF GetSubscriptionsPerNotificationUrl(I,NotificationUrl,SubscriptionNumbers) THEN BEGIN
+          PayloadPerNotificationUrl := GetPayloadPerNotificationUrl(I,SubscriptionNumbers);
+          IF NOT HasPayload THEN
+            HasPayload := PayloadPerNotificationUrl <> '';
+          IF SendNotification(I,NotificationUrl,PayloadPerNotificationUrl,Reschedule) THEN
             DeleteNotifications(SubscriptionNumbers)
           ELSE
             IF Reschedule THEN
@@ -135,9 +223,12 @@
               DeleteInvalidSubscriptions(SubscriptionNumbers);
             END;
         END;
+      IF NOT HasPayload THEN
+        SENDTRACETAG('0000735',APIWebhookCategoryLbl,VERBOSITY::Warning,
+          AllPayloadsEmptyMsg,DATACLASSIFICATION::SystemMetadata);
     END;
 
-    LOCAL PROCEDURE GetPayloadPerNotificationUrl@62(SubscriptionNumbers@1001 : Text) : Text;
+    LOCAL PROCEDURE GetPayloadPerNotificationUrl@62(NotificationUrlNumber@1009 : Integer;SubscriptionNumbers@1001 : Text) : Text;
     VAR
       JSONManagement@1005 : Codeunit 5459;
       JsonArray@1003 : DotNet "'Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JArray";
@@ -148,6 +239,10 @@
       I@1004 : Integer;
       N@1008 : Integer;
     BEGIN
+      SENDTRACETAG('00006ZX',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(CollectPayloadPerNotificationUrlMsg,NotificationUrlNumber,SubscriptionNumbers),
+        DATACLASSIFICATION::SystemMetadata);
+
       JSONManagement.InitializeEmptyCollection;
       JSONManagement.GetJsonArray(JsonArray);
 
@@ -157,12 +252,13 @@
         IF STRLEN(RemainingSubscriptionNumbers) > 0 THEN BEGIN
           SubscriptionNumber := GetNextToken(RemainingSubscriptionNumbers,',');
           SubscriptionId := GetSubscriptionIdBySubscriptionNumber(SubscriptionNumber);
-          AddPayloadPerSubscription(JSONManagement,JsonArray,SubscriptionId);
+          AddPayloadPerSubscription(JSONManagement,JsonArray,SubscriptionId,SubscriptionNumber);
         END ELSE
           I := N;
 
       IF JsonArray.Count = 0 THEN BEGIN
-        SENDTRACETAG('000029X',APIWebhookCategoryLbl,VERBOSITY::Error,EmptyPayloadPerNotificationUrlErr,
+        SENDTRACETAG('000029X',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          STRSUBSTNO(EmptyPayloadPerNotificationUrlErr,NotificationUrlNumber),
           DATACLASSIFICATION::SystemMetadata);
         EXIT('')
       END;
@@ -172,31 +268,48 @@
       EXIT(PayloadPerNotificationUrl);
     END;
 
-    LOCAL PROCEDURE AddPayloadPerSubscription@69(VAR JSONManagement@1004 : Codeunit 5459;VAR JsonArray@1002 : DotNet "'Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JArray";SubscriptionId@1001 : Text);
+    LOCAL PROCEDURE AddPayloadPerSubscription@69(VAR JSONManagement@1004 : Codeunit 5459;VAR JsonArray@1002 : DotNet "'Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed'.Newtonsoft.Json.Linq.JArray";SubscriptionId@1001 : Text;SubscriptionNumber@1005 : Text);
     VAR
       JsonObject@1003 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
       I@1000 : Integer;
     BEGIN
-      IF SubscriptionId = '' THEN
+      SENDTRACETAG('00006ZY',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(CollectPayloadPerSubscriptionMsg,SubscriptionNumber),DATACLASSIFICATION::SystemMetadata);
+
+      IF SubscriptionId = '' THEN BEGIN
+        SENDTRACETAG('00006ZZ',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(EmptySubscriptionIdErr,SubscriptionNumber),DATACLASSIFICATION::SystemMetadata);
         EXIT;
+      END;
 
       ClearFiltersFromNotificationsBuffer;
       TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",SubscriptionId);
-      IF NOT TempAPIWebhookNotificationAggr.FIND('-') THEN
+      IF NOT TempAPIWebhookNotificationAggr.FIND('-') THEN BEGIN
+        SENDTRACETAG('0000700',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          STRSUBSTNO(NoNotificationsForSubscriptionMsg,SubscriptionNumber),DATACLASSIFICATION::SystemMetadata);
         EXIT;
+      END;
+
+      // We have two rows for a notification of change type Collection. We take the last one.
+      IF TempAPIWebhookNotificationAggr."Change Type" = TempAPIWebhookNotificationAggr."Change Type"::Collection THEN
+        TempAPIWebhookNotificationAggr.FINDLAST;
 
       REPEAT
-        IF GetEntityJObject(TempAPIWebhookNotificationAggr,JsonObject) THEN BEGIN
+        IF GetEntityJObject(SubscriptionNumber,TempAPIWebhookNotificationAggr,JsonObject) THEN BEGIN
           JSONManagement.AddJObjectToJArray(JsonArray,JsonObject);
           I += 1;
+          SENDTRACETAG('00006ZW',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(CollectNotificationPayloadMsg,SubscriptionNumber,I,TempAPIWebhookNotificationAggr."Change Type",
+              DateTimeToString(TempAPIWebhookNotificationAggr."Last Modified Date Time")),
+            DATACLASSIFICATION::SystemMetadata);
         END;
       UNTIL TempAPIWebhookNotificationAggr.NEXT = 0;
 
       IF I > 0 THEN
         EXIT;
 
-      SENDTRACETAG('000029Y',APIWebhookCategoryLbl,VERBOSITY::Error,EmptyPayloadPerSubscriptionErr,
-        DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('000029Y',APIWebhookCategoryLbl,VERBOSITY::Error,
+        STRSUBSTNO(EmptyPayloadPerSubscriptionErr,SubscriptionNumber),DATACLASSIFICATION::SystemMetadata);
     END;
 
     LOCAL PROCEDURE FormatPayloadPerNotificationUrl@75(VAR PayloadPerNotificationUrl@1009 : Text);
@@ -220,18 +333,29 @@
       APIWebhookNotification.SETCURRENTKEY("Subscription ID","Last Modified Date Time","Change Type");
       APIWebhookNotification.ASCENDING(TRUE);
       APIWebhookNotification.SETFILTER("Last Modified Date Time",'<=%1',ProcessingDateTime);
-      EXIT(APIWebhookNotification.FINDSET(TRUE,TRUE));
+      EXIT(APIWebhookNotification.FINDSET);
     END;
 
     LOCAL PROCEDURE TransferAggregateNotificationsToBuffer@27();
     VAR
       APIWebhookNotificationAggr@1001 : Record 2000000098;
+      EmptyGuid@1000 : GUID;
     BEGIN
-      APIWebhookNotificationAggr.LOCKTABLE;
+      APIWebhookNotificationAggr.SETFILTER(ID,'<>%1',EmptyGuid);
+      APIWebhookNotificationAggr.SETFILTER("Subscription ID",'<>%1','');
       IF APIWebhookNotificationAggr.FINDSET THEN
         REPEAT
           TempAPIWebhookNotificationAggr.TRANSFERFIELDS(APIWebhookNotificationAggr,TRUE);
-          TempAPIWebhookNotificationAggr.INSERT;
+          IF NOT TempAPIWebhookNotificationAggr.INSERT THEN BEGIN
+            SENDTRACETAG('0000736',APIWebhookCategoryLbl,VERBOSITY::Error,
+              STRSUBSTNO(CannotInsertAggregateNotificationErr,
+                TempAPIWebhookNotificationAggr.ID,TempAPIWebhookNotificationAggr."Change Type",
+                DateTimeToString(TempAPIWebhookNotificationAggr."Last Modified Date Time"),
+                TempAPIWebhookNotificationAggr."Attempt No.",
+                DateTimeToString(TempAPIWebhookNotificationAggr."Sending Scheduled Date Time")),
+              DATACLASSIFICATION::SystemMetadata);
+            EXIT;
+          END;
         UNTIL APIWebhookNotificationAggr.NEXT = 0;
     END;
 
@@ -250,68 +374,256 @@
         EXIT(FALSE);
       END;
 
-      REPEAT
-        GenerateAggregateNotification(APIWebhookNotification);
-      UNTIL APIWebhookNotification.NEXT = 0;
+      IF PendingNotificationsExist THEN
+        CollectFirstModifiedTimeForPendingCollectionNotifications;
+
+      IF NewNotificationsExist THEN
+        REPEAT
+          GenerateAggregateNotification(APIWebhookNotification);
+        UNTIL APIWebhookNotification.NEXT = 0;
 
       EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE GenerateAggregateNotification@63(VAR APIWebhookNotification@1014 : Record 2000000096);
     VAR
-      LastAPIWebhookNotification@1016 : Record 2000000096;
-      LastModifiedDateTime@1002 : DateTime;
-      CountPerSubscription@1001 : Integer;
+      TooManyNotifications@1000 : Boolean;
     BEGIN
+      SENDTRACETAG('000073O',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(GenerateAggregateNotificationMsg,
+          APIWebhookNotification."Change Type",DateTimeToString(APIWebhookNotification."Last Modified Date Time")),
+        DATACLASSIFICATION::SystemMetadata);
+
       ClearFiltersFromNotificationsBuffer;
       TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",APIWebhookNotification."Subscription ID");
       IF TempAPIWebhookNotificationAggr.FINDLAST THEN BEGIN
-        CountPerSubscription := TempAPIWebhookNotificationAggr.COUNT;
         IF TempAPIWebhookNotificationAggr."Change Type" = TempAPIWebhookNotificationAggr."Change Type"::Collection THEN BEGIN
-          IF TempAPIWebhookNotificationAggr.COUNT > 1 THEN
-            SENDTRACETAG('00006P2',APIWebhookCategoryLbl,VERBOSITY::Warning,WrongNumberOfNotificationsMsg,
-              DATACLASSIFICATION::SystemMetadata);
-          GetLastNotification(LastAPIWebhookNotification,APIWebhookNotification."Subscription ID");
-          IF TempAPIWebhookNotificationAggr."Last Modified Date Time" <> 0DT THEN
-            IF LastAPIWebhookNotification."Change Type" <> LastAPIWebhookNotification."Change Type"::Deleted THEN
-              IF NOT HasNotificationOnDelete(APIWebhookNotification."Subscription ID") THEN
-                LastModifiedDateTime := LastAPIWebhookNotification."Last Modified Date Time";
-          TempAPIWebhookNotificationAggr."Last Modified Date Time" := LastModifiedDateTime;
-          TempAPIWebhookNotificationAggr.MODIFY(TRUE);
-          APIWebhookNotification := LastAPIWebhookNotification;
+          MergeIntoExistingCollectionAggregateNotification(APIWebhookNotification);
           EXIT;
         END;
 
         IF APIWebhookNotification."Change Type" = APIWebhookNotification."Change Type"::Updated THEN BEGIN
-          ClearFiltersFromNotificationsBuffer;
-          TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",APIWebhookNotification."Subscription ID");
-          TempAPIWebhookNotificationAggr.SETRANGE("Entity Key Value",APIWebhookNotification."Entity Key Value");
-          IF TempAPIWebhookNotificationAggr.FINDLAST THEN
-            IF TempAPIWebhookNotificationAggr."Change Type" = TempAPIWebhookNotificationAggr."Change Type"::Updated THEN BEGIN
-              TempAPIWebhookNotificationAggr."Last Modified Date Time" := APIWebhookNotification."Last Modified Date Time";
-              TempAPIWebhookNotificationAggr.MODIFY(TRUE);
-              EXIT;
-            END;
+          IF MergeIntoExistingUpdatedAggregateNotification(APIWebhookNotification) THEN
+            EXIT;
         END;
       END;
 
-      IF CountPerSubscription <= GetMaxNumberOfNotifications - 1 THEN BEGIN
-        TempAPIWebhookNotificationAggr.TRANSFERFIELDS(APIWebhookNotification,TRUE);
-        TempAPIWebhookNotificationAggr.INSERT;
-      END ELSE BEGIN
-        ClearFiltersFromNotificationsBuffer;
-        TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",APIWebhookNotification."Subscription ID");
-        TempAPIWebhookNotificationAggr.SETRANGE("Change Type");
-        TempAPIWebhookNotificationAggr.DELETEALL;
+      GenerateSingleAggregateNotification(APIWebhookNotification,TooManyNotifications);
 
+      IF TooManyNotifications THEN
+        MergeAllIntoNewCollectionAggregateNotification(APIWebhookNotification);
+    END;
+
+    LOCAL PROCEDURE CollectFirstModifiedTimeForPendingCollectionNotifications@47();
+    VAR
+      PrevSubscriptionId@1000 : Text;
+    BEGIN
+      ClearFiltersFromNotificationsBuffer;
+      TempAPIWebhookNotificationAggr.SETRANGE("Change Type",TempAPIWebhookNotificationAggr."Change Type"::Collection);
+      IF NOT TempAPIWebhookNotificationAggr.FINDFIRST THEN
+        EXIT;
+
+      // We have two rows for a notification of change type Collection. We collect the date from the first one.
+      REPEAT
+        IF TempAPIWebhookNotificationAggr."Subscription ID" <> PrevSubscriptionId THEN BEGIN
+          IF TempAPIWebhookNotificationAggr."Subscription ID" <> '' THEN
+            CollectFirstModifiedTimeBySubscriptionId(
+              TempAPIWebhookNotificationAggr."Subscription ID",TempAPIWebhookNotificationAggr."Last Modified Date Time");
+          PrevSubscriptionId := TempAPIWebhookNotificationAggr."Subscription ID";
+        END;
+      UNTIL TempAPIWebhookNotificationAggr.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE MergeIntoExistingCollectionAggregateNotification@40(VAR APIWebhookNotification@1014 : Record 2000000096);
+    VAR
+      LastAPIWebhookNotification@1016 : Record 2000000096;
+      CountPerSubscription@1001 : Integer;
+      FirstNotificationId@1003 : GUID;
+      LastNotificationId@1005 : GUID;
+      FirstModifiedDateTime@1002 : DateTime;
+      LastModifiedDateTime@1004 : DateTime;
+    BEGIN
+      SENDTRACETAG('000073P',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(MergeIntoExistingCollectionAggregateNotificationMsg,
+          APIWebhookNotification."Change Type",DateTimeToString(APIWebhookNotification."Last Modified Date Time")),
+        DATACLASSIFICATION::SystemMetadata);
+
+      ClearFiltersFromNotificationsBuffer;
+      TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",APIWebhookNotification."Subscription ID");
+      IF NOT TempAPIWebhookNotificationAggr.FINDLAST THEN BEGIN
+        SENDTRACETAG('000073Q',APIWebhookCategoryLbl,VERBOSITY::Error,CannotFindCachedCollectionAggregateNotificationMsg,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+      IF TempAPIWebhookNotificationAggr."Change Type" <> TempAPIWebhookNotificationAggr."Change Type"::Collection THEN BEGIN
+        SENDTRACETAG('000073R',APIWebhookCategoryLbl,VERBOSITY::Error,CannotFindCachedCollectionAggregateNotificationMsg,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+
+      LastNotificationId := TempAPIWebhookNotificationAggr.ID;
+      CountPerSubscription := TempAPIWebhookNotificationAggr.COUNT;
+
+      GetLastNotification(LastAPIWebhookNotification,APIWebhookNotification."Subscription ID");
+      LastModifiedDateTime := LastAPIWebhookNotification."Last Modified Date Time";
+      TempAPIWebhookNotificationAggr."Last Modified Date Time" := LastModifiedDateTime;
+      TempAPIWebhookNotificationAggr.MODIFY(TRUE);
+
+      TempAPIWebhookNotificationAggr.FINDFIRST;
+      IF TempAPIWebhookNotificationAggr."Change Type" <> TempAPIWebhookNotificationAggr."Change Type"::Collection THEN BEGIN
+        SENDTRACETAG('000073S',APIWebhookCategoryLbl,VERBOSITY::Warning,
+          STRSUBSTNO(UnexpectedNotificationChangeTypeMsg,
+            TempAPIWebhookNotificationAggr."Change Type"::Collection,TempAPIWebhookNotificationAggr."Change Type"),
+          DATACLASSIFICATION::SystemMetadata);
+        TempAPIWebhookNotificationAggr."Change Type" := TempAPIWebhookNotificationAggr."Change Type"::Collection;
+        TempAPIWebhookNotificationAggr.MODIFY(TRUE);
+      END;
+
+      FirstNotificationId := TempAPIWebhookNotificationAggr.ID;
+      IF TempAPIWebhookNotificationAggr."Last Modified Date Time" <> 0DT THEN
+        IF LastAPIWebhookNotification."Change Type" <> LastAPIWebhookNotification."Change Type"::Deleted THEN
+          IF NOT HasNotificationOnDelete(APIWebhookNotification."Subscription ID") THEN
+            FirstModifiedDateTime := TempAPIWebhookNotificationAggr."Last Modified Date Time";
+
+      IF TempAPIWebhookNotificationAggr."Last Modified Date Time" <> FirstModifiedDateTime THEN BEGIN
+        TempAPIWebhookNotificationAggr."Last Modified Date Time" := FirstModifiedDateTime;
+        TempAPIWebhookNotificationAggr.MODIFY(TRUE);
+      END;
+
+      // We should have two rows for a notification of change type Collection.
+      IF CountPerSubscription <> 2 THEN
+        IF CountPerSubscription = 1 THEN BEGIN
+          SENDTRACETAG('000072W',APIWebhookCategoryLbl,VERBOSITY::Warning,
+            STRSUBSTNO(FewNotificationsOfTypeCollectionMsg,2,CountPerSubscription),DATACLASSIFICATION::SystemMetadata);
+          FirstModifiedDateTime := 0DT;
+          TempAPIWebhookNotificationAggr.ID := CREATEGUID;
+          TempAPIWebhookNotificationAggr."Last Modified Date Time" := FirstModifiedDateTime;
+          IF NOT TempAPIWebhookNotificationAggr.INSERT THEN BEGIN
+            SENDTRACETAG('0000737',APIWebhookCategoryLbl,VERBOSITY::Error,
+              STRSUBSTNO(CannotInsertAggregateNotificationErr,
+                TempAPIWebhookNotificationAggr.ID,TempAPIWebhookNotificationAggr."Change Type",
+                DateTimeToString(TempAPIWebhookNotificationAggr."Last Modified Date Time"),
+                TempAPIWebhookNotificationAggr."Attempt No.",
+                DateTimeToString(TempAPIWebhookNotificationAggr."Sending Scheduled Date Time")),
+              DATACLASSIFICATION::SystemMetadata);
+            EXIT;
+          END;
+        END ELSE BEGIN
+          SENDTRACETAG('00006P2',APIWebhookCategoryLbl,VERBOSITY::Warning,
+            STRSUBSTNO(ManyNotificationsOfTypeCollectionMsg,2,CountPerSubscription),DATACLASSIFICATION::SystemMetadata);
+          TempAPIWebhookNotificationAggr.SETFILTER(ID,'<>%1&<>%2',FirstNotificationId,LastNotificationId);
+          TempAPIWebhookNotificationAggr.DELETEALL;
+        END;
+
+      SENDTRACETAG('0000712',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(UpdateNotificationOfTypeCollectionMsg,
+          DateTimeToString(FirstModifiedDateTime),DateTimeToString(LastModifiedDateTime)),
+        DATACLASSIFICATION::SystemMetadata);
+
+      CollectFirstModifiedTimeBySubscriptionId(APIWebhookNotification."Subscription ID",FirstModifiedDateTime);
+      APIWebhookNotification := LastAPIWebhookNotification;
+    END;
+
+    LOCAL PROCEDURE MergeIntoExistingUpdatedAggregateNotification@46(VAR APIWebhookNotification@1014 : Record 2000000096) : Boolean;
+    BEGIN
+      ClearFiltersFromNotificationsBuffer;
+      TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",APIWebhookNotification."Subscription ID");
+      TempAPIWebhookNotificationAggr.SETRANGE("Entity Key Value",APIWebhookNotification."Entity Key Value");
+      IF TempAPIWebhookNotificationAggr.FINDLAST THEN
+        IF TempAPIWebhookNotificationAggr."Change Type" = TempAPIWebhookNotificationAggr."Change Type"::Updated THEN BEGIN
+          SENDTRACETAG('0000713',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(MergeNotificationsOfTypeUpdatedMsg,DateTimeToString(APIWebhookNotification."Last Modified Date Time")),
+            DATACLASSIFICATION::SystemMetadata);
+          TempAPIWebhookNotificationAggr."Last Modified Date Time" := APIWebhookNotification."Last Modified Date Time";
+          TempAPIWebhookNotificationAggr.MODIFY(TRUE);
+          EXIT(TRUE);
+        END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GenerateSingleAggregateNotification@33(VAR APIWebhookNotification@1014 : Record 2000000096;VAR TooManyNotifications@1001 : Boolean);
+    VAR
+      CountPerSubscription@1000 : Integer;
+    BEGIN
+      ClearFiltersFromNotificationsBuffer;
+      TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",APIWebhookNotification."Subscription ID");
+      CountPerSubscription := TempAPIWebhookNotificationAggr.COUNT;
+      TooManyNotifications := CountPerSubscription > GetMaxNumberOfNotifications - 1;
+      IF TooManyNotifications THEN
+        EXIT;
+
+      SENDTRACETAG('000073T',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(GenerateSingleAggregateNotificationMsg,TempAPIWebhookNotificationAggr."Change Type",
+          DateTimeToString(TempAPIWebhookNotificationAggr."Last Modified Date Time")),
+        DATACLASSIFICATION::SystemMetadata);
+
+      TempAPIWebhookNotificationAggr.TRANSFERFIELDS(APIWebhookNotification,TRUE);
+      IF NOT TempAPIWebhookNotificationAggr.INSERT THEN BEGIN
+        SENDTRACETAG('0000738',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(CannotInsertAggregateNotificationErr,
+            TempAPIWebhookNotificationAggr.ID,TempAPIWebhookNotificationAggr."Change Type",
+            DateTimeToString(TempAPIWebhookNotificationAggr."Last Modified Date Time"),
+            TempAPIWebhookNotificationAggr."Attempt No.",
+            DateTimeToString(TempAPIWebhookNotificationAggr."Sending Scheduled Date Time")),
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MergeAllIntoNewCollectionAggregateNotification@21(VAR APIWebhookNotification@1014 : Record 2000000096);
+    VAR
+      FirstNotificationId@1003 : GUID;
+      FirstModifiedDateTime@1002 : DateTime;
+      LastModifiedDateTime@1000 : DateTime;
+      CountPerSubscription@1001 : Integer;
+    BEGIN
+      SENDTRACETAG('000073U',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(MergeAllIntoNewCollectionAggregateNotificationMsg,
+          DateTimeToString(APIWebhookNotification."Last Modified Date Time")),
+        DATACLASSIFICATION::SystemMetadata);
+      ClearFiltersFromNotificationsBuffer;
+      TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",APIWebhookNotification."Subscription ID");
+      IF NOT TempAPIWebhookNotificationAggr.FINDFIRST THEN BEGIN
+        SENDTRACETAG('000073V',APIWebhookCategoryLbl,VERBOSITY::Error,CannotFindCachedAggregateNotificationErr,
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+      CountPerSubscription := TempAPIWebhookNotificationAggr.COUNT;
+      FirstNotificationId := TempAPIWebhookNotificationAggr.ID;
+      FirstModifiedDateTime := 0DT;
+      IF TempAPIWebhookNotificationAggr."Last Modified Date Time" <> 0DT THEN
         IF APIWebhookNotification."Change Type" <> APIWebhookNotification."Change Type"::Deleted THEN
           IF NOT HasNotificationOnDelete(APIWebhookNotification."Subscription ID") THEN
-            LastModifiedDateTime := APIWebhookNotification."Last Modified Date Time";
+            FirstModifiedDateTime := TempAPIWebhookNotificationAggr."Last Modified Date Time";
+      TempAPIWebhookNotificationAggr."Last Modified Date Time" := FirstModifiedDateTime;
+      TempAPIWebhookNotificationAggr."Change Type" := TempAPIWebhookNotificationAggr."Change Type"::Collection;
+      TempAPIWebhookNotificationAggr.MODIFY(TRUE);
 
-        TempAPIWebhookNotificationAggr.TRANSFERFIELDS(APIWebhookNotification,TRUE);
-        TempAPIWebhookNotificationAggr."Last Modified Date Time" := LastModifiedDateTime;
-        TempAPIWebhookNotificationAggr."Change Type" := TempAPIWebhookNotificationAggr."Change Type"::Collection;
-        TempAPIWebhookNotificationAggr.INSERT;
+      LastModifiedDateTime := APIWebhookNotification."Last Modified Date Time";
+
+      SENDTRACETAG('0000714',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(MergeNotificationsIntoOneOfTypeCollectionMsg,CountPerSubscription,
+          DateTimeToString(FirstModifiedDateTime),DateTimeToString(LastModifiedDateTime)),
+        DATACLASSIFICATION::SystemMetadata);
+
+      CollectFirstModifiedTimeBySubscriptionId(APIWebhookNotification."Subscription ID",FirstModifiedDateTime);
+
+      ClearFiltersFromNotificationsBuffer;
+      TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",APIWebhookNotification."Subscription ID");
+      TempAPIWebhookNotificationAggr.SETFILTER(ID,'<>%1',FirstNotificationId);
+      TempAPIWebhookNotificationAggr.DELETEALL;
+
+      TempAPIWebhookNotificationAggr.TRANSFERFIELDS(APIWebhookNotification,TRUE);
+      TempAPIWebhookNotificationAggr."Last Modified Date Time" := LastModifiedDateTime;
+      TempAPIWebhookNotificationAggr."Change Type" := TempAPIWebhookNotificationAggr."Change Type"::Collection;
+      IF NOT TempAPIWebhookNotificationAggr.INSERT THEN BEGIN
+        SENDTRACETAG('0000739',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(CannotInsertAggregateNotificationErr,
+            TempAPIWebhookNotificationAggr.ID,TempAPIWebhookNotificationAggr."Change Type",
+            DateTimeToString(TempAPIWebhookNotificationAggr."Last Modified Date Time"),
+            TempAPIWebhookNotificationAggr."Attempt No.",
+            DateTimeToString(TempAPIWebhookNotificationAggr."Sending Scheduled Date Time")),
+          DATACLASSIFICATION::SystemMetadata);
         EXIT;
       END;
     END;
@@ -337,13 +649,17 @@
     BEGIN
       CollectSubscriptionIdBySubscriptionNumber(APIWebhookSubscription,SubscriptionNumber);
       CollectKeyFieldTypeBySubscriptionId(APIWebhookSubscription,SubscriptionNumber);
-      CollectResourceUrlBySubscriptionId(APIWebhookSubscription);
-      CollectNotificationUrlBySubscriptionId(APIWebhookSubscription);
+      CollectResourceUrlBySubscriptionId(APIWebhookSubscription,SubscriptionNumber);
+      CollectNotificationUrlBySubscriptionId(APIWebhookSubscription,SubscriptionNumber);
       CollectSubscriptionsPerNotificationUrl(APIWebhookSubscription,SubscriptionNumber);
     END;
 
     LOCAL PROCEDURE CollectSubscriptionIdBySubscriptionNumber@22(VAR APIWebhookSubscription@1000 : Record 2000000095;SubscriptionNumber@1003 : Integer);
     BEGIN
+      SENDTRACETAG('0000701',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(CachingSubscriptionIdForSubscriptionNumberMsg,SubscriptionNumber,
+          DateTimeToString(APIWebhookSubscription."Expiration Date Time")),
+        DATACLASSIFICATION::SystemMetadata);
       CLEAR(TempSubscriptionIdBySubscriptionNoNameValueBuffer);
       TempSubscriptionIdBySubscriptionNoNameValueBuffer.ID := SubscriptionNumber;
       TempSubscriptionIdBySubscriptionNoNameValueBuffer.Name := '';
@@ -358,6 +674,11 @@
       FieldRef@1003 : FieldRef;
       KeyFieldType@1001 : Text;
     BEGIN
+      SENDTRACETAG('0000702',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(CachingEntityKeyFieldTypeForSubscriptionIdMsg,SubscriptionNumber,
+          DateTimeToString(APIWebhookSubscription."Expiration Date Time")),
+        DATACLASSIFICATION::SystemMetadata);
+
       IF NOT APIWebhookNotificationMgt.GetEntity(APIWebhookSubscription,ApiWebhookEntity) THEN
         EXIT;
 
@@ -375,24 +696,73 @@
       TempKeyFieldTypeBySubscriptionIdNameValueBuffer.INSERT;
     END;
 
-    LOCAL PROCEDURE CollectResourceUrlBySubscriptionId@38(VAR APIWebhookSubscription@1000 : Record 2000000095);
+    LOCAL PROCEDURE CollectFirstModifiedTimeBySubscriptionId@49(SubscriptionId@1005 : Text[150];FirstModifiedDateTime@1006 : DateTime);
+    VAR
+      OldValue@1001 : DateTime;
+      NewValue@1000 : DateTime;
+    BEGIN
+      NewValue := FirstModifiedDateTime;
+      TempFirstModifiedDateTimeAPIWebhookNotification.SETRANGE("Subscription ID",SubscriptionId);
+      IF NOT TempFirstModifiedDateTimeAPIWebhookNotification.FINDFIRST THEN BEGIN
+        SENDTRACETAG('000072X',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          STRSUBSTNO(CachingFirstModifiedTimeForSubscriptionIdMsg,OldValue,NewValue),DATACLASSIFICATION::SystemMetadata);
+        CLEAR(TempFirstModifiedDateTimeAPIWebhookNotification);
+        TempFirstModifiedDateTimeAPIWebhookNotification.ID := CREATEGUID;
+        TempFirstModifiedDateTimeAPIWebhookNotification."Subscription ID" := SubscriptionId;
+        TempFirstModifiedDateTimeAPIWebhookNotification."Last Modified Date Time" := FirstModifiedDateTime;
+        TempFirstModifiedDateTimeAPIWebhookNotification.INSERT;
+        EXIT;
+      END;
+
+      OldValue := TempFirstModifiedDateTimeAPIWebhookNotification."Last Modified Date Time";
+      IF NewValue < OldValue THEN BEGIN
+        SENDTRACETAG('000072Y',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          STRSUBSTNO(CachingFirstModifiedTimeForSubscriptionIdMsg,OldValue,NewValue),DATACLASSIFICATION::SystemMetadata);
+        TempFirstModifiedDateTimeAPIWebhookNotification."Last Modified Date Time" := NewValue;
+        TempFirstModifiedDateTimeAPIWebhookNotification.MODIFY;
+        EXIT;
+      END;
+
+      SENDTRACETAG('000072Z',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(NewFirstModifiedTimeLaterThanCachedMsg,NewValue,OldValue),DATACLASSIFICATION::SystemMetadata);
+    END;
+
+    LOCAL PROCEDURE CollectResourceUrlBySubscriptionId@38(VAR APIWebhookSubscription@1000 : Record 2000000095;SubscriptionNumber@1002 : Integer);
     VAR
       ResourceUrl@1001 : Text;
     BEGIN
-      IF ResourceUrlBySubscriptionIdDictionaryWrapper.ContainsKey(APIWebhookSubscription."Subscription Id") THEN
+      IF ResourceUrlBySubscriptionIdDictionaryWrapper.ContainsKey(APIWebhookSubscription."Subscription Id") THEN BEGIN
+        SENDTRACETAG('0000703',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          STRSUBSTNO(CachedResourceUrlForSubscriptionIdMsg,SubscriptionNumber,
+            DateTimeToString(APIWebhookSubscription."Expiration Date Time")),
+          DATACLASSIFICATION::SystemMetadata);
         EXIT;
+      END;
 
+      SENDTRACETAG('0000704',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(CachingResourceUrlForSubscriptionIdMsg,SubscriptionNumber,
+          DateTimeToString(APIWebhookSubscription."Expiration Date Time")),
+        DATACLASSIFICATION::SystemMetadata);
       ResourceUrl := GetResourceUrl(APIWebhookSubscription);
       ResourceUrlBySubscriptionIdDictionaryWrapper.Set(APIWebhookSubscription."Subscription Id",ResourceUrl);
     END;
 
-    LOCAL PROCEDURE CollectNotificationUrlBySubscriptionId@93(VAR APIWebhookSubscription@1000 : Record 2000000095);
+    LOCAL PROCEDURE CollectNotificationUrlBySubscriptionId@93(VAR APIWebhookSubscription@1000 : Record 2000000095;SubscriptionNumber@1002 : Integer);
     VAR
       NotificationUrl@1001 : Text;
     BEGIN
-      IF NotificationUrlBySubscriptionIdDictionaryWrapper.ContainsKey(APIWebhookSubscription."Subscription Id") THEN
+      IF NotificationUrlBySubscriptionIdDictionaryWrapper.ContainsKey(APIWebhookSubscription."Subscription Id") THEN BEGIN
+        SENDTRACETAG('0000705',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          STRSUBSTNO(CachedNotificationUrlForSubscriptionIdMsg,SubscriptionNumber,
+            DateTimeToString(APIWebhookSubscription."Expiration Date Time")),
+          DATACLASSIFICATION::SystemMetadata);
         EXIT;
+      END;
 
+      SENDTRACETAG('0000706',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(CachingNotificationUrlForSubscriptionIdMsg,SubscriptionNumber,
+          DateTimeToString(APIWebhookSubscription."Expiration Date Time")),
+        DATACLASSIFICATION::SystemMetadata);
       NotificationUrl := GetNotificationUrl(APIWebhookSubscription);
       NotificationUrlBySubscriptionIdDictionaryWrapper.Set(APIWebhookSubscription."Subscription Id",NotificationUrl);
     END;
@@ -405,6 +775,11 @@
       SubscriptionNumbers@1005 : Text;
     BEGIN
       SubscriptionId := APIWebhookSubscription."Subscription Id";
+
+      SENDTRACETAG('0000707',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(CachingSubscriptionNumbersForNotificationUrlMsg,SubscriptionNumber,
+          DateTimeToString(APIWebhookSubscription."Expiration Date Time")),
+        DATACLASSIFICATION::SystemMetadata);
 
       NotificationUrl := GetNotificationUrlBySubscriptionId(SubscriptionId);
       IF NotificationUrl = '' THEN
@@ -426,12 +801,16 @@
       I@1001 : Integer;
       N@1005 : Integer;
     BEGIN
+      SENDTRACETAG('0000708',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(DeleteNotificationsForSubscriptionsMsg,SubscriptionNumbers),DATACLASSIFICATION::SystemMetadata);
       RemainingSubscriptionNumbers := SubscriptionNumbers;
       N := STRLEN(RemainingSubscriptionNumbers) DIV 2;
       FOR I := 0 TO N DO
         IF STRLEN(RemainingSubscriptionNumbers) > 0 THEN BEGIN
           SubscriptionNumber := GetNextToken(RemainingSubscriptionNumbers,',');
           SubscriptionId := GetSubscriptionIdBySubscriptionNumber(SubscriptionNumber);
+          SENDTRACETAG('0000709',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(DeleteNotificationsForSubscriptionMsg,SubscriptionNumber),DATACLASSIFICATION::SystemMetadata);
           IF SubscriptionId <> '' THEN BEGIN
             ClearFiltersFromNotificationsBuffer;
             TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",SubscriptionId);
@@ -450,17 +829,20 @@
       I@1001 : Integer;
       N@1006 : Integer;
     BEGIN
+      SENDTRACETAG('000070A',APIWebhookCategoryLbl,VERBOSITY::Warning,
+        STRSUBSTNO(DeleteInvalidSubscriptionsMsg,SubscriptionNumbers),DATACLASSIFICATION::SystemMetadata);
       RemainingSubscriptionNumbers := SubscriptionNumbers;
       N := STRLEN(RemainingSubscriptionNumbers) DIV 2;
       FOR I := 0 TO N DO
         IF STRLEN(RemainingSubscriptionNumbers) > 0 THEN BEGIN
           SubscriptionNumber := GetNextToken(RemainingSubscriptionNumbers,',');
           SubscriptionId := GetSubscriptionIdBySubscriptionNumber(SubscriptionNumber);
+          SENDTRACETAG('00006SJ',APIWebhookCategoryLbl,VERBOSITY::Warning,
+            STRSUBSTNO(DeleteInvalidSubscriptionMsg,SubscriptionNumber),DATACLASSIFICATION::SystemMetadata);
           IF SubscriptionId <> '' THEN
             IF APIWebhookSubscription.GET(SubscriptionId) THEN BEGIN
+              LogActivity(FALSE,DeleteInvalidSubscriptionTitleTxt,GetSubscriptionDetails(SubscriptionId));
               APIWebhookNotificationMgt.DeleteSubscription(APIWebhookSubscription);
-              SENDTRACETAG('00006SJ',APIWebhookCategoryLbl,VERBOSITY::Warning,DeleteInvalidSubscriptionMsg,
-                DATACLASSIFICATION::SystemMetadata);
             END;
         END ELSE
           I := 10;
@@ -474,19 +856,43 @@
       I@1002 : Integer;
       N@1005 : Integer;
     BEGIN
+      SENDTRACETAG('000070B',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(IncreaseAttemptNumberForSubscriptionsMsg,SubscriptionNumbers,DateTimeToString(ProcessingDateTime)),
+        DATACLASSIFICATION::SystemMetadata);
       RemainingSubscriptionNumbers := SubscriptionNumbers;
       N := STRLEN(RemainingSubscriptionNumbers) DIV 2;
       FOR I := 0 TO N DO
         IF STRLEN(RemainingSubscriptionNumbers) > 0 THEN BEGIN
           SubscriptionNumber := GetNextToken(RemainingSubscriptionNumbers,',');
           SubscriptionId := GetSubscriptionIdBySubscriptionNumber(SubscriptionNumber);
+          SENDTRACETAG('000070C',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(IncreaseAttemptNumberForSubscriptionMsg,SubscriptionNumber,DateTimeToString(ProcessingDateTime)),
+            DATACLASSIFICATION::SystemMetadata);
           IF SubscriptionId <> '' THEN BEGIN
+            LogActivity(FALSE,IncreaseAttemptNumberTitleTxt,GetSubscriptionDetails(SubscriptionId));
             ClearFiltersFromNotificationsBuffer;
             TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID",SubscriptionId);
             IF TempAPIWebhookNotificationAggr.FIND('-') THEN
               REPEAT
-                TempAPIWebhookNotificationAggr."Attempt No." += 1;
-                TempAPIWebhookNotificationAggr.MODIFY;
+                IF TempAPIWebhookNotificationAggr."Sending Scheduled Date Time" <= ProcessingDateTime THEN BEGIN
+                  TempAPIWebhookNotificationAggr."Attempt No." += 1;
+                  TempAPIWebhookNotificationAggr.MODIFY;
+                  SENDTRACETAG('000070Q',APIWebhookCategoryLbl,VERBOSITY::Normal,
+                    STRSUBSTNO(IncreaseAttemptNumberForNotificationMsg,SubscriptionNumber,TempAPIWebhookNotificationAggr."Change Type",
+                      DateTimeToString(TempAPIWebhookNotificationAggr."Last Modified Date Time"),
+                      TempAPIWebhookNotificationAggr."Attempt No.",
+                      DateTimeToString(TempAPIWebhookNotificationAggr."Sending Scheduled Date Time"),
+                      DateTimeToString(ProcessingDateTime)),
+                    DATACLASSIFICATION::SystemMetadata);
+                END ELSE
+                  SENDTRACETAG('000075T',APIWebhookCategoryLbl,VERBOSITY::Normal,
+                    STRSUBSTNO(DoNotIncreaseAttemptNumberForNotificationMsg,SubscriptionNumber,
+                      TempAPIWebhookNotificationAggr."Change Type",
+                      DateTimeToString(TempAPIWebhookNotificationAggr."Last Modified Date Time"),
+                      TempAPIWebhookNotificationAggr."Attempt No.",
+                      DateTimeToString(TempAPIWebhookNotificationAggr."Sending Scheduled Date Time"),
+                      DateTimeToString(ProcessingDateTime)),
+                    DATACLASSIFICATION::SystemMetadata);
               UNTIL TempAPIWebhookNotificationAggr.NEXT = 0;
           END;
         END ELSE
@@ -504,6 +910,8 @@
     VAR
       APIWebhookNotification@1000 : Record 2000000096;
     BEGIN
+      SENDTRACETAG('000070D',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(DeleteProcessedNotificationsMsg,DateTimeToString(ProcessingDateTime)),DATACLASSIFICATION::SystemMetadata);
       APIWebhookNotification.SETFILTER("Last Modified Date Time",'<=%1',ProcessingDateTime);
       IF NOT APIWebhookNotification.ISEMPTY THEN
         APIWebhookNotification.DELETEALL(TRUE);
@@ -518,23 +926,41 @@
       IF NOT APIWebhookNotificationAggr.ISEMPTY THEN
         APIWebhookNotificationAggr.DELETEALL(TRUE);
       ClearFiltersFromNotificationsBuffer;
-      IF TempAPIWebhookNotificationAggr.FIND('-') THEN
-        REPEAT
-          APIWebhookNotificationAggr.TRANSFERFIELDS(TempAPIWebhookNotificationAggr,TRUE);
-          IF APIWebhookNotificationAggr."Sending Scheduled Date Time" < ProcessingDateTime THEN BEGIN
-            ScheduledDateTime := ProcessingDateTime + GetDelayTimeForAttempt(TempAPIWebhookNotificationAggr."Attempt No.");
-            APIWebhookNotificationAggr."Sending Scheduled Date Time" := ScheduledDateTime;
-            IF (ScheduledDateTime < EarliestScheduledDateTime) OR (EarliestScheduledDateTime = 0DT) THEN
-              EarliestScheduledDateTime := ScheduledDateTime;
-          END;
-          APIWebhookNotificationAggr.INSERT(TRUE);
-        UNTIL TempAPIWebhookNotificationAggr.NEXT = 0;
+
+      IF NOT TempAPIWebhookNotificationAggr.FIND('-') THEN
+        EXIT;
+
+      REPEAT
+        APIWebhookNotificationAggr.TRANSFERFIELDS(TempAPIWebhookNotificationAggr,TRUE);
+        IF APIWebhookNotificationAggr."Sending Scheduled Date Time" < ProcessingDateTime THEN BEGIN
+          ScheduledDateTime := ProcessingDateTime + GetDelayTimeForAttempt(TempAPIWebhookNotificationAggr."Attempt No.");
+          APIWebhookNotificationAggr."Sending Scheduled Date Time" := ScheduledDateTime;
+          IF (ScheduledDateTime < EarliestScheduledDateTime) OR (EarliestScheduledDateTime = 0DT) THEN
+            EarliestScheduledDateTime := ScheduledDateTime;
+        END;
+        SENDTRACETAG('000070F',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          STRSUBSTNO(SaveFailedNotificationMsg,APIWebhookNotificationAggr."Change Type",
+            DateTimeToString(APIWebhookNotificationAggr."Last Modified Date Time"),APIWebhookNotificationAggr."Attempt No."),
+          DATACLASSIFICATION::SystemMetadata);
+        IF NOT APIWebhookNotificationAggr.INSERT(TRUE) THEN BEGIN
+          SENDTRACETAG('000073A',APIWebhookCategoryLbl,VERBOSITY::Error,
+            STRSUBSTNO(CannotInsertAggregateNotificationErr,
+              APIWebhookNotificationAggr.ID,APIWebhookNotificationAggr."Change Type",
+              DateTimeToString(APIWebhookNotificationAggr."Last Modified Date Time"),
+              APIWebhookNotificationAggr."Attempt No.",
+              DateTimeToString(APIWebhookNotificationAggr."Sending Scheduled Date Time")),
+            DATACLASSIFICATION::SystemMetadata);
+          EXIT;
+        END;
+      UNTIL TempAPIWebhookNotificationAggr.NEXT = 0;
+
+      SENDTRACETAG('000070E',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(SavedFailedNotificationsMsg,DateTimeToString(EarliestScheduledDateTime)),
+        DATACLASSIFICATION::SystemMetadata);
     END;
 
-    LOCAL PROCEDURE SendNotification@43(NotificationUrl@1000 : Text;NotificationPayload@1001 : Text;VAR Reschedule@1008 : Boolean) : Boolean;
+    LOCAL PROCEDURE SendNotification@43(NotificationUrlNumber@1010 : Integer;NotificationUrl@1000 : Text;NotificationPayload@1001 : Text;VAR Reschedule@1008 : Boolean) : Boolean;
     VAR
-      DummyAPIWebhookNotificationAggr@1006 : Record 2000000098;
-      ActivityLog@1005 : Record 710;
       HttpStatusCode@1007 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
       ResponseBody@1004 : Text;
       ErrorMessage@1002 : Text;
@@ -542,21 +968,24 @@
       Success@1009 : Boolean;
     BEGIN
       IF NotificationUrl = '' THEN BEGIN
-        SENDTRACETAG('000029Z',APIWebhookCategoryLbl,VERBOSITY::Error,EmptyNotificationUrlErr,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG('000029Z',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(EmptyNotificationUrlErr,NotificationUrlNumber),DATACLASSIFICATION::SystemMetadata);
         EXIT(TRUE);
       END;
 
       IF NotificationPayload = '' THEN BEGIN
-        SENDTRACETAG('00002A0',APIWebhookCategoryLbl,VERBOSITY::Error,EmptyPayloadPerNotificationUrlErr,
+        SENDTRACETAG('00002A0',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          STRSUBSTNO(EmptyPayloadPerNotificationUrlErr,NotificationUrlNumber),
           DATACLASSIFICATION::SystemMetadata);
         EXIT(TRUE);
       END;
 
       OnBeforeSendNotification(NotificationUrl,NotificationPayload);
 
-      SENDTRACETAG('000029B',APIWebhookCategoryLbl,VERBOSITY::Normal,SendNotificationMsg,DATACLASSIFICATION::SystemMetadata);
-
-      Success := SendRequest(NotificationUrl,NotificationPayload,ResponseBody,ErrorMessage,ErrorDetails,HttpStatusCode);
+      SENDTRACETAG('000029B',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(SendNotificationMsg,NotificationUrlNumber),DATACLASSIFICATION::SystemMetadata);
+      Success := SendRequest(
+          NotificationUrlNumber,NotificationUrl,NotificationPayload,ResponseBody,ErrorMessage,ErrorDetails,HttpStatusCode);
       IF NOT Success THEN
         ErrorMessage += GETLASTERRORTEXT + ErrorMessage;
 
@@ -564,39 +993,45 @@
 
       IF NOT Success THEN BEGIN
         Reschedule := ShouldReschedule(HttpStatusCode);
-        ActivityLog.LogActivity(
-          DummyAPIWebhookNotificationAggr,ActivityLog.Status::Failed,APIWebhookCategoryLbl,SendingNotificationFailedDescirptionTxt,
-          STRSUBSTNO(SendingNotificationFailedErr,NotificationUrl,HttpStatusCode,ErrorMessage,ErrorDetails));
+        SENDTRACETAG('000076N',APIWebhookCategoryLbl,VERBOSITY::Warning,
+          STRSUBSTNO(SendingNotificationFailedErr,NotificationUrl,HttpStatusCode,ErrorMessage,ErrorDetails),
+          DATACLASSIFICATION::CustomerContent);
+        LogActivity(TRUE,NotificationFailedTitleTxt,
+          STRSUBSTNO(FailedNotificationDetailsTxt,NotificationUrl,HttpStatusCode,ErrorMessage,ErrorDetails));
         IF Reschedule THEN BEGIN
-          SENDTRACETAG('000029C',APIWebhookCategoryLbl,VERBOSITY::Error,STRSUBSTNO(FailedNotificationRescheduleMsg,HttpStatusCode),
+          SENDTRACETAG('000029C',APIWebhookCategoryLbl,VERBOSITY::Warning,
+            STRSUBSTNO(FailedNotificationRescheduleMsg,NotificationUrlNumber,HttpStatusCode),
             DATACLASSIFICATION::SystemMetadata);
           EXIT(FALSE);
         END;
 
-        SENDTRACETAG('000029D',APIWebhookCategoryLbl,VERBOSITY::Error,STRSUBSTNO(FailedNotificationRejectedMsg,HttpStatusCode),
+        SENDTRACETAG('000029D',APIWebhookCategoryLbl,VERBOSITY::Warning,
+          STRSUBSTNO(FailedNotificationRejectedMsg,NotificationUrlNumber,HttpStatusCode),
           DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
       END;
 
-      SENDTRACETAG('000029E',APIWebhookCategoryLbl,VERBOSITY::Normal,SucceedNotificationMsg,DATACLASSIFICATION::SystemMetadata);
+      SENDTRACETAG('000029E',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(SucceedNotificationMsg,NotificationUrlNumber),DATACLASSIFICATION::SystemMetadata);
       EXIT(TRUE);
     END;
 
     [TryFunction]
-    LOCAL PROCEDURE SendRequest@14(NotificationUrl@1015 : Text;NotificationPayload@1004 : Text;VAR ResponseBody@1003 : Text;VAR ErrorMessage@1001 : Text;VAR ErrorDetails@1005 : Text;VAR HttpStatusCode@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode");
+    LOCAL PROCEDURE SendRequest@14(NotificationUrlNumber@1007 : Integer;NotificationUrl@1015 : Text;NotificationPayload@1004 : Text;VAR ResponseBody@1003 : Text;VAR ErrorMessage@1001 : Text;VAR ErrorDetails@1005 : Text;VAR HttpStatusCode@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode");
     VAR
       HttpWebRequestMgt@1000 : Codeunit 1297;
       ResponseHeaders@1006 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NameValueCollection";
     BEGIN
       IF NotificationUrl = '' THEN BEGIN
-        SENDTRACETAG('00002A1',APIWebhookCategoryLbl,VERBOSITY::Error,EmptyNotificationUrlErr,DATACLASSIFICATION::SystemMetadata);
-        ERROR(EmptyNotificationUrlErr);
+        SENDTRACETAG('00002A1',APIWebhookCategoryLbl,VERBOSITY::Warning,
+          STRSUBSTNO(EmptyNotificationUrlErr,NotificationUrlNumber),DATACLASSIFICATION::SystemMetadata);
+        ERROR(STRSUBSTNO(EmptyNotificationUrlErr,NotificationUrlNumber));
       END;
 
       IF NotificationPayload = '' THEN BEGIN
-        SENDTRACETAG('00002A2',APIWebhookCategoryLbl,VERBOSITY::Error,EmptyPayloadPerNotificationUrlErr,
-          DATACLASSIFICATION::SystemMetadata);
-        ERROR(EmptyPayloadPerNotificationUrlErr);
+        SENDTRACETAG('00002A2',APIWebhookCategoryLbl,VERBOSITY::Warning,
+          STRSUBSTNO(EmptyPayloadPerNotificationUrlErr,NotificationUrlNumber),DATACLASSIFICATION::SystemMetadata);
+        ERROR(STRSUBSTNO(EmptyPayloadPerNotificationUrlErr,NotificationUrlNumber));
       END;
 
       HttpWebRequestMgt.Initialize(NotificationUrl);
@@ -607,10 +1042,11 @@
       HttpWebRequestMgt.SetTimeout(GetSendingNotificationTimeout);
       HttpWebRequestMgt.AddBodyAsText(NotificationPayload);
 
-      IF NOT SendRequestAndReadTextResponse(HttpWebRequestMgt,ResponseBody,ErrorMessage,ErrorDetails,HttpStatusCode,ResponseHeaders) THEN BEGIN
+      IF NOT HttpWebRequestMgt.SendRequestAndReadTextResponse(ResponseBody,ErrorMessage,ErrorDetails,HttpStatusCode,ResponseHeaders) THEN BEGIN
         IF ISNULL(HttpStatusCode) THEN
-          SENDTRACETAG('00002A3',APIWebhookCategoryLbl,VERBOSITY::Error,CannotGetResponseErr,DATACLASSIFICATION::SystemMetadata);
-        ERROR(CannotGetResponseErr);
+          SENDTRACETAG('00002A3',APIWebhookCategoryLbl,VERBOSITY::Warning,
+            STRSUBSTNO(CannotGetResponseErr,NotificationUrlNumber),DATACLASSIFICATION::SystemMetadata);
+        ERROR(STRSUBSTNO(CannotGetResponseErr,NotificationUrlNumber));
       END;
     END;
 
@@ -633,7 +1069,7 @@
       EXIT(FALSE);
     END;
 
-    LOCAL PROCEDURE GetEntityJObject@45(VAR TempAPIWebhookNotificationAggr@1002 : TEMPORARY Record 2000000098;VAR JSONObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject") : Boolean;
+    LOCAL PROCEDURE GetEntityJObject@45(SubscriptionNumber@1004 : Text;VAR TempAPIWebhookNotificationAggr@1002 : TEMPORARY Record 2000000098;VAR JSONObject@1001 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject") : Boolean;
     VAR
       JSONManagement@1003 : Codeunit 5459;
       ResourceUrl@1006 : Text;
@@ -641,8 +1077,11 @@
     BEGIN
       ClearFiltersFromSubscriptionsBuffer;
       TempAPIWebhookSubscription.SETRANGE("Subscription Id",TempAPIWebhookNotificationAggr."Subscription ID");
-      IF NOT TempAPIWebhookSubscription.FINDFIRST THEN
+      IF NOT TempAPIWebhookSubscription.FINDFIRST THEN BEGIN
+        SENDTRACETAG('000070G',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(CannotFindSubscriptionErr,SubscriptionNumber),DATACLASSIFICATION::SystemMetadata);
         EXIT(FALSE);
+      END;
 
       ResourceUrl := GetEntityUrl(TempAPIWebhookNotificationAggr,TempAPIWebhookSubscription);
       IF ResourceUrl = '' THEN
@@ -653,7 +1092,9 @@
         IF TempAPIWebhookNotificationAggr."Change Type" = TempAPIWebhookNotificationAggr."Change Type"::Collection THEN
           LastModifiedDateTime := CURRENTDATETIME
         ELSE
-          SENDTRACETAG('00006P3',APIWebhookCategoryLbl,VERBOSITY::Warning,EmptyLastModifiedDateTimeMsg,
+          SENDTRACETAG('00006P3',APIWebhookCategoryLbl,VERBOSITY::Warning,
+            STRSUBSTNO(EmptyLastModifiedDateTimeMsg,TempAPIWebhookNotificationAggr."Change Type",
+              TempAPIWebhookNotificationAggr."Attempt No."),
             DATACLASSIFICATION::SystemMetadata);
 
       JSONManagement.InitializeEmptyObject;
@@ -701,28 +1142,31 @@
 
     LOCAL PROCEDURE GetEntityCollectionUrl@48(VAR TempAPIWebhookNotificationAggr@1002 : TEMPORARY Record 2000000098;VAR TempAPIWebhookSubscription@1000 : TEMPORARY Record 2000000095) : Text;
     VAR
-      CachedValue@1005 : Variant;
       ResourceUrl@1004 : Text;
       EntityUrl@1001 : Text;
-      FirstModifiedDateTime@1003 : Text;
+      FirstModifiedDateTimeUtcString@1007 : Text;
+      FirstModifiedDateTimeAdjusted@1003 : DateTime;
+      FirstModifiedDateTime@1005 : DateTime;
     BEGIN
-      IF NOT ResourceUrlBySubscriptionIdDictionaryWrapper.TryGetValue(TempAPIWebhookSubscription."Subscription Id",CachedValue) THEN
+      ResourceUrl := GetResourceUrlBySubscriptionId(TempAPIWebhookSubscription."Subscription Id");
+      IF ResourceUrl = '' THEN
         EXIT('');
-      ResourceUrl := CachedValue;
 
-      IF TempAPIWebhookNotificationAggr."Last Modified Date Time" = 0DT THEN
+      FirstModifiedDateTime := GetFirstModifiedTimeBySubscriptionId(TempAPIWebhookNotificationAggr."Subscription ID");
+      IF FirstModifiedDateTime = 0DT THEN
         EXIT(ResourceUrl);
 
       IF NOT HasLastModifiedDateTimeField(TempAPIWebhookSubscription) THEN
         EXIT(ResourceUrl);
 
-      FirstModifiedDateTime :=
-        APIWebhookNotificationMgt.SetDateTimeFormat(TempAPIWebhookNotificationAggr."Last Modified Date Time");
-      EntityUrl := ResourceUrl + '?$filter=lastModifiedDateTime%20ge%20' + FirstModifiedDateTime;
+      // Subtract 50 milliseconds to be sure we get all the changes since the SQL rounds in the different way than C# / AL.
+      FirstModifiedDateTimeAdjusted := FirstModifiedDateTime - 50;
+      FirstModifiedDateTimeUtcString := DateTimeToUtcString(FirstModifiedDateTimeAdjusted);
+      EntityUrl := ResourceUrl + '?$filter=lastModifiedDateTime%20gt%20' + FirstModifiedDateTimeUtcString;
       EXIT(EntityUrl);
     END;
 
-    PROCEDURE GetUriEscapeFieldValue@24(FieldType@1000 : Text;FieldValue@1003 : Text) : Text;
+    LOCAL PROCEDURE GetUriEscapeFieldValue@24(FieldType@1000 : Text;FieldValue@1003 : Text) : Text;
     VAR
       FormattedValue@1009 : Text;
     BEGIN
@@ -752,11 +1196,23 @@
       SubscriptionId@1000 : Text;
     BEGIN
       IF NOT TempSubscriptionIdBySubscriptionNoNameValueBuffer.GET(SubscriptionNumber) THEN BEGIN
-        SENDTRACETAG('00002A4',APIWebhookCategoryLbl,VERBOSITY::Error,CannotFindValueInCacheErr,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG('00002A4',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(CannotFindCachedSubscriptionIdForSubscriptionNumberErr,SubscriptionNumber),
+          DATACLASSIFICATION::SystemMetadata);
         EXIT('');
       END;
 
       SubscriptionId := TempSubscriptionIdBySubscriptionNoNameValueBuffer.Value;
+      IF SubscriptionId = '' THEN BEGIN
+        SENDTRACETAG('000070R',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(CannotFindCachedSubscriptionIdForSubscriptionNumberErr,SubscriptionNumber),
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT('');
+      END;
+
+      SENDTRACETAG('000070S',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(FoundCachedSubscriptionIdForSubscriptionNumberMsg,SubscriptionNumber),
+        DATACLASSIFICATION::SystemMetadata);
       EXIT(SubscriptionId);
     END;
 
@@ -766,12 +1222,46 @@
     BEGIN
       TempKeyFieldTypeBySubscriptionIdNameValueBuffer.SETRANGE(Name,SubscriptionId);
       IF NOT TempKeyFieldTypeBySubscriptionIdNameValueBuffer.FINDFIRST THEN BEGIN
-        SENDTRACETAG('00002A5',APIWebhookCategoryLbl,VERBOSITY::Error,CannotFindValueInCacheErr,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG('00002A5',APIWebhookCategoryLbl,VERBOSITY::Error,
+          CannotFindCachedEntityKeyFieldTypeForSubscriptionIdErr,DATACLASSIFICATION::SystemMetadata);
         EXIT('');
       END;
 
       EntityKeyFieldType := TempKeyFieldTypeBySubscriptionIdNameValueBuffer.Value;
+      IF EntityKeyFieldType = '' THEN BEGIN
+        SENDTRACETAG('000070T',APIWebhookCategoryLbl,VERBOSITY::Error,
+          CannotFindCachedEntityKeyFieldTypeForSubscriptionIdErr,DATACLASSIFICATION::SystemMetadata);
+        EXIT('');
+      END;
+
+      SENDTRACETAG('000070U',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(FoundCachedEntityKeyFieldTypeForSubscriptionIdMsg,EntityKeyFieldType),
+        DATACLASSIFICATION::SystemMetadata);
       EXIT(EntityKeyFieldType);
+    END;
+
+    LOCAL PROCEDURE GetFirstModifiedTimeBySubscriptionId@41(SubscriptionId@1000 : Text) : DateTime;
+    VAR
+      FirstModifiedDateTime@1002 : DateTime;
+    BEGIN
+      TempFirstModifiedDateTimeAPIWebhookNotification.SETRANGE("Subscription ID",SubscriptionId);
+      IF NOT TempFirstModifiedDateTimeAPIWebhookNotification.FINDFIRST THEN BEGIN
+        SENDTRACETAG('0000730',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          CannotFindCachedFirstModifiedTimeForSubscriptionIdMsg,DATACLASSIFICATION::SystemMetadata);
+        EXIT(0DT);
+      END;
+
+      FirstModifiedDateTime := TempFirstModifiedDateTimeAPIWebhookNotification."Last Modified Date Time";
+      IF FirstModifiedDateTime = 0DT THEN BEGIN
+        SENDTRACETAG('0000731',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          CannotFindCachedFirstModifiedTimeForSubscriptionIdMsg,DATACLASSIFICATION::SystemMetadata);
+        EXIT(0DT);
+      END;
+
+      SENDTRACETAG('0000732',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(FoundCachedFirstModifiedTimeForSubscriptionIdMsg,DateTimeToString(FirstModifiedDateTime)),
+        DATACLASSIFICATION::SystemMetadata);
+      EXIT(FirstModifiedDateTime);
     END;
 
     LOCAL PROCEDURE GetResourceUrlBySubscriptionId@53(SubscriptionId@1000 : Text) : Text;
@@ -780,10 +1270,20 @@
       ResourceUrl@1002 : Text;
     BEGIN
       IF NOT ResourceUrlBySubscriptionIdDictionaryWrapper.TryGetValue(SubscriptionId,CachedValue) THEN BEGIN
-        SENDTRACETAG('00002A6',APIWebhookCategoryLbl,VERBOSITY::Error,CannotFindValueInCacheErr,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG('00002A6',APIWebhookCategoryLbl,VERBOSITY::Error,
+          CannotFindCachedResourceUrlForSubscriptionIdErr,DATACLASSIFICATION::SystemMetadata);
         EXIT('');
       END;
+
       ResourceUrl := CachedValue;
+      IF ResourceUrl = '' THEN BEGIN
+        SENDTRACETAG('000070V',APIWebhookCategoryLbl,VERBOSITY::Error,
+          CannotFindCachedResourceUrlForSubscriptionIdErr,DATACLASSIFICATION::SystemMetadata);
+        EXIT('');
+      END;
+
+      SENDTRACETAG('000070W',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        FoundCachedResourceUrlForSubscriptionIdMsg,DATACLASSIFICATION::SystemMetadata);
       EXIT(ResourceUrl);
     END;
 
@@ -793,11 +1293,55 @@
       NotificationUrl@1002 : Text;
     BEGIN
       IF NOT NotificationUrlBySubscriptionIdDictionaryWrapper.TryGetValue(SubscriptionId,CachedValue) THEN BEGIN
-        SENDTRACETAG('00002A7',APIWebhookCategoryLbl,VERBOSITY::Error,CannotFindValueInCacheErr,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG('00002A7',APIWebhookCategoryLbl,VERBOSITY::Error,
+          CannotFindCachedNotificationUrlForSubscriptionIdErr,DATACLASSIFICATION::SystemMetadata);
         EXIT('');
       END;
+
       NotificationUrl := CachedValue;
+      IF NotificationUrl = '' THEN BEGIN
+        SENDTRACETAG('000070X',APIWebhookCategoryLbl,VERBOSITY::Error,
+          CannotFindCachedNotificationUrlForSubscriptionIdErr,DATACLASSIFICATION::SystemMetadata);
+        EXIT('');
+      END;
+
+      SENDTRACETAG('000070Y',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        FoundCachedNotificationUrlForSubscriptionIdMsg,DATACLASSIFICATION::SystemMetadata);
       EXIT(NotificationUrl);
+    END;
+
+    LOCAL PROCEDURE GetSubscriptionsPerNotificationUrl@87(NotificationUrlNumber@1000 : Integer;VAR NotificationUrl@1003 : Text;VAR SubscriptionNumbers@1004 : Text) : Boolean;
+    VAR
+      CachedKey@1005 : Variant;
+      CachedValue@1001 : Variant;
+    BEGIN
+      IF NOT SubscriptionsPerNotificationUrlDictionaryWrapper.TryGetKeyValue(NotificationUrlNumber - 1,CachedKey,CachedValue) THEN BEGIN
+        SENDTRACETAG('000070H',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(CannotFindCachedSubscriptionNumbersForNotificationUrlNumberErr,NotificationUrlNumber),
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(FALSE);
+      END;
+
+      NotificationUrl := CachedKey;
+      SubscriptionNumbers := CachedValue;
+      IF NotificationUrl = '' THEN BEGIN
+        SENDTRACETAG('000070Z',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(CannotFindCachedSubscriptionNumbersForNotificationUrlNumberErr,NotificationUrlNumber),
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(FALSE);
+      END;
+
+      IF SubscriptionNumbers = '' THEN BEGIN
+        SENDTRACETAG('0000710',APIWebhookCategoryLbl,VERBOSITY::Error,
+          STRSUBSTNO(CannotFindCachedNotificationUrlForNotificationUrlNumberErr,NotificationUrlNumber),
+          DATACLASSIFICATION::SystemMetadata);
+        EXIT(FALSE);
+      END;
+
+      SENDTRACETAG('0000711',APIWebhookCategoryLbl,VERBOSITY::Normal,
+        STRSUBSTNO(FoundCachedSubscriptionNumbersForNotificationUrlNumberMsg,SubscriptionNumbers,NotificationUrlNumber),
+        DATACLASSIFICATION::SystemMetadata);
+      EXIT(TRUE);
     END;
 
     LOCAL PROCEDURE GetNextToken@28(VAR SeparatedValues@1000 : Text;Separator@1001 : Text) : Text;
@@ -855,57 +1399,6 @@
       EXIT(Result);
     END;
 
-    LOCAL PROCEDURE SendRequestAndReadTextResponse@47(VAR HttpWebRequestMgt@1002 : Codeunit 1297;VAR ResponseBody@1004 : Text;VAR ErrorMessage@1008 : Text;VAR ErrorDetails@1006 : Text;VAR HttpStatusCode@1010 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";VAR ResponseHeaders@1005 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NameValueCollection") : Boolean;
-    VAR
-      TempBlob@1003 : TEMPORARY Record 99008535;
-      ResponseInStream@1001 : InStream;
-      TextLine@1000 : Text;
-    BEGIN
-      IF NOT SendRequestAndReadResponse(HttpWebRequestMgt,TempBlob,ErrorMessage,ErrorDetails,HttpStatusCode,ResponseHeaders) THEN
-        EXIT(FALSE);
-
-      TempBlob.Blob.CREATEINSTREAM(ResponseInStream);
-      WHILE ResponseInStream.READTEXT(TextLine) > 0 DO
-        ResponseBody += TextLine;
-
-      EXIT(TRUE);
-    END;
-
-    LOCAL PROCEDURE SendRequestAndReadResponse@31(VAR HttpWebRequestMgt@1002 : Codeunit 1297;VAR TempBlob@1004 : Record 99008535;VAR ErrorMessage@1008 : Text;VAR ErrorDetails@1003 : Text;VAR HttpStatusCode@1010 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";VAR ResponseHeaders@1005 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Specialized.NameValueCollection") : Boolean;
-    VAR
-      WebRequestHelper@1012 : Codeunit 1299;
-      WebException@1009 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.WebException";
-      WebExceptionResponse@1015 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebResponse";
-      ResponseInStream@1001 : InStream;
-      WebExceptionResponseText@1016 : Text;
-      TextLine@1000 : Text;
-      ServiceUrl@1007 : Text;
-    BEGIN
-      TempBlob.INIT;
-      TempBlob.Blob.CREATEINSTREAM(ResponseInStream);
-
-      CLEARLASTERROR;
-      IF HttpWebRequestMgt.GetResponse(ResponseInStream,HttpStatusCode,ResponseHeaders) THEN
-        EXIT(TRUE);
-
-      ErrorMessage := GETLASTERRORTEXT;
-
-      WebRequestHelper.GetWebResponseError(WebException,ServiceUrl);
-      WebExceptionResponse := WebException.Response;
-      IF SYSTEM.ISNULL(WebExceptionResponse) THEN
-        EXIT(FALSE);
-
-      HttpStatusCode := WebExceptionResponse.StatusCode;
-      ResponseHeaders := WebExceptionResponse.Headers;
-      WebExceptionResponse.GetResponseStream.CopyTo(ResponseInStream);
-      WHILE ResponseInStream.READTEXT(TextLine) > 0 DO
-        WebExceptionResponseText += TextLine;
-
-      ErrorDetails := WebExceptionResponseText;
-
-      EXIT(FALSE);
-    END;
-
     LOCAL PROCEDURE GetActiveSubscriptions@42() : Boolean;
     VAR
       APIWebhookSubscription@1000 : Record 2000000095;
@@ -936,14 +1429,17 @@
       APIWebhookSubscription@1000 : Record 2000000095;
       ApiWebhookEntity@1001 : Record 2000000097;
     BEGIN
-      IF NOT APIWebhookSubscription.FINDSET(TRUE,TRUE) THEN
+      IF NOT APIWebhookSubscription.FINDSET THEN
         EXIT;
 
       REPEAT
         IF NOT APIWebhookNotificationMgt.GetEntity(APIWebhookSubscription,ApiWebhookEntity) THEN BEGIN
-          APIWebhookNotificationMgt.DeleteSubscription(APIWebhookSubscription);
-          SENDTRACETAG('0000299',APIWebhookCategoryLbl,VERBOSITY::Normal,DeleteObsoleteSubscriptionMsg,
+          SENDTRACETAG('0000299',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(DeleteObsoleteSubscriptionMsg,
+              DateTimeToString(APIWebhookSubscription."Expiration Date Time"),APIWebhookSubscription."Source Table Id"),
             DATACLASSIFICATION::SystemMetadata);
+          LogActivity(FALSE,DeleteObsoleteSubscriptionTitleTxt,GetSubscriptionDetails(APIWebhookSubscription."Subscription Id"));
+          APIWebhookNotificationMgt.DeleteSubscription(APIWebhookSubscription);
         END;
       UNTIL APIWebhookSubscription.NEXT = 0;
     END;
@@ -954,13 +1450,17 @@
     BEGIN
       APIWebhookSubscription.SETFILTER("Expiration Date Time",'<%1',ProcessingDateTime);
       APIWebhookSubscription.SETFILTER("Company Name",'%1|%2',COMPANYNAME,'');
-      IF NOT APIWebhookSubscription.FINDSET(TRUE,TRUE) THEN
+      IF NOT APIWebhookSubscription.FINDSET THEN
         EXIT;
 
       REPEAT
-        APIWebhookNotificationMgt.DeleteSubscription(APIWebhookSubscription);
-        SENDTRACETAG('000029A',APIWebhookCategoryLbl,VERBOSITY::Normal,DeleteExpiredSubscriptionMsg,
+        SENDTRACETAG('000029A',APIWebhookCategoryLbl,VERBOSITY::Normal,
+          STRSUBSTNO(DeleteExpiredSubscriptionMsg,
+            DateTimeToString(APIWebhookSubscription."Expiration Date Time"),APIWebhookSubscription."Source Table Id"),
           DATACLASSIFICATION::SystemMetadata);
+        LogActivity(FALSE,DeleteExpiredSubscriptionTitleTxt,
+          GetSubscriptionDetails(APIWebhookSubscription."Subscription Id"));
+        APIWebhookNotificationMgt.DeleteSubscription(APIWebhookSubscription);
       UNTIL APIWebhookSubscription.NEXT = 0;
     END;
 
@@ -975,19 +1475,62 @@
 
       REPEAT
         IF APIWebhookSubscription.GET(TempAPIWebhookNotificationAggr."Subscription ID") THEN BEGIN
-          APIWebhookNotificationMgt.DeleteSubscription(APIWebhookSubscription);
-          SENDTRACETAG('000029R',APIWebhookCategoryLbl,VERBOSITY::Normal,DeleteSubscriptionWithTooManyFailuresMsg,
+          SENDTRACETAG('00007MN',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(DeleteSubscriptionWithTooManyFailuresMsg,
+              DateTimeToString(APIWebhookSubscription."Expiration Date Time"),TempAPIWebhookNotificationAggr."Attempt No."),
             DATACLASSIFICATION::SystemMetadata);
+          LogActivity(FALSE,DeleteSubscriptionWithTooManyFailuresTitleTxt,
+            GetSubscriptionDetails(APIWebhookSubscription."Subscription Id"));
+          APIWebhookNotificationMgt.DeleteSubscription(APIWebhookSubscription);
         END;
       UNTIL TempAPIWebhookNotificationAggr.NEXT = 0;
       TempAPIWebhookNotificationAggr.DELETEALL;
     END;
 
+    LOCAL PROCEDURE DeleteInactiveJobs@7();
+    VAR
+      JobQueueEntry@1000 : Record 472;
+    BEGIN
+      OnBeforeDeleteInactiveJobs;
+      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
+      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"API Webhook Notification Send");
+      JobQueueEntry.SETFILTER(Status,'<>%1&<>%2',JobQueueEntry.Status::"In Process",JobQueueEntry.Status::Ready);
+      IF JobQueueEntry.FINDSET THEN
+        REPEAT
+          SENDTRACETAG('000070N',APIWebhookCategoryLbl,VERBOSITY::Normal,
+            STRSUBSTNO(DeleteInactiveJobMsg,JobQueueEntry.Status,DateTimeToString(JobQueueEntry."Earliest Start Date/Time")),
+            DATACLASSIFICATION::SystemMetadata);
+          IF JobQueueEntry.DELETE(TRUE) THEN ;
+        UNTIL JobQueueEntry.NEXT = 0;
+
+      JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::Ready);
+      IF JobQueueEntry.FINDSET THEN
+        REPEAT
+          IF (JobQueueEntry."Job Queue Category Code" <> JobQueueCategoryCodeLbl) OR JobQueueEntry."Recurring Job" THEN BEGIN
+            SENDTRACETAG('000029Q',APIWebhookCategoryLbl,VERBOSITY::Warning,
+              STRSUBSTNO(DeleteJobWithWrongParametersMsg,JobQueueEntry."Job Queue Category Code",
+                JobQueueEntry."Recurring Job",DateTimeToString(JobQueueEntry."Earliest Start Date/Time")),
+              DATACLASSIFICATION::SystemMetadata);
+            IF JobQueueEntry.DELETE(TRUE) THEN ;
+          END ELSE BEGIN
+            JobQueueEntry.CALCFIELDS(Scheduled);
+            IF NOT JobQueueEntry.Scheduled THEN BEGIN
+              SENDTRACETAG('000075S',APIWebhookCategoryLbl,VERBOSITY::Warning,
+                STRSUBSTNO(DeleteReadyButNotScheduledJobMsg,DateTimeToString(JobQueueEntry."Earliest Start Date/Time")),
+                DATACLASSIFICATION::SystemMetadata);
+              IF JobQueueEntry.DELETE(TRUE) THEN ;
+            END;
+          END;
+        UNTIL JobQueueEntry.NEXT = 0;
+    END;
+
     LOCAL PROCEDURE ClearFiltersFromNotificationsBuffer@94();
     BEGIN
+      TempAPIWebhookNotificationAggr.SETRANGE(ID);
       TempAPIWebhookNotificationAggr.SETRANGE("Subscription ID");
       TempAPIWebhookNotificationAggr.SETRANGE("Entity Key Value");
       TempAPIWebhookNotificationAggr.SETRANGE("Attempt No.");
+      TempAPIWebhookNotificationAggr.SETRANGE("Change Type");
     END;
 
     LOCAL PROCEDURE ClearFiltersFromSubscriptionsBuffer@100();
@@ -1056,6 +1599,29 @@
       END;
     END;
 
+    [EventSubscriber(Table,472,OnBeforeInsertLogEntry)]
+    LOCAL PROCEDURE HandleOnBeforeInsertJobQueueLogEntry@58(VAR JobQueueLogEntry@1000 : Record 474;VAR JobQueueEntry@1003 : Record 472);
+    BEGIN
+      IF JobQueueLogEntry.ISTEMPORARY THEN
+        EXIT;
+      IF JobQueueLogEntry.Status <> JobQueueLogEntry.Status::Error THEN
+        EXIT;
+      IF JobQueueEntry."Object ID to Run" <> CODEUNIT::"API Webhook Notification Send" THEN
+        EXIT;
+      IF JobQueueEntry."Object Type to Run" <> JobQueueEntry."Object Type to Run"::Codeunit THEN
+        EXIT;
+
+      SENDTRACETAG('000075U',APIWebhookCategoryLbl,VERBOSITY::Error,
+        STRSUBSTNO(SendingJobFailedMsg,DateTimeToString(JobQueueEntry."Earliest Start Date/Time")),
+        DATACLASSIFICATION::SystemMetadata);
+
+      SENDTRACETAG('000076O',APIWebhookCategoryLbl,VERBOSITY::Error,
+        STRSUBSTNO(FailedJobDetailsMsg,JobQueueLogEntry.GetErrorMessage),
+        DATACLASSIFICATION::CustomerContent);
+
+      LogActivity(TRUE,JobFailedTitleTxt,JobQueueLogEntry.GetErrorMessage);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnBeforeProcessNotifications@1();
     BEGIN
@@ -1063,6 +1629,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterProcessNotifications@11();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteInactiveJobs@66();
     BEGIN
     END;
 
@@ -1089,6 +1660,49 @@
     [Integration]
     LOCAL PROCEDURE OnGetSendingNotificationTimeout@10(VAR Handled@1000 : Boolean;VAR Value@1001 : Integer);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE DateTimeToString@30(Value@1000 : DateTime) : Text;
+    BEGIN
+      EXIT(FORMAT(Value,0,'<Year4>-<Month,2>-<Day,2> <Hours24>:<Minutes,2>:<Seconds,2><Second dec.><Comma,.>'));
+    END;
+
+    PROCEDURE DateTimeToUtcString@86(DateTimeValue@1001 : DateTime) : Text;
+    VAR
+      JSONManagement@1000 : Codeunit 5459;
+      JsonObject@1002 : DotNet "'Newtonsoft.Json'.Newtonsoft.Json.Linq.JObject";
+      UtcDateTimeString@1003 : Text;
+    BEGIN
+      // TODO replace getting UTC through JSON with the new function when such function is implemented on the platform side
+      JSONManagement.InitializeEmptyObject;
+      JSONManagement.GetJSONObject(JsonObject);
+      JSONManagement.AddJPropertyToJObject(JsonObject,'value',DateTimeValue);
+      JSONManagement.GetStringPropertyValueFromJObjectByName(JsonObject,'value',UtcDateTimeString);
+      EXIT(UtcDateTimeString);
+    END;
+
+    LOCAL PROCEDURE LogActivity@31(ActivityFailed@1004 : Boolean;ActivityDescription@1002 : Text;ActivityMessage@1003 : Text);
+    VAR
+      DummyAPIWebhookSubscription@1001 : Record 2000000095;
+      ActivityLog@1000 : Record 710;
+      ActivityStatus@1005 : Option;
+    BEGIN
+      IF ActivityFailed THEN
+        ActivityStatus := ActivityLog.Status::Failed
+      ELSE
+        ActivityStatus := ActivityLog.Status::Success;
+      ActivityLog.LogActivity(DummyAPIWebhookSubscription.RECORDID,ActivityStatus,ActivityLogContextLbl,
+        ActivityDescription,ActivityMessage);
+    END;
+
+    LOCAL PROCEDURE GetSubscriptionDetails@109(SubscriptionId@1000 : Text) : Text;
+    VAR
+      ResourceUrl@1001 : Text;
+      NotificationUrl@1002 : Text;
+    BEGIN
+      ResourceUrl := GetResourceUrlBySubscriptionId(SubscriptionId);
+      NotificationUrl := GetNotificationUrlBySubscriptionId(SubscriptionId);
+      EXIT(STRSUBSTNO(SubscriptionDetailsTxt,SubscriptionId,ResourceUrl,NotificationUrl));
     END;
 
     BEGIN

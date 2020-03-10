@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -15,7 +15,9 @@
     CaptionML=[DEU=Zahlungstoleranz ändern;
                ENU=Change Payment Tolerance];
     ProcessingOnly=Yes;
-    OnPostReport=BEGIN
+    OnPostReport=VAR
+                   ConfirmManagement@1000 : Codeunit 27;
+                 BEGIN
                    IF AllCurrencies THEN BEGIN
                      IF Currency.FIND('-') THEN
                        REPEAT
@@ -60,7 +62,7 @@
                        END;
 
                    IF AllCurrencies THEN BEGIN
-                     IF CONFIRM(Text001,TRUE) THEN BEGIN
+                     IF ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN BEGIN
                        IF Currency.FIND('-') THEN
                          REPEAT
                            AmountRoundingPrecision := Currency."Amount Rounding Precision";
@@ -75,7 +77,7 @@
                        ChangeVendLedgEntries;
                      END;
                    END ELSE
-                     IF CONFIRM(Text001,TRUE) THEN BEGIN
+                     IF ConfirmManagement.ConfirmProcess(Text001,TRUE) THEN BEGIN
                        ChangeCustLedgEntries;
                        ChangeVendLedgEntries;
                      END;
@@ -364,6 +366,7 @@
       UNTIL Vendor.NEXT = 0;
     END;
 
+    [External]
     PROCEDURE SetCurrency@3(NewCurrency@1000 : Record 4);
     BEGIN
       PageSetCurrency(NewCurrency);
@@ -388,6 +391,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@5(AllCurrenciesFrom@1000 : Boolean;CurrencyCodeFrom@1001 : Code[10];PaymentTolerancePctFrom@1002 : Decimal;MaxPmtToleranceAmountFrom@1003 : Decimal);
     BEGIN
       AllCurrencies := AllCurrenciesFrom;

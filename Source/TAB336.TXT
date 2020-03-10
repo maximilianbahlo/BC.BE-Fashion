@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
                                                    CaptionML=[DEU=Menge (Basis);
                                                               ENU=Quantity (Base)];
                                                    DecimalPlaces=0:5 }
-    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 7   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 8   ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
                                                               ENU=Creation Date] }
@@ -160,9 +160,9 @@
                                                                    (ABS("Qty. to Handle (Base)") > ABS("Quantity (Base)")
                                                                     - "Quantity Handled (Base)")
                                                                 THEN
-                                                                  ERROR(
-                                                                    Text001,
-                                                                    "Quantity (Base)" - "Quantity Handled (Base)");
+                                                                  ERROR(Text001,"Quantity (Base)" - "Quantity Handled (Base)");
+
+                                                                OnValidateQtyToHandleOnBeforeInitQtyToInvoice(Rec,xRec,CurrFieldNo);
 
                                                                 InitQtyToInvoice;
                                                                 "Qty. to Handle" := CalcQty("Qty. to Handle (Base)");
@@ -300,6 +300,8 @@
                                                                 ItemLedgEntry.TESTFIELD("Variant Code","Variant Code");
                                                                 ItemLedgEntry.TESTFIELD("Serial No.","Serial No.");
                                                                 ItemLedgEntry.TESTFIELD("Lot No.","Lot No.");
+
+                                                                OnAfterValidateApplFromItemEntry(Rec,ItemLedgEntry,IsReclass);
                                                               END;
 
                                                    OnLookup=VAR
@@ -314,6 +316,7 @@
                                                               ItemLedgEntry.SETRANGE("Serial No.","Serial No.");
                                                               ItemLedgEntry.SETRANGE("Lot No.","Lot No.");
                                                               ItemLedgEntry.SETFILTER("Shipped Qty. Not Returned",'<0');
+                                                              OnAfterLookupApplFromItemEntrySetFilters(ItemLedgEntry,Rec);
                                                               IF PAGE.RUNMODAL(PAGE::"Item Ledger Entries",ItemLedgEntry) = ACTION::LookupOK THEN
                                                                 VALIDATE("Appl.-from Item Entry",ItemLedgEntry."Entry No.");
                                                             END;
@@ -363,17 +366,25 @@
     [External]
     PROCEDURE InitQtyToShip@15();
     BEGIN
+      OnBeforeInitQtyToShip(Rec);
+
       "Qty. to Handle (Base)" := "Quantity (Base)" - "Quantity Handled (Base)";
       "Qty. to Handle" := CalcQty("Qty. to Handle (Base)");
 
       InitQtyToInvoice;
+
+      OnAfterInitQtyToShip(Rec);
     END;
 
     [External]
     PROCEDURE InitQtyToInvoice@13();
     BEGIN
+      OnBeforeInitQtyToInvoice(Rec);
+
       "Qty. to Invoice (Base)" := "Quantity Handled (Base)" + "Qty. to Handle (Base)" - "Quantity Invoiced (Base)";
       "Qty. to Invoice" := CalcQty("Qty. to Invoice (Base)");
+
+      OnAfterInitQtyToInvoice(Rec);
     END;
 
     [External]
@@ -625,7 +636,7 @@
           END;
       END;
 
-      OnAfterInitFromTransLine(Rec,TransLine);
+      OnAfterInitFromTransLine(Rec,TransLine,Direction);
     END;
 
     LOCAL PROCEDURE CheckSerialNoQty@1();
@@ -674,6 +685,7 @@
           TrackingSpecification.InitQtyToShip;
           TrackingSpecification.Correction := FALSE;
           TrackingSpecification."Quantity actual Handled (Base)" := 0;
+          OnBeforeUpdateTrackingSpecification(Rec,TrackingSpecification);
           IF "Buffer Status" = "Buffer Status"::MODIFY THEN
             TrackingSpecification.MODIFY
           ELSE
@@ -746,7 +758,7 @@
     END;
 
     [External]
-    PROCEDURE SetItemData@29(ItemNo@1000 : Code[20];ItemDescription@1001 : Text[50];LocationCode@1002 : Code[10];VariantCode@1003 : Code[10];BinCode@1005 : Code[20];QtyPerUoM@1004 : Decimal);
+    PROCEDURE SetItemData@29(ItemNo@1000 : Code[20];ItemDescription@1001 : Text[100];LocationCode@1002 : Code[10];VariantCode@1003 : Code[10];BinCode@1005 : Code[20];QtyPerUoM@1004 : Decimal);
     BEGIN
       "Item No." := ItemNo;
       Description := ItemDescription;
@@ -971,8 +983,8 @@
 
     LOCAL PROCEDURE GetUndefinedLots@10(VAR ReservationEntry@1000 : Record 337;Handle@1004 : Boolean;Invoice@1005 : Boolean;VAR LotsToHandleUndefined@1006 : Boolean;VAR LotsToInvoiceUndefined@1007 : Boolean);
     VAR
-      HandleLot@1003 : Code[20];
-      InvoiceLot@1002 : Code[20];
+      HandleLotNo@1003 : Code[50];
+      InvoiceLotNo@1002 : Code[50];
       StopLoop@1008 : Boolean;
     BEGIN
       LotsToHandleUndefined := FALSE;
@@ -981,12 +993,12 @@
         EXIT;
       REPEAT
         IF Handle THEN BEGIN
-          CheckLot(ReservationEntry."Qty. to Handle (Base)",ReservationEntry."Lot No.",HandleLot,LotsToHandleUndefined);
+          CheckLot(ReservationEntry."Qty. to Handle (Base)",ReservationEntry."Lot No.",HandleLotNo,LotsToHandleUndefined);
           IF LotsToHandleUndefined AND NOT Invoice THEN
             StopLoop := TRUE;
         END;
         IF Invoice THEN BEGIN
-          CheckLot(ReservationEntry."Qty. to Invoice (Base)",ReservationEntry."Lot No.",InvoiceLot,LotsToInvoiceUndefined);
+          CheckLot(ReservationEntry."Qty. to Invoice (Base)",ReservationEntry."Lot No.",InvoiceLotNo,LotsToInvoiceUndefined);
           IF LotsToInvoiceUndefined AND NOT Handle THEN
             StopLoop := TRUE;
         END;
@@ -995,15 +1007,15 @@
       UNTIL StopLoop OR (ReservationEntry.NEXT = 0);
     END;
 
-    LOCAL PROCEDURE CheckLot@16(ReservQty@1000 : Decimal;ReservLot@1003 : Code[50];VAR Lot@1001 : Code[50];VAR Undefined@1002 : Boolean);
+    LOCAL PROCEDURE CheckLot@16(ReservQty@1000 : Decimal;ReservLotNo@1003 : Code[50];VAR LotNo@1001 : Code[50];VAR Undefined@1002 : Boolean);
     BEGIN
       Undefined := FALSE;
       IF ReservQty = 0 THEN
         EXIT;
-      IF Lot = '' THEN
-        Lot := ReservLot
+      IF LotNo = '' THEN
+        LotNo := ReservLotNo
       ELSE
-        IF ReservLot <> Lot THEN
+        IF ReservLotNo <> LotNo THEN
           Undefined := TRUE;
     END;
 
@@ -1087,7 +1099,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterInitFromTransLine@57(VAR TrackingSpecification@1000 : Record 336;TransferLine@1001 : Record 5741);
+    LOCAL PROCEDURE OnAfterInitFromTransLine@57(VAR TrackingSpecification@1000 : Record 336;TransferLine@1001 : Record 5741;Direction@1002 : 'Outbound,Inbound');
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitQtyToInvoice@65(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitQtyToShip@63(VAR TrackingSpecification@1000 : Record 336);
     BEGIN
     END;
 
@@ -1108,6 +1130,36 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSetTrackingFilterFromTrackingSpec@59(VAR TrackingSpecification@1000 : Record 336;FromTrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterLookupApplFromItemEntrySetFilters@66(VAR ItemLedgerEntry@1000 : Record 32;TrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterValidateApplFromItemEntry@69(VAR TrackingSpecification@1000 : Record 336;ItemLedgerEntry@1001 : Record 32;IsReclassification@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitQtyToInvoice@64(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitQtyToShip@62(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateTrackingSpecification@67(VAR TrackingSpecification@1000 : Record 336;FromTrackingSpecification@1001 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateQtyToHandleOnBeforeInitQtyToInvoice@68(VAR TrackingSpecification@1000 : Record 336;xTrackingSpecification@1001 : Record 336;CallingFieldNo@1002 : Integer);
     BEGIN
     END;
 

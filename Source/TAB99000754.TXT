@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,7 @@
              END;
 
     OnRename=BEGIN
+               DimMgt.RenameDefaultDim(DATABASE::"Work Center",xRec."No.","No.");
                "Last Date Modified" := TODAY;
              END;
 
@@ -87,7 +88,7 @@
                                                               ENU=Search Name] }
     { 5   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
                                                               ENU=Name 2] }
-    { 6   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+    { 6   ;   ;Address             ;Text100       ;CaptionML=[DEU=Adresse;
                                                               ENU=Address] }
     { 7   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
                                                               ENU=Address 2] }
@@ -96,6 +97,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -106,6 +111,10 @@
                                                    OnValidate=BEGIN
                                                                 PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
                                                               END;
+
+                                                   OnLookup=BEGIN
+                                                              PostCode.LookupPostCode(City,"Post Code",County,"Country/Region Code");
+                                                            END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
@@ -181,6 +190,7 @@
                                                                     ProdOrderCapNeedEntry.MODIFY;
                                                                   UNTIL ProdOrderCapNeedEntry.NEXT = 0;
 
+                                                                OnValidateWorkCenterGroupCodeBeforeModify(Rec,xRec);
                                                                 MODIFY;
 
                                                                 RtngLine.SETCURRENTKEY("Work Center No.");
@@ -328,11 +338,11 @@
                                                               ENU=Minimum Efficiency];
                                                    DecimalPlaces=0:5;
                                                    MinValue=0 }
-    { 35  ;   ;Calendar Rounding Precision;Decimal;InitValue=0,0001;
+    { 35  ;   ;Calendar Rounding Precision;Decimal;InitValue=0,00001;
                                                    CaptionML=[DEU=Kalenderrundungsgenauigkeit;
                                                               ENU=Calendar Rounding Precision];
                                                    DecimalPlaces=0:5;
-                                                   MinValue=0,0001;
+                                                   MinValue=0,00001;
                                                    NotBlank=Yes }
     { 36  ;   ;Simulation Type     ;Option        ;CaptionML=[DEU=Simulationsart;
                                                               ENU=Simulation Type];
@@ -424,6 +434,10 @@
                                                               ENU=County];
                                                    CaptionClass='5,1,' + "Country/Region Code" }
     { 84  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   OnValidate=BEGIN
+                                                                PostCode.CheckClearPostCodeCityCounty(City,"Post Code",County,"Country/Region Code",xRec."Country/Region Code");
+                                                              END;
+
                                                    CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
     { 7300;   ;Location Code       ;Code10        ;TableRelation=Location.Code WHERE (Use As In-Transit=CONST(No),
@@ -623,6 +637,11 @@
         FlushingMethod::Backward:
           EXIT("Open Shop Floor Bin Code");
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateWorkCenterGroupCodeBeforeModify@3(VAR WorkCenter@1000 : Record 99000754;VAR xWorkCenter@1001 : Record 99000754);
+    BEGIN
     END;
 
     BEGIN

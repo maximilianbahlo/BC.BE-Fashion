@@ -2,13 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
+    ReplicateData=No;
     CaptionML=[DEU=Status der unterstützten Mandanteneinrichtung;
                ENU=Assisted Company Setup Status];
   }
@@ -48,10 +49,13 @@
     [External]
     PROCEDURE GetCompanySetupStatus@5(Name@1000 : Text[30]) SetupStatus : Integer;
     BEGIN
-      IF GET(Name) THEN
-        OnGetCompanySetupStatus("Company Name",SetupStatus);
+      IF "Company Name" <> Name THEN
+        IF NOT GET(Name) THEN
+          EXIT(0);
+      OnGetCompanySetupStatus("Company Name",SetupStatus);
     END;
 
+    [External]
     PROCEDURE DrillDownSetupStatus@6(Name@1000 : Text[30]);
     BEGIN
       IF GET(Name) THEN
@@ -91,6 +95,23 @@
     [Integration]
     LOCAL PROCEDURE OnSetupStatusDrillDown@4(Name@1000 : Text[30]);
     BEGIN
+    END;
+
+    [External]
+    PROCEDURE CopySaaSCompanySetupStatus@8(CompanyNameFrom@1001 : Text[30];CompanyNameTo@1003 : Text[30]);
+    VAR
+      AssistedCompanySetupStatus@1000 : Record 1802;
+      PermissionManager@1002 : Codeunit 9002;
+      RefSetupStatus@1004 : ' ,Completed,In Progress,Error,Missing Permission';
+    BEGIN
+      IF NOT PermissionManager.SoftwareAsAService THEN
+        EXIT;
+
+      IF AssistedCompanySetupStatus.GetCompanySetupStatus(CompanyNameFrom) = RefSetupStatus::Completed THEN BEGIN
+        AssistedCompanySetupStatus.INIT;
+        AssistedCompanySetupStatus."Company Name" := CompanyNameTo;
+        IF AssistedCompanySetupStatus.INSERT THEN;
+      END;
     END;
 
     BEGIN

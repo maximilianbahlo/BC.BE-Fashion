@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -87,7 +87,7 @@
                 CaptionML=[DEU=Beschreibung;
                            ENU=Description];
                 ToolTipML=[DEU=Gibt eine Beschreibung der Zahlungsform an.;
-                           ENU=Specifies a a description of the payment method.];
+                           ENU=Specifies a description of the payment method.];
                 ApplicationArea=#Basic,#Suite,#Invoicing;
                 SourceExpr=PaymentMethodDescription }
 
@@ -102,6 +102,7 @@
       MustSpecifyCodeErr@1007 : TextConst 'DEU=Geben Sie einen Kurznamen für diese Zahlungsform ein.;ENU=You must specify a short name for this payment method.';
       NewPaymentMethodTxt@1002 : TextConst 'DEU=Neue Zahlungsform.;ENU=New payment method.';
 
+    [External]
     PROCEDURE SetPaymentMethod@1(NewPaymentMethod@1000 : Record 289);
     BEGIN
       PaymentMethod := NewPaymentMethod;

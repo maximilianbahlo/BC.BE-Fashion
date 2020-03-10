@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -83,9 +83,15 @@
     END;
 
     [External]
-    PROCEDURE SetTempGenericChart@4(VAR TempGenericChartSetup2@1000 : TEMPORARY Record 9180);
+    PROCEDURE SetTempGenericChart@4(GenericChartSetup2@1000 : Record 9180);
     BEGIN
-      TempGenericChartSetup := TempGenericChartSetup2;
+      TempGenericChartSetup := GenericChartSetup2;
+    END;
+
+    [External]
+    PROCEDURE GetTempGenericChart@3(VAR GenericChartSetup2@1000 : Record 9180);
+    BEGIN
+      GenericChartSetup2 := TempGenericChartSetup;
     END;
 
     BEGIN

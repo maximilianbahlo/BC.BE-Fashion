@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -500,18 +500,8 @@
         FiscalYearStartDate := AccountingPeriodMgt.GetPeriodStartingDate;
 
         GLReg.LOCKTABLE;
-        IF GLReg.FINDLAST THEN
-          GLReg."No." := GLReg."No." + 1
-        ELSE
-          GLReg."No." := 1;
-        GLReg.INIT;
-        GLReg."From Entry No." := NextEntryNo;
-        GLReg."From VAT Entry No." := 0;
-        GLReg."To VAT Entry No." := 0;
-        GLReg."Creation Date" := TODAY;
-        GLReg."Source Code" := SourceCodeSetup."Adjust Add. Reporting Currency";
-        GLReg."Journal Batch Name" := '';
-        GLReg."User ID" := USERID;
+        IF GLReg.FINDLAST THEN;
+        GLReg.Initialize(GLReg."No." + 1,0,0,SourceCodeSetup."Adjust Add. Reporting Currency",JnlBatchName,'');
       END ELSE
         NextEntryNo := NextEntryNo + 1;
 
@@ -555,6 +545,7 @@
       GLReg."To Entry No." := GLEntry2."Entry No.";
     END;
 
+    [External]
     PROCEDURE InitializeRequest@4(NewDocumentNo@1000 : Code[20];NewRetainedEarningsGLAccNo@1001 : Code[20]);
     BEGIN
       DocumentNo := NewDocumentNo;

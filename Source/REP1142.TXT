@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -310,11 +310,13 @@
         CostType.Type <> CostType.Type::"Cost Type",FALSE,'',TempExcelBuffer."Cell Type"::Text);
     END;
 
+    [External]
     PROCEDURE SetParameters@4(NewRoundingFactor@1000 : 'None,1,1000,1000000');
     BEGIN
       RoundingFactor := NewRoundingFactor;
     END;
 
+    [External]
     PROCEDURE SetFileNameSilent@7(NewFileName@1000 : Text);
     BEGIN
       ServerFileName := NewFileName;

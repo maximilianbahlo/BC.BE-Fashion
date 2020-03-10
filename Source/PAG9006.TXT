@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.11.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -45,54 +45,7 @@
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 9305;
                       RunPageView=WHERE(Completely Shipped=CONST(Yes),
-                                        Invoice=CONST(No)) }
-      { 25      ;1   ;Action    ;
-                      CaptionML=[DEU=Verkaufsaufträge - Microsoft Dynamics 365 for Sales;
-                                 ENU=Sales Orders - Microsoft Dynamics 365 for Sales];
-                      ToolTipML=[DEU=Zeigt Verkaufsaufträge in Dynamics 365 for Sales an, die an Verkaufsaufträge in Business Central gekoppelt sind.;
-                                 ENU=View sales orders in Dynamics 365 for Sales that are coupled with sales orders in Business Central.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 5353;
-                      RunPageView=WHERE(StateCode=FILTER(Submitted),
-                                        LastBackofficeSubmit=FILTER('')) }
-      { 11      ;1   ;Action    ;
-                      CaptionML=[DEU=Verkaufsangebote;
-                                 ENU=Sales Quotes];
-                      ToolTipML=[DEU=Debitoren Angebote machen, bestimmte Produkte zu bestimmten Liefer- und Zahlungsbedingungen zu verkaufen. Während der Verhandlung mit einem Debitor können Sie das Verkaufsangebot je nach Bedarf ändern und neu senden. Wenn der Debitor das Angebot akzeptiert, wandeln Sie das Verkaufsangebot in eine Verkaufsrechnung oder einen Verkaufsauftrag um, in der/dem Sie den Verkauf abwickeln.;
-                                 ENU=Make offers to customers to sell certain products on certain delivery and payment terms. While you negotiate with a customer, you can change and resend the sales quote as much as needed. When the customer accepts the offer, you convert the sales quote to a sales invoice or a sales order in which you process the sale.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9300;
-                      Image=Quote }
-      { 49      ;1   ;Action    ;
-                      CaptionML=[DEU=Rahmenaufträge;
-                                 ENU=Blanket Sales Orders];
-                      ToolTipML=[DEU=Nutzen Sie Rahmenaufträge als Gerüst für eine langfristige Vereinbarung zwischen Ihnen und Ihren Debitoren, um größere Mengen zu verkaufen, die über einen längeren Zeitraum in mehreren kleineren Lieferungen bereitgestellt werden. Rahmenaufträge decken häufig nur einen bestimmten Artikel ab, für den bestimmte Liefertermine vorgegeben sind. Der Hauptgrund für die Verwendung eines Rahmenauftrags anstelle eines Verkaufsauftrags besteht darin, dass die in einen Rahmenauftrag eingegebenen Mengen keinen Einfluss auf die Artikelverfügbarkeit haben und daher als Arbeitsvorlage für die Überwachung und Planung verwendet werden können.;
-                                 ENU=Use blanket sales orders as a framework for a long-term agreement between you and your customers to sell large quantities that are to be delivered in several smaller shipments over a certain period of time. Blanket orders often cover only one item with predetermined delivery dates. The main reason for using a blanket order rather than a sales order is that quantities entered on a blanket order do not affect item availability and thus can be used as a worksheet for monitoring, forecasting, and planning purposes..];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 9303 }
-      { 50      ;1   ;Action    ;
-                      CaptionML=[DEU=Verkaufsrechnungen;
-                                 ENU=Sales Invoices];
-                      ToolTipML=[DEU=Ihre Verkäufe bei Debitoren registrieren und sie gemäß den Liefer- und Zahlungsbedingungen durch Senden eines Verkaufsrechnungsbelegs zur Zahlung auffordern. Beim Buchen einer Verkaufsrechnung wird die Lieferung registriert und ein offener Posten im Debitorenkonto erfasst, der bei Zahlungseingang geschlossen wird. Zur Verwaltung des Lieferprozesses verwenden Sie Verkaufsaufträge mit integrierten Verkaufsrechnungen.;
-                                 ENU=Register your sales to customers and invite them to pay according to the delivery and payment terms by sending them a sales invoice document. Posting a sales invoice registers shipment and records an open receivable entry on the customer's account, which will be closed when payment is received. To manage the shipment process, use sales orders, in which sales invoicing is integrated.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9301;
-                      Image=Invoice }
-      { 52      ;1   ;Action    ;
-                      CaptionML=[DEU=Verkaufsgutschriften;
-                                 ENU=Sales Credit Memos];
-                      ToolTipML=[DEU=Die betroffenen Finanztransaktionen zurücksetzen, wenn Ihre Debitoren einen Einkauf oder eine Reklamation bzw. beschädigte Artikel stornieren möchten, die Sie an sie gesendet haben und eine Zahlung dafür erhalten haben. Um die richtigen Informationen einzubeziehen, können Sie die Verkaufsgutschrift aus der dazugehörenden gebuchten Verkaufsrechnung oder eine neue Verkaufsgutschrift mit kopierten Rechnungsinformationen erstellen. Falls Sie mehr Kontrolle über den Verkaufsreklamationsprozess benötigen, wie etwa Logistikbelege für die physische Abwicklung, verwenden Sie Verkaufsreklamationen mit integrierten Verkaufsgutschriften. Hinweis: Falls ein fehlerhafter Verkauf noch nicht bezahlt wurde, können Sie die gebuchte Einkaufsrechnung einfach stornieren, um die Finanztransaktion automatisch zurückzusetzen.;
-                                 ENU=Revert the financial transactions involved when your customers want to cancel a purchase or return incorrect or damaged items that you sent to them and received payment for. To include the correct information, you can create the sales credit memo from the related posted sales invoice or you can create a new sales credit memo with copied invoice information. If you need more control of the sales return process, such as warehouse documents for the physical handling, use sales return orders, in which sales credit memos are integrated. Note: If an erroneous sale has not been paid yet, you can simply cancel the posted sales invoice to automatically revert the financial transaction.];
-                      ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 9302 }
-      { 51      ;1   ;Action    ;
-                      CaptionML=[DEU=Verkaufsreklamationen;
-                                 ENU=Sales Return Orders];
-                      ToolTipML=[DEU=Debitoren für fehlerhafte oder beschädigte Artikel entschädigen, die Sie an sie gesendet haben und für die Sie eine Zahlung erhalten haben. Verkaufsreklamationen ermöglichen den Empfang von Artikeln aus mehreren Verkaufsbelegen mit einer Verkaufsreklamation, das automatische Erstellen dazugehörender Verkaufsgutschriften oder anderer reklamationsbezogener Belege, wie etwa eines Wiederbeschaffungsauftrags, sowie das Unterstützen von Logistikbelegen für den Artikeldurchlauf. Hinweis: Falls ein fehlerhafter Verkauf noch nicht bezahlt wurde, können Sie die gebuchte Verkaufsrechnung einfach stornieren, um die Finanztransaktion automatisch zurückzusetzen.;
-                                 ENU=Compensate your customers for incorrect or damaged items that you sent to them and received payment for. Sales return orders enable you to receive items from multiple sales documents with one sales return, automatically create related sales credit memos or other return-related documents, such as a replacement sales order, and support warehouse documents for the item handling. Note: If an erroneous sale has not been paid yet, you can simply cancel the posted sales invoice to automatically revert the financial transaction.];
-                      ApplicationArea=#SalesReturnOrder;
-                      RunObject=Page 9304;
-                      Image=ReturnOrder }
+                                        Shipped Not Invoiced=CONST(Yes)) }
       { 23      ;1   ;Action    ;
                       CaptionML=[DEU=Artikel;
                                  ENU=Items];
@@ -182,6 +135,15 @@
                       RunObject=Page 9305;
                       Promoted=Yes;
                       PromotedCategory=Process }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsaufträge - Microsoft Dynamics 365 for Sales;
+                                 ENU=Sales Orders - Microsoft Dynamics 365 for Sales];
+                      ToolTipML=[DEU=Zeigt Verkaufsaufträge in Dynamics 365 for Sales an, die an Verkaufsaufträge in Business Central gekoppelt sind.;
+                                 ENU=View sales orders in Dynamics 365 for Sales that are coupled with sales orders in Business Central.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 5353;
+                      RunPageView=WHERE(StateCode=FILTER(Submitted),
+                                        LastBackofficeSubmit=FILTER('')) }
       { 69      ;2   ;Action    ;
                       CaptionML=[DEU=Rahmenaufträge;
                                  ENU=Blanket Sales Orders];
@@ -586,63 +548,174 @@
                                  ENU=Opens the list of issued finance charge memos.];
                       ApplicationArea=#Basic,#Suite;
                       RunObject=Page 452 }
-      { 57      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Self-Service;
-                                 ENU=Self-Service];
-                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeitnachweise und Zuweisungen.;
-                                 ENU=Manage your time sheets and assignments.];
-                      Image=HumanResources }
-      { 24      ;2   ;Action    ;
-                      CaptionML=[DEU=Arbeitszeitnachweise;
-                                 ENU=Time Sheets];
-                      ToolTipML=[DEU=Öffnet die Liste der Arbeitszeitnachweise Ihrer Ressourcen. Arbeitszeitnachweise ermöglichen den Ressourcen, die Zeit zu erfassen. Falls eine Genehmigung erforderlich ist, können Arbeitszeitnachweisposten bei Genehmigung im entsprechenden Projekt Buch.-Blatt oder Ressourcen Buch.-Blatt als Teil der Berichterstellung zum Projektfortschritt gebucht werden. Um Einrichtungszeit zu sparen und die Korrektheit der Daten zu gewährleisten, können Sie Projektplanzeilen in Arbeitszeitnachweise kopieren.;
-                                 ENU=Open the list of your resources' time sheets. Time sheets enable resources to register time. When approved, if approval is required, time sheet entries can be posted to the relevant job journal or resource journal as part of project progress reporting. To save setup time and to ensure data correctness, you can copy job planning lines into time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      Gesture=None }
-      { 60      ;2   ;Action    ;
-                      Name=Page Time Sheet List Open;
-                      CaptionML=[DEU=Öffnen;
-                                 ENU=Open];
-                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
-                                 ENU=Open the card for the selected record.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Open Exists=CONST(Yes)) }
-      { 59      ;2   ;Action    ;
-                      Name=Page Time Sheet List Submitted;
-                      CaptionML=[DEU=Übermittelt;
-                                 ENU=Submitted];
-                      ToolTipML=[DEU=Öffnet die Liste der übermittelten Arbeitszeitnachweise.;
-                                 ENU=Open the list of submitted time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Submitted Exists=CONST(Yes)) }
-      { 58      ;2   ;Action    ;
-                      Name=Page Time Sheet List Rejected;
-                      CaptionML=[DEU=Abgelehnt;
-                                 ENU=Rejected];
-                      ToolTipML=[DEU=Öffnet die Liste der abgelehnten Arbeitszeitnachweise.;
-                                 ENU=Open the list of rejected time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Rejected Exists=CONST(Yes)) }
-      { 56      ;2   ;Action    ;
-                      Name=Page Time Sheet List Approved;
-                      CaptionML=[DEU=Genehmigt;
-                                 ENU=Approved];
-                      ToolTipML=[DEU=Öffnet die Liste der genehmigten Arbeitszeitnachweise.;
-                                 ENU=Open the list of approved time sheets.];
-                      ApplicationArea=#Suite;
-                      RunObject=Page 951;
-                      RunPageView=WHERE(Approved Exists=CONST(Yes)) }
-      { 92      ;2   ;Action    ;
-                      CaptionML=[DEU=Benutzeraufgaben;
-                                 ENU=User Tasks];
-                      ToolTipML=[DEU=Aufgaben erstellen, die Sie an die zu erledigende Arbeit erinnern. Sie können Aufgaben für sich selbst erstellen, aber auch Aufgaben anderen Benutzern zuweisen oder eine Aufgabe von jemand anderem in Ihrem Unternehmen zugewiesen bekommen.;
-                                 ENU=Create tasks to remind you of work to be done. You can create tasks for yourself, but you can also assign tasks to others or be assigned a task by someone else in your organization.];
+      { 109     ;1   ;ActionGroup;
+                      Name=SetupAndExtensions;
+                      CaptionML=[DEU=Einrichtung und Erweiterungen;
+                                 ENU=Setup & Extensions];
+                      ToolTipML=[DEU=Übersicht über und Änderung von System- und Anwendungseinstellungen sowie Verwaltung von Erweiterungen und Diensten;
+                                 ENU=Overview and change system and application settings, and manage extensions and services];
+                      Image=Setup }
+      { 108     ;2   ;Action    ;
+                      CaptionML=[DEU=Unterstützte Einrichtung;
+                                 ENU=Assisted Setup];
+                      ToolTipML=[DEU=Richtet wichtige Funktionen wie Verkaufssteuer, Senden von Belegen als E-Mail und Genehmigungsworkflow mittels Durchlaufen einiger Seiten als Leitfaden zu den Informationen ein.;
+                                 ENU=Set up core functionality such as sales tax, sending documents as email, and approval workflow by running through a few pages that guide you through the information.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 1170 }
+                      RunObject=Page 1801;
+                      Image=QuestionaireSetup }
+      { 107     ;2   ;Action    ;
+                      Name=Manual Setup;
+                      CaptionML=[DEU=Manuelle Einrichtung;
+                                 ENU=Manual Setup];
+                      ToolTipML=[DEU=Definieren Sie Ihre Unternehmensrichtlinien für Unternehmensabteilungen und für allgemeine Aktivitäten, indem Sie die Einrichtungsfenster manuell ausfüllen.;
+                                 ENU=Define your company policies for business departments and for general activities by filling setup windows manually.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875 }
+      { 106     ;2   ;Action    ;
+                      Name=General;
+                      CaptionML=[DEU=Allgemein;
+                                 ENU=General];
+                      ToolTipML=[DEU="Ihre offiziellen Unternehmensinformationen ausfüllen und allgemeine Codes und Informationen definieren, die in den ganzen Unternehmensfunktionen verwendet werden, wie etwa Währungen und Sprachen. ";
+                                 ENU="Fill in your official company information, and define general codes and information that is used across the business functionality, such as currencies and languages. "];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(General)) }
+      { 105     ;2   ;Action    ;
+                      Name=Finance;
+                      CaptionML=[DEU=Finanzen;
+                                 ENU=Finance];
+                      ToolTipML=[DEU=Ihre allgemeinen Buchhaltungsrichtlinien definieren, z. B. den zulässigen Buchungszeitraum und die Verarbeitung der Zahlungen. Ihre Standarddimensionen für die Finanzanalyse einrichten.;
+                                 ENU=Define your general accounting policies, such as the allowed posting period and how payments are processed. Set up your default dimensions for financial analysis.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Finance)) }
+      { 92      ;2   ;Action    ;
+                      Name=Sales;
+                      CaptionML=[DEU=Verkauf;
+                                 ENU=Sales];
+                      ToolTipML=[DEU=Ihre allgemeinen Richtlinien für die Fakturierung von Verkäufen und Reklamationen definieren, wann etwa Kreditlimit- und Lagerbestandswarnungen angezeigt und wie Verkaufsrabatte gebucht werden sollen. Ihre Nummernserie zum Erstellen von Debitoren und verschiedenen Verkaufsbelegen einrichten.;
+                                 ENU=Define your general policies for sales invoicing and returns, such as when to show credit and stockout warnings and how to post sales discounts. Set up your number series for creating customers and different sales documents.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Sales)) }
+      { 60      ;2   ;Action    ;
+                      Name=Purchasing;
+                      CaptionML=[DEU=Einkauf;
+                                 ENU=Purchasing];
+                      ToolTipML=[DEU=Ihre allgemeinen Richtlinien für die Fakturierung von Einkäufen und Reklamationen definieren, ob etwa Kreditorenrechnungsnummern angezeigt und wie Einkaufsrabatte gebucht werden sollen. Ihre Nummernserie zum Erstellen von Kreditoren und verschiedenen Einkaufsbelegen einrichten.;
+                                 ENU=Define your general policies for purchase invoicing and returns, such as whether to require vendor invoice numbers and how to post purchase discounts. Set up your number series for creating vendors and different purchase documents.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Purchasing)) }
+      { 59      ;2   ;Action    ;
+                      Name=Jobs;
+                      CaptionML=[DEU=Projekte;
+                                 ENU=Jobs];
+                      ToolTipML=[DEU=Eine Projektaktivität definieren, indem eine in zwei Ebenen strukturierte Projektkarte mit integrierten Projektaufgaben und Projektplanzeilen erstellt wird. Mit einer Projektaufgabe können Sie Projektplanungszeilen einrichten und den Verbrauch für das Projekt buchen. Die Projektplanzeilen geben den genauen Verbrauch von Ressourcen, Artikeln und verschiedenen Aufwandssachposten an.;
+                                 ENU=Define a project activity by creating a job card with integrated job tasks and job planning lines, structured in two layers. The job task enables you to set up job planning lines and to post consumption to the job. The job planning lines specify the detailed use of resources, items, and various general ledger expenses.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Jobs)) }
+      { 58      ;2   ;Action    ;
+                      Name=Fixed Assets;
+                      CaptionML=[DEU=Anlagen;
+                                 ENU=Fixed Assets];
+                      ToolTipML=[DEU=Verwaltet die periodischen Abschreibungen Ihrer Maschinen, erfasst Ihre Wartungskosten, verwaltet Versicherungspolicen im Zusammenhang mit Anlagen, und überwacht Anlagenstatistiken.;
+                                 ENU=Manage periodic depreciation of your machinery or machines, keep track of your maintenance costs, manage insurance policies related to fixed assets, and monitor fixed asset statistics.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Fixed Assets)) }
+      { 57      ;2   ;Action    ;
+                      Name=HR;
+                      CaptionML=[DEU=PW;
+                                 ENU=HR];
+                      ToolTipML=[DEU=Die Nummernserien zum Erstellen neuer Mitarbeiterkarten einrichten und festlegen, ob die Beschäftigungszeit nach Tagen oder Stunden gemessen wird.;
+                                 ENU=Set up number series for creating new employee cards and define if employment time is measured by days or hours.];
+                      ApplicationArea=#BasicHR;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(HR)) }
+      { 56      ;2   ;Action    ;
+                      Name=Inventory;
+                      CaptionML=[DEU=Lagerbest.;
+                                 ENU=Inventory];
+                      ToolTipML=[DEU=Ihre allgemeinen Lagerrichtlinien definieren, z. B. ob negativer Bestand zugelassen ist und wie Artikelkosten gebucht und reguliert werden sollen. Ihre Nummernserie zum Erstellen neuer Lagerartikel oder Dienste einrichten.;
+                                 ENU=Define your general inventory policies, such as whether to allow negative inventory and how to post and adjust item costs. Set up your number series for creating new inventory items or services.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Inventory)) }
+      { 52      ;2   ;Action    ;
+                      Name=Service;
+                      CaptionML=[DEU=Service;
+                                 ENU=Service];
+                      ToolTipML=[DEU=Unternehmensrichtlinien für die Serviceverwaltung konfigurieren.;
+                                 ENU=Configure your company policies for service management.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Service)) }
+      { 51      ;2   ;Action    ;
+                      Name=System;
+                      CaptionML=[DEU=System;
+                                 ENU=System];
+                      ToolTipML=[DEU=System;
+                                 ENU=System];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(System)) }
+      { 50      ;2   ;Action    ;
+                      Name=Relationship Management;
+                      CaptionML=[DEU=Marketing & Vertrieb;
+                                 ENU=Relationship Management];
+                      ToolTipML=[DEU=Geschäftsbeziehungen einrichten, Verkaufsprozesse, Kampagnen und Interaktionen konfigurieren und Codes für verschiedene Marketingkommunikationen definieren.;
+                                 ENU=Set up business relations, configure sales cycles, campaigns, and interactions, and define codes for various marketing communication.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Relationship Mngt)) }
+      { 49      ;2   ;Action    ;
+                      Name=Intercompany;
+                      CaptionML=[DEU=Intercompany;
+                                 ENU=Intercompany];
+                      ToolTipML=[DEU=IC-Prozesse konfigurieren, wie etwa Posteingang und Ausgang für Geschäftsbelege, die innerhalb Ihres Konzerns ausgetauscht werden.;
+                                 ENU=Configure intercompany processes, such as the inbox and outbox for business documents exchanged within your group.];
+                      ApplicationArea=#Intercompany;
+                      RunObject=Page 1875;
+                      RunPageView=SORTING(Name)
+                                  WHERE(Area=FILTER(Intercompany)) }
+      { 24      ;2   ;Action    ;
+                      CaptionML=[DEU=Dienstverbindungen;
+                                 ENU=Service Connections];
+                      ToolTipML=[DEU=Aktiviert und konfiguriert externe Dienste, wie Wechselkursaktualisierungen, Microsoft Social Engagement und elektronische Bankintegration.;
+                                 ENU=Enable and configure external services, such as exchange rate updates, Microsoft Social Engagement, and electronic bank integration.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1279;
+                      Image=ServiceTasks }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Erweiterungen;
+                                 ENU=Extensions];
+                      ToolTipML=[DEU=Installiert Erweiterungen für Funktionen des Systems.;
+                                 ENU=Install Extensions for greater functionality of the system.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 2500;
+                      Image=NonStockItemSetup }
+      { 110     ;2   ;Action    ;
+                      CaptionML=[DEU=Workflows;
+                                 ENU=Workflows];
+                      ToolTipML=[DEU=Workflows einrichten oder aktivieren, die Geschäftsprozessaufgaben verbinden, die von verschiedenen Benutzern durchgeführt werden. Systemaufgaben, wie etwa automatisches Buchen, können als Schritte entweder vor oder nach Benutzeraufgaben in Workflows eingefügt werden. Das Anfordern und Gewähren von Genehmigungen zum Erstellen neuer Datensätze sind typische Workflowschritte.;
+                                 ENU=Set up or enable workflows that connect business-process tasks performed by different users. System tasks, such as automatic posting, can be included as steps in workflows, preceded or followed by user tasks. Requesting and granting approval to create new records are typical workflow steps.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1500;
+                      Promoted=Yes;
+                      PromotedCategory=Process }
       { 16      ;0   ;ActionContainer;
                       ActionContainerType=NewDocumentItems }
       { 18      ;1   ;Action    ;
@@ -828,14 +901,14 @@
                 PagePartID=Page9060;
                 PartType=Page }
 
-    { 14  ;1   ;Part      ;
-                ApplicationArea=#Suite;
-                PagePartID=Page9042;
-                PartType=Page }
-
     { 1907692008;1;Part   ;
                 ApplicationArea=#Basic,#Suite;
                 PagePartID=Page9150;
+                PartType=Page }
+
+    { 14  ;1   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9042;
                 PartType=Page }
 
     { 13  ;1   ;Part      ;

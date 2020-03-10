@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -128,10 +128,10 @@
       TempInfoExcelBuf@1036 : TEMPORARY Record 370;
       FileManagement@1045 : Codeunit 419;
       OpenXMLManagement@1000 : Codeunit 6223;
-      XlWrkBkWriter@1022 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
-      XlWrkBkReader@1023 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
-      XlWrkShtWriter@1024 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
-      XlWrkShtReader@1043 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";
+      XlWrkBkWriter@1022 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookWriter";
+      XlWrkBkReader@1023 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorkbookReader";
+      XlWrkShtWriter@1024 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetWriter";
+      XlWrkShtReader@1043 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.WorksheetReader";
       StringBld@1011 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.StringBuilder";
       RangeStartXlRow@1034 : Text[30];
       RangeStartXlCol@1033 : Text[30];
@@ -166,6 +166,7 @@
       CreateBook('',SheetName);
     END;
 
+    [Internal]
     PROCEDURE CreateBook@1(FileName@1001 : Text;SheetName@1000 : Text);
     BEGIN
       IF SheetName = '' THEN
@@ -190,6 +191,7 @@
       OpenXMLManagement.SetupWorksheetHelper(XlWrkBkWriter);
     END;
 
+    [Internal]
     PROCEDURE OpenBook@2(FileName@1000 : Text;SheetName@1001 : Text);
     BEGIN
       IF FileName = '' THEN
@@ -230,11 +232,13 @@
       END;
     END;
 
+    [Internal]
     PROCEDURE UpdateBook@5(FileName@1000 : Text;SheetName@1001 : Text);
     BEGIN
       UpdateBookExcel(FileName,SheetName,TRUE);
     END;
 
+    [Internal]
     PROCEDURE UpdateBookExcel@48(FileName@1001 : Text;SheetName@1000 : Text;PreserveDataOnUpdate@1002 : Boolean);
     BEGIN
       IF FileName = '' THEN
@@ -258,6 +262,14 @@
         CloseBook;
         ERROR(Text004,SheetName);
       END;
+    END;
+
+    [External]
+    PROCEDURE UpdateBookStream@3(VAR ExcelStream@1000 : InStream;SheetName@1001 : Text;PreserveDataOnUpdate@1002 : Boolean);
+    BEGIN
+      FileNameServer := FileManagement.InstreamExportToServerFile(ExcelStream,'xlsx');
+
+      UpdateBookExcel(FileNameServer,SheetName,PreserveDataOnUpdate);
     END;
 
     [External]
@@ -288,6 +300,20 @@
         XlWrkShtWriter := XlWrkBkWriter.GetWorksheetByName(NewSheetName)
       ELSE
         XlWrkShtWriter := XlWrkBkWriter.AddWorksheet(NewSheetName);
+    END;
+
+    [External]
+    PROCEDURE SetActiveReaderSheet@59(NewSheetName@1000 : Text);
+    BEGIN
+      IF NewSheetName = '' THEN
+        EXIT;
+
+      IF XlWrkBkReader.HasWorksheet(NewSheetName) THEN
+        XlWrkShtReader := XlWrkBkReader.GetWorksheetByName(NewSheetName)
+      ELSE BEGIN
+        CloseBook;
+        ERROR(Text004,NewSheetName);
+      END;
     END;
 
     [External]
@@ -364,7 +390,7 @@
     [External]
     PROCEDURE WriteCellValue@28(ExcelBuffer@1000 : Record 370);
     VAR
-      Decorator@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator";
+      Decorator@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator";
     BEGIN
       WITH ExcelBuffer DO BEGIN
         GetCellDecorator(Bold,Italic,Underline,"Double Underline",Decorator);
@@ -392,7 +418,7 @@
     [External]
     PROCEDURE WriteCellFormula@38(ExcelBuffer@1000 : Record 370);
     VAR
-      Decorator@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator";
+      Decorator@1001 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator";
     BEGIN
       WITH ExcelBuffer DO BEGIN
         GetCellDecorator(Bold,Italic,Underline,"Double Underline",Decorator);
@@ -421,7 +447,7 @@
       EXIT(STRSUBSTNO(VmlShapeAnchorTxt,ColId,RowId - 2,ColId + 2));
     END;
 
-    LOCAL PROCEDURE GetCellDecorator@33(IsBold@1000 : Boolean;IsItalic@1001 : Boolean;IsUnderlined@1002 : Boolean;IsDoubleUnderlined@1004 : Boolean;VAR Decorator@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator");
+    LOCAL PROCEDURE GetCellDecorator@33(IsBold@1000 : Boolean;IsItalic@1001 : Boolean;IsUnderlined@1002 : Boolean;IsDoubleUnderlined@1004 : Boolean;VAR Decorator@1003 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellDecorator");
     BEGIN
       IF IsBold AND IsItalic THEN BEGIN
         IF IsDoubleUnderlined THEN BEGIN
@@ -488,6 +514,7 @@
         XlWrkShtWriter.SetColumnWidth(ColName,NewColWidth);
     END;
 
+    [Internal]
     PROCEDURE CreateRangeName@9(RangeName@1000 : Text[30];FromColumnNo@1001 : Integer;FromRowNo@1002 : Integer);
     VAR
       TempExcelBuf@1005 : TEMPORARY Record 370;
@@ -508,13 +535,22 @@
 
     [External]
     PROCEDURE ReadSheet@4();
+    BEGIN
+      ReadSheetContinous('',TRUE);
+    END;
+
+    [External]
+    PROCEDURE ReadSheetContinous@58(SheetName@1005 : Text;CloseBookOnCompletion@1000 : Boolean);
     VAR
       ExcelBufferDialogMgt@1003 : Codeunit 5370;
-      CellData@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=13.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";
+      CellData@1002 : DotNet "'Microsoft.Dynamics.Nav.OpenXml, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.OpenXml.Spreadsheet.CellData";
       Enumerator@1001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
       RowCount@1009 : Integer;
       LastUpdate@1004 : DateTime;
     BEGIN
+      // Allows reading Excel files with more than one sheet without closing and reopening file
+      IF SheetName <> '' THEN
+        SetActiveReaderSheet(SheetName);
       LastUpdate := CURRENTDATETIME;
       ExcelBufferDialogMgt.Open(Text007);
       DELETEALL;
@@ -536,13 +572,15 @@
         END;
       END;
 
-      CloseBook;
+      IF CloseBookOnCompletion THEN
+        CloseBook;
       ExcelBufferDialogMgt.Close;
     END;
 
     LOCAL PROCEDURE ParseCellValue@40(Value@1000 : Text;FormatString@1001 : Text);
     VAR
       Decimal@1004 : Decimal;
+      IsHandled@1002 : Boolean;
     BEGIN
       // The format contains only en-US number separators, this is an OpenXML standard requirement
       // The algorithm sieves the data based on formatting as follows (the steps must run in this order)
@@ -550,6 +588,11 @@
       // 2. FormatString.Contains(':') -> Time
       // 3. FormatString.ContainsOneOf('y', 'm', 'd') && FormatString.DoesNotContain('Red') -> Date
       // 4. anything else -> Decimal
+
+      IsHandled := FALSE;
+      OnBeforeParseCellValue(Rec,Value,FormatString,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       NumberFormat := COPYSTR(FormatString,1,30);
 
@@ -582,9 +625,10 @@
       "Cell Value as Text" := FORMAT(ROUND(Decimal,0.000001),0,1);
     END;
 
+    [Internal]
     PROCEDURE SelectSheetsName@6(FileName@1000 : Text) : Text[250];
     VAR
-      TempBlob@1001 : Record 99008535;
+      TempBlob@1001 : TEMPORARY Record 99008535;
       InStr@1002 : InStream;
     BEGIN
       IF FileName = '' THEN
@@ -599,37 +643,17 @@
     PROCEDURE SelectSheetsNameStream@56(FileStream@1000 : InStream) : Text[250];
     VAR
       TempNameValueBuffer@1009 : TEMPORARY Record 823;
-      SheetNames@1008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.ArrayList";
-      SheetName@1002 : Text[250];
       SelectedSheetName@1007 : Text[250];
-      i@1001 : Integer;
     BEGIN
-      XlWrkBkReader := XlWrkBkReader.Open(FileStream);
-
-      SelectedSheetName := '';
-      SheetNames := SheetNames.ArrayList(XlWrkBkReader.SheetNames);
-      IF NOT ISNULL(SheetNames) THEN BEGIN
-        FOR i := 0 TO SheetNames.Count - 1 DO BEGIN
-          SheetName := SheetNames.Item(i);
-          IF SheetName <> '' THEN BEGIN
-            TempNameValueBuffer.INIT;
-            TempNameValueBuffer.ID := i;
-            TempNameValueBuffer.Name := FORMAT(i + 1);
-            TempNameValueBuffer.Value := SheetName;
-            TempNameValueBuffer.INSERT;
-          END;
+      IF GetSheetsNameListFromStream(FileStream,TempNameValueBuffer) THEN
+        IF TempNameValueBuffer.COUNT = 1 THEN
+          SelectedSheetName := TempNameValueBuffer.Value
+        ELSE BEGIN
+          TempNameValueBuffer.FINDFIRST;
+          IF PAGE.RUNMODAL(PAGE::"Name/Value Lookup",TempNameValueBuffer) = ACTION::LookupOK THEN
+            SelectedSheetName := TempNameValueBuffer.Value;
         END;
-        IF NOT TempNameValueBuffer.ISEMPTY THEN
-          IF TempNameValueBuffer.COUNT = 1 THEN
-            SelectedSheetName := TempNameValueBuffer.Value
-          ELSE BEGIN
-            TempNameValueBuffer.FINDFIRST;
-            IF PAGE.RUNMODAL(PAGE::"Name/Value Lookup",TempNameValueBuffer) = ACTION::LookupOK THEN
-              SelectedSheetName := TempNameValueBuffer.Value;
-          END;
-      END;
 
-      CloseBook;
       EXIT(SelectedSheetName);
     END;
 
@@ -941,6 +965,7 @@
       CurrentCol := NewCurrentCol;
     END;
 
+    [Internal]
     PROCEDURE CreateValidationRule@17(Range@1000 : Code[20]);
     BEGIN
       XlWrkShtWriter.AddRangeDataValidation(
@@ -965,11 +990,13 @@
       FileManagement.DownloadHandler(FileNameServer,'','',Text034,GetFriendlyFilename);
     END;
 
+    [Internal]
     PROCEDURE DownloadAndOpenExcel@34();
     BEGIN
       OpenExcelWithName(GetFriendlyFilename);
     END;
 
+    [Internal]
     PROCEDURE OpenExcelWithName@15(FileName@1000 : Text);
     BEGIN
       IF FileName = '' THEN
@@ -1014,6 +1041,7 @@
       EXIT(FALSE);
     END;
 
+    [Internal]
     PROCEDURE CreateBookAndOpenExcel@32(FileName@1004 : Text;SheetName@1000 : Text[250];ReportHeader@1003 : Text;CompanyName2@1002 : Text;UserID2@1001 : Text);
     BEGIN
       CreateBook(FileName,SheetName);
@@ -1062,6 +1090,58 @@
       DotNetDateTime := DotNetDateTime.FromOADate(DateTimeAsOADate);
       DotNetDateTimeWithKind := DotNetDateTime.DateTime(DotNetDateTime.Ticks,DotNetDateTimeKind.Local);
       EXIT(DotNetDateTimeWithKind);
+    END;
+
+    [External]
+    PROCEDURE SaveToStream@55(VAR ResultStream@1000 : OutStream;EraseFileAfterCompletion@1003 : Boolean);
+    VAR
+      TempBlob@1004 : TEMPORARY Record 99008535;
+      BlobStream@1002 : InStream;
+    BEGIN
+      FileManagement.BLOBImportFromServerFile(TempBlob,FileNameServer);
+      TempBlob.Blob.CREATEINSTREAM(BlobStream);
+      COPYSTREAM(ResultStream,BlobStream);
+      IF EraseFileAfterCompletion THEN
+        FILE.ERASE(FileNameServer);
+    END;
+
+    [External]
+    PROCEDURE GetSheetsNameListFromStream@53(FileStream@1000 : InStream;VAR TempNameValueBufferOut@1004 : TEMPORARY Record 823) SheetsFound : Boolean;
+    VAR
+      SheetNames@1008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.ArrayList";
+      SheetName@1002 : Text[250];
+      i@1001 : Integer;
+    BEGIN
+      XlWrkBkReader := XlWrkBkReader.Open(FileStream);
+      TempNameValueBufferOut.RESET;
+      TempNameValueBufferOut.DELETEALL;
+
+      SheetNames := SheetNames.ArrayList(XlWrkBkReader.SheetNames);
+      IF ISNULL(SheetNames) THEN
+        EXIT(FALSE);
+
+      SheetsFound := SheetNames.Count > 0;
+
+      IF NOT SheetsFound THEN
+        EXIT(FALSE);
+
+      FOR i := 0 TO SheetNames.Count - 1 DO BEGIN
+        SheetName := SheetNames.Item(i);
+        IF SheetName <> '' THEN BEGIN
+          TempNameValueBufferOut.INIT;
+          TempNameValueBufferOut.ID := i;
+          TempNameValueBufferOut.Name := FORMAT(i + 1);
+          TempNameValueBufferOut.Value := SheetName;
+          TempNameValueBufferOut.INSERT;
+        END;
+      END;
+
+      CloseBook;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeParseCellValue@7(VAR ExcelBuffer@1000 : Record 370;VAR Value@1002 : Text;VAR FormatString@1001 : Text;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

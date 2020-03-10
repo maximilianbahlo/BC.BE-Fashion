@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -170,6 +170,7 @@
       InitRegister;
     END;
 
+    [External]
     PROCEDURE InitializeRequest@2(StartingDate@1000 : Date;EndingDate@1001 : Date);
     BEGIN
       EntrdDateComprReg."Starting Date" := StartingDate;

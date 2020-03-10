@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,6 +17,7 @@
     VAR
       SavedGlobalLanguageID@1000 : Integer;
 
+    [External]
     PROCEDURE SetGlobalLanguage@1();
     VAR
       TempLanguage@1001 : TEMPORARY Record 2000000045;
@@ -31,11 +32,13 @@
     END;
 
     [TryFunction]
+    [External]
     PROCEDURE TrySetGlobalLanguage@8(LanguageID@1000 : Integer);
     BEGIN
       GLOBALLANGUAGE(LanguageID);
     END;
 
+    [External]
     PROCEDURE GetApplicationLanguages@2(VAR TempLanguage@1034 : TEMPORARY Record 2000000045);
     VAR
       Language@1035 : Record 2000000045;
@@ -56,6 +59,7 @@
       EXIT(1033);
     END;
 
+    [External]
     PROCEDURE ValidateApplicationLanguage@3(LanguageID@1037 : Integer);
     VAR
       TempLanguage@1038 : TEMPORARY Record 2000000045;
@@ -68,6 +72,16 @@
       END;
     END;
 
+    [External]
+    PROCEDURE ValidateWindowsLocale@11(LocaleID@1037 : Integer);
+    VAR
+      WindowsLanguage@1038 : Record 2000000045;
+    BEGIN
+      WindowsLanguage.SETRANGE("Language ID",LocaleID);
+      WindowsLanguage.FINDFIRST;
+    END;
+
+    [External]
     PROCEDURE LookupApplicationLanguage@4(VAR LanguageID@1040 : Integer);
     VAR
       TempLanguage@1039 : TEMPORARY Record 2000000045;
@@ -75,6 +89,7 @@
       GetApplicationLanguages(TempLanguage);
 
       WITH TempLanguage DO BEGIN
+        SETCURRENTKEY(Name);
         IF GET(LanguageID) THEN;
         IF PAGE.RUNMODAL(PAGE::"Windows Languages",TempLanguage) = ACTION::LookupOK THEN
           LanguageID := "Language ID";
@@ -165,16 +180,13 @@
     [External]
     PROCEDURE GetWindowsLanguageNameFromLanguageID@7(LanguageID@1000 : Integer) : Text;
     VAR
-      Language@1002 : Record 8;
+      WindowsLanguage@1002 : Record 2000000045;
     BEGIN
       IF LanguageID = 0 THEN
         EXIT('');
 
-      Language.SETRANGE("Windows Language ID",LanguageID);
-      IF Language.FINDFIRST THEN BEGIN
-        Language.CALCFIELDS("Windows Language Name");
-        EXIT(Language.Name);
-      END;
+      IF WindowsLanguage.GET(LanguageID) THEN
+        EXIT(WindowsLanguage.Name);
 
       EXIT('');
     END;
@@ -183,6 +195,35 @@
     LOCAL PROCEDURE GetApplicationLanguage@10(VAR language@1000 : Integer);
     BEGIN
       language := ApplicationLanguage;
+    END;
+
+    [External]
+    PROCEDURE GetTranslatedFieldCaption@14(LanguageCode@1000 : Code[10];TableID@1001 : Integer;FieldId@1004 : Integer) TranslatedText : Text;
+    VAR
+      Language@1002 : Record 8;
+      Field@1005 : Record 2000000041;
+      CurrentLanguageCode@1003 : Integer;
+    BEGIN
+      CurrentLanguageCode := GLOBALLANGUAGE;
+      IF (LanguageCode <> '') AND (Language.GetLanguageID(LanguageCode) <> CurrentLanguageCode) THEN BEGIN
+        GLOBALLANGUAGE(Language.GetLanguageID(LanguageCode));
+        Field.GET(TableID,FieldId);
+        TranslatedText := Field."Field Caption";
+        GLOBALLANGUAGE(CurrentLanguageCode);
+      END ELSE BEGIN
+        Field.GET(TableID,FieldId);
+        TranslatedText := Field."Field Caption";
+      END;
+    END;
+
+    [TryFunction]
+    [External]
+    PROCEDURE TryGetCultureName@25(Culture@1000 : Integer;VAR CultureName@1002 : Text);
+    VAR
+      CultureInfo@1001 : DotNet "'mscorlib, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
+    BEGIN
+      CultureInfo := CultureInfo.CultureInfo(Culture);
+      CultureName := CultureInfo.Name;
     END;
 
     BEGIN

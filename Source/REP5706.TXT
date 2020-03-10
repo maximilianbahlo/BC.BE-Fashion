@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -13,6 +13,8 @@
     ApplicationArea=#Warehouse;
     ProcessingOnly=Yes;
     UsageCategory=Administration;
+    AdditionalSearchTermsML=[DEU=Lagerhaltungsdaten erstellen;
+                             ENU=create sku];
   }
   DATASET
   {
@@ -65,7 +67,7 @@
                                           REPEAT
                                             DialogWindow.UPDATE(2,Location.Code);
                                             SETRANGE("Location Filter",Location.Code);
-                                            CreateSKU(Item,Location.Code,'');
+                                            CreateSKUIfRequired(Item,Location.Code,'');
                                           UNTIL Location.NEXT = 0;
                                       END;
                                     (SKUCreationMethod = SKUCreationMethod::Variant) OR
@@ -76,7 +78,7 @@
                                           REPEAT
                                             DialogWindow.UPDATE(3,ItemVariant.Code);
                                             SETRANGE("Variant Filter",ItemVariant.Code);
-                                            CreateSKU(Item,'',ItemVariant.Code);
+                                            CreateSKUIfRequired(Item,'',ItemVariant.Code);
                                           UNTIL ItemVariant.NEXT = 0;
                                       END;
                                     (SKUCreationMethod = SKUCreationMethod::"Location & Variant"):
@@ -89,7 +91,7 @@
                                               REPEAT
                                                 DialogWindow.UPDATE(3,ItemVariant.Code);
                                                 SETRANGE("Variant Filter",ItemVariant.Code);
-                                                CreateSKU(Item,Location.Code,ItemVariant.Code);
+                                                CreateSKUIfRequired(Item,Location.Code,ItemVariant.Code);
                                               UNTIL ItemVariant.NEXT = 0;
                                           UNTIL Location.NEXT = 0;
                                       END;
@@ -169,7 +171,8 @@
       LocationFilter@1010 : Code[1024];
       VariantFilter@1011 : Code[1024];
 
-    LOCAL PROCEDURE CreateSKU@26(VAR Item2@1000 : Record 27;LocationCode@1001 : Code[10];VariantCode@1002 : Code[10]);
+    [External]
+    PROCEDURE CreateSKUIfRequired@26(VAR Item2@1000 : Record 27;LocationCode@1001 : Code[10];VariantCode@1002 : Code[10]);
     VAR
       IsHandled@1003 : Boolean;
     BEGIN
@@ -182,24 +185,11 @@
       IF (ItemInInventoryOnly AND (Item2.Inventory > 0)) OR
          (NOT ItemInInventoryOnly)
       THEN
-        IF NOT StockkeepingUnit.GET(LocationCode,Item2."No.",VariantCode) THEN BEGIN
-          StockkeepingUnit.INIT;
-          StockkeepingUnit."Item No." := Item2."No.";
-          StockkeepingUnit."Location Code" := LocationCode;
-          StockkeepingUnit."Variant Code" := VariantCode;
-          StockkeepingUnit.CopyFromItem(Item2);
-          StockkeepingUnit."Last Date Modified" := WORKDATE;
-          StockkeepingUnit."Special Equipment Code" := Item2."Special Equipment Code";
-          StockkeepingUnit."Put-away Template Code" := Item2."Put-away Template Code";
-          StockkeepingUnit.SetHideValidationDialog(TRUE);
-          StockkeepingUnit.VALIDATE("Phys Invt Counting Period Code",Item2."Phys Invt Counting Period Code");
-          StockkeepingUnit."Put-away Unit of Measure Code" := Item2."Put-away Unit of Measure Code";
-          StockkeepingUnit."Use Cross-Docking" := Item2."Use Cross-Docking";
-          OnBeforeStockkeepingUnitInsert(StockkeepingUnit,Item2);
-          StockkeepingUnit.INSERT(TRUE);
-        END;
+        IF NOT StockkeepingUnit.GET(LocationCode,Item2."No.",VariantCode) THEN
+          CreateSKU(Item2,LocationCode,VariantCode);
     END;
 
+    [External]
     PROCEDURE InitializeRequest@1(CreatePerOption@1000 : 'Location,Variant,Location & Variant';NewItemInInventoryOnly@1001 : Boolean;NewReplacePreviousSKUs@1002 : Boolean);
     BEGIN
       SKUCreationMethod := CreatePerOption;
@@ -215,6 +205,25 @@
     [Integration]
     LOCAL PROCEDURE OnBeforeStockkeepingUnitInsert@2(VAR StockkeepingUnit@1000 : Record 5700;Item@1001 : Record 27);
     BEGIN
+    END;
+
+    [External]
+    PROCEDURE CreateSKU@6(VAR Item2@1003 : Record 27;LocationCode@1002 : Code[10];VariantCode@1001 : Code[10]);
+    BEGIN
+      StockkeepingUnit.INIT;
+      StockkeepingUnit."Item No." := Item2."No.";
+      StockkeepingUnit."Location Code" := LocationCode;
+      StockkeepingUnit."Variant Code" := VariantCode;
+      StockkeepingUnit.CopyFromItem(Item2);
+      StockkeepingUnit."Last Date Modified" := WORKDATE;
+      StockkeepingUnit."Special Equipment Code" := Item2."Special Equipment Code";
+      StockkeepingUnit."Put-away Template Code" := Item2."Put-away Template Code";
+      StockkeepingUnit.SetHideValidationDialog(TRUE);
+      StockkeepingUnit.VALIDATE("Phys Invt Counting Period Code",Item2."Phys Invt Counting Period Code");
+      StockkeepingUnit."Put-away Unit of Measure Code" := Item2."Put-away Unit of Measure Code";
+      StockkeepingUnit."Use Cross-Docking" := Item2."Use Cross-Docking";
+      OnBeforeStockkeepingUnitInsert(StockkeepingUnit,Item2);
+      StockkeepingUnit.INSERT(TRUE);
     END;
 
     BEGIN

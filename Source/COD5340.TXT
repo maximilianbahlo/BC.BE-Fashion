@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -51,6 +51,7 @@
       SupportedSourceType@1002 : ',RecordID,GUID';
       NoMappingErr@1003 : TextConst '@@@="%1=Table Caption";DEU=Für %1 ist keine Zuordnung festgelegt.;ENU=No mapping is set for %1.';
       OutOfMapFilter@1008 : Boolean;
+      ModifiedByFieldMustBeGUIDErr@1011 : TextConst '@@@=%1 - a field name, %2 - a table name;DEU=Das Feld %1 in der Tabelle %2 muss vom Typ GUID sein.;ENU=The field %1 in the table %2 must be of type GUID.';
 
     LOCAL PROCEDURE InitConnection@21() ConnectionName : Text;
     VAR
@@ -105,6 +106,8 @@
       // Exclude modifications by background job
       IF NOT IntegrationTableMapping."Delete After Synchronization" THEN BEGIN
         ModifyByFieldRef := CRMRecordRef.FIELD(GetModifyByFieldNo(IntegrationTableMapping."Integration Table ID"));
+        IF FORMAT(ModifyByFieldRef.TYPE) <> 'GUID' THEN
+          ERROR(ModifiedByFieldMustBeGUIDErr,ModifyByFieldRef.NAME,CRMRecordRef.NAME);
         ModifyByFieldRef.SETFILTER('<>%1',IntegrationUserId);
       END;
       CacheTable(CRMRecordRef,TempSourceRecordRef);
@@ -121,6 +124,7 @@
       SourceRecordRef.CLOSE;
     END;
 
+    [External]
     PROCEDURE GetOutOfMapFilter@29() : Boolean;
     BEGIN
       EXIT(OutOfMapFilter);
@@ -225,6 +229,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SynchOption@8(IntegrationTableMapping@1003 : Record 5335);
     VAR
       CRMOptionMapping@1007 : Record 5334;
@@ -272,6 +277,7 @@
         END;
     END;
 
+    [External]
     PROCEDURE SynchRecord@1(IntegrationTableMapping@1002 : Record 5335;SourceID@1000 : Variant;ForceModify@1003 : Boolean;IgnoreSynchOnlyCoupledRecords@1011 : Boolean) JobID : GUID;
     VAR
       IntegrationTableSynch@1010 : Codeunit 5335;
@@ -287,6 +293,7 @@
       END;
     END;
 
+    [External]
     PROCEDURE SynchRecordsToIntegrationTable@6(RecordsToSynchRecordRef@1002 : RecordRef;IgnoreChanges@1001 : Boolean;IgnoreSynchOnlyCoupledRecords@1000 : Boolean) JobID : GUID;
     VAR
       IntegrationTableMapping@1003 : Record 5335;
