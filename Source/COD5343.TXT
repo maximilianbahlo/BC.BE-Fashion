@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -131,6 +131,8 @@
     END;
 
     LOCAL PROCEDURE SetLineDescription@27(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;LineDescription@1002 : Text);
+    VAR
+      SalesReceivablesSetup@1003 : Record 311;
     BEGIN
       IF STRLEN(LineDescription) > MAXSTRLEN(SalesLine.Description) THEN BEGIN
         SalesLine.Description := COPYSTR(LineDescription,1,MAXSTRLEN(SalesLine.Description));
@@ -139,8 +141,11 @@
           COPYSTR(
             LineDescription,
             MAXSTRLEN(SalesLine.Description) + 1));
-      END ELSE
-        SalesLine.Description := COPYSTR(LineDescription,1,MAXSTRLEN(SalesLine.Description));
+      END ELSE BEGIN
+        SalesReceivablesSetup.GET;
+        IF SalesLine."No." = SalesReceivablesSetup."Write-in Product No." THEN
+          SalesLine.Description := COPYSTR(LineDescription,1,MAXSTRLEN(SalesLine.Description));
+      END;
     END;
 
     LOCAL PROCEDURE CoupledSalesHeaderExists@16(CRMSalesorder@1001 : Record 5353) : Boolean;
@@ -267,6 +272,7 @@
       FieldRef@1006 : FieldRef;
       AnnotationText@1002 : Text;
     BEGIN
+      CLEAR(RecordLink);
       RecordLink."Record ID" := SalesHeader.RECORDID;
       RecordLink.Type := RecordLink.Type::Note;
       RecordLink.Description := CRMAnnotation.Subject;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.04,NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank,Ausgleich,Lohn,Genehmigen,Seite;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Bank,Ausgleich,Lohn,Genehmigen,Seite;
                                 ENU=New,Process,Report,Bank,Application,Payroll,Approve,Page];
     OnInit=BEGIN
              StatisticalValueVisible := TRUE;

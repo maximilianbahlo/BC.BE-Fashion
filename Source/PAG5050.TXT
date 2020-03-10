@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Contact Card];
     SourceTable=Table5050;
     PageType=ListPlus;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Navigieren;
                                 ENU=New,Process,Report,Navigate];
     OnInit=VAR
              ClientTypeManagement@1000 : Codeunit 4030;

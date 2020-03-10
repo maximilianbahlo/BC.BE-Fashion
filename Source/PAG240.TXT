@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Unternehmenseinheiten;
+    CaptionML=[DEU=Konzernmandanten;
                ENU=Business Units];
     ApplicationArea=#Suite;
     SourceTable=Table220;

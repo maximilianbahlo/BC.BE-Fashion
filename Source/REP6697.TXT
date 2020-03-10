@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,8 +18,9 @@
                     SOSalesHeader."Document Type" := SOSalesHeader."Document Type"::Order;
                     CLEAR(CopyDocMgt);
                     CopyDocMgt.SetProperties(TRUE,FALSE,FALSE,TRUE,TRUE,FALSE,FALSE);
-                    OnPreReportOnBeforeCopySalesDoc(CopyDocMgt);
+                    OnPreReportOnBeforeCopySalesDoc(CopyDocMgt,SROSalesHeader,SOSalesHeader);
                     CopyDocMgt.CopySalesDoc(DocType::"Return Order",SROSalesHeader."No.",SOSalesHeader);
+                    OnPreReportOnAfterCopySalesDoc(SROSalesHeader,SOSalesHeader);
                     TempRetRelDoc."Entry No." := 3;
                     TempRetRelDoc."Document Type" := TempRetRelDoc."Document Type"::"Sales Order";
                     TempRetRelDoc."No." := SOSalesHeader."No.";
@@ -30,8 +31,9 @@
                     PROPurchHeader."Document Type" := PROPurchHeader."Document Type"::"Return Order";
                     CLEAR(CopyDocMgt);
                     CopyDocMgt.SetProperties(TRUE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE);
-                    OnPreReportOnBeforeCopyPurchReturnDoc(CopyDocMgt);
+                    OnPreReportOnBeforeCopyPurchReturnDoc(CopyDocMgt,SROSalesHeader,PROPurchHeader);
                     CopyDocMgt.CopyFromSalesToPurchDoc(VendorNo,SROSalesHeader,PROPurchHeader);
+                    OnPreReportOnAfterCopyPurchReturnDoc(SROSalesHeader,PROPurchHeader);
                     TempRetRelDoc."Entry No." := 1;
                     TempRetRelDoc."Document Type" := TempRetRelDoc."Document Type"::"Purchase Return Order";
                     TempRetRelDoc."No." := PROPurchHeader."No.";
@@ -42,8 +44,9 @@
                     POPurchHeader."Document Type" := POPurchHeader."Document Type"::Order;
                     CLEAR(CopyDocMgt);
                     CopyDocMgt.SetProperties(TRUE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE);
-                    OnPreReportOnBeforeCopyPurchDoc(CopyDocMgt);
+                    OnPreReportOnBeforeCopyPurchDoc(CopyDocMgt,SROSalesHeader,POPurchHeader);
                     CopyDocMgt.CopyFromSalesToPurchDoc(VendorNo,SROSalesHeader,POPurchHeader);
+                    OnPreReportOnAfterCopyPurchDoc(SROSalesHeader,POPurchHeader);
                     TempRetRelDoc."Entry No." := 2;
                     TempRetRelDoc."Document Type" := TempRetRelDoc."Document Type"::"Purchase Order";
                     TempRetRelDoc."No." := POPurchHeader."No.";
@@ -166,17 +169,32 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPreReportOnBeforeCopySalesDoc@4(VAR CopyDocumentMgt@1000 : Codeunit 6620);
+    LOCAL PROCEDURE OnPreReportOnAfterCopySalesDoc@3(VAR SROSalesHeader@1002 : Record 36;VAR SOSalesHeader@1001 : Record 36);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPreReportOnBeforeCopyPurchReturnDoc@5(VAR CopyDocumentMgt@1000 : Codeunit 6620);
+    LOCAL PROCEDURE OnPreReportOnAfterCopyPurchReturnDoc@8(VAR SROSalesHeader@1001 : Record 36;VAR PROPurchHeader@1002 : Record 38);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPreReportOnBeforeCopyPurchDoc@6(VAR CopyDocumentMgt@1000 : Codeunit 6620);
+    LOCAL PROCEDURE OnPreReportOnAfterCopyPurchDoc@10(VAR SROSalesHeader@1001 : Record 36;VAR POPurchHeader@1002 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPreReportOnBeforeCopySalesDoc@4(VAR CopyDocumentMgt@1000 : Codeunit 6620;VAR SROSalesHeader@1002 : Record 36;VAR SOSalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPreReportOnBeforeCopyPurchReturnDoc@5(VAR CopyDocumentMgt@1000 : Codeunit 6620;VAR SROSalesHeader@1001 : Record 36;VAR PROPurchHeader@1002 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPreReportOnBeforeCopyPurchDoc@6(VAR CopyDocumentMgt@1000 : Codeunit 6620;VAR SROSalesHeader@1001 : Record 36;VAR POPurchHeader@1002 : Record 38);
     BEGIN
     END;
 

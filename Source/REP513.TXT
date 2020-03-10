@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -263,6 +263,7 @@
           PartnerInboxPurchHeader := TempInboxPurchHeader;
           PartnerInboxPurchHeader."Buy-from Vendor No." := PartnerICPartner."Vendor No.";
           PartnerInboxPurchHeader."Pay-to Vendor No." := PartnerICPartner."Vendor No.";
+          OnBeforePartnerInboxPurchHeaderInsert(PartnerInboxPurchHeader,CurrentPartner);
           PartnerInboxPurchHeader.INSERT;
         UNTIL TempInboxPurchHeader.NEXT = 0;
 
@@ -478,6 +479,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeHandledICInboxSalesLineDelete@5(VAR HandledICInboxSalesLine@1000 : Record 439);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePartnerInboxPurchHeaderInsert@4(VAR ICInboxPurchaseHeader@1000 : Record 436;ICPartner@1001 : Record 413);
     BEGIN
     END;
 

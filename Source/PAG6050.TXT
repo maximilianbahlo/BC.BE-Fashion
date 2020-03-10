@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=WHERE(Contract Type=FILTER(Contract));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Vertrag;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Drucken/Senden,Vertrag;
                                 ENU=New,Process,Report,Print/Send,Contract];
     OnInit=BEGIN
              InvoiceAfterServiceEnable := TRUE;

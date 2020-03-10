@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -128,6 +128,7 @@
       ELSE
         ERROR(TypeNotSupportedErr,FORMAT(SalesHeader."Document Type"));
 
+      OnBeforeInitRecord(PurchaseHeader,SalesHeader,Vendor);
       PurchaseHeader.InitRecord;
       PurchaseHeader.VALIDATE("Buy-from Vendor No.",Vendor."No.");
       OnCreatePurchaseHeaderOnBeforeInsert(PurchaseHeader,SalesHeader,Vendor);
@@ -228,6 +229,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreatePurchaseInvoice@4(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInitRecord@9(VAR PurchaseHeader@1000 : Record 38;SalesHeader@1001 : Record 36;Vendor@1002 : Record 23);
     BEGIN
     END;
 

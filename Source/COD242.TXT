@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.07.19;
-    Time=11:04:29;
-    Version List=NAVW114.00,FN14.00;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -35,6 +35,8 @@
     LOCAL PROCEDURE Code@1();
     VAR
       HideDialog@1000 : Boolean;
+      SuppressCommit@1002 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
       WITH ItemJnlLine DO BEGIN
         ItemJnlTemplate.GET("Journal Template Name");
@@ -43,16 +45,22 @@
           FIELDERROR("Posting Date",Text000);
 
         HideDialog := FALSE;
-        OnBeforePostJournalBatch(ItemJnlLine,HideDialog);
+        SuppressCommit := FALSE;
+        IsHandled := FALSE;
+        OnBeforePostJournalBatch(ItemJnlLine,HideDialog,SuppressCommit,IsHandled);
+        IF IsHandled THEN
+          EXIT;
+
         IF NOT HideDialog THEN
           IF NOT CONFIRM(Text001,FALSE) THEN
             EXIT;
 
         TempJnlBatchName := "Journal Batch Name";
 
+        ItemJnlPostBatch.SetSuppressCommit(SuppressCommit);
         ItemJnlPostBatch.RUN(ItemJnlLine);
 
-        OnAfterPostJournalBatch_FN(ItemJnlLine);
+        OnAfterPostJournalBatch(ItemJnlLine);
 
         IF ItemReg.GET(ItemJnlPostBatch.GetItemRegNo) THEN BEGIN
           ItemReg.SETRECFILTER;
@@ -64,18 +72,19 @@
           REPORT.RUN(ItemJnlTemplate."Whse. Register Report ID",FALSE,FALSE,WhseReg);
         END;
 
-        IF (ItemJnlPostBatch.GetItemRegNo = 0) AND
-           (ItemJnlPostBatch.GetWhseRegNo = 0)
-        THEN
-          MESSAGE(Text002)
-        ELSE
-          IF TempJnlBatchName = "Journal Batch Name" THEN
-            MESSAGE(Text003)
+        IF NOT HideDialog THEN
+          IF (ItemJnlPostBatch.GetItemRegNo = 0) AND
+             (ItemJnlPostBatch.GetWhseRegNo = 0)
+          THEN
+            MESSAGE(Text002)
           ELSE
-            MESSAGE(
-              Text004 +
-              Text005,
-              "Journal Batch Name");
+            IF TempJnlBatchName = "Journal Batch Name" THEN
+              MESSAGE(Text003)
+            ELSE
+              MESSAGE(
+                Text004 +
+                Text005,
+                "Journal Batch Name");
 
         IF NOT FIND('=><') OR (TempJnlBatchName <> "Journal Batch Name") THEN BEGIN
           RESET;
@@ -89,20 +98,16 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePostJournalBatch@3(VAR ItemJournalLine@1000 : Record 83;VAR HideDialog@1001 : Boolean);
+    LOCAL PROCEDURE OnAfterPostJournalBatch@2(VAR ItemJournalLine@1000 : Record 83);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostJournalBatch_FN@5079200(VAR ItemJournalLine@1000 : Record 83);
+    LOCAL PROCEDURE OnBeforePostJournalBatch@3(VAR ItemJournalLine@1000 : Record 83;VAR HideDialog@1001 : Boolean;VAR SuppressCommit@1003 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 
     BEGIN
-    {
-      BEDAV TK 16.10.2016 Ticket 559
-      beterna KWE 19.07.2019 - Event "OnAfterPostJournalBatch_FN" angelegt
-    }
     END.
   }
 }

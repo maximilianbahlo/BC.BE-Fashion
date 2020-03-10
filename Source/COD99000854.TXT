@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -70,6 +70,7 @@
       NextStateTxt@1036 : TextConst 'DEU=StartOver,MatchDates,MatchQty,CreateSupply,ReduceSupply,CloseDemand,CloseSupply,CloseLoop;ENU=StartOver,MatchDates,MatchQty,CreateSupply,ReduceSupply,CloseDemand,CloseSupply,CloseLoop';
       NextState@1050 : 'StartOver,MatchDates,MatchQty,CreateSupply,ReduceSupply,CloseDemand,CloseSupply,CloseLoop';
       LotAccumulationPeriodStartDate@1051 : Date;
+      PlanningPeriodRightMargin@1054 : Date;
 
     [External]
     PROCEDURE CalculatePlanFromWorksheet@3(VAR Item@1000 : Record 27;ManufacturingSetup2@1001 : Record 99000765;TemplateName@1002 : Code[10];WorksheetName@1003 : Code[10];OrderDate@1004 : Date;ToDate@1005 : Date;MRPPlanning@1006 : Boolean;RespectPlanningParm@1008 : Boolean);
@@ -1591,7 +1592,11 @@
             Track(SupplyInvtProfile,DemandInvtProfile,FALSE,FALSE,SupplyInvtProfile.Binding)
           ELSE
             Track(SupplyInvtProfile,DemandInvtProfile,TRUE,FALSE,SupplyInvtProfile.Binding::" ");
-        SupplyInvtProfile.DELETE;
+        IF (SupplyInvtProfile."Due Date" < PlanningPeriodRightMargin) AND
+           (SupplyInvtProfile."Planning Flexibility" = SupplyInvtProfile."Planning Flexibility"::"Reduce Only") OR
+           (SupplyInvtProfile."Planning Flexibility" <> SupplyInvtProfile."Planning Flexibility"::"Reduce Only")
+        THEN
+          SupplyInvtProfile.DELETE;
 
         // Planning Transparency
         IF DemandExists THEN BEGIN
@@ -3074,6 +3079,11 @@
           LatestBucketStartDate := FindNextBucketStartDate(TempReminderInvtProfile,AtDate,LatestBucketStartDate);
         NextBucketEndDate := LatestBucketStartDate + BucketSizeInDays - 1;
       END;
+
+      IF AtDate <= LatestBucketStartDate THEN
+        PlanningPeriodRightMargin := LatestBucketStartDate
+      ELSE
+        PlanningPeriodRightMargin := AtDate;
     END;
 
     LOCAL PROCEDURE FindNextBucketStartDate@18(VAR TempReminderInvtProfile@1000 : TEMPORARY Record 99000853;AtDate@1001 : Date;LatestBucketStartDate@1003 : Date) NextBucketStartDate : Date;

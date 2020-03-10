@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -23,15 +23,23 @@
       NPSApiUrlEmptyTelemetryTxt@1005 : TextConst '@@@={Locked};DEU=API Url is empty.;ENU=API Url is empty.';
       RequestFailedWithStatusCodeErr@1007 : TextConst '@@@={Locked};DEU=Request failed with status code %1.;ENU=Request failed with status code %1.';
       EmptyPuidTxt@1008 : TextConst '@@@={Locked};DEU=PUID is empty.;ENU=PUID is empty.';
-      NoPromptTxt@1002 : TextConst '@@@={Locked};DEU=No NPS prompt.;ENU=No NPS prompt.';
+      NoPromptTxt@1002 : TextConst '@@@={Locked};DEU=No NPS prompt. UserSID %1.;ENU=No NPS prompt. UserSID %1.';
+      StartPromptTxt@1009 : TextConst '@@@={Locked};DEU=Starting check for NPS prompt. UserSID %1.;ENU=Starting check for NPS prompt. UserSID %1.';
+      FinishPromptTxt@1010 : TextConst '@@@={Locked};DEU=Finishing NPS prompt. UserSID %1.;ENU=Finishing NPS prompt. UserSID %1.';
 
     [Internal]
     PROCEDURE ShowNpsDialog@1() : Boolean;
     VAR
       NetPromoterScoreSetup@1002 : Record 1432;
     BEGIN
+      SENDTRACETAG(
+        '00009O0',NpsCategoryTxt,VERBOSITY::Normal,STRSUBSTNO(StartPromptTxt,USERSECURITYID),
+        DATACLASSIFICATION::EndUserPseudonymousIdentifiers);
+
       IF NOT ShouldBePrompted THEN BEGIN
-        SENDTRACETAG('0000838',NpsCategoryTxt,VERBOSITY::Normal,NoPromptTxt,DATACLASSIFICATION::SystemMetadata);
+        SENDTRACETAG(
+          '0000838',NpsCategoryTxt,VERBOSITY::Normal,STRSUBSTNO(NoPromptTxt,USERSECURITYID),
+          DATACLASSIFICATION::EndUserPseudonymousIdentifiers);
         EXIT(FALSE);
       END;
 
@@ -43,6 +51,10 @@
       COMMIT;
 
       PAGE.RUNMODAL(PAGE::"Net Promoter Score");
+      SENDTRACETAG(
+        '00009O1',NpsCategoryTxt,VERBOSITY::Normal,STRSUBSTNO(FinishPromptTxt,USERSECURITYID),
+        DATACLASSIFICATION::EndUserPseudonymousIdentifiers);
+
       EXIT(TRUE);
     END;
 

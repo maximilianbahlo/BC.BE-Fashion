@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -35,6 +35,8 @@
       BankAccount@1001 : Record 270;
       GenJournalBatch@1003 : Record 232;
     BEGIN
+      OnBeforeCheckGenJnlLine(GenJnlLine);
+
       GLSetup.GET;
       IF GenJournalBatch.GET(GenJnlLine."Journal Template Name",GenJnlLine."Journal Batch Name") THEN
         GenJournalBatch.OnCheckGenJournalLineExportRestrictions;
@@ -68,6 +70,8 @@
         IF "Posting Date" < TODAY THEN
           InsertPaymentFileError(TransferDateErr);
       END;
+
+      OnAfterCheckGenJnlLine(GenJnlLine);
     END;
 
     LOCAL PROCEDURE CheckBank@3(VAR GenJnlLine@1000 : Record 81);
@@ -143,6 +147,16 @@
       ELSE
         ErrorText := STRSUBSTNO(FieldKeyBlankErr,TableCaption,KeyValue,FieldCaption);
       GenJnlLine.InsertPaymentFileError(ErrorText);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCheckGenJnlLine@6(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckGenJnlLine@5(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
     END;
 
     BEGIN

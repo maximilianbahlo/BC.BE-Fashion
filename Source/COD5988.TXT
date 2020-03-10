@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -117,7 +117,7 @@
       ServAmountsMgt.Initialize(ServHeader."Currency Code"); // roundingLineInserted is set to FALSE;
       TrackingSpecificationExists := FALSE;
 
-      OnAfterInitialize(PassedServiceHeader,PassedServiceLine,CloseCondition);
+      OnAfterInitialize(PassedServiceHeader,PassedServiceLine,CloseCondition,Ship,Consume,Invoice);
     END;
 
     [External]
@@ -684,7 +684,7 @@
           ServShptLine."Service Item Line Description" := "Service Item Line Description";
           OnBeforeServShptLineInsert(ServShptLine,ServLine,ServShptHeader);
           ServShptLine.INSERT;
-          OnAfterServShptLineInsert(ServShptLine,ServLine,ServShptHeader,ServInvHeader);
+          OnAfterServShptLineInsert(ServShptLine,ServLine,ServShptHeader,ServInvHeader,passedServLine);
           CheckCertificateOfSupplyStatus(ServShptHeader,ServShptLine);
         END;
         // end inserting Service Shipment Line
@@ -2041,7 +2041,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterInitialize@81(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;VAR CloseCondition@1002 : Boolean);
+    LOCAL PROCEDURE OnAfterInitialize@81(VAR ServiceHeader@1000 : Record 5900;VAR ServiceLine@1001 : Record 5902;VAR CloseCondition@1002 : Boolean;Ship@1003 : Boolean;Consume@1004 : Boolean;Invoice@1005 : Boolean);
     BEGIN
     END;
 
@@ -2071,7 +2071,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterServShptLineInsert@75(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902;ServiceShipmentHeader@1002 : Record 5990;ServiceInvoiceHeader@1003 : Record 5992);
+    LOCAL PROCEDURE OnAfterServShptLineInsert@75(VAR ServiceShipmentLine@1000 : Record 5991;ServiceLine@1001 : Record 5902;ServiceShipmentHeader@1002 : Record 5990;ServiceInvoiceHeader@1003 : Record 5992;PassedServiceLine@1004 : Record 5902);
     BEGIN
     END;
 

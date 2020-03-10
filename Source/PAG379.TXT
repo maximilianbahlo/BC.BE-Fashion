@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTable=Table273;
     SourceTableView=WHERE(Statement Type=CONST(Bank Reconciliation));
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank,Abgleich,Buchen;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Bank,Abgleich,Buchen;
                                 ENU=New,Process,Report,Bank,Matching,Posting];
     ActionList=ACTIONS
     {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=10:36:29;
-    Version List=NAVW114.03,FN10.04,MDE,WHS;
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -15,12 +15,6 @@
                END;
 
                NoSeriesMgt.SetDefaultSeries("Registering No. Series",GetRegisteringNoSeriesCode);
-
-               // Fashion WHS...
-               "Created Date" := WORKDATE;
-               "Created Time" := TIME;
-               "Created by user" := USERID;
-               // ...Fashion WHS
              END;
 
     OnDelete=BEGIN
@@ -34,7 +28,6 @@
     CaptionML=[DEU=Lageraktivitätskopf;
                ENU=Warehouse Activity Header];
     LookupPageID=Page5774;
-    DrillDownPageID=Page5774;
   }
   FIELDS
   {
@@ -342,209 +335,12 @@
                                                               ENU=Shipment Date] }
     { 7315;   ;External Document No.2;Code35      ;CaptionML=[DEU=Externe Belegnummer 2;
                                                               ENU=External Document No.2] }
-    { 5232650;;Process Type        ;Option        ;OnValidate=VAR
-                                                                WarehouseActivityHeaderFunc_LC@5079200 : Codeunit 5138725;
-                                                              BEGIN
-                                                                // Fashion WHS...
-                                                                WarehouseActivityHeaderFunc_LC.UpdateLines_FN(Rec,FIELDNO("Process Type"));
-
-                                                                // BEDAV FL 07.04.16...
-                                                                IF "Process Type" <> "Process Type"::Pick THEN
-                                                                  VALIDATE("Pick to Bin Code",'');
-                                                                // ... BEDAV FL 07.04.16
-                                                                // ...Fashion WHS
-                                                              END;
-
-                                                   CaptionML=[DEU=Prozesstyp;
-                                                              ENU=Process Type];
-                                                   OptionCaptionML=[DEU=" ,Einlagerung,Nachschub,Umlagerung,Kommissionierung";
-                                                                    ENU=" ,Stacking,Whse. Replenishment,Transfer,Picking"];
-                                                   OptionString=[ ,Stacking,Whse. Replenishment,Transfer,Pick];
-                                                   Description=FN WHS }
-    { 5232651;;Created Date        ;Date          ;CaptionML=[DEU=Errichtet Datum;
-                                                              ENU=Created Date];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232652;;Created Time        ;Time          ;CaptionML=[DEU=Errichtet Zeit;
-                                                              ENU=Created Time];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232653;;Created by user     ;Code20        ;CaptionML=[DEU=Errichtet von Benutzer;
-                                                              ENU=Created by user];
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5232654;;Transport Medium    ;Code20        ;TableRelation="Transport Medium".Code;
-                                                   CaptionML=[DEU=Transport Medium;
-                                                              ENU=Transport Medium];
-                                                   Description=FN MDE }
-    { 5232655;;Transport Medium Description;Text30;FieldClass=FlowField;
-                                                   CalcFormula=Lookup("Transport Medium".Description WHERE (Code=FIELD(Transport Medium)));
-                                                   CaptionML=[DEU=Transport Medium Beschreibung;
-                                                              ENU=Transport Medium Description];
-                                                   Description=FN MDE;
-                                                   Editable=No }
-    { 5232656;;Whse. Status        ;Option        ;OnValidate=VAR
-                                                                WarehouseActivityRequest_LT@5079200 : Record 5407674;
-                                                              BEGIN
-                                                                // Fashion BEDAV FL 30.03.16...
-                                                                IF (xRec."Whse. Status" = xRec."Whse. Status"::"Released for Stacking") AND ("Whse. Status" = "Whse. Status"::"Released for Destacking") THEN
-                                                                  WarehouseActivityRequest_LT.CancelQuantities(Rec,'','','','',CurrFieldNo = FIELDNO("Whse. Status"));
-                                                                // ...Fashion BEDAV FL 30.03.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Logistik Status;
-                                                              ENU=Whse. Status];
-                                                   OptionCaptionML=[DEU=Offen,Bereit für Aufstapeln,Bereit für Abstapeln;
-                                                                    ENU=Open,Released for Stacking,Released for Destacking];
-                                                   OptionString=Open,Released for Stacking,Released for Destacking;
-                                                   Description=FN MDE }
-    { 5232657;;No. of Whse. Activity Requests;Integer;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Count("Warehouse Activity Request" WHERE (Activity Type=FIELD(Type),
-                                                                                                         No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl Lagerplatzumlagerungsanforderungen;
-                                                              ENU=No. of Whse. Activity Requests];
-                                                   BlankZero=Yes;
-                                                   Description=FN MDE;
-                                                   Editable=No }
-    { 5232658;;Whse. Replenishment No.;Code20     ;CaptionML=[DEU=Logistik Nachschub Nr.;
-                                                              ENU=Whse. Replenishment No.];
-                                                   Description=FN WHS }
-    { 5232659;;Whse. Replenishment from Zone;Code10;
-                                                   TableRelation=Zone.Code WHERE (Location Code=FIELD(Location Code));
-                                                   OnValidate=VAR
-                                                                WarehouseActivityRequest_LT@5079200 : Record 5407674;
-                                                              BEGIN
-                                                                // Fashion WHS BEDAV FL 21.03.16...
-                                                                WarehouseActivityRequest_LT.UpdateWhseActivityRequestLine(Rec,FIELDNO("Whse. Replenishment from Zone"));
-                                                                // ...Fashion WhS BEDAV FL 21.03.16
-                                                              END;
-
-                                                   CaptionML=[DEU=Logistik Nachschub von Zone;
-                                                              ENU=Whse. Replenishment from Zone];
-                                                   Description=FN WHS }
-    { 5232660;;Qty. of Whse. Activity Req.;Decimal;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Request"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                          No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Menge Lagerplatzumlagerungsanforderungen;
-                                                              ENU=Qty. of Whse. Activity Req.];
-                                                   DecimalPlaces=0:2;
-                                                   BlankZero=Yes;
-                                                   Description=FN MDE;
-                                                   Editable=No }
-    { 5407518;;MDE Sorting Sequence;Integer       ;CaptionML=[DEU=MDE Sortierung;
-                                                              ENU=MDE Sorting Sequence];
-                                                   BlankZero=Yes;
-                                                   Description=FN BEDAV MDE FL 09.03.16 --> nur in Temp. Fkt. verwenden!!! }
-    { 5407519;;Total Quantity Outstanding;Decimal ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                       No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge Rest;
-                                                              ENU=Total Quantity Outstanding];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407520;;Total Quantity      ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line".Quantity WHERE (Activity Type=FIELD(Type),
-                                                                                                             No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Gesamtmenge;
-                                                              ENU=Total Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407521;;Total Quantity Outstanding Rep;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Request"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                          No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Nachsortierung Gesamtmenge Rest;
-                                                              ENU=Total Quantity Outstanding Rep];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407522;;Total Quantity Repl.;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Request".Quantity WHERE (Activity Type=FIELD(Type),
-                                                                                                                No.=FIELD(No.)));
-                                                   CaptionML=[DEU=Nachsortierung Gesamtmenge;
-                                                              ENU=Total Quantity Repl.];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407523;;Total Quantity Take ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line".Quantity WHERE (Activity Type=FIELD(Type),
-                                                                                                             No.=FIELD(No.),
-                                                                                                             Action Type=CONST(Take)));
-                                                   CaptionML=[DEU=Gesamtmenge Lagerentnahme;
-                                                              ENU=Total Quantity Take];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407524;;Total Quantity Place;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line".Quantity WHERE (Activity Type=FIELD(Type),
-                                                                                                             No.=FIELD(No.),
-                                                                                                             Action Type=CONST(Place)));
-                                                   CaptionML=[DEU=Gesamtmenge Einlagerung;
-                                                              ENU=Total Quantity];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407525;;Total Quantity Outstand. Take;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                       No.=FIELD(No.),
-                                                                                                                       Action Type=CONST(Take)));
-                                                   CaptionML=[DEU=Gesamtrestmenge Lagerentnahme;
-                                                              ENU=Total Quantity Outstand. Take];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407526;;Total Quantity Outstand. Place;Decimal;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE (Activity Type=FIELD(Type),
-                                                                                                                       No.=FIELD(No.),
-                                                                                                                       Action Type=CONST(Place)));
-                                                   CaptionML=[DEU=Gesamtrestmenge Einlagerung;
-                                                              ENU=Total Quantity Outstand. Place];
-                                                   DecimalPlaces=0:5;
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407527;;Pick to Bin Code    ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
-                                                   OnValidate=BEGIN
-                                                                // Fashion WHS BEDAV FL 07.04.16...
-                                                                IF "Pick to Bin Code" <> '' THEN
-                                                                  TESTFIELD("Process Type","Process Type"::Pick);
-                                                                // ...Fashion BEDAV WHS FL 07.04.16
-                                                              END;
-
-                                                   AccessByPermission=TableData 5771=R;
-                                                   CaptionML=[DEU=Kommissionierung an Lagerplatzcode;
-                                                              ENU=Pick to Bin Code];
-                                                   Description=FN WHS }
-    { 5407528;;No. of 2. Step Whse. Shpt. Doc;Integer;
-                                                   FieldClass=FlowField;
-                                                   CalcFormula=Count("Warehouse Shipment Header" WHERE (2 Step Multip. Whse. Act. Doc.=FIELD(No.)));
-                                                   CaptionML=[DEU=Anzahl WA Belege - 2 Stufige Kommissionierung;
-                                                              ENU=No. of 2. Step Whse. Shpt. Doc];
-                                                   BlankZero=Yes;
-                                                   Description=FN WHS;
-                                                   Editable=No }
-    { 5407550;;Do not show Delete Message;Boolean ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Meldung beim Löschen nicht anzeigen;
-                                                              ENU=Do not show Delete Message];
-                                                   Description=beterna CLI 09.08.19 }
   }
   KEYS
   {
     {    ;Type,No.                                ;Clustered=Yes }
     {    ;Location Code,Shipment Date              }
     {    ;Source Document,Source No.,Location Code }
-    {    ;MDE Sorting Sequence                     }
-    {    ;Location Code,Created Date               }
     {    ;Assigned User ID                         }
   }
   FIELDGROUPS
@@ -955,34 +751,16 @@
     VAR
       WhseActivLine2@1000 : Record 5767;
       WhseCommentLine@1001 : Record 5770;
-      "---FN----"@5079201 : Integer;
-      WarehouseActivityRequest_LT@5079200 : Record 5407674;
     BEGIN
       WhseActivLine2.SETRANGE("Activity Type",Type);
       WhseActivLine2.SETRANGE("No.","No.");
-      IF WhseActivLine2.FINDFIRST THEN BEGIN
-        // Fashion WHS...
-        // beterna CLI 09.08.19...
-        // SetDontShowDeleteMessage_FN(TRUE);
-        // WhseActivLine2.SetDontShowMessage_FN(DontShowDeleteMessage_G);
-        "Do not show Delete Message" := TRUE;
-        MODIFY;
-        // ...beterna CLI 09.08.19
-        // ...Fashion WHS
+      IF WhseActivLine2.FINDFIRST THEN
         WhseActivLine2.DeleteRelatedWhseActivLines(WhseActivLine2,TRUE);
-      END;
 
       WhseCommentLine.SETRANGE("Table Name",WhseCommentLine."Table Name"::"Whse. Activity Header");
       WhseCommentLine.SETRANGE(Type,Type);
       WhseCommentLine.SETRANGE("No.","No.");
       WhseCommentLine.DELETEALL;
-
-      // Fashion BEDAV FL 18.03.16...
-      WarehouseActivityRequest_LT.RESET;
-      WarehouseActivityRequest_LT.SETRANGE("Activity Type",Type);
-      WarehouseActivityRequest_LT.SETRANGE("No.","No.");
-      WarehouseActivityRequest_LT.DELETEALL;
-      // ...Fashion BEDAV FL 18.03.16
     END;
 
     LOCAL PROCEDURE GetLocation@4(LocationCode@1000 : Code[10]);
@@ -1146,25 +924,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-      Fashion MDE BEDAV FL 09.02.16 Felder 5232654f
-
-      BEDAV FL 18.03.16 Löschen Nachschubzeilen
-      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-      beterna USC 11.04.2017 in Fkt. DeleteWhseActivHeader fehlendes BEGIN und END ergänzt (#898)
-      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN und OnBeforeGetUserLocation_FN eingefügt
-                                            - FN-Code in COD5079433 ausgelagert
-      beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-      beterna CLI 01.08.19 Code-Isolierung: - FN-Funktionen in COD5138725 "Warehouse Activity Header Func" ausgelagert, Funktionsaufrufe angepasst:
-                                                  - UpdateLines_FN
-                                            - Funktionenaufgrund Nichtverwendung gelöscht:
-                                            - ReopenDocument_FN
-                                            - ReleaseStackingDocument_FN
-                                            - ReleaseDeStackingDocument_FN
-      beterna CLI 09.08.19 Code-Isolierung: - Feld 5407550 Do not show Delete Message
-                                            - Fkt. SetDontShowDeleteMessage_FN gelöscht
-    }
     END.
   }
 }

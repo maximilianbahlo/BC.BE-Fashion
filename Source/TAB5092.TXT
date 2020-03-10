@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -707,6 +707,7 @@
       SalesHeader.SETRANGE("Sell-to Contact No.","Contact No.");
       SalesHeader.INIT;
       SalesHeader."Document Type" := SalesHeader."Document Type"::Quote;
+      OnCreateQuoteOnBeforeSalesHeaderInsert(SalesHeader,Rec);
       SalesHeader.INSERT(TRUE);
       SalesHeader.VALIDATE("Salesperson Code","Salesperson Code");
       SalesHeader.VALIDATE("Campaign No.","Campaign No.");
@@ -846,6 +847,8 @@
 
       InsertOpportunity(Rec,OppEntry,RMCommentLineTmp,ActivateFirstStage);
       DELETE;
+
+      OnAfterFinishWizard(Rec);
     END;
 
     LOCAL PROCEDURE ErrorMessage@10(FieldName@1000 : Text[1024]);
@@ -1052,6 +1055,16 @@
       IF GETFILTER("Campaign No.") <> '' THEN
         IF GETRANGEMIN("Campaign No.") = GETRANGEMAX("Campaign No.") THEN
           EXIT(GETRANGEMAX("Campaign No."));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFinishWizard@29(VAR Opportunity@1000 : Record 5092);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateQuoteOnBeforeSalesHeaderInsert@32(VAR SalesHeader@1000 : Record 36;Opportunity@1001 : Record 5092);
+    BEGIN
     END;
 
     BEGIN

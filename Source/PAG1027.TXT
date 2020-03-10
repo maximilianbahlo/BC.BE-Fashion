@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
                           WIP Completion Posted=CONST(No));
     PageType=List;
     UsageCategory=Tasks;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Definieren,Analysieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Definieren,Analysieren;
                                 ENU=New,Process,Report,Define,Analyze];
     ActionList=ACTIONS
     {

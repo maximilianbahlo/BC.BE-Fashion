@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -514,6 +514,8 @@
               END;
 
             REPEAT
+              IsLastOperation := ProdOrderRtngLine."Next Operation No." = '';
+              OnFlushProdOrderOnAfterFindProdOrderRtngLine(ProdOrderRtngLine,IsLastOperation);
               InitItemJnlLineFromProdOrderLine(ItemJnlLine,ProdOrder,ProdOrderLine,ProdOrderRtngLine,PostingDate);
               IF ProdOrderRtngLine."Concurrent Capacities" = 0 THEN
                 ProdOrderRtngLine."Concurrent Capacities" := 1;

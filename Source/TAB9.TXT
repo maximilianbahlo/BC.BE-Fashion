@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.08.19;
-    Time=09:15:15;
-    Version List=NAVW114.00,OPP365.14.00,FN14.00,SRT;
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -96,24 +96,6 @@
                                                               ENU=County Name] }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 5079201;;Reference Size      ;Boolean       ;DataClassification=ToBeClassified;
-                                                   CaptionML=[DEU=Referenz Größe;
-                                                              ENU=Reference Size];
-                                                   Description=FN ROP 29.06.18 }
-    { 5157892;;OPP Default Length Branch Code;Integer;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Vorgabe Länge Bankleitzahl;
-                                                              ENU=Default Length Branch Code];
-                                                   Description=PMT }
-    { 5157893;;OPP Default Length Account No.;Integer;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Vorgabe Länge Kontonummer;
-                                                              ENU=Default Length Account No.];
-                                                   Description=PMT }
-    { 5157895;;OPP Default Length IBAN;Integer    ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Vorgabe Länge IBAN;
-                                                              ENU=Default Length IBAN];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -121,7 +103,6 @@
     {    ;EU Country/Region Code                   }
     {    ;Intrastat Code                           }
     {    ;Name                                     }
-    {    ;Reference Size                           }
   }
   FIELDGROUPS
   {
@@ -244,22 +225,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.13   OPplus Granule
-                      - New Fields added
-      -----------------------------------------------------
-
-      Fashion
-
-      beterna ROP 29.06.18  #1139, Field 5079201
-      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Feld 5079200 ISO Code gel÷scht da bereits vorhanden (#4)
-      beterna KWE 07.08.2019 - ISO Code - OnValidate(), Reference Size - OnValidate() in COD5407634 ausgelagert
-    }
     END.
   }
 }

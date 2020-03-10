@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,FN10.04;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -12,7 +12,6 @@
     CaptionML=[DEU=Einkaufsrechnungen;
                ENU=Purchase Invoices];
     ApplicationArea=#Basic,#Suite;
-    Description=FN CardPageID changed;
     SourceTable=Table38;
     SourceTableView=WHERE(Document Type=CONST(Invoice));
     DataCaptionFields=Buy-from Vendor No.;
@@ -20,9 +19,9 @@
     UsageCategory=Lists;
     AdditionalSearchTermsML=[DEU=Kreditorenrechnung;
                              ENU=vendor invoice];
-    CardPageID=Fashion Purchase Invoice;
+    CardPageID=Purchase Invoice;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Rechnung,Buchen,Genehmigung anfordern,Freigeben,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Rechnung,Buchen,Genehmigung anfordern,Freigeben,Navigieren;
                                 ENU=New,Process,Report,Invoice,Posting,Request Approval,Release,Navigate];
     OnInit=BEGIN
              CurrPage."Power BI Report FactBox".PAGE.InitFactBox(CurrPage.OBJECTID(FALSE),CurrPage.CAPTION,PowerBIVisible);
@@ -381,9 +380,6 @@
                 SourceExpr="Vendor Authorization No.";
                 Visible=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Vendor Shipment No." }
-
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer des vom Kreditor erhaltenen Originalbelegs an. Sie können entscheiden, ob die Belegnummer für die Buchung erforderlich oder optional ist. Standardmäßig ist sie erforderlich, damit dieser Beleg auf das Original verweist. Optionale Belegnummern verkürzen den Buchungsvorgang um einen Schritt. Wenn Sie die ursprüngliche Rechnung beispielsweise als PDF-Datei anhängen, müssen Sie die Belegnummer nicht unbedingt eingeben. Wenn Sie angeben möchten, ob Belegnummern erforderlich sind, aktivieren Sie im Fenster "Kreditoren & Einkauf Einrichtung" die Option "Ext. Belegnr. erforderlich" oder deaktivieren Sie sie.;
                            ENU=Specifies the document number of the original document you received from the vendor. You can require the document number for posting, or let it be optional. By default, it's required, so that this document references the original. Making document numbers optional removes a step from the posting process. For example, if you attach the original invoice as a PDF, you might not need to enter the document number. To specify whether document numbers are required, in the Purchases & Payables Setup window, select or clear the Ext. Doc. No. Mandatory field.];
@@ -525,7 +521,8 @@
                 ToolTipML=[DEU=Gibt den Währungscode der Beträge in den Einkaufszeilen an.;
                            ENU=Specifies the code of the currency of the amounts on the purchase lines.];
                 ApplicationArea=#Suite;
-                SourceExpr="Currency Code" }
+                SourceExpr="Currency Code";
+                Visible=FALSE }
 
     { 1102601001;2;Field  ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
@@ -538,43 +535,50 @@
                 ToolTipML=[DEU=Gibt an, ob der Datensatz geöffnet ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the record is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Status }
+                SourceExpr=Status;
+                Visible=FALSE }
 
     { 1102601005;2;Field  ;
                 ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Terms Code" }
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE }
 
     { 1102601007;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wann die Rechnung fällig ist.;
                            ENU=Specifies when the invoice is due.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Due Date" }
+                SourceExpr="Due Date";
+                Visible=FALSE }
 
     { 1102601009;2;Field  ;
                 ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.;
                            ENU=Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Discount %" }
+                SourceExpr="Payment Discount %";
+                Visible=FALSE }
 
     { 1102601011;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
                            ENU=Specifies how to make payment, such as with bank transfer, cash, or check.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Method Code" }
+                SourceExpr="Payment Method Code";
+                Visible=FALSE }
 
     { 1102601020;2;Field  ;
                 ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
                            ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
                 ApplicationArea=#Suite;
-                SourceExpr="Shipment Method Code" }
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
 
     { 1102601025;2;Field  ;
                 ToolTipML=[DEU="Gibt das Datum an, an dem der Kreditor Ihre Bestellung liefern soll. Das Feld wird verwendet, um das späteste Datum zu berechnen, an dem Sie bestellen können (Formel: Eingangsdatum - Beschaffungszeit = Bestelldatum). Wenn Sie keine Lieferung an einem bestimmten Tag benötigen, können Sie das Feld leer lassen.";
                            ENU="Specifies the date that you want the vendor to deliver your order. The field is used to calculate the latest date you can order, as follows: requested receipt date - lead time calculation = order date. If you do not need delivery on a specific date, you can leave the field blank."];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Requested Receipt Date" }
+                SourceExpr="Requested Receipt Date";
+                Visible=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status von Aufgabenwarteschlangenposten an, die die Buchung von Rechnungen verarbeiten.;
@@ -632,7 +636,6 @@
     VAR
       OpenPostedPurchaseInvQst@1005 : TextConst '@@@="%1 = posted document number";DEU=Die Rechnung wurde unter der Nummer %1 gebucht und in das Fenster "Gebuchte Einkaufsrechnung" verschoben.\\Möchten Sie die gebuchte Rechnung öffnen?;ENU=The invoice is posted as number %1 and moved to the Posted Purchase Invoice window.\\Do you want to open the posted invoice?';
       TotalsMismatchErr@1000 : TextConst 'DEU=Die Rechnung kann nicht gebucht werden, da die Summe von der Summe auf dem zugehörigen eingehenden Beleg abweicht.;ENU=The invoice cannot be posted because the total is different from the total on the related incoming document.';
-      PurchaseHeaderExtended_GT@5079200 : Record 5232545;
       ReportPrint@1008 : Codeunit 228;
       JobQueueActive@1003 : Boolean INDATASET;
       OpenApprovalEntriesExist@1002 : Boolean;
@@ -691,10 +694,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 PurchaseHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

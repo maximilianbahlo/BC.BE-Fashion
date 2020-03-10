@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -808,7 +808,7 @@
                   OnValidate=VAR
                                CustomLayoutReporting@1000 : Codeunit 8800;
                              BEGIN
-                               ShowPrintRemaining := (SupportedOutputMethod = SupportedOutputMethod::Email);
+                               ShowPrintIfEmailIsMissing := (SupportedOutputMethod = SupportedOutputMethod::Email);
 
                                CASE SupportedOutputMethod OF
                                  SupportedOutputMethod::Print:
@@ -841,17 +841,17 @@
                   Name=EmailOptions;
                   CaptionML=[DEU=E-Mail-Optionen;
                              ENU=Email Options];
-                  Visible=ShowPrintRemaining;
+                  Visible=ShowPrintIfEmailIsMissing;
                   GroupType=Group }
 
       { 16  ;3   ;Field     ;
                   Name=PrintMissingAddresses;
-                  CaptionML=[DEU=Restliche Anweisungen drucken;
-                             ENU=Print remaining statements];
-                  ToolTipML=[DEU=Gibt an, ob verbleibende Auszüge gedruckt werden sollen.;
-                             ENU=Specifies if you want to print remaining statements.];
+                  CaptionML=[DEU=Drucken, obwohl E-Mail fehlt;
+                             ENU=Print Although Email is Missing];
+                  ToolTipML=[DEU=Gibt an, ob auch die Anweisungen für Debitoren gedruckt werden sollen, für die keine E-Mail-Adresse eingerichtet wurde.;
+                             ENU=Specifies if you want to print also the statements for customers that have not been set up with a send-to email address.];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=PrintRemaining }
+                  SourceExpr=PrintIfEmailIsMissing }
 
     }
   }
@@ -942,8 +942,8 @@
       IsNewCustCurrencyGroup@1059 : Boolean;
       SupportedOutputMethod@1060 : 'Print,Preview,PDF,Email,Excel,XML';
       ChosenOutputMethod@1064 : Integer;
-      PrintRemaining@1062 : Boolean;
-      ShowPrintRemaining@1061 : Boolean INDATASET;
+      PrintIfEmailIsMissing@1062 : Boolean;
+      ShowPrintIfEmailIsMissing@1061 : Boolean INDATASET;
       FirstCustomerPrinted@1033 : Boolean;
 
     LOCAL PROCEDURE GetDate@3(PostingDate@1000 : Date;DueDate@1001 : Date) : Date;
@@ -1074,7 +1074,7 @@
       IF FORMAT(PeriodLength) = '' THEN
         EVALUATE(PeriodLength,'<1M+CM>');
 
-      ShowPrintRemaining := (SupportedOutputMethod = SupportedOutputMethod::Email);
+      PrintIfEmailIsMissing := (SupportedOutputMethod = SupportedOutputMethod::Email);
     END;
 
     LOCAL PROCEDURE VerifyDates@7();

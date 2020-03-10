@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01,NAVDACH14.01;
+    Version List=NAVW114.04,NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -196,9 +196,9 @@
                                                    OptionCaptionML=[DEU=Nie,Fragen,Immer;
                                                                     ENU=Never,Question,Always];
                                                    OptionString=Never,Question,Always }
-    { 53  ;   ;Archive Orders      ;Boolean       ;CaptionML=[DEU=Bestellungen archivieren;
+    { 53  ;   ;Archive Orders      ;Boolean       ;CaptionML=[DEU=Aufträge archivieren;
                                                               ENU=Archive Orders] }
-    { 54  ;   ;Archive Blanket Orders;Boolean     ;CaptionML=[DEU=Rahmenbestellungen archivieren;
+    { 54  ;   ;Archive Blanket Orders;Boolean     ;CaptionML=[DEU=Rahmenaufträge archivieren;
                                                               ENU=Archive Blanket Orders] }
     { 55  ;   ;Archive Return Orders;Boolean      ;CaptionML=[DEU=Reklamationen archivieren;
                                                               ENU=Archive Return Orders] }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     DataCaptionExpr=Description;
     PageType=Card;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Historie,Sonderpreise und -rabatte,Genehmigen,Genehmigung anfordern,Details;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Artikel,Historie,Sonderpreise und -rabatte,Genehmigen,Genehmigung anfordern,Details;
                                 ENU=New,Process,Report,Item,History,Special Prices & Discounts,Approve,Request Approval,Details];
     OnInit=VAR
              O365SalesInitialSetup@6115 : Record 2110;

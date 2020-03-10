@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -28,7 +28,7 @@
       PermissionSetAssignedToUserGroupTelemetryTxt@1008 : TextConst '@@@={LOCKED};DEU=Permission Set %1 was added to a user group %2.;ENU=Permission Set %1 was added to a user group %2.';
       EffectivePermsCalculatedTxt@1009 : TextConst '@@@="{LOCKED} %1 = company name, %2 = object type, %3 = object Id";DEU=Effective permissions were calculated for company %1, object type %2, object ID %3.;ENU=Effective permissions were calculated for company %1, object type %2, object ID %3.';
       TenantPermissionsChangedFromEffectivePermissionsPageTxt@1011 : TextConst '@@@="{LOCKED} %1 = permission set id";DEU=Tenant permission set %1 was changed.;ENU=Tenant permission set %1 was changed.';
-      TraceTagMsg@1020 : TextConst '@@@={Locked};DEU=Number of Document Lines: %1;ENU=Number of Document Lines: %1';
+      NumberOfDocumentLinesMsg@1020 : TextConst '@@@={Locked};DEU=Type of Document: %1, Number of Document Lines: %2;ENU=Type of Document: %1, Number of Document Lines: %2';
       RecordCountCategoryTxt@1021 : TextConst '@@@={Locked};DEU=AL Record Count;ENU=AL Record Count';
       JobQueueEntriesCategoryTxt@1010 : TextConst '@@@={LOCKED};DEU=AL JobQueueEntries;ENU=AL JobQueueEntries';
       JobQueueEntryStartedTxt@1013 : TextConst '@@@={LOCKED};DEU="JobID = %1, ObjectType = %2, ObjectID = %3, Status = Started";ENU="JobID = %1, ObjectType = %2, ObjectID = %3, Status = Started"';
@@ -228,20 +228,24 @@
     LOCAL PROCEDURE LogNumberOfPurchaseLines@13(PurchaseHeader@1000 : Record 38);
     VAR
       PurchaseLine@1001 : Record 39;
+      DocumentType@1002 : Integer;
     BEGIN
+      DocumentType := PurchaseHeader."Document Type";
       PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
       SENDTRACETAG('000085T',RecordCountCategoryTxt,VERBOSITY::Normal,
-        STRSUBSTNO(TraceTagMsg,PurchaseLine.COUNT),DATACLASSIFICATION::SystemMetadata);
+        STRSUBSTNO(NumberOfDocumentLinesMsg,FORMAT(DocumentType),PurchaseLine.COUNT),DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Codeunit,81,OnAfterConfirmPost,"",Skip,Skip)]
     LOCAL PROCEDURE LogNumberOfSalesLines@6(SalesHeader@1000 : Record 36);
     VAR
       SalesLine@1001 : Record 37;
+      DocumentType@1002 : Integer;
     BEGIN
+      DocumentType := SalesHeader."Document Type";
       SalesLine.SETRANGE("Document No.",SalesHeader."No.");
       SENDTRACETAG('000085U',RecordCountCategoryTxt,VERBOSITY::Normal,
-        STRSUBSTNO(TraceTagMsg,SalesLine.COUNT),DATACLASSIFICATION::SystemMetadata);
+        STRSUBSTNO(NumberOfDocumentLinesMsg,FORMAT(DocumentType),SalesLine.COUNT),DATACLASSIFICATION::SystemMetadata);
     END;
 
     [EventSubscriber(Report,1306,OnAfterGetSalesHeader,"",Skip,Skip)]
@@ -262,7 +266,7 @@
     BEGIN
       SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
       SENDTRACETAG('000085V',RecordCountCategoryTxt,VERBOSITY::Normal,
-        STRSUBSTNO(TraceTagMsg,SalesInvoiceLine.COUNT),DATACLASSIFICATION::SystemMetadata);
+        STRSUBSTNO(NumberOfDocumentLinesMsg,'Sales Invoice - export',SalesInvoiceLine.COUNT),DATACLASSIFICATION::SystemMetadata);
     END;
 
     LOCAL PROCEDURE IsSaaS@28() : Boolean;

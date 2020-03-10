@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     TableNo=110;
-    Permissions=TableData 110=m;
+    Permissions=TableData 110=rm;
     OnRun=BEGIN
             SalesShptHeader := Rec;
             SalesShptHeader.LOCKTABLE;

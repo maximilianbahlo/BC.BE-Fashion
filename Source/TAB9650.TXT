@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -591,6 +591,7 @@
     PROCEDURE LookupLayoutOK@21(ReportID@1000 : Integer) : Boolean;
     BEGIN
       FilterOnReport(ReportID);
+      OnLookupLayoutOKOnBeforePageRun(Rec);
       EXIT(PAGE.RUNMODAL(PAGE::"Custom Report Layouts",Rec) = ACTION::LookupOK);
     END;
 
@@ -846,10 +847,14 @@
       IF NOT Layout.HASVALUE THEN
         EXIT('');
 
-      IF Type = Type::RDLC THEN
-        Layout.CREATEINSTREAM(InStr,TEXTENCODING::UTF8)
-      ELSE
-        Layout.CREATEINSTREAM(InStr);
+      CASE Type OF
+        Type::RDLC:
+          Layout.CREATEINSTREAM(InStr,TEXTENCODING::UTF8);
+        Type::Word:
+          Layout.CREATEINSTREAM(InStr);
+        ELSE
+          OnGetNonBuiltInLayout(Rec,InStr);
+      END;
 
       InStr.READ(Content);
       EXIT(Content);
@@ -949,6 +954,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnGetNonBuiltInLayout@40(CustomReportLayout@1000 : Record 9650;VAR InStream@1001 : InStream);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnGetFileExtension@31(CustomReportLayout@1000 : Record 9650;VAR FileExt@1001 : Text[4]);
     BEGIN
     END;
@@ -965,6 +975,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnInitBuiltInLayout@38(VAR CustomReportLayout@1000 : Record 9650;ReportID@1001 : Integer;LayoutType@1002 : Option);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLookupLayoutOKOnBeforePageRun@37(VAR CustomReportLayout@1000 : Record 9650);
     BEGIN
     END;
 

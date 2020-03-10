@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -50,6 +50,7 @@
     OnDeleteRecord=VAR
                      ConfirmManagement@1000 : Codeunit 27;
                    BEGIN
+                     OnBeforeDeleteRecord(Rec);
                      IF SoftwareAsAService AND (COUNT = 1) THEN BEGIN
                        MESSAGE(DeleteLastCompanyMsg);
                        ERROR('');
@@ -225,6 +226,11 @@
         IF CompanyInformation.READPERMISSION THEN
           IF CompanyInformation.GET THEN
             EXIT(CompanyInformation."Created DateTime");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteRecord@2(VAR Company@1000 : Record 2000000006);
+    BEGIN
     END;
 
     BEGIN

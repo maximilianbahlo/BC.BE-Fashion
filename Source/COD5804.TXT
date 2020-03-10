@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -238,6 +238,7 @@
                    ItemLedgEntry."Cost Amount (Actual) (ACY)") /
                   ItemLedgEntry.Quantity;
 
+                OnCalcLastAdjEntryAvgCostOnAfterCalcAverageCost(ItemLedgEntry,ValueEntry,Item,AverageCost,AverageCostACY);
                 IF (AverageCost <> 0) AND NOT IsSubOptimal THEN
                   EXIT;
               END;
@@ -315,6 +316,7 @@
         SETFILTER("Location Code",Item.GETFILTER("Location Filter"));
         SETFILTER("Variant Code",Item.GETFILTER("Variant Filter"));
       END;
+      OnAfterSetFilters(ValueEntry,Item);
     END;
 
     LOCAL PROCEDURE CalculateQuantity@9(VAR Item@1000 : Record 27) : Decimal;
@@ -328,10 +330,16 @@
       END;
     END;
 
-    LOCAL PROCEDURE CalculateCostAmt@10(VAR Item@1000 : Record 27;Actual@1002 : Boolean) : Decimal;
+    LOCAL PROCEDURE CalculateCostAmt@10(VAR Item@1000 : Record 27;Actual@1002 : Boolean) CostAmount : Decimal;
     VAR
       ValueEntry@1001 : Record 5802;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCalculateCostAmount(Item,Actual,CostAmount,IsHandled);
+      IF IsHandled THEN
+        EXIT(CostAmount);
+
       WITH ValueEntry DO BEGIN
         SetFilters(ValueEntry,Item);
         IF Actual THEN BEGIN
@@ -470,7 +478,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSetFilters@27(VAR ValueEntry@1001 : Record 5802;VAR Item@1000 : Record 27);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCalcLastAdjEntryAvgCost@22(VAR Item@1002 : Record 27;VAR AverageCost@1001 : Decimal;VAR AverageCostACY@1000 : Decimal;VAR AvgCostCalculated@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalculateCostAmount@28(VAR Item@1000 : Record 27;Actual@1001 : Boolean;VAR CostAmount@1002 : Decimal;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 
@@ -486,6 +504,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateUnitCostSKU@17(Item@1005 : Record 27;VAR SKU@1004 : Record 5700;LastDirectCost@1003 : Decimal;NewStdCost@1002 : Decimal;MatchSKU@1001 : Boolean;CalledByFieldNo@1000 : Integer;VAR UnitCostUpdated@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcLastAdjEntryAvgCostOnAfterCalcAverageCost@26(ItemLedgEntry@1000 : Record 32;ValueEntry@1001 : Record 5802;VAR Item@1002 : Record 27;VAR AverageCost@1003 : Decimal;VAR AverageCostACY@1004 : Decimal);
     BEGIN
     END;
 

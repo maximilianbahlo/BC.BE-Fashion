@@ -4,12 +4,11 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
     Permissions=TableData 21=rm,
-                TableData 25=rm,
                 TableData 297=rimd,
                 TableData 298=rimd,
                 TableData 300=rimd;
@@ -140,12 +139,6 @@
                     InsertReminderEntry(ReminderHeader,ReminderLine);
                     NextEntryNo := NextEntryNo + 1;
                   END;
-                  // gbedv EXT -------------------------------------------------- BEGIN
-                  IF (ReminderLine."OPP Entry Type" = ReminderLine."OPP Entry Type"::"Vendor Ledger Entry") AND
-                     (ReminderLine."OPP Vendor Ledger Entry No." <> 0)
-                  THEN
-                    ExtReminderTools.VL_CreateRemEntry(ReminderHeader,ReminderLine,IssuedReminderHeader,ReminderInterestAmount,NextEntryNo);
-                  // gbedv EXT -------------------------------------------------- END
                   InsertIssuedReminderLine(ReminderLine,IssuedReminderHeader."No.");
                 UNTIL ReminderLine.NEXT = 0;
               ReminderLine.DELETEALL;
@@ -191,7 +184,6 @@
       EntryNotOverdueErr@1037 : TextConst '@@@="%1 = Document Type, %2 = Document No., %3 = Table name. E.g. Invoice 12313 in Cust. Ledger Entry is not overdue.";DEU=%1 %2 in %3 ist nicht überfällig.;ENU=%1 %2 in %3 is not overdue.';
       LineFeeAlreadyIssuedErr@1038 : TextConst '@@@="%1 = Document Type, %2 = Document No. %3 = Reminder Level. E.g. The Line Fee for Invoice 141232 on reminder level 2 has already been issued.";DEU=Die Positionsgebühr für %1 %2 auf Mahnstufe %3 wurde bereits ausgestellt.;ENU=The Line Fee for %1 %2 on reminder level %3 has already been issued.';
       MultipleLineFeesSameDocErr@1040 : TextConst '@@@="%1 = Document Type, %2 = Document No. E.g. You cannot issue multiple line fees for the same level for the same document. Error with line fees for Invoice 1312312.";DEU=Sie können nicht mehrere Positionsgebühren für dieselbe Ebene für dasselbe Dokument ausstellen. Fehler bei Positionsgebühren für %1 %2.;ENU=You cannot issue multiple line fees for the same level for the same document. Error with line fees for %1 %2.';
-      ExtReminderTools@5157802 : Codeunit 5157820;
 
     [External]
     PROCEDURE Set@2(VAR NewReminderHeader@1000 : Record 295;NewReplacePostingDate@1001 : Boolean;NewPostingDate@1002 : Date);
@@ -446,13 +438,6 @@
         ReminderLine.SETRANGE("Detailed Interest Rates Entry",FALSE);
         IF ReminderLine.FIND('-') THEN
           REPEAT
-             // gbedv EXT -------------------------------------------------- BEGIN
-            IF ReminderLine."OPP Entry Type" = ReminderLine."OPP Entry Type"::"Vendor Ledger Entry" THEN BEGIN
-              ReminderLine.TESTFIELD("OPP Vendor Ledger Entry No.");
-              ReminderInterestAmount := ReminderInterestAmount + ReminderLine.Amount;
-              ReminderInterestVATAmount := ReminderInterestVATAmount + ReminderLine."VAT Amount";
-            END ELSE
-            // gbedv EXT -------------------------------------------------- END
             CASE ReminderLine.Type OF
               ReminderLine.Type::" ":
                 ReminderLine.TESTFIELD(Amount,0);
@@ -560,16 +545,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EXT  01.11.08   Extended Application (Extension)
-                      - Allow Reminder for vendor entries
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
       EssentialISVPlanGUIDTxt@1007 : TextConst '@@@={Locked};DEU={8bb56cea-3f11-4647-854a-212e2b05306a};ENU={8bb56cea-3f11-4647-854a-212e2b05306a}';
       PremiumISVPlanGUIDTxt@1006 : TextConst '@@@={Locked};DEU={4c52d56d-5121-425a-91a5-dd0de136ca17};ENU={4c52d56d-5121-425a-91a5-dd0de136ca17}';
       DeviceISVPlanGUIDTxt@1020 : TextConst '@@@={Locked};DEU={a98d0c4a-a52f-4771-a609-e20366102d2a};ENU={a98d0c4a-a52f-4771-a609-e20366102d2a}';
+      DevicePlanGUIDTxt@1012 : TextConst '@@@={Locked};DEU={100e1865-35d4-4463-aaff-d38eee3a1116};ENU={100e1865-35d4-4463-aaff-d38eee3a1116}';
 
     [External]
     PROCEDURE GetBasicPlanId@1() : GUID;
@@ -123,6 +124,12 @@
     PROCEDURE GetDeviceISVPlanId@13() : GUID;
     BEGIN
       EXIT(DeviceISVPlanGUIDTxt);
+    END;
+
+    [External]
+    PROCEDURE GetDevicePlanId@14() : GUID;
+    BEGIN
+      EXIT(DevicePlanGUIDTxt);
     END;
 
     BEGIN

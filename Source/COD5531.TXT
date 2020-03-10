@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -111,6 +111,8 @@
           UpdateInventory(PeriodInvtPageData,TempInvtEventBuf);
         UNTIL TempInvtEventBuf.NEXT = 0;
       InvtPageData.COPY(PeriodInvtPageData);
+
+      OnDetailsForPeriodEntryOnBeforeInvtPageDataModify(InvtPageData);
       InvtPageData.MODIFY;
     END;
 
@@ -173,6 +175,7 @@
           END;
         END;
       END;
+      OnAfterTransferToPeriodDetails(InventoryPageData,FromInvtEventBuf);
     END;
 
     LOCAL PROCEDURE TransferInventory@4(InventoryEventBuffer@1000 : Record 5530;VAR InventoryPageData@1001 : Record 5531);
@@ -531,12 +534,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterTransferToPeriodDetails@16(VAR InventoryPageData@1000 : Record 5531;VAR InventoryEventBuffer@1001 : Record 5530);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterUpdatePeriodTotals@14(VAR PeriodInvtPageData@1000 : Record 5531;DetailInvtPageData@1001 : Record 5531);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnDetailsForPeriodEntryOnBeforeInvtPageDataInsert@11(VAR InventoryPageData@1000 : Record 5531;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDetailsForPeriodEntryOnBeforeInvtPageDataModify@22(VAR InventoryPageData@1000 : Record 5531);
     BEGIN
     END;
 

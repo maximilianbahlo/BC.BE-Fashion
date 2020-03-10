@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -279,6 +279,7 @@
                                                    OnValidate=BEGIN
                                                                 GetFinChrgMemoHeader;
                                                                 VATPostingSetup.GET(FinChrgMemoHeader."VAT Bus. Posting Group","VAT Prod. Posting Group");
+                                                                OnValidateVATProdPostingGroupOnAfterVATPostingSetupGet(VATPostingSetup);
                                                                 "VAT %" := VATPostingSetup."VAT %";
                                                                 "VAT Calculation Type" := VATPostingSetup."VAT Calculation Type";
                                                                 "VAT Identifier" := VATPostingSetup."VAT Identifier";
@@ -821,6 +822,11 @@
 
     [Integration]
     PROCEDURE OnBeforeCalcFinCharge@11(VAR FinanceChargeMemoLine@1000 : Record 303;VAR FinanceChargeMemoHeader@1001 : Record 302);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnValidateVATProdPostingGroupOnAfterVATPostingSetupGet@20(VAR VATPostingSetup@1000 : Record 325);
     BEGIN
     END;
 

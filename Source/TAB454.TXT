@@ -2,15 +2,23 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     OnModify=BEGIN
                "Last Date-Time Modified" := CREATEDATETIME(TODAY,TIME);
                "Last Modified By User ID" := USERID;
+             END;
+
+    OnDelete=VAR
+               NotificationEntry@1000 : Record 1511;
+             BEGIN
+               NotificationEntry.SETRANGE(Type,NotificationEntry.Type::Approval);
+               NotificationEntry.SETRANGE("Triggered By Record",RECORDID);
+               NotificationEntry.DELETEALL(TRUE);
              END;
 
     CaptionML=[DEU=Genehmigungsposten;

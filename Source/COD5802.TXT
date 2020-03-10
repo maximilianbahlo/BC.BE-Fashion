@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDE14.03;
+    Version List=NAVW114.04,NAVDE14.04;
   }
   PROPERTIES
   {
@@ -935,6 +935,7 @@
         OnPostInvtPostBufOnAfterInitGenJnlLine(GenJnlLine,ValueEntry);
         REPEAT
           GenJnlLine.VALIDATE("Posting Date","Posting Date");
+          OnPostInvtPostBufOnBeforeSetAmt(GenJnlLine,ValueEntry,GlobalInvtPostBuf);
           IF SetAmt(GenJnlLine,Amount,"Amount (ACY)") THEN BEGIN
             IF PostPerPostGrp THEN
               SetDesc(GenJnlLine,GlobalInvtPostBuf);
@@ -1072,7 +1073,7 @@
       GLItemLedgRelation."G/L Entry No." := GLReg."To Entry No.";
       GLItemLedgRelation."Value Entry No." := TempGLItemLedgRelation."Value Entry No.";
       GLItemLedgRelation."G/L Register No." := GLReg."No.";
-      OnBeforeGLItemLedgRelationInsert(GLItemLedgRelation,GlobalInvtPostBuf);
+      OnBeforeGLItemLedgRelationInsert(GLItemLedgRelation,GlobalInvtPostBuf,GLReg,TempGLItemLedgRelation);
       GLItemLedgRelation.INSERT;
       TempGLItemLedgRelation."G/L Entry No." := GlobalInvtPostBuf."Entry No.";
       TempGLItemLedgRelation.DELETE;
@@ -1180,7 +1181,7 @@
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBeforeBufferAdjmtPosting@58(VAR ValueEntry@1004 : Record 5802;VAR GlobalInvtPostBuf@1006 : Record 48;CostToPost@1003 : Decimal;CostToPostACY@1002 : Decimal;ExpCostToPost@1001 : Decimal;ExpCostToPostACY@1000 : Decimal;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
@@ -1190,7 +1191,7 @@
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBeforeBufferOutputPosting@62(VAR ValueEntry@1004 : Record 5802;VAR GlobalInvtPostBuf@1006 : Record 48;CostToPost@1003 : Decimal;CostToPostACY@1002 : Decimal;ExpCostToPost@1001 : Decimal;ExpCostToPostACY@1000 : Decimal;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
@@ -1200,12 +1201,12 @@
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBeforeBufferPurchPosting@65(VAR ValueEntry@1004 : Record 5802;VAR GlobalInvtPostBuf@1006 : Record 48;CostToPost@1003 : Decimal;CostToPostACY@1002 : Decimal;ExpCostToPost@1001 : Decimal;ExpCostToPostACY@1000 : Decimal;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBeforeBufferSalesPosting@69(VAR ValueEntry@1004 : Record 5802;VAR GlobalInvtPostBuf@1006 : Record 48;CostToPost@1003 : Decimal;CostToPostACY@1002 : Decimal;ExpCostToPost@1001 : Decimal;ExpCostToPostACY@1000 : Decimal;VAR IsHandled@1005 : Boolean);
     BEGIN
     END;
@@ -1236,7 +1237,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeGLItemLedgRelationInsert@55(VAR GLItemLedgerRelation@1000 : Record 5823;InvtPostingBuffer@1001 : Record 48);
+    LOCAL PROCEDURE OnBeforeGLItemLedgRelationInsert@55(VAR GLItemLedgerRelation@1000 : Record 5823;InvtPostingBuffer@1001 : Record 48;GLRegister@1002 : Record 45;TempGLItemLedgerRelation@1004 : TEMPORARY Record 5823);
     BEGIN
     END;
 
@@ -1257,6 +1258,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnPostInvtPostBufOnAfterInitGenJnlLine@47(VAR GenJournalLine@1000 : Record 81;VAR ValueEntry@1001 : Record 5802);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostInvtPostBufOnBeforeSetAmt@63(VAR GenJournalLine@1000 : Record 81;VAR ValueEntry@1002 : Record 5802;VAR GlobalInvtPostingBuffer@1001 : Record 48);
     BEGIN
     END;
 

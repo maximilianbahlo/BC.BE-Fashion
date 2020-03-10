@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -74,7 +74,9 @@
                                OnAfterItemOnPreDataItem(Item);
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  IsHandled@1000 : Boolean;
+                                BEGIN
                                   IF Counter MOD 5 = 0 THEN
                                     Window.UPDATE(1,"No.");
                                   Counter := Counter + 1;
@@ -87,16 +89,20 @@
                                   ReqLine.LOCKTABLE;
                                   ActionMessageEntry.LOCKTABLE;
 
-                                  PurchReqLine.SETRANGE("No.","No.");
-                                  PurchReqLine.MODIFYALL("Accept Action Message",FALSE);
-                                  PurchReqLine.DELETEALL(TRUE);
+                                  IsHandled := FALSE;
+                                  OnBeforeDeleteReqLines(Item,PurchReqLine,ReqLineExtern,IsHandled);
+                                  IF NOT IsHandled THEN BEGIN
+                                    PurchReqLine.SETRANGE("No.","No.");
+                                    PurchReqLine.MODIFYALL("Accept Action Message",FALSE);
+                                    PurchReqLine.DELETEALL(TRUE);
 
-                                  ReqLineExtern.SETRANGE(Type,ReqLine.Type::Item);
-                                  ReqLineExtern.SETRANGE("No.","No.");
-                                  IF ReqLineExtern.FIND('-') THEN
-                                    REPEAT
-                                      ReqLineExtern.DELETE(TRUE);
-                                    UNTIL ReqLineExtern.NEXT = 0;
+                                    ReqLineExtern.SETRANGE(Type,ReqLine.Type::Item);
+                                    ReqLineExtern.SETRANGE("No.","No.");
+                                    IF ReqLineExtern.FIND('-') THEN
+                                      REPEAT
+                                        ReqLineExtern.DELETE(TRUE);
+                                      UNTIL ReqLineExtern.NEXT = 0;
+                                  END;
 
                                   InvtProfileOffsetting.SetParm(UseForecast,ExcludeForecastBefore,CurrWorksheetType);
                                   InvtProfileOffsetting.CalculatePlanFromWorksheet(
@@ -302,6 +308,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeSkipPlanningForItemOnReqWksh@6(Item@1001 : Record 27;VAR SkipPlanning@1000 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteReqLines@9(Item@1000 : Record 27;VAR PurchReqLine@1001 : Record 246;VAR ReqLineExtern@1002 : Record 246;VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 

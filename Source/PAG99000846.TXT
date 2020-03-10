@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen/Drucken,Vorbereiten,Zeile,Fertigungsauftrag;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Buchen/Drucken,Vorbereiten,Zeile,Fertigungsauftrag;
                                 ENU=New,Process,Report,Post/Print,Prepare,Line,Prod. Order];
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;

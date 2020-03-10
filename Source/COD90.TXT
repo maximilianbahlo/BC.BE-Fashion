@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -154,7 +154,7 @@
       PostingLines2Msg@1008 : TextConst '@@@=Counter;DEU=Zeilen buchen              #2######;ENU=Posting lines         #2######';
       InvoiceNoMsg@1009 : TextConst '@@@="%1 = Document Type, %2 = Document No, %3 = Invoice No.";DEU=%1 %2 -> Rechnung %3;ENU=%1 %2 -> Invoice %3';
       CreditMemoNoMsg@1010 : TextConst '@@@="%1 = Document Type, %2 = Document No, %3 = Credit Memo No.";DEU=%1 %2 -> Gutschrift %3;ENU=%1 %2 -> Credit Memo %3';
-      CannotInvoiceBeforeAssosSalesOrderErr@1002 : TextConst '@@@="%1 = Document No.";DEU=Sie können diese Bestellung nicht fakturieren, solange die entsprechenden Aufträge nicht fakturiert sind. Bitte fakturieren Sie Auftrag %1, bevor Sie diese Bestellung fakturieren.;ENU=You cannot invoice this purchase order before the associated sales orders have been invoiced. Please invoice sales order %1 before invoicing this purchase order.';
+      CannotInvoiceBeforeAssocSalesOrderErr@1002 : TextConst '@@@="%1 = Document No.";DEU=Sie können diese Bestellung nicht fakturieren, solange die entsprechenden Aufträge nicht fakturiert sind. Bitte fakturieren Sie Auftrag %1, bevor Sie diese Bestellung fakturieren.;ENU=You cannot invoice this purchase order before the associated sales orders have been invoiced. Please invoice sales order %1 before invoicing this purchase order.';
       ReceiptSameSignErr@1011 : TextConst 'DEU=muss dasselbe Vorzeichen haben wie die Lieferung;ENU=must have the same sign as the receipt';
       ReceiptLinesDeletedErr@1012 : TextConst 'DEU=Die Lieferzeilen sind gelöscht worden.;ENU=Receipt lines have been deleted.';
       CannotPurchaseResourcesErr@1013 : TextConst 'DEU=Ressourcen können nicht eingekauft werden.;ENU=You cannot purchase resources.';
@@ -466,7 +466,7 @@
         IF NOT (Receive OR Invoice OR Ship) THEN
           ERROR(NothingToPostErr);
 
-        CheckAssosOrderLines(PurchHeader);
+        CheckAssociatedOrderLines(PurchHeader);
 
         IF Invoice AND PurchSetup."Ext. Doc. No. Mandatory" THEN
           CheckExtDocNo(PurchHeader);
@@ -2356,7 +2356,7 @@
             TempVATAmountLineRemainder.INIT;
             TempVATAmountLineRemainder.INSERT;
           END;
-          "Line Amount" := GetLineAmountToHandle(PurchLineQty) + GetPrepmtDiffToLineAmount(PurchLine);
+          "Line Amount" := GetLineAmountToHandleInclPrepmt(PurchLineQty) + GetPrepmtDiffToLineAmount(PurchLine);
           IF PurchLineQty <> Quantity THEN
             "Line Discount Amount" :=
               ROUND("Line Discount Amount" * PurchLineQty / Quantity,Currency."Amount Rounding Precision");
@@ -2732,7 +2732,7 @@
       IsHandled@1007 : Boolean;
     BEGIN
       IsHandled := FALSE;
-      OnBeforeUpdateBlanketOrderLine(PurchLine,Ship,Receive,Invoice,IsHandled);
+      OnBeforeUpdateBlanketOrderLine(PurchLine,Receive,Ship,Invoice,IsHandled);
       IF IsHandled THEN
         EXIT;
 
@@ -4082,8 +4082,9 @@
           "Qty. to Invoice" := GetQtyToInvoice(PurchLine,PurchHeader.Receive)
         ELSE
           GetLineDataFromOrder(TempPrepmtDeductLCYPurchLine);
-        CalcPrepaymentToDeduct;
-        "Line Amount" := GetLineAmountToHandle("Qty. to Invoice");
+        IF ("Prepmt Amt to Deduct" = 0) OR ("Document Type" = "Document Type"::Invoice) THEN
+          CalcPrepaymentToDeduct;
+        "Line Amount" := GetLineAmountToHandleInclPrepmt("Qty. to Invoice");
         "Attached to Line No." := PrepmtLineNo;
         "VAT Base Amount" := PrepmtVATBaseToDeduct;
         INSERT;
@@ -5421,7 +5422,7 @@
         "No. Printed" := 0;
         OnBeforeSalesShptHeaderInsert(SalesShptHeader,SalesOrderHeader,SuppressCommit);
         INSERT(TRUE);
-        OnAfterSalesShptHeaderInsert(SalesShptHeader,SalesOrderHeader,SuppressCommit);
+        OnAfterSalesShptHeaderInsert(SalesShptHeader,SalesOrderHeader,SuppressCommit,PurchHeader);
       END;
     END;
 
@@ -5718,7 +5719,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CheckAssosOrderLines@120(PurchHeader@1000 : Record 38);
+    LOCAL PROCEDURE CheckAssociatedOrderLines@120(PurchHeader@1000 : Record 38);
     VAR
       PurchLine@1001 : Record 39;
       SalesHeader@1004 : Record 36;
@@ -5726,6 +5727,7 @@
       TempSalesHeader@1006 : TEMPORARY Record 36;
       TempSalesLine@1003 : TEMPORARY Record 37;
       CheckDimensions@1005 : Codeunit 481;
+      IsHandled@1007 : Boolean;
     BEGIN
       WITH PurchHeader DO BEGIN
         PurchLine.RESET;
@@ -5746,10 +5748,13 @@
                 PurchLine."Qty. to Invoice" := PurchLine."Quantity Received" - PurchLine."Quantity Invoiced";
                 PurchLine."Qty. to Invoice (Base)" := PurchLine."Qty. Received (Base)" - PurchLine."Qty. Invoiced (Base)";
               END;
-              IF ABS(PurchLine.Quantity - (PurchLine."Qty. to Invoice" + PurchLine."Quantity Invoiced")) <
-                 ABS(SalesOrderLine.Quantity - SalesOrderLine."Quantity Invoiced")
-              THEN
-                ERROR(CannotInvoiceBeforeAssosSalesOrderErr,PurchLine."Sales Order No.");
+              IsHandled := FALSE;
+              OnCheckAssocOrderLinesOnBeforeCheckOrderLine(PurchHeader,PurchLine,IsHandled);
+              IF NOT IsHandled THEN
+                IF ABS(PurchLine.Quantity - (PurchLine."Qty. to Invoice" + PurchLine."Quantity Invoiced")) <
+                   ABS(SalesOrderLine.Quantity - SalesOrderLine."Quantity Invoiced")
+                THEN
+                  ERROR(CannotInvoiceBeforeAssocSalesOrderErr,PurchLine."Sales Order No.");
             END;
 
             TempSalesHeader."Document Type" := TempSalesHeader."Document Type"::Order;
@@ -6109,6 +6114,7 @@
               BEGIN
                 VATPostingSetup.GET(
                   TempInvoicePostBuffer."VAT Bus. Posting Group",TempInvoicePostBuffer."VAT Prod. Posting Group");
+                OnPostInvoicePostingBufferOnAfterVATPostingSetupGet(VATPostingSetup);
                 TempInvoicePostBuffer."VAT Amount" :=
                   ROUND(
                     TempInvoicePostBuffer."VAT Base Amount" *
@@ -6890,7 +6896,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSalesShptHeaderInsert@263(VAR SalesShipmentHeader@1000 : Record 110;SalesOrderHeader@1001 : Record 36;CommitIsSuppressed@1002 : Boolean);
+    LOCAL PROCEDURE OnAfterSalesShptHeaderInsert@263(VAR SalesShipmentHeader@1000 : Record 110;SalesOrderHeader@1001 : Record 36;CommitIsSuppressed@1002 : Boolean;PurchHeader@1003 : Record 38);
     BEGIN
     END;
 
@@ -7355,6 +7361,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnCheckAssocOrderLinesOnBeforeCheckOrderLine@323(PurchaseHeader@1000 : Record 38;PurchaseLine@1001 : Record 39;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCopyAndCheckItemChargeOnBeforeLoop@266(VAR TempPurchLine@1000 : TEMPORARY Record 39;PurchHeader@1001 : Record 38);
     BEGIN
     END;
@@ -7381,6 +7392,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnInsertICGenJnlLineOnBeforeICGenJnlLineInsert@320(VAR TempICGenJournalLine@1000 : TEMPORARY Record 81;PurchaseHeader@1001 : Record 38;PurchaseLine@1002 : Record 39;CommitIsSuppressed@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostInvoicePostingBufferOnAfterVATPostingSetupGet@322(VAR VATPostingSetup@1000 : Record 325);
     BEGIN
     END;
 

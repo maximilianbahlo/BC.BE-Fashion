@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     ApplicationArea=#Suite;
     LinksAllowed=No;
     UsageCategory=Lists;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Konfiguration;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Konfiguration;
                                 ENU=New,Process,Report,Configuration];
     OnOpenPage=BEGIN
                  IsPPE := FlowServiceManagement.IsPPE;

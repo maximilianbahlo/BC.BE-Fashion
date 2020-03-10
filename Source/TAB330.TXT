@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -314,6 +314,7 @@
         CurrencyCode2[CacheNo] := CurrencyCode;
         Date2[CacheNo] := Date;
       END;
+      OnAfterFindCurrency(Rec,CurrencyExchRate2);
     END;
 
     [External]
@@ -582,6 +583,11 @@
         "Starting Date" := TODAY;
         INSERT;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterFindCurrency@11(VAR CurrencyExchangeRate@1000 : Record 330;VAR CurrencyExchangeRateArray@1001 : ARRAY [2] OF Record 330);
+    BEGIN
     END;
 
     BEGIN

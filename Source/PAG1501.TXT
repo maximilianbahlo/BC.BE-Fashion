@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Workflow];
     SourceTable=Table1501;
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Anzeigen,Flow;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Anzeigen,Flow;
                                 ENU=New,Process,Report,Flow];
     OnOpenPage=VAR
                  ApplicationAreaMgmtFacade@1000 : Codeunit 9179;

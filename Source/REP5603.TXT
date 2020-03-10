@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -174,7 +174,7 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=Storniert;ENU=Canceled';
+      Text000@1000 : TextConst 'DEU=Abgebrochen;ENU=Canceled';
       FA@1001 : Record 5600;
       FARegFilter@1002 : Text;
       CanceledLedgEntry@1003 : Text[30];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     SourceTable=Table6707;
     PageType=List;
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,In Rechnung stellen;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,In Rechnung stellen;
                                 ENU=New,Process,Report,Invoicing];
     OnAfterGetRecord=VAR
                        OutlookSynchTypeConv@1000 : Codeunit 5302;

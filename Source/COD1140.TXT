@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -29,6 +29,7 @@
       ActivityLogContextTxt@1006 : TextConst '@@@={Locked};DEU=OAuth 2.0;ENU=OAuth 2.0';
       AuthorizeTxt@1012 : TextConst 'DEU=Autorisieren;ENU=Authorize';
       TestTokenTok@1013 : TextConst '@@@={Locked};DEU=Test;ENU=Test';
+      LimitExceededTxt@1014 : TextConst '@@@={Locked};DEU=Http daily request limit is exceeded.;ENU=Http daily request limit is exceeded.';
 
     [EventSubscriber(Page,1140,OnAfterGetCurrRecordEvent)]
     LOCAL PROCEDURE OnAfterGetCurrRecordPageEvent@22(VAR Rec@1000 : Record 1140);
@@ -66,6 +67,7 @@
       EXIT('7CC74E1E-641D-4FCC-A074-1F64CEE53AEA');
     END;
 
+    [NonDebuggableAttribute]
     [External]
     PROCEDURE GetAuthorizationURL@1(OAuth20Setup@1000 : Record 1140;ClientID@1001 : Text) : Text;
     BEGIN
@@ -86,11 +88,20 @@
       END;
     END;
 
+    [NonDebuggableAttribute]
     [External]
-    PROCEDURE RequestAccessToken@3(VAR OAuth20Setup@1000 : Record 1140;VAR MessageText@1002 : Text;AuthorizationCode@1003 : Text;ClientID@1006 : Text;ClientSecret@1007 : Text;VAR AccessToken@1008 : Text;VAR RefreshToken@1009 : Text) Result : Boolean;
+    PROCEDURE RequestAccessToken@3(VAR OAuth20Setup@1000 : Record 1140;VAR MessageText@1002 : Text;AuthorizationCode@1003 : Text;ClientID@1006 : Text;ClientSecret@1007 : Text;VAR AccessToken@1008 : Text;VAR RefreshToken@1009 : Text) : Boolean;
+    BEGIN
+      EXIT(
+        RequestAccessTokenWithGivenRequestJson(
+          OAuth20Setup,'',MessageText,AuthorizationCode,ClientID,ClientSecret,AccessToken,RefreshToken));
+    END;
+
+    [NonDebuggableAttribute]
+    [External]
+    PROCEDURE RequestAccessTokenWithGivenRequestJson@26(VAR OAuth20Setup@1000 : Record 1140;RequestJson@1004 : Text;VAR MessageText@1002 : Text;AuthorizationCode@1003 : Text;ClientID@1006 : Text;ClientSecret@1007 : Text;VAR AccessToken@1008 : Text;VAR RefreshToken@1009 : Text) Result : Boolean;
     VAR
       JSONMgt@1013 : Codeunit 5459;
-      RequestJson@1010 : Text;
       RequestJsonContent@1001 : Text;
       HttpError@1011 : Text;
     BEGIN
@@ -119,11 +130,20 @@
       END;
     END;
 
+    [NonDebuggableAttribute]
     [External]
-    PROCEDURE RefreshAccessToken@12(VAR OAuth20Setup@1000 : Record 1140;VAR MessageText@1002 : Text;ClientID@1010 : Text;ClientSecret@1009 : Text;VAR AccessToken@1006 : Text;VAR RefreshToken@1001 : Text) Result : Boolean;
+    PROCEDURE RefreshAccessToken@12(VAR OAuth20Setup@1000 : Record 1140;VAR MessageText@1002 : Text;ClientID@1010 : Text;ClientSecret@1009 : Text;VAR AccessToken@1006 : Text;VAR RefreshToken@1001 : Text) : Boolean;
+    BEGIN
+      EXIT(
+        RefreshAccessTokenWithGivenRequestJson(
+          OAuth20Setup,'',MessageText,ClientID,ClientSecret,AccessToken,RefreshToken));
+    END;
+
+    [NonDebuggableAttribute]
+    [External]
+    PROCEDURE RefreshAccessTokenWithGivenRequestJson@29(VAR OAuth20Setup@1000 : Record 1140;RequestJson@1004 : Text;VAR MessageText@1002 : Text;ClientID@1010 : Text;ClientSecret@1009 : Text;VAR AccessToken@1006 : Text;VAR RefreshToken@1001 : Text) Result : Boolean;
     VAR
       JSONMgt@1003 : Codeunit 5459;
-      RequestJson@1007 : Text;
       RequestJsonContent@1005 : Text;
       HttpError@1008 : Text;
     BEGIN
@@ -167,6 +187,7 @@
       LogActivity(OAuth20Setup,Result,Context,MessageText,'','');
     END;
 
+    [NonDebuggableAttribute]
     [External]
     PROCEDURE InvokeRequest@8(VAR OAuth20Setup@1000 : Record 1140;RequestJson@1004 : Text;VAR ResponseJson@1002 : Text;VAR HttpError@1003 : Text;AccessToken@1005 : Text;RetryOnCredentialsFailure@1006 : Boolean) Result : Boolean;
     VAR
@@ -180,11 +201,13 @@
               EXIT(OAuth20Setup.InvokeRequest(RequestJson,ResponseJson,HttpError,FALSE));
     END;
 
+    [NonDebuggableAttribute]
     PROCEDURE RequestAuthorizationCode@14(OAuth20Setup@1000 : Record 1140);
     BEGIN
       HYPERLINK(GetAuthorizationURL(OAuth20Setup,OAuth20Setup.GetToken(OAuth20Setup."Client ID")));
     END;
 
+    [NonDebuggableAttribute]
     PROCEDURE RequestAndSaveAccessToken@13(VAR OAuth20Setup@1004 : Record 1140;VAR MessageText@1001 : Text;AuthorizationCode@1000 : Text) Result : Boolean;
     VAR
       AccessToken@1003 : Text;
@@ -200,6 +223,7 @@
         SaveTokens(OAuth20Setup,AccessToken,RefreshToken);
     END;
 
+    [NonDebuggableAttribute]
     PROCEDURE RefreshAndSaveAccessToken@15(VAR OAuth20Setup@1003 : Record 1140;VAR MessageText@1000 : Text) Result : Boolean;
     VAR
       AccessToken@1002 : Text;
@@ -216,6 +240,7 @@
         SaveTokens(OAuth20Setup,AccessToken,RefreshToken);
     END;
 
+    [NonDebuggableAttribute]
     PROCEDURE InvokeRequestBasic@17(VAR OAuth20Setup@1004 : Record 1140;RequestJSON@1002 : Text;VAR ResponseJSON@1001 : Text;VAR HttpError@1000 : Text;RetryOnCredentialsFailure@1003 : Boolean) : Boolean;
     BEGIN
       EXIT(
@@ -234,6 +259,7 @@
           PAGE.RUNMODAL(PAGE::"Data Encryption Management");
     END;
 
+    [NonDebuggableAttribute]
     LOCAL PROCEDURE InvokeSingleRequest@6(VAR OAuth20Setup@1000 : Record 1140;RequestJson@1004 : Text;VAR ResponseJson@1002 : Text;VAR HttpError@1003 : Text;AccessToken@1005 : Text) Result : Boolean;
     VAR
       HttpWebRequestMgt@1007 : Codeunit 1297;
@@ -251,14 +277,28 @@
 
         JSONMgt.InitializeObject(RequestJson);
         JSONMgt.SetValue('ServiceURL',"Service URL");
-        RequestJson := JSONMgt.WriteObjectToString;
         JSONMgt.SetValue('Header.Authorization',STRSUBSTNO('Bearer %1',AccessToken));
+        RequestJson := JSONMgt.WriteObjectToString;
 
-        Result := HttpWebRequestMgt.InvokeJSONRequest(JSONMgt.WriteObjectToString,ResponseJson,HttpError);
+        IF "Latest Datetime" = 0DT THEN
+          "Daily Count" := 0
+        ELSE
+          IF CREATEDATETIME(TODAY,0T) - "Latest Datetime" > 0 THEN
+            "Daily Count" := 0;
+        IF ("Daily Limit" <= 0) OR ("Daily Count" < "Daily Limit") OR ("Latest Datetime" = 0DT) THEN BEGIN
+          Result := HttpWebRequestMgt.InvokeJSONRequest(RequestJson,ResponseJson,HttpError);
+          "Latest Datetime" := CURRENTDATETIME;
+          "Daily Count" += 1;
+        END ELSE BEGIN
+          Result := FALSE;
+          HttpError := LimitExceededTxt;
+        END;
+
         LogActivity(OAuth20Setup,Result,STRSUBSTNO(InvokeRequestTxt,JSONMgt.GetValue('Method')),HttpError,RequestJson,ResponseJson);
       END;
     END;
 
+    [NonDebuggableAttribute]
     LOCAL PROCEDURE SaveTokens@18(VAR OAuth20Setup@1002 : Record 1140;AccessToken@1001 : Text;RefreshToken@1000 : Text);
     BEGIN
       WITH OAuth20Setup DO BEGIN
@@ -269,6 +309,7 @@
       END;
     END;
 
+    [NonDebuggableAttribute]
     PROCEDURE EncryptForOnPrem@23(Value@1000 : Text) : Text;
     VAR
       EncryptionMgt@1002 : Codeunit 1266;
@@ -280,6 +321,7 @@
       EXIT(Value);
     END;
 
+    [NonDebuggableAttribute]
     PROCEDURE DecryptForOnPrem@24(Value@1000 : Text) : Text;
     VAR
       EncryptionMgt@1002 : Codeunit 1266;
@@ -291,6 +333,7 @@
       EXIT(Value);
     END;
 
+    [NonDebuggableAttribute]
     LOCAL PROCEDURE RequestAccessAndRefreshTokens@4(RequestJson@1002 : Text;VAR AccessToken@1005 : Text;VAR RefreshToken@1003 : Text;VAR HttpError@1006 : Text) : Boolean;
     VAR
       HttpWebRequestMgt@1000 : Codeunit 1297;
@@ -302,6 +345,7 @@
         EXIT(ParseAccessAndRefreshTokens(ResponseJson,AccessToken,RefreshToken));
     END;
 
+    [NonDebuggableAttribute]
     LOCAL PROCEDURE ParseAccessAndRefreshTokens@9(ResponseJson@1000 : Text;VAR AccessToken@1002 : Text;VAR RefreshToken@1003 : Text) : Boolean;
     VAR
       JSONMgt@1001 : Codeunit 5459;
@@ -325,6 +369,7 @@
       EXIT(TRUE);
     END;
 
+    [NonDebuggableAttribute]
     LOCAL PROCEDURE CreateRequestJSONForAccessRefreshToken@10(VAR JsonString@1002 : Text;ServiceURL@1003 : Text;URLRequestPath@1000 : Text;Content@1001 : Text);
     VAR
       JSONMgt@1004 : Codeunit 5459;
@@ -338,6 +383,7 @@
       JsonString := JSONMgt.WriteObjectToString;
     END;
 
+    [NonDebuggableAttribute]
     LOCAL PROCEDURE CreateContentRequestJSONForAccessToken@2(VAR JsonString@1000 : Text;ClientSecret@1002 : Text;ClientID@1003 : Text;RedirectURI@1004 : Text;AuthorizationCode@1005 : Text);
     VAR
       JSONMgt@1001 : Codeunit 5459;
@@ -350,6 +396,7 @@
       JsonString := JSONMgt.WriteObjectToString;
     END;
 
+    [NonDebuggableAttribute]
     LOCAL PROCEDURE CreateContentRequestJSONForRefreshAccessToken@7(VAR JsonString@1000 : Text;ClientSecret@1002 : Text;ClientID@1001 : Text;RefreshToken@1005 : Text);
     VAR
       JSONMgt@1003 : Codeunit 5459;
@@ -361,6 +408,7 @@
       JsonString := JSONMgt.WriteObjectToString;
     END;
 
+    [NonDebuggableAttribute]
     LOCAL PROCEDURE LogActivity@5(VAR OAuth20Setup@1001 : Record 1140;Result@1005 : Boolean;ActivityDescription@1002 : Text;ActivityMessage@1003 : Text;RequestJson@1008 : Text;ResponseJson@1007 : Text);
     VAR
       ActivityLog@1000 : Record 710;
@@ -376,7 +424,7 @@
         Status := ActivityLog.Status::Failed;
 
       ActivityLog.LogActivity(OAuth20Setup.RECORDID,Status,Context,ActivityDescription,ActivityMessage);
-      JSONMgt.AddJson('Request',RequestJson);
+      JSONMgt.AddJson('Request',MaskHeaders(RequestJson));
       JSONMgt.AddJson('Response',ResponseJson);
       JsonString := JSONMgt.WriteObjectToString;
       IF JsonString <> '' THEN
@@ -390,6 +438,25 @@
     PROCEDURE GetTestToken@20() : Text;
     BEGIN
       EXIT(TestTokenTok);
+    END;
+
+    [NonDebuggableAttribute]
+    LOCAL PROCEDURE MaskHeaders@27(RequestJson@1000 : Text) Result : Text;
+    VAR
+      JSONMgt@1001 : Codeunit 5459;
+      ResultJSONMgt@1002 : Codeunit 5459;
+      Name@1003 : Text;
+      Value@1004 : Text;
+    BEGIN
+      Result := RequestJson;
+      JSONMgt.InitializeObject(RequestJson);
+      IF JSONMgt.SelectTokenFromRoot('Header') THEN
+        IF JSONMgt.ReadProperties THEN BEGIN
+          ResultJSONMgt.InitializeObject(Result);
+          WHILE JSONMgt.GetNextProperty(Name,Value) DO
+            ResultJSONMgt.SetValue(STRSUBSTNO('Header.%1',Name),'***');
+          Result := ResultJSONMgt.WriteObjectToString;
+        END;
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -92,7 +92,13 @@
     VAR
       NotificationLifecycleMgt@1002 : Codeunit 1511;
       StandardCodesExistNotification@1000 : Notification;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeShowGetSalesRecurringLinesNotification(SalesHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       StandardCodesExistNotification.ID := GetSalesRecurringLinesNotificationId;
       StandardCodesExistNotification.MESSAGE := STRSUBSTNO(GetSalesRecurringLinesQst,SalesHeader."Sell-to Customer No.");
       StandardCodesExistNotification.ADDACTION(
@@ -109,7 +115,13 @@
     VAR
       NotificationLifecycleMgt@1002 : Codeunit 1511;
       StandardCodesExistNotification@1000 : Notification;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeShowGetPurchRecurringLinesNotification(PurchHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       StandardCodesExistNotification.ID := GetPurchRecurringLinesNotificationId;
       StandardCodesExistNotification.MESSAGE := STRSUBSTNO(GetPurchRecurringLinesQst,PurchHeader."Buy-from Vendor No.");
       StandardCodesExistNotification.ADDACTION(
@@ -167,7 +179,8 @@
       GetPurchRecurringLines(PurchHeader);
     END;
 
-    LOCAL PROCEDURE CanGetSalesRecurringLines@13(VAR SalesHeader@1000 : Record 36) : Boolean;
+    [External]
+    PROCEDURE CanGetSalesRecurringLines@13(VAR SalesHeader@1000 : Record 36) : Boolean;
     VAR
       StandardCustomerSalesCode@1002 : Record 172;
     BEGIN
@@ -190,7 +203,8 @@
       EXIT(NOT StandardCustomerSalesCode.ISEMPTY);
     END;
 
-    LOCAL PROCEDURE CanGetPurchRecurringLines@5(VAR PurchHeader@1000 : Record 38) : Boolean;
+    [External]
+    PROCEDURE CanGetPurchRecurringLines@5(VAR PurchHeader@1000 : Record 38) : Boolean;
     VAR
       StandardVendorPurchaseCode@1001 : Record 175;
     BEGIN
@@ -220,6 +234,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeGetSalesRecurringLines@8(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowGetSalesRecurringLinesNotification@15(VAR SalesHeader@1000 : Record 36;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeShowGetPurchRecurringLinesNotification@16(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

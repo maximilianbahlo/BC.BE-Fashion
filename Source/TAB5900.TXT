@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -1101,13 +1101,6 @@
                                                               ENU=Ship-to County];
                                                    CaptionClass='5,1,' + "Ship-to Country/Region Code" }
     { 93  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
-                                                   OnValidate=BEGIN
-                                                                IF "Ship-to Country/Region Code" <> '' THEN
-                                                                  "VAT Country/Region Code" := "Ship-to Country/Region Code"
-                                                                ELSE
-                                                                  "VAT Country/Region Code" := "Country/Region Code";
-                                                              END;
-
                                                    CaptionML=[DEU=Lief. an Länder-/Regionscode;
                                                               ENU=Ship-to Country/Region Code] }
     { 94  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
@@ -2114,31 +2107,6 @@
                                                               ENU=Assigned User ID] }
     { 9001;   ;Quote No.           ;Code20        ;CaptionML=[DEU=Angebotsnr.;
                                                               ENU=Quote No.] }
-    { 5157894;;OPP Payment Bank Code;Code20       ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                "OPP Mandate ID" := '';
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Bankkonto Zahlung;
-                                                              ENU=Payment Bank Code];
-                                                   Description=PMT }
-    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation="OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
-                                                                                                                Account No.=FIELD(Bill-to Customer No.));
-                                                   OnValidate=VAR
-                                                                OPPPmtExpTools@5157802 : Codeunit 5157892;
-                                                              BEGIN
-                                                                // gbedv OPP -------------------------------------------------- BEGIN
-                                                                OPPPmtExpTools.ValidateMandate("OPP Mandate ID","Posting Date",0,"OPP Payment Bank Code");
-                                                                // gbedv OPP -------------------------------------------------- END
-                                                              END;
-
-                                                   DataClassification=CustomerContent;
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
   }
   KEYS
   {
@@ -2301,9 +2269,11 @@
 
       OnCreateDimOnBeforeUpdateLines(Rec);
 
-      IF ("Dimension Set ID" <> OldDimSetID) AND (ServItemLineExists OR ServLineExists) THEN BEGIN
+      IF "Dimension Set ID" <> OldDimSetID THEN BEGIN
         MODIFY;
-        UpdateAllLineDim("Dimension Set ID",OldDimSetID);
+        DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+        IF ServItemLineExists OR ServLineExists THEN
+          UpdateAllLineDim("Dimension Set ID",OldDimSetID);
       END;
     END;
 
@@ -3819,16 +3789,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.05.13   OPplus Modules
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

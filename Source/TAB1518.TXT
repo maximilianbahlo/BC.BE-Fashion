@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -268,7 +268,7 @@
       RecordRefPassed@1006 : RecordRef;
       Filters@1001 : Text;
     BEGIN
-      IF NOT IsEnabled(NotificationId) THEN
+      IF NOT IsEnabledRec(NotificationId,Record) THEN
         EXIT(FALSE);
 
       IF NOT Record.ISRECORD THEN
@@ -294,6 +294,13 @@
     [External]
     PROCEDURE IsEnabled@14(NotificationId@1000 : GUID) : Boolean;
     VAR
+      DummyRecord@1001 : Variant;
+    BEGIN
+      EXIT(IsEnabledRec(NotificationId,DummyRecord));
+    END;
+
+    LOCAL PROCEDURE IsEnabledRec@16(NotificationId@1000 : GUID;Record@1003 : Variant) : Boolean;
+    VAR
       IsNotificationEnabled@1002 : Boolean;
     BEGIN
       IsNotificationEnabled := TRUE;
@@ -301,7 +308,7 @@
       IF GET(USERID,NotificationId) THEN
         IsNotificationEnabled := Enabled;
 
-      OnAfterIsNotificationEnabled(NotificationId,IsNotificationEnabled);
+      OnAfterIsNotificationEnabled(NotificationId,IsNotificationEnabled,Record);
 
       EXIT(IsNotificationEnabled);
     END;
@@ -313,7 +320,7 @@
     END;
 
     [Integration]
-    PROCEDURE OnAfterIsNotificationEnabled@64(NotificationId@1001 : GUID;VAR IsNotificationEnabled@1000 : Boolean);
+    PROCEDURE OnAfterIsNotificationEnabled@64(NotificationId@1001 : GUID;VAR IsNotificationEnabled@1000 : Boolean;Record@1002 : Variant);
     BEGIN
     END;
 

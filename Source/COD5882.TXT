@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=14:20:01;
-    Version List=NAVW114.00;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
             Code;
             Rec := PhysInvtOrderHeader;
 
-            OnAfterOnRun(Rec); // beterna SKe 09.08.2019 NAVW114.04 Event
+            OnAfterOnRun(Rec);
           END;
 
   }
@@ -27,7 +27,6 @@
       ReservEntry@1004 : Record 337;
       Window@1006 : Dialog;
       LineCount@1007 : Integer;
-      PhysInventoryManagement_GT@5079200 : Record 5407531;
 
     [External]
     PROCEDURE Code@1000();
@@ -62,6 +61,7 @@
               PhysInvtOrderLine."Neg. Qty. (Base)" := 0;
               PhysInvtOrderLine."Quantity (Base)" := 0;
               PhysInvtOrderLine."Entry Type" := PhysInvtOrderLine."Entry Type"::" ";
+              OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine);
               PhysInvtOrderLine.MODIFY;
             END;
           UNTIL PhysInvtOrderLine.NEXT = 0;
@@ -74,7 +74,11 @@
     [Integration]
     LOCAL PROCEDURE OnAfterOnRun@2(VAR PhysInvtOrderHeader@1000 : Record 5875);
     BEGIN
-      // beterna SKe 09.08.2019 NAVW114.04 Event
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePhysInvtOrderLineModify@1(VAR PhysInvtOrderLine@1000 : Record 5876);
+    BEGIN
     END;
 
     BEGIN

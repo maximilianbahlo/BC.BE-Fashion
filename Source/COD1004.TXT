@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -295,6 +295,7 @@
       JobJnlLine."Bin Code" := JobPlanningLine."Bin Code";
       JobJnlLine."Service Order No." := JobPlanningLine."Service Order No.";
       JobJnlLine."Country/Region Code" := JobPlanningLine."Country/Region Code";
+      JobJnlLine."Source Code" := JobJournalTemplate."Source Code";
 
       JobJnlLine.VALIDATE(Quantity,JobPlanningLine."Qty. to Transfer to Journal");
       JobJnlLine.VALIDATE("Qty. per Unit of Measure",JobPlanningLine."Qty. per Unit of Measure");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -741,8 +741,138 @@
 
     LOCAL PROCEDURE SetTranslationParameters@38(VAR WindowsLanguage@1002 : Record 2000000045;ProfileIDTxt@1001 : Text;TempLanguage@1003 : Integer;TranslateToLanguageID@1000 : Integer) TranslatedProfileID : Code[30];
     BEGIN
-      CheckSetLanguage(TranslateToLanguageID);
-      TranslatedProfileID := COPYSTR(ProfileIDTxt,1,MAXSTRLEN(TranslatedProfileID));
+      CASE ProfileIDTxt OF
+        AccountingManagerProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(AccountingManagerProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        APCoordinatorProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(APCoordinatorProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        ARAdministratorProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(ARAdministratorProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        BookkeeperProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(BookkeeperProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        SalesManagerProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(SalesManagerProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        OrderProcessorProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(OrderProcessorProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        PurchasingAgentProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(PurchasingAgentProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        ShippingandReceivingWMSProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(ShippingandReceivingWMSProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        ShippingandReceivingProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(ShippingandReceivingProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        WarehouseWorkerWMSProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(WarehouseWorkerWMSProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        ProductionPlannerProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(ProductionPlannerProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        ShopSupervisorProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(ShopSupervisorProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        ShopSupervisorFoundationProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(ShopSupervisorFoundationProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        MachineOperatorProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(MachineOperatorProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        ResourceManagerProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(ResourceManagerProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        ProjectManagerProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(ProjectManagerProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        DispatcherProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(DispatcherProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        OutboundTechnicianProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(OutboundTechnicianProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        ITManagerProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(ITManagerProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        PresidentProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(PresidentProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        PresidentSBProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(PresidentSBProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        RapidStartServicesProfileTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(RapidStartServicesProfileTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        BusinessManagerIDTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(BusinessManagerIDTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        AccountingServicesTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(AccountingServicesTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        SecurityAdministratorTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(SecurityAdministratorTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+        TeamMemberTxt:
+          BEGIN
+            SetGlobalLanguage(TranslateToLanguageID);
+            TranslatedProfileID := COPYSTR(TeamMemberTxt,1,MAXSTRLEN(TranslatedProfileID));
+          END;
+      END;
       WindowsLanguage.GET(TempLanguage); // Other profiles will match same language
     END;
 
@@ -757,8 +887,7 @@
 
       REPEAT
         TempLanguage := WindowsLanguage."Language ID";
-        IF GLOBALLANGUAGE <> TempLanguage THEN
-          GLOBALLANGUAGE := TempLanguage;
+        SetGlobalLanguage(TempLanguage);
         CASE ProfileID OF
           UPPERCASE(AccountingManagerProfileTxt):
             ProfileIDTxt := AccountingManagerProfileTxt;
@@ -818,13 +947,12 @@
           SetTranslationParameters(WindowsLanguage,ProfileIDTxt,TempLanguage,TranslateToLanguageID);
       UNTIL (WindowsLanguage.NEXT = 0) OR (TranslatedProfileID <> '');
 
-      IF GLOBALLANGUAGE <> CurrentLanguage THEN
-        GLOBALLANGUAGE := CurrentLanguage;
+      SetGlobalLanguage(CurrentLanguage);
       IF TranslatedProfileID = '' THEN
         TranslatedProfileID := ProfileID;
     END;
 
-    LOCAL PROCEDURE CheckSetLanguage@47(LanguageID@1000 : Integer);
+    LOCAL PROCEDURE SetGlobalLanguage@47(LanguageID@1000 : Integer);
     BEGIN
       IF GLOBALLANGUAGE <> LanguageID THEN
         GLOBALLANGUAGE := LanguageID;

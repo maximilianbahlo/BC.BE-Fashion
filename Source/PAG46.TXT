@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -304,7 +304,10 @@
                                  CurrPage.SAVERECORD;
                                  ShowItemSub;
                                  CurrPage.UPDATE(TRUE);
-                                 AutoReserve;
+                                 IF (Reserve = Reserve::Always) AND ("No." <> xRec."No.") THEN BEGIN
+                                   AutoReserve;
+                                   CurrPage.UPDATE(FALSE);
+                                 END;
                                END;
                                 }
       { 1902085804;3 ;Action    ;
@@ -571,12 +574,14 @@
                 Visible=FALSE;
                 OnValidate=BEGIN
                              NoOnAfterValidate;
+                             UpdateEditableOnRow;
                              DeltaUpdateTotals;
                            END;
 
                 OnLookup=BEGIN
                            CrossReferenceNoLookUp;
                            NoOnAfterValidate;
+                           UpdateEditableOnRow;
                            OnCrossReferenceNoOnLookup(Rec);
                          END;
                           }

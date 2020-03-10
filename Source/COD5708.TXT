@@ -2,16 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.07.19;
-    Time=09:37:03;
-    Version List=NAVW114.01,FN11.00,WHS;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     TableNo=5740;
     OnRun=VAR
-            "---FN WHS---"@5232650 : Integer;
-            WHSGoodDataMgt_LC@5232651 : Codeunit 5232650;
             TransLine@1000 : Record 5741;
           BEGIN
             IF Status = Status::Released THEN
@@ -34,12 +32,6 @@
             CheckTransLines(TransLine,Rec);
 
             VALIDATE(Status,Status::Released);
-
-            // beterna CLI 05.07.2019...
-            // // Fashion WHS PSB...
-            // WHSGoodDataMgt_LC.TransferHeaderFindZonesForHeader(Rec);
-            // // ...Fashion WHS PSB
-            // ...beterna CLI 05.07.2019
             MODIFY;
 
             WhseTransferRelease.SetCallFromTransferOrder(TRUE);
@@ -66,14 +58,6 @@
         OnBeforeReopenTransferDoc(TransHeader);
         WhseTransferRelease.Reopen(TransHeader);
         VALIDATE(Status,Status::Open);
-
-      // beterna CLI 05.07.2019...
-      //  // Fashion WHS PSB...
-      //  TransHeader."Transfer-from Zone Code" := '';
-      //  TransHeader."Transfer-to Zone Code" := '';
-      //  // ...Fashion WHS PSB
-      // ...beterna CLI 05.07.2019
-
         MODIFY;
       END;
 
@@ -85,7 +69,7 @@
       IsHandled@1001 : Boolean;
     BEGIN
       IsHandled := FALSE;
-      OnBeforeCheckTransLines(TransLine,IsHandled);
+      OnBeforeCheckTransLines(TransLine,IsHandled,TransHeader);
       IF IsHandled THEN
         EXIT;
 
@@ -96,7 +80,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCheckTransLines@7(VAR TransferLine@1000 : Record 5741;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeCheckTransLines@7(VAR TransferLine@1000 : Record 5741;VAR IsHandled@1001 : Boolean;TransHeader@1002 : Record 5740);
     BEGIN
     END;
 
@@ -121,12 +105,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS PSB - Warehouse Entries im Stapel buchen
-      beterna CLI 05.07.2019 Code-Isolierung: - Standard-Code einkommentiert
-                                              - FN-Code auskommentiert
-                                              - Fkt. CheckTransLines aus zukünftigem Release eingefügt
-    }
     END.
   }
 }

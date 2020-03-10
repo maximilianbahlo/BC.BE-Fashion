@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.07.19;
-    Time=10:29:32;
-    Version List=NAVW114.00,FN14.00;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -66,7 +66,7 @@
             GenJnlLine.SETCURRENTKEY("Document No.","Line No.");
           CLEAR(GenJnlPostBatch);
           IF GenJnlPostBatch.RUN(GenJnlLine) THEN BEGIN
-            OnAfterPostJournalBatch_FN(GenJnlBatch);
+            OnAfterPostJournalBatch(GenJnlBatch);
             MARK(FALSE);
             IF GLReg.GET(GenJnlLine."Line No.") THEN BEGIN
               IF GenJnlTemplate."Cust. Receipt Report ID" <> 0 THEN BEGIN
@@ -105,6 +105,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPostJournalBatch@4(VAR GenJournalBatch@1000 : Record 232);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeGLRegPostingReportPrint@2(VAR ReportID@1000 : Integer;ReqWindow@1001 : Boolean;SystemPrinter@1002 : Boolean;VAR GLRegister@1003 : Record 45;VAR Handled@1004 : Boolean);
     BEGIN
     END;
@@ -114,17 +119,7 @@
     BEGIN
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnAfterPostJournalBatch_FN@5079200(VAR GenJournalBatch@1000 : Record 232);
     BEGIN
-    END;
-
-    BEGIN
-    {
-      Fashion
-      BEDAV TK 16.10.2016 Ticket 559 - COMMIT auskommentiert
-      beterna KWE 19.07.2019 - Event "OnAfterPostJournalBatch_FN" angelegt
-    }
     END.
   }
 }

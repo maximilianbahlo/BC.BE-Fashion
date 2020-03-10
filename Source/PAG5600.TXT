@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00;
+    Version List=NAVW114.03;
   }
   PROPERTIES
   {
@@ -17,9 +17,6 @@
     OnOpenPage=BEGIN
                  Simple := TRUE;
                  SetNoFieldVisible;
-                 // gbedv FA -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv FA -------------------------------------------------- END
                END;
 
     OnAfterGetRecord=BEGIN
@@ -45,28 +42,6 @@
                       CaptionML=[DEU=A&nlage;
                                  ENU=Fixed &Asset];
                       Image=FixedAssets }
-      { 5483220 ;2   ;Action    ;
-                      Name=OPP Card;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
-                                 ENU=Insert or modify the application fields for OPplus.];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5483220 : Codeunit 5158001;
-                                 RecRef@5483221 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 51      ;2   ;Action    ;
                       CaptionML=[DEU=AfA-&Bücher;
                                  ENU=Depreciation &Books];
@@ -635,16 +610,6 @@
                            END;
                             }
 
-    { 5483221;2;Field     ;
-                Name=Quantity;
-                CaptionML=[DEU=Menge;
-                           ENU=Quantity];
-                ApplicationArea=#All;
-                SourceExpr=FADepreciationBook."OPP Quantity";
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled;
-                Editable=FALSE }
-
     { 38  ;2   ;Group     ;
                 Visible=ShowAddMoreDeprBooksLbl;
                 GroupType=Group }
@@ -749,22 +714,6 @@
                 PartType=System;
                 SystemPartID=Notes }
 
-    { 5483224;1;Part      ;
-                SubPageLink=Table ID=CONST(5600),
-                            No.=FIELD(No.);
-                PagePartID=Page9083;
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled;
-                PartType=Page }
-
-    { 5483226;1;Part      ;
-                SubPageView=SORTING(FA No.,Depreciation Book Code);
-                SubPageLink=FA No.=FIELD(No.);
-                PagePartID=Page5483227;
-                Visible=OPPFAEnabled;
-                Enabled=OPPFAEnabled;
-                PartType=Page }
-
   }
   CODE
   {
@@ -778,7 +727,6 @@
       Acquirable@1004 : Boolean;
       ShowAddMoreDeprBooksLbl@1007 : Boolean;
       BookValue@1008 : Decimal;
-      OPPFAEnabled@5483220 : Boolean INDATASET;
 
     LOCAL PROCEDURE ShowAcquireNotification@7();
     VAR
@@ -853,9 +801,6 @@
       IF FADepreciationBookOld.COUNT <= 1 THEN BEGIN
         IF FADepreciationBookOld.FINDFIRST THEN BEGIN
           FADepreciationBookOld.CALCFIELDS("Book Value");
-          // gbedv FA -------------------------------------------------- BEGIN
-          FADepreciationBookOld.CALCFIELDS("OPP Quantity");
-          // gbedv FA -------------------------------------------------- END
           ShowAddMoreDeprBooksLbl := TRUE
         END;
         Simple := TRUE;
@@ -877,21 +822,7 @@
       EXIT(FADepreciationBook."Book Value");
     END;
 
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR FixedAsset@5157802 : Record 5600);
     BEGIN
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

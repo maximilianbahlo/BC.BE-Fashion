@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     DataCaptionFields=Data Exp. Rec. Type Code;
     PageType=List;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrückung;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Einrückung;
                                 ENU=New,Process,Report,Indentation];
     OnOpenPage=BEGIN
                  MoveFiltersToFilterGroup(2);

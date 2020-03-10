@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -30,9 +30,12 @@
                          IF ReminderLevel."Calculate Interest" AND ("VAT Amount" <> 0) THEN BEGIN
                            GLAcc.GET(CustPostingGr."Interest Account");
                            VATPostingSetup.GET("VAT Bus. Posting Group",GLAcc."VAT Prod. Posting Group");
+                           OnAfterGetVATPostingSetup(VATPostingSetup);
                            VATInterest := VATPostingSetup."VAT %";
-                           IF GLAcc.GET(CustPostingGr."Additional Fee Account") THEN
+                           IF GLAcc.GET(CustPostingGr."Additional Fee Account") THEN BEGIN
                              VATPostingSetup.GET("VAT Bus. Posting Group",GLAcc."VAT Prod. Posting Group");
+                             OnAfterGetVATPostingSetup(VATPostingSetup);
+                           END;
                            Interest :=
                              (ReminderTotal -
                               "Remaining Amount" - ("Additional Fee" + "Add. Fee per Line") * (VATPostingSetup."VAT %" / 100 + 1)) /
@@ -150,6 +153,11 @@
       CreditLimitLCYExpendedPct@1002 : Decimal;
       Interest@1004 : Decimal;
       VatAmount@1003 : Decimal;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetVATPostingSetup@1(VAR VATPostingSetup@1000 : Record 325);
+    BEGIN
+    END;
 
     BEGIN
     END.

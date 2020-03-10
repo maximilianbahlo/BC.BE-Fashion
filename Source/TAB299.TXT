@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -63,7 +63,12 @@
     VAR
       ReminderCommentLine@1004 : Record 299;
       ReminderCommentLine2@1005 : Record 299;
+      IsHandled@1006 : Boolean;
     BEGIN
+      OnBeforeCopyComments(ReminderCommentLine,ToType,IsHandled,FromType,FromNumber,ToNumber);
+      IF IsHandled THEN
+        EXIT;
+
       ReminderCommentLine.SETRANGE(Type,FromType);
       ReminderCommentLine.SETRANGE("No.",FromNumber);
       IF ReminderCommentLine.FINDSET THEN
@@ -99,6 +104,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR ReminderCommentLineRec@1000 : Record 299;VAR ReminderCommentLineFilter@1001 : Record 299);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyComments@4(VAR ReminderCommentLine@1001 : Record 299;ToType@1004 : Integer;VAR IsHandled@1000 : Boolean;FromType@1005 : Integer;FromNumber@1003 : Code[20];ToNumber@1002 : Code[20]);
     BEGIN
     END;
 

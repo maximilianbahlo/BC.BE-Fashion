@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -52,6 +52,7 @@
                                           ServiceOrderLine.SETRANGE("Qty. Shipped Not Invoiced");
                                           IF ServiceOrderLine.FIND('-') THEN
                                             REPEAT
+                                              OnBeforeDeleteServiceOrderLine(ServiceOrderLine);
                                               ServiceOrderLine.DELETE;
                                             UNTIL ServiceOrderLine.NEXT = 0;
 
@@ -60,6 +61,7 @@
                                           ServiceOrderItemLine.SETRANGE("Document No.","No.");
                                           IF ServiceOrderItemLine.FINDSET THEN
                                             REPEAT
+                                              OnBeforeDeleteServiceOrderItemLine(ServiceOrderItemLine);
                                               ServiceOrderItemLine.DELETE;
                                             UNTIL ServiceOrderItemLine.NEXT = 0;
 
@@ -133,6 +135,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeleteServiceHeader@1(VAR ServiceHeader@1000 : Record 5900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteServiceOrderLine@3(ServiceLine@1000 : Record 5902);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeleteServiceOrderItemLine@2(ServiceItemLine@1000 : Record 5901);
     BEGIN
     END;
 

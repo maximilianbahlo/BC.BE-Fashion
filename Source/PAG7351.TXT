@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile,Artikel;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Zeile,Artikel;
                                 ENU=New,Process,Report,Line,Item];
     OnOpenPage=VAR
                  WhseWkshSelected@1000 : Boolean;

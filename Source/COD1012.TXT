@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -136,7 +136,7 @@
       IsHandled@1001 : Boolean;
     BEGIN
       IsHandled := FALSE;
-      OnBeforeCheckJob(JobJnlLine,Job,IsHandled);
+      OnBeforeCheckJob(JobJnlLine,Job,IsHandled,JobReg,NextEntryNo);
       IF IsHandled THEN
         EXIT;
 
@@ -580,7 +580,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCheckJob@34(VAR JobJournalLine@1000 : Record 210;Job@1001 : Record 167;VAR IsHandled@1002 : Boolean);
+    LOCAL PROCEDURE OnBeforeCheckJob@34(VAR JobJournalLine@1000 : Record 210;Job@1001 : Record 167;VAR IsHandled@1002 : Boolean;VAR JobRegister@1003 : Record 241;VAR NextEntryNo@1004 : Integer);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     PageType=Worksheet;
     UsageCategory=Tasks;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Seite,Zeile,Cashflow;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Seite,Zeile,Cashflow;
                                 ENU=New,Process,Report,Page,Line,Cash Flow];
     OnOpenPage=VAR
                  ServerConfigSettingHandler@1000 : Codeunit 6723;

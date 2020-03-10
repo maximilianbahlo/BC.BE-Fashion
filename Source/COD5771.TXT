@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -62,6 +62,8 @@
 
             IF First OR (SalesLine."Location Code" <> OldLocationCode) OR (WhseType <> OldWhseType) THEN
               CreateWhseRqst(SalesHeader,SalesLine,WhseType);
+
+            OnAfterReleaseOnAfterCreateWhseRequest(SalesHeader,SalesLine,WhseType,First,OldWhseType,OldLocationCode);
 
             First := FALSE;
             OldLocationCode := SalesLine."Location Code";
@@ -177,6 +179,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterReleaseSetFilters@7(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReleaseOnAfterCreateWhseRequest@13(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;WhseType@1002 : Option;First@1003 : Boolean;OldWhseType@1004 : Option;OldLocationCode@1005 : Code[10]);
     BEGIN
     END;
 

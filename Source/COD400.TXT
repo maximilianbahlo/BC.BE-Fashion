@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -58,7 +58,7 @@
     VAR
       Password@1000 : Text;
     BEGIN
-      OnBeforeTrySend;
+      OnBeforeTrySend(SMTPMailSetup);
       SendResult := '';
       Password := SMTPMailSetup.GetPassword;
       WITH SMTPMailSetup DO
@@ -214,7 +214,7 @@
     END;
 
     [Integration(TRUE)]
-    PROCEDURE OnBeforeTrySend@32();
+    LOCAL PROCEDURE OnBeforeTrySend@32(VAR SMTPMailSetup@1000 : Record 409);
     BEGIN
     END;
 

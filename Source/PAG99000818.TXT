@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     DelayedInsert=Yes;
     PageType=List;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Zeile;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Drucken/Senden,Zeile;
                                 ENU=New,Process,Report,Print/Send,Line];
     OnAfterGetRecord=BEGIN
                        ShowShortcutDimCode(ShortcutDimCode);
@@ -175,12 +175,9 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  CurrPage.SAVERECORD;
-
                                  ShowItemSub;
-
                                  CurrPage.UPDATE(TRUE);
-
-                                 AutoReserve;
+                                 ReserveComp;
                                END;
                                 }
       { 77      ;2   ;Action    ;

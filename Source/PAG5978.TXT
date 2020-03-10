@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     SourceTable=Table5992;
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Rechnung,Drucken/Senden;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Rechnung,Drucken/Senden;
                                 ENU=New,Process,Report,Invoice,Print/Send];
     OnOpenPage=BEGIN
                  SetSecurityFilterOnRespCenter;
@@ -153,7 +153,7 @@
                                END;
                                 }
       { 59      ;1   ;Action    ;
-                      CaptionML=[DEU=&Navigate;
+                      CaptionML=[DEU=&Navigieren;
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];

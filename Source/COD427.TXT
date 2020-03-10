@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -702,6 +702,7 @@
         SalesHeader.INIT;
         SalesHeader."No." := '';
         SalesHeader."Document Type" := "Document Type";
+        OnCreateSalesDocumentOnBeforeSalesHeaderInsert(SalesHeader,ICInboxSalesHeader);
         SalesHeader.INSERT(TRUE);
         SalesHeader.VALIDATE("IC Direction",SalesHeader."IC Direction"::Incoming);
         SalesHeader.VALIDATE("Sell-to Customer No.","Sell-to Customer No.");
@@ -894,6 +895,7 @@
         PurchHeader.INIT;
         PurchHeader."No." := '';
         PurchHeader."Document Type" := "Document Type";
+        OnCreatePurchDocumentOnBeforePurchHeaderInsert(PurchHeader,ICInboxPurchHeader);
         PurchHeader.INSERT(TRUE);
         PurchHeader.VALIDATE("IC Direction",PurchHeader."IC Direction"::Incoming);
         PurchHeader.VALIDATE("Buy-from Vendor No.","Buy-from Vendor No.");
@@ -2644,6 +2646,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnCreatePurchDocumentOnBeforeHandledICInboxPurchLineInsert@89(ICInboxPurchLine@1001 : Record 437;VAR HandledICInboxPurchLine@1000 : Record 441);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreatePurchDocumentOnBeforePurchHeaderInsert@96(VAR PurchaseHeader@1000 : Record 38;ICInboxPurchaseHeader@1001 : Record 436);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateSalesDocumentOnBeforeSalesHeaderInsert@94(VAR SalesHeader@1000 : Record 36;ICInboxSalesHeader@1001 : Record 434);
     BEGIN
     END;
 

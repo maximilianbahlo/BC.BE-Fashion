@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -234,9 +234,7 @@
             ColumnLayoutName.GET(CurrentColumnName);
           END;
         IF AccSchedName."Analysis View Name" = '' THEN BEGIN
-          IF NOT GLSetupRead THEN
-            GLSetup.GET;
-          GLSetupRead := TRUE;
+          GetGLSetup;
           AnalysisView.INIT;
           AnalysisView."Dimension 1 Code" := GLSetup."Global Dimension 1 Code";
           AnalysisView."Dimension 2 Code" := GLSetup."Global Dimension 2 Code";
@@ -334,6 +332,13 @@
       ShowError(
         STRSUBSTNO(Text023,AccSchedLine.FIELDCAPTION("Totaling Type"),AccSchedLine."Totaling Type"),
         AccSchedLine,ColumnLayout);
+    END;
+
+    LOCAL PROCEDURE GetGLSetup@81() Result : Boolean;
+    BEGIN
+      IF NOT GLSetupRead THEN
+        Result := GLSetup.GET;
+      GLSetupRead := TRUE;
     END;
 
     [External]
@@ -756,6 +761,56 @@
       EXIT(ColValue);
     END;
 
+    LOCAL PROCEDURE CalcCellValueInAccSchedLines@92(SourceAccSchedLine@1000 : Record 85;ColumnLayout@1004 : Record 334;Expression@1002 : Text;CalcAddCurr@1005 : Boolean;IsFilter@1007 : Boolean) Result : Decimal;
+    VAR
+      AccSchedLine@1001 : Record 85;
+      IsHandled@1003 : Boolean;
+      CellValue@1006 : Decimal;
+    BEGIN
+      AccSchedLine.SETRANGE("Schedule Name",SourceAccSchedLine."Schedule Name");
+      AccSchedLine.SETFILTER("Row No.",Expression);
+      IF AccSchedLine.FIND('-') THEN
+        REPEAT
+          IF AccSchedLine."Line No." <> SourceAccSchedLine."Line No." THEN BEGIN
+            IsHandled := FALSE;
+            OnEvaluateExpressionOnBeforeCalcAccSchedLineCellValue(
+              SourceAccSchedLine,AccSchedLine,ColumnLayout,CalcAddCurr,IsHandled,CellValue);
+            IF IsHandled THEN
+              Result += CellValue
+            ELSE
+              Result := Result + CalcCellValue(AccSchedLine,ColumnLayout,CalcAddCurr);
+          END;
+        UNTIL AccSchedLine.NEXT = 0
+      ELSE
+        IF IsFilter OR (NOT EVALUATE(Result,Expression)) THEN
+          ShowError(Text012,SourceAccSchedLine,ColumnLayout);
+    END;
+
+    LOCAL PROCEDURE CalcCellValueInColumnLayouts@93(SourceColumnLayout@1001 : Record 334;AccSchedLine@1003 : Record 85;Expression@1002 : Text;CalcAddCurr@1005 : Boolean;IsFilter@1004 : Boolean) Result : Decimal;
+    VAR
+      ColumnLayout@1000 : Record 334;
+      IsHandled@1006 : Boolean;
+      CellValue@1007 : Decimal;
+    BEGIN
+      ColumnLayout.SETRANGE("Column Layout Name",SourceColumnLayout."Column Layout Name");
+      ColumnLayout.SETFILTER("Column No.",Expression);
+      IF ColumnLayout.FIND('-') THEN
+        REPEAT
+          IF ColumnLayout."Line No." <> SourceColumnLayout."Line No." THEN BEGIN
+            IsHandled := FALSE;
+            OnEvaluateExpressionOnBeforeCalcColumnLayoutCellValue(
+              SourceColumnLayout,AccSchedLine,ColumnLayout,CalcAddCurr,IsHandled,CellValue);
+            IF IsHandled THEN
+              Result += CellValue
+            ELSE
+              Result := Result + CalcCellValue(AccSchedLine,ColumnLayout,CalcAddCurr);
+          END;
+        UNTIL ColumnLayout.NEXT = 0
+      ELSE
+        IF IsFilter OR (NOT EVALUATE(Result,Expression)) THEN
+          ShowError(Text013,AccSchedLine,SourceColumnLayout);
+    END;
+
     [External]
     PROCEDURE SetGLAccRowFilters@17(VAR GLAcc@1000 : Record 15;VAR AccSchedLine2@1001 : Record 85);
     BEGIN
@@ -1116,11 +1171,64 @@
       END;
     END;
 
+    LOCAL PROCEDURE ApplyOperator@86(LeftResult@1000 : Decimal;RightResult@1001 : Decimal;Operator@1002 : Char;VAR DivisionError@1003 : Boolean) Result : Decimal;
+    BEGIN
+      CASE Operator OF
+        '^':
+          Result := POWER(LeftResult,RightResult);
+        '%':
+          IF RightResult = 0 THEN BEGIN
+            Result := 0;
+            DivisionError := TRUE;
+          END ELSE
+            Result := 100 * LeftResult / RightResult;
+        '*':
+          Result := LeftResult * RightResult;
+        '/':
+          IF RightResult = 0 THEN BEGIN
+            Result := 0;
+            DivisionError := TRUE;
+          END ELSE
+            Result := LeftResult / RightResult;
+        '+':
+          Result := LeftResult + RightResult;
+        '-':
+          Result := LeftResult - RightResult;
+      END;
+    END;
+
+    LOCAL PROCEDURE ParseExpression@88(Expression@1000 : Text;VAR i@1004 : Integer) IsExpression : Boolean;
+    VAR
+      Parantheses@1003 : Integer;
+      Operators@1002 : Text[8];
+      OperatorNo@1001 : Integer;
+    BEGIN
+      Parantheses := 0;
+      IsExpression := FALSE;
+      Operators := '+-*/^%';
+      OperatorNo := 1;
+      REPEAT
+        i := STRLEN(Expression);
+        REPEAT
+          IF Expression[i] = '(' THEN
+            Parantheses := Parantheses + 1
+          ELSE
+            IF Expression[i] = ')' THEN
+              Parantheses := Parantheses - 1;
+          IF (Parantheses = 0) AND (Expression[i] = Operators[OperatorNo]) THEN
+            IsExpression := TRUE
+          ELSE
+            i := i - 1;
+        UNTIL IsExpression OR (i <= 0);
+        IF NOT IsExpression THEN
+          OperatorNo := OperatorNo + 1;
+      UNTIL (OperatorNo > STRLEN(Operators)) OR IsExpression;
+    END;
+
     LOCAL PROCEDURE EvaluateExpression@9(IsAccSchedLineExpression@1000 : Boolean;Expression@1001 : Text;AccSchedLine@1002 : Record 85;ColumnLayout@1003 : Record 334;CalcAddCurr@1004 : Boolean) : Decimal;
     VAR
       AccSchedLine2@1018 : Record 85;
       Result@1005 : Decimal;
-      Parantheses@1006 : Integer;
       Operator@1007 : Char;
       LeftOperand@1008 : Text;
       RightOperand@1009 : Text;
@@ -1129,9 +1237,6 @@
       i@1012 : Integer;
       IsExpression@1013 : Boolean;
       IsFilter@1014 : Boolean;
-      Operators@1015 : Text[8];
-      OperatorNo@1016 : Integer;
-      AccSchedLineID@1017 : Integer;
       MaxLevel@1019 : Integer;
     BEGIN
       Result := 0;
@@ -1145,26 +1250,7 @@
 
       Expression := DELCHR(Expression,'<>',' ');
       IF STRLEN(Expression) > 0 THEN BEGIN
-        Parantheses := 0;
-        IsExpression := FALSE;
-        Operators := '+-*/^%';
-        OperatorNo := 1;
-        REPEAT
-          i := STRLEN(Expression);
-          REPEAT
-            IF Expression[i] = '(' THEN
-              Parantheses := Parantheses + 1
-            ELSE
-              IF Expression[i] = ')' THEN
-                Parantheses := Parantheses - 1;
-            IF (Parantheses = 0) AND (Expression[i] = Operators[OperatorNo]) THEN
-              IsExpression := TRUE
-            ELSE
-              i := i - 1;
-          UNTIL IsExpression OR (i <= 0);
-          IF NOT IsExpression THEN
-            OperatorNo := OperatorNo + 1;
-        UNTIL (OperatorNo > STRLEN(Operators)) OR IsExpression;
+        IsExpression := ParseExpression(Expression,i);
         IF IsExpression THEN BEGIN
           IF i > 1 THEN
             LeftOperand := COPYSTR(Expression,1,i - 1)
@@ -1191,28 +1277,7 @@
             RightResult :=
               EvaluateExpression(
                 IsAccSchedLineExpression,RightOperand,AccSchedLine,ColumnLayout,CalcAddCurr);
-          CASE Operator OF
-            '^':
-              Result := POWER(LeftResult,RightResult);
-            '%':
-              IF RightResult = 0 THEN BEGIN
-                Result := 0;
-                DivisionError := TRUE;
-              END ELSE
-                Result := 100 * LeftResult / RightResult;
-            '*':
-              Result := LeftResult * RightResult;
-            '/':
-              IF RightResult = 0 THEN BEGIN
-                Result := 0;
-                DivisionError := TRUE;
-              END ELSE
-                Result := LeftResult / RightResult;
-            '+':
-              Result := LeftResult + RightResult;
-            '-':
-              Result := LeftResult - RightResult;
-          END;
+          Result := ApplyOperator(LeftResult,RightResult,Operator,DivisionError);
         END ELSE
           IF (Expression[1] = '(') AND (Expression[STRLEN(Expression)] = ')') THEN
             Result :=
@@ -1220,41 +1285,14 @@
                 IsAccSchedLineExpression,COPYSTR(Expression,2,STRLEN(Expression) - 2),
                 AccSchedLine,ColumnLayout,CalcAddCurr)
           ELSE BEGIN
-            IsFilter :=
-              (STRPOS(Expression,'..') +
-               STRPOS(Expression,'|') +
-               STRPOS(Expression,'<') +
-               STRPOS(Expression,'>') +
-               STRPOS(Expression,'&') +
-               STRPOS(Expression,'=') > 0);
+            IsFilter := IsExpressionFilter(Expression);
             IF (STRLEN(Expression) > 10) AND (NOT IsFilter) THEN
               EVALUATE(Result,Expression)
             ELSE
-              IF IsAccSchedLineExpression THEN BEGIN
-                AccSchedLine.SETRANGE("Schedule Name",AccSchedLine."Schedule Name");
-                AccSchedLine.SETFILTER("Row No.",Expression);
-                AccSchedLineID := AccSchedLine."Line No.";
-                IF AccSchedLine.FIND('-') THEN
-                  REPEAT
-                    IF AccSchedLine."Line No." <> AccSchedLineID THEN
-                      Result := Result + CalcCellValue(AccSchedLine,ColumnLayout,CalcAddCurr);
-                  UNTIL AccSchedLine.NEXT = 0
-                ELSE
-                  IF IsFilter OR (NOT EVALUATE(Result,Expression)) THEN
-                    ShowError(Text012,AccSchedLine,ColumnLayout);
-              END ELSE BEGIN
-                ColumnLayout.SETRANGE("Column Layout Name",ColumnLayout."Column Layout Name");
-                ColumnLayout.SETFILTER("Column No.",Expression);
-                AccSchedLineID := ColumnLayout."Line No.";
-                IF ColumnLayout.FIND('-') THEN
-                  REPEAT
-                    IF ColumnLayout."Line No." <> AccSchedLineID THEN
-                      Result := Result + CalcCellValue(AccSchedLine,ColumnLayout,CalcAddCurr);
-                  UNTIL ColumnLayout.NEXT = 0
-                ELSE
-                  IF IsFilter OR (NOT EVALUATE(Result,Expression)) THEN
-                    ShowError(Text013,AccSchedLine,ColumnLayout);
-              END;
+              IF IsAccSchedLineExpression THEN
+                Result := CalcCellValueInAccSchedLines(AccSchedLine,ColumnLayout,Expression,CalcAddCurr,IsFilter)
+              ELSE
+                Result := CalcCellValueInColumnLayouts(ColumnLayout,AccSchedLine,Expression,CalcAddCurr,IsFilter);
           END;
       END;
       CallLevel := CallLevel - 1;
@@ -1423,13 +1461,20 @@
       END;
     END;
 
+    LOCAL PROCEDURE IsExpressionFilter@84(Expression@1000 : Text) : Boolean;
+    BEGIN
+      EXIT(
+        STRPOS(Expression,'..') +
+        STRPOS(Expression,'|') +
+        STRPOS(Expression,'<') +
+        STRPOS(Expression,'>') +
+        STRPOS(Expression,'&') +
+        STRPOS(Expression,'=') > 0);
+    END;
+
     LOCAL PROCEDURE ExchangeAmtAddCurrToLCY@23(AmountLCY@1000 : Decimal) : Decimal;
     BEGIN
-      IF NOT GLSetupRead THEN BEGIN
-        GLSetup.GET;
-        GLSetupRead := TRUE;
-      END;
-
+      GetGLSetup;
       EXIT(
         CurrExchRate.ExchangeAmtLCYToFCY(
           WORKDATE,GLSetup."Additional Reporting Currency",AmountLCY,
@@ -1903,10 +1948,15 @@
         EXIT;
 
       WITH AccScheduleLine DO BEGIN
-        IF "Totaling Type" IN ["Totaling Type"::Formula,"Totaling Type"::"Set Base For Percent"] THEN
-          MESSAGE(RowFormulaMsg,Totaling)
+        IF ("Totaling Type" = "Totaling Type"::Formula) AND
+           (TempColumnLayout."Column Type" = TempColumnLayout."Column Type"::Formula)
+        THEN
+          MESSAGE(RowFormulaMsg,TempColumnLayout.Formula)
         ELSE
-          DrillDown(TempColumnLayout,AccScheduleLine,PeriodLength);
+          IF "Totaling Type" IN ["Totaling Type"::Formula,"Totaling Type"::"Set Base For Percent"] THEN
+            MESSAGE(RowFormulaMsg,Totaling)
+          ELSE
+            DrillDown(TempColumnLayout,AccScheduleLine,PeriodLength);
       END;
     END;
 
@@ -2080,12 +2130,9 @@
 
     LOCAL PROCEDURE CalcLCYToACY@56(ColValue@1000 : Decimal) : Decimal;
     BEGIN
-      IF NOT GLSetupRead THEN BEGIN
-        GLSetup.GET;
-        GLSetupRead := TRUE;
+      IF GetGLSetup THEN
         IF GLSetup."Additional Reporting Currency" <> '' THEN
           AddRepCurrency.GET(GLSetup."Additional Reporting Currency");
-      END;
       IF GLSetup."Additional Reporting Currency" <> '' THEN
         EXIT(ROUND(ExchangeAmtAddCurrToLCY(ColValue),AddRepCurrency."Amount Rounding Precision"));
       EXIT(0);
@@ -2188,6 +2235,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnCalcCellValueOnBeforeExit@76(VAR AccScheduleLine@1000 : Record 85;VAR ColumnLayout@1001 : Record 334;CalcAddCurr@1002 : Boolean;StartDate@1003 : Date;EndDate@1004 : Date;VAR Result@1005 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnEvaluateExpressionOnBeforeCalcAccSchedLineCellValue@79(SourceAccSchedLine@1003 : Record 85;VAR AccSchedLine@1002 : Record 85;VAR ColumnLayout@1001 : Record 334;CalcAddCurr@1000 : Boolean;VAR IsHandled@1004 : Boolean;VAR CellValue@1005 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnEvaluateExpressionOnBeforeCalcColumnLayoutCellValue@80(SourceColumnLayout@1006 : Record 334;VAR AccSchedLine@1002 : Record 85;VAR ColumnLayout@1001 : Record 334;CalcAddCurr@1000 : Boolean;VAR IsHandled@1004 : Boolean;VAR CellValue@1005 : Decimal);
     BEGIN
     END;
 

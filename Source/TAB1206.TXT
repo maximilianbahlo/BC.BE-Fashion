@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -47,7 +47,7 @@
     { 10  ;   ;Canceled            ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Credit Transfer Register" WHERE (No.=FIELD(Credit Transfer Register No.),
                                                                                                        Status=CONST(Canceled)));
-                                                   CaptionML=[DEU=Storniert;
+                                                   CaptionML=[DEU=Abgebrochen;
                                                               ENU=Canceled] }
     { 11  ;   ;Recipient Bank Acc. No.;Code50     ;CaptionML=[DEU=Bankkontonr. Empfänger;
                                                               ENU=Recipient Bank Acc. No.] }

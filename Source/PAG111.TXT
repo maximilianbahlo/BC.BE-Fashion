@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00,INS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -17,9 +17,6 @@
     CardPageID=Vendor Posting Group Card;
     OnOpenPage=BEGIN
                  SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
-                 // gbedv INS ------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv INS ------------------------------------------------- END
                END;
 
   }
@@ -144,12 +141,6 @@
                 SourceExpr="Payment Tolerance Credit Acc.";
                 Visible=PmtToleranceVisible }
 
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Installment Account";
-                Visible=OPPInsEnabled;
-                Enabled=OPPInsEnabled }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -174,24 +165,8 @@
       InvRoundingVisible@1001 : Boolean;
       ApplnRoundingVisible@1000 : Boolean;
       ShowAllAccounts@1004 : Boolean;
-      OPPInsEnabled@5157802 : Boolean INDATASET;
-
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR VendorPostingGroup@5157803 : Record 93);
-    BEGIN
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
     END.
   }
 }

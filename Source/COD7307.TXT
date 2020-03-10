@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,FN14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -67,15 +67,14 @@
       Text005@1028 : TextConst 'DEU=%1 %2 ist im Lagerbestand nicht verfügbar oder wurde bereits für einen anderen Beleg reserviert.;ENU=%1 %2 is not available on inventory or it has already been reserved for another document.';
       OrderToOrderBindingOnSalesLineQst@1038 : TextConst 'DEU=Die Registrierung der Kommissionierung ersetzt die vorhandene Eins-zu-Eins-Reservierung für den Verkaufsauftrag.\Möchten Sie fortfahren?;ENU=Registering the pick will remove the existing order-to-order reservation for the sales order.\Do you want to continue?';
       RegisterInterruptedErr@1039 : TextConst 'DEU=Die Aktion wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The action has been interrupted to respect the warning.';
-      SupressCommit_G@5079200 : Boolean;
 
     LOCAL PROCEDURE Code@3();
     VAR
       OldWhseActivLine@1000 : Record 5767;
       TempWhseActivLineToReserve@1004 : TEMPORARY Record 5767;
+      TempWhseActivityLineGrouped@1006 : TEMPORARY Record 5767;
       QtyDiff@1002 : Decimal;
       QtyBaseDiff@1003 : Decimal;
-      LastLine@1001 : Boolean;
       SkipDelete@1005 : Boolean;
     BEGIN
       OnBeforeCode(WhseActivLine);
@@ -102,6 +101,10 @@
         WhseActivLine.LOCKTABLE;
         IF WhseActivLine.FIND('-') THEN BEGIN
           CreateRegActivHeader(WhseActivHeader);
+
+          TempWhseActivLineToReserve.DELETEALL;
+          TempWhseActivityLineGrouped.DELETEALL;
+
           REPEAT
             LineCount := LineCount + 1;
             UpdateWindow(3,'');
@@ -110,17 +113,12 @@
               RegisterWhseJnlLine(WhseActivLine);
             CreateRegActivLine(WhseActivLine);
             OnAfterCreateRegActivLine(WhseActivLine,RegisteredWhseActivLine,RegisteredInvtMovementLine);
-          UNTIL WhseActivLine.NEXT = 0;
-        END;
 
-        TempWhseActivLineToReserve.DELETEALL;
-        WhseActivLine.SETCURRENTKEY(
-          "Activity Type","No.","Whse. Document Type","Whse. Document No.");
-        IF WhseActivLine.FIND('-') THEN
-          REPEAT
             CopyWhseActivityLineToReservBuf(TempWhseActivLineToReserve,WhseActivLine);
+            GroupWhseActivLinesByWhseDocAndSource(TempWhseActivityLineGrouped,WhseActivLine);
+
             IF Type <> Type::Movement THEN
-              UpdateWhseSourceDocLine(WhseActivLine);
+              RegisterWhseItemTrkgLine(WhseActivLine);
             OnAfterFindWhseActivLine(WhseActivLine);
             IF WhseActivLine."Qty. Outstanding" = WhseActivLine."Qty. to Handle" THEN BEGIN
               SkipDelete := FALSE;
@@ -142,22 +140,20 @@
               OnBeforeWhseActivLineModify(WhseActivLine);
               WhseActivLine.MODIFY;
             END;
+          UNTIL WhseActivLine.NEXT = 0;
+        END;
 
-            OldWhseActivLine := WhseActivLine;
-            LastLine := WhseActivLine.NEXT = 0;
-
-            IF LastLine OR
-               (OldWhseActivLine."Whse. Document Type" <> WhseActivLine."Whse. Document Type") OR
-               (OldWhseActivLine."Whse. Document No." <> WhseActivLine."Whse. Document No.") OR
-               (OldWhseActivLine."Action Type" <> WhseActivLine."Action Type")
-            THEN
-              UpdateWhseDocHeader(OldWhseActivLine);
-
-            OldWhseActivLine.DeleteBinContent(OldWhseActivLine."Action Type"::Take);
-          UNTIL LastLine;
+        TempWhseActivityLineGrouped.RESET;
+        IF TempWhseActivityLineGrouped.FINDSET THEN
+          REPEAT
+            IF Type <> Type::Movement THEN
+              UpdateWhseSourceDocLine(TempWhseActivityLineGrouped);
+            UpdateWhseDocHeader(TempWhseActivityLineGrouped);
+            TempWhseActivityLineGrouped.DeleteBinContent(TempWhseActivityLineGrouped."Action Type"::Take);
+          UNTIL TempWhseActivityLineGrouped.NEXT = 0;
 
         CheckAndRemoveOrderToOrderBinding(TempWhseActivLineToReserve);
-        ItemTrackingMgt.SetPick(OldWhseActivLine."Activity Type" = OldWhseActivLine."Activity Type"::Pick);
+        ItemTrackingMgt.SetPick(WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::Pick);
         ItemTrackingMgt.SynchronizeWhseItemTracking(TempTrackingSpecification,RegisteredWhseActivLine."No.",FALSE);
         AutoReserveForSalesLine(TempWhseActivLineToReserve);
 
@@ -205,8 +201,7 @@
         IF NOT HideDialog THEN
           Window.CLOSE;
         OnBeforeCommit(WhseActivHeader);
-        IF NOT SupressCommit_G THEN  // beterna CLI 17.07.19
-          COMMIT;
+        COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
 
@@ -391,42 +386,30 @@
           WhseDocType2 := "Whse. Document Type";
         CASE WhseDocType2 OF
           "Whse. Document Type"::Shipment:
-            IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN BEGIN
+            IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN
               UpdateWhseShptLine(
                 "Whse. Document No.","Whse. Document Line No.",
                 "Qty. to Handle","Qty. to Handle (Base)","Qty. per Unit of Measure");
-              RegisterWhseItemTrkgLine(WhseActivLine);
-            END;
           "Whse. Document Type"::"Internal Pick":
-            IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN BEGIN
+            IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN
               UpdateWhseIntPickLine(WhseActivLine);
-              RegisterWhseItemTrkgLine(WhseActivLine);
-            END;
           "Whse. Document Type"::Production:
-            IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN BEGIN
+            IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN
               UpdateProdCompLine(WhseActivLine);
-              RegisterWhseItemTrkgLine(WhseActivLine);
-            END;
           "Whse. Document Type"::Assembly:
-            IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN BEGIN
+            IF ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0) THEN
               UpdateAssemblyLine(WhseActivLine);
-              RegisterWhseItemTrkgLine(WhseActivLine);
-            END;
           "Whse. Document Type"::Receipt:
-            IF "Action Type" <> "Action Type"::Place THEN BEGIN
+            IF "Action Type" <> "Action Type"::Place THEN
               UpdatePostedWhseRcptLine(WhseActivLine);
-              RegisterWhseItemTrkgLine(WhseActivLine);
-            END;
           "Whse. Document Type"::"Internal Put-away":
-            IF "Action Type" <> "Action Type"::Take THEN BEGIN
+            IF "Action Type" <> "Action Type"::Take THEN
               UpdateWhseIntPutAwayLine(WhseActivLine);
-              RegisterWhseItemTrkgLine(WhseActivLine);
-            END;
         END;
-      END;
 
-      IF WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::"Invt. Movement" THEN
-        UpdateSourceDocForInvtMovement(WhseActivLine);
+        IF "Activity Type" = "Activity Type"::"Invt. Movement" THEN
+          UpdateSourceDocForInvtMovement(WhseActivLine);
+      END;
     END;
 
     LOCAL PROCEDURE UpdateWhseDocHeader@7(WhseActivLine@1000 : Record 5767);
@@ -929,7 +912,26 @@
       WhseSNRequired@1001 : Boolean;
       WhseLNRequired@1002 : Boolean;
       WhseDocType2@1011 : Option;
+      NeedRegisterWhseItemTrkgLine@1005 : Boolean;
     BEGIN
+      WITH WhseActivLine2 DO BEGIN
+        IF (("Whse. Document Type" IN
+             ["Whse. Document Type"::Shipment,"Whse. Document Type"::"Internal Pick",
+              "Whse. Document Type"::Production,"Whse. Document Type"::Assembly,"Whse. Document Type"::"Internal Put-away"]) AND
+            ("Action Type" <> "Action Type"::Take) AND ("Breakbulk No." = 0)) OR
+           (("Whse. Document Type" = "Whse. Document Type"::Receipt) AND ("Action Type" <> "Action Type"::Place))
+        THEN
+          NeedRegisterWhseItemTrkgLine := TRUE;
+
+        IF ("Activity Type" = "Activity Type"::"Invt. Movement") AND ("Action Type" <> "Action Type"::Take) AND
+           ("Source Document" IN ["Source Document"::"Prod. Consumption","Source Document"::"Assembly Consumption"])
+        THEN
+          NeedRegisterWhseItemTrkgLine := TRUE;
+
+        IF NOT NeedRegisterWhseItemTrkgLine THEN
+          EXIT;
+      END;
+
       ItemTrackingMgt.CheckWhseItemTrkgSetup(WhseActivLine2."Item No.",WhseSNRequired,WhseLNRequired,FALSE);
       IF NOT (WhseSNRequired OR WhseLNRequired) THEN
         EXIT;
@@ -1631,16 +1633,9 @@
       WITH WhseActivityLine DO
         CASE "Source Document" OF
           "Source Document"::"Prod. Consumption":
-            BEGIN
-              UpdateProdCompLine(WhseActivityLine);
-              RegisterWhseItemTrkgLine(WhseActivLine);
-            END;
+            UpdateProdCompLine(WhseActivityLine);
           "Source Document"::"Assembly Consumption":
-            BEGIN
-              UpdateAssemblyLine(WhseActivityLine);
-              RegisterWhseItemTrkgLine(WhseActivLine);
-            END;
-          ELSE
+            UpdateAssemblyLine(WhseActivityLine);
         END;
     END;
 
@@ -1726,6 +1721,30 @@
 
       TempWhseActivLineToReserve.TRANSFERFIELDS(WhseActivLine);
       TempWhseActivLineToReserve.INSERT;
+    END;
+
+    LOCAL PROCEDURE GroupWhseActivLinesByWhseDocAndSource@114(VAR TempWarehouseActivityLine@1001 : TEMPORARY Record 5767;WarehouseActivityLine@1000 : Record 5767);
+    BEGIN
+      WITH TempWarehouseActivityLine DO BEGIN
+        SETRANGE("Whse. Document Type",WarehouseActivityLine."Whse. Document Type");
+        SETRANGE("Whse. Document No.",WarehouseActivityLine."Whse. Document No.");
+        SETRANGE("Whse. Document Line No.",WarehouseActivityLine."Whse. Document Line No.");
+        SETRANGE("Source Document",WarehouseActivityLine."Source Document");
+        SetSourceFilter(
+          WarehouseActivityLine."Source Type",WarehouseActivityLine."Source Subtype",WarehouseActivityLine."Source No.",
+          WarehouseActivityLine."Source Line No.",WarehouseActivityLine."Source Subline No.",FALSE);
+        SETRANGE("Action Type",WarehouseActivityLine."Action Type");
+        SETRANGE("Original Breakbulk",WarehouseActivityLine."Original Breakbulk");
+        SETRANGE("Breakbulk No.",WarehouseActivityLine."Breakbulk No.");
+        IF FINDFIRST THEN BEGIN
+          "Qty. to Handle" += WarehouseActivityLine."Qty. to Handle";
+          "Qty. to Handle (Base)" += WarehouseActivityLine."Qty. to Handle (Base)";
+          MODIFY;
+        END ELSE BEGIN
+          TempWarehouseActivityLine := WarehouseActivityLine;
+          INSERT;
+        END;
+      END;
     END;
 
     LOCAL PROCEDURE ReleaseNonSpecificReservations@52(WhseActivLine@1005 : Record 5767;SNRequired@1004 : Boolean;LNRequired@1003 : Boolean;QtyToRelease@1000 : Decimal) : Boolean;
@@ -1989,12 +2008,6 @@
     BEGIN
     END;
 
-    [External]
-    PROCEDURE SetSupressCommit_FN@5079202(SupressCommit_P@5079200 : Boolean);
-    BEGIN
-      SupressCommit_G := SupressCommit_P;  // beterna CLI 17.07.19
-    END;
-
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateWhseSourceDocLine@71(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
@@ -2026,17 +2039,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-
-      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
-      beterna CLI 26.04.19 Code-Isolierung: FN-Code ausgelagert, OnAfterCreateRegActivHeader_FN eingefügt
-      beterna CLI 17.07.19 Code-Isolierung:
-                                - FN-Event vom 26.04.19 durch Standard-Event aus zukünftigem Release ersetzt
-                                - Commit in Fkt. "Code" wieder einkommentiert
-                                - Fkt. SetSupressCommit_FN eingefügt
-                                - Globale Variable SupressCommit_G eingefügt
-    }
     END.
   }
 }

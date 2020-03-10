@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -186,6 +186,7 @@
                                   IF WithInventory THEN
                                     CompItem.CALCFIELDS(Inventory);
 
+                                  OnProdOrderCompOnBeforeCalcExpectedQtyOnHand("Prod. Order Component",CompItem,WithInventory);
                                   AvailabilityMgt.ExpectedQtyOnHand(CompItem,TRUE,0,ReqQty,"Due Date");
 
                                   IF ReqQty >= 0 THEN
@@ -406,6 +407,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnProdOrderCompOnAfterGetRecordOnBeforeCreateProdOrderLines@5(VAR ProdOrder@1000 : Record 5405;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProdOrderCompOnBeforeCalcExpectedQtyOnHand@6(ProdOrderComponent@1000 : Record 5407;VAR CompItem@1001 : Record 27;WithInventory@1002 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     SourceTableView=WHERE(Type=CONST(Invt. Movement));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Umlagerung;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Drucken/Senden,Umlagerung;
                                 ENU=New,Process,Report,Print/Send,Movement];
     OnOpenPage=BEGIN
                  ErrorIfUserIsNotWhseEmployee;

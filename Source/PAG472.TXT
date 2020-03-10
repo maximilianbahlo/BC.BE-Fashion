@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -19,9 +19,6 @@
     CardPageID=VAT Posting Setup Card;
     OnOpenPage=BEGIN
                  SetAccountsVisibility(UnrealizedVATVisible,AdjustForPmtDiscVisible);
-                 // gbedv TAX ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv TAX ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -162,18 +159,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reverse Chrg. VAT Acc." }
 
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Income Date VAT Post. Grp.";
-                Visible=OPplusTaxEnabled;
-                Enabled=OPplusTaxEnabled }
-
-    { 5157803;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Shift Post.Type Sal/Prch.";
-                Visible=OPplusTaxEnabled;
-                Enabled=OPplusTaxEnabled }
-
     { 45  ;2   ;Field     ;
                 Width=1;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, in das die Beträge der unrealisierten Erwerbsbesteuerung gebucht werden sollen.;
@@ -229,28 +214,8 @@
       CopyVATPostingSetup@1001 : Report 85;
       UnrealizedVATVisible@1000 : Boolean;
       AdjustForPmtDiscVisible@1002 : Boolean;
-      OPplusTAXEnabled@5157804 : Boolean INDATASET;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv TAX ------------------------------------------------- BEGIN
-      OPplusTAXEnabled := OPPLicInfo.IsAnalysis;
-      // gbedv TAX ------------------------------------------------- END
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

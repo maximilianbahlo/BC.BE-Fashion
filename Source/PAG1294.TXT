@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     UsageCategory=Lists;
     AdditionalSearchTermsML=[DEU=Zahlungsausgleich,Zahlungsverarbeitung,Bankabstimmung;
                              ENU=payment application,payment processing,bank reconciliation];
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Bank;
                                 ENU=New,Process,Report,Bank];
     ActionList=ACTIONS
     {

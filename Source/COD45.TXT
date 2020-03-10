@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -23,7 +23,7 @@
       CurrFormatTxt@1004 : TextConst '@@@={LOCKED} Do not translate;DEU=<Custom,%3%2<Precision,%1><Standard Format,0>>;ENU=<Custom,%3%2<Precision,%1><Standard Format,0>>';
 
     [External]
-    PROCEDURE AutoFormatTranslate@12(AutoFormatType@1000 : Integer;AutoFormatExpr@1001 : Text[80]) : Text[80];
+    PROCEDURE AutoFormatTranslate@12(AutoFormatType@1000 : Integer;AutoFormatExpr@1001 : Text[80]) Result : Text[80];
     VAR
       FormatSubtype@1002 : Text;
       AutoFormatPrefixedText@1004 : Text;
@@ -101,6 +101,8 @@
           END;
         11:
           EXIT(AutoFormatExpr);
+        ELSE
+          OnAutoFormatTranslate(AutoFormatType,AutoFormatExpr,Result);
       END;
     END;
 
@@ -145,6 +147,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterAutoFormatTranslate@1056(AutoFormatType@1001 : Integer;AutoFormatExpression@1000 : Text[80];VAR AutoFormatTranslation@1002 : Text[80]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAutoFormatTranslate@3(AutoFormatType@1001 : Integer;AutoFormatExpr@1000 : Text[80];VAR Result@1002 : Text[80]);
     BEGIN
     END;
 

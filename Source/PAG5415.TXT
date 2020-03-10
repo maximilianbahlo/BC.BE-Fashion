@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -380,6 +380,14 @@
         Item,AmountType = AmountType::"Balance at Date",
         GrossRequirement,PlannedOrderRcpt,ScheduledRcpt,
         PlannedOrderReleases,ProjAvailableBalance,ExpectedInventory,QtyAvailable);
+      OnAfterCalcQuantities(
+        Rec,Item,GrossRequirement,PlannedOrderRcpt,ScheduledRcpt,
+        PlannedOrderReleases,ProjAvailableBalance,ExpectedInventory,QtyAvailable);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcQuantities@4(ItemVariant@1007 : Record 5401;VAR Item@1008 : Record 27;VAR GrossRequirement@1006 : Decimal;VAR PlannedOrderRcpt@1005 : Decimal;VAR ScheduledRcpt@1004 : Decimal;VAR PlannedOrderReleases@1003 : Decimal;VAR ProjAvailableBalance@1002 : Decimal;VAR ExpectedInventory@1001 : Decimal;VAR QtyAvailable@1000 : Decimal);
+    BEGIN
     END;
 
     BEGIN

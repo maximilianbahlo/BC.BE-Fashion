@@ -2,12 +2,20 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
+    OnDelete=VAR
+               NotificationEntry@1000 : Record 1511;
+             BEGIN
+               NotificationEntry.SETRANGE(Type,NotificationEntry.Type::Overdue);
+               NotificationEntry.SETRANGE("Triggered By Record",RECORDID);
+               NotificationEntry.DELETEALL(TRUE);
+             END;
+
     CaptionML=[DEU=Überfälliger Genehmigungsposten;
                ENU=Overdue Approval Entry];
   }

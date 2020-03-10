@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -51,7 +51,12 @@
                 ToolTipML=[DEU=Gibt den Namen des Berichts an.;
                            ENU=Specifies the name of the report.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Report Name" }
+                SourceExpr="Report Name";
+                OnDrillDown=BEGIN
+                              ShowReport;
+                              CurrPage.UPDATE(FALSE);
+                            END;
+                             }
 
   }
   CODE

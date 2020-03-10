@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -384,6 +384,7 @@
               TotalServiceLine."VAT Base Amount",ServiceHeader."Currency Factor")) -
           TotalServiceLineLCY."VAT Base Amount";
 
+        OnRoundAmountOnBeforeIncrAmount(ServiceLine,TotalServiceLine,TotalServiceLineLCY,UseDate,NoVAT);
         IncrAmount(ServiceLine,TotalServiceLineLCY,ServiceHeader."Prices Including VAT");
         Increment(TotalServiceLineLCY."Unit Cost (LCY)",ROUND(ServLineQty * "Unit Cost (LCY)"));
       END;
@@ -778,6 +779,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateInvPostBuffer@24(VAR InvoicePostBuffer@1000 : Record 49);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRoundAmountOnBeforeIncrAmount@27(VAR ServiceLine@1002 : Record 5902;TotalServiceLine@1001 : Record 5902;TotalServiceLineLCY@1000 : Record 5902;UseDate@1003 : Date;NoVAT@1004 : Boolean);
     BEGIN
     END;
 

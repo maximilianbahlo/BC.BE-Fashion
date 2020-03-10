@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -107,7 +107,8 @@
           MakeAssemblyAdjmt(TempInventoryAdjmtEntryOrder,TempAvgCostAdjmtEntryPoint);
         IF WIPToAdjustExist(TempInventoryAdjmtEntryOrder) THEN
           MakeWIPAdjmt(TempInventoryAdjmtEntryOrder,TempAvgCostAdjmtEntryPoint);
-        OnMakeMultiLevelAdjmtOnAfterMakeAdjmt(TempAvgCostAdjmtEntryPoint,FilterItem,RndgResidualBuf,IsOnlineAdjmt,PostToGL);
+        OnMakeMultiLevelAdjmtOnAfterMakeAdjmt(
+          TempAvgCostAdjmtEntryPoint,FilterItem,RndgResidualBuf,IsOnlineAdjmt,PostToGL,ItemJnlPostLine);
         IsFirstTime := FALSE;
       END;
 
@@ -210,6 +211,7 @@
             AdjustItemAvgCost;
             PostAdjmtBuf(TempAvgCostAdjmtEntryPoint);
             UpdateItemUnitCost(TempAvgCostAdjmtEntryPoint);
+            OnMakeSingleLevelAdjmtOnAfterUpdateItemUnitCost(TheItem,TempAvgCostAdjmtEntryPoint,LevelExceeded);
           UNTIL (TheItem.NEXT = 0) OR LevelExceeded;
     END;
 
@@ -259,6 +261,7 @@
         UpDateWindow(WindowAdjmtLevel,WindowItem,WindowAdjust,LevelNo[3],WindowEntry,0);
 
         AppliedQty := ForwardCostToOutbndEntries(ItemLedgEntry,Recursion,AppliedEntryToAdjust);
+        OnForwardAppliedCostOnAfterSetAppliedQty(ItemLedgEntry,AppliedQty);
 
         ForwardCostToInbndTransEntries("Entry No.",Recursion);
 
@@ -2453,12 +2456,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnForwardAppliedCostOnAfterSetAppliedQty@99(ItemLedgerEntry@1000 : Record 32;VAR AppliedQty@1001 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnPostItemJnlLineCopyFromValueEntry@84(VAR ItemJournalLine@1000 : Record 83;ValueEntry@1001 : Record 5802);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnMakeMultiLevelAdjmtOnAfterMakeAdjmt@96(VAR TempAvgCostAdjmtEntryPoint@1000 : TEMPORARY Record 5804;VAR FilterItem@1001 : Record 27;VAR RndgResidualBuf@1002 : Record 5810;IsOnlineAdjmt@1003 : Boolean;PostToGL@1004 : Boolean);
+    LOCAL PROCEDURE OnMakeMultiLevelAdjmtOnAfterMakeAdjmt@96(VAR TempAvgCostAdjmtEntryPoint@1000 : TEMPORARY Record 5804;VAR FilterItem@1001 : Record 27;VAR RndgResidualBuf@1002 : Record 5810;IsOnlineAdjmt@1003 : Boolean;PostToGL@1004 : Boolean;VAR ItemJnlPostLine@1005 : Codeunit 22);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnMakeSingleLevelAdjmtOnAfterUpdateItemUnitCost@97(VAR TheItem@1001 : Record 27;VAR TempAvgCostAdjmtEntryPoint@1000 : TEMPORARY Record 5804;VAR LevelExceeded@1002 : Boolean);
     BEGIN
     END;
 

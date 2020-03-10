@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -1142,12 +1142,14 @@
       WebRequestHelper@1003 : Codeunit 1299;
     BEGIN
       IF NOT MembershipEntitlement.ISEMPTY THEN
-        IF NOT WebRequestHelper.IsHttpUrl(Path) THEN
+        IF NOT WebRequestHelper.IsHttpUrl(Path) THEN BEGIN
+          CLEARLASTERROR;
           IF NOT FILE.ISPATHTEMPORARY(Path) THEN BEGIN
             IF SkipError THEN
               EXIT(FALSE);
             ERROR(NotAllowedPathErr,Path);
           END;
+        END;
       EXIT(TRUE);
     END;
 

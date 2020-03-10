@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -493,6 +493,7 @@
           IF "Lot Size" <> 0 THEN
             LotSize := "Lot Size";
           MfgItemQtyBase := CostCalcMgt.CalcQtyAdjdForBOMScrap(LotSize,"Scrap %");
+          OnCalcMfgItemOnBeforeCalcRtngCost(Item,Level,LotSize,MfgItemQtyBase);
           CalcRtngCost("Routing No.",MfgItemQtyBase,SLCap,SLSub,SLCapOvhd);
           CalcProdBOMCost(
             Item,"Production BOM No.","Routing No.",
@@ -510,6 +511,9 @@
             SLMat := "Unit Cost";
             RUMat := "Unit Cost";
           END;
+
+        OnCalcMfgItemOnBeforeCalculateCosts(
+          SLMat,SLCap,SLSub,SLCapOvhd,SLMfgOvhd,Item,LotSize,MfgItemQtyBase,Level,CalculationDate);
 
         "Single-Level Material Cost" := CalcCostPerUnit(SLMat,LotSize);
         "Single-Level Capacity Cost" := CalcCostPerUnit(SLCap,LotSize);
@@ -575,8 +579,9 @@
         IF FIND('-') THEN
           REPEAT
             CompItemQtyBase :=
-              CostCalcMgt.CalcCompItemQtyBase(ProdBOMLine,CalculationDate,MfgItemQtyBase,RtngNo,IsTypeItem) /
-              UOMFactor;
+              CostCalcMgt.CalcCompItemQtyBase(ProdBOMLine,CalculationDate,MfgItemQtyBase,RtngNo,IsTypeItem) / UOMFactor;
+            OnCalcProdBOMCostOnAfterCalcCompItemQtyBase(
+              CalculationDate,MfgItem,MfgItemQtyBase,IsTypeItem,ProdBOMLine,CompItemQtyBase,RtngNo,UOMFactor);
             CASE Type OF
               Type::Item:
                 BEGIN
@@ -895,6 +900,7 @@
       CostTime@1004 : Decimal;
       UnitCostCalculation@1003 : Option;
     BEGIN
+      OnBeforeCalcRtngLineCost(RoutingLine,MfgItemQtyBase);
       WITH RoutingLine DO BEGIN
         IF (Type = Type::"Work Center") AND ("No." <> '') THEN
           WorkCenter.GET("No.");
@@ -947,7 +953,27 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCalcRtngLineCost@43(RoutingLine@1001 : Record 99000764;MfgItemQtyBase@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCalcItemOnBeforeShowStrMenu@38(VAR Item@1000 : Record 27;VAR ShowStrMenu@1001 : Boolean;VAR NewCalcMultiLevel@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcMfgItemOnBeforeCalcRtngCost@46(VAR Item@1001 : Record 27;Level@1000 : Integer;VAR LotSize@1003 : Decimal;VAR MfgItemQtyBase@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcMfgItemOnBeforeCalculateCosts@41(VAR SLMat@1000 : Decimal;VAR SLCap@1001 : Decimal;VAR SLSub@1002 : Decimal;VAR SLCapOvhd@1003 : Decimal;VAR SLMfgOvhd@1004 : Decimal;VAR Item@1005 : Record 27;LotSize@1006 : Decimal;MfgItemQtyBase@1007 : Decimal;Level@1008 : Integer;CalculationDate@1009 : Date);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCalcProdBOMCostOnAfterCalcCompItemQtyBase@40(CalculationDate@1005 : Date;MfgItem@1002 : Record 27;MfgItemQtyBase@1001 : Decimal;IsTypeItem@1000 : Boolean;VAR ProdBOMLine@1004 : Record 99000772;VAR CompItemQtyBase@1003 : Decimal;RtngNo@1006 : Code[20];UOMFactor@1007 : Decimal);
     BEGIN
     END;
 

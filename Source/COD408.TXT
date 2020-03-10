@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -171,6 +171,7 @@
       EditDimSetEntries.RUNMODAL;
       NewDimSetID := EditDimSetEntries.GetDimensionID;
       UpdateGlobalDimFromDimSetID(NewDimSetID,GlobalDimVal1,GlobalDimVal2);
+      OnAfterEditDimensionSet2(NewDimSetID,GlobalDimVal1,GlobalDimVal2);
       EXIT(NewDimSetID);
     END;
 
@@ -649,7 +650,7 @@
         IF (TableID[i] <> 0) AND (No[i] <> '') THEN BEGIN
           IsHandled := FALSE;
           OnGetDefaultDimOnBeforeCreate(
-            TempDimBuf,TableID[i],No[i],GLSetupShortcutDimCode,GlobalDim1Code,GlobalDim2Code,IsHandled);
+            TempDimBuf,TableID[i],No[i],GLSetupShortcutDimCode,GlobalDim1Code,GlobalDim2Code,IsHandled,SourceCode);
           IF NOT IsHandled THEN BEGIN
             DefaultDim.SETRANGE("Table ID",TableID[i]);
             NoFilter[1] := No[i];
@@ -1920,6 +1921,7 @@
       No[1] := PurchaseLine."Job No.";
       No[2] := PurchaseLine."No.";
 
+      OnBeforeGetTableIDsForHigherPriorities(DATABASE::"Purchase Line",PurchaseLine,CurrFieldNo,TableID,No);
       IF GetTableIDsForHigherPriorities(
            TableID,No,HighPriorityTableID,HighPriorityNo,SourceCode,PriorityTableID)
       THEN
@@ -1941,6 +1943,7 @@
       No[1] := SalesLine."Job No.";
       No[2] := SalesLine."No.";
 
+      OnBeforeGetTableIDsForHigherPriorities(DATABASE::"Sales Line",SalesLine,CurrFieldNo,TableID,No);
       IF GetTableIDsForHigherPriorities(
            TableID,No,HighPriorityTableID,HighPriorityNo,SourceCode,PriorityTableID)
       THEN
@@ -1964,6 +1967,7 @@
       No[2] := JobJournalLine."No.";
       No[3] := JobJournalLine."Resource Group No.";
 
+      OnBeforeGetTableIDsForHigherPriorities(DATABASE::"Job Journal Line",JobJournalLine,CurrFieldNo,TableID,No);
       IF GetTableIDsForHigherPriorities(
            TableID,No,HighPriorityTableID,HighPriorityNo,SourceCode,PriorityTableID)
       THEN
@@ -2341,6 +2345,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterEditDimensionSet2@126(VAR DimSetID@1002 : Integer;VAR GlobalDimVal1@1001 : Code[20];VAR GlobalDimVal2@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterGetRecDefaultDimID@122(RecVariant@1006 : Variant;CurrFieldNo@1005 : Integer;VAR TableID@1004 : ARRAY [10] OF Integer;VAR No@1003 : ARRAY [10] OF Code[20];VAR SourceCode@1002 : Code[20];VAR InheritFromDimSetID@1001 : Integer;VAR InheritFromTableNo@1000 : Integer;VAR GlobalDim1Code@1008 : Code[20];VAR GlobalDim2Code@1007 : Code[20];VAR DefaultDimSetID@1009 : Integer);
     BEGIN
     END;
@@ -2381,6 +2390,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeGetTableIDsForHigherPriorities@134(TableNo@1000 : Integer;RecVar@1001 : Variant;VAR FieldNo@1002 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1004 : ARRAY [10] OF Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeLookupDimValueCode@96(FieldNumber@1001 : Integer;VAR ShortcutDimCode@1000 : Code[20]);
     BEGIN
     END;
@@ -2416,7 +2430,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnGetDefaultDimOnBeforeCreate@87(VAR TempDimBuf@1000 : TEMPORARY Record 360;TableID@1001 : Integer;No@1002 : Code[20];GLSetupShortcutDimCode@1003 : ARRAY [8] OF Code[20];VAR GlobalDim1Code@1004 : Code[20];VAR GlobalDim2Code@1005 : Code[20];VAR IsHandled@1006 : Boolean);
+    LOCAL PROCEDURE OnGetDefaultDimOnBeforeCreate@87(VAR TempDimBuf@1000 : TEMPORARY Record 360;TableID@1001 : Integer;No@1002 : Code[20];GLSetupShortcutDimCode@1003 : ARRAY [8] OF Code[20];VAR GlobalDim1Code@1004 : Code[20];VAR GlobalDim2Code@1005 : Code[20];VAR IsHandled@1006 : Boolean;SourceCode@1007 : Code[20]);
     BEGIN
     END;
 

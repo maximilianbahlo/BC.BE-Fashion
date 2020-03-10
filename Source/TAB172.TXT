@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -125,6 +125,7 @@
       StdCustSalesCode.SETRANGE("Customer No.",SalesHeader."Sell-to Customer No.");
       StdCustSalesCode.FILTERGROUP := 0;
 
+      OnBeforeStdCustSalesCodesSetTableView(StdCustSalesCode,SalesHeader);
       StdCustSalesCodes.SETTABLEVIEW(StdCustSalesCode);
       StdCustSalesCodes.LOOKUPMODE(TRUE);
       IF StdCustSalesCodes.RUNMODAL = ACTION::LookupOK THEN BEGIN
@@ -305,6 +306,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeApplyStdCodesToSalesLinesLoop@11(VAR StdSalesLine@1000 : Record 171;VAR SalesLine@1001 : Record 37;SalesHeader@1002 : Record 36;StdSalesCode@1003 : Record 170);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeStdCustSalesCodesSetTableView@14(VAR StandardCustomerSalesCode@1000 : Record 172;VAR SalesHeader@1001 : Record 36);
     BEGIN
     END;
 

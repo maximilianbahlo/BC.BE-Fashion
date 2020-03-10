@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Incoming Document];
     SourceTable=Table130;
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Freigeben,Status,Eingehender Beleg,OCR,Genehmigen,Genehmigung anfordern;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Freigeben,Status,Eingehender Beleg,OCR,Genehmigen,Genehmigung anfordern;
                                 ENU=New,Process,Report,Release,Status,Incoming Document,OCR,Approve,Request Approval];
     OnInit=BEGIN
              IsDataExchTypeEditable := TRUE;
@@ -525,7 +525,7 @@
                                 }
       { 68      ;2   ;Action    ;
                       Name=Navigate;
-                      CaptionML=[DEU=Navigate;
+                      CaptionML=[DEU=Navigieren;
                                  ENU=Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];

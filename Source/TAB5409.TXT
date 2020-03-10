@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -85,10 +85,14 @@
                                                    CaptionML=[DEU=Arbeitsgangnr.;
                                                               ENU=Operation No.];
                                                    NotBlank=Yes }
-    { 5   ;   ;Next Operation No.  ;Code30        ;OnValidate=BEGIN
+    { 5   ;   ;Next Operation No.  ;Code30        ;OnValidate=VAR
+                                                                IsHandled@1000 : Boolean;
+                                                              BEGIN
                                                                 GetLine;
-                                                                IF (xRec."Next Operation No." = '') AND ("Next Operation No." <> '') AND NoTerminationProcessesExist THEN
-                                                                  ERROR(NoTerminationProcessesErr);
+                                                                OnBeforeTerminationProcessesErr(IsHandled);
+                                                                IF NOT IsHandled THEN
+                                                                  IF (xRec."Next Operation No." = '') AND ("Next Operation No." <> '') AND NoTerminationProcessesExist THEN
+                                                                    ERROR(NoTerminationProcessesErr);
 
                                                                 SetRecalcStatus;
                                                               END;
@@ -1347,7 +1351,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterValidateNo@41(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR xProdOrderRoutingLine@1001 : Record 5409;ProdOrderLine@1002 : Record 5406);
+    LOCAL PROCEDURE OnAfterValidateNo@41(VAR ProdOrderRoutingLine@1000 : Record 5409;VAR xProdOrderRoutingLine@1001 : Record 5409;VAR ProdOrderLine@1002 : Record 5406);
     BEGIN
     END;
 
@@ -1363,6 +1367,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeFillDefaultLocationAndBins@42(VAR ProdOrderRoutingLine@1000 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTerminationProcessesErr@40(VAR IsHandled@1000 : Boolean);
     BEGIN
     END;
 

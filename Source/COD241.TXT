@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -31,10 +31,17 @@
 
     LOCAL PROCEDURE Code@1();
     VAR
+      ItemJnlPostBatch@1003 : Codeunit 23;
       HideDialog@1000 : Boolean;
+      SuppressCommit@1002 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
       HideDialog := FALSE;
-      OnBeforeCode(ItemJnlLine,HideDialog);
+      SuppressCommit := FALSE;
+      IsHandled := FALSE;
+      OnBeforeCode(ItemJnlLine,HideDialog,SuppressCommit,IsHandled);
+      IF IsHandled THEN
+        EXIT;
 
       WITH ItemJnlLine DO BEGIN
         ItemJnlTemplate.GET("Journal Template Name");
@@ -48,18 +55,20 @@
 
         TempJnlBatchName := "Journal Batch Name";
 
-        CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch",ItemJnlLine);
+        ItemJnlPostBatch.SetSuppressCommit(SuppressCommit);
+        ItemJnlPostBatch.RUN(ItemJnlLine);
 
-        IF "Line No." = 0 THEN
-          MESSAGE(Text002)
-        ELSE
-          IF TempJnlBatchName = "Journal Batch Name" THEN
-            MESSAGE(Text003)
+        IF NOT HideDialog THEN
+          IF "Line No." = 0 THEN
+            MESSAGE(Text002)
           ELSE
-            MESSAGE(
-              Text004 +
-              Text005,
-              "Journal Batch Name");
+            IF TempJnlBatchName = "Journal Batch Name" THEN
+              MESSAGE(Text003)
+            ELSE
+              MESSAGE(
+                Text004 +
+                Text005,
+                "Journal Batch Name");
 
         IF NOT FIND('=><') OR (TempJnlBatchName <> "Journal Batch Name") THEN BEGIN
           RESET;
@@ -73,7 +82,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCode@2(VAR ItemJournalLine@1000 : Record 83;VAR HideDialog@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforeCode@2(VAR ItemJournalLine@1000 : Record 83;VAR HideDialog@1001 : Boolean;VAR SuppressCommit@1003 : Boolean;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

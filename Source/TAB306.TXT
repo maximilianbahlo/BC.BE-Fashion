@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -63,7 +63,12 @@
     VAR
       FinChrgCommentLine@1004 : Record 306;
       FinChrgCommentLine2@1005 : Record 306;
+      IsHandled@1006 : Boolean;
     BEGIN
+      OnBeforeCopyComments(FinChrgCommentLine,ToType,IsHandled,FromType,FromNumber,ToNumber);
+      IF IsHandled THEN
+        EXIT;
+
       FinChrgCommentLine.SETRANGE(Type,FromType);
       FinChrgCommentLine.SETRANGE("No.",FromNumber);
       IF FinChrgCommentLine.FINDSET THEN
@@ -99,6 +104,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterSetUpNewLine@5(VAR FinChargeCommentLineRec@1000 : Record 306;VAR FinChargeCommentLineFilter@1001 : Record 306);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCopyComments@4(VAR FinChargeCommentLine@1000 : Record 306;ToType@1001 : Integer;VAR IsHandled@1002 : Boolean;FromType@1003 : Integer;FromNumber@1004 : Code[20];ToNumber@1005 : Code[20]);
     BEGIN
     END;
 

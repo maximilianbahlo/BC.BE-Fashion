@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -620,8 +620,9 @@
       VATPostingSetup@1001 : Record 325;
     BEGIN
       WITH GenJnlLine DO BEGIN
-        IF ("Payment Discount %" = 0) OR ("Document Type" <> "Document Type"::Invoice) OR "System-Created Entry" OR
-           NOT ("Gen. Posting Type" IN ["Gen. Posting Type"::Purchase,"Gen. Posting Type"::Sale])
+        IF ("Payment Discount %" = 0) OR "System-Created Entry" OR
+           NOT ("Gen. Posting Type" IN ["Gen. Posting Type"::Purchase,"Gen. Posting Type"::Sale]) OR
+           NOT ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"])
         THEN
           EXIT;
 
@@ -637,8 +638,9 @@
       VATPostingSetup@1001 : Record 325;
     BEGIN
       WITH GenJnlLine DO BEGIN
-        IF ("Payment Discount %" = 0) OR ("Document Type" <> "Document Type"::Invoice) OR "System-Created Entry" OR
-           NOT ("Bal. Gen. Posting Type" IN ["Bal. Gen. Posting Type"::Purchase,"Bal. Gen. Posting Type"::Sale])
+        IF ("Payment Discount %" = 0) OR "System-Created Entry" OR
+           NOT ("Bal. Gen. Posting Type" IN ["Bal. Gen. Posting Type"::Purchase,"Bal. Gen. Posting Type"::Sale]) OR
+           NOT ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"])
         THEN
           EXIT;
 

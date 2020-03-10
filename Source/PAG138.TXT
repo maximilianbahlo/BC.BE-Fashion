@@ -2,29 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,OPP365.14.00,INS,FN10.04;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Einkaufsrechnung;
                ENU=Posted Purchase Invoice];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table122;
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Korrigieren,Rechnung,Drucken/Senden,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Korrigieren,Rechnung,Drucken/Senden,Navigieren;
                                 ENU=New,Process,Report,Correct,Invoice,Print/Send,Navigate];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
                BEGIN
                  SetSecurityFilterOnRespCenter;
                  IsOfficeAddin := OfficeMgt.IsAvailable;
-                 // gbedv INS -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv INS -------------------------------------------------- END
                  IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
 
                  ActivateFields;
@@ -105,51 +101,6 @@
                                  ApprovalsMgmt.ShowPostedApprovalEntries(RECORDID);
                                END;
                                 }
-      { 5079200 ;2   ;Separator  }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=&Kommissionsrechnungsposten;
-                                 ENU=&Consignment Invoice Entries];
-                      Description=FN;
-                      RunObject=Page 5079390;
-                      RunPageView=SORTING(Document Type,Document No.,Document Line No.,Line No.);
-                      RunPageLink=Document Type=CONST(Invoice),
-                                  Document No.=FIELD(Pre-Assigned No.) }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Bestellungen;
-                                 ENU=Purchase Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowPurchOrdersFromInvoice("No.");   // Fashion
-                               END;
-                                }
-      { 5079203 ;2   ;Action    ;
-                      CaptionML=[DEU=Archivierte Bestellungen;
-                                 ENU=A&rchived Purchase Orders];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
-                               BEGIN
-                                 AvailabilityCalcMgt_LC.ShowArchPurchOrdersFromInvoice("No.");   // Fashion
-                               END;
-                                }
-      { 5157804 ;2   ;Separator  }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPP InstallmentPlan;
-                      CaptionML=[DEU=Ratenzahlungsplan;
-                                 ENU=Installment Plan];
-                      ApplicationArea=#All;
-                      RunObject=Page 5483211;
-                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
-                                  WHERE(Source Table=CONST(25));
-                      RunPageLink=Document No.=FIELD(No.);
-                      Enabled=OPPInsEnabled;
-                      Image=Allocate }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 27      ;1   ;Action    ;
@@ -266,7 +217,7 @@
                       PromotedCategory=Category7 }
       { 33      ;2   ;Action    ;
                       Name=Navigate;
-                      CaptionML=[DEU=&Navigate;
+                      CaptionML=[DEU=&Navigieren;
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Suchen Sie alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem gebuchten Einkaufsbeleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the posted purchase document.];
@@ -299,7 +250,7 @@
                                END;
                                 }
       { 57      ;1   ;Action    ;
-                      CaptionML=[DEU=&Navigate;
+                      CaptionML=[DEU=&Navigieren;
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
@@ -363,6 +314,26 @@
                                  IncomingDocumentAttachment@1000 : Record 133;
                                BEGIN
                                  IncomingDocumentAttachment.NewAttachmentFromPostedDocument("No.","Posting Date");
+                               END;
+                                }
+      { 68      ;1   ;Action    ;
+                      Name=Update Document;
+                      CaptionML=[DEU=Beleg aktualisieren;
+                                 ENU=Update Document];
+                      ToolTipML=[DEU=Fügen Sie neue Informationen hinzu, die für den Beleg relevant sind, wie z. B. eine Zahlungsreferenz. Sie können nur einige Felder bearbeiten, da der Beleg bereits gebucht wurde.;
+                                 ENU=Add new information that is relevant to the document, such as a payment reference. You can only edit a few fields because the document has already been posted.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PostedPurchInvoiceUpdate@1000 : Page 1351;
+                               BEGIN
+                                 PostedPurchInvoiceUpdate.LOOKUPMODE := TRUE;
+                                 PostedPurchInvoiceUpdate.SetRec(Rec);
+                                 PostedPurchInvoiceUpdate.RUNMODAL;
                                END;
                                 }
     }
@@ -604,16 +575,6 @@
                             END;
                              }
 
-    { 5157803;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Installment Template Type";
-                Enabled=OPPInsEnabled }
-
-    { 5157805;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Installment Template";
-                Enabled=OPPInsEnabled }
-
     { 52  ;1   ;Part      ;
                 Name=PurchInvLines;
                 ApplicationArea=#Basic,#Suite;
@@ -660,9 +621,6 @@
                 Importance=Promoted;
                 Editable=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zahlungsmodalität für Kreditoren an. Der Code wird aus dem Feld "Zahlungsformcode" des Einkaufskopfs übernommen.;
                            ENU=Specifies the method of payment to vendors. The program has copied the code from the Payment Method Code field on the purchase header.];
@@ -670,9 +628,6 @@
                 SourceExpr="Payment Method Code";
                 Importance=Additional;
                 Editable=FALSE }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
@@ -719,22 +674,21 @@
                 Importance=Additional;
                 Editable=FALSE }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Zahlung der Einkaufsrechnung an.;
                            ENU=Specifies the payment of the purchase invoice.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Reference";
-                Importance=Additional }
+                Importance=Additional;
+                Editable=FALSE }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an.;
                            ENU=Specifies the number of the vendor.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Creditor No.";
-                Importance=Additional }
+                Importance=Additional;
+                Editable=FALSE }
 
     { 41  ;1   ;Group     ;
                 CaptionML=[DEU=Lieferung und Zahlung;
@@ -753,7 +707,8 @@
                            ENU=Specifies the address on purchase orders shipped with a drop shipment directly from the vendor to a customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Ship-to Code";
-                Importance=Promoted }
+                Importance=Promoted;
+                Editable=FALSE }
 
     { 38  ;3   ;Field     ;
                 CaptionML=[DEU=Name;
@@ -970,12 +925,10 @@
       FormatAddress@1008 : Codeunit 365;
       HasIncomingDocument@1002 : Boolean;
       IsOfficeAddin@1003 : Boolean;
-      PurchInvHeaderExtended_GT@5079200 : Record 5232547;
       IsFoundationEnabled@1004 : Boolean;
       IsBuyFromCountyVisible@1007 : Boolean;
       IsPayToCountyVisible@1006 : Boolean;
       IsShipToCountyVisible@1005 : Boolean;
-      OPPInsEnabled@5157804 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@6();
     BEGIN
@@ -984,25 +937,7 @@
       IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
     END;
 
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR PurchInvHeader@5157803 : Record 122);
     BEGIN
-    END;
-
-    BEGIN
-    {
-      Fashion
-
-      beterna USC 05.05.2017 PurchInvHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
     END.
   }
 }

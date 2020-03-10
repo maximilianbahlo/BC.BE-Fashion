@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTable=Table411;
     PageType=List;
     UsageCategory=Administration;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Dimensionen,Import/Export;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Dimensionen,Import/Export;
                                 ENU=New,Process,Report,Dimensions,Import/Export];
     ActionList=ACTIONS
     {

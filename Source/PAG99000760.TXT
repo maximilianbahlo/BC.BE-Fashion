@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Machine Center Card];
     SourceTable=Table99000758;
     PageType=Card;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Arbeitsplatz;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Arbeitsplatz;
                                 ENU=New,Process,Report,Machine Center];
     OnInit=BEGIN
              FromProductionBinCodeEnable := TRUE;

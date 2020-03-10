@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
                     ORDER(Ascending);
     PageType=Worksheet;
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Anzeigen;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Anzeigen;
                                 ENU=New,Process,Report,Show];
     OnOpenPage=BEGIN
                  CODEUNIT.RUN(CODEUNIT::"Get Bank Stmt. Line Candidates",Rec);

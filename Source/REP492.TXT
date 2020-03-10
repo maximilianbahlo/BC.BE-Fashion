@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -301,7 +301,7 @@
          (PurchHeader."Document Type" = PurchHeader."Document Type"::"Credit Memo")) AND
         (PurchHeader."Buy-from Vendor No." IN [FromPurchHeader."Buy-from Vendor No.",'']);
 
-      OnBeforeValidateIncludeHeader(IncludeHeader);
+      OnBeforeValidateIncludeHeader(IncludeHeader,DocType);
       ValidateIncludeHeader;
     END;
 
@@ -334,6 +334,8 @@
 
     LOCAL PROCEDURE LookupPurchDoc@6();
     BEGIN
+      OnBeforeLookupPurchDoc(FromPurchHeader,PurchHeader);
+
       FromPurchHeader.FILTERGROUP := 0;
       FromPurchHeader.SETRANGE("Document Type",CopyDocMgt.PurchHeaderDocType(DocType));
       IF PurchHeader."Document Type" = CopyDocMgt.PurchHeaderDocType(DocType) THEN
@@ -375,6 +377,8 @@
 
     LOCAL PROCEDURE LookupPostedReceipt@8();
     BEGIN
+      OnBeforeLookupPostedReceipt(FromPurchRcptHeader,PurchHeader);
+
       FromPurchRcptHeader."No." := DocNo;
       IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
         IF FromPurchRcptHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
@@ -387,6 +391,8 @@
 
     LOCAL PROCEDURE LookupPostedInvoice@9();
     BEGIN
+      OnBeforeLookupPostedInvoice(FromPurchInvHeader,PurchHeader);
+
       FromPurchInvHeader."No." := DocNo;
       IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
         IF FromPurchInvHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
@@ -402,6 +408,8 @@
 
     LOCAL PROCEDURE LookupPostedCrMemo@10();
     BEGIN
+      OnBeforeLookupPostedCrMemo(FromPurchCrMemoHeader,PurchHeader);
+
       FromPurchCrMemoHeader."No." := DocNo;
       IF (DocNo = '') AND (PurchHeader."Buy-from Vendor No." <> '') THEN
         IF FromPurchCrMemoHeader.SETCURRENTKEY("Buy-from Vendor No.") THEN BEGIN
@@ -448,7 +456,27 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeValidateIncludeHeader@1016(VAR DoIncludeHeader@1000 : Boolean);
+    LOCAL PROCEDURE OnBeforeLookupPurchDoc@14(VAR FromPurchaseHeader@1000 : Record 38;PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupPostedReceipt@15(VAR PurchRcptHeader@1000 : Record 120;PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupPostedInvoice@16(VAR FromPurchInvHeader@1000 : Record 122;PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupPostedCrMemo@17(VAR FromPurchCrMemoHdr@1000 : Record 124;PurchaseHeader@1001 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeValidateIncludeHeader@1016(VAR DoIncludeHeader@1000 : Boolean;DocType@1001 : Option);
     BEGIN
     END;
 

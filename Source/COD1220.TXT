@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -34,6 +34,8 @@
       FileManagement@1001 : Codeunit 419;
       OutStr@1000 : OutStream;
       UseCommonDialog@1006 : Boolean;
+      FileCreated@1007 : Boolean;
+      IsHandled@1008 : Boolean;
     BEGIN
       TempBlob.INIT;
       TempBlob.Blob.CREATEOUTSTREAM(OutStr);
@@ -41,7 +43,11 @@
 
       CreditTransferRegister.FINDLAST;
       UseCommonDialog := NOT ExportToServerFile;
-      IF FileManagement.BLOBExport(TempBlob,STRSUBSTNO('%1.XML',CreditTransferRegister.Identifier),UseCommonDialog) <> '' THEN
+      OnBeforeBLOBExport(TempBlob,CreditTransferRegister,UseCommonDialog,FileCreated,IsHandled);
+      IF NOT IsHandled THEN
+        FileCreated :=
+          FileManagement.BLOBExport(TempBlob,STRSUBSTNO('%1.XML',CreditTransferRegister.Identifier),UseCommonDialog) <> '';
+      IF FileCreated THEN
         SetCreditTransferRegisterToFileCreated(CreditTransferRegister,TempBlob);
 
       EXIT(CreditTransferRegister.Status = CreditTransferRegister.Status::"File Created");
@@ -58,6 +64,11 @@
     PROCEDURE EnableExportToServerFile@4();
     BEGIN
       ExportToServerFile := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBLOBExport@3(TempBlob@1000 : Record 99008535;CreditTransferRegister@1001 : Record 1205;UseComonDialog@1002 : Boolean;VAR FieldCreated@1003 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
     END;
 
     BEGIN

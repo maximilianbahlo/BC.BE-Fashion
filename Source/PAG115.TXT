@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -64,7 +64,7 @@
     { 17  ;2   ;Field     ;
                 CaptionML=[DEU=Zugehörige Posten;
                            ENU=Related Entries];
-                ToolTipML=[DEU=Gibt den Namen der Tabelle an, in der die Funktion "Navigate" Posten mit der ausgewählten Belegnummer und/oder dem Buchungsdatum gefunden hat.;
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an, in der die Funktion "Navigieren" Posten mit der ausgewählten Belegnummer und/oder dem Buchungsdatum gefunden hat.;
                            ENU=Specifies the name of the table where the Navigate facility has found entries with the selected document number and/or posting date.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Table Name" }
@@ -73,7 +73,7 @@
                 DrillDown=Yes;
                 CaptionML=[DEU=Anzahl Posten;
                            ENU=No. of Entries];
-                ToolTipML=[DEU=Gibt die Anzahl der Belege an, die die Funktion "Navigate" in der Tabelle mit den ausgewählten Posten gefunden hat.;
+                ToolTipML=[DEU=Gibt die Anzahl der Belege an, die die Funktion "Navigieren" in der Tabelle mit den ausgewählten Posten gefunden hat.;
                            ENU=Specifies the number of documents that the Navigate facility has found in the table with the selected entries.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. of Records";

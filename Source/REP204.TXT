@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01,NAVDACH14.01;
+    Version List=NAVW114.04,NAVDACH14.04;
   }
   PROPERTIES
   {
@@ -41,6 +41,12 @@
                     InitLogInteraction;
                 END;
 
+    OnPostReport=BEGIN
+                   IF LogInteraction AND Print THEN
+                     IF "Sales Header".FINDSET THEN
+                       LogDocuments("Sales Header");
+                 END;
+
     PreviewMode=PrintLayout;
   }
   DATASET
@@ -69,20 +75,6 @@
                                        NOT CurrReport.USEREQUESTPAGE AND (SalesSetup."Archive Quotes" = SalesSetup."Archive Quotes"::Always)
                                     THEN
                                       ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
-
-                                    IF LogInteraction THEN BEGIN
-                                      CALCFIELDS("No. of Archived Versions");
-                                      IF "Bill-to Contact No." <> '' THEN
-                                        SegManagement.LogDocument(
-                                          1,"No.","Doc. No. Occurrence",
-                                          "No. of Archived Versions",DATABASE::Contact,"Bill-to Contact No.",
-                                          "Salesperson Code","Campaign No.","Posting Description","Opportunity No.")
-                                      ELSE
-                                        SegManagement.LogDocument(
-                                          1,"No.","Doc. No. Occurrence",
-                                          "No. of Archived Versions",DATABASE::Customer,"Bill-to Customer No.",
-                                          "Salesperson Code","Campaign No.","Posting Description","Opportunity No.");
-                                    END;
                                   END;
                                   MARK(TRUE);
                                 END;
@@ -1172,6 +1164,26 @@
       FormatAddr.GetCompanyAddr(SalesHeader."Responsibility Center",RespCenter,CompanyInfo,CompanyAddr);
       FormatAddr.SalesHeaderBillTo(CustAddr,SalesHeader);
       ShowShippingAddr := FormatAddr.SalesHeaderShipTo(ShipToAddr,CustAddr,SalesHeader);
+    END;
+
+    LOCAL PROCEDURE LogDocuments@7(VAR SalesHeader@1000 : Record 36);
+    BEGIN
+      REPEAT
+        IF SalesHeader."Bill-to Contact No." <> '' THEN
+          LogSalesQuote(SalesHeader,DATABASE::Contact,SalesHeader."Bill-to Contact No.")
+        ELSE
+          LogSalesQuote(SalesHeader,DATABASE::Customer,SalesHeader."Bill-to Customer No.");
+      UNTIL SalesHeader.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE LogSalesQuote@10(SalesHeader@1000 : Record 36;AccountTableNo@1001 : Integer;AccountNo@1002 : Code[20]);
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        CALCFIELDS("No. of Archived Versions");
+        SegManagement.LogDocument(
+          1,"No.","Doc. No. Occurrence","No. of Archived Versions",AccountTableNo,AccountNo,
+          "Salesperson Code","Campaign No.","Posting Description","Opportunity No.");
+      END;
     END;
 
     [Integration(TRUE,TRUE)]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -360,37 +360,37 @@
       ProcessingCodeunitID := NewProcessingCodeunitID;
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnVerifyRecord@16(VAR RecRef@1000 : RecordRef;VAR Result@1001 : Boolean);
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBeforeBatchProcess@11(VAR RecRef@1001 : RecordRef);
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBeforeBatchProcessing@15(VAR RecRef@1000 : RecordRef;VAR BatchConfirm@1001 : Option);
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnAfterBatchProcess@3(VAR RecRef@1000 : RecordRef;VAR CounterPosted@1001 : Integer);
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnAfterBatchProcessing@14(VAR RecRef@1000 : RecordRef;PostingResult@1001 : Boolean);
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnCustomProcessing@17(VAR RecRef@1000 : RecordRef;VAR Handled@1001 : Boolean;VAR KeepParameters@1002 : Boolean);
     BEGIN
     END;
 
-    [Integration]
+    [Integration(TRUE)]
     LOCAL PROCEDURE OnBatchProcessOnBeforeShowMessage@19(CounterPosted@1000 : Integer;CounterTotal@1001 : Integer;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;

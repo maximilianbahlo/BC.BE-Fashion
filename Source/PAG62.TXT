@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTable=Table25;
     DataCaptionExpr=Heading;
     PageType=List;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Zeile,Posten;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Zeile,Posten;
                                 ENU=New,Process,Report,Line,Entry];
     OnInit=BEGIN
              AmountVisible := TRUE;
@@ -99,7 +99,7 @@
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 19      ;1   ;Action    ;
-                      CaptionML=[DEU=&Navigate;
+                      CaptionML=[DEU=&Navigieren;
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
@@ -237,10 +237,6 @@
                 SourceExpr="Credit Amount";
                 Visible=DebitCreditVisible }
 
-    { 5157803;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Remaining Amount" }
-
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, mit dem der Posten endgültig ausgeglichen (d. h. geschlossen) wurde.;
                            ENU=Specifies the amount that the entry was finally applied to (closed) with.];
@@ -368,16 +364,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      EA   01.09.15   Extended Application
-                      - New Field Remaining Amount
-      -----------------------------------------------------
-    }
     END.
   }
 }

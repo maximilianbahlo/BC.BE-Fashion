@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDE14.03;
+    Version List=NAVW114.04,NAVDE14.04;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     SourceTable=Table740;
     SourceTableView=WHERE(VAT Report Config. Code=CONST(VIES));
     PageType=Document;
-    PromotedActionCategoriesML=DEU=Neu,Verarbeiten,Bericht,MwSt.-Abrechnung;
+    PromotedActionCategoriesML=DEU=Neu,Prozess,Bericht,MwSt.-Abrechnung;
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;

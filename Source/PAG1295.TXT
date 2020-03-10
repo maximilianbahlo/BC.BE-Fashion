@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SaveValues=No;
     SourceTable=Table1295;
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank,Abgleich;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Bank,Abgleich;
                                 ENU=New,Process,Report,Bank,Matching];
   }
   CONTROLS

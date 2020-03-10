@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -168,6 +168,8 @@
          "Indirect Cost %" / 100) +
         ("Overhead Rate" * OutputQty * CalcCurrencyFactor);
       "Single-Lvl Mfg. Ovhd Cost(ACY)" := ROUND("Single-Lvl Mfg. Ovhd Cost(ACY)",AmtRndgPrecACY);
+
+      OnAfterCalcOvhdCost(xRec,Rec,GLSetup,OutputQty,AmtRndgPrec,AmtRndgPrecACY,CalcCurrencyFactor);
     END;
 
     [External]
@@ -446,6 +448,11 @@
         RndRes := UnRoundedCost - Cost;
         EXIT(Cost);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCalcOvhdCost@23(xInventoryAdjmtEntryOrder@1000 : Record 5896;VAR InventoryAdjmtEntryOrder@1001 : Record 5896;GeneralLedgerSetup@1002 : Record 98;OutputQty@1006 : Decimal;AmtRndgPrec@1003 : Decimal;AmtRndgPrecACY@1004 : Decimal;CurrencyFactor@1005 : Decimal);
+    BEGIN
     END;
 
     [Integration]

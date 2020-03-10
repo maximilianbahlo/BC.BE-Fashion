@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -82,7 +82,7 @@
       Text000@1008 : TextConst 'DEU=Artikel werden durchgelesen  #1##########;ENU=Processing items    #1##########';
       SortingMethod@1010 : ' ,Item,Bin';
       Text001@1009 : TextConst 'DEU=Möchten Sie das nächste Inventurdatum von %1 aktualisieren?;ENU=Do you want to update the Next Counting Period of the %1?';
-      Text002@1011 : TextConst 'DEU=Storniert.;ENU=Cancelled.';
+      Text002@1011 : TextConst 'DEU=Abgebrochen.;ENU=Cancelled.';
       HideValidationDialog@1012 : Boolean;
 
     LOCAL PROCEDURE InsertTempPhysCountBuffer@3(ItemNo@1000 : Code[20];VariantCode@1001 : Code[10];LocationCode@1002 : Code[10];ShelfBin@1007 : Code[10];PhysInvtCountCode@1003 : Code[10];Description@1004 : Text[100];CountingPeriodStartDate@1005 : Date;CountingPeriodEndDate@1009 : Date;LastCountDate@1006 : Date;SourceType@1008 : 'Item,SKU');

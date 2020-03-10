@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01,FN10.04,NOS;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     PageType=List;
     UsageCategory=Lists;
     CardPageID=Transfer Order;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Freigeben,Buchen,Auftrag,Belege,Drucken/Senden,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Freigeben,Buchen,Auftrag,Belege,Drucken/Senden,Navigieren;
                                 ENU=New,Process,Report,Release,Posting,Order,Documents,Print/Send,Navigate];
     OnInit=VAR
              ApplicationAreaMgmtFacade@1000 : Codeunit 9179;
@@ -329,17 +329,11 @@
                 ApplicationArea=#Location;
                 SourceExpr="No." }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Posting Date" }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel umgelagert werden.;
                            ENU=Specifies the code of the location that items are transferred from.];
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-from Code" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Transfer-from Name" }
 
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, zu dem die Artikel umgelagert werden.;
@@ -347,15 +341,11 @@
                 ApplicationArea=#Location;
                 SourceExpr="Transfer-to Code" }
 
-    { 5079202;2;Field     ;
-                SourceExpr="Transfer-to Name" }
-
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den In Transit Code für den Umlagerungsauftrag wie z. B. einen Zusteller an.;
                            ENU=Specifies the in-transit code for the transfer order, such as a shipping agent.];
                 ApplicationArea=#Location;
-                SourceExpr="In-Transit Code";
-                Visible=FALSE }
+                SourceExpr="In-Transit Code" }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob der Umlagerungsauftrag offen ist oder für den Lagerdurchlauf freigegeben wurde.;
@@ -425,13 +415,6 @@
                 SourceExpr="Receipt Date";
                 Visible=FALSE }
 
-    { 5079201;2;Field     ;
-                SourceExpr="Source Type";
-                Editable=false }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Source No." }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -453,9 +436,6 @@
       IsFoundationEnabled@1000 : Boolean;
 
     BEGIN
-    {
-      Fashion NOS (Feld: "From Replenishment Doc.-No.")
-    }
     END.
   }
 }

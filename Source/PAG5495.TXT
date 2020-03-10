@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -325,6 +325,29 @@
                            END;
                             }
 
+    { 31  ;2   ;Field     ;
+                Name=shipmentMethodId;
+                CaptionML=[@@@={Locked};
+                           DEU=ShipmentMethodId;
+                           ENU=ShipmentMethodId];
+                ApplicationArea=#All;
+                SourceExpr="Shipment Method Id";
+                OnValidate=BEGIN
+                             IF "Shipment Method Id" = BlankGUID THEN
+                               "Shipment Method Code" := ''
+                             ELSE BEGIN
+                               ShipmentMethod.SETRANGE(Id,"Shipment Method Id");
+                               IF NOT ShipmentMethod.FINDFIRST THEN
+                                 ERROR(ShipmentMethodIdDoesNotMatchAShipmentMethodErr);
+
+                               "Shipment Method Code" := ShipmentMethod.Code;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Shipment Method Id"));
+                             RegisterFieldSet(FIELDNO("Shipment Method Code"));
+                           END;
+                            }
+
     { 3   ;2   ;Field     ;
                 Name=salesperson;
                 CaptionML=[@@@={Locked};
@@ -498,6 +521,7 @@
       Customer@1003 : Record 18;
       Currency@1015 : Record 4;
       PaymentTerms@1019 : Record 3;
+      ShipmentMethod@1033 : Record 10;
       GraphMgtSalesOrderBuffer@1007 : Codeunit 5496;
       GraphMgtGeneralTools@1009 : Codeunit 5465;
       LCYCurrencyCode@1008 : Code[10];
@@ -514,6 +538,7 @@
       CurrencyIdDoesNotMatchACurrencyErr@1013 : TextConst '@@@={Locked};DEU=The "currencyId" does not match to a Currency.;ENU=The "currencyId" does not match to a Currency.';
       CurrencyCodeDoesNotMatchACurrencyErr@1012 : TextConst '@@@={Locked};DEU=The "currencyCode" does not match to a Currency.;ENU=The "currencyCode" does not match to a Currency.';
       PaymentTermsIdDoesNotMatchAPaymentTermsErr@1017 : TextConst '@@@={Locked};DEU=The "paymentTermsId" does not match to a Payment Terms.;ENU=The "paymentTermsId" does not match to a Payment Terms.';
+      ShipmentMethodIdDoesNotMatchAShipmentMethodErr@1034 : TextConst '@@@={Locked};DEU=The "shipmentMethodId" does not match to a Shipment Method.;ENU=The "shipmentMethodId" does not match to a Shipment Method.';
       DiscountAmountSet@1021 : Boolean;
       InvoiceDiscountAmount@1022 : Decimal;
       BlankGUID@1020 : GUID;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -415,6 +415,8 @@
       RtngHeader.GET(RtngHeaderNo);
       RtngVersionCode := VersionMgt.GetRtngVersion(RtngHeaderNo,CalculationDate,TRUE);
 
+      OnCertifiedRoutingVersionExistsOnBeforeCalculate(RtngVersionCode,RtngHeaderNo,CalculationDate);
+
       IF CheckRoutingLines.NeedsCalculation(RtngHeader,RtngVersionCode) THEN
         CheckRoutingLines.Calculate(RtngHeader,RtngVersionCode);
 
@@ -440,6 +442,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeTestStatus@7(VAR RoutingLine@1000 : Record 99000764;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCertifiedRoutingVersionExistsOnBeforeCalculate@9(VAR RtngVersionCode@1000 : Code[20];RtngHeaderNo@1001 : Code[20];CalculationDate@1002 : Date);
     BEGIN
     END;
 

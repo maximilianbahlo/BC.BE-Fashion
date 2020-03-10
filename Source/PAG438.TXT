@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -15,14 +15,8 @@
     ModifyAllowed=No;
     SourceTable=Table297;
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Mahnung,Navigieren;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Drucken/Senden,Mahnung,Navigieren;
                                 ENU=New,Process,Report,Print/Send,Reminder,Navigate];
-    OnOpenPage=BEGIN
-                 // gbedv VAL ------------------------------------------------- BEGIN
-                 SetupOPplus;
-                 // gbedv VAL ------------------------------------------------- END
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -131,7 +125,7 @@
                                END;
                                 }
       { 30      ;1   ;Action    ;
-                      CaptionML=[DEU=&Navigate;
+                      CaptionML=[DEU=&Navigieren;
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
@@ -143,18 +137,6 @@
                                  Navigate;
                                END;
                                 }
-      { 5157803 ;1   ;Separator  }
-      { 5157802 ;1   ;Action    ;
-                      Name=OPP CancelReminder;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Mahnung annullieren;
-                                 ENU=Cancel Reminder];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      Visible=OPplusVALEnabled;
-                      Enabled=OPplusVALEnabled;
-                      Image=CancelledEntries;
-                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -245,12 +227,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="No. Printed" }
 
-    { 5157804;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Salesperson Code";
-                Visible=OPplusVALEnabled;
-                Enabled=OPplusVALEnabled }
-
     { 29  ;1   ;Part      ;
                 Name=ReminderLines;
                 ApplicationArea=#Basic,#Suite;
@@ -338,28 +314,8 @@
       IssuedReminderHeader@1000 : Record 297;
       CurrExchRate@1001 : Record 330;
       ChangeExchangeRate@1002 : Page 511;
-      OPplusVALEnabled@5157802 : Boolean INDATASET;
-
-    PROCEDURE SetupOPplus@5157803();
-    VAR
-      OPPLicInfo@5157803 : Codeunit 5158000;
-    BEGIN
-      // gbedv VAL -------------------------------------------------- BEGIN
-      OPplusVALEnabled := OPPLicInfo.IsVaL;
-      // gbedv VAL -------------------------------------------------- END
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      VAL  24.11.17   Views and Lists
-                      - New Action Button
-      -----------------------------------------------------
-    }
     END.
   }
 }

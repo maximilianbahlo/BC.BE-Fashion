@@ -1,0 +1,105 @@
+﻿OBJECT Page 1352 Posted Return Shpt. - Update
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Gebuchte Rücklieferung - Update;
+               ENU=Posted Return Shpt. - Update];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table6650;
+    PageType=Card;
+    SourceTableTemporary=Yes;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 xReturnShipmentHeader := Rec;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN
+                         IF RecordChanged THEN
+                           CODEUNIT.RUN(CODEUNIT::"Return Shipment Header - Edit",Rec);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatzes entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#PurchReturnOrder;
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Kreditor;
+                           ENU=Vendor];
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the name of the vendor who delivered the items.];
+                ApplicationArea=#PurchReturnOrder;
+                SourceExpr="Buy-from Vendor Name";
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's posting date.];
+                ApplicationArea=#PurchReturnOrder;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 8   ;1   ;Group     ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipping];
+                GroupType=Group }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Bundesregion;
+                           ENU=Ship-to County];
+                ApplicationArea=#PurchReturnOrder;
+                SourceExpr="Ship-to County";
+                Editable=TRUE }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Land/Region;
+                           ENU=Ship-to Country/Region];
+                ApplicationArea=#PurchReturnOrder;
+                SourceExpr="Ship-to Country/Region Code";
+                Editable=TRUE }
+
+  }
+  CODE
+  {
+    VAR
+      xReturnShipmentHeader@1000 : Record 6650;
+
+    LOCAL PROCEDURE RecordChanged@4() : Boolean;
+    BEGIN
+      EXIT(("Ship-to County" <> xReturnShipmentHeader."Ship-to County") OR
+        ("Ship-to Country/Region Code" <> xReturnShipmentHeader."Ship-to Country/Region Code"));
+    END;
+
+    PROCEDURE SetRec@5(ReturnShipmentHeader@1000 : Record 6650);
+    BEGIN
+      Rec := ReturnShipmentHeader;
+      INSERT;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

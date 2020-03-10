@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -31,7 +31,13 @@
                                   ReservePurchLine@1000 : Codeunit 99000834;
                                   ApprovalsMgmt@1001 : Codeunit 1535;
                                   PostPurchDelete@1002 : Codeunit 364;
+                                  IsHandled@1003 : Boolean;
                                 BEGIN
+                                  IsHandled := FALSE;
+                                  OnBeforePurchaseHeaderOnAfterGetRecord("Purchase Header",IsHandled);
+                                  IF IsHandled THEN
+                                    CurrReport.SKIP;
+
                                   Window.UPDATE(1,"No.");
 
                                   AllLinesDeleted := TRUE;
@@ -146,6 +152,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeletePurchaseHeader@1(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchaseHeaderOnAfterGetRecord@2(VAR PurchaseHeader@1000 : Record 38;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 

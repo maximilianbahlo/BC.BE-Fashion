@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=13.08.19;
-    Time=08:25:44;
-    Version List=NAVW114.03,FN12.00,BC,IC,KBS,PROV;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -85,10 +85,8 @@
       SkipCopyFromDescription@1058 : Boolean;
       SkipTestCreditLimit@1059 : Boolean;
       WarningDone@1061 : Boolean;
-      LinesApplied@1062 : Boolean;
       DiffPostDateOrderQst@1065 : TextConst 'DEU=Das Buchungsdatum des kopierten Belegs stimmt nicht mit dem Buchungsdatum des Originalbelegs überein. Die Buchungsnummer des Originalbelegs basiert auf einer chronologischen Nummernfolge. Wenn Sie den kopierten Beleg buchen, wird möglicherweise das falsche Datum in den gebuchten Belegen aufgeführt.\Möchten Sie fortfahren?;ENU=The Posting Date of the copied document is different from the Posting Date of the original document. The original document already has a Posting No. based on a number series with date order. When you post the copied document, you may have the wrong date order in the posted documents.\Do you want to continue?';
       CopyPostedDeferral@1064 : Boolean;
-      CopyOnlyHeader_G@5079201 : Boolean;
       CrMemoCancellationMsg@1067 : TextConst '@@@="%1 = Document No.";DEU=Stornierung der Gutschrift %1.;ENU=Cancellation of credit memo %1.';
       CopyExtText@1068 : Boolean;
       CopyJobData@1069 : Boolean;
@@ -253,46 +251,44 @@
         ELSE
           OnCopySalesDocWithoutHeader(ToSalesHeader,FromDocType,FromDocNo,FromDocOccurrenceNo,FromDocVersionNo);
 
-        IF NOT CopyOnlyHeader_G THEN BEGIN  // Fashion
-          LinesNotCopied := 0;
-          CASE FromDocType OF
-            SalesDocType::Quote,
-            SalesDocType::"Blanket Order",
-            SalesDocType::Order,
-            SalesDocType::Invoice,
-            SalesDocType::"Return Order",
-            SalesDocType::"Credit Memo":
-              CopySalesDocSalesLine(FromSalesHeader,ToSalesHeader,LinesNotCopied,NextLineNo);
-            SalesDocType::"Posted Shipment":
-              BEGIN
-                FromSalesHeader.TRANSFERFIELDS(FromSalesShptHeader);
-                OnCopySalesDocOnBeforeCopySalesDocShptLine(FromSalesShptHeader,ToSalesHeader);
-                CopySalesDocShptLine(FromSalesShptHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
-              END;
-            SalesDocType::"Posted Invoice":
-              BEGIN
-                FromSalesHeader.TRANSFERFIELDS(FromSalesInvHeader);
-                OnCopySalesDocOnBeforeCopySalesDocInvLine(FromSalesInvHeader,ToSalesHeader);
-                CopySalesDocInvLine(FromSalesInvHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
-              END;
-            SalesDocType::"Posted Return Receipt":
-              BEGIN
-                FromSalesHeader.TRANSFERFIELDS(FromReturnRcptHeader);
-                OnCopySalesDocOnBeforeCopySalesDocReturnRcptLine(FromReturnRcptHeader,ToSalesHeader);
-                CopySalesDocReturnRcptLine(FromReturnRcptHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
-              END;
-            SalesDocType::"Posted Credit Memo":
-              BEGIN
-                FromSalesHeader.TRANSFERFIELDS(FromSalesCrMemoHeader);
-                OnCopySalesDocOnBeforeCopySalesDocCrMemoLine(FromSalesCrMemoHeader,ToSalesHeader);
-                CopySalesDocCrMemoLine(FromSalesCrMemoHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
-              END;
-            SalesDocType::"Arch. Quote",
-            SalesDocType::"Arch. Order",
-            SalesDocType::"Arch. Blanket Order",
-            SalesDocType::"Arch. Return Order":
-              CopySalesDocSalesLineArchive(FromSalesHeaderArchive,ToSalesHeader,LinesNotCopied,NextLineNo);
-          END;
+        LinesNotCopied := 0;
+        CASE FromDocType OF
+          SalesDocType::Quote,
+          SalesDocType::"Blanket Order",
+          SalesDocType::Order,
+          SalesDocType::Invoice,
+          SalesDocType::"Return Order",
+          SalesDocType::"Credit Memo":
+            CopySalesDocSalesLine(FromSalesHeader,ToSalesHeader,LinesNotCopied,NextLineNo);
+          SalesDocType::"Posted Shipment":
+            BEGIN
+              FromSalesHeader.TRANSFERFIELDS(FromSalesShptHeader);
+              OnCopySalesDocOnBeforeCopySalesDocShptLine(FromSalesShptHeader,ToSalesHeader);
+              CopySalesDocShptLine(FromSalesShptHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
+            END;
+          SalesDocType::"Posted Invoice":
+            BEGIN
+              FromSalesHeader.TRANSFERFIELDS(FromSalesInvHeader);
+              OnCopySalesDocOnBeforeCopySalesDocInvLine(FromSalesInvHeader,ToSalesHeader);
+              CopySalesDocInvLine(FromSalesInvHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
+            END;
+          SalesDocType::"Posted Return Receipt":
+            BEGIN
+              FromSalesHeader.TRANSFERFIELDS(FromReturnRcptHeader);
+              OnCopySalesDocOnBeforeCopySalesDocReturnRcptLine(FromReturnRcptHeader,ToSalesHeader);
+              CopySalesDocReturnRcptLine(FromReturnRcptHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
+            END;
+          SalesDocType::"Posted Credit Memo":
+            BEGIN
+              FromSalesHeader.TRANSFERFIELDS(FromSalesCrMemoHeader);
+              OnCopySalesDocOnBeforeCopySalesDocCrMemoLine(FromSalesCrMemoHeader,ToSalesHeader);
+              CopySalesDocCrMemoLine(FromSalesCrMemoHeader,ToSalesHeader,LinesNotCopied,MissingExCostRevLink);
+            END;
+          SalesDocType::"Arch. Quote",
+          SalesDocType::"Arch. Order",
+          SalesDocType::"Arch. Blanket Order",
+          SalesDocType::"Arch. Return Order":
+            CopySalesDocSalesLineArchive(FromSalesHeaderArchive,ToSalesHeader,LinesNotCopied,NextLineNo);
         END;
       END;
 
@@ -568,7 +564,8 @@
         "Applies-to ID" := '';
         "Opportunity No." := '';
         "Quote No." := '';
-        OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry(ToSalesHeader,FromDocType,FromDocNo);  // beterna CLI 09.08.19
+        OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry(ToSalesHeader,FromDocType,FromDocNo);
+
         IF ((FromDocType = SalesDocType::"Posted Invoice") AND
             ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"])) OR
            ((FromDocType = SalesDocType::"Posted Credit Memo") AND
@@ -1005,6 +1002,8 @@
         "Applies-to Doc. No." := '';
         "Applies-to ID" := '';
         "Quote No." := '';
+        OnCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry(ToPurchHeader,FromDocType,FromDocNo);
+
         IF ((FromDocType = PurchDocType::"Posted Invoice") AND
             ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"])) OR
            ((FromDocType = PurchDocType::"Posted Credit Memo") AND
@@ -1267,12 +1266,8 @@
         END;
         ToSalesLine.VALIDATE("Appl.-from Item Entry",FromSalesLine."Appl.-from Item Entry");
         IF NOT CreateToHeader THEN
-          IF ToSalesLine."Shipment Date" = 0D THEN BEGIN
-            IF ToSalesHeader."Shipment Date" <> 0D THEN
-              ToSalesLine."Shipment Date" := ToSalesHeader."Shipment Date"
-            ELSE
-              ToSalesLine."Shipment Date" := WORKDATE;
-          END;
+          IF ToSalesLine."Shipment Date" = 0D THEN
+            InitShipmentDateInLine(ToSalesHeader,ToSalesLine);
       END;
 
       IF MoveNegLines AND (ToSalesLine.Type <> ToSalesLine.Type::" ") THEN BEGIN
@@ -1403,14 +1398,8 @@
           ELSE
             ToSalesLine.Reserve := Item.Reserve;
           IF ToSalesLine.Reserve = ToSalesLine.Reserve::Always THEN
-            IF ToSalesHeader."Shipment Date" <> 0D THEN
-              ToSalesLine."Shipment Date" := ToSalesHeader."Shipment Date"
-            ELSE
-              ToSalesLine."Shipment Date" := WORKDATE;
+            InitShipmentDateInLine(ToSalesHeader,ToSalesLine);
         END;
-
-        OnUpdateSalesLineOnAfterSetDefaultValuesToSalesLine_FN(ToSalesHeader,ToSalesLine,FromSalesHeader,FromSalesLine,FromSalesDocType);  // beterna CLI 22.07.19
-
       END;
 
       OnAfterUpdateSalesLine(
@@ -1438,8 +1427,7 @@
             ToSalesLine.VALIDATE("No.",FromSalesLine."No.");
         END ELSE
           ToSalesLine.VALIDATE("No.",FromSalesLine."No.");
-        IF FromSalesLine."Variant Code" <> '' THEN  // Fashion
-          ToSalesLine.VALIDATE("Variant Code",FromSalesLine."Variant Code");
+        ToSalesLine.VALIDATE("Variant Code",FromSalesLine."Variant Code");
         ToSalesLine.VALIDATE("Location Code",FromSalesLine."Location Code");
         ToSalesLine.VALIDATE("Unit of Measure",FromSalesLine."Unit of Measure");
         ToSalesLine.VALIDATE("Unit of Measure Code",FromSalesLine."Unit of Measure Code");
@@ -1689,8 +1677,6 @@
 
         ToPurchLine.UpdateWithWarehouseReceive;
         ToPurchLine."Pay-to Vendor No." := ToPurchHeader."Pay-to Vendor No.";
-
-        OnAfterCopyPurchLines_FN(FromPurchLine,ToPurchLine);  // beterna CLI 22.07.19
       END;
       ToPurchLine.VALIDATE("Order No.",FromPurchLine."Order No.");
       ToPurchLine.VALIDATE("Order Line No.",FromPurchLine."Order Line No.");
@@ -1738,7 +1724,7 @@
       IF (FromPurchLine.Type = FromPurchLine.Type::" ") AND (FromPurchLine."No." <> '') THEN
         ToPurchLine.VALIDATE("No.",FromPurchLine."No.");
 
-      OnAfterRecalculatePurchLine(ToPurchLine);  // beterna CLI 09.08.19
+      OnAfterRecalculatePurchLine(ToPurchLine);
     END;
 
     LOCAL PROCEDURE CheckPurchRounding@8(FromPurchLine@1000 : Record 39;VAR RoundingLineInserted@1002 : Boolean);
@@ -2266,15 +2252,27 @@
         NOT RecalculateLines AND ToSalesLine."Drop Shipment" AND
         (ToSalesHeader."Document Type" = ToSalesHeader."Document Type"::Order);
 
-      IF ToSalesLine."Shipment Date" = 0D THEN BEGIN
-        IF ToSalesHeader."Shipment Date" <> 0D THEN
-          ToSalesLine.VALIDATE("Shipment Date",ToSalesHeader."Shipment Date")
-        ELSE
-          ToSalesLine.VALIDATE("Shipment Date",WORKDATE);
-      END;
+      SetShipmentDateInLine(ToSalesHeader,ToSalesLine);
 
       IF ItemCheckAvail.SalesLineCheck(ToSalesLine) THEN
         ItemCheckAvail.RaiseUpdateInterruptedError;
+    END;
+
+    LOCAL PROCEDURE InitShipmentDateInLine@383(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37);
+    BEGIN
+      IF SalesHeader."Shipment Date" <> 0D THEN
+        SalesLine."Shipment Date" := SalesHeader."Shipment Date"
+      ELSE
+        SalesLine."Shipment Date" := WORKDATE;
+    END;
+
+    LOCAL PROCEDURE SetShipmentDateInLine@358(SalesHeader@1001 : Record 36;VAR SalesLine@1000 : Record 37);
+    BEGIN
+      OnBeforeSetShipmentDateInLine(SalesHeader,SalesLine);
+      IF SalesLine."Shipment Date" = 0D THEN BEGIN
+        InitShipmentDateInLine(SalesHeader,SalesLine);
+        SalesLine.VALIDATE("Shipment Date");
+      END;
     END;
 
     LOCAL PROCEDURE CheckATOItemAvailable@26(VAR FromSalesLine@1001 : Record 37;ToSalesLine@1000 : Record 37);
@@ -2347,6 +2345,8 @@
           END ELSE
             LineNo := LineNo + 10000
         UNTIL FromServContractLine.NEXT = 0;
+
+      OnAfterCopyServContractLines(ToServContractHeader,FromDocType,FromDocNo,FromServContractLine);
     END;
 
     [External]
@@ -2447,7 +2447,6 @@
             FromSalesLine."Appl.-from Item Entry" := 0;
             FromSalesLine."Copied From Posted Doc." := TRUE;
 
-            OnBeforeCopySalesShptLinesToBuffer(FromSalesLine,FromSalesShptLine,ToSalesHeader);  // beterna CLI 18.07.19
             IF "Document No." <> OldDocNo THEN BEGIN
               OldDocNo := "Document No.";
               InsertDocNoLine := TRUE;
@@ -2961,10 +2960,9 @@
                       FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                       FromSalesHeader."Prices Including VAT",ToSalesHeader."Prices Including VAT",TRUE);
                   END;
-                  // beterna CLI 23.07.19...
                   OnAfterCopySalesLineFromReturnRcptLineBuffer(
-                    ToSalesLine,FromReturnRcptLine,IncludeHeader,RecalculateLines,TempDocSalesLine,ToSalesHeader,FromSalesLineBuf,CopyItemTrkg);
-                  // ...beterna CLI 23.07.19
+                    ToSalesLine,FromReturnRcptLine,IncludeHeader,RecalculateLines,
+                    TempDocSalesLine,ToSalesHeader,FromSalesLineBuf,CopyItemTrkg);
                 END;
               UNTIL FromSalesLineBuf.NEXT = 0
             END;
@@ -3047,7 +3045,7 @@
         OrgQtyBase := FromSalesLine."Quantity (Base)";
         REPEAT
           IF "Shipped Qty. Not Returned" = 0 THEN
-            LinesApplied := TRUE;
+            SkippedLine := TRUE;
 
           IF "Shipped Qty. Not Returned" < 0 THEN BEGIN
             TempSalesLineBuf := FromSalesLine;
@@ -3089,7 +3087,7 @@
 
         IF (FromSalesLine."Quantity (Base)" <> 0) AND FillExactCostRevLink THEN
           MissingExCostRevLink := TRUE;
-        CheckUnappliedLines(LinesApplied,MissingExCostRevLink);
+        CheckUnappliedLines(SkippedLine,MissingExCostRevLink);
       END;
       EXIT(TRUE);
     END;
@@ -3145,6 +3143,8 @@
               "Shipped Qty. Not Returned" :=
                 "Shipped Qty. Not Returned" -
                 CalcDistributedQty(TempItemTrkgEntry,ItemLedgEntry,SalesLineBuf[2]."Line No." + 1);
+            IF "Shipped Qty. Not Returned" = 0 THEN
+              SkippedLine := TRUE;
 
             IF "Document Type" IN ["Document Type"::"Sales Return Receipt","Document Type"::"Sales Credit Memo"] THEN
               IF "Remaining Quantity" < FromSalesLine."Quantity (Base)" * SignFactor THEN
@@ -3203,6 +3203,7 @@
         IF (FromSalesLine."Quantity (Base)" <> 0) AND NOT Tracked THEN
           MissingExCostRevLink := TRUE;
       END;
+      CheckUnappliedLines(SkippedLine,MissingExCostRevLink);
 
       EXIT(TRUE);
     END;
@@ -3313,11 +3314,10 @@
                       FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                       FromPurchHeader."Prices Including VAT",ToPurchHeader."Prices Including VAT",TRUE);
                   END;
-                  // beterna CLI 23.07.19...
                   OnAfterCopyPurchLineFromPurchRcptLineBuffer(
-                    ToPurchLine,FromPurchRcptLine,IncludeHeader,RecalculateLines,TempDocPurchaseLine,ToPurchHeader,FromPurchLineBuf,CopyItemTrkg);
+                    ToPurchLine,FromPurchRcptLine,IncludeHeader,RecalculateLines,
+                    TempDocPurchaseLine,ToPurchHeader,FromPurchLineBuf,CopyItemTrkg);
                 END;
-                // ...beterna CLI 23.07.19
               UNTIL FromPurchLineBuf.NEXT = 0;
               OnAfterCopyPurchRcptLine(FromPurchRcptLine,ToPurchLine);
             END;
@@ -3763,11 +3763,10 @@
                       FillExactCostRevLink AND ExactCostRevMandatory,MissingExCostRevLink,
                       FromPurchHeader."Prices Including VAT",ToPurchHeader."Prices Including VAT",TRUE);
                   END;
-                  // beterna CLI 23.07.19...
                   OnAfterCopyPurchLineFromReturnShptLineBuffer(
-                    ToPurchLine,FromReturnShptLine,IncludeHeader,RecalculateLines,TempDocPurchaseLine,ToPurchHeader,FromPurchLineBuf,CopyItemTrkg);
+                    ToPurchLine,FromReturnShptLine,IncludeHeader,RecalculateLines,
+                    TempDocPurchaseLine,ToPurchHeader,FromPurchLineBuf,CopyItemTrkg);
                 END;
-                // ...beterna CLI 23.07.19
               UNTIL FromPurchLineBuf.NEXT = 0;
             END;
             OnAfterCopyReturnShptLine(FromReturnShptLine,ToPurchLine);
@@ -4028,7 +4027,8 @@
                   ItemLedgEntry,TempItemTrkgEntry,ABS(RemainingQtyBase),
                   PurchLineBuf[i]."Line No.",NextItemTrkgEntryNo,TRUE);
               Tracked := TRUE;
-            END;
+            END ELSE
+              SkippedLine := TRUE;
           UNTIL (NEXT = 0) OR (FromPurchLine."Quantity (Base)" = 0);
 
           FOR i := 1 TO 2 DO
@@ -4048,6 +4048,7 @@
         IF (FromPurchLine."Quantity (Base)" <> 0) AND NOT Tracked THEN
           MissingExCostRevLink := TRUE;
       END;
+      CheckUnappliedLines(SkippedLine,MissingExCostRevLink);
 
       EXIT(TRUE);
     END;
@@ -5250,10 +5251,7 @@
         ToSalesLine.VALIDATE("Appl.-from Item Entry",FromSalesLineArchive."Appl.-from Item Entry");
         IF NOT CreateToHeader THEN
           IF ToSalesLine."Shipment Date" = 0D THEN
-            IF ToSalesHeader."Shipment Date" <> 0D THEN
-              ToSalesLine."Shipment Date" := ToSalesHeader."Shipment Date"
-            ELSE
-              ToSalesLine."Shipment Date" := WORKDATE;
+            InitShipmentDateInLine(ToSalesHeader,ToSalesLine);
       END;
 
       IF MoveNegLines AND (ToSalesLine.Type <> ToSalesLine.Type::" ") THEN BEGIN
@@ -7148,6 +7146,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeSetShipmentDateInLine@369(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeTransfldsFromSalesToPurchLine@254(VAR FromSalesLine@1000 : Record 37;VAR ToPurchaseLine@1001 : Record 39);
     BEGIN
     END;
@@ -7298,6 +7301,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCopyServContractLines@386(ToServiceContractHeader@1000 : Record 5965;FromDocType@1001 : Option;FromDocNo@1002 : Code[20];VAR FormServiceContractLine@1003 : Record 5964);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCopyPurchaseDocument@142(FromDocumentType@1002 : Option;FromDocumentNo@1001 : Code[20];VAR ToPurchaseHeader@1000 : Record 38;FromDocOccurenceNo@1004 : Integer;FromDocVersionNo@1003 : Integer;IncludeHeader@1005 : Boolean;RecalculateLines@1006 : Boolean;MoveNegLines@1007 : Boolean);
     BEGIN
     END;
@@ -7349,6 +7357,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterProcessServContractLine@363(VAR ToServContractLine@1001 : Record 5964;FromServContractLine@1000 : Record 5964);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterRecalculatePurchLine@371(VAR PurchaseLine@1000 : Record 39);
     BEGIN
     END;
 
@@ -7538,9 +7551,8 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopySalesLineFromReturnRcptLineBuffer@259(VAR ToSalesLine@1000 : Record 37;FromReturnReceiptLine@1001 : Record 6661;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocSalesLine@1004 : TEMPORARY Record 37;ToSalesHeader@1005 : Record 36;FromSalesLineBuf@1006 : Record 37;VAR CopyItemTracking@5079200 : Boolean);
+    LOCAL PROCEDURE OnAfterCopySalesLineFromReturnRcptLineBuffer@259(VAR ToSalesLine@1000 : Record 37;FromReturnReceiptLine@1001 : Record 6661;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocSalesLine@1004 : TEMPORARY Record 37;ToSalesHeader@1005 : Record 36;FromSalesLineBuf@1006 : Record 37;CopyItemTrkg@1007 : Boolean);
     BEGIN
-      // beterna CLI 12.08.19 Parameter CopyItemTracking ergΣnzt
     END;
 
     [Integration]
@@ -7554,15 +7566,13 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopyPurchLineFromPurchRcptLineBuffer@278(VAR ToPurchaseLine@1000 : Record 39;FromPurchRcptLine@1001 : Record 121;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocPurchLine@1004 : TEMPORARY Record 39;ToPurchHeader@1005 : Record 38;FromPurchLineBuf@1006 : Record 39;VAR CopyItemTracking@5079200 : Boolean);
+    LOCAL PROCEDURE OnAfterCopyPurchLineFromPurchRcptLineBuffer@278(VAR ToPurchaseLine@1000 : Record 39;FromPurchRcptLine@1001 : Record 121;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocPurchLine@1004 : TEMPORARY Record 39;ToPurchHeader@1005 : Record 38;FromPurchLineBuf@1006 : Record 39;CopyItemTrkg@1007 : Boolean);
     BEGIN
-      // beterna CLI 12.08.19 Parameter CopyItemTracking ergΣnzt
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterCopyPurchLineFromReturnShptLineBuffer@266(VAR ToPurchaseLine@1000 : Record 39;FromReturnShipmentLine@1001 : Record 6651;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocPurchLine@1004 : TEMPORARY Record 39;ToPurchHeader@1005 : Record 38;FromPurchLineBuf@1006 : Record 39;VAR CopyItemTracking@5079200 : Boolean);
+    LOCAL PROCEDURE OnAfterCopyPurchLineFromReturnShptLineBuffer@266(VAR ToPurchaseLine@1000 : Record 39;FromReturnShipmentLine@1001 : Record 6651;IncludeHeader@1002 : Boolean;RecalculateLines@1003 : Boolean;VAR TempDocPurchLine@1004 : TEMPORARY Record 39;ToPurchHeader@1005 : Record 38;FromPurchLineBuf@1006 : Record 39;CopyItemTrkg@1007 : Boolean);
     BEGIN
-      // beterna CLI 12.08.19 Parameter CopyItemTracking ergΣnzt
     END;
 
     [Integration]
@@ -7711,6 +7721,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry@379(VAR ToPurchaseHeader@1000 : Record 38;FromDocType@1002 : Option;FromDocNo@1001 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCopyPurchDocWithoutHeader@360(VAR ToPurchaseHeader@1000 : Record 38;FromDocType@1004 : Option;FromDocNo@1003 : Code[20];FromOccurenceNo@1002 : Integer;FromVersionNo@1001 : Integer);
     BEGIN
     END;
@@ -7797,6 +7812,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnCopySalesDocSalesLineArchiveOnAfterSetFilters@227(FromSalesHeaderArchive@1000 : Record 5107;VAR FromSalesLineArchive@1001 : Record 5108;VAR ToSalesHeader@1002 : Record 36);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry@377(VAR ToSalesHeader@1000 : Record 36;FromDocType@1002 : Option;FromDocNo@1001 : Code[20]);
     BEGIN
     END;
 
@@ -7904,87 +7924,7 @@
       Item.TESTFIELD(Blocked,FALSE);
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnUpdateSalesLineOnAfterSetDefaultValuesToSalesLine_FN@5079204(VAR ToSalesHeader@5079207 : Record 36;VAR ToSalesLine@5079206 : Record 37;VAR FromSalesHeader@5079205 : Record 36;VAR FromSalesLine@5079204 : Record 37;FromSalesDocType@5079201 : Option);
     BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry@377(VAR ToSalesHeader@1000 : Record 36;FromDocType@1002 : Option;FromDocNo@1001 : Code[20]);
-    BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry@379(VAR ToPurchaseHeader@1000 : Record 38;FromDocType@1002 : Option;FromDocNo@1001 : Code[20]);
-    BEGIN
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnAfterCopyPurchLines_FN@5079225(VAR FromPurchLine@5079200 : Record 39;VAR ToPurchLine@5079201 : Record 39);
-    BEGIN
-    END;
-
-    PROCEDURE SetCopyOnlyHeader_FN@5079206(CopyOnlyHeader_P@5079200 : Boolean);
-    BEGIN
-      CopyOnlyHeader_G := CopyOnlyHeader_P;  // Fashion
-    END;
-
-    [Integration]
-    LOCAL PROCEDURE OnAfterRecalculatePurchLine@371(VAR PurchaseLine@1000 : Record 39);
-    BEGIN
-    END;
-
-    BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.10.12   OPplus Payment
-      FA   01.01.17   Fixed Asset
-      beterna CLI 29.11.18 Code im Zuge Upgrade auf BC 130 CU1 ausgelagert
-                        - aus Fkt. "CopySalesDoc" in Fkt.:
-                                - CopySalesDocSalesLine
-                                - CopySalesDocShptLine
-                                - CopySalesDocInvLine
-                                - CopySalesDocReturnRcptLine
-                                - CopySalesDocCrMemoLine
-                        - aus Fkt. "UpdateSalesLine" in Fkt.:
-                                - RecalculateSalesLine
-                        - aus Fkt. "UpdatePurchLine" in Fkt.:
-                                - RecalculatePurchLine
-                        - aus Fkt. "SetDefaultValuesToSalesLine" in Fkt.:
-                                - InitSalesLineFields
-      beterna CLI 18.07.19 Code-Isolierung:
-                                - Events aus zukünftigem Release eingefügt:
-                                    - "OnAfterInitSalesLineFields"
-                                    - "OnBeforeCopySalesShptLinesToBuffer"
-      beterna CLI 22.07.19 Code-Isolierung:
-                                - FN-Events erstellt:
-                                    - "OnUpdateSalesLineOnAfterSetDefaultValuesToSalesLine_FN"
-                                    - "OnAfterCopyFieldsFromOldSalesHeaderOnBeforeUpdateCustLedgerEntry_FN"
-                                    - "OnAfterCopyFieldsFromOldPurchHeaderOnBeforeUpdateCustLedgerEntry_FN"
-                                    - "OnAfterCopyPurchLines_FN"
-                                    - "OnAfterRecalculatePurchLine_FN"
-                                - Event aus zukünftigem Release eingefügt:
-                                    - "OnAfterCopySalesLineFromSalesShptLineBuffer"
-      beterna CLI 23.07.19 Code-Isolierung:
-                                - Events aus zukünftigem Release eingefügt:
-                                    - "OnAfterCopySalesLineFromReturnRcptLineBuffer" -> Parameter "CopyItemTrkg" ergänzt
-                                    - "OnAfterCopyPurchLineFromPurchRcptLineBuffer" -> Parameter "CopyItemTrkg" ergänzt
-                                    - "OnAfterCopyPurchLineFromPurchCrMemoLineBuffer"
-                                    - "OnAfterCopyPurchLineFromReturnShptLineBuffer" -> Parameter "CopyItemTrkg" ergänzt
-                                - Fashion-Fkt. "SetCopyOnlyHeader_FN" wieder eingefügt
-      beterna CLI 09.08.19 Code-Isolierung:
-                                - Events aus zukünftigem Release eingefügt:
-                                    - FN-Event "OnAfterCopyFieldsFromOldSalesHeaderOnBeforeUpdateCustLedgerEntry_FN" durch Event "OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry" ersetzt
-                                    - FN-Event "OnAfterCopyFieldsFromOldPurchHeaderOnBeforeUpdateCustLedgerEntry_FN" durch Event "OnCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry" ersetzt
-                                    - FN-Event "OnAfterRecalculatePurchLine_FN" durch Event "OnAfterRecalculatePurchLine" ersetzt
-                                - FN-Events aufgrund Nichtverwendung gelöscht:
-                                    - "OnCopySalesShptLinesToBuffer_FN"
-      beterna CLI 13.08.19 Merge BC140RTM auf BC140CU2
-    }
     END.
   }
 }

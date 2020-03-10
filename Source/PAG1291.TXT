@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     DataCaptionExpr="Bank Account No.";
     SourceTableView=WHERE(Statement Type=CONST(Payment Application));
     PageType=List;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Prüfen,Details,Benutzerdefinierte Sortierung;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Prüfen,Details,Benutzerdefinierte Sortierung;
                                 ENU=New,Process,Report,Review,Details,Custom Sorting];
     OnOpenPage=BEGIN
                  SETFILTER(Difference,'<>0');

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -563,6 +563,7 @@
         "Whse Receipt Line No." := WhseRcptLine."Line No.";
         OnBeforePostedWhseRcptLineInsert(PostedWhseRcptLine,WhseRcptLine);
         INSERT;
+        OnAfterPostedWhseRcptLineInsert(PostedWhseRcptLine,WhseRcptLine);
       END;
 
       PostWhseJnlLine(PostedWhseRcptHeader,PostedWhseRcptLine,TempHandlingSpecification);
@@ -902,6 +903,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterPostWhseJnlLine@25(VAR WarehouseReceiptLine@1000 : Record 7317);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostedWhseRcptLineInsert@55(VAR PostedWhseReceiptLine@1000 : Record 7319;WarehouseReceiptLine@1001 : Record 7317);
     BEGIN
     END;
 

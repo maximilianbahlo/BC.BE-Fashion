@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     LinksAllowed=No;
     SourceTable=Table8627;
     PageType=Card;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrichtung;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Einrichtung;
                                 ENU=New,Process,Report,Setup];
     ShowFilter=No;
     OnInit=BEGIN

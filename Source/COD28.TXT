@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -126,8 +126,21 @@
         ERROR(ErrorMessage);
     END;
 
+    [External]
+    PROCEDURE LogSimpleErrorMessage@23(ErrorMessage@1000 : Text) IsLogged : Boolean;
+    BEGIN
+      OnLogSimpleError(ErrorMessage,IsLogged);
+      IF NOT IsLogged THEN
+        ERROR(ErrorMessage);
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnLogError@7(ContextFieldNo@1003 : Integer;ErrorMessage@1000 : Text;SourceVariant@1006 : Variant;SourceFieldNo@1005 : Integer;HelpArticleCode@1004 : Code[30];VAR IsLogged@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnLogSimpleError@24(ErrorMessage@1000 : Text;VAR IsLogged@1001 : Boolean);
     BEGIN
     END;
 

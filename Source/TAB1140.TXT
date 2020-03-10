@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -83,6 +83,15 @@
                                                    OptionString=Module,User,Company,UserAndCompany }
     { 16  ;   ;Activity Log ID     ;Integer       ;CaptionML=[DEU=Aktivitätsprotokoll-ID;
                                                               ENU=Activity Log ID] }
+    { 17  ;   ;Daily Limit         ;Integer       ;CaptionML=[DEU=Tageslimit;
+                                                              ENU=Daily Limit];
+                                                   Editable=No }
+    { 18  ;   ;Daily Count         ;Integer       ;CaptionML=[DEU=Tägliche Anzahl;
+                                                              ENU=Daily Count];
+                                                   Editable=No }
+    { 19  ;   ;Latest Datetime     ;DateTime      ;CaptionML=[DEU=Letztes Datum/Uhrzeit;
+                                                              ENU=Latest Datetime];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -103,6 +112,7 @@
           value := '/' + value;
     END;
 
+    [NonDebuggableAttribute]
     PROCEDURE SetToken@22(VAR TokenKey@1001 : GUID;TokenValue@1000 : Text);
     BEGIN
       IF ISNULLGUID(TokenKey) THEN
@@ -111,6 +121,7 @@
       ISOLATEDSTORAGE.SET(TokenKey,OAuth20Mgt.EncryptForOnPrem(TokenValue),GetTokenDataScope);
     END;
 
+    [NonDebuggableAttribute]
     PROCEDURE GetToken@21(TokenKey@1001 : GUID) TokenValue : Text;
     BEGIN
       TokenValue := '';
@@ -163,6 +174,7 @@
       OAuth20Mgt.RequestAuthorizationCode(Rec);
     END;
 
+    [NonDebuggableAttribute]
     [External]
     PROCEDURE RequestAccessToken@8(VAR MessageText@1006 : Text;AuthorizationCode@1000 : Text) Result : Boolean;
     VAR

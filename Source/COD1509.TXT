@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -265,7 +265,8 @@
       DataTypeManagement@1004 : Codeunit 701;
       RecRef@1001 : RecordRef;
     BEGIN
-      DataTypeManagement.GetRecordRef(NotificationEntry."Triggered By Record",RecRef);
+      IF NOT DataTypeManagement.GetRecordRef(NotificationEntry."Triggered By Record",RecRef) THEN
+        EXIT(TRUE); // if no approval entry in RecRef, mark entry as outdated
 
       CASE NotificationEntry.Type OF
         NotificationEntry.Type::Approval:

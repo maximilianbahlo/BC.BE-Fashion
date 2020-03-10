@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -435,6 +435,7 @@
       DimBufMgt.GetDimensions(DimEntryNo,TempDimBuf);
       DimMgt.CopyDimBufToDimSetEntry(TempDimBuf,TempDimSetEntry);
       NewBankAccLedgEntry."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
+      OnInsertNewEntryOnBeforeInsert(NewBankAccLedgEntry,DimEntryNo);
       NewBankAccLedgEntry.INSERT;
     END;
 
@@ -464,6 +465,11 @@
       Retain[1] := RetainDocumentNo;
       Retain[2] := RetainOutContactCode;
       RetainDimText := RetainDimensionText;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInsertNewEntryOnBeforeInsert@8(VAR BankAccountLedgerEntry@1000 : Record 271;DimEntryNo@1001 : Integer);
+    BEGIN
     END;
 
     BEGIN

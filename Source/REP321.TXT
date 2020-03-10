@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -5548,6 +5548,9 @@
               <Height>0.38806cm</Height>
               <Width>10.46157cm</Width>
               <ZIndex>4</ZIndex>
+              <Visibility>
+                <Hidden>=Not Fields!PrintAmountInLCY.Value</Hidden>
+              </Visibility>
               <Style>
                 <VerticalAlign>Middle</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>

@@ -2,79 +2,94 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     TableNo=5965;
     OnRun=BEGIN
-            ContractTemplate.RESET;
-            IF NOT ContractTemplate.FINDFIRST THEN
+            ServiceContractTemplate.RESET;
+            IF NOT ServiceContractTemplate.FINDFIRST THEN
               EXIT;
 
             TESTFIELD("Contract No.");
 
-            IF PAGE.RUNMODAL(PAGE::"Service Contract Template List",ContractTemplate) = ACTION::LookupOK THEN BEGIN
-              ServContract := Rec;
-              ServContract.Description := ContractTemplate.Description;
-              ServContract.VALIDATE("Contract Group Code",ContractTemplate."Contract Group Code");
-              ServContract.VALIDATE("Service Order Type",ContractTemplate."Service Order Type");
-              ServContract.VALIDATE("Service Period",ContractTemplate."Default Service Period");
-              ServContract.VALIDATE("Price Update Period",ContractTemplate."Price Update Period");
-              ServContract.VALIDATE("Response Time (Hours)",ContractTemplate."Default Response Time (Hours)");
-              ServContract.VALIDATE("Max. Labor Unit Price",ContractTemplate."Max. Labor Unit Price");
-              ServContract.VALIDATE("Invoice after Service",ContractTemplate."Invoice after Service");
-              ServContract.VALIDATE("Invoice Period",ContractTemplate."Invoice Period");
-              ServContract.VALIDATE("Price Inv. Increase Code",ContractTemplate."Price Inv. Increase Code");
-              ServContract.VALIDATE("Allow Unbalanced Amounts",ContractTemplate."Allow Unbalanced Amounts");
-              ServContract.VALIDATE("Contract Lines on Invoice",ContractTemplate."Contract Lines on Invoice");
-              ServContract.VALIDATE("Combine Invoices",ContractTemplate."Combine Invoices");
-              ServContract.VALIDATE("Automatic Credit Memos",ContractTemplate."Automatic Credit Memos");
-              ServContract.VALIDATE(Prepaid,ContractTemplate.Prepaid);
-              ServContract.VALIDATE("Serv. Contract Acc. Gr. Code",ContractTemplate."Serv. Contract Acc. Gr. Code");
-              ServContract."Template No." := ContractTemplate."No.";
-
-              ServContract.CreateDim(
-                DATABASE::"Service Contract Template",ContractTemplate."No.",
-                0,'',0,'',0,'',0,'');
-              WITH ServContract DO
-                CreateDim(
-                  DATABASE::"Service Contract Template","Template No.",
-                  DATABASE::Customer,"Bill-to Customer No.",
-                  DATABASE::"Salesperson/Purchaser","Salesperson Code",
-                  DATABASE::"Responsibility Center","Responsibility Center",
-                  DATABASE::"Service Order Type","Service Order Type");
-
-              ContractDisc.RESET;
-              ContractDisc.SETRANGE("Contract Type",ServContract."Contract Type");
-              ContractDisc.SETRANGE("Contract No.",ServContract."Contract No.");
-              ContractDisc.DELETEALL;
-
-              TemplateDisc.RESET;
-              TemplateDisc.SETRANGE("Contract Type",TemplateDisc."Contract Type"::Template);
-              TemplateDisc.SETRANGE("Contract No.",ContractTemplate."No.");
-              IF TemplateDisc.FIND('-') THEN
-                REPEAT
-                  ContractDisc := TemplateDisc;
-                  ContractDisc."Contract Type" := ServContract."Contract Type";
-                  ContractDisc."Contract No." := ServContract."Contract No.";
-                  ContractDisc.INSERT;
-                UNTIL TemplateDisc.NEXT = 0;
-
-              Rec := ServContract;
-            END;
+            IF PAGE.RUNMODAL(PAGE::"Service Contract Template List",ServiceContractTemplate) = ACTION::LookupOK THEN
+              ApplyTemplate(Rec,ServiceContractTemplate);
           END;
 
   }
   CODE
   {
     VAR
-      ServContract@1000 : Record 5965;
-      ContractTemplate@1001 : Record 5968;
-      ContractDisc@1002 : Record 5972;
-      TemplateDisc@1003 : Record 5972;
+      ServiceContractTemplate@1001 : Record 5968;
+
+    [External]
+    PROCEDURE ApplyTemplate@1(VAR ServiceContractHeader@1000 : Record 5965;ServiceContractTemplate@1001 : Record 5968);
+    VAR
+      ContractServiceDiscount@1003 : Record 5972;
+      TemplateContractServiceDiscount@1002 : Record 5972;
+    BEGIN
+      OnBeforeApplyTemplate(ServiceContractHeader,ServiceContractTemplate);
+      WITH ServiceContractHeader DO BEGIN
+        Description := ServiceContractTemplate.Description;
+        VALIDATE("Contract Group Code",ServiceContractTemplate."Contract Group Code");
+        VALIDATE("Service Order Type",ServiceContractTemplate."Service Order Type");
+        VALIDATE("Service Period",ServiceContractTemplate."Default Service Period");
+        VALIDATE("Price Update Period",ServiceContractTemplate."Price Update Period");
+        VALIDATE("Response Time (Hours)",ServiceContractTemplate."Default Response Time (Hours)");
+        VALIDATE("Max. Labor Unit Price",ServiceContractTemplate."Max. Labor Unit Price");
+        VALIDATE("Invoice after Service",ServiceContractTemplate."Invoice after Service");
+        VALIDATE("Invoice Period",ServiceContractTemplate."Invoice Period");
+        VALIDATE("Price Inv. Increase Code",ServiceContractTemplate."Price Inv. Increase Code");
+        VALIDATE("Allow Unbalanced Amounts",ServiceContractTemplate."Allow Unbalanced Amounts");
+        VALIDATE("Contract Lines on Invoice",ServiceContractTemplate."Contract Lines on Invoice");
+        VALIDATE("Combine Invoices",ServiceContractTemplate."Combine Invoices");
+        VALIDATE("Automatic Credit Memos",ServiceContractTemplate."Automatic Credit Memos");
+        VALIDATE(Prepaid,ServiceContractTemplate.Prepaid);
+        VALIDATE("Serv. Contract Acc. Gr. Code",ServiceContractTemplate."Serv. Contract Acc. Gr. Code");
+        "Template No." := ServiceContractTemplate."No.";
+
+        CreateDim(
+          DATABASE::"Service Contract Template",ServiceContractTemplate."No.",
+          0,'',0,'',0,'',0,'');
+        CreateDim(
+          DATABASE::"Service Contract Template","Template No.",
+          DATABASE::Customer,"Bill-to Customer No.",
+          DATABASE::"Salesperson/Purchaser","Salesperson Code",
+          DATABASE::"Responsibility Center","Responsibility Center",
+          DATABASE::"Service Order Type","Service Order Type");
+
+        ContractServiceDiscount.RESET;
+        ContractServiceDiscount.SETRANGE("Contract Type","Contract Type");
+        ContractServiceDiscount.SETRANGE("Contract No.","Contract No.");
+        ContractServiceDiscount.DELETEALL;
+
+        TemplateContractServiceDiscount.RESET;
+        TemplateContractServiceDiscount.SETRANGE("Contract Type",TemplateContractServiceDiscount."Contract Type"::Template);
+        TemplateContractServiceDiscount.SETRANGE("Contract No.",ServiceContractTemplate."No.");
+        IF TemplateContractServiceDiscount.FIND('-') THEN
+          REPEAT
+            ContractServiceDiscount := TemplateContractServiceDiscount;
+            ContractServiceDiscount."Contract Type" := "Contract Type";
+            ContractServiceDiscount."Contract No." := "Contract No.";
+            ContractServiceDiscount.INSERT;
+          UNTIL TemplateContractServiceDiscount.NEXT = 0;
+      END;
+      OnAfterApplyTemplate(ServiceContractHeader,ServiceContractTemplate);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterApplyTemplate@2(VAR ServiceContractHeader@1000 : Record 5965;ServiceContractTemplate@1001 : Record 5968);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeApplyTemplate@4(VAR ServiceContractHeader@1000 : Record 5965;ServiceContractTemplate@1001 : Record 5968);
+    BEGIN
+    END;
 
     BEGIN
     END.

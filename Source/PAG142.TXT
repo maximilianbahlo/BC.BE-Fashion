@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN11.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
     PageType=List;
     UsageCategory=History;
     CardPageID=Posted Sales Shipment;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Drucken/Senden,Lieferung;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Drucken/Senden,Lieferung;
                                 ENU=New,Process,Report,Print/Send,Shipment];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
@@ -144,7 +144,7 @@
                                END;
                                 }
       { 22      ;1   ;Action    ;
-                      CaptionML=[DEU=&Navigate;
+                      CaptionML=[DEU=&Navigieren;
                                  ENU=&Navigate];
                       ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum im ausgewählten Posten oder Beleg vorhanden sind.;
                                  ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
@@ -155,6 +155,26 @@
                       PromotedCategory=Category5;
                       OnAction=BEGIN
                                  Navigate;
+                               END;
+                                }
+      { 11      ;1   ;Action    ;
+                      Name=Update Document;
+                      CaptionML=[DEU=Beleg aktualisieren;
+                                 ENU=Update Document];
+                      ToolTipML=[DEU=Fügen Sie neue Informationen hinzu, die für den Beleg relevant sind, wie z. B. Informationen des Zustellers. Sie können nur einige Felder bearbeiten, da der Beleg bereits gebucht wurde.;
+                                 ENU=Add new information that is relevant to the document, such as information from the shipping agent. You can only edit a few fields because the document has already been posted.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PostedSalesShipmentUpdate@1000 : Page 1350;
+                               BEGIN
+                                 PostedSalesShipmentUpdate.LOOKUPMODE := TRUE;
+                                 PostedSalesShipmentUpdate.SetRec(Rec);
+                                 PostedSalesShipmentUpdate.RUNMODAL;
                                END;
                                 }
     }
@@ -337,6 +357,13 @@
                 SourceExpr="Requested Delivery Date";
                 Visible=FALSE }
 
+    { 1102601008;2;Field  ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
     { 1102601010;2;Field  ;
                 ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
                            ENU=Specifies the code for the shipping agent who is transporting the items.];
@@ -365,39 +392,6 @@
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
 
-    { 1102601008;2;Field  ;
-                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
-                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Shipment Method Code" }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Shipment Method Description" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Shipped Not Invoiced" }
-
-    { 5079209;2;Field     ;
-                SourceExpr="Quantity in Invoice" }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Amount (LCY)" }
-
-    { 5079208;2;Field     ;
-                SourceExpr=Amount }
-
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer an, die der Debitor im eigenen System verwendet, um auf diesen Verkaufsbeleg zu verweisen.;
                            ENU=Specifies the number that the customer uses in their own system to refer to this sales document.];
@@ -424,24 +418,8 @@
   {
     VAR
       IsOfficeAddin@1000 : Boolean;
-      SalesShipmentHeaderExtended_GT@5079200 : Record 5232541;
-
-    PROCEDURE GetSelectedRecords_FN@71002(VAR SalesShipmentHeader_PT@71000 : TEMPORARY Record 110);
-    BEGIN
-      // Fashion BEDAV SF 19.02.16
-      CurrPage.SETSELECTIONFILTER(SalesShipmentHeader_PT);
-    END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      BEDAV SF 19.02.16 GetSelectedRecords
-      BEDAV SF 22.02.16 Felder einblenden
-      BEDAV CLI 08.04.16 Feld "Menge in Rechnung" hinzugefügt
-      beterna USC 05.05.2017 SalesShipmentHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

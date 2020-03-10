@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -1004,7 +1004,6 @@
       ActualOperOutput@1006 : Decimal;
       TotalQtyPerOperation@1008 : Decimal;
       TotalCapacityPerOperation@1004 : Decimal;
-      ConCurrCapacity@1009 : Decimal;
       IsHandled@1010 : Boolean;
     BEGIN
       MfgSetup.GET;
@@ -1098,18 +1097,10 @@
           CalendarMgt.QtyperTimeUnitofMeasure(
             ProdOrderRoutingLine."Work Center No.",ProdOrderRoutingLine."Run Time Unit of Meas. Code"),
           UOMMgt.QtyRndPrecision);
-      IF MfgSetup."Cost Incl. Setup" THEN BEGIN
-        ConCurrCapacity := ProdOrderRoutingLine."Concurrent Capacities";
-        IF ConCurrCapacity = 0 THEN
-          ConCurrCapacity := 1;
-        TotalCapacityPerOperation :=
-          TotalCapacityPerOperation +
-          ROUND(
-            ConCurrCapacity * ProdOrderRoutingLine."Setup Time" *
-            CalendarMgt.QtyperTimeUnitofMeasure(
-              ProdOrderRoutingLine."Work Center No.",ProdOrderRoutingLine."Setup Time Unit of Meas. Code"),
-            UOMMgt.QtyRndPrecision);
-      END;
+
+      IF MfgSetup."Cost Incl. Setup" THEN
+        CalcCostInclSetup(ProdOrderRoutingLine,TotalCapacityPerOperation);
+
       CalcExpectedCost(ProdOrderRoutingLine,TotalQtyPerOperation,TotalCapacityPerOperation);
 
       OnBeforeScheduleRoutingLine(ProdOrderRoutingLine);
@@ -1487,6 +1478,26 @@
       END;
     END;
 
+    LOCAL PROCEDURE CalcCostInclSetup@39(ProdOrderRoutingLine@1000 : Record 5409;VAR TotalCapacityPerOperation@1001 : Decimal);
+    VAR
+      ConcurrentCapacity@1002 : Decimal;
+    BEGIN
+      OnBeforeCalcCostInclSetup(ProdOrderRoutingLine,TotalCapacityPerOperation);
+
+      ConcurrentCapacity := ProdOrderRoutingLine."Concurrent Capacities";
+      IF ConcurrentCapacity = 0 THEN
+        ConcurrentCapacity := 1;
+      TotalCapacityPerOperation :=
+        TotalCapacityPerOperation +
+        ROUND(
+          ConcurrentCapacity * ProdOrderRoutingLine."Setup Time" *
+          CalendarMgt.QtyperTimeUnitofMeasure(
+            ProdOrderRoutingLine."Work Center No.",ProdOrderRoutingLine."Setup Time Unit of Meas. Code"),
+          UOMMgt.QtyRndPrecision);
+
+      OnAfterCalcCostInclSetup(ProdOrderRoutingLine,TotalCapacityPerOperation);
+    END;
+
     LOCAL PROCEDURE CalcDuration@24(DateTime1@1001 : DateTime;DateTime2@1000 : DateTime) TotalDuration : Decimal;
     BEGIN
       TotalDuration :=
@@ -1771,7 +1782,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterCalcCostInclSetup@42(ProdOrderRoutingLine@1000 : Record 5409;VAR TotalCapacityPerOperation@1001 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCalculateRoutingLine@32(VAR ProdOrderRoutingLine@1000 : Record 5409);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcCostInclSetup@41(ProdOrderRoutingLine@1000 : Record 5409;VAR TotalCapacityPerOperation@1001 : Decimal);
     BEGIN
     END;
 

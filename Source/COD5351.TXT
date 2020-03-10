@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -137,16 +137,25 @@
       JobQueueEntry@1000 : Record 472;
     BEGIN
       WITH JobQueueEntry DO BEGIN
+        SETRANGE("Object Type to Run","Object Type to Run"::Codeunit);
+        SETRANGE("Object ID to Run",CodeunitId);
+        IF NOT ISEMPTY THEN
+          EXIT;
+
+        DeleteTasks;
+        InitRecurringJob(120);
         "Object Type to Run" := "Object Type to Run"::Codeunit;
         "Object ID to Run" := CodeunitId;
         IF IntegrationTableMapping."Parent Name" <> '' THEN
           IntegrationTableMapping.GET(IntegrationTableMapping."Parent Name");
         "Record ID to Process" := IntegrationTableMapping.RECORDID;
+        "Run in User Session" := FALSE;
         Priority := 1000;
         Description := COPYSTR(CustomerContactLinkTxt,1,MAXSTRLEN(Description));
         "Maximum No. of Attempts to Run" := 2;
         Status := Status::Ready;
         "Rerun Delay (sec.)" := 30;
+        "Inactivity Timeout Period" := 720;
         CODEUNIT.RUN(CODEUNIT::"Job Queue - Enqueue",JobQueueEntry)
       END;
     END;

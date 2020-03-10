@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -58,7 +58,8 @@
                DataItemTable=Table271;
                DataItemTableFilter=Remaining Amount=FILTER(<>0),
                                    Open=CONST(Yes),
-                                   Statement Status=FILTER(Open);
+                                   Statement Status=FILTER(Open),
+                                   Reversed=CONST(No);
                DataItemLink=Bank Account No.=Bank_Acc_Reconciliation_Line."Bank Account No." }
 
     { 11  ;2   ;Column  ;                    ;

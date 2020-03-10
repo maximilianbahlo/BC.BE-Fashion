@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -31,6 +31,13 @@
   }
   CODE
   {
+    VAR
+      NpsCategoryTxt@1000 : TextConst '@@@={Locked};DEU=AL NPS Prompt;ENU=AL NPS Prompt';
+      FailedToUpdateNPSTxt@1001 : TextConst '@@@={Locked};DEU=Failed to update NPS on %1.;ENU=Failed to update NPS on %1.';
+      FailedToGetNPSRecordTxt@1002 : TextConst '@@@={Locked};DEU=Failed to get updated NPS record after SelectLatestVersion.;ENU=Failed to get updated NPS record after SelectLatestVersion.';
+      OldVersionOfNPSRecordTxt@1003 : TextConst '@@@={Locked};DEU=Old version of the NPS version was - USERSID %1, LastRequestTime %2, SendRequest %3.;ENU=Old version of the NPS version was - USERSID %1, LastRequestTime %2, SendRequest %3.';
+      DisablingNPSRecordTxt@1004 : TextConst '@@@={Locked};DEU=Disabling NPS record - USERSID %1.;ENU=Disabling NPS record - USERSID %1.';
+      FailedToUpdateNPSForUserTxt@1005 : TextConst '@@@={Locked};DEU=Failed to update NPS on %1. USERSID %2.;ENU=Failed to update NPS on %1. USERSID %2.';
 
     [External]
     PROCEDURE UpdateRequestSendingStatus@1();
@@ -45,11 +52,13 @@
         "User SID" := USERSECURITYID;
         "Last Request Time" := CURRENTDATETIME;
         "Send Request" := TRUE;
-        INSERT;
+        IF NOT INSERT THEN
+          LogUpdateError('Insert');
       END ELSE BEGIN
         "Last Request Time" := CURRENTDATETIME;
         "Send Request" := TRUE;
-        MODIFY;
+        IF NOT MODIFY THEN
+          LogUpdateError('Modify');
       END;
     END;
 
@@ -65,6 +74,9 @@
         EXIT;
 
       "Send Request" := FALSE;
+      SENDTRACETAG(
+        '00009NW',NpsCategoryTxt,VERBOSITY::Normal,STRSUBSTNO(DisablingNPSRecordTxt,USERSECURITYID),
+        DATACLASSIFICATION::EndUserPseudonymousIdentifiers);
       MODIFY;
     END;
 
@@ -75,6 +87,27 @@
         EXIT(TRUE);
 
       EXIT("Send Request");
+    END;
+
+    LOCAL PROCEDURE LogUpdateError@4(Operation@1000 : Text);
+    BEGIN
+      SENDTRACETAG(
+        '00009NX',NpsCategoryTxt,VERBOSITY::Warning,STRSUBSTNO(FailedToUpdateNPSTxt,Operation),DATACLASSIFICATION::SystemMetadata);
+
+      SENDTRACETAG(
+        '00009O6',NpsCategoryTxt,VERBOSITY::Warning,STRSUBSTNO(FailedToUpdateNPSForUserTxt,Operation,USERSECURITYID),
+        DATACLASSIFICATION::EndUserPseudonymousIdentifiers);
+      SELECTLATESTVERSION;
+
+      IF NOT GET(USERSECURITYID) THEN BEGIN
+        SENDTRACETAG(
+          '00009NY',NpsCategoryTxt,VERBOSITY::Warning,FailedToGetNPSRecordTxt,DATACLASSIFICATION::SystemMetadata);
+        EXIT;
+      END;
+
+      SENDTRACETAG(
+        '00009NZ',NpsCategoryTxt,VERBOSITY::Normal,STRSUBSTNO(OldVersionOfNPSRecordTxt,"User SID","Last Request Time","Send Request"),
+        DATACLASSIFICATION::EndUserPseudonymousIdentifiers);
     END;
 
     BEGIN

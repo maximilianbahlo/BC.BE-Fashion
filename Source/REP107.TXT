@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -3622,7 +3622,7 @@
               <TablixMembers>
                 <TablixMember>
                   <Visibility>
-                    <Hidden>=NOT Fields!PrintAmountsInLCY.Value</Hidden>
+                    <Hidden>=IIF(Fields!PrintAmountsInLCY.Value,FALSE,TRUE)</Hidden>
                   </Visibility>
                   <KeepTogether>true</KeepTogether>
                 </TablixMember>
@@ -3634,7 +3634,7 @@
                 </TablixMember>
                 <TablixMember>
                   <Visibility>
-                    <Hidden>=NOT Fields!PrintAmountsInLCY.Value AND Len(Fields!CustFilter1.Value) = 0</Hidden>
+                    <Hidden>=IIF(Fields!PrintAmountsInLCY.Value,FALSE,TRUE) AND Len(Fields!CustFilter1.Value) = 0</Hidden>
                   </Visibility>
                   <KeepTogether>true</KeepTogether>
                 </TablixMember>

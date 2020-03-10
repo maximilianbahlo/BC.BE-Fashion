@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -118,6 +118,8 @@
         Factor := 1
       ELSE
         Factor := 0;
+
+      OnApplyStdCodesToPurchaseLinesOnBeforeStdPurchLineFind(Rec,StdPurchLine,PurchLine,PurchHeader,StdPurchCode);
       PurchLine.LOCKTABLE;
       StdPurchLine.LOCKTABLE;
       IF StdPurchLine.FIND('-') THEN
@@ -242,6 +244,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeApplyStdCodesToPurchaseLines@6(VAR PurchLine@1000 : Record 39;StdPurchLine@1001 : Record 174);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnApplyStdCodesToPurchaseLinesOnBeforeStdPurchLineFind@7(VAR StandardVendorPurchaseCode@1000 : Record 175;VAR StandardPurchaseLine@1001 : Record 174;VAR PurchaseLine@1002 : Record 39;PurchaseHeader@1003 : Record 38;StandardPurchaseCode@1004 : Record 173);
     BEGIN
     END;
 

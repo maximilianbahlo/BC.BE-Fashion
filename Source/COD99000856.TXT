@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -263,6 +263,7 @@
                 QtyRemaining -= PlanningElement."Untracked Quantity";
                 PlanningElement."Track Quantity To" := QtyRemaining;
                 TransferWarningSourceText(TempInvProfileTrack,PlanningElement);
+                OnPublishSurplusOnBeforePlanningElementInsert(PlanningElement);
                 PlanningElement.INSERT;
               END;
               SETRANGE(Priority);
@@ -479,6 +480,11 @@
     BEGIN
       SequenceNo := SequenceNo + 1;
       EXIT(SequenceNo);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPublishSurplusOnBeforePlanningElementInsert@13(VAR UntrackedPlanningElement@1000 : Record 99000855);
+    BEGIN
     END;
 
     BEGIN

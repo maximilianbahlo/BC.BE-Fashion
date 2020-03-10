@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -913,7 +913,7 @@
                   OnValidate=VAR
                                CustomLayoutReporting@1000 : Codeunit 8800;
                              BEGIN
-                               ShowPrintRemaining := (SupportedOutputMethod = SupportedOutputMethod::Email);
+                               ShowPrintIfEmailIsMissing := (SupportedOutputMethod = SupportedOutputMethod::Email);
 
                                CASE SupportedOutputMethod OF
                                  SupportedOutputMethod::Print:
@@ -942,17 +942,17 @@
                   Name=EmailOptions;
                   CaptionML=[DEU=E-Mail-Optionen;
                              ENU=Email Options];
-                  Visible=ShowPrintRemaining;
+                  Visible=ShowPrintIfEmailIsMissing;
                   GroupType=Group }
 
       { 21  ;3   ;Field     ;
                   Name=PrintMissingAddresses;
-                  CaptionML=[DEU=Restliche Anweisungen drucken;
-                             ENU=Print remaining statements];
-                  ToolTipML=[DEU=Gibt an, dass Beträge einbezogen werden, die noch zu zahlen sind.;
-                             ENU=Specifies that amounts remaining to be paid will be included.];
+                  CaptionML=[DEU=Drucken, obwohl E-Mail fehlt;
+                             ENU=Print Although Email is Missing];
+                  ToolTipML=[DEU=Gibt an, ob auch die Anweisungen für Debitoren gedruckt werden sollen, für die keine E-Mail-Adresse eingerichtet wurde.;
+                             ENU=Specifies if you want to print also the statements for customers that have not been set up with a send-to email address.];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=PrintRemaining }
+                  SourceExpr=PrintIfEmailIsMissing }
 
     }
   }
@@ -1048,8 +1048,8 @@
       AgingDateHeader4@1063 : Text;
       SupportedOutputMethod@1071 : 'Print,Preview,Word,PDF,Email,XML';
       ChosenOutputMethod@1069 : Integer;
-      PrintRemaining@1065 : Boolean;
-      ShowPrintRemaining@1067 : Boolean INDATASET;
+      PrintIfEmailIsMissing@1065 : Boolean;
+      ShowPrintIfEmailIsMissing@1067 : Boolean INDATASET;
       CustBalance2@1066 : Decimal;
       GreetingLbl@1074 : TextConst 'DEU=Hallo;ENU=Hello';
       ClosingLbl@1073 : TextConst 'DEU=Mit freundlichen Grüßen;ENU=Sincerely';
@@ -1188,7 +1188,7 @@
       IF FORMAT(PeriodLength) = '' THEN
         EVALUATE(PeriodLength,'<1M+CM>');
 
-      ShowPrintRemaining := (SupportedOutputMethod = SupportedOutputMethod::Email);
+      ShowPrintIfEmailIsMissing := (SupportedOutputMethod = SupportedOutputMethod::Email);
     END;
 
     LOCAL PROCEDURE VerifyDates@7();

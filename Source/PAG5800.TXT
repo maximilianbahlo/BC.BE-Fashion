@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     UsageCategory=Administration;
     AdditionalSearchTermsML=[DEU=Transportkosten Beförderungsgebühren Fracht;
                              ENU=fee transportation freight handling landed cost];
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel Zu-/Abschlag;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Artikel Zu-/Abschlag;
                                 ENU=New,Process,Report,Item Charge];
     ActionList=ACTIONS
     {

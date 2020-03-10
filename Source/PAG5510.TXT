@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03,FN7.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTable=Table83;
     DataCaptionExpr=GetCaption;
     PageType=Worksheet;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Buchen/Drucken,Zeile,Fertigungsauftrag;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Buchen/Drucken,Zeile,Fertigungsauftrag;
                                 ENU=New,Process,Report,Post/Print,Line,Prod. Order];
     OnInit=BEGIN
              AppliesFromEntryEditable := TRUE;
@@ -54,10 +54,6 @@
                        QuantityHideValue := FALSE;
                        DescriptionIndent := 0;
                        ShowShortcutDimCode(ShortcutDimCode);
-                       // Fashion...
-                       IF NOT Item_GT.GET("Item No.") THEN
-                         Item_GT.INIT;
-                       // ...Fashion
                        DescriptionOnFormat;
                        QuantityOnFormat;
                        SetupTimeOnFormat;
@@ -399,18 +395,6 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour;
-                Editable=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run";
-                Editable=FALSE }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size;
-                Editable=FALSE }
-
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Buch.-Blattzeile an.;
                            ENU=Specifies a description of the item on the journal line.];
@@ -580,21 +564,6 @@
                 ApplicationArea=#Manufacturing;
                 SourceExpr="External Document No.";
                 Visible=FALSE }
-
-    { 5079210;1;Group      }
-
-    { 5079211;2;Group     ;
-                GroupType=FixedLayout }
-
-    { 5079212;3;Group     ;
-                CaptionML=[DEU=Artikelbeschreibung:;
-                           ENU=Item Description:] }
-
-    { 5079213;4;Field     ;
-                SourceExpr=Item_GT.Description;
-                Editable=FALSE;
-                Style=Strong;
-                StyleExpr=TRUE }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
@@ -824,7 +793,6 @@
       ActualScrapQty@1020 : Decimal;
       ActualConsumpQty@1016 : Decimal;
       FlushingFilter@1003 : 'Manual,Forward,Backward,Pick + Forward,Pick + Backward,All Methods';
-      Item_GT@5079215 : Record 27;
       DescriptionIndent@19057867 : Integer INDATASET;
       QuantityHideValue@19060207 : Boolean INDATASET;
       SetupTimeHideValue@19037416 : Boolean INDATASET;
@@ -1006,7 +974,7 @@
       IF ProdOrderLineNo <> 0 THEN
         SETRANGE("Order Line No.",ProdOrderLineNo);
       SetFlushingFilter;
-      OnAfterSetFilterGroup(Rec);
+      OnAfterSetFilterGroup(Rec,ProdOrder,ProdOrderLineNo);
       FILTERGROUP(0);
     END;
 
@@ -1149,7 +1117,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSetFilterGroup@10(VAR ItemJournalLine@1000 : Record 83);
+    LOCAL PROCEDURE OnAfterSetFilterGroup@10(VAR ItemJournalLine@1000 : Record 83;ProductionOrder@1001 : Record 5405;ProdOrderLineNo@1002 : Integer);
     BEGIN
     END;
 
@@ -1159,9 +1127,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00,INS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -16,9 +16,6 @@
     OnOpenPage=BEGIN
                  SetAccountsVisibility(
                    PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
-                 // gbedv INS ------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv INS ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -120,11 +117,6 @@
                            ENU=Specifies that all possible accounts are shown when you look up from a field. If the check box is not selected, then only accounts related to the involved account category are shown.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="View All Accounts on Lookup" }
-
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Installment Account";
-                Enabled=OPPInsEnabled }
 
     { 1904305601;1;Group  ;
                 CaptionML=[DEU=Verkauf;
@@ -357,23 +349,8 @@
       PurchLineDiscVisible@1009 : Boolean;
       PurchInvDiscVisible@1008 : Boolean;
       ShowAllAccounts@1001 : Boolean;
-      OPPInsEnabled@5157803 : Boolean INDATASET;
-
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR GenPostingSetup@5157803 : Record 252);
-    BEGIN
-    END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   OPplus Installments
-      -----------------------------------------------------
-    }
     END.
   }
 }

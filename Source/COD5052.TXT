@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -51,7 +51,12 @@
       TempDeliverySorterOther@1003 : TEMPORARY Record 5074;
       InteractLogEntry@1004 : Record 5065;
       WordManagement@1006 : Codeunit 5054;
+      IsHandled@1007 : Boolean;
     BEGIN
+      OnBeforeSend(DeliverySorter,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ProcessDeliverySorter(DeliverySorter,TempDeliverySorterHtml,TempDeliverySorterWord,TempDeliverySorterOther);
 
       IF TempDeliverySorterWord.FINDFIRST THEN
@@ -62,6 +67,10 @@
 
       IF TempDeliverySorterOther.FINDFIRST THEN
         DeliverEmailWithAttachment(TempDeliverySorterOther,InteractLogEntry);
+
+      OnAfterSend(
+        DeliverySorter,TempDeliverySorterHtml,TempDeliverySorterWord,
+        TempDeliverySorterOther,InteractLogEntry);
     END;
 
     [Internal]
@@ -132,11 +141,16 @@
     END;
 
     [External]
-    PROCEDURE InteractionEMail@6(VAR InteractLogEntry@1000 : Record 5065) : Text[80];
+    PROCEDURE InteractionEMail@6(VAR InteractLogEntry@1000 : Record 5065) EMailAddress : Text[80];
     VAR
       Cont@1001 : Record 5050;
       ContAltAddr@1002 : Record 5051;
+      IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforeInteractionEMail(InteractLogEntry,EMailAddress,IsHandled);
+      IF IsHandled THEN
+        EXIT(EMailAddress);
+
       IF InteractLogEntry."Contact Alt. Address Code" = '' THEN BEGIN
         Cont.GET(InteractLogEntry."Contact No.");
         EXIT(Cont."E-Mail");
@@ -150,11 +164,16 @@
     END;
 
     [External]
-    PROCEDURE InteractionFax@7(VAR InteractLogEntry@1000 : Record 5065) : Text[30];
+    PROCEDURE InteractionFax@7(VAR InteractLogEntry@1000 : Record 5065) FaxNo : Text[30];
     VAR
       Cont@1001 : Record 5050;
       ContAltAddr@1002 : Record 5051;
+      IsHandled@1003 : Boolean;
     BEGIN
+      OnBeforeInteractionFax(InteractLogEntry,FaxNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(FaxNo);
+
       IF InteractLogEntry."Contact Alt. Address Code" = '' THEN BEGIN
         Cont.GET(InteractLogEntry."Contact No.");
         EXIT(Cont."Fax No.");
@@ -314,7 +333,12 @@
       Attachment@1005 : Record 5062;
       FileMgt@1004 : Codeunit 419;
       EmailBodyFilePath@1006 : Text;
+      IsHandled@1007 : Boolean;
     BEGIN
+      OnBeforeDeliverHTMLEmail(TempDeliverySorterHtml,InteractLogEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       InteractLogEntry.LOCKTABLE;
       REPEAT
         InteractLogEntry.GET(TempDeliverySorterHtml."No.");
@@ -323,6 +347,8 @@
           GetAttachment(Attachment,TempDeliverySorterHtml."Attachment No.",FALSE);
           EmailBodyFilePath := FileMgt.ServerTempFileName('HTML');
           Attachment.ExportAttachmentToServerFile(EmailBodyFilePath);
+          OnDeliverHTMLEmailOnBeforeSendEmail(
+            TempDeliverySorterHtml,Attachment,InteractLogEntry,EmailBodyFilePath);
 
           COMMIT;
           SendHTMLEmail(
@@ -364,7 +390,12 @@
       FileMgt@1011 : Codeunit 419;
       AttachmentFileFullName@1006 : Text;
       EmailBodyFilePath@1005 : Text;
+      IsHandled@1007 : Boolean;
     BEGIN
+      OnBeforeDeliverEmailWithAttachment(TempDeliverySorterOther,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       REPEAT
         InteractLogEntry.LOCKTABLE;
         InteractLogEntry.GET(TempDeliverySorterOther."No.");
@@ -372,6 +403,8 @@
           // Export the attachment to the client TEMP directory, giving it a GUID
           AttachmentFileFullName := PrepareServerAttachment(TempDeliverySorterOther."Attachment No.");
           EmailBodyFilePath := PrepareDummyEmailBody;
+          OnDeliverEmailWithAttachmentOnBeforeSendEmail(
+            TempDeliverySorterOther,InteractLogEntry,AttachmentFileFullName,EmailBodyFilePath);
 
           COMMIT;
           SendEmailWithAttachment(
@@ -531,19 +564,23 @@
             Attachment."File Extension" = 'HTML':
               BEGIN
                 TempDeliverySorterHtml := DeliverySorter;
+                OnProcessDeliverySorterHtml(DeliverySorter,TempDeliverySorterHtml,Attachment,I);
                 TempDeliverySorterHtml.INSERT;
               END;
             WordManagement.IsWordDocumentExtension(Attachment."File Extension") AND NOT
             (ClientTypeManagement.GetCurrentClientType IN [CLIENTTYPE::Web,CLIENTTYPE::Tablet,CLIENTTYPE::Phone,CLIENTTYPE::Desktop]):
               IF WordManagement.CanRunWordApp THEN BEGIN
                 TempDeliverySorterWord := DeliverySorter;
+                OnProcessDeliverySorterWord(DeliverySorter,TempDeliverySorterWord,Attachment,I);
                 TempDeliverySorterWord.INSERT;
               END ELSE BEGIN
                 TempDeliverySorterOther := DeliverySorter;
+                OnProcessDeliverySorterOther(DeliverySorter,TempDeliverySorterOther,Attachment,I);
                 TempDeliverySorterOther.INSERT;
               END;
             ELSE BEGIN
               TempDeliverySorterOther := DeliverySorter;
+              OnProcessDeliverySorterOther(DeliverySorter,TempDeliverySorterOther,Attachment,I);
               TempDeliverySorterOther.INSERT;
             END;
           END;
@@ -583,6 +620,61 @@
     BEGIN
       Attachment.GET(AttachmentNo);
       EXIT(AttachmentTok + '.' + Attachment."File Extension");
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSend@13(VAR DeliverySorter@1000 : Record 5074;VAR DeliverySorterHTML@1001 : Record 5074;VAR DeliverySorterWord@1002 : Record 5074;VAR DeliverySorterOther@1003 : Record 5074;VAR InteractionLogEntry@1004 : Record 5065);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeliverEmailWithAttachment@27(VAR DeliverySorter@1000 : Record 5074;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDeliverHTMLEmail@24(VAR DeliverySorter@1000 : Record 5074;VAR InteractionLogEntry@1001 : Record 5065;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInteractionEMail@21(VAR InteractionLogEntry@1000 : Record 5065;VAR EMailAddress@1001 : Text[80];VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInteractionFax@22(VAR InteractionLogEntry@1000 : Record 5065;VAR FaxNo@1001 : Text[30];VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSend@2(VAR DeliverySorter@1000 : Record 5074;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeliverEmailWithAttachmentOnBeforeSendEmail@29(VAR DeliverySorter@1000 : Record 5074;VAR InteractionLogEntry@1002 : Record 5065;AttachmentFileFullName@1001 : Text;EmailBodyFilePath@1003 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeliverHTMLEmailOnBeforeSendEmail@26(VAR DeliverySorter@1000 : Record 5074;Attachment@1001 : Record 5062;VAR InteractionLogEntry@1002 : Record 5065;EmailBodyFilePath@1003 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProcessDeliverySorterHtml@31(VAR DeliverySorter@1000 : Record 5074;VAR TempDeliverySorter@1001 : TEMPORARY Record 5074;Attachment@1002 : Record 5062;I@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProcessDeliverySorterOther@37(VAR DeliverySorter@1000 : Record 5074;VAR TempDeliverySorter@1001 : TEMPORARY Record 5074;Attachment@1002 : Record 5062;I@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnProcessDeliverySorterWord@32(VAR DeliverySorter@1000 : Record 5074;VAR TempDeliverySorter@1001 : TEMPORARY Record 5074;Attachment@1002 : Record 5062;I@1003 : Integer);
+    BEGIN
     END;
 
     BEGIN

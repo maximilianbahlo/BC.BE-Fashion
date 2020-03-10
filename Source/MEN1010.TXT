@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -3663,7 +3663,7 @@
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
                                                                 ParentNodeID=[{A2FAEA0C-91E4-40EF-8294-F1A0484E58FE}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{387B2D8D-4249-4D63-BE9C-850416EA6E81}];
+                                                                NextNodeID=[{67C4D8E2-9631-4CC5-9EBF-CF06DCDFFF0E}];
                                                                 FirstChild=[{8C6861FE-5E39-4667-BC10-B931C207DC66}];
                                                                 IsDepartmentPage=No }
     { MenuItem       ;[{8C6861FE-5E39-4667-BC10-B931C207DC66}] ;Name=Vendor/Item Purchases;
@@ -7473,7 +7473,7 @@
                                                                 NextNodeID=[{A828FA85-CF32-49E2-BD72-830562646CC4}];
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{6D096B23-15E8-4DC5-84A8-126726822726}] ;Name=Navigate;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -7509,7 +7509,7 @@
                                                                 RunObjectID=1002;
                                                                 ParentNodeID=[{2F2892E2-F5D0-4518-8AAE-17CF07F01A31}];
                                                                 Visible=Yes;
-                                                                NextNodeID=[{42393688-A4C7-444A-83C0-1B781312FB61}];
+                                                                NextNodeID=[{7E094B6E-A701-4671-9564-345939F1E946}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{F1A0CB3B-F0D3-4ED9-B039-FE4A5FEBCC22}] ;Name=Adjust Cost - Item Entries;
                                                                 CaptionML=[DEU=Lagerreg. fakt. Einst. Preise ...;
@@ -7876,7 +7876,7 @@
                                                                 NextNodeID=[{02F2E1BE-8251-4640-AC96-552603E9324B}];
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{E2451044-077F-4B79-B61D-E315FB315B0E}] ;Name=Navigate;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -7951,7 +7951,7 @@
                                                                 NextNodeID=[{A2A92A64-117C-42FB-8BE9-FB4EDF7FE793}];
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{AC5466CD-459C-4901-9917-F3DDCF2ED4A8}] ;Name=Navigate;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -8004,7 +8004,7 @@
                                                                 NextNodeID=[{A7E21714-F4CA-48AE-A68B-1D3C7E0D8659}];
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{27EB48E1-3DC6-488A-AC09-76185C2265C1}] ;Name=Navigate;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#FixedAssets;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -10316,7 +10316,7 @@
                                                                 NextNodeID=[{58CE6076-FA39-4600-8EEC-485E00E43AAD}];
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{D5A279FB-AF82-4FA8-BCBF-2D22914EA0D0}] ;Name=Navigate;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#Advanced;
                                                                 MemberOfMenu=[{4444D15F-6F71-4058-A823-C35BD171B04A}];
@@ -10831,7 +10831,7 @@
                                                                 NextNodeID=[{0806C9F3-14A7-4377-975A-DA1392632923}];
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{559018F0-614F-45CD-91DF-534A47A2610E}] ;Name=Navigate;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{2DC8C4FE-7346-4124-8C20-383346384C03}];
@@ -11188,7 +11188,7 @@
                                                                 DepartmentCategory=History }
     { MenuItem       ;[{7B6C3C36-B175-424D-AC79-A40ECF40FDC2}] ;Name=Navigate;
                                                                 AccessByPermission=TableData 156=R;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#Advanced;
                                                                 MemberOfMenu=[{5C118B9B-F148-41D7-AD4F-0CC538805B8F}];
@@ -11862,7 +11862,7 @@
                                                                 IsDepartmentPage=No }
     { MenuItem       ;[{9DB63BA5-134B-4B6B-BD47-CBB31CCEECB5}] ;Name=Navigate;
                                                                 AccessByPermission=TableData 5900=R;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#Service;
                                                                 MemberOfMenu=[{64D31502-DCE9-45A4-BCD9-93881FB8B4E7}];
@@ -13934,7 +13934,7 @@
                                                                 NextNodeID=[{3969DB7F-2BAA-44AA-AA38-FD6880041DB1}];
                                                                 DepartmentCategory=Tasks }
     { MenuItem       ;[{3969DB7F-2BAA-44AA-AA38-FD6880041DB1}] ;Name=Navigate;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
@@ -14495,7 +14495,7 @@
                                                                 NextNodeID=[{88190E5F-C69E-44D4-A812-46434D1DCD5B}];
                                                                 DepartmentCategory=Reports and Analysis }
     { MenuItem       ;[{5978AB3E-6C79-4B06-8C36-F92BBEFAA4A4}] ;Name=Navigate;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#CostAccounting;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -14554,6 +14554,17 @@
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
                                                                 RunObjectType=Report;
                                                                 RunObjectID=1137;
+                                                                ParentNodeID=[{B2D425E8-4DB9-4CE1-8F59-330B67450551}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2E53995E-A241-4DF9-8635-F49D80743535}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{8736910E-40CF-40D2-B8CF-782C3D52791C}] ;Name=Cost Account Allocation;
+                                                                CaptionML=[DEU=Verteilungsschlüssel berechnen;
+                                                                           ENU=Calculate Allocation Keys];
+                                                                ApplicationArea=#CostAccounting;
+                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
+                                                                RunObjectType=Codeunit;
+                                                                RunObjectID=1104;
                                                                 ParentNodeID=[{B2D425E8-4DB9-4CE1-8F59-330B67450551}];
                                                                 Visible=Yes;
                                                                 NextNodeID=[{00000000-0000-0000-0000-000000000000}];
@@ -14729,7 +14740,7 @@
                                                                 FirstChild=[{DAB3103D-A9D2-4DBF-9592-E1B23314EB3C}];
                                                                 IsDepartmentPage=No }
     { MenuItem       ;[{A7CB72CB-EB9E-4922-8142-C4F1DF2C08CF}] ;Name=Navigate;
-                                                                CaptionML=[DEU=Navigate;
+                                                                CaptionML=[DEU=Navigieren;
                                                                            ENU=Navigate];
                                                                 ApplicationArea=#Basic,#Suite;
                                                                 MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
@@ -17691,6 +17702,37 @@
                                                                 NextNodeID=[{A4CE3FA9-D036-46EE-9C67-EAED7B525716}];
                                                                 FirstChild=[{CD38F5F0-B77E-4DC5-BF44-1BBC6D13FB29}];
                                                                 IsDepartmentPage=No }
+    { MenuItem       ;[{7E094B6E-A701-4671-9564-345939F1E946}] ;Name=Post Invt. Cost to G/L - Test;
+                                                                CaptionML=[DEU=Lagereinstandspreise buchen - Test;
+                                                                           ENU=Post Invt. Cost to G/L - Test];
+                                                                ApplicationArea=#Basic,#Suite;
+                                                                MemberOfMenu=[{F8D2429D-034B-4C58-9B5E-81BE962DB1BC}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=1003;
+                                                                ParentNodeID=[{2F2892E2-F5D0-4518-8AAE-17CF07F01A31}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{42393688-A4C7-444A-83C0-1B781312FB61}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuGroup      ;[{67C4D8E2-9631-4CC5-9EBF-CF06DCDFFF0E}] ;Name=Documents;
+                                                                CaptionML=[DEU=Belege;
+                                                                           ENU=Documents];
+                                                                MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
+                                                                ParentNodeID=[{A2FAEA0C-91E4-40EF-8294-F1A0484E58FE}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{387B2D8D-4249-4D63-BE9C-850416EA6E81}];
+                                                                FirstChild=[{07D001A5-AF07-4356-9614-5B0830368E97}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{07D001A5-AF07-4356-9614-5B0830368E97}] ;Name=Vendor - Payment Receipt;
+                                                                CaptionML=[DEU=Kreditor - Zahlungseingang;
+                                                                           ENU=Vendor - Payment Receipt];
+                                                                ApplicationArea=#Suite;
+                                                                MemberOfMenu=[{03134937-C76A-4D80-A8B2-FF6458E180EB}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=411;
+                                                                ParentNodeID=[{67C4D8E2-9631-4CC5-9EBF-CF06DCDFFF0E}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=Documents }
   }
 }
 

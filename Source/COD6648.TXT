@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=13:52:40;
-    Version List=NAVW114.03;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -18,7 +18,7 @@
             ReturnShptLine.SETRANGE("Pay-to Vendor No.",PurchHeader."Pay-to Vendor No.");
             ReturnShptLine.SETFILTER("Return Qty. Shipped Not Invd.",'<>0');
             ReturnShptLine.SETRANGE("Currency Code",PurchHeader."Currency Code");
-            OnRunOnAfterSetReturnShptLineFilters(ReturnShptLine,PurchHeader); // beterna SKe 09.08.2019 NAVW114.04 Event
+            OnRunOnAfterSetReturnShptLineFilters(ReturnShptLine,PurchHeader);
 
             GetReturnShptLines.SETTABLEVIEW(ReturnShptLine);
             GetReturnShptLines.LOOKUPMODE := TRUE;
@@ -195,7 +195,6 @@
     [Integration]
     LOCAL PROCEDURE OnRunOnAfterSetReturnShptLineFilters@5(VAR ReturnShipmentLine@1000 : Record 6651;PurchaseHeader@1001 : Record 38);
     BEGIN
-      // beterna SKe 09.08.2019 NAVW114.04 Event
     END;
 
     BEGIN

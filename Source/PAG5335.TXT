@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     SourceTableView=WHERE(Delete After Synchronization=CONST(No));
     PageType=List;
     UsageCategory=Lists;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Synchronisierung,Zuordnung;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Synchronisierung,Zuordnung;
                                 ENU=New,Process,Report,Synchronization,Mapping];
     OnOpenPage=BEGIN
                  SetCRMIntegrationEnabledState;

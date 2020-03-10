@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=13:26:26;
-    Version List=NAVW114.03,FN7.03,WHS;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -64,11 +64,10 @@
       SourceDocSelection@1003 : Page 5793;
       IsHandled@1002 : Boolean;
     BEGIN
-      // beterna CLI 09.08.19...
       OnBeforeGetSingleOutboundDoc(WhseShptHeader,IsHandled);
       IF IsHandled THEN
         EXIT;
-      // ...beterna CLI 09.08.19
+
       CLEAR(GetSourceDocuments);
       WhseShptHeader.FIND;
 
@@ -276,12 +275,15 @@
       RecordNo@1006 : Integer;
       TotalNoOfRecords@1007 : Integer;
     BEGIN
+      OnBeforeCheckTransferHeader(TransferHeader,ShowError);
+
       WITH TransferHeader DO BEGIN
         IF NOT ("Shipping Advice" = "Shipping Advice"::Complete) THEN
           EXIT(FALSE);
 
         TransferLine.SETCURRENTKEY("Item No.");
         TransferLine.SETRANGE("Document No.","No.");
+        OnCheckTransferHeaderOnAfterSetLineFilters(TransferLine,TransferHeader);
         IF TransferLine.FINDSET THEN BEGIN
           SetItemVariant(CurrItemVariant,TransferLine."Item No.",TransferLine."Variant Code");
           TotalNoOfRecords := TransferLine.COUNT;
@@ -502,6 +504,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckTransferHeader@39(VAR TransferHeader@1000 : Record 5740;ShowError@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeCreateFromPurchaseReturnOrder@25(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
@@ -517,12 +524,17 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeGetSingleOutboundDoc@41(VAR WarehouseShipmentHeader@1000 : Record 7320;VAR IsHandled@1001 : Boolean);
+    LOCAL PROCEDURE OnCheckSalesHeaderOnAfterSetLineFilters@37(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnCheckSalesHeaderOnAfterSetLineFilters@37(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
+    LOCAL PROCEDURE OnCheckTransferHeaderOnAfterSetLineFilters@40(VAR TransferLine@1000 : Record 5741;TransferHeader@1001 : Record 5740);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSingleOutboundDoc@41(VAR WarehouseShipmentHeader@1000 : Record 7320;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -532,12 +544,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-      beterna CLI 25.07.19 - Code-Isolierung: FN-Code ausgelagert
-                           - Event "OnBeforeGetSingleOutboundDoc_FN" eingefügt
-      beterna CLI 09.08.19 - Event OnBeforeGetSingleOutboundDoc_FN durch Standard-Event aus zukünftigem update ersetzt
-    }
     END.
   }
 }

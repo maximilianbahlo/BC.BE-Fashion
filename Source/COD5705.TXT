@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.19;
-    Time=13:15:01;
-    Version List=NAVW114.00,FN12.00,KONSI,WHS;
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -30,7 +30,7 @@
             TransHeader := Rec;
             TransHeader.SetHideValidationDialog(HideValidationDialog);
 
-            OnBeforeTransferOderPostReceipt(TransHeader);  // beterna CLI 01.07.19 prüfen ob Event gelöscht werden kann
+            OnBeforeTransferOderPostReceipt(TransHeader);
             OnBeforeTransferOrderPostReceipt(TransHeader,SuppressCommit);
 
             WITH TransHeader DO BEGIN
@@ -44,11 +44,8 @@
 
               WhseReceive := TempWhseRcptHeader.FINDFIRST;
               InvtPickPutaway := WhseReference <> 0;
-
-              // beterna CLI 01.07.2019... aus zukünftigem Release
               IF NOT (WhseReceive OR InvtPickPutaway) THEN
                 CheckWarehouse(TransLine);
-              // ...beterna CLI 01.07.2019
 
               WhsePosting := IsWarehousePosting("Transfer-to Code");
 
@@ -167,7 +164,7 @@
             Rec := TransHeader;
 
             OnAfterTransferOrderPostReceipt(Rec,SuppressCommit,TransRcptHeader);
-            OnAfterTransferOderPostReceipt(Rec);  // beterna CLI 01.07.19 Event wird gelöscht
+            OnAfterTransferOderPostReceipt(Rec);
           END;
 
   }
@@ -322,17 +319,14 @@
     VAR
       TableIDArr@1002 : ARRAY [10] OF Integer;
       NumberArr@1003 : ARRAY [10] OF Code[20];
-      IsHandled@5079200 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
-      // beterna CLI 17.07.19...
       OnBeforeCheckDimValuePosting(TransferHeader,TransferLine,IsHandled);
       IF IsHandled THEN
         EXIT;
-      // ...beterna CLI 17.07.19
 
       TableIDArr[1] := DATABASE::Item;
       NumberArr[1] := TransferLine."Item No.";
-
       IF TransferLine."Line No." = 0 THEN
         IF NOT DimMgt.CheckDimValuePosting(TableIDArr,NumberArr,TransferHeader."Dimension Set ID") THEN
           ERROR(
@@ -420,6 +414,8 @@
             TransLine4.ResetPostedQty;
             TransLine4."Outstanding Quantity" := TransLine4.Quantity;
             TransLine4."Outstanding Qty. (Base)" := TransLine4."Quantity (Base)";
+
+            OnWriteDownDerivedLinesOnBeforeTransLineModify(TransLine4,TransLine3);
             TransLine4.MODIFY;
           END;
         UNTIL (TransLine4.NEXT = 0) OR (BaseQtyToReceive = 0);
@@ -499,8 +495,8 @@
               WhseRcptLine,PostedWhseRcptHeader,PostedWhseRcptLine,TempWhseSplitSpecification);
           END;
         END;
-          IF WhsePosting THEN
-            PostWhseJnlLine(ItemJnlLine,OriginalQuantity,OriginalQuantityBase,TempWhseSplitSpecification);
+        IF WhsePosting THEN
+          PostWhseJnlLine(ItemJnlLine,OriginalQuantity,OriginalQuantityBase,TempWhseSplitSpecification);
         OnAfterTransRcptLineModify(TransRcptLine,TransLine,SuppressCommit);
       END;
     END;
@@ -635,6 +631,8 @@
 
     LOCAL PROCEDURE ReleaseDocument@8(VAR TransferHeader@1000 : Record 5740);
     BEGIN
+      OnBeforeReleaseDocument(TransferHeader);
+
       IF TransferHeader.Status = TransferHeader.Status::Open THEN BEGIN
         CODEUNIT.RUN(CODEUNIT::"Release Transfer Document",TransferHeader);
         TransferHeader.Status := TransferHeader.Status::Open;
@@ -724,6 +722,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeReleaseDocument@32(VAR TransferHeader@1000 : Record 5740);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterCheckInvtPostingSetup@24(VAR TransferHeader@1000 : Record 5740;VAR WarehouseReceiptHeader@1001 : Record 7316;VAR SourceCode@1002 : Code[10]);
     BEGIN
     END;
@@ -733,37 +736,12 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnWriteDownDerivedLinesOnBeforeTransLineModify@31(VAR TransferLine@1000 : Record 5741;SourceTransferLine@1001 : Record 5741);
     BEGIN
-    {
-      Fashion KONSI
-      Fashion NOS: Funktionsaufruf "UpdateReplacement" entfernt
-      Fashion WHS PSB - Warehouse Entries im Stapel buchen
+    END;
 
-      BEDAV FL 29.09.14 Gross Sales Price durchbuchen
-      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe mit durchbuchen
-      BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen
-      BEDAV FD 03.08.15 Ticket 454 - Transit Dimension Set ID
-      BEDAV SF 30.05.16 Source Felder auf Köpfe
-      Fashion BEDAV TJ 13.02.17 Innercompany Umlagerungen, die über VK- und EK-Rechnung gehen müssen
-
-      #838 BE.Terna FN FL 21.03.17 - Änderung Buchungsdatum auf "heute" - Möglichkeit dies nicht auszuführen
-      beterna PhK 20.04.18 #1040 wie im Ticket beschrieben MOD CheckDimValuePosting
-      beterna CLI 29.11.18 Code aus Fkt. "OnRun" im Zuge des Upgrade auf BC 130 CU1 ausgelagert in Fkt.:
-                        - InsertTransRcptHeader
-                        - InsertTransRcptLine
-      beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-      beterna CLI 28.06.2019 - Code-Isolierung:
-                        - FN-Code ausgelagert/auskommentiert
-      beterna CLI 01.07.2019 - Code-Isolierung:
-                        - FN-Code ausgelagert/auskommentiert
-                        - Event "OnBeforeCheckDimValuePosting_FN" eingefügt
-                        - Code aus zukünftigem Release eingefügt
-      beterna CLI 02.07.2019 - VAR-Parameter in Event "OnBeforeCheckDimValuePosting_FN" gesetzt
-      beterna CLI 17.07.2019 FN-Event OnBeforeCheckDimValuePosting_FN durch Standard-Event aus zukünftigem Release ersetzt
-      beterna CLI 24.07.2019 - Code-Isolierung: FN-Code gelöscht/ausgelagert
-                             - FN-Event "OnBeforePostItem_FN" eingefügt
-      beterna CLI 09.08.2019 FN-Event OnBeforePostItem_FN durch Standard-Event aus zukünftigem Release ersetzt
-    }
+    BEGIN
     END.
   }
 }
