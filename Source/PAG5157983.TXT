@@ -1,0 +1,152 @@
+﻿OBJECT Page 5157983 OPP Bank Acc. Mandate History
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bankkonto Mandatshistorie;
+               ENU=Bank Account History];
+    SourceTable=Table5157915;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Mandatsreferenz des genutzten Mandates angezeigt.;
+                           ENU=This field shows the mandate ID of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die Versionsnummer des genutzten Mandates angezeigt.;
+                           ENU=This field shows the version number of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr="Version No." }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die Kontoart des genutzten Mandates angezeigt.;
+                           ENU=This field shows the account type of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr="Account Type" }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die Kontonr. des genutzten Mandates angezeigt.;
+                           ENU=This field shows the account no. of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr="Account No." }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die IBAN des genutzten Mandates angezeigt.;
+                           ENU=This field shows the IBAN of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr=IBAN }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der SWIFT-Code des genutzten Mandates angezeigt.;
+                           ENU=This field shows the SWIFT code of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr="SWIFT Code" }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird das Mandatsdatum des genutzten Mandates angezeigt.;
+                           ENU=This field shows the mandate date of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Date" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU="In diesem Feld wird angezeigt, welches SEPA Verfahren angewandt wurde. Folgende Optionen stehen zur Auswahl * CORE = Basislastschrift * B2B = Firmenlastschrift";
+                           ENU="This field shows the used SEPA type. The following options are available: * CORE = Basic direct debit * B2B = Company direct debit"];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Type" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird angezeigt, ob es sich um eine einmalige oder ein wiederkehrende SEPA Lastschrift handelte. Folgende Optionen stehen zur Verfügung: Einmalig, Wiederkehrend.;
+                           ENU=This field shows if it was an one-off or a recurring SEPA direct debit. The following options are available: "One-off" or "Recurrent".];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Frequency" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Wenn dieses Feld aktiviert ist, wird der abweichende Kontoinhaber in die SEPA-Datei übertragen.;
+                           ENU=If this field is activated, the alternative account owner will be transferred into the SEPA file.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate On Behalf of Owner" }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Mandatsstatus des genutzten Mandates angezeigt.;
+                           ENU=This field shows the mandate status of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr="Mandate Status" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Höchstbetrag des genutzten Mandates angezeigt.;
+                           ENU=This field shows the maximum amount of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr="Maximum Amount" }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird die maximale Anzahl Nutzung des genutzten Mandates angezeigt.;
+                           ENU=This field shows the maximum usage of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr="Maximum Usage" }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Name des Mandatinhabers angezeigt.;
+                           ENU=This field shows name of the mandate owner.];
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Identifier des genutzten Mandates angezeigt.;
+                           ENU=This field shows the identifier of the mandate used.];
+                ApplicationArea=#All;
+                SourceExpr=Identifier }
+
+    { 5157822;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Inhalt des TAGS Sender der Lastschriftsdatei angezeigt. Es wird der Clearing Absender aus der Tabelle Zahlungsverkehrseinrichtung übergeben.;
+                           ENU=This field shows the content of the TAG sender of the direct debit file. The clearing sender specified in the Payment Setup will be transferred.];
+                ApplicationArea=#All;
+                SourceExpr=Sender }
+
+    { 5157823;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Inhalt des TAGS Orderer der Lastschriftsdatei angezeigt. Es wird der Firmenname aus der Firmeneinrichtung übergeben.;
+                           ENU=This field shows the content of the TAG orderer of the direct debit file. The company name specified in the Company Setup will be transferred.];
+                ApplicationArea=#All;
+                SourceExpr=Orderer }
+
+    { 5157824;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Inhalt des TAGS Ownder der Lastschriftsdatei angezeigt. Es wird der Wert des Feldes Owner aus dem Debitor Bankkonto übergeben.;
+                           ENU=This field shows the content of the TAG owner of the direct debit file. The value of the Owner field specified in the Customer Bank Account will be transferred.];
+                ApplicationArea=#All;
+                SourceExpr=Owner }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.10.12   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

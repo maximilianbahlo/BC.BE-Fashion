@@ -1,0 +1,985 @@
+﻿OBJECT Codeunit 5483221 OPP FA Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5483220 : Codeunit 5158000;
+      OPPFATools@5483221 : Codeunit 5483220;
+      OPPFASetupInfo@5157802 : Codeunit 5483222;
+
+    LOCAL PROCEDURE CheckGLAcc@1(AccNo@1000 : Code[20];DirectPosting@1001 : Boolean);
+    VAR
+      GLAcc@5157802 : Record 15;
+    BEGIN
+      IF AccNo = '' THEN
+        EXIT;
+      GLAcc.GET(AccNo);
+      GLAcc.CheckGLAcc;
+      IF DirectPosting THEN
+        GLAcc.TESTFIELD("Direct Posting");
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"OPP Scrapping",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateScrappingGenJnlLine@5483220(VAR Rec@5483220 : Record 81;VAR xRec@5483221 : Record 81;CurrFieldNo@5483222 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF CurrFieldNo = Rec.FIELDNO("OPP Scrapping") THEN
+        IF Rec."OPP Scrapping" THEN
+          Rec.TESTFIELD("FA Posting Type",Rec."FA Posting Type"::Disposal);
+    END;
+
+    [EventSubscriber(Table,5621,OnAfterValidateEvent,"OPP Scrapping",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateScrappingFAJnlLine@5483231(VAR Rec@5483220 : Record 5621;VAR xRec@5483221 : Record 5621;CurrFieldNo@5483222 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF CurrFieldNo = Rec.FIELDNO("OPP Scrapping") THEN
+        IF Rec."OPP Scrapping" THEN
+          Rec.TESTFIELD("FA Posting Type",Rec."FA Posting Type"::Disposal);
+    END;
+
+    [EventSubscriber(Table,5600,OnAfterValidateEvent,"OPP With Quantity",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateWithQuantityFA@5483235(VAR Rec@5483220 : Record 5600;VAR xRec@5483221 : Record 5600;CurrFieldNo@5483222 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF CurrFieldNo = Rec.FIELDNO("OPP With Quantity") THEN
+        OPPFATools.CheckFAforQty(Rec);
+    END;
+
+    [EventSubscriber(Codeunit,408,OnAfterSetupObjectNoList,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterSetupObjectNoList@5483244(VAR TempAllObjWithCaption@5483220 : TEMPORARY Record 2000000058);
+    BEGIN
+      // Exit only when NAV 2018 and higher
+      EXIT;
+    END;
+
+    [EventSubscriber(Page,55,OnAfterActionEvent,"OPP CreateFAfromTemplate",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionFATPurchInvoice@5483221(VAR Rec@5483220 : Record 39);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      Rec.TESTFIELD(Type,Rec.Type::"Fixed Asset");
+      OPPFATools.NewFAFromTemplatePurchLine(Rec);
+    END;
+
+    [EventSubscriber(Page,54,OnAfterActionEvent,"OPP CreateFAfromTemplate",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionFATPurchOrder@5483227(VAR Rec@5483220 : Record 39);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      Rec.TESTFIELD(Type,Rec.Type::"Fixed Asset");
+      OPPFATools.NewFAFromTemplatePurchLine(Rec);
+    END;
+
+    [EventSubscriber(Page,254,OnAfterActionEvent,"OPP CreateFAfromTemplate",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionFATPurchJournal@5483232(VAR Rec@5483220 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.NewFAFromTemplateGJLine(Rec);
+    END;
+
+    [EventSubscriber(Page,5628,OnAfterActionEvent,"OPP CreateFAfromTemplate",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionFATFAGLJournal@5483239(VAR Rec@5483220 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.NewFAFromTemplateGJLine(Rec);
+    END;
+
+    [EventSubscriber(Page,5629,OnAfterActionEvent,"OPP CreateFAfromTemplate",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionFATFAJournal@5483222(VAR Rec@5483220 : Record 5621);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.NewFAFromTemplateFALine(Rec);
+    END;
+
+    [EventSubscriber(Page,5610,OnAfterActionEvent,"OPP FASetup",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionOpenDeprOPPSetup@5483223(VAR Rec@5483220 : Record 5611);
+    VAR
+      OPplusFASetup2@5483223 : Record 5483220;
+      OPplusFASetup@5483222 : Record 5483220;
+      OPplusFASetupPage@5483221 : Page 5483225;
+      TextNewSetup@5483224 : TextConst 'DEU=Wollen Sie für %1 %2 eine abweichende OPplus Einrichtung erstellen?;ENU=Do you want to create an alternative OPplus setup for %1 %2?';
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF NOT OPplusFASetup2.GET(Rec.Code) THEN BEGIN
+        IF NOT CONFIRM(TextNewSetup,FALSE,Rec.TABLECAPTION,Rec.Code) THEN
+          EXIT;
+        OPplusFASetup.GET;
+        OPplusFASetup2 := OPplusFASetup;
+        OPplusFASetup2."Primary Key" := Rec.Code;
+        OPplusFASetup2."Fixed Asset Template Nos." := '';
+        OPplusFASetup2.INSERT;
+        COMMIT;
+      END;
+      OPplusFASetup2.FILTERGROUP(2);
+      OPplusFASetup2.SETRANGE("Primary Key",Rec.Code);
+      OPplusFASetup2.FINDFIRST;
+      OPplusFASetupPage.SETTABLEVIEW(OPplusFASetup2);
+      OPplusFASetupPage.SETRECORD(OPplusFASetup2);
+      OPplusFASetupPage.RUNMODAL;
+    END;
+
+    [EventSubscriber(Page,5607,OnAfterActionEvent,"OPP FASetup",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionOpenOPPSetup@5483224(VAR Rec@5483220 : Record 5603);
+    VAR
+      OPplusFASetup@5483222 : Record 5483220;
+      OPplusFASetupPage@5483221 : Page 5483225;
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF NOT OPplusFASetup.GET('') THEN BEGIN
+        OPplusFASetup."Primary Key" := '';
+        OPplusFASetup.INSERT;
+        COMMIT;
+      END;
+      OPplusFASetup.FILTERGROUP(2);
+      OPplusFASetup.SETFILTER("Primary Key",'%1',OPplusFASetup."Primary Key");
+      OPplusFASetup.FINDFIRST;
+      OPplusFASetupPage.SETTABLEVIEW(OPplusFASetup);
+      OPplusFASetupPage.SETRECORD(OPplusFASetup);
+      OPplusFASetupPage.RUNMODAL;
+    END;
+
+    [EventSubscriber(Page,5157979,OnAfterActionEvent,FAPartialRetirement,Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionOpenPostPartialRetirement@5483225(VAR Rec@5483220 : Record 5600);
+    VAR
+      FAReclassJournalLine@5483221 : TEMPORARY Record 5624;
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      FAReclassJournalLine."FA No." := Rec."No.";
+      FAReclassJournalLine.INSERT;
+      PAGE.RUNMODAL(PAGE::"OPP Post FA Partial Retirement",FAReclassJournalLine);
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateRoles@5483226();
+    BEGIN
+      OPPFATools.CreateRoleFA;
+    END;
+
+    [EventSubscriber(Page,5483226,OnAfterValidateEvent,"Posting Date",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidatePostingDatePartialRetirement@5483228(VAR Rec@5157802 : Record 5624;VAR xRec@5157803 : Record 5624);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.OnAfterValidatePostingDatePartialRetirement(Rec,Rec.FIELDNO("Posting Date"));
+    END;
+
+    [EventSubscriber(Page,5483226,OnAfterValidateEvent,"Fa Posting Date",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateFAPostingDatePartialRetirement@5483229(VAR Rec@5157802 : Record 5624;VAR xRec@5157803 : Record 5624);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.OnAfterValidatePostingDatePartialRetirement(Rec,Rec.FIELDNO("FA Posting Date"));
+    END;
+
+    [EventSubscriber(Page,5483226,OnAfterValidateEvent,"Depreciation Book Code",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateDeprBookCodePartialRetirement@5483230(VAR Rec@5157802 : Record 5624;VAR xRec@5157803 : Record 5624);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF Rec."FA Posting Date" <> 0D THEN
+        OPPFATools.OnAfterValidatePostingDatePartialRetirement(Rec,Rec.FIELDNO("FA Posting Date"))
+      ELSE IF Rec."Posting Date" <> 0D THEN
+        OPPFATools.OnAfterValidatePostingDatePartialRetirement(Rec,Rec.FIELDNO("Posting Date"));
+    END;
+
+    [EventSubscriber(Table,5600,OnAfterDeleteEvent,"",Skip,Skip)]
+    PROCEDURE OnAfterDeleteFixedAsset@5483245(VAR Rec@5483220 : Record 5600;RunTrigger@5483221 : Boolean);
+    VAR
+      OPPFAAllocation@5483222 : Record 5483224;
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAAllocation.SETRANGE("FA No.",Rec."No.");
+      OPPFAAllocation.DELETEALL(TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnGetFurtherLicenseInfo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetFurtherLicenseInfoFA@5157848(VAR Sender@5157803 : Codeunit 5158000;VAR G5483220Licensed@5157804 : Boolean;VAR G5483220Active@5157805 : Boolean);
+    BEGIN
+      Sender.GetFurtherLicenseInfo(5483220,G5483220Licensed,G5483220Active);
+    END;
+
+    [EventSubscriber(Table,352,OnAfterUpdateGlobalDimCode,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateFATGlobalDimCode@5483249(GlobalDimCodeNo@5483220 : Integer;TableID@5483221 : Integer;AccNo@5483222 : Code[20];NewDimValue@5483223 : Code[20]);
+    VAR
+      FixedAssetTemplate@5483224 : Record 5483221;
+    BEGIN
+      IF TableID <> 5483221 THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF FixedAssetTemplate.GET(AccNo) THEN BEGIN
+        CASE GlobalDimCodeNo OF
+          1:
+            FixedAssetTemplate."Global Dimension 1 Code" := NewDimValue;
+          2:
+            FixedAssetTemplate."Global Dimension 2 Code" := NewDimValue;
+        END;
+        FixedAssetTemplate.MODIFY(TRUE);
+      END;
+    END;
+
+    [EventSubscriber(Table,37,OnAfterValidateEvent,"Depreciation Book Code",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateDeprCodeSalesLine@5157802(VAR Rec@5157802 : Record 37;VAR xRec@5157803 : Record 37;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF Rec.Type <> Rec.Type::"Fixed Asset" THEN
+        EXIT;
+      IF Rec."Depreciation Book Code" = '' THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ValidateFAFromSalesLine(Rec);
+    END;
+
+    [EventSubscriber(Table,37,OnAfterAssignFixedAssetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterAssignFixedAssetValuesSalesLine@5157806(VAR SalesLine@5157802 : Record 37;FixedAsset@5157803 : Record 5600);
+    BEGIN
+      IF SalesLine.Type <> SalesLine.Type::"Fixed Asset" THEN
+        EXIT;
+      IF SalesLine."Depreciation Book Code" = '' THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ValidateFAFromSalesLine(SalesLine);
+    END;
+
+    [EventSubscriber(Table,39,OnAfterValidateEvent,"Depreciation Book Code",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateDeprCodePurchLine@5157804(VAR Rec@5157802 : Record 39;VAR xRec@5157803 : Record 39;CurrFieldNo@5157804 : Integer);
+    VAR
+      PurchHeader@5157805 : Record 38;
+    BEGIN
+      IF Rec.Type <> Rec.Type::"Fixed Asset" THEN
+        EXIT;
+      IF Rec."Depreciation Book Code" = '' THEN
+        EXIT;
+      IF Rec."FA Posting Type" <> Rec."FA Posting Type"::"Acquisition Cost" THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF PurchHeader.GET(Rec."Document Type",Rec."Document No.") THEN
+        OPPFATools.ValidateFAFromPurchLine(Rec,PurchHeader."Posting Date");
+    END;
+
+    [EventSubscriber(Table,39,OnAfterValidateEvent,"FA Posting Type",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateFAPostTypePurchLine@5157811(VAR Rec@5157802 : Record 39;VAR xRec@5157803 : Record 39;CurrFieldNo@5157804 : Integer);
+    VAR
+      PurchHeader@5157805 : Record 38;
+    BEGIN
+      IF Rec.Type <> Rec.Type::"Fixed Asset" THEN
+        EXIT;
+      IF Rec."Depreciation Book Code" = '' THEN
+        EXIT;
+      IF Rec."FA Posting Type" <> Rec."FA Posting Type"::"Acquisition Cost" THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF PurchHeader.GET(Rec."Document Type",Rec."Document No.") THEN
+        OPPFATools.ValidateFAFromPurchLine(Rec,PurchHeader."Posting Date");
+    END;
+
+    [EventSubscriber(Table,39,OnAfterAssignFixedAssetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterAssignFixedAssetValuesPurchLine@5157803(VAR PurchLine@5157802 : Record 39;FixedAsset@5157803 : Record 5600);
+    VAR
+      PurchHeader@5157804 : Record 38;
+    BEGIN
+      IF PurchLine.Type <> PurchLine.Type::"Fixed Asset" THEN
+        EXIT;
+      IF PurchLine."Depreciation Book Code" = '' THEN
+        EXIT;
+      IF PurchLine."FA Posting Type" <> PurchLine."FA Posting Type"::"Acquisition Cost" THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF PurchHeader.GET(PurchLine."Document Type",PurchLine."Document No.") THEN
+        OPPFATools.ValidateFAFromPurchLine(PurchLine,PurchHeader."Posting Date");
+    END;
+
+    [EventSubscriber(Table,49,OnAfterInvPostBufferPrepareSales,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInvPostBufferPrepareSales@5157805(VAR SalesLine@5157803 : Record 37;VAR InvoicePostBuffer@5157802 : Record 49);
+    BEGIN
+      IF InvoicePostBuffer.Type <> InvoicePostBuffer.Type::"Fixed Asset" THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.PrepareSalesPurch(InvoicePostBuffer,SalesLine."No.",SalesLine."Qty. to Invoice (Base)");
+    END;
+
+    [EventSubscriber(Table,49,OnAfterInvPostBufferPreparePurchase,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInvPostBufferPreparePurch@5157812(VAR PurchaseLine@5157802 : Record 39;VAR InvoicePostBuffer@5157803 : Record 49);
+    BEGIN
+      IF InvoicePostBuffer.Type <> InvoicePostBuffer.Type::"Fixed Asset" THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.PrepareSalesPurch(InvoicePostBuffer,PurchaseLine."No.",PurchaseLine."Qty. to Invoice (Base)");
+    END;
+
+    [EventSubscriber(Table,5601,OnAfterMoveToFAJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterMoveToFAJnlLineFAE@5157807(VAR FAJournalLine@5157802 : Record 5621;FALedgerEntry@5157803 : Record 5601);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.SetScrappingFromFAJLine(FALedgerEntry,FAJournalLine);
+    END;
+
+    [EventSubscriber(Table,5601,OnAfterMoveToGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterMoveToGenJnlLineFAE@5157810(VAR GenJournalLine@5157802 : Record 81;FALedgerEntry@5157803 : Record 5601);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.SetScrappingFromGJLine(FALedgerEntry,GenJournalLine);
+    END;
+
+    [EventSubscriber(Table,5621,OnAfterValidateEvent,"Depreciation Book Code",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateDeprBookCodeFAJnlL@5157808(VAR Rec@5157802 : Record 5621;VAR xRec@5157803 : Record 5621;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF Rec."Depreciation Book Code" = '' THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ValidateFAFromFAJLine(Rec);
+    END;
+
+    [EventSubscriber(Table,5621,OnAfterValidateEvent,"FA Posting Type",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidatePostingTypeFAJnlL@5157816(VAR Rec@5157802 : Record 5621;VAR xRec@5157803 : Record 5621;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF Rec."Depreciation Book Code" = '' THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ValidateFAFromFAJLine(Rec);
+    END;
+
+    [EventSubscriber(Table,5621,OnAfterValidateEvent,"FA No.",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateFANoFAJnlL@5157818(VAR Rec@5157802 : Record 5621;VAR xRec@5157803 : Record 5621;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF Rec."Depreciation Book Code" = '' THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ValidateFAFromFAJLine(Rec);
+    END;
+
+    [EventSubscriber(Table,5621,OnAfterValidateEvent,Correction,Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCorrectionFAJnlL@5157819(VAR Rec@5157802 : Record 5621;VAR xRec@5157803 : Record 5621;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF Rec."Depreciation Book Code" = '' THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ValidateFAFromFAJLine(Rec);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterFinalizePosting,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterFinalizePostingSalesPost@5157809(VAR SalesHeader@5157802 : Record 36;VAR SalesShipmentHeader@5157803 : Record 110;VAR SalesInvoiceHeader@5157804 : Record 112;VAR SalesCrMemoHeader@5157805 : Record 114;VAR ReturnReceiptHeader@5157806 : Record 6660;VAR GenJnlPostLine@5157807 : Codeunit 12);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF SalesHeader."Document Type" IN [SalesHeader."Document Type"::Invoice] THEN
+        OPPFATools.PostFADuplicateFromSalesHeader(SalesHeader);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnAfterFinalizePosting,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterFinalizePostingPurchPost@5157821(VAR PurchHeader@5157802 : Record 38;VAR PurchRcptHeader@5157803 : Record 120;VAR PurchInvHeader@5157804 : Record 122;VAR PurchCrMemoHdr@5157805 : Record 124;VAR ReturnShptHeader@5157806 : Record 6650;VAR GenJnlPostLine@5157807 : Codeunit 12);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF PurchHeader."Document Type" IN [PurchHeader."Document Type"::Invoice,
+                                         PurchHeader."Document Type"::"Credit Memo",
+                                         PurchHeader."Document Type"::Order] THEN
+
+        OPPFATools.PostFADuplicateFromPurchHeader(PurchHeader);
+    END;
+
+    [EventSubscriber(Codeunit,5604,OnAfterCopyFromFAJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyFromFAJnlLineMakeFAE@5157813(VAR FALedgerEntry@5157802 : Record 5601;FAJournalLine@5157803 : Record 5621);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.SetScrappingFromFAJLine(FALedgerEntry,FAJournalLine);
+    END;
+
+    [EventSubscriber(Codeunit,5604,OnAfterCopyFromGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyFromGenJnlLineMakeFAE@5157820(VAR FALedgerEntry@5157802 : Record 5601;GenJournalLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.SetScrappingFromGJLine(FALedgerEntry,GenJournalLine);
+    END;
+
+    [EventSubscriber(Table,5606,OnAfterValidateEvent,"OPP Bk. Val. Acc. Scrap (Loss)",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateBookValueAcc@5157815(VAR Rec@5157802 : Record 5606;VAR xRec@5157803 : Record 5606;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      CheckGLAcc(Rec."OPP Bk. Val. Acc. Scrap (Loss)",FALSE);
+    END;
+
+    [EventSubscriber(Table,5606,OnAfterValidateEvent,"OPP Losses Acc. on Scrapping",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateLossesAcc@5157817(VAR Rec@5157802 : Record 5606;VAR xRec@5157803 : Record 5606;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      CheckGLAcc(Rec."OPP Losses Acc. on Scrapping",FALSE);
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostInvPostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostInvPostBufferSales@5157823(VAR GenJnlLine@5157802 : Record 81;VAR InvoicePostBuffer@5157803 : Record 49;SalesHeader@5157804 : Record 36);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF InvoicePostBuffer.Type = InvoicePostBuffer.Type::"Fixed Asset" THEN
+        GenJnlLine."FA Error Entry No." := InvoicePostBuffer."OPP FA Error Entry No.";
+    END;
+
+    [EventSubscriber(Codeunit,90,OnBeforePostInvPostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostInvPostBufferPurch@5157822(VAR GenJnlLine@5157802 : Record 81;VAR InvoicePostBuffer@5157803 : Record 49;VAR PurchHeader@5157804 : Record 38);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF InvoicePostBuffer.Type = InvoicePostBuffer.Type::"Fixed Asset" THEN BEGIN
+        IF OPPFASetupInfo.IsPmtDiscOnAcquisitionCost THEN
+          GenJnlLine."OPP Pmt. Disc. FA Possible %" := PurchHeader."Payment Discount %";
+        GenJnlLine."FA Error Entry No." := InvoicePostBuffer."OPP FA Error Entry No.";
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnBeforeOpenOPplusPage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenOPplusPage@5157824(VAR RecRef@5157805 : RecordRef;VAR Called@5157804 : Boolean);
+    VAR
+      FixedAsset@5157803 : Record 5600;
+      OPPFixedAssetCard@5157806 : Page 5157979;
+    BEGIN
+      IF Called THEN
+        EXIT;
+      IF RecRef.NUMBER <> DATABASE::"Fixed Asset" THEN
+        EXIT;
+
+      RecRef.SETTABLE(FixedAsset);
+      OPPFixedAssetCard.SETRECORD(FixedAsset);
+      OPPFixedAssetCard.SETTABLEVIEW(FixedAsset);
+      OPPFixedAssetCard.RUN;
+
+      Called := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,90,OnAfterFillInvoicePostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterFillPurchInvPostingBuffer@5157825(VAR InvoicePostBuffer@5157802 : Record 49;PurchLine@5157803 : Record 39;VAR TempInvoicePostBuffer@5157804 : TEMPORARY Record 49;CommitIsSupressed@5157805 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF PurchLine."OPP FA Error Entry No." <> 0 THEN
+        InvoicePostBuffer."OPP FA Error Entry No." := PurchLine."OPP FA Error Entry No.";
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterFillInvoicePostBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterFillSalesInvPostingBuffer@5157827(VAR InvoicePostBuffer@5157802 : Record 49;SalesLine@5157803 : Record 37;VAR TempInvoicePostBuffer@5157804 : TEMPORARY Record 49;CommitIsSuppressed@5157805 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF SalesLine."OPP FA Error Entry No." <> 0 THEN
+        InvoicePostBuffer."OPP FA Error Entry No." := SalesLine."OPP FA Error Entry No.";
+    END;
+
+    [EventSubscriber(Codeunit,6620,OnAfterUpdateSalesLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateSalesLineCopyDocMgt@5157829(VAR ToSalesHeader@5157802 : Record 36;VAR ToSalesLine@5157803 : Record 37;VAR FromSalesHeader@5157804 : Record 36;VAR FromSalesLine@5157805 : Record 37;VAR CopyThisLine@5157806 : Boolean;RecalculateAmount@5157807 : Boolean;FromSalesDocType@5157808 : Option;VAR CopyPostedDeferral@5157809 : Boolean);
+    BEGIN
+      IF NOT CopyThisLine THEN
+        EXIT;
+      IF FromSalesLine.Type <> FromSalesLine.Type::"Fixed Asset" THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      ToSalesLine."Use Duplication List" := FALSE;
+      IF ToSalesLine."Document Type" = ToSalesLine."Document Type"::"Credit Memo" THEN
+        OPPFATools.SetFAErrorEntryNoSales(ToSalesLine,FromSalesLine,FromSalesHeader."No.",FromSalesHeader."Posting Date");
+    END;
+
+    [EventSubscriber(Codeunit,6620,OnAfterUpdatePurchLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdatePurchLineCopyDocMgt@5157828(VAR ToPurchHeader@5157802 : Record 38;VAR ToPurchLine@5157803 : Record 39;VAR FromPurchHeader@5157804 : Record 38;VAR FromPurchLine@5157805 : Record 39;VAR CopyThisLine@5157806 : Boolean;RecalculateAmount@5157807 : Boolean;FromPurchDocType@5157808 : Option;VAR CopyPostedDeferral@5157809 : Boolean);
+    BEGIN
+      IF NOT CopyThisLine THEN
+        EXIT;
+      IF FromPurchLine.Type <> FromPurchLine.Type::"Fixed Asset" THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      ToPurchLine."Use Duplication List" := FALSE;
+      IF ToPurchLine."Document Type" = ToPurchLine."Document Type"::"Credit Memo" THEN
+        OPPFATools.SetFAErrorEntryNoPurch(ToPurchLine,FromPurchLine,FromPurchLine."Document No.",FromPurchHeader."Posting Date");
+    END;
+
+    [EventSubscriber(Table,5612,OnBeforeInsertEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeInsertFADeprBook@517815(VAR Rec@5157802 : Record 5612;RunTrigger@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      Rec."OPP Scrapped at Date" := 0D;
+    END;
+
+    [EventSubscriber(Codeunit,5600,OnInsertReverseEntryOnBeforeInsertRegister,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInsertReverseEntryOnBeforeInsertRegister@5157814(VAR FALedgerEntry@5157802 : Record 5601);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ClearFANoReverseTA(FALedgerEntry);
+    END;
+
+    [EventSubscriber(Codeunit,5602,OnAfterGetAccNo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetAccNo@5157826(VAR FALedgEntry@5157802 : Record 5601;VAR GLAccNo@5157803 : Code[20]);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.TestAndGetScrappingGLAccount(FALedgEntry,GLAccNo);
+    END;
+
+    [EventSubscriber(Codeunit,5606,OnSetFAPostingDateOnBeforeFADeprBookModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnSetFAPostingDateOnBeforeFADeprBookModify@5157830(VAR FADepreciationBook@5157802 : Record 5612;FALedgerEntry@5157803 : Record 5601);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.SetScrappedDate(FADepreciationBook,FALedgerEntry);
+    END;
+
+    [EventSubscriber(Codeunit,5616,OnAfterCalcDepreciation,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcDepreciation@5157833(DeprBookCode@5157802 : Code[10];VAR Depreciation@5157803 : Decimal;BookValue@5157804 : Decimal);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      Depreciation := OPPFATools.CalcRoundingBookValue(DeprBookCode,Depreciation,BookValue);
+    END;
+
+    [EventSubscriber(Codeunit,5624,OnBeforeGenJnlLineInsert,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeGenJnlLineInsert@5157831(VAR GenJournalLine@5157802 : Record 81;FALedgerEntry@5157803 : Record 5601);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.SetFAVATCorrection(GenJournalLine,FALedgerEntry);
+      OPPFATools.SetScrappingGJLineFromReverse(GenJournalLine,FALedgerEntry);
+    END;
+
+    [EventSubscriber(Codeunit,5624,OnAfterInsertGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInsertGenJnlLine@5157832(VAR GenJournalLine@5157802 : Record 81;VAR FALedgerEntry@5157803 : Record 5601;BalAccount@5157804 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF BalAccount THEN
+        EXIT;
+      OPPFATools.InsertFACustVendLineCorrection(GenJournalLine,FALedgerEntry);
+    END;
+
+    [EventSubscriber(Codeunit,5640,OnBeforeInsertGenJnlLineFAJnlPosting,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeInsertGenJnlLineFAJnlPosting@5157835(VAR GenJnlLine@5157802 : Record 81;FAJnlLine@5157803 : Record 5621);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.SetScrappingInCopy(GenJnlLine,FAJnlLine,TRUE);
+      OPPFATools.ClearUseDuplicationListFromDuplicate(GenJnlLine."Use Duplication List");
+    END;
+
+    [EventSubscriber(Codeunit,5640,OnBeforeInsertFaJnlLineGenJnlPosting,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeInsertFaJnlLineGenJnlPosting@5157837(VAR FAJnlLine@5157802 : Record 5621;VAR GenJnlLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.SetScrappingInCopy(GenJnlLine,FAJnlLine,FALSE);
+      OPPFATools.ClearUseDuplicationListFromDuplicate(FAJnlLine."Use Duplication List");
+    END;
+
+    [EventSubscriber(Codeunit,5640,OnBeforeInsertGenJnlLineGenJnlPosting,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeInsertGenJnlLineGenJnlPosting@5157838(VAR GenJnlLine@5157802 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ClearUseDuplicationListFromDuplicate(GenJnlLine."Use Duplication List");
+    END;
+
+    [EventSubscriber(Codeunit,5640,OnBeforeInsertFaJnlLineFAJnlPosting,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeInsertFaJnlLineFAJnlPosting@5157839(VAR FAJnlLine@5157802 : Record 5621);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ClearUseDuplicationListFromDuplicate(FAJnlLine."Use Duplication List");
+    END;
+
+    [EventSubscriber(Codeunit,5633,OnBeforeCommit,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCommitFAJnlPostBatch@5157845(FARegNo@5157802 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.PostFADuplicateFromGLRegister(FARegNo,FALSE);
+    END;
+
+    [EventSubscriber(Codeunit,13,OnBeforeCommit,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCommitGenJnlPostBatch@5157840(GLRegNo@5157802 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.PostFADuplicateFromGLRegister(GLRegNo,TRUE);
+    END;
+
+    [EventSubscriber(Table,81,OnGetFAVATSetupOnBeforeCheckGLAcc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetFAVATSetupOnBeforeCheckGLAcc@5157857(VAR GenJournalLine@5157802 : Record 81;GLAccount@5157803 : Record 15);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      IF GenJournalLine."Bal. Account Type" = GenJournalLine."Bal. Account Type"::"Fixed Asset" THEN
+        OPPFATools.ValidateFAFromGLJLine(GenJournalLine,GLAccount,GenJournalLine."Bal. Account No.")
+      ELSE
+        OPPFATools.ValidateFAFromGLJLine(GenJournalLine,GLAccount,GenJournalLine."Account No.");
+    END;
+
+    [EventSubscriber(Table,81,OnAfterCreateFAAcquisitionLines,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateFAAcquisitionLines@5157842(VAR FAGenJournalLine@5157802 : Record 81;VAR GenJournalLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.PrepareFromWizard(FAGenJournalLine,GenJournalLine);
+    END;
+
+    [EventSubscriber(Table,179,OnAfterInsertReversalEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInsertReversalEntry@5157844(VAR Sender@5157802 : Record 179;VAR TempRevertTransactionNo@5157803 : Record 2000000026;Number@5157804 : Integer;RevType@5157805 : 'Transaction,Register';VAR NextLineNo@5157806 : Integer;VAR TempReversalEntry@5157807 : TEMPORARY Record 179;VAR FALedgEntry@5157808 : Record 5601);
+    BEGIN
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFATools.ReverseInsertFromFAEntry(TempReversalEntry,TempRevertTransactionNo,FALedgEntry,Number,RevType,NextLineNo);
+    END;
+
+    [EventSubscriber(Page,5483225,OnOpenPageEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFixedAssetSetupOpen@5157834(VAR Rec@5157802 : Record 5483220);
+    VAR
+      OPPTriggerMgt@5157803 : Codeunit 5158001;
+    BEGIN
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+      OPPTriggerMgt.ShowListEmptyNotification(Rec,3);
+    END;
+
+    [EventSubscriber(Page,1518,OnInitializingNotificationWithDefaultState,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInitializingNotificationWithDefaultState@5157891();
+    VAR
+      MyNotifications@5157802 : Record 1518;
+      NotifNameFA@5157808 : TextConst 'DEU=OPplus Erw. Anlagenbuchhaltung Einrichtung;ENU=OPplus Ext. Fixed Assets Setup';
+      DescrNotifFA@5157807 : TextConst 'DEU=Einrichtung des Moduls OPplus Erw. Anlagenbuchhaltung;ENU=Setup of Module OPplus Ext. Fixed Assets';
+    BEGIN
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+      MyNotifications.InsertDefault('fe974e4f-bda0-4fdd-8523-f4f5c3a57e83',NotifNameFA,DescrNotifFA,TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnShowListEmptyNotification,"",Skip,Skip)]
+    LOCAL PROCEDURE OnShowListEmptyNotification@5157836(RecordVariant@5157802 : Variant;VAR RecRef@5157803 : RecordRef;SetupOption@5157804 : Integer;VAR Handled@5157807 : Boolean);
+    VAR
+      MyNotif@5157806 : Record 1518;
+      Notification@5157805 : Notification;
+      ListEmptyMsg@5157814 : TextConst 'DEU=Offenbar ist keine Einrichtung vorhanden. Möchten Sie die Einrichtung durchführen?;ENU=It looks like the setup is empty. Would you like to setup the company?';
+      ButtonYesPleaseTxt@5157811 : TextConst 'DEU=Ja, bitte;ENU=Yes, please';
+    BEGIN
+      IF SetupOption <> 3 THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+      IF MyNotif.IsEnabledForRecord('fe974e4f-bda0-4fdd-8523-f4f5c3a57e83',RecRef) THEN BEGIN
+        IF RecRef.FINDFIRST THEN
+          EXIT;
+        Notification.ID('fe974e4f-bda0-4fdd-8523-f4f5c3a57e83');
+        Notification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+        Notification.MESSAGE := ListEmptyMsg;
+        Notification.ADDACTION(ButtonYesPleaseTxt,CODEUNIT::"OPP FA Tools",'OpenSetupDataWizardFa');
+        Notification.SEND;
+      END;
+
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Report,5158000,OnAfterUpdateEditablePage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdateEditablePageImpExp@5157889(VAR Sender@5157802 : Report 5158000;VAR direction@5157809 : 'Import,Export';VAR Companies@5157808 : 'Alle,Aktuell,Mandantenbezogen';VAR DelPrevSettings@5157807 : ' ,All,Set,From File';VAR SR_FA@5157804 : Boolean;VAR SR_FA_Editable@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+      IF direction = direction::Export THEN BEGIN
+        IF OPPLicInfo.IsFA THEN BEGIN
+          SR_FA := TRUE;
+          SR_FA_Editable := TRUE;
+        END ELSE BEGIN
+          SR_FA := FALSE;
+          SR_FA_Editable := FALSE;
+        END;
+      END ELSE BEGIN
+        IF Companies = Companies::Aktuell THEN BEGIN
+          IF OPPLicInfo.IsFA AND ((NOT OPPLicInfo.IsFA) OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            SR_FA := TRUE;
+            SR_FA_Editable := TRUE;
+          END ELSE BEGIN
+            SR_FA := FALSE;
+            SR_FA_Editable := FALSE;
+          END;
+        END ELSE BEGIN
+          IF OPPLicInfo.IsFALicensed THEN BEGIN
+            SR_FA := TRUE;
+            SR_FA_Editable := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5158000,OnAfterUpdatePage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterUpdatePageImpExp@5157888(VAR Sender@5157802 : Report 5158000;VAR direction@5157809 : 'Import,Export';VAR Companies@5157808 : 'Alle,Aktuell,Mandantenbezogen';VAR DelPrevSettings@5157807 : ' ,All,Set,From File';VAR SR_FA@5157804 : Boolean;VAR SR_FA_Editable@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+      IF direction = direction::Import THEN BEGIN
+        IF Companies = Companies::Aktuell THEN BEGIN
+          IF OPPLicInfo.IsFALicensed AND (NOT OPPLicInfo.IsFA) THEN BEGIN
+            SR_FA := TRUE;
+            SR_FA_Editable := TRUE;
+          END ELSE BEGIN
+            SR_FA := FALSE;
+            SR_FA_Editable := FALSE;
+          END;
+        END ELSE BEGIN
+          IF OPPLicInfo.IsFALicensed THEN BEGIN
+            SR_FA := TRUE;
+            SR_FA_Editable := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5158000,OnAfterImpExpValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterImpExpValuesImpExp@5157887(VAR Sender@5157802 : Report 5158000;VAR CompanyName@5157803 : Text[30];VAR InLine@5157804 : Text[1024];VAR SR_FA@5157808 : Boolean;VAR SR_FA_Editable@5157807 : Boolean;VAR direction@5157806 : 'Import,Export';VAR DelPrevSettings@5157805 : ' ,All,Set,From File');
+    BEGIN
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+      IF SR_FA OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT OPPLicInfo.IsFA) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            Sender.ImpEx(5483220,CompanyName,InLine);
+        END ELSE
+          Sender.ImpEx(5483220,CompanyName,InLine);
+      END;
+    END;
+
+    [EventSubscriber(Report,5158000,OnAfterUpdatePage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterDeleteSetupImpExp@5157890(VAR Sender@5157802 : Report 5158000;VAR DelPrevSettings@5157803 : ' ,All,Set,From File';VAR SR_FA@5157805 : Boolean);
+    VAR
+      OPplusFASetup@5157804 : Record 5483220;
+    BEGIN
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+      IF DelPrevSettings = DelPrevSettings::All THEN BEGIN
+        IF OPPLicInfo.IsFALicensed THEN
+          IF OPplusFASetup.GET('') THEN
+            OPplusFASetup.DELETE;
+      END ELSE IF DelPrevSettings = DelPrevSettings::Set THEN BEGIN
+        IF SR_FA THEN
+          IF OPplusFASetup.GET('') THEN
+            OPplusFASetup.DELETE;
+      END;
+    END;
+
+    [EventSubscriber(Report,5158000,OnAfterRecRefOpen,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterRecRefOpenImpExp@5157843(VAR Sender@5157802 : Report 5158000;VAR Table@5157803 : Integer;VAR RecRef@5157804 : RecordRef);
+    VAR
+      OPplusFASetup@5157805 : Record 5483220;
+    BEGIN
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+
+      IF Table = 5483220 THEN BEGIN
+        OPplusFASetup.SETRANGE("Primary Key",'');
+        RecRef.SETVIEW(OPplusFASetup.GETVIEW);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5631,OnAfterCheckGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCheckGenJnlLine@5157846(VAR GenJnlLine@5157802 : Record 81);
+    VAR
+      FAJnlLine@5157803 : Record 5621;
+      FA@5157804 : Record 5600;
+    BEGIN
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+      IF NOT (GenJnlLine."FA Posting Type" IN [GenJnlLine."FA Posting Type"::"Acquisition Cost",GenJnlLine."FA Posting Type"::Disposal]) THEN
+        EXIT;
+
+      IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::"Fixed Asset" THEN
+        IF NOT FA.GET(GenJnlLine."Account No.") THEN
+          EXIT;
+      IF GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::"Fixed Asset" THEN
+        IF NOT FA.GET(GenJnlLine."Bal. Account No.") THEN
+          EXIT;
+
+      IF FA."Budgeted Asset" THEN
+        EXIT;
+      OPPFATools.CheckFAJLine(FA,GenJnlLine,FAJnlLine,TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,5631,OnAfterCheckFAJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCheckFAJnlLine@5157851(VAR FAJnlLine@5157802 : Record 5621);
+    VAR
+      GenJnlLine@5157803 : Record 81;
+      Fa@5157804 : Record 5600;
+    BEGIN
+      IF NOT OPPLicInfo.IsFALicensed THEN
+        EXIT;
+
+      IF NOT (FAJnlLine."FA Posting Type" IN [FAJnlLine."FA Posting Type"::"Acquisition Cost",FAJnlLine."FA Posting Type"::Disposal]) THEN
+        EXIT;
+
+      IF NOT Fa.GET(FAJnlLine."FA No.") THEN
+        EXIT;
+      IF Fa."Budgeted Asset" THEN
+        EXIT;
+      OPPFATools.CheckFAJLine(Fa,GenJnlLine,FAJnlLine,FALSE);
+    END;
+
+    [EventSubscriber(Page,54,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenPurchOrderSubpage@5157847(VAR Sender@5157802 : Page 54;VAR PurchaseLine@5157803 : Record 39;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,55,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenPurchInvSubpage@5157856(VAR Sender@5157802 : Page 55;VAR PurchaseLine@5157803 : Record 39;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5600,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFACard@5157849(VAR Sender@5157802 : Page 5600;VAR FixedAsset@5157803 : Record 5600;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5551,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFAWizard@5157850(VAR Sender@5157802 : Page 5551;VAR GenJournalLine@5157803 : Record 81;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5601,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFAList@5157852(VAR Sender@5157802 : Page 5601;VAR FixedAsset@5157803 : Record 5600;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5604,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFAEntry@5157853(VAR Sender@5157802 : Page 5604;VAR FALedgerEntry@5157803 : Record 5601;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5607,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFASetup@5157854(VAR Sender@5157802 : Page 5607;VAR FASetup@5157803 : Record 5603;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5610,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenDeprBookCard@5157855(VAR Sender@5157802 : Page 5610;VAR DepreciationBook@5157803 : Record 5611;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5612,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFAPostGroupCard@5157861(VAR Sender@5157802 : Page 5612;VAR FAPostingGroup@5157803 : Record 5606;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5613,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFAPostGroupList@5157862(VAR Sender@5157802 : Page 5613;VAR FAPostingGroup@5157803 : Record 5606;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5628,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFAGLJournal@5157863(VAR Sender@5157802 : Page 5628;VAR GenJournalLine@5157803 : Record 81;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5629,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFAJournal@5157864(VAR Sender@5157802 : Page 5629;VAR FAJournalLine@5157803 : Record 5621;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    [EventSubscriber(Page,5666,OPPSetValues,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenFADeprBooksSubpage@5157865(VAR Sender@5157802 : Page 5666;VAR FADepreciationBook@5157803 : Record 5612;VAR OPPFAEnabled@5157804 : Boolean);
+    BEGIN
+      OPPFAEnabled := FALSE;
+      IF NOT OPPLicInfo.IsFA THEN
+        EXIT;
+      OPPFAEnabled := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.10.16   Fixed Asset
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

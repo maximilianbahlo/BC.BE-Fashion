@@ -1,0 +1,549 @@
+﻿OBJECT Codeunit 5157853 OPP G/L OpenEntries Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.05.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPPGLOETools@5157803 : Codeunit 5157852;
+
+    [EventSubscriber(Codeunit,5158000,OnGetFurtherLicenseInfo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetFurtherLicenseInfoGLOE@5157838(VAR Sender@5157803 : Codeunit 5158000;VAR G5157830Licensed@5157804 : Boolean;VAR G5157830Active@5157805 : Boolean);
+    BEGIN
+      Sender.GetFurtherLicenseInfo(DATABASE::"OPP G/L Open Entries Setup",G5157830Licensed,G5157830Active);
+    END;
+
+    [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateRoles@5157815();
+    VAR
+      LicPermission@5157802 : Record 2000000043;
+    BEGIN
+      IF LicPermission.GET(LicPermission."Object Type"::Table,DATABASE::"OPP G/L Open Entries Setup") THEN
+        IF (LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes) THEN
+          OPPGLOETools.CreateRoleGLOE;
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"OPP Build Open Entries",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateBuildOpenEntries@5157802(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      OPPGLOETools.ValidateAccount(Rec,xRec);
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"OPP Appl. Bal. Debit Acc.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateApplDebitAcc@5157803(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      OPPGLOETools.ValidateAccount(Rec,xRec);
+    END;
+
+    [EventSubscriber(Table,15,OnAfterValidateEvent,"OPP Appl. Bal. Credit Acc.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateApplCreditAcc@5157804(VAR Rec@5157802 : Record 15;VAR xRec@5157803 : Record 15;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      OPPGLOETools.ValidateAccount(Rec,xRec);
+    END;
+
+    [EventSubscriber(Table,17,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteGLEntry@5157805(VAR Rec@5157802 : Record 17;RunTrigger@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      OPPGLOETools.OnDeleteGLEntry(Rec);
+    END;
+
+    [EventSubscriber(Table,5157804,OnDeleteAppLineDetail,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteAppLineDetail@5157816(Rec@5157802 : Record 5157804;VAR Handled@5157803 : Boolean);
+    VAR
+      GLEntry@5157804 : Record 17;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF Rec."Account Type" <> Rec."Account Type"::"G/L Account" THEN
+        EXIT;
+      Handled := TRUE;
+
+      IF GLEntry.GET(Rec."ID Applied-Entry") THEN
+        IF GLEntry."OPP Applies-to ID" <> '' THEN BEGIN
+          GLEntry."OPP Amount to Apply" := 0;
+          GLEntry."OPP Applies-to ID" := '';
+          OPPGLOETools.GLEntryEdit(GLEntry);
+        END;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnBeforeOpenOPplusPage,"",Skip,Skip)]
+    LOCAL PROCEDURE OnOpenOPplusPage@5157809(VAR RecRef@5157805 : RecordRef;VAR Called@5157804 : Boolean);
+    VAR
+      GLAccount@5157802 : Record 15;
+      OPPGLAccPage@5157803 : Page 5157977;
+    BEGIN
+      IF Called THEN
+        EXIT;
+      IF RecRef.NUMBER <> DATABASE::"G/L Account" THEN
+        EXIT;
+
+      RecRef.SETTABLE(GLAccount);
+      OPPGLAccPage.SETRECORD(GLAccount);
+      OPPGLAccPage.SETTABLEVIEW(GLAccount);
+      OPPGLAccPage.RUN;
+      Called := TRUE;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterModifyGenJnlLine@5157813(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF (Rec."OPP Applies-to ID" = '') AND (xRec."OPP Applies-to ID" <> '') THEN
+        OPPGLOETools.ClearGLApplyingEntry(Rec,xRec);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterDeleteGenJnlLine@5157812(VAR Rec@5157802 : Record 81;RunTrigger@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF (Rec."OPP Applies-to ID" <> '') THEN
+        OPPGLOETools.ClearGLApplyingEntry(Rec,Rec);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"OPP Applies-to Doc. No.",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateAppliestoDocNo@5157811(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF Rec."OPP Applies-to Doc. No." <> xRec."OPP Applies-to Doc. No." THEN
+        OPPGLOETools.ClearGLApplyingEntry(Rec,xRec);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"OPP Applies-to ID",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateAppliestoID@5157810(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF (Rec."OPP Applies-to ID" <> xRec."OPP Applies-to ID") AND (xRec."OPP Applies-to ID" <> '') THEN
+        OPPGLOETools.ClearGLApplyingEntry(Rec,xRec);
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInsertGlobalGLEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInsertGlobalGLEntry@5157817(VAR GLEntry@5157802 : Record 17);
+    VAR
+      GLAcc@5157803 : Record 15;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF GLEntry.ISTEMPORARY THEN
+        EXIT;
+
+      GLAcc.GET(GLEntry."G/L Account No.");
+      IF GLAcc."OPP Build Open Entries" THEN
+        OPPGLOETools.PostGLAccOE(GLEntry);
+    END;
+
+    [EventSubscriber(Table,5157897,OnValidateIDAppliedEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateIDAppliedEntryinPmtLine@5157806(VAR PmtLine@5157802 : Record 5157897;PmtProposal@5157803 : Record 5157895;VAR PmtHead@5157806 : Record 5157896;CustLedgEntry@5157807 : Record 21;VendLedgEntry@5157808 : Record 25);
+    VAR
+      GLEntry@5157804 : Record 17;
+      OPPPmtExpTools@5157805 : Codeunit 5157892;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+
+      IF PmtLine."Account Type" <> PmtLine."Account Type"::"G/L Account" THEN
+        EXIT;
+
+      GLEntry.GET(PmtLine."ID Applied-Entry");
+      GLEntry.CALCFIELDS("OPP Remaining Amount");
+      OPPPmtExpTools.FillNewPmtLine(PmtLine."Account Type",PmtProposal,PmtHead,PmtLine,0,GLEntry."Entry No.",TRUE,FALSE,TRUE);
+      PmtLine."Original Remaining Amount" := GLEntry."OPP Remaining Amount";
+    END;
+
+    [EventSubscriber(Table,5157897,OnLookupAppDocNo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnLookupAppDocinPmtLine@5157807(VAR PmtLine@5157802 : Record 5157897;VAR Handled@5157803 : Boolean;PmtProposal@5157804 : Record 5157895;VAR PmtHead@5157805 : Record 5157896);
+    VAR
+      GLEntry@5157806 : Record 17;
+      GLEntries@5157808 : Page 20;
+      OPPPmtExpTools@5157807 : Codeunit 5157892;
+      TextBlockedErr@5157809 : TextConst 'DEU=Der Ausgleich kann nicht gesetzt werden, wenn die Zahlung gesperrt ist.;ENU=The application can not be set if the payment is blocked.';
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+
+      IF PmtLine."Account Type" <> PmtLine."Account Type"::"G/L Account" THEN
+        EXIT;
+      Handled := TRUE;
+
+      GLEntry.RESET;
+      GLEntry.FILTERGROUP(2);
+      GLEntry.SETCURRENTKEY("G/L Account No.","OPP Open");
+      GLEntry.SETRANGE("G/L Account No.",PmtLine."Account No.");
+      GLEntry.SETRANGE("OPP Open",TRUE);
+      GLEntries.SETTABLEVIEW(GLEntry);
+      GLEntries.LOOKUPMODE(TRUE);
+      IF GLEntries.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        GLEntries.GETRECORD(GLEntry);
+        IF PmtLine."Allow Application" AND (PmtHead."Payment Type Code" = OPPPmtExpTools.GetBlocked) THEN
+          ERROR(TextBlockedErr);
+        PmtLine.VALIDATE("ID Applied-Entry",GLEntry."Entry No.");
+      END;
+      CLEAR(GLEntries);
+    END;
+
+    [EventSubscriber(Codeunit,5157802,OnClearApplnEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnClearApplnEntry@5157808(GenJnlLine@5157802 : Record 81;VAR Handled@5157803 : Boolean);
+    VAR
+      GLOpenEntry@5157806 : Record 17;
+      TempGLEntry@5157804 : Record 17;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF NOT (GenJnlLine."OPP Applied Account Type" IN [
+           GenJnlLine."OPP Applied Account Type"::"G/L Account",
+           GenJnlLine."OPP Applied Account Type"::"Bank Account"])
+      THEN
+        EXIT;
+      Handled := TRUE;
+
+      GLOpenEntry.RESET;
+      GLOpenEntry.SETCURRENTKEY("G/L Account No.","OPP Applies-to ID","OPP Open");
+      GLOpenEntry.SETRANGE("G/L Account No.",GenJnlLine."OPP Applied Account No.");
+      GLOpenEntry.SETRANGE("OPP Open",TRUE);
+      GLOpenEntry.SETRANGE("OPP Applies-to ID",GenJnlLine."Document No.");
+      IF GLOpenEntry.FINDFIRST THEN
+        OPPGLOETools.SetApplId(GLOpenEntry,TempGLEntry,0,'');
+    END;
+
+    [EventSubscriber(Table,15,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteGLAccount@5157820(VAR Rec@5157802 : Record 15;RunTrigger@5157803 : Boolean);
+    VAR
+      OPPAccountSetting@5157805 : Record 5157832;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      OPPAccountSetting.SETRANGE("Account Type",OPPAccountSetting."Account Type"::"G/L Account");
+      OPPAccountSetting.SETRANGE("Account No.",Rec."No.");
+      IF NOT OPPAccountSetting.ISEMPTY THEN
+        OPPAccountSetting.DELETEALL;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterFillAppliedInfo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterFillAppliedInfo@5157819(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;IsAccount@5157804 : Boolean;ShowError@5157805 : Boolean;CurrFieldNo@5157806 : Integer);
+    VAR
+      OPPTriggerMgt@5157807 : Codeunit 5158001;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      // Check if open G/L Account is provided by G/L Account or Bank Account
+      OPPGLOETools.FillAppliedInfo(Rec,IsAccount,ShowError);
+      IF OPPLicInfo.IsBasics THEN
+        IF (Rec."OPP Applied Account No." <> xRec."OPP Applied Account No.") AND (CurrFieldNo <> 0) THEN
+          OPPTriggerMgt.CheckValidateAllowed(Rec,ShowError,Rec.FIELDCAPTION("OPP Applied Account No."));
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnBeforeRunPaymentProposal,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeRunPmtProposal@5157818(PaymentHead@5157802 : Record 5157896;VAR Handled@5157803 : Boolean);
+    VAR
+      GLAcc@5157805 : Record 15;
+      PmtProposal@5157806 : Record 5157895;
+      GLPaymentProposal@5157807 : Report 5157911;
+    BEGIN
+      Handled := FALSE;
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+
+      IF PaymentHead."Account Type" = PaymentHead."Account Type"::"G/L Account" THEN BEGIN
+        Handled := TRUE;
+        GLAcc."No." := PaymentHead."Account No.";
+        GLAcc.SETRECFILTER;
+        PmtProposal.GET(PaymentHead."Gen. Journal Template",PaymentHead."Gen. Journal Batch");
+        GLPaymentProposal.SetPmtHeader(PmtProposal,FALSE);
+        GLPaymentProposal.SetAutomaticPara();
+        GLPaymentProposal.SETTABLEVIEW(GLAcc);
+        GLPaymentProposal.USEREQUESTPAGE(FALSE);
+        GLPaymentProposal.RUNMODAL();
+        CLEAR(GLPaymentProposal);
+      END;
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateFindRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterNavigateFindRecords@5157822(VAR DocumentEntry@5157802 : Record 265;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text);
+    BEGIN
+      OPPGLOETools.NavigateFindEntriesOPplus(DocumentEntry,DocNoFilter,PostingDateFilter);
+    END;
+
+    [EventSubscriber(Page,344,OnAfterNavigateShowRecords,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterNavigateShowRecords@5157823(TableID@5157802 : Integer;DocNoFilter@5157803 : Text;PostingDateFilter@5157804 : Text;ItemTrackingSearch@5157805 : Boolean);
+    BEGIN
+      OPPGLOETools.NavigateShowEntriesOPplus(TableID,DocNoFilter,PostingDateFilter);
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforeInsertGLEntryBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeInsertGLEntryBuffer@5157814(VAR TempGLEntryBuf@5157802 : TEMPORARY Record 17;VAR GenJournalLine@5157803 : Record 81);
+    VAR
+      GLAcc@5157804 : Record 15;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      GLAcc.GET(TempGLEntryBuf."G/L Account No.");
+      IF NOT GLAcc."OPP Build Open Entries" THEN
+        EXIT;
+
+      TempGLEntryBuf."OPP Applies-to Doc. No." := GenJournalLine."OPP Applies-to Doc. No.";
+      TempGLEntryBuf."OPP Applies-to ID" := GenJournalLine."OPP Applies-to ID";
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnFillNewPmtLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFillNewPmtLine@5157824(AccountType@5157802 : 'G/L Account,Customer,Vendor,Bank Account,,,Employee';PaymentProposal@5157803 : Record 5157895;VAR PaymentHead@5157804 : Record 5157896;VAR PaymentLine@5157805 : Record 5157897;VAR Handled@5157806 : Boolean;LineNo@5157807 : Integer;EntryNo@5157808 : Integer;PaymentOK@5157809 : Boolean;DiscountOK@5157810 : Boolean;UserDefLine@5157811 : Boolean);
+    VAR
+      GLEntry@5157812 : Record 17;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+
+      IF AccountType <> AccountType::"G/L Account" THEN
+        EXIT;
+      Handled := TRUE;
+      GLEntry.GET(EntryNo);
+      GLEntry.CALCFIELDS("OPP Remaining Amount");
+
+      PaymentLine."Account No." := GLEntry."G/L Account No.";
+      PaymentLine."Applies-to Doc. Type" := GLEntry."Document Type";
+      PaymentLine."Applies-to Doc. No." := GLEntry."Document No.";
+      IF UserDefLine THEN
+        PaymentLine.TestApplication();
+      PaymentLine."Posting Group" := GLEntry."Gen. Bus. Posting Group";
+      PaymentLine."Payment Description" := COPYSTR(GLEntry.Description,1,MAXSTRLEN(PaymentLine."Payment Description"));
+      PaymentLine."Orig. Posting Date" := GLEntry."Posting Date";
+      PaymentLine."Document Date" := GLEntry."Document Date";
+      PaymentLine."External Document No." := GLEntry."External Document No.";
+      PaymentLine."Orig. Document No." := GLEntry."Document No.";
+      PaymentLine."Shortcut Dimension 1 Code" := GLEntry."Global Dimension 1 Code";
+      PaymentLine."Shortcut Dimension 2 Code" := GLEntry."Global Dimension 2 Code";
+      PaymentLine."Original Remaining Amount" := GLEntry."OPP Remaining Amount";
+      PaymentLine."Orig. Remaining Amt. (LCY)" := GLEntry."OPP Remaining Amount";
+      PaymentLine."Original Amt. (LCY)" := GLEntry.Amount;
+      PaymentLine."Original Amount" := GLEntry.Amount;
+      PaymentLine."Pmt. Posting Date" := PaymentProposal."Posting Date";
+      PaymentLine."Pmt. Currency Code" := PaymentHead."Pmt. Currency Code";
+      PaymentLine."Pmt. Account Type" := PaymentHead."Account Type";
+      PaymentLine."Pmt. Account No." := PaymentHead."Account No.";
+      PaymentLine."Payment Type Code" := PaymentHead."Payment Type Code";
+      IF NOT UserDefLine THEN BEGIN
+        PaymentLine."Journal Template Name" := PaymentProposal."Journal Template Name";
+        PaymentLine."Journal Batch Name" := PaymentProposal."Journal Batch Name";
+        PaymentLine."Journal Line No." := PaymentHead."Gen. Journal Line";
+        PaymentLine."Line No." := LineNo;
+        PaymentLine."ID Applied-Entry" := GLEntry."Entry No.";
+        PaymentLine."Account Type" := PaymentLine."Account Type"::"G/L Account";
+        PaymentLine."Payment allowed" := PaymentOK;
+        PaymentLine."Discount allowed" := FALSE;
+      END;
+
+      // call the integration event
+      OnFillNewGLPmtLine(PaymentLine,GLEntry);
+    END;
+
+    [EventSubscriber(Codeunit,5157906,OnCreateProposalFromTemplate,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCreateProposalFromTemplate@5157825(VAR PaymentProposal@5157802 : Record 5157895;VAR PaymentProposalTemplate@5157803 : Record 5157901;VAR Handled@5157804 : Boolean;UseRequestPage@5157808 : Boolean);
+    VAR
+      GLAcc@5157805 : Record 15;
+      GLEntries@5157806 : Record 17;
+      GLCreatePmtSuggestion@5157807 : Report 5157911;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF PaymentProposalTemplate.Type <> PaymentProposalTemplate.Type::"G/L Account" THEN
+        EXIT;
+      Handled := TRUE;
+
+      PaymentProposal."Summarize Per Pmt. Head" := FALSE;
+      GLAcc.SETVIEW('');
+      IF PaymentProposalTemplate."Account Filter 1" +
+         PaymentProposalTemplate."Account Filter 2" +
+         PaymentProposalTemplate."Account Filter 3" +
+         PaymentProposalTemplate."Account Filter 4" <> ''
+      THEN
+        GLAcc.SETVIEW(PaymentProposalTemplate."Account Filter 1" + PaymentProposalTemplate."Account Filter 2" +
+                      PaymentProposalTemplate."Account Filter 3" + PaymentProposalTemplate."Account Filter 4");
+      IF PaymentProposalTemplate."Ledger Entry Filter 1" +
+         PaymentProposalTemplate."Ledger Entry Filter 2" <> ''
+      THEN
+        GLEntries.SETVIEW(PaymentProposalTemplate."Ledger Entry Filter 1" + PaymentProposalTemplate."Ledger Entry Filter 2");
+      GLCreatePmtSuggestion.SETTABLEVIEW(GLAcc);
+      GLCreatePmtSuggestion.SETTABLEVIEW(GLEntries);
+      GLCreatePmtSuggestion.SetPmtHeader(PaymentProposal,TRUE);
+      GLCreatePmtSuggestion.SetAutomaticPara;
+      GLCreatePmtSuggestion.USEREQUESTPAGE(UseRequestPage);
+      GLCreatePmtSuggestion.RUN;
+      CLEAR(GLCreatePmtSuggestion);
+    END;
+
+    [EventSubscriber(Codeunit,5157995,OnAfterCreateSetupData,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCreateSetupData@5157826();
+    VAR
+      GLOpenEntriesSetup@5157802 : Record 5157853;
+    BEGIN
+      IF OPPLicInfo.IsGLOELicensed THEN BEGIN
+        IF NOT GLOpenEntriesSetup.GET THEN BEGIN
+          GLOpenEntriesSetup.INIT;
+          GLOpenEntriesSetup.INSERT;
+        END;
+        GLOpenEntriesSetup.SetSilent;
+        GLOpenEntriesSetup.Setup;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterValidateGLAccount_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateGLAccount_inPmtImp@5157830(GLAccount@5157802 : Record 15;VAR GenJnlLine6@5157803 : Record 81;IsBalanceAccount@5157804 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF NOT GLAccount."OPP Build Open Entries" THEN
+        EXIT;
+      GenJnlLine6."OPP Applied Account Type" := GenJnlLine6."OPP Applied Account Type"::"G/L Account";
+      GenJnlLine6."OPP Applied Account No." := GLAccount."No.";
+      IF IsBalanceAccount THEN
+        GenJnlLine6."OPP Applied by" := GenJnlLine6."OPP Applied by"::"Bal. Account"
+      ELSE
+        GenJnlLine6."OPP Applied by" := GenJnlLine6."OPP Applied by"::Account;
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterValidateBankAccount_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateBankAccount_inPmtImp@5157829(BankAccount@5157802 : Record 270;VAR GenJnlLine6@5157803 : Record 81;IsBalanceAccount@5157805 : Boolean);
+    VAR
+      BankAccPostGrp@5157806 : Record 277;
+      BankGLAcc@5157804 : Record 15;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      BankAccPostGrp.GET(BankAccount."Bank Acc. Posting Group");
+      BankGLAcc.GET(BankAccPostGrp."G/L Bank Account No.");
+      IF BankGLAcc."OPP Build Open Entries" AND NOT
+          (GenJnlLine6."Account Type" IN [GenJnlLine6."Account Type"::Customer,GenJnlLine6."Account Type"::Vendor]) AND NOT
+          ((GenJnlLine6."Bal. Account Type" IN [GenJnlLine6."Bal. Account Type"::Customer,GenJnlLine6."Account Type"::Vendor]) AND
+          (GenJnlLine6."Bal. Account No." <> ''))
+      THEN BEGIN
+        GenJnlLine6."OPP Applied Account Type" := GenJnlLine6."OPP Applied Account Type"::"Bank Account";
+        GenJnlLine6."OPP Applied Account No." := BankGLAcc."No.";
+        IF IsBalanceAccount THEN
+          GenJnlLine6."OPP Applied by" := GenJnlLine6."OPP Applied by"::"Bal. Account"
+        ELSE
+          GenJnlLine6."OPP Applied by" := GenJnlLine6."OPP Applied by"::Account;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnBeforeApplyAccount_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeApplyAccount_InPmtImp@5157831(VAR GenJnlLine6@5157802 : Record 81;VAR Handled@5157803 : Boolean;GenPmtImpSetup@5157804 : Record 5157802;PmtImpSetup@5157805 : Record 5157802;GenJnlTemplate@5157806 : Record 80;VAR CVTokenTemp@5157808 : Record 5157826;VAR CVDocTokenTemp@5157809 : Record 5157826;VAR CVExtTokenTemp@5157810 : Record 5157826;VAR PmtImportLine@5157811 : Record 5157809;BCCode@5157812 : Record 5157811;AccountingRule@5157813 : Record 5157811;RegisteredPmtInterface@5157814 : Record 5158000;TotalText@5157815 : Text;BCCodeFound@5157816 : Boolean;ByAccountingRule@5157817 : Boolean;LogStream@5157818 : OutStream;Log@5157819 : Boolean;VAR LineNo@5157820 : Integer;VAR SubLine@5157821 : Integer;BankAccType@5157822 : ',Account,Bal. Account';OrigDoc@5157823 : Code[35]);
+    VAR
+      OPPGLPmtImport@5157807 : Codeunit 5157855;
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      OPPGLPmtImport.ApplyGLAccount(GenJnlLine6,Handled,GenPmtImpSetup,PmtImpSetup,GenJnlTemplate,
+        CVTokenTemp,CVDocTokenTemp,CVExtTokenTemp,PmtImportLine,
+        BCCode,AccountingRule,RegisteredPmtInterface,TotalText,BCCodeFound,ByAccountingRule,
+        LogStream,Log,LineNo,SubLine,BankAccType,OrigDoc);
+    END;
+
+    [EventSubscriber(Codeunit,5157893,OnBeforePost_Clearing,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePost_Clearing@5157864(VAR GenJournalLine@5157802 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF GenJournalLine."OPP Applied Account Type" <> GenJournalLine."OPP Applied Account Type"::"G/L Account" THEN
+        EXIT;
+      IF GenJournalLine."Applies-to Doc. No." <> '' THEN BEGIN
+        GenJournalLine."OPP Applies-to Doc. No." := GenJournalLine."Applies-to Doc. No.";
+        GenJournalLine."Applies-to Doc. No." := '';
+      END;
+      IF GenJournalLine."Applies-to ID" <> '' THEN BEGIN
+        GenJournalLine."OPP Applies-to ID" := GenJournalLine."Applies-to ID";
+        GenJournalLine."Applies-to ID" := '';
+      END;
+    END;
+
+    [EventSubscriber(Table,179,OnAfterCheckGLAcc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCheckGLAccReversalEntry@5157832(VAR GLAccount@5157802 : Record 15;GLEntry@5157803 : Record 17);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+
+      OPPGLOETools.CheckDtldGLEntry(GLEntry);
+    END;
+
+    [EventSubscriber(Codeunit,5157824,OnBeforeErrorCheckGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeErrorCheckGenJnlLine@5157821(VAR GenJnlLine@5157802 : Record 81;VAR ErrorCounter@5157803 : Integer;VAR ErrorText@5157804 : ARRAY [50] OF Text[250]);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      IF GenJnlLine."OPP Applies-to ID" = '' THEN
+        EXIT;
+
+      OPPGLOETools.CheckAppAmountLCY(GenJnlLine,ErrorCounter,ErrorText);
+    END;
+
+    [EventSubscriber(Report,98,OnBeforeInitRegisters,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeInitRegisters@5157833(VAR GLEntry@5157802 : Record 17);
+    BEGIN
+      IF NOT OPPLicInfo.IsGLOE THEN
+        EXIT;
+      GLEntry.SETRANGE("OPP Open",FALSE);
+    END;
+
+    LOCAL PROCEDURE "++++PUBLISHER++++"@5157827();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFillNewGLPmtLine@5157828(VAR PaymentLine@5157802 : Record 5157897;GLEntry@5157803 : Record 17);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.07.16   Gen. Ledger Open Entries
+                      - Object created
+      -----------------------------------------------------
+      BC 14 CU 01 Subscriber OnBeforeInitRegisters linked from former OPplus publisher to corresponding new publisher in base app
+    }
+    END.
+  }
+}
+

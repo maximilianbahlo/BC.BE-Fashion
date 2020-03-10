@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDACH14.03;
+    Version List=NAVW114.03,NAVDACH14.03,OPP365.14.00.01,INS;
   }
   PROPERTIES
   {
@@ -2026,6 +2026,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,82 @@
+﻿OBJECT Page 5157961 OPP Data Exch. Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table1220;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       CLEAR(Instr);
+                       "File Content".CREATEINSTREAM(Instr);
+                       Instr.READ(FileContent);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CLEAR(Instr);
+                           "File Content".CREATEINSTREAM(Instr);
+                           Instr.READ(FileContent);
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Entry No." }
+
+    { 5157805;2;Field     ;
+                SourceExpr="File Name" }
+
+    { 5157806;2;Field     ;
+                Name=FileContent;
+                SourceExpr=FileContent;
+                OnValidate=VAR
+                             OutStr@5157802 : OutStream;
+                           BEGIN
+                             CLEAR("File Content");
+                             IF FileContent = '' THEN
+                               EXIT;
+
+                             "File Content".CREATEOUTSTREAM(OutStr);
+                             OutStr.WRITE(FileContent);
+                           END;
+                            }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Data Exch. Def Code" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Data Exch. Line Def Code" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Table Filters" }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Incoming Entry No." }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Related Record" }
+
+  }
+  CODE
+  {
+    VAR
+      Instr@5157803 : InStream;
+      FileContent@5157802 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.03,OPP365.14.00,INS;
   }
   PROPERTIES
   {
@@ -25,6 +25,9 @@
                  OfficeMgt@1001 : Codeunit 1630;
                BEGIN
                  SetSecurityFilterOnRespCenter;
+                 // gbedv INS ------------------------------------------------- BEGIN
+                 OPPSetValues(Rec);
+                 // gbedv INS ------------------------------------------------- END
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
 
                  IsOfficeAddin := OfficeMgt.IsAvailable;
@@ -161,6 +164,18 @@
                                  PaymentServiceSetup.ChangePaymentServicePostedInvoice(Rec);
                                END;
                                 }
+      { 5157808 ;2   ;Separator  }
+      { 5157806 ;2   ;Action    ;
+                      Name=OPP InstallmentPlan;
+                      CaptionML=[DEU=Ratenzahlungsplan;
+                                 ENU=Installment Plan];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483211;
+                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
+                                  WHERE(Source Table=CONST(21));
+                      RunPageLink=Document No.=FIELD(No.);
+                      Enabled=OPPInsEnabled;
+                      Image=Allocate }
       { 45      ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
                       CaptionML=[DEU=Dynamics 365 for Sales;
@@ -579,6 +594,16 @@
                 SourceExpr="Due Date";
                 Importance=Promoted;
                 Editable=FALSE }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Installment Template Type";
+                Enabled=OPPInsEnabled }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Installment Template";
+                Enabled=OPPInsEnabled }
 
     { 3   ;2   ;Group     ;
                 Visible=DocExcStatusVisible;
@@ -1143,6 +1168,7 @@
       IsBillToCountyVisible@1015 : Boolean;
       IsSellToCountyVisible@1014 : Boolean;
       IsShipToCountyVisible@1013 : Boolean;
+      OPPInsEnabled@5157807 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@11();
     BEGIN
@@ -1158,7 +1184,21 @@
       PaymentServiceEnabled := PaymentServiceSetup.CanChangePaymentService(Rec);
     END;
 
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OPPSetValues@5157803(VAR SalesInvHeader@5157803 : Record 112);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16       OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }

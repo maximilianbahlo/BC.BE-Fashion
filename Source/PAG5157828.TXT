@@ -1,0 +1,253 @@
+﻿OBJECT Page 5157828 OPP CSV Port Field Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CSV Port Zeile;
+               ENU=CSV Port Line];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5157806;
+    DataCaptionExpr=FieldString;
+    OnInit=BEGIN
+             CurrPage.LOOKUPMODE := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       IF "Field No." < 1 THEN
+                         FieldString := ''
+                       ELSE BEGIN
+                         FieldString := "Field Name" + ': ' + FieldType + ', ' + FORMAT(Colwidth);
+                         IF FieldClass <> 'Normal' THEN
+                           FieldString += ' (Flowfield)';
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5157828;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Legt fest, wie viele Zeichen links abgeschnitten werden sollen. Beispiel: Eingetragen ist der Wert ∙4∙, und der Feldinhalt lautet ∙Kd. 4711∙, ausgegeben würde ∙4711∙.;
+                           ENU=This field is used to specify the number of characters to be truncated from the left. Example: The value "4" is entered. The field content is "Cust. 4711". The value "4711" will be shown.];
+                ApplicationArea=#All;
+                SourceExpr=LeftDrop }
+
+    { 5157803;2;Field     ;
+                ToolTipML=[DEU=Legt fest, wie viele Zeichen rechts abgeschnitten werden sollen. Beispiel: eingetragen ist der Wert ∙3∙, der Feldinhalt lautet ∙200,22EUR∙, ausgeben wird ∙200,22∙.;
+                           ENU=This field is used to specify the number of characters to be truncated from the right. Example: The value "3" is entered. The field content is "200.22EUR ". The value "200.22" will be shown.];
+                ApplicationArea=#All;
+                SourceExpr=RightDrop }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Export relevant. Dieses Feld ist für die Berechnung der Länge der Ausgabezeile gedacht und kann nicht geändert werden.;
+                           ENU=This field is only relevant for the export. It is used for the calculation of the length of the output line and cannot be modified.];
+                ApplicationArea=#All;
+                SourceExpr=ContentLength }
+
+    { 5157835;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Content Length Left Right" }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Import: Das ausgewählte Feld wird konstant mit der hier ggf. eingegebenen Zeichenfolge gefüllt. Export: Hier können Sie für das gewählte Feld nach den geltenden Regeln der Anwendung eine Formatierungsangabe machen.;
+                           ENU=Import: The selected field will be constantly filled with the character set specified in this field. Export: Here you can specify a formating for the selected field according to the applicable rules of the system.];
+                ApplicationArea=#All;
+                SourceExpr=Formatstring }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Export relevant. Eine feste Zeilenfolge, die vor dem eigentlichen Feldinhalt ausgeben werden soll. Eingetragen wird z.B. der Wert ∙Kundennummer∙, der Feldinhalt lautet ∙4711∙, ausgegeben wird ∙Kundennummer4711∙. Um das Ergebnis ∙Kundennummer 4711∙ zu erzielen, muss zusätzlich der Haken beim Feld ∙Leerstelle vorher∙ gesetzt sein. Dieses Feld finden Sie über den Menüpunkt ∙Feld...∙ im Button Funktionen der CSV Karte.;
+                           ENU=This field is only relevant for the export. A fix line sequence which shall be exported before the actual field content. For example, the value "Customer No." is entered. The field content is "4711". The value "CustomerNo.4711" will be shown. In order to get the value "CustomerNo.4711", the Space Before field must be additionally activated. This field can be found via the "Field..." menu in the Functions button of the CSV Card.];
+                ApplicationArea=#All;
+                SourceExpr="Text before" }
+
+    { 5157834;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=NoDeletingSpacesBeforeAndAfter }
+
+    { 5157821;2;Field     ;
+                CaptionML=[DEU=Leerstelle vorher;
+                           ENU=Space before];
+                ToolTipML=[DEU=Dieses Feld ist nur für den Export relevant. Legt fest, ob zwischen dem eigentlichen Feldinhalt und der unter ∙Text vorher∙ eingetragenen Zeichenfolge eine Leerstelle eingefügt werden soll, so dass z.B. ∙Kd.Nr. 4711∙ statt ∙Kd.Nr.4711∙ ausgegeben werden kann.;
+                           ENU=This field is only relevant for the export. It is used to specify if a blank shall be inserted between the actual field content and the character set specified in "Text Before" so that e. g. the value "Cust.No. 4711" is shown instead of "Cust.No.4711".];
+                ApplicationArea=#All;
+                SourceExpr="Space before Field" }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Export relevant. Eine feste Zeilenfolge, die zusätzlich zum eigentlichen Feldinhalt ausgeben werden soll. Eingetragen wird z.B. der Wert ∙EUR∙, der Feldinhalt lautet ∙22,54∙, ausgegeben wird ∙22,54EUR∙. Um das Ergebnis ∙22,54 EUR∙ zu erzielen, muss zusätzlich der Haken beim Feld ∙Leerstelle nachher∙ gesetzt sein. Dieses Feld finden Sie über den Menüpunkt ∙Feld...∙ im Button Funktionen der CSV Karte.;
+                           ENU=This field is only relevant for the export. A fix line sequence which shall be exported before the actual field content. For example, the value "EUR" is entered. The field content is "22.54". The value "22.54EUR" will be shown. In order to get the value "22.54EUR", the Space After field must be additionally activated. This field can be found via the "Field..." menu in the Functions button of the CSV Card.];
+                ApplicationArea=#All;
+                SourceExpr="Text after" }
+
+    { 5157809;2;Field     ;
+                CaptionML=[DEU=Leerstelle nachher;
+                           ENU=Space after];
+                ToolTipML=[DEU=Dieses Feld ist nur für den Export relevant. Legt fest, ob zwischen dem eigentlichen Feldinhalt und der unter ∙Text nachher∙ eingetragenen Zeichenfolge eine Leerstelle eingefügt werden soll, so dass z.B. ∙22,54 EUR∙ statt ∙22,54EUR∙ ausgegeben werden kann.;
+                           ENU=This field is only relevant for the export. It is used to specify if a blank shall be inserted between the actual field content and the character set specified in "Text After" so that e. g. the value "22.54 EUR" is shown instead of "22.54EUR".];
+                ApplicationArea=#All;
+                SourceExpr="Space after Field" }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Ist das Feld ∙Spaltenbreite∙ gefüllt, kann hier festgelegt werden, ob die Spalte auf der linken oder der rechten Seite mit dem im Feld ∙Füllzeichen∙ eingetragenen Zeichen aufgefüllt wird. Ist der Feldinhalt länger als der bei ∙Spaltenbreite∙ eingegebene Wert, wird er an der entsprechenden Position gekürzt.;
+                           ENU=If the Column Width field is filled, you can specify in this field to pad the column on the left or right side with the character specified in the Padding Character field. If the field content is longer than the value specified in the Column Width field, it will be truncated accordingly.];
+                ApplicationArea=#All;
+                SourceExpr=Padding }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Soll die gewählte Spalte auf der linken oder der rechten Seite gefüllt werden, kann hier ein beliebiges Füllzeichen eingetragen werden. Eine Eingabe in diesem Feld ist jedoch nur dann sinnvoll, wenn unter ∙Spaltenbreite∙ ebenfalls ein Wert eingetragen wurde.;
+                           ENU=If you want to pad the selected column on the left or right side, enter a padding character here. It is only useful to specify a value in this field if you have also specified a value in the Column Width field.];
+                ApplicationArea=#All;
+                SourceExpr=PadChar }
+
+    { 5157831;2;Field     ;
+                ToolTipML=[DEU=Hier wird die Groß-/Kleinschreibung von Textfeldern / Spalten geregelt. Zur Auswahl stehen: Wie gespeichert (d.h. wie in Tabelle oder Datei vorgefunden.) Klein Groß Die Eintragung je Feld hat höhere Priorität als der Eintrag auf der CSV Port Karte im Kopf.;
+                           ENU="This field is used for the upper and lower cases of text fields/columns. The following options are available: As Saved (= as found in the table or file) Lowercase Uppercase The entry per field has a higher priority than the entry in the header of the CSV Port Card."];
+                ApplicationArea=#All;
+                SourceExpr=TextCase }
+
+    { 5157822;2;Field     ;
+                ToolTipML=[DEU=Betragsfelder können auf drei Arten behandelt werden: "absolut" (der Betrag wird vorzeichenlos betrachtet) "umgekehrt" (das Vorzeichen des Betrags wird umgekehrt) "wie gespeichert" (der Betrag wird übernommen, wie in Datei oder Tabelle vorgefunden).;
+                           ENU=Amount fields can be considered in three different ways: "Absolute" (the amount will be considered without a sign) "Change Sign" (the sign of the amount will be changed) "As Saved" (the amount will be considered as found in the file or table)];
+                ApplicationArea=#All;
+                SourceExpr=Amounts }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Beträge in diesem Feld werden um den eingegebenen Betrag erhöht oder vermindert.;
+                           ENU=The amounts in this field will be increased or reduced by the specified amount.];
+                ApplicationArea=#All;
+                SourceExpr="Inc/Dec" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Beträge in diesem Feld werden mit dem eingetragenen Wert multipliziert.;
+                           ENU=The amounts in the field will be multiplied with the specified value.];
+                ApplicationArea=#All;
+                SourceExpr=Factor }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld ist nur für den Export relevant. Hier kann die maximale Ausgabebreite des gewählten Felds angegeben werden. Zugehörige Formatierungen (z.B. ∙Text vorher∙, ∙Text nachher∙) werden eingerechnet, nicht aber Feldbegrenzer oder -trenner.;
+                           ENU=This field is only relevant for the export. Here you can enter the maximum export width of the selected field. Any associated formating (e. g. settings in "Text Before", "Text After") will be considered, excluding field delimiters or separators.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=Colwidth }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie nur einen bestimmten Teil eines Wertes benötigen, so können Sie mit ∙Von Spalte∙ arbeiten. Geben Sie hier einen Wert ein, so wird der entsprechende Wert erst ab dieser Position betrachtet.;
+                           ENU=If you only need a specific part of a value, you can use the From Column field. If you enter a value in this field, the corresponding value will be considered starting from the specified position.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=StartPos }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie nur einen bestimmten Teil eines Wertes benötigen, so können Sie mit ∙Bis Spalte∙ arbeiten. Geben Sie hier einen Wert ein, so wird der entsprechende Wert bis zu dieser Position betrachtet.;
+                           ENU=If you only need a specific part of a value, you can use the To Column field. If you enter a value in this field, the corresponding value will be considered up to the specified position.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=EndPos }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, wird der Wert in NAV ohne Validate (ohne Prüfung auf Referenztabellen) importiert.;
+                           ENU=If you activate this field, the value will be imported in NAV without validate (without checking against reference tables).];
+                ApplicationArea=#All;
+                SourceExpr=SkipTrigger }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU="""Import"": Diese Spalte ist zwar in der Datei vorhanden, wird aber bei der Einlesung übersprungen. ""Export"": Dieses Feld wird bei der Ausgabe nicht berücksichtigt.";
+                           ENU="""Import"": This column is included in the file, but it will be skipped during the import. ""Export"": This field will not be considered during the export."];
+                ApplicationArea=#All;
+                SourceExpr="Processing Only" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie eintragen, ob dieses Feld automatisch hochgezählt werden soll. Dieses ist sinnvoll, wenn eine laufende Nummer oder Zeilennummer in einer Tabelle eingetragen werden muss und diese vom System erstellt wird.;
+                           ENU=Here you can specify to automatically increment this field. This is useful if a consecutive number or line numbers must be entered in the table which is created by the system.];
+                ApplicationArea=#All;
+                SourceExpr="Auto Increment" }
+
+    { 5157823;2;Field     ;
+                ToolTipML=[DEU=Hier tragen Sie ein, in welchem Rhythmus die laufende Nummer hochgezählt werden soll. Üblicherweise würden in NAV die Zeilennummern in 10.000er Schritten gezählt werden, laufende Nummern jedoch in 1er Schritten.;
+                           ENU=Here you can specify the rhythm you want to use to increment the consecutive number. In NAV, the line number are typically incremented in steps of 10,000. Serial numbers are incremented in single steps.];
+                ApplicationArea=#All;
+                SourceExpr="Increment Value" }
+
+    { 5157830;2;Field     ;
+                ToolTipML=[DEU=Sie können hier definierte Nummernkreise eintragen, die als Nummernserie verwendet werden sollen. Dies ist beispielsweise für Belegnummern sinnvoll.;
+                           ENU=Here you can specify a number series to be used. This is useful e. g. for document numbers.];
+                ApplicationArea=#All;
+                SourceExpr="No. Series" }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU=Wenn dieser Haken gesetzt ist, so müssen Sie entsprechend über das CSV Port Mapping eine Verknüpfung vornehmen.;
+                           ENU=If you place a check mark in this field, you need to specify a link via the CSV Port Mapping.];
+                ApplicationArea=#All;
+                SourceExpr=Fieldlinking }
+
+    { 5157824;2;Field     ;
+                ToolTipML=[DEU=Ist dieser Haken gesetzt, so ist im Feld ∙Formatstring/Fixtext∙ eine Formel enthalten, die analysiert werden soll. Es wird dabei also nicht einfach der feste Text des Feldes ausgegeben, sondern eine Beschreibung dieser Funktion angestoßen.;
+                           ENU=If you activate this field, the Formatstring/Fixtext field will contain a formula which will be analyzed. Thus, the system does not simply show the fix text of the field. It returns a description of this function.];
+                ApplicationArea=#All;
+                SourceExpr="Formula included" }
+
+    { 5157825;2;Field     ;
+                ToolTipML=[DEU=Geben Sie hier an, an welcher Stelle ein Validate auf dieses Feld durchgeführt werden sollen, wenn Sie ganz bestimmte Abläufe definieren wollen und diese in einer bestimmten Reihenfolge abgehandelt werden müssen.;
+                           ENU=In this field, you need to enter the position to perform a validate on this field if you want to define specific processes which shall be performed in a certain sequence.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=ValidatePosition }
+
+    { 5157826;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann der Kunde eine spezielle Funktionsnummer angeben, die dann in der Verarbeitung ausprogrammiert werden muss. Hier gibt es z.B. eine vordefinierte Funktion ∙999∙. Wenn im CSV-Port ein Bankimport durchgeführt wird, so können die Verwendungszwecke ebenfalls importiert werden. Nun kommt es vor, dass es Dateien gibt, die in einer Zeile viel Text abbilden, mehr als in NAV pro Feld möglich. Wird nun die Funktion ∙999∙ eingetragen, so sorgt das System dafür, dass der gesamte Text auf die vorhandenen Verwendungszweckzeilen aufgeteilt und nicht abgeschnitten wird.;
+                ApplicationArea=#All;
+                SourceExpr=CustomProcID }
+
+    { 5157827;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld gibt an, ob für diese Zeile ein erweitertes Mapping vorhanden ist .;
+                           ENU=This field is used to specify if there is an extended mapping for this line.];
+                ApplicationArea=#All;
+                SourceExpr="Ext. Mapping" }
+
+    { 5157833;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157832;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157829;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      FieldString@5157802 : Text[100];
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

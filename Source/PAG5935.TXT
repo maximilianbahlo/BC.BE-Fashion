@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -20,6 +20,9 @@
                    DocumentIsPosted := (NOT GET("Document Type","No."));
 
                  ActivateFields;
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 PmtEnabled := OPPLicInfo.IsPmt;
+                 // gbedv OPP ------------------------------------------------- END
                END;
 
     OnFindRecord=BEGIN
@@ -619,6 +622,23 @@
                 ApplicationArea=#Service;
                 SourceExpr="Due Date" }
 
+    { 5157802;2;Field     ;
+                Name=<Payment Method Code>;
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code" }
+
+    { 5157804;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Payment Bank Code";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Mandate ID";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
     { 135 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Skontoprozentsatz an, der gewährt wird, wenn der Debitor bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt.;
                            ENU=Specifies the percentage of payment discount given, if the customer pays by the date entered in the Pmt. Discount Date field.];
@@ -830,6 +850,8 @@
       IsBillToCountyVisible@1009 : Boolean;
       IsSellToCountyVisible@1008 : Boolean;
       IsShipToCountyVisible@1007 : Boolean;
+      OPPLicInfo@5157803 : Codeunit 5158000;
+      PmtEnabled@5157802 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@5();
     BEGIN
@@ -896,6 +918,17 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.05.12   OPplus Modules
+                      - New Fields added
+                      - OnOpenForm
+      -----------------------------------------------------
+    }
     END.
   }
 }

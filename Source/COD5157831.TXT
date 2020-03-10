@@ -1,0 +1,493 @@
+﻿OBJECT Codeunit 5157831 OPP Ext. Unapply Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      GlobalGenJnlLine@5157803 : Record 81;
+      Dlg@5157804 : Dialog;
+      OPPPmtImportSetupInfo@5157808 : Codeunit 5157832;
+
+    PROCEDURE Payback@5157822(VAR GJLine@5157802 : Record 81);
+    VAR
+      TextProcessDoc@5157803 : TextConst 'DEU=Verarbeite Belegnr. #1###########;ENU=Processing Document No. #1###########';
+    BEGIN
+      GlobalGenJnlLine.COPY(GJLine);
+      Dlg.OPEN(TextProcessDoc,GlobalGenJnlLine."Document No.");
+      PaybackProcess;
+      Dlg.CLOSE;
+      GJLine := GlobalGenJnlLine;
+    END;
+
+    PROCEDURE PaybackProcess@5157820();
+    VAR
+      TextInvalidAccType@5157803 : TextConst 'DEU=Belegnr. %1, Zeile %2. Bei Rücklastbuchungen muss die Kontoart Debitor sein.;ENU=Document No. %1, Line %2. The account type has to be Customer for paybacks.';
+      TextInvalidAmt@5157802 : TextConst 'DEU=Belegnr. %1, Zeile %2. Bei Rücklastbuchungen muss ein Betrag angegeben sein.;ENU=Document No. %1, Line %2. You have to specify an amount for a payback.';
+      Customer@5157804 : Record 18;
+    BEGIN
+      WITH GlobalGenJnlLine DO BEGIN
+        SETRANGE("Journal Template Name","Journal Template Name");
+        SETRANGE("Journal Batch Name","Journal Batch Name");
+        SETRANGE("OPP Payback",TRUE);
+        SETRANGE("OPP Payback Processed",FALSE);
+        IF FINDSET(TRUE) THEN
+        REPEAT
+          Dlg.UPDATE(1,"Document No.");
+          IF "OPP Applied Account Type" <> "OPP Applied Account Type"::Customer THEN
+            ERROR(TextInvalidAccType,"Document No.","Line No.");
+
+           Customer.GET("OPP Applied Account No.");
+           IF "Amount (LCY)" = 0 THEN BEGIN
+             Dlg.CLOSE;
+              ERROR(TextInvalidAmt,"Document No.","Line No.");
+           END;
+           // Reopen entry if possible
+           IF "OPP Reopen-to ID" <> '' THEN
+             ReopenEntry;
+
+           "OPP Reopen-to ID" := '';
+           "Applies-to ID" := "Document No.";
+           "OPP Posting Pmt.  Disc. Amt." := 0;
+           "OPP ID Applied-Entry" := 0;
+           "Applies-to ID" := "Document No.";
+           "OPP Payback Processed" := TRUE;
+           MODIFY;
+         UNTIL NEXT = 0;
+         SETRANGE("OPP Payback Processed");
+         IF FINDFIRST THEN;
+       END;
+    END;
+
+    PROCEDURE ReopenEntry@5157819();
+    VAR
+      CustLedgEntry@5157812 : Record 21;
+      DtldCustLedgEntry@5157806 : Record 379;
+      DtldCustLedgEntry2@5157805 : Record 379;
+      EntryBuffer@5157811 : TEMPORARY Record 2000000026;
+      ApplicationEntryNo@5157804 : Integer;
+      TestAmt@5157803 : Decimal;
+      TestAmt2@5157802 : Decimal;
+      Text003@5157810 : TextConst 'DEU=Belegnr. %1, Zeile %2. Rücklastbuchung:\Der Betrag der Buchungszeile %3 passt nicht zu den Beträgen der zu öffnenden Posten %4.;ENU=Document No. %1, Line %2. Payback Entry:\The amount of the journal line %3 does not match the amounts of the entries %4 to be reopened.';
+      Text004@5157809 : TextConst 'DEU=Belegnr. %1, Zeile %2. Rücklastbuchung:\Sie können den Ausgleich für %3 Nr. %4 nicht aufheben, weil der Posten bereits Gegenstand einer Stornierung war.;ENU=Document No. %1, Line %2. Payback Entry:\You cannot unapply %3 No. %4 because the entry has been involved in a reversal.';
+      Text005@5157808 : TextConst 'DEU=Belegnr. %1, Zeile %2. Rücklastbuchung:\%3 Nr. %4 verfügt über keinen Ausgleichsposten.;ENU=Document No. %1, Line %2. Payback Entry:\%3 No. %4 does not have an application entry.';
+      Text006@5157807 : TextConst 'DEU=Belegnr. %1, Zeile %2. Rücklastbuchung:\%3 Nr. %4 verfügt bereits über einen Ausgleichstorno.;ENU=Document No. %1, Line %2. Payback Entry:\%3 No. %4 already has a canceled application.';
+      Text007@5157813 : TextConst 'DEU=Belegnr. %1, Zeile %2. Rücklastbuchung:\Sie können den Ausgleich für %3 Nr. %4 nicht aufheben, weil der Posten bereits früher einmal aufgehoben wurde.;ENU=Document No. %1, Line %2. Payback Entry:\You cannot unapply %3 No. %4 because the entry has been already unapplied.';
+      CEApp@5157814 : Codeunit 226;
+      CEEdit@5157815 : Codeunit 103;
+    BEGIN
+      TestAmt := GlobalGenJnlLine."Amount (LCY)";
+      IF GlobalGenJnlLine."OPP Applied by" = GlobalGenJnlLine."OPP Applied by"::"Bal. Account" THEN
+        TestAmt := - TestAmt;
+
+      CLEAR(TestAmt2);
+      CustLedgEntry.RESET;
+      CustLedgEntry.SETCURRENTKEY("Customer No.","OPP Reopen-to ID",Open);
+      CustLedgEntry.SETRANGE("Customer No.",GlobalGenJnlLine."OPP Applied Account No.");
+      CustLedgEntry.SETRANGE("OPP Reopen-to ID",GlobalGenJnlLine."OPP Reopen-to ID");
+      CustLedgEntry.SETRANGE(Open,FALSE);
+      IF CustLedgEntry.FINDSET(FALSE) THEN
+        REPEAT
+          CustLedgEntry.CALCFIELDS("Original Amt. (LCY)");
+          TestAmt2 := TestAmt2 + CustLedgEntry."Original Amt. (LCY)";
+        UNTIL CustLedgEntry.NEXT = 0;
+
+      IF TestAmt + TestAmt2 <> 0 THEN BEGIN
+        Dlg.CLOSE;
+        ERROR(Text003,GlobalGenJnlLine."Document No.",GlobalGenJnlLine."Line No.",TestAmt,TestAmt2);
+      END;
+
+      IF CustLedgEntry.FINDSET(FALSE) THEN
+        REPEAT
+          TestAmt := 0;
+          IF CustLedgEntry.Reversed THEN BEGIN
+            Dlg.CLOSE;
+            ERROR(Text004,GlobalGenJnlLine."Document No.",GlobalGenJnlLine."Line No.",CustLedgEntry.TABLECAPTION,CustLedgEntry."Entry No.");
+          END;
+          ApplicationEntryNo := FindLastApplEntry(CustLedgEntry."Entry No.");
+          IF ApplicationEntryNo = 0 THEN BEGIN
+            Dlg.CLOSE;
+            ERROR(Text005,GlobalGenJnlLine."Document No.",GlobalGenJnlLine."Line No.",CustLedgEntry.TABLECAPTION,CustLedgEntry."Entry No.");
+          END;
+          IF NOT CustLedgEntry.Open THEN BEGIN
+            // check, whether a pair of two is open
+            DtldCustLedgEntry2.GET(ApplicationEntryNo);
+            IF DtldCustLedgEntry2.Unapplied THEN BEGIN
+              Dlg.CLOSE;
+              ERROR(Text006,GlobalGenJnlLine."Document No.",GlobalGenJnlLine."Line No.",
+                DtldCustLedgEntry2.TABLECAPTION,DtldCustLedgEntry2."Entry No.");
+            END;
+            IF DtldCustLedgEntry2."Transaction No." <> CustLedgEntry."Transaction No." THEN BEGIN
+              Dlg.CLOSE;
+              ERROR(Text007,GlobalGenJnlLine."Document No.",GlobalGenJnlLine."Line No.",
+                DtldCustLedgEntry2.TABLECAPTION,DtldCustLedgEntry2."Entry No.");
+            END;
+            DtldCustLedgEntry.RESET;
+            DtldCustLedgEntry.SETCURRENTKEY("Transaction No.");
+            DtldCustLedgEntry.SETRANGE("Transaction No.",CustLedgEntry."Transaction No.");
+            DtldCustLedgEntry.SETRANGE("Applied Cust. Ledger Entry No.",CustLedgEntry."Entry No.");
+            IF DtldCustLedgEntry.FINDSET THEN BEGIN
+              REPEAT
+                TestAmt += DtldCustLedgEntry."Amount (LCY)";
+              UNTIL DtldCustLedgEntry.NEXT = 0;
+              IF TestAmt <> 0 THEN
+                ERROR(Text005);
+              IF DtldCustLedgEntry.FINDSET THEN BEGIN
+                REPEAT
+                  SetUnapplyThisBlock(DtldCustLedgEntry."Applied Cust. Ledger Entry No.",DtldCustLedgEntry."Cust. Ledger Entry No.",
+                                      DtldCustLedgEntry."Transaction No.",FALSE);
+                UNTIL DtldCustLedgEntry.NEXT = 0;
+              END;
+              IF DtldCustLedgEntry.FINDSET THEN BEGIN
+                REPEAT
+                  IF DtldCustLedgEntry."Applied Cust. Ledger Entry No." <> DtldCustLedgEntry."Cust. Ledger Entry No." THEN BEGIN
+                    IF NOT EntryBuffer.GET(DtldCustLedgEntry."Entry No.") THEN BEGIN
+                      EntryBuffer.Number := DtldCustLedgEntry."Entry No.";
+                      EntryBuffer.INSERT;
+                    END;
+                    SetUnapplyThisBlock(DtldCustLedgEntry."Applied Cust. Ledger Entry No.",DtldCustLedgEntry."Cust. Ledger Entry No.",
+                                        DtldCustLedgEntry."Transaction No.",TRUE);
+                  END;
+                UNTIL DtldCustLedgEntry.NEXT = 0;
+              END;
+            END;
+            OPPPmtImportSetupInfo.SetUnapplySpecificPayment(TRUE);
+            CEApp.PostUnApplyCustomerBatch(DtldCustLedgEntry2,
+              DtldCustLedgEntry2."Document No.",GlobalGenJnlLine."Posting Date");
+            IF EntryBuffer.FINDSET THEN BEGIN
+              REPEAT
+                DtldCustLedgEntry.GET(EntryBuffer.Number);
+                SetUnapplyThisBlock(DtldCustLedgEntry."Applied Cust. Ledger Entry No.",DtldCustLedgEntry."Cust. Ledger Entry No.",
+                                    DtldCustLedgEntry."Transaction No.",FALSE);
+              UNTIL EntryBuffer.NEXT = 0;
+            END;
+            OPPPmtImportSetupInfo.SetUnapplySpecificPayment(FALSE);
+            OnAfterReopenCustLedgEntry(CustLedgEntry);
+          END;
+        UNTIL CustLedgEntry.NEXT = 0;
+
+      // delete reopen to id and set applies-to id
+      CustLedgEntry.SETRANGE(Open);
+      CustLedgEntry.SETRANGE("OPP Reopen-to ID",GlobalGenJnlLine."OPP Reopen-to ID");
+      IF CustLedgEntry.FINDSET(FALSE) THEN
+        REPEAT
+          CustLedgEntry.CALCFIELDS("Remaining Amount");
+          CustLedgEntry."OPP Reopen-to ID" := '';
+          CustLedgEntry."Applies-to ID" := GlobalGenJnlLine."Document No.";
+          CustLedgEntry."Amount to Apply" := CustLedgEntry."Remaining Amount";
+          CustLedgEntry."On Hold" := '';
+          CEEdit.RUN(CustLedgEntry);
+        UNTIL CustLedgEntry.NEXT = 0;
+    END;
+
+    PROCEDURE ClearCustReopenEntry@5157853(GenJnlLine@5157802 : Record 81;GenJnlLineOld@5157803 : Record 81);
+    VAR
+      CustLedgEntry2@5157805 : Record 21;
+      OPPCustEntrySetReopenID@5157804 : Codeunit 5157819;
+    BEGIN
+      CustLedgEntry2.SETCURRENTKEY("Customer No.","OPP Reopen-to ID",Open);
+      CustLedgEntry2.SETRANGE("Customer No.",GenJnlLine."OPP Applied Account No.");
+      CustLedgEntry2.SETRANGE("OPP Reopen-to ID",GenJnlLineOld."OPP Reopen-to ID");
+      CustLedgEntry2.SETRANGE(Open,FALSE);
+      IF CustLedgEntry2.FINDSET(TRUE) THEN
+        OPPCustEntrySetReopenID.SetReopenID(CustLedgEntry2,'');
+    END;
+
+    LOCAL PROCEDURE FindLastApplEntry@5157818(CustLedgEntryNo@5157802 : Integer) : Integer;
+    VAR
+      DtldCustLedgEntry@5157803 : Record 379;
+      ApplicationEntryNo@5157804 : Integer;
+    BEGIN
+      DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo);
+      DtldCustLedgEntry.SETRANGE("Entry Type",DtldCustLedgEntry."Entry Type"::Application);
+      ApplicationEntryNo := 0;
+      IF DtldCustLedgEntry.FINDSET(FALSE) THEN
+        REPEAT
+          IF (DtldCustLedgEntry."Entry No." > ApplicationEntryNo) AND NOT DtldCustLedgEntry.Unapplied THEN
+            ApplicationEntryNo := DtldCustLedgEntry."Entry No.";
+        UNTIL DtldCustLedgEntry.NEXT = 0;
+      EXIT(ApplicationEntryNo);
+    END;
+
+    PROCEDURE UnApplyCustLedgEntry@5157855(CustLedgEntryNo@5157807 : Integer);
+    VAR
+      CustEntryApplyPostedEntries@5157809 : Codeunit 226;
+      CustLedgEntry@5157808 : Record 21;
+      DtldCustLedgEntry@5157806 : Record 379;
+      EntryBuffer@5157811 : TEMPORARY Record 2000000026;
+      NoOfAppliedEntries@5157802 : Integer;
+      TestAppAmount@5157810 : Decimal;
+      TextInvalidDocType@5157803 : TextConst 'DEU=Bitte Rechungs-, Gutschrifts- oder Zahlungsposten auswählen.;ENU=Please select Payment-, Credit Memo- or Invoice Entry.';
+      TextInvalidAppType@5157804 : TextConst 'DEU=Es können nur Ausgleiche storniert werden, die über den "Erweiterten Ausgleich" gebucht wurden (1:1 Beziehung zwischen Zahlungsposten und Rechnungsposten). Der zugehörige Zahlungsposten hat insgesamt %1 Rechnungen ausgeglichen.;ENU=Only applications which were posted via "Ext. Application" can be cancelled. (1:1 Relation between payment and invoice entries). The payment entry applied %1 invoices.';
+      TextInvalidSelection@5157805 : TextConst 'DEU=Über die Funktion "Einzelausgleich aufheben" können keine Teilausgleiche aufgehoben werden.;ENU=You cannot unapply partial application with this function.';
+    BEGIN
+      CustLedgEntry.GET(CustLedgEntryNo);
+
+      IF NOT (CustLedgEntry."Document Type" IN [CustLedgEntry."Document Type"::Invoice,CustLedgEntry."Document Type"::Payment,
+                                                CustLedgEntry."Document Type"::"Credit Memo"])
+      THEN
+        ERROR(TextInvalidDocType);
+
+      DtldCustLedgEntry.RESET;
+      DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
+      DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntry."Entry No.");
+      DtldCustLedgEntry.SETRANGE("Entry Type",DtldCustLedgEntry."Entry Type"::Application);
+      DtldCustLedgEntry.SETRANGE(Unapplied,FALSE);
+      NoOfAppliedEntries := DtldCustLedgEntry.COUNT;
+      IF NoOfAppliedEntries > 1 THEN
+        ERROR(STRSUBSTNO(TextInvalidAppType,NoOfAppliedEntries));
+
+      DtldCustLedgEntry.FINDFIRST;
+      DtldCustLedgEntry.RESET;
+      DtldCustLedgEntry.SETCURRENTKEY("Applied Cust. Ledger Entry No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Applied Cust. Ledger Entry No.",DtldCustLedgEntry."Applied Cust. Ledger Entry No.");
+      DtldCustLedgEntry.SETRANGE("Entry Type",DtldCustLedgEntry."Entry Type"::Application);
+      DtldCustLedgEntry.SETRANGE(Unapplied,FALSE);
+      NoOfAppliedEntries := DtldCustLedgEntry.COUNT;
+      IF NoOfAppliedEntries > 2 THEN
+        ERROR(STRSUBSTNO(TextInvalidAppType,NoOfAppliedEntries-1));
+      IF DtldCustLedgEntry.FINDSET THEN BEGIN
+        REPEAT
+          TestAppAmount += DtldCustLedgEntry."Amount (LCY)";
+        UNTIL DtldCustLedgEntry.NEXT = 0;
+        IF TestAppAmount <> 0 THEN
+          ERROR(TextInvalidSelection);
+        IF DtldCustLedgEntry.FINDSET THEN BEGIN
+          REPEAT
+            SetUnapplyThisBlock(DtldCustLedgEntry."Applied Cust. Ledger Entry No.",DtldCustLedgEntry."Cust. Ledger Entry No.",
+                                DtldCustLedgEntry."Transaction No.",FALSE);
+          UNTIL DtldCustLedgEntry.NEXT = 0;
+        END;
+        IF DtldCustLedgEntry.FINDSET THEN BEGIN
+          REPEAT
+            IF DtldCustLedgEntry."Applied Cust. Ledger Entry No." <> DtldCustLedgEntry."Cust. Ledger Entry No." THEN BEGIN
+              IF NOT EntryBuffer.GET(DtldCustLedgEntry."Entry No.") THEN BEGIN
+                EntryBuffer.Number := DtldCustLedgEntry."Entry No.";
+                EntryBuffer.INSERT;
+              END;
+              SetUnapplyThisBlock(DtldCustLedgEntry."Applied Cust. Ledger Entry No.",DtldCustLedgEntry."Cust. Ledger Entry No.",
+                                  DtldCustLedgEntry."Transaction No.",TRUE);
+            END;
+          UNTIL DtldCustLedgEntry.NEXT = 0;
+        END;
+      END;
+      COMMIT;
+      OPPPmtImportSetupInfo.SetUnapplySpecificPayment(TRUE);
+      CustEntryApplyPostedEntries.UnApplyCustLedgEntry(CustLedgEntryNo);
+      IF EntryBuffer.FINDSET THEN BEGIN
+        REPEAT
+          DtldCustLedgEntry.GET(EntryBuffer.Number);
+          SetUnapplyThisBlock(DtldCustLedgEntry."Applied Cust. Ledger Entry No.",DtldCustLedgEntry."Cust. Ledger Entry No.",
+                              DtldCustLedgEntry."Transaction No.",FALSE);
+        UNTIL EntryBuffer.NEXT = 0;
+      END;
+      OPPPmtImportSetupInfo.SetUnapplySpecificPayment(FALSE);
+    END;
+
+    PROCEDURE SetUnapplyThisBlock@5157848(CustLedgEntryNo@5157804 : Integer;CustLedgEntryNo2@5157806 : Integer;TransactionNo@5157805 : Integer;Unapply@5157807 : Boolean);
+    VAR
+      DtldCustLedgEntry@5157803 : Record 379;
+      DtldCustLedgEntry2@5157802 : Record 379;
+    BEGIN
+      // Reset all Entries, because of COMMIT
+      IF NOT Unapply THEN BEGIN
+        IF CustLedgEntryNo <> 0 THEN BEGIN
+          DtldCustLedgEntry.RESET;
+          DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.");
+          DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo);
+          DtldCustLedgEntry.SETRANGE("Transaction No.",TransactionNo);
+          DtldCustLedgEntry.MODIFYALL("OPP Unapply this Block",FALSE);
+        END;
+        IF CustLedgEntryNo2 <> 0 THEN BEGIN
+          DtldCustLedgEntry.RESET;
+          DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.");
+          DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo2);
+          DtldCustLedgEntry.SETRANGE("Transaction No.",TransactionNo);
+          DtldCustLedgEntry.MODIFYALL("OPP Unapply this Block",FALSE);
+        END;
+      END;
+      IF Unapply THEN BEGIN
+        DtldCustLedgEntry.RESET;
+        DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.");
+        DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo);
+        DtldCustLedgEntry.SETRANGE(Unapplied,NOT Unapply);
+        DtldCustLedgEntry.SETRANGE("Transaction No.",TransactionNo);
+        DtldCustLedgEntry.MODIFYALL("OPP Unapply this Block",Unapply);
+
+        DtldCustLedgEntry2.RESET;
+        DtldCustLedgEntry2.SETCURRENTKEY("Cust. Ledger Entry No.");
+        DtldCustLedgEntry2.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo2);
+        DtldCustLedgEntry2.SETRANGE(Unapplied,NOT Unapply);
+        DtldCustLedgEntry2.SETRANGE("Transaction No.",TransactionNo);
+        DtldCustLedgEntry2.MODIFYALL("OPP Unapply this Block",Unapply);
+      END;
+    END;
+
+    PROCEDURE OnLookupGenJnlLineReopen@5157868(VAR GenJnlLine2@5157802 : Record 81);
+    VAR
+      CustLedgEntry2@5157804 : Record 21;
+      ReOpen@5157803 : Page 5157810;
+    BEGIN
+      GenJnlLine2.TESTFIELD("OPP Payback",TRUE);
+      GenJnlLine2.TESTFIELD("OPP Applied Account Type",GenJnlLine2."Account Type"::Customer);
+      GenJnlLine2.TESTFIELD("OPP Applied Account No.");
+      CustLedgEntry2.SETCURRENTKEY("Customer No.",Open,"Document Date");
+      CustLedgEntry2.ASCENDING(FALSE);
+      CustLedgEntry2.SETRANGE("Customer No.",GenJnlLine2."OPP Applied Account No.");
+      CustLedgEntry2.SETRANGE(Open,FALSE);
+      CustLedgEntry2.SETFILTER("Document Type",'%1|%2',
+        CustLedgEntry2."Document Type"::Payment,
+        CustLedgEntry2."Document Type"::Refund);
+      IF CustLedgEntry2.FINDSET THEN;
+      CLEAR(ReOpen);
+      ReOpen.LOOKUPMODE(TRUE);
+      ReOpen.SETRECORD(CustLedgEntry2);
+      ReOpen.SETTABLEVIEW(CustLedgEntry2);
+      ReOpen.SetGenJnlLine(GenJnlLine2);
+      IF ReOpen.RUNMODAL = ACTION::LookupOK THEN BEGIN
+         ReOpen.GETRECORD(CustLedgEntry2);
+         IF CustLedgEntry2."OPP Reopen-to ID" <> '' THEN
+           GenJnlLine2."OPP Reopen-to ID" := GenJnlLine2."Document No."
+         ELSE
+           GenJnlLine2."OPP Reopen-to ID" := '';
+         GenJnlLine2.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157802();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"OPP Reopen-to ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLineReopenToId@5157809(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF (Rec."OPP Reopen-to ID" <> xRec."OPP Reopen-to ID") AND (xRec."OPP Reopen-to ID" <> '') THEN
+        ClearCustReopenEntry(Rec,xRec);
+    END;
+
+    [EventSubscriber(Table,21,OnAfterValidateEvent,"OPP Reopen-to ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustReopenToId@5157805(VAR Rec@5157802 : Record 21;VAR xRec@5157803 : Record 21;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      Rec.TESTFIELD(Open,FALSE);
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessPayBackRule_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessPayBackRule_InPmtImp@5157857(Rule@5157802 : Record 5157811;VAR GenJnlLine6@5157803 : Record 81;VAR GenJnlLine@5157804 : Record 81;ByAccountingRule@5157805 : Boolean);
+    BEGIN
+      IF Rule.Payback AND NOT ByAccountingRule THEN BEGIN
+        IF GenJnlLine6."Account Type" = GenJnlLine6."Account Type"::Customer THEN BEGIN
+          IF (OPPPmtImportSetupInfo.GetOnHoldPayback <> '') THEN BEGIN
+            GenJnlLine6."On Hold" := OPPPmtImportSetupInfo.GetOnHoldPayback;
+            GenJnlLine."On Hold" := OPPPmtImportSetupInfo.GetOnHoldPayback;
+          END;
+          IF (OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD <> '') THEN BEGIN
+            GenJnlLine6."Payment Method Code" := OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD;
+            GenJnlLine."Payment Method Code" := OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD;
+          END;
+        END;
+      END ELSE IF Rule.Payback AND ByAccountingRule THEN BEGIN
+        IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::Customer THEN BEGIN
+          IF (OPPPmtImportSetupInfo.GetOnHoldPayback <> '') THEN BEGIN
+            GenJnlLine6."On Hold" := OPPPmtImportSetupInfo.GetOnHoldPayback;
+            GenJnlLine."On Hold" := OPPPmtImportSetupInfo.GetOnHoldPayback;
+          END;
+          IF (OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD <> '') THEN BEGIN
+            GenJnlLine6."Payment Method Code" := OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD;
+            GenJnlLine."Payment Method Code" := OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD;
+          END;
+        END ELSE BEGIN
+          GenJnlLine6."On Hold" := '';
+          GenJnlLine."On Hold" := '';
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnSetPayBack,"",Skip,Skip)]
+    LOCAL PROCEDURE OnSetPayBack@5157862(VAR GenJnlLine@5157802 : Record 81;IsPayBack@5157803 : Boolean);
+    BEGIN
+      GenJnlLine."OPP Payback" := IsPayBack;
+    END;
+
+    [EventSubscriber(Report,5157803,OnGetPayBack,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetPayBack@5157864(GenJnlLine@5157802 : Record 81;VAR IsPayBack@5157803 : Boolean);
+    BEGIN
+      IsPayBack := GenJnlLine."OPP Payback";
+    END;
+
+    [EventSubscriber(Codeunit,103,OnBeforeCustLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCustLedgEntryModify_CustEntryEdit@5157828(VAR CustLedgEntry@5157802 : Record 21;FromCustLedgEntry@5157803 : Record 21);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      CustLedgEntry."OPP Reopen-to ID" := FromCustLedgEntry."OPP Reopen-to ID";
+    END;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteGenJnlLine@5157808(VAR Rec@5157802 : Record 81;RunTrigger@5157805 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF Rec."OPP Reopen-to ID" <> '' THEN
+        ClearCustReopenEntry(Rec,Rec);
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforeCustLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCustLedgEntryModify_GenJnlPostLine@5157803(VAR CustLedgerEntry@5157802 : Record 21;DetailedCustLedgEntry@5157803 : Record 379);
+    VAR
+      GenJnlLine@5157804 : Record 81;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      OPPLicInfo.GetGlobalGenJnlLine(GenJnlLine);
+      IF (OPPPmtImportSetupInfo.GetOnHoldPayback <> '') AND (GenJnlLine."OPP Payback") THEN
+        CustLedgerEntry."On Hold" := OPPPmtImportSetupInfo.GetOnHoldPayback;
+      IF (OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD <> '') AND (GenJnlLine."OPP Payback") AND (CustLedgerEntry."OPP Reopen-to ID" = '') THEN
+        CustLedgerEntry."Payment Method Code" := OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD;
+    END;
+
+    [EventSubscriber(Codeunit,226,OnAfterPostUnapplyCustLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterPostUnapplyCustLedgEntry@5157804(GenJournalLine@5157802 : Record 81;CustLedgerEntry@5157803 : Record 21;DetailedCustLedgEntry@5157804 : Record 379);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      OPPPmtImportSetupInfo.SetUnapplySpecificPayment(FALSE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReopenCustLedgEntry@5157806(VAR CustLedgerEntry@5157802 : Record 21);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.18   OPplus Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

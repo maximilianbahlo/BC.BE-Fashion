@@ -1,0 +1,126 @@
+﻿OBJECT Table 5157819 OPP Payment Transaction
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Zahlungstransaktion;
+               ENU=Payment Transaction];
+    LookupPageID=Page5157839;
+    DrillDownPageID=Page5157839;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Pmt. Transaction No.;Code50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Transaktionsnr.;
+                                                              ENU=Pmt. Transaction No.] }
+    { 3   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=,Eingehend,Ausgehend;
+                                                                    ENU=,Incoming,Outgoing];
+                                                   OptionString=,Incoming,Outgoing }
+    { 4   ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   DataClassification=AccountData;
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code];
+                                                   Description=PMT }
+    { 5   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Debitorennr.;
+                                                              ENU=Customer No.] }
+    { 6   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount] }
+    { 7   ;   ;Amount (LCY)        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)] }
+    { 8   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 9   ;   ;Currency Factor     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währungsfaktor;
+                                                              ENU=Currency Factor] }
+    { 10  ;   ;Date / Time         ;DateTime      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum / Zeit;
+                                                              ENU=Date / Time] }
+    { 11  ;   ;Your Reference      ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ihre Referenz;
+                                                              ENU=Your Reference] }
+    { 12  ;   ;Order No.           ;Code35        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Auftragsnr.;
+                                                              ENU=Order No.] }
+    { 13  ;   ;External Document No.;Code35       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 14  ;   ;External Document No. 2;Code35     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Externe Belegnummer 2;
+                                                              ENU=External Document No. 2] }
+    { 15  ;   ;External Document No. 3;Code35     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Externe Belegnummer 3;
+                                                              ENU=External Document No. 3] }
+    { 16  ;   ;Responsibility Center;Code10       ;TableRelation="Responsibility Center";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zuständigkeitseinheit;
+                                                              ENU=Responsibility Center] }
+    { 17  ;   ;No. of Log Entries  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("OPP Payment Transaction Entry" WHERE (Payment Transaction Entry No.=FIELD(Entry No.)));
+                                                   CaptionML=[DEU=Anzahl Meldungen;
+                                                              ENU=No. of Log Entries];
+                                                   Editable=No }
+    { 18  ;   ;Assigned Amount     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("OPP Payment Transaction Entry".Amount WHERE (Payment Transaction Entry No.=FIELD(Entry No.)));
+                                                   CaptionML=[DEU=Zugeordneter Betrag;
+                                                              ENU=Assigned Amount];
+                                                   Editable=No }
+    { 19  ;   ;Assigned Amount (LCY);Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("OPP Payment Transaction Entry"."Amount (LCY)" WHERE (Payment Transaction Entry No.=FIELD(Entry No.)));
+                                                   CaptionML=[DEU=Zugeordneter Betrag (MW);
+                                                              ENU=Assigned Amount (LCY)];
+                                                   Editable=No }
+    { 20  ;   ;Pmt. Service Provider;Code10       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungsprovider Code;
+                                                              ENU=Pmt. Service Provider] }
+    { 21  ;   ;Pmt. Import Entry No.;Integer      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zlg. Importposten Lfd. Nr.;
+                                                              ENU=Pmt. Import Entry No.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Pmt. Transaction No.                     }
+    {    ;Order No.                                }
+    {    ;External Document No.                    }
+    {    ;External Document No. 2                  }
+    {    ;External Document No. 3                  }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.10.12   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

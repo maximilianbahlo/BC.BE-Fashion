@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03,NAVDACH14.03;
+    Version List=NAVW114.03,NAVDACH14.03,OPP365.14.00.01,INS;
   }
   PROPERTIES
   {
@@ -319,6 +319,11 @@
                                                                 "VAT Base Amount" := Amount - "VAT Amount";
                                                                 "VAT Difference" := 0;
 
+                                                                // gbedv PMT CC -
+                                                                IF (Amount = 0) AND ("Amount (LCY)" <> 0) THEN
+                                                                  "VAT Amount (LCY)" := "VAT Amount"
+                                                                ELSE BEGIN
+                                                                // gbedv PMT CC +
                                                                 IF "Currency Code" = '' THEN
                                                                   "VAT Amount (LCY)" := "VAT Amount"
                                                                 ELSE
@@ -327,6 +332,9 @@
                                                                       CurrExchRate.ExchangeAmtFCYToLCY(
                                                                         "Posting Date","Currency Code",
                                                                         "VAT Amount","Currency Factor"));
+                                                                // gbedv PMT CC -
+                                                                END;
+                                                                // gbedv PMT CC +
                                                                 "VAT Base Amount (LCY)" := "Amount (LCY)" - "VAT Amount (LCY)";
 
                                                                 UpdateSalesPurchLCY;
@@ -741,6 +749,15 @@
                                                               END;
                                                               SetJournalLineFieldsFromApplication;
 
+                                                              // gbedv OPP ------------------------------------------------- BEGIN
+                                                              IF OPPLicInfo.IsBasics THEN BEGIN
+                                                                IF (GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Extended) THEN
+                                                                  IF ("Applies-to Doc. No." <> xRec."Applies-to Doc. No.") AND ("Applies-to Doc. No." <> '') THEN
+                                                                    OPPExtAppTools.CheckApply(Rec);
+                                                                OPPDimTools.ApplyGetDimValues(Rec);
+                                                                OPPPmtImpTools.SetApplicationStatus(Rec);
+                                                              END;
+                                                              // gbedv OPP ------------------------------------------------- END
                                                               IF xRec.Amount <> 0 THEN
                                                                 IF NOT PaymentToleranceMgt.PmtTolGenJnl(Rec) THEN
                                                                   EXIT;
@@ -1514,7 +1531,25 @@
                                                                         "Gen. Posting Type"::Sale:
                                                                           TESTFIELD("Account No.",VATPostingSetup.GetSalesAccount(FALSE));
                                                                         "Gen. Posting Type"::Purchase:
-                                                                          TESTFIELD("Account No.",VATPostingSetup.GetPurchAccount(FALSE));
+                                                                          BEGIN
+                                                                            // gbedv OPP ------------------------------------------------- BEGIN
+                                                                            IF NOT IsRepostingVAT THEN BEGIN
+                                                                            // gbedv OPP ------------------------------------------------- END
+                                                                            TESTFIELD("Account No.",VATPostingSetup.GetPurchAccount(FALSE));
+                                                                            // gbedv OPP ------------------------------------------------- BEGIN
+                                                                            END ELSE BEGIN
+                                                                              OPplusAnalysisSetup.GET;
+                                                                              IF RepostingVATPeriod = RepostingVATPeriod::"Next period"  THEN BEGIN
+                                                                                OPplusAnalysisSetup.TESTFIELD("Account VAT Base Next Month");
+                                                                                TESTFIELD("Account No.",OPplusAnalysisSetup."Account VAT Base Next Month");
+                                                                              END;
+                                                                              IF RepostingVATPeriod = RepostingVATPeriod::"Last period" THEN BEGIN
+                                                                                OPplusAnalysisSetup.TESTFIELD("Account VAT Amount Last Month");
+                                                                                TESTFIELD("Account No.",OPplusAnalysisSetup."Account VAT Amount Last Month");
+                                                                              END;
+                                                                            END;
+                                                                            // gbedv OPP ------------------------------------------------- END
+                                                                          END;
                                                                       END;
                                                                   END;
                                                                 END;
@@ -1753,6 +1788,9 @@
                                                    OnValidate=BEGIN
                                                                 IF "Recipient Bank Account" = '' THEN
                                                                   EXIT;
+                                                                // gbedv PMT -------------------------------------------------- BEGIN
+                                                                IF NOT OPPLicInfo.IsPmt THEN
+                                                                // gbedv PMT -------------------------------------------------- END
                                                                 IF ("Document Type" IN ["Document Type"::Invoice,"Document Type"::" ","Document Type"::"Credit Memo"]) AND
                                                                    (("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) OR
                                                                     ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor]))
@@ -2268,6 +2306,180 @@
 
                                                    CaptionML=[DEU=Zahlungsformkennung;
                                                               ENU=Payment Method Id] }
+    { 5157802;;OPP Applied Account Type;Option    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichskontoart;
+                                                              ENU=Applied Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage,IC-Partner,Mitarbeiter;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee;
+                                                   Description=EA }
+    { 5157803;;OPP Applied Account No.;Code20     ;TableRelation=IF (OPP Applied Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (OPP Applied Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (OPP Applied Account Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (OPP Applied Account Type=CONST(Bank Account)) "Bank Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichskontonr.;
+                                                              ENU=Applied Account No.];
+                                                   Description=EA }
+    { 5157804;;OPP Applied by      ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgeglichen durch;
+                                                              ENU=Applied by];
+                                                   OptionCaptionML=[DEU=,Konto,Gegenkonto;
+                                                                    ENU=,Account,Bal. Account];
+                                                   OptionString=,Account,Bal. Account;
+                                                   Description=EA }
+    { 5157805;;OPP ID Applied-Entry;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID Ausgleichsposten;
+                                                              ENU=ID Applied-Entry];
+                                                   Description=EA }
+    { 5157806;;OPP Posting Pmt.  Disc. Amt.;Decimal;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zu buchender Skontobetrag;
+                                                              ENU=Posting Payment Discount];
+                                                   Description=EA }
+    { 5157807;;OPP Posting Pmt. Disc. %;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zu buchender Skonto %;
+                                                              ENU=Posting Payment Discount %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Description=EA }
+    { 5157808;;OPP Alloc. Application Amount;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("OPP Application Line Detail".Amount WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                               Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                               Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Zugeordneter Ausgleichsbetrag;
+                                                              ENU=Allocated Application Amount];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157809;;OPP Alloc. Pmt. Disc. Amount;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("OPP Application Line Detail"."Posting Payment Discount" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                                   Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                                   Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Zugeordneter Skontobetrag;
+                                                              ENU=Allocated Pmt. Disc. Amount];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157810;;OPP Pmt. Import Entry No.;Integer  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zlg. Importposten Lfd. Nr.;
+                                                              ENU=Pmt. Import Entry No.];
+                                                   Description=EA }
+    { 5157812;;OPP Application Status;Option      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgleichsstatus;
+                                                              ENU=Application Status];
+                                                   OptionCaptionML=[DEU=,Offen,Kontiert,Erledigt,Automatisch,Vervollständigen;
+                                                                    ENU=,Open,Accounted,Finished,System,To Complete];
+                                                   OptionString=[ ,Open,Accounted,Finished,System,Complete];
+                                                   BlankZero=Yes;
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157813;;OPP Payback         ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rücklastschrift;
+                                                              ENU=Payback];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157814;;OPP Reopen-to ID    ;Code50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Öffnen von-ID;
+                                                              ENU=Reopen-to ID];
+                                                   Description=EA }
+    { 5157815;;OPP Payback Processed;Boolean      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rücklastschrift verarbeitet;
+                                                              ENU=Payback processed];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157840;;OPP Bank Account No./IBAN Code;Code50;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Bankkontonummer/IBAN;
+                                                              ENU=Bank Account No./IBAN];
+                                                   Description=EA }
+    { 5157841;;OPP Bank Branch Code/BIC-Code;Code20;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Bankleitzahl/BIC-Code;
+                                                              ENU=Bank Branch Code/BIC-Code];
+                                                   Description=EA }
+    { 5157842;;OPP Check No.       ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Schecknummer;
+                                                              ENU=Check No.];
+                                                   Description=EA }
+    { 5157843;;OPP Original Currency Factor;Decimal;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Währungsfaktor;
+                                                              ENU=Original Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   MinValue=0;
+                                                   Description=PMT CC }
+    { 5157844;;OPP Alloc. Appln. Amount (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("OPP Application Line Detail"."Amount (LCY)" WHERE (Journal Template Name=FIELD(Journal Template Name),
+                                                                                                                       Journal Batch Name=FIELD(Journal Batch Name),
+                                                                                                                       Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Zugeordneter Ausgleichsbetrag (MW);
+                                                              ENU=Allocated Application Amount (LCY)];
+                                                   Description=PMT CC;
+                                                   Editable=No }
+    { 5157845;;OPP Imported Currency Code;Code10  ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Importierter Währungscode;
+                                                              ENU=Imported Currency Code];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157852;;OPP Applies-to Doc. No.;Code20     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sachkonto Ausgleich mit Belegnr.;
+                                                              ENU=G/L Account Applies-to Doc. No.];
+                                                   Description=GLOE }
+    { 5157853;;OPP Applies-to ID   ;Code50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sachkonto Ausgleichs-ID;
+                                                              ENU=G/L Account Applies-to ID];
+                                                   Description=GLOE }
+    { 5157882;;OPP Invoice Entrance Date;Date     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegeingangsdatum;
+                                                              ENU=Document Entrance Date];
+                                                   Description=TAX }
+    { 5157893;;OPP Payment in Process;Boolean     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlung in Bearbeitung;
+                                                              ENU=Payment in Process];
+                                                   Description=PMT;
+                                                   Editable=No }
+    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation=IF (OPP Applied Account Type=CONST(Customer)) "OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
+                                                                                                                                                              Account No.=FIELD(OPP Applied Account No.))
+                                                                                                                                                              ELSE IF (OPP Applied Account Type=CONST(Vendor)) "OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Vendor),
+                                                                                                                                                                                                                                                              Account No.=FIELD(OPP Applied Account No.));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate ID];
+                                                   Description=PMT }
+    { 5157896;;OPP PIP Account Type;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sachkonto Zahlung in Bearbeitung;
+                                                              ENU=Payment in Process Account];
+                                                   OptionCaptionML=[DEU=,Konto,Gegenkonto;
+                                                                    ENU=,Account,Bal. Account];
+                                                   OptionString=,Account,Bal. Account;
+                                                   Description=PMT;
+                                                   Editable=No }
+    { 5157960;;OPP Customer Reference No.;Code35  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kundendaten;
+                                                              ENU=Customer Reference No.];
+                                                   Description=PMT }
+    { 5483207;;OPP Installment Show Control;Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ratenzahlungsanzeigeparameter;
+                                                              ENU=Installment Show Control];
+                                                   Description=INS }
+    { 5483208;;OPP Installment Entry;Boolean      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ratenzahlungsposten;
+                                                              ENU=Installment Entry];
+                                                   Description=INS }
+    { 5483220;;OPP Scrapping       ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verschrottung;
+                                                              ENU=Scrapping];
+                                                   Description=FA }
+    { 5483221;;OPP Pmt. Disc. FA Possible %;Decimal;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Skonto Anlage möglich %;
+                                                              ENU=Payment Discount FA Possible %];
+                                                   Description=FA }
   }
   KEYS
   {
@@ -2284,6 +2496,8 @@
                                                    MaintainSQLIndex=No }
     {    ;Data Exch. Entry No.                     }
     {    ;Journal Batch Name,Journal Template Name;SumIndexFields=Balance (LCY) }
+    {    ;OPP ID Applied-Entry                    ;KeyGroups=EA }
+    {    ;OPP Pmt. Import Entry No.               ;KeyGroups=EA }
   }
   FIELDGROUPS
   {
@@ -2360,12 +2574,23 @@
       SalespersonPurchPrivacyBlockErr@1933 : TextConst '@@@="%1 = salesperson / purchaser code.";DEU="""Datenschutzsperre"" darf für den Verkäufer/Einkäufer %1 nicht ""true"" sein.";ENU=Privacy Blocked must not be true for Salesperson / Purchaser %1.';
       BlockedErr@1033 : TextConst '@@@="%1=Blocked field value,%2=Account Type,%3=Account No.";DEU=Das Feld "Gesperrt" darf für %2 %3 nicht %1 sein.;ENU=The Blocked field must not be %1 for %2 %3.';
       BlockedEmplErr@1032 : TextConst '@@@="%1 = Employee no. ";DEU=Die Datei kann nicht exportiert werden, weil der Mitarbeiter %1 aus Datenschutzgründen gesperrt ist.;ENU=You cannot export file because employee %1 is blocked due to privacy.';
+      OPPLicInfo@5157814 : Codeunit 5158000;
+      OPPPmtImpTools@5157805 : Codeunit 5157802;
+      OPPDimTools@5157802 : Codeunit 5157812;
+      OPplusAnalysisSetup@5157815 : Record 5157882;
+      IsRepostingVAT@5157817 : Boolean;
+      RepostingVATPeriod@5157818 : ',Next period,Last period';
+      OPPPmtImportSetupInfo@5157803 : Codeunit 5157832;
+      OPPExtAppTools@5157804 : Codeunit 5157824;
 
     [External]
     PROCEDURE EmptyLine@5() : Boolean;
     BEGIN
       EXIT(
         ("Account No." = '') AND (Amount = 0) AND
+      // gbedv OPP ------------------------------------------------- BEGIN
+        ("OPP Posting Pmt.  Disc. Amt." = 0) AND
+      // gbedv OPP ------------------------------------------------- END
         (("Bal. Account No." = '') OR NOT "System-Created Entry"));
     END;
 
@@ -3382,6 +3607,9 @@
       THEN
         CODEUNIT.RUN(CODEUNIT::"Exchange Acc. G/L Journal Line",TempGenJnlLine);
 
+      // gbedv OPP ------------------------------------------------- BEGIN
+      IF NOT (OPPPmtImportSetupInfo.IsPaymentAllowed(TempGenJnlLine)) THEN
+      // gbedv OPP ------------------------------------------------- END
       CASE TempGenJnlLine."Account Type" OF
         TempGenJnlLine."Account Type"::Customer:
           IF TempGenJnlLine."Applies-to ID" <> '' THEN BEGIN
@@ -6410,7 +6638,35 @@
       ShowDeferrals("Posting Date","Currency Code");
     END;
 
+    PROCEDURE SetVATRepostingStatus@5157804(NewRepostingVATPeriod@5157802 : ',Next period,Last period');
     BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      IF NOT OPPLicInfo.IsAnalysis THEN
+        EXIT;
+      OPplusAnalysisSetup.GET;
+      IsRepostingVAT := NewRepostingVATPeriod IN [NewRepostingVATPeriod::"Next period",NewRepostingVATPeriod::"Last period"];
+      RepostingVATPeriod := NewRepostingVATPeriod;
+      // gbedv OPP ------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.08   - New Fields added
+                      - New Keys added
+                        ID Applied-Entry
+                        Pmt. Import Entry No.
+                      - New Functions
+      INS  24.11.16   OPplus Installments
+      FA   01.01.17   Fixed Assets
+                      - New Fields Scrapping and "Payment Discount FA Possible %" added
+                      - Function GetFAVATSetup changed
+      -----------------------------------------------------
+    }
     END.
   }
 }
