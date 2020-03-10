@@ -1,0 +1,82 @@
+﻿OBJECT Codeunit 5407551 Event Journal Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      WebshopMgt_GC@5079200 : Codeunit 5407541;
+
+    PROCEDURE CreateHTTPRequestEventJnlEntry@5079202(VAR HTTPRequestEventJournal_PT@5079203 : Record 5407572;HTTPSetup_PT@5079202 : Record 5407570;Command_P@5079201 : Text[130];Parameter_P@5079200 : Text[1024]);
+    VAR
+      HTTPRequestEventJournal_LT@5079205 : Record 5407572;
+      HTTPRequestCommand_LT@5079204 : Record 5407571;
+      DateTime_L@5079207 : DateTime;
+      NextCode_L@5079206 : Code[20];
+    BEGIN
+      CLEAR(HTTPRequestEventJournal_LT);
+      HTTPRequestEventJournal_LT.LOCKTABLE;
+      IF HTTPRequestEventJournal_LT.FINDLAST THEN BEGIN
+        NextCode_L := INCSTR(HTTPRequestEventJournal_LT."Event No.");
+      END ELSE BEGIN
+        NextCode_L := 'HREV0000000001';
+      END;
+
+      HTTPRequestEventJournal_PT.INIT;
+      HTTPRequestEventJournal_PT."Event No." := NextCode_L;
+      HTTPRequestEventJournal_PT.INSERT;
+
+      DateTime_L := CURRENTDATETIME;
+
+      HTTPRequestEventJournal_PT."Event Date" := DT2DATE(DateTime_L);
+      HTTPRequestEventJournal_PT."Event Time" := DT2TIME(DateTime_L);
+
+      HTTPRequestEventJournal_PT."HTTP-Request Password" := HTTPSetup_PT."HTTP-Request Password";
+      HTTPRequestEventJournal_PT."HTTP-Request Url" := HTTPSetup_PT."HTTP-Request Url";
+      HTTPRequestEventJournal_PT."HTTP-Request User" := HTTPSetup_PT."HTTP-Request User";
+      HTTPRequestEventJournal_PT."HTTP-Request BasicAuth" := HTTPSetup_PT."HTTP-Request BasicAuth";
+
+      IF HTTPRequestCommand_LT.GET(Command_P) THEN BEGIN
+        HTTPRequestEventJournal_PT."HTTP-Request Command" := HTTPRequestCommand_LT."Request Command";
+      END ELSE BEGIN
+        HTTPRequestEventJournal_PT."HTTP-Request Command" := Command_P;
+      END;
+
+      HTTPRequestEventJournal_PT.Request := Command_P;
+
+      IF STRLEN(Parameter_P) > 250 THEN BEGIN
+        HTTPRequestEventJournal_PT.Parameter := COPYSTR(Parameter_P,STRLEN(Parameter_P) - 250 + 1);
+      END ELSE BEGIN
+        HTTPRequestEventJournal_PT.Parameter := Parameter_P;
+      END;
+      HTTPRequestEventJournal_PT."Nos. Sent" := 0;
+      HTTPRequestEventJournal_PT.MODIFY(TRUE);
+
+      HTTPRequestEventJournal_PT.MODIFY;
+    END;
+
+    PROCEDURE SetHTTPRequestSent@5079201(VAR HTTPRequestEventJournal_PT@5079200 : Record 5407572);
+    BEGIN
+      HTTPRequestEventJournal_PT."Nos. Sent" := HTTPRequestEventJournal_PT."Nos. Sent" + 1;
+      HTTPRequestEventJournal_PT.MODIFY(TRUE);
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+      Verwaltung des HTTP Event Journal
+    }
+    END.
+  }
+}
+

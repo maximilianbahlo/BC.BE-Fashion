@@ -1,0 +1,55 @@
+﻿OBJECT Codeunit 5407579 DotNet_XmlNodeList_FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.05.19;
+    Time=08:25:50;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetXmlNodeList@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+
+    PROCEDURE GetXmlNodeList@5079201(VAR DotNetXmlNodeList2@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList");
+    BEGIN
+      DotNetXmlNodeList2 := DotNetXmlNodeList;
+    END;
+
+    PROCEDURE SetXmlNodeList@5079202(DotNetXmlNodeList2@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList");
+    BEGIN
+      DotNetXmlNodeList := DotNetXmlNodeList2;
+    END;
+
+    PROCEDURE IsDotNetNull@5079200() : Boolean;
+    BEGIN
+      EXIT(ISNULL(DotNetXmlNodeList));
+    END;
+
+    PROCEDURE Count@5079203() : Integer;
+    BEGIN
+      EXIT(DotNetXmlNodeList.Count);
+    END;
+
+    PROCEDURE Item@5079206(Index@5079201 : Integer;VAR DotNet_XmlNode@5079200 : Codeunit 5407576);
+    VAR
+      DotNetXmlNode@5079202 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+    BEGIN
+      DotNetXmlNode := DotNetXmlNodeList.Item(Index);
+      DotNet_XmlNode.GetXmlNode(DotNetXmlNode);
+    END;
+
+    BEGIN
+    {
+      beterna KWE 07.05.19 - angelegt
+    }
+    END.
+  }
+}
+

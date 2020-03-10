@@ -1,0 +1,69 @@
+﻿OBJECT Codeunit 5407590 ColorFunctions_FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.04.19;
+    Time=15:42:43;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE RgbFromNavColorValue@5079201(NavColor_P@5079200 : Integer;VAR Red_P@5079201 : Integer;VAR Green_P@5079202 : Integer;VAR Blue_P@5079203 : Integer);
+    BEGIN
+      Red_P := 0;
+      Green_P := 0;
+      Blue_P := 0;
+
+      IF NavColor_P >= 256*256 THEN BEGIN
+        Blue_P := NavColor_P DIV (256*256);
+        NavColor_P := NavColor_P MOD (256*256);
+      END;
+      IF NavColor_P >= 256 THEN BEGIN
+        Green_P := NavColor_P DIV 256;
+        Red_P := NavColor_P MOD 256;
+      END ELSE
+        Red_P := NavColor_P;
+    END;
+
+    PROCEDURE RgbToNavColorValue@5079200(Red_P@5079200 : Integer;Green_P@5079201 : Integer;Blue_P@5079202 : Integer) : Integer;
+    BEGIN
+      EXIT(Red_P + Green_P*256 + Blue_P*256*256);
+    END;
+
+    PROCEDURE CreateImageFromColor@5079202(NavColor_P@5079200 : Integer;VAR Width_P@5079201 : Integer;VAR Height_P@5079202 : Integer;VAR OutStream_P@5079203 : OutStream);
+    VAR
+      DotNet_Image_LC@5079204 : Codeunit 5407560;
+      DotNet_ImageFormat_LC@5079210 : Codeunit 5407561;
+      DotNet_Graphics_LC@5079205 : Codeunit 5407562;
+      DotNet_Color_LC@5079209 : Codeunit 5407575;
+      Red_L@5079206 : Integer;
+      Green_L@5079207 : Integer;
+      Blue_L@5079208 : Integer;
+    BEGIN
+      IF NavColor_P > -1 THEN BEGIN
+        RgbFromNavColorValue(NavColor_P,Red_L,Green_L,Blue_L);
+
+        DotNet_Image_LC.FromBitmap(Width_P,Height_P);
+        DotNet_Graphics_LC.FromImage(DotNet_Image_LC);
+        DotNet_Color_LC.FromArgb(255,Red_L,Green_L,Blue_L);
+        DotNet_Graphics_LC.Clear(DotNet_Color_LC);
+        DotNet_ImageFormat_LC.Png;
+        DotNet_Image_LC.Save(OutStream_P,DotNet_ImageFormat_LC);
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna KWE 25.04.19 - Code-Isolierung: angelegt
+    }
+    END.
+  }
+}
+

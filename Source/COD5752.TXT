@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03;
+    Date=09.08.19;
+    Time=13:26:26;
+    Version List=NAVW114.03,FN7.03,WHS;
   }
   PROPERTIES
   {
@@ -62,7 +62,13 @@
     VAR
       WhseRqst@1001 : Record 5765;
       SourceDocSelection@1003 : Page 5793;
+      IsHandled@1002 : Boolean;
     BEGIN
+      // beterna CLI 09.08.19...
+      OnBeforeGetSingleOutboundDoc(WhseShptHeader,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      // ...beterna CLI 09.08.19
       CLEAR(GetSourceDocuments);
       WhseShptHeader.FIND;
 
@@ -511,6 +517,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeGetSingleOutboundDoc@41(VAR WarehouseShipmentHeader@1000 : Record 7320;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnCheckSalesHeaderOnAfterSetLineFilters@37(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
     BEGIN
     END;
@@ -521,6 +532,12 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS
+      beterna CLI 25.07.19 - Code-Isolierung: FN-Code ausgelagert
+                           - Event "OnBeforeGetSingleOutboundDoc_FN" eingefügt
+      beterna CLI 09.08.19 - Event OnBeforeGetSingleOutboundDoc_FN durch Standard-Event aus zukünftigem update ersetzt
+    }
     END.
   }
 }

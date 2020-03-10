@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5232551 Block Code-Isolierung Fct. 126
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.19;
+    Time=08:55:18;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

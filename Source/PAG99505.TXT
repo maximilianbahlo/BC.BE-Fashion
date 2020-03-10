@@ -1,0 +1,97 @@
+﻿OBJECT Page 99505 Random Profile
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.01.13;
+    Time=10:35:41;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table99503;
+    PageType=Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Random Profile;
+                                 ENU=Random Profile] }
+      { 14      ;2   ;Action    ;
+                      CaptionML=ENU=Co&mments;
+                      RunObject=Page 99512;
+                      RunPageLink=Table Name=CONST(Random Profile),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 18      ;1   ;ActionGroup;
+                      CaptionML=ENU=Functions }
+      { 22      ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Create Profile Lines;
+                                 ENU=Create Profile Lines];
+                      Image=ChangeToLines;
+                      OnAction=BEGIN
+                                 Rec.SETRECFILTER;
+                                 REPORT.RUNMODAL(REPORT::"Create Random Numbers",TRUE,TRUE,Rec);
+                               END;
+                                }
+      { 17      ;2   ;Action    ;
+                      CaptionML=ENU=Delete Profile Lines;
+                      Image=CancelAllLines;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(TEXt000,FALSE) THEN
+                                   ERROR(TEXT001);
+
+                                 RandomProfileLine.SETRANGE("Random Profile No.","No.");
+                                 RandomProfileLine.DELETEALL;
+                                 MESSAGE(text002);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=ENU=General }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No.";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr=Configured }
+
+    { 6   ;1   ;Part      ;
+                SubPageView=SORTING(Random Profile No.,User Profile No.,Type,Line No.);
+                SubPageLink=Random Profile No.=FIELD(No.);
+                PagePartID=Page99507;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      RandomProfileLine@1000 : Record 99504;
+      TEXt000@1001 : TextConst 'ENU=Delete all Random Profile Lines?';
+      TEXT001@1002 : TextConst 'ENU=The Random Profile Lines has not been deleted';
+      text002@1003 : TextConst 'ENU=All Random Profile Lines has successfully been deleted';
+
+    BEGIN
+    END.
+  }
+}
+

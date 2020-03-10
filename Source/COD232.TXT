@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
-    Time=12:00:00;
+    Date=09.08.19;
+    Time=14:49:49;
     Version List=NAVW114.01;
   }
   PROPERTIES
@@ -57,6 +57,8 @@
 
         CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post Batch",GenJnlLine);
 
+        OnAfterPostJournalBatch(GenJnlLine); // beterna SKe 09.08.2019 NAVW114.04 Event
+
         IF GLReg.GET("Line No.") THEN BEGIN
           IF GenJnlTemplate."Cust. Receipt Report ID" <> 0 THEN BEGIN
             CustLedgEntry.SETRANGE("Entry No.",GLReg."From Entry No.",GLReg."To Entry No.");
@@ -93,6 +95,12 @@
           "Line No." := 1;
         END;
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostJournalBatch@5(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+      // beterna SKe 09.08.2019 NAVW114.04 Event
     END;
 
     [Integration]

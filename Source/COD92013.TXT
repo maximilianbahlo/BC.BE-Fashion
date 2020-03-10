@@ -1,0 +1,44 @@
+﻿OBJECT Codeunit 92013 C_132250_LibraryTestInitialize
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.07.19;
+    Time=13:36:28;
+    Version List=FNTest;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,132250,OnAfterTestSuiteInitialize)]
+    LOCAL PROCEDURE OnAfterTestSuiteInitialize_FN@5079200(VAR Sender@5079200 : Codeunit 132250;CallerCodeunitID@5079201 : Integer);
+    VAR
+      FashionSetupMgt_LC@5079202 : Codeunit 5138672;
+    BEGIN
+      // FN Tests für CRONUS-Tests deaktivieren
+      FashionSetupMgt_LC.DisableFNChecksForTesting(Sender, CallerCodeunitID);
+    END;
+
+    [EventSubscriber(Codeunit,132250,OnTestInitialize)]
+    LOCAL PROCEDURE OnTestInitialize_FN@5079201(CallerCodeunitID@5079200 : Integer);
+    VAR
+      FashionSetupMgt_LC@5079201 : Codeunit 5138672;
+      Sender_LC@5079202 : Codeunit 132250;
+    BEGIN
+      // FN Tests für CRONUS-Tests deaktivieren - für div. Test-CODS ist OnAfterTestSuiteInitialize() zu spät, da bspw. vorher Lagerorte angelegt werden
+      FashionSetupMgt_LC.DisableFNChecksForTesting(Sender_LC, CallerCodeunitID);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 27.05.2019 - erstellt.
+    }
+    END.
+  }
+}
+

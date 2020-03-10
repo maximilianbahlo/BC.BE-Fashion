@@ -1,0 +1,166 @@
+﻿OBJECT Table 5138657 Scenario Dimension
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               ScenarioDimLine_LT@1117300000 : Record 5138658;
+             BEGIN
+               IF Dateline THEN      //### Datumsdimension darf nicht gelöscht werden
+                 ERROR(Text001);
+               ScenarioDimLine_LT.RESET;
+               ScenarioDimLine_LT.SETRANGE("Scenario Code", "Scenario Code");
+               ScenarioDimLine_LT.SETRANGE("Dimension Code", Code);
+               ScenarioDimLine_LT.DELETEALL();
+             END;
+
+    CaptionML=[DEU=Szenariodimension;
+               ENU=Scenario Dimension];
+    LookupPageID=Page5138655;
+    DrillDownPageID=Page5138655;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Scenario Code       ;Code20        ;TableRelation=Scenario.Code;
+                                                   CaptionML=[DEU=Szenario Code;
+                                                              ENU=Scenario Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Code                ;Code20        ;TableRelation="Planning Level" WHERE (Activated=CONST(Yes));
+                                                   OnValidate=VAR
+                                                                PlanLevel_LT@1117300000 : Record 5138641;
+                                                              BEGIN
+                                                                IF PlanLevel_LT.GET(Code) THEN BEGIN
+                                                                  Description := PlanLevel_LT."Index Description";
+                                                                  "Table No." := PlanLevel_LT."Index Table No.";
+                                                                  CreateDimensionLines(Rec);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes;
+                                                   Description=siehe Planning Level }
+    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Table No.           ;Integer       ;CaptionML=[DEU=Tabellennummer;
+                                                              ENU=Table No.] }
+    { 5   ;   ;Lines               ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Scenario Dimension Line" WHERE (Scenario Code=FIELD(Scenario Code),
+                                                                                                      Dimension Code=FIELD(Code),
+                                                                                                      Active=CONST(Yes)));
+                                                   OnLookup=VAR
+                                                              ScenarioDimLine_LT@1117300000 : Record 5138658;
+                                                            BEGIN
+                                                              ScenarioDimLine_LT.FILTERGROUP := 2;
+                                                              ScenarioDimLine_LT.RESET;
+                                                              ScenarioDimLine_LT.SETRANGE("Scenario Code", "Scenario Code");
+                                                              ScenarioDimLine_LT.SETRANGE("Dimension Code", Code);
+                                                              PAGE.RUNMODAL(0, ScenarioDimLine_LT);
+                                                              ScenarioDimLine_LT.FILTERGROUP := 0;
+                                                            END;
+
+                                                   CaptionML=[DEU=Zeilen;
+                                                              ENU=Lines];
+                                                   Editable=No }
+    { 6   ;   ;Dateline            ;Boolean       ;CaptionML=[DEU=Datumszeile;
+                                                              ENU=Dateline] }
+  }
+  KEYS
+  {
+    {    ;Scenario Code,Code                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300000 : TextConst 'DEU=Löschen der Datumsdimension nicht erlaubt!;ENU=Deleting date dimension is not allowed!';
+      Text002@1117300001 : TextConst 'DEU=Dimension %1 ist bereits vorhanden!;ENU=Dimension %1 allready exist!';
+
+    PROCEDURE CreateDimensionLines@1117300000(ScenarioDim_PT@1117300000 : Record 5138657);
+    VAR
+      WGDim_LT@1117300009 : Record 5138657;
+      MainWGDim_LT@1117300008 : Record 5138657;
+      DivDim_LT@1117300007 : Record 5138657;
+      ScenarioDimLine_LT@1117300001 : Record 5138658;
+      PlanLevel_LT@1117300003 : Record 5138641;
+      Location_LT@1117300006 : Record 14;
+      RR_L@1117300002 : RecordRef;
+      FR_L@1117300004 : FieldRef;
+      InsertLine_L@1117300005 : Boolean;
+      SortingNo_L@1117300010 : Integer;
+    BEGIN
+      //### bei Verwendung von WG/HWG/Abteilung sicherstellen, daß nur eine der 3 Dimensionen enthalten ist:
+      CASE "Table No." OF
+        5722, 5079224, 5079281 :
+          BEGIN
+            WGDim_LT.RESET;
+            WGDim_LT.SETRANGE("Scenario Code", "Scenario Code");
+            WGDim_LT.SETRANGE("Table No.", 5722);
+            MainWGDim_LT.RESET;
+            MainWGDim_LT.SETRANGE("Scenario Code", "Scenario Code");
+            MainWGDim_LT.SETRANGE("Table No.", 5079281);
+            DivDim_LT.RESET;
+            DivDim_LT.SETRANGE("Scenario Code", "Scenario Code");
+            DivDim_LT.SETRANGE("Table No.", 5079224);
+            IF WGDim_LT.FINDFIRST THEN BEGIN
+              ERROR(Text002, WGDim_LT.Code);
+            END;
+            IF MainWGDim_LT.FINDFIRST THEN BEGIN
+              ERROR(Text002, MainWGDim_LT.Code);
+            END;
+            IF DivDim_LT.FINDFIRST THEN BEGIN
+              ERROR(Text002, DivDim_LT.Code);
+            END;
+          END;
+      END;
+
+
+      RR_L.OPEN(ScenarioDim_PT."Table No.");
+      IF RR_L.FIND('-') THEN BEGIN
+        PlanLevel_LT.GET(ScenarioDim_PT.Code);    //### hier stehen die Feldnummern (PK, Beschr.) drin
+
+        ScenarioDimLine_LT.INIT;
+        ScenarioDimLine_LT."Scenario Code" := ScenarioDim_PT."Scenario Code";
+        ScenarioDimLine_LT."Dimension Code" := ScenarioDim_PT.Code;
+        SortingNo_L := 0;
+        REPEAT
+          //### Code
+          FR_L := RR_L.FIELD(PlanLevel_LT."Primary Key Field No.");
+          ScenarioDimLine_LT.Code := FR_L.VALUE;
+          //### Beschreibung
+          FR_L := RR_L.FIELD(PlanLevel_LT."Description Field No.");
+          ScenarioDimLine_LT.Description := FR_L.VALUE;
+
+          ScenarioDimLine_LT.Active := TRUE;
+          InsertLine_L := TRUE;
+
+          //### inaktive Filialen nicht verwenden:
+          IF (ScenarioDim_PT."Table No." = 14) THEN BEGIN
+            IF Location_LT.GET(ScenarioDimLine_LT.Code) THEN BEGIN
+              InsertLine_L := Location_LT.Active;
+            END;
+          END;
+
+          ScenarioDimLine_LT.Weight := 10;       //### Standardgewichtung
+
+          IF InsertLine_L THEN BEGIN
+            SortingNo_L += 1;
+            ScenarioDimLine_LT."Sorting No." := SortingNo_L;
+            ScenarioDimLine_LT.INSERT;
+          END;
+        UNTIL RR_L.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

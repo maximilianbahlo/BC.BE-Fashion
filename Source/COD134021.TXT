@@ -1,0 +1,1113 @@
+﻿OBJECT Codeunit 134021 ERM Unrealized VAT With FCY
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 21=rimd,
+                TableData 25=rimd;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Application] [Unrealized VAT] [FCY]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PurchHeader2@1014 : Record 38;
+      SalesHeader2@1006 : Record 36;
+      Assert@1005 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryERM@1002 : Codeunit 131300;
+      LibraryPurchase@1012 : Codeunit 130512;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryUtility@1003 : Codeunit 131000;
+      LibraryRandom@1004 : Codeunit 130440;
+      IsInitialized@1000 : Boolean;
+      OptionTypeError@1007 : TextConst 'ENU=Option type is not supported by test helper function.';
+      AmountError@1008 : TextConst 'ENU=Amount in the %1 No. %2 is incorrect.';
+      PaidOption@1010 : 'Full,OneThird';
+      RateChangeOption@1009 : 'Increase,Decrease';
+      SecondCurrencyOption@1011 : 'Same,Different,LCY';
+      DocumentOption@1013 : 'Sales,Purchase';
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Unrealized VAT With FCY");
+      IF IsInitialized THEN
+        EXIT;
+
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Unrealized VAT With FCY");
+      SetUnrealizedVATTypeToBlank;
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Unrealized VAT With FCY");
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceFullPaymentSameFCY@1();
+    BEGIN
+      SalesDocGenJournal(SalesHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoicePartialPaymentSameFCY@7();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoFullRefundSameFCY@32();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoPartialRefundSameFCY@31();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceFullPaymentDiffFCY@50();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoicePartialPaymentDiffFCY@49();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoFullRefundDiffFCY@45();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoPartialRefundDiffFCY@43();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceFullPaymentFCYLCY@75();
+    BEGIN
+      SalesDocGenJournal(SalesHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::LCY);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoicePartialPaymentFCYLCY@74();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::LCY);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoFullRefundFCYLCY@71();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::LCY);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoPartialRefundFCYLCY@70();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::LCY);
+    END;
+
+    [Test]
+    PROCEDURE SalesFullPaymentInvoiceSameFCY@15();
+    BEGIN
+      SalesGenJournalDocSameFCY(SalesHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Increase);
+    END;
+
+    [Test]
+    PROCEDURE SalesPartialPaymentInvoiceSameFCY@63();
+    BEGIN
+      SalesGenJournalDocSameFCY(SalesHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoicePartialPaymentSameFCYRemaining@85();
+    BEGIN
+      SalesDocGenJournalRemaining(
+        SalesHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoPartialPaymentSameFCYRemaining@104();
+    BEGIN
+      SalesDocGenJournalRemaining(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoicePartialPaymentDiffFCYRemaining@110();
+    BEGIN
+      SalesDocGenJournalRemaining(
+        SalesHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoPartialPaymentDiffFCYRemaining@108();
+    BEGIN
+      SalesDocGenJournalRemaining(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceFullPaymentSameFCYDecrease@144();
+    BEGIN
+      SalesDocGenJournal(SalesHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Decrease,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoicePartialPaymentSameFCYDecrease@143();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Decrease,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoFullRefundSameFCYDecrease@140();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::Full,RateChangeOption::Decrease,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE SalesCrMemoPartialRefundSameFCYDecrease@139();
+    BEGIN
+      SalesDocGenJournal(
+        SalesHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Decrease,SecondCurrencyOption::Same);
+    END;
+
+    LOCAL PROCEDURE SalesDocGenJournal@44(DocumentType@1014 : Option;Paid@1013 : Option;RateChange@1016 : Option;SecondCurrency@1017 : Option);
+    VAR
+      SalesHeader@1000 : Record 36;
+      VATPostingSetup@1002 : Record 325;
+      GenJournalLine@1003 : Record 81;
+      CurrencyCode@1001 : Code[10];
+      PostedDocumentNo@1004 : Code[20];
+      FCYAmount@1005 : Decimal;
+      ExpectedAmount@1006 : Decimal;
+      CurrencyCode2@1008 : Code[10];
+      AmountToPost@1009 : Decimal;
+      PaymentDate@1007 : Date;
+      PartialPaymentFactor@1010 : Integer;
+      ExchangeRateSign@1012 : Integer;
+      TransactionNo@1011 : Integer;
+    BEGIN
+      Initialize;
+
+      // Setup
+      ExchangeRateSign := ConvertRateChangeOption(RateChange);
+      PartialPaymentFactor := ConvertPaidOption(Paid);
+
+      CreateCurrencies(CurrencyCode,CurrencyCode2,ExchangeRateSign,SecondCurrency);
+      SetupUnrealizedVAT(VATPostingSetup);
+      FCYAmount := CreateSalesDoc(SalesHeader,DocumentType,CurrencyCode,VATPostingSetup,WORKDATE);
+      PostedDocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      CalculateValuesForPayment(AmountToPost,PaymentDate,FCYAmount,CurrencyCode,CurrencyCode2,SecondCurrency);
+
+      // Exercise
+      CreateAndPostGenJournalLine(
+        GenJournalLine,SalesHeader."Document Type",GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",
+        CurrencyCode2,AmountToPost / PartialPaymentFactor,PaymentDate,DocumentOption::Sales);
+      TransactionNo := GetNextTransactionNo;
+      ApplyAndPostCustomerEntry(
+        PostedDocumentNo,SalesHeader."Document Type",GenJournalLine."Document No.",GenJournalLine."Document Type");
+
+      // Verify
+      ExpectedAmount :=
+        CalculateRealizedVATEntryAmount(
+          VATPostingSetup."VAT %",FCYAmount,CurrencyCode,WORKDATE,PartialPaymentFactor,SalesHeader."Document Type",
+          DocumentOption::Sales);
+      VerifyEntriesSales(ExpectedAmount,VATPostingSetup,TransactionNo);
+
+      // Tear Down
+      TearDownUnrealizedVAT(VATPostingSetup);
+    END;
+
+    LOCAL PROCEDURE SalesGenJournalDocSameFCY@13(DocumentType@1010 : Option;Paid@1009 : Option;RateChange@1008 : Option);
+    VAR
+      SalesHeader@1000 : Record 36;
+      VATPostingSetup@1002 : Record 325;
+      GenJournalLine@1003 : Record 81;
+      CurrencyCode@1001 : Code[10];
+      PostedDocumentNo@1004 : Code[20];
+      FCYAmount@1005 : Decimal;
+      ExpectedAmount@1006 : Decimal;
+      DocDate@1007 : Date;
+      PartialPaymentFactor@1013 : Integer;
+      ExchangeRateSign@1012 : Integer;
+      TransactionNo@1014 : Integer;
+    BEGIN
+      Initialize;
+
+      // Setup
+      ExchangeRateSign := ConvertRateChangeOption(RateChange);
+      PartialPaymentFactor := ConvertPaidOption(Paid);
+
+      CurrencyCode := CreateCurrencyWithExchangeRates(ExchangeRateSign);
+      SetupUnrealizedVAT(VATPostingSetup);
+      DocDate := RandomFutureDate(WORKDATE);
+      FCYAmount := CreateSalesDoc(SalesHeader,DocumentType,CurrencyCode,VATPostingSetup,DocDate);
+      CreateAndPostGenJournalLine(
+        GenJournalLine,SalesHeader."Document Type",GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",
+        CurrencyCode,FCYAmount / PartialPaymentFactor,WORKDATE,DocumentOption::Sales);
+      // Exercise
+      PostedDocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      TransactionNo := GetNextTransactionNo;
+      ApplyAndPostCustomerEntry(
+        PostedDocumentNo,SalesHeader."Document Type",GenJournalLine."Document No.",GenJournalLine."Document Type");
+
+      // Verify
+      ExpectedAmount :=
+        CalculateRealizedVATEntryAmount(
+          VATPostingSetup."VAT %",FCYAmount,CurrencyCode,DocDate,PartialPaymentFactor,SalesHeader."Document Type",
+          DocumentOption::Sales);
+      VerifyEntriesSales(ExpectedAmount,VATPostingSetup,TransactionNo);
+
+      // Tear Down
+      TearDownUnrealizedVAT(VATPostingSetup);
+    END;
+
+    LOCAL PROCEDURE SalesDocGenJournalRemaining@82(DocumentType@1014 : Option;Paid@1013 : Option;RateChange@1016 : Option;SecondCurrency@1017 : Option);
+    VAR
+      SalesHeader@1000 : Record 36;
+      VATPostingSetup@1002 : Record 325;
+      GenJournalLine@1003 : Record 81;
+      CurrencyCode@1001 : Code[10];
+      PostedDocumentNo@1004 : Code[20];
+      FCYAmount@1005 : Decimal;
+      ExpectedAmount@1006 : Decimal;
+      CurrencyCode2@1008 : Code[10];
+      AmountToPost@1009 : Decimal;
+      PaymentDate@1007 : Date;
+      PartialPaymentAmount@1050 : Decimal;
+      PartialPaymentFactor@1010 : Integer;
+      ExchangeRateSign@1012 : Integer;
+      TransactionNo@1011 : Integer;
+    BEGIN
+      Initialize;
+
+      // Setup
+      ExchangeRateSign := ConvertRateChangeOption(RateChange);
+      PartialPaymentFactor := ConvertPaidOption(Paid);
+
+      CreateCurrencies(CurrencyCode,CurrencyCode2,ExchangeRateSign,SecondCurrency);
+      SetupUnrealizedVAT(VATPostingSetup);
+      FCYAmount := CreateSalesDoc(SalesHeader,DocumentType,CurrencyCode,VATPostingSetup,WORKDATE);
+      PostedDocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      CalculateValuesForPayment(AmountToPost,PaymentDate,FCYAmount,CurrencyCode,CurrencyCode2,SecondCurrency);
+
+      // Exercise
+      PartialPaymentAmount := AmountToPost / PartialPaymentFactor;
+      CreateAndPostGenJournalLine(
+        GenJournalLine,SalesHeader."Document Type",GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",
+        CurrencyCode2,PartialPaymentAmount,PaymentDate,DocumentOption::Sales);
+      ApplyAndPostCustomerEntry(
+        PostedDocumentNo,SalesHeader."Document Type",GenJournalLine."Document No.",GenJournalLine."Document Type");
+      CreateAndPostGenJournalLine(
+        GenJournalLine,SalesHeader."Document Type",GenJournalLine."Account Type"::Customer,SalesHeader."Sell-to Customer No.",
+        CurrencyCode2,AmountToPost - PartialPaymentAmount,PaymentDate,DocumentOption::Sales);
+      TransactionNo := GetNextTransactionNo;
+      ApplyAndPostCustomerEntry(
+        PostedDocumentNo,SalesHeader."Document Type",GenJournalLine."Document No.",GenJournalLine."Document Type");
+
+      // Verify
+      ExpectedAmount :=
+        CalculateRealizedRemainingVATEntryAmount(
+          VATPostingSetup."VAT %",FCYAmount,CurrencyCode,WORKDATE,PartialPaymentFactor,SalesHeader."Document Type",
+          DocumentOption::Sales);
+      VerifyEntriesSales(ExpectedAmount,VATPostingSetup,TransactionNo);
+
+      // Tear Down
+      TearDownUnrealizedVAT(VATPostingSetup);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceFullPaymentSameFCY@157();
+    BEGIN
+      PurchDocGenJournal(PurchHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoicePartialPaymentSameFCY@156();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoFullRefundSameFCY@153();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoPartialRefundSameFCY@152();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceFullPaymentDiffFCY@149();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoicePartialPaymentDiffFCY@148();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoFullRefundDiffFCY@145();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoPartialRefundDiffFCY@136();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceFullPaymentFCYLCY@133();
+    BEGIN
+      PurchDocGenJournal(PurchHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::LCY);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoicePartialPaymentFCYLCY@132();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::LCY);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoFullRefundFCYLCY@121();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::Full,RateChangeOption::Increase,SecondCurrencyOption::LCY);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoPartialRefundFCYLCY@120();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::LCY);
+    END;
+
+    [Test]
+    PROCEDURE PurchFullPaymentInvoiceSameFCY@117();
+    BEGIN
+      PurchGenJournalDocSameFCY(PurchHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Increase);
+    END;
+
+    [Test]
+    PROCEDURE PurchPartialPaymentInvoiceSameFCY@115();
+    BEGIN
+      PurchGenJournalDocSameFCY(PurchHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoicePartialPaymentSameFCYRemaining@111();
+    BEGIN
+      PurchDocGenJournalRemaining(
+        PurchHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoPartialPaymentSameFCYRemaining@102();
+    BEGIN
+      PurchDocGenJournalRemaining(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoicePartialPaymentDiffFCYRemaining@100();
+    BEGIN
+      PurchDocGenJournalRemaining(
+        PurchHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoPartialPaymentDiffFCYRemaining@96();
+    BEGIN
+      PurchDocGenJournalRemaining(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Increase,SecondCurrencyOption::Different);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceFullPaymentSameFCYDecrease@86();
+    BEGIN
+      PurchDocGenJournal(PurchHeader2."Document Type"::Invoice,PaidOption::Full,RateChangeOption::Decrease,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoicePartialPaymentSameFCYDecrease@84();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::Invoice,PaidOption::OneThird,RateChangeOption::Decrease,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoFullRefundSameFCYDecrease@80();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::Full,RateChangeOption::Decrease,SecondCurrencyOption::Same);
+    END;
+
+    [Test]
+    PROCEDURE PurchCrMemoPartialRefundSameFCYDecrease@79();
+    BEGIN
+      PurchDocGenJournal(
+        PurchHeader2."Document Type"::"Credit Memo",PaidOption::OneThird,RateChangeOption::Decrease,SecondCurrencyOption::Same);
+    END;
+
+    LOCAL PROCEDURE PurchDocGenJournal@67(DocumentType@1014 : Option;Paid@1013 : Option;RateChange@1016 : Option;SecondCurrency@1017 : Option);
+    VAR
+      PurchHeader@1000 : Record 38;
+      VATPostingSetup@1002 : Record 325;
+      GenJournalLine@1003 : Record 81;
+      CurrencyCode@1001 : Code[10];
+      PostedDocumentNo@1004 : Code[20];
+      FCYAmount@1005 : Decimal;
+      ExpectedAmount@1006 : Decimal;
+      CurrencyCode2@1008 : Code[10];
+      AmountToPost@1009 : Decimal;
+      PaymentDate@1007 : Date;
+      PartialPaymentFactor@1010 : Integer;
+      ExchangeRateSign@1012 : Integer;
+      TransactionNo@1011 : Integer;
+    BEGIN
+      Initialize;
+
+      // Setup
+      ExchangeRateSign := ConvertRateChangeOption(RateChange);
+      PartialPaymentFactor := ConvertPaidOption(Paid);
+
+      CreateCurrencies(CurrencyCode,CurrencyCode2,ExchangeRateSign,SecondCurrency);
+      SetupUnrealizedVAT(VATPostingSetup);
+      FCYAmount := CreatePurchDoc(PurchHeader,DocumentType,CurrencyCode,VATPostingSetup,WORKDATE);
+      PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+      CalculateValuesForPayment(AmountToPost,PaymentDate,FCYAmount,CurrencyCode,CurrencyCode2,SecondCurrency);
+
+      // Exercise
+      CreateAndPostGenJournalLine(
+        GenJournalLine,PurchHeader."Document Type",GenJournalLine."Account Type"::Vendor,PurchHeader."Buy-from Vendor No.",
+        CurrencyCode2,AmountToPost / PartialPaymentFactor,PaymentDate,DocumentOption::Purchase);
+      TransactionNo := GetNextTransactionNo;
+      ApplyAndPostVendorEntry(
+        PostedDocumentNo,PurchHeader."Document Type",GenJournalLine."Document No.",GenJournalLine."Document Type");
+
+      // Verify
+      ExpectedAmount :=
+        CalculateRealizedVATEntryAmount(
+          VATPostingSetup."VAT %",FCYAmount,CurrencyCode,WORKDATE,PartialPaymentFactor,PurchHeader."Document Type",
+          DocumentOption::Purchase);
+      VerifyEntriesPurch(ExpectedAmount,VATPostingSetup,TransactionNo);
+
+      // Tear Down
+      TearDownUnrealizedVAT(VATPostingSetup);
+    END;
+
+    LOCAL PROCEDURE PurchGenJournalDocSameFCY@66(DocumentType@1010 : Option;Paid@1009 : Option;RateChange@1008 : Option);
+    VAR
+      PurchHeader@1000 : Record 38;
+      VATPostingSetup@1002 : Record 325;
+      GenJournalLine@1003 : Record 81;
+      CurrencyCode@1001 : Code[10];
+      PostedDocumentNo@1004 : Code[20];
+      FCYAmount@1005 : Decimal;
+      ExpectedAmount@1006 : Decimal;
+      DocDate@1007 : Date;
+      PartialPaymentFactor@1013 : Integer;
+      ExchangeRateSign@1012 : Integer;
+      TransactionNo@1014 : Integer;
+    BEGIN
+      Initialize;
+
+      // Setup
+      ExchangeRateSign := ConvertRateChangeOption(RateChange);
+      PartialPaymentFactor := ConvertPaidOption(Paid);
+
+      CurrencyCode := CreateCurrencyWithExchangeRates(ExchangeRateSign);
+      SetupUnrealizedVAT(VATPostingSetup);
+      DocDate := RandomFutureDate(WORKDATE);
+      FCYAmount := CreatePurchDoc(PurchHeader,DocumentType,CurrencyCode,VATPostingSetup,DocDate);
+      CreateAndPostGenJournalLine(
+        GenJournalLine,PurchHeader."Document Type",GenJournalLine."Account Type"::Vendor,PurchHeader."Buy-from Vendor No.",
+        CurrencyCode,FCYAmount / PartialPaymentFactor,WORKDATE,DocumentOption::Purchase);
+
+      // Exercise
+      PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+      TransactionNo := GetNextTransactionNo;
+      ApplyAndPostVendorEntry(
+        PostedDocumentNo,PurchHeader."Document Type",GenJournalLine."Document No.",GenJournalLine."Document Type");
+
+      // Verify
+      ExpectedAmount :=
+        CalculateRealizedVATEntryAmount(
+          VATPostingSetup."VAT %",FCYAmount,CurrencyCode,DocDate,PartialPaymentFactor,PurchHeader."Document Type",
+          DocumentOption::Purchase);
+      VerifyEntriesPurch(ExpectedAmount,VATPostingSetup,TransactionNo);
+
+      // Tear Down
+      TearDownUnrealizedVAT(VATPostingSetup);
+    END;
+
+    LOCAL PROCEDURE PurchDocGenJournalRemaining@64(DocumentType@1014 : Option;Paid@1013 : Option;RateChange@1016 : Option;SecondCurrency@1017 : Option);
+    VAR
+      PurchHeader@1000 : Record 38;
+      VATPostingSetup@1002 : Record 325;
+      GenJournalLine@1003 : Record 81;
+      CurrencyCode@1001 : Code[10];
+      PostedDocumentNo@1004 : Code[20];
+      FCYAmount@1005 : Decimal;
+      ExpectedAmount@1006 : Decimal;
+      CurrencyCode2@1008 : Code[10];
+      AmountToPost@1009 : Decimal;
+      PaymentDate@1007 : Date;
+      PartialPaymentAmount@1050 : Decimal;
+      PartialPaymentFactor@1010 : Integer;
+      ExchangeRateSign@1012 : Integer;
+      TransactionNo@1011 : Integer;
+    BEGIN
+      Initialize;
+
+      // Setup
+      ExchangeRateSign := ConvertRateChangeOption(RateChange);
+      PartialPaymentFactor := ConvertPaidOption(Paid);
+
+      CreateCurrencies(CurrencyCode,CurrencyCode2,ExchangeRateSign,SecondCurrency);
+      SetupUnrealizedVAT(VATPostingSetup);
+      FCYAmount := CreatePurchDoc(PurchHeader,DocumentType,CurrencyCode,VATPostingSetup,WORKDATE);
+      PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+      CalculateValuesForPayment(AmountToPost,PaymentDate,FCYAmount,CurrencyCode,CurrencyCode2,SecondCurrency);
+
+      // Exercise
+      PartialPaymentAmount := AmountToPost / PartialPaymentFactor;
+      CreateAndPostGenJournalLine(
+        GenJournalLine,PurchHeader."Document Type",GenJournalLine."Account Type"::Vendor,PurchHeader."Buy-from Vendor No.",
+        CurrencyCode2,PartialPaymentAmount,PaymentDate,DocumentOption::Purchase);
+      ApplyAndPostVendorEntry(
+        PostedDocumentNo,PurchHeader."Document Type",GenJournalLine."Document No.",GenJournalLine."Document Type");
+      CreateAndPostGenJournalLine(
+        GenJournalLine,PurchHeader."Document Type",GenJournalLine."Account Type"::Vendor,PurchHeader."Buy-from Vendor No.",
+        CurrencyCode2,AmountToPost - PartialPaymentAmount,PaymentDate,DocumentOption::Purchase);
+      TransactionNo := GetNextTransactionNo;
+      ApplyAndPostVendorEntry(
+        PostedDocumentNo,PurchHeader."Document Type",GenJournalLine."Document No.",GenJournalLine."Document Type");
+
+      // Verify
+      ExpectedAmount :=
+        CalculateRealizedRemainingVATEntryAmount(
+          VATPostingSetup."VAT %",FCYAmount,CurrencyCode,WORKDATE,PartialPaymentFactor,PurchHeader."Document Type",
+          DocumentOption::Purchase);
+      VerifyEntriesPurch(ExpectedAmount,VATPostingSetup,TransactionNo);
+
+      // Tear Down
+      TearDownUnrealizedVAT(VATPostingSetup);
+    END;
+
+    LOCAL PROCEDURE ApplyAndPostCustomerEntry@11(PostedDocumentNo@1001 : Code[20];PostedDocumentType@1004 : Option;PostedDocumentNo2@1006 : Code[20];PostedDocumentType2@1002 : Option);
+    VAR
+      CustLedgerEntry@1003 : Record 21;
+      CustLedgerEntry2@1000 : Record 21;
+    BEGIN
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,PostedDocumentType2,PostedDocumentNo2);
+      CustLedgerEntry.CALCFIELDS(Amount);
+      LibraryERM.SetApplyCustomerEntry(CustLedgerEntry,CustLedgerEntry.Amount);
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry2,PostedDocumentType,PostedDocumentNo);
+      CustLedgerEntry2.CALCFIELDS("Remaining Amount");
+      CustLedgerEntry2.VALIDATE("Amount to Apply",CustLedgerEntry2."Remaining Amount");
+      CustLedgerEntry2.MODIFY(TRUE);
+      LibraryERM.SetAppliestoIdCustomer(CustLedgerEntry2);
+      LibraryERM.PostCustLedgerApplication(CustLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE ApplyAndPostVendorEntry@9(PostedDocumentNo@1001 : Code[20];PostedDocumentType@1004 : Option;PostedDocumentNo2@1006 : Code[20];PostedDocumentType2@1002 : Option);
+    VAR
+      VendorLedgerEntry@1003 : Record 25;
+      VendorLedgerEntry2@1000 : Record 25;
+    BEGIN
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,PostedDocumentType2,PostedDocumentNo2);
+      VendorLedgerEntry.CALCFIELDS(Amount);
+      LibraryERM.SetApplyVendorEntry(VendorLedgerEntry,VendorLedgerEntry.Amount);
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry2,PostedDocumentType,PostedDocumentNo);
+      VendorLedgerEntry2.CALCFIELDS("Remaining Amount");
+      VendorLedgerEntry2.VALIDATE("Amount to Apply",VendorLedgerEntry2."Remaining Amount");
+      VendorLedgerEntry2.MODIFY(TRUE);
+      LibraryERM.SetAppliestoIdVendor(VendorLedgerEntry2);
+      LibraryERM.PostVendLedgerApplication(VendorLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE CalculateFCYAmountExclVAT@19(FCYAmountInclVAT@1003 : Decimal;VATPercentage@1000 : Decimal) : Decimal;
+    BEGIN
+      EXIT(ROUND(FCYAmountInclVAT * 100 / (100 + VATPercentage),LibraryERM.GetAmountRoundingPrecision));
+    END;
+
+    LOCAL PROCEDURE CalculateRealizedRemainingVATEntryAmount@99(VATPercentage@1001 : Decimal;FCYAmount@1000 : Decimal;CurrencyCode@1003 : Code[10];Date@1005 : Date;PartialPaymentFactor@1012 : Decimal;ApplyToDocumentType@1002 : Option;Document@1009 : Option) ExpectedAmount : Decimal;
+    VAR
+      LCYAmountExclVAT@1008 : Decimal;
+      FCYAmountExclVAT@1006 : Decimal;
+      LCYAmount@1004 : Decimal;
+      FirstPaymentAmount@1007 : Decimal;
+    BEGIN
+      FCYAmountExclVAT := CalculateFCYAmountExclVAT(FCYAmount,VATPercentage);
+      LCYAmountExclVAT := ConvertCurrencyWithRounding(FCYAmountExclVAT,CurrencyCode,'',Date);
+      LCYAmount := ConvertCurrencyWithRounding(FCYAmount,CurrencyCode,'',Date);
+      FirstPaymentAmount := ROUND((LCYAmount - LCYAmountExclVAT) / PartialPaymentFactor,LibraryERM.GetAmountRoundingPrecision);
+      ExpectedAmount := LCYAmount - LCYAmountExclVAT - FirstPaymentAmount;
+      ExpectedAmount := -1 * ModifySign(ApplyToDocumentType,ExpectedAmount,Document);
+    END;
+
+    LOCAL PROCEDURE CalculateRealizedVATEntryAmount@6(VATPercentage@1001 : Decimal;FCYAmount@1000 : Decimal;CurrencyCode@1003 : Code[10];Date@1005 : Date;PartialPaymentFactor@1012 : Decimal;ApplyToDocumentType@1002 : Option;Document@1007 : Option) ExpectedAmount : Decimal;
+    VAR
+      LCYAmountExclVAT@1008 : Decimal;
+      FCYAmountExclVAT@1006 : Decimal;
+      LCYAmount@1004 : Decimal;
+    BEGIN
+      FCYAmountExclVAT := CalculateFCYAmountExclVAT(FCYAmount,VATPercentage);
+      LCYAmountExclVAT := ConvertCurrencyWithRounding(FCYAmountExclVAT,CurrencyCode,'',Date);
+      LCYAmount := ConvertCurrencyWithRounding(FCYAmount,CurrencyCode,'',Date);
+      ExpectedAmount := ROUND((LCYAmount - LCYAmountExclVAT) / PartialPaymentFactor,LibraryERM.GetAmountRoundingPrecision);
+      ExpectedAmount := -1 * ModifySign(ApplyToDocumentType,ExpectedAmount,Document);
+    END;
+
+    LOCAL PROCEDURE CalculateValuesForPayment@201(VAR AmountToPost@1005 : Decimal;VAR PaymentDate@1006 : Date;FCYAmount@1000 : Decimal;CurrencyCode@1001 : Code[10];CurrencyCode2@1002 : Code[10];SecondCurrency@1004 : Option);
+    BEGIN
+      PaymentDate := RandomFutureDate(WORKDATE);
+      AmountToPost := ConvertAmount(FCYAmount,CurrencyCode,CurrencyCode2,PaymentDate,SecondCurrency);
+    END;
+
+    LOCAL PROCEDURE ConvertAmount@53(FCYAmount@1000 : Decimal;CurrencyCode@1001 : Code[10];CurrencyCode2@1002 : Code[10];Date@1003 : Date;SecondCurrency@1004 : Option) : Decimal;
+    BEGIN
+      CASE SecondCurrency OF
+        SecondCurrencyOption::Same:
+          EXIT(FCYAmount);
+        SecondCurrencyOption::LCY,SecondCurrencyOption::Different:
+          EXIT(ConvertCurrencyWithRounding(FCYAmount,CurrencyCode,CurrencyCode2,Date));
+        ELSE
+          ERROR(OptionTypeError);
+      END;
+    END;
+
+    LOCAL PROCEDURE ConvertCurrencyWithRounding@206(FCYAmount@1000 : Decimal;CurrencyCode@1001 : Code[10];CurrencyCode2@1002 : Code[10];Date@1003 : Date) NewAmount : Decimal;
+    VAR
+      Currency@1004 : Record 4;
+    BEGIN
+      NewAmount := LibraryERM.ConvertCurrency(FCYAmount,CurrencyCode,CurrencyCode2,Date);
+      IF CurrencyCode2 = '' THEN
+        NewAmount := ROUND(NewAmount,LibraryERM.GetAmountRoundingPrecision)
+      ELSE BEGIN
+        Currency.GET(CurrencyCode2);
+        NewAmount := ROUND(NewAmount,Currency."Amount Rounding Precision");
+      END;
+    END;
+
+    LOCAL PROCEDURE ConvertPaidOption@33(Paid@1000 : Option) : Integer;
+    BEGIN
+      CASE Paid OF
+        PaidOption::Full:
+          EXIT(1);
+        PaidOption::OneThird:
+          EXIT(3);
+        ELSE
+          ERROR(OptionTypeError);
+      END;
+    END;
+
+    LOCAL PROCEDURE ConvertRateChangeOption@36(RateChange@1000 : Option) : Integer;
+    BEGIN
+      CASE RateChange OF
+        RateChangeOption::Increase:
+          EXIT(1);
+        RateChangeOption::Decrease:
+          EXIT(-1);
+        ELSE
+          ERROR(OptionTypeError);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateAndPostGenJournalLine@3(VAR GenJournalLine@1002 : Record 81;ApplyToDocumentType@1005 : Option;AccountType@1007 : Option;AccountNo@1006 : Code[20];CurrencyCode@1003 : Code[10];Amount@1004 : Decimal;PostingDate@1008 : Date;Document@1000 : Option);
+    VAR
+      GenJournalBatch@1001 : Record 232;
+    BEGIN
+      SelectGenJournalBatch(GenJournalBatch);
+
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GetApplyingDocumentType(ApplyToDocumentType),
+        AccountType,AccountNo,ModifySign(ApplyToDocumentType,Amount,Document));
+      GenJournalLine.VALIDATE("Posting Date",PostingDate);
+      GenJournalLine.VALIDATE("Currency Code",CurrencyCode);
+      GenJournalLine.MODIFY(TRUE);
+
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencies@200(VAR CurrencyCode@1000 : Code[10];VAR CurrencyCode2@1001 : Code[10];ExchangeRateSign@1002 : Integer;SecondCurrency@1003 : Option);
+    BEGIN
+      CurrencyCode := CreateCurrencyWithExchangeRates(ExchangeRateSign);
+      CurrencyCode2 := CreateSecondCurrency(CurrencyCode,ExchangeRateSign,SecondCurrency);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyWithExchangeRates@47(ExchangeRateSign@1006 : Integer) : Code[10];
+    VAR
+      Currency@1000 : Record 4;
+      Amount@1002 : Decimal;
+      RelationalAmount@1003 : Decimal;
+    BEGIN
+      LibraryERM.CreateCurrency(Currency);
+      LibraryERM.SetCurrencyGainLossAccounts(Currency);
+      SetInvoiceRoundingPrecision(Currency);
+
+      Amount := 100;
+      RelationalAmount := 100 + LibraryRandom.RandDec(100,2); // make sure that the RelationalAmount will be a positive number after later changes in exchange rate
+
+      CreateCurrencyExchangeRate(Currency.Code,WORKDATE,Amount,RelationalAmount);
+      CreateCurrencyExchangeRate(
+        Currency.Code,CALCDATE('<1D>',WORKDATE),Amount,RelationalAmount + ExchangeRateSign * LibraryRandom.RandDec(10,2)); // make sure that exchange rate is different on any future date
+
+      EXIT(Currency.Code);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyExchangeRate@65(CurrencyCode@1001 : Code[10];StartingDate@1000 : Date;ExchangeRateAmount@1004 : Decimal;RelationalExchRateAmount@1003 : Decimal);
+    VAR
+      CurrencyExchangeRate@1002 : Record 330;
+    BEGIN
+      LibraryERM.CreateExchRate(CurrencyExchangeRate,CurrencyCode,StartingDate);
+      CurrencyExchangeRate.VALIDATE("Exchange Rate Amount",ExchangeRateAmount);
+      CurrencyExchangeRate.VALIDATE("Relational Exch. Rate Amount",RelationalExchRateAmount);
+      CurrencyExchangeRate.VALIDATE("Adjustment Exch. Rate Amount",ExchangeRateAmount);
+      CurrencyExchangeRate.VALIDATE("Relational Adjmt Exch Rate Amt",RelationalExchRateAmount);
+      CurrencyExchangeRate.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@17(VATBusPostingGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVendor@26(VATBusPostGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Vendor@1001 : Record 23;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("VAT Bus. Posting Group",VATBusPostGroup);
+      Vendor.MODIFY(TRUE);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItem@12(VATProdPostingGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Item@1001 : Record 27;
+      LibraryInventory@1004 : Codeunit 132201;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      Item.VALIDATE("Unit Price",LibraryRandom.RandDec(1000,2));
+      Item.VALIDATE("Last Direct Cost",LibraryRandom.RandDec(1000,2));
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePurchDoc@28(VAR PurchHeader@1000 : Record 38;DocumentType@1001 : Option;CurrencyCode@1003 : Code[10];VATPostingSetup@1002 : Record 325;PostingDate@1005 : Date) FCYAmount : Decimal;
+    VAR
+      PurchLine@1004 : Record 39;
+    BEGIN
+      CreatePurchHeaderWithCurrency(
+        PurchHeader,DocumentType,CurrencyCode,CreateVendor(VATPostingSetup."VAT Bus. Posting Group"),PostingDate);
+      LibraryPurchase.CreatePurchaseLine(
+        PurchLine,PurchHeader,PurchLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandInt(10));
+      FCYAmount := GetFCYAmountPurch(PurchHeader);
+    END;
+
+    LOCAL PROCEDURE CreateSalesDoc@21(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : Option;CurrencyCode@1003 : Code[10];VATPostingSetup@1002 : Record 325;PostingDate@1005 : Date) FCYAmount : Decimal;
+    VAR
+      SalesLine@1004 : Record 37;
+    BEGIN
+      CreateSalesHeaderWithCurrency(
+        SalesHeader,DocumentType,CurrencyCode,CreateCustomer(VATPostingSetup."VAT Bus. Posting Group"),PostingDate);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        LibraryRandom.RandInt(10));
+      FCYAmount := GetFCYAmountSales(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreatePurchHeaderWithCurrency@40(VAR PurchHeader@1000 : Record 38;DocumentType@1001 : Option;CurrencyCode@1003 : Code[10];VendorNo@1002 : Code[20];PostingDate@1004 : Date);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchHeader,DocumentType,VendorNo);
+      PurchHeader.VALIDATE("Posting Date",PostingDate);
+      PurchHeader.VALIDATE("Currency Code",CurrencyCode);
+      PurchHeader.VALIDATE("Vendor Cr. Memo No.",LibraryUtility.GenerateGUID);
+      PurchHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeaderWithCurrency@37(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : Option;CurrencyCode@1003 : Code[10];CustomerNo@1002 : Code[20];PostingDate@1004 : Date);
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,CustomerNo);
+      SalesHeader.VALIDATE("Posting Date",PostingDate);
+      SalesHeader.VALIDATE("Currency Code",CurrencyCode);
+      SalesHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSecondCurrency@35(CurrencyCode@1006 : Code[10];ExchangeRateSign@1004 : Integer;SecondCurrency@1001 : Option) : Code[10];
+    BEGIN
+      CASE SecondCurrency OF
+        SecondCurrencyOption::Same:
+          EXIT(CurrencyCode);
+        SecondCurrencyOption::LCY:
+          EXIT('');
+        SecondCurrencyOption::Different:
+          EXIT(CreateCurrencyWithExchangeRates(ExchangeRateSign));
+        ELSE
+          ERROR(OptionTypeError);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetApplyingDocumentType@24(DocumentType@1000 : Option) ApplyingDocumentType : Integer;
+    VAR
+      GenJournalLine@1001 : Record 81;
+    BEGIN
+      CASE DocumentType OF
+        SalesHeader2."Document Type"::Invoice,SalesHeader2."Document Type"::Order:
+          ApplyingDocumentType := GenJournalLine."Document Type"::Payment;
+        SalesHeader2."Document Type"::"Credit Memo":
+          ApplyingDocumentType := GenJournalLine."Document Type"::Refund;
+        ELSE
+          ERROR(OptionTypeError);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFCYAmountPurch@52(PurchHeader@1003 : Record 38) : Decimal;
+    VAR
+      PurchLine@1001 : Record 39;
+    BEGIN
+      GetPurchLines(PurchLine,PurchHeader);
+      EXIT(PurchLine."Amount Including VAT");
+    END;
+
+    LOCAL PROCEDURE GetFCYAmountSales@10(SalesHeader@1003 : Record 36) : Decimal;
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      GetSalesLines(SalesLine,SalesHeader);
+      EXIT(SalesLine."Amount Including VAT");
+    END;
+
+    LOCAL PROCEDURE GetNextTransactionNo@58() : Integer;
+    VAR
+      GLEntry@1001 : Record 17;
+    BEGIN
+      GLEntry.FINDLAST;
+      EXIT(GLEntry."Transaction No." + 1);
+    END;
+
+    LOCAL PROCEDURE GetPurchLines@54(VAR PurchLine@1003 : Record 39;PurchHeader@1002 : Record 38);
+    BEGIN
+      PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
+      PurchLine.SETFILTER("Document No.",PurchHeader."No.");
+      PurchLine.FINDSET;
+    END;
+
+    LOCAL PROCEDURE GetSalesLines@25(VAR SalesLine@1003 : Record 37;SalesHeader@1002 : Record 36);
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETFILTER("Document No.",SalesHeader."No.");
+      SalesLine.FINDSET;
+    END;
+
+    LOCAL PROCEDURE ModifySign@34(ApplyToDocumentType@1000 : Option;Amount@1001 : Decimal;Document@1002 : Option) AmountWithSign : Decimal;
+    BEGIN
+      IF Document = DocumentOption::Sales THEN
+        CASE ApplyToDocumentType OF
+          SalesHeader2."Document Type"::Invoice,SalesHeader2."Document Type"::Order:
+            AmountWithSign := -Amount;
+          SalesHeader2."Document Type"::"Credit Memo":
+            AmountWithSign := Amount;
+          ELSE
+            ERROR(OptionTypeError);
+        END
+      ELSE
+        CASE ApplyToDocumentType OF
+          PurchHeader2."Document Type"::Invoice,PurchHeader2."Document Type"::Order:
+            AmountWithSign := Amount;
+          PurchHeader2."Document Type"::"Credit Memo":
+            AmountWithSign := -Amount;
+          ELSE
+            ERROR(OptionTypeError);
+        END
+    END;
+
+    LOCAL PROCEDURE RandomFutureDate@5(Date@1003 : Date) : Date;
+    BEGIN
+      EXIT(CALCDATE(STRSUBSTNO('<%1D>',LibraryRandom.RandInt(10)),Date));
+    END;
+
+    LOCAL PROCEDURE SelectGenJournalBatch@38(VAR GenJournalBatch@1001 : Record 232);
+    VAR
+      GenJournalTemplate@1000 : Record 80;
+      GenJournalLine@1002 : Record 81;
+    BEGIN
+      GenJournalTemplate.SETRANGE(Recurring,FALSE);
+      LibraryERM.FindGenJournalTemplate(GenJournalTemplate);
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+
+      GenJournalBatch.VALIDATE("Bal. Account Type",GenJournalLine."Bal. Account Type"::"G/L Account");
+      GenJournalBatch.VALIDATE("Bal. Account No.",LibraryERM.CreateGLAccountNo);
+      GenJournalBatch.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetInvoiceRoundingPrecision@14(VAR Currency@1000 : Record 4);
+    BEGIN
+      Currency.GET(Currency.Code);
+      Currency.VALIDATE("Invoice Rounding Precision",LibraryERM.GetInvoiceRoundingPrecisionLCY);
+      Currency.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetUnrealizedVATTypeToBlank@1098();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      // Need to set Unrealized VAT Type to blank to match demo data according to W1. Require for country enabling.
+      VATPostingSetup.SETFILTER("Unrealized VAT Type",'<>%1',VATPostingSetup."Unrealized VAT Type"::" ");
+      IF VATPostingSetup.FINDSET THEN
+        REPEAT
+          VATPostingSetup.VALIDATE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+          VATPostingSetup.MODIFY(TRUE);
+        UNTIL VATPostingSetup.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SetupUnrealizedVAT@22(VAR VATPostingSetup@1001 : Record 325);
+    BEGIN
+      LibraryERM.SetUnrealizedVAT(TRUE);
+      VATPostingSetup.SETRANGE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      VATPostingSetup.VALIDATE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::Percentage);
+      VATPostingSetup.VALIDATE("Sales VAT Unreal. Account",LibraryERM.CreateGLAccountNo);
+      VATPostingSetup.VALIDATE("Purch. VAT Unreal. Account",LibraryERM.CreateGLAccountNo);
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE TearDownUnrealizedVAT@2(VAR VATPostingSetup@1001 : Record 325);
+    BEGIN
+      VATPostingSetup.GET(VATPostingSetup."VAT Bus. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      VATPostingSetup.VALIDATE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+      VATPostingSetup.MODIFY(TRUE);
+      LibraryERM.SetUnrealizedVAT(FALSE);
+    END;
+
+    LOCAL PROCEDURE VerifyEntriesPurch@164(ExpectedAmount@1000 : Decimal;VATPostingSetup@1001 : Record 325;TransactionNo@1002 : Integer);
+    BEGIN
+      VerifyGLEntry(VATPostingSetup."Purch. VAT Unreal. Account",TransactionNo,ExpectedAmount);
+      VerifyGLEntry(VATPostingSetup."Purchase VAT Account",TransactionNo,-ExpectedAmount);
+      VerifyVATEntry(TransactionNo,-ExpectedAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyEntriesSales@39(ExpectedAmount@1000 : Decimal;VATPostingSetup@1001 : Record 325;TransactionNo@1002 : Integer);
+    BEGIN
+      VerifyGLEntry(VATPostingSetup."Sales VAT Unreal. Account",TransactionNo,ExpectedAmount);
+      VerifyGLEntry(VATPostingSetup."Sales VAT Account",TransactionNo,-ExpectedAmount);
+      VerifyVATEntry(TransactionNo,-ExpectedAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntry@173(GLAccountNo@1001 : Code[20];TransactionNo@1002 : Integer;ExpectedAmount@1000 : Decimal);
+    VAR
+      GLEntry@1004 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("Transaction No.",TransactionNo);
+      GLEntry.SETRANGE("G/L Account No.",GLAccountNo);
+      GLEntry.FINDLAST;
+
+      Assert.AreEqual(ExpectedAmount,GLEntry.Amount,STRSUBSTNO(AmountError,GLEntry.TABLECAPTION,GLEntry."Entry No."));
+    END;
+
+    LOCAL PROCEDURE VerifyVATEntry@4(TransactionNo@1001 : Integer;ExpectedAmount@1000 : Decimal);
+    VAR
+      VATEntry@1004 : Record 254;
+    BEGIN
+      VATEntry.SETRANGE("Transaction No.",TransactionNo);
+      VATEntry.FINDLAST;
+
+      Assert.AreEqual(ExpectedAmount,VATEntry.Amount,STRSUBSTNO(AmountError,VATEntry.TABLECAPTION,VATEntry."Entry No."));
+    END;
+
+    BEGIN
+    {
+      Appllies first doc. posted to second doc. posted and verifies realized VAT amounts in G/L and VAT entries.
+      Exchange rates are different on the dates of posting first and second document.
+
+      no.        1. doc. posted        2. doc. Posted           currency    amount applied  rate change
+      1          Sales Invoice         Payment                  same        full            increase
+      2          ''                    ''                       ''          1/3             ''
+      3          Sales Credit Memo     Refund                   ''          full            ''
+      4          ''                    ''                       ''          1/3             ''
+      5          Sales Invoice         Payment                  different   full            ''
+      6          ''                    ''                       ''          1/3             ''
+      7          Sales Credit Memo     Refund                   ''          full            ''
+      8          ''                    ''                       ''          1/3             ''
+      9          Sales Invoice         Payment                  1.FCY 2.LCY full            ''
+      10         ''                    ''                       ''          1/3             ''
+      11         Sales Credit Memo     Refund                   ''          full            ''
+      12         ''                    ''                       ''          1/3             ''
+      13         Payment               Sales Invoice            same        full            ''
+      14         ''                    ''                       ''          1/3             ''
+      15         Sales Invoice         Payment                  same        remaining 2/3   ''
+      16         Sales Credit Memo     Refund                   ''          '               ''
+      17         Sales Invoice         Payment                  different   remaining 2/3   ''
+      18         Sales Credit Memo     Refund                   ''          ''              ''
+      19         Sales Invoice         Payment                  same        full            decrease
+      20         ''                    ''                       ''          1/3             ''
+      21         Sales Credit Memo     Refund                   ''          full            ''
+      22         ''                    ''                       ''          1/3             ''
+
+      23-44 same for Puchase side
+    }
+    END.
+  }
+}
+

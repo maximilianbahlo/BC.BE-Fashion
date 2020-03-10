@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407622 C_7309_Whse.Jnl.Reg_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.07.19;
+    Time=10:29:49;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,7309,OnAfterRegisterBatch_FN)]
+    LOCAL PROCEDURE OnAfterRegisterBatch_FN@5079200(VAR WarehouseJournalLine@5079200 : Record 7311);
+    VAR
+      WhseJnlRegisterPrintFcts_LC@5079201 : Codeunit 5138692;
+    BEGIN
+      // beterna KWE 22.07.2019
+      // Commit nach RegisterBatch setzen
+      WhseJnlRegisterPrintFcts_LC.SetCommit;
+    END;
+
+    BEGIN
+    {
+      beterna KWE 22.07.2019 - angelegt
+    }
+    END.
+  }
+}
+

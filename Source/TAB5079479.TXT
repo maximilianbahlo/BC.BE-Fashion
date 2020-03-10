@@ -1,0 +1,268 @@
+﻿OBJECT Table 5079479 OUT INVOIC Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               EDISetup_LT@1117300001 : Record 5079440;
+               NoSeriesMgt_LC@1117300000 : Codeunit 396;
+             BEGIN
+               IF "No." = '' THEN BEGIN
+                 EDISetup_LT.GET;
+                 EDISetup_LT.TESTFIELD("OUT INVOIC-Nos.");
+                 NoSeriesMgt_LC.InitSeries(EDISetup_LT."OUT INVOIC-Nos.",xRec."No. Series",WORKDATE,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=VAR
+               OUTINVOICLine_LT@1117300000 : Record 5079480;
+               OUTINVOICHeaderExtension_LT@5079200 : Record 5079497;
+             BEGIN
+               OUTINVOICLine_LT.RESET;
+               OUTINVOICLine_LT.SETRANGE("Document No.","No.");
+               OUTINVOICLine_LT.DELETEALL;
+
+               IF OUTINVOICHeaderExtension_LT.GET("No.") THEN
+                 OUTINVOICHeaderExtension_LT.DELETE(TRUE);
+             END;
+
+    CaptionML=[DEU=OUT INVOIC Kopf;
+               ENU=OUT INVOIC Header];
+    LookupPageID=Page5079423;
+    DrillDownPageID=Page5079423;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 4   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 5   ;   ;Error Text          ;Text80        ;CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text] }
+    { 6   ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Editable=No }
+    { 7   ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(112)) "Sales Invoice Header".No.
+                                                                 ELSE IF (Source Type=CONST(114)) "Sales Cr.Memo Header".No.;
+                                                   CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Editable=No }
+    { 8   ;   ;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9;
+                                                   BlankZero=Yes }
+    { 10  ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Erstellungsdatum;
+                                                              ENU=Creation Date] }
+    { 11  ;   ;File created        ;Boolean       ;CaptionML=[DEU=Datei erstellt;
+                                                              ENU=File created] }
+    { 12  ;   ;File Creation Date  ;Date          ;CaptionML=[DEU=Datei Erstellungdatum;
+                                                              ENU=File Creation Date] }
+    { 13  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 14  ;   ;Creation Time       ;Time          ;CaptionML=[DEU=Erstellungszeit;
+                                                              ENU=Creation Time] }
+    { 15  ;   ;File Creation Time  ;Time          ;CaptionML=[DEU=Datei Erstellungszeit;
+                                                              ENU=File Creation Time] }
+    { 16  ;   ;Event No.           ;Code20        ;TableRelation="EDI Event Journal"."Event No.";
+                                                   CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Event No.] }
+    { 102 ;   ;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code] }
+    { 103 ;   ;Export Entry No.    ;Integer       ;CaptionML=[DEU=Export Lfd. Nr.;
+                                                              ENU=Export Entry No.] }
+    { 108 ;   ;Charge Amount 1 (internal);Decimal ;CaptionML=[DEU=Zu-/Abschlagsbetrag 1 (intern);
+                                                              ENU=Charge Amount 1 (internal)];
+                                                   Description=RO FLB 150806 }
+    { 109 ;   ;Charge Amount 2 (internal);Decimal ;CaptionML=[DEU=Zu-/Abschlagsbetrag 2 (intern);
+                                                              ENU=Charge Amount 2 (internal)];
+                                                   Description=BEDAV BL 04.05.2016 }
+    { 110 ;   ;Charge Amount 3 (internal);Decimal ;CaptionML=[DEU=Zu-/Abschlagsbetrag 3 (intern);
+                                                              ENU=Charge Amount 3 (internal)];
+                                                   Description=BEDAV BL 04.05.2016 }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#BTEINV }
+    { 1002;   ;Message Name        ;Text6         ;CaptionML=[DEU=Nachrichtenname;
+                                                              ENU=Message Name];
+                                                   Description=INVOIC }
+    { 1003;   ;ID Receiver         ;Text35        ;CaptionML=[DEU=Empfänger ID;
+                                                              ENU=ID Receiver] }
+    { 1004;   ;ID Sender           ;Text35        ;CaptionML=[DEU=Absender ID;
+                                                              ENU=ID Sender] }
+    { 2001;   ;Record Key 2        ;Text6         ;CaptionML=[DEU=Satzschlüssel 2;
+                                                              ENU=Record Key 2];
+                                                   Description=#INVKOP }
+    { 2002;   ;INVOIC Document Type;Text3         ;CaptionML=[DEU=Dokumentenart;
+                                                              ENU=INVOIC Document Type] }
+    { 2003;   ;Invoice No.         ;Text35        ;CaptionML=[DEU=Nummer der Rechnung;
+                                                              ENU=Invoice No.] }
+    { 2004;   ;Invoice Date        ;Text8         ;CaptionML=[DEU=Datum der Rechnung;
+                                                              ENU=Invoice Date] }
+    { 2005;   ;Valuta Date         ;Text8         ;CaptionML=[DEU=Valutadatum;
+                                                              ENU=Valuta Date] }
+    { 2006;   ;Delivery Receipt No.;Text35        ;CaptionML=[DEU=Lieferscheinnummer;
+                                                              ENU=Delivery Receipt No.] }
+    { 2007;   ;Customer Order No.  ;Text35        ;CaptionML=[DEU=Käufer-Auftragsnr.;
+                                                              ENU=Customer Order No.] }
+    { 2008;   ;Invoice No. Ref. Credit Memo;Text35;CaptionML=[DEU=Rechnungsnummer der Gutschrift;
+                                                              ENU=Invoice No. Ref. Credit Memo] }
+    { 2009;   ;GLN Customer        ;Text13        ;CaptionML=[DEU=GLN Käufer;
+                                                              ENU=GLN Customer] }
+    { 2010;   ;VAT ID Customer     ;Text20        ;CaptionML=[DEU=Umsatzsteuer Id. Käufer;
+                                                              ENU=VAT ID Customer];
+                                                   Description=BEDAV BL Text14 -> Text20 }
+    { 2011;   ;GLN Vendor          ;Text13        ;CaptionML=[DEU=GLN Kreditor;
+                                                              ENU=GLN Vendor] }
+    { 2012;   ;VAT ID Vendor       ;Text20        ;CaptionML=[DEU=Umsatzsteuer Id. Kreditor;
+                                                              ENU=VAT ID Vendor];
+                                                   Description=BEDAV BL Text14 -> Text20 }
+    { 2013;   ;GLN Consignee       ;Text13        ;CaptionML=[DEU=GLN Warenempfänger;
+                                                              ENU=GLN Consignee] }
+    { 2014;   ;GLN Invoice Recipient;Text13       ;CaptionML=[DEU=GLN Rechnungsempfänger;
+                                                              ENU=GLN Invoice Recipient] }
+    { 2015;   ;VAT ID Invoice Recipient;Text20    ;CaptionML=[DEU=Umsatzsteuer Id Rechnungsempfänger;
+                                                              ENU=VAT ID Invoice Recipient];
+                                                   Description=BEDAV BL Text14 -> Text20 }
+    { 2016;   ;GLN Invoicing Party ;Text13        ;CaptionML=[DEU=GLN Rechnungssteller;
+                                                              ENU=GLN Invoicing Party] }
+    { 2017;   ;VAT ID Invoicing Party;Text20      ;CaptionML=[DEU=Umsatzsteuer Id Rechnungssteller;
+                                                              ENU=VAT ID Invoicing Party];
+                                                   Description=BEDAV BL Text14 -> Text20 }
+    { 2018;   ;VAT %               ;Text7         ;CaptionML=[DEU=Steuersatz;
+                                                              ENU=VAT %] }
+    { 2019;   ;Currency Code       ;Text3         ;CaptionML=[DEU=Währung, codiert;
+                                                              ENU=Currency Code] }
+    { 2020;   ;No. of Days for Discount 1;Text3   ;CaptionML=[DEU=Anzahl Tage für Skonto 1;
+                                                              ENU=No. of Days for Discount 1] }
+    { 2021;   ;Discount % 1        ;Text9         ;CaptionML=[DEU=Skonto in % 1;
+                                                              ENU=Discount % 1] }
+    { 2022;   ;Transport Type Code ;Text3         ;CaptionML=[DEU=Transportart, codiert;
+                                                              ENU=Transport Type Code] }
+    { 2023;   ;Means of Transport Type Code;Text8 ;CaptionML=[DEU=Art des Transportmittels, codiert;
+                                                              ENU=Means of Transport Type Code] }
+    { 2024;   ;Carrier Name        ;Text35        ;CaptionML=[DEU=Name des Frachtführers;
+                                                              ENU=Carrier Name] }
+    { 2025;   ;Shipment Methods INCOTERMS;Text3   ;CaptionML=[DEU=Lieferbedingungen, INCOTERMS;
+                                                              ENU=Shipment Methods INCOTERMS] }
+    { 2026;   ;Charge Sign 1       ;Text3         ;CaptionML=[DEU=Zu-/Abschlagskennzeichen 1;
+                                                              ENU=Charge Sign 1] }
+    { 2027;   ;Calculation Sequence Index 1;Text3 ;CaptionML=[DEU=Kalkulationfolgeanzeiger 1;
+                                                              ENU=Calculation Sequence Index 1] }
+    { 2028;   ;Charge % 1          ;Text9         ;CaptionML=[DEU=Zu-/Abschlag in % 1;
+                                                              ENU=Charge % 1] }
+    { 2029;   ;Charge Amount 1     ;Text20        ;CaptionML=[DEU=Zu-/Abschlagsbetrag 1;
+                                                              ENU=Charge Amount 1] }
+    { 2030;   ;Charge Sign 2       ;Text3         ;CaptionML=[DEU=Zu-/Abschlagskennzeichen 2;
+                                                              ENU=Charge Sign 2] }
+    { 2031;   ;Calculation Sequence Index 2;Text3 ;CaptionML=[DEU=Kalkulationfolgeanzeiger 2;
+                                                              ENU=Calculation Sequence Index 2] }
+    { 2032;   ;Charge % 2          ;Text9         ;CaptionML=[DEU=Zu-/Abschlag in % 2;
+                                                              ENU=Charge % 2] }
+    { 2033;   ;Charge Amount 2     ;Text20        ;CaptionML=[DEU=Zu-/Abschlagsbetrag 2;
+                                                              ENU=Charge Amount 2] }
+    { 2034;   ;Charge Sign 3       ;Text3         ;CaptionML=[DEU=Zu-/Abschlagskennzeichen 3;
+                                                              ENU=Charge Sign 3] }
+    { 2035;   ;Calculation Sequence Index 3;Text3 ;CaptionML=[DEU=Kalkulationfolgeanzeiger 3;
+                                                              ENU=Calculation Sequence Index 3] }
+    { 2036;   ;Charge % 3          ;Text9         ;CaptionML=[DEU=Zu-/Abschlag in % 3;
+                                                              ENU=Charge % 3] }
+    { 2037;   ;Charge Amount 3     ;Text20        ;CaptionML=[DEU=Zu-/Abschlagsbetrag 3;
+                                                              ENU=Charge Amount 3] }
+    { 2038;   ;Discount Date 1     ;Text8         ;CaptionML=[DEU=Skontodatum 1;
+                                                              ENU=Discount Date 1] }
+    { 2039;   ;Discount Amount 1   ;Text20        ;CaptionML=[DEU=Skontobetrag 1;
+                                                              ENU=Discount Amount 1] }
+    { 2040;   ;No. of Days for Discount 2;Text3   ;CaptionML=[DEU=Anzahl Tage für Skonto 2;
+                                                              ENU=No. of Days for Discount 2] }
+    { 2041;   ;Discount % 2        ;Text9         ;CaptionML=[DEU=Skonto in % 2;
+                                                              ENU=Discount % 2] }
+    { 2042;   ;Discount Date 2     ;Text8         ;CaptionML=[DEU=Skontodatum 2;
+                                                              ENU=Discount Date 2] }
+    { 2043;   ;Discount Amount 2   ;Text20        ;CaptionML=[DEU=Skontobetrag 2;
+                                                              ENU=Discount Amount 2] }
+    { 2044;   ;Payment Target Days ;Text3         ;CaptionML=[DEU=Nettozahlungsziel in Tagen;
+                                                              ENU=Payment Target Days] }
+    { 2045;   ;Payment Target Date ;Text8         ;CaptionML=[DEU=Nettozahlungsziel, Datum;
+                                                              ENU=Payment Target Date] }
+    { 2046;   ;Valuta Days         ;Text3         ;CaptionML=[DEU=Valuta in Tagen;
+                                                              ENU=Valuta Days] }
+    { 2047;   ;Bank Statement Number;Text35       ;CaptionML=[DEU=Kontoauszugsnummer;
+                                                              ENU=Bank Statement Number];
+                                                   Description=BEDAV BL 06.03.2016 }
+    { 3001;   ;Record Key 3        ;Text6         ;CaptionML=[DEU=Satzschlüssel 3;
+                                                              ENU=Record Key 3];
+                                                   Description=#INVSUM }
+    { 3002;   ;Line Amount Sum     ;Text20        ;CaptionML=[DEU=Gesamtpositionsbetrag;
+                                                              ENU=Line Amount Sum] }
+    { 3003;   ;Charge Amount Sum   ;Text20        ;CaptionML=[DEU=Gesamtbetrag Zu-/Abschläge;
+                                                              ENU=Charge Amount Sum] }
+    { 3004;   ;VAT Base Amount     ;Text20        ;CaptionML=[DEU=Steuerpflichtiger Betrag;
+                                                              ENU=VAT Base Amount] }
+    { 3005;   ;VAT Amount Sum      ;Text20        ;CaptionML=[DEU=Gesamter Steuerbetrag;
+                                                              ENU=VAT Amount Sum] }
+    { 3006;   ;Payable Amount      ;Text20        ;CaptionML=[DEU=Zahlbarer Betrag;
+                                                              ENU=Payable Amount] }
+    { 3007;   ;Discount Base Amount;Text20        ;CaptionML=[DEU=Skontofähiger Betrag;
+                                                              ENU=Discount Base Amount] }
+    { 3008;   ;VAT % 1             ;Text7         ;CaptionML=[DEU=Steuersatz 1;
+                                                              ENU=VAT % 1] }
+    { 3009;   ;Line Amount Sum VAT % 1;Text20     ;CaptionML=[DEU=Gesamtpositionsbetrag Steuersatz 1;
+                                                              ENU=Line Amount Sum VAT % 1] }
+    { 3010;   ;VAT Amount Sum VAT % 1;Text20      ;CaptionML=[DEU=Gesamter Steuerbetrag Steuersatz 1;
+                                                              ENU=VAT Amount Sum VAT % 1] }
+    { 3011;   ;Charge Amount Sum VAT % 1;Text20   ;CaptionML=[DEU=Gesamtbetrag Zu-/Abschläge Steuersatz 1;
+                                                              ENU=Charge Amount Sum VAT % 1] }
+    { 3012;   ;VAT % 2             ;Text7         ;CaptionML=[DEU=Steuersatz 2;
+                                                              ENU=VAT % 2] }
+    { 3013;   ;Line Amount Sum VAT % 2;Text20     ;CaptionML=[DEU=Gesamtpositionsbetrag Steuersatz 2;
+                                                              ENU=Line Amount Sum VAT % 2] }
+    { 3014;   ;VAT Amount Sum VAT % 2;Text20      ;CaptionML=[DEU=Gesamter Steuerbetrag Steuersatz 2;
+                                                              ENU=VAT Amount Sum VAT % 2] }
+    { 3015;   ;Charge Amount Sum VAT % 2;Text20   ;CaptionML=[DEU=Gesamtbetrag Zu-/Abschläge Steuersatz 2;
+                                                              ENU=Charge Amount Sum VAT % 2] }
+    { 3016;   ;Electronic Signature;Text35        ;CaptionML=[DEU=Elektronische Unterschrfit;
+                                                              ENU=Electronic Signature] }
+    { 3017;   ;Taxable Amount VAT % 1;Text20      ;CaptionML=[DEU=steuerpflichtiger Betrag, Steuersatz 1;
+                                                              ENU=Taxable Amount, VAT % 1];
+                                                   Description=BEDAV BL 06.03.2016 }
+    { 3018;   ;Taxable Amount VAT % 2;Text20      ;CaptionML=[DEU=steuerpflichtiger Betrag, Steuersatz 2;
+                                                              ENU=Taxable Amount, VAT % 2];
+                                                   Description=BEDAV BL 06.03.2016 }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;ID Receiver                              }
+    {    ;Source Type,Source No.                   }
+    {    ;File created                             }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 25.04.2016 : Source Subtype eingefügt
+      BEDAV BL 04.05.2016 : Div. Felder bearbeitet
+    }
+    END.
+  }
+}
+

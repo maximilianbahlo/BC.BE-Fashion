@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN8.02;
   }
   PROPERTIES
   {
@@ -163,8 +163,13 @@
 
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 32  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.] }
+    { 32  ;   ;Vendor Item No.     ;Text35        ;OnValidate=BEGIN
+                                                                "Vendor Item No." := UPPERCASE("Vendor Item No.");   // Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=FN Text20 -> Text35 }
     { 33  ;   ;Lead Time Calculation;DateFormula  ;OnValidate=BEGIN
                                                                 LeadTimeMgt.CheckLeadTimeIsNotNegative("Lead Time Calculation");
                                                               END;
@@ -584,6 +589,27 @@
                                                               ENU=Next Counting Start Date] }
     { 7386;   ;Next Counting End Date;Date        ;CaptionML=[DEU=Enddatum der nächsten Inventur;
                                                               ENU=Next Counting End Date] }
+    { 5079205;;Size Run            ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Variant"."Size Run" WHERE (Code=FIELD(Variant Code),
+                                                                                                       Item No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079207;;Size                ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Variant".Size WHERE (Code=FIELD(Variant Code),
+                                                                                                 Item No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079215;;Colour              ;Code35        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Variant".Colour WHERE (Code=FIELD(Variant Code),
+                                                                                                   Item No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35;
+                                                   Editable=No }
     { 99000765;;Planned Order Receipt (Qty.);Decimal;
                                                    FieldClass=FlowField;
                                                    CalcFormula=Sum("Prod. Order Line"."Remaining Qty. (Base)" WHERE (Status=CONST(Planned),
@@ -880,6 +906,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    }
     END.
   }
 }

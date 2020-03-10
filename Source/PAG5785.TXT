@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN7.03,WHS;
   }
   PROPERTIES
   {
@@ -161,12 +161,30 @@
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
 
+    { 5232650;2;Field     ;
+                SourceExpr="Item No. 2" }
+
     { 28  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
                            ENU=Specifies the variant of the item on the line.];
                 ApplicationArea=#Planning;
                 SourceExpr="Variant Code";
                 Visible=FALSE }
+
+    { 5232651;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5232654;2;Field     ;
+                SourceExpr=Size }
+
+    { 5232655;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. Stück oder Stunden). Standardmäßig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefügt.;
@@ -281,6 +299,21 @@
                 SourceExpr="Whse. Document Line No.";
                 Visible=FALSE }
 
+    { 5232656;2;Field     ;
+                SourceExpr="Create from user";
+                Visible=False;
+                Editable=false }
+
+    { 5232657;2;Field     ;
+                SourceExpr="Create Date";
+                Visible=False;
+                Editable=false }
+
+    { 5232658;2;Field     ;
+                SourceExpr="Create Time";
+                Visible=False;
+                Editable=false }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -326,6 +359,9 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+    }
     END.
   }
 }

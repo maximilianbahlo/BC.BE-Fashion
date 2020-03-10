@@ -1,0 +1,336 @@
+﻿OBJECT Codeunit 134655 O365 Ret. Doc Type Lookup Test
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Purchase] [Sales] [Return Order] [Line Subtype] [UI] [UT]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      LibraryUtility@1004 : Codeunit 131000;
+      LibraryApplicationArea@1001 : Codeunit 131102;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+
+    [Test]
+    PROCEDURE SalesReturnOrderTypeFieldVisibilityNonSaaS@100();
+    VAR
+      SalesReturnOrder@1000 : TestPage 6630;
+    BEGIN
+      // [SCENARIO] Show Type field in OnPrem environment for Sales Return Order
+      Initialize;
+
+      // [GIVEN] An OnPrem environment
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+
+      // [WHEN] Opening a new Sales Return Order
+      SalesReturnOrder.OPENNEW;
+
+      // [THEN] The Type field is visible and the subtype field is not
+      Assert.IsTrue(SalesReturnOrder.SalesLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsFalse(SalesReturnOrder.SalesLines.FilteredTypeField.VISIBLE,'Subtype field should not be visible for OnPrem');
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnOrderTypeFieldVisibilitySaaS@160();
+    VAR
+      SalesReturnOrder@1000 : TestPage 6630;
+    BEGIN
+      // [SCENARIO] Show the Subtype field in SaaS environment for Sales Return Order
+      Initialize;
+
+      // [GIVEN] A SaaS environment
+
+      // [WHEN] Opening a new Sales Return Order
+      SalesReturnOrder.OPENNEW;
+
+      // [THEN] The Subtype field is visible and the type field is not
+      ASSERTERROR SalesReturnOrder.SalesLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      Assert.IsTrue(SalesReturnOrder.SalesLines.FilteredTypeField.VISIBLE,'Subtype field should be visible for OnPrem');
+    END;
+
+    [Test]
+    [HandlerFunctions(OptionLookupListModalHandler)]
+    PROCEDURE SalesReturnOrderSubtypeLookupTryAllOptions@180();
+    VAR
+      TempOptionLookupBuffer@1001 : TEMPORARY Record 1670;
+      SalesReturnOrder@1000 : TestPage 6630;
+    BEGIN
+      // [SCENARIO] The lookup on Subtype contains the expected values for Sales Return Order and all values can be selected.
+      Initialize;
+
+      // [GIVEN] A Sales Return Order
+      SalesReturnOrder.OPENNEW;
+
+      TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Sales);
+      TempOptionLookupBuffer.FINDSET;
+      REPEAT
+        // [WHEN] Opening the Subtype lookup and selecting service
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Lookup Type");
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Option Caption");
+        SalesReturnOrder.SalesLines.FilteredTypeField.LOOKUP;
+
+        // [THEN] The subtype is set to service
+        SalesReturnOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(TempOptionLookupBuffer."Option Caption");
+      UNTIL TempOptionLookupBuffer.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnOrderSubtypeAutoComplete@360();
+    VAR
+      SalesLine@1002 : Record 37;
+      SalesReturnOrder@1000 : TestPage 6630;
+    BEGIN
+      // [SCENARIO] A partial Subtype is entered into the Subtype field triggers autocomplete for Sales Return Order
+      Initialize;
+
+      // [GIVEN] A Sales Return Order
+      SalesReturnOrder.OPENNEW;
+
+      // [WHEN] Setting the subtype on the Sales Line to ac
+      SalesReturnOrder.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(SalesLine.Type::"G/L Account"),1,2));
+      // [THEN] The Subtype is set to G/L Account
+      SalesReturnOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::"G/L Account"));
+
+      // [WHEN] Setting the subtype on the Sales Line to in
+      SalesReturnOrder.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(SalesLine.Type::Item),1,2));
+      // [THEN] The Subtype is set to Inventory
+      SalesReturnOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Setting the subtype on the Sales Line to co
+      SalesReturnOrder.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(SalesLine.FormatType,1,2));
+      // [THEN] The Subtype is set to Comment
+      SalesReturnOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(SalesLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnOrderSubtypeBlank@125();
+    VAR
+      SalesLine@1001 : Record 37;
+      SalesReturnOrder@1000 : TestPage 6630;
+    BEGIN
+      // [SCENARIO] A blank Subtype is entered into the Subtype field stays blank for Sales Return Order
+      Initialize;
+
+      // [GIVEN] A Sales Return Order
+      SalesReturnOrder.OPENNEW;
+
+      // [WHEN] Setting the subtype on the Sales Line to ' '
+      SalesReturnOrder.SalesLines.FilteredTypeField.SETVALUE(' ');
+      // [THEN] The Subtype is set to Blank
+      SalesReturnOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(SalesLine.FormatType);
+
+      // [WHEN] Setting the subtype on the Sales Line to ''
+      SalesReturnOrder.SalesLines.FilteredTypeField.SETVALUE('');
+      // [THEN] The Subtype is set to Blank
+      SalesReturnOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(SalesLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnOrderDisallowedSubtypes@450();
+    VAR
+      SalesLine@1002 : Record 37;
+      SalesReturnOrder@1000 : TestPage 6630;
+    BEGIN
+      // [SCENARIO] When invalid values are entered into Subtype, an Item Subtype is selected
+      Initialize;
+      LibraryApplicationArea.EnableSalesReturnOrderSetup;
+
+      // [GIVEN] A Sales Return Order
+      SalesReturnOrder.OPENNEW;
+
+      // [WHEN] Setting the subtype to Fixed Asset on the Sales Line
+      SalesReturnOrder.SalesLines.FilteredTypeField.SETVALUE(FORMAT(SalesLine.Type::"Fixed Asset"));
+      // [THEN] The Subtype is set to Item
+      SalesReturnOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Setting the subtype to Resource on the Sales Line
+      SalesReturnOrder.SalesLines.FilteredTypeField.SETVALUE(FORMAT(SalesLine.Type::Resource));
+      // [THEN] The Subtype is set to Item
+      SalesReturnOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Setting the subtype to a random value on the Sales Line
+      SalesReturnOrder.SalesLines.FilteredTypeField.SETVALUE(LibraryUtility.GenerateGUID);
+      // [THEN] The Subtype is set to Item
+      SalesReturnOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+    END;
+
+    [Test]
+    PROCEDURE PurchaseReturnOrderTypeFieldVisibilityNonSaaS@1();
+    VAR
+      PurchaseReturnOrder@1000 : TestPage 6640;
+    BEGIN
+      // [SCENARIO] Show Type field in OnPrem environment for Purchase Return Order
+      Initialize;
+
+      // [GIVEN] An OnPrem environment
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+
+      // [WHEN] Opening a new Purchase Return Order
+      PurchaseReturnOrder.OPENNEW;
+
+      // [THEN] The Type field is visible and the subtype field is not
+      Assert.IsTrue(PurchaseReturnOrder.PurchLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsFalse(PurchaseReturnOrder.PurchLines.FilteredTypeField.VISIBLE,'Subtype field should not be visible for OnPrem');
+    END;
+
+    [Test]
+    PROCEDURE PurchaseReturnOrderTypeFieldVisibilitySaaS@16();
+    VAR
+      PurchaseReturnOrder@1000 : TestPage 6640;
+    BEGIN
+      // [SCENARIO] Show the Subtype field in SaaS environment for Purchase Return Order
+      Initialize;
+
+      // [GIVEN] A SaaS environment
+
+      // [WHEN] Opening a new Purchase Return Order
+      PurchaseReturnOrder.OPENNEW;
+
+      // [THEN] The Subtype field is visible and the type field is not
+      ASSERTERROR PurchaseReturnOrder.PurchLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      Assert.IsTrue(PurchaseReturnOrder.PurchLines.FilteredTypeField.VISIBLE,'Subtype field should be visible for SaaS');
+    END;
+
+    [Test]
+    [HandlerFunctions(OptionLookupListModalHandler)]
+    PROCEDURE PurchaseReturnOrderSubtypeLookupTryAllOptions@18();
+    VAR
+      TempOptionLookupBuffer@1001 : TEMPORARY Record 1670;
+      PurchaseReturnOrder@1000 : TestPage 6640;
+    BEGIN
+      // [SCENARIO] The lookup on Subtype contains the expected values for Purchase Return Order and all values can be selected.
+      Initialize;
+
+      // [GIVEN] A Purchase Return Order
+      PurchaseReturnOrder.OPENNEW;
+
+      TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Purchases);
+      TempOptionLookupBuffer.FINDSET;
+      REPEAT
+        // [WHEN] Opening the Subtype lookup and selecting service
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Lookup Type");
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Option Caption");
+        PurchaseReturnOrder.PurchLines.FilteredTypeField.LOOKUP;
+
+        // [THEN] The subtype is set to service
+        PurchaseReturnOrder.PurchLines.FilteredTypeField.ASSERTEQUALS(TempOptionLookupBuffer."Option Caption");
+      UNTIL TempOptionLookupBuffer.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE PurchaseReturnOrderSubtypeAutoComplete@36();
+    VAR
+      PurchaseLine@1002 : Record 39;
+      PurchaseReturnOrder@1000 : TestPage 6640;
+    BEGIN
+      // [SCENARIO] A partial Subtype is entered into the Subtype field triggers autocomplete for Purchase Return Order
+      Initialize;
+
+      // [GIVEN] A Purchase Return Order
+      PurchaseReturnOrder.OPENNEW;
+
+      // [WHEN] Setting the subtype on the Purchase Line to ac
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(PurchaseLine.Type::"G/L Account"),1,2));
+      // [THEN] The Subtype is set to G/L Account
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.ASSERTEQUALS(FORMAT(PurchaseLine.Type::"G/L Account"));
+
+      // [WHEN] Setting the subtype on the Purchase Line to in
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(PurchaseLine.Type::Item),1,2));
+      // [THEN] The Subtype is set to Inventory
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.ASSERTEQUALS(FORMAT(PurchaseLine.Type::Item));
+
+      // [WHEN] Setting the subtype on the Purchase Line to co
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.SETVALUE(COPYSTR(PurchaseLine.FormatType,1,2));
+      // [THEN] The Subtype is set to Comment
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.ASSERTEQUALS(PurchaseLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseReturnOrderSubtypeBlank@115();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      PurchaseReturnOrder@1000 : TestPage 6640;
+    BEGIN
+      // [SCENARIO] A blank Subtype is entered into the Subtype field stays blank for Purchase Return Order
+      Initialize;
+
+      // [GIVEN] A Purchase Return Order
+      PurchaseReturnOrder.OPENNEW;
+
+      // [WHEN] Setting the subtype on the Purchase Line to ' '
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.SETVALUE(' ');
+      // [THEN] The Subtype is set to Blank
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.ASSERTEQUALS(PurchaseLine.FormatType);
+
+      // [WHEN] Setting the subtype on the Purchase Line to ''
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.SETVALUE('');
+      // [THEN] The Subtype is set to Blank
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.ASSERTEQUALS(PurchaseLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseReturnOrderDisallowedSubtypes@45();
+    VAR
+      PurchaseLine@1002 : Record 39;
+      PurchaseReturnOrder@1000 : TestPage 6640;
+    BEGIN
+      // [SCENARIO] When invalid values are entered into Subtype, an Item is selected
+      Initialize;
+      LibraryApplicationArea.EnablePurchaseReturnOrderSetup;
+
+      // [GIVEN] A Purchase Return Order
+      PurchaseReturnOrder.OPENNEW;
+
+      // [WHEN] Setting the subtype to Fixed Asset on the Purchase Line
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.SETVALUE(FORMAT(PurchaseLine.Type::"Fixed Asset"));
+      // [THEN] The Subtype is set to Item
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.ASSERTEQUALS(FORMAT(PurchaseLine.Type::Item));
+
+      // [WHEN] Setting the subtype to a random value on the Purchase Line
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.SETVALUE(LibraryUtility.GenerateGUID);
+      // [THEN] The Subtype is set to Item
+      PurchaseReturnOrder.PurchLines.FilteredTypeField.ASSERTEQUALS(FORMAT(PurchaseLine.Type::Item));
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE OptionLookupListModalHandler@23(VAR OptionLookupList@1000 : TestPage 1670);
+    VAR
+      TempOptionLookupBuffer@1001 : TEMPORARY Record 1670;
+    BEGIN
+      TempOptionLookupBuffer.FillBuffer(LibraryVariableStorage.DequeueInteger);
+      TempOptionLookupBuffer.FINDSET;
+      REPEAT
+        OptionLookupList.GOTOKEY(TempOptionLookupBuffer."Option Caption");
+      UNTIL TempOptionLookupBuffer.NEXT = 0;
+
+      OptionLookupList.GOTOKEY(LibraryVariableStorage.DequeueText);
+      OptionLookupList.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE Initialize@10();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Ret. Doc Type Lookup Test");
+      LibraryApplicationArea.EnableReturnOrderSetup;
+      LibraryVariableStorage.Clear;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,74 @@
+﻿OBJECT Codeunit 131032 Mock Synch. Job Runner
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    EventSubscriberInstance=Manual;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      JobWasActive@1000 : Boolean;
+      JobDescriptionToBeRun@1002 : Text;
+
+    [External]
+    PROCEDURE SetJobWasActive@3();
+    BEGIN
+      JobWasActive := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,449,OnAfterRun)]
+    [External]
+    PROCEDURE OnAfterRunJobQueueStartCodeunit@1(VAR JobQueueEntry@1000 : Record 472);
+    BEGIN
+      IF NOT JobWasActive THEN
+        IF JobQueueEntry."Recurring Job" THEN
+          JobQueueEntry.Status := JobQueueEntry.Status::"On Hold with Inactivity Timeout"
+        ELSE
+          JobQueueEntry.Status := JobQueueEntry.Status::"On Hold";
+      VerifyJobLogEntryIsInProcess(JobQueueEntry.GetLastLogEntryNo);
+    END;
+
+    LOCAL PROCEDURE VerifyJobLogEntryIsInProcess@6(LogEntryNo@1000 : Integer);
+    VAR
+      JobQueueLogEntry@1001 : Record 474;
+    BEGIN
+      // Job Queue Log Entry should be inserted before job execution
+      JobQueueLogEntry.GET(LogEntryNo);
+      JobQueueLogEntry.TESTFIELD("Start Date/Time");
+      JobQueueLogEntry.TESTFIELD("End Date/Time",0DT);
+      JobQueueLogEntry.TESTFIELD(Status,JobQueueLogEntry.Status::"In Process");
+    END;
+
+    [External]
+    PROCEDURE SetDescriptionOfJobToBeRun@5(JobDescription@1000 : Text);
+    BEGIN
+      // By the description we define jobs that require reactivation
+      JobDescriptionToBeRun := JobDescription;
+    END;
+
+    [EventSubscriber(Table,472,OnFindingIfJobNeedsToBeRun)]
+    LOCAL PROCEDURE OnFindingIfJobToBeRun@7(VAR Sender@1000 : Record 472;VAR Result@1001 : Boolean);
+    BEGIN
+      Result := STRPOS(Sender.Description,JobDescriptionToBeRun) > 0;
+    END;
+
+    BEGIN
+    {
+      it is a mock of COD5339 to be called by COD449 and simulate different values of inactivity flag:
+      the flag to be set by SetJobWasActive() and
+      passed back to COD449 via [EventSubscriber] OnAfterRunJobQueueStartCodeunit()
+    }
+    END.
+  }
+}
+

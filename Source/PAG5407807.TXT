@@ -1,0 +1,118 @@
+﻿OBJECT Page 5407807 Restacking Statistics
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Umschichtungsstatistik;
+               ENU=Restacking Statistics];
+    OnOpenPage=BEGIN
+                 UpdateRestackingStatistics;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079200; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Field     ;
+                CaptionML=[DEU=Benutzer;
+                           ENU=User];
+                SourceExpr=USERID }
+
+    { 5079202;1;Field     ;
+                CaptionML=[DEU=Anzahl Artikel;
+                           ENU=No. of Items];
+                SourceExpr=NoOfItemsInRestacking_G;
+                OnDrillDown=BEGIN
+                              DrillDownLines;
+                            END;
+                             }
+
+    { 5079203;1;Field     ;
+                CaptionML=[DEU=Anzahl Umlagerungen;
+                           ENU=No. of Transfers];
+                SourceExpr=NoOfTransfersInRestacking_G;
+                OnDrillDown=BEGIN
+                              DrillDownLines;
+                            END;
+                             }
+
+    { 5079204;1;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                SourceExpr=QtyInRestacking_G;
+                OnDrillDown=BEGIN
+                              DrillDownLines;
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      NoOfItemsInRestacking_G@5079203 : Integer;
+      QtyInRestacking_G@5079202 : Decimal;
+      NoOfTransfersInRestacking_G@5079201 : Integer;
+      InvRestackingLines_GT@5079200 : Record 5407803;
+
+    PROCEDURE UpdateRestackingStatistics@1117300000();
+    VAR
+      InvRestackingLines_LT@1117300000 : Record 5407803;
+      ItemTemp_LTT@1117300001 : TEMPORARY Record 27;
+      InvRestackingLinesTemp_LTT@1117300002 : TEMPORARY Record 5407803;
+      NextLineNo_L@1117300003 : Integer;
+    BEGIN
+      NoOfItemsInRestacking_G := 0;
+      NoOfTransfersInRestacking_G := 0;
+      QtyInRestacking_G := 0;
+      InvRestackingLines_LT.RESET;
+      InvRestackingLines_LT.SETRANGE("User ID",USERID);
+      IF InvRestackingLines_LT.FIND('-') THEN BEGIN
+        NextLineNo_L := 1;
+        REPEAT
+          IF NOT ItemTemp_LTT.GET(InvRestackingLines_LT."Item No.") THEN BEGIN
+            NoOfItemsInRestacking_G := NoOfItemsInRestacking_G + 1;
+            ItemTemp_LTT.INIT;
+            ItemTemp_LTT."No." := InvRestackingLines_LT."Item No.";
+            ItemTemp_LTT.INSERT;
+          END;
+
+          InvRestackingLinesTemp_LTT.RESET;
+          InvRestackingLinesTemp_LTT.SETRANGE("From Location",InvRestackingLines_LT."From Location");
+          InvRestackingLinesTemp_LTT.SETRANGE("To Location",InvRestackingLines_LT."To Location");
+          IF InvRestackingLinesTemp_LTT.ISEMPTY THEN BEGIN
+            NoOfTransfersInRestacking_G := NoOfTransfersInRestacking_G + 1;
+            InvRestackingLinesTemp_LTT.INIT;
+            InvRestackingLinesTemp_LTT."From Location" := InvRestackingLines_LT."From Location";
+            InvRestackingLinesTemp_LTT."To Location" := InvRestackingLines_LT."To Location";
+            InvRestackingLinesTemp_LTT."Line No." := NextLineNo_L;
+            NextLineNo_L := NextLineNo_L + 1;
+            InvRestackingLinesTemp_LTT.INSERT;
+          END;
+
+          QtyInRestacking_G := QtyInRestacking_G + InvRestackingLines_LT.Quantity;
+        UNTIL InvRestackingLines_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE DrillDownLines@5079202();
+    VAR
+      InventoryRestackingLines_LT@5079200 : Record 5407803;
+    BEGIN
+      InventoryRestackingLines_LT.RESET;
+      InventoryRestackingLines_LT.SETRANGE("User ID",USERID);
+      PAGE.RUN(0,InventoryRestackingLines_LT);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

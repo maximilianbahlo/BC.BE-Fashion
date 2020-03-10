@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407881 C_5816_UndoReturnReceiptLine
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.19;
+    Time=14:31:55;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5816,OnAfterCopyItemJnlLineFromReturnRcpt)]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromReturnRcpt_FN@5079200(VAR ItemJournalLine@5079200 : Record 83;ReturnReceiptHeader@5079201 : Record 6660;ReturnReceiptLine@5079202 : Record 6661);
+    VAR
+      UndoReturnReceiptLineFcts_LC@5079203 : Codeunit 5138682;
+    BEGIN
+      // beterna SKe 15.07.2019
+      // FN-Felder füllen in COD5816 Undo Return Receipt Line PostItemJournalLine()
+      UndoReturnReceiptLineFcts_LC.FillFNFieldsInPostItemJnlLine(ItemJournalLine,ReturnReceiptLine);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 15.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

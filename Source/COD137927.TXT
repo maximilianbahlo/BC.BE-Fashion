@@ -1,0 +1,1510 @@
+﻿OBJECT Codeunit 137927 SCM Assembly Copy
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Assembly] [Copy Document] [SCM]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TempAsmLine@1014 : TEMPORARY Record 901;
+      LibraryDimension@1009 : Codeunit 131001;
+      LibraryAssembly@1013 : Codeunit 132207;
+      LibrarySales@1002 : Codeunit 130509;
+      LibraryWarehouse@1004 : Codeunit 132204;
+      LibraryInventory@1005 : Codeunit 132201;
+      LibraryRandom@1018 : Codeunit 130440;
+      LibraryUtility@1020 : Codeunit 131000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibrarySetupStorage@1022 : Codeunit 131009;
+      AssemblyItemNo@1000 : ARRAY [4] OF Code[20];
+      SellToCustomerNo@1001 : Code[20];
+      ResourceNo@1023 : Code[20];
+      SalesShipmentNo@1015 : Code[20];
+      SalesInvoiceNo@1016 : Code[20];
+      UsedVariantCode@1026 : ARRAY [4] OF Code[10];
+      UsedLocationCode@1027 : Code[10];
+      AssemblyTemplate@1012 : Code[10];
+      AssemblyBatch@1007 : Code[10];
+      NoSeriesName@1008 : Code[10];
+      OldSalesOrderNoSeriesName@1010 : Code[20];
+      OldInvoiceNoSeriesName@1011 : Code[20];
+      OldStockoutWarning@1017 : Boolean;
+      OldAssemblyOrderNoSeries@1019 : Code[20];
+      OldCreditWarning@1025 : Integer;
+      ThisObj@1021 : Code[9];
+      StockoutWarningSet@1024 : Boolean;
+      HeaderType@1030 : 'Quote,Order,BlanketOrder';
+      BasicDataInitialized@1006 : Boolean;
+      SetupDataInitialized@1035 : Boolean;
+      Initialized@1003 : Boolean;
+
+    [Test]
+    PROCEDURE QuoteToQuote@46();
+    BEGIN
+      Initialize;
+      // Test 1
+      CheckCopyingBtwNonPostedSalesDocs(HeaderType::Quote,HeaderType::Quote);
+    END;
+
+    [Test]
+    PROCEDURE QuoteToOrder@48();
+    BEGIN
+      Initialize;
+      // Test 2
+      CheckCopyingBtwNonPostedSalesDocs(HeaderType::Quote,HeaderType::Order);
+    END;
+
+    [Test]
+    PROCEDURE QuoteToBlanketOrder@50();
+    BEGIN
+      Initialize;
+      // Test 3
+      CheckCopyingBtwNonPostedSalesDocs(HeaderType::Quote,HeaderType::BlanketOrder);
+    END;
+
+    [Test]
+    PROCEDURE OrderToQuote@37();
+    BEGIN
+      Initialize;
+      // Test 4
+      CheckCopyingBtwNonPostedSalesDocs(HeaderType::Order,HeaderType::Quote);
+    END;
+
+    [Test]
+    PROCEDURE OrderToOrder@33();
+    BEGIN
+      Initialize;
+      // Test 5
+      CheckCopyingBtwNonPostedSalesDocs(HeaderType::Order,HeaderType::Order);
+    END;
+
+    [Test]
+    PROCEDURE OrderToBlanketOrder@77();
+    BEGIN
+      Initialize;
+      // Test 6
+      CheckCopyingBtwNonPostedSalesDocs(HeaderType::Order,HeaderType::BlanketOrder);
+    END;
+
+    [Test]
+    PROCEDURE BlanketOrderToQuote@53();
+    BEGIN
+      Initialize;
+      // Test 7
+      CheckCopyingBtwNonPostedSalesDocs(HeaderType::BlanketOrder,HeaderType::Quote);
+    END;
+
+    [Test]
+    PROCEDURE BlanketOrderToOrder@76();
+    BEGIN
+      Initialize;
+      // Test 8
+      CheckCopyingBtwNonPostedSalesDocs(HeaderType::BlanketOrder,HeaderType::Order);
+    END;
+
+    [Test]
+    PROCEDURE BlanketOrderToBlanketOrder@55();
+    BEGIN
+      Initialize;
+      // Test 9
+      CheckCopyingBtwNonPostedSalesDocs(HeaderType::BlanketOrder,HeaderType::BlanketOrder);
+    END;
+
+    [Test]
+    PROCEDURE ShipmentToQuote@60();
+    VAR
+      ToSalesHeader@1000 : Record 36;
+      CopyDocumentMgt@1001 : Codeunit 6620;
+      ToDocNo@1003 : Code[20];
+      FromDocNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 10
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      PostOrderAsShip(FromDocNo,4);
+      ToDocNo := CreateAssemblySalesDocument(0,HeaderType::Quote,TRUE);
+      ToSalesHeader.GET(ToSalesHeader."Document Type"::Quote,ToDocNo);
+      CopyDocumentMgt.CopySalesDoc(6,SalesShipmentNo,ToSalesHeader); // 6 = from Sales Shipment
+      CompareAsmLines(HeaderType::Quote,ToDocNo,TRUE,HeaderType::Quote,SalesShipmentNo);
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE ShipmentToOrder@35();
+    VAR
+      ToDocNo@1000 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 11
+      CheckInit;
+      PostOrderAsShip(CreateAssemblySalesDocument(4,HeaderType::Order,TRUE),4);
+      ToDocNo := CreateAssemblySalesDocument(0,HeaderType::Order,TRUE);
+      CopyShipmentLinesToSalesOrder(ToDocNo);
+      CompareAsmLines(HeaderType::Order,ToDocNo,TRUE,HeaderType::Order,SalesShipmentNo);
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE ShipmentToBlanketOrder@54();
+    VAR
+      ToSalesHeader@1000 : Record 36;
+      CopyDocumentMgt@1001 : Codeunit 6620;
+      EmptyBlanketOrderNo@1003 : Code[20];
+      FromDocNo@1004 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 12
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      PostOrderAsShip(FromDocNo,4);
+      EmptyBlanketOrderNo := CreateAssemblySalesDocument(0,HeaderType::BlanketOrder,TRUE);
+      ToSalesHeader.GET(ToSalesHeader."Document Type"::"Blanket Order",EmptyBlanketOrderNo);
+      CopyDocumentMgt.CopySalesDoc(6,SalesShipmentNo,ToSalesHeader); // 6 = from Sales Shipment
+      CompareAsmLines(HeaderType::BlanketOrder,EmptyBlanketOrderNo,TRUE,HeaderType::Quote,SalesShipmentNo);
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE InvoiceToQuote1Shipment@65();
+    VAR
+      ToSalesHeader@1001 : Record 36;
+      CopyDocumentMgt@1000 : Codeunit 6620;
+      EmptyQuoteNo@1002 : Code[20];
+      FromDocNo@1003 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 13
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      PostOrderAsShip(FromDocNo,4);
+      PostOrderAsInvoice(FromDocNo);
+      EmptyQuoteNo := CreateAssemblySalesDocument(4,HeaderType::Quote,TRUE);
+      ToSalesHeader.GET(ToSalesHeader."Document Type"::Quote,EmptyQuoteNo);
+      CopyDocumentMgt.CopySalesDoc(7,SalesInvoiceNo,ToSalesHeader); // 7 -> From Posted Invoice
+      CompareAsmLines(HeaderType::Quote,EmptyQuoteNo,TRUE,HeaderType::Quote,SalesShipmentNo);
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE InvoiceToQuote2Shipments@63();
+    VAR
+      ToDocNo@1000 : Code[20];
+      FromDocNo@1001 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 14
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      PostOrderAsShip(FromDocNo,3);
+      PostOrderAsShip(FromDocNo,1);
+      PostOrderAsInvoice(FromDocNo);
+      ToDocNo := CreateAssemblySalesDocument(0,HeaderType::Quote,TRUE);
+      ASSERTERROR CopyInvoiceLinesToSalesQuote(ToDocNo);  // Error expected
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE InvoiceToOrder1Shipment@38();
+    VAR
+      ToDocNo@1000 : Code[20];
+      FromDocNo@1001 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 15
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      PostOrderAsShip(FromDocNo,4);
+      PostOrderAsInvoice(FromDocNo);
+      ToDocNo := CreateAssemblySalesDocument(0,HeaderType::Order,TRUE);
+      CopyInvoiceLinesToSalesOrder(ToDocNo);
+      CompareAsmLines(HeaderType::Order,ToDocNo,TRUE,HeaderType::Order,SalesShipmentNo); // Lines are taken from shipment, not invoice
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE InvoiceToOrder2Shipments@40();
+    VAR
+      ToDocNo@1000 : Code[20];
+      FromDocNo@1001 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 16
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      PostOrderAsShip(FromDocNo,3);
+      PostOrderAsShip(FromDocNo,1);
+      PostOrderAsInvoice(FromDocNo);
+      ToDocNo := CreateAssemblySalesDocument(0,HeaderType::Order,TRUE);
+      ASSERTERROR CopyInvoiceLinesToSalesOrder(ToDocNo);  // Error expected
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE InvoiceToBlanketOrder1Shipment@66();
+    VAR
+      ToSalesHeader@1001 : Record 36;
+      CopyDocumentMgt@1000 : Codeunit 6620;
+      EmptyBlanketOrderNo@1002 : Code[20];
+      FromDocNo@1003 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 17
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      PostOrderAsShip(FromDocNo,4);
+      PostOrderAsInvoice(FromDocNo);
+      EmptyBlanketOrderNo := CreateAssemblySalesDocument(4,HeaderType::BlanketOrder,TRUE);
+      ToSalesHeader.GET(ToSalesHeader."Document Type"::"Blanket Order",EmptyBlanketOrderNo);
+      CopyDocumentMgt.CopySalesDoc(7,SalesInvoiceNo,ToSalesHeader); // 7 -> From Posted Invoice
+      CompareAsmLines(HeaderType::BlanketOrder,EmptyBlanketOrderNo,TRUE,HeaderType::Quote,SalesShipmentNo);
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE InvoiceToBlanketOrder2Shipmnts@64();
+    VAR
+      ToDocNo@1000 : Code[20];
+      FromDocNo@1001 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 18
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      PostOrderAsShip(FromDocNo,3);
+      PostOrderAsShip(FromDocNo,1);
+      PostOrderAsInvoice(FromDocNo);
+      ToDocNo := CreateAssemblySalesDocument(0,HeaderType::BlanketOrder,TRUE);
+      ASSERTERROR CopyInvoiceLinesToSalesBlOrder(ToDocNo);  // Error expected
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE AssemblyOrderToAssemblyOrder@42();
+    VAR
+      SalesOrderNo@1000 : Code[20];
+      EmptyAssemblyOrderNo@1002 : Code[20];
+      FullAssemblyOrderNo@1001 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 19
+      CheckInit;
+      SalesOrderNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      CollectAsmLinesFromNonPosted(HeaderType::Order,SalesOrderNo,FullAssemblyOrderNo);
+      CreateAssemblyOrderHeader(EmptyAssemblyOrderNo);
+      CopyAsmOrderToAsmOrder(FullAssemblyOrderNo,EmptyAssemblyOrderNo,TRUE);
+      CompareAsmOrderHeaders(EmptyAssemblyOrderNo);
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE CopyingAssemblyOrderCopiesBinCode@15();
+    VAR
+      Location@1002 : Record 14;
+      Bin@1003 : ARRAY [2] OF Record 7354;
+      AssemblyHeader@1000 : Record 900;
+      AsmOrderNo@1001 : Code[20];
+      NewAsmOrderNo@1006 : Code[20];
+      i@1004 : Integer;
+    BEGIN
+      // [FEATURE] [Bin]
+      // [SCENARIO 267924] When a user copies an assembly order, the program transfers "Bin Code" field value from the source assembly, regardless of "From-Assembly Bin Code" setting on the location.
+      Initialize;
+
+      // [GIVEN] Location "L" with two bins "B1", "B2".
+      LibraryWarehouse.CreateLocationWMS(Location,TRUE,FALSE,FALSE,FALSE,FALSE);
+      LibraryWarehouse.CreateNumberOfBins(Location.Code,'','',2,FALSE);
+      FOR i := 1 TO 2 DO
+        LibraryWarehouse.FindBin(Bin[i],Location.Code,'',i);
+
+      // [GIVEN] "From-Assembly Bin Code" is set to "B1" on the location.
+      Location.VALIDATE("From-Assembly Bin Code",Bin[1].Code);
+      Location.MODIFY(TRUE);
+
+      // [GIVEN] Assembly order with location code = "L" and bin code = "B2" (a default value of "B1" is changed).
+      CreateAssemblyOrderHeader(AsmOrderNo);
+      AssemblyHeader.GET(AssemblyHeader."Document Type"::Order,AsmOrderNo);
+      AssemblyHeader.VALIDATE("Item No.",LibraryInventory.CreateItemNo);
+      AssemblyHeader.VALIDATE("Location Code",Location.Code);
+      AssemblyHeader.VALIDATE("Bin Code",Bin[2].Code);
+      AssemblyHeader.MODIFY(TRUE);
+
+      // [WHEN] Create a copy of the assembly order.
+      CreateAssemblyOrderHeader(NewAsmOrderNo);
+      CopyAsmOrderToAsmOrder(AsmOrderNo,NewAsmOrderNo,TRUE);
+
+      // [THEN] "Bin Code" on the new assembly order = "B2".
+      AssemblyHeader.GET(AssemblyHeader."Document Type"::Order,NewAsmOrderNo);
+      AssemblyHeader.TESTFIELD("Bin Code",Bin[2].Code);
+    END;
+
+    [Test]
+    PROCEDURE PostedAssemblyOrderToAssemblyOrder@45();
+    VAR
+      EmptyAssemblyOrderNo@1000 : Code[20];
+      FromDocNo@1001 : Code[20];
+      FullAssemblyOrderNo@1002 : Code[20];
+    BEGIN
+      Initialize;
+      // Test 20
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,HeaderType::Order,TRUE);
+      PostOrderAsShip(FromDocNo,4);
+      CreateAssemblyOrderHeader(EmptyAssemblyOrderNo);
+      CopyShipmentLinesToAsmHeader(EmptyAssemblyOrderNo);
+      CollectAsmLinesFromShipment(SalesShipmentNo,FullAssemblyOrderNo);
+      CompareAsmOrderHeaders(EmptyAssemblyOrderNo);
+      CleanSetupData;
+    END;
+
+    [Test]
+    PROCEDURE DimensionSetInAssemblyOrderWhenCopySalesOrderToOrderWithoutRecalcLines@16();
+    VAR
+      ToSalesHeader@1005 : Record 36;
+      SalesHeader@1002 : Record 36;
+      ToAssemblyHeader@1006 : Record 900;
+      AssemblyHeader@1003 : Record 900;
+      ItemNo@1000 : Code[20];
+      CustNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Dimension] [Assemble-to-Order]
+      // [SCENARIO 282922] Dimensions are transferred from Assembly Order to new Assembly Order when Sales Order is copied to new Sales Order with Recalculate Lines = No
+      Initialize;
+
+      // [GIVEN] Assemble-to-Order Item with Default Dimension
+      ItemNo := CreateAsmItemWithDimension;
+
+      // [GIVEN] Customer with Default Dimension
+      CustNo := CreateCustomerWithDimension;
+
+      // [GIVEN] Sales Order with Assembly Order
+      CreateSalesDocWithAsmItem(SalesHeader,SalesHeader."Document Type"::Order,CustNo,ItemNo);
+      FindAssemblyHeaderBySalesHeader(AssemblyHeader,SalesHeader);
+
+      // [GIVEN] Modified Dimension in Assembly Line
+      ModifyDimensionInAssemblyLine(AssemblyHeader);
+
+      // [GIVEN] Modified Global Dimensions in Assembly Order
+      ModifyGlobalDimensionsInAsmOrder(AssemblyHeader);
+
+      // [GIVEN] New Sales Order
+      LibrarySales.CreateSalesHeader(ToSalesHeader,SalesHeader."Document Type",SalesHeader."Sell-to Customer No.");
+
+      // [WHEN] Copy Sales Order to new Sales Order with "Recalculate Lines" = No
+      CopySalesOrder(ToSalesHeader,SalesHeader."No.",FALSE);
+
+      // [THEN] Dimensions are copied from old Sales Order to new Sales Order
+      VerifyDimensionsMatchInSalesDocs(ToSalesHeader,SalesHeader);
+
+      // [THEN] Dimensions are copied from old Assembly Order to new Assembly Order
+      FindAssemblyHeaderBySalesHeader(ToAssemblyHeader,ToSalesHeader);
+      VerifyDimensionsMatchInAsmDocs(ToAssemblyHeader,AssemblyHeader);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE DimensionSetInAssemblyOrderWhenCopySalesOrderToOrderWithRecalcLines@110();
+    VAR
+      ToSalesHeader@1005 : Record 36;
+      SalesHeader@1002 : Record 36;
+      ToAssemblyHeader@1006 : Record 900;
+      AssemblyHeader@1003 : Record 900;
+      ItemNo@1000 : Code[20];
+      CustNo@1001 : Code[20];
+      OldSalesHdrDimSetID@1007 : Integer;
+      OldSalesLineDimSetID@1008 : Integer;
+      OldAsmHdrDimSetID@1009 : Integer;
+      OldAsmLineDimSetID@1010 : Integer;
+    BEGIN
+      // [FEATURE] [Dimension] [Assemble-to-Order]
+      // [SCENARIO 282922] Dimensions are recalculated in Assembly Order when Sales Order is copied to new Sales Order with Recalculate Lines = Yes
+      Initialize;
+
+      // [GIVEN] Assemble-to-Order Item with Default Dimension
+      ItemNo := CreateAsmItemWithDimension;
+
+      // [GIVEN] Customer with Default Dimension
+      CustNo := CreateCustomerWithDimension;
+
+      // [GIVEN] Sales Order with Assembly Order
+      CreateSalesDocWithAsmItem(SalesHeader,SalesHeader."Document Type"::Order,CustNo,ItemNo);
+      FindAssemblyHeaderBySalesHeader(AssemblyHeader,SalesHeader);
+      SaveOldDimSetValues(OldSalesHdrDimSetID,OldSalesLineDimSetID,OldAsmHdrDimSetID,OldAsmLineDimSetID,SalesHeader,AssemblyHeader);
+
+      // [GIVEN] Modified Dimension in Sales Line
+      ModifyDimensionInSalesLine(SalesHeader);
+
+      // [GIVEN] Modified Dimension in Assembly Line
+      ModifyDimensionInAssemblyLine(AssemblyHeader);
+
+      // [GIVEN] Modified Global Dimensions in Assembly Order
+      ModifyGlobalDimensionsInAsmOrder(AssemblyHeader);
+
+      // [GIVEN] New Sales Order for the same Customer
+      LibrarySales.CreateSalesHeader(ToSalesHeader,SalesHeader."Document Type",SalesHeader."Sell-to Customer No.");
+
+      // [WHEN] Copy Sales Order to new Sales Order with "Recalculate Lines" = Yes
+      CopySalesOrder(ToSalesHeader,SalesHeader."No.",TRUE);
+
+      // [THEN] Dimensions are recalcualted in new Sales Order Line
+      VerifyDimensionsRecalcInSalesDoc(ToSalesHeader,OldSalesHdrDimSetID,OldSalesLineDimSetID);
+
+      // [THEN] Dimensions are recalculated in new Assembly Order Line
+      FindAssemblyHeaderBySalesHeader(ToAssemblyHeader,ToSalesHeader);
+      VerifyDimensionsRecalcInAsmDoc(ToAssemblyHeader,OldAsmHdrDimSetID,OldAsmLineDimSetID);
+    END;
+
+    [Test]
+    [HandlerFunctions(AssemblyAvailabilityModalPageHandlerConfirmAssembly)]
+    PROCEDURE DimensionSetInAssemblyOrderWhenCopyAssemblyOrderWithIncludeHeader@43();
+    VAR
+      AssemblyHeader@1000 : Record 900;
+      ToAssemblyHeader@1006 : Record 900;
+      Location@1001 : Record 14;
+      ItemNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [Dimension] [Assemble-to-Stock]
+      // [SCENARIO 282922] Dimensions are transferred from Assembly Order to new Assembly Order when Assembly Order is copied with Include Header = Yes
+      Initialize;
+
+      // [GIVEN] Assembly Item with Dimension
+      ItemNo := CreateAsmItemWithDimension;
+
+      // [GIVEN] Assembly Order
+      LibraryAssembly.CreateAssemblyHeader(
+        AssemblyHeader,LibraryRandom.RandDateFromInRange(WORKDATE,1,10),ItemNo,
+        LibraryWarehouse.CreateLocation(Location),LibraryRandom.RandDecInRange(10,20,2),'');
+
+      // [GIVEN] Modified Global Dimensions in Assembly Order
+      ModifyGlobalDimensionsInAsmOrder(AssemblyHeader);
+
+      // [GIVEN] New Assembly Order
+      ToAssemblyHeader.INIT;
+      ToAssemblyHeader.VALIDATE("Document Type",AssemblyHeader."Document Type");
+      ToAssemblyHeader.VALIDATE("No.",LibraryUtility.GenerateGUID);
+      ToAssemblyHeader.INSERT(TRUE);
+
+      // [WHEN] Copy Assembly Order to new Assembly Order with Include Header = Yes
+      CopyAsmOrderToAsmOrder(AssemblyHeader."No.",ToAssemblyHeader."No.",TRUE);
+
+      // [THEN] Both Assembly Orders have same Dimensions
+      ToAssemblyHeader.FIND;
+      VerifyDimensionsMatchInAsmDocs(ToAssemblyHeader,AssemblyHeader);
+    END;
+
+    [Test]
+    [HandlerFunctions(AssemblyAvailabilityModalPageHandlerConfirmAssembly)]
+    PROCEDURE DimensionSetInAssemblyOrderWhenCopyAssemblyOrderWithoutIncludeHeader@106();
+    VAR
+      AssemblyHeader@1000 : Record 900;
+      ToAssemblyHeader@1006 : Record 900;
+      Location@1001 : Record 14;
+      ItemNo@1002 : Code[20];
+      OldAsmHdrDimSetID@1004 : Integer;
+      OldAsmLineDimSetID@1003 : Integer;
+    BEGIN
+      // [FEATURE] [Dimension] [Assemble-to-Stock]
+      // [SCENARIO 282922] Dimensions are recalculated in new Assembly Order when Assembly Order is copied with Include Header = No
+      Initialize;
+
+      // [GIVEN] Assembly Item with Dimension
+      ItemNo := CreateAsmItemWithDimension;
+
+      // [GIVEN] Assembly Order
+      LibraryAssembly.CreateAssemblyHeader(
+        AssemblyHeader,LibraryRandom.RandDateFromInRange(WORKDATE,1,10),ItemNo,
+        LibraryWarehouse.CreateLocation(Location),LibraryRandom.RandDecInRange(10,20,2),'');
+      SaveOldDimSetValuesForAsmOrder(OldAsmHdrDimSetID,OldAsmLineDimSetID,AssemblyHeader);
+
+      // [GIVEN] Modified Global Dimensions in Assembly Order
+      ModifyGlobalDimensionsInAsmOrder(AssemblyHeader);
+
+      // [GIVEN] New Assembly Order
+      LibraryAssembly.CreateAssemblyHeader(
+        ToAssemblyHeader,LibraryRandom.RandDateFromInRange(WORKDATE,1,10),ItemNo,
+        LibraryWarehouse.CreateLocation(Location),LibraryRandom.RandDecInRange(10,20,2),'');
+
+      // [WHEN] Copy Assembly Order to new Assembly Order with Include Header = No
+      CopyAsmOrderToAsmOrder(AssemblyHeader."No.",ToAssemblyHeader."No.",FALSE);
+
+      // [THEN] Dimensions are recalculated in new Assembly Order Line
+      ToAssemblyHeader.FIND;
+      VerifyDimensionsRecalcInAsmDoc(ToAssemblyHeader,OldAsmHdrDimSetID,OldAsmLineDimSetID);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE DimensionSetInAssemblyOrderWhenValidateShortCutDimenionInSalesLine@30();
+    VAR
+      GeneralLedgerSetup@1006 : Record 98;
+      Dimension@1000 : Record 348;
+      DimensionValue@1001 : Record 349;
+      DefaultDimension@1002 : Record 352;
+      SalesHeader@1003 : Record 36;
+      AssemblyHeader@1004 : Record 900;
+      SalesOrder@1007 : TestPage 42;
+      AssemblyOrder@1008 : TestPage 900;
+      DimValue@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Sales] [Order]
+      // [SCENARIO 311686] When Stan changes Shortcut Dimension in Sales Order Line then Shortcut Dimension is changed in Assembly Order Line
+      Initialize;
+
+      // [GIVEN] Dimension with Values "V1" and "V2" was set as Shortcut Dimension 3 in General Ledger Setup
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+      DimValue := DimensionValue.Code;
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Shortcut Dimension 3 Code",Dimension.Code);
+      GeneralLedgerSetup.MODIFY(TRUE);
+
+      // [GIVEN] Assemble-to-Order Item with Default Dimension with Value "V2"
+      LibraryDimension.CreateDefaultDimensionItem(DefaultDimension,CreateAsmItem,DimensionValue."Dimension Code",DimensionValue.Code);
+
+      // [GIVEN] Sales Order with 1 PCS of Item (Assembly Order was created)
+      CreateSalesDocWithAsmItem(SalesHeader,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo,DefaultDimension."No.");
+      FindAssemblyHeaderBySalesHeader(AssemblyHeader,SalesHeader);
+
+      // [GIVEN] Set ShortcutDimCode3 = "V1" in Sales Order Subform
+      SalesOrder.OPENEDIT;
+      SalesOrder.FILTER.SETFILTER("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
+      SalesOrder.SalesLines.FIRST;
+      SalesOrder.SalesLines.ShortcutDimCode3.SETVALUE(DimValue);
+
+      // [WHEN] Confirm update Dimension in Sales Line
+      // done in ConfirmHandlerYes
+
+      // [THEN] Assembly Line has ShortcutDimCode3 = "V1"
+      AssemblyOrder.OPENEDIT;
+      AssemblyOrder.FILTER.SETFILTER("Item No.",DefaultDimension."No.");
+      AssemblyOrder.Lines.FIRST;
+      AssemblyOrder.Lines.ShortcutDimCode.ASSERTEQUALS(DimValue);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE DimensionSetInAssemblyQuoteWhenValidateShortCutDimenionInSalesLine@41();
+    VAR
+      GeneralLedgerSetup@1006 : Record 98;
+      Dimension@1000 : Record 348;
+      DimensionValue@1001 : Record 349;
+      DefaultDimension@1002 : Record 352;
+      SalesHeader@1003 : Record 36;
+      AssemblyHeader@1004 : Record 900;
+      SalesQuote@1007 : TestPage 41;
+      AssemblyQuote@1008 : TestPage 930;
+      DimValue@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Sales] [Quote]
+      // [SCENARIO 315711] When Stan changes Shortcut Dimension in Sales Quote Line then Shortcut Dimension is changed in Assembly Quote Line
+      Initialize;
+
+      // [GIVEN] Dimension with Values "V1" and "V2" was set as Shortcut Dimension 3 in General Ledger Setup
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+      DimValue := DimensionValue.Code;
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Shortcut Dimension 3 Code",Dimension.Code);
+      GeneralLedgerSetup.MODIFY(TRUE);
+
+      // [GIVEN] Assemble-to-Order Item with Default Dimension with Value "V2"
+      LibraryDimension.CreateDefaultDimensionItem(DefaultDimension,CreateAsmItem,DimensionValue."Dimension Code",DimensionValue.Code);
+
+      // [GIVEN] Sales Quote with 1 PCS of Item (Assembly Quote was created)
+      CreateSalesDocWithAsmItem(SalesHeader,SalesHeader."Document Type"::Quote,LibrarySales.CreateCustomerNo,DefaultDimension."No.");
+      FindAssemblyHeaderBySalesHeader(AssemblyHeader,SalesHeader);
+
+      // [GIVEN] Set ShortcutDimCode3 = "V1" in Sales Quote Subform
+      SalesQuote.OPENEDIT;
+      SalesQuote.FILTER.SETFILTER("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
+      SalesQuote.SalesLines.FIRST;
+      SalesQuote.SalesLines.ShortcutDimCode3.SETVALUE(DimValue);
+
+      // [WHEN] Confirm update Dimension in Sales Line
+      // done in ConfirmHandlerYes
+
+      // [THEN] Assembly Line has ShortcutDimCode3 = "V1"
+      AssemblyQuote.OPENEDIT;
+      AssemblyQuote.FILTER.SETFILTER("Item No.",DefaultDimension."No.");
+      AssemblyQuote.Lines.FIRST;
+      AssemblyQuote.Lines.ShortcutDimCode.ASSERTEQUALS(DimValue);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE DimensionSetInAssemblyBlanketOrderWhenValidateShortCutDimenionInSalesLine@51();
+    VAR
+      GeneralLedgerSetup@1006 : Record 98;
+      Dimension@1000 : Record 348;
+      DimensionValue@1001 : Record 349;
+      DefaultDimension@1002 : Record 352;
+      SalesHeader@1003 : Record 36;
+      AssemblyHeader@1004 : Record 900;
+      BlanketSalesOrder@1007 : TestPage 507;
+      BlanketAssemblyOrder@1008 : TestPage 940;
+      DimValue@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Sales] [Blanket Order]
+      // [SCENARIO 315711] When Stan changes Shortcut Dimension in Sales Blanket Order Line then Shortcut Dimension is changed in Assembly Blanket Order Line
+      Initialize;
+
+      // [GIVEN] Dimension with Values "V1" and "V2" was set as Shortcut Dimension 3 in General Ledger Setup
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+      DimValue := DimensionValue.Code;
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Shortcut Dimension 3 Code",Dimension.Code);
+      GeneralLedgerSetup.MODIFY(TRUE);
+
+      // [GIVEN] Assemble-to-Order Item with Default Dimension with Value "V2"
+      LibraryDimension.CreateDefaultDimensionItem(DefaultDimension,CreateAsmItem,DimensionValue."Dimension Code",DimensionValue.Code);
+
+      // [GIVEN] Blanket Sales Order with 1 PCS of Item (Blanket Assembly Order was created)
+      CreateSalesDocWithAsmItem(
+        SalesHeader,SalesHeader."Document Type"::"Blanket Order",LibrarySales.CreateCustomerNo,DefaultDimension."No.");
+      FindAssemblyHeaderBySalesHeader(AssemblyHeader,SalesHeader);
+
+      // [GIVEN] Set ShortcutDimCode3 = "V1" in Blanket Sales Order Subform
+      BlanketSalesOrder.OPENEDIT;
+      BlanketSalesOrder.FILTER.SETFILTER("Sell-to Customer No.",SalesHeader."Sell-to Customer No.");
+      BlanketSalesOrder.SalesLines.FIRST;
+      BlanketSalesOrder.SalesLines.ShortcutDimCode.SETVALUE(DimValue);
+
+      // [WHEN] Confirm update Dimension in Sales Line
+      // done in ConfirmHandlerYes
+
+      // [THEN] Assembly Line has ShortcutDimCode3 = "V1"
+      BlanketAssemblyOrder.OPENEDIT;
+      BlanketAssemblyOrder.FILTER.SETFILTER("Item No.",DefaultDimension."No.");
+      BlanketAssemblyOrder.Lines.FIRST;
+      BlanketAssemblyOrder.Lines.ShortcutDimCode.ASSERTEQUALS(DimValue);
+    END;
+
+    LOCAL PROCEDURE Initialize@10();
+    VAR
+      LibraryERMCountryData@1059 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Assembly Copy");
+      LibrarySetupStorage.Restore;
+
+      IF Initialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Assembly Copy");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+
+      Initialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Assembly Copy");
+    END;
+
+    LOCAL PROCEDURE CleanSetupData@8();
+    VAR
+      SalesSetup@1001 : Record 311;
+      AssemblySetup@1002 : Record 905;
+      ItemJournalBatch@1003 : Record 233;
+    BEGIN
+      IF NOT SetupDataInitialized THEN
+        EXIT;
+
+      SalesSetup.GET;
+      IF OldSalesOrderNoSeriesName <> '' THEN BEGIN
+        SalesSetup.VALIDATE("Order Nos.",OldSalesOrderNoSeriesName);
+        OldSalesOrderNoSeriesName := '';
+      END;
+      IF OldInvoiceNoSeriesName <> '' THEN BEGIN
+        SalesSetup.VALIDATE("Posted Invoice Nos.",OldInvoiceNoSeriesName);
+        OldInvoiceNoSeriesName := '';
+      END;
+      IF StockoutWarningSet THEN BEGIN
+        SalesSetup.VALIDATE("Stockout Warning",OldStockoutWarning);
+        StockoutWarningSet := FALSE;
+      END;
+      SalesSetup."Credit Warnings" := OldCreditWarning;
+      SalesSetup.MODIFY;
+
+      IF OldAssemblyOrderNoSeries <> '' THEN BEGIN
+        AssemblySetup.GET;
+        AssemblySetup."Assembly Order Nos." := OldAssemblyOrderNoSeries;
+        AssemblySetup.MODIFY;
+      END;
+
+      IF ItemJournalBatch.GET(AssemblyTemplate,AssemblyBatch) THEN
+        ItemJournalBatch.DELETE(TRUE);
+
+      SetupDataInitialized := FALSE;
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@1();
+    BEGIN
+      SellToCustomerNo := LibrarySales.CreateCustomerNo;
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithDimension@29() : Code[20];
+    VAR
+      DimensionValue@1000 : Record 349;
+      DefaultDimension@1001 : Record 352;
+    BEGIN
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionCustomer(
+        DefaultDimension,LibrarySales.CreateCustomerNo,DimensionValue."Dimension Code",DimensionValue.Code);
+      EXIT(DefaultDimension."No.");
+    END;
+
+    LOCAL PROCEDURE CreateTestNoSeriesBackupData@5();
+    VAR
+      NoSeries@1000 : Record 308;
+      NoSeriesLine@1001 : Record 309;
+      SalesSetup@1004 : Record 311;
+      AssemblySetup@1003 : Record 905;
+    BEGIN
+      // No. series
+      NoSeriesName := 'ASMB__TEST';
+      CLEAR(NoSeries);
+      NoSeries.INIT;
+      NoSeries.Code := NoSeriesName;
+      NoSeries.Description := NoSeriesName;
+      NoSeries."Default Nos." := TRUE;
+      IF NoSeries.INSERT THEN BEGIN
+        NoSeriesLine.INIT;
+        NoSeriesLine."Series Code" := NoSeriesName;
+        NoSeriesLine."Line No." := 10000;
+        NoSeriesLine."Starting No." := 'X00001';
+        NoSeriesLine."Ending No." := 'X99999';
+        NoSeriesLine."Increment-by No." := 1;
+        NoSeriesLine.INSERT;
+      END;
+      // Setup data
+      SalesSetup.GET;
+      OldSalesOrderNoSeriesName := SalesSetup."Order Nos.";
+      OldInvoiceNoSeriesName := SalesSetup."Posted Invoice Nos.";
+      OldStockoutWarning := SalesSetup."Stockout Warning";
+      StockoutWarningSet := TRUE;
+      SalesSetup."Stockout Warning" := FALSE;
+      OldCreditWarning := SalesSetup."Credit Warnings";
+      SalesSetup."Credit Warnings" := SalesSetup."Credit Warnings"::"No Warning";
+      SalesSetup."Order Nos." := NoSeriesName;
+      SalesSetup."Posted Invoice Nos." := NoSeriesName;
+      SalesSetup.MODIFY;
+
+      AssemblySetup.GET;
+      OldAssemblyOrderNoSeries := AssemblySetup."Assembly Order Nos.";
+      AssemblySetup."Assembly Order Nos." := NoSeriesName;
+      AssemblySetup.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateAssemblyItem@2();
+    VAR
+      Item@1002 : Record 27;
+      i@1001 : Integer;
+    BEGIN
+      LibraryAssembly.CreateItem(Item,0,3,'','');
+      Item.VALIDATE("Assembly Policy",Item."Assembly Policy"::"Assemble-to-Order");
+      Item.MODIFY;
+      AssemblyItemNo[1] := Item."No.";
+      CreateVariant(1);
+      FOR i := 2 TO 4 DO BEGIN
+        LibraryAssembly.CreateItem(Item,0,0,'','');
+        AssemblyItemNo[i] := Item."No.";
+        CreateVariant(i);
+        CreateAssemblyComponent(AssemblyItemNo[1],AssemblyItemNo[i],i,i,1);
+      END;
+      CreateAssemblyComponent(AssemblyItemNo[1],'',0,5,0);         // Comment line
+      CreateAssemblyComponent(AssemblyItemNo[1],ResourceNo,1,6,2); // Resource line
+    END;
+
+    LOCAL PROCEDURE CreateAsmItem@19() : Code[20];
+    VAR
+      ParentItem@1000 : Record 27;
+      ComponentItem@1001 : Record 27;
+      BOMComponent@1002 : Record 90;
+      ItemJournalLine@1003 : Record 83;
+    BEGIN
+      LibraryAssembly.CreateItem(ParentItem,ParentItem."Costing Method"::Average,ParentItem."Replenishment System"::Assembly,'','');
+      LibraryAssembly.CreateItem(
+        ComponentItem,ComponentItem."Costing Method"::Average,ComponentItem."Replenishment System"::Purchase,'','');
+      LibraryAssembly.CreateAssemblyListComponent(
+        BOMComponent.Type::Item,ComponentItem."No.",ParentItem."No.",'',BOMComponent."Resource Usage Type",
+        LibraryRandom.RandInt(10),TRUE);
+
+      LibraryInventory.CreateItemJournalLineInItemTemplate(
+        ItemJournalLine,ComponentItem."No.",'','',LibraryRandom.RandDecInRange(1000,2000,2));
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      EXIT(ParentItem."No.");
+    END;
+
+    LOCAL PROCEDURE CreateAsmItemWithDimension@17() : Code[20];
+    VAR
+      DimensionValue@1001 : Record 349;
+      DefaultDimension@1002 : Record 352;
+    BEGIN
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      LibraryDimension.CreateDefaultDimensionItem(DefaultDimension,CreateAsmItem,DimensionValue."Dimension Code",DimensionValue.Code);
+      EXIT(DefaultDimension."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVariant@36(VariantNo@1000 : Integer);
+    VAR
+      ItemVariant@1001 : Record 5401;
+    BEGIN
+      UsedVariantCode[VariantNo] := 'TESTVAR_ ' + FORMAT(VariantNo);
+      ItemVariant.INIT;
+      ItemVariant."Item No." := AssemblyItemNo[VariantNo];
+      ItemVariant.Code := UsedVariantCode[VariantNo];
+      ItemVariant.Description := UsedVariantCode[VariantNo];
+      ItemVariant.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateAssemblyComponent@3(ParentItemNo@1000 : Code[20];ChildNo@1001 : Code[20];Quantity@1002 : Decimal;Line@1005 : Integer;Type@1006 : ' ,Item,Resource');
+    VAR
+      BOMComponent@1004 : Record 90;
+    BEGIN
+      BOMComponent.INIT;
+      BOMComponent."Parent Item No." := ParentItemNo;
+      BOMComponent."Line No." := (Line - 1) * 10000;
+      CASE Type OF
+        Type::" ":
+          BEGIN
+            BOMComponent.Type := BOMComponent.Type::" ";
+            BOMComponent.Description := 'Empty Line';
+          END;
+        Type::Item:
+          BOMComponent.Type := BOMComponent.Type::Item;
+        Type::Resource:
+          BOMComponent.Type := BOMComponent.Type::Resource;
+      END;
+      IF Type <> Type::" " THEN BEGIN
+        BOMComponent.VALIDATE("No.",ChildNo);
+        BOMComponent.VALIDATE("Quantity per",Quantity);
+        IF Line < 5 THEN
+          BOMComponent.VALIDATE("Variant Code",UsedVariantCode[Line]);
+      END;
+      BOMComponent.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetResource@25();
+    VAR
+      Resource@1001 : Record 156;
+      LibraryResource@1000 : Codeunit 130511;
+    BEGIN
+      LibraryResource.CreateResourceNew(Resource);
+      ResourceNo := Resource."No.";
+    END;
+
+    LOCAL PROCEDURE FindAssemblyHeaderBySalesHeader@79(VAR AssemblyHeader@1000 : Record 900;SalesHeader@1001 : Record 36);
+    VAR
+      ATOLink@1002 : Record 904;
+    BEGIN
+      ATOLink.SETRANGE("Document Type",SalesHeader."Document Type");
+      ATOLink.SETRANGE("Document No.",SalesHeader."No.");
+      ATOLink.FINDFIRST;
+      AssemblyHeader.SETRANGE("Document Type",ATOLink."Assembly Document Type");
+      AssemblyHeader.SETRANGE("No.",ATOLink."Assembly Document No.");
+      AssemblyHeader.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindAsmLineByAsmHeader@131(VAR AssemblyLine@1000 : Record 901;AssemblyHeader@1001 : Record 900);
+    BEGIN
+      AssemblyLine.SETRANGE("Document Type",AssemblyHeader."Document Type");
+      AssemblyLine.SETRANGE("Document No.",AssemblyHeader."No.");
+      AssemblyLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindSalesLineBySalesHeader@132(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE ModifyDimensionInSalesLine@112(SalesHeader@1001 : Record 36);
+    VAR
+      SalesLine@1000 : Record 37;
+      DimensionValue@1002 : Record 349;
+    BEGIN
+      FindSalesLineBySalesHeader(SalesLine,SalesHeader);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      SalesLine.VALIDATE("Dimension Set ID",LibraryDimension.CreateDimSet(0,DimensionValue."Dimension Code",DimensionValue.Code));
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ModifyDimensionInAssemblyLine@91(AssemblyHeader@1000 : Record 900);
+    VAR
+      AssemblyLine@1001 : Record 901;
+      DimensionValue@1002 : Record 349;
+    BEGIN
+      FindAsmLineByAsmHeader(AssemblyLine,AssemblyHeader);
+      LibraryDimension.CreateDimWithDimValue(DimensionValue);
+      AssemblyLine.VALIDATE("Dimension Set ID",LibraryDimension.CreateDimSet(0,DimensionValue."Dimension Code",DimensionValue.Code));
+      AssemblyLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ModifyGlobalDimensionsInAsmOrder@27(VAR AssemblyHeader@1000 : Record 900);
+    VAR
+      GeneralLedgerSetup@1001 : Record 98;
+      DimensionValue@1002 : Record 349;
+      AssemblyLine@1003 : Record 901;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      LibraryDimension.CreateDimensionValue(DimensionValue,GeneralLedgerSetup."Shortcut Dimension 1 Code");
+      AssemblyHeader.VALIDATE("Shortcut Dimension 1 Code",DimensionValue.Code);
+      LibraryDimension.CreateDimensionValue(DimensionValue,GeneralLedgerSetup."Shortcut Dimension 2 Code");
+      AssemblyHeader.VALIDATE("Shortcut Dimension 2 Code",DimensionValue.Code);
+      AssemblyHeader.MODIFY(TRUE);
+      AssemblyLine.SETRANGE("Document Type",AssemblyHeader."Document Type");
+      AssemblyLine.SETRANGE("Document No.",AssemblyHeader."No.");
+      AssemblyLine.FINDFIRST;
+      AssemblyLine.VALIDATE("Shortcut Dimension 1 Code",AssemblyHeader."Shortcut Dimension 1 Code");
+      AssemblyLine.VALIDATE("Shortcut Dimension 2 Code",AssemblyHeader."Shortcut Dimension 2 Code");
+      AssemblyLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE SaveOldDimSetValues@111(VAR OldSalesHdrDimSetID@1005 : Integer;VAR OldSalesLineDimSetID@1004 : Integer;VAR OldAsmHdrDimSetID@1003 : Integer;VAR OldAsmLineDimSetID@1002 : Integer;SalesHeader@1000 : Record 36;AssemblyHeader@1001 : Record 900);
+    VAR
+      SalesLine@1006 : Record 37;
+    BEGIN
+      FindSalesLineBySalesHeader(SalesLine,SalesHeader);
+      OldSalesHdrDimSetID := SalesHeader."Dimension Set ID";
+      OldSalesLineDimSetID := SalesLine."Dimension Set ID";
+      SaveOldDimSetValuesForAsmOrder(OldAsmHdrDimSetID,OldAsmLineDimSetID,AssemblyHeader);
+    END;
+
+    LOCAL PROCEDURE SaveOldDimSetValuesForAsmOrder@118(VAR OldAsmHdrDimSetID@1003 : Integer;VAR OldAsmLineDimSetID@1002 : Integer;AssemblyHeader@1001 : Record 900);
+    VAR
+      AssemblyLine@1007 : Record 901;
+    BEGIN
+      FindAsmLineByAsmHeader(AssemblyLine,AssemblyHeader);
+      OldAsmHdrDimSetID := AssemblyHeader."Dimension Set ID";
+      OldAsmLineDimSetID := AssemblyLine."Dimension Set ID";
+    END;
+
+    LOCAL PROCEDURE ProvideAssemblyComponentSupply@12();
+    VAR
+      ItemJournalTemplate@1003 : Record 82;
+      ItemJournalBatch@1004 : Record 233;
+      ItemJournalLine@1001 : Record 83;
+      LibraryInventory@1000 : Codeunit 132201;
+      i@1002 : Integer;
+    BEGIN
+      LibraryInventory.FindItemJournalTemplate(ItemJournalTemplate);
+      AssemblyTemplate := ItemJournalTemplate.Name;
+      CLEAR(ItemJournalBatch);
+      ItemJournalBatch."Journal Template Name" := AssemblyTemplate;
+      i := 1;
+      WHILE ItemJournalBatch.GET(AssemblyTemplate,'B' + FORMAT(i)) DO
+        i += 1;
+      ItemJournalBatch.Name := 'B' + FORMAT(i);
+      AssemblyBatch := ItemJournalBatch.Name;
+      ItemJournalBatch.INSERT(TRUE);
+      FOR i := 2 TO 4 DO BEGIN
+        LibraryInventory.CreateItemJournalLine(ItemJournalLine,ItemJournalTemplate.Name,AssemblyBatch,0,AssemblyItemNo[i],1000);
+        ItemJournalLine.VALIDATE("Location Code",UsedLocationCode);
+        ItemJournalLine.VALIDATE("Variant Code",UsedVariantCode[i]);
+        ItemJournalLine.MODIFY;
+      END;
+      LibraryInventory.PostItemJournalLine(ItemJournalTemplate.Name,AssemblyBatch);
+    END;
+
+    LOCAL PROCEDURE CopyShipmentLinesToSalesOrder@6(EmptySalesOrderNo@1005 : Code[20]);
+    VAR
+      FromSalesShipmentLine@1000 : Record 111;
+      PostedAsmHeader@1003 : Record 910;
+      ToSalesHeader@1004 : Record 36;
+      Assert@1001 : Codeunit 130000;
+      CopyDocumentMgt@1002 : Codeunit 6620;
+    BEGIN
+      FromSalesShipmentLine.SETRANGE("Document No.",SalesShipmentNo);
+      FromSalesShipmentLine.SETRANGE(Type,FromSalesShipmentLine.Type::Item);
+      FromSalesShipmentLine.FINDSET;
+      REPEAT
+        Assert.IsTrue(FromSalesShipmentLine.AsmToShipmentExists(PostedAsmHeader),
+          STRSUBSTNO('%1: No Assembly orders exist for %2: Order %3 line %4',ThisObj,FromSalesShipmentLine.TABLECAPTION,
+            FromSalesShipmentLine.FIELDCAPTION("Document No."),FromSalesShipmentLine.FIELDCAPTION("Line No.")));
+      UNTIL FromSalesShipmentLine.NEXT = 0;
+      ToSalesHeader.GET(ToSalesHeader."Document Type"::Order,EmptySalesOrderNo);
+      CopyDocumentMgt.CopySalesDoc(6,SalesShipmentNo,ToSalesHeader); // 6 = from Sales Shipment
+    END;
+
+    LOCAL PROCEDURE CopyShipmentLinesToAsmHeader@31(AssemblyHeaderNo@1006 : Code[20]);
+    VAR
+      FromSalesShipmentLine@1000 : Record 111;
+      PostedAsmHeader@1001 : Record 910;
+      ToAsmHeader@1004 : Record 900;
+      Assert@1002 : Codeunit 130000;
+      CopyDocumentMgt@1003 : Codeunit 6620;
+    BEGIN
+      FromSalesShipmentLine.SETRANGE("Document No.",SalesShipmentNo);
+      FromSalesShipmentLine.SETRANGE(Type,FromSalesShipmentLine.Type::Item);
+      FromSalesShipmentLine.FINDSET;
+      REPEAT
+        Assert.IsTrue(FromSalesShipmentLine.AsmToShipmentExists(PostedAsmHeader),
+          STRSUBSTNO('%1: No Assembly orders exist for %2: Order %3 line %4',FromSalesShipmentLine.TABLECAPTION,
+            FromSalesShipmentLine.FIELDCAPTION("Document No."),FromSalesShipmentLine.FIELDCAPTION("Line No.")));
+      UNTIL FromSalesShipmentLine.NEXT = 0;
+      ToAsmHeader.GET(ToAsmHeader."Document Type"::Order,AssemblyHeaderNo);
+      CopyDocumentMgt.CopyPostedAsmHeaderToAsmHeader(PostedAsmHeader,ToAsmHeader,TRUE);
+    END;
+
+    LOCAL PROCEDURE CopyInvoiceLinesToSalesOrder@20(ToDocNo@1002 : Code[20]);
+    VAR
+      ToSalesHeader@1000 : Record 36;
+      CopyDocumentMgt@1001 : Codeunit 6620;
+    BEGIN
+      ToSalesHeader.GET(ToSalesHeader."Document Type"::Order,ToDocNo);
+      CopyDocumentMgt.CopySalesDoc(7,SalesInvoiceNo,ToSalesHeader); // 7 -> From Posted Invoice
+    END;
+
+    LOCAL PROCEDURE CopyInvoiceLinesToSalesQuote@61(ToDocNo@1002 : Code[20]);
+    VAR
+      ToSalesHeader@1001 : Record 36;
+      CopyDocumentMgt@1000 : Codeunit 6620;
+    BEGIN
+      ToSalesHeader.GET(ToSalesHeader."Document Type"::Quote,ToDocNo);
+      CopyDocumentMgt.CopySalesDoc(7,SalesInvoiceNo,ToSalesHeader); // 7 -> From Posted Invoice
+    END;
+
+    LOCAL PROCEDURE CopyInvoiceLinesToSalesBlOrder@62(ToDocNo@1002 : Code[20]);
+    VAR
+      ToSalesHeader@1001 : Record 36;
+      CopyDocumentMgt@1000 : Codeunit 6620;
+    BEGIN
+      ToSalesHeader.GET(ToSalesHeader."Document Type"::"Blanket Order",ToDocNo);
+      CopyDocumentMgt.CopySalesDoc(7,SalesInvoiceNo,ToSalesHeader); // 7 -> From Posted Invoice
+    END;
+
+    LOCAL PROCEDURE CopyAsmOrderToAsmOrder@28(From@1000 : Code[20];To_@1001 : Code[20];IncludeHeader@1005 : Boolean);
+    VAR
+      FromAsmHeader@1003 : Record 900;
+      ToAsmHeader@1004 : Record 900;
+      CopyDocumentMgt@1002 : Codeunit 6620;
+    BEGIN
+      FromAsmHeader.GET(FromAsmHeader."Document Type"::Order,From);
+      ToAsmHeader.GET(ToAsmHeader."Document Type"::Order,To_);
+      CopyDocumentMgt.CopyAsmHeaderToAsmHeader(FromAsmHeader,ToAsmHeader,IncludeHeader);
+    END;
+
+    LOCAL PROCEDURE CopySalesOrder@124(VAR ToSalesHeader@1000 : Record 36;FromDocNo@1002 : Code[20];RecalculateLines@1003 : Boolean);
+    VAR
+      CopyDocumentMgt@1004 : Codeunit 6620;
+    BEGIN
+      CopyDocumentMgt.SetProperties(FALSE,RecalculateLines,FALSE,FALSE,FALSE,FALSE,FALSE);
+      CopyDocumentMgt.CopySalesDoc(2,FromDocNo,ToSalesHeader);
+    END;
+
+    LOCAL PROCEDURE CompareAsmOrderHeaders@23(To_@1001 : Code[20]);
+    VAR
+      ToAsmLine@1003 : Record 901;
+      Assert@1004 : Codeunit 130000;
+    BEGIN
+      ToAsmLine.SETRANGE("Document Type",ToAsmLine."Document Type"::Order);
+      ToAsmLine.SETRANGE("Document No.",To_);
+      Assert.AreEqual(TempAsmLine.COUNT,ToAsmLine.COUNT,'No. of Asm lines when copying from one Asm header to another');
+      TempAsmLine.FINDSET;
+      ToAsmLine.FINDSET;
+      REPEAT
+        Assert.AreEqual(TempAsmLine.Type,ToAsmLine.Type,GetMsg(ToAsmLine.FIELDCAPTION(Type)));
+        Assert.AreEqual(TempAsmLine."No.",ToAsmLine."No.",GetMsg(ToAsmLine.FIELDCAPTION("No.")));
+        Assert.AreEqual(TempAsmLine.Quantity,ToAsmLine.Quantity,GetMsg(ToAsmLine.FIELDCAPTION(Quantity)));
+        Assert.AreEqual(TempAsmLine."Quantity (Base)",ToAsmLine."Quantity (Base)",GetMsg(ToAsmLine.FIELDCAPTION("Quantity (Base)")));
+      UNTIL (ToAsmLine.NEXT = 0) AND (TempAsmLine.NEXT = 0);
+    END;
+
+    LOCAL PROCEDURE CreateAssemblyOrderHeader@21(VAR AssemblyHeaderNo@1001 : Code[20]);
+    VAR
+      AssemblyHeader@1000 : Record 900;
+    BEGIN
+      CLEAR(AssemblyHeader);
+      AssemblyHeader."Document Type" := AssemblyHeader."Document Type"::Order;
+      AssemblyHeader.INSERT(TRUE);
+      AssemblyHeaderNo := AssemblyHeader."No.";
+    END;
+
+    LOCAL PROCEDURE CreateAssemblySalesDocument@4(AssemblyItemQuantity@1002 : Decimal;HeaderType@1004 : 'Quote,Order,BlanketOrder';CustomizeOrder@1005 : Boolean) : Code[20];
+    VAR
+      SalesHeader@1006 : Record 36;
+      SalesLine@1001 : Record 37;
+      ManufacturingSetup@1003 : Record 99000765;
+    BEGIN
+      CASE HeaderType OF
+        HeaderType::Quote:
+          LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Quote,SellToCustomerNo);
+        HeaderType::Order:
+          LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,SellToCustomerNo);
+        HeaderType::BlanketOrder:
+          LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Blanket Order",SellToCustomerNo);
+      END;
+      ManufacturingSetup.GET;
+      SalesHeader.VALIDATE(
+        "Shipment Date",CALCDATE(ManufacturingSetup."Default Safety Lead Time",WORKDATE));
+      SalesHeader.VALIDATE("Location Code",UsedLocationCode);
+      SalesHeader.MODIFY;
+      IF AssemblyItemQuantity > 0 THEN BEGIN
+        LibrarySales.CreateSalesLine(SalesLine,SalesHeader,2,AssemblyItemNo[1],AssemblyItemQuantity); // 2 -> Item
+        SalesLine.VALIDATE("Location Code",UsedLocationCode);
+        SalesLine.VALIDATE("Variant Code",UsedVariantCode[1]);
+        SalesLine.MODIFY(TRUE);
+        IF CustomizeOrder THEN
+          CustomizeAssemblyOrder(SalesLine);
+        LibrarySales.CreateSalesLine(SalesLine,SalesHeader,3,ResourceNo,1);                           // 3 -> Resource
+      END;
+      EXIT(SalesHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocWithAsmItem@39(VAR SalesHeader@1000 : Record 36;DocType@1001 : Integer;CustNo@1003 : Code[20];ItemNo@1004 : Code[20]);
+    VAR
+      SalesLine@1005 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocType,CustNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,LibraryRandom.RandDecInRange(10,20,2));
+      SalesLine.VALIDATE("Shipment Date",LibraryRandom.RandDateFromInRange(WORKDATE,10,20));
+      SalesLine.VALIDATE("Qty. to Assemble to Order",SalesLine.Quantity);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CustomizeAssemblyOrder@32(SalesLine@1000 : Record 37);
+    VAR
+      AsmHeader@1001 : Record 900;
+      AsmLine@1003 : Record 901;
+      i@1002 : Integer;
+      LineNo@1004 : Integer;
+    BEGIN
+      IF NOT SalesLine.AsmToOrderExists(AsmHeader) THEN
+        EXIT;
+      LineNo := 50000;
+      FOR i := 4 DOWNTO 2 DO BEGIN
+        LineNo += 10000;
+        CLEAR(AsmLine);
+        AsmLine."Document Type" := AsmHeader."Document Type";
+        AsmLine."Document No." := AsmHeader."No.";
+        AsmLine."Line No." := LineNo;
+        AsmLine.INSERT(TRUE);
+        AsmLine.Type := AsmLine.Type::Item;
+        AsmLine.VALIDATE("No.",AssemblyItemNo[i]);
+        AsmLine.VALIDATE(Quantity,10 * i);
+        AsmLine.VALIDATE("Quantity per",i);
+        AsmLine.VALIDATE("Variant Code",UsedVariantCode[i]);
+        AsmLine.MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CollectAsmLinesFromNonPosted@7(HeaderType@1003 : 'Quote,Order,BlanketOrder';SalesOrderNo@1000 : Code[20];VAR FullAssemblyOrderHeaderNo@1005 : Code[20]);
+    VAR
+      AssembleToOrderLink@1001 : Record 904;
+      AsmLine@1002 : Record 901;
+    BEGIN
+      FullAssemblyOrderHeaderNo := '';
+      TempAsmLine.DELETEALL;
+      CASE HeaderType OF
+        HeaderType::Quote:
+          AssembleToOrderLink.SETRANGE("Document Type",AssembleToOrderLink."Document Type"::Quote);
+        HeaderType::Order:
+          AssembleToOrderLink.SETRANGE("Document Type",AssembleToOrderLink."Document Type"::Order);
+        HeaderType::BlanketOrder:
+          AssembleToOrderLink.SETRANGE("Document Type",AssembleToOrderLink."Document Type"::"Blanket Order");
+      END;
+
+      AssembleToOrderLink.SETRANGE("Document No.",SalesOrderNo);
+      IF NOT AssembleToOrderLink.FINDSET THEN
+        EXIT;
+      FullAssemblyOrderHeaderNo := AssembleToOrderLink."Assembly Document No.";
+      REPEAT
+        AsmLine.SETRANGE("Document Type",AssembleToOrderLink."Assembly Document Type");
+        AsmLine.SETRANGE("Document No.",AssembleToOrderLink."Assembly Document No.");
+        IF AsmLine.FINDSET THEN
+          REPEAT
+            TempAsmLine := AsmLine;
+            TempAsmLine.INSERT;
+          UNTIL AsmLine.NEXT = 0;
+      UNTIL AssembleToOrderLink.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CollectAsmLinesFromShipment@9(ShipmentNo@1000 : Code[20];VAR FullAssemblyOrderNo@1003 : Code[20]);
+    VAR
+      PostedAssembleToOrderLink@1002 : Record 914;
+      PostedAsmLine@1001 : Record 911;
+    BEGIN
+      FullAssemblyOrderNo := '';
+      TempAsmLine.DELETEALL;
+      PostedAssembleToOrderLink.SETRANGE("Document Type",PostedAssembleToOrderLink."Document Type"::"Sales Shipment");
+      PostedAssembleToOrderLink.SETRANGE("Document No.",ShipmentNo);
+      IF NOT PostedAssembleToOrderLink.FINDSET THEN
+        EXIT;
+      FullAssemblyOrderNo := PostedAssembleToOrderLink."Assembly Document No.";
+      REPEAT
+        PostedAsmLine.SETRANGE("Document No.",PostedAssembleToOrderLink."Assembly Document No.");
+        IF PostedAsmLine.FINDSET THEN
+          REPEAT
+            TempAsmLine.TRANSFERFIELDS(PostedAsmLine);
+            TempAsmLine."Document Type" := TempAsmLine."Document Type"::Order;
+            TempAsmLine."Document No." := PostedAsmLine."Document No.";
+            TempAsmLine."Line No." := PostedAsmLine."Line No.";
+            TempAsmLine.INSERT;
+          UNTIL PostedAsmLine.NEXT = 0;
+      UNTIL PostedAssembleToOrderLink.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CompareAsmLines@11(NewDocType@1006 : 'Quote,Order,BlanketOrder';NewSalesHeaderNo@1000 : Code[20];Posted@1001 : Boolean;OriginalDocType@1007 : 'Quote,Order,BlanketOrder';OriginalDocNo@1002 : Code[20]);
+    VAR
+      ToAsmLine@1003 : Record 901;
+      AssembleToOrderLink@1004 : Record 904;
+      Assert@1005 : Codeunit 130000;
+      FullAssemblyOrderNo@1008 : Code[20];
+      AsmHeaderNo@1009 : Code[20];
+    BEGIN
+      IF Posted THEN
+        CollectAsmLinesFromShipment(OriginalDocNo,FullAssemblyOrderNo)
+      ELSE
+        CollectAsmLinesFromNonPosted(OriginalDocType,OriginalDocNo,AsmHeaderNo);
+      CASE NewDocType OF
+        NewDocType::Quote:
+          AssembleToOrderLink.SETRANGE("Document Type",AssembleToOrderLink."Document Type"::Quote);
+        NewDocType::Order:
+          AssembleToOrderLink.SETRANGE("Document Type",AssembleToOrderLink."Document Type"::Order);
+        NewDocType::BlanketOrder:
+          AssembleToOrderLink.SETRANGE("Document Type",AssembleToOrderLink."Document Type"::"Blanket Order");
+      END;
+      AssembleToOrderLink.SETRANGE("Document No.",NewSalesHeaderNo);
+      AssembleToOrderLink.FINDFIRST;
+      CASE NewDocType OF
+        NewDocType::Quote:
+          ToAsmLine.SETRANGE("Document Type",ToAsmLine."Document Type"::Quote);
+        NewDocType::Order:
+          ToAsmLine.SETRANGE("Document Type",ToAsmLine."Document Type"::Order);
+        NewDocType::BlanketOrder:
+          ToAsmLine.SETRANGE("Document Type",ToAsmLine."Document Type"::"Blanket Order");
+      END;
+      ToAsmLine.SETRANGE("Document No.",AssembleToOrderLink."Assembly Document No.");
+      Assert.AreEqual(TempAsmLine.COUNT,ToAsmLine.COUNT,
+        'The number of assembly lines on the copied document must match the number on the original');
+      TempAsmLine.FINDSET;
+      ToAsmLine.FINDSET;
+      REPEAT
+        Assert.AreEqual(TempAsmLine.Type,ToAsmLine.Type,TempAsmLine.FIELDCAPTION(Type));
+        Assert.AreEqual(TempAsmLine."No.",ToAsmLine."No.",GetMsg(TempAsmLine.FIELDCAPTION("No.")));
+        Assert.AreEqual(TempAsmLine.Type,ToAsmLine.Type,GetMsg(TempAsmLine.FIELDCAPTION(Type)));
+        Assert.AreEqual(TempAsmLine.Description,ToAsmLine.Description,GetMsg(TempAsmLine.FIELDCAPTION(Description)));
+        IF TempAsmLine.Type <> TempAsmLine.Type::" " THEN
+          Assert.AreEqual(TempAsmLine."Quantity per",ToAsmLine."Quantity per",GetMsg(TempAsmLine.FIELDCAPTION("Quantity per")));
+        Assert.AreEqual(TempAsmLine."Unit Cost",ToAsmLine."Unit Cost",GetMsg(TempAsmLine.FIELDCAPTION("Unit Cost")));
+        Assert.AreEqual(TempAsmLine."Location Code",ToAsmLine."Location Code",GetMsg(TempAsmLine.FIELDCAPTION("Location Code")));
+        Assert.AreEqual(TempAsmLine."Variant Code",ToAsmLine."Variant Code",GetMsg(TempAsmLine.FIELDCAPTION("Variant Code")));
+        Assert.AreEqual(TempAsmLine."Location Code",ToAsmLine."Location Code",GetMsg(TempAsmLine.FIELDCAPTION("Location Code")));
+      UNTIL (TempAsmLine.NEXT = 0) AND (ToAsmLine.NEXT = 0);
+    END;
+
+    LOCAL PROCEDURE PostOrderAsShip@18(NonEmptySalesOrderNo@1005 : Code[20];QtyToShip@1000 : Decimal) : Code[20];
+    VAR
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+      SalesShipmentHeader@1004 : Record 110;
+    BEGIN
+      SalesLine.GET(SalesLine."Document Type"::Order,NonEmptySalesOrderNo,GetFirstItemLineNo(NonEmptySalesOrderNo));
+      SalesLine.VALIDATE("Qty. to Ship",QtyToShip);
+      SalesLine.MODIFY(TRUE);
+      SalesHeader.GET(SalesHeader."Document Type"::Order,NonEmptySalesOrderNo);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+      SalesShipmentHeader.SETCURRENTKEY("Order No.");
+      SalesShipmentHeader.SETRANGE("Order No.",NonEmptySalesOrderNo);
+      SalesShipmentHeader.FINDFIRST;
+      SalesShipmentNo := SalesShipmentHeader."No.";
+      EXIT(SalesShipmentNo);
+    END;
+
+    LOCAL PROCEDURE PostOrderAsInvoice@14(NonEmptySalesOrderNo@1004 : Code[20]) : Code[20];
+    VAR
+      SalesHeader@1000 : Record 36;
+      ItemLedgerEntry@1002 : Record 32;
+      ValueEntry@1003 : Record 5802;
+    BEGIN
+      SalesHeader.GET(SalesHeader."Document Type"::Order,NonEmptySalesOrderNo);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      ItemLedgerEntry.SETCURRENTKEY("Document No.","Document Type","Document Line No.");
+      ItemLedgerEntry.SETRANGE("Document No.",SalesShipmentNo);
+      ItemLedgerEntry.SETRANGE("Document Type",ItemLedgerEntry."Document Type"::"Sales Shipment");
+      ItemLedgerEntry.FINDFIRST;
+      ValueEntry.SETCURRENTKEY("Item Ledger Entry No.");
+      ValueEntry.SETRANGE("Item Ledger Entry No.",ItemLedgerEntry."Entry No.");
+      ValueEntry.SETRANGE("Document Type",ValueEntry."Document Type"::"Sales Invoice");
+      ValueEntry.FINDFIRST;
+      SalesInvoiceNo := ValueEntry."Document No.";
+      EXIT(SalesInvoiceNo);
+    END;
+
+    LOCAL PROCEDURE GetMsg@13(FieldName@1000 : Text[100]) : Text[1024];
+    BEGIN
+      EXIT(STRSUBSTNO('COD132600 Value mismatch in %1',FieldName));
+    END;
+
+    LOCAL PROCEDURE GetSKU@34();
+    VAR
+      SKU@1000 : Record 5700;
+      i@1001 : Integer;
+    BEGIN
+      FOR i := 1 TO 4 DO BEGIN
+        SKU.INIT;
+        SKU."Location Code" := UsedLocationCode;
+        SKU."Item No." := AssemblyItemNo[1];
+        SKU."Variant Code" := UsedVariantCode[i];
+        IF SKU.INSERT(TRUE) THEN;
+        SKU.VALIDATE("Unit Cost",(i + 1) * 10);
+        SKU.MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFirstItemLineNo@22(OrderNo@1000 : Code[20]) : Integer;
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
+      SalesLine.SETRANGE("Document No.",OrderNo);
+      SalesLine.SETRANGE(Type,SalesLine.Type::Item);
+      IF NOT SalesLine.FINDFIRST THEN
+        EXIT(0);
+      EXIT(SalesLine."Line No.");
+    END;
+
+    LOCAL PROCEDURE CheckInit@24();
+    VAR
+      Location@1000 : Record 14;
+    BEGIN
+      // INIT
+      IF NOT SetupDataInitialized THEN BEGIN
+        ThisObj := 'COD137927';
+        CreateTestNoSeriesBackupData;
+        SetupDataInitialized := TRUE;
+      END;
+      IF NOT BasicDataInitialized THEN BEGIN
+        CreateCustomer;
+        GetResource;
+        UsedLocationCode := LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+        CreateAssemblyItem;
+        GetSKU;
+        ProvideAssemblyComponentSupply;
+        BasicDataInitialized := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckCopyingBtwNonPostedSalesDocs@26(FromDocType@1000 : 'Quote,Order,BlanketOrder';ToDocType@1001 : 'Quote,Order,BlanketOrder');
+    VAR
+      ToSalesHeader@1004 : Record 36;
+      CopyDocumentMgt@1005 : Codeunit 6620;
+      FromDocNo@1002 : Code[20];
+      ToDocNo@1003 : Code[20];
+      FromDocEnum@1006 : Integer;
+    BEGIN
+      CheckInit;
+      FromDocNo := CreateAssemblySalesDocument(4,FromDocType,TRUE);
+      ToDocNo := CreateAssemblySalesDocument(0,ToDocType,TRUE);
+      CASE ToDocType OF
+        ToDocType::Quote:
+          ToSalesHeader.GET(ToSalesHeader."Document Type"::Quote,ToDocNo);
+        ToDocType::Order:
+          ToSalesHeader.GET(ToSalesHeader."Document Type"::Order,ToDocNo);
+        ToDocType::BlanketOrder:
+          ToSalesHeader.GET(ToSalesHeader."Document Type"::"Blanket Order",ToDocNo);
+      END;
+      CASE FromDocType OF
+        FromDocType::Quote:
+          FromDocEnum := 0;
+        FromDocType::Order:
+          FromDocEnum := 2;
+        FromDocType::BlanketOrder:
+          FromDocEnum := 1;
+      END;
+      CopyDocumentMgt.CopySalesDoc(FromDocEnum,FromDocNo,ToSalesHeader);
+      CompareAsmLines(ToDocType,ToDocNo,FALSE,FromDocType,FromDocNo);
+      CleanSetupData;
+    END;
+
+    LOCAL PROCEDURE VerifyDimensionsMatchInSalesDocs@74(ToSalesHeader@1000 : Record 36;FromSalesHeader@1001 : Record 36);
+    VAR
+      ToSalesLine@1002 : Record 37;
+      FromSalesLine@1003 : Record 37;
+    BEGIN
+      ToSalesHeader.TESTFIELD("Dimension Set ID",FromSalesHeader."Dimension Set ID");
+      FindSalesLineBySalesHeader(ToSalesLine,ToSalesHeader);
+      FindSalesLineBySalesHeader(FromSalesLine,FromSalesHeader);
+      ToSalesLine.TESTFIELD("Dimension Set ID",FromSalesLine."Dimension Set ID");
+    END;
+
+    LOCAL PROCEDURE VerifyDimensionsMatchInAsmDocs@80(ToAssemblyHeader@1000 : Record 900;FromAssemblyHeader@1001 : Record 900);
+    VAR
+      ToAssemblyLine@1002 : Record 901;
+      FromAssemblyLine@1003 : Record 901;
+    BEGIN
+      ToAssemblyHeader.TESTFIELD("Dimension Set ID",FromAssemblyHeader."Dimension Set ID");
+      ToAssemblyHeader.TESTFIELD("Shortcut Dimension 1 Code",FromAssemblyHeader."Shortcut Dimension 1 Code");
+      ToAssemblyHeader.TESTFIELD("Shortcut Dimension 2 Code",FromAssemblyHeader."Shortcut Dimension 2 Code");
+      FindAsmLineByAsmHeader(ToAssemblyLine,ToAssemblyHeader);
+      FindAsmLineByAsmHeader(FromAssemblyLine,FromAssemblyHeader);
+      ToAssemblyLine.TESTFIELD("Dimension Set ID",FromAssemblyLine."Dimension Set ID");
+      ToAssemblyLine.TESTFIELD("Shortcut Dimension 1 Code",FromAssemblyLine."Shortcut Dimension 1 Code");
+      ToAssemblyLine.TESTFIELD("Shortcut Dimension 2 Code",FromAssemblyLine."Shortcut Dimension 2 Code");
+    END;
+
+    LOCAL PROCEDURE VerifyDimensionsRecalcInSalesDoc@113(SalesHeader@1000 : Record 36;SalesHdrDimSetID@1002 : Integer;SalesLineDimSetID@1001 : Integer);
+    VAR
+      SalesLine@1003 : Record 37;
+    BEGIN
+      SalesHeader.TESTFIELD("Dimension Set ID",SalesHdrDimSetID);
+      FindSalesLineBySalesHeader(SalesLine,SalesHeader);
+      SalesLine.TESTFIELD("Dimension Set ID",SalesLineDimSetID);
+    END;
+
+    LOCAL PROCEDURE VerifyDimensionsRecalcInAsmDoc@114(AssemblyHeader@1000 : Record 900;AsmHdrDimSetID@1002 : Integer;AsmLineDimSetID@1001 : Integer);
+    VAR
+      AssemblyLine@1003 : Record 901;
+    BEGIN
+      AssemblyHeader.TESTFIELD("Dimension Set ID",AsmHdrDimSetID);
+      AssemblyHeader.TESTFIELD("Shortcut Dimension 1 Code",'');
+      AssemblyHeader.TESTFIELD("Shortcut Dimension 2 Code",'');
+      FindAsmLineByAsmHeader(AssemblyLine,AssemblyHeader);
+      AssemblyLine.TESTFIELD("Dimension Set ID",AsmLineDimSetID);
+      AssemblyLine.TESTFIELD("Shortcut Dimension 1 Code",'');
+      AssemblyLine.TESTFIELD("Shortcut Dimension 2 Code",'');
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@44(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@71(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AssemblyAvailabilityModalPageHandlerConfirmAssembly@49(VAR AssemblyAvailability@1000 : TestPage 908);
+    BEGIN
+      AssemblyAvailability.YES.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

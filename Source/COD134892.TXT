@@ -1,0 +1,493 @@
+﻿OBJECT Codeunit 134892 Purch. Batch Document Posting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Purchase]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryPurchase@1001 : Codeunit 130512;
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      ReadyToPostInvoicesTemplateTok@1014 : TextConst 'ENU=%1 out of %2 selected invoices are ready for post. \Do you want to continue and post them?';
+      ReadyToPostTwoInvoicesQst@1013 : TextConst 'ENU=2 out of 3 selected invoices are ready for post. \Do you want to continue and post them?';
+      BatchErrorMsg@1006 : TextConst 'ENU=One or more of the documents could not be posted.';
+      LibraryRandom@1007 : Codeunit 130440;
+      BatchCompletedMsg@1008 : TextConst 'ENU=All the documents were posted.';
+      PostingErrorMsg@1009 : TextConst 'ENU=There is nothing to post.';
+      LibrarySetupStorage@1011 : Codeunit 131009;
+      LibraryApplicationArea@1003 : Codeunit 131102;
+      IsInitialized@1012 : Boolean;
+      DoYouWantToPostQst@1015 : TextConst 'ENU=Do you want to post the %1?';
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE PostSelectedInvoice@8();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderUI@1003 : Record 38;
+      PurchaseInvoices@1004 : TestPage 9308;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO] Cassie can post selected invoice from Purchase Invoices page
+      Initialize;
+
+      // [GIVEN] Invoices "X", "Y" and "Z" for with Amount = 100 each
+      // [GIVEN] Cassie selects invoice "Y" on Purchase Invoices page and calls "Post Selected" action
+      // [WHEN] Cassie confirms she wants to post 1 out 3 invoices
+      // [THEN] "Y" posted and system shows message 'Batch successfully completed.'
+      // [THEN] Invoices "X" and "Z" remain unposted
+      CreateThreeDocuments(
+        PurchaseHeader,PurchaseHeaderUI,PurchaseHeader[1]."Document Type"::Invoice,LibraryRandom.RandIntInRange(10,20));
+
+      PurchaseInvoices.TRAP;
+      PAGE.RUN(PAGE::"Purchase Invoices",PurchaseHeaderUI);
+
+      LibraryVariableStorage.Enqueue(
+        STRSUBSTNO(DoYouWantToPostQst,FORMAT(PurchaseHeader[1]."Document Type")));
+      InvokePostSelectedInvoices(PurchaseInvoices,PurchaseHeader[2]);
+
+      VerifyTwoOfThreeDocumentsUnposted(PurchaseHeaderUI,PurchaseHeader);
+
+      VerifyInvoicePosted(PurchaseHeader[2]);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE PostSelectedCreditMemo@56();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderUI@1003 : Record 38;
+      PurchCrMemoHdr@1001 : Record 124;
+      PurchaseCreditMemos@1004 : TestPage 9309;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO] Cassie can post selected credit memo from Purchase Credit Memos page
+      Initialize;
+
+      // [GIVEN] Credit Memos "X", "Y" and "Z" for with Amount = 100 each
+      // [GIVEN] Cassie selects credit memo "Y" on Purchase Credit Memos page and calls "Post Selected" action
+      // [WHEN] Cassie confirms she wants to post 1 out 3 credit memos
+      // [THEN] "Y" posted and system shows message 'Batch successfully completed.'
+      // [THEN] Credit Memos "X" and "Z" remain unposted
+      CreateThreeDocuments(
+        PurchaseHeader,PurchaseHeaderUI,PurchaseHeader[1]."Document Type"::"Credit Memo",LibraryRandom.RandIntInRange(10,20));
+
+      PurchaseCreditMemos.TRAP;
+      PAGE.RUN(PAGE::"Purchase Credit Memos",PurchaseHeaderUI);
+
+      LibraryVariableStorage.Enqueue(
+        STRSUBSTNO(DoYouWantToPostQst,FORMAT(PurchaseHeader[1]."Document Type")));
+      InvokePostSelectedCreditMemos(PurchaseCreditMemos,PurchaseHeader[2]);
+
+      VerifyTwoOfThreeDocumentsUnposted(PurchaseHeaderUI,PurchaseHeader);
+
+      PurchCrMemoHdr.SETRANGE("Buy-from Vendor No.",PurchaseHeader[2]."Buy-from Vendor No.");
+      Assert.RecordCount(PurchCrMemoHdr,1);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostStrMenuHandler)]
+    PROCEDURE PostSelectedOrder@57();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderUI@1003 : Record 38;
+      PurchInvHeader@1004 : Record 122;
+      PurchRcptHeader@1002 : Record 120;
+      PurchaseOrderList@1001 : TestPage 9307;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO] Cassie can post selected order from Purchase Order List page
+      Initialize;
+
+      // [GIVEN] Orders "X", "Y" and "Z" for with Amount = 100 each
+      // [GIVEN] Cassie selects order "Y" on Purchase Order List page and calls "Post Selected" action
+      // [WHEN] Cassie confirms she wants to post 1 out 3 orders
+      // [THEN] "Y" posted and system shows message 'Batch successfully completed.'
+      // [THEN] Orders "X" and "Z" remain unposted
+      CreateThreeDocuments(
+        PurchaseHeader,PurchaseHeaderUI,PurchaseHeader[1]."Document Type"::Order,LibraryRandom.RandIntInRange(10,20));
+
+      PurchaseOrderList.TRAP;
+      PAGE.RUN(PAGE::"Purchase Order List",PurchaseHeaderUI);
+
+      LibraryVariableStorage.Enqueue(3); // Receive and Invoice menu choice
+      InvokePostSelectedOrders(PurchaseOrderList,PurchaseHeader[2]);
+
+      VerifyTwoOfThreeDocumentsUnposted(PurchaseHeaderUI,PurchaseHeader);
+
+      PurchInvHeader.SETRANGE("Buy-from Vendor No.",PurchaseHeader[2]."Buy-from Vendor No.");
+      Assert.RecordCount(PurchInvHeader,1);
+      PurchRcptHeader.SETRANGE("Buy-from Vendor No.",PurchaseHeader[2]."Buy-from Vendor No.");
+      Assert.RecordCount(PurchRcptHeader,1);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostStrMenuHandler)]
+    PROCEDURE PostSelectedReturnOrder@4();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderUI@1003 : Record 38;
+      ReturnShipmentHeader@1002 : Record 6650;
+      PurchaseReturnOrderList@1001 : TestPage 9311;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO] Cassie can post selected return order from Purchase Reutrn Order List page
+      Initialize;
+
+      // [GIVEN] Return orders "X", "Y" and "Z" with Amount = 100 each
+      // [GIVEN] Cassie selects return order "Y" on Purchase Return Order List page and calls "Post Selected" action
+      // [WHEN] Cassie confirms she wants to post 1 out 3 return orders
+      // [THEN] "Y" posted and system shows message 'Batch successfully completed.'
+      // [THEN] Return orders "X" and "Z" remain unposted
+      CreateThreeDocuments(
+        PurchaseHeader,PurchaseHeaderUI,PurchaseHeader[1]."Document Type"::"Return Order",LibraryRandom.RandIntInRange(10,20));
+
+      PurchaseReturnOrderList.TRAP;
+      PAGE.RUN(PAGE::"Purchase Return Order List",PurchaseHeaderUI);
+
+      LibraryVariableStorage.Enqueue(3); // Receive and Invoice menu choice
+      InvokePostSelectedReturnOrders(PurchaseReturnOrderList,PurchaseHeader[2]);
+
+      VerifyTwoOfThreeDocumentsUnposted(PurchaseHeaderUI,PurchaseHeader);
+
+      ReturnShipmentHeader.SETRANGE("Buy-from Vendor No.",PurchaseHeader[2]."Buy-from Vendor No.");
+      Assert.RecordCount(ReturnShipmentHeader,1);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE PurchasePostBatchMgtRunWithUIPostsFilteredOutRecords@11();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderCreated@1003 : Record 38;
+      PurchaseHeaderToPost@1004 : Record 38;
+      PurchaseBatchPostMgt@1002 : Codeunit 1372;
+    BEGIN
+      // [SCENARIO] Cassie can post selected only invoices
+      Initialize;
+
+      // [GIVEN] Invoices "X", "Y" and "Z" for with Amount = 100 each
+      // [GIVEN] Cassie selects "X" and "Y" invoices to post
+      // [WHEN] Cassie confirms she wants to post 2 out 3 invoices
+      // [THEN] "X" and "Y" posted and system shows message 'Batch successfully completed.'
+      // [THEN] "Z" remains unposted
+      CreateThreeDocuments(
+        PurchaseHeader,PurchaseHeaderCreated,PurchaseHeader[1]."Document Type"::Invoice,LibraryRandom.RandIntInRange(10,20));
+
+      MarkDocumentsToPost(PurchaseHeaderToPost,PurchaseHeader,PurchaseHeaderCreated);
+
+      LibraryVariableStorage.Enqueue(ReadyToPostTwoInvoicesQst);
+      LibraryVariableStorage.Enqueue(BatchCompletedMsg);
+      PurchaseBatchPostMgt.RunWithUI(PurchaseHeaderToPost,PurchaseHeaderCreated.COUNT,ReadyToPostInvoicesTemplateTok);
+
+      VerifyInvoicePosted(PurchaseHeader[1]);
+      VerifyInvoicePosted(PurchaseHeader[2]);
+      VerifyInvoiceUnposted(PurchaseHeader[3]);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE ErrorOnPostSelectedInvoice@58();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderUI@1003 : Record 38;
+      PurchaseInvoices@1004 : TestPage 9308;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO] Cassie can see posting errors after batch posting from Purchase Invoices page
+      Initialize;
+
+      // [GIVEN] Invoices "X", "Y" and "Z" for with Amount = 0 each
+      // [GIVEN] Cassie selects invoice "Y" on Purchase Invoices page and call "Post Selected" action
+      // [WHEN] Cassie confirms she wants to post 1 out 3 invoices
+      // [THEN] System shows page "Error Messages" with the line 'There is nothing to post' for "Y"
+      // [THEN] Invoices "X", "Y" and "Z" remain unposted
+      CreateThreeDocuments(PurchaseHeader,PurchaseHeaderUI,PurchaseHeader[1]."Document Type"::Invoice,0);
+
+      PurchaseInvoices.TRAP;
+      PAGE.RUN(PAGE::"Purchase Invoices",PurchaseHeaderUI);
+
+      LibraryVariableStorage.Enqueue(
+        STRSUBSTNO(DoYouWantToPostQst,FORMAT(PurchaseHeader[1]."Document Type")));
+      ASSERTERROR InvokePostSelectedInvoices(PurchaseInvoices,PurchaseHeader[2]);
+
+      Assert.ExpectedError(PostingErrorMsg);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE ErrorOnPostSelectedCreditMemo@25();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderUI@1003 : Record 38;
+      PurchaseCreditMemos@1004 : TestPage 9309;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO] Cassie can see posting errors after batch posting from Purchase Credit Memos page
+      Initialize;
+
+      // [GIVEN] Credit Memos "X", "Y" and "Z" for with Amount = 0 each
+      // [GIVEN] Cassie selects credit memo "Y" on Purchase Credit Memos page and call "Post Selected" action
+      // [WHEN] Cassie confirms she wants to post 1 out 3 credit memos
+      // [THEN] System shows page "Error Messages" with the line 'There is nothing to post' for "Y"
+      // [THEN] Credit memos "X", "Y" and "Z" remain unposted
+      CreateThreeDocuments(PurchaseHeader,PurchaseHeaderUI,PurchaseHeader[1]."Document Type"::"Credit Memo",0);
+
+      PurchaseCreditMemos.TRAP;
+      PAGE.RUN(PAGE::"Purchase Credit Memos",PurchaseHeaderUI);
+
+      LibraryVariableStorage.Enqueue(
+        STRSUBSTNO(DoYouWantToPostQst,FORMAT(PurchaseHeader[1]."Document Type")));
+      ASSERTERROR InvokePostSelectedCreditMemos(PurchaseCreditMemos,PurchaseHeader[2]);
+
+      Assert.ExpectedError(PostingErrorMsg);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostStrMenuHandler)]
+    PROCEDURE ErrorOnPostSelectedOrder@26();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderUI@1003 : Record 38;
+      PurchaseOrderList@1004 : TestPage 9307;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO] Cassie can see posting errors after batch posting from Purchase Order List page
+      Initialize;
+
+      // [GIVEN] Orders "X", "Y" and "Z" for with Amount = 0 each
+      // [GIVEN] Cassie selects order "Y" on Purchase Order List page and call "Post Selected" action
+      // [WHEN] Cassie confirms she wants to post 1 out 3 orders
+      // [THEN] System shows page "Error Messages" with the line 'There is nothing to post' for "Y"
+      // [THEN] Orders "X", "Y" and "Z" remain unposted
+      CreateThreeDocuments(PurchaseHeader,PurchaseHeaderUI,PurchaseHeader[1]."Document Type"::Order,0);
+
+      PurchaseOrderList.TRAP;
+      PAGE.RUN(PAGE::"Purchase Order List",PurchaseHeaderUI);
+
+      LibraryVariableStorage.Enqueue(3); // Receive and Invoice menu choice
+      ASSERTERROR InvokePostSelectedOrders(PurchaseOrderList,PurchaseHeader[2]);
+
+      Assert.ExpectedError(PostingErrorMsg);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(PostStrMenuHandler)]
+    PROCEDURE ErrorOnPostSelectedReturnOrder@5();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderUI@1003 : Record 38;
+      PurchaseReturnOrderList@1004 : TestPage 9311;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO] Cassie can see posting errors after batch posting from Purchase Return Order List page
+      Initialize;
+
+      // [GIVEN] Return orders "X", "Y" and "Z" for with Amount = 0 each
+      // [GIVEN] Cassie selects order "Y" on Purchase Return Order List page and call "Post Selected" action
+      // [WHEN] Cassie confirms she wants to post 1 out 3 return orders
+      // [THEN] System shows page "Error Messages" with the line 'There is nothing to post' for "Y"
+      // [THEN] Return orders "X", "Y" and "Z" remain unposted
+      CreateThreeDocuments(PurchaseHeader,PurchaseHeaderUI,PurchaseHeader[1]."Document Type"::"Return Order",0);
+
+      PurchaseReturnOrderList.TRAP;
+      PAGE.RUN(PAGE::"Purchase Return Order List",PurchaseHeaderUI);
+
+      LibraryVariableStorage.Enqueue(3); // Receive and Invoice menu choice
+      ASSERTERROR InvokePostSelectedReturnOrders(PurchaseReturnOrderList,PurchaseHeader[2]);
+
+      Assert.ExpectedError(PostingErrorMsg);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes,MessageHandler)]
+    PROCEDURE ErrorMessagesPagePurchasePostBatchMgtRunWithUIPostsFilteredOutRecords@3();
+    VAR
+      PurchaseHeader@1000 : ARRAY [3] OF Record 38;
+      PurchaseHeaderCreated@1003 : Record 38;
+      PurchaseHeaderToPost@1004 : Record 38;
+      PurchaseBatchPostMgt@1002 : Codeunit 1372;
+      ErrorMessages@1001 : TestPage 700;
+      ErrorCount@1005 : Integer;
+    BEGIN
+      // [SCENARIO] Cassie can't post selected invoices with 0 amounts and gets error message pages with wrong documents
+      Initialize;
+
+      // [GIVEN] Invoices "X", "Y" and "Z" for with Amount = 0 each
+      // [GIVEN] Cassie selects "X" and "Y" invoices to post
+      // [WHEN] Cassie confirms she wants to post 2 out 3 invoices
+      // [THEN] "X", "Y" and "Z" are not posted and system shows messages 'One or more of the documents could not be posted.'
+      // [THEN] Error Messages page opened with 2 entries.
+      CreateThreeDocuments(
+        PurchaseHeader,PurchaseHeaderCreated,PurchaseHeader[1]."Document Type"::Invoice,0);
+
+      MarkDocumentsToPost(PurchaseHeaderToPost,PurchaseHeader,PurchaseHeaderCreated);
+
+      LibraryVariableStorage.Enqueue(ReadyToPostTwoInvoicesQst);
+      LibraryVariableStorage.Enqueue(BatchErrorMsg);
+
+      ErrorMessages.TRAP;
+      PurchaseBatchPostMgt.RunWithUI(PurchaseHeaderToPost,PurchaseHeaderCreated.COUNT,ReadyToPostInvoicesTemplateTok);
+
+      REPEAT
+        ErrorCount += 1;
+        ErrorMessages.Description.ASSERTEQUALS(PostingErrorMsg);
+      UNTIL NOT ErrorMessages.NEXT;
+
+      Assert.AreEqual(PurchaseHeaderToPost.COUNT,ErrorCount,'Unexpected error count');
+
+      LibraryVariableStorage.AssertEmpty;
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    LOCAL PROCEDURE Initialize@7();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Purch. Batch Document Posting");
+      LibrarySetupStorage.Restore;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Purch. Batch Document Posting");
+
+      LibraryPurchase.SetReturnOrderNoSeriesInSetup;
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Purch. Batch Document Posting");
+    END;
+
+    LOCAL PROCEDURE CreateThreeDocuments@1(VAR PurchaseHeader@1002 : ARRAY [3] OF Record 38;VAR PurchaseHeaderUI@1006 : Record 38;DocumentType@1001 : Option;Quantity@1005 : Decimal);
+    VAR
+      PurchaseLine@1004 : Record 39;
+      Index@1003 : Integer;
+    BEGIN
+      FOR Index := 1 TO ARRAYLEN(PurchaseHeader) DO
+        LibraryPurchase.CreatePurchaseDocumentWithItem(
+          PurchaseHeader[Index],PurchaseLine,DocumentType,LibraryPurchase.CreateVendorNo,'',Quantity,'',0D);
+
+      PurchaseHeaderUI.SETFILTER("No.",'%1|%2|%3',PurchaseHeader[1]."No.",PurchaseHeader[2]."No.",PurchaseHeader[3]."No.");
+      PurchaseHeaderUI.SETRANGE("Document Type",DocumentType);
+    END;
+
+    LOCAL PROCEDURE InvokePostSelectedInvoices@42(VAR PurchaseInvoices@1003 : TestPage 9308;PurchaseHeaderToPost@1000 : Record 38);
+    BEGIN
+      PurchaseInvoices.GOTORECORD(PurchaseHeaderToPost);
+      PurchaseInvoices.Post.INVOKE;
+    END;
+
+    LOCAL PROCEDURE InvokePostSelectedCreditMemos@63(VAR PurchaseCreditMemos@1003 : TestPage 9309;PurchaseHeaderToPost@1000 : Record 38);
+    BEGIN
+      PurchaseCreditMemos.GOTORECORD(PurchaseHeaderToPost);
+      PurchaseCreditMemos.Post.INVOKE;
+    END;
+
+    LOCAL PROCEDURE InvokePostSelectedOrders@64(VAR PurchaseOrderList@1003 : TestPage 9307;PurchaseHeaderToPost@1000 : Record 38);
+    BEGIN
+      PurchaseOrderList.GOTORECORD(PurchaseHeaderToPost);
+      PurchaseOrderList.Post.INVOKE;
+    END;
+
+    LOCAL PROCEDURE InvokePostSelectedReturnOrders@6(VAR PurchaseReturnOrderList@1003 : TestPage 9311;PurchaseHeaderToPost@1000 : Record 38);
+    BEGIN
+      PurchaseReturnOrderList.GOTORECORD(PurchaseHeaderToPost);
+      PurchaseReturnOrderList.Post.INVOKE;
+    END;
+
+    LOCAL PROCEDURE MarkDocumentsToPost@9(VAR PurchaseHeaderToPost@1000 : Record 38;VAR PurchaseHeader@1001 : ARRAY [3] OF Record 38;VAR PurchaseHeaderCreated@1002 : Record 38);
+    BEGIN
+      PurchaseHeaderToPost.COPYFILTERS(PurchaseHeaderCreated);
+      PurchaseHeaderToPost.GET(PurchaseHeader[1]."Document Type",PurchaseHeader[1]."No.");
+      PurchaseHeaderToPost.MARK(TRUE);
+      PurchaseHeaderToPost.GET(PurchaseHeader[2]."Document Type",PurchaseHeader[2]."No.");
+      PurchaseHeaderToPost.MARK(TRUE);
+      // to be sure the only filtered documents are posted
+      PurchaseHeaderToPost.GET(PurchaseHeader[3]."Document Type",PurchaseHeader[3]."No.");
+      PurchaseHeaderToPost.MARKEDONLY(TRUE);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@2(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Assert.ExpectedMessage(LibraryVariableStorage.DequeueText,Question);
+      Reply := TRUE; // precal forces to set any value to VAR parameter
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@12(MessageText@1000 : Text[1024]);
+    BEGIN
+      Assert.ExpectedMessage(LibraryVariableStorage.DequeueText,MessageText);
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE PostStrMenuHandler@15(Options@1000 : Text[1024];VAR Choice@1001 : Integer;Instructions@1002 : Text[1024]);
+    BEGIN
+      Choice := LibraryVariableStorage.DequeueInteger;
+    END;
+
+    LOCAL PROCEDURE VerifyTwoOfThreeDocumentsUnposted@46(VAR PurchaseHeaderUI@1000 : Record 38;VAR PurchaseHeader@1001 : ARRAY [3] OF Record 38);
+    BEGIN
+      Assert.RecordCount(PurchaseHeaderUI,ARRAYLEN(PurchaseHeader) - 1);
+      PurchaseHeaderUI.FINDFIRST;
+      PurchaseHeaderUI.TESTFIELD("No.",PurchaseHeader[1]."No.");
+      PurchaseHeaderUI.NEXT;
+      PurchaseHeaderUI.TESTFIELD("No.",PurchaseHeader[3]."No.");
+    END;
+
+    LOCAL PROCEDURE VerifyInvoicePosted@50(VAR PurchaseHeader@1003 : Record 38);
+    VAR
+      PurchInvHeader@1000 : Record 122;
+    BEGIN
+      PurchInvHeader.SETRANGE("Buy-from Vendor No.",PurchaseHeader."Buy-from Vendor No.");
+      Assert.RecordCount(PurchInvHeader,1);
+      Assert.IsFalse(PurchaseHeader.FIND,'');
+    END;
+
+    LOCAL PROCEDURE VerifyInvoiceUnposted@16(VAR PurchaseHeader@1003 : Record 38);
+    VAR
+      PurchInvHeader@1002 : Record 122;
+    BEGIN
+      PurchInvHeader.SETRANGE("Buy-from Vendor No.",PurchaseHeader."Buy-from Vendor No.");
+      Assert.RecordCount(PurchInvHeader,0);
+      Assert.IsTrue(PurchaseHeader.FIND,'');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

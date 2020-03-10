@@ -1,0 +1,116 @@
+﻿OBJECT Codeunit 5138678 TransfOrder-Post (Yes/No) Fun.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.07.19;
+    Time=09:46:51;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE TransferOrderPostYesNo_FN@1(VAR TransHeader_PT@5079202 : Record 5740;VAR IsHandled_P@5079203 : Boolean);
+    VAR
+      TransLine_LT@1000 : Record 5741;
+      FashionSetup_LT@5079201 : Record 5079200;
+      TransferPostShipment_LC@1002 : Codeunit 5704;
+      TransferPostReceipt_LC@1003 : Codeunit 5705;
+      TransfOrderWithoutTransfer_LC@5079200 : Codeunit 5079345;
+      DefaultNumber_L@1001 : Integer;
+      Selection_L@1004 : ' ,Shipment,Receipt';
+      Text000_L@5079205 : TextConst 'DEU=A&usgang,&Eingang,&Ohne Transitlager;ENU=&Ship,&Receive,&Without Transit';
+      Text001_L@5079204 : TextConst 'DEU=Direktumlagerung ohne Transitlager buchen?;ENU=Post direct transfer without transit location?';
+    BEGIN
+      // beterna CLI 02.07.19
+      // ersetzt COD5706 TransferOrder-Post (Yes/No)
+      WITH TransHeader_PT DO BEGIN
+        // Fashion...
+        IF "In-Transit Code" = '' THEN
+          DefaultNumber_L := 3
+        ELSE BEGIN
+          CheckInventoryType_FN(TransHeader_PT);
+        // ...Fashion
+          TransLine_LT.SETRANGE("Document No.","No.");
+          IF TransLine_LT.FIND('-') THEN
+            REPEAT
+              IF (TransLine_LT."Quantity Shipped" < TransLine_LT.Quantity) AND
+                 (DefaultNumber_L = 0)
+              THEN
+                DefaultNumber_L := 1;
+              IF (TransLine_LT."Quantity Received" < TransLine_LT.Quantity) AND
+                 (DefaultNumber_L = 0)
+              THEN
+                DefaultNumber_L := 2;
+            UNTIL (TransLine_LT.NEXT = 0) OR (DefaultNumber_L > 0);
+        END;   // Fashion
+        IF "Direct Transfer" THEN BEGIN
+          // beterna DAN 10.04.18..
+          FashionSetup_LT.GET;
+          IF FashionSetup_LT."Post direct Transfer with FN" THEN BEGIN
+            IF CONFIRM(Text001_L,TRUE) THEN
+              TransfOrderWithoutTransfer_LC.RUN(TransHeader_PT)
+          END ELSE BEGIN
+          // ..beterna DAN 10.04.18
+            TransferPostShipment_LC.SetSuppressCommit(TRUE);
+            TransferPostShipment_LC.RUN(TransHeader_PT);
+            TransferPostReceipt_LC.SetSuppressCommit(TRUE);
+            TransferPostReceipt_LC.RUN(TransHeader_PT);
+          END;    // beterna DAN 10.04.18
+        END ELSE BEGIN
+          IF DefaultNumber_L = 0 THEN
+            DefaultNumber_L := 1;
+          Selection_L := STRMENU(Text000_L,DefaultNumber_L);
+          CASE Selection_L OF
+            0:
+              EXIT;
+            Selection_L::Shipment:
+              BEGIN
+                TransferPostShipment_LC.SetSuppressCommit(TRUE);
+                TransferPostShipment_LC.RUN(TransHeader_PT);
+              END;
+            Selection_L::Receipt:
+              BEGIN
+                TransferPostReceipt_LC.SetSuppressCommit(TRUE);
+                TransferPostReceipt_LC.RUN(TransHeader_PT);
+              END;
+            3 :                                                 // Fashion
+              TransfOrderWithoutTransfer_LC.RUN(TransHeader_PT);   // Fashion
+          END;
+        END;
+      END;
+      IsHandled_P := TRUE;
+    END;
+
+    PROCEDURE CheckInventoryType_FN@5079200(VAR TransHeader_PT@5079202 : Record 5740);
+    VAR
+      TransitLoca_LT@5079200 : Record 14;
+      ToLoca_LT@5079201 : Record 14;
+    BEGIN
+      // Fashion...
+      TransitLoca_LT.GET(TransHeader_PT."In-Transit Code");
+      ToLoca_LT.GET(TransHeader_PT."Transfer-to Code");
+      TransitLoca_LT.TESTFIELD(Type,ToLoca_LT.Type);
+      // ...Fashion
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPost@2(VAR TransHeader@1000 : Record 5740);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 04.12.14 - CONFIRM bevor Posting Date auf Workdate gesetzt wird
+      beterna DAN 10.04.18 - Direct Transfer für FN
+      beterna CLI 02.07.19 - Objekt angelegt, ersetzt COD5706 TransferOrder-Post (Yes/No)
+    }
+    END.
+  }
+}
+

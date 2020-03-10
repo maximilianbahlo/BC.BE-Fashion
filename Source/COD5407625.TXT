@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407625 C_99000787_CreateProdOrderL_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=14:14:04;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,99000787,OnBeforeCopy)]
+    LOCAL PROCEDURE OnBeforeCopy_FN@5079200(VAR ProductionOrder@5079200 : Record 5405;Direction@5079201 : 'Forward,Backward';VariantCode@5079202 : Code[10];LetDueDateDecrease@5079203 : Boolean;VAR ErrorOccured@5079204 : Boolean;VAR IsHandled@5079206 : Boolean);
+    VAR
+      CreateProdOrderLinesFunc_LC@5079205 : Codeunit 5138713;
+    BEGIN
+      // beterna CLI 09.08.19
+      CreateProdOrderLinesFunc_LC.Copy(ProductionOrder,Direction,VariantCode,LetDueDateDecrease,ErrorOccured,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 26.07.19 Objekt erstellt
+      beterna CLI 09.08.19 Subscriber für Event aus zukünftigem Release angepasst
+    }
+    END.
+  }
+}
+

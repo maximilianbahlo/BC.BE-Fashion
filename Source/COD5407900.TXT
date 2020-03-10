@@ -1,0 +1,38 @@
+﻿OBJECT Codeunit 5407900 C_5884_PhysInvtOrderPost_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=14:28:55;
+    Version List=FN14.00,INV;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5884,OnAfterOnRun)]
+    LOCAL PROCEDURE OnAfterOnRun_FN@5079200(VAR PhysInvtOrderHeader@5079200 : Record 5875;VAR PstdPhysInvtOrderHdr@5079201 : Record 5879);
+    VAR
+      PhysInvtOrderPostFunct_LC@5079202 : Codeunit 5138699 NonDebuggable;
+    BEGIN
+      // beterna SKe 19.07.2019
+      // Inventurterminverwaltung aktualisieren
+      PhysInvtOrderPostFunct_LC.CalcDifferenceValue(PhysInvtOrderHeader, PstdPhysInvtOrderHdr);
+
+      // Differenzbetrag berechnen
+      PhysInvtOrderPostFunct_LC.UpdatePhysInventoryManagement(PhysInvtOrderHeader, PstdPhysInvtOrderHdr);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 19.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

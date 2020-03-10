@@ -1,0 +1,61 @@
+﻿OBJECT Page 5232643 Replenishment Locations
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,NOS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Nachsortierung Lagerorte;
+               ENU=Replenishment Locations];
+    SourceTable=Table5079373;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Starting Date" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Ending Date" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Location Name" }
+
+    { 5079208;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079207;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079206;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion NOS
+    }
+    END.
+  }
+}
+

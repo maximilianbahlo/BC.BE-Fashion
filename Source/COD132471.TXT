@@ -1,0 +1,39 @@
+﻿OBJECT Codeunit 132471 Encrypted Key/Value Mock Evnts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TestResultTxt@1000 : TextConst '@@@={Locked};ENU=TEST_RESULT';
+      Assert@1001 : Codeunit 130000;
+
+    [EventSubscriber(Codeunit,1803,OnCleanUpEvent)]
+    LOCAL PROCEDURE OnCleanupEvent@2(VAR ErrorOccured@1000 : Boolean);
+    VAR
+      EncryptedKeyValue@1001 : Record 1805;
+    BEGIN
+      Assert.IsTrue(EncryptedKeyValue.GET(TestResultTxt),'result prematurely removed');
+
+      ErrorOccured := ErrorOccured OR (EncryptedKeyValue.GetValue = 'TRUE');
+
+      IF EncryptedKeyValue.GetValue = 'ERROR' THEN
+        ERROR('');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

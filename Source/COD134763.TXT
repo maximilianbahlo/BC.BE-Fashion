@@ -1,0 +1,955 @@
+﻿OBJECT Codeunit 134763 Test Sales Post Preview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Post Preview] [Sales]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1006 : Codeunit 130000;
+      LibraryAssembly@1015 : Codeunit 132207;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryTrees@1014 : Codeunit 132208;
+      LibrarySales@1000 : Codeunit 130509;
+      LibraryInventory@1001 : Codeunit 132201;
+      LibraryRandom@1010 : Codeunit 130440;
+      LibraryERM@1003 : Codeunit 131300;
+      LibraryVariableStorage@1012 : Codeunit 131004;
+      LibrarySetupStorage@1007 : Codeunit 131009;
+      NoRecordsErr@1004 : TextConst 'ENU=There are no preview records to show.';
+      LibraryERMCountryData@1011 : Codeunit 131305;
+      LibraryPmtDiscSetup@1008 : Codeunit 131303;
+      LibraryJournals@1013 : Codeunit 131306;
+      IsInitialized@1009 : Boolean;
+      WrongPostPreviewErr@1002 : TextConst 'ENU="Expected empty error from Preview. Actual error: "';
+      RecordRestrictedTxt@1005 : TextConst '@@@=You cannot use Customer 10000 for this action.;ENU=You cannot use %1 for this action.';
+
+    [Test]
+    PROCEDURE TestSalesInvoicePreview@2();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesPostYesNo@1004 : Codeunit 81;
+      TestSalesPostPreview@1006 : Codeunit 134763;
+      GLPostingPreview@1001 : TestPage 115;
+      CustomerEntriesPreview@1002 : TestPage 126;
+      AmountToVerify@1005 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Posting preview of Sales Invoice opens G/L Posting Preview with the navigatable entries to be posted.
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::Invoice);
+      BINDSUBSCRIPTION(TestSalesPostPreview);
+
+      // Execute
+      GLPostingPreview.TRAP;
+      ASSERTERROR SalesPostYesNo.Preview(SalesHeader);
+      Assert.AreEqual('',GETLASTERRORTEXT,WrongPostPreviewErr + GETLASTERRORTEXT);
+      GLPostingPreviewHandler(GLPostingPreview);
+      CustomerEntriesPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"Cust. Ledger Entry"));
+      GLPostingPreview.Show.INVOKE;
+      CustEntriesPreviewHandler(CustomerEntriesPreview,SalesHeader."Document Type"::Invoice);
+
+      GLPostingPreview.OK.INVOKE;
+    END;
+
+    [Test]
+    PROCEDURE TestSalesOrderPreview@1();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesPostYesNo@1004 : Codeunit 81;
+      TestSalesPostPreview@1006 : Codeunit 134763;
+      GLPostingPreview@1001 : TestPage 115;
+      CustomerEntriesPreview@1002 : TestPage 126;
+      AmountToVerify@1005 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Posting preview of Sales Order opens G/L Posting Preview with the navigatable entries to be posted.
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::Order);
+      BINDSUBSCRIPTION(TestSalesPostPreview);
+
+      // Execute
+
+      GLPostingPreview.TRAP;
+      ASSERTERROR SalesPostYesNo.Preview(SalesHeader);
+      Assert.AreEqual('',GETLASTERRORTEXT,WrongPostPreviewErr + GETLASTERRORTEXT);
+      GLPostingPreviewHandler(GLPostingPreview);
+      // Verify
+      CustomerEntriesPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"Cust. Ledger Entry"));
+      GLPostingPreview.Show.INVOKE;
+      CustEntriesPreviewHandler(CustomerEntriesPreview,SalesHeader."Document Type"::Invoice);
+
+      GLPostingPreview.OK.INVOKE;
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceOpensPreview@5();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesInvoice@1002 : TestPage 43;
+      GLPostingPreview@1001 : TestPage 115;
+      AmountToVerify@1004 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Invoice page runs posting preview engine
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::Invoice);
+
+      SalesInvoice.TRAP;
+      PAGE.RUN(PAGE::"Sales Invoice",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesInvoice.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceListOpensPreview@20();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLPostingPreview@1001 : TestPage 115;
+      SalesInvoiceList@1002 : TestPage 9301;
+      AmountToVerify@1004 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Invoice List page runs posting preview engine
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::Invoice);
+
+      SalesInvoiceList.TRAP;
+      PAGE.RUN(PAGE::"Sales Invoice List",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesInvoiceList.Preview.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderOpensPreview@8();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLPostingPreview@1001 : TestPage 115;
+      SalesOrder@1002 : TestPage 42;
+      AmountToVerify@1004 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Order page runs posting preview engine
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::Order);
+
+      SalesOrder.TRAP;
+      PAGE.RUN(PAGE::"Sales Order",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesOrder.PreviewPosting.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderListOpensPreview@22();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLPostingPreview@1001 : TestPage 115;
+      SalesOrderList@1002 : TestPage 9305;
+      AmountToVerify@1004 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Order List page runs posting preview engine
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::Order);
+
+      SalesOrderList.TRAP;
+      PAGE.RUN(PAGE::"Sales Order List",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesOrderList.Action22.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnOpensPreview@15();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLPostingPreview@1001 : TestPage 115;
+      SalesReturnOrder@1002 : TestPage 6630;
+      AmountToVerify@1004 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Return Order page runs posting preview engine
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::"Return Order");
+
+      SalesReturnOrder.TRAP;
+      PAGE.RUN(PAGE::"Sales Return Order",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesReturnOrder.Action11.INVOKE; // Preview
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnListOpensPreview@24();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLPostingPreview@1001 : TestPage 115;
+      SalesReturnOrderList@1002 : TestPage 9304;
+      AmountToVerify@1004 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Return Order List page runs posting preview engine
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::"Return Order");
+
+      SalesReturnOrderList.TRAP;
+      PAGE.RUN(PAGE::"Sales Return Order List",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesReturnOrderList.Action14.INVOKE; // Preview
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE SalesCreditMemoOpensPreview@18();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLPostingPreview@1001 : TestPage 115;
+      SalesCreditMemo@1002 : TestPage 44;
+      AmountToVerify@1004 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Credit Memo page runs posting preview engine
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::"Credit Memo");
+
+      SalesCreditMemo.TRAP;
+      PAGE.RUN(PAGE::"Sales Credit Memo",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesCreditMemo.Action35.INVOKE; // Preview
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE SalesCreditMemoListOpensPreview@26();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLPostingPreview@1001 : TestPage 115;
+      SalesCreditMemos@1002 : TestPage 9302;
+      AmountToVerify@1004 : Decimal;
+      ExpectedQuantity@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Credit Memo Lists page runs posting preview engine
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::"Credit Memo");
+
+      SalesCreditMemos.TRAP;
+      PAGE.RUN(PAGE::"Sales Credit Memos",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesCreditMemos.Action10.INVOKE; // Preview
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtInvoiceOpensPreview@12();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLPostingPreview@1001 : TestPage 115;
+      SalesOrder@1002 : TestPage 42;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Order page runs posting preview engine
+      Initialize;
+
+      LibraryERMCountryData.CreateVATData;
+      CreateSalesOrderWithPrepayment(SalesHeader);
+
+      SalesOrder.TRAP;
+      PAGE.RUN(PAGE::"Sales Order",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesOrder.PreviewPrepmtInvoicePosting.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    PROCEDURE SalesPrepmtCrMemoOpensPreview@28();
+    VAR
+      SalesHeader@1000 : Record 36;
+      GLPostingPreview@1001 : TestPage 115;
+      SalesOrder@1002 : TestPage 42;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Order page runs posting preview engine
+      Initialize;
+
+      CreateSalesOrderWithPrepayment(SalesHeader);
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      COMMIT;
+
+      SalesOrder.TRAP;
+      PAGE.RUN(PAGE::"Sales Order",SalesHeader);
+
+      GLPostingPreview.TRAP;
+      SalesOrder.PreviewPrepmtCrMemoPosting.INVOKE;
+
+      IF NOT GLPostingPreview.FIRST THEN
+        ERROR(NoRecordsErr);
+      GLPostingPreview.OK.INVOKE;
+
+      // Cleanup
+      ASSERTERROR ERROR('');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestSalesInvoicePreviewWorksWithApprovals@13();
+    VAR
+      SalesHeader@1000 : Record 36;
+      RestrictedRecord@1003 : Record 1550;
+      SalesPostYesNo@1004 : Codeunit 81;
+      RecordRestrictionMgt@1005 : Codeunit 1550;
+      GLPostingPreview@1001 : TestPage 115;
+      AmountToVerify@1008 : Decimal;
+      ExpectedQuantity@1002 : Decimal;
+      ExpectedErrorMessage@1007 : Text;
+      ActualErrorMessage@1006 : Text;
+    BEGIN
+      // [SCENARIO] Preview action on Sales Invoice should work even if Invoice is under Approval Workflow.
+      Initialize;
+      AmountToVerify := LibraryRandom.RandInt(500);
+      ExpectedQuantity := LibraryRandom.RandInt(10);
+
+      // [GIVEN] Sales Invoice that is under an approval workflow.
+      CreateSalesRecord(SalesHeader,AmountToVerify,ExpectedQuantity,SalesHeader."Document Type"::Invoice);
+      RecordRestrictionMgt.RestrictRecordUsage(SalesHeader,'');
+      COMMIT;
+      RestrictedRecord.SETRANGE("Record ID",SalesHeader.RECORDID);
+      Assert.IsTrue(RestrictedRecord.FINDFIRST,'Missing RestrictedRecord');
+
+      // [WHEN] Preview is executed
+      GLPostingPreview.TRAP;
+      ASSERTERROR SalesPostYesNo.Preview(SalesHeader);
+      // [THEN] GETLASTERRORTEXT should be null
+      Assert.AreEqual('',GETLASTERRORTEXT,'Expected empty error from Preview. Actual error: ' + GETLASTERRORTEXT);
+      GLPostingPreview.CLOSE;
+
+      CLEARLASTERROR;
+      CLEAR(SalesPostYesNo);
+
+      ExpectedErrorMessage := STRSUBSTNO(RecordRestrictedTxt,
+          FORMAT(FORMAT(RestrictedRecord."Record ID",0,1)));
+
+      // [WHEN] Post is executed.
+      ASSERTERROR SalesPostYesNo.RUN(SalesHeader);
+      // [THEN] GETLASTERRORTEXT should be non-null
+      ActualErrorMessage := COPYSTR(GETLASTERRORTEXT,1,STRLEN(ExpectedErrorMessage));
+      Assert.AreEqual(ExpectedErrorMessage,ActualErrorMessage,'Unexpected error message.');
+    END;
+
+    [Test]
+    PROCEDURE PartialShippedSalesOrderOpensPreview@14();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesPostYesNo@1005 : Codeunit 81;
+      GLPostingPreview@1003 : TestPage 115;
+    BEGIN
+      // [SCENARIO 376432] Preview action should work for partial shipped Sales Order
+
+      Initialize;
+
+      // [GIVEN] "Calc. Inv. Discount" is enabled in Sales & Receivables Setup
+      LibrarySales.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Partial shipped Sales Order
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,LibraryInventory.CreateItemNo,LibraryRandom.RandIntInRange(2,10));
+      SalesLine.VALIDATE("Qty. to Ship",LibraryRandom.RandIntInRange(1,SalesLine.Quantity));
+      SalesLine.MODIFY(TRUE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+
+      // [WHEN] Open Post Preview
+      GLPostingPreview.TRAP;
+      ASSERTERROR SalesPostYesNo.Preview(SalesHeader);
+
+      // [THEN] Preview is open
+      Assert.AreEqual('',GETLASTERRORTEXT,WrongPostPreviewErr + GETLASTERRORTEXT); // If preview was prepared successfully, it throws an empty error to roll the transaction back
+    END;
+
+    [Test]
+    PROCEDURE TestPartialSalesOrderPreview@64();
+    VAR
+      SalesHeader@1003 : Record 36;
+      SalesLine@1002 : Record 37;
+      Location@1005 : Record 14;
+      SalesPostYesNo@1001 : Codeunit 81;
+      GLPostingPreview@1000 : TestPage 115;
+      ItemNo@1004 : Code[20];
+    BEGIN
+      // [SCENARIO 378536] Preview action can be opened for Sales Order with FIFO Item, if was before posted partially several times.
+      Initialize;
+
+      // [GIVEN] Inventory Setup: Automatic Cost Posting = TRUE, Expected Cost Posting = TRUE
+      LibraryInventory.SetAutomaticCostPosting(TRUE);
+      LibraryInventory.SetExpectedCostPosting(TRUE);
+      LibraryInventory.UpdateInventoryPostingSetup(Location);
+
+      // [GIVEN] Item with Lot Tracking and Costing Method FIFO
+      ItemNo := CreateItemWithFIFO;
+      CreateAndPostItemJournalLine(ItemNo,LibraryRandom.RandDecInRange(10,20,2));
+
+      // [GIVEN] Create Sales Order, Ship and Invoice partially
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,LibraryRandom.RandIntInRange(5,10));
+      PostPartialQuantity(SalesHeader,TRUE);
+
+      // [GIVEN] Ship Sales Order again partially
+      PostPartialQuantity(SalesHeader,FALSE);
+
+      // [WHEN] Open Post Preview
+      GLPostingPreview.TRAP;
+      ASSERTERROR SalesPostYesNo.Preview(SalesHeader);
+
+      // [THEN] Preview is open
+      Assert.AreEqual('',GETLASTERRORTEXT,WrongPostPreviewErr + GETLASTERRORTEXT);
+    END;
+
+    [Test]
+    PROCEDURE ErrorOnPostPreviewOrderWithBlockedCustomer@21();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      Customer@1002 : Record 18;
+      SalesPostYesNo@1003 : Codeunit 81;
+    BEGIN
+      // [SCENARIO 221818] Preview posting does not hide actual error when posting sales document for blocked customer
+      Initialize;
+
+      // [GIVEN] Sales Order with Customer "X" has Blocked = " "
+      LibrarySales.CreateCustomer(Customer);
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,Customer."No.");
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,LibraryInventory.CreateItemNo,LibraryRandom.RandIntInRange(2,10));
+
+      // [GIVEN] Customer "X" has Blocked = "All"
+      Customer.Blocked := Customer.Blocked::All;
+      Customer.MODIFY(TRUE);
+      COMMIT;
+
+      // [WHEN] Try Preview Posting for Sales Order
+      ASSERTERROR SalesPostYesNo.Preview(SalesHeader);
+
+      // [THEN] Error: "You cannot post this type of document when Customer X is blocked with type All"
+      Assert.ExpectedError('You cannot post this type of document when Customer ' + Customer."No." + ' is blocked with type All');
+    END;
+
+    [Test]
+    PROCEDURE ErrorOnPostPreviewOrderWithPrivacyBlockedCustomer@400();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      Customer@1002 : Record 18;
+      SalesPostYesNo@1003 : Codeunit 81;
+    BEGIN
+      // [SCENARIO 221818] Preview posting does not hide actual error when posting sales document for Privacy Blocked customer
+      Initialize;
+
+      // [GIVEN] Sales Order with Customer "X" is PrivacyBlocked
+      LibrarySales.CreateCustomer(Customer);
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,Customer."No.");
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,LibraryInventory.CreateItemNo,LibraryRandom.RandIntInRange(2,10));
+
+      // [GIVEN] Customer "X" is PrivacyBlocked
+      Customer.VALIDATE("Privacy Blocked",TRUE);
+      Customer.MODIFY(TRUE);
+      COMMIT;
+
+      // [WHEN] Try Preview Posting for Sales Order
+      ASSERTERROR SalesPostYesNo.Preview(SalesHeader);
+
+      // [THEN] Error: "You cannot post this type of document when Customer X is blocked for privacy"
+      Assert.ExpectedError('You cannot post this type of document when Customer ' + Customer."No." + ' is blocked for privacy.');
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderWithCalcInvAndDiscPreview@10();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesPostYesNo@1003 : Codeunit 81;
+      GLPostingPreview@1001 : TestPage 115;
+    BEGIN
+      // [FEATURE] [Order]
+      // [SCENARIO 263954] Stan can see posting preview of released sales order when "Calc. Inv. and Pmt. Discount" is set in setup.
+      // [GIVEN] "Calc. Inv. and Pmt. Discount" = TRUE in "Sales & Receivable Setup"
+      LibrarySales.SetCalcInvDiscount(TRUE);
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::Order,
+        '','',LibraryRandom.RandIntInRange(5,10),'',WORKDATE);
+      SalesHeader.MODIFY(TRUE);
+      COMMIT;
+
+      // [WHEN] Stan calls "Post Preview" from invoice
+      GLPostingPreview.TRAP;
+      ASSERTERROR SalesPostYesNo.Preview(SalesHeader);
+      Assert.ExpectedError('');
+
+      // [THEN] Posting preview page opens without errors.
+      GLPostingPreview.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderWithCalcInvAndDiscPreviewPartialInvoice@9();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesPostYesNo@1003 : Codeunit 81;
+      GLPostingPreview@1001 : TestPage 115;
+    BEGIN
+      // [FEATURE] [Order]
+      // [SCENARIO 263954] Stan can see posting preview of released sales order when "Calc. Inv. and Pmt. Discount" is set in setup.
+      // [GIVEN] "Calc. Inv. and Pmt. Discount" = TRUE in "Sales & Receivable Setup"
+      // [GIVEN] "Qty. to Invoice" = 90, "Quantity" = 100
+      LibrarySales.SetCalcInvDiscount(TRUE);
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::Order,
+        '','',LibraryRandom.RandIntInRange(5,10),'',WORKDATE);
+
+      SalesLine.VALIDATE("Qty. to Invoice",SalesLine.Quantity / 3);
+      SalesLine.MODIFY(TRUE);
+
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      COMMIT;
+
+      // [WHEN] Stan calls "Post Preview" from invoice
+      GLPostingPreview.TRAP;
+      ASSERTERROR SalesPostYesNo.Preview(SalesHeader);
+      Assert.ExpectedError('');
+
+      // [THEN] Posting preview page opens without errors.
+      GLPostingPreview.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(GLPostingPreviewPageHandler)]
+    PROCEDURE PmtDiscToleranceConsidersOnPostingPreview@11();
+    VAR
+      ApplyingCustLedgerEntry@1005 : Record 21;
+      CustLedgerEntry@1008 : Record 21;
+      CustEntryApplyPostedEntries@1009 : Codeunit 226;
+      InvNo@1006 : Code[20];
+      PmtNo@1007 : Code[20];
+    BEGIN
+      // [FEATURE] [Payment Discount] [Payment Discount Tolerance]
+      // [SCENARIO 277573] Payment Discount Tolerance considers when preview application of payment to invoice
+
+      Initialize;
+
+      // [GIVEN] Posted payment and invoice with possible payment discount tolerance
+      LibraryPmtDiscSetup.SetPmtDiscGracePeriodByText(FORMAT(LibraryRandom.RandIntInRange(3,10)) + 'D');
+      PostPaidInvWithPmtDiscTol(InvNo,PmtNo);
+      FindEntriesAndSetAppliesToID(ApplyingCustLedgerEntry,CustLedgerEntry,InvNo,PmtNo);
+      COMMIT;
+      LibraryVariableStorage.Enqueue(DATABASE::"Detailed Cust. Ledg. Entry");
+
+      // [WHEN] Preview application of payment to invoice
+      ASSERTERROR CustEntryApplyPostedEntries.PreviewApply(
+          ApplyingCustLedgerEntry,ApplyingCustLedgerEntry."Document No.",
+          CustEntryApplyPostedEntries.GetApplicationDate(ApplyingCustLedgerEntry));
+
+      // [THEN] Three entries expected in "G/L Posting Preview" page for table "Detailed Customer Ledger Entry"
+      // [THEN] Payment Discount Tolerance and two applications (invoice -> payment and payment -> invoice)
+      // Verification done in DtldCustLedgEntryPageHandler
+      Assert.AreEqual(3,LibraryVariableStorage.DequeueInteger,'');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    PROCEDURE AssembleToOrderReleaseOrderPostingPreview@23();
+    VAR
+      Item@1000 : Record 27;
+      SalesOrderLine@1002 : Record 37;
+      SalesOrderHeader@1001 : Record 36;
+      SalesPostYesNo@1003 : Codeunit 81;
+      GLPostingPreview@1004 : TestPage 115;
+      SupplyType@1007 : 'Inventory,Purchase,Prod. Order';
+    BEGIN
+      // [FEATURE] [Assemble-to-Order] [Assembly]
+      // [SCENARIO 309585] Can't post-preview released Sales Order with ATO Item
+      Initialize;
+
+      // [GIVEN] Created an Item with "Assembly Policy"="Assemble-to-Order" and its Assembly List
+      LibraryAssembly.CreateItem(Item,Item."Costing Method"::Standard,Item."Replenishment System"::Assembly,'','');
+      Item.VALIDATE("Assembly Policy",Item."Assembly Policy"::"Assemble-to-Order");
+      Item.MODIFY(TRUE);
+      LibraryAssembly.CreateAssemblyList(Item."Costing Method",Item."No.",TRUE,1,0,0,1,'','');
+      LibraryTrees.CreateMixedTree(Item,Item."Replenishment System"::Assembly,Item."Costing Method",1,1,1);
+      LibraryTrees.CreateSupply(Item."No.",'','',WORKDATE,SupplyType::Inventory,10);
+
+      // [GIVEN] Created and released Sales Order with ATO Item
+      LibrarySales.CreateSalesDocumentWithItem(SalesOrderHeader,SalesOrderLine,SalesOrderHeader."Document Type"::Order,
+        LibrarySales.CreateCustomerNo,Item."No.",LibraryRandom.RandInt(10),'',0D);
+      LibrarySales.ReleaseSalesDocument(SalesOrderHeader);
+      COMMIT;
+
+      // [WHEN] Call "Post Preview" from order
+      GLPostingPreview.TRAP;
+      ASSERTERROR SalesPostYesNo.Preview(SalesOrderHeader);
+      Assert.ExpectedError('');
+
+      // [THEN] Posting preview page opens without errors
+      GLPostingPreview.CLOSE;
+    END;
+
+    LOCAL PROCEDURE Initialize@36();
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Test Sales Post Preview");
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Test Sales Post Preview");
+      IsInitialized := TRUE;
+
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+
+      SalesReceivablesSetup.GET;
+      SalesReceivablesSetup.VALIDATE("Return Order Nos.",LibraryERM.CreateNoSeriesCode);
+      SalesReceivablesSetup.VALIDATE("Posted Return Receipt Nos.",LibraryERM.CreateNoSeriesCode);
+      SalesReceivablesSetup.MODIFY(TRUE);
+
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      LibrarySetupStorage.Save(DATABASE::"Inventory Setup");
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Test Sales Post Preview");
+    END;
+
+    LOCAL PROCEDURE CreateSalesRecord@3(VAR SalesHeader@1000 : Record 36;ItemCost@1001 : Decimal;Quantity@1002 : Decimal;Type@1003 : Integer);
+    VAR
+      Customer@1004 : Record 18;
+      Item@1005 : Record 27;
+      SalesLine@1006 : Record 37;
+      VATPostingSetup@1007 : Record 325;
+      RecordExportBuffer@1009 : Record 62;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      LibraryInventory.CreateItem(Item);
+      LibrarySales.CreateSalesHeader(SalesHeader,Type,Customer."No.");
+
+      VATPostingSetup.SETRANGE("VAT Bus. Posting Group",Customer."VAT Bus. Posting Group");
+      VATPostingSetup.SETRANGE("VAT Prod. Posting Group",Item."VAT Prod. Posting Group");
+      IF NOT VATPostingSetup.FINDFIRST THEN
+        LibraryERM.CreateVATPostingSetup(VATPostingSetup,Customer."VAT Bus. Posting Group",Item."VAT Prod. Posting Group");
+
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item."No.",Quantity);
+      SalesLine."Unit Price" := ItemCost;
+      SalesLine."Line Amount" := Quantity * SalesLine."Unit Price";
+      SalesLine."Amount Including VAT" := SalesLine."Line Amount";
+      SalesLine.MODIFY;
+
+      RecordExportBuffer.DELETEALL;
+      RecordExportBuffer.INIT;
+      RecordExportBuffer.RecordID := SalesHeader.RECORDID;
+      RecordExportBuffer.INSERT;
+
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderWithPrepayment@19(VAR SalesHeader@1000 : Record 36);
+    VAR
+      Customer@1001 : Record 18;
+      SalesLine@1002 : Record 37;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Prepayment %",LibraryRandom.RandInt(10));
+      Customer.MODIFY;
+
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::Order,Customer."No.",'',1,'',0D);
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandInt(500));
+      SalesLine.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateItemWithFIFO@44() : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      WITH Item DO BEGIN
+        LibraryInventory.CreateItem(Item);
+        VALIDATE("Costing Method","Costing Method"::FIFO);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE PostPartialQuantity@17(VAR SalesHeader@1000 : Record 36;Invoice@1002 : Boolean);
+    VAR
+      SalesLine@1003 : Record 37;
+    BEGIN
+      WITH SalesLine DO BEGIN
+        SETRANGE("Document Type",SalesHeader."Document Type");
+        SETRANGE("Document No.",SalesHeader."No.");
+        FINDFIRST;
+        VALIDATE("Qty. to Ship",1); // specific value needed for test
+        MODIFY(TRUE);
+      END;
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,Invoice);
+    END;
+
+    LOCAL PROCEDURE PostPaidInvWithPmtDiscTol@33(VAR InvNo@1010 : Code[20];VAR PmtNo@1011 : Code[20]);
+    VAR
+      PaymentTerms@1000 : Record 3;
+      Customer@1002 : Record 18;
+      GenJournalLine@1008 : Record 81;
+      PmtDiscTol@1004 : Decimal;
+      InvoiceAmount@1005 : Decimal;
+      PmtAmount@1006 : Decimal;
+    BEGIN
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Payment Terms Code",PaymentTerms.Code);
+      Customer.MODIFY(TRUE);
+
+      PmtDiscTol := PaymentTerms."Discount %" / LibraryRandom.RandDec(3,5);
+      InvoiceAmount := LibraryRandom.RandDec(100,2);
+      PmtAmount := ROUND(InvoiceAmount * PmtDiscTol / 100 - InvoiceAmount);
+
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::Invoice,GenJournalLine."Account Type"::Customer,Customer."No.",InvoiceAmount);
+      InvNo := GenJournalLine."Document No.";
+      LibraryJournals.CreateGenJournalLine(
+        GenJournalLine,GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name",
+        GenJournalLine."Document Type"::Payment,GenJournalLine."Account Type"::Customer,Customer."No.",
+        GenJournalLine."Bal. Account Type"::"G/L Account",LibraryERM.CreateGLAccountNo,PmtAmount);
+      GenJournalLine.VALIDATE("Posting Date",CALCDATE(PaymentTerms."Discount Date Calculation",WORKDATE) + 1); // date after "Pmt. Disc. Posting Date"
+      GenJournalLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+      PmtNo := GenJournalLine."Document No.";
+    END;
+
+    LOCAL PROCEDURE CreateAndPostItemJournalLine@54(ItemNo@1000 : Code[20];Quantity@1001 : Decimal);
+    VAR
+      ItemJournalBatch@1002 : Record 233;
+      ItemJournalLine@1003 : Record 83;
+    BEGIN
+      SelectItemJournalBatch(ItemJournalBatch);
+      LibraryInventory.CreateItemJournalLine(
+        ItemJournalLine,ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name,
+        ItemJournalLine."Entry Type"::Purchase,ItemNo,Quantity);
+      ItemJournalLine.VALIDATE("Unit Amount",LibraryRandom.RandDecInRange(10,100,2));
+      ItemJournalLine.MODIFY(TRUE);
+      LibraryInventory.PostItemJournalLine(ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name);
+    END;
+
+    LOCAL PROCEDURE SelectItemJournalBatch@56(VAR ItemJournalBatch@1001 : Record 233);
+    VAR
+      ItemJournalTemplate@1000 : Record 82;
+    BEGIN
+      LibraryInventory.SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Item);
+      LibraryInventory.SelectItemJournalBatchName(
+        ItemJournalBatch,ItemJournalTemplate.Type::Item,ItemJournalTemplate.Name);
+      LibraryInventory.ClearItemJournal(ItemJournalTemplate,ItemJournalBatch);
+    END;
+
+    LOCAL PROCEDURE FindEntriesAndSetAppliesToID@67(VAR ApplyingCustLedgerEntry@1001 : Record 21;VAR CustLedgerEntry@1000 : Record 21;InvNo@1003 : Code[20];PmtNo@1002 : Code[20]);
+    BEGIN
+      LibraryERM.FindCustomerLedgerEntry(
+        ApplyingCustLedgerEntry,ApplyingCustLedgerEntry."Document Type"::Payment,PmtNo);
+      ApplyingCustLedgerEntry.CALCFIELDS("Remaining Amount");
+      LibraryERM.SetApplyCustomerEntry(ApplyingCustLedgerEntry,ApplyingCustLedgerEntry."Remaining Amount");
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,InvNo);
+      LibraryERM.SetAppliestoIdCustomer(CustLedgerEntry);
+    END;
+
+    [EventSubscriber(Table,36,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE ThrowErrorSalesHeaderOnBeforeDeleteEvent@31(VAR Rec@1000 : Record 36;RunTrigger@1001 : Boolean);
+    VAR
+      RecordExportBuffer@1003 : Record 62;
+      RecRef@1002 : RecordRef;
+    BEGIN
+      Assert.RecordIsNotEmpty(RecordExportBuffer);
+      RecRef.GETTABLE(Rec);
+      IF NOT RecRef.ISTEMPORARY THEN BEGIN
+        RecordExportBuffer.SETRANGE(RecordID,Rec.RECORDID);
+        Assert.RecordIsEmpty(RecordExportBuffer);
+      END;
+    END;
+
+    LOCAL PROCEDURE GLPostingPreviewHandler@4(VAR GLPostingPreview@1000 : TestPage 115);
+    VAR
+      GLEntry@1001 : Record 17;
+      CustLedgerEntry@1002 : Record 21;
+      ItemLedgerEntry@1003 : Record 32;
+      VATEntry@1004 : Record 254;
+      DetailedCustLedgEntry@1005 : Record 379;
+      ValueEntry@1006 : Record 5802;
+    BEGIN
+      GLPostingPreview.FIRST;
+      VerifyGLPostingPreviewLine(GLPostingPreview,GLEntry.TABLECAPTION,3);
+
+      GLPostingPreview.NEXT;
+      VerifyGLPostingPreviewLine(GLPostingPreview,CustLedgerEntry.TABLECAPTION,1);
+
+      GLPostingPreview.NEXT;
+      VerifyGLPostingPreviewLine(GLPostingPreview,ItemLedgerEntry.TABLECAPTION,1);
+
+      GLPostingPreview.NEXT;
+      VerifyGLPostingPreviewLine(GLPostingPreview,VATEntry.TABLECAPTION,1);
+
+      GLPostingPreview.NEXT;
+      VerifyGLPostingPreviewLine(GLPostingPreview,DetailedCustLedgEntry.TABLECAPTION,1);
+
+      GLPostingPreview.NEXT;
+      VerifyGLPostingPreviewLine(GLPostingPreview,ValueEntry.TABLECAPTION,1);
+    END;
+
+    LOCAL PROCEDURE CustEntriesPreviewHandler@6(VAR CustomerEntriesPreview@1000 : TestPage 126;EntryType@1001 : Integer);
+    BEGIN
+      CustomerEntriesPreview.FIRST;
+      Assert.AreEqual(EntryType,CustomerEntriesPreview."Document Type".ASINTEGER,'Unexpected DocumentType in CustomerEntriesPreview');
+      CustomerEntriesPreview.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE VerifyGLPostingPreviewLine@7(GLPostingPreview@1000 : TestPage 115;TableName@1001 : Text;ExpectedEntryCount@1002 : Integer);
+    BEGIN
+      Assert.AreEqual(TableName,GLPostingPreview."Table Name".VALUE,STRSUBSTNO('A record for Table Name %1 was not found.',TableName));
+      Assert.AreEqual(ExpectedEntryCount,GLPostingPreview."No. of Records".ASINTEGER,
+        STRSUBSTNO('Table Name %1 Unexpected number of records.',TableName));
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@16(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [PageHandler]
+    PROCEDURE GLPostingPreviewPageHandler@70(VAR GLPostingPreview@1000 : TestPage 115);
+    VAR
+      DetailedCustLedgEntry@1002 : Record 379;
+      DetCustLedgEntrPreview@1001 : TestPage 127;
+    BEGIN
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(LibraryVariableStorage.DequeueInteger));
+      LibraryVariableStorage.Enqueue(GLPostingPreview."No. of Records".VALUE);
+      DetCustLedgEntrPreview.TRAP;
+      GLPostingPreview."No. of Records".DRILLDOWN;
+      DetCustLedgEntrPreview.FILTER.SETFILTER("Entry Type",FORMAT(DetailedCustLedgEntry."Entry Type"::"Payment Discount Tolerance"));
+      Assert.IsTrue(
+        DetCustLedgEntrPreview.Amount.ASDECIMAL <> 0,'Payment Discount Tolerance does not exist');
+      DetCustLedgEntrPreview.FILTER.SETFILTER("Entry Type",FORMAT(DetailedCustLedgEntry."Entry Type"::Application));
+      Assert.IsTrue(
+        DetCustLedgEntrPreview.Amount.ASDECIMAL <> 0,'Application does not exist');
+      DetCustLedgEntrPreview.NEXT;
+      Assert.IsTrue(
+        DetCustLedgEntrPreview.Amount.ASDECIMAL <> 0,'Application does not exist');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

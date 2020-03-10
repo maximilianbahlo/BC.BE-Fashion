@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
-    Time=12:00:00;
-    Version List=NAVW114.01;
+    Date=29.07.19;
+    Time=16:13:55;
+    Version List=NAVW114.01,FN11.00;
   }
   PROPERTIES
   {
@@ -38,7 +38,7 @@
       ProdOrder.Status := ProdOrderStatus;
       ProdOrder."No." := '';
       ProdOrder.INSERT(TRUE);
-
+      OnAfterInitProdOrder_FN(ProdOrder);  // beterna CLI 29.07.19
       ProdOrder."Starting Date" := WORKDATE;
       ProdOrder."Creation Date" := WORKDATE;
       ProdOrder."Low-Level Code" := 0;
@@ -132,7 +132,18 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitProdOrder_FN@5079201(VAR ProductionOrder@5079202 : Record 5405);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      Fashion
+      beterna CLI 29.07.19 Code-Isolierung: - Event "OnAfterInitProdOrder_FN" erstellt
+                                            - FN-Code gelöscht/ausgelagert
+                                            - Optionswert "ItemGroup" für Parameter OrderType in Fkt. CreateProdOrder gelöscht
+    }
     END.
   }
 }

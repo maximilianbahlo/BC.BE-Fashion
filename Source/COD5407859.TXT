@@ -1,0 +1,58 @@
+﻿OBJECT Codeunit 5407859 External Link Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            MESSAGE(OpenPageReturnCode(DATABASE::Item));
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetPath@5079200(TableID_P@5079201 : Integer;Code_P@5079200 : Code[20]) : Text;
+    VAR
+      ExternalLink_LT@5079202 : Record 5407840;
+      Text001_L@5079203 : TextConst 'DEU=Für den angegebenen Code %1 der Tabelle %2 kann kein Pfad ermittelt werden.;ENU=For code %1 and table %2 no path exists.';
+      FullPath_L@5079204 : Text;
+    BEGIN
+      ExternalLink_LT.RESET;
+      IF NOT ExternalLink_LT.GET(TableID_P,Code_P) THEN
+        ERROR(STRSUBSTNO(Text001_L,Code_P,TableID_P));
+      FullPath_L := ExternalLink_LT.Path1 + ExternalLink_LT.Path2 + ExternalLink_LT.Path3;
+      EXIT(FullPath_L);
+    END;
+
+    PROCEDURE OpenPageReturnCode@5079202(SourceTableID_P@5079200 : Integer) : Code[20];
+    VAR
+      ExternalLink_LT@5079202 : Record 5407840;
+      ExternalLinks_LP@5079201 : Page 5407861;
+    BEGIN
+      ExternalLink_LT.RESET;
+      ExternalLink_LT.FILTERGROUP(2);
+      ExternalLink_LT.SETRANGE("Table ID",SourceTableID_P);
+      ExternalLink_LT.FILTERGROUP(0);
+      ExternalLinks_LP.LOOKUPMODE(TRUE);
+      ExternalLinks_LP.SETTABLEVIEW(ExternalLink_LT);
+      IF ExternalLinks_LP.RUNMODAL = ACTION::LookupOK  THEN BEGIN
+        ExternalLinks_LP.GETRECORD(ExternalLink_LT);
+        EXIT(ExternalLink_LT.Code);
+      END ELSE BEGIN
+        EXIT('');
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna GVO 09.11.2018 - Anlage Objekt
+    }
+    END.
+  }
+}
+

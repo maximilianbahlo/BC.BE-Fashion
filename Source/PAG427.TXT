@@ -4,7 +4,7 @@
   {
     Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.00,OPP365.14.00,FN9.02,SAL;
   }
   PROPERTIES
   {
@@ -87,6 +87,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No." }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Is COD" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="COD Bank Account" }
+
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob die Zahlungsform für Lastschriften verwendet wird.;
                            ENU=Specifies if the payment method is used for direct debit collection.];
@@ -146,6 +152,9 @@
       OPP  01.11.16   OPplus Modules
                       - New Action added
       -----------------------------------------------------
+      Fashion SAL
+
+      BEDAV FL 01.04.16 Feld 5079201 "COD Bank Account"   --> Verwendung im Modul SAL --> Druck Paketetlabel mit Nachnahme
     }
     END.
   }

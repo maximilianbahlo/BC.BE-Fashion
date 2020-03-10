@@ -1,0 +1,248 @@
+﻿OBJECT Report 5079234 Copy Document Transfer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.07.19;
+    Time=16:02:59;
+    Version List=FN7.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Umlagerungsbelege kopieren;
+               ENU=Copy Document Transfer];
+    ProcessingOnly=Yes;
+    OnPreReport=VAR
+                  CopyDocumentMgtFunctions_LC@5079200 : Codeunit 5138687;
+                BEGIN
+                  CopyDocMgt.SetProperties(IncludeHeader,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);
+                  // beterna CLI 30.07.19...
+                  // CopyDocMgt.CopyTransferDocument_FN(DocNo,DocType_G,TransferHeader_GT,LinesWithQuantity_G);
+                  CopyDocumentMgtFunctions_LC.CopyTransferDocument_FN(DocNo,DocType_G,TransferHeader_GT,LinesWithQuantity_G);
+                  // ...beterna CLI 30.07.19
+                END;
+
+    OnPostReport=VAR
+                   FromTransferHeader_LT@66000 : Record 5740;
+                 BEGIN
+                 END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 66000;   ;Container ;
+                  ContainerType=ContentArea }
+
+      { 66001;1  ;Field     ;
+                  CaptionML=[DEU=Dokumententyp;
+                             ENU=Document Type];
+                  OptionCaptionML=[DEU=Umlagerungsauftrag,geb.Umlagerungsausgänge;
+                                   ENU=Transfer Order,Posted Transfer Shpt.];
+                  SourceExpr=DocType_G }
+
+      { 66002;1  ;Field     ;
+                  CaptionML=[DEU=Dokumentennr.;
+                             ENU=Document No.];
+                  SourceExpr=DocNo;
+                  OnValidate=BEGIN
+                               ValidateDocNo;
+                             END;
+
+                  OnLookup=BEGIN
+                             LookupDocNo;
+                             ValidateDocNo;
+                           END;
+                            }
+
+      { 66003;1  ;Group     ;
+                  CaptionML=[DEU=Von Lagerort;
+                             ENU=From Location];
+                  Editable=false;
+                  GroupType=Group }
+
+      { 66006;2  ;Field     ;
+                  SourceExpr=TransferFromCode_G }
+
+      { 66007;2  ;Field     ;
+                  SourceExpr=TransferFromName_G }
+
+      { 66005;1  ;Group     ;
+                  CaptionML=[DEU=Nach Lagerort;
+                             ENU=To Location];
+                  Editable=false;
+                  GroupType=Group }
+
+      { 66008;2  ;Field     ;
+                  SourceExpr=TransferToCode_G }
+
+      { 66009;2  ;Field     ;
+                  SourceExpr=TransferToName_G }
+
+      { 66010;1  ;Field     ;
+                  CaptionML=[DEU=Inkl. Kopf;
+                             ENU=Incl. Header];
+                  SourceExpr=IncludeHeader }
+
+      { 66004;1  ;Field     ;
+                  CaptionML=[DEU=Zeilen mit Menge;
+                             ENU=Lines with Quantities];
+                  SourceExpr=LinesWithQuantity_G }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      TransferShptHeader_GT@5079214 : Record 5744;
+      TransferRcptHeader_GT@5079213 : Record 5746;
+      TransferHeader_GT@5079212 : Record 5740;
+      FromTransferHeader@5079211 : Record 5740;
+      FromTransferShptHeader_GT@5079210 : Record 5744;
+      FromTransferRcptHeader_GT@5079209 : Record 5746;
+      CopyDocMgt@5079208 : Codeunit 6620;
+      DocNo@5079207 : Code[20];
+      IncludeHeader@5079206 : Boolean;
+      LinesWithQuantity_G@5079205 : Boolean;
+      DocType_G@5079204 : 'Transfer Order,Posted Transfer Shpt.,Posted Transfer Rcpt.';
+      TransferFromCode_G@5079203 : Code[10];
+      TransferToCode_G@5079202 : Code[10];
+      TransferFromName_G@5079201 : Text[50];
+      TransferToName_G@5079200 : Text[50];
+
+    PROCEDURE SetTransferHeader@5079203(VAR NewTransferHeader_PT@5079200 : Record 5740);
+    BEGIN
+      NewTransferHeader_PT.TESTFIELD("No.");
+      TransferHeader_GT := NewTransferHeader_PT;
+    END;
+
+    LOCAL PROCEDURE ValidateDocNo@5079202();
+    BEGIN
+
+      IF DocNo = '' THEN BEGIN
+        CASE DocType_G OF
+          DocType_G::"Transfer Order":
+            FromTransferHeader.INIT;
+          DocType_G::"Posted Transfer Shpt.":
+            FromTransferShptHeader_GT.INIT;
+          DocType_G::"Posted Transfer Rcpt.":
+            FromTransferRcptHeader_GT.INIT;
+         END;
+      END ELSE BEGIN
+         CASE DocType_G OF
+           DocType_G::"Transfer Order":
+             BEGIN
+              IF DocNo <> FromTransferHeader."No." THEN BEGIN
+                FromTransferHeader.INIT;
+                FromTransferHeader.GET(DocNo);
+              END;
+              FromTransferHeader."No." := '';
+             END;
+
+           DocType_G::"Posted Transfer Shpt.":
+             BEGIN
+              IF DocNo <> FromTransferShptHeader_GT."No." THEN BEGIN
+                FromTransferShptHeader_GT.INIT;
+                FromTransferShptHeader_GT.GET(DocNo);
+              END;
+              FromTransferShptHeader_GT."No." := '';
+             END;
+
+           DocType_G::"Posted Transfer Rcpt.":
+             BEGIN
+              IF DocNo <> FromTransferRcptHeader_GT."No." THEN BEGIN
+                FromTransferRcptHeader_GT.INIT;
+                FromTransferRcptHeader_GT.GET(DocNo);
+              END;
+              FromTransferRcptHeader_GT."No." := '';
+             END;
+         END;
+       END;
+
+      IF DocNo <> '' THEN BEGIN
+        CASE DocType_G OF
+          DocType_G::"Transfer Order":
+            BEGIN
+              FromTransferHeader.GET(DocNo);
+              TransferFromCode_G:=FromTransferHeader."Transfer-from Code";
+              TransferFromName_G:=FromTransferHeader."Transfer-from Name";
+              TransferToCode_G:=FromTransferHeader."Transfer-to Code";
+              TransferToName_G:=FromTransferHeader."Transfer-to Name";
+            END;
+          DocType_G::"Posted Transfer Shpt.":
+            BEGIN
+              FromTransferShptHeader_GT.GET(DocNo);
+              TransferFromCode_G:=FromTransferShptHeader_GT."Transfer-from Code";
+              TransferFromName_G:=FromTransferShptHeader_GT."Transfer-from Name";
+              TransferToCode_G:=FromTransferShptHeader_GT."Transfer-to Code";
+              TransferToName_G:=FromTransferShptHeader_GT."Transfer-to Name";
+            END;
+
+          DocType_G::"Posted Transfer Rcpt.":
+            BEGIN
+              FromTransferRcptHeader_GT.GET(DocNo);
+              TransferFromCode_G:=FromTransferRcptHeader_GT."Transfer-from Code";
+              TransferFromName_G:=FromTransferRcptHeader_GT."Transfer-from Name";
+              TransferToCode_G:=FromTransferRcptHeader_GT."Transfer-to Code";
+              TransferToName_G:=FromTransferRcptHeader_GT."Transfer-to Name";
+            END;
+
+        END;
+      END ELSE BEGIN
+
+        TransferFromCode_G := '';
+        TransferFromName_G := '';
+        TransferToCode_G := '';
+        TransferToName_G := '';
+
+      END;
+    END;
+
+    LOCAL PROCEDURE LookupDocNo@5079201();
+    BEGIN
+        CASE DocType_G OF
+        DocType_G::"Transfer Order":
+          BEGIN
+            IF PAGE.RUNMODAL(0,FromTransferHeader) = ACTION::LookupOK THEN
+              DocNo:=FromTransferHeader."No.";
+          END;
+
+        DocType_G::"Posted Transfer Shpt.":
+          BEGIN
+            IF PAGE.RUNMODAL(0,TransferShptHeader_GT) = ACTION::LookupOK THEN
+              DocNo:=TransferShptHeader_GT."No.";
+          END;
+
+        DocType_G::"Posted Transfer Rcpt.":
+          BEGIN
+            IF PAGE.RUNMODAL(0,TransferRcptHeader_GT) = ACTION::LookupOK THEN
+              DocNo:=TransferRcptHeader_GT."No.";
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE PageLookupDocNo@5079200();
+    BEGIN
+      ValidateDocNo;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "OnPreReport" angepasst
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

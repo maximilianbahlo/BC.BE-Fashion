@@ -4,7 +4,7 @@
   {
     Date=22.05.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.01,FN6.02;
   }
   PROPERTIES
   {
@@ -489,8 +489,9 @@
     { 33  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 34  ;   ;Vendor Item No.     ;Code20        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.] }
+    { 34  ;   ;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=FN Code20 -> Code35 }
     { 47  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series] }

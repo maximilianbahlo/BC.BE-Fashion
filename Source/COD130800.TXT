@@ -1,0 +1,425 @@
+﻿OBJECT Codeunit 130800 Library - Extension Perm.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            InsertExtensionPermissions;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      XD365FULLTxt@1001 : TextConst 'ENU=D365 Full Access';
+      XD365BUSFULLTxt@1000 : TextConst 'ENU=D365 Bus Full Access';
+      XTEAMMEMBERTxt@1002 : TextConst 'ENU=D365 TEAM MEMBER';
+      XBASICTxt@1003 : TextConst 'ENU=D365 Basic';
+      XREADTxt@1004 : TextConst 'ENU=D365 READ';
+
+    [External]
+    PROCEDURE InsertExtensionPermissions@29();
+    BEGIN
+      InsertPayPalPermissions;
+      InsertWorldPayPermissions;
+      InsertMicrosoftWalletPermissions;
+      InsertYodleePermissions;
+      InsertAzureEventEmitterPermissions;
+      InsertSalesInventoryForecastPermissions;
+      InsertCeridianPayrollPermissions;
+      InsertDynamicsGPDataMigrationPermissions;
+      InsertQuickBooksSynchronizationPermissions;
+      InsertQuickBooksDesktopSynchronizationPermissions;
+      InsertUKPostcodeGetAddressIOPermissions;
+      InsertXeroPermissions;
+      InsertImageAnalysisPermissions;
+      InsertAccountantPortalPermissions;
+      InsertC52012MigrationPermissions;
+      InsertAnonymousDataSharingPermissions;
+      InsertQuickBooksOnlineDataMigrationPermissions;
+      InsertLatePaymentPredictorPermissions;
+      InsertQuickBooksDataMigrationPermissions;
+      InsertOIOUBLPermissions;
+      InsertSyncBasePermissions;
+      InsertXeroSyncPermissions;
+      InsertIntelligentCloudPermissions;
+      InsertNAV2018IntelligentCloudPermissions;
+
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE InsertAccountantPortalPermissions@23();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1151,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1152,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1153,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1154,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertMicrosoftWalletPermissions@22();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1080,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1081,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1085,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertWorldPayPermissions@20();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1360,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1361,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1367,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertPayPalPermissions@12();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1070,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1071,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1077,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertYodleePermissions@24();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1450,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1451,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1452,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1453,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertAzureEventEmitterPermissions@10();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1460,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertSalesInventoryForecastPermissions@9();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1850,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1851,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1853,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertCeridianPayrollPermissions@5();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1665,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertDynamicsGPDataMigrationPermissions@4();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1931,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1932,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1933,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1934,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1935,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1936,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1937,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1938,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1939,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1940,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1941,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1943,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1944,1,1,1,1);
+
+      InsertExtensionObjectDefaultPermissions(4100,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4101,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4102,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4103,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4104,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4105,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4106,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4107,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4108,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4109,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4110,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4111,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4112,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4113,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4114,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4115,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4116,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4117,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4118,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4119,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4120,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4121,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4122,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4123,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4124,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4125,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4126,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4127,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4128,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4129,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4130,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4131,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4132,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4133,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4134,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4135,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertQuickBooksSynchronizationPermissions@3();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(5375,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(5376,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(5378,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(5380,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(5381,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(5382,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(5383,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(5384,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertQuickBooksDesktopSynchronizationPermissions@2();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(5395,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertUKPostcodeGetAddressIOPermissions@8();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(9092,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertImageAnalysisPermissions@14();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(2028,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(2029,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertXeroPermissions@11();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(9681,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(9682,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(9683,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(9684,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(9685,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertC52012MigrationPermissions@15();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1860,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1861,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1862,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1863,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1864,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1865,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1866,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1867,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1868,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1869,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1870,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1871,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1872,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1873,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1874,1,1,1,1);
+      // gap because objects exist in BaseApp
+      InsertExtensionObjectDefaultPermissions(1880,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1881,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1882,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1883,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1884,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1885,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1886,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1887,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1888,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1889,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1890,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1891,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1892,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1893,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1894,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1895,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1896,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1897,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertAnonymousDataSharingPermissions@16();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(2050,1,2,2,2);
+    END;
+
+    LOCAL PROCEDURE InsertQuickBooksOnlineDataMigrationPermissions@17();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1830,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1831,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1834,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1835,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1836,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1837,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1838,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1839,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1840,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1841,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1842,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1843,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1844,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1846,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1847,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1848,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1849,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertLatePaymentPredictorPermissions@19();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1950,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1951,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertQuickBooksDataMigrationPermissions@18();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(1911,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1912,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1913,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1914,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1915,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1916,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1917,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(1918,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertOIOUBLPermissions@34();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(13630,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertSyncBasePermissions@1();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(2400,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(2401,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(2402,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertXeroSyncPermissions@37();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(2406,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(2407,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(2408,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(2409,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(2410,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertExtensionObjectDefaultPermissions@13(ObjectId@1000 : Integer;ReadPermission@1004 : Integer;InsertPermission@1003 : Integer;ModifyPermission@1002 : Integer;DeletePermission@1001 : Integer);
+    VAR
+      TableMetadata@1005 : Record 2000000136;
+    BEGIN
+      IF NOT TableMetadata.GET(ObjectId) THEN
+        EXIT;
+
+      InsertData(D365Full,FALSE,ObjectId,
+        ReadPermission,InsertPermission,ModifyPermission,DeletePermission);
+      InsertData(D365BusFull,FALSE,ObjectId,
+        ReadPermission,InsertPermission,ModifyPermission,DeletePermission);
+      InsertData(D365Basic,FALSE,ObjectId,
+        ReadPermission,InsertPermission,ModifyPermission,DeletePermission);
+      InsertData(D365TeamMember,FALSE,ObjectId,
+        ReadPermission,InsertPermission,ModifyPermission,DeletePermission);
+      InsertData(D365Read,FALSE,ObjectId,
+        ReadPermission,0,0,0);
+    END;
+
+    LOCAL PROCEDURE InsertIntelligentCloudPermissions@25();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(4001,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4002,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4003,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4005,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4006,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4007,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4015,1,1,1,1);
+    END;
+
+    LOCAL PROCEDURE InsertNAV2018IntelligentCloudPermissions@26();
+    BEGIN
+      InsertExtensionObjectDefaultPermissions(4018,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4020,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4021,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4023,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4024,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4025,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4026,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4027,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4028,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4032,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4033,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4037,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4038,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4039,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4041,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4042,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4043,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4044,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4045,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4046,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4047,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4048,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4049,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4050,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4051,1,1,1,1);
+      InsertExtensionObjectDefaultPermissions(4052,1,1,1,1);
+    END;
+
+    [External]
+    PROCEDURE InsertData@6(RoleID@1000 : Code[20];ReadOnly@1007 : Boolean;ObjectID@1001 : Integer;ReadPermission@1002 : Integer;InsertPermission@1003 : Integer;ModifyPermission@1004 : Integer;DeletePermission@1005 : Integer);
+    VAR
+      Permission@1006 : Record 2000000005;
+    BEGIN
+      IF Permission.GET(RoleID,Permission."Object Type"::"Table Data",ObjectID) THEN
+        EXIT;
+
+      Permission.INIT;
+      Permission.VALIDATE("Role ID",RoleID);
+      Permission.VALIDATE("Object Type",Permission."Object Type"::"Table Data");
+      Permission.VALIDATE("Object ID",ObjectID);
+      IF ReadOnly = FALSE THEN BEGIN
+        Permission."Read Permission" := ReadPermission;
+        Permission."Insert Permission" := InsertPermission;
+        Permission."Modify Permission" := ModifyPermission;
+        Permission."Delete Permission" := DeletePermission;
+      END ELSE BEGIN
+        Permission."Read Permission" := ReadPermission;
+        Permission."Insert Permission" := Permission."Insert Permission"::" ";
+        Permission."Modify Permission" := ModifyPermission;
+        Permission."Delete Permission" := Permission."Delete Permission"::" ";
+      END;
+      Permission."Execute Permission" := Permission."Execute Permission"::" ";
+      IF Permission.INSERT THEN; // In case of duplicates when combining permission sets
+    END;
+
+    [External]
+    PROCEDURE D365BusFull@36() : Code[20];
+    BEGIN
+      EXIT(XD365BUSFULLTxt);
+    END;
+
+    [External]
+    PROCEDURE D365Full@7() : Code[20];
+    BEGIN
+      EXIT(XD365FULLTxt);
+    END;
+
+    [External]
+    PROCEDURE D365TeamMember@38() : Code[20];
+    BEGIN
+      EXIT(XTEAMMEMBERTxt);
+    END;
+
+    [External]
+    PROCEDURE D365Basic@21() : Code[20];
+    BEGIN
+      EXIT(XBASICTxt);
+    END;
+
+    [External]
+    PROCEDURE D365Read@42() : Code[20];
+    BEGIN
+      EXIT(XREADTxt);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

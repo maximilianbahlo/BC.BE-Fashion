@@ -1,0 +1,51 @@
+﻿OBJECT Table 5407652 Purch. Order Split Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Order Split Posten;
+               ENU=Purchase Order Split Entry];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.;
+                                                              FRA=N° séquence] }
+    { 2   ;   ;Document No.        ;Code20        ;TableRelation=Table71277;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.;
+                                                              FRA=N° document] }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.;
+                                                              FRA=N° article] }
+    { 4   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code;
+                                                              FRA=Code variante] }
+    { 5   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity;
+                                                              FRA=Quantité] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Document No.,Item No.,Variant Code      ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

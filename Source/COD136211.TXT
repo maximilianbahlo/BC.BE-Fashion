@@ -1,0 +1,1016 @@
+﻿OBJECT Codeunit 136211 Marketing Matrix Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Marketing]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibrarySales@1006 : Codeunit 130509;
+      LibraryRandom@1007 : Codeunit 130440;
+      LibraryService@1003 : Codeunit 131902;
+      LibraryUtility@1002 : Codeunit 131000;
+      LibraryMarketing@1004 : Codeunit 131900;
+      LibraryVariableStorage@1005 : Codeunit 131004;
+      Assert@1008 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1000 : Boolean;
+      No@1001 : Code[20];
+      SalesCycleCode@1017 : Code[10];
+      CurrentSalesCycleStage@1018 : Integer;
+      EstimatedValue@1020 : Decimal;
+      OppCampaignNoErr@1009 : TextConst 'ENU="Campaign No. must not be %1 in Opportunity No.=''%2''"';
+
+    LOCAL PROCEDURE Initialize@6();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Marketing Matrix Management");
+      InitGlobalVariables;
+      LibraryVariableStorage.Clear;
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Marketing Matrix Management");
+
+      LibraryService.SetupServiceMgtNoSeries;
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Marketing Matrix Management");
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithValue)]
+    PROCEDURE TaskWithSalesperson@127();
+    VAR
+      SalespersonPurchaser@1002 : Record 13;
+      Task@1003 : Record 5080;
+      TempTask@1004 : TEMPORARY Record 5080;
+      Tasks@1001 : TestPage 5099;
+      TableOption@1000 : 'Salesperson,Team,Campaign,Contact';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Salesperson after creation of Task for Salesperson.
+
+      // 1. Setup: Create Salesperson and Task for Salesperson.
+      Initialize;
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      COMMIT;
+
+      Task.SETRANGE("Salesperson Code",SalespersonPurchaser.Code);
+      TempTask.CreateTaskFromTask(Task);
+
+      // 2. Exercise: Run Show Matrix from Tasks page with Show as Lines Salesperson and Salesperson filter.
+      Tasks.OPENEDIT;
+      Tasks.TableOption.SETVALUE(TableOption::Salesperson);
+      Tasks.FilterSalesPerson.SETVALUE(SalespersonPurchaser.Code);
+      COMMIT;
+      Tasks.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Tasks Matrix performed on Tasks Matrix page handler.
+
+      // 4. Teardown: Rollback the Salesperson filter on Tasks page.
+      Tasks.FilterSalesPerson.SETVALUE('');
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithValue)]
+    PROCEDURE TaskWithTeam@4();
+    VAR
+      Team@1000 : Record 5083;
+      Task@1003 : Record 5080;
+      TempTask@1004 : TEMPORARY Record 5080;
+      Tasks@1005 : TestPage 5099;
+      TableOption@1006 : 'Salesperson,Team,Campaign,Contact';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Team after creation of Task for Team.
+
+      // 1. Setup: Create Team and Task for Team.
+      Initialize;
+      LibraryMarketing.CreateTeam(Team);
+      COMMIT;
+
+      Task.SETRANGE("Team Code",Team.Code);
+      TempTask.CreateTaskFromTask(Task);
+
+      // 2. Exercise: Run Show Matrix from Tasks page with Show as Lines Team and Team filter.
+      Tasks.OPENEDIT;
+      Tasks.TableOption.SETVALUE(TableOption::Team);
+      Tasks.FilterTeam.SETVALUE(Team.Code);
+      COMMIT;
+      Tasks.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Tasks Matrix performed on Tasks Matrix page handler.
+
+      // 4. Teardown: Rollback the Team filter on Tasks page.
+      Tasks.FilterTeam.SETVALUE('');
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithValue)]
+    PROCEDURE TaskWithCampaign@27();
+    VAR
+      SalespersonPurchaser@1002 : Record 13;
+      Task@1003 : Record 5080;
+      TempTask@1004 : TEMPORARY Record 5080;
+      Tasks@1001 : TestPage 5099;
+      CampaignNo@1008 : Code[20];
+      TableOption@1000 : 'Salesperson,Team,Campaign,Contact';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Campaign after creation of Task for Campaign.
+
+      // 1. Setup: Create Salesperson, Campaign with Salesperson Code and Task for Campaign.
+      Initialize;
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      CampaignNo := CreateCampaign(SalespersonPurchaser.Code);
+      COMMIT;
+
+      Task.SETRANGE("Campaign No.",CampaignNo);
+      TempTask.CreateTaskFromTask(Task);
+
+      // 2. Exercise: Run Show Matrix from Tasks page with Show as Lines Campaign and Campaign filter.
+      Tasks.OPENEDIT;
+      Tasks.TableOption.SETVALUE(TableOption::Campaign);
+      Tasks.FilterCampaign.SETVALUE(CampaignNo);
+      COMMIT;
+      Tasks.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Tasks Matrix performed on Tasks Matrix page handler.
+
+      // 4. Teardown: Rollback the Campaign filter on Tasks page.
+      Tasks.FilterCampaign.SETVALUE('');
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithValue)]
+    PROCEDURE TaskWithContact@46();
+    VAR
+      Contact@1008 : Record 5050;
+      Task@1003 : Record 5080;
+      TempTask@1004 : TEMPORARY Record 5080;
+      Tasks@1005 : TestPage 5099;
+      TableOption@1006 : 'Salesperson,Team,Campaign,Contact';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Contact after creation of Task for Contact.
+
+      // 1. Setup: Create Contact and Task for Contact.
+      Initialize;
+      LibraryMarketing.CreateCompanyContact(Contact);
+      COMMIT;
+
+      Task.SETRANGE("Contact No.",Contact."No.");
+      TempTask.CreateTaskFromTask(Task);
+
+      // 2. Exercise: Run Show Matrix from Tasks page with Show as Lines Contact and Contact filter.
+      Tasks.OPENEDIT;
+      Tasks.TableOption.SETVALUE(TableOption::Contact);
+      Tasks.FilterContact.SETVALUE(Contact."No.");
+      COMMIT;
+      Tasks.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Tasks Matrix performed on Tasks Matrix page handler.
+
+      // 4. Teardown: Rollback the Contact filter on Tasks page.
+      Tasks.FilterContact.SETVALUE('');
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithValue)]
+    PROCEDURE TaskWithStatusNotStarted@77();
+    VAR
+      SalespersonPurchaser@1002 : Record 13;
+      Task@1003 : Record 5080;
+      TempTask@1004 : TEMPORARY Record 5080;
+      Tasks@1005 : TestPage 5099;
+      StatusFilter@1008 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';
+      TableOption@1000 : 'Salesperson,Team,Campaign,Contact';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Salesperson and Status Filter Not Started after creation of Task for Salesperson.
+
+      // 1. Setup: Create Salesperson and Task for Salesperson.
+      Initialize;
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      COMMIT;
+
+      Task.SETRANGE("Salesperson Code",SalespersonPurchaser.Code);
+      TempTask.CreateTaskFromTask(Task);
+
+      // 2. Exercise: Run Show Matrix from Tasks page with Show as Lines Salesperson, Salesperson filter and Status filter as
+      // Not Started.
+      Tasks.OPENEDIT;
+      Tasks.TableOption.SETVALUE(TableOption::Salesperson);
+      Tasks.FilterSalesPerson.SETVALUE(SalespersonPurchaser.Code);
+      Tasks.StatusFilter.SETVALUE(StatusFilter::"Not Started");
+      COMMIT;
+      Tasks.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Tasks Matrix performed on Tasks Matrix page handler.
+
+      // 4. Teardown: Rollback the Salesperson and Status filter on Tasks page.
+      Tasks.FilterSalesPerson.SETVALUE('');
+      Tasks.StatusFilter.SETVALUE(StatusFilter::" ");
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithValue)]
+    PROCEDURE TaskWithStatusInProgress@114();
+    VAR
+      Task@1003 : Record 5080;
+      StatusFilter@1008 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Salesperson and Status Filter In Progress after creation of Task for Salesperson.
+
+      TaskWithStatus(Task.Status::"In Progress",StatusFilter::"In Progress");
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithValue)]
+    PROCEDURE TaskWithStatusWaiting@115();
+    VAR
+      Task@1003 : Record 5080;
+      StatusFilter@1008 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Salesperson and Status Filter Waiting after creation of Task for Salesperson.
+
+      TaskWithStatus(Task.Status::Waiting,StatusFilter::Waiting);
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithValue)]
+    PROCEDURE TaskWithStatusPostponed@116();
+    VAR
+      Task@1003 : Record 5080;
+      StatusFilter@1008 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Salesperson and Status Filter Postponed after creation of Task for Salesperson.
+
+      TaskWithStatus(Task.Status::Postponed,StatusFilter::Postponed);
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithoutValue)]
+    PROCEDURE TaskWithStatusCompleted@117();
+    VAR
+      Task@1003 : Record 5080;
+      StatusFilter@1008 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Salesperson and Status Filter Completed after creation of Task for Salesperson.
+
+      TaskWithStatus(Task.Status::Completed,StatusFilter::Completed);
+    END;
+
+    LOCAL PROCEDURE TaskWithStatus@34(Status@1009 : Option;StatusFilter@1008 : ' ,Not Started,In Progress,Completed,Waiting,Postponed');
+    VAR
+      SalespersonPurchaser@1002 : Record 13;
+      Task@1003 : Record 5080;
+      TempTask@1004 : TEMPORARY Record 5080;
+      Tasks@1005 : TestPage 5099;
+      TableOption@1000 : 'Salesperson,Team,Campaign,Contact';
+    BEGIN
+      // 1. Setup: Create Salesperson, Task for Salesperson and Change the Status of to-do as per parameter.
+      Initialize;
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      COMMIT;
+
+      Task.SETRANGE("Salesperson Code",SalespersonPurchaser.Code);
+      TempTask.CreateTaskFromTask(Task);
+      Task.FINDFIRST;
+      ChangeStatusOfTask(Task,Status);
+
+      // 2. Exercise: Run Show Matrix from Tasks page with Show as Lines Salesperson, Salesperson filter and Status filter as
+      // per parameter.
+      Tasks.OPENEDIT;
+      Tasks.TableOption.SETVALUE(TableOption::Salesperson);
+      Tasks.FilterSalesPerson.SETVALUE(SalespersonPurchaser.Code);
+      Tasks.StatusFilter.SETVALUE(StatusFilter);
+      COMMIT;
+      Tasks.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Tasks Matrix performed on Tasks Matrix page handler.
+
+      // 4. Teardown: Rollback the Salesperson and Status filter on Tasks page.
+      Tasks.FilterSalesPerson.SETVALUE('');
+      Tasks.StatusFilter.SETVALUE(StatusFilter::" ");
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithValue)]
+    PROCEDURE TaskWithIncludeClosedTrue@166();
+    VAR
+      SalespersonPurchaser@1002 : Record 13;
+      Task@1003 : Record 5080;
+      TempTask@1004 : TEMPORARY Record 5080;
+      Tasks@1005 : TestPage 5099;
+      StatusFilter@1008 : ' ,Not Started,In Progress,Completed,Waiting,Postponed';
+      TableOption@1000 : 'Salesperson,Team,Campaign,Contact';
+    BEGIN
+      // Test Tasks matrix with Show as Lines Salesperson, Status Filter Completed and Include Closed as True after closing
+      // the  created Task for Salesperson.
+
+      // 1. Setup: Create Salesperson, Task for Salesperson and Change the Status of to-do to Completed.
+      Initialize;
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      COMMIT;
+
+      Task.SETRANGE("Salesperson Code",SalespersonPurchaser.Code);
+      TempTask.CreateTaskFromTask(Task);
+      Task.FINDFIRST;
+      ChangeStatusOfTask(Task,Task.Status::Completed);
+
+      // 2. Exercise: Run Show Matrix from Tasks page with Show as Lines Salesperson, Salesperson filter, Status filter as Completed
+      // and Include Closed as True.
+      Tasks.OPENEDIT;
+      Tasks.TableOption.SETVALUE(TableOption::Salesperson);
+      Tasks.FilterSalesPerson.SETVALUE(SalespersonPurchaser.Code);
+      Tasks.StatusFilter.SETVALUE(StatusFilter::Completed);
+      Tasks.IncludeClosed.SETVALUE(TRUE);
+      COMMIT;
+      Tasks.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Tasks Matrix performed on Tasks Matrix page handler.
+
+      // 4. Teardown: Rollback the Salesperson, Status filter and Include Close on Tasks page.
+      Tasks.FilterSalesPerson.SETVALUE('');
+      Tasks.StatusFilter.SETVALUE(StatusFilter::" ");
+      Tasks.IncludeClosed.SETVALUE(FALSE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerOpportunity,PageHandlerUpdateOpportunity,HandlerForNoOfOpportunities)]
+    PROCEDURE OpportunityWithSalesperson@213();
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+      SalesCycle@1002 : Record 5090;
+      Opportunities@1007 : TestPage 5131;
+      TableOption@1008 : 'SalesPerson,Campaign,Contact';
+      OutPutOption@1009 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      ContactNo@1010 : Code[20];
+    BEGIN
+      // Test Opportunity matrix with Show as Lines Salesperson after creation and updation of Opportunity for Contact with
+      // Salesperson.
+
+      // 1. Setup: Create Salesperson, Contact with Salesperson, Sales Cycle, Sales Cycle Stage, Create and Update Opportunity for
+      // Contact.
+      Initialize;
+      CreateSalespersonWithEmail(SalespersonPurchaser);
+      ContactNo := CreateContactWithSalesperson(SalespersonPurchaser.Code);
+      LibraryMarketing.CreateSalesCycle(SalesCycle);
+
+      // Assign global variable for page handler.
+      SalesCycleCode := SalesCycle.Code;
+      CurrentSalesCycleStage := CreateSalesCycleStage(SalesCycle.Code);
+      No := SalespersonPurchaser.Code;
+      CreateAndUpdateOpportunity(ContactNo);
+
+      // 2. Exercise: Run Show Matrix from Opportunities page with Show as Lines Salesperson and Show as No of Opportunities.
+      Opportunities.OPENEDIT;
+      Opportunities.TableOption.SETVALUE(TableOption::SalesPerson);
+      Opportunities.OutPutOption.SETVALUE(OutPutOption::"No of Opportunities");
+      Opportunities.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Opportunities Matrix performed on Opportunities Matrix page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerOpportunity,PageHandlerUpdateOpportunity,HandlerForNoOfOpportunities)]
+    PROCEDURE OpportunityWithContact@29();
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+      SalesCycle@1002 : Record 5090;
+      Opportunities@1007 : TestPage 5131;
+      TableOption@1008 : 'SalesPerson,Campaign,Contact';
+      OutPutOption@1009 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      ContactNo@1010 : Code[20];
+    BEGIN
+      // Test Opportunity matrix with Show as Lines Contact after creation and updation of Opportunity for Contact with Salesperson.
+
+      // 1. Setup: Create Salesperson, Contact with Salesperson, Sales Cycle, Sales Cycle Stage, Create and Update Opportunity for
+      // Contact.
+      Initialize;
+      CreateSalespersonWithEmail(SalespersonPurchaser);
+      ContactNo := CreateContactWithSalesperson(SalespersonPurchaser.Code);
+      LibraryMarketing.CreateSalesCycle(SalesCycle);
+
+      // Assign global variable for page handler.
+      SalesCycleCode := SalesCycle.Code;
+      CurrentSalesCycleStage := CreateSalesCycleStage(SalesCycle.Code);
+      No := ContactNo;
+      CreateAndUpdateOpportunity(ContactNo);
+
+      // 2. Exercise: Run Show Matrix from Opportunities page with Show as Lines Contact and Show as No of Opportunities.
+      Opportunities.OPENEDIT;
+      Opportunities.TableOption.SETVALUE(TableOption::Contact);
+      Opportunities.OutPutOption.SETVALUE(OutPutOption::"No of Opportunities");
+      Opportunities.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Opportunities Matrix performed on Opportunities Matrix page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerOpportunity,PageHandlerUpdateOpportunity,HandlerForNoOfOpportunities)]
+    PROCEDURE OpportunityWithCampaign@56();
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+      Campaign@1010 : Record 5071;
+      SalesCycle@1002 : Record 5090;
+      TempOpportunity@1004 : TEMPORARY Record 5092;
+      Opportunity@1005 : Record 5092;
+      Opportunities@1007 : TestPage 5131;
+      TableOption@1008 : 'SalesPerson,Campaign,Contact';
+      OutPutOption@1009 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      ContactNo@1011 : Code[20];
+    BEGIN
+      // Test Opportunity matrix with Show as Lines Campaign after creation and updation of Opportunity for Campaign.
+
+      // 1. Setup: Create Salesperson, Contact with Salesperson, Campaign, Sales Cycle, Sales Cycle Stage, Create Opportunity,
+      // Update Campaign on Opportunity and Update Opportunity.
+      Initialize;
+      CreateSalespersonWithEmail(SalespersonPurchaser);
+      ContactNo := CreateContactWithSalesperson(SalespersonPurchaser.Code);
+      LibraryMarketing.CreateCampaign(Campaign);
+      LibraryMarketing.CreateSalesCycle(SalesCycle);
+
+      // Assign global variable for page handler.
+      SalesCycleCode := SalesCycle.Code;
+      CurrentSalesCycleStage := CreateSalesCycleStage(SalesCycle.Code);
+      No := Campaign."No.";
+      Opportunity.SETRANGE("Contact No.",ContactNo);
+      TempOpportunity.CreateOppFromOpp(Opportunity);
+      ASSERTERROR UpdateCampaignOnOpportunity(Opportunity,Campaign."No.");
+      Assert.KnownFailure(STRSUBSTNO(OppCampaignNoErr,Campaign."No.",Opportunity."No."),186663);
+      Opportunity.UpdateOpportunity;
+      COMMIT;
+
+      // 2. Exercise: Run Show Matrix from Opportunities page with Show as Lines Campaign and Show as No of Opportunities.
+      Opportunities.OPENEDIT;
+      Opportunities.TableOption.SETVALUE(TableOption::Campaign);
+      Opportunities.OutPutOption.SETVALUE(OutPutOption::"No of Opportunities");
+      Opportunities.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Opportunities Matrix performed on Opportunities Matrix page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerOpportunity,PageHandlerUpdateOpportunity,HandlerForOpportunityValue)]
+    PROCEDURE OpportunityAsEstimatedValueLCY@70();
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+      SalesCycle@1002 : Record 5090;
+      Opportunities@1007 : TestPage 5131;
+      TableOption@1008 : 'SalesPerson,Campaign,Contact';
+      OutPutOption@1009 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      ContactNo@1011 : Code[20];
+    BEGIN
+      // Test Opportunity matrix with Show as Lines SalesPerson and Show as Estimated Value (LCY) after creation and updation of
+      // Opportunity for Contact with Salesperson.
+
+      // 1. Setup: Create Salesperson, Contact with Salesperson, Sales Cycle, Sales Cycle Stage, Create and Update Opportunity for
+      // Contact.
+      Initialize;
+      CreateSalespersonWithEmail(SalespersonPurchaser);
+      ContactNo := CreateContactWithSalesperson(SalespersonPurchaser.Code);
+      LibraryMarketing.CreateSalesCycle(SalesCycle);
+
+      // Assign global variable for page handler.
+      SalesCycleCode := SalesCycle.Code;
+      CurrentSalesCycleStage := CreateSalesCycleStage(SalesCycle.Code);
+      No := SalespersonPurchaser.Code;
+      CreateAndUpdateOpportunity(ContactNo);
+      EstimatedValue := CalculateEstimatedValue(ContactNo);
+
+      // 2. Exercise: Run Show Matrix from Opportunities page with Show as Lines Salesperson and Show as Estimated Value (LCY).
+      Opportunities.OPENEDIT;
+      Opportunities.TableOption.SETVALUE(TableOption::SalesPerson);
+      Opportunities.OutPutOption.SETVALUE(OutPutOption::"Estimated Value (LCY)");
+      Opportunities.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Opportunities Matrix performed on Opportunities Matrix page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerOpportunity,PageHandlerUpdateOpportunity,HandlerForOpportunityValue)]
+    PROCEDURE OpportunityAsCurrentValueLCY@71();
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+      SalesCycle@1002 : Record 5090;
+      Opportunities@1007 : TestPage 5131;
+      TableOption@1008 : 'SalesPerson,Campaign,Contact';
+      OutPutOption@1009 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      ContactNo@1011 : Code[20];
+    BEGIN
+      // Test Opportunity matrix with Show as Lines SalesPerson and Show as Calc. Current Value (LCY) after creation and updation of
+      // Opportunity for Contact with Salesperson.
+
+      // 1. Setup: Create Salesperson, Contact with Salesperson, Sales Cycle, Sales Cycle Stage, Create and Update Opportunity for
+      // Contact.
+      Initialize;
+      CreateSalespersonWithEmail(SalespersonPurchaser);
+      ContactNo := CreateContactWithSalesperson(SalespersonPurchaser.Code);
+      LibraryMarketing.CreateSalesCycle(SalesCycle);
+
+      // Assign global variable for page handler.
+      SalesCycleCode := SalesCycle.Code;
+      CurrentSalesCycleStage := CreateSalesCycleStage(SalesCycle.Code);
+      No := SalespersonPurchaser.Code;
+
+      CreateAndUpdateOpportunity(ContactNo);
+      EstimatedValue := CalculateCurrentValue(ContactNo);  // Assign global variable for page handler.
+
+      // 2. Exercise: Run Show Matrix from Opportunities page with Show as Lines Salesperson and Show as Calc. Current Value (LCY).
+      Opportunities.OPENEDIT;
+      Opportunities.TableOption.SETVALUE(TableOption::SalesPerson);
+      Opportunities.OutPutOption.SETVALUE(OutPutOption::"Calc. Current Value (LCY)");
+      Opportunities.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Opportunities Matrix performed on Opportunities Matrix page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerOpportunity,PageHandlerUpdateOpportunity,HandlerForOpportunityValue)]
+    PROCEDURE OpportunityAsAverageEstimated@139();
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+      SalesCycle@1002 : Record 5090;
+      Opportunities@1007 : TestPage 5131;
+      TableOption@1008 : 'SalesPerson,Campaign,Contact';
+      OutPutOption@1009 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      ContactNo@1011 : Code[20];
+    BEGIN
+      // Test Opportunity matrix with Show as Lines SalesPerson and Show as Avg. Estimated Value (LCY) after creation and updation of
+      // Opportunities for Contact with Salesperson.
+
+      // 1. Setup: Create Salesperson, Contact with Salesperson, Sales Cycle, Sales Cycle Stage, Create and Update Opportunities for
+      // Contact.
+      Initialize;
+      CreateSalespersonWithEmail(SalespersonPurchaser);
+      ContactNo := CreateContactWithSalesperson(SalespersonPurchaser.Code);
+      LibraryMarketing.CreateSalesCycle(SalesCycle);
+
+      // Assign global variable for page handler.
+      SalesCycleCode := SalesCycle.Code;
+      CurrentSalesCycleStage := CreateSalesCycleStage(SalesCycle.Code);
+      No := SalespersonPurchaser.Code;
+
+      CreateAndUpdateOpportunity(ContactNo);
+      CreateAndUpdateOpportunity(ContactNo);
+
+      // Assign global variable for page handler, use 2 for average value.
+      EstimatedValue := CalculateEstimatedValue(ContactNo) / 2;
+
+      // 2. Exercise: Run Show Matrix from Opportunities page with Show as Lines Salesperson and Show as Avg. Estimated Value (LCY).
+      Opportunities.OPENEDIT;
+      Opportunities.TableOption.SETVALUE(TableOption::SalesPerson);
+      Opportunities.OutPutOption.SETVALUE(OutPutOption::"Avg. Estimated Value (LCY)");
+      Opportunities.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Opportunities Matrix performed on Opportunities Matrix page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerOpportunity,PageHandlerUpdateOpportunity,HandlerForOpportunityValue)]
+    PROCEDURE OpportunityAsAverageCurrent@140();
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+      SalesCycle@1002 : Record 5090;
+      Opportunities@1007 : TestPage 5131;
+      TableOption@1008 : 'SalesPerson,Campaign,Contact';
+      OutPutOption@1009 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      ContactNo@1011 : Code[20];
+    BEGIN
+      // Test Opportunity matrix with Show as Lines SalesPerson and Show as Avg. Calc. Current Value (LCY) after creation and updation of
+      // Opportunities for Contact with Salesperson.
+
+      // 1. Setup: Create Salesperson, Contact with Salesperson, Sales Cycle, Sales Cycle Stage, Create and Update Opportunities for
+      // Contact.
+      Initialize;
+      CreateSalespersonWithEmail(SalespersonPurchaser);
+      ContactNo := CreateContactWithSalesperson(SalespersonPurchaser.Code);
+      LibraryMarketing.CreateSalesCycle(SalesCycle);
+
+      // Assign global variable for page handler.
+      SalesCycleCode := SalesCycle.Code;
+      CurrentSalesCycleStage := CreateSalesCycleStage(SalesCycle.Code);
+      No := SalespersonPurchaser.Code;
+
+      CreateAndUpdateOpportunity(ContactNo);
+      CreateAndUpdateOpportunity(ContactNo);
+
+      // Assign global variable for page handler, use 2 for average value.
+      EstimatedValue := CalculateCurrentValue(ContactNo) / 2;
+
+      // 2. Exercise: Run Show Matrix from Opportunities page with Show as Lines Salesperson and Show as Avg. Calc. Current Value (LCY).
+      Opportunities.OPENEDIT;
+      Opportunities.TableOption.SETVALUE(TableOption::SalesPerson);
+      Opportunities.OutPutOption.SETVALUE(OutPutOption::"Avg. Calc. Current Value (LCY)");
+      Opportunities.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Opportunities Matrix performed on Opportunities Matrix page handler.
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerOpportunity,PageHandlerUpdateOpportunity,ModalPageCloseOpportunityWon,MessageHandler,HandlerForNoOfOpportunities)]
+    PROCEDURE OpportunityWithActionWon@174();
+    VAR
+      OptionStatusFilter@1010 : 'In Progress,Won,Lost';
+    BEGIN
+      // Test Opportunity matrix with Show as Lines SalesPerson and Status filter as Won after closing the Opportunity as Won action.
+
+      OpportunityWithAction(OptionStatusFilter::Won);
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerOpportunity,PageHandlerUpdateOpportunity,ModalPageCloseOpportunityLost,HandlerForNoOfOpportunities)]
+    PROCEDURE OpportunityWithActionLost@175();
+    VAR
+      OptionStatusFilter@1010 : 'In Progress,Won,Lost';
+    BEGIN
+      // Test Opportunity matrix with Show as Lines SalesPerson and Status filter as Lost after closing the Opportunity as Lost action.
+
+      OpportunityWithAction(OptionStatusFilter::Lost);
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTask,TasksMatrixHandlerWithContactNo)]
+    PROCEDURE CheckContactNumberOnTaskMatrix@1();
+    VAR
+      Task@1002 : Record 5080;
+    BEGIN
+      // Check Program populates Contact No. on Task Matrix.
+      Initialize;
+      TaskShowMatrix(CreateContactAndTask(Task),Task."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalPageHandlerForTaskShowMatrix,TasksMatrixHandlerWithContactNo)]
+    PROCEDURE CheckContactNumberOnTaskMatrixwithZeroContactNo@7();
+    VAR
+      Task@1008 : Record 5080;
+    BEGIN
+      // Check Program Do not populates Contact No. on Task Matrix.
+      Initialize;
+      Task.CreateTaskFromTask(Task);
+      TaskShowMatrix('',Task."No.");
+    END;
+
+    LOCAL PROCEDURE OpportunityWithAction@135(OptionStatusFilter@1010 : 'In Progress,Won,Lost');
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+      SalesCycle@1002 : Record 5090;
+      Opportunity@1000 : Record 5092;
+      Opportunities@1007 : TestPage 5131;
+      TableOption@1008 : 'SalesPerson,Campaign,Contact';
+      OutPutOption@1009 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      ContactNo@1011 : Code[20];
+    BEGIN
+      // 1. Setup: Create Salesperson, Contact with Salesperson, Sales Cycle, Sales Cycle Stage, Create, Update Opportunity for
+      // Contact and Close the Opportunity.
+      Initialize;
+      CreateSalespersonWithEmail(SalespersonPurchaser);
+      ContactNo := CreateContactWithSalesperson(SalespersonPurchaser.Code);
+      LibraryMarketing.CreateSalesCycle(SalesCycle);
+
+      // Assign global variable for page handler.
+      SalesCycleCode := SalesCycle.Code;
+      CurrentSalesCycleStage := CreateSalesCycleStage(SalesCycle.Code);
+      No := SalespersonPurchaser.Code;
+
+      CreateAndUpdateOpportunity(ContactNo);
+      Opportunity.SETRANGE("Contact No.",ContactNo);
+      Opportunity.FINDFIRST;
+      Opportunity.CloseOpportunity;
+      COMMIT;
+
+      // 2. Exercise: Run Show Matrix from Opportunities page with Show as Lines Salesperson, Show as No of Opportunities and Status
+      // filter as per parameter.
+      Opportunities.OPENEDIT;
+      Opportunities.TableOption.SETVALUE(TableOption::SalesPerson);
+      Opportunities.OutPutOption.SETVALUE(OutPutOption::"No of Opportunities");
+      Opportunities.OptionStatusFilter.SETVALUE(OptionStatusFilter);
+      Opportunities.ShowMatrix.INVOKE;
+
+      // 3. Verify: Verify value on Opportunities Matrix performed on Opportunities Matrix page handler.
+
+      // 4. Teardown: Rollback the Status filter on Opportunities page.
+      Opportunities.OptionStatusFilter.SETVALUE(OptionStatusFilter::"In Progress");
+    END;
+
+    LOCAL PROCEDURE CalculateCurrentValue@98(ContactNo@1000 : Code[20]) CurrentValue : Decimal;
+    VAR
+      OpportunityEntry@1001 : Record 5093;
+    BEGIN
+      OpportunityEntry.SETRANGE("Contact No.",ContactNo);
+      OpportunityEntry.FINDSET;
+      REPEAT
+        CurrentValue += OpportunityEntry."Calcd. Current Value (LCY)";
+      UNTIL OpportunityEntry.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CalculateEstimatedValue@62(ContactNo@1000 : Code[20]) EstimatedValue : Decimal;
+    VAR
+      OpportunityEntry@1001 : Record 5093;
+    BEGIN
+      OpportunityEntry.SETRANGE("Contact No.",ContactNo);
+      OpportunityEntry.FINDSET;
+      REPEAT
+        EstimatedValue += OpportunityEntry."Estimated Value (LCY)";
+      UNTIL OpportunityEntry.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE ChangeStatusOfTask@15(Task@1000 : Record 5080;Status@1001 : Option);
+    BEGIN
+      Task.VALIDATE(Status,Status);
+      Task.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAndUpdateOpportunity@68(ContactNo@1000 : Code[20]);
+    VAR
+      TempOpportunity@1002 : TEMPORARY Record 5092;
+      Opportunity@1001 : Record 5092;
+    BEGIN
+      Opportunity.SETRANGE("Contact No.",ContactNo);
+      TempOpportunity.CreateOppFromOpp(Opportunity);
+
+      Opportunity.FINDLAST;
+      Opportunity.UpdateOpportunity;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateCampaign@9(SalespersonCode@1001 : Code[20]) : Code[20];
+    VAR
+      Campaign@1000 : Record 5071;
+    BEGIN
+      LibraryMarketing.CreateCampaign(Campaign);
+      Campaign.VALIDATE("Salesperson Code",SalespersonCode);
+      Campaign.MODIFY(TRUE);
+      EXIT(Campaign."No.");
+    END;
+
+    LOCAL PROCEDURE CreateContactWithSalesperson@48(SalespersonCode@1000 : Code[20]) : Code[20];
+    VAR
+      Contact@1001 : Record 5050;
+    BEGIN
+      LibraryMarketing.CreateCompanyContact(Contact);
+      Contact.VALIDATE("Salesperson Code",SalespersonCode);
+      Contact.MODIFY(TRUE);
+      EXIT(Contact."No.");
+    END;
+
+    LOCAL PROCEDURE CreateSalesCycleStage@85(SalesCycleCode@1001 : Code[10]) : Integer;
+    VAR
+      SalesCycleStage@1000 : Record 5091;
+    BEGIN
+      LibraryMarketing.CreateSalesCycleStage(SalesCycleStage,SalesCycleCode);
+
+      // Use Random for Completed %.
+      SalesCycleStage.VALIDATE("Completed %",LibraryRandom.RandDec(99,2));
+      SalesCycleStage.VALIDATE("Chances of Success %",LibraryRandom.RandDec(99,2));
+      SalesCycleStage.VALIDATE("Activity Code",FindActivityCode);
+      SalesCycleStage.MODIFY(TRUE);
+      EXIT(SalesCycleStage.Stage);
+    END;
+
+    LOCAL PROCEDURE CreateSalespersonWithEmail@47(VAR SalespersonPurchaser@1000 : Record 13);
+    BEGIN
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      SalespersonPurchaser.VALIDATE("E-Mail",LibraryUtility.GenerateRandomEmail);
+      SalespersonPurchaser.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateContactAndTask@8(VAR TempTask@1001 : TEMPORARY Record 5080) : Code[20];
+    VAR
+      Contact@1000 : Record 5050;
+      Task@1002 : Record 5080;
+    BEGIN
+      LibraryMarketing.CreateCompanyContact(Contact);
+
+      Task.SETRANGE("Contact No.",Contact."No.");
+      TempTask.CreateTaskFromTask(Task);
+      EXIT(Contact."No.");
+    END;
+
+    LOCAL PROCEDURE FindActivityCode@289() : Code[10];
+    VAR
+      Activity@1000 : Record 5081;
+    BEGIN
+      LibraryMarketing.CreateActivity(Activity);
+      EXIT(Activity.Code);
+    END;
+
+    LOCAL PROCEDURE FindCloseOpportunityCode@242(Type@1002 : Option) : Code[10];
+    VAR
+      CloseOpportunityCode@1000 : Record 5094;
+    BEGIN
+      LibraryMarketing.CreateCloseOpportunityCode(CloseOpportunityCode);
+      CloseOpportunityCode.VALIDATE(Type,Type);
+      CloseOpportunityCode.MODIFY(TRUE);
+      EXIT(CloseOpportunityCode.Code);
+    END;
+
+    LOCAL PROCEDURE InitGlobalVariables@329();
+    BEGIN
+      SalesCycleCode := '';
+      CurrentSalesCycleStage := 0;
+      No := '';
+      EstimatedValue := 0;
+    END;
+
+    LOCAL PROCEDURE OpportunityClose@218(VAR OpportunityEntry@1001 : Record 5093;CloseOpportunityCode@1005 : Code[10];ActionTaken@1000 : Option);
+    BEGIN
+      OpportunityEntry.VALIDATE("Action Taken",ActionTaken);
+      OpportunityEntry.VALIDATE("Close Opportunity Code",CloseOpportunityCode);
+
+      // Use Random for Calcd. Current Value (LCY).
+      OpportunityEntry.VALIDATE("Calcd. Current Value (LCY)",LibraryRandom.RandDec(1000,2));
+      OpportunityEntry.CheckStatus;
+      OpportunityEntry.FinishWizard;
+    END;
+
+    LOCAL PROCEDURE OpenShowMatrixTask@14(FilterContactNo@1004 : Code[20]);
+    VAR
+      Tasks@1002 : TestPage 5099;
+      OutputOption@1001 : 'No. of To-dos,Contact No.';
+      PeriodType@1000 : 'Day,Week,Month,Quarter,Year,Accounting Period';
+    BEGIN
+      COMMIT;
+      Tasks.OPENEDIT;
+      Tasks.OutputOption.SETVALUE(OutputOption::"Contact No.");
+      Tasks.PeriodType.SETVALUE(PeriodType::Day);
+      Tasks.FilterContact.SETVALUE(FilterContactNo);
+      Tasks.ShowMatrix.INVOKE;
+    END;
+
+    LOCAL PROCEDURE TaskShowMatrix@13(ContactNoOnMatrix@1000 : Code[20];TaskNo@1001 : Code[20]);
+    BEGIN
+      // Setup: Create Contact and Task.
+      LibraryVariableStorage.Enqueue(ContactNoOnMatrix);
+      LibraryVariableStorage.Enqueue(TaskNo);
+
+      // Exercise: Open Task Show Matrix.
+      OpenShowMatrixTask(ContactNoOnMatrix);
+
+      // Verify: Verify value on TasksMatrixHandlerWithContactNo.
+    END;
+
+    LOCAL PROCEDURE UpdateCampaignOnOpportunity@25(VAR Opportunity@1001 : Record 5092;CampaignNo@1000 : Code[20]);
+    BEGIN
+      Opportunity.FINDFIRST;
+      Opportunity.VALIDATE("Campaign No.",CampaignNo);
+      Opportunity.MODIFY(TRUE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE HandlerForNoOfOpportunities@339(VAR OpportunitiesMatrix@1000 : TestPage 9257);
+    BEGIN
+      OpportunitiesMatrix.FINDFIRSTFIELD("No.",No);
+      OpportunitiesMatrix.Field1.ASSERTEQUALS(1);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE HandlerForOpportunityValue@92(VAR OpportunitiesMatrix@1000 : TestPage 9257);
+    BEGIN
+      OpportunitiesMatrix.FINDFIRSTFIELD("No.",No);
+      OpportunitiesMatrix.Field1.ASSERTEQUALS(EstimatedValue);
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@199(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalPageCloseOpportunityLost@162(VAR CloseOpportunity@1000 : Page 5128;VAR Response@1001 : Action);
+    VAR
+      TempOpportunityEntry@1003 : TEMPORARY Record 5093;
+      CloseOpportunityCode@1004 : Record 5094;
+      ActionTaken@1002 : ' ,Next,Previous,Updated,Jumped,Won,Lost';
+    BEGIN
+      TempOpportunityEntry.INIT;
+      CloseOpportunity.GETRECORD(TempOpportunityEntry);
+      TempOpportunityEntry.INSERT;
+      OpportunityClose(TempOpportunityEntry,FindCloseOpportunityCode(CloseOpportunityCode.Type::Lost),ActionTaken::Lost);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalPageCloseOpportunityWon@5(VAR CloseOpportunity@1000 : Page 5128;VAR Response@1001 : Action);
+    VAR
+      TempOpportunityEntry@1003 : TEMPORARY Record 5093;
+      CloseOpportunityCode@1004 : Record 5094;
+      ActionTaken@1002 : ' ,Next,Previous,Updated,Jumped,Won,Lost';
+    BEGIN
+      TempOpportunityEntry.INIT;
+      CloseOpportunity.GETRECORD(TempOpportunityEntry);
+      TempOpportunityEntry.INSERT;
+      OpportunityClose(TempOpportunityEntry,FindCloseOpportunityCode(CloseOpportunityCode.Type::Won),ActionTaken::Won);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalPageHandlerForTask@64(VAR CreateTask@1000 : Page 5097;VAR Response@1001 : Action);
+    VAR
+      TempTask@1002 : TEMPORARY Record 5080;
+    BEGIN
+      TempTask.INIT;
+      CreateTask.GETRECORD(TempTask);
+      TempTask.INSERT;
+      TempTask.VALIDATE(
+        Description,
+        COPYSTR(
+          LibraryUtility.GenerateRandomCode(TempTask.FIELDNO(Description),DATABASE::"To-do"),
+          1,LibraryUtility.GetFieldLength(DATABASE::"To-do",TempTask.FIELDNO(Description))));
+      TempTask.VALIDATE(Date,WORKDATE);
+
+      TempTask.MODIFY;
+      TempTask.CheckStatus;
+      TempTask.FinishWizard(FALSE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalPageHandlerOpportunity@267(VAR CreateOpportunity@1000 : Page 5126;VAR Response@1001 : Action);
+    VAR
+      TempOpportunity@1002 : TEMPORARY Record 5092;
+    BEGIN
+      TempOpportunity.INIT;
+      CreateOpportunity.GETRECORD(TempOpportunity);
+      TempOpportunity.INSERT;
+      TempOpportunity.VALIDATE(Description,TempOpportunity."Contact No.");
+      TempOpportunity.VALIDATE("Sales Cycle Code",SalesCycleCode);
+
+      TempOpportunity.CheckStatus;
+      TempOpportunity.FinishWizard;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalPageHandlerForTaskShowMatrix@3(VAR CreateTask@1000 : Page 5097;VAR Response@1001 : Action);
+    VAR
+      TempTask@1002 : TEMPORARY Record 5080;
+    BEGIN
+      TempTask.INIT;
+      CreateTask.GETRECORD(TempTask);
+      TempTask.INSERT;
+      TempTask.VALIDATE(
+        Description,
+        COPYSTR(
+          LibraryUtility.GenerateRandomCode(TempTask.FIELDNO(Description),DATABASE::"To-do"),
+          1,LibraryUtility.GetFieldLength(DATABASE::"To-do",TempTask.FIELDNO(Description))));
+      TempTask.VALIDATE(Date,WORKDATE);
+      TempTask.MODIFY;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PageHandlerUpdateOpportunity@2(VAR UpdateOpportunity@1000 : Page 5129;VAR Response@1001 : Action);
+    VAR
+      TempOpportunityEntry@1002 : TEMPORARY Record 5093;
+    BEGIN
+      TempOpportunityEntry.INIT;
+      UpdateOpportunity.GETRECORD(TempOpportunityEntry);
+      TempOpportunityEntry.INSERT;
+      TempOpportunityEntry.CreateStageList;
+      TempOpportunityEntry.VALIDATE("Action Type",TempOpportunityEntry."Action Type"::First);
+      TempOpportunityEntry.VALIDATE("Sales Cycle Stage",CurrentSalesCycleStage);
+
+      // Use Random for Estimated Value (LCY) and Chances of Success %.
+      TempOpportunityEntry.VALIDATE("Estimated Value (LCY)",LibraryRandom.RandDec(100,2));
+      TempOpportunityEntry.VALIDATE("Chances of Success %",LibraryRandom.RandDec(99,2));
+      TempOpportunityEntry.VALIDATE("Estimated Close Date",WORKDATE);
+      TempOpportunityEntry.MODIFY;
+
+      TempOpportunityEntry.CheckStatus2;
+      TempOpportunityEntry.FinishWizard2;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE TasksMatrixHandlerWithContactNo@11(VAR TasksMatrix@1000 : TestPage 9255);
+    VAR
+      ContactNo@1001 : Variant;
+      TaskNo@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ContactNo);
+      LibraryVariableStorage.Dequeue(TaskNo);
+      TasksMatrix.FILTER.SETFILTER("No.",TaskNo);
+      TasksMatrix.Field1.ASSERTEQUALS(ContactNo);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE TasksMatrixHandlerWithoutValue@167(VAR TasksMatrix@1000 : TestPage 9255);
+    BEGIN
+      TasksMatrix.Field1.ASSERTEQUALS('');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE TasksMatrixHandlerWithValue@113(VAR TasksMatrix@1000 : TestPage 9255);
+    BEGIN
+      TasksMatrix.Field1.ASSERTEQUALS(1);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

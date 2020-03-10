@@ -1,0 +1,58 @@
+﻿OBJECT Table 5138696 Admeas. Column Template Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Maßtabelle Spaltenüberschriftenzeile;
+               ENU=Admeas. Column Template Line];
+    LookupPageID=Page5138699;
+    DrillDownPageID=Page5138699;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Admeas. Template Column Header;Code10;
+                                                   TableRelation="Admeas. Column Template";
+                                                   CaptionML=[DEU=Maßtabellenvorlage Spaltenkopf;
+                                                              ENU=Admeas. Template Column Header];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Caption             ;Code10        ;TableRelation="Sample Type";
+                                                   OnValidate=VAR
+                                                                SampleType_LT@1140000 : Record 5138718;
+                                                              BEGIN
+                                                                IF SampleType_LT.GET(Caption) THEN
+                                                                  Description := SampleType_LT.Description;
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Spaltencode;
+                                                              ENU=Caption Code] }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Sequence            ;Integer       ;CaptionML=[DEU=Reihenfolge;
+                                                              ENU=Sequence] }
+  }
+  KEYS
+  {
+    {    ;Admeas. Template Column Header,Caption  ;Clustered=Yes }
+    {    ;Admeas. Template Column Header,Sequence ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      //BEDAV AD 26.03.09 TableRelation von Caption auf "Sample Type" (ohne Prüfung) gestellt
+    }
+    END.
+  }
+}
+

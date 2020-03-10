@@ -1,0 +1,51 @@
+﻿OBJECT Table 5079345 Fashion Bar Code Key EAN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Barcodeschlüssel EAN13;
+               ENU=Fashion Bar Code Key];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Field 1             ;Text1         ;CaptionML=[DEU=Feld 1;
+                                                              ENU=Field 1] }
+    { 2   ;   ;Field 2             ;Text1         ;CaptionML=[DEU=Feld 2;
+                                                              ENU=Field 2] }
+    { 3   ;   ;Field 3             ;Text1         ;CaptionML=[DEU=Feld 3;
+                                                              ENU=Field 3] }
+    { 4   ;   ;Field 4             ;Text1         ;CaptionML=[DEU=Feld 4;
+                                                              ENU=Field 4] }
+    { 5   ;   ;Field 5             ;Text1         ;CaptionML=[DEU=Feld 5;
+                                                              ENU=Field 5] }
+    { 6   ;   ;Field 6             ;Text1         ;CaptionML=[DEU=Feld 6;
+                                                              ENU=Field 6] }
+    { 7   ;   ;Field 7             ;Text1         ;CaptionML=[DEU=Feld 7;
+                                                              ENU=Field 7] }
+    { 14  ;   ;Field A             ;Text1         ;CaptionML=[DEU=Feld A;
+                                                              ENU=Field A] }
+    { 15  ;   ;Field B             ;Text1         ;CaptionML=[DEU=Feld B;
+                                                              ENU=Field B] }
+    { 16  ;   ;Field C             ;Text1         ;CaptionML=[DEU=Feld C;
+                                                              ENU=Field C] }
+  }
+  KEYS
+  {
+    {    ;Field 1                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

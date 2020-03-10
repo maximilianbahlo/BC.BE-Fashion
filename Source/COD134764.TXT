@@ -1,0 +1,621 @@
+﻿OBJECT Codeunit 134764 TestPowerBIQueries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Power BI]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+
+    [Test]
+    PROCEDURE TestPowerBICustomerList@1();
+    VAR
+      Customer1@1002 : Record 18;
+      Customer2@1001 : Record 18;
+      DetailedCustLedgEntry@1000 : Record 379;
+      PowerBICustomerList@1003 : Query 50;
+    BEGIN
+      // [SCENARIO] Exercise Query PowerBICustomerList.
+
+      // [GIVEN] Customers and Customer Ledger Entries.
+      Customer1.DELETEALL;
+      DetailedCustLedgEntry.DELETEALL;
+
+      CreateCustomerSimple(Customer1,'1',1000);
+      CreateDetailedCustLedgEntry(Customer1,1,1,100);
+      CreateDetailedCustLedgEntry(Customer1,1,2,200);
+
+      CreateCustomerSimple(Customer2,'2',2000);
+      CreateDetailedCustLedgEntry(Customer2,2,3,300);
+      CreateDetailedCustLedgEntry(Customer2,2,4,400);
+
+      // [WHEN] The query is opened and read.
+      // [THEN] Various fields are validated.
+
+      PowerBICustomerList.OPEN;
+
+      VerifyPowerBICustomerList(PowerBICustomerList,'1',1000,300,TODAY,1,100,1,1);
+      VerifyPowerBICustomerList(PowerBICustomerList,'1',1000,300,TODAY,1,200,1,2);
+      VerifyPowerBICustomerList(PowerBICustomerList,'2',2000,700,TODAY,2,300,2,3);
+      VerifyPowerBICustomerList(PowerBICustomerList,'2',2000,700,TODAY,2,400,2,4);
+
+      Assert.IsFalse(PowerBICustomerList.READ,'Unexpected record in Query PowerBICustomerList');
+    END;
+
+    [Test]
+    PROCEDURE TestPowerBIVendorList@2();
+    VAR
+      Vendor1@1003 : Record 23;
+      Vendor2@1002 : Record 23;
+      DetailedVendorLedgEntry@1001 : Record 380;
+      PowerBIVendorList@1000 : Query 51;
+    BEGIN
+      // [SCENARIO] Exercise Query PowerBIVendorList.
+
+      Vendor1.DELETEALL;
+      DetailedVendorLedgEntry.DELETEALL;
+
+      // [GIVEN] Vendors and Vendor Ledger Entries.
+
+      CreateVendorSimple(Vendor1,'1');
+      CreateDetailedVendLedgEntry(Vendor1,1,1,100,10);
+      CreateDetailedVendLedgEntry(Vendor1,1,2,200,20);
+
+      CreateVendorSimple(Vendor2,'2');
+      CreateDetailedVendLedgEntry(Vendor2,2,3,300,30);
+      CreateDetailedVendLedgEntry(Vendor2,2,4,400,40);
+
+      // [WHEN] The query is opened and read.
+      // [THEN] Various fields are validated.
+
+      PowerBIVendorList.OPEN;
+
+      VerifyPowerBIVendorList(PowerBIVendorList,'1',10,-300,TODAY,1,-100,1,1);
+      VerifyPowerBIVendorList(PowerBIVendorList,'1',20,-300,TODAY,1,-200,1,2);
+      VerifyPowerBIVendorList(PowerBIVendorList,'2',30,-700,TODAY,2,-300,2,3);
+      VerifyPowerBIVendorList(PowerBIVendorList,'2',40,-700,TODAY,2,-400,2,4);
+
+      Assert.IsFalse(PowerBIVendorList.READ,'Unexpected record in Query PowerBIVendorList');
+    END;
+
+    [Test]
+    PROCEDURE TestPowerBIItemPurchasesList@5();
+    VAR
+      Item1@1000 : Record 27;
+      Item2@1001 : Record 27;
+      ItemLedgerEntry@1002 : Record 32;
+      PowerBIItemPurchasesList@1004 : Query 52;
+    BEGIN
+      // [SCENARIO] Exercise Query PowerBIItemPurchasesList.
+
+      Item1.DELETEALL;
+      ItemLedgerEntry.DELETEALL;
+
+      // [GIVEN] Items and Item Ledger Entries.
+
+      CreateItemSimple(Item1,'1');
+      CreateItemLedgEntry(Item1,TODAY,1,10);
+
+      CreateItemSimple(Item2,'2');
+      CreateItemLedgEntry(Item2,TODAY + 1,2,100);
+
+      // [WHEN] The query is opened and read.
+      // [THEN] Various fields are validated.
+
+      PowerBIItemPurchasesList.OPEN;
+
+      VerifyPowerBIItemPurchasesList(PowerBIItemPurchasesList,'1',10,1,TODAY);
+      VerifyPowerBIItemPurchasesList(PowerBIItemPurchasesList,'2',100,2,TODAY + 1);
+
+      Assert.IsFalse(PowerBIItemPurchasesList.READ,'Unexpected record in Query.');
+    END;
+
+    [Test]
+    PROCEDURE TestPowerBIItemSalesList@14();
+    VAR
+      Item1@1000 : Record 27;
+      Item2@1001 : Record 27;
+      ValueEntry@1002 : Record 5802;
+      PowerBIItemSalesList@1004 : Query 57;
+    BEGIN
+      // [SCENARIO] Exercise Query PowerBIItemSalesList.
+
+      Item1.DELETEALL;
+      ValueEntry.DELETEALL;
+
+      // [GIVEN] Items and Value Entries.
+
+      CreateItemSimple(Item1,'1');
+      CreateValueEntry(Item1,TODAY,1,25);
+
+      CreateItemSimple(Item2,'2');
+      CreateValueEntry(Item2,TODAY + 1,2,50);
+
+      // [WHEN] The query is opened and read.
+      // [THEN] Various fields are validated.
+
+      PowerBIItemSalesList.OPEN;
+
+      VerifyPowerBIItemSalesList(PowerBIItemSalesList,'1',-25,1,TODAY);
+      VerifyPowerBIItemSalesList(PowerBIItemSalesList,'2',-50,2,TODAY + 1);
+
+      Assert.IsFalse(PowerBIItemSalesList.READ,'Unexpected record in Query.');
+    END;
+
+    [Test]
+    PROCEDURE TestPowerBIJobList@8();
+    VAR
+      Job1@1000 : Record 167;
+      Job2@1002 : Record 167;
+      JobLedgerEntry@1001 : Record 169;
+      PowerBIJobsList@1003 : Query 54;
+    BEGIN
+      // [SCENARIO] Exercise Query PowerBIJobsList.
+
+      Job1.DELETEALL;
+      JobLedgerEntry.DELETEALL;
+
+      // [GIVEN] Jobs and Job Ledger Entries.
+
+      CreateJobSimple(Job1,'1',TRUE,Job1.Status::Completed);
+      CreateJobLedgerEntry(Job1,100,1);
+
+      CreateJobSimple(Job2,'2',FALSE,Job2.Status::Open);
+      CreateJobLedgerEntry(Job2,200,2);
+
+      // [WHEN] The query is opened and read.
+      // [THEN] Various fields are validated.
+
+      PowerBIJobsList.OPEN;
+
+      VerifyPowerBIJobList(PowerBIJobsList,'1',TRUE,Job1.Status::Completed,TODAY,100,1);
+      VerifyPowerBIJobList(PowerBIJobsList,'2',FALSE,Job1.Status::Open,TODAY,200,2);
+
+      Assert.IsFalse(PowerBIJobsList.READ,'Unexpected record in Query.');
+    END;
+
+    [Test]
+    PROCEDURE TestPowerBISalesList@19();
+    VAR
+      SalesHeader1@1001 : Record 36;
+      SalesHeader2@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      PowerBISalesList@1003 : Query 55;
+    BEGIN
+      // [SCENARIO] Exercise Query PowerBISalesList.
+
+      SalesHeader1.DELETEALL;
+      SalesLine.DELETEALL;
+
+      // [GIVEN] Sales Header and Lines.
+
+      CreateSalesHeaderSimple(SalesHeader1,'1',TODAY);
+      CreateSalesLineSimple(SalesHeader1,1,1);
+      CreateSalesLineSimple(SalesHeader1,2,2);
+
+      CreateSalesHeaderSimple(SalesHeader2,'2',TODAY + 1);
+      CreateSalesLineSimple(SalesHeader2,3,3);
+      CreateSalesLineSimple(SalesHeader2,4,4);
+
+      // [WHEN] The query is opened and read.
+      // [THEN] Various fields are validated.
+
+      PowerBISalesList.OPEN;
+
+      VerifyPowerBISalesList(PowerBISalesList,'1',TODAY,TODAY + 10,TODAY + 20,1,10);
+      VerifyPowerBISalesList(PowerBISalesList,'1',TODAY,TODAY + 10,TODAY + 20,2,20);
+      VerifyPowerBISalesList(PowerBISalesList,'2',TODAY + 1,TODAY + 11,TODAY + 21,3,30);
+      VerifyPowerBISalesList(PowerBISalesList,'2',TODAY + 1,TODAY + 11,TODAY + 21,4,40);
+
+      Assert.IsFalse(PowerBISalesList.READ,'Unexpected record in Query.');
+    END;
+
+    [Test]
+    PROCEDURE TestPowerBIPurchaseList@39();
+    VAR
+      PurchaseHeader1@1000 : Record 38;
+      PurchaseHeader2@1001 : Record 38;
+      PurchaseLine@1002 : Record 39;
+      PowerBIPurchaseList@1003 : Query 56;
+    BEGIN
+      // [SCENARIO] Exercise Query PowerBIPurchaseList.
+
+      PurchaseHeader1.DELETEALL;
+      PurchaseLine.DELETEALL;
+
+      // [GIVEN] Purchase Header and Lines.
+
+      CreatePurchaseHeaderSimple(PurchaseHeader1,'1',TODAY);
+      CreatePurchaseLineSimple(PurchaseHeader1,1,1);
+      CreatePurchaseLineSimple(PurchaseHeader1,2,2);
+
+      CreatePurchaseHeaderSimple(PurchaseHeader2,'2',TODAY + 1);
+      CreatePurchaseLineSimple(PurchaseHeader2,3,3);
+      CreatePurchaseLineSimple(PurchaseHeader2,4,4);
+
+      // [WHEN] The query is opened and read.
+      // [THEN] Various fields are validated.
+
+      PowerBIPurchaseList.OPEN;
+
+      VerifyPowerBIPurchaseList(PowerBIPurchaseList,'1',TODAY,TODAY + 10,TODAY + 20,TODAY + 30,1,10);
+      VerifyPowerBIPurchaseList(PowerBIPurchaseList,'1',TODAY,TODAY + 10,TODAY + 20,TODAY + 30,2,20);
+      VerifyPowerBIPurchaseList(PowerBIPurchaseList,'2',TODAY + 1,TODAY + 11,TODAY + 21,TODAY + 31,3,30);
+      VerifyPowerBIPurchaseList(PowerBIPurchaseList,'2',TODAY + 1,TODAY + 11,TODAY + 21,TODAY + 31,4,40);
+
+      Assert.IsFalse(PowerBIPurchaseList.READ,'Unexpected record in Query.');
+    END;
+
+    [Test]
+    PROCEDURE TestPowerBIGLAmountList@11();
+    VAR
+      GLAccount1@1000 : Record 15;
+      GLAccount2@1001 : Record 15;
+      GLEntry@1003 : Record 17;
+      PowerBIGLAmountList@1002 : Query 53;
+    BEGIN
+      // [SCENARIO] Exercise Query PowerBIGLAmountList.
+
+      GLAccount1.DELETEALL;
+      GLEntry.DELETEALL;
+
+      // [GIVEN] GL Accounts and Entries.
+
+      CreateGLAccountSimple(GLAccount1,'1');
+      CreateGLEntrySimple(GLAccount1,1,10,TODAY);
+
+      CreateGLAccountSimple(GLAccount2,'2');
+      CreateGLEntrySimple(GLAccount2,2,20,TODAY + 1);
+
+      // [WHEN] The query is opened and read.
+      // [THEN] Various fields are validated.
+
+      PowerBIGLAmountList.OPEN;
+
+      VerifyPowerBIGLAmountList(PowerBIGLAmountList,'1',TODAY,10,1);
+      VerifyPowerBIGLAmountList(PowerBIGLAmountList,'2',TODAY + 1,20,2);
+
+      Assert.IsFalse(PowerBIGLAmountList.READ,'Unexpected record in Query.');
+    END;
+
+    [Test]
+    PROCEDURE TestPowerBIGLBudgetedAmountList@30();
+    VAR
+      GLAccount1@1000 : Record 15;
+      GLAccount2@1001 : Record 15;
+      GLBudgetEntry@1002 : Record 96;
+      PowerBIGLBudgetedAmountList@1003 : Query 58;
+    BEGIN
+      // [SCENARIO] Exercise Query PowerBIGLBudgetedAmountList.
+
+      GLAccount1.DELETEALL;
+      GLBudgetEntry.DELETEALL;
+
+      // [GIVEN] GL Accounts and Budget Entries.
+
+      CreateGLAccountSimple(GLAccount1,'1');
+      CreateGLBudgetAmountSimple(GLAccount1,1,10,TODAY);
+
+      CreateGLAccountSimple(GLAccount2,'2');
+      CreateGLBudgetAmountSimple(GLAccount2,2,20,TODAY + 1);
+
+      // [WHEN] The query is opened and read.
+      // [THEN] Various fields are validated.
+
+      PowerBIGLBudgetedAmountList.OPEN;
+
+      VerifyPowerBIGLBudgetedAmountList(PowerBIGLBudgetedAmountList,'1',TODAY,10);
+      VerifyPowerBIGLBudgetedAmountList(PowerBIGLBudgetedAmountList,'2',TODAY + 1,20);
+
+      Assert.IsFalse(PowerBIGLBudgetedAmountList.READ,'Unexpected record in Query.');
+    END;
+
+    LOCAL PROCEDURE CreateCustomerSimple@15(VAR Customer@1000 : Record 18;No@1001 : Code[20];CreditLimit@1002 : Decimal);
+    BEGIN
+      Customer.INIT;
+      Customer."No." := No;
+      Customer.Name := No;
+      Customer."Credit Limit (LCY)" := CreditLimit;
+      Customer.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateDetailedCustLedgEntry@16(VAR Customer@1000 : Record 18;CustLedgerEntry@1003 : Integer;Entry@1001 : Integer;Amount@1002 : Decimal);
+    VAR
+      DetailedCustLedgEntry@1004 : Record 379;
+    BEGIN
+      DetailedCustLedgEntry.INIT;
+      DetailedCustLedgEntry."Customer No." := Customer."No.";
+      DetailedCustLedgEntry."Entry No." := Entry;
+      DetailedCustLedgEntry."Cust. Ledger Entry No." := CustLedgerEntry;
+      DetailedCustLedgEntry."Posting Date" := TODAY;
+      DetailedCustLedgEntry.Amount := Amount;
+      DetailedCustLedgEntry."Amount (LCY)" := Amount * 2;
+      DetailedCustLedgEntry."Transaction No." := CustLedgerEntry;
+      DetailedCustLedgEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateVendorSimple@3(VAR Vendor@1000 : Record 23;No@1001 : Code[20]);
+    BEGIN
+      Vendor.INIT;
+      Vendor."No." := No;
+      Vendor.Name := No;
+      Vendor.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateDetailedVendLedgEntry@4(VAR Vendor@1000 : Record 23;VendLedgerEntry@1001 : Integer;Entry@1002 : Integer;Amount@1003 : Decimal;PossibleDiscount@1005 : Decimal);
+    VAR
+      DetailedVendorLedgEntry@1004 : Record 380;
+    BEGIN
+      DetailedVendorLedgEntry.INIT;
+      DetailedVendorLedgEntry."Vendor No." := Vendor."No.";
+      DetailedVendorLedgEntry."Entry No." := Entry;
+      DetailedVendorLedgEntry."Applied Vend. Ledger Entry No." := VendLedgerEntry;
+      DetailedVendorLedgEntry."Posting Date" := TODAY;
+      DetailedVendorLedgEntry.Amount := Amount;
+      DetailedVendorLedgEntry."Amount (LCY)" := Amount * 2;
+      DetailedVendorLedgEntry."Transaction No." := VendLedgerEntry;
+      DetailedVendorLedgEntry."Remaining Pmt. Disc. Possible" := PossibleDiscount;
+      DetailedVendorLedgEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateItemSimple@6(VAR Item@1000 : Record 27;No@1001 : Code[20]);
+    BEGIN
+      Item.INIT;
+      Item."No." := No;
+      Item."Search Description" := No;
+      Item.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateItemLedgEntry@7(VAR Item@1001 : Record 27;RecDate@1002 : Date;EntryNo@1003 : Integer;Quantity@1004 : Decimal);
+    VAR
+      ItemLedgerEntry@1000 : Record 32;
+    BEGIN
+      ItemLedgerEntry.INIT;
+      ItemLedgerEntry."Item No." := Item."No.";
+      ItemLedgerEntry."Entry No." := EntryNo;
+      ItemLedgerEntry."Posting Date" := RecDate;
+      ItemLedgerEntry."Invoiced Quantity" := Quantity;
+      ItemLedgerEntry."Entry Type" := ItemLedgerEntry."Entry Type"::Purchase;
+      ItemLedgerEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateValueEntry@13(VAR Item@1000 : Record 27;RecDate@1001 : Date;EntryNo@1002 : Integer;Quantity@1003 : Decimal);
+    VAR
+      ValueEntry@1004 : Record 5802;
+    BEGIN
+      ValueEntry.INIT;
+      ValueEntry."Item No." := Item."No.";
+      ValueEntry."Entry No." := EntryNo;
+      ValueEntry."Posting Date" := RecDate;
+      ValueEntry."Invoiced Quantity" := Quantity;
+      ValueEntry."Item Ledger Entry Type" := ValueEntry."Item Ledger Entry Type"::Sale;
+      ValueEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateJobSimple@9(VAR Job@1000 : Record 167;No@1001 : Code[20];Complete@1002 : Boolean;Status@1003 : 'Planning,Quote,Open,Completed');
+    BEGIN
+      Job.INIT;
+      Job."No." := No;
+      Job."Search Description" := No;
+      Job.Complete := Complete;
+      Job.Status := Status;
+      Job.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateJobLedgerEntry@10(VAR Job@1000 : Record 167;TotalCost@1001 : Decimal;EntryNo@1002 : Integer);
+    VAR
+      JobLedgerEntry@1003 : Record 169;
+    BEGIN
+      JobLedgerEntry.INIT;
+      JobLedgerEntry."Job No." := Job."No.";
+      JobLedgerEntry."Posting Date" := TODAY;
+      JobLedgerEntry."Total Cost" := TotalCost;
+      JobLedgerEntry."Entry No." := EntryNo;
+      JobLedgerEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeaderSimple@20(VAR SalesHeader@1000 : Record 36;No@1001 : Code[20];RecDate@1002 : Date);
+    BEGIN
+      SalesHeader.INIT;
+      SalesHeader."No." := No;
+      SalesHeader."Document Type" := SalesHeader."Document Type"::Invoice;
+      SalesHeader."Requested Delivery Date" := RecDate;
+      SalesHeader."Shipment Date" := RecDate + 10;
+      SalesHeader."Due Date" := RecDate + 20;
+      SalesHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateSalesLineSimple@23(VAR SalesHeader@1000 : Record 36;LineNo@1002 : Integer;Quantity@1003 : Decimal);
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      SalesLine.INIT;
+      SalesLine."Document No." := SalesHeader."No.";
+      SalesLine."Document Type" := SalesHeader."Document Type";
+      SalesLine."Line No." := LineNo;
+      SalesLine.Quantity := Quantity;
+      SalesLine.Amount := Quantity * 10;
+      SalesLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseHeaderSimple@40(VAR PurchaseHeader@1000 : Record 38;No@1002 : Code[20];RecDate@1001 : Date);
+    BEGIN
+      PurchaseHeader.INIT;
+      PurchaseHeader."No." := No;
+      PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Invoice;
+      PurchaseHeader."Order Date" := RecDate;
+      PurchaseHeader."Expected Receipt Date" := RecDate + 10;
+      PurchaseHeader."Due Date" := RecDate + 20;
+      PurchaseHeader."Pmt. Discount Date" := RecDate + 30;
+      PurchaseHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLineSimple@41(VAR PurchaseHeader@1000 : Record 38;LineNo@1001 : Integer;Quantity@1002 : Decimal);
+    VAR
+      PurchaseLine@1003 : Record 39;
+    BEGIN
+      PurchaseLine.INIT;
+      PurchaseLine."Document No." := PurchaseHeader."No.";
+      PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+      PurchaseLine."Line No." := LineNo;
+      PurchaseLine.Quantity := Quantity;
+      PurchaseLine.Amount := Quantity * 10;
+      PurchaseLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateGLAccountSimple@12(VAR GLAccount@1000 : Record 15;No@1001 : Code[20]);
+    BEGIN
+      GLAccount.INIT;
+      GLAccount."No." := No;
+      GLAccount.Name := No;
+      GLAccount."Account Type" := GLAccount."Account Type"::Posting;
+      GLAccount.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateGLEntrySimple@21(VAR GLAccount@1000 : Record 15;EntryNo@1002 : Integer;Amount@1003 : Decimal;RecDate@1004 : Date);
+    VAR
+      GLEntry@1001 : Record 17;
+    BEGIN
+      GLEntry.INIT;
+      GLEntry."G/L Account No." := GLAccount."No.";
+      GLEntry."Posting Date" := RecDate;
+      GLEntry.Amount := Amount;
+      GLEntry."Entry No." := EntryNo;
+      GLEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateGLBudgetAmountSimple@31(VAR GLAccount@1000 : Record 15;EntryNo@1002 : Integer;Amount@1003 : Decimal;RecDate@1004 : Date);
+    VAR
+      GLBudgetEntry@1001 : Record 96;
+    BEGIN
+      GLBudgetEntry.INIT;
+      GLBudgetEntry."G/L Account No." := GLAccount."No.";
+      GLBudgetEntry."Entry No." := EntryNo;
+      GLBudgetEntry.Amount := Amount;
+      GLBudgetEntry.Date := RecDate;
+      GLBudgetEntry.INSERT;
+    END;
+
+    LOCAL PROCEDURE VerifyPowerBICustomerList@18(PowerBICustomerList@1000 : Query 50;No@1001 : Code[20];CreditLimit@1002 : Decimal;BalanceDue@1003 : Decimal;PostDate@1004 : Date;CustLedgEntry@1005 : Integer;Amount@1006 : Decimal;TransactionNo@1007 : Integer;EntryNo@1008 : Integer);
+    BEGIN
+      Assert.IsTrue(PowerBICustomerList.READ,'Expected record in Query PowerBICustomerList');
+      Assert.AreEqual(No,PowerBICustomerList.Customer_No,'Unexpected Customer No value PowerBICustomerList');
+      Assert.AreEqual(No,PowerBICustomerList.Customer_Name,'Unexpected Customer Name value PowerBICustomerList');
+      Assert.AreEqual(CreditLimit,PowerBICustomerList.Credit_Limit,'Unexpected Customer credit limit value PowerBICustomerList');
+      Assert.AreEqual(BalanceDue,PowerBICustomerList.Balance_Due,'Unexpected Customer balance due value PowerBICustomerList');
+      Assert.AreEqual(PostDate,PowerBICustomerList.Posting_Date,'Unexpected posting date value PowerBICustomerList');
+      Assert.AreEqual(CustLedgEntry,PowerBICustomerList.Cust_Ledger_Entry_No,'Unexpected custledgerentry value PowerBICustomerList');
+      Assert.AreEqual(Amount,PowerBICustomerList.Amount,'Unexpected Amount value PowerBICustomerList');
+      Assert.AreEqual(Amount * 2,PowerBICustomerList.Amount_LCY,'Unexpected Amount LCY value PowerBICustomerList');
+      Assert.AreEqual(TransactionNo,PowerBICustomerList.Transaction_No,'Unexpected Transaction No value PowerBICustomerList');
+      Assert.AreEqual(EntryNo,PowerBICustomerList.Entry_No,'Unexpected Entry value PowerBICustomerList');
+    END;
+
+    LOCAL PROCEDURE VerifyPowerBIVendorList@33(PowerBIVendorList@1000 : Query 51;No@1001 : Code[20];RemainPmtDisc@1002 : Decimal;BalanceDue@1003 : Decimal;PostDate@1004 : Date;CustLedgEntry@1005 : Integer;Amount@1006 : Decimal;TransactionNo@1007 : Integer;EntryNo@1008 : Integer);
+    BEGIN
+      Assert.IsTrue(PowerBIVendorList.READ,'Expected record in Query PowerBIVendorList');
+      Assert.AreEqual(No,PowerBIVendorList.Vendor_No,'Unexpected Vendor No value PowerBIVendorList');
+      Assert.AreEqual(No,PowerBIVendorList.Vendor_Name,'Unexpected Vendor Name value PowerBIVendorList');
+      Assert.AreEqual(TransactionNo,PowerBIVendorList.Transaction_No,'Unexpected Transaction No value PowerBIVendorList');
+      Assert.AreEqual(EntryNo,PowerBIVendorList.Entry_No,'Unexpected Entry No value PowerBIVendorList');
+      Assert.AreEqual(RemainPmtDisc,PowerBIVendorList.Remaining_Pmt_Disc_Possible,'Unexpected Entry No value PowerBIVendorList');
+      Assert.AreEqual(PostDate,PowerBIVendorList.Posting_Date,'Unexpected Posting date value PowerBIVendorList');
+      Assert.AreEqual(CustLedgEntry,PowerBIVendorList.Applied_Vend_Ledger_Entry_No,
+        'Unexpected Applied Vendor Ledger Entry value PowerBIVendorList');
+      Assert.AreEqual(Amount,PowerBIVendorList.Amount,'Unexpected Amount value PowerBIVendorList');
+      Assert.AreEqual(Amount * 2,PowerBIVendorList.Amount_LCY,'Unexpected Amount LCY value PowerBIVendorList');
+      Assert.AreEqual(BalanceDue,PowerBIVendorList.Balance_Due,'Unexpected balance due value PowerBIVendorList');
+    END;
+
+    LOCAL PROCEDURE VerifyPowerBIItemPurchasesList@46(PowerBIItemPurchaseList@1000 : Query 52;No@1001 : Code[20];PurchQty@1002 : Decimal;PurchaseNo@1003 : Integer;PostDate@1004 : Date);
+    BEGIN
+      Assert.IsTrue(PowerBIItemPurchaseList.READ,'Expected record in Query PowerBIItemPurchasesList');
+      Assert.AreEqual(No,PowerBIItemPurchaseList.Item_No,'Unexpected item no PowerBIItemPurchasesList');
+      Assert.AreEqual(No,PowerBIItemPurchaseList.Search_Description,'Unexpected search description PowerBIItemPurchasesList');
+      Assert.AreEqual(PurchQty,PowerBIItemPurchaseList.Purchased_Quantity,'Unexpected purchase qty PowerBIItemPurchasesList');
+      Assert.AreEqual(PurchaseNo,PowerBIItemPurchaseList.Purchase_Entry_No,'Unexpected purchase entry no PowerBIItemPurchasesList');
+      Assert.AreEqual(PostDate,PowerBIItemPurchaseList.Purchase_Post_Date,'Unexpected purchase posting date PowerBIItemPurchasesList');
+    END;
+
+    LOCAL PROCEDURE VerifyPowerBIItemSalesList@51(PowerBIItemSalesList@1000 : Query 57;No@1001 : Code[20];SaleQty@1002 : Decimal;SaleNo@1003 : Integer;PostDate@1004 : Date);
+    BEGIN
+      Assert.IsTrue(PowerBIItemSalesList.READ,'Expected record in Query PowerBIItemSalesList');
+      Assert.AreEqual(No,PowerBIItemSalesList.Item_No,'Unexpected item no PowerBIItemSalesList');
+      Assert.AreEqual(No,PowerBIItemSalesList.Search_Description,'Unexpected search description PowerBIItemSalesList');
+      Assert.AreEqual(SaleQty,PowerBIItemSalesList.Sold_Quantity,'Unexpected sold qty PowerBIItemSalesList');
+      Assert.AreEqual(SaleNo,PowerBIItemSalesList.Sales_Entry_No,'Unexpected sales entry no PowerBIItemSalesList');
+      Assert.AreEqual(PostDate,PowerBIItemSalesList.Sales_Post_Date,'Unexpected sale posting date PowerBIItemSalesList');
+    END;
+
+    LOCAL PROCEDURE VerifyPowerBIJobList@56(PowerBIJobsList@1000 : Query 54;No@1001 : Code[20];Complete@1002 : Boolean;Status@1003 : 'Planning,Quote,Open,Completed';PostDate@1004 : Date;TotalCost@1005 : Decimal;EntryNo@1006 : Integer);
+    BEGIN
+      Assert.IsTrue(PowerBIJobsList.READ,'Expected record in Query PowerBIJobsList');
+      Assert.AreEqual(No,PowerBIJobsList.Job_No,'Unexpected Job No PowerBIJobsList');
+      Assert.AreEqual(No,PowerBIJobsList.Search_Description,'Unexpected search description PowerBIJobsList');
+      Assert.AreEqual(Complete,PowerBIJobsList.Complete,'Unexpected Complete value PowerBIJobsList');
+      Assert.AreEqual(Status,PowerBIJobsList.Status,'Unexpected Job Status PowerBIJobsList');
+      Assert.AreEqual(PostDate,PowerBIJobsList.Posting_Date,'Unexpected Posting Date PowerBIJobsList');
+      Assert.AreEqual(TotalCost,PowerBIJobsList.Total_Cost,'Unexpected Posting Date PowerBIJobsList');
+      Assert.AreEqual(EntryNo,PowerBIJobsList.Entry_No,'Unexpected Posting Date PowerBIJobsList');
+    END;
+
+    LOCAL PROCEDURE VerifyPowerBISalesList@64(PowerBISalesList@1000 : Query 55;No@1001 : Code[20];ReqShipDate@1002 : Date;ShipmentDate@1003 : Date;DueDate@1004 : Date;Quantity@1005 : Decimal;Amount@1006 : Decimal);
+    BEGIN
+      Assert.IsTrue(PowerBISalesList.READ,'Expected record in Query PowerBISalesList');
+      Assert.AreEqual(No,PowerBISalesList.Document_No,'Unexpected value for No PowerBISalesList');
+      Assert.AreEqual(ReqShipDate,PowerBISalesList.Requested_Delivery_Date,'Unexpected requested delivery date PowerBISalesList');
+      Assert.AreEqual(ShipmentDate,PowerBISalesList.Shipment_Date,'Unexpected shipment date PowerBISalesList');
+      Assert.AreEqual(DueDate,PowerBISalesList.Due_Date,'Unexpected due date PowerBISalesList');
+      Assert.AreEqual(Quantity,PowerBISalesList.Quantity,'Unexpected quantity PowerBISalesList');
+      Assert.AreEqual(Amount,PowerBISalesList.Amount,'Unexpected amount PowerBISalesList');
+    END;
+
+    LOCAL PROCEDURE VerifyPowerBIPurchaseList@69(PowerBIPurchaseList@1000 : Query 56;No@1001 : Code[20];OrderDate@1002 : Date;ExpRecDate@1003 : Date;DueDate@1004 : Date;PmtDiscDate@1005 : Date;Quantity@1006 : Decimal;Amount@1007 : Decimal);
+    BEGIN
+      Assert.IsTrue(PowerBIPurchaseList.READ,'Expected record in Query PowerBIPurchaseList');
+      Assert.AreEqual(No,PowerBIPurchaseList.Document_No,'Unexpected purchase no PowerBIPurchaseList');
+      Assert.AreEqual(OrderDate,PowerBIPurchaseList.Order_Date,'Unexpected order date PowerBIPurchaseList');
+      Assert.AreEqual(ExpRecDate,PowerBIPurchaseList.Expected_Receipt_Date,'Unexpected expected receipt date PowerBIPurchaseList');
+      Assert.AreEqual(DueDate,PowerBIPurchaseList.Due_Date,'Unexpected due date PowerBIPurchaseList');
+      Assert.AreEqual(PmtDiscDate,PowerBIPurchaseList.Pmt_Discount_Date,'Unexpected pmt discount date PowerBIPurchaseList');
+      Assert.AreEqual(Quantity,PowerBIPurchaseList.Quantity,'Unexpected quantity PowerBIPurchaseList');
+      Assert.AreEqual(Amount,PowerBIPurchaseList.Amount,'Unexpected amount PowerBIPurchaseList');
+    END;
+
+    LOCAL PROCEDURE VerifyPowerBIGLAmountList@77(PowerBIGLAmountList@1000 : Query 53;No@1001 : Code[20];PostDate@1002 : Date;Amount@1003 : Decimal;EntryNo@1004 : Integer);
+    BEGIN
+      Assert.IsTrue(PowerBIGLAmountList.READ,'Expected record in query PowerBIGLAmountList');
+      Assert.AreEqual(No,PowerBIGLAmountList.GL_Account_No,'Unexpected account no PowerBIGLAmountList');
+      Assert.AreEqual(No,PowerBIGLAmountList.Name,'Unexpected name PowerBIGLAmountList');
+      Assert.AreEqual(PostDate,PowerBIGLAmountList.Posting_Date,'Unexpected posting date PowerBIGLAmountList');
+      Assert.AreEqual(Amount,PowerBIGLAmountList.Amount,'Unexpected amount PowerBIGLAmountList');
+      Assert.AreEqual(EntryNo,PowerBIGLAmountList.Entry_No,'Unexpected entry no PowerBIGLAmountList');
+    END;
+
+    LOCAL PROCEDURE VerifyPowerBIGLBudgetedAmountList@82(PowerBIGLBudgetedAmount@1000 : Query 58;No@1001 : Code[20];BudgetDate@1002 : Date;Amount@1003 : Decimal);
+    BEGIN
+      Assert.IsTrue(PowerBIGLBudgetedAmount.READ,'Expected record in query PowerBIGLBudgetedAmountList');
+      Assert.AreEqual(No,PowerBIGLBudgetedAmount.GL_Account_No,'Unexpected account no PowerBIGLBudgetedAmountList');
+      Assert.AreEqual(No,PowerBIGLBudgetedAmount.Name,'Unexpected name PowerBIGLBudgetedAmountList');
+      Assert.AreEqual(BudgetDate,PowerBIGLBudgetedAmount.Date,'Unexpected date PowerBIGLBudgetedAmountList');
+      Assert.AreEqual(Amount,PowerBIGLBudgetedAmount.Amount,'Unexpected amount PowerBIGLBudgetedAmountList');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

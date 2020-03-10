@@ -1,0 +1,557 @@
+﻿OBJECT Codeunit 134826 UT Contact Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Contact] [UT]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryLowerPermissions@1001 : Codeunit 132217;
+      LibraryUtility@1003 : Codeunit 131000;
+      LibraryMarketing@1004 : Codeunit 131900;
+      LibraryRandom@1005 : Codeunit 130440;
+
+    [Test]
+    PROCEDURE GetDefaultPhoneIsMobileForClientPhone@1();
+    VAR
+      Contact@1000 : Record 5050;
+      TestClientTypeMgtSubscriber@1001 : Codeunit 130014;
+    BEGIN
+      // [FEATURE] [CLIENTTYPE::Phone]
+      LibraryLowerPermissions.SetO365Basic;
+      // [GIVEN] Client is "Phone"
+      BINDSUBSCRIPTION(TestClientTypeMgtSubscriber);
+      TestClientTypeMgtSubscriber.SetClientType(CLIENTTYPE::Phone);
+      // [GIVEN] Contact, where "Phone No." = 'X', "Mobile Phone No." = 'Y'
+      Contact.INIT;
+      Contact."Phone No." := '111111';
+      Contact."Mobile Phone No." := '222222';
+
+      // [WHEN] call GetDefaultPhoneNo()
+      Assert.AreEqual(Contact."Mobile Phone No.",Contact.GetDefaultPhoneNo,'GetDefaultPhoneNo()');
+      // [THEN] GetDefaultPhoneNo() returns 'Y'
+    END;
+
+    [Test]
+    PROCEDURE GetDefaultPhoneIsMobileIfPhoneBlankForClientWindows@5();
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      LibraryLowerPermissions.SetO365Basic;
+      // [GIVEN] Contact, where "Phone No." = <blank>, "Mobile Phone No." = 'Y'
+      Contact.INIT;
+      Contact."Mobile Phone No." := '222222';
+
+      // [WHEN] call GetDefaultPhoneNo()
+      Assert.AreEqual(Contact."Mobile Phone No.",Contact.GetDefaultPhoneNo,'GetDefaultPhoneNo()');
+      // [THEN] GetDefaultPhoneNo() returns 'Y'
+    END;
+
+    [Test]
+    PROCEDURE GetDefaultPhoneIsPhoneForClientWindows@2();
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      LibraryLowerPermissions.SetO365Basic;
+      // [GIVEN] Contact, where "Phone No." = 'X', "Mobile Phone No." = 'Y'
+      Contact.INIT;
+      Contact."Phone No." := '111111';
+      Contact."Mobile Phone No." := '222222';
+
+      // [WHEN] call GetDefaultPhoneNo()
+      Assert.AreEqual(Contact."Phone No.",Contact.GetDefaultPhoneNo,'GetDefaultPhoneNo()');
+      // [THEN] GetDefaultPhoneNo() returns 'X'
+    END;
+
+    [Test]
+    PROCEDURE GetDefaultPhoneIsPhoneIfMobileBalnkForClientPhone@3();
+    VAR
+      Contact@1000 : Record 5050;
+      TestClientTypeMgtSubscriber@1001 : Codeunit 130014;
+    BEGIN
+      // [FEATURE] [CLIENTTYPE::Phone]
+      LibraryLowerPermissions.SetO365Basic;
+      // [GIVEN] Client is "Phone"
+      BINDSUBSCRIPTION(TestClientTypeMgtSubscriber);
+      TestClientTypeMgtSubscriber.SetClientType(CLIENTTYPE::Phone);
+      // [GIVEN] Contact, where "Phone No." = 'X', "Mobile Phone No." = <blank>
+      Contact.INIT;
+      Contact."Phone No." := '111111';
+
+      // [WHEN] call GetDefaultPhoneNo()
+      Assert.AreEqual(Contact."Phone No.",Contact.GetDefaultPhoneNo,'GetDefaultPhoneNo()');
+      // [THEN] GetDefaultPhoneNo() returns 'X'
+    END;
+
+    [Test]
+    PROCEDURE GetDefaultPhoneIsBlankIfNoneNumbersFilled@7();
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      LibraryLowerPermissions.SetO365Basic;
+      // [GIVEN] Contact, where both "Phone No." and "Mobile Phone No." are <blank>
+      Contact.INIT;
+      // [WHEN] call GetDefaultPhoneNo()
+      Assert.AreEqual('',Contact.GetDefaultPhoneNo,'GetDefaultPhoneNo()');
+      // [THEN] GetDefaultPhoneNo() returns ''
+    END;
+
+    [Test]
+    PROCEDURE NewContactPersonTypeWithCompanyNoInRMCONTPermissions@4();
+    VAR
+      Contact@1000 : Record 5050;
+      CompanyContact@1002 : Record 5050;
+    BEGIN
+      // [SCENARIO 379620] User with "RM-CONT, Edit" permissions can set "Company No." field
+      LibraryLowerPermissions.SetO365Basic;
+      LibraryLowerPermissions.AddRMContEdit;
+
+      CompanyContact.INIT;
+      CompanyContact.INSERT(TRUE);
+      CompanyContact.VALIDATE(Type,Contact.Type::Company);
+      CompanyContact.MODIFY(TRUE);
+
+      Contact.INIT;
+      Contact.INSERT(TRUE);
+      Contact.VALIDATE(Type,Contact.Type::Person);
+      Contact.VALIDATE("Company No.",CompanyContact."No.");
+      Contact.MODIFY(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE DeleteContactTypePerson@6();
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      // [SCENARIO 197375] Stan can delete Contact with Type = Person under "D365 Customer, EDIT" permission set
+      LibraryLowerPermissions.SetO365Basic;
+      LibraryLowerPermissions.AddRMContEdit;
+
+      MockContact(Contact,Contact.Type::Person);
+
+      LibraryLowerPermissions.SetCustomerEdit;
+
+      Contact.DELETE(TRUE);
+      VerifyContactRelatedRecordsDeleted(Contact."No.");
+    END;
+
+    [Test]
+    PROCEDURE DeleteContactTypeCompany@8();
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      // [SCENARIO 197375] Stan can delete Contact with Type = Company under "D365 Customer, EDIT" permission set
+      LibraryLowerPermissions.SetO365Basic;
+      LibraryLowerPermissions.AddRMContEdit;
+
+      MockContact(Contact,Contact.Type::Company);
+
+      LibraryLowerPermissions.SetCustomerEdit;
+
+      Contact.DELETE(TRUE);
+      VerifyContactRelatedRecordsDeleted(Contact."No.");
+    END;
+
+    [Test]
+    PROCEDURE SalesQuoteCustNameWhenCreateCustFromContact@10();
+    VAR
+      Contact@1000 : Record 5050;
+      SalesHeader@1001 : Record 36;
+      Customer@1002 : Record 18;
+    BEGIN
+      // [FEATURE] [Sales Quote]
+      // [SCENARIO 275793] Customer Name is set for Sales Quote, when Stan creates Customer from Contact.
+
+      // [GIVEN] Sales Quote with Sell-to Contact and Bill-to Contact.
+      MockContact(Contact,Contact.Type::Person);
+      MockSalesQuoteWithSellBillToContactNo(SalesHeader,Contact."No.");
+
+      // [WHEN] Create Customer from that Contact.
+      LibraryMarketing.CreateCustomerFromContact(Customer,Contact);
+
+      // [THEN] Customer Name is set for Sales Quote.
+      SalesHeader.FIND;
+      SalesHeader.TESTFIELD("Sell-to Customer Name",Customer.Name);
+      SalesHeader.TESTFIELD("Bill-to Name",Customer.Name);
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerUpdateContactWhenContactNameIsBlank@15();
+    VAR
+      Customer@1000 : Record 18;
+      Contact@1001 : Record 5050;
+      ContBusRel@1002 : Record 5054;
+    BEGIN
+      // [FEATURE] [Customer]
+      // [SCENARIO 275658] Contact automatically created from Customer gets synced on Customer modification, if Contact "Name" is blank.
+
+      // [GIVEN] Customer record created with blank fields
+      Customer.INIT;
+      Customer.INSERT(TRUE);
+
+      // [GIVEN] Contact with blank Name created for Customer automatically
+      Contact.GET(GetContactNoFromContBusRelations(ContBusRel."Link to Table"::Customer,Customer."No."));
+      Contact.TESTFIELD(Name,'');
+
+      // [WHEN] Update Customer Name to 'AAA'
+      Customer.Name := LibraryUtility.GenerateGUID;
+      Customer.MODIFY(TRUE);
+
+      // [THEN] Contact Name is updated to 'AAA' respectively
+      Contact.FIND;
+      Contact.TESTFIELD(Name,Customer.Name);
+    END;
+
+    [Test]
+    PROCEDURE TestCustomerDoNotUpdateContactWhenContactNameIsNotBlank@14();
+    VAR
+      Customer@1000 : Record 18;
+      Contact@1001 : Record 5050;
+      ContBusRel@1003 : Record 5054;
+      ContactName@1002 : Text;
+    BEGIN
+      // [FEATURE] [Customer]
+      // [SCENARIO 275658] Contact automatically created from Customer gets no update on Customer modification, if Contact "Name" is filled.
+
+      // [GIVEN] Customer record with name 'AAA' created
+      Customer.INIT;
+      Customer.Name := LibraryUtility.GenerateGUID;
+      Customer.INSERT(TRUE);
+
+      // [GIVEN] Contact with name 'AAA' created automatically for Customer
+      Contact.GET(GetContactNoFromContBusRelations(ContBusRel."Link to Table"::Customer,Customer."No."));
+      Contact.TESTFIELD(Name,Customer.Name);
+
+      // [GIVEN] Contact Name is updated to 'XXX'
+      ContactName := LibraryUtility.GenerateGUID;
+      Contact.Name := COPYSTR(ContactName,1,MAXSTRLEN(Contact.Name));
+      Contact.MODIFY(TRUE);
+      Contact.TESTFIELD(Name,ContactName);
+
+      // [WHEN] Customer Priority is set to 11 and Customer record is modified
+      Customer.VALIDATE(Priority,LibraryRandom.RandInt(10));
+      Customer.MODIFY(TRUE);
+
+      // [THEN] Contact still have name 'XXX'
+      Contact.FIND;
+      Contact.TESTFIELD(Name,ContactName);
+    END;
+
+    [Test]
+    PROCEDURE TestVendorUpdateContactWhenContactNameIsBlank@31();
+    VAR
+      Vendor@1000 : Record 23;
+      Contact@1001 : Record 5050;
+      ContBusRel@1002 : Record 5054;
+    BEGIN
+      // [FEATURE] [Vendor]
+      // [SCENARIO 275658] Contact automatically created from Vendor gets synced on Customer modification, if Contact "Name" is blank.
+
+      // [GIVEN] Vendor record created with blank fields
+      Vendor.INIT;
+      Vendor.INSERT(TRUE);
+
+      // [GIVEN] Contact with blank Name created for Vendor automatically
+      Contact.GET(GetContactNoFromContBusRelations(ContBusRel."Link to Table"::Vendor,Vendor."No."));
+      Contact.TESTFIELD(Name,'');
+
+      // [WHEN] Update Vendor Name to 'AAA'
+      Vendor.Name := LibraryUtility.GenerateGUID;
+      Vendor.MODIFY(TRUE);
+
+      // [THEN] Contact Name is updated to 'AAA' respectively
+      Contact.FIND;
+      Contact.TESTFIELD(Name,Vendor.Name);
+    END;
+
+    [Test]
+    PROCEDURE TestVendorDoNotUpdateContactWhenContactNameIsNotBlank@48();
+    VAR
+      Vendor@1000 : Record 23;
+      Contact@1001 : Record 5050;
+      ContBusRel@1003 : Record 5054;
+      ContactName@1002 : Text;
+    BEGIN
+      // [FEATURE] [Vendor]
+      // [SCENARIO 275658] Contact automatically created from Vendor gets no update on Customer modification, if Contact "Name" is filled.
+
+      // [GIVEN] Vendor record with name 'AAA' created
+      Vendor.INIT;
+      Vendor.Name := LibraryUtility.GenerateGUID;
+      Vendor.INSERT(TRUE);
+
+      // [GIVEN] Contact with name 'AAA' created automatically for Vendor
+      Contact.GET(GetContactNoFromContBusRelations(ContBusRel."Link to Table"::Vendor,Vendor."No."));
+      Contact.TESTFIELD(Name,Vendor.Name);
+
+      // [GIVEN] Contact Name is updated to 'XXX'
+      ContactName := LibraryUtility.GenerateGUID;
+      Contact.Name := COPYSTR(ContactName,1,MAXSTRLEN(Contact.Name));
+      Contact.MODIFY(TRUE);
+      Contact.TESTFIELD(Name,ContactName);
+
+      // [WHEN] Vendor Priority is set to 11 and Vendor record is modified
+      Vendor.VALIDATE(Priority,LibraryRandom.RandInt(10));
+      Vendor.MODIFY(TRUE);
+
+      // [THEN] Contact still have name 'XXX'
+      Contact.FIND;
+      Contact.TESTFIELD(Name,ContactName);
+    END;
+
+    [Test]
+    PROCEDURE TestBankAccUpdateContactWhenContactNameIsBlank@25();
+    VAR
+      BankAccount@1000 : Record 270;
+      Contact@1001 : Record 5050;
+      ContBusRel@1002 : Record 5054;
+    BEGIN
+      // [FEATURE] [Bank Account]
+      // [SCENARIO 275658] Contact automatically created from Vendor gets synced on Customer modification, if Contact "Name" is blank.
+
+      // [GIVEN] Bank Account record created with blank fields
+      BankAccount.INIT;
+      BankAccount.IBAN := LibraryUtility.GenerateGUID;
+      BankAccount.INSERT(TRUE);
+
+      // [GIVEN] Contact with blank Name created for Bank Account automatically
+      Contact.GET(GetContactNoFromContBusRelations(ContBusRel."Link to Table"::"Bank Account",BankAccount."No."));
+      Contact.TESTFIELD(Name,'');
+
+      // [WHEN] Update Bank Account Name to 'AAA'
+      BankAccount.Name := LibraryUtility.GenerateGUID;
+      BankAccount.MODIFY(TRUE);
+
+      // [THEN] Contact Name is updated to 'AAA' respectively
+      Contact.FIND;
+      Contact.TESTFIELD(Name,BankAccount.Name);
+    END;
+
+    [Test]
+    PROCEDURE TestBankAccDoNotUpdateContactWhenContactNameIsNotBlank@24();
+    VAR
+      BankAccount@1000 : Record 270;
+      Contact@1001 : Record 5050;
+      ContBusRel@1003 : Record 5054;
+      ContactName@1002 : Text;
+    BEGIN
+      // [FEATURE] [Bank Account]
+      // [SCENARIO 275658] Contact automatically created from Bank Account gets no update on Customer modification, if Contact "Name" is filled.
+
+      // [GIVEN] Bank Account record with name 'AAA' created
+      BankAccount.INIT;
+      BankAccount.IBAN := LibraryUtility.GenerateGUID;
+      BankAccount.Name := LibraryUtility.GenerateGUID;
+      BankAccount.INSERT(TRUE);
+
+      // [GIVEN] Contact with name 'AAA' created automatically for Bank Account
+      Contact.GET(GetContactNoFromContBusRelations(ContBusRel."Link to Table"::"Bank Account",BankAccount."No."));
+      Contact.TESTFIELD(Name,BankAccount.Name);
+
+      // [GIVEN] Contact Name is updated to 'XXX'
+      ContactName := LibraryUtility.GenerateGUID;
+      Contact.Name := COPYSTR(ContactName,1,MAXSTRLEN(Contact.Name));
+      Contact.MODIFY(TRUE);
+      Contact.TESTFIELD(Name,ContactName);
+
+      // [WHEN] Bank Account "Bank Branch No." is changed and Bank Account record is modified
+      BankAccount.VALIDATE("Bank Branch No.",LibraryUtility.GenerateGUID);
+      BankAccount.MODIFY(TRUE);
+
+      // [THEN] Contact still have name 'XXX'
+      Contact.FIND;
+      Contact.TESTFIELD(Name,ContactName);
+    END;
+
+    [Test]
+    PROCEDURE TypeHelper_GetHMS_ZeroTime@100();
+    VAR
+      TypeHelper@1000 : Codeunit 10;
+      TimeSource@1001 : Time;
+      Hour@1002 : Integer;
+      Minute@1003 : Integer;
+      Second@1004 : Integer;
+    BEGIN
+      // [FEATURE] [Time Zone]
+      TimeSource := 000000T;
+      TypeHelper.GetHMSFromTime(Hour,Minute,Second,TimeSource);
+
+      Assert.AreEqual(0,Hour,'Hour');
+      Assert.AreEqual(0,Minute,'Minute');
+      Assert.AreEqual(0,Second,'Second');
+    END;
+
+    [Test]
+    PROCEDURE TypeHelper_GetHMS_NonZeroTime@101();
+    VAR
+      TypeHelper@1000 : Codeunit 10;
+      TimeSource@1004 : Time;
+      Hour@1003 : Integer;
+      Minute@1002 : Integer;
+      Second@1001 : Integer;
+    BEGIN
+      // [FEATURE] [Time Zone]
+      TimeSource := 235521T;
+      TypeHelper.GetHMSFromTime(Hour,Minute,Second,TimeSource);
+
+      Assert.AreEqual(23,Hour,'Hour');
+      Assert.AreEqual(55,Minute,'Minute');
+      Assert.AreEqual(21,Second,'Second');
+    END;
+
+    [Test]
+    PROCEDURE Contact_GetLastDateTimeModified_01@102();
+    VAR
+      Contact@1000 : Record 5050;
+      ExpectedDateTime@1001 : DateTime;
+    BEGIN
+      // [FEATURE] [Time Zone]
+      Assert.AreEqual(0DT,Contact.GetLastDateTimeModified,'');
+
+      ExpectedDateTime := CURRENTDATETIME;
+      Contact.SetLastDateTimeModified;
+
+      Assert.AreEqual(ExpectedDateTime,Contact.GetLastDateTimeModified,'');
+    END;
+
+    [Test]
+    PROCEDURE Contact_GetLastDateTimeModified_02@103();
+    VAR
+      Contact@1000 : Record 5050;
+      DotNet_DateTimeOffset@1002 : Codeunit 3006;
+      ExpectedDateTime@1001 : DateTime;
+      LocalTimeZoneOffset@1003 : Duration;
+    BEGIN
+      // [FEATURE] [Time Zone]
+      Contact."Last Date Modified" := DT2DATE(CURRENTDATETIME);
+      Contact."Last Time Modified" := 000000T;
+
+      LocalTimeZoneOffset := DotNet_DateTimeOffset.GetOffset;
+
+      ExpectedDateTime := CREATEDATETIME(Contact."Last Date Modified",Contact."Last Time Modified") + LocalTimeZoneOffset;
+      Assert.AreEqual(ExpectedDateTime,Contact.GetLastDateTimeModified,'');
+    END;
+
+    [Test]
+    PROCEDURE ContactCard_LastDateTimeModified@104();
+    VAR
+      Contact@1000 : Record 5050;
+      DotNet_DateTimeOffset@1002 : Codeunit 3006;
+      ContactCard@1004 : TestPage 5050;
+      ExpectedDateTime@1001 : DateTime;
+      LocalTimeZoneOffset@1003 : Duration;
+    BEGIN
+      // [FEATURE] [Time Zone] [UI]
+      Contact.INIT;
+      Contact."No." := LibraryUtility.GenerateGUID;
+      Contact."Last Date Modified" := DT2DATE(CURRENTDATETIME);
+      Contact."Last Time Modified" := 000000T;
+      Contact.INSERT;
+
+      LocalTimeZoneOffset := DotNet_DateTimeOffset.GetOffset;
+      ExpectedDateTime := CREATEDATETIME(Contact."Last Date Modified",Contact."Last Time Modified") + LocalTimeZoneOffset;
+
+      ContactCard.OPENVIEW;
+      ContactCard.FILTER.SETFILTER("No.",Contact."No.");
+      ContactCard."Last Date Modified".ASSERTEQUALS(ExpectedDateTime); // Last Date Time Modified
+    END;
+
+    LOCAL PROCEDURE GetContactNoFromContBusRelations@32(LinkOption@1002 : Option;CodeNo@1001 : Code[20]) : Code[20];
+    VAR
+      ContactBusinessRelation@1000 : Record 5054;
+    BEGIN
+      ContactBusinessRelation.SETRANGE("Link to Table",LinkOption);
+      ContactBusinessRelation.SETRANGE("No.",CodeNo);
+      ContactBusinessRelation.FINDFIRST;
+      EXIT(ContactBusinessRelation."Contact No.");
+    END;
+
+    LOCAL PROCEDURE MockContact@9(VAR Contact@1007 : Record 5050;ContactType@1004 : Option);
+    VAR
+      ContactMailingGroup@1003 : Record 5056;
+      RlshpMgtCommentLine@1002 : Record 5061;
+      ContactAltAddress@1001 : Record 5051;
+      ContactAltAddrDateRange@1000 : Record 5052;
+      ContactBusinessRelation@1006 : Record 5054;
+    BEGIN
+      Contact.INIT;
+      Contact.INSERT(TRUE);
+      Contact.VALIDATE(Type,ContactType);
+      Contact.VALIDATE(
+        Name,COPYSTR(LibraryUtility.GenerateRandomText(20),1,MAXSTRLEN(Contact.Name)));
+      Contact.MODIFY(TRUE);
+
+      ContactMailingGroup.INIT;
+      ContactMailingGroup."Contact No." := Contact."No.";
+      ContactMailingGroup.INSERT(TRUE);
+
+      RlshpMgtCommentLine.INIT;
+      RlshpMgtCommentLine."Table Name" := RlshpMgtCommentLine."Table Name"::Contact;
+      RlshpMgtCommentLine."No." := Contact."No.";
+      RlshpMgtCommentLine.INSERT(TRUE);
+
+      ContactAltAddress.INIT;
+      ContactAltAddress."Contact No." := Contact."No.";
+      ContactAltAddress.INSERT(TRUE);
+
+      ContactAltAddrDateRange.INIT;
+      ContactAltAddrDateRange."Contact No." := Contact."No.";
+      ContactAltAddrDateRange.INSERT(TRUE);
+
+      ContactBusinessRelation.INIT;
+      ContactBusinessRelation."Contact No." := Contact."No.";
+      ContactBusinessRelation.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE MockSalesQuoteWithSellBillToContactNo@12(VAR SalesHeader@1000 : Record 36;ContactNo@1001 : Code[20]);
+    BEGIN
+      SalesHeader.INIT;
+      SalesHeader."No." := LibraryUtility.GenerateGUID;
+      SalesHeader."Document Type" := SalesHeader."Document Type"::Quote;
+      SalesHeader."Sell-to Contact No." := ContactNo;
+      SalesHeader."Bill-to Contact No." := ContactNo;
+      SalesHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE VerifyContactRelatedRecordsDeleted@11(ContactNo@1007 : Code[20]);
+    VAR
+      ContactMailingGroup@1003 : Record 5056;
+      RlshpMgtCommentLine@1002 : Record 5061;
+      ContactAltAddress@1001 : Record 5051;
+      ContactAltAddrDateRange@1000 : Record 5052;
+      ContactBusinessRelation@1006 : Record 5054;
+    BEGIN
+      ContactMailingGroup.SETRANGE("Contact No.",ContactNo);
+      Assert.RecordIsEmpty(ContactMailingGroup);
+
+      RlshpMgtCommentLine.SETRANGE("No.",ContactNo);
+      Assert.RecordIsEmpty(RlshpMgtCommentLine);
+
+      ContactAltAddress.SETRANGE("Contact No.",ContactNo);
+      Assert.RecordIsEmpty(ContactAltAddress);
+
+      ContactAltAddrDateRange.SETRANGE("Contact No.",ContactNo);
+      Assert.RecordIsEmpty(ContactAltAddrDateRange);
+
+      ContactBusinessRelation.SETRANGE("Contact No.",ContactNo);
+      Assert.RecordIsEmpty(ContactBusinessRelation);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

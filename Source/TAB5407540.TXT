@@ -1,0 +1,395 @@
+﻿OBJECT Table 5407540 Transfer Order Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Umlagerungsstatistik;
+               ENU=Transfer Order Statistic];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 20  ;   ;Transfer-from Code  ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   CaptionML=[DEU=Umlag. von Code;
+                                                              ENU=Transfer-from Code] }
+    { 21  ;   ;Transfer-from Name  ;Text50        ;CaptionML=[DEU=Umlag. von Name;
+                                                              ENU=Transfer-from Name] }
+    { 22  ;   ;Transfer-from Name 2;Text50        ;CaptionML=[DEU=Umlag. von Name 2;
+                                                              ENU=Transfer-from Name 2] }
+    { 23  ;   ;Transfer-from Address;Text50       ;CaptionML=[DEU=Umlag. von Adresse;
+                                                              ENU=Transfer-from Address] }
+    { 24  ;   ;Transfer-from Address 2;Text50     ;CaptionML=[DEU=Umlag. von Adresse 2;
+                                                              ENU=Transfer-from Address 2] }
+    { 25  ;   ;Transfer-from Post Code;Code20     ;TableRelation=IF (Trsf.-from Country/Region Code=CONST()) "Post Code"
+                                                                 ELSE IF (Trsf.-from Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Trsf.-from Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Umlag. von PLZ-Code;
+                                                              ENU=Transfer-from Post Code] }
+    { 26  ;   ;Transfer-from City  ;Text30        ;TableRelation=IF (Trsf.-from Country/Region Code=CONST()) "Post Code".City
+                                                                 ELSE IF (Trsf.-from Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Trsf.-from Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Umlag. von Ort;
+                                                              ENU=Transfer-from City] }
+    { 28  ;   ;Trsf.-from Country/Region Code;Code10;
+                                                   TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Umlag. von Länder-/Regionscode;
+                                                              ENU=Trsf.-from Country/Region Code] }
+    { 30  ;   ;Transfer-to Code    ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   OnValidate=VAR
+                                                                Location@1000 : Record 14;
+                                                                Confirmed@1001 : Boolean;
+                                                                TransferLine_LT@5079200 : Record 5741;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Umlag. nach Code;
+                                                              ENU=Transfer-to Code] }
+    { 31  ;   ;Transfer-to Name    ;Text50        ;CaptionML=[DEU=Umlag. nach Name;
+                                                              ENU=Transfer-to Name] }
+    { 32  ;   ;Transfer-to Name 2  ;Text50        ;CaptionML=[DEU=Umlag. nach Name 2;
+                                                              ENU=Transfer-to Name 2] }
+    { 33  ;   ;Transfer-to Address ;Text50        ;CaptionML=[DEU=Umlag. nach Adresse;
+                                                              ENU=Transfer-to Address] }
+    { 34  ;   ;Transfer-to Address 2;Text50       ;CaptionML=[DEU=Umlag. nach Adresse 2;
+                                                              ENU=Transfer-to Address 2] }
+    { 35  ;   ;Transfer-to Post Code;Code20       ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Umlag. nach PLZ-Code;
+                                                              ENU=Transfer-to Post Code] }
+    { 36  ;   ;Transfer-to City    ;Text30        ;TableRelation=IF (Trsf.-to Country/Region Code=CONST()) "Post Code".City
+                                                                 ELSE IF (Trsf.-to Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Trsf.-to Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Umlag. nach Ort;
+                                                              ENU=Transfer-to City] }
+    { 38  ;   ;Trsf.-to Country/Region Code;Code10;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Umlag. nach Länder-/Regionscode;
+                                                              ENU=Trsf.-to Country/Region Code] }
+    { 40  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released;
+                                                   Editable=No }
+    { 41  ;   ;Order Season        ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Bestellsaison;
+                                                              ENU=Order Season] }
+    { 100 ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikel Nr.;
+                                                              ENU=Item No.] }
+    { 101 ;   ;Item No. 2          ;Code20        ;CaptionML=[DEU=Artikel Nr. 2;
+                                                              ENU=Item No. 2] }
+    { 102 ;   ;Item Description    ;Text50        ;CaptionML=[DEU=Artikel Beschreibung;
+                                                              ENU=Item Description] }
+    { 103 ;   ;Item Description 2  ;Text50        ;CaptionML=[DEU=Artikel Beschreibung;
+                                                              ENU=Item Description] }
+    { 104 ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 105 ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour];
+                                                   Description=BEDAV USC 21.10.15 Code10 => Code35 }
+    { 106 ;   ;Colour Description  ;Text50        ;CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 21.10.15 Text30 => Text50 }
+    { 107 ;No ;Brand               ;Code10        ;TableRelation=Brand;
+                                                   CaptionML=[DEU=Marke;
+                                                              ENU=Brand] }
+    { 108 ;   ;Season              ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Saison;
+                                                              ENU=Season] }
+    { 110 ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Shipment Date] }
+    { 111 ;   ;Receipt Date        ;Date          ;CaptionML=[DEU=Wareneingangsdatum;
+                                                              ENU=Receipt Date] }
+    { 200 ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 201 ;   ;Outstanding Quantity;Decimal       ;CaptionML=[DEU=Restauftragsmenge;
+                                                              ENU=Outstanding Quantity];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 202 ;   ;Quantity Shipped    ;Decimal       ;CaptionML=[DEU=Menge geliefert;
+                                                              ENU=Quantity Shipped];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 203 ;   ;Quantity Received   ;Decimal       ;CaptionML=[DEU=Bereits gelief. Menge;
+                                                              ENU=Quantity Received];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 204 ;   ;Quantity in Whs. Shipment;Decimal  ;CaptionML=[DEU=Menge in Warenausgang;
+                                                              ENU=Quantity in Whs. Shipment];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 205 ;   ;Quantity in Whs. Receipt;Decimal   ;CaptionML=[DEU=Menge in Wareneingang;
+                                                              ENU=Quantity in Whs. Shipment];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 1000;   ;Document No. Filter ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 1001;   ;Transfer-from Code Filter;Code10   ;FieldClass=FlowFilter;
+                                                   TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   CaptionML=[DEU=Umlag. von Code;
+                                                              ENU=Transfer-from Code] }
+    { 1002;   ;Transfer-to Code Filter;Code10     ;FieldClass=FlowFilter;
+                                                   TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   OnValidate=VAR
+                                                                Location@1000 : Record 14;
+                                                                Confirmed@1001 : Boolean;
+                                                                TransferLine_LT@5079200 : Record 5741;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Umlag. nach Code;
+                                                              ENU=Transfer-to Code] }
+    { 1003;   ;Shipment Date Filter;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Shipment Date] }
+    { 1004;   ;Receipt Date Filter ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Wareneingangsdatum;
+                                                              ENU=Receipt Date] }
+    { 1005;   ;Order Season Filter ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Season;
+                                                   CaptionML=[DEU=Auftragssaison Filter;
+                                                              ENU=Order Season Filter] }
+    { 1006;   ;Status Filter       ;Option        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Status Filter;
+                                                              ENU=Status Filter];
+                                                   OptionCaptionML=[DEU=" ,Offen,Freigegeben";
+                                                                    ENU=" ,Open,Released"];
+                                                   OptionString=[ ,Open,Released] }
+    { 1010;   ;Item No. Filter     ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Artikel Nr. Filter;
+                                                              ENU=Item No. Filter] }
+    { 1011;No ;Brand Filter        ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Marke Filter;
+                                                              ENU=Brand Filter] }
+    { 1012;   ;Size Run Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No. Filter));
+                                                   CaptionML=[DEU=Größengangfilter;
+                                                              ENU=Size Run Filter] }
+    { 1013;   ;Colour Filter       ;Code35        ;FieldClass=FlowFilter;
+                                                   TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No. Filter));
+                                                   CaptionML=[DEU=Farbfilter;
+                                                              ENU=Colour Filter];
+                                                   Description=BEDAV USC 21.10.15 Code10 => Code35 }
+    { 1014;   ;Item No. 2 Filter   ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Artikel Nr. 2 Filter;
+                                                              ENU=Item No. 2 Filter] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE OpenFilterPageAsRunModal@5079206(TranferFromCodeAsFilter_P@5079201 : Code[20];TranferToCodeAsFilter_P@5079200 : Code[20]);
+    VAR
+      TransferOrderStatistic_LT@5079203 : Record 5407540;
+      TranferOrderStatisticFil_LP@5079202 : Page 5407541;
+    BEGIN
+      // Fkt. um in der Page die nachfolgende Statistikpage über OK und nicht über den obigen Button zu starten
+      // aktuell werden die übergebenen Filter TranferFromCodeAsFilter_P & TranferToCodeAsFilter_P nicht weiter verwendet
+      IF NOT TransferOrderStatistic_LT.FINDFIRST THEN BEGIN
+        TransferOrderStatistic_LT.RESET;
+        TransferOrderStatistic_LT.INIT;
+        TransferOrderStatistic_LT.INSERT;
+        COMMIT;
+      END;
+
+      CLEAR(TranferOrderStatisticFil_LP);
+      TranferOrderStatisticFil_LP.EDITABLE(TRUE);
+      TranferOrderStatisticFil_LP.LOOKUPMODE(TRUE);
+      TranferOrderStatisticFil_LP.SETRECORD(TransferOrderStatistic_LT);
+      TranferOrderStatisticFil_LP.RUNMODAL;
+    END;
+
+    PROCEDURE OpenTransferOrderStatistic@5079205(DocumentNoFilter_P@5079210 : Text;TransferfromCodeFilter_P@5079209 : Text;TransfertoCodeFilter_P@5079208 : Text;OrderSeasonFilter_P@5079207 : Text;StatusFilter_P@5079206 : Text;ShipmentDateFilter_P@5079205 : Text;ReceiptDateFilter_P@5079204 : Text;ItemNoFilter_P@5079203 : Text;ItemNo2Filter_P@5079202 : Text;ColourFilter_P@5079201 : Text;SizeRunFilter_P@5079200 : Text);
+    VAR
+      TransferOrderStatistic_LT@5079213 : Record 5407540;
+      TransferOrderStatistic_LTT@5079212 : TEMPORARY Record 5407540;
+      TransferOrderStatistic_LP@5079211 : Page 5407540;
+    BEGIN
+      TransferOrderStatistic_LT.RESET;
+      TransferOrderStatistic_LT.SETFILTER("Document No. Filter",DocumentNoFilter_P);
+      TransferOrderStatistic_LT.SETFILTER("Transfer-from Code Filter",TransferfromCodeFilter_P);
+      TransferOrderStatistic_LT.SETFILTER("Transfer-to Code Filter",TransfertoCodeFilter_P);
+      TransferOrderStatistic_LT.SETFILTER("Order Season Filter",OrderSeasonFilter_P);
+      TransferOrderStatistic_LT.SETFILTER("Status Filter",StatusFilter_P);
+      TransferOrderStatistic_LT.SETFILTER("Shipment Date Filter",ShipmentDateFilter_P);
+      TransferOrderStatistic_LT.SETFILTER("Receipt Date Filter",ReceiptDateFilter_P);
+      TransferOrderStatistic_LT.SETFILTER("Item No. Filter",ItemNoFilter_P);
+      TransferOrderStatistic_LT.SETFILTER("Item No. 2 Filter",ItemNo2Filter_P);
+      TransferOrderStatistic_LT.SETFILTER("Colour Filter",ColourFilter_P);
+      TransferOrderStatistic_LT.SETFILTER("Size Run Filter",SizeRunFilter_P);
+
+      // Temp. Rec erzeugen....
+      TransferOrderStatistic_LTT.DELETEALL;
+      TransferOrderStatistic_LTT.CreateLinesWithQuery(TransferOrderStatistic_LT,TransferOrderStatistic_LTT);
+
+      // Temp. Rec anzeigen....
+      CLEAR(TransferOrderStatistic_LP);
+      TransferOrderStatistic_LP.CopyTempRec(TransferOrderStatistic_LTT);
+      TransferOrderStatistic_LP.RUNMODAL;
+    END;
+
+    PROCEDURE CreateLinesWithQuery@5079204(VAR TransferOrderStatisticFilter_PT@5079201 : Record 5407540;VAR TransferOrderStatisticTemp_PT@5079200 : Record 5407540);
+    VAR
+      PurchaseOrderStatistic_LT@5079206 : Record 5079410;
+      SalesOrderStatistic_LT@5079205 : Record 5079411;
+      PurchHeader_LT@5079203 : Record 38;
+      TransferOrderStatistic_LQ@5079204 : Query 5407540;
+      Nextcounter_L@5079202 : Integer;
+      Text001_L@5079207 : TextConst 'DEU=Berechne Bestellstatistik @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Calculating Order statistic @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+    BEGIN
+      Nextcounter_L  := 10;
+      TransferOrderStatisticTemp_PT.DELETEALL;
+
+      CLEAR(TransferOrderStatistic_LQ);
+      TransferOrderStatistic_LQ.SETFILTER(No_Filter,TransferOrderStatisticFilter_PT.GETFILTER("Document No. Filter"));
+      TransferOrderStatistic_LQ.SETFILTER(Transfer_from_Code_Filter,TransferOrderStatisticFilter_PT.GETFILTER("Transfer-from Code Filter"));
+      TransferOrderStatistic_LQ.SETFILTER(Transfer_to_Code_Filter,TransferOrderStatisticFilter_PT.GETFILTER("Transfer-to Code Filter"));
+      TransferOrderStatistic_LQ.SETFILTER(Status_Filter,TransferOrderStatisticFilter_PT.GETFILTER("Status Filter"));
+      TransferOrderStatistic_LQ.SETFILTER(ItemNo_Filter,TransferOrderStatisticFilter_PT.GETFILTER("Item No. Filter"));
+      //!!TransferOrderStatistic_LQ.setfilter(ItemNo_2_Filter,
+      TransferOrderStatistic_LQ.SETFILTER(Colour_Filter,TransferOrderStatisticFilter_PT.GETFILTER("Colour Filter"));
+      TransferOrderStatistic_LQ.SETFILTER(Size_Run_Filter,TransferOrderStatisticFilter_PT.GETFILTER("Size Run Filter"));
+      //!!TransferOrderStatistic_LQ.setfilter(Season_Filter,
+      TransferOrderStatistic_LQ.SETFILTER(Shipment_Date_Filter,TransferOrderStatisticFilter_PT.GETFILTER("Shipment Date Filter"));
+      TransferOrderStatistic_LQ.SETFILTER(Receipt_Date_Filter,TransferOrderStatisticFilter_PT.GETFILTER("Receipt Date Filter"));
+      TransferOrderStatistic_LQ.OPEN;
+      WHILE TransferOrderStatistic_LQ.READ DO BEGIN
+
+        TransferOrderStatisticTemp_PT.INIT;
+        TransferOrderStatisticTemp_PT."Entry No." := Nextcounter_L;
+        Nextcounter_L  += 10;
+
+        TransferOrderStatisticTemp_PT."Document No." := TransferOrderStatistic_LQ.No;
+        TransferOrderStatisticTemp_PT."Transfer-from Code" := TransferOrderStatistic_LQ.Transfer_from_Code;
+        TransferOrderStatisticTemp_PT."Transfer-from Name" := TransferOrderStatistic_LQ.Transfer_from_Name;
+        TransferOrderStatisticTemp_PT."Transfer-from Name 2" := TransferOrderStatistic_LQ.Transfer_from_Name_2;
+        TransferOrderStatisticTemp_PT."Transfer-from Address" := TransferOrderStatistic_LQ.Transfer_from_Address;
+        TransferOrderStatisticTemp_PT."Transfer-from Address 2" := TransferOrderStatistic_LQ.Transfer_from_Address_2;
+        TransferOrderStatisticTemp_PT."Transfer-from Post Code" := TransferOrderStatistic_LQ.Transfer_from_Post_Code;
+        TransferOrderStatisticTemp_PT."Transfer-from City" := TransferOrderStatistic_LQ.Transfer_from_City;
+        TransferOrderStatisticTemp_PT."Trsf.-from Country/Region Code" := TransferOrderStatistic_LQ.Trsf_from_Country_Region_Code;
+        TransferOrderStatisticTemp_PT."Transfer-to Code" := TransferOrderStatistic_LQ.Transfer_to_Code;
+        TransferOrderStatisticTemp_PT."Transfer-to Name" := TransferOrderStatistic_LQ.Transfer_to_Name;
+        TransferOrderStatisticTemp_PT."Transfer-to Name 2" := TransferOrderStatistic_LQ.Transfer_to_Name_2;
+        TransferOrderStatisticTemp_PT."Transfer-to Address" := TransferOrderStatistic_LQ.Transfer_to_Address;
+        TransferOrderStatisticTemp_PT."Transfer-to Address 2" := TransferOrderStatistic_LQ.Transfer_to_Address_2;
+        TransferOrderStatisticTemp_PT."Transfer-to Post Code" := TransferOrderStatistic_LQ.Transfer_to_Post_Code;
+        TransferOrderStatisticTemp_PT."Transfer-to City" := TransferOrderStatistic_LQ.Transfer_to_City;
+        TransferOrderStatisticTemp_PT."Trsf.-to Country/Region Code" := TransferOrderStatistic_LQ.Trsf_to_Country_Region_Code;
+        TransferOrderStatisticTemp_PT.Status := TransferOrderStatistic_LQ.Status;
+        TransferOrderStatisticTemp_PT."Item No." := TransferOrderStatistic_LQ.ItemNo;
+        TransferOrderStatisticTemp_PT."Item No. 2" := TransferOrderStatistic_LQ.ItemNo_2;
+        TransferOrderStatisticTemp_PT."Item Description" := TransferOrderStatistic_LQ.Description;
+        TransferOrderStatisticTemp_PT."Item Description 2" := TransferOrderStatistic_LQ.Description_2;
+        TransferOrderStatisticTemp_PT."Size Run" := TransferOrderStatistic_LQ.Size_Run;
+        TransferOrderStatisticTemp_PT.Colour := TransferOrderStatistic_LQ.Colour;
+        TransferOrderStatisticTemp_PT."Colour Description" := TransferOrderStatistic_LQ.Colour_Description;
+        TransferOrderStatisticTemp_PT."Shipment Date" := TransferOrderStatistic_LQ.Shipment_Date;
+        TransferOrderStatisticTemp_PT."Receipt Date" := TransferOrderStatistic_LQ.Receipt_Date;
+
+        // Werte berechnen...............................................................................................
+        TransferOrderStatisticTemp_PT.Quantity := TransferOrderStatistic_LQ.Sum_Quantity;
+        TransferOrderStatisticTemp_PT."Outstanding Quantity" := TransferOrderStatistic_LQ.Sum_Outstanding_Quantity;
+        TransferOrderStatisticTemp_PT."Quantity Shipped" := TransferOrderStatistic_LQ.Sum_Quantity_Shipped;
+        TransferOrderStatisticTemp_PT."Quantity Received" := TransferOrderStatistic_LQ.Sum_Quantity_Received;
+
+        TransferOrderStatisticTemp_PT."Quantity in Whs. Shipment" := SalesOrderStatistic_LT.CalcQtyInWhseShipment(DATABASE::"Transfer Line",
+                                                                                                                  1,
+                                                                                                                  TransferOrderStatisticTemp_PT."Document No.",
+                                                                                                                  TransferOrderStatisticTemp_PT."Item No.",
+                                                                                                                  TransferOrderStatisticTemp_PT.Colour,
+                                                                                                                  TransferOrderStatisticTemp_PT."Size Run",
+                                                                                                                  TransferOrderStatisticTemp_PT."Transfer-from Code");
+
+        TransferOrderStatisticTemp_PT."Quantity in Whs. Receipt" := PurchaseOrderStatistic_LT.CalcQtyInWhseReceipt(DATABASE::"Transfer Line",
+                                                                                                                   1,
+                                                                                                                   TransferOrderStatisticTemp_PT."Document No.",
+                                                                                                                   TransferOrderStatisticTemp_PT."Item No.",
+                                                                                                                   TransferOrderStatisticTemp_PT.Colour,
+                                                                                                                   TransferOrderStatisticTemp_PT."Size Run",
+                                                                                                                   TransferOrderStatisticTemp_PT."Transfer-to Code");
+
+        TransferOrderStatisticTemp_PT.INSERT;
+      END;
+    END;
+
+    PROCEDURE SetFlowFiltersOnTempRec@5079203(VAR TransferOrderStatistic_PT@5079202 : Record 5407540;FilterFieldOption_P@5079201 : 'Document No. Filter,Transfer-from Code Filter,Transfer-to Code Filter,Shipment Date Filter,Receipt Date Filter,Order Season Filter,Status Filter,Item No. Filter,Size Run Filter,Colour Filter,Item No. 2 Filter';FilterFieldValue_P@5079200 : Text);
+    BEGIN
+      CASE FilterFieldOption_P OF
+        FilterFieldOption_P::"Document No. Filter":          TransferOrderStatistic_PT.SETFILTER("Document No. Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Transfer-from Code Filter":    TransferOrderStatistic_PT.SETFILTER("Transfer-from Code Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Transfer-to Code Filter":      TransferOrderStatistic_PT.SETFILTER("Transfer-to Code Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Shipment Date Filter":         TransferOrderStatistic_PT.SETFILTER("Shipment Date Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Receipt Date Filter":          TransferOrderStatistic_PT.SETFILTER("Receipt Date Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Order Season Filter":          TransferOrderStatistic_PT.SETFILTER("Order Season Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Status Filter":                TransferOrderStatistic_PT.SETFILTER("Status Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Item No. Filter":              TransferOrderStatistic_PT.SETFILTER("Item No. Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Item No. 2 Filter":            TransferOrderStatistic_PT.SETFILTER("Item No. 2 Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Size Run Filter":              TransferOrderStatistic_PT.SETFILTER("Size Run Filter",FilterFieldValue_P);
+        FilterFieldOption_P::"Colour Filter":                TransferOrderStatistic_PT.SETFILTER("Colour Filter",FilterFieldValue_P);
+      END;
+
+      MESSAGE(GETFILTERS);
+    END;
+
+    PROCEDURE "----Anzeige---"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE OpenReleatedTransferDocument@5079201(VAR TransferOrderStatistic_PT@5079200 : Record 5407540);
+    VAR
+      TransferHeader_LT@5079201 : Record 5740;
+    BEGIN
+      TransferHeader_LT.RESET;
+      TransferHeader_LT.SETRANGE("No.","Document No.");
+      PAGE.RUNMODAL(PAGE::"Transfer Order",TransferHeader_LT);
+    END;
+
+    PROCEDURE OpenReleatedTransferLines@5079200(VAR TransferOrderStatistic_PT@5079200 : Record 5407540);
+    VAR
+      TransferLine_LT@5079201 : Record 5741;
+    BEGIN
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETCURRENTKEY("Document No.","Item No.","Variant Code");
+      TransferLine_LT.SETRANGE("Document No.","Document No.");
+      TransferLine_LT.SETRANGE("Item No.","Item No.");
+      TransferLine_LT.SETRANGE(Colour,Colour);
+      TransferLine_LT.SETRANGE("Size Run","Size Run");
+      TransferLine_LT.SETRANGE("Derived From Line No.",0);
+      PAGE.RUNMODAL(PAGE::"Transfer Lines",TransferLine_LT);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

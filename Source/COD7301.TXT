@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=12.08.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.01,FN14.00;
   }
   PROPERTIES
   {
@@ -151,6 +151,8 @@
           IF BinCode <> Location."Adjustment Bin Code" THEN
             DeleteFromBinContent(WhseEntry);
         END;
+
+        OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(WhseEntry);  // beterna CLI 07.05.19
       END;
     END;
 
@@ -255,6 +257,7 @@
       WhseEntry2@1001 : Record 7312;
       ItemTrackingCode@1002 : Record 6502;
       ExistingExpDate@1003 : Date;
+      IsHandled@5079200 : Boolean;
     BEGIN
       WITH WhseEntry DO BEGIN
         GetItem("Item No.");
@@ -279,26 +282,32 @@
         OnBeforeInsertWhseEntry(WhseEntry);
         INSERT;
         InsertWhseReg("Entry No.");
-        IF Quantity > 0 THEN BEGIN
-          IF Bin.Empty THEN BEGIN
-            Bin.Empty := FALSE;
-            Bin.MODIFY;
-          END;
-        END ELSE BEGIN
-          WhseEntry2.SETCURRENTKEY("Bin Code","Location Code");
-          WhseEntry2.SETRANGE("Bin Code","Bin Code");
-          WhseEntry2.SETRANGE("Location Code","Location Code");
-          WhseEntry2.CALCSUMS("Qty. (Base)");
-          IF WhseEntry2."Qty. (Base)" = 0 THEN BEGIN
-            IF NOT Bin.Empty THEN BEGIN
-              Bin.Empty := TRUE;
-              Bin.MODIFY;
-            END;
-          END ELSE
+
+        // beterna SKe 30.07.2019 ... FN IsHandled-Pattern
+        IsHandled := FALSE;
+        OnBeforeModifyBin_FN(WhseEntry,Bin,IsHandled);
+        IF NOT IsHandled THEN BEGIN
+          IF Quantity > 0 THEN BEGIN
             IF Bin.Empty THEN BEGIN
               Bin.Empty := FALSE;
               Bin.MODIFY;
             END;
+          END ELSE BEGIN
+            WhseEntry2.SETCURRENTKEY("Bin Code","Location Code");
+            WhseEntry2.SETRANGE("Bin Code","Bin Code");
+            WhseEntry2.SETRANGE("Location Code","Location Code");
+            WhseEntry2.CALCSUMS("Qty. (Base)");
+            IF WhseEntry2."Qty. (Base)" = 0 THEN BEGIN
+              IF NOT Bin.Empty THEN BEGIN
+                Bin.Empty := TRUE;
+                Bin.MODIFY;
+              END;
+            END ELSE
+              IF Bin.Empty THEN BEGIN
+                Bin.Empty := FALSE;
+                Bin.MODIFY;
+              END;
+          END;
         END;
       END;
 
@@ -326,6 +335,7 @@
         BinContent."Variant Code" := "Variant Code";
         BinContent."Unit of Measure Code" := "Unit of Measure Code";
         BinContent."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+        BinContent."Registering Date" := WhseEntry."Registering Date";  // beterna CLI 12.08.19 Fashion
         BinContent.Fixed := WhseIntegrationMgt.IsOpenShopFloorBin("Location Code","Bin Code");
         IF NOT Location."Directed Put-away and Pick" THEN BEGIN
           IF WMSMgt.CheckDefaultBin("Item No.","Variant Code","Location Code","Bin Code") THEN BEGIN
@@ -337,6 +347,7 @@
             BinContent.Default := TRUE;
           BinContent.Fixed := BinContent.Default;
         END;
+        OnBeforeInsertInsertToBinContent_FN(BinContent,WhseEntry); // beterna SKe 24.07.2019 FN Event
         BinContent.INSERT;
       END;
     END;
@@ -493,6 +504,23 @@
     [Integration]
     LOCAL PROCEDURE OnDeleteFromBinContentOnBeforeFieldError@22(BinContent@1000 : Record 7302;WarehouseEntry@1001 : Record 7312;VAR IsHandled@1002 : Boolean);
     BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInitWhseEntryCopyFromWhseJnlLine_FN@5079200(VAR WarehouseEntry@5079200 : Record 7312);
+    BEGIN
+    END;
+
+    [Business]
+    LOCAL PROCEDURE OnBeforeInsertInsertToBinContent_FN@5079203(BinContent@5079200 : Record 7302;WarehouseEntry@5079201 : Record 7312);
+    BEGIN
+      // beterna SKe 24.07.2019 FN Event
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModifyBin_FN@5079202(WhseEntry@5079200 : Record 7312;Bin@5079202 : Record 7354;VAR IsHandled@5079201 : Boolean);
+    BEGIN
+      // beterna SKe 30.07.2019 FN Event
     END;
 
     BEGIN

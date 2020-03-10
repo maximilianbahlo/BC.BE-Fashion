@@ -1,0 +1,1079 @@
+﻿OBJECT Codeunit 5079311 Correction Mgt. Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,NAS,NOS;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 32=rm,
+                TableData 111=rm,
+                TableData 113=rm,
+                TableData 115=rm,
+                TableData 121=rm,
+                TableData 123=rm,
+                TableData 125=rm,
+                TableData 281=rm,
+                TableData 5108=rm,
+                TableData 5110=rm,
+                TableData 5745=rm,
+                TableData 5747=rm,
+                TableData 5802=rm,
+                TableData 6651=rm,
+                TableData 6661=rm,
+                TableData 7323=rm;
+    OnRun=VAR
+            CorrectionEntry_LT@1117300006 : Record 5079417;
+            Item_LT@1119402000 : Record 27;
+            Item2_LT@1117300001 : Record 27;
+            Text001_L@1117300002 : TextConst 'DEU=Korrigiere Artikel;ENU=Correct Item';
+            Window_L@1117300005 : Dialog;
+            Total_L@1117300003 : Integer;
+            Counter_L@1117300004 : Integer;
+          BEGIN
+            // FN FL 18.04.16...
+            StartItemCorrection('',FALSE);
+            // ... FN FL 18.04.16
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300001 : TextConst 'DEU=Für User %1 ist "Starte Artikelkorrektur" nicht erlaubt.;ENU=User %1 ist not allowed to "Start Item Correction".';
+
+    PROCEDURE StartItemCorrection@5079200(ItemNoFilter_P@5079200 : Text;AskQuestion_P@5079201 : Boolean);
+    VAR
+      CorrectionEntryItem_LT@5079203 : Record 5079417;
+      CorrectionEntryItem2_LT@5079205 : Record 5079417;
+      ItemCorrection_LQ@5079202 : Query 5407554;
+      Text001_L@5079204 : TextConst 'DEU=Artikelkorrektur starten. Fortfahren?;ENU=Start Item Correction. Continue?';
+      DialogMgt_LC@5079206 : Codeunit 5232540;
+      Text002_L@5079207 : TextConst 'DEU=Artikelkorrektur;ENU=Item Correction';
+      Text003_L@5079208 : TextConst 'DEU=Artikelkorrektur erfolgreich durchgeführt.;ENU=Item Correction sucessfull.';
+    BEGIN
+      // FN FL 18.04.16...
+      // Info:
+      //       Für MDM folgende Einrichtung:
+      //           Tabelle CorrectionEntryItem_LT in die Verteilung übernehmen, ohnei die Felder "Correction Done,"...
+      //           Tabelle Artikel, Feld "To Correct" NICHT in MDM Verteilung aufnehmen
+
+      IF AskQuestion_P THEN
+        IF NOT CONFIRM(Text001_L,FALSE) THEN
+          EXIT;
+
+      CLEAR(ItemCorrection_LQ);
+      ItemCorrection_LQ.SETFILTER(ItemNo_Filter,ItemNoFilter_P);
+      ItemCorrection_LQ.SETRANGE(CorrectionDone_Filter,FALSE);
+      DialogMgt_LC.OpenQueryDialog(Text002_L);
+      IF ItemCorrection_LQ.OPEN THEN BEGIN
+        WHILE ItemCorrection_LQ.READ DO BEGIN
+          DialogMgt_LC.UpdateQueryDialogAsDonut(100);
+          CorrectionEntryItem_LT.RESET;
+          CorrectionEntryItem_LT.SETCURRENTKEY("Item No.","Correction Done");
+          CorrectionEntryItem_LT.SETRANGE("Item No.",ItemCorrection_LQ.ItemNo);
+          CorrectionEntryItem_LT.SETRANGE("Correction Done",FALSE);
+          IF CorrectionEntryItem_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+            REPEAT
+              CorrectionEntryItem2_LT.GET(CorrectionEntryItem_LT."Entry No.");
+              IF StartCorrection(CorrectionEntryItem2_LT) THEN BEGIN
+
+                CorrectionEntryItem2_LT."Correction Done" := TRUE;
+                CorrectionEntryItem2_LT."Corrcetion Done From User" := USERID;
+                CorrectionEntryItem2_LT."Corrcetion Done Date" := TODAY;
+                CorrectionEntryItem2_LT."Corrcetion Done Time" := TIME;
+                CorrectionEntryItem2_LT.MODIFY;
+              END;
+            UNTIL CorrectionEntryItem_LT.NEXT = 0;
+          END;
+        END;
+
+        COMMIT;
+      END;
+      DialogMgt_LC.CloseQueryDialog;
+
+      IF AskQuestion_P THEN
+        MESSAGE(Text003_L);
+      // ... FN FL 18.04.16
+    END;
+
+    PROCEDURE CreateEntryLine@1117300000(VAR Item_PT@1117300000 : Record 27;FieldNo_P@1117300001 : Integer;OldValue_P@1117300002 : Code[50];NewValue_P@1117300003 : Code[50]);
+    VAR
+      CorrectionEntry_LT@1117300004 : Record 5079417;
+      EntryNo_L@1117300005 : Integer;
+      Text001_L@1119402000 : TextConst 'DEU=Aktualisierung %1;ENU=Update %1';
+      Field_LT@1119402001 : Record 2000000041;
+    BEGIN
+      CorrectionEntry_LT.RESET;
+      IF CorrectionEntry_LT.FINDLAST THEN
+        EntryNo_L := CorrectionEntry_LT."Entry No." + 1
+      ELSE
+        EntryNo_L := 1;
+
+      CorrectionEntry_LT.INIT;
+      CorrectionEntry_LT."Entry No." := EntryNo_L;
+      CorrectionEntry_LT."Item No." := Item_PT."No.";
+      CorrectionEntry_LT."Change Field" := FieldNo_P;
+      CorrectionEntry_LT."Old Value" := OldValue_P;
+      CorrectionEntry_LT."New Value" := NewValue_P;
+      CorrectionEntry_LT."Change From User" := USERID;
+      CorrectionEntry_LT."Change Date" := WORKDATE;
+      CorrectionEntry_LT."Change Time" := TIME;
+
+      Field_LT.RESET;
+      IF Field_LT.GET(27,FieldNo_P) THEN
+        CorrectionEntry_LT.Description := STRSUBSTNO(Text001_L,Field_LT.FieldName);
+
+      CorrectionEntry_LT.INSERT(TRUE);
+
+      Item_PT."To Correct" := TRUE;
+      Item_PT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE StartCorrection@1117300002(CorrectionEntry_PT@1117300000 : Record 5079417) : Boolean;
+    VAR
+      Item_LT@1117300002 : Record 27;
+      IdentCard_LT@5079200 : Record 5079201;
+      BrandsAssigned_LT@1117300003 : Record 5079227;
+      ItemCatVendor_LT@1117300004 : Record 5079250;
+      ItemLedgerEntry_LT@1117300006 : Record 32;
+      SalesLine_LT@1117300007 : Record 37;
+      PurchLine_LT@1117300008 : Record 39;
+      ItemJnlLine_LT@1117300009 : Record 83;
+      SalesShipLine_LT@1117300010 : Record 111;
+      SalesInvLine_LT@1117300011 : Record 113;
+      SalesCrMemoLine_LT@1117300012 : Record 115;
+      PurchRecLine_LT@1117300013 : Record 121;
+      PurchInvLine_LT@1117300014 : Record 123;
+      PurchCrMemoLine_LT@1117300015 : Record 125;
+      PhysInvLedger_LT@1117300016 : Record 281;
+      SalesLineArchive_LT@1117300017 : Record 5108;
+      PurchLineArchive_LT@1117300018 : Record 5110;
+      ValueEntry_LT@1117300019 : Record 5802;
+      ReturnShipmLine_LT@1117300020 : Record 6651;
+      ReturnRecLine_LT@1117300021 : Record 6661;
+      EAN_LT@1117300024 : Record 5079220;
+      RequisitionLine_LT@1117300025 : Record 246;
+      NonstockItem_LT@1117300026 : Record 5718;
+      TransferLine_LT@1117300027 : Record 5741;
+      TransferShipmentLine_LT@1117300028 : Record 5745;
+      TransferRecLine_LT@1117300029 : Record 5747;
+      WhsRecLine_LT@1117300030 : Record 7317;
+      WhsShipmLine_LT@1117300031 : Record 7321;
+      PostedWhsShipmLine_LT@1117300032 : Record 7323;
+      WhsRecLineMatrix_LT@1117300033 : Record 5079280;
+      StocktakingDeprInv_LT@1117300036 : Record 5079353;
+      PostedWhsRecLine_LT@1117300037 : Record 7319;
+      StockkeepingUnit_LT@1117300038 : Record 5700;
+      KeepInStockQuantities_LT@1117300039 : Record 5079395;
+      PrintJobEntries_LT@1117300040 : Record 5079322;
+      PrintJobItem_LT@1117300041 : Record 5079321;
+    BEGIN
+      // FN FL 18.04.16...
+      Item_LT.RESET;
+      Item_LT.LOCKTABLE;
+      IF NOT Item_LT.GET(CorrectionEntry_PT."Item No.") THEN
+        EXIT(FALSE);
+
+      Item_LT."To Correct" := FALSE;
+      Item_LT.MODIFY;
+      // ... FN FL 18.04.16
+
+      IF (Item_LT."Vendor No." <> '') AND
+         (Item_LT.Brand <> '') AND
+         NOT BrandsAssigned_LT.GET(Item_LT."Vendor No.",Item_LT.Brand)
+      THEN BEGIN
+        BrandsAssigned_LT.INIT;
+        BrandsAssigned_LT.VALIDATE("Vendor No.",Item_LT."Vendor No.");
+        BrandsAssigned_LT.VALIDATE("Brand Code",Item_LT.Brand);
+        BrandsAssigned_LT.INSERT;
+      END;
+
+      IF NOT ItemCatVendor_LT.GET(Item_LT."Item Category Code",Item_LT."Vendor No.") THEN BEGIN
+        ItemCatVendor_LT.INIT;
+        ItemCatVendor_LT.VALIDATE("Item Category Code",Item_LT."Item Category Code");
+        ItemCatVendor_LT.VALIDATE("Vendor No.",Item_LT."Vendor No.");
+        ItemCatVendor_LT."Main Waregroup" := Item_LT."Main Waregroup";
+        ItemCatVendor_LT.Division := Item_LT.Division;
+        ItemCatVendor_LT.INSERT;
+      END;
+
+      ItemLedgerEntry_LT.RESET;
+      ItemLedgerEntry_LT.SETCURRENTKEY("Item No.","Variant Code");
+      ItemLedgerEntry_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        ItemLedgerEntry_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        ItemLedgerEntry_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        ItemLedgerEntry_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        ItemLedgerEntry_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        ItemLedgerEntry_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        ItemLedgerEntry_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        ItemLedgerEntry_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN BEGIN
+        ItemLedgerEntry_LT.MODIFYALL("Season Type",Item_LT."Season Type");
+        ItemLedgerEntry_LT.MODIFYALL(Season,Item_LT.Season);
+      END;
+
+      SalesLine_LT.SETCURRENTKEY("No.");
+      SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+      SalesLine_LT.SETRANGE("No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        SalesLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        SalesLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        SalesLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        SalesLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        SalesLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        SalesLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        SalesLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        SalesLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        SalesLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        SalesLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        SalesLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        SalesLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        SalesLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        SalesLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        SalesLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("No.");
+      PurchLine_LT.SETRANGE("No.",Item_LT."No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Description) THEN
+        PurchLine_LT.MODIFYALL(Description,Item_LT.Description);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        PurchLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        PurchLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PurchLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        PurchLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        PurchLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        PurchLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        PurchLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        PurchLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        PurchLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        PurchLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        PurchLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        PurchLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        PurchLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        PurchLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        PurchLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN BEGIN
+        PurchLine_LT.MODIFYALL(Season,Item_LT.Season);
+        PurchLine_LT.MODIFYALL("Season Type",Item_LT."Season Type");
+      END;
+
+      ItemJnlLine_LT.RESET;
+      ItemJnlLine_LT.SETCURRENTKEY("Item No.");
+      ItemJnlLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        ItemJnlLine_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        ItemJnlLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        ItemJnlLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        ItemJnlLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        ItemJnlLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        ItemJnlLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        ItemJnlLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN BEGIN
+        ItemJnlLine_LT.MODIFYALL("Season Type",Item_LT."Season Type");
+        ItemJnlLine_LT.MODIFYALL(Season,Item_LT.Season);
+      END;
+
+      SalesShipLine_LT.RESET;
+      SalesShipLine_LT.SETCURRENTKEY("No.");
+      SalesShipLine_LT.SETRANGE(Type,SalesShipLine_LT.Type::Item);
+      SalesShipLine_LT.SETRANGE("No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        SalesShipLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        SalesShipLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        SalesShipLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        SalesShipLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        SalesShipLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        SalesShipLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        SalesShipLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        SalesShipLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        SalesShipLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        SalesShipLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        SalesShipLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        SalesShipLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        SalesShipLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        SalesShipLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        SalesShipLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      SalesInvLine_LT.RESET;
+      SalesInvLine_LT.SETCURRENTKEY("No.");
+      SalesInvLine_LT.SETRANGE(Type,SalesInvLine_LT.Type::Item);
+      SalesInvLine_LT.SETRANGE("No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        SalesInvLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        SalesInvLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        SalesInvLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        SalesInvLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        SalesInvLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        SalesInvLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        SalesInvLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        SalesInvLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        SalesInvLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        SalesInvLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        SalesInvLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        SalesInvLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        SalesInvLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        SalesInvLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        SalesInvLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      SalesCrMemoLine_LT.RESET;
+      SalesCrMemoLine_LT.SETCURRENTKEY("No.");
+      SalesCrMemoLine_LT.SETRANGE(Type,SalesCrMemoLine_LT.Type::Item);
+      SalesCrMemoLine_LT.SETRANGE("No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        SalesCrMemoLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        SalesCrMemoLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        SalesCrMemoLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        SalesCrMemoLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        SalesCrMemoLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        SalesInvLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      // Dimensionen beachten!
+      PurchRecLine_LT.RESET;
+      PurchRecLine_LT.SETCURRENTKEY(Type,"No.");
+      PurchRecLine_LT.SETRANGE(Type,PurchRecLine_LT.Type::Item);
+      PurchRecLine_LT.SETRANGE("No.",Item_LT."No.");
+      PurchRecLine_LT.SETRANGE(Type,PurchRecLine_LT.Type::Item);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        PurchRecLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        PurchRecLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PurchRecLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        PurchRecLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        PurchRecLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        PurchRecLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        PurchRecLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        PurchRecLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        PurchRecLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        PurchRecLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        PurchRecLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        PurchRecLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        PurchRecLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        PurchRecLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        PurchRecLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        PurchRecLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      // Dimensionen beachten!
+      PurchInvLine_LT.RESET;
+      PurchInvLine_LT.SETCURRENTKEY(Type,"No.");
+      PurchInvLine_LT.SETRANGE(Type,PurchInvLine_LT.Type::Item);
+      PurchInvLine_LT.SETRANGE("No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        PurchInvLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        PurchInvLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PurchInvLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        PurchInvLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        PurchInvLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        PurchInvLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        PurchInvLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        PurchInvLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        PurchInvLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        PurchInvLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        PurchInvLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        PurchInvLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        PurchInvLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        PurchInvLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        PurchInvLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        PurchInvLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      // Dimensionen beachten!
+      PurchCrMemoLine_LT.RESET;
+      PurchCrMemoLine_LT.SETCURRENTKEY("No.");
+      PurchCrMemoLine_LT.SETRANGE(Type,PurchCrMemoLine_LT.Type::Item);
+      PurchCrMemoLine_LT.SETRANGE("No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        PurchCrMemoLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        PurchCrMemoLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PurchCrMemoLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        PurchCrMemoLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        PurchCrMemoLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        PurchCrMemoLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        PurchCrMemoLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      // Dimensionen beachten!
+      PhysInvLedger_LT.RESET;
+      PhysInvLedger_LT.SETCURRENTKEY("Item No.");
+      PhysInvLedger_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        PhysInvLedger_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        PhysInvLedger_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        PhysInvLedger_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PhysInvLedger_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        PhysInvLedger_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        PhysInvLedger_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        PhysInvLedger_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        PhysInvLedger_LT.MODIFYALL(Season,Item_LT.Season);
+
+      // Dimensionen beachten!
+      SalesLineArchive_LT.RESET;
+      SalesLineArchive_LT.SETCURRENTKEY(Type,"No.");
+      SalesLineArchive_LT.SETRANGE(Type,SalesLineArchive_LT.Type::Item);
+      SalesLineArchive_LT.SETRANGE("No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        SalesLineArchive_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        SalesLineArchive_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        SalesLineArchive_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        SalesLineArchive_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        SalesLineArchive_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        SalesLineArchive_LT.MODIFYALL(Season,Item_LT.Season);
+
+      // Dimensionen beachten!
+      PurchLineArchive_LT.RESET;
+      PurchLineArchive_LT.SETCURRENTKEY("No.",Type);
+      PurchLineArchive_LT.SETRANGE("No.",Item_LT."No.");
+      PurchLineArchive_LT.SETRANGE(Type,PurchLineArchive_LT.Type::Item);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        PurchLineArchive_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        PurchLineArchive_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PurchLineArchive_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        PurchLineArchive_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        PurchLineArchive_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        PurchLineArchive_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        PurchLineArchive_LT.MODIFYALL(Season,Item_LT.Season);
+
+      ValueEntry_LT.RESET;
+      ValueEntry_LT.SETCURRENTKEY("Item No.","Posting Date");
+      ValueEntry_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        ValueEntry_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        ValueEntry_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        ValueEntry_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        ValueEntry_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        ValueEntry_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        ValueEntry_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        ValueEntry_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        ValueEntry_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        ValueEntry_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        ValueEntry_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        ValueEntry_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        ValueEntry_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        ValueEntry_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        ValueEntry_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        ValueEntry_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN BEGIN
+        ValueEntry_LT.MODIFYALL(Season,Item_LT.Season);
+        ValueEntry_LT.MODIFYALL("Season Type",Item_LT."Season Type");
+      END;
+
+      ReturnShipmLine_LT.RESET;
+      ReturnShipmLine_LT.SETCURRENTKEY("No.",Type);
+      ReturnShipmLine_LT.SETRANGE("No.",Item_LT."No.");
+      ReturnShipmLine_LT.SETRANGE(Type,ReturnShipmLine_LT.Type::Item);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        ReturnShipmLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        ReturnShipmLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        ReturnShipmLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        ReturnShipmLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        ReturnShipmLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        ReturnShipmLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        ReturnShipmLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      ReturnRecLine_LT.RESET;
+      ReturnRecLine_LT.SETCURRENTKEY("No.",Type);
+      ReturnRecLine_LT.SETRANGE(Type,ReturnRecLine_LT.Type::Item);
+      ReturnRecLine_LT.SETRANGE("No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        ReturnRecLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        ReturnRecLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        ReturnRecLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        ReturnRecLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        ReturnRecLine_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        ReturnRecLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      {
+      Window_G.UPDATE(2,PhysInvOrderLine_LT.TABLECAPTION);
+      PhysInvOrderLine_LT.RESET;
+      PhysInvOrderLine_LT.SETCURRENTKEY("Document No.","Item No.");
+      PhysInvOrderLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("vendor item no.") THEN
+        PhysInvOrderLine_LT.MODIFYALL("vendor item no.",Item_LT."vendor item no.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        PhysInvOrderLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PhysInvOrderLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        PhysInvOrderLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        PhysInvOrderLine_LT.MODIFYALL(Division,Item_LT.Division);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        PhysInvOrderLine_LT.MODIFYALL(Season,Item_LT.Season);
+
+      Window_G.UPDATE(2,PhysInvRecLine_LT.TABLECAPTION);
+      PhysInvRecLine_LT.RESET;
+      PhysInvRecLine_LT.SETCURRENTKEY("Order No.","Item No.");
+      PhysInvRecLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("vendor item no.") THEN
+        PhysInvRecLine_LT.MODIFYALL("vendor item no.",Item_LT."vendor item no.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        PhysInvRecLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PhysInvRecLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        PhysInvRecLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        PhysInvRecLine_LT.MODIFYALL(Division,Item_LT.Division);
+      }
+
+      EAN_LT.RESET;
+      EAN_LT.SETCURRENTKEY("Item No.");
+      EAN_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        EAN_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        EAN_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        EAN_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        EAN_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        EAN_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        EAN_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        EAN_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        EAN_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        EAN_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        EAN_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        EAN_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        EAN_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        EAN_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        EAN_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        EAN_LT.MODIFYALL(Season,Item_LT.Season);
+
+      //beterna MTH 15.02.17...
+      IdentCard_LT.RESET;
+      IdentCard_LT.SETCURRENTKEY("Item No.");
+      IdentCard_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Description) THEN
+        IdentCard_LT.MODIFYALL(Description,Item_LT.Description);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        IdentCard_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        IdentCard_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        IdentCard_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        IdentCard_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim1) THEN
+        IdentCard_LT.MODIFYALL(FDim1,Item_LT.FDim1);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim2) THEN
+        IdentCard_LT.MODIFYALL(FDim2,Item_LT.FDim2);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim3) THEN
+        IdentCard_LT.MODIFYALL(FDim3,Item_LT.FDim3);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim4) THEN
+        IdentCard_LT.MODIFYALL(FDim4,Item_LT.FDim4);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim5) THEN
+        IdentCard_LT.MODIFYALL(FDim5,Item_LT.FDim5);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim6) THEN
+        IdentCard_LT.MODIFYALL(FDim6,Item_LT.FDim6);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim7) THEN
+        IdentCard_LT.MODIFYALL(FDim7,Item_LT.FDim7);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim8) THEN
+        IdentCard_LT.MODIFYALL(FDim8,Item_LT.FDim8);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim9) THEN
+        IdentCard_LT.MODIFYALL(FDim9,Item_LT.FDim9);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(FDim10) THEN
+        IdentCard_LT.MODIFYALL(FDim10,Item_LT.FDim10);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        IdentCard_LT.MODIFYALL(Season,Item_LT.Season);
+      //...beterna MTH 15.02.17
+
+      RequisitionLine_LT.RESET;
+      RequisitionLine_LT.SETCURRENTKEY(Type,"No.","Variant Code");
+      RequisitionLine_LT.SETRANGE(Type,RequisitionLine_LT.Type::Item);
+      RequisitionLine_LT.SETRANGE("No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        RequisitionLine_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        RequisitionLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        RequisitionLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+
+      NonstockItem_LT.RESET;
+      NonstockItem_LT.SETCURRENTKEY("Item No.");
+      NonstockItem_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        NonstockItem_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        NonstockItem_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETCURRENTKEY("Item No.");
+      TransferLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        // TransferLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        // TransferLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        TransferLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        // TransferLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        // TransferLine_LT.MODIFYALL(Division,Item_LT.Division);
+
+      TransferShipmentLine_LT.RESET;
+      TransferShipmentLine_LT.SETCURRENTKEY("Transfer Order No.","Item No.");
+      TransferShipmentLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        // TransferShipmentLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        // TransferShipmentLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        TransferShipmentLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        // TransferShipmentLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        // TransferShipmentLine_LT.MODIFYALL(Division,Item_LT.Division);
+
+      TransferRecLine_LT.RESET;
+      TransferRecLine_LT.SETCURRENTKEY("Transfer Order No.","Item No.");
+      TransferRecLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        // TransferRecLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
+        // TransferRecLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        TransferRecLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
+        // TransferRecLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
+      // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        // TransferRecLine_LT.MODIFYALL(Division,Item_LT.Division);
+
+      WhsRecLine_LT.RESET;
+      WhsRecLine_LT.SETCURRENTKEY("Item No.");
+      WhsRecLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        WhsRecLine_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        WhsRecLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+
+      WhsShipmLine_LT.RESET;
+      WhsShipmLine_LT.SETCURRENTKEY("Item No.");
+      WhsShipmLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        WhsShipmLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+
+      PostedWhsShipmLine_LT.RESET;
+      PostedWhsShipmLine_LT.SETCURRENTKEY("Item No.");
+      PostedWhsShipmLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PostedWhsShipmLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+
+      WhsRecLineMatrix_LT.RESET;
+      WhsRecLineMatrix_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        WhsRecLineMatrix_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+
+      StocktakingDeprInv_LT.RESET;
+      StocktakingDeprInv_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        StocktakingDeprInv_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        StocktakingDeprInv_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
+        StocktakingDeprInv_LT.MODIFYALL(Division,Item_LT.Division);
+
+      PostedWhsRecLine_LT.RESET;
+      PostedWhsRecLine_LT.SETCURRENTKEY("Item No.");
+      PostedWhsRecLine_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        PostedWhsRecLine_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        PostedWhsRecLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+
+      StockkeepingUnit_LT.RESET;
+      StockkeepingUnit_LT.SETCURRENTKEY("Item No.");
+      StockkeepingUnit_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor No.") THEN
+        StockkeepingUnit_LT.MODIFYALL("Vendor No.",Item_LT."Vendor No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        StockkeepingUnit_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+
+      PrintJobEntries_LT.RESET;
+      PrintJobEntries_LT.SETCURRENTKEY("Document No.","Item No.");
+      PrintJobEntries_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
+        PrintJobEntries_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
+        PrintJobEntries_LT.MODIFYALL(Season,Item_LT.Season);
+
+      PrintJobItem_LT.RESET;
+      PrintJobItem_LT.SETCURRENTKEY("Document No.","Item No.");
+      PrintJobItem_LT.SETRANGE("Item No.",Item_LT."No.");
+      IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
+        PrintJobItem_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
+
+      // FN FL 18.04.16...
+      EXIT(TRUE);
+      // ... FN FL 18.04.16
+    END;
+
+    PROCEDURE UpdateDefaultDimension@1117300005(Item_PT@1117300000 : Record 27);
+    VAR
+      FashionSetup_LT@1117300002 : Record 5079200;
+      DefaultDimension_LT@1117300001 : Record 352;
+    BEGIN
+      EXIT;
+
+      FashionSetup_LT.GET;
+
+      DefaultDimension_LT.RESET;
+      DefaultDimension_LT.SETRANGE("Table ID",DATABASE::Item);
+      DefaultDimension_LT.SETRANGE("No.",Item_PT."No.");
+      IF DefaultDimension_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          CASE DefaultDimension_LT."Dimension Code" OF
+            FashionSetup_LT.FDim1 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim1;
+            FashionSetup_LT.FDim2 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim2;
+            FashionSetup_LT.FDim3 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim3;
+            FashionSetup_LT.FDim4 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim4;
+            FashionSetup_LT.FDim5 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim5;
+            FashionSetup_LT.FDim6 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim6;
+            FashionSetup_LT.FDim7 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim7;
+            FashionSetup_LT.FDim8 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim8;
+            FashionSetup_LT.FDim9 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim9;
+            FashionSetup_LT.FDim10 : DefaultDimension_LT."Dimension Value Code" := Item_PT.FDim10;
+          END;
+
+          DefaultDimension_LT.MODIFY;
+        UNTIL DefaultDimension_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV MTH 26.04.13 Permission für geb. Belege gesetzt
+      Fashion NOS: C/AL-Code entfernt, da keine Artikel-Änderungen zu übernehmen sind, da diese nicht in den jeweiligen Tabellen stehen
+      FN FL 18.04.16 Artikelkorrektur auf Query umgestellt, so dass diese Fkt. auch in MDM Systemen verwendet werden kann
+      beterna MTH 15.02.17 Ident Card berücksichtigen
+    }
+    END.
+  }
+}
+

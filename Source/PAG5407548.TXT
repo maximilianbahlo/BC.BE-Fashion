@@ -1,0 +1,125 @@
+﻿OBJECT Page 5407548 Comment Sheet Sub.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.07.19;
+    Time=10:48:44;
+    Version List=FN14.00,NOT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bemerkungen;
+               ENU=Comment Sheet];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table97;
+    DelayedInsert=Yes;
+    DataCaptionFields=No.;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnNewRecord=BEGIN
+                  SetUpNewLine;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5079206 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079205 ;1   ;Action    ;
+                      CaptionML=[DEU=Editor;
+                                 ENU=Editor];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CommentLine_LT@1117300001 : Record 97;
+                                 BigtextDialog_LP@5079200 : Page 5232592;
+                                 BigText_L@5079201 : BigText;
+                                 LineBuffer_L@5079205 : Text[1024];
+                                 NextLineStart_L@5079202 : Integer;
+                                 CR_L@5079203 : Char;
+                                 LF_L@5079204 : Char;
+                               BEGIN
+                                 CommentLine_LT.RESET;
+                                 CommentLine_LT.SETRANGE("Table Name","Table Name");
+                                 CommentLine_LT.SETRANGE("No.","No.");
+                                 BigtextDialog_LP.AddBigTextLines(CommentLine_LT);
+                                 IF BigtextDialog_LP.RUNMODAL = ACTION::OK THEN BEGIN
+                                   BigtextDialog_LP.GetBigText(BigText_L);
+                                   CommentLine_LT.DELETEALL;
+                                   WHILE BigText_L.LENGTH > 0 DO BEGIN
+                                     //Zeilenumbruch vorhanden?
+                                     NextLineStart_L := BigText_L.TEXTPOS(FORMAT(LF_L));
+                                     IF NextLineStart_L = 0 THEN
+                                       NextLineStart_L := BigText_L.TEXTPOS(FORMAT(CR_L));
+                                     IF NextLineStart_L > 0 THEN
+                                       NextLineStart_L := NextLineStart_L +1;
+                                     //sonst Zeile aus restl. Text bilden
+                                     IF (NextLineStart_L = 0) THEN
+                                       IF (BigText_L.LENGTH > MAXSTRLEN(CommentLine_LT.Comment)) THEN
+                                         NextLineStart_L := MAXSTRLEN(CommentLine_LT.Comment)+1
+                                       ELSE
+                                         IF BigText_L.LENGTH > 0 THEN
+                                           NextLineStart_L := BigText_L.LENGTH + 1;
+                                     IF NextLineStart_L > 0 THEN BEGIN
+                                       BigText_L.GETSUBTEXT(LineBuffer_L,1,NextLineStart_L-1);
+                                       IF NextLineStart_L >= BigText_L.LENGTH THEN
+                                         CLEAR(BigText_L)
+                                       ELSE
+                                         BigText_L.GETSUBTEXT(BigText_L,NextLineStart_L);
+                                       IF (BigText_L.LENGTH = 0) AND (STRPOS(LineBuffer_L,FORMAT(LF_L)) = STRLEN(LineBuffer_L)) THEN
+                                         BigText_L.ADDTEXT(' ');
+                                       REPEAT
+                                         LineBuffer_L := DELCHR(DELCHR(LineBuffer_L,'>',FORMAT(LF_L)),'>');
+                                         LineBuffer_L := DELCHR(DELCHR(LineBuffer_L,'>',FORMAT(CR_L)),'>');
+                                         CommentLine_LT.INIT;
+                                         CommentLine_LT."Table Name" := "Table Name";
+                                         CommentLine_LT."No." := "No.";
+                                         CommentLine_LT."Line No." := CommentLine_LT."Line No." + 10000;
+                                         CommentLine_LT.Comment := COPYSTR(LineBuffer_L,1,MAXSTRLEN(CommentLine_LT.Comment));
+                                         CommentLine_LT.Date := WORKDATE;
+                                         CommentLine_LT.INSERT(TRUE);
+                                         IF STRLEN(LineBuffer_L) > MAXSTRLEN(CommentLine_LT.Comment) THEN
+                                           LineBuffer_L := COPYSTR(LineBuffer_L,MAXSTRLEN(CommentLine_LT.Comment)+1)
+                                         ELSE
+                                           LineBuffer_L := '';
+                                       UNTIL LineBuffer_L = '';
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079204;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079203;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Date }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Comment }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Code;
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion NOT
+      beterna KWE 12.07.19 - Action Editor: Texteditor ersetzt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,870 @@
+﻿OBJECT Codeunit 134908 ERM VAT Serv. Charge
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Invoice Discount] [Service Charge] [VAT]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryPurchase@1007 : Codeunit 130512;
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryERM@1001 : Codeunit 131300;
+      LibraryInventory@1008 : Codeunit 132201;
+      LibraryRandom@1000 : Codeunit 130440;
+      LibrarySetupStorage@1009 : Codeunit 131009;
+      Assert@1003 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1002 : Boolean;
+      AmountError@1006 : TextConst 'ENU=Amount must be %1 in %2.';
+      ExpectedMessage@1004 : TextConst 'ENU=The Credit Memo doesn''t have a Corrected Invoice No. Do you want to continue?';
+      CannotChangePrepaidServiceChargeErr@1010 : TextConst 'ENU=You cannot change the line because it will affect service charges that are already invoiced as part of a prepayment.';
+
+    [Test]
+    PROCEDURE SalesOrderVATServiceCharge@8();
+    VAR
+      SalesHeader@1000 : Record 36;
+      ServiceCharge@1004 : Integer;
+    BEGIN
+      // Check Sales Line for Invoice Discount with VAT and Service Charge after Create and Release Sales Order with 1 Fix
+      // Value for Invoice Discount.
+      Initialize;
+      LibrarySales.SetCalcInvDiscount(TRUE);
+      ServiceCharge := CreateSalesOrderWithInvDisc(SalesHeader,1);
+
+      // Verify: Verify Invoice Discount on Sales Line.
+      SalesHeader.CALCFIELDS("Amount Including VAT");
+      VerifySalesLine(SalesHeader."No.",ServiceCharge,SalesHeader."Amount Including VAT");
+    END;
+
+    [Test]
+    PROCEDURE BlankSalesLineServiceCharge@11();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      // Check that Sales Line not lead to Service charge Line after Create Sales Order and Change Unit Price.
+      Initialize;
+      CreateSalesOrderWithInvDisc(SalesHeader,-1);
+
+      // Verify: Verify Sales Line.
+      Assert.IsFalse(FindSalesLine(SalesLine,SalesHeader."No."),'Sales Line must not exist.');
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderGLVATServiceCharge@2();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      ServiceCharge@1004 : Integer;
+      VATAmount@1012 : Decimal;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Check GL Entry for Invoice Discount with Modified VAT and Service Charge after Create and Release Sales Order with 1 Fix
+      // Value for Invoice Discount.
+      Initialize;
+      LibrarySales.SetCalcInvDiscount(TRUE);
+      ServiceCharge := CreateSalesOrderWithInvDisc(SalesHeader,1);
+      FindSalesLine(SalesLine,SalesHeader."No.");
+      VATAmount := (ServiceCharge * SalesLine."VAT %") / 100;
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify: Verify GL Entry for VAT Amount.
+      VerifyGLEntryForSales(DocumentNo,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE PurchCMVATWithServiceCharge@12();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      ServiceCharge@1004 : Integer;
+    BEGIN
+      // Check Purchase Credit memo Line for Invoice Discount with modified VAT and Service Charge after Create
+      // Purchase Credit memo with 1 Fix Value for Invoice Discount.
+      Initialize;
+      ServiceCharge := CreatePurchCreditMemoInvDisc(PurchaseHeader,1);
+
+      // Verify: Verify Purchase Line for VAT Amount.
+      PurchaseHeader.CALCFIELDS("Amount Including VAT");
+      VerifyPurchaseLine(PurchaseHeader."No.",ServiceCharge,PurchaseHeader."Amount Including VAT");
+    END;
+
+    [Test]
+    PROCEDURE BlankPurchLineServiceCharge@14();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1011 : Record 39;
+    BEGIN
+      // Check that Purchase Line not lead to Service charge Line after Create Purchase Order and Change Direct Unit Cost.
+      Initialize;
+      CreatePurchCreditMemoInvDisc(PurchaseHeader,-1);
+
+      // Verify: Verify Purchase Line.
+      Assert.IsFalse(FindPurchaseLine(PurchaseLine,PurchaseHeader."No."),'Purchase Line must not exist');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PurchCMGLEntryVATServiceCharge@21();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1011 : Record 39;
+      ServiceCharge@1004 : Integer;
+      VATAmount@1012 : Decimal;
+    BEGIN
+      // Check GL Entry for Invoice Discount and VAT Amount with Modified Service Charge after Create and Release Purchase Credit memo.
+      Initialize;
+      ServiceCharge := CreatePurchCreditMemoInvDisc(PurchaseHeader,1);
+      FindPurchaseLine(PurchaseLine,PurchaseHeader."No.");
+      VATAmount := (ServiceCharge * PurchaseLine."VAT %") / 100;
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      ExecuteUIHandler;
+
+      // Verify: Verify GL Entry for Posted Purchase Credit memo.
+      VerifyGLEntryForPurchase(PurchaseHeader."No.",VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderWithPrepmtCreateLineWithServChargeLine@6();
+    VAR
+      SalesHeader@1001 : Record 36;
+      ServiceCharge@1003 : Decimal;
+    BEGIN
+      // [FEATURE] [Prepayment] [Sales]
+      // [SCENARIO 278599] Service charge line is created with Prepayment % = 100 from Sales Order
+      Initialize;
+      LibrarySales.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Sales Order with 100 % with Amount = 1000 and Service Charge = 100
+      ServiceCharge := LibraryRandom.RandDecInRange(10,20,2);
+      CreateSalesOrderWithPrepaymentAndServiceCharge(SalesHeader,100,ServiceCharge);
+
+      // [WHEN] Calculate Invoice Discount
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+
+      // [THEN] Service Charge line has Prepayment % = 100 and "Prepmt. Line Amount" = 100
+      VerifyServChargeSalesLines(SalesHeader,SalesHeader."Prepayment %",ServiceCharge);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderUpdatePrepmtInServChargeLine@26();
+    VAR
+      SalesHeader@1002 : Record 36;
+      SalesLine@1001 : Record 37;
+      ServiceCharge@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Prepayment] [Sales]
+      // [SCENARIO 278599] Update Prepayment % in Service charge line
+      Initialize;
+      LibrarySales.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Sales Order with 0 % with Amount = 1000 and Service Charge = 100
+      ServiceCharge := LibraryRandom.RandDecInRange(10,20,2);
+      CreateSalesOrderWithPrepaymentAndServiceCharge(SalesHeader,0,ServiceCharge);
+
+      // [GIVEN] Calculate Invoice Discount
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+
+      // [WHEN] Update Prepayment % in Service Charge Line to 50
+      FindSalesLineWithType(SalesLine,SalesHeader,SalesLine.Type::"G/L Account");
+      SalesLine.VALIDATE("Prepayment %",LibraryRandom.RandIntInRange(50,100));
+      SalesLine.MODIFY(TRUE);
+
+      // [THEN] Service Charge line has Prepayment % = 50 and "Prepmt. Line Amount" = 50
+      VerifyServChargeSalesLines(SalesHeader,SalesLine."Prepayment %",ROUND(ServiceCharge * SalesLine."Prepayment %" / 100));
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderWithPrepmtResetPrepmtInServiceChargeLine@28();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      // [FEATURE] [Prepayment] [Sales]
+      // [SCENARIO 278599] Reset Prepayment % in Service charge line to zero
+      Initialize;
+      LibrarySales.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Sales Order with 100 % with Amount = 1000 and Service Charge = 100
+      CreateSalesOrderWithPrepaymentAndServiceCharge(SalesHeader,100,LibraryRandom.RandDecInRange(10,20,2));
+
+      // [GIVEN] Calculate Invoice Discount
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+
+      // [WHEN] Reset Prepayment % in Service Charge Line to 0
+      FindSalesLineWithType(SalesLine,SalesHeader,SalesLine.Type::"G/L Account");
+      SalesLine.VALIDATE("Prepayment %",0);
+      SalesLine.MODIFY(TRUE);
+
+      // [THEN] Service Charge line has Prepayment % = 0 and "Prepmt. Line Amount" = 0
+      VerifyServChargeSalesLines(SalesHeader,0,0);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderPostWithFullPrepmtAndServChargeLine@27();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesInvoiceHeader@1002 : Record 112;
+    BEGIN
+      // [FEATURE] [Prepayment] [Sales]
+      // [SCENARIO 278599] Post Sales Order with Service charge line and Prepayment % = 100
+      Initialize;
+      LibrarySales.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Sales Order with 100 % with Amount = 1000 and Service Charge = 100
+      CreateSalesOrderWithPrepaymentAndServiceCharge(SalesHeader,100,LibraryRandom.RandDecInRange(10,20,2));
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+      SalesHeader.CALCFIELDS(Amount);
+
+      // [WHEN] Post Prepayment Invoice
+      SalesInvoiceHeader.GET(LibrarySales.PostSalesPrepaymentInvoice(SalesHeader));
+
+      // [THEN] Prepayment Invoice is posted with Amount = 1100
+      SalesInvoiceHeader.CALCFIELDS(Amount);
+      SalesInvoiceHeader.TESTFIELD(Amount,SalesHeader.Amount);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderPostWithPrepmtAndServChargeLine@44();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesInvoiceHeader@1002 : Record 112;
+    BEGIN
+      // [FEATURE] [Prepayment] [Sales]
+      // [SCENARIO 278599] Post Sales Order with Service charge line and Prepayment % = 50
+      Initialize;
+      LibrarySales.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Sales Order with 50 % with Amount = 1000 and Service Charge = 100
+      CreateSalesOrderWithPrepaymentAndServiceCharge(
+        SalesHeader,LibraryRandom.RandDecInRange(50,100,2),LibraryRandom.RandDecInRange(10,20,2));
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+      SalesHeader.CALCFIELDS(Amount);
+
+      // [WHEN] Post Prepayment Invoice
+      SalesInvoiceHeader.GET(LibrarySales.PostSalesPrepaymentInvoice(SalesHeader));
+
+      // [THEN] Prepayment Invoice is posted with Amount = 5500
+      SalesInvoiceHeader.CALCFIELDS(Amount);
+      SalesInvoiceHeader.TESTFIELD(Amount,ROUND(SalesHeader.Amount * SalesHeader."Prepayment %" / 100));
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderWithServChargeIsUpdatedWhenPrepmtPosted@29();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      ServiceCharge@1003 : Decimal;
+      NewQuantity@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Prepayment] [Sales]
+      // [SCENARIO 278599] Update quantity on Sales Line when prepayment invoice is posted and service charge is not changed
+      Initialize;
+      LibrarySales.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Sales Order with 100 % with Amount = 1000 and Service Charge = 100
+      ServiceCharge := LibraryRandom.RandDecInRange(10,20,2);
+      CreateSalesOrderWithPrepaymentAndServiceCharge(SalesHeader,100,ServiceCharge);
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+
+      // [GIVEN] Post Prepayment Invoice
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+
+      // [WHEN] Update quantity in item line
+      FindSalesLineWithType(SalesLine,SalesHeader,SalesLine.Type::Item);
+      NewQuantity := SalesLine.Quantity * 2;
+      SalesLine.VALIDATE(Quantity,NewQuantity);
+      SalesLine.MODIFY(TRUE);
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+
+      // [THEN] Quantity is updated in item line, service charge stays = 100
+      SalesLine.TESTFIELD(Quantity,NewQuantity);
+      FindSalesLineWithType(SalesLine,SalesHeader,SalesLine.Type::"G/L Account");
+      SalesLine.TESTFIELD(Amount,ServiceCharge);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderWithServChargeChangedCannotBeUpdatedWhenPrepmtPosted@31();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      ServiceCharge@1003 : Decimal;
+      NewQuantity@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Prepayment] [Sales]
+      // [SCENARIO 278599] Sales Line cannot be updated when prepayment invoice is posted and service charge is changed
+      Initialize;
+      LibrarySales.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Sales Order with 100 % with Amount = 1000 and Service Charge = 100 with Min Amount = 1000
+      ServiceCharge := LibraryRandom.RandDecInRange(10,20,2);
+      CreateSalesOrderWithPrepaymentAndServiceCharge(SalesHeader,100,ServiceCharge);
+      LibrarySales.CalcSalesDiscount(SalesHeader);
+      SalesHeader.CALCFIELDS(Amount);
+
+      // [GIVEN] Service Charge = 50 with Min Amount = 1001
+      CreateCustInvoiceDiscount(SalesHeader."Sell-to Customer No.",ServiceCharge / 2 ,SalesHeader.Amount + 1);
+
+      // [GIVEN] Post Prepayment Invoice
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+
+      // [WHEN] Update quantity in item line
+      FindSalesLineWithType(SalesLine,SalesHeader,SalesLine.Type::Item);
+      NewQuantity := SalesLine.Quantity * 2;
+      SalesLine.VALIDATE(Quantity,NewQuantity);
+      SalesLine.MODIFY(TRUE);
+      ASSERTERROR LibrarySales.CalcSalesDiscount(SalesHeader);
+
+      // [THEN] Error raised that you cannot change the line because it affects on prepaid service charge
+      Assert.ExpectedError(CannotChangePrepaidServiceChargeErr);
+      Assert.ExpectedErrorCode('Dialog');
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWithPrepmtCreateLineWithServChargeLine@72();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      ServiceCharge@1003 : Decimal;
+    BEGIN
+      // [FEATURE] [Prepayment] [Purchase]
+      // [SCENARIO 278599] Service charge line is created with Prepayment % = 100 from Purchase Order
+      Initialize;
+      LibraryPurchase.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Purchase Order with 100 % with Amount = 1000 and Service Charge = 100
+      ServiceCharge := LibraryRandom.RandDecInRange(10,20,2);
+      CreatePurchaseOrderWithPrepaymentAndServiceCharge(PurchaseHeader,100,ServiceCharge);
+
+      // [WHEN] Calculate Invoice Discount
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+
+      // [THEN] Service Charge line has Prepayment % = 100 and "Prepmt. Line Amount" = 100
+      VerifyServChargePurchaseLines(PurchaseHeader,PurchaseHeader."Prepayment %",ServiceCharge);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderUpdatePrepmtInServChargeLine@71();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1001 : Record 39;
+      ServiceCharge@1000 : Decimal;
+    BEGIN
+      // [FEATURE] [Prepayment] [Purchase]
+      // [SCENARIO 278599] Update Prepayment % in Service charge line
+      Initialize;
+      LibraryPurchase.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Purchase Order with 0 % with Amount = 1000 and Service Charge = 100
+      ServiceCharge := LibraryRandom.RandDecInRange(10,20,2);
+      CreatePurchaseOrderWithPrepaymentAndServiceCharge(PurchaseHeader,0,ServiceCharge);
+
+      // [GIVEN] Calculate Invoice Discount
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+
+      // [WHEN] Update Prepayment % in Service Charge Line to 50
+      FindPurchaseLineWithType(PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account");
+      PurchaseLine.VALIDATE("Prepayment %",LibraryRandom.RandIntInRange(50,100));
+      PurchaseLine.MODIFY(TRUE);
+
+      // [THEN] Service Charge line has Prepayment % = 50 and "Prepmt. Line Amount" = 50
+      VerifyServChargePurchaseLines(
+        PurchaseHeader,PurchaseLine."Prepayment %",ROUND(ServiceCharge * PurchaseLine."Prepayment %" / 100));
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWithPrepmtResetPrepmtInServiceChargeLine@70();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      // [FEATURE] [Prepayment] [Purchase]
+      // [SCENARIO 278599] Reset Prepayment % in Service charge line to zero
+      Initialize;
+      LibraryPurchase.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Purchase Order with 100 % with Amount = 1000 and Service Charge = 100
+      CreatePurchaseOrderWithPrepaymentAndServiceCharge(PurchaseHeader,100,LibraryRandom.RandDecInRange(10,20,2));
+
+      // [GIVEN] Calculate Invoice Discount
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+
+      // [WHEN] Reset Prepayment % in Service Charge Line to 0
+      FindPurchaseLineWithType(PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account");
+      PurchaseLine.VALIDATE("Prepayment %",0);
+      PurchaseLine.MODIFY(TRUE);
+
+      // [THEN] Service Charge line has Prepayment % = 0 and "Prepmt. Line Amount" = 0
+      VerifyServChargePurchaseLines(PurchaseHeader,0,0);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderPostWithFullPrepmtAndServChargeLine@58();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchInvHeader@1002 : Record 122;
+    BEGIN
+      // [FEATURE] [Prepayment] [Purchase]
+      // [SCENARIO 278599] Post Purchase Order with Service charge line and Prepayment % = 100
+      Initialize;
+      LibraryPurchase.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Purchase Order with 100 % with Amount = 1000 and Service Charge = 100
+      CreatePurchaseOrderWithPrepaymentAndServiceCharge(PurchaseHeader,100,LibraryRandom.RandDecInRange(10,20,2));
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+      PurchaseHeader.CALCFIELDS(Amount);
+
+      // [WHEN] Post Prepayment Invoice
+      PurchInvHeader.GET(LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader));
+
+      // [THEN] Prepayment Invoice is posted with Amount = 1100
+      PurchInvHeader.CALCFIELDS(Amount);
+      PurchInvHeader.TESTFIELD(Amount,PurchaseHeader.Amount);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderPostWithPrepmtAndServChargeLine@57();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchInvHeader@1002 : Record 122;
+    BEGIN
+      // [FEATURE] [Prepayment] [Purchase]
+      // [SCENARIO 278599] Post Purchase Order with Service charge line and Prepayment % = 50
+      Initialize;
+      LibraryPurchase.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Purchase Order with 50 % with Amount = 1000 and Service Charge = 100
+      CreatePurchaseOrderWithPrepaymentAndServiceCharge(
+        PurchaseHeader,LibraryRandom.RandDecInRange(50,100,2),LibraryRandom.RandDecInRange(10,20,2));
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+      PurchaseHeader.CALCFIELDS(Amount);
+
+      // [WHEN] Post Prepayment Invoice
+      PurchInvHeader.GET(LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader));
+
+      // [THEN] Prepayment Invoice is posted with Amount = 5500
+      PurchInvHeader.CALCFIELDS(Amount);
+      PurchInvHeader.TESTFIELD(Amount,ROUND(PurchaseHeader.Amount * PurchaseHeader."Prepayment %" / 100));
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWithServChargeIsUpdatedWhenPrepmtPosted@60();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1000 : Record 39;
+      ServiceCharge@1003 : Decimal;
+      NewQuantity@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Prepayment] [Purchase]
+      // [SCENARIO 278599] Update quantity on Purchase Line when prepayment invoice is posted and service charge is not changed
+      Initialize;
+      LibraryPurchase.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Purchase Order with 100 % with Amount = 1000 and Service Charge = 100
+      ServiceCharge := LibraryRandom.RandDecInRange(10,20,2);
+      CreatePurchaseOrderWithPrepaymentAndServiceCharge(PurchaseHeader,100,ServiceCharge);
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+
+      // [GIVEN] Post Prepayment Invoice
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+      LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
+
+      // [WHEN] Update quantity in item line
+      FindPurchaseLineWithType(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item);
+      NewQuantity := PurchaseLine.Quantity * 2;
+      PurchaseLine.VALIDATE(Quantity,NewQuantity);
+      PurchaseLine.MODIFY(TRUE);
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+
+      // [THEN] Quantity is updated in item line, service charge stays = 100
+      PurchaseLine.TESTFIELD(Quantity,NewQuantity);
+      FindPurchaseLineWithType(PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account");
+      PurchaseLine.TESTFIELD(Amount,ServiceCharge);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseOrderWithServChargeChangedCannotBeUpdatedWhenPrepmtPosted@69();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1000 : Record 39;
+      ServiceCharge@1003 : Decimal;
+      NewQuantity@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Prepayment] [Purchase]
+      // [SCENARIO 278599] Purchase Line cannot be updated when prepayment invoice is posted and service charge is changed
+      Initialize;
+      LibraryPurchase.SetCalcInvDiscount(TRUE);
+
+      // [GIVEN] Prepayment Purchase Order with 100 % with Amount = 1000 and Service Charge = 100 with Min Amount = 1000
+      ServiceCharge := LibraryRandom.RandDecInRange(10,20,2);
+      CreatePurchaseOrderWithPrepaymentAndServiceCharge(PurchaseHeader,100,ServiceCharge);
+      LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+      PurchaseHeader.CALCFIELDS(Amount);
+
+      // [GIVEN] Service Charge = 50 with Min Amount = 1001
+      CreateVendInvoiceDiscount(PurchaseHeader."Pay-to Vendor No.",ServiceCharge / 2 ,PurchaseHeader.Amount + 1);
+
+      // [GIVEN] Post Prepayment Invoice
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchaseHeader);
+      LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
+
+      // [WHEN] Update quantity in item line
+      FindPurchaseLineWithType(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item);
+      NewQuantity := PurchaseLine.Quantity * 2;
+      PurchaseLine.VALIDATE(Quantity,NewQuantity);
+      PurchaseLine.MODIFY(TRUE);
+      ASSERTERROR LibraryPurchase.CalcPurchaseDiscount(PurchaseHeader);
+
+      // [THEN] Error raised that you cannot change the line because it affects on prepaid service charge
+      Assert.ExpectedError(CannotChangePrepaidServiceChargeErr);
+      Assert.ExpectedErrorCode('Dialog');
+    END;
+
+    LOCAL PROCEDURE Initialize@7();
+    VAR
+      LibraryERMCountryData@1005 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM VAT Serv. Charge");
+      LibrarySetupStorage.Restore;
+      // Lazy Setup.
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM VAT Serv. Charge");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.UpdatePrepaymentAccounts;
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM VAT Serv. Charge");
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderWithInvDisc@19(VAR SalesHeader@1009 : Record 36;InvDiscAmt@1004 : Integer) ServiceCharge : Integer;
+    VAR
+      CustomerNo@1005 : Code[20];
+      MinimumAmount@1003 : Integer;
+    BEGIN
+      // Setup: Create Customer with Invoice Discount and Random Value for Minimum Amount and Service Charge, Create Sales Order and
+      // Release it.
+      ServiceCharge := LibraryRandom.RandInt(10);
+      MinimumAmount := ServiceCharge * 2;
+      CustomerNo := CreateCustAndInvoiceDiscount(ServiceCharge,MinimumAmount);
+
+      // Exercise: Create Sales Order and Release it.
+      CreateSalesOrder(SalesHeader,CustomerNo,MinimumAmount - InvDiscAmt);
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreatePurchCreditMemoInvDisc@24(VAR PurchaseHeader@1011 : Record 38;InvDiscAmt@1006 : Integer) ServiceCharge : Integer;
+    VAR
+      PurchaseLine@1002 : Record 39;
+      PurchCalcDiscount@1000 : Codeunit 70;
+      VendorNo@1007 : Code[20];
+      MinimumAmount@1005 : Integer;
+    BEGIN
+      // Setup: Create Vendor with Invoice Discount, Purchase Credit memo and Calculate Invoice Discount.
+      ServiceCharge := LibraryRandom.RandInt(10);
+      MinimumAmount := ServiceCharge * 2;
+      VendorNo := CreateVendAndInvoiceDiscount(ServiceCharge,MinimumAmount);
+
+      // Exercise: Create Purchase Credit Memo and Calculate Invoice Discount.
+      CreatePurchaseCreditMemo(PurchaseHeader,PurchaseLine,VendorNo,MinimumAmount - InvDiscAmt);
+      PurchCalcDiscount.RUN(PurchaseLine);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder@10(VAR SalesHeader@1000 : Record 36;CustomerNo@1003 : Code[20];UnitPrice@1005 : Decimal);
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SalesHeader.VALIDATE("Prices Including VAT",TRUE);
+      SalesHeader.MODIFY(TRUE);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem,1);
+      // 1 Fix Qty Required to Keep Price Static.
+      SalesLine.VALIDATE("Unit Price",UnitPrice);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseCreditMemo@15(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;VendorNo@1003 : Code[20];DirectUnitCost@1005 : Decimal);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",VendorNo);
+      PurchaseHeader.VALIDATE("Prices Including VAT",TRUE);
+      PurchaseHeader.VALIDATE("Vendor Cr. Memo No.",PurchaseHeader."No.");
+      PurchaseHeader.MODIFY(TRUE);
+      // 1 Fix Qty Required to Keep Price Static.
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem,1);
+      PurchaseLine.VALIDATE("Direct Unit Cost",DirectUnitCost);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCustInvoiceDiscount@5(CustomerNo@1001 : Code[20];ServiceCharge@1002 : Decimal;MinimumAmount@1003 : Decimal);
+    VAR
+      CustInvoiceDisc@1000 : Record 19;
+    BEGIN
+      LibraryERM.CreateInvDiscForCustomer(CustInvoiceDisc,CustomerNo,'',MinimumAmount);
+      CustInvoiceDisc.VALIDATE("Service Charge",ServiceCharge);
+      CustInvoiceDisc.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateVendInvoiceDiscount@16(VendorNo@1001 : Code[20];ServiceCharge@1002 : Decimal;MinimumAmount@1003 : Decimal);
+    VAR
+      VendorInvoiceDisc@1000 : Record 24;
+    BEGIN
+      LibraryERM.CreateInvDiscForVendor(VendorInvoiceDisc,VendorNo,'',MinimumAmount);
+      VendorInvoiceDisc.VALIDATE("Service Charge",ServiceCharge);
+      VendorInvoiceDisc.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItem@1() : Code[20];
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCustAndInvoiceDiscount@20(ServiceCharge@1002 : Decimal;MinimumAmount@1001 : Decimal) : Code[20];
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      CreateCustInvoiceDiscount(Customer."No.",ServiceCharge,0);
+      CreateCustInvoiceDiscount(Customer."No.",0,MinimumAmount);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVendAndInvoiceDiscount@13(ServiceCharge@1002 : Decimal;MinimumAmount@1001 : Decimal) : Code[20];
+    VAR
+      Vendor@1000 : Record 23;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      CreateVendInvoiceDiscount(Vendor."No.",ServiceCharge,0);
+      CreateVendInvoiceDiscount(Vendor."No.",0,MinimumAmount);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderWithPrepaymentAndServiceCharge@48(VAR SalesHeader@1000 : Record 36;PrepaymentPct@1001 : Decimal;ServiceCharge@1002 : Decimal);
+    VAR
+      SalesLine@1003 : Record 37;
+      CustomerPostingGroup@1004 : Record 92;
+      Amount@1005 : Decimal;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo);
+      SalesHeader.VALIDATE("Prepayment %",PrepaymentPct);
+      SalesHeader.MODIFY(TRUE);
+      Amount := LibraryRandom.RandDecInRange(1000,2000,2);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,LibraryInventory.CreateItemNo,LibraryRandom.RandInt(10));
+      SalesLine.VALIDATE("Unit Price",Amount);
+      SalesLine.MODIFY(TRUE);
+      CreateCustInvoiceDiscount(SalesHeader."Sell-to Customer No.",ServiceCharge,SalesLine.Amount);
+      CustomerPostingGroup.GET(SalesHeader."Customer Posting Group");
+      UpdateServiceChargeAccWithVAT(CustomerPostingGroup."Service Charge Acc.",SalesLine."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrderWithPrepaymentAndServiceCharge@83(VAR PurchaseHeader@1000 : Record 38;PrepaymentPct@1001 : Decimal;ServiceCharge@1002 : Decimal);
+    VAR
+      PurchaseLine@1003 : Record 39;
+      VendorPostingGroup@1004 : Record 93;
+      Amount@1005 : Decimal;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,LibraryPurchase.CreateVendorNo);
+      PurchaseHeader.VALIDATE("Prepayment %",PrepaymentPct);
+      PurchaseHeader.VALIDATE("Prepmt. Payment Terms Code",PurchaseHeader."Payment Terms Code");
+      PurchaseHeader.MODIFY(TRUE);
+      Amount := LibraryRandom.RandDecInRange(1000,2000,2);
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,LibraryInventory.CreateItemNo,LibraryRandom.RandInt(10));
+      PurchaseLine.VALIDATE("Direct Unit Cost",Amount);
+      PurchaseLine.MODIFY(TRUE);
+      CreateVendInvoiceDiscount(PurchaseHeader."Pay-to Vendor No.",ServiceCharge,PurchaseLine.Amount);
+      VendorPostingGroup.GET(PurchaseHeader."Vendor Posting Group");
+      UpdateServiceChargeAccWithVAT(VendorPostingGroup."Service Charge Acc.",PurchaseLine."No.");
+    END;
+
+    LOCAL PROCEDURE FindSalesLine@4(VAR SalesLine@1001 : Record 37;DocumentNo@1000 : Code[20]) : Boolean;
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
+      SalesLine.SETRANGE("Document No.",DocumentNo);
+      SalesLine.SETRANGE(Type,SalesLine.Type::"G/L Account");
+      EXIT(SalesLine.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE FindSalesLineWithType@59(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36;Type@1002 : Option);
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE(Type,Type);
+      SalesLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindPurchaseLine@18(VAR PurchaseLine@1001 : Record 39;DocumentNo@1000 : Code[20]) : Boolean;
+    BEGIN
+      PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::"Credit Memo");
+      PurchaseLine.SETRANGE("Document No.",DocumentNo);
+      PurchaseLine.SETRANGE(Type,PurchaseLine.Type::"G/L Account");
+      EXIT(PurchaseLine.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE FindPurchaseLineWithType@76(VAR PurchaseLine@1000 : Record 39;PurchaseHeader@1001 : Record 38;Type@1002 : Option);
+    BEGIN
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.SETRANGE(Type,Type);
+      PurchaseLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindGLEntry@22(DocumentType@1000 : Option;DocumentNo@1001 : Code[20];VATAmount@1003 : Decimal;AmountRoundingPrecision@1004 : Decimal) : Decimal;
+    VAR
+      GLEntry@1002 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("Document Type",DocumentType);
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.SETRANGE("VAT Amount",VATAmount - AmountRoundingPrecision,VATAmount + AmountRoundingPrecision);
+      GLEntry.FINDFIRST;
+      EXIT(GLEntry."VAT Amount");
+    END;
+
+    LOCAL PROCEDURE UpdateServiceChargeAccWithVAT@30(GLAccountNo@1000 : Code[20];ItemNo@1001 : Code[20]);
+    VAR
+      GLAccount@1002 : Record 15;
+      Item@1003 : Record 27;
+    BEGIN
+      Item.GET(ItemNo);
+      GLAccount.GET(GLAccountNo);
+      GLAccount.VALIDATE("VAT Prod. Posting Group",Item."VAT Prod. Posting Group");
+      GLAccount.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifySalesLine@9(DocumentNo@1001 : Code[20];LineAmount@1003 : Decimal;AmountIncludingVat@1004 : Decimal);
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      SalesLine@1000 : Record 37;
+      AmtIncVat@1005 : Decimal;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
+      SalesLine.SETRANGE("Document No.",DocumentNo);
+      SalesLine.FINDSET;
+      REPEAT
+        AmtIncVat += SalesLine."Line Amount";
+      UNTIL SalesLine.NEXT = 0;
+      Assert.AreNearlyEqual(
+        AmountIncludingVat,AmtIncVat,GeneralLedgerSetup."Amount Rounding Precision",STRSUBSTNO(AmountError,AmountIncludingVat,
+          SalesLine.TABLECAPTION));
+
+      FindSalesLine(SalesLine,DocumentNo);
+      LineAmount += LineAmount * SalesLine."VAT %" / 100;
+      Assert.AreNearlyEqual(
+        LineAmount,SalesLine."Line Amount",GeneralLedgerSetup."Amount Rounding Precision",STRSUBSTNO(AmountError,LineAmount,
+          SalesLine.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseLine@17(DocumentNo@1001 : Code[20];LineAmount@1003 : Decimal;AmountIncludingVat@1004 : Decimal);
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+      PurchaseLine@1000 : Record 39;
+      AmtIncVat@1005 : Decimal;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::"Credit Memo");
+      PurchaseLine.SETRANGE("Document No.",DocumentNo);
+      PurchaseLine.FINDSET;
+      REPEAT
+        AmtIncVat += PurchaseLine."Line Amount";
+      UNTIL PurchaseLine.NEXT = 0;
+      Assert.AreNearlyEqual(
+        AmountIncludingVat,AmtIncVat,GeneralLedgerSetup."Amount Rounding Precision",STRSUBSTNO(AmountError,AmountIncludingVat,
+          PurchaseLine.TABLECAPTION));
+
+      FindPurchaseLine(PurchaseLine,DocumentNo);
+      LineAmount += LineAmount * PurchaseLine."VAT %" / 100;
+      Assert.AreNearlyEqual(
+        LineAmount,PurchaseLine."Line Amount",GeneralLedgerSetup."Amount Rounding Precision",STRSUBSTNO(AmountError,
+          LineAmount,PurchaseLine.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryForSales@3(DocumentNo@1001 : Code[20];VATAmount@1003 : Decimal);
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      GLEntry@1006 : Record 17;
+      GLVatAmount@1002 : Decimal;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      GLVatAmount :=
+        FindGLEntry(GLEntry."Document Type"::Invoice,DocumentNo,-VATAmount,GeneralLedgerSetup."Amount Rounding Precision");
+      Assert.AreNearlyEqual(
+        -VATAmount,GLVatAmount,GeneralLedgerSetup."Amount Rounding Precision",STRSUBSTNO(AmountError,-VATAmount,
+          GLEntry.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryForPurchase@23(PreAssignedNo@1001 : Code[20];VATAmount@1003 : Decimal);
+    VAR
+      GeneralLedgerSetup@1000 : Record 98;
+      PurchCrMemoHdr@1004 : Record 124;
+      GLEntry@1006 : Record 17;
+      GLVatAmount@1002 : Decimal;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      PurchCrMemoHdr.SETRANGE("Pre-Assigned No.",PreAssignedNo);
+      PurchCrMemoHdr.FINDFIRST;
+      GLVatAmount :=
+        FindGLEntry(
+          GLEntry."Document Type"::"Credit Memo",PurchCrMemoHdr."No.",-VATAmount,GeneralLedgerSetup."Amount Rounding Precision");
+      Assert.AreNearlyEqual(
+        -VATAmount,GLVatAmount,GeneralLedgerSetup."Amount Rounding Precision",STRSUBSTNO(AmountError,-VATAmount,
+          GLEntry.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE VerifyServChargeSalesLines@43(SalesHeader@1000 : Record 36;PrepaymentPct@1002 : Decimal;PrepmtLineAmt@1003 : Decimal);
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      FindSalesLineWithType(SalesLine,SalesHeader,SalesLine.Type::"G/L Account");
+      SalesLine.TESTFIELD("Prepayment %",PrepaymentPct);
+      Assert.AreNearlyEqual(PrepmtLineAmt,SalesLine."Prepmt. Line Amount",LibraryERM.GetInvoiceRoundingPrecisionLCY,'');
+    END;
+
+    LOCAL PROCEDURE VerifyServChargePurchaseLines@75(PurchaseHeader@1000 : Record 38;PrepaymentPct@1002 : Decimal;PrepmtLineAmt@1003 : Decimal);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      FindPurchaseLineWithType(PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account");
+      PurchaseLine.TESTFIELD("Prepayment %",PrepaymentPct);
+      Assert.AreNearlyEqual(PrepmtLineAmt,PurchaseLine."Prepmt. Line Amount",LibraryERM.GetInvoiceRoundingPrecisionLCY,'');
+    END;
+
+    LOCAL PROCEDURE ExecuteUIHandler@78();
+    BEGIN
+      // Generate Dummy message. Required for executing the test case successfully.
+      IF CONFIRM(STRSUBSTNO(ExpectedMessage)) THEN ;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@25(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

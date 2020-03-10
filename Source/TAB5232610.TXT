@@ -1,0 +1,350 @@
+﻿OBJECT Table 5232610 Notification Template Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.05.19;
+    Time=15:14:30;
+    Version List=FN12.00,NOT;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               CommentLine_LT@1117300000 : Record 97;
+               NotTempReceipassigned_LT@1117300001 : Record 5232611;
+             BEGIN
+               CommentLine_LT.RESET;
+               CommentLine_LT.SETRANGE("Table Name",CommentLine_LT."Table Name"::"19");
+               CommentLine_LT.SETRANGE("No.",Code);
+               IF NOT CommentLine_LT.ISEMPTY THEN
+                 CommentLine_LT.DELETEALL;
+
+               NotTempReceipassigned_LT.RESET;
+               NotTempReceipassigned_LT.SETRANGE("Notification Template Code",Code);
+               IF NOT NotTempReceipassigned_LT.ISEMPTY THEN
+                 NotTempReceipassigned_LT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Benachrichtigung Vorlage Kopf;
+               ENU=Notification Template Header];
+    LookupPageID=Page5407544;
+    DrillDownPageID=Page5407544;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 20  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 100 ;   ;No. of Receipents   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Not. Temp. Receip. assigned" WHERE (Notification Template Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl Empfänger;
+                                                              ENU=No. of Receipents];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@5079201 : TextConst 'DEU=Link zu;ENU=Link to';
+      Text002@5079200 : TextConst 'DEU=Diese Mail wurde automatisiert versendet.<br>Die gesetzlichen Angaben finden Sie unter %1.;ENU=This mail was sent automatically.<br>The legal details are under %1.';
+
+    PROCEDURE "-----Notification-----"@5079207();
+    BEGIN
+    END;
+
+    PROCEDURE GetThisUrl@5079206(RecRef_P@5079201 : RecordRef;PageNo_P@5079200 : Integer) : Text;
+    VAR
+      ActiveSession_LT@5079203 : Record 2000000110;
+      ServerInstance_LT@5079202 : Record 2000000112;
+    BEGIN
+      ActiveSession_LT.GET(SERVICEINSTANCEID,SESSIONID);
+      ServerInstance_LT.GET(SERVICEINSTANCEID);
+      EXIT('dynamicsnav://'+ActiveSession_LT."Server Computer Name"+':'+FORMAT(ServerInstance_LT."Server Port")+'/'+ActiveSession_LT."Server Instance Name"+'/'+
+           COMPANYNAME+'/runpage?page='+FORMAT(PageNo_P)+'&bookmark='+FORMAT(RecRef_P.RECORDID,0,10)+'&mode=view');
+    END;
+
+    PROCEDURE SendNOT@5079205(NotificationCode_P@5079202 : Code[20];RecRef_P@5079201 : RecordRef;VAR AdditionalText_PTT@5079200 : TEMPORARY Record 97);
+    VAR
+      NotificationUseSetup_LT@5079205 : Record 5232612;
+      NotificationTemplateHeader_LT@5079204 : Record 5232610;
+      NOTTempReceipassigned_LT@5079203 : Record 5232611;
+    BEGIN
+      // beterna CLI 22.10.2018...
+      IF NotificationCode_P = '' THEN
+        EXIT;
+      // ...beterna CLI 22.10.2018
+      NotificationUseSetup_LT.GET(NotificationCode_P);
+      IF NOT NotificationUseSetup_LT.Active THEN
+        EXIT;
+
+      IF NOT NotificationTemplateHeader_LT.GET(NotificationUseSetup_LT."Notification Template Code") THEN
+        EXIT;
+
+      NOTTempReceipassigned_LT.RESET;
+      NOTTempReceipassigned_LT.SETRANGE("Notification Template Code",NotificationTemplateHeader_LT.Code);
+      IF NOTTempReceipassigned_LT.ISEMPTY THEN
+        EXIT;
+
+      NotificationUseSetup_LT.TESTFIELD("Page No. to Show Rec in NAV");
+
+      IF NotificationUseSetup_LT."Typ of Sending" IN [NotificationUseSetup_LT."Typ of Sending"::"Internal NOT",
+                                                      NotificationUseSetup_LT."Typ of Sending"::"Internal NOT & E-Mail"] THEN
+        CreateNotification(NotificationUseSetup_LT,RecRef_P,AdditionalText_PTT);
+
+      IF NotificationUseSetup_LT."Typ of Sending" IN [NotificationUseSetup_LT."Typ of Sending"::"E-Mail",
+                                                      NotificationUseSetup_LT."Typ of Sending"::"Internal NOT & E-Mail"] THEN
+        CreateSMTPMail(NotificationUseSetup_LT,RecRef_P,AdditionalText_PTT);
+    END;
+
+    PROCEDURE CreateNotification@5079204(NotificationUseSetup_PT@5079202 : Record 5232612;RecRef_P@5079201 : RecordRef;VAR AdditionalText_PTT@5079200 : TEMPORARY Record 97);
+    VAR
+      RecordLink_LT@5079209 : Record 2000000068;
+      NOTTempReceipassigned_LT@5079208 : Record 5232611;
+      CommentLine_LT@5079207 : Record 97;
+      UserSetup_LT@5079206 : Record 91;
+      SenderUserID_L@5079205 : Code[50];
+      NotificationText_L@5079204 : Text;
+      Skip_L@5079203 : Boolean;
+      Text001_L@5079211 : TextConst 'DEU="Bitte bearbeiten: ";ENU="Please process: "';
+      Text002_L@5079210 : TextConst 'DEU="Zur Information: ";EUQ="To Information: "';
+    BEGIN
+      //Versender füllen------
+      IF NotificationUseSetup_PT."Sender User ID" <> '' THEN
+        SenderUserID_L := NotificationUseSetup_PT."Sender User ID"
+      ELSE
+        SenderUserID_L := USERID;
+
+      NOTTempReceipassigned_LT.RESET;
+      NOTTempReceipassigned_LT.SETRANGE("Notification Template Code",NotificationUseSetup_PT."Notification Template Code");
+      NOTTempReceipassigned_LT.SETFILTER("User ID",'<>%1','');
+      IF NOTTempReceipassigned_LT.FINDSET(FALSE,FALSE) THEN REPEAT
+        UserSetup_LT.GET(NOTTempReceipassigned_LT."User ID");
+
+        //Benachrichtigungstext füllen------
+        CLEAR(NotificationText_L);
+        CASE NOTTempReceipassigned_LT."Receiver Type" OF
+          NOTTempReceipassigned_LT."Receiver Type"::"Action necessary":   NotificationText_L := Text001_L;
+          NOTTempReceipassigned_LT."Receiver Type"::Information:  NotificationText_L := Text002_L;
+        END;
+
+        Skip_L := FALSE;
+        CommentLine_LT.RESET;
+        CommentLine_LT.SETRANGE("Table Name",CommentLine_LT."Table Name"::Notification);
+        CommentLine_LT.SETRANGE("No.",NotificationUseSetup_PT."Notification Template Code");
+        //CommentLine_LT.SETRANGE("Language Code",UserSetup_LT."Language Code");
+        //IF CommentLine_LT.ISEMPTY THEN
+        //  CommentLine_LT.SETRANGE("Language Code");
+        IF CommentLine_LT.FINDSET(FALSE,FALSE) THEN REPEAT
+          IF STRLEN(NotificationText_L) + STRLEN(CommentLine_LT.Comment) <= MAXSTRLEN(NotificationText_L) THEN
+            NotificationText_L := NotificationText_L + CommentLine_LT.Comment
+          ELSE
+            NotificationText_L := NotificationText_L + COPYSTR(CommentLine_LT.Comment,1,MAXSTRLEN(NotificationText_L)-STRLEN(NotificationText_L));
+          Skip_L := STRLEN(NotificationText_L) = MAXSTRLEN(NotificationText_L);
+        UNTIL (CommentLine_LT.NEXT = 0) OR Skip_L;
+
+        IF NOT Skip_L THEN BEGIN
+          AdditionalText_PTT.RESET;
+          IF AdditionalText_PTT.FINDSET THEN BEGIN
+            NotificationText_L := NotificationText_L + ' ';
+            REPEAT
+              IF STRLEN(NotificationText_L) + STRLEN(AdditionalText_PTT.Comment) <= MAXSTRLEN(NotificationText_L) THEN
+                NotificationText_L := NotificationText_L + AdditionalText_PTT.Comment
+              ELSE
+                NotificationText_L := NotificationText_L +
+                                      COPYSTR(AdditionalText_PTT.Comment,1,MAXSTRLEN(NotificationText_L)-STRLEN(NotificationText_L));
+              Skip_L := STRLEN(NotificationText_L) = MAXSTRLEN(NotificationText_L);
+            UNTIL (AdditionalText_PTT.NEXT = 0) OR Skip_L;
+          END;
+        END;
+
+        //Benachrichtigung anlegen------
+        CLEAR(RecordLink_LT);
+        RecordLink_LT.INIT;
+        RecordLink_LT."Link ID" := 0;
+        RecordLink_LT."Record ID" := RecRef_P.RECORDID;
+        RecordLink_LT.Description := RecRef_P.CAPTION;
+        SetURL(RecordLink_LT,RecRef_P,NotificationUseSetup_PT."Page No. to Show Rec in NAV");
+        RecordLink_LT.Type := RecordLink_LT.Type::Note;
+        RecordLink_LT.Created := CURRENTDATETIME;
+        RecordLink_LT."User ID" := SenderUserID_L;
+        RecordLink_LT.Company := COMPANYNAME;
+        RecordLink_LT.Notify := TRUE;
+        RecordLink_LT."To User ID" := NOTTempReceipassigned_LT."User ID";
+        SetText(RecordLink_LT,NotificationText_L);
+        RecordLink_LT.INSERT;
+
+      UNTIL NOTTempReceipassigned_LT.NEXT = 0;
+    END;
+
+    PROCEDURE CreateSMTPMail@5079203(NotificationUseSetup_PT@5079202 : Record 5232612;RecRef_P@5079201 : RecordRef;VAR AdditionalText_PTT@5079200 : TEMPORARY Record 97);
+    VAR
+      NOTTempReceipassigned_LT@5079214 : Record 5232611;
+      NotificationTemplateHeader_LT@5079213 : Record 5232610;
+      SenderUserSetup_LT@5079212 : Record 91;
+      UserSetup_LT@5079211 : Record 91;
+      CommentLine_LT@5079210 : Record 97;
+      SMTPMail_LC@5079209 : Codeunit 400;
+      DocumentMailingFunctions_LC@5079217 : Codeunit 5079424;
+      MailCreated_L@5079208 : Boolean;
+      SenderUserID_L@5079207 : Code[50];
+      ErrorDescription_L@5079206 : Text[1024];
+      NotificationText_L@5079205 : Text[1024];
+      Link_L@5079204 : Text;
+      Skip_L@5079203 : Boolean;
+      FashionSetup_LT@5079216 : Record 5079200;
+      Text001_L@5079215 : TextConst 'DEU=NAV Benachrichtigung: %1:%2 %3;ENU=NAV Notification: Process %1:';
+    BEGIN
+      MailCreated_L := FALSE;
+
+      //Versender füllen------
+      IF NotificationUseSetup_PT."Sender User ID" <> '' THEN
+        SenderUserID_L := NotificationUseSetup_PT."Sender User ID"
+      ELSE
+        SenderUserID_L := USERID;
+      SenderUserSetup_LT.GET(SenderUserID_L);
+      SenderUserSetup_LT.TESTFIELD("E-Mail");
+
+      NotificationTemplateHeader_LT.GET(NotificationUseSetup_PT."Notification Template Code");
+
+      NOTTempReceipassigned_LT.RESET;
+      NOTTempReceipassigned_LT.SETRANGE("Notification Template Code",NotificationUseSetup_PT."Notification Template Code");
+      NOTTempReceipassigned_LT.SETFILTER("User ID",'<>%1','');
+      IF NOTTempReceipassigned_LT.FINDSET(FALSE,FALSE) THEN REPEAT
+        UserSetup_LT.GET(NOTTempReceipassigned_LT."User ID");
+        IF UserSetup_LT."E-Mail" <> '' THEN BEGIN
+          IF NOT MailCreated_L THEN BEGIN
+            NotificationUseSetup_PT.CALCFIELDS("Notification Template Desc."); //BEDAV SF 11.09.15
+            IF NotificationUseSetup_PT."Type of Use" = NotificationUseSetup_PT."Type of Use"::" " THEN
+              SMTPMail_LC.CreateMessage(SenderUserSetup_LT."E-Mail",
+                                        SenderUserSetup_LT."E-Mail",
+                                        UserSetup_LT."E-Mail",
+                                        STRSUBSTNO(Text001_L,NotificationTemplateHeader_LT.Description,NotificationUseSetup_PT.Code,NotificationUseSetup_PT."Notification Template Desc."),//Subject //BEDAV SF 11.09.15 Code+Descr.
+                                        '', //Body
+                                        TRUE)
+            ELSE
+              SMTPMail_LC.CreateMessage(SenderUserSetup_LT."E-Mail",
+                                        SenderUserSetup_LT."E-Mail",
+                                        UserSetup_LT."E-Mail",
+                                        STRSUBSTNO(Text001_L,FORMAT(NotificationUseSetup_PT."Type of Use"),NotificationUseSetup_PT.Code,NotificationUseSetup_PT."Notification Template Desc."),//Subject //BEDAV SF 11.09.15  Code+Descr.),   //Subject
+                                        '', //Body
+                                        TRUE);
+
+            CommentLine_LT.RESET;
+            CommentLine_LT.SETRANGE("Table Name",CommentLine_LT."Table Name"::Notification);
+            CommentLine_LT.SETRANGE("No.",NotificationUseSetup_PT."Notification Template Code");
+            IF CommentLine_LT.FINDSET(FALSE,FALSE) THEN REPEAT
+              SMTPMail_LC.AppendBody(CommentLine_LT.Comment);
+            UNTIL CommentLine_LT.NEXT = 0;
+
+            AdditionalText_PTT.RESET;
+            IF AdditionalText_PTT.FINDSET THEN BEGIN
+              SMTPMail_LC.AppendBody('<br>');
+              REPEAT
+                SMTPMail_LC.AppendBody('<br>');
+                SMTPMail_LC.AppendBody(AdditionalText_PTT.Comment);
+              UNTIL AdditionalText_PTT.NEXT = 0;
+            END;
+
+            Link_L := GetThisUrl(RecRef_P,NotificationUseSetup_PT."Page No. to Show Rec in NAV");
+            SMTPMail_LC.AppendBody('<br><br><a href="'+Link_L+'">'+Text001+' '+RecRef_P.CAPTION+'</a>');
+            SMTPMail_LC.AppendBody('<br>'+Link_L);
+            FashionSetup_LT.GET;
+            SMTPMail_LC.AppendBody('<br><br>'+STRSUBSTNO(Text002,FashionSetup_LT."Noti.LinkAddress Legal Details"));
+
+            MailCreated_L := TRUE;
+          END ELSE BEGIN
+            CASE NOTTempReceipassigned_LT."Receiver Type" OF
+              NOTTempReceipassigned_LT."Receiver Type"::"Action necessary":   SMTPMail_LC.AddRecipients(UserSetup_LT."E-Mail");
+              NOTTempReceipassigned_LT."Receiver Type"::Information:  SMTPMail_LC.AddCC(UserSetup_LT."E-Mail");
+            END;
+          END;
+        END;
+      UNTIL NOTTempReceipassigned_LT.NEXT = 0;
+
+      IF MailCreated_L THEN BEGIN
+        // beterna CLI 18.03.2019...
+        // statt: ErrorDescription_L := SMTPMail_LC.SendWithNoError_FN;
+        ErrorDescription_L := DocumentMailingFunctions_LC.SendWithNoError_FN;
+        // ...beterna CLI 18.03.2019
+        IF ErrorDescription_L <> '' THEN
+          MESSAGE(ErrorDescription_L);
+      END;
+    END;
+
+    LOCAL PROCEDURE SetURL@5079202(VAR RecordLink_PT@5079202 : Record 2000000068;RecRef_P@5079201 : RecordRef;PageNo_P@5079200 : Integer);
+    VAR
+      Link@5079203 : Text[1000];
+    BEGIN
+      Link := GetThisUrl(RecRef_P,PageNo_P);
+      RecordLink_PT.URL1 := COPYSTR(Link,  1,250);
+      IF STRLEN(Link) > 250 THEN
+        RecordLink_PT.URL2 := COPYSTR(Link,251,250);
+      IF STRLEN(Link) > 500 THEN
+        RecordLink_PT.URL3 := COPYSTR(Link,501,250);
+      IF STRLEN(Link) > 750 THEN
+        RecordLink_PT.URL4 := COPYSTR(Link,751,250);
+    END;
+
+    LOCAL PROCEDURE SetText@5079201(VAR RecordLink@5079201 : Record 2000000068;NotificationText_P@5079200 : Text);
+    VAR
+      DotNet_Encoding_LC@5079210 : Codeunit 5407564;
+      DotNet_Array_LC@5079211 : Codeunit 3000;
+      OStr@5079209 : OutStream;
+      s@5079208 : Text;
+      lf@5079207 : Text;
+      Text_L@5079212 : Text;
+      c1@5079206 : Char;
+      c2@5079205 : Char;
+      x@5079204 : Integer;
+      y@5079203 : Integer;
+      i@5079202 : Integer;
+    BEGIN
+        c1 := 13;
+        lf[1] := c1;
+
+
+      //!!  IF Status = Status::Error THEN
+      //!!    s := STRSUBSTNO(ErrorText1,Description) + lf + ErrorText2 + ' ' + GetErrorMessage
+      //!!  ELSE
+      //!!    s := STRSUBSTNO(Text001,Description);
+        s := NotificationText_P;
+
+        DotNet_Encoding_LC.UTF8;
+        DotNet_Encoding_LC.GetBytes(s,DotNet_Array_LC);
+
+        RecordLink.Note.CREATEOUTSTREAM(OStr);
+        x := DotNet_Array_LC.Length DIV 128;
+        IF x > 1 THEN
+          y := DotNet_Array_LC.Length - 128 * (x - 1)
+        ELSE
+          y := DotNet_Array_LC.Length;
+        c1 := y;
+        OStr.WRITE(c1);
+        IF x > 0 THEN BEGIN
+          c2 := x;
+          OStr.WRITE(c2);
+        END;
+        FOR i := 0 TO DotNet_Array_LC.Length - 1 DO BEGIN
+          Text_L := DotNet_Array_LC.GetValueAsText(i);
+          OStr.WRITE(Text_L);
+        END;
+    END;
+
+    BEGIN
+    {
+      BEDAV SF 11.09.15 Betreff spezifizieren
+      beterna CLI 22.10.2018 - #1138: Prüfung auf NotificationCode in Fkt. "SendNOT" ergänzt
+      beterna CLI 18.03.2019 - Code-Isolierung: lokale Variable in Fkt. "CreateSMTPMail" angelegt, Code angepasst
+      beterna KWE 25.03.2019 - Code-Isolierung: SetText() .NET gekapselt, HtmlEncode() entfernt
+      beterna CLI 17.05.19 keine Änderung
+    }
+    END.
+  }
+}
+

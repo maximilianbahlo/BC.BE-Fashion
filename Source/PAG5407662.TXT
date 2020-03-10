@@ -1,0 +1,122 @@
+﻿OBJECT Page 5407662 Posted Logistic Correction Sub
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,LKB;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407656;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 71804   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 71802   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zeile;
+                                 ENU=Line] }
+      { 71803   ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 63000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 63001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 63018;2  ;Field     ;
+                SourceExpr="Entry Type" }
+
+    { 63017;2  ;Field     ;
+                SourceExpr="Item No." }
+
+    { 63016;2  ;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 63015;2  ;Field     ;
+                SourceExpr="Item Description";
+                Editable=false }
+
+    { 63019;2  ;Field     ;
+                SourceExpr="Vendor Item No.";
+                Visible=false }
+
+    { 63014;2  ;Field     ;
+                SourceExpr="Size Run" }
+
+    { 63013;2  ;Field     ;
+                SourceExpr=Size }
+
+    { 63012;2  ;Field     ;
+                SourceExpr=Colour }
+
+    { 63011;2  ;Field     ;
+                SourceExpr="Colour Text" }
+
+    { 63008;2  ;Field     ;
+                SourceExpr="EAN-Code" }
+
+    { 63007;2  ;Field     ;
+                SourceExpr="Variant Code" }
+
+    { 63009;2  ;Field     ;
+                SourceExpr=Quantity }
+
+    { 63006;2  ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 63005;2  ;Field     ;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 63004;2  ;Field     ;
+                SourceExpr="Reason Description";
+                Visible=FALSE }
+
+    { 63003;2  ;Field     ;
+                SourceExpr="Posting Date";
+                Visible=FALSE }
+
+    { 63002;2  ;Field     ;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE }
+
+    { 63010;2  ;Field     ;
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE }
+
+    { 71800;2  ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 71801;2  ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

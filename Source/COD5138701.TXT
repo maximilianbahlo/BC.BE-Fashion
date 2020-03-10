@@ -1,0 +1,204 @@
+﻿OBJECT Codeunit 5138701 Whse. Shpt. Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.07.19;
+    Time=08:52:52;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnAfterInitNewWhseShptLine_FN@5079200(VAR WhseShptLine_PT@5079202 : Record 7321;SalesLine_PT@5079200 : Record 37);
+    BEGIN
+      // beterna CLI 24.07.19 aus COD5750 Fkt. CreateShptLineFromSalesLine
+      WITH WhseShptLine_PT DO BEGIN
+      // Fashion...
+        VALIDATE("Item No.",SalesLine_PT."No.");
+        VALIDATE("Variant Code",SalesLine_PT."Variant Code");
+        "EAN-Code" := SalesLine_PT."EAN-Code";
+        // ...Fashion
+      END;
+    END;
+
+    PROCEDURE OnBeforeCreateShptLineFromSalesLine_FN@5079201(VAR WarehouseShipmentLine_PT@5079203 : Record 7321;SalesLine_PT@5079201 : Record 37);
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+    BEGIN
+      // beterna CLI 24.07.19 aus COD5750 Fkt. CreateShptLineFromSalesLine
+      WITH WarehouseShipmentLine_PT DO BEGIN
+        // Fashion...
+        FashionSetup_LT.GET;
+        IF FashionSetup_LT."Init. Whse. Qty. to Ship" THEN
+          VALIDATE("Qty. to Ship",0);
+        FillWhseShpmtLineFields_FN(WarehouseShipmentLine_PT,SalesLine_PT);  // Fashion
+        // ...Fashion
+      END;
+    END;
+
+    PROCEDURE OnFromPurchLine2ShptLineOnAfterInitNewLine_FN@5079202(VAR WhseShptLine_PT@5079202 : Record 7321;PurchLine_PT@5079200 : Record 39);
+    BEGIN
+      // beterna CLI 24.07.19 aus COD5750 Fkt. FromPurchLine2ShptLine
+      WITH WhseShptLine_PT DO BEGIN
+        // Fashion...
+        VALIDATE("Item No.",PurchLine_PT."No.");
+        VALIDATE("Variant Code",PurchLine_PT."Variant Code");
+        "EAN-Code" := PurchLine_PT."EAN-Code";
+        // ...Fashion
+      END;
+    END;
+
+    PROCEDURE OnFromTransLine2ShptLineOnAfterInitNewLine_FN@5079203(VAR WhseShptLine_PT@5079202 : Record 7321;TransLine_PT@5079200 : Record 5741);
+    BEGIN
+      // beterna CLI 25.07.19 aus COD5750 Fkt. FromTransLine2ShptLine
+      WITH WhseShptLine_PT DO BEGIN
+        // Fashion...
+        VALIDATE("Item No.",TransLine_PT."Item No.");
+        VALIDATE("Variant Code",TransLine_PT."Variant Code");
+        "EAN-Code" := TransLine_PT."EAN-Code";
+        // ...Fashion
+      END;
+    END;
+
+    PROCEDURE FillWhseShpmtLineFields_FN@5079206(VAR WhseShpmtLine_PT@5079201 : Record 7321;SalesLine_PT@5079200 : Record 37);
+    VAR
+      SalesHeader_LT@5079203 : Record 36;
+      CurrencyExchangeRate_LT@5079202 : Record 330;
+      Bin_LT@5079205 : Record 7354;
+      PrepaymentAmountLCY_L@5079204 : Decimal;
+      GeneralLedgerSetup_LT@5079206 : Record 98;
+    BEGIN
+      // beterna CLI 30.07.19 aus TAB 7321 Whse. Shpt. Line
+      // Fashion...
+      WhseShpmtLine_PT."Unit Price" := SalesLine_PT."Unit Price";
+      WhseShpmtLine_PT."Line Discount %" := SalesLine_PT."Line Discount %";
+
+      // Fashion WHS...
+      IF Bin_LT.GET(WhseShpmtLine_PT."Location Code",WhseShpmtLine_PT."Bin Code") THEN
+      WhseShpmtLine_PT."Zone Code" := Bin_LT."Zone Code";
+      // ...Fashion WHS
+
+      PrepaymentAmountLCY_L := 0;
+      IF SalesLine_PT."Prepmt. Line Amount" <> 0 THEN BEGIN
+        IF SalesLine_PT."Currency Code" <> '' THEN BEGIN
+          SalesHeader_LT.GET(SalesLine_PT."Document Type",SalesLine_PT."Document No.");
+          PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                                               SalesLine_PT."Currency Code",
+                                                                               SalesLine_PT."Prepmt. Line Amount",
+                                                                               SalesHeader_LT."Currency Factor");
+        END ELSE BEGIN
+          PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
+        END;
+      END;
+      IF SalesLine_PT.Quantity <> 0 THEN BEGIN
+      // beterna CLI 19.10.2018...
+      //  WhseShpmtLine_PT.Amount := ROUND(((SalesLine_PT.Amount + SalesLine_PT."Prepmt. Line Amount") / SalesLine_PT.Quantity)
+      //                             * WhseShpmtLine_PT."Qty. Outstanding");
+      //  WhseShpmtLine_PT."Amount (LCY)" := ROUND(((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity)
+      //                                      * WhseShpmtLine_PT."Qty. Outstanding");
+      //
+      //  WhseShpmtLine_PT."Amount Qty. to Ship" := ROUND(((SalesLine_PT.Amount + SalesLine_PT."Prepmt. Line Amount")
+      //                                               / SalesLine_PT.Quantity) *
+      //                                            WhseShpmtLine_PT."Qty. to Ship");
+      //  WhseShpmtLine_PT."Amount (LCY) Qty. to Ship" := ROUND(((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L)
+      //                                                        / SalesLine_PT.Quantity) *
+      //                                                        WhseShpmtLine_PT."Qty. to Ship");
+        WhseShpmtLine_PT.Amount := ROUND((SalesLine_PT.Amount / SalesLine_PT.Quantity) * WhseShpmtLine_PT."Qty. Outstanding");
+        WhseShpmtLine_PT."Amount (LCY)" := ROUND((SalesLine_PT."Amount (LCY)" / SalesLine_PT.Quantity) * WhseShpmtLine_PT."Qty. Outstanding");
+        WhseShpmtLine_PT."Amount Qty. to Ship" := ROUND((SalesLine_PT.Amount / SalesLine_PT.Quantity) * WhseShpmtLine_PT."Qty. to Ship");
+        WhseShpmtLine_PT."Amount (LCY) Qty. to Ship" := ROUND((SalesLine_PT."Amount (LCY)" / SalesLine_PT.Quantity) * WhseShpmtLine_PT."Qty. to Ship");
+      // ...beterna CLI 19.10.2018
+      END;
+
+      WhseShpmtLine_PT."Currency Code" := SalesLine_PT."Currency Code";
+      WhseShpmtLine_PT."Latest Shipment Date" := SalesLine_PT."Latest Shipment Date";
+      WhseShpmtLine_PT."EAN-Code" := SalesLine_PT."EAN-Code";
+      WhseShpmtLine_PT."Item No. 2" := SalesLine_PT."No. 2";
+
+      // BEDAV TK 02.09.2015 Ticket 205 TKFülle Betragsfelder...
+      WhseShpmtLine_PT."Line Discount Amount" := ROUND(
+                                                   ROUND(WhseShpmtLine_PT."Qty. Outstanding" * WhseShpmtLine_PT."Unit Price") *
+                                                   WhseShpmtLine_PT."Line Discount %" / 100);
+      WhseShpmtLine_PT."Line Amount" := ROUND(WhseShpmtLine_PT."Qty. Outstanding" * WhseShpmtLine_PT."Unit Price") -
+                                          WhseShpmtLine_PT."Line Discount Amount";
+      WhseShpmtLine_PT."Gross Sales Price (LCY)" := SalesLine_PT."Gross Sales Price (LCY)";
+      IF SalesLine_PT.Quantity <> 0 THEN
+        WhseShpmtLine_PT."Inv. Discount Amount" := ROUND((SalesLine_PT."Inv. Discount Amount" / SalesLine_PT.Quantity) *
+                                                     WhseShpmtLine_PT."Qty. Outstanding");
+      WhseShpmtLine_PT."VAT Clause Code" := SalesLine_PT."VAT Clause Code";
+      WhseShpmtLine_PT."Suggested Retail Price" := SalesLine_PT."Suggested Retail Price";
+      GeneralLedgerSetup_LT.GET;
+      WhseShpmtLine_PT."Currency Code Sug. Ret. Price" := GeneralLedgerSetup_LT."LCY Code";
+      WhseShpmtLine_PT."Customer Price Group" := SalesLine_PT."Customer Price Group";
+      // ...BEDAV TK 02.09.2015
+      // ...Fashion
+    END;
+
+    PROCEDURE UpdateAmountsToShip_FN@5079205(VAR WhsShipLine_PT@5079200 : Record 7321);
+    VAR
+      SalesLine_LT@5079204 : Record 37;
+      SalesHeader_LT@5079203 : Record 36;
+      CurrencyExchangeRate_LT@5079202 : Record 330;
+      PrepaymentAmountLCY_L@5079201 : Decimal;
+    BEGIN
+      // beterna CLI 30.07.19 aus TAB 7321 Whse. Shpt. Line
+      // Fashion...
+      IF WhsShipLine_PT."Source Type" <> DATABASE::"Sales Line" THEN  // BEDAV LT 06.01.15 Sales Line statt Transfer Line
+        EXIT;
+
+      SalesLine_LT.GET(SalesLine_LT."Document Type"::Order,WhsShipLine_PT."Source No.",WhsShipLine_PT."Source Line No.");
+
+      PrepaymentAmountLCY_L := 0;
+      IF SalesLine_LT."Prepmt. Line Amount" <> 0 THEN BEGIN
+        IF SalesLine_LT."Currency Code" <> '' THEN BEGIN
+          SalesHeader_LT.GET(SalesLine_LT."Document Type",SalesLine_LT."Document No.");
+          PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WORKDATE,
+                                                                               SalesLine_LT."Currency Code",
+                                                                               SalesLine_LT."Prepmt. Line Amount",
+                                                                               SalesHeader_LT."Currency Factor");
+        END ELSE BEGIN
+          PrepaymentAmountLCY_L := SalesLine_LT."Prepmt. Line Amount";
+        END;
+      END;
+      WhsShipLine_PT."Amount Qty. to Ship" := ROUND(((SalesLine_LT.Amount + SalesLine_LT."Prepmt. Line Amount") / SalesLine_LT.Quantity)
+                                                    * WhsShipLine_PT."Qty. to Ship");
+      WhsShipLine_PT."Amount (LCY) Qty. to Ship" := ROUND(((SalesLine_LT."Amount (LCY)" + PrepaymentAmountLCY_L)
+                                                        / SalesLine_LT.Quantity)
+                                                        * WhsShipLine_PT."Qty. to Ship");
+      // ...Fashion
+    END;
+
+    PROCEDURE DeletePackageLines_FN@5079204(WhsShipLine_PT@5079200 : Record 7321);
+    VAR
+      PackageLine_LT@5079201 : Record 5079416;
+    BEGIN
+      // beterna CLI 30.07.19 aus TAB 7321 Whse. Shpt. Line
+      // Fashion...
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETCURRENTKEY("Shipment No.","Shipment Line No.");
+      PackageLine_LT.SETRANGE("Shipment No.",WhsShipLine_PT."No.");
+      PackageLine_LT.SETRANGE("Shipment Line No.",WhsShipLine_PT."Line No.");
+      IF NOT PackageLine_LT.ISEMPTY THEN
+        PackageLine_LT.DELETEALL(TRUE);
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      beterna CLI 24.07.19 Objekt angelegt
+      beterna CLI 25.07.19 Code-Isolierung
+      beterna CLI 30.07.19 Code-Isolierung: - FN-Code aus TAB7321 ausgelagert
+                                                  - BEDAV LT 06.01.15 UpdateAmountsToShip_FN nur bei Auftrag
+                                                  - BEDAV TK 02.09.2015 Ticket 205 TKFülle Betragsfelder
+                                                  - beterna CLI 19.10.2018 - #1210 Berechnung Betrag auf WA-Zeile in Fkt. "FillWhseShpmtLineFields_FN" angepasst
+    }
+    END.
+  }
+}
+

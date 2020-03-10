@@ -1,0 +1,36 @@
+﻿OBJECT Codeunit 5407637 T_90_BOMComponent_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.08.19;
+    Time=12:51:37;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,90,OnBeforeCopyFromItem)]
+    LOCAL PROCEDURE OnBeforeCopyFromItem@5079200(VAR BOMComponent@5079200 : Record 90;xBOMComponent@5079201 : Record 90;Item@5079202 : Record 27;CallingFieldNo@5079203 : Integer);
+    VAR
+      BOMComponentFunctions_LC@5079204 : Codeunit 5138710;
+    BEGIN
+      // beterna KWE 08.08.2019
+      // Setzt die BOM Component No2
+      // Übernommen aus TAB90 CopyFromItem().
+      BOMComponentFunctions_LC.SetBOMComponent_FN(BOMComponent,Item);
+    END;
+
+    BEGIN
+    {
+      beterna KWE 08.08.2019
+    }
+    END.
+  }
+}
+

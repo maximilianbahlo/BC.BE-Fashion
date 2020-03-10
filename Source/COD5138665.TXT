@@ -1,0 +1,75 @@
+﻿OBJECT Codeunit 5138665 Whse.-Post Rec. + Print Fun.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=14:21:36;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE WhsePostReceiptPrint_FN@5079200(VAR WhseReceiptLine_PT@5079201 : Record 7317;VAR IsHandled_P@5079200 : Boolean);
+    VAR
+      WhsePostReceiptFN_LC@5079209 : Codeunit 5138666;
+      WarehouseReceiptHeader_LT@5079203 : Record 7316;
+      WhseActivHeader_LT@5079211 : Record 5766;
+      Selection_L@5079206 : Integer;
+      PrintedDocuments_L@5079210 : Integer;
+      Ship_L@5079205 : Boolean;
+      CreateInvoice_L@5079204 : Boolean;
+      Text001_L@5079202 : TextConst 'DEU=&Liefern,Liefern &und Rechnung errichten;ENU=&Ship,Ship &and Create Invoice';
+      Text001@5079208 : TextConst 'DEU=Anz. gedruckter Einlagerungsaktivitäten: %1.;ENU=Number of put-away activities printed: %1.';
+      Text000@5079207 : TextConst 'DEU=Möchten Sie den Wareneingang buchen und drucken?;ENU=Do you want to post and print the receipt?';
+    BEGIN
+      // beterna SKe 17.05.2019
+      // Wareneingang buchen und drucken. Ersetzt COD5762 Whse.-Post Receipt + Print
+      IsHandled_P := TRUE;
+
+      WITH WhseReceiptLine_PT DO BEGIN
+        IF FIND THEN BEGIN
+          WarehouseReceiptHeader_LT.GET("No.");
+          IF (WarehouseReceiptHeader_LT."Source Type" <> DATABASE::"Advice Line") AND
+             (WarehouseReceiptHeader_LT."Source Type" <>  DATABASE::"Transfer Line")
+          THEN BEGIN
+            Selection_L := STRMENU(Text001_L,1);
+          END ELSE BEGIN
+            IF NOT CONFIRM(Text000,FALSE) THEN
+              EXIT;
+            Selection_L := 1;
+          END;
+
+          IF Selection_L = 0 THEN
+            EXIT;
+          Ship_L := Selection_L IN [1,2];
+          CreateInvoice_L := Selection_L IN [2];
+        END; //Fashion IC
+        WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
+        WhsePostReceiptFN_LC.RUN(WhseReceiptLine_PT);
+        WhsePostReceiptFN_LC.GetResultMessage;
+
+        PrintedDocuments_L := 0;
+        IF WhsePostReceiptFN_LC.GetFirstPutAwayDocument(WhseActivHeader_LT) THEN BEGIN
+          COMMIT;
+          REPEAT
+            WhseActivHeader_LT.SETRECFILTER;
+            REPORT.RUN(REPORT::"Put-away List",FALSE,FALSE,WhseActivHeader_LT);
+            PrintedDocuments_L := PrintedDocuments_L + 1;
+          UNTIL NOT WhsePostReceiptFN_LC.GetNextPutAwayDocument(WhseActivHeader_LT);
+          MESSAGE(Text001,PrintedDocuments_L);
+        END;
+        CLEAR(WhsePostReceiptFN_LC);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

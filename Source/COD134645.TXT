@@ -1,0 +1,341 @@
+﻿OBJECT Codeunit 134645 Option Lookup Buffer Test
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Option Lookup]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      LibraryUtility@1004 : Codeunit 131000;
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryApplicationArea@1006 : Codeunit 131102;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      InvalidTypeErr@1007 : TextConst 'ENU=is not a valid type for this document';
+
+    [Test]
+    PROCEDURE FillOptionBufferForSalesTest@2();
+    VAR
+      TempOptionLookupBuffer@1000 : TEMPORARY Record 1670;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      // [SCENARIO] Fill OptionLookupBuffer with values for Sales
+      Initialize;
+
+      // [GIVEN] Empty Option Lookup Buffer table
+      // [WHEN] FillBuffer is called for LookupType::Sales
+      TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Sales);
+
+      // [THEN] Buffer table is filled
+      Assert.RecordCount(TempOptionLookupBuffer,6);
+
+      // [THEN] Buffer table has entry for 'Comment'
+      TempOptionLookupBuffer.GET(SalesLine.FormatType);
+
+      // [THEN] Buffer table has entry for 'G/L Account'
+      TempOptionLookupBuffer.GET(FORMAT(SalesLine.Type::"G/L Account"));
+
+      // [THEN] Buffer table has entry for 'Inventory'
+      TempOptionLookupBuffer.GET(FORMAT(SalesLine.Type::Item));
+    END;
+
+    [Test]
+    PROCEDURE FillOptionBufferForPurchaseTest@7();
+    VAR
+      TempOptionLookupBuffer@1000 : TEMPORARY Record 1670;
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      // [SCENARIO] Fill OptionLookupBuffer with values for Purchase
+      Initialize;
+
+      // [GIVEN] Empty Option Lookup Buffer table
+      // [WHEN] FillBuffer is called for LookupType::Purchase
+      TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Purchases);
+
+      // [THEN] Buffer table is filled
+      Assert.RecordCount(TempOptionLookupBuffer,5);
+
+      // [THEN] Buffer table has entry for 'Comment'
+      TempOptionLookupBuffer.GET(PurchaseLine.FormatType);
+
+      // [THEN] Buffer table has entry for 'G/L Account'
+      TempOptionLookupBuffer.GET(FORMAT(PurchaseLine.Type::"G/L Account"));
+
+      // [THEN] Buffer table has entry for 'Inventory'
+      TempOptionLookupBuffer.GET(FORMAT(PurchaseLine.Type::Item));
+    END;
+
+    [Test]
+    PROCEDURE AutoCompleteOptionTest@4();
+    VAR
+      TempReferenceOptionLookupBuffer@1003 : TEMPORARY Record 1670;
+      TempOptionLookupBuffer@1000 : TEMPORARY Record 1670;
+      InputText@1002 : Text[20];
+      ExpectedText@1004 : Text[30];
+    BEGIN
+      // [SCENARIO] Autocompleting a partial Option Caption
+
+      // [GIVEN] A reference list of options
+      TempReferenceOptionLookupBuffer.FillBuffer(TempReferenceOptionLookupBuffer."Lookup Type"::Purchases);
+      TempReferenceOptionLookupBuffer.FINDSET;
+
+      REPEAT
+        // [WHEN] Trying to autocomplete an incomplete option
+        ExpectedText := TempReferenceOptionLookupBuffer."Option Caption";
+        InputText := COPYSTR(ExpectedText,1,STRLEN(ExpectedText) - 1);
+        TempOptionLookupBuffer.AutoCompleteOption(InputText,TempOptionLookupBuffer."Lookup Type"::Purchases);
+
+        // [THEN] The correct option is returned
+        Assert.AreEqual(ExpectedText,InputText,'AutoCompleteOption returned incorrect value');
+      UNTIL TempReferenceOptionLookupBuffer.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE ValidateOptionTest@3();
+    VAR
+      TempReferenceOptionLookupBuffer@1004 : TEMPORARY Record 1670;
+      TempOptionLookupBuffer@1003 : TEMPORARY Record 1670;
+    BEGIN
+      // [SCENARIO] Validating an Option Caption
+
+      // [GIVEN] A reference list of options
+      TempReferenceOptionLookupBuffer.FillBuffer(TempReferenceOptionLookupBuffer."Lookup Type"::Purchases);
+      TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Purchases);
+      TempReferenceOptionLookupBuffer.FINDSET;
+
+      REPEAT
+        // [WHEN] Trying to validate an existing option
+        // [THEN] No error is thrown
+        TempOptionLookupBuffer.ValidateOption(TempReferenceOptionLookupBuffer."Option Caption");
+      UNTIL TempReferenceOptionLookupBuffer.NEXT = 0;
+
+      // [WHEN] Trying to validate an invalid option
+      ASSERTERROR TempOptionLookupBuffer.ValidateOption(LibraryUtility.GenerateGUID);
+      // [THEN] An error is thrown
+      Assert.ExpectedError(InvalidTypeErr);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceTypeFieldVisibilityNonSaaS@1();
+    VAR
+      SalesInvoice@1000 : TestPage 43;
+    BEGIN
+      // [SCENARIO] Show Type field in OnPrem environment
+      Initialize;
+
+      // [GIVEN] An OnPrem environment
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+
+      // [WHEN] Opening a new Sales Invoice
+      SalesInvoice.OPENNEW;
+
+      // [THEN] The Type field is visible and the Subtype field is not
+      Assert.IsTrue(SalesInvoice.SalesLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsFalse(SalesInvoice.SalesLines.FilteredTypeField.VISIBLE,'Subtype field should not be visible for OnPrem');
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceTypeFieldVisibilitySaaS@16();
+    VAR
+      SalesInvoice@1000 : TestPage 43;
+    BEGIN
+      // [SCENARIO] Show the Subtype field in SaaS environment
+      Initialize;
+
+      // [GIVEN] A SaaS environment
+
+      // [WHEN] Opening a new Sales Invoice
+      SalesInvoice.OPENNEW;
+
+      // [THEN] The Subtype field is visible and the type field is not
+      ASSERTERROR SalesInvoice.SalesLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      Assert.IsTrue(SalesInvoice.SalesLines.FilteredTypeField.VISIBLE,'Subtype field should be visible for OnPrem');
+    END;
+
+    [Test]
+    [HandlerFunctions(OptionLookupListModalHandler)]
+    PROCEDURE SalesInvoiceSubtypeLookupTryAllOptions@18();
+    VAR
+      TempOptionLookupBuffer@1001 : TEMPORARY Record 1670;
+      SalesInvoice@1000 : TestPage 43;
+    BEGIN
+      // [SCENARIO] The lookup on Subtype contains the expected values for Sales Invoice and all values can be selected.
+      Initialize;
+
+      // [GIVEN] A Sales Invoice
+      SalesInvoice.OPENNEW;
+
+      TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Sales);
+      TempOptionLookupBuffer.FINDSET;
+      REPEAT
+        // [WHEN] Opening the Subtype lookup and selecting service
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Lookup Type");
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Option Caption");
+        SalesInvoice.SalesLines.FilteredTypeField.LOOKUP;
+
+        // [THEN] The Subtype is set to service
+        SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(TempOptionLookupBuffer."Option Caption");
+      UNTIL TempOptionLookupBuffer.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceSubtypeAutoComplete@36();
+    VAR
+      SalesLine@1002 : Record 37;
+      SalesInvoice@1000 : TestPage 43;
+    BEGIN
+      // [SCENARIO] A partial Subtype is entered into the Subtype field triggers autocomplete
+      Initialize;
+
+      // [GIVEN] A Sales Invoice
+      SalesInvoice.OPENNEW;
+
+      // [WHEN] Setting the Subtype on the Sales Line to ac
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(SalesLine.Type::"G/L Account"),1,2));
+      // [THEN] The Subtype is set to G/L Account
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::"G/L Account"));
+
+      // [WHEN] Setting the Subtype on the Sales Line to it
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(SalesLine.Type::Item),1,2));
+      // [THEN] The Subtype is set to Item
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Setting the Subtype on the Sales Line to fi
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(SalesLine.Type::"Fixed Asset"),1,2));
+      // [THEN] The Subtype is set to Fixed Asset
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::"Fixed Asset"));
+
+      // [WHEN] Setting the Subtype on the Sales Line to re
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(SalesLine.Type::Resource),1,2));
+      // [THEN] The Subtype is set to Resource
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Resource));
+
+      // [WHEN] Setting the Subtype on the Sales Line to co
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(SalesLine.FormatType,1,2));
+      // [THEN] The Subtype is set to Comment
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(SalesLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceSubtypeBlank@115();
+    VAR
+      SalesLine@1001 : Record 37;
+      SalesInvoice@1000 : TestPage 43;
+    BEGIN
+      // [SCENARIO] A blank Subtype is entered into the Subtype field stays blank
+      Initialize;
+
+      // [GIVEN] A Sales Invoice
+      SalesInvoice.OPENNEW;
+
+      // [WHEN] Setting the Subtype on the Sales Line to ' '
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE(' ');
+      // [THEN] The Subtype is set to Blank
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(SalesLine.FormatType);
+
+      // [WHEN] Setting the Subtype on the Sales Line to ''
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE('');
+      // [THEN] The Subtype is set to Blank
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(SalesLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceDisallowedSubtypes@45();
+    VAR
+      SalesLine@1002 : Record 37;
+      SalesInvoice@1000 : TestPage 43;
+    BEGIN
+      // [SCENARIO] When invalid values are entered into Subtype, Item Subtype is set
+      Initialize;
+
+      // [GIVEN] A Sales Invoice
+      SalesInvoice.OPENNEW;
+
+      // [WHEN] Setting the Subtype to Fixed Asset on the Sales Line
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE('AAA');
+      // [THEN] An Item Subtype has been set
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Setting the Subtype to Resource on the Sales Line
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE('123ZZZ');
+      // [THEN] An Item Subtype has been set
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Setting the Subtype to a random value on the Sales Line
+      SalesInvoice.SalesLines.FilteredTypeField.SETVALUE(LibraryUtility.GenerateGUID);
+      // [THEN] An Item Subtype has been set
+      SalesInvoice.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceTypeFieldEditability@5();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesInvoice@1000 : TestPage 43;
+    BEGIN
+      // [SCENARIO] In View mode the field is not editable
+      Initialize;
+
+      // [GIVEN] A SaaS environment and a Sales Invoice
+      LibrarySales.CreateSalesInvoice(SalesHeader);
+
+      // [WHEN] Opening a Sales Invoice in EDIT
+      SalesInvoice.OPENEDIT;
+      SalesInvoice.GOTORECORD(SalesHeader);
+
+      // [THEN] The Subtype field is editable
+      Assert.IsTrue(SalesInvoice.SalesLines.FilteredTypeField.EDITABLE,'Subtype field should be editable');
+
+      // [WHEN] Switching to VIEW
+      SalesInvoice.VIEW.INVOKE;
+
+      // [THEN] The Subtype field is NOT editable
+      Assert.IsFalse(SalesInvoice.SalesLines.FilteredTypeField.EDITABLE,'Subtype field should NOT be editable');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE OptionLookupListModalHandler@23(VAR OptionLookupList@1000 : TestPage 1670);
+    VAR
+      TempOptionLookupBuffer@1001 : TEMPORARY Record 1670;
+    BEGIN
+      TempOptionLookupBuffer.FillBuffer(LibraryVariableStorage.DequeueInteger);
+      TempOptionLookupBuffer.FINDSET;
+      REPEAT
+        OptionLookupList.GOTOKEY(TempOptionLookupBuffer."Option Caption");
+      UNTIL TempOptionLookupBuffer.NEXT = 0;
+
+      OptionLookupList.GOTOKEY(LibraryVariableStorage.DequeueText);
+      OptionLookupList.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE Initialize@10();
+    VAR
+      ExperienceTierSetup@1001 : Record 9176;
+      ApplicationAreaMgmtFacade@1000 : Codeunit 9179;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Option Lookup Buffer Test");
+      ExperienceTierSetup.DELETEALL;
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(ExperienceTierSetup.FIELDCAPTION(Essential));
+      LibraryVariableStorage.Clear;
+      LibrarySales.DisableWarningOnCloseUnpostedDoc;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

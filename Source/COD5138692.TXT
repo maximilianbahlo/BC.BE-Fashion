@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5138692 Whse.Jnl.-Register+Print Fcts.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.07.19;
+    Time=10:27:58;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetCommit@5079200();
+    BEGIN
+      // beterna KWE 22.07.2019
+      // Commit nach RegisterBatch setzen
+      // Ursprünglich aus COD7309 "Whse. Jnl.-Register+Print" Code()
+      COMMIT; //BEDAV TK 16.10.2016 Ticket 559
+    END;
+
+    BEGIN
+    {
+      beterna KWE 22.07.2019 - angelegt
+    }
+    END.
+  }
+}
+

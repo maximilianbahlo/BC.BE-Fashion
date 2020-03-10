@@ -1,0 +1,83 @@
+﻿OBJECT Codeunit 5138696 Phys. Invt. Rec.-Reopen Fct.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.07.19;
+    Time=11:38:33;
+    Version List=FN14.00,INV;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE UpdatePhysInventoryManagement@5079202(PhysInvtRecordHeader_PT@5079200 : Record 5877);
+    VAR
+      PhysInventoryManagement_LT@5079203 : Record 5407531;
+      PhysInventoryOrderHeader_LT@5079202 : Record 5875;
+      PhysInvtRecordingHeader_LT@5079201 : Record 5877;
+    BEGIN
+      // beterna SKe 19.07.2019
+      // Inventurterminverwaltung aktualisieren, wenn alle Inventurerfassungen abgeschlossen sind
+      WITH PhysInvtRecordHeader_PT DO BEGIN
+        IF PhysInventoryOrderHeader_LT.GET("Order No.") AND
+           PhysInventoryOrderHeader_LT."Created by Phys. Inv. Mgt."
+        THEN BEGIN
+          PhysInvtRecordingHeader_LT.RESET;
+          PhysInvtRecordingHeader_LT.SETRANGE("Order No.","Order No.");
+          PhysInvtRecordingHeader_LT.SETFILTER(Status,'<>%1',PhysInvtRecordingHeader_LT.Status::Finished);
+
+
+          PhysInventoryManagement_LT.RESET;
+          PhysInventoryManagement_LT.SETRANGE("Document No.","Order No.");
+          IF PhysInventoryManagement_LT.FINDFIRST THEN BEGIN
+            PhysInventoryManagement_LT."POS Data imported" := PhysInvtRecordingHeader_LT.ISEMPTY;
+            PhysInventoryManagement_LT.MODIFY;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInPhysInvtOrderLine@5079200(VAR PhysInvtOrderLine_PT@5079200 : Record 5876);
+    BEGIN
+      // beterna SKe 19.07.2019
+      // FN Felder füllen
+      // Neuberechnung der Inventurdifferenzen
+      IF PhysInvtOrderLine_PT."Qty. Recorded (Base)" - PhysInvtOrderLine_PT."Qty. Expected (Base)" >= 0 THEN BEGIN
+        PhysInvtOrderLine_PT."Entry Type" := PhysInvtOrderLine_PT."Entry Type"::"Positive Adjmt.";
+        PhysInvtOrderLine_PT."Quantity (Base)" :=
+          PhysInvtOrderLine_PT."Qty. Recorded (Base)" - PhysInvtOrderLine_PT."Qty. Expected (Base)";
+        PhysInvtOrderLine_PT."Without Difference" := PhysInvtOrderLine_PT."Quantity (Base)" = 0;
+      END ELSE BEGIN
+        PhysInvtOrderLine_PT."Entry Type" := PhysInvtOrderLine_PT."Entry Type"::"Negative Adjmt.";
+        PhysInvtOrderLine_PT."Quantity (Base)" :=
+          PhysInvtOrderLine_PT."Qty. Expected (Base)" - PhysInvtOrderLine_PT."Qty. Recorded (Base)";
+      END;
+
+      IF NOT PhysInvtOrderLine_PT."Use Item Tracking" AND (PhysInvtOrderLine_PT."On Recording Lines") THEN BEGIN
+        IF PhysInvtOrderLine_PT."Entry Type" = PhysInvtOrderLine_PT."Entry Type"::"Positive Adjmt." THEN BEGIN
+          PhysInvtOrderLine_PT."Pos. Qty. (Base)" := PhysInvtOrderLine_PT."Quantity (Base)";
+          PhysInvtOrderLine_PT."Neg. Qty. (Base)" := 0;   // Fashion
+        END ELSE
+          BEGIN
+            PhysInvtOrderLine_PT."Pos. Qty. (Base)" := 0;   // Fashion
+            PhysInvtOrderLine_PT."Neg. Qty. (Base)" := PhysInvtOrderLine_PT."Quantity (Base)";
+          END;
+      END ELSE BEGIN
+          PhysInvtOrderLine_PT."Pos. Qty. (Base)" := 0;
+          PhysInvtOrderLine_PT."Neg. Qty. (Base)" := 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 19.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

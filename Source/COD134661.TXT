@@ -1,0 +1,40 @@
+﻿OBJECT Codeunit 134661 Save Data Exch. Blob Sample
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    TableNo=1220;
+    OnRun=VAR
+            TempBlob@1001 : Record 99008535;
+            FileMgt@1000 : Codeunit 419;
+            Filename@1002 : Text;
+          BEGIN
+            CALCFIELDS("File Content");
+            IF NOT "File Content".HASVALUE THEN
+              ERROR(ExternalContentErr,FIELDCAPTION("File Content"));
+
+            TempBlob.Blob := "File Content";
+            Filename := FileMgt.ServerTempFileName('txt');
+            FileMgt.BLOBExportToServerFile(TempBlob,Filename);
+
+            FIND;
+            "File Name" := COPYSTR(Filename,1,MAXSTRLEN("File Name"));
+            MODIFY;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ExternalContentErr@1000 : TextConst 'ENU=%1 is empty.';
+
+    BEGIN
+    END.
+  }
+}
+

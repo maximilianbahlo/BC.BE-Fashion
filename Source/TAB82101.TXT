@@ -1,0 +1,96 @@
+﻿OBJECT Table 82101 Scouring Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.13;
+    Time=15:48:13;
+    Version List=Scouring;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code10        ;TableRelation="Scouring Header" }
+    { 2   ;   ;Company             ;Text30        ;TableRelation=Company.Name }
+    { 3   ;   ;Table No.           ;Integer       ;TableRelation="Table Information"."Table No.";
+                                                   OnValidate=BEGIN
+                                                                IF TableInformation_GT.GET(Company,"Table No.") THEN BEGIN
+                                                                  Entries :=TableInformation_GT."No. of Records";
+                                                                  "Calculation Date":=WORKDATE;
+                                                                  "Calcualtion Time":=TIME;
+                                                                  "Table name" :=TableInformation_GT."Table Name";
+                                                                //AD 11.02.10
+                                                                //statt  IF Obj_GT.GET(Obj_GT.Type::Table,TableInformation_GT."Company Name",TableInformation_GT."Table No.") THEN BEGIN
+                                                                  IF Obj_GT.GET(Obj_GT.Type::Table,'',TableInformation_GT."Table No.") THEN BEGIN
+
+                                                                    Obj_GT.CALCFIELDS(Obj_GT.Caption);
+                                                                    Caption := Obj_GT.Caption;
+                                                                    "Versions List" := Obj_GT."Version List";
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              IF Company <> '' THEN
+                                                                TableInformation_GT.SETFILTER(TableInformation_GT."Company Name",'%1|%2','',Company)
+                                                              ELSE
+                                                                TableInformation_GT.SETRANGE(TableInformation_GT."Company Name");
+                                                              IF PAGE.RUNMODAL(PAGE::"Scouring Object List",TableInformation_GT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Table No.",TableInformation_GT."Table No.");
+                                                              END;
+                                                            END;
+                                                             }
+    { 4   ;   ;Table name          ;Text30        ;OnValidate=BEGIN
+                                                                IF Company <> '' THEN
+                                                                  TableInformation_GT.SETFILTER(TableInformation_GT."Company Name",'%1|%2','',Company)
+                                                                ELSE
+                                                                  TableInformation_GT.SETRANGE(TableInformation_GT."Company Name");
+                                                                TableInformation_GT.SETRANGE(TableInformation_GT."Table Name","Table name");
+                                                                IF TableInformation_GT.FIND('-') THEN BEGIN
+                                                                  "Table No." := TableInformation_GT."Table No.";
+                                                                  Entries := TableInformation_GT."No. of Records";
+                                                                  "Calculation Date":=WORKDATE;
+                                                                  "Calcualtion Time":=TIME;
+                                                                //AD 11.02.10
+                                                                //statt IF Obj_GT.GET(Obj_GT.Type::Table,TableInformation_GT."Company Name",TableInformation_GT."Table No.") THEN BEGIN
+                                                                  IF Obj_GT.GET(Obj_GT.Type::Table,'',TableInformation_GT."Table No.") THEN BEGIN
+                                                                    Obj_GT.CALCFIELDS(Obj_GT.Caption);
+                                                                    Caption := Obj_GT.Caption;
+                                                                    "Versions List" := Obj_GT."Version List";
+                                                                  END;
+                                                                END;
+                                                              END;
+                                                               }
+    { 5   ;   ;Entries             ;Integer       ;Editable=No }
+    { 6   ;   ;Calculation Date    ;Date          ;Editable=No }
+    { 7   ;   ;Calcualtion Time    ;Time          ;Editable=No }
+    { 8   ;   ;to delete           ;Boolean        }
+    { 9   ;   ;use trigger         ;Boolean        }
+    { 10  ;   ;all companies       ;Boolean        }
+    { 11  ;   ;Caption             ;Text100       ;Editable=No }
+    { 12  ;   ;Versions List       ;Text100       ;Editable=No }
+    { 100 ;   ;Line No.            ;Integer        }
+    { 101 ;   ;Check               ;Boolean        }
+    { 102 ;   ;New Version         ;Boolean        }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Document No.,Table No.                   }
+    {    ;to delete                                }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TableInformation_GT@1117300001 : Record 2000000028;
+      Obj_GT@1140000 : Record 2000000001;
+
+    BEGIN
+    END.
+  }
+}
+

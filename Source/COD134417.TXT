@@ -1,0 +1,2216 @@
+﻿OBJECT Codeunit 134417 ERM Delete Documents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.30.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1007 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      ArchiveManagement@1006 : Codeunit 5063;
+      LibraryInventory@1002 : Codeunit 132201;
+      LibraryUtility@1009 : Codeunit 131000;
+      LibraryPurchase@1004 : Codeunit 130512;
+      LibrarySales@1003 : Codeunit 130509;
+      LibraryERM@1005 : Codeunit 131300;
+      LibraryRandom@1000 : Codeunit 130440;
+      LibraryService@1012 : Codeunit 131902;
+      LibrarySetupStorage@1013 : Codeunit 131009;
+      LibraryVariableStorage@1017 : Codeunit 131004;
+      isInitialized@1001 : Boolean;
+      ValidationErr@1008 : TextConst 'ENU=The expected and actual values are equal.';
+      SalesDocDeletionErr@1010 : TextConst 'ENU=You cannot delete posted sales documents that are posted after %1.';
+      PurchDocDeletionErr@1011 : TextConst 'ENU=You cannot delete posted purchase documents that are posted after %1.';
+      DocumentStillExistsErr@1014 : TextConst '@@@={Locked};ENU=The document still exists';
+      TestFieldErr@1015 : TextConst 'ENU=%1 must have a value in %2';
+      TestFieldCodeErr@1016 : TextConst 'ENU=TestField';
+      DocumentsDeletedMsg@1018 : TextConst 'ENU=%1 archived versions deleted.';
+      CannotDeleteSalesOrderLineErr@1019 : TextConst 'ENU=You cannot delete the order line because it is associated with purchase order %1 line %2';
+
+    [Test]
+    PROCEDURE ReleaseAndArchivePurchaseQuote@4();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      PurchaseLine@1001 : Record 39;
+      PurchaseHeaderArchive@1002 : Record 5109;
+      NoOfArchivedVerAfterRelease@1003 : Integer;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Check the functionality of Purchase Quote Archive.
+
+      // [GIVEN] Create Purchase Quote.
+      Initialize;
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Quote);
+
+      // [WHEN] Release and Archive Purchase Quote.
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      PurchaseHeader.CALCFIELDS("No. of Archived Versions");
+      NoOfArchivedVerAfterRelease := PurchaseHeader."No. of Archived Versions";
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+
+      // [THEN] Verify Archived Version in Purchase Header Archive.
+      FindPurchaseHeaderArchive(PurchaseHeaderArchive,PurchaseHeaderArchive."Document Type"::Quote,PurchaseHeader."No.");
+      Assert.AreEqual(0,NoOfArchivedVerAfterRelease,ValidationErr);  // Value important for verification.
+    END;
+
+    [Test]
+    PROCEDURE MakeOrderFromPurchaseQuote@3();
+    VAR
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Check the functionality of Purchase Quote while making it into Order.
+
+      // [GIVEN] Create Purchase Quote.
+      Initialize;
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Quote);
+
+      // [WHEN] Release and Archive Purchase Quote and finally making an Order of it.
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Quote to Order",PurchaseHeader);
+
+      // [THEN] Verify Item Number,Quantity,Type and Unit of Measure Code in Purchase Quote Archive.
+      VerifyPurchaseLineArchive(PurchaseLine,PurchaseHeader."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE ArchiveAndDeletePurchaseQuote@10();
+    VAR
+      PurchaseHeaderArchive@1003 : Record 5109;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Test deletion of Archived version for a Purchase Quote that has been archived, released and converted to a Purchase Order.
+
+      // [GIVEN] Create Purchase Quote.
+      Initialize;
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Quote);
+
+      // [WHEN] Release and Archive Purchase Quote and finally making an Order of it and deleting Archived version of
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Quote to Order",PurchaseHeader);
+      RunDeletePurchaseQuoteVersion(PurchaseHeader."No.");
+
+      // [THEN] Verify whether Line exist in Purchase Header Archive or not.
+      ASSERTERROR FindPurchaseHeaderArchive(PurchaseHeaderArchive,PurchaseHeaderArchive."Document Type"::Quote,PurchaseHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE ReleaseAndArchivePurchaseOrder@14();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1000 : Record 39;
+      PurchaseHeaderArchive@1003 : Record 5109;
+      NoOfArchivedVerAfterRelease@1002 : Integer;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Check the functionality of Purchase Order Archive.
+
+      // [GIVEN] Create Purchase Order.
+      Initialize;
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order);
+
+      // [WHEN] Release and Archive Purchase Order.
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      PurchaseHeader.CALCFIELDS("No. of Archived Versions");
+      NoOfArchivedVerAfterRelease := PurchaseHeader."No. of Archived Versions";
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+
+      // [THEN] Verify Archived Version in Purchase Header Archive.
+      FindPurchaseHeaderArchive(PurchaseHeaderArchive,PurchaseHeaderArchive."Document Type"::Order,PurchaseHeader."No.");
+      Assert.AreEqual(0,NoOfArchivedVerAfterRelease,ValidationErr);  // Value important for verification.
+    END;
+
+    [Test]
+    PROCEDURE CreateAndPostPurchaseOrder@13();
+    VAR
+      PurchaseHeader@1005 : Record 38;
+      PurchaseLine@1004 : Record 39;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Check the functionality of Purchase Order Archive while posting an Order.
+
+      // [GIVEN] Create Purchase Order.
+      Initialize;
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order);
+
+      // [WHEN] Release and Archive Purchase Order and finally posting it.
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] Verify Item Number,Quantity,Type and Unit of Measure Code in Purchase Order.
+      VerifyPurchaseLineArchive(PurchaseLine,PurchaseHeader."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE DeleteArchivePurchaseOrder@12();
+    VAR
+      PurchaseHeaderArchive@1004 : Record 5109;
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Test deletion of Archived version for a Purchase Order that has been archived, released and Posted.
+
+      // [GIVEN] Create Purchase Order.
+      Initialize;
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order);
+
+      // [WHEN] Release and Archive Purchase Order and posting it while deleting Archived version of Purchase Order.
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      RunDeletePurchaseOrderVersion(PurchaseHeader."No.");
+
+      // [THEN] Verify whether Line exist in Purchase Header Archive or not.
+      ASSERTERROR FindPurchaseHeaderArchive(PurchaseHeaderArchive,PurchaseHeaderArchive."Document Type"::Order,PurchaseHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE ReleaseAndArchiveSalesQuote@8();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesHeaderArchive@1004 : Record 5107;
+      OldStockOutWarning@1000 : Boolean;
+      NoOfArchivedVerAfterRelease@1005 : Integer;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Check the functionality of Sales Quote Archive.
+
+      // [GIVEN] Create Sales Quote.
+      Initialize;
+      OldStockOutWarning := UpdateStockOutWarning(FALSE);
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Quote);
+
+      // [WHEN] Release and Archive Sales Quote.
+      ReleaseAndArchiveSalesDoc(SalesHeader,NoOfArchivedVerAfterRelease);
+
+      // [THEN] Verify Archived Version in Sales Header Archive.
+      FindSalesHeaderArchive(SalesHeaderArchive,SalesHeaderArchive."Document Type"::Quote,SalesHeader."No.");
+      Assert.AreEqual(0,NoOfArchivedVerAfterRelease,ValidationErr);  // Value important for verification.
+
+      // 4.Tear Down: Set Stockout Warning to original state.
+      UpdateStockOutWarning(OldStockOutWarning);
+    END;
+
+    [Test]
+    PROCEDURE MakeOrderFromSalesQuote@7();
+    VAR
+      SalesHeader@1008 : Record 36;
+      SalesLine@1007 : Record 37;
+      OldStockOutWarning@1002 : Boolean;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Check the functionality of Sales Quote Archive while making it into Order.
+
+      // [GIVEN] Create Sales Quote.
+      Initialize;
+      OldStockOutWarning := UpdateStockOutWarning(FALSE);
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Quote);
+
+      // [WHEN] Release and Archive Sales Quote and finally making an Order of it.
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+      CODEUNIT.RUN(CODEUNIT::"Sales-Quote to Order",SalesHeader);
+
+      // [THEN] Verify Item Number,Quantity,Type and Unit of Measure Code in Sales Quote.
+      VerifySalesLineArchive(SalesLine,SalesHeader."No.");
+
+      // 4.Tear Down: Set Stockout Warning to original state.
+      UpdateStockOutWarning(OldStockOutWarning);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE ArchiveAndDeleteSalesQuote@6();
+    VAR
+      SalesHeader@1003 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesHeaderArchive@1002 : Record 5107;
+      OldStockOutWarning@1005 : Boolean;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Test deletion of Archived version for a Sales Quote that has been archived, released and converted to a Sales Order.
+
+      // [GIVEN] Create Sales Quote.
+      Initialize;
+      OldStockOutWarning := UpdateStockOutWarning(FALSE);
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Quote);
+
+      // [WHEN] Release and Archive Sales Quote and finally making an Order of it while deleting Archived Sales Quote.
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+      CODEUNIT.RUN(CODEUNIT::"Sales-Quote to Order",SalesHeader);
+      RunDeleteSalesQuoteVersion(SalesHeader."No.");
+
+      // [THEN] Verify whether Line exist in Sales Header Archive or not.
+      ASSERTERROR FindSalesHeaderArchive(SalesHeaderArchive,SalesHeaderArchive."Document Type"::Quote,SalesHeader."No.");
+
+      // 4.Tear Down: Set Stockout Warning to original state.
+      UpdateStockOutWarning(OldStockOutWarning);
+    END;
+
+    [Test]
+    PROCEDURE ReleaseAndArchiveSalesOrder@20();
+    VAR
+      SalesHeader@1003 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesHeaderArchive@1002 : Record 5107;
+      OldStockOutWarning@1000 : Boolean;
+      NoOfArchivedVerAfterRelease@1005 : Integer;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Check the functionality of Sales Order Archive.
+
+      // [GIVEN] Create Sales Order.
+      Initialize;
+      OldStockOutWarning := UpdateStockOutWarning(FALSE);
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order);
+
+      // [WHEN] Release and Archive Sales Order.
+      ReleaseAndArchiveSalesDoc(SalesHeader,NoOfArchivedVerAfterRelease);
+
+      // [THEN] Verify Archived Version in Sales Header Archive.
+      FindSalesHeaderArchive(SalesHeaderArchive,SalesHeaderArchive."Document Type"::Order,SalesHeader."No.");
+      Assert.AreEqual(0,NoOfArchivedVerAfterRelease,ValidationErr);  // Value important for verification.
+
+      // 4.Tear Down: Set Stockout Warning to original state.
+      UpdateStockOutWarning(OldStockOutWarning);
+    END;
+
+    [Test]
+    PROCEDURE CreateAndPostSalesOrder@19();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      OldStockOutWarning@1002 : Boolean;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Check the functionality of Sales Order Archive while posting an Order.
+
+      // [GIVEN] Create Sales Order.
+      Initialize;
+      OldStockOutWarning := UpdateStockOutWarning(FALSE);
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order);
+
+      // [WHEN] Release and Archive Sales Order and finally posting it.
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] Verify Item Number,Quantity,Type and Unit of Measure Code in Sales Order Archive.
+      VerifySalesLineArchive(SalesLine,SalesHeader."No.");
+
+      // 4.Tear Down: Set Stockout Warning to original state.
+      UpdateStockOutWarning(OldStockOutWarning);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE DeleteArchiveSalesOrder@17();
+    VAR
+      SalesHeader@1004 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesHeaderArchive@1000 : Record 5107;
+      OldStockOutWarning@1003 : Boolean;
+    BEGIN
+      // [FEATURE] [Document Archive]
+      // [SCENARIO] Test deletion of Archived version for a Sales Order that has been archived, released and Posted.
+
+      // [GIVEN] Create Sales Order.
+      Initialize;
+      OldStockOutWarning := UpdateStockOutWarning(FALSE);
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order);
+
+      // [WHEN] Release and Archive Sales Order and posting it while deleting the Archived version of same.
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      RunDeleteSalesOrderVersion(SalesHeader."No.");
+
+      // [THEN]  Verify whether Line exist in Sales Header Archive or not.
+      ASSERTERROR FindSalesHeaderArchive(SalesHeaderArchive,SalesHeaderArchive."Document Type"::Order,SalesHeader."No.");
+
+      // 4.Tear Down: Set Stockout Warning to original state.
+      UpdateStockOutWarning(OldStockOutWarning);
+    END;
+
+    [Test]
+    PROCEDURE DeleteApprovedInvoicedPurchaseOrder@201();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      DocumentType@1001 : Option;
+    BEGIN
+      // [FEATURE] [Purchase] [Approval Management]
+      // [SCENARIO 363783] Report "Delete Invoiced Purch. Orders" deletes Approval Entries related to deleted Purchase Order
+      // [GIVEN] Invoiced Purchase Order "O"
+      Initialize;
+      DocumentType := PurchaseHeader."Document Type"::Order;
+      ApprovedPurchaseDocumentScenario(DocumentType,PurchaseHeader);
+      VerifyApprovalEntriesExist(PurchaseHeader.RECORDID);
+
+      // [WHEN] Run Report "Delete Invoiced Purch. Orders"
+      RunReport(
+        REPORT::"Delete Invoiced Purch. Orders",
+        DATABASE::"Purchase Header",
+        PurchaseHeader.FIELDNO("No."),
+        PurchaseHeader."No.");
+
+      // [THEN] "O" deleted
+      VerifyPurchaseDocumentDeleted(DocumentType,PurchaseHeader."No.");
+      // [THEN] Approval Entries related to "O" are  deleted
+      VerifyApprovalEntriesDeleted(PurchaseHeader.RECORDID);
+    END;
+
+    [Test]
+    PROCEDURE DeleteApprovedInvoicedSalesOrder@199();
+    VAR
+      SalesHeader@1003 : Record 36;
+      DocumentType@1000 : Option;
+    BEGIN
+      // [FEATURE] [Sales] [Approval Management]
+      // [SCENARIO 363783] Report "Delete Invoiced Sales Orders" deletes Approval Entries related to deleted Sales Order
+      // [GIVEN] Invoiced Sales Order "O"
+      Initialize;
+      DocumentType := SalesHeader."Document Type"::Order;
+      ApprovedSalesDocumentScenario(DocumentType,SalesHeader);
+      VerifyApprovalEntriesExist(SalesHeader.RECORDID);
+
+      // [WHEN] Run Report "Delete Invoiced Sales Orders"
+      RunReport(
+        REPORT::"Delete Invoiced Sales Orders",
+        DATABASE::"Sales Header",
+        SalesHeader.FIELDNO("No."),
+        SalesHeader."No.");
+
+      // [THEN] "O" deleted
+      VerifySalesDocumentDeleted(DocumentType,SalesHeader."No.");
+      // [THEN] Approval Entries related to "O" are deleted
+      VerifyApprovalEntriesDeleted(SalesHeader.RECORDID);
+    END;
+
+    [Test]
+    PROCEDURE DeleteApprovedInvoicedPurchaseBlanketOrder@22();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      DocumentType@1001 : Option;
+    BEGIN
+      // [FEATURE] [Purchase] [Approval Management]
+      // [SCENARIO 363783] Report "Delete Invd Blnkt Purch Orders" deletes Approval Entries related to deleted Purchase Blanket Order
+      // [GIVEN] Invoiced Purchase Blanket Order "O"
+      Initialize;
+      DocumentType := PurchaseHeader."Document Type"::"Blanket Order";
+      ApprovedPurchaseDocumentScenario(DocumentType,PurchaseHeader);
+      VerifyApprovalEntriesExist(PurchaseHeader.RECORDID);
+
+      // [WHEN] Run Report "Delete Invd Blnkt Purch Orders"
+      RunReport(
+        REPORT::"Delete Invd Blnkt Purch Orders",
+        DATABASE::"Purchase Header",
+        PurchaseHeader.FIELDNO("No."),
+        PurchaseHeader."No.");
+
+      // [THEN] "O" deleted
+      VerifyPurchaseDocumentDeleted(DocumentType,PurchaseHeader."No.");
+      // [THEN] Approval Entries related to "O" are  deleted
+      VerifyApprovalEntriesDeleted(PurchaseHeader.RECORDID);
+    END;
+
+    [Test]
+    PROCEDURE DeleteApprovedInvoicedSalesBlanketOrder@16();
+    VAR
+      SalesHeader@1003 : Record 36;
+      DocumentType@1000 : Option;
+    BEGIN
+      // [FEATURE] [Sales] [Approval Management]
+      // [SCENARIO 363783] Report "Delete Invd Blnkt Sales Orders" deletes Approval Entries related to deleted Sales Blanket Order
+      // [GIVEN] Invoiced Sales Blanket Order "O"
+      Initialize;
+      DocumentType := SalesHeader."Document Type"::"Blanket Order";
+      ApprovedSalesDocumentScenario(DocumentType,SalesHeader);
+      VerifyApprovalEntriesExist(SalesHeader.RECORDID);
+
+      // [WHEN] Run Report "Delete Invd Blnkt Sales Orders"
+      RunReport(
+        REPORT::"Delete Invd Blnkt Sales Orders",
+        DATABASE::"Sales Header",
+        SalesHeader.FIELDNO("No."),
+        SalesHeader."No.");
+
+      // [THEN] "O" deleted
+      VerifySalesDocumentDeleted(DocumentType,SalesHeader."No.");
+      // [THEN] Approval Entries related to "O" are deleted
+      VerifyApprovalEntriesDeleted(SalesHeader.RECORDID);
+    END;
+
+    [Test]
+    PROCEDURE DeleteApprovedInvoicedPurchaseReturnOrder@29();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      DocumentType@1001 : Option;
+    BEGIN
+      // [FEATURE] [Purchase] [Approval Management]
+      // [SCENARIO 363783] Report "Delete Invd Purch. Ret. Orders" deletes Approval Entries related to deleted Purchase Return Order
+      // [GIVEN] Invoiced Purchase Return Order "O"
+      Initialize;
+      DocumentType := PurchaseHeader."Document Type"::"Return Order";
+      ApprovedPurchaseDocumentScenario(DocumentType,PurchaseHeader);
+      VerifyApprovalEntriesExist(PurchaseHeader.RECORDID);
+
+      // [WHEN] Run Report "Delete Invd Purch. Ret. Orders"
+      RunReport(
+        REPORT::"Delete Invd Purch. Ret. Orders",
+        DATABASE::"Purchase Header",
+        PurchaseHeader.FIELDNO("No."),
+        PurchaseHeader."No.");
+
+      // [THEN] "O" deleted
+      VerifyPurchaseDocumentDeleted(DocumentType,PurchaseHeader."No.");
+      // [THEN] Approval Entries related to "O" are  deleted
+      VerifyApprovalEntriesDeleted(PurchaseHeader.RECORDID);
+    END;
+
+    [Test]
+    PROCEDURE DeleteApprovedInvoicedSalesReturnOrder@26();
+    VAR
+      SalesHeader@1003 : Record 36;
+      DocumentType@1000 : Option;
+    BEGIN
+      // [FEATURE] [Sales] [Approval Management]
+      // [SCENARIO 363783] Report "Delete Invd Sales Ret. Orders" deletes Approval Entries related to deleted Sales Return Order
+      // [GIVEN] Invoiced Sales Return Order "O"
+      Initialize;
+      DocumentType := SalesHeader."Document Type"::"Return Order";
+      ApprovedSalesDocumentScenario(DocumentType,SalesHeader);
+      VerifyApprovalEntriesExist(SalesHeader.RECORDID);
+
+      // [WHEN] Run Report "Delete Invd Sales Ret. Orders"
+      RunReport(
+        REPORT::"Delete Invd Sales Ret. Orders",
+        DATABASE::"Sales Header",
+        SalesHeader.FIELDNO("No."),
+        SalesHeader."No.");
+
+      // [THEN] "O" deleted
+      VerifySalesDocumentDeleted(DocumentType,SalesHeader."No.");
+      // [THEN] Approval Entries related to "O" are deleted
+      VerifyApprovalEntriesDeleted(SalesHeader.RECORDID);
+    END;
+
+    [Test]
+    PROCEDURE DeleteApprovedInvoicedServiceOrder@30();
+    VAR
+      ServiceHeader@1003 : Record 5900;
+      DocumentType@1000 : Option;
+    BEGIN
+      // [FEATURE] [Services] [Approval Management]
+      // [SCENARIO 363783] Report "Delete Invoiced Service Orders" deletes Approval Entries related to deleted Service Order
+      // [GIVEN] Invoiced Service Order "O"
+      Initialize;
+      DocumentType := ServiceHeader."Document Type"::Order;
+      ApprovedServiceDocumentScenario(DocumentType,ServiceHeader);
+      VerifyApprovalEntriesExist(ServiceHeader.RECORDID);
+
+      // [WHEN] Run Report "Delete Invoiced Service Orders"
+      RunReport(
+        REPORT::"Delete Invoiced Service Orders",
+        DATABASE::"Service Header",
+        ServiceHeader.FIELDNO("No."),
+        ServiceHeader."No.");
+
+      // [THEN] "O" deleted
+      VerifyServiceDocumentDeleted(DocumentType,ServiceHeader."No.");
+      // [THEN] Approval Entries related to "O" are deleted
+      VerifyApprovalEntriesDeleted(ServiceHeader.RECORDID);
+    END;
+
+    [Test]
+    PROCEDURE BlanketAssemblyOrderAfterDeleteInvdBlnktSalesOrders@31();
+    VAR
+      SalesHeader@1001 : Record 36;
+      AssemblyHeader@1003 : Record 900;
+      ATOLink@1002 : Record 904;
+    BEGIN
+      // [FEATURE] [Blanket Order] [Sales] [Assembly]
+      // [SCENARIO 377504] Report "Delete Invd Blnkt Sales Orders" should delete Blanket Assembly Order related to deleted Sales Blanket Order
+      Initialize;
+
+      // [GIVEN] Blanket Sales Order "S"
+      MockSalesOrder(SalesHeader."Document Type"::"Blanket Order",SalesHeader);
+
+      // [GIVEN] Blanket Assembly Order "A" related to "S"
+      MockBlanketAssemblyOrder(SalesHeader."No.",AssemblyHeader,ATOLink);
+
+      // [WHEN] Run Report "Delete Invd Blnkt Sales Orders"
+      RunReport(REPORT::"Delete Invd Blnkt Sales Orders",DATABASE::"Sales Header",SalesHeader.FIELDNO("No."),SalesHeader."No.");
+
+      // [THEN] Assembly Order "A" is deleted
+      WITH AssemblyHeader DO BEGIN
+        SETRANGE("Document Type","Document Type"::"Blanket Order");
+        SETRANGE("No.","No.");
+        Assert.RecordIsEmpty(AssemblyHeader);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdSalesInvAllowedDeletionBeforeDateIsEmpty@33();
+    VAR
+      SalesInvoiceHeader@1000 : Record 112;
+      SalesReceivablesSetup@1001 : Record 311;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Sales]
+      // [SCENARIO 169264] Delete posted Sales Invoice. "Allow Document Deletion Before" is not set up.
+      Initialize;
+      // [GIVEN] "Sales Setup"."Allow Document Deletion Before" = 0D.
+      LibrarySales.SetAllowDocumentDeletionBeforeDate(0D);
+      // [GIVEN] Posted Sales Invoice.
+      MockPostedSalesInvoice(SalesInvoiceHeader,WORKDATE);
+      COMMIT;
+      // [WHEN] Delete posted Sales Invoice.
+      ASSERTERROR SalesInvoiceHeader.DELETE(TRUE);
+      // [THEN] Error "Allow Document Deletion Before must have a value in Sales & Receivables Setup"
+      Assert.ExpectedError(
+        STRSUBSTNO(TestFieldErr,SalesReceivablesSetup.FIELDCAPTION("Allow Document Deletion Before"),
+          SalesReceivablesSetup.TABLECAPTION));
+      Assert.ExpectedErrorCode(TestFieldCodeErr);
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdSalesInvWithPostingDateAfterAllowedDeletionBeforeDate@48();
+    VAR
+      SalesSetup@1001 : Record 311;
+      SalesInvoiceHeader@1000 : Record 112;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Sales]
+      // [SCENARIO 169264] Delete posted Sales Invoice. Posted Sales Invoice date is greater/equal than allowed deletion before date.
+      Initialize;
+      // [GIVEN] "Sales Setup"."Allow Document Deletion Before" = WORKDATE.
+      LibrarySales.SetAllowDocumentDeletionBeforeDate(WORKDATE);
+      SalesSetup.GET;
+      // [GIVEN] Posted Sales Invoice with "Posting Date" = WORKDATE.
+      MockPostedSalesInvoice(SalesInvoiceHeader,WORKDATE);
+      COMMIT;
+      // [WHEN] Delete posted Sales Invoice.
+      ASSERTERROR SalesInvoiceHeader.DELETE(TRUE);
+      // [THEN] Posted Sales Invoice is not deleted. Error message.
+      Assert.ExpectedError(STRSUBSTNO(SalesDocDeletionErr,SalesSetup."Allow Document Deletion Before"));
+      VerifyPostedSalesInvoiceExists(SalesInvoiceHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdSalesInvWithPostingDateBeforeAllowedDeletionBeforeDate@81();
+    VAR
+      SalesInvoiceHeader@1000 : Record 112;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Sales]
+      // [SCENARIO 169264] Delete posted Sales Invoice. Posted Sales Invoice date is less than allowed deletion before date.
+      Initialize;
+      // [GIVEN] "Sales Setup"."Allow Document Deletion Before" = WORKDATE.
+      LibrarySales.SetAllowDocumentDeletionBeforeDate(WORKDATE);
+      // [GIVEN] Posted Sales Invoice with "Posting Date" = WORKDATE - 1.
+      MockPostedSalesInvoice(SalesInvoiceHeader,WORKDATE - 1);
+      COMMIT;
+      // [WHEN] Delete posted Sales Invoice.
+      SalesInvoiceHeader.DELETE(TRUE);
+      // [THEN] Posted Sales Invoice is deleted.
+      VerifyPostedSalesInvoiceDeleted(SalesInvoiceHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdSalesCrMemoAllowedDeletionBeforeDateIsEmpty@100();
+    VAR
+      SalesCrMemoHeader@1000 : Record 114;
+      SalesReceivablesSetup@1001 : Record 311;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Sales]
+      // [SCENARIO 169264] Delete posted Sales Credit Memo. "Allow Document Deletion Before" is not set up.
+      Initialize;
+      // [GIVEN] "Sales Setup"."Allow Document Deletion Before" = 0D.
+      LibrarySales.SetAllowDocumentDeletionBeforeDate(0D);
+      // [GIVEN] Posted Sales Credit Memo.
+      MockPostedSalesCrMemo(SalesCrMemoHeader,WORKDATE);
+      COMMIT;
+      // [WHEN] Delete posted Sales Credit Memo.
+      ASSERTERROR SalesCrMemoHeader.DELETE(TRUE);
+      // [THEN] Error "Allow Document Deletion Before must have a value in Sales & Receivables Setup"
+      Assert.ExpectedError(
+        STRSUBSTNO(TestFieldErr,SalesReceivablesSetup.FIELDCAPTION("Allow Document Deletion Before"),
+          SalesReceivablesSetup.TABLECAPTION));
+      Assert.ExpectedErrorCode(TestFieldCodeErr);
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdSalesCrMemoWithPostingDateAfterAllowedDeletionBeforeDate@99();
+    VAR
+      SalesSetup@1001 : Record 311;
+      SalesCrMemoHeader@1000 : Record 114;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Sales]
+      // [SCENARIO 169264] Delete posted Sales Credit Memo. Posted Sales Credit Memo date is greater/equal than allowed deletion before date.
+      Initialize;
+      // [GIVEN] "Sales Setup"."Allow Document Deletion Before" = WORKDATE.
+      LibrarySales.SetAllowDocumentDeletionBeforeDate(WORKDATE);
+      SalesSetup.GET;
+      // [GIVEN] Posted Sales Credit Memo with "Posting Date" = WORKDATE.
+      MockPostedSalesCrMemo(SalesCrMemoHeader,WORKDATE);
+      COMMIT;
+      // [WHEN] Delete posted Sales Credit Memo.
+      ASSERTERROR SalesCrMemoHeader.DELETE(TRUE);
+      // [THEN] Posted Sales Credit Memo is not deleted. Error message.
+      Assert.ExpectedError(STRSUBSTNO(SalesDocDeletionErr,SalesSetup."Allow Document Deletion Before"));
+      VerifyPostedSalesCrMemoExists(SalesCrMemoHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdSalesCrMemoWithPostingDateBeforeAllowedDeletionBeforeDate@98();
+    VAR
+      SalesCrMemoHeader@1000 : Record 114;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Sales]
+      // [SCENARIO 169264] Delete posted Sales Credit Memo. Posted Sales Credit Memo date is less than allowed deletion before date.
+      Initialize;
+      // [GIVEN] "Sales Setup"."Allow Document Deletion Before" = WORKDATE.
+      LibrarySales.SetAllowDocumentDeletionBeforeDate(WORKDATE);
+      // [GIVEN] Posted Sales Credit Memo with "Posting Date" = WORKDATE - 1.
+      MockPostedSalesCrMemo(SalesCrMemoHeader,WORKDATE - 1);
+      COMMIT;
+      // [WHEN] Delete posted Sales Credit Memo.
+      SalesCrMemoHeader.DELETE(TRUE);
+      // [THEN] Posted Sales Credit Memo is deleted.
+      VerifyPostedSalesCrMemoDeleted(SalesCrMemoHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdPurchInvAllowedDeletionBeforeDateIsEmpty@103();
+    VAR
+      PurchInvHeader@1000 : Record 122;
+      PurchasesPayablesSetup@1001 : Record 312;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Purchase]
+      // [SCENARIO 169264] Delete posted Purchase Invoice. "Allow Document Deletion Before" is not set up.
+      Initialize;
+      // [GIVEN] "Purchase Setup"."Allow Document Deletion Before" = 0D.
+      LibraryPurchase.SetAllowDocumentDeletionBeforeDate(0D);
+      // [GIVEN] Posted Purchase Invoice.
+      MockPostedPurchaseInvoice(PurchInvHeader,WORKDATE);
+      COMMIT;
+      // [WHEN] Delete posted Purchase Invoice.
+      ASSERTERROR PurchInvHeader.DELETE(TRUE);
+      // [THEN] Error "Allow Document Deletion Before must have a value in Purchases & Payables Setup"
+      Assert.ExpectedError(
+        STRSUBSTNO(TestFieldErr,PurchasesPayablesSetup.FIELDCAPTION("Allow Document Deletion Before"),
+          PurchasesPayablesSetup.TABLECAPTION));
+      Assert.ExpectedErrorCode(TestFieldCodeErr);
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdPurchInvWithPostingDateAfterAllowedDeletionBeforeDate@104();
+    VAR
+      PurchSetup@1000 : Record 312;
+      PurchInvHeader@1001 : Record 122;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Purchase]
+      // [SCENARIO 169264] Delete posted Purchase Invoice. Posted Purchase Invoice date is greater/equal than allowed deletion before date.
+      Initialize;
+      // [GIVEN] "Purchase Setup"."Allow Document Deletion Before" = WORKDATE.
+      LibraryPurchase.SetAllowDocumentDeletionBeforeDate(WORKDATE);
+      PurchSetup.GET;
+      // [GIVEN] Posted Purchase Invoice with "Posting Date" = WORKDATE.
+      MockPostedPurchaseInvoice(PurchInvHeader,WORKDATE);
+      COMMIT;
+      // [WHEN] Delete posted Purchase Invoice.
+      ASSERTERROR PurchInvHeader.DELETE(TRUE);
+      // [THEN] Posted Purchase Invoice is not deleted. Error message.
+      Assert.ExpectedError(STRSUBSTNO(PurchDocDeletionErr,PurchSetup."Allow Document Deletion Before"));
+      VerifyPostedPurchaseInvoiceExists(PurchInvHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdPurchInvWithPostingDateBeforeAllowedDeletionBeforeDate@105();
+    VAR
+      PurchInvHeader@1000 : Record 122;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Purchase]
+      // [SCENARIO 169264] Delete posted Purchase Invoice. Posted Purchase Invoice date is less than allowed deletion before date.
+      Initialize;
+      // [GIVEN] "Purchase Setup"."Allow Document Deletion Before" = WORKDATE.
+      LibraryPurchase.SetAllowDocumentDeletionBeforeDate(WORKDATE);
+      // [GIVEN] Posted Purchase Invoice with "Posting Date" = WORKDATE - 1.
+      MockPostedPurchaseInvoice(PurchInvHeader,WORKDATE - 1);
+      COMMIT;
+      // [WHEN] Delete posted Purchase Invoice.
+      PurchInvHeader.DELETE(TRUE);
+      // [THEN] Posted Purchase Invoice is deleted.
+      VerifyPostedPurchaseInvoiceDeleted(PurchInvHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdPurchCrMemoAllowedDeletionBeforeDateIsEmpty@106();
+    VAR
+      PurchCrMemoHdr@1000 : Record 124;
+      PurchasesPayablesSetup@1001 : Record 312;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Purchase]
+      // [SCENARIO 169264] Delete posted Purchase Credit Memo. "Allow Document Deletion Before" is not set up.
+      Initialize;
+      // [GIVEN] "Purchase Setup"."Allow Document Deletion Before" = 0D.
+      LibraryPurchase.SetAllowDocumentDeletionBeforeDate(0D);
+      // [GIVEN] Posted Purchase Credit Memo.
+      MockPostedPurchaseCrMemo(PurchCrMemoHdr,WORKDATE);
+      COMMIT;
+      // [WHEN] Delete posted Purchase Credit Memo.
+      ASSERTERROR PurchCrMemoHdr.DELETE(TRUE);
+      // [THEN] Error "Allow Document Deletion Before must have a value in Purchases & Payables Setup"
+      Assert.ExpectedError(
+        STRSUBSTNO(TestFieldErr,PurchasesPayablesSetup.FIELDCAPTION("Allow Document Deletion Before"),
+          PurchasesPayablesSetup.TABLECAPTION));
+      Assert.ExpectedErrorCode(TestFieldCodeErr);
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdPurchCrMemoWithPostingDateAfterAllowedDeletionBeforeDate@107();
+    VAR
+      PurchSetup@1000 : Record 312;
+      PurchCrMemoHdr@1001 : Record 124;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Purchase]
+      // [SCENARIO 169264] Delete posted Purchase Credit Memo. Posted Purchase Credit Memo date is greater/equal than allowed deletion before date.
+      Initialize;
+      // [GIVEN] "Purchase Setup"."Allow Document Deletion Before" = WORKDATE.
+      LibraryPurchase.SetAllowDocumentDeletionBeforeDate(WORKDATE);
+      PurchSetup.GET;
+      // [GIVEN] Posted Purchase Credit Memo with "Posting Date" = WORKDATE.
+      MockPostedPurchaseCrMemo(PurchCrMemoHdr,WORKDATE);
+      COMMIT;
+      // [WHEN] Delete posted Purchase Credit Memo.
+      ASSERTERROR PurchCrMemoHdr.DELETE(TRUE);
+      // [THEN] Posted Purchase Credit Memo is not deleted. Error message.
+      Assert.ExpectedError(STRSUBSTNO(PurchDocDeletionErr,PurchSetup."Allow Document Deletion Before"));
+      VerifyPostedPurchaseCrMemoExists(PurchCrMemoHdr."No.");
+    END;
+
+    [Test]
+    PROCEDURE DeletePstdPurchCrMemoWithPostingDateBeforeAllowedDeletionBeforeDate@108();
+    VAR
+      PurchCrMemoHdr@1000 : Record 124;
+    BEGIN
+      // [FEATURE] [Allow Document Deletion] [Purchase]
+      // [SCENARIO 169264] Delete posted Purchase Credit Memo. Posted Purchase Credit Memo date is less than allowed deletion before date.
+      Initialize;
+      // [GIVEN] "Purchase Setup"."Allow Document Deletion Before" = WORKDATE.
+      LibraryPurchase.SetAllowDocumentDeletionBeforeDate(WORKDATE);
+      // [GIVEN] Posted Purchase Credit Memo with "Posting Date" = WORKDATE - 1.
+      MockPostedPurchaseCrMemo(PurchCrMemoHdr,WORKDATE - 1);
+      COMMIT;
+      // [WHEN] Delete posted Purchase Credit Memo.
+      PurchCrMemoHdr.DELETE(TRUE);
+      // [THEN] Posted Purchase Credit Memo is deleted.
+      VerifyPostedPurchaseCrMemoDeleted(PurchCrMemoHdr."No.");
+    END;
+
+    [Test]
+    PROCEDURE BatchDeleteInvoicedSalesOrderWithItemCharge@178();
+    VAR
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Sales]
+      // [SCENARIO 208384] Test where the "Delete Invoiced Sales Orders" batch job delete Sales Order with Charge(Item) which is shipped and Invoiced.
+      Initialize;
+
+      // [GIVEN] Sales Order with Charge(Item)
+      // [GIVEN] Post Sales Order with only Ship option
+      // [GIVEN] New Sales Invoice for Posted Shipment Line.
+      // [GIVEN] Post Sales Invoice
+      // [GIVEN] Set Quantity to zero - Charge(Item) should not be more shipped and invoiced.
+      InvoicedSalesOrderWithItemCharge(SalesHeader);
+
+      // [WHEN] Run Delete Invoiced Sales Order Batch report for above Order, that is already Ship and Invoiced.
+      DeleteInvoiceSalesOrder(SalesHeader);
+
+      // [THEN] Since all lines do have a quantity to ship and quantity to invoice of 0, the complete sales order should be deleted.
+      Assert.IsFalse(SalesHeader.FIND,DocumentStillExistsErr);
+    END;
+
+    [Test]
+    PROCEDURE ManualDeleteInvoicedSalesOrderWithItemCharge@191();
+    VAR
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Sales]
+      // [SCENARIO 208384] Manually delete Sales Order with Charge(Item) which is shipped and Invoiced.
+      Initialize;
+
+      // [GIVEN] Sales Order with Charge(Item)
+      // [GIVEN] Post Sales Order with only Ship option
+      // [GIVEN] New Sales Invoice for Posted Shipment Line.
+      // [GIVEN] Post Sales Invoice
+      // [GIVEN] Set Quantity to zero - Charge(Item) should not be more shipped and invoiced.
+      InvoicedSalesOrderWithItemCharge(SalesHeader);
+
+      // [WHEN] Manually delete Invoiced Sales Order
+      SalesHeader.DELETE(TRUE);
+
+      // [THEN] Since all lines do have a quantity to ship and quantity to invoice of 0, the complete sales order should be deleted.
+      Assert.IsFalse(SalesHeader.FIND,DocumentStillExistsErr);
+    END;
+
+    [Test]
+    PROCEDURE BatchDeleteInvoicedPurchaseOrderWithItemCharge@184();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Purchase]
+      // [SCENARIO 208384] Test where the "Delete Invoiced Purchase Orders" batch job delete Purchase Order with Charge(Item) which is received and Invoiced.
+      Initialize;
+
+      // [GIVEN] Purchase Order with Charge(Item)
+      // [GIVEN] Post Purchase Order with only Receive option
+      // [GIVEN] New Purcase Invoice for Posted Received Line
+      // [GIVEN] Post Purchase Invoice
+      // [GIVEN] Set Quantity to zero - Charge(Item) should not be more received and invoiced.
+      InvoicedPurchaseOrderWithItemCharger(PurchaseHeader);
+
+      // [WHEN] Run Delete Invoiced Purchase Order Batch report for above Order
+      DeleteInvoicePurchOrder(PurchaseHeader);
+
+      // [THEN] Since all lines do have a quantity to received and quantity to invoice of 0, the complete Purchase order should be deleted.
+      Assert.IsFalse(PurchaseHeader.FIND,DocumentStillExistsErr);
+    END;
+
+    [Test]
+    PROCEDURE ManualDeleteInvoicedPurchaseOrderWithItemCharge@188();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Purchase]
+      // [SCENARIO 208384] Manually delete Purchase Order with Charge(Item) which is received and Invoiced.
+      Initialize;
+
+      // [GIVEN] Purchase Order with Charge(Item)
+      // [GIVEN] Post Purchase Order with only Receive option
+      // [GIVEN] New Purcase Invoice for Posted Received Line
+      // [GIVEN] Post Purchase Invoice
+      // [GIVEN] Set Quantity to zero - Charge(Item) should not be more received and invoiced
+      InvoicedPurchaseOrderWithItemCharger(PurchaseHeader);
+
+      // [WHEN] Manually delete Invoiced Purchase Order
+      PurchaseHeader.DELETE(TRUE);
+
+      // [THEN] Since all lines do have a quantity to received and quantity to invoice of 0, the complete Purchase order should be deleted.
+      Assert.IsFalse(PurchaseHeader.FIND,DocumentStillExistsErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesListPageHandler)]
+    PROCEDURE DoNotClearLinkOnSalesLineToManuallyDeletedInvoicedPurchaseForSpecialOrder@49();
+    VAR
+      SalesHeader@1003 : Record 36;
+      SalesLine@1002 : Record 37;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      ReceiptNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Sales] [Purchase] [Special Order]
+      // [SCENARIO 266106] When you manually delete an invoiced purchase for special order, the related sales keeps the link to it, in order to prevent the sales be planned for a second time.
+      Initialize;
+
+      // [GIVEN] Sales order set up for Special Order.
+      CreateSalesOrderForSpecialOrder(SalesHeader);
+
+      // [GIVEN] Purchase order is created from the sales line using "Get Special Order".
+      CreatePurchOrderForSpecialOrder(PurchaseHeader,SalesHeader."Sell-to Customer No.");
+      FilterPurchaseLines(PurchaseLine,PurchaseHeader."Document Type",PurchaseHeader."No.");
+      PurchaseLine.FINDFIRST;
+
+      // [GIVEN] Receive the purchase order.
+      ReceiptNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,FALSE);
+
+      // [GIVEN] Create and post purchase invoice from the purchase order using "Get Receipt Lines".
+      CreateAndPostPurchInvoiceViaGetReceiptLines(ReceiptNo);
+
+      // [WHEN] Delete the purchase order manually.
+      PurchaseHeader.DELETE(TRUE);
+
+      // [THEN] The special order link on the sales line still points to the deleted purchase.
+      FilterSalesLines(SalesLine,SalesHeader."Document Type",SalesHeader."No.");
+      SalesLine.FINDFIRST;
+      SalesLine.TESTFIELD("Special Order Purchase No.",PurchaseLine."Document No.");
+      SalesLine.TESTFIELD("Special Order Purch. Line No.",PurchaseLine."Line No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesListPageHandler)]
+    PROCEDURE ClearLinkOnSalesLineToManuallyDeletedNotInvoicedPurchaseForSpecialOrder@55();
+    VAR
+      SalesHeader@1004 : Record 36;
+      SalesLine@1003 : Record 37;
+      PurchaseHeader@1002 : Record 38;
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Sales] [Purchase] [Special Order]
+      // [SCENARIO 266106] When you manually delete a purchase for special order, and the purchase has not been invoiced yet, this clears the special order link on the sales line.
+      Initialize;
+
+      // [GIVEN] Sales order set up for Special Order.
+      CreateSalesOrderForSpecialOrder(SalesHeader);
+
+      // [GIVEN] Purchase order is created from the sales line using "Get Special Order".
+      CreatePurchOrderForSpecialOrder(PurchaseHeader,SalesHeader."Sell-to Customer No.");
+
+      // [WHEN] Delete the purchase order manually.
+      PurchaseHeader.DELETE(TRUE);
+
+      // [THEN] "Special Order Purchase No." and "Special Order Purch. Line No." fields are cleared on the sales line.
+      FilterSalesLines(SalesLine,SalesHeader."Document Type",SalesHeader."No.");
+      SalesLine.FINDFIRST;
+      SalesLine.TESTFIELD("Special Order Purchase No.",'');
+      SalesLine.TESTFIELD("Special Order Purch. Line No.",0);
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesListPageHandler)]
+    PROCEDURE DeleteInvoicedSalesOrderForSpecialOrderClearsLinksOnPurchaseLine@36();
+    VAR
+      SalesHeader@1001 : Record 36;
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      ShipmentNo@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Sales] [Purchase] [Special Order]
+      // [SCENARIO 261010] Link to a sales line set up for Special Order is cleared on purchase line after you delete the sales line using "Delete Invoiced Sales Orders" batch job.
+      Initialize;
+
+      // [GIVEN] Sales order line set up for Special Order.
+      CreateSalesOrderForSpecialOrder(SalesHeader);
+
+      // [GIVEN] Purchase order is created from the sales line using "Get Special Order" functionality.
+      CreatePurchOrderForSpecialOrder(PurchaseHeader,SalesHeader."Sell-to Customer No.");
+
+      // [GIVEN] Ship the sales order.
+      ShipmentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+
+      // [GIVEN] Create and post sales invoice from the sales order using "Get Shipment Lines".
+      CreateAndPostSalesInvoiceViaGetShipmentLines(ShipmentNo);
+
+      // [WHEN] Delete the fully invoiced sales order.
+      DeleteInvoiceSalesOrder(SalesHeader);
+
+      // [THEN] "Special Order Sales No." and "Special Order Sales Line No." fields are cleared on the purchase line.
+      FilterPurchaseLines(PurchaseLine,PurchaseHeader."Document Type",PurchaseHeader."No.");
+      PurchaseLine.FINDFIRST;
+      PurchaseLine.TESTFIELD("Special Order Sales No.",'');
+      PurchaseLine.TESTFIELD("Special Order Sales Line No.",0);
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesListPageHandler)]
+    PROCEDURE DeleteInvoicedSalesOrderForDropShipmentClearsLinksOnPurchaseLine@41();
+    VAR
+      SalesHeader@1004 : Record 36;
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1001 : Record 39;
+      ShipmentNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Sales] [Purchase] [Drop Shipment]
+      // [SCENARIO 261010] Link to a sales line set up for Drop Shipment is cleared on purchase line after you delete the sales line using "Delete Invoiced Sales Orders" batch job.
+      Initialize;
+
+      // [GIVEN] Sales order line set up for Drop Shipment.
+      CreateSalesOrderForDropShipment(SalesHeader);
+
+      // [GIVEN] Purchase order is created from the sales line using "Get Drop Shipment" functionality.
+      CreatePurchOrderForDropShipment(PurchaseHeader,SalesHeader."Sell-to Customer No.");
+
+      // [GIVEN] Ship the sales order.
+      ShipmentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+
+      // [GIVEN] Create and post sales invoice from the sales order using "Get Shipment Lines".
+      CreateAndPostSalesInvoiceViaGetShipmentLines(ShipmentNo);
+
+      // [WHEN] Delete the fully invoiced sales order.
+      DeleteInvoiceSalesOrder(SalesHeader);
+
+      // [THEN] "Sales Order No." and "Sales Order Line No." fields are cleared on the purchase line.
+      FilterPurchaseLines(PurchaseLine,PurchaseHeader."Document Type",PurchaseHeader."No.");
+      PurchaseLine.FINDFIRST;
+      PurchaseLine.TESTFIELD("Sales Order No.",'');
+      PurchaseLine.TESTFIELD("Sales Order Line No.",0);
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesListPageHandler)]
+    PROCEDURE DeleteInvoicedPurchOrderForSpecialOrderLinksOnSalesLine@43();
+    VAR
+      SalesHeader@1004 : Record 36;
+      SalesLine@1003 : Record 37;
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1001 : Record 39;
+      ReceiptNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Sales] [Purchase] [Special Order]
+      // [SCENARIO 261010] Link to a purchase line set up for Special Order is not cleared on sales line after you delete the purchase line using "Delete Invoiced Purchase Orders" batch job.
+      // [SCENARIO 314595]
+      Initialize;
+
+      // [GIVEN] Sales order line set up for Special Order.
+      CreateSalesOrderForSpecialOrder(SalesHeader);
+
+      // [GIVEN] Purchase order "PO" is created from the sales line using "Get Special Order" functionality (Purchase Line with Line No 10000).
+      CreatePurchOrderForSpecialOrder(PurchaseHeader,SalesHeader."Sell-to Customer No.");
+      PurchaseLine.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.FINDFIRST;
+
+      // [GIVEN] Receive the purchase order.
+      ReceiptNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,FALSE);
+
+      // [GIVEN] Create and post purchase invoice from the purchase order using "Get Receipt Lines".
+      CreateAndPostPurchInvoiceViaGetReceiptLines(ReceiptNo);
+
+      // [WHEN] Delete the fully invoiced purchase order.
+      DeleteInvoicePurchOrder(PurchaseHeader);
+
+      // [THEN] "Special Order Purchase No." = "PO" and "Special Order Purch. Line No." = 10000 in the sales line.
+      FilterSalesLines(SalesLine,SalesHeader."Document Type",SalesHeader."No.");
+      SalesLine.FINDFIRST;
+      SalesLine.TESTFIELD("Special Order Purchase No.",PurchaseHeader."No.");
+      SalesLine.TESTFIELD("Special Order Purch. Line No.",PurchaseLine."Line No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesListPageHandler)]
+    PROCEDURE DeletePartiallyInvoicedSalesOrderForDeletedPartiallyInvoicedSpecialPurchaseOrder@174();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1003 : Record 39;
+      QtyToReceive@1005 : Decimal;
+      DocumentNo@1004 : Code[20];
+    BEGIN
+      // [FEATURE] [Delete Documents] [Order] [Sales] [Purchase] [Special Order]
+      // [SCENARIO 289945] Special Sales Order can be deleted if associated partially invoiced Special Purchase Order was already deleted
+
+      Initialize;
+
+      // [GIVEN] Created Special Order Sales Order
+      CreateSalesOrderForSpecialOrder(SalesHeader);
+
+      // [GIVEN] Created Purchase Order and get Sales Order from Special Order.
+      CreatePurchOrderForSpecialOrder(PurchaseHeader,SalesHeader."Sell-to Customer No.");
+
+      // [GIVEN] "Qty. to Receive" on Purchase Line set to part of full Quantity
+      FilterPurchaseLines(PurchaseLine,PurchaseHeader."Document Type",PurchaseHeader."No.");
+      PurchaseLine.FINDFIRST;
+      QtyToReceive := PurchaseLine.Quantity * LibraryRandom.RandDecInDecimalRange(0.2,0.9,2);
+      PurchaseLine.VALIDATE("Qty. to Receive",QtyToReceive);
+      PurchaseLine.MODIFY(TRUE);
+
+      // [GIVEN] Purchase Order posted with Receive and Invoice
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [GIVEN] "Qty. to Ship" on Sales Line set to half of full Quantity
+      FilterSalesLines(SalesLine,SalesHeader."Document Type",SalesHeader."No.");
+      SalesLine.FINDFIRST;
+      SalesLine.VALIDATE("Qty. to Ship",QtyToReceive);
+      SalesLine.MODIFY(TRUE);
+
+      // [GIVEN] Sales Order posted with Ship and Invoice
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [GIVEN] Purchase Order deleted
+      PurchaseHeader.DELETE(TRUE);
+
+      // [WHEN] Delete Sales Order
+      DocumentNo := SalesHeader."No.";
+      SalesHeader.DELETE(TRUE);
+
+      // [THEN] Sales Order deleted
+      Assert.IsFalse(SalesHeader.GET(SalesHeader."Document Type"::Order,DocumentNo),'');
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEnqueueMessage)]
+    PROCEDURE DeleteArchivePurchaseOrderZeroDeletedWarning@59();
+    VAR
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Document Archive] [Purchase] [Order]
+      // [SCENARIO 290841] Meaningful message shows zero of deleted Archived versions for a Purchase Order that has been archived, but not released and Posted.
+      Initialize;
+
+      // [GIVEN] Document was created
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order);
+
+      // [GIVEN] Document was archived
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+
+      // [WHEN] Run delete report
+      RunDeletePurchaseOrderVersion(PurchaseHeader."No.");
+      // UI handled by MessageHandlerWithEnqueueMessage
+
+      // [THEN] Message tells user that 0 archived versions were deleted
+      Assert.ExpectedMessage(STRSUBSTNO(DocumentsDeletedMsg,0),LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEnqueueMessage)]
+    PROCEDURE DeleteArchivePurchaseOrderMeaningfulWarning@60();
+    VAR
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Document Archive] [Purchase] [Order]
+      // [SCENARIO 290841] Meaningful message shows correct number of deleted Archived versions for a Purchase Order that has been archived, released and Posted.
+      Initialize;
+
+      // [GIVEN] Document was created
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order);
+
+      // [GIVEN] Document was released, archived and posted
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [WHEN] Run delete report
+      RunDeletePurchaseOrderVersion(PurchaseHeader."No.");
+      // UI handled by MessageHandlerWithEnqueueMessage
+
+      // [THEN] Message tells user that 1 archived version was deleted
+      Assert.ExpectedMessage(STRSUBSTNO(DocumentsDeletedMsg,1),LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEnqueueMessage)]
+    PROCEDURE DeleteArchivePurchaseQuoteZeroDeletedWarning@91();
+    VAR
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Document Archive] [Purchase] [Quote]
+      // [SCENARIO 290841] Meaningful message shows zero of deleted Archived versions for a Purchase Quote that has been archived, but not released and Posted.
+      Initialize;
+
+      // [GIVEN] Document was created
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Quote);
+
+      // [GIVEN] Document was archived
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+
+      // [WHEN] Run delete report
+      RunDeletePurchaseQuoteVersion(PurchaseHeader."No.");
+      // UI handled by MessageHandlerWithEnqueueMessage
+
+      // [THEN] Message tells user that 0 archived versions were deleted
+      Assert.ExpectedMessage(STRSUBSTNO(DocumentsDeletedMsg,0),LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEnqueueMessage)]
+    PROCEDURE DeleteArchivePurchaseQuoteMeaningfulWarning@90();
+    VAR
+      PurchaseHeader@1003 : Record 38;
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      // [FEATURE] [Document Archive] [Purchase] [Quote]
+      // [SCENARIO 290841] Meaningful message shows correct number of deleted Archived versions for a Purchase Quote that has been archived and Posted.
+      Initialize;
+
+      // [GIVEN] Document was created
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Quote);
+
+      // [GIVEN] Document was released, converted to order and archived
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      CODEUNIT.RUN(CODEUNIT::"Purch.-Quote to Order",PurchaseHeader);
+      ArchiveManagement.StorePurchDocument(PurchaseHeader,FALSE);
+
+      // [WHEN] Run delete report
+      RunDeletePurchaseQuoteVersion(PurchaseHeader."No.");
+      // UI handled by MessageHandlerWithEnqueueMessage
+
+      // [THEN] Message tells user that 1 archived version was deleted
+      Assert.ExpectedMessage(STRSUBSTNO(DocumentsDeletedMsg,1),LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEnqueueMessage)]
+    PROCEDURE DeleteArchiveSalesOrderZeroDeletedWarning@86();
+    VAR
+      SalesHeader@1003 : Record 36;
+      SalesLine@1002 : Record 37;
+    BEGIN
+      // [FEATURE] [Document Archive] [Sales] [Order]
+      // [SCENARIO 290841] Meaningful message shows zero of deleted Archived versions for a Sales Order that has been archived, but not released and Posted.
+      Initialize;
+
+      // [GIVEN] Document was created
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order);
+
+      // [GIVEN] Document was archived
+      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+
+      // [WHEN] Run delete report
+      RunDeleteSalesOrderVersion(SalesHeader."No.");
+      // UI handled by MessageHandlerWithEnqueueMessage
+
+      // [THEN] Message tells user that 0 archived versions were deleted
+      Assert.ExpectedMessage(STRSUBSTNO(DocumentsDeletedMsg,0),LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEnqueueMessage)]
+    PROCEDURE DeleteArchiveSalesOrderMeaningfulWarning@85();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [FEATURE] [Document Archive] [Sales] [Order]
+      // [SCENARIO 290841] Meaningful message shows correct number of deleted Archived versions for a Sales Order that has been archived, released and Posted.
+      Initialize;
+
+      // [GIVEN] Document was created
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order);
+
+      // [GIVEN] Document was released, archived and posted
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [WHEN] Run delete report
+      RunDeleteSalesOrderVersion(SalesHeader."No.");
+      // UI handled by MessageHandlerWithEnqueueMessage
+
+      // [THEN] Message tells user that 1 archived version was deleted
+      Assert.ExpectedMessage(STRSUBSTNO(DocumentsDeletedMsg,1),LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEnqueueMessage)]
+    PROCEDURE DeleteArchiveSalesQuoteZeroDeletedWarning@97();
+    VAR
+      SalesHeader@1003 : Record 36;
+      SalesLine@1002 : Record 37;
+    BEGIN
+      // [FEATURE] [Document Archive] [Sales] [Quote]
+      // [SCENARIO 290841] Meaningful message shows zero of deleted Archived versions for a Sales Quote that has been archived, but not released and Posted.
+      Initialize;
+
+      // [GIVEN] Document was created
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Quote);
+
+      // [GIVEN] Document was archived
+      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+
+      // [WHEN] Run delete report
+      RunDeleteSalesQuoteVersion(SalesHeader."No.");
+      // UI handled by MessageHandlerWithEnqueueMessage
+
+      // [THEN] Message tells user that 0 archived versions were deleted
+      Assert.ExpectedMessage(STRSUBSTNO(DocumentsDeletedMsg,0),LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEnqueueMessage)]
+    PROCEDURE DeleteArchiveSalesQuoteMeaningfulWarning@96();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // [FEATURE] [Document Archive] [Sales] [Quote]
+      // [SCENARIO 290841] Meaningful message shows correct number of deleted Archived versions for a Sales Quote that has been archived, released and Posted.
+      Initialize;
+
+      // [GIVEN] Document was created
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Quote);
+
+      // [GIVEN] Document was released, converted to order and archived
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      CODEUNIT.RUN(CODEUNIT::"Sales-Quote to Order",SalesHeader);
+      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+
+      // [WHEN] Run delete report
+      RunDeleteSalesQuoteVersion(SalesHeader."No.");
+      // UI handled by MessageHandlerWithEnqueueMessage
+
+      // [THEN] Message tells user that 1 archived version was deleted
+      Assert.ExpectedMessage(STRSUBSTNO(DocumentsDeletedMsg,1),LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesListPageHandler,ConfirmHandlerYes)]
+    PROCEDURE CanChangeCurrencyOnPOWithDropShipment@56();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1004 : Record 37;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1003 : Record 39;
+      CurrencyCode@1002 : Code[10];
+    BEGIN
+      // [FEATURE] [Sales] [Purchases] [FCY] [Drop Shipment]
+      // [SCENARIO 299349] Stan can set "USD" in "Currency Code" of Purchase Order with Drop Shipment
+      Initialize;
+
+      CreateSalesOrderForDropShipment(SalesHeader);
+
+      CreatePurchOrderForDropShipment(PurchaseHeader,SalesHeader."Sell-to Customer No.");
+
+      CurrencyCode := LibraryERM.CreateCurrencyWithRandomExchRates;
+
+      PurchaseHeader.VALIDATE("Currency Code",CurrencyCode);
+      PurchaseHeader.MODIFY(TRUE);
+
+      PurchaseHeader.TESTFIELD("Currency Code",CurrencyCode);
+      LibraryPurchase.FindFirstPurchLine(PurchaseLine,PurchaseHeader);
+      LibrarySales.FindFirstSalesLine(SalesLine,SalesHeader);
+
+      PurchaseLine.TESTFIELD("Drop Shipment");
+      PurchaseLine.TESTFIELD("Sales Order No.",SalesHeader."No.");
+      PurchaseLine.TESTFIELD("Sales Order Line No.",SalesLine."Line No.");
+      PurchaseLine.TESTFIELD(Quantity,SalesLine.Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(SalesListPageHandler,ConfirmHandlerYes)]
+    PROCEDURE CannotChangeCurrencyOnSOWithDropShipment@57();
+    VAR
+      SalesHeader@1000 : Record 36;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1003 : Record 39;
+      CurrencyCode@1002 : Code[10];
+    BEGIN
+      // [FEATURE] [Sales] [Purchases] [FCY] [Drop Shipment]
+      // [SCENARIO 299349] Stan can't set "USD" in "Currency Code" of Sales Order with Drop Shipment
+      Initialize;
+
+      CreateSalesOrderForDropShipment(SalesHeader);
+
+      CreatePurchOrderForDropShipment(PurchaseHeader,SalesHeader."Sell-to Customer No.");
+      LibraryPurchase.FindFirstPurchLine(PurchaseLine,PurchaseHeader);
+
+      CurrencyCode := LibraryERM.CreateCurrencyWithRandomExchRates;
+
+      ASSERTERROR SalesHeader.VALIDATE("Currency Code",CurrencyCode);
+
+      Assert.ExpectedError(STRSUBSTNO(CannotDeleteSalesOrderLineErr,PurchaseLine."Document No.",PurchaseLine."Line No."));
+    END;
+
+    [Test]
+    PROCEDURE DeletingFullyShippedAndInvoicedSalesLine@65();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : ARRAY [2] OF Record 37;
+    BEGIN
+      // [FEATURE] [Sales] [Delete Documents]
+      // [SCENARIO 302289] A user can delete a fully shipped and invoiced sales line.
+      Initialize;
+
+      // [GIVEN] Sales order with two lines.
+      // [GIVEN] Set "Qty. to Ship" on the second line to 0.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,'');
+      CreateSalesLine(SalesLine[1],SalesHeader);
+      CreateSalesLine(SalesLine[2],SalesHeader);
+      SalesLine[2].VALIDATE("Qty. to Ship",0);
+      SalesLine[2].MODIFY(TRUE);
+
+      // [GIVEN] Ship and invoice the sales order. Only the first line is thus posted.
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+
+      // [WHEN] Delete the fully posted first line.
+      SalesLine[1].FIND;
+      SalesLine[1].DELETE(TRUE);
+
+      // [THEN] The first line is deleted.
+      // [THEN] The second line stays.
+      Assert.IsFalse(SalesLine[1].FIND,'');
+      Assert.IsTrue(SalesLine[2].FIND,'');
+    END;
+
+    [Test]
+    PROCEDURE DeletingFullyReceivedAndInvoicedPurchaseLine@66();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1000 : ARRAY [2] OF Record 39;
+    BEGIN
+      // [FEATURE] [Purchase] [Delete Documents]
+      // [SCENARIO 302289] A user can delete a fully received and invoiced purchase line.
+      Initialize;
+
+      // [GIVEN] Purchase order with two lines.
+      // [GIVEN] Set "Qty. to Receive" on the second line to 0.
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      CreatePurchaseLine(PurchaseLine[1],PurchaseHeader);
+      CreatePurchaseLine(PurchaseLine[2],PurchaseHeader);
+      PurchaseLine[2].VALIDATE("Qty. to Receive",0);
+      PurchaseLine[2].MODIFY(TRUE);
+
+      // [GIVEN] Receive and invoice the purchase order. Only the first line is thus posted.
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
+
+      // [WHEN] Delete the fully posted first line.
+      PurchaseLine[1].FIND;
+      PurchaseLine[1].DELETE(TRUE);
+
+      // [THEN] The first line is deleted.
+      // [THEN] The second line stays.
+      Assert.IsFalse(PurchaseLine[1].FIND,'');
+      Assert.IsTrue(PurchaseLine[2].FIND,'');
+    END;
+
+    LOCAL PROCEDURE Initialize@2();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Delete Documents");
+      LibrarySetupStorage.Restore;
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Delete Documents");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      isInitialized := TRUE;
+      COMMIT;
+
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Delete Documents");
+    END;
+
+    LOCAL PROCEDURE ApprovedPurchaseDocumentScenario@218(DocumentType@1005 : Option;VAR PurchaseHeader@1006 : Record 38);
+    VAR
+      PurchaseLine@1003 : Record 39;
+    BEGIN
+      // Setup
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,'');
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,'',LibraryRandom.RandInt(10));
+
+      PurchaseHeader.Status := PurchaseHeader.Status::Released;
+      PurchaseHeader.MODIFY;
+
+      PurchaseLine."Quantity Invoiced" := PurchaseLine.Quantity;
+      PurchaseLine."Qty. to Invoice" := 0;
+      PurchaseLine."Quantity Received" := PurchaseLine.Quantity;
+      PurchaseLine."Qty. to Receive" := 0;
+      PurchaseLine."Outstanding Quantity" := 0;
+      PurchaseLine."Qty. Rcd. Not Invoiced" := 0;
+      PurchaseLine."Qty. Assigned" := PurchaseLine.Quantity;
+      PurchaseLine.MODIFY;
+
+      // Exercise
+      MockApprovalEntry(PurchaseHeader.RECORDID);
+    END;
+
+    LOCAL PROCEDURE ApprovedSalesDocumentScenario@217(DocumentType@1005 : Option;VAR SalesHeader@1001 : Record 36);
+    BEGIN
+      // Setup
+      MockSalesOrder(DocumentType,SalesHeader);
+
+      // Exercise
+      MockApprovalEntry(SalesHeader.RECORDID);
+    END;
+
+    LOCAL PROCEDURE ApprovedServiceDocumentScenario@46(DocumentType@1005 : Option;VAR ServiceHeader@1001 : Record 5900);
+    VAR
+      ServiceLine@1003 : Record 5902;
+    BEGIN
+      // Setup
+
+      LibraryService.CreateServiceHeader(ServiceHeader,DocumentType,'');
+      LibraryService.CreateServiceLine(ServiceLine,ServiceHeader,ServiceLine.Type::Item,'');
+
+      ServiceHeader.Status := ServiceHeader.Status::Finished;
+      ServiceHeader.MODIFY;
+
+      ServiceLine.Quantity := LibraryRandom.RandInt(10);
+      ServiceLine."Quantity Invoiced" := ServiceLine.Quantity;
+      ServiceLine."Qty. to Invoice" := 0;
+      ServiceLine."Quantity Shipped" := ServiceLine.Quantity;
+      ServiceLine."Qty. to Ship" := 0;
+      ServiceLine."Outstanding Quantity" := 0;
+      ServiceLine."Qty. Shipped Not Invoiced" := 0;
+
+      ServiceLine.MODIFY;
+
+      // Exercise
+      MockApprovalEntry(ServiceHeader.RECORDID);
+    END;
+
+    LOCAL PROCEDURE CreateItem@24() : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Last Direct Cost",LibraryRandom.RandInt(100));  // Using RANDOM value for Unit Price.
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVendor@1() : Code[20];
+    VAR
+      Vendor@1001 : Record 23;
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("VAT Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+      Vendor.MODIFY(TRUE);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocument@23(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;DocumentType@1003 : Option);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,CreateVendor);
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",PurchaseHeader."No.");
+      PurchaseHeader.VALIDATE("Vendor Cr. Memo No.",PurchaseHeader."No.");
+      PurchaseHeader.MODIFY(TRUE);
+      // LibraryRandom used for Random Quantity.
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem,LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLine@92(VAR PurchaseLine@1000 : Record 39;PurchaseHeader@1001 : Record 38);
+    BEGIN
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,LibraryInventory.CreateItemNo,LibraryRandom.RandInt(10));
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(10,2));
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchOrderForSpecialOrder@61(VAR PurchaseHeader@1000 : Record 38;CustomerNo@1001 : Code[20]);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,LibraryPurchase.CreateVendorNo);
+      PurchaseHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+      PurchaseHeader.MODIFY(TRUE);
+      LibraryPurchase.GetSpecialOrder(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE CreatePurchOrderForDropShipment@62(VAR PurchaseHeader@1001 : Record 38;CustomerNo@1000 : Code[20]);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,LibraryPurchase.CreateVendorNo);
+      PurchaseHeader.VALIDATE("Sell-to Customer No.",CustomerNo);
+      PurchaseHeader.MODIFY(TRUE);
+      LibraryPurchase.GetDropShipment(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchInvoiceViaGetReceiptLines@52(ReceiptNo@1000 : Code[20]);
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchRcptLine@1003 : Record 121;
+      PurchGetReceipt@1002 : Codeunit 74;
+    BEGIN
+      PurchRcptLine.SETRANGE("Document No.",ReceiptNo);
+      PurchRcptLine.FINDFIRST;
+
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::Invoice,PurchRcptLine."Pay-to Vendor No.");
+      PurchGetReceipt.SetPurchHeader(PurchaseHeader);
+      PurchGetReceipt.CreateInvLines(PurchRcptLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocument@162(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;DocumentType@1003 : Option);
+    VAR
+      Customer@1002 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,Customer."No.");
+      // LibraryRandom used for Random Quantity.
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem,LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE CreateSalesLine@79(VAR SalesLine@1000 : Record 37;SalesHeader@1001 : Record 36);
+    BEGIN
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,LibraryInventory.CreateItemNo,LibraryRandom.RandInt(10));
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDec(10,2));
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderForSpecialOrder@50(VAR SalesHeader@1002 : Record 36);
+    VAR
+      Purchasing@1000 : Record 5721;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      LibraryPurchase.CreatePurchasingCode(Purchasing);
+      Purchasing.VALIDATE("Special Order",TRUE);
+      Purchasing.MODIFY(TRUE);
+
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order);
+      SalesLine.VALIDATE("Purchasing Code",Purchasing.Code);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderForDropShipment@51(VAR SalesHeader@1002 : Record 36);
+    VAR
+      Purchasing@1001 : Record 5721;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      LibraryPurchase.CreatePurchasingCode(Purchasing);
+      Purchasing.VALIDATE("Drop Shipment",TRUE);
+      Purchasing.MODIFY(TRUE);
+
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order);
+      SalesLine.VALIDATE("Purchasing Code",Purchasing.Code);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesInvoiceViaGetShipmentLines@64(ShipmentNo@1000 : Code[20]);
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesShipmentLine@1002 : Record 111;
+      SalesGetShipment@1003 : Codeunit 64;
+    BEGIN
+      SalesShipmentLine.SETRANGE("Document No.",ShipmentNo);
+      SalesShipmentLine.FINDFIRST;
+
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::Invoice,SalesShipmentLine."Bill-to Customer No.");
+      SalesGetShipment.SetSalesHeader(SalesHeader);
+      SalesGetShipment.CreateInvLines(SalesShipmentLine);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE FilterPurchaseHeaders@9(VAR PurchaseHeader@1000 : Record 38;DocumentType@1001 : Option;DocumentNo@1002 : Code[20]);
+    BEGIN
+      PurchaseHeader.SETRANGE("Document Type",DocumentType);
+      PurchaseHeader.SETRANGE("No.",DocumentNo);
+    END;
+
+    LOCAL PROCEDURE FilterPurchaseLines@15(VAR PurchaseLine@1002 : Record 39;DocumentType@1001 : Option;DocumentNo@1000 : Code[20]);
+    BEGIN
+      PurchaseLine.SETRANGE("Document Type",DocumentType);
+      PurchaseLine.SETRANGE("Document No.",DocumentNo);
+    END;
+
+    LOCAL PROCEDURE FilterSalesHeaders@11(VAR SalesHeader@1002 : Record 36;DocumentType@1001 : Option;DocumentNo@1000 : Code[20]);
+    BEGIN
+      SalesHeader.SETRANGE("Document Type",DocumentType);
+      SalesHeader.SETRANGE("No.",DocumentNo);
+    END;
+
+    LOCAL PROCEDURE FilterSalesLines@21(VAR SalesLine@1002 : Record 37;DocumentType@1001 : Option;DocumentNo@1000 : Code[20]);
+    BEGIN
+      SalesLine.SETRANGE("Document Type",DocumentType);
+      SalesLine.SETRANGE("Document No.",DocumentNo);
+    END;
+
+    LOCAL PROCEDURE FilterServiceHeaders@28(VAR ServiceHeader@1002 : Record 5900;DocumentType@1001 : Option;DocumentNo@1000 : Code[20]);
+    BEGIN
+      ServiceHeader.SETRANGE("Document Type",DocumentType);
+      ServiceHeader.SETRANGE("No.",DocumentNo);
+    END;
+
+    LOCAL PROCEDURE FilterServiceLines@27(VAR ServiceLine@1002 : Record 5902;DocumentType@1001 : Option;DocumentNo@1000 : Code[20]);
+    BEGIN
+      ServiceLine.SETRANGE("Document Type",DocumentType);
+      ServiceLine.SETRANGE("No.",DocumentNo);
+    END;
+
+    LOCAL PROCEDURE FindPurchaseHeaderArchive@63(VAR PurchaseHeaderArchive@1001 : Record 5109;DocumentType@1000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';No@1002 : Code[20]);
+    BEGIN
+      PurchaseHeaderArchive.SETRANGE("Document Type",DocumentType);
+      PurchaseHeaderArchive.SETRANGE("No.",No);
+      PurchaseHeaderArchive.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindSalesHeaderArchive@75(VAR SalesHeaderArchive@1001 : Record 5107;DocumentType@1000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';No@1002 : Code[20]);
+    BEGIN
+      SalesHeaderArchive.SETRANGE("Document Type",DocumentType);
+      SalesHeaderArchive.SETRANGE("No.",No);
+      SalesHeaderArchive.SETRANGE("Version No.",1); // required for CH
+      SalesHeaderArchive.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE MockApprovalEntry@208(SourceRecordID@1000 : RecordID);
+    VAR
+      ApprovalEntry@1004 : Record 454;
+    BEGIN
+      WITH ApprovalEntry DO BEGIN
+        INIT;
+        "Sequence No." := 1;
+        "Table ID" := SourceRecordID.TABLENO;
+        "Sender ID" := USERID;
+        "Record ID to Approve" := SourceRecordID;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockSalesOrder@32(DocumentType@1003 : Option;VAR SalesHeader@1002 : Record 36);
+    VAR
+      SalesLine@1001 : Record 37;
+      Item@1000 : Record 27;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,LibrarySales.CreateCustomerNo);
+      LibraryInventory.CreateItem(Item);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,Item."No.",LibraryRandom.RandInt(10));
+
+      SalesHeader.Status := SalesHeader.Status::Released;
+      SalesHeader.MODIFY;
+
+      WITH SalesLine DO BEGIN
+        "Quantity Invoiced" := Quantity;
+        "Qty. to Invoice" := 0;
+        "Quantity Shipped" := Quantity;
+        "Qty. to Ship" := 0;
+        "Outstanding Quantity" := 0;
+        "Qty. Shipped Not Invoiced" := 0;
+        "Qty. Assigned" := Quantity;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockBlanketAssemblyOrder@38(SalesHeaderNo@1002 : Code[20];VAR AssemblyHeader@1004 : Record 900;VAR ATOLink@1003 : Record 904);
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      WITH SalesLine DO BEGIN
+        SETRANGE("Document Type","Document Type"::"Blanket Order");
+        SETRANGE("Document No.",SalesHeaderNo);
+        FINDFIRST;
+        "Qty. to Assemble to Order" := LibraryRandom.RandInt(10);
+        MODIFY;
+      END;
+
+      WITH AssemblyHeader DO BEGIN
+        INIT;
+        "Document Type" := "Document Type"::"Blanket Order";
+        "No." := LibraryUtility.GenerateGUID;
+        INSERT;
+      END;
+
+      WITH ATOLink DO BEGIN
+        INIT;
+        Type := Type::Sale;
+        "Assembly Document Type" := "Assembly Document Type"::"Blanket Order";
+        "Assembly Document No." := AssemblyHeader."No.";
+        "Document Type" := "Document Type"::"Blanket Order";
+        "Document No." := SalesHeaderNo;
+        "Document Line No." := SalesLine."Line No.";
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockPostedSalesInvoice@45(VAR SalesInvoiceHeader@1000 : Record 112;PostingDate@1001 : Date);
+    BEGIN
+      WITH SalesInvoiceHeader DO BEGIN
+        INIT;
+        "No." := LibraryUtility.GenerateRandomCode(FIELDNO("No."),DATABASE::"Sales Invoice Header");
+        "Posting Date" := PostingDate;
+        "No. Printed" := 1; // to avoid confirm on deletion
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockPostedSalesCrMemo@109(VAR SalesCrMemoHeader@1000 : Record 114;PostingDate@1001 : Date);
+    BEGIN
+      WITH SalesCrMemoHeader DO BEGIN
+        INIT;
+        "No." := LibraryUtility.GenerateRandomCode(FIELDNO("No."),DATABASE::"Sales Invoice Header");
+        "Posting Date" := PostingDate;
+        "No. Printed" := 1; // to avoid confirm on deletion
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockPostedPurchaseInvoice@111(VAR PurchInvHeader@1000 : Record 122;PostingDate@1001 : Date);
+    BEGIN
+      WITH PurchInvHeader DO BEGIN
+        INIT;
+        "No." := LibraryUtility.GenerateRandomCode(FIELDNO("No."),DATABASE::"Sales Invoice Header");
+        "Posting Date" := PostingDate;
+        "No. Printed" := 1; // to avoid confirm on deletion
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockPostedPurchaseCrMemo@110(VAR PurchCrMemoHdr@1000 : Record 124;PostingDate@1001 : Date);
+    BEGIN
+      WITH PurchCrMemoHdr DO BEGIN
+        INIT;
+        "No." := LibraryUtility.GenerateRandomCode(FIELDNO("No."),DATABASE::"Sales Invoice Header");
+        "Posting Date" := PostingDate;
+        "No. Printed" := 1; // to avoid confirm on deletion
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE ReleaseAndArchiveSalesDoc@34(VAR SalesHeader@1000 : Record 36;VAR NoOfArchivedVerAfterRelease@1001 : Integer);
+    BEGIN
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      SalesHeader.CALCFIELDS("No. of Archived Versions");
+      NoOfArchivedVerAfterRelease := SalesHeader."No. of Archived Versions";
+      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+    END;
+
+    LOCAL PROCEDURE RunDeletePurchaseQuoteVersion@25(PostedDocumentNo@1000 : Code[20]);
+    VAR
+      PurchaseHeaderArchive@1001 : Record 5109;
+      DeletePurchaseQuoteVersions@1002 : Report 5177;
+    BEGIN
+      FindPurchaseHeaderArchive(PurchaseHeaderArchive,PurchaseHeaderArchive."Document Type"::Quote,PostedDocumentNo);
+      DeletePurchaseQuoteVersions.USEREQUESTPAGE(FALSE);
+      DeletePurchaseQuoteVersions.SETTABLEVIEW(PurchaseHeaderArchive);
+      DeletePurchaseQuoteVersions.RUN;
+    END;
+
+    LOCAL PROCEDURE RunDeletePurchaseOrderVersion@53(PurchaseOrderNo@1002 : Code[20]);
+    VAR
+      PurchaseHeaderArchive@1000 : Record 5109;
+      DeletePurchaseOrderVersions@1001 : Report 5178;
+    BEGIN
+      FindPurchaseHeaderArchive(PurchaseHeaderArchive,PurchaseHeaderArchive."Document Type"::Order,PurchaseOrderNo);
+      DeletePurchaseOrderVersions.USEREQUESTPAGE(FALSE);
+      DeletePurchaseOrderVersions.SETTABLEVIEW(PurchaseHeaderArchive);
+      DeletePurchaseOrderVersions.RUN;
+    END;
+
+    LOCAL PROCEDURE RunDeleteSalesQuoteVersion@70(SalesQuoteNo@1000 : Code[20]);
+    VAR
+      SalesHeaderArchive@1001 : Record 5107;
+      DeleteSalesQuoteVersions@1002 : Report 5179;
+    BEGIN
+      FindSalesHeaderArchive(SalesHeaderArchive,SalesHeaderArchive."Document Type"::Quote,SalesQuoteNo);
+      DeleteSalesQuoteVersions.USEREQUESTPAGE(FALSE);
+      DeleteSalesQuoteVersions.SETTABLEVIEW(SalesHeaderArchive);
+      DeleteSalesQuoteVersions.RUN;
+    END;
+
+    LOCAL PROCEDURE RunDeleteSalesOrderVersion@77(SalesOrderNo@1002 : Code[20]);
+    VAR
+      SalesHeaderArchive@1000 : Record 5107;
+      DeleteSalesOrderVersions@1001 : Report 5180;
+    BEGIN
+      FindSalesHeaderArchive(SalesHeaderArchive,SalesHeaderArchive."Document Type"::Order,SalesOrderNo);
+      DeleteSalesOrderVersions.USEREQUESTPAGE(FALSE);
+      DeleteSalesOrderVersions.SETTABLEVIEW(SalesHeaderArchive);
+      DeleteSalesOrderVersions.RUN;
+    END;
+
+    LOCAL PROCEDURE RunReport@40(ReportNo@1000 : Integer;TableNo@1002 : Integer;FieldNo@1003 : Integer;FieldFilter@1004 : Variant);
+    VAR
+      RecRef@1001 : RecordRef;
+      FieldRef@1005 : FieldRef;
+      RecVar@1007 : Variant;
+    BEGIN
+      RecRef.OPEN(TableNo);
+      FieldRef := RecRef.FIELD(FieldNo);
+      FieldRef.SETRANGE(FieldFilter);
+      RecVar := RecRef;
+      REPORT.RUN(ReportNo,FALSE,FALSE,RecVar);
+      RecRef.CLOSE;
+    END;
+
+    LOCAL PROCEDURE UpdateStockOutWarning@58(NewStockOutWarning@1001 : Boolean) OldStockOutWarning : Boolean;
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+    BEGIN
+      SalesReceivablesSetup.GET;
+      OldStockOutWarning := SalesReceivablesSetup."Stockout Warning";
+      SalesReceivablesSetup.VALIDATE("Stockout Warning",NewStockOutWarning);
+      SalesReceivablesSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseLineArchive@42(PurchaseLine@1000 : Record 39;PostedDocumentNo@1004 : Code[20]);
+    VAR
+      PurchaseLineArchive@1002 : Record 5110;
+    BEGIN
+      PurchaseLineArchive.SETRANGE("Document No.",PostedDocumentNo);
+      PurchaseLineArchive.FINDFIRST;
+      PurchaseLineArchive.TESTFIELD("No.",PurchaseLine."No.");
+      PurchaseLineArchive.TESTFIELD("Unit of Measure Code",PurchaseLine."Unit of Measure Code");
+      PurchaseLineArchive.TESTFIELD(Quantity,PurchaseLine.Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifySalesLineArchive@5(SalesLine@1000 : Record 37;PostedDocumentNo@1004 : Code[20]);
+    VAR
+      SalesLineArchive@1002 : Record 5108;
+    BEGIN
+      SalesLineArchive.SETRANGE("Document No.",PostedDocumentNo);
+      SalesLineArchive.FINDFIRST;
+      SalesLineArchive.TESTFIELD("No.",SalesLine."No.");
+      SalesLineArchive.TESTFIELD("Unit of Measure Code",SalesLine."Unit of Measure Code");
+      SalesLineArchive.TESTFIELD(Quantity,SalesLine.Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyApprovalEntriesExist@223(SourceRecordID@1001 : RecordID);
+    VAR
+      ApprovalEntry@1000 : Record 454;
+    BEGIN
+      ApprovalEntry.INIT;
+      ApprovalEntry.SETRANGE("Record ID to Approve",SourceRecordID);
+      Assert.RecordIsNotEmpty(ApprovalEntry);
+    END;
+
+    LOCAL PROCEDURE VerifyApprovalEntriesDeleted@222(SourceRecordID@1001 : RecordID);
+    VAR
+      ApprovalEntry@1000 : Record 454;
+    BEGIN
+      ApprovalEntry.INIT;
+      ApprovalEntry.SETRANGE("Record ID to Approve",SourceRecordID);
+      Assert.RecordIsEmpty(ApprovalEntry)
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseDocumentDeleted@232(DocumentType@1002 : Option;DocumentNo@1003 : Code[20]);
+    VAR
+      PurchaseHeader@1005 : Record 38;
+      PurchaseLine@1004 : Record 39;
+    BEGIN
+      FilterPurchaseHeaders(PurchaseHeader,DocumentType,DocumentNo);
+      Assert.RecordIsEmpty(PurchaseHeader);
+      FilterPurchaseLines(PurchaseLine,DocumentType,DocumentNo);
+      Assert.RecordIsEmpty(PurchaseLine);
+    END;
+
+    LOCAL PROCEDURE VerifySalesDocumentDeleted@37(DocumentType@1002 : Option;DocumentNo@1003 : Code[20]);
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+    BEGIN
+      FilterSalesHeaders(SalesHeader,DocumentType,DocumentNo);
+      Assert.RecordIsEmpty(SalesHeader);
+      FilterSalesLines(SalesLine,DocumentType,DocumentNo);
+      Assert.RecordIsEmpty(SalesLine);
+    END;
+
+    LOCAL PROCEDURE VerifyServiceDocumentDeleted@39(DocumentType@1002 : Option;DocumentNo@1003 : Code[20]);
+    VAR
+      ServiceHeader@1000 : Record 5900;
+      ServiceLine@1001 : Record 5902;
+    BEGIN
+      FilterServiceHeaders(ServiceHeader,DocumentType,DocumentNo);
+      Assert.RecordIsEmpty(ServiceHeader);
+      FilterServiceLines(ServiceLine,DocumentType,DocumentNo);
+      Assert.RecordIsEmpty(ServiceLine);
+    END;
+
+    LOCAL PROCEDURE VerifyPostedSalesInvoiceDeleted@47(DocNo@1000 : Code[20]);
+    VAR
+      SalesInvoiceHeader@1001 : Record 112;
+    BEGIN
+      SalesInvoiceHeader.SETRANGE("No.",DocNo);
+      Assert.RecordIsEmpty(SalesInvoiceHeader);
+    END;
+
+    LOCAL PROCEDURE VerifyPostedSalesInvoiceExists@54(DocNo@1000 : Code[20]);
+    VAR
+      SalesInvoiceHeader@1001 : Record 112;
+    BEGIN
+      SalesInvoiceHeader.SETRANGE("No.",DocNo);
+      Assert.RecordIsNotEmpty(SalesInvoiceHeader);
+    END;
+
+    LOCAL PROCEDURE VerifyPostedSalesCrMemoDeleted@116(DocNo@1000 : Code[20]);
+    VAR
+      SalesCrMemoHeader@1001 : Record 114;
+    BEGIN
+      SalesCrMemoHeader.SETRANGE("No.",DocNo);
+      Assert.RecordIsEmpty(SalesCrMemoHeader);
+    END;
+
+    LOCAL PROCEDURE VerifyPostedSalesCrMemoExists@115(DocNo@1000 : Code[20]);
+    VAR
+      SalesCrMemoHeader@1001 : Record 114;
+    BEGIN
+      SalesCrMemoHeader.SETRANGE("No.",DocNo);
+      Assert.RecordIsNotEmpty(SalesCrMemoHeader);
+    END;
+
+    LOCAL PROCEDURE VerifyPostedPurchaseInvoiceDeleted@114(DocNo@1000 : Code[20]);
+    VAR
+      PurchInvHeader@1001 : Record 122;
+    BEGIN
+      PurchInvHeader.SETRANGE("No.",DocNo);
+      Assert.RecordIsEmpty(PurchInvHeader);
+    END;
+
+    LOCAL PROCEDURE VerifyPostedPurchaseInvoiceExists@113(DocNo@1000 : Code[20]);
+    VAR
+      PurchInvHeader@1001 : Record 122;
+    BEGIN
+      PurchInvHeader.SETRANGE("No.",DocNo);
+      Assert.RecordIsNotEmpty(PurchInvHeader);
+    END;
+
+    LOCAL PROCEDURE VerifyPostedPurchaseCrMemoDeleted@118(DocNo@1000 : Code[20]);
+    VAR
+      PurchCrMemoHdr@1001 : Record 124;
+    BEGIN
+      PurchCrMemoHdr.SETRANGE("No.",DocNo);
+      Assert.RecordIsEmpty(PurchCrMemoHdr);
+    END;
+
+    LOCAL PROCEDURE VerifyPostedPurchaseCrMemoExists@117(DocNo@1000 : Code[20]);
+    VAR
+      PurchCrMemoHdr@1001 : Record 124;
+    BEGIN
+      PurchCrMemoHdr.SETRANGE("No.",DocNo);
+      Assert.RecordIsNotEmpty(PurchCrMemoHdr);
+    END;
+
+    LOCAL PROCEDURE InvoicedSalesOrderWithItemCharge@206(VAR SalesHeader@1001 : Record 36) DocumentNo : Text[20];
+    VAR
+      SalesLine@1003 : Record 37;
+      SalesInvoiceHeader@1006 : Record 36;
+      SalesShipmentLine@1017 : Record 111;
+      ReleaseSalesDocument@1000 : Codeunit 414;
+      SalesGetShipment@1008 : Codeunit 64;
+    BEGIN
+      LibrarySales.SetStockoutWarning(FALSE);
+      CreateSalesDocument(SalesHeader,SalesLine,SalesHeader."Document Type"::Order);
+
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::"Charge (Item)",LibraryInventory.CreateItemChargeNo,LibraryRandom.RandInt(10));
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDec(1000,2));
+      SalesLine.VALIDATE("Qty. to Ship",0);
+      SalesLine.MODIFY(TRUE);
+
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+
+      LibrarySales.CreateSalesHeader(
+        SalesInvoiceHeader,SalesInvoiceHeader."Document Type"::Invoice,SalesHeader."Bill-to Customer No.");
+
+      SalesGetShipment.SetSalesHeader(SalesInvoiceHeader);
+      SalesShipmentLine.SETRANGE("Document No.",DocumentNo);
+      SalesGetShipment.CreateInvLines(SalesShipmentLine);
+
+      LibrarySales.PostSalesDocument(SalesInvoiceHeader,TRUE,TRUE);
+
+      SalesHeader.FIND;
+      ReleaseSalesDocument.Reopen(SalesHeader);
+      SalesLine.FIND;
+      SalesLine.VALIDATE(Quantity,0);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE InvoicedPurchaseOrderWithItemCharger@185(VAR PurchaseHeader@1002 : Record 38) DocumentNo : Code[20];
+    VAR
+      PurchaseLine@1001 : Record 39;
+      PurchaseInvoiceHeader@1006 : Record 38;
+      PurchRcptLine@1005 : Record 121;
+      ReleasePurchaseDocument@1000 : Codeunit 415;
+      PurchGetReceipt@1003 : Codeunit 74;
+    BEGIN
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseLine."Document Type"::Order);
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,'','',LibraryRandom.RandDec(10,2),'',0D);
+
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::"Charge (Item)",LibraryInventory.CreateItemChargeNo,LibraryRandom.RandInt(10));
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(1000,2));
+      PurchaseLine.VALIDATE("Qty. to Receive",0);
+      PurchaseLine.MODIFY(TRUE);
+
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,FALSE);
+
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseInvoiceHeader,PurchaseInvoiceHeader."Document Type"::Invoice,PurchaseHeader."Buy-from Vendor No.");
+
+      PurchGetReceipt.SetPurchHeader(PurchaseInvoiceHeader);
+      PurchRcptLine.SETRANGE("Document No.",DocumentNo);
+      PurchGetReceipt.CreateInvLines(PurchRcptLine);
+
+      LibraryPurchase.PostPurchaseDocument(PurchaseInvoiceHeader,TRUE,TRUE);
+
+      PurchaseHeader.FIND;
+      ReleasePurchaseDocument.Reopen(PurchaseHeader);
+      PurchaseLine.FIND;
+      PurchaseLine.VALIDATE(Quantity,0);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE DeleteInvoiceSalesOrder@35(SalesHeader@1002 : Record 36);
+    VAR
+      DeleteInvoicedSalesOrders@1000 : Report 299;
+    BEGIN
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Order);
+      SalesHeader.SETRANGE("No.",SalesHeader."No.");
+      DeleteInvoicedSalesOrders.SETTABLEVIEW(SalesHeader);
+      DeleteInvoicedSalesOrders.USEREQUESTPAGE(FALSE);
+      DeleteInvoicedSalesOrders.RUN;
+    END;
+
+    LOCAL PROCEDURE DeleteInvoicePurchOrder@202(PurchaseHeader@1002 : Record 38);
+    VAR
+      DeleteInvoicedPurchOrders@1000 : Report 499;
+    BEGIN
+      PurchaseHeader.SETRANGE("Document Type",PurchaseHeader."Document Type"::Order);
+      PurchaseHeader.SETRANGE("No.",PurchaseHeader."No.");
+      DeleteInvoicedPurchOrders.SETTABLEVIEW(PurchaseHeader);
+      DeleteInvoicedPurchOrders.USEREQUESTPAGE(FALSE);
+      DeleteInvoicedPurchOrders.RUN;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE SalesListPageHandler@69(VAR SalesList@1000 : TestPage 45);
+    BEGIN
+      SalesList.OK.INVOKE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@18(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandlerWithEnqueueMessage@44(Message@1000 : Text[1024]);
+    BEGIN
+      LibraryVariableStorage.Enqueue(Message);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@67(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

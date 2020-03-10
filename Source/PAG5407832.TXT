@@ -1,0 +1,209 @@
+﻿OBJECT Page 5407832 Get Purchase Component Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Komponten holen;
+               ENU=Get Purchase Component Lines];
+    SourceTable=Table5407831;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       DocumentNoHideValue_G := FALSE;
+                       DocumentNoOnFormat;
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       CurrPage.SETSELECTIONFILTER(Rec);
+
+                       TEMPPurchaseCompLine_GTT.RESET;
+                       TEMPPurchaseCompLine_GTT.DELETEALL;
+
+                       IF FINDSET THEN BEGIN
+                         REPEAT
+                           TEMPPurchaseCompLine_GTT.INIT;
+                           TEMPPurchaseCompLine_GTT := Rec;
+                           TEMPPurchaseCompLine_GTT.INSERT;
+                         UNTIL NEXT = 0;
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Document No.";
+                HideValue=DocumentNoHideValue_G;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Document Line No.";
+                Visible=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=false }
+
+    { 5079223;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Component Buy-from Vendor No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Unit of Measure Code";
+                Visible=false }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Qty. per Unit of Measure";
+                Visible=false }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Model No." }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Model Variant Code";
+                Visible=false }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Ident Numbers Type";
+                Visible=false }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Purchase Quantity" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Component Quantity" }
+
+    { 5079218;2;Field     ;
+                SourceExpr=Quantity }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Outstanding Quantity" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Quantity Provided" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Canceled Qty. to Provide";
+                Visible=false }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Consumed Quantity" }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Component Location Code";
+                Visible=false }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Vendor Component Location Code";
+                Visible=false }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Unit Cost (LCY)" }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Unit Amount (LCY)" }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Outstanding Unit Amount (LCY)" }
+
+    { 5079236;2;Field     ;
+                SourceExpr="Providing Date" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Production BOM No.";
+                Visible=false }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Production BOM Version Code";
+                Visible=false }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Production BOM Line No.";
+                Visible=false }
+
+    { 5079237;2;Field     ;
+                SourceExpr="Manual changed" }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Manual Created" }
+
+  }
+  CODE
+  {
+    VAR
+      TEMPPurchaseCompLine_GTT@5079201 : TEMPORARY Record 5407831;
+      DocumentNoHideValue_G@5079200 : Boolean;
+
+    LOCAL PROCEDURE IsFirstDocLine@2() : Boolean;
+    VAR
+      PurchaseComponentLine_LT@1000 : Record 5407831;
+    BEGIN
+      TEMPPurchaseCompLine_GTT.RESET;
+      TEMPPurchaseCompLine_GTT.COPYFILTERS(Rec);
+      TEMPPurchaseCompLine_GTT.SETRANGE("Document No.","Document No.");
+      IF NOT TEMPPurchaseCompLine_GTT.FINDFIRST THEN BEGIN
+        PurchaseComponentLine_LT.COPYFILTERS(Rec);
+        PurchaseComponentLine_LT.SETRANGE("Document No.","Document No.");
+        IF PurchaseComponentLine_LT.FINDFIRST THEN BEGIN
+          TEMPPurchaseCompLine_GTT := PurchaseComponentLine_LT;
+          IF TEMPPurchaseCompLine_GTT.INSERT THEN;
+        END;
+      END;
+      IF ("Document Line No." = TEMPPurchaseCompLine_GTT."Document Line No.") AND ("Line No." = TEMPPurchaseCompLine_GTT."Line No.") THEN
+        EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE DocumentNoOnFormat@19001080();
+    BEGIN
+      IF NOT IsFirstDocLine THEN
+        DocumentNoHideValue_G := TRUE;
+    END;
+
+    PROCEDURE GetTemporayTable@5079200(VAR TEMPPurchaseCompLine_PTT@5079200 : TEMPORARY Record 5407831);
+    BEGIN
+
+      TEMPPurchaseCompLine_GTT.RESET;
+      IF TEMPPurchaseCompLine_GTT.FINDSET THEN BEGIN
+        REPEAT
+          TEMPPurchaseCompLine_PTT.INIT;
+          TEMPPurchaseCompLine_PTT := TEMPPurchaseCompLine_GTT;
+          TEMPPurchaseCompLine_PTT.INSERT;
+        UNTIL TEMPPurchaseCompLine_GTT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 KBS
+    }
+    END.
+  }
+}
+

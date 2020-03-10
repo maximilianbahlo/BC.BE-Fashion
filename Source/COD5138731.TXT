@@ -1,0 +1,116 @@
+﻿OBJECT Codeunit 5138731 Item Variant Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.19;
+    Time=09:22:42;
+    Version List=FN14.00,BC,WHS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CheckAttribChangeOK_FN@5079200(VAR ItemVariant_PT@5079205 : Record 5401) Empty : Boolean;
+    VAR
+      ItemEntry_LT@5079200 : Record 32;
+      ItemJourn_LT@5079201 : Record 83;
+      OrderLine_LT@5079202 : Record 39;
+      SalesLine_LT@5079203 : Record 37;
+      BOMComponent_LT@5079204 : Record 90;
+    BEGIN
+      // beterna CLI 05.08.19 aus TAB5401 Item Variant
+      // Fashion...
+      Empty := TRUE;
+      ItemEntry_LT.RESET;
+      ItemEntry_LT.SETCURRENTKEY("Item No.","Variant Code");
+      ItemEntry_LT.SETRANGE("Item No.",ItemVariant_PT."Item No.");
+      ItemEntry_LT.SETRANGE("Variant Code",ItemVariant_PT.Code);
+      IF NOT ItemEntry_LT.ISEMPTY THEN
+        Empty := FALSE;
+      IF Empty THEN BEGIN
+        ItemJourn_LT.RESET;
+        ItemJourn_LT.SETCURRENTKEY("Item No.","Variant Code");
+        ItemJourn_LT.SETRANGE("Item No.",ItemVariant_PT."Item No.");
+        ItemJourn_LT.SETRANGE("Variant Code",ItemVariant_PT.Code);
+        IF NOT ItemJourn_LT.ISEMPTY THEN
+          Empty := FALSE;
+      END;
+      IF Empty THEN BEGIN
+        OrderLine_LT.RESET;
+        OrderLine_LT.SETCURRENTKEY("No.","Variant Code");
+        OrderLine_LT.SETRANGE(Type,OrderLine_LT.Type::Item);
+        OrderLine_LT.SETRANGE("No.",ItemVariant_PT."Item No.");
+        OrderLine_LT.SETRANGE("Variant Code",ItemVariant_PT.Code);
+        IF NOT OrderLine_LT.ISEMPTY THEN
+          Empty  := FALSE;
+      END;
+      IF Empty THEN BEGIN
+        SalesLine_LT.RESET;
+        SalesLine_LT.SETCURRENTKEY("No.","Variant Code");
+        SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+        SalesLine_LT.SETRANGE("No.",ItemVariant_PT."Item No.");
+        SalesLine_LT.SETRANGE("Variant Code",ItemVariant_PT.Code);
+        IF NOT SalesLine_LT.ISEMPTY THEN
+          Empty := FALSE;
+      END;
+      IF Empty THEN BEGIN
+        BOMComponent_LT.RESET;
+        BOMComponent_LT.SETCURRENTKEY("Parent Item No.","Parent Variant Code");
+        BOMComponent_LT.SETRANGE("Parent Item No.",ItemVariant_PT."Item No.");
+        BOMComponent_LT.SETRANGE("Parent Variant Code",ItemVariant_PT.Code);
+        IF NOT BOMComponent_LT.ISEMPTY THEN
+          Empty := FALSE;
+      END;
+      IF Empty THEN BEGIN
+        BOMComponent_LT.RESET;
+        BOMComponent_LT.SETCURRENTKEY(Type,"No.","Variant Code");
+        BOMComponent_LT.SETRANGE(Type,BOMComponent_LT.Type::Item);
+        BOMComponent_LT.SETRANGE("No.",ItemVariant_PT."Item No.");
+        BOMComponent_LT.SETRANGE("Variant Code",ItemVariant_PT.Code);
+        IF NOT BOMComponent_LT.ISEMPTY THEN
+          Empty := FALSE;
+      END;
+
+      EXIT(Empty);
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckAttributHasVariant_FN@5079201(VAR ItemVariant_PT@5079201 : Record 5401);
+    VAR
+      Item_LT@5079200 : Record 27;
+      ItemVariant_LT@5079202 : Record 5401;
+      Text001_L@5079203 : TextConst 'DEU=Variante existiert bereits für %1 %2 %3 %4 %5 %6 %7 %8.;ENU=Variant already exists for %1 %2 %3 %4 %5 %6 %7 %8.';
+    BEGIN
+      // beterna CLI 05.08.19 aus TAB5401 Item Variant
+      // Fashion...
+      Item_LT.GET(ItemVariant_PT."Item No.");
+      IF Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default THEN
+        EXIT;
+
+      ItemVariant_LT.SETCURRENTKEY("Item No.");
+      ItemVariant_LT.SETRANGE("Item No.",ItemVariant_PT."Item No.");
+      ItemVariant_LT.SETFILTER(Code,'<>%1',ItemVariant_PT.Code);
+      ItemVariant_LT.SETRANGE(Colour,ItemVariant_PT.Colour);
+      ItemVariant_LT.SETRANGE("Size Run",ItemVariant_PT."Size Run");
+      ItemVariant_LT.SETRANGE(Size,ItemVariant_PT.Size);
+      IF NOT ItemVariant_LT.ISEMPTY THEN
+        ERROR(Text001_L,ItemVariant_PT.FIELDCAPTION("Item No."),ItemVariant_PT."Item No.",ItemVariant_PT.FIELDCAPTION("Size Run"),ItemVariant_PT."Size Run",
+          ItemVariant_PT.FIELDCAPTION(Colour),ItemVariant_PT.Colour,ItemVariant_PT.FIELDCAPTION(Size),ItemVariant_PT.Size);
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      beterna CLI 05.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5401 "Item Variant" ausgelagert:
+                                                                      - CheckAttribChangeOK_FN
+                                                                      - CheckAttributHasVariant_FN
+    }
+    END.
+  }
+}
+

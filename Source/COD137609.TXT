@@ -1,0 +1,618 @@
+﻿OBJECT Codeunit 137609 SCM CETAF Add. Cost Sales
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Adjust Cost Item Entries] [SCM]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryCosting@1004 : Codeunit 132200;
+      LibraryInventory@1007 : Codeunit 132201;
+      LibraryPurchase@1009 : Codeunit 130512;
+      LibrarySales@1006 : Codeunit 130509;
+      LibraryWarehouse@1003 : Codeunit 132204;
+      LibraryRandom@1005 : Codeunit 130440;
+      LibraryPatterns@1002 : Codeunit 132212;
+      LibrarySetupStorage@1001 : Codeunit 131009;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      isInitialized@1000 : Boolean;
+
+    LOCAL PROCEDURE Initialize@9();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM CETAF Add. Cost Sales");
+      LibrarySetupStorage.Restore;
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM CETAF Add. Cost Sales");
+
+      LibraryPatterns.SETNoSeries;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      isInitialized := TRUE;
+      COMMIT;
+
+      LibrarySetupStorage.Save(DATABASE::"Inventory Setup");
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM CETAF Add. Cost Sales");
+    END;
+
+    [Test]
+    PROCEDURE ShpdNotInvdFIFO@10();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::FIFO,0,0,FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE ShpdNotInvdLIFO@11();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::LIFO,0,0,FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE ShpdNotInvdAvg@12();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::Average,0,0,FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE ShpdNotInvdStd@13();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::Standard,0,0,FALSE,TRUE);
+    END;
+
+    [Test]
+    PROCEDURE PartShpdInvdFIFO@25();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::FIFO,1,2,TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE PartShpdInvdLIFO@24();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::LIFO,1,2,TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE PartShpdInvdAVG@23();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::Average,1,2,TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE PartShpdInvdSTD@22();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::Standard,1,2,TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE FullyShpdInvdFIFO@38();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::FIFO,0,0,TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE FullyShpdInvdLIFO@37();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::LIFO,0,0,TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE FullyShpdInvdAVG@36();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::Average,0,0,TRUE,FALSE);
+    END;
+
+    [Test]
+    PROCEDURE FullyShpdInvdSTD@35();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      SetupShipAndInvoice(Item."Costing Method"::Standard,0,0,TRUE,FALSE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE SetupShipAndInvoice@19(CostingMethod@1017 : Option;ShipDelta@1015 : Decimal;InvoiceDelta@1016 : Decimal;Invoice@1019 : Boolean;SplitChargeLine@1018 : Boolean);
+    VAR
+      Customer@1014 : Record 18;
+      TempItemLedgerEntry@1013 : TEMPORARY Record 32;
+      ItemChargeAssignmentSales@1012 : Record 5809;
+      ItemCharge@1011 : Record 5800;
+      ItemUnitOfMeasure@1010 : Record 5404;
+      SalesHeader@1009 : Record 36;
+      SalesHeader1@1008 : Record 36;
+      SalesHeader2@1007 : Record 36;
+      SalesLine@1006 : Record 37;
+      SalesShptLine1@1005 : Record 111;
+      SalesShptLine2@1004 : Record 111;
+      Item@1003 : Record 27;
+      Day1@1002 : Date;
+      Qty@1001 : Decimal;
+      QtyPer@1000 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup. Ship 2 orders.
+      Day1 := WORKDATE;
+      Qty := LibraryRandom.RandIntInRange(3,100);
+      QtyPer := LibraryRandom.RandIntInRange(3,10);
+      LibraryPatterns.MAKEItemSimple(Item,CostingMethod,LibraryRandom.RandDec(100,2));
+      LibraryPatterns.MAKEAdditionalItemUOM(ItemUnitOfMeasure,Item."No.",LibraryRandom.RandIntInRange(2,10));
+
+      LibraryPatterns.POSTPositiveAdjustment(Item,'','','',2 * Qty * QtyPer,Day1,LibraryRandom.RandDec(100,2));
+
+      LibraryPatterns.POSTSalesOrderPartially(SalesHeader1,Item,'','',Qty * QtyPer,Day1 + 1,0,TRUE,
+        Qty * (QtyPer - ShipDelta),Invoice,Qty * (QtyPer - InvoiceDelta));
+      LibraryPatterns.InsertTempILEFromLast(TempItemLedgerEntry);
+      SalesShptLine1.GET(TempItemLedgerEntry."Document No.",TempItemLedgerEntry."Document Line No.");
+
+      LibraryPatterns.MAKESalesOrder(SalesHeader2,SalesLine,Item,'','',Qty,Day1 + 2,LibraryRandom.RandDec(100,2));
+      SalesLine.VALIDATE("Qty. to Ship",Qty - ShipDelta);
+      SalesLine.VALIDATE("Qty. to Invoice",Qty - InvoiceDelta);
+      SalesLine."Unit of Measure Code" := ItemUnitOfMeasure.Code;
+      SalesLine.MODIFY;
+      LibrarySales.PostSalesDocument(SalesHeader2,TRUE,Invoice);
+
+      LibraryPatterns.InsertTempILEFromLast(TempItemLedgerEntry);
+      SalesShptLine2.GET(TempItemLedgerEntry."Document No.",TempItemLedgerEntry."Document Line No.");
+
+      // Assign charges to the 2 shipment lines.
+      Customer.GET(SalesHeader1."Sell-to Customer No.");
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,Customer."No.");
+      SalesHeader.VALIDATE("Posting Date",Day1 + 4);
+      SalesHeader.MODIFY(TRUE);
+
+      IF SplitChargeLine THEN BEGIN
+        LibraryPatterns.MAKEItemChargeSalesLine(SalesLine,ItemCharge,SalesHeader,2 * Qty,LibraryRandom.RandDec(100,2));
+        LibrarySales.CreateItemChargeAssignment(ItemChargeAssignmentSales,SalesLine,ItemCharge,
+          ItemChargeAssignmentSales."Applies-to Doc. Type"::Shipment,
+          SalesShptLine1."Document No.",SalesShptLine1."Line No.",
+          SalesShptLine1."No.",Qty,LibraryRandom.RandDec(100,2));
+        ItemChargeAssignmentSales.INSERT;
+
+        LibrarySales.CreateItemChargeAssignment(ItemChargeAssignmentSales,SalesLine,ItemCharge,
+          ItemChargeAssignmentSales."Applies-to Doc. Type"::Shipment,
+          SalesShptLine2."Document No.",SalesShptLine2."Line No.",
+          SalesShptLine2."No.",Qty,LibraryRandom.RandDec(100,2));
+        ItemChargeAssignmentSales.INSERT;
+      END ELSE BEGIN
+        LibraryPatterns.ASSIGNSalesChargeToSalesShptLine(SalesHeader,SalesShptLine1,Qty,LibraryRandom.RandDec(100,2));
+        LibraryPatterns.ASSIGNSalesChargeToSalesShptLine(SalesHeader,SalesShptLine2,Qty,LibraryRandom.RandDec(100,2));
+      END;
+
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Exercise.
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // Verify.
+      LibraryCosting.CheckAdjustment(Item);
+    END;
+
+    [Test]
+    PROCEDURE PostByValuePart1FIFO@15();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocsPart1(Item."Costing Method"::FIFO,PurchaseHeader."Document Type"::Invoice);
+    END;
+
+    [Test]
+    PROCEDURE PostByValuePart1LIFO@14();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocsPart1(Item."Costing Method"::LIFO,PurchaseHeader."Document Type"::Invoice);
+    END;
+
+    [Test]
+    PROCEDURE PostByValuePart1AVG@8();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocsPart1(Item."Costing Method"::Average,PurchaseHeader."Document Type"::Invoice);
+    END;
+
+    [Test]
+    PROCEDURE PostByValuePart1STD@7();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocsPart1(Item."Costing Method"::Standard,PurchaseHeader."Document Type"::Invoice);
+    END;
+
+    [Test]
+    PROCEDURE PostByQtyPart1FIFO@40();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocsPart1(Item."Costing Method"::FIFO,PurchaseHeader."Document Type"::Order);
+    END;
+
+    [Test]
+    PROCEDURE PostByQtyPart1LIFO@39();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocsPart1(Item."Costing Method"::LIFO,PurchaseHeader."Document Type"::Order);
+    END;
+
+    [Test]
+    PROCEDURE PostByQtyPart1AVG@34();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocsPart1(Item."Costing Method"::Average,PurchaseHeader."Document Type"::Order);
+    END;
+
+    [Test]
+    PROCEDURE PostByQtyPart1STD@33();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocsPart1(Item."Costing Method"::Standard,PurchaseHeader."Document Type"::Order);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE PostDocsPart1@1(CostingMethod@1000 : Option;PurchDocType@1013 : Option);
+    VAR
+      SalesHeader@1011 : Record 36;
+      SalesLine@1012 : Record 37;
+      TransferHeader@1009 : Record 5740;
+      FromLocation@1010 : Record 14;
+      ToLocation@1007 : Record 14;
+      InTransitLocation@1008 : Record 14;
+      PurchaseLine@1006 : Record 39;
+      PurchaseHeader@1005 : Record 38;
+      StockkeepingUnit@1002 : Record 5700;
+      Item@1001 : Record 27;
+      Day1@1003 : Date;
+      Qty@1004 : Decimal;
+    BEGIN
+      Initialize;
+
+      SetAverageCostCalcTypeItem;
+
+      // Setup: purchase invoice/order with and without variant.
+      Day1 := WORKDATE;
+      Qty := LibraryRandom.RandIntInRange(3,100);
+      LibraryPatterns.MAKEItemSimple(Item,CostingMethod,LibraryRandom.RandDec(100,2));
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(ToLocation);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(InTransitLocation);
+      InTransitLocation."Use As In-Transit" := TRUE;
+      InTransitLocation.MODIFY;
+      LibraryPatterns.MAKEStockkeepingUnit(StockkeepingUnit,Item);
+
+      LibraryPatterns.MAKEPurchaseDoc(PurchaseHeader,PurchaseLine,PurchDocType,Item,
+        StockkeepingUnit."Location Code",StockkeepingUnit."Variant Code",2 * Qty,Day1,LibraryRandom.RandDec(100,2));
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      LibraryPatterns.MAKEPurchaseDoc(PurchaseHeader,PurchaseLine,PurchDocType,Item,
+        StockkeepingUnit."Location Code",'',2 * Qty,Day1,LibraryRandom.RandDec(100,2));
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Transfer with and without variant.
+      FromLocation.GET(StockkeepingUnit."Location Code");
+      LibraryPatterns.POSTTransferOrder(TransferHeader,Item,FromLocation,
+        ToLocation,InTransitLocation,StockkeepingUnit."Variant Code",Qty,Day1 + 4,Day1 + 4,TRUE,TRUE);
+      LibraryPatterns.POSTTransferOrder(TransferHeader,Item,FromLocation,
+        ToLocation,InTransitLocation,'',Qty,Day1 + 4,Day1 + 4,TRUE,TRUE);
+
+      // Sell with and without variant.
+      LibraryPatterns.MAKESalesInvoice(SalesHeader,SalesLine,Item,FromLocation.Code,StockkeepingUnit."Variant Code",Qty,Day1 + 5,
+        LibraryRandom.RandDec(100,2));
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      LibraryPatterns.MAKESalesInvoice(SalesHeader,SalesLine,Item,FromLocation.Code,'',Qty,Day1 + 5,
+        LibraryRandom.RandDec(100,2));
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Exercise.
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // Verify.
+      LibraryCosting.CheckAdjustment(Item);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostByValuePart2FIFO@30();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      PostDocsPart2(Item."Costing Method"::FIFO,PurchaseHeader."Document Type"::Invoice,
+        SalesHeader."Document Type"::"Credit Memo",PurchaseHeader."Document Type"::"Credit Memo",TRUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostByValuePart2LIFO@29();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      PostDocsPart2(Item."Costing Method"::LIFO,PurchaseHeader."Document Type"::Invoice,
+        SalesHeader."Document Type"::"Credit Memo",PurchaseHeader."Document Type"::"Credit Memo",TRUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostByValuePart2AVG@28();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      PostDocsPart2(Item."Costing Method"::Average,PurchaseHeader."Document Type"::Invoice,
+        SalesHeader."Document Type"::"Credit Memo",PurchaseHeader."Document Type"::"Credit Memo",TRUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostByValuePart2STD@27();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      PostDocsPart2(Item."Costing Method"::Standard,PurchaseHeader."Document Type"::Invoice,
+        SalesHeader."Document Type"::"Credit Memo",PurchaseHeader."Document Type"::"Credit Memo",TRUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostByQtyPart2FIFO@44();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      PostDocsPart2(Item."Costing Method"::FIFO,PurchaseHeader."Document Type"::Order,
+        SalesHeader."Document Type"::"Return Order",PurchaseHeader."Document Type"::"Return Order",FALSE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostByQtyPart2LIFO@43();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      PostDocsPart2(Item."Costing Method"::LIFO,PurchaseHeader."Document Type"::Order,
+        SalesHeader."Document Type"::"Return Order",PurchaseHeader."Document Type"::"Return Order",FALSE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostByQtyPart2AVG@42();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      PostDocsPart2(Item."Costing Method"::Average,PurchaseHeader."Document Type"::Order,
+        SalesHeader."Document Type"::"Return Order",PurchaseHeader."Document Type"::"Return Order",FALSE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE PostByQtyPart2STD@41();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1001 : Record 36;
+    BEGIN
+      PostDocsPart2(Item."Costing Method"::Standard,PurchaseHeader."Document Type"::Order,
+        SalesHeader."Document Type"::"Return Order",PurchaseHeader."Document Type"::"Return Order",FALSE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE PostDocsPart2@17(CostingMethod@1000 : Option;PurchDocType@1014 : Option;SalesDocType@1022 : Option;PurchReturnDocType@1023 : Option;Invoice@1024 : Boolean);
+    VAR
+      Vendor@1021 : Record 23;
+      ItemJournalBatch@1016 : Record 233;
+      ItemJournalLine@1017 : Record 83;
+      ItemCharge@1015 : Record 5800;
+      PurchRcptLine@1029 : Record 121;
+      PurchInvLine@1013 : Record 123;
+      SalesHeader@1028 : Record 36;
+      SalesHeader1@1011 : Record 36;
+      SalesHeader2@1027 : Record 36;
+      SalesLine@1012 : Record 37;
+      ToLocation@1007 : Record 14;
+      InTransitLocation@1008 : Record 14;
+      PurchaseLine@1006 : Record 39;
+      PurchaseHeader@1005 : Record 38;
+      PurchaseHeader1@1025 : Record 38;
+      PurchaseHeader2@1026 : Record 38;
+      StockkeepingUnit@1002 : Record 5700;
+      Item@1001 : Record 27;
+      CalculatePer@1019 : 'Item Ledger Entry,Item';
+      CalculationBase@1018 : ' ,Last Direct Unit Cost,Standard Cost - Assembly List,Standard Cost - Manufacturing';
+      Day1@1003 : Date;
+      Qty@1004 : Decimal;
+    BEGIN
+      Initialize;
+
+      SetAverageCostCalcTypeItem;
+
+      IF CONFIRM('') THEN; // workaround for ES.
+
+      // Setup: purchase invoice with and without variant.
+      Day1 := WORKDATE;
+      Qty := LibraryRandom.RandIntInRange(3,100);
+      LibraryPatterns.MAKEItemSimple(Item,CostingMethod,LibraryRandom.RandDec(100,2));
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(ToLocation);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(InTransitLocation);
+      InTransitLocation."Use As In-Transit" := TRUE;
+      InTransitLocation.MODIFY;
+      LibraryPatterns.MAKEStockkeepingUnit(StockkeepingUnit,Item);
+
+      LibraryPatterns.MAKEPurchaseDoc(PurchaseHeader1,PurchaseLine,PurchDocType,Item,StockkeepingUnit."Location Code",
+        StockkeepingUnit."Variant Code",2 * Qty,Day1,LibraryRandom.RandDec(100,2));
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader1,TRUE,Invoice);
+      LibraryPatterns.MAKEPurchaseDoc(PurchaseHeader2,PurchaseLine,PurchDocType,Item,StockkeepingUnit."Location Code",
+        '',2 * Qty,Day1,LibraryRandom.RandDec(100,2));
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader2,TRUE,Invoice);
+
+      // Assign charge to purchase and invoice if necessary.
+      Vendor.GET(PurchaseHeader1."Buy-from Vendor No.");
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,Vendor."No.");
+      PurchaseHeader.VALIDATE("Posting Date",Day1);
+      PurchaseHeader.MODIFY(TRUE);
+
+      CASE PurchDocType OF
+        PurchaseHeader."Document Type"::Invoice:
+          BEGIN
+            PurchInvLine.SETRANGE(Type,PurchaseLine.Type);
+            PurchInvLine.SETRANGE("No.",Item."No.");
+            PurchInvLine.FINDFIRST;
+
+            LibraryPatterns.ASSIGNPurchChargeToPurchInvoiceLine(PurchaseHeader,PurchInvLine,Qty,
+              LibraryRandom.RandDec(100,2));
+          END;
+        PurchaseHeader."Document Type"::Order:
+          BEGIN
+            PurchRcptLine.SETRANGE("Order No.",PurchaseHeader1."No.");
+            PurchRcptLine.FINDFIRST;
+
+            LibraryPatterns.ASSIGNPurchChargeToPurchRcptLine(PurchaseHeader,PurchRcptLine,Qty,
+              LibraryRandom.RandDec(100,2));
+            LibraryPurchase.PostPurchaseDocument(PurchaseHeader1,TRUE,TRUE);
+            LibraryPurchase.PostPurchaseDocument(PurchaseHeader2,TRUE,TRUE);
+          END;
+      END;
+
+      LibraryPatterns.MAKEItemChargePurchaseLine(PurchaseLine,ItemCharge,PurchaseHeader,Qty,
+        LibraryRandom.RandDec(100,2));
+      PurchaseLine."Qty. to Invoice" := 0;
+      PurchaseLine.MODIFY;
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Sales credit memo with and without variant.
+      LibraryPatterns.MAKESalesDoc(SalesHeader1,SalesLine,SalesDocType,Item,StockkeepingUnit."Location Code",
+        StockkeepingUnit."Variant Code",Qty,Day1 + 5,LibraryRandom.RandDec(100,2));
+      LibrarySales.PostSalesDocument(SalesHeader1,TRUE,Invoice);
+      LibraryPatterns.MAKESalesDoc(SalesHeader2,SalesLine,SalesDocType,Item,StockkeepingUnit."Location Code",
+        '',Qty,Day1 + 5,LibraryRandom.RandDec(100,2));
+      LibrarySales.PostSalesDocument(SalesHeader2,TRUE,Invoice);
+
+      // Revalue inventory.
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      LibraryPatterns.MAKERevaluationJournalLine(ItemJournalBatch,Item,Day1 + 2,
+        CalculatePer::Item,FALSE,FALSE,TRUE,CalculationBase::" ");
+      ItemJournalLine.SETRANGE("Journal Template Name",ItemJournalBatch."Journal Template Name");
+      ItemJournalLine.SETRANGE("Journal Batch Name",ItemJournalBatch.Name);
+      ItemJournalLine.FINDFIRST;
+      ItemJournalLine.VALIDATE("Inventory Value (Revalued)",
+        ItemJournalLine."Inventory Value (Calculated)" + LibraryRandom.RandDec(100,2));
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+      // Sales invoice with and without variant.
+      LibraryPatterns.MAKESalesInvoice(SalesHeader,SalesLine,Item,StockkeepingUnit."Location Code",
+        StockkeepingUnit."Variant Code",Qty,Day1 + 10,LibraryRandom.RandDec(100,2));
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      LibraryPatterns.MAKESalesInvoice(SalesHeader,SalesLine,Item,StockkeepingUnit."Location Code",
+        '',Qty,Day1 + 10,LibraryRandom.RandDec(100,2));
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Purchase credit memo with and without variant.
+      LibraryPatterns.MAKEPurchaseDoc(PurchaseHeader1,PurchaseLine,PurchReturnDocType,Item,
+        StockkeepingUnit."Location Code",StockkeepingUnit."Variant Code",Qty,Day1 + 11,
+        LibraryRandom.RandDec(100,2));
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader1,TRUE,Invoice);
+
+      LibraryPatterns.MAKEPurchaseDoc(PurchaseHeader2,PurchaseLine,PurchReturnDocType,Item,
+        StockkeepingUnit."Location Code",'',Qty,Day1 + 11,LibraryRandom.RandDec(100,2));
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader2,TRUE,Invoice);
+
+      IF NOT Invoice THEN BEGIN
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader1,TRUE,TRUE);
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader2,TRUE,TRUE);
+        SalesHeader1.GET(SalesHeader1."Document Type",SalesHeader1."No.");
+        LibrarySales.PostSalesDocument(SalesHeader1,TRUE,TRUE);
+        SalesHeader2.GET(SalesHeader2."Document Type",SalesHeader2."No.");
+        LibrarySales.PostSalesDocument(SalesHeader2,TRUE,TRUE);
+      END;
+
+      // Exercise.
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // Verify.
+      LibraryCosting.CheckAdjustment(Item);
+    END;
+
+    LOCAL PROCEDURE SetAverageCostCalcTypeItem@16();
+    VAR
+      InventorySetup@1000 : Record 313;
+    BEGIN
+      LibraryInventory.UpdateAverageCostSettings(InventorySetup."Average Cost Calc. Type"::Item,InventorySetup."Average Cost Period");
+      LibraryInventory.SetAverageCostSetupInAccPeriods(
+        InventorySetup."Average Cost Calc. Type"::Item,InventorySetup."Average Cost Period");
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@1099(Question@1100 : Text[1024];VAR Reply@1101 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

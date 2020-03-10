@@ -1,0 +1,534 @@
+﻿OBJECT Codeunit 134110 ERM Prepayment ACY Posting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Prepayment] [ACY]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryERM@1001 : Codeunit 131300;
+      LibrarySales@1002 : Codeunit 130509;
+      LibraryPurchase@1003 : Codeunit 130512;
+      LibraryRandom@1009 : Codeunit 130440;
+      LibrarySetupStorage@1014 : Codeunit 131009;
+      isInitialized@1010 : Boolean;
+      NoGLEntriesPostedErr@1011 : TextConst 'ENU=No realized gains/losses have been posted.';
+      LCYAmtMustBeZeroErr@1012 : TextConst 'ENU=Additional-currency Amount in realized gain/loss entries must be 0.';
+      IncorrectRoundingAmtErr@1013 : TextConst 'ENU=Invoice rounding amount is incorrect.';
+      AccountType@1005 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner';
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE TFS353014_ACYAmountOnFinalInvoiceSales@56();
+    VAR
+      AddCurrency@1000 : Record 4;
+      BankAccount@1001 : Record 270;
+      Customer@1002 : Record 18;
+      SalesHeader@1003 : Record 36;
+      GLAccount@1005 : Record 15;
+    BEGIN
+      Initialize;
+
+      LibrarySales.CreatePrepaymentVATSetup(GLAccount,0);
+      CreateAddReportingCurrency(AddCurrency);
+      CreateBankAccountWithCurrencyCode(BankAccount,AddCurrency.Code);
+      CreateCustomer(Customer,GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group",AddCurrency.Code);
+
+      CreateSalesOrder(SalesHeader,Customer,GLAccount."No.");
+      PostSalesPrepayment(SalesHeader);
+      SalesHeader.CALCFIELDS("Amount Including VAT");
+      PostCashPayment(
+        AccountType::Customer,Customer."No.",BankAccount."No.",AddCurrency.Code,CALCDATE('<+1M>',WORKDATE),
+        -SalesHeader."Amount Including VAT",FindPostedSalesInvoiceForCustomer(Customer."No."));
+
+      // Applied cash receipt posting updates sales header status. Need to re-read it.
+      SalesHeader.FIND;
+      UpdatePostingDateOnSalesHeader(SalesHeader,CALCDATE('<+2M>',WORKDATE));
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      VerifyACYAmountIsZero(AddCurrency."Realized Losses Acc.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE TFS353014_ACYAmountOnFinalInvoicePurch@57();
+    VAR
+      AddCurrency@1000 : Record 4;
+      BankAccount@1001 : Record 270;
+      Vendor@1002 : Record 23;
+      PurchaseHeader@1003 : Record 38;
+      GLAccount@1005 : Record 15;
+    BEGIN
+      Initialize;
+
+      LibraryPurchase.CreatePrepaymentVATSetup(GLAccount,0);
+      CreateAddReportingCurrency(AddCurrency);
+      CreateBankAccountWithCurrencyCode(BankAccount,AddCurrency.Code);
+      CreateVendor(Vendor,GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group",AddCurrency.Code);
+
+      CreatePurchaseOrder(PurchaseHeader,Vendor,GLAccount."No.");
+      PostPurchasePrepayment(PurchaseHeader);
+      PurchaseHeader.CALCFIELDS("Amount Including VAT");
+      PostCashPayment(
+        AccountType::Vendor,Vendor."No.",BankAccount."No.",AddCurrency.Code,CALCDATE('<+1M>',WORKDATE),
+        PurchaseHeader."Amount Including VAT",FindPostedPurchaseInvoiceForVendor(Vendor."No."));
+
+      // Applied cash payment posting updates purchase header status. Need to re-read it.
+      PurchaseHeader.FIND;
+      LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
+
+      UpdatePostingDateOnPurchaseHeader(PurchaseHeader,CALCDATE('<+2M>',WORKDATE));
+      PurchaseHeader.VALIDATE(
+        "Vendor Invoice No.",
+        COPYSTR(PurchaseHeader."No." + PurchaseHeader."Buy-from Vendor No.",1,MAXSTRLEN(PurchaseHeader."Vendor Invoice No.")));
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      VerifyACYAmountIsZero(AddCurrency."Realized Gains Acc.");
+    END;
+
+    [Test]
+    PROCEDURE TFS353478_VATRoundingOnSalesPrpmtACY@78();
+    VAR
+      AddCurrency@1000 : Record 4;
+      GLAccount@1003 : Record 15;
+      Customer@1004 : Record 18;
+      SalesHeader@1005 : Record 36;
+    BEGIN
+      Initialize;
+
+      LibrarySales.SetInvoiceRounding(TRUE);
+
+      LibrarySales.CreatePrepaymentVATSetup(GLAccount,0);
+      CreateAddReportingCurrency(AddCurrency);
+      CreateCustomer(Customer,GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group",AddCurrency.Code);
+      SetCustomerInvRoundingAcc(Customer."Customer Posting Group",GLAccount);
+
+      CreateSalesOrder(SalesHeader,Customer,GLAccount."No.");
+      PostSalesPrepayment(SalesHeader);
+      SalesHeader.FIND;
+      SalesHeader.CALCFIELDS("Amount Including VAT");
+      VerifySalesInvRoundingAmount(
+        Customer."Customer Posting Group",SalesHeader,AddCurrency."Invoice Rounding Precision");
+    END;
+
+    [Test]
+    PROCEDURE TFS353478_VATRoundingOnPurchPrpmtACY@79();
+    VAR
+      AddCurrency@1000 : Record 4;
+      GLAccount@1003 : Record 15;
+      Vendor@1004 : Record 23;
+      PurchaseHeader@1005 : Record 38;
+    BEGIN
+      Initialize;
+
+      LibraryPurchase.SetInvoiceRounding(TRUE);
+      LibraryPurchase.CreatePrepaymentVATSetup(GLAccount,0);
+      CreateAddReportingCurrency(AddCurrency);
+      CreateVendor(Vendor,GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group",AddCurrency.Code);
+      SetVendorInvRoundingAcc(Vendor."Vendor Posting Group",GLAccount);
+
+      CreatePurchaseOrder(PurchaseHeader,Vendor,GLAccount."No.");
+      PostPurchasePrepayment(PurchaseHeader);
+      PurchaseHeader.FIND;
+      PurchaseHeader.CALCFIELDS("Amount Including VAT");
+      VerifyPurchInvRoundingAmount(
+        Vendor."Vendor Posting Group",PurchaseHeader,AddCurrency."Invoice Rounding Precision");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE TFS356654_ACYAmountInPurchCreditMemo@80();
+    VAR
+      AddCurrency@1000 : Record 4;
+      GLAccount@1002 : Record 15;
+      Vendor@1003 : Record 23;
+      PurchaseHeader@1004 : Record 38;
+    BEGIN
+      Initialize;
+
+      LibraryPurchase.CreatePrepaymentVATSetup(GLAccount,0);
+      CreateAddReportingCurrency(AddCurrency);
+      CreateVendor(Vendor,GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group",AddCurrency.Code);
+
+      CreatePurchaseOrder(PurchaseHeader,Vendor,GLAccount."No.");
+
+      PostPurchasePrepayment(PurchaseHeader);
+
+      UpdatePostingDateOnPurchaseHeader(PurchaseHeader,CALCDATE('<+2M>',WORKDATE));
+      PurchaseHeader.VALIDATE("Vendor Cr. Memo No.",PurchaseHeader."No.");
+      PurchaseHeader.MODIFY(TRUE);
+      PostPurchasePrepmtCreditMemo(PurchaseHeader);
+
+      VerifyACYAmountIsZero(AddCurrency."Realized Gains Acc.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmYesHandler)]
+    PROCEDURE TFS356654_ACYAmountInSaleCreditMemo@6();
+    VAR
+      AddCurrency@1000 : Record 4;
+      GLAccount@1002 : Record 15;
+      Customer@1003 : Record 18;
+      SalesHeader@1004 : Record 36;
+    BEGIN
+      Initialize;
+
+      LibrarySales.CreatePrepaymentVATSetup(GLAccount,0);
+      CreateAddReportingCurrency(AddCurrency);
+      CreateCustomer(Customer,GLAccount."Gen. Bus. Posting Group",GLAccount."VAT Bus. Posting Group",AddCurrency.Code);
+
+      CreateSalesOrder(SalesHeader,Customer,GLAccount."No.");
+
+      PostSalesPrepayment(SalesHeader);
+
+      UpdatePostingDateOnSalesHeader(SalesHeader,CALCDATE('<+2M>',WORKDATE));
+      PostSalesPrepmtCreditMemo(SalesHeader);
+
+      VerifyACYAmountIsZero(AddCurrency."Realized Losses Acc.");
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Prepayment ACY Posting");
+      LibrarySetupStorage.Restore;
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Prepayment ACY Posting");
+
+      LibraryPurchase.SetInvoiceRounding(FALSE);
+      LibrarySales.SetInvoiceRounding(FALSE);
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Prepayment ACY Posting");
+    END;
+
+    LOCAL PROCEDURE CreateAddReportingCurrency@58(VAR AddCurrency@1002 : Record 4);
+    VAR
+      RealizedGainsAccNo@1000 : Code[20];
+      RealizedLossesAccNo@1001 : Code[20];
+    BEGIN
+      CreateCurrencyWithExchangeRates(AddCurrency);
+
+      LibraryERM.SetAddReportingCurrency(AddCurrency.Code);
+
+      RealizedGainsAccNo := CreateGLAccount('');
+      RealizedLossesAccNo := CreateGLAccount('');
+
+      AddCurrency.VALIDATE("Realized Gains Acc.",RealizedGainsAccNo);
+      AddCurrency.VALIDATE("Realized Losses Acc.",RealizedLossesAccNo);
+      AddCurrency.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateBankAccountWithCurrencyCode@59(VAR BankAccount@1000 : Record 270;CurrencyCode@1001 : Code[10]);
+    BEGIN
+      LibraryERM.CreateBankAccount(BankAccount);
+      BankAccount.VALIDATE("Currency Code",CurrencyCode);
+      BankAccount.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyWithExchangeRates@77(VAR AddCurrency@1000 : Record 4);
+    VAR
+      GLAccount@1001 : Record 15;
+      BaseExchRate@1002 : Integer;
+      I@1003 : Integer;
+    BEGIN
+      LibraryERM.CreateCurrency(AddCurrency);
+
+      LibraryERM.CreateGLAccount(GLAccount);
+      AddCurrency.VALIDATE("Residual Gains Account",GLAccount."No.");
+      AddCurrency.VALIDATE("Residual Losses Account",GLAccount."No.");
+      AddCurrency.MODIFY(TRUE);
+
+      BaseExchRate := LibraryRandom.RandIntInRange(100,200);
+
+      FOR I := -1 TO 3 DO
+        CreateExchangeRate(AddCurrency.Code,CALCDATE(STRSUBSTNO('<%1M>',FORMAT(I)),WORKDATE),BaseExchRate,BaseExchRate + 10 * I + 20);
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@60(VAR Customer@1000 : Record 18;GenBusPostingGroupCode@1003 : Code[20];VATBusPostingGroupCode@1001 : Code[20];CurrencyCode@1002 : Code[10]);
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Gen. Bus. Posting Group",GenBusPostingGroupCode);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroupCode);
+      Customer.VALIDATE("Currency Code",CurrencyCode);
+      Customer.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateExchangeRate@65(CurrencyCode@1001 : Code[10];StartingDate@1002 : Date;ExchangeRateAmount@1003 : Decimal;RelationalExchRateAmt@1004 : Decimal);
+    VAR
+      CurrencyExchangeRate@1000 : Record 330;
+    BEGIN
+      LibraryERM.CreateExchRate(CurrencyExchangeRate,CurrencyCode,StartingDate);
+      WITH CurrencyExchangeRate DO BEGIN
+        VALIDATE("Exchange Rate Amount",ExchangeRateAmount);
+        VALIDATE("Relational Exch. Rate Amount",RelationalExchRateAmt);
+        VALIDATE("Adjustment Exch. Rate Amount",ExchangeRateAmount);
+        VALIDATE("Relational Adjmt Exch Rate Amt",RelationalExchRateAmt);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateGLAccount@48(VATProdPostingGroup@1001 : Code[20]) : Code[20];
+    VAR
+      GLAccount@1000 : Record 15;
+      GenProductPostingGroup@1002 : Record 251;
+    BEGIN
+      LibraryERM.FindGenProductPostingGroup(GenProductPostingGroup);
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount.VALIDATE("Gen. Prod. Posting Group",GenProductPostingGroup.Code);
+      GLAccount.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      GLAccount.MODIFY(TRUE);
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVendor@62(VAR Vendor@1000 : Record 23;GenBusPostingGroupCode@1003 : Code[20];VATBusPostingGroupCode@1002 : Code[20];CurrencyCode@1001 : Code[10]);
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("Gen. Bus. Posting Group",GenBusPostingGroupCode);
+      Vendor.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroupCode);
+      Vendor.VALIDATE("Currency Code",CurrencyCode);
+      Vendor.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrder@63(VAR PurchaseHeader@1000 : Record 38;Vendor@1002 : Record 23;GLAccNo@1004 : Code[20]);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,Vendor."No.");
+      PurchaseHeader.VALIDATE("Prepayment %",100);
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",PurchaseHeader."No.");
+      PurchaseHeader.MODIFY(TRUE);
+
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account",GLAccNo,LibraryRandom.RandInt(5));
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(100,1));
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder@64(VAR SalesHeader@1001 : Record 36;Customer@1003 : Record 18;GLAccNo@1005 : Code[20]);
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,Customer."No.");
+      SalesHeader.VALIDATE("Prepayment %",100);
+      SalesHeader.MODIFY(TRUE);
+
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::"G/L Account",GLAccNo,LibraryRandom.RandInt(5));
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDec(100,1));
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE FindPostedPurchaseInvoiceForVendor@73(VendorNo@1000 : Code[20]) : Code[20];
+    VAR
+      PurchInvHeader@1001 : Record 122;
+    BEGIN
+      PurchInvHeader.SETRANGE("Buy-from Vendor No.",VendorNo);
+      PurchInvHeader.FINDFIRST;
+      EXIT(PurchInvHeader."No.");
+    END;
+
+    LOCAL PROCEDURE FindPostedSalesInvoiceForCustomer@74(CustomerNo@1000 : Code[20]) : Code[20];
+    VAR
+      SalesInvoiceHeader@1001 : Record 112;
+    BEGIN
+      SalesInvoiceHeader.SETRANGE("Sell-to Customer No.",CustomerNo);
+      SalesInvoiceHeader.FINDFIRST;
+      EXIT(SalesInvoiceHeader."No.");
+    END;
+
+    LOCAL PROCEDURE PostCashPayment@72(AccountType@1009 : Option;AccountNo@1004 : Code[20];BankAccNo@1006 : Code[20];CurrencyCode@1003 : Code[10];PostingDate@1005 : Date;Amount@1007 : Decimal;AppliesToDocNo@1008 : Code[20]);
+    VAR
+      GenJnlTemplate@1001 : Record 80;
+      GenJnlBatch@1002 : Record 232;
+      GenJnlLine@1000 : Record 81;
+    BEGIN
+      LibraryERM.FindGenJournalTemplate(GenJnlTemplate);
+      LibraryERM.CreateGenJournalBatch(GenJnlBatch,GenJnlTemplate.Name);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJnlLine,
+        GenJnlTemplate.Name,
+        GenJnlBatch.Name,
+        GenJnlLine."Document Type"::Payment,
+        AccountType,
+        AccountNo,
+        Amount);
+
+      GenJnlLine.VALIDATE("Bal. Account Type",GenJnlLine."Bal. Account Type"::"Bank Account");
+      GenJnlLine.VALIDATE("Bal. Account No.",BankAccNo);
+      GenJnlLine.Description := BankAccNo;
+
+      GenJnlLine.VALIDATE("Currency Code",CurrencyCode);
+      GenJnlLine.VALIDATE("Posting Date",PostingDate);
+
+      GenJnlLine.VALIDATE("Applies-to Doc. Type",GenJnlLine."Applies-to Doc. Type"::Invoice);
+      GenJnlLine.VALIDATE("Applies-to Doc. No.",AppliesToDocNo);
+
+      GenJnlLine.MODIFY(TRUE);
+
+      LibraryERM.PostGeneralJnlLine(GenJnlLine);
+    END;
+
+    LOCAL PROCEDURE PostPurchasePrepayment@67(PurchHeader@1000 : Record 38);
+    BEGIN
+      LibraryPurchase.PostPurchasePrepaymentInvoice(PurchHeader);
+    END;
+
+    LOCAL PROCEDURE PostPurchasePrepmtCreditMemo@3(PurchHeader@1001 : Record 38);
+    BEGIN
+      LibraryPurchase.PostPurchasePrepaymentCrMemo(PurchHeader);
+    END;
+
+    LOCAL PROCEDURE PostSalesPrepayment@68(SalesHeader@1000 : Record 36);
+    BEGIN
+      LibrarySales.PostSalesPrepaymentInvoice(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE PostSalesPrepmtCreditMemo@4(SalesHeader@1001 : Record 36);
+    BEGIN
+      LibrarySales.PostSalesPrepaymentCrMemo(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE SetInvRoundingAccVATPostingGroups@1(InvRoundingAccountNo@1000 : Code[20];GLAccount@1001 : Record 15);
+    VAR
+      InvRoudingGLAccount@1002 : Record 15;
+      VATProductPostingGroup@1003 : Record 324;
+      VATPostingSetup@1004 : Record 325;
+    BEGIN
+      // Invoice Rounding Account should have different VAT Account
+      VATPostingSetup.GET(GLAccount."VAT Bus. Posting Group",GLAccount."VAT Prod. Posting Group");
+      LibraryERM.CreateVATProductPostingGroup(VATProductPostingGroup);
+      VATPostingSetup."VAT Prod. Posting Group" := VATProductPostingGroup.Code;
+      VATPostingSetup."Sales VAT Account" := LibraryERM.CreateGLAccountNo;
+      VATPostingSetup."Purchase VAT Account" := LibraryERM.CreateGLAccountNo;
+      VATPostingSetup.INSERT(TRUE);
+
+      InvRoudingGLAccount.GET(InvRoundingAccountNo);
+      InvRoudingGLAccount."VAT Bus. Posting Group" := VATPostingSetup."VAT Bus. Posting Group";
+      InvRoudingGLAccount."VAT Prod. Posting Group" := VATPostingSetup."VAT Prod. Posting Group";
+      InvRoudingGLAccount.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetCustomerInvRoundingAcc@5(CustomerPostingGroupCode@1000 : Code[20];GLAccount@1001 : Record 15);
+    VAR
+      CustomerPostingGroup@1002 : Record 92;
+    BEGIN
+      CustomerPostingGroup.GET(CustomerPostingGroupCode);
+      CustomerPostingGroup.TESTFIELD("Invoice Rounding Account");
+      SetInvRoundingAccVATPostingGroups(CustomerPostingGroup."Invoice Rounding Account",GLAccount);
+    END;
+
+    LOCAL PROCEDURE SetVendorInvRoundingAcc@7(VendorPostingGroupCode@1000 : Code[20];GLAccount@1001 : Record 15);
+    VAR
+      VendorPostingGroup@1002 : Record 93;
+    BEGIN
+      VendorPostingGroup.GET(VendorPostingGroupCode);
+      VendorPostingGroup.TESTFIELD("Invoice Rounding Account");
+      SetInvRoundingAccVATPostingGroups(VendorPostingGroup."Invoice Rounding Account",GLAccount);
+    END;
+
+    LOCAL PROCEDURE UpdatePostingDateOnPurchaseHeader@69(VAR PurchHeader@1000 : Record 38;PostingDate@1001 : Date);
+    BEGIN
+      PurchHeader.VALIDATE("Posting Date",PostingDate);
+      PurchHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdatePostingDateOnSalesHeader@70(VAR SalesHeader@1000 : Record 36;PostingDate@1001 : Date);
+    BEGIN
+      LibrarySales.ReopenSalesDocument(SalesHeader);
+      SalesHeader.VALIDATE("Posting Date",PostingDate);
+      SalesHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchInvRoundingAmount@86(VendorPostingGroupCode@1004 : Code[20];PurchaseHeader@1001 : Record 38;RoundingPrecision@1000 : Decimal);
+    VAR
+      VendorPostingGroup@1005 : Record 93;
+      VATPostingSetup@1003 : Record 325;
+      GLAccount@1006 : Record 15;
+    BEGIN
+      VendorPostingGroup.GET(VendorPostingGroupCode);
+      GLAccount.GET(VendorPostingGroup."Invoice Rounding Account");
+      VATPostingSetup.GET(GLAccount."VAT Bus. Posting Group",GLAccount."VAT Prod. Posting Group");
+      VerifyInvoiceRoundingAmount(
+        PurchaseHeader."Last Prepayment No.",VendorPostingGroup."Invoice Rounding Account",VATPostingSetup."Purchase VAT Account",
+        -PurchaseHeader."Amount Including VAT",RoundingPrecision);
+    END;
+
+    LOCAL PROCEDURE VerifySalesInvRoundingAmount@87(CustPostingGroupCode@1003 : Code[20];SalesHeader@1001 : Record 36;RoundingPrecision@1000 : Decimal);
+    VAR
+      CustPostingGroup@1006 : Record 92;
+      VATPostingSetup@1005 : Record 325;
+      GLAccount@1004 : Record 15;
+    BEGIN
+      CustPostingGroup.GET(CustPostingGroupCode);
+      GLAccount.GET(CustPostingGroup."Invoice Rounding Account");
+      VATPostingSetup.GET(GLAccount."VAT Bus. Posting Group",GLAccount."VAT Prod. Posting Group");
+      VerifyInvoiceRoundingAmount(
+        SalesHeader."Last Prepayment No.",CustPostingGroup."Invoice Rounding Account",VATPostingSetup."Sales VAT Account",
+        SalesHeader."Amount Including VAT",RoundingPrecision);
+    END;
+
+    LOCAL PROCEDURE VerifyInvoiceRoundingAmount@88(DocumentNo@1007 : Code[20];RoundingAccNo@1001 : Code[20];VATRoundingAccNo@1002 : Code[20];InvoiceAmount@1004 : Decimal;RoundingPrecision@1005 : Decimal);
+    VAR
+      GLEntry@1006 : Record 17;
+      ExpectedRoundingAmt@1000 : Decimal;
+    BEGIN
+      ExpectedRoundingAmt := InvoiceAmount - ROUND(InvoiceAmount,RoundingPrecision);
+
+      WITH GLEntry DO BEGIN
+        SETRANGE("Document No.",DocumentNo);
+        SETFILTER("G/L Account No.",'%1|%2',RoundingAccNo,VATRoundingAccNo);
+        CALCSUMS("Additional-Currency Amount");
+        Assert.AreEqual(ExpectedRoundingAmt,"Additional-Currency Amount",IncorrectRoundingAmtErr);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyACYAmountIsZero@85(GLAccNo@1000 : Code[20]);
+    VAR
+      GLEntry@1001 : Record 17;
+    BEGIN
+      WITH GLEntry DO BEGIN
+        SETRANGE("G/L Account No.",GLAccNo);
+        Assert.IsFalse(ISEMPTY,NoGLEntriesPostedErr);
+
+        FINDSET;
+        REPEAT
+          Assert.AreEqual(0,"Additional-Currency Amount",LCYAmtMustBeZeroErr);
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmYesHandler@83(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

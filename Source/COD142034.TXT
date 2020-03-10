@@ -1,0 +1,514 @@
+﻿OBJECT Codeunit 142034 UT COD DELIVREM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@114002 : Codeunit 130000;
+      LibraryUTUtility@114003 : Codeunit 131008;
+      SameValueMsg@114000 : TextConst 'ENU=Value must be same';
+      TrueValueMsg@114001 : TextConst 'ENU=Value must be True';
+      FalseValueMsg@114004 : TextConst 'ENU=Value must be False';
+
+    [Test]
+    PROCEDURE OnRunIssDeliveryRemindPrinted@114001();
+    VAR
+      IssuedDelivReminderHeader@114001 : Record 5005272;
+      OldNoPrinted@114000 : Integer;
+    BEGIN
+      // Purpose of the test is to validate Function OnRun for Codeunit 5005273 - Iss. Delivery Remind. Printed.
+      // Setup: Create Issued Delivery Reminder Header.
+      CreateIssuedDelivReminderHeader(IssuedDelivReminderHeader);
+      OldNoPrinted := IssuedDelivReminderHeader."No. Printed";
+
+      // Exercise: Run Codeunit Iss. Delivery Remind. Printed, Transaction Model as AutoCommit becasue commit on OnRun Function, Codeunit - Iss. Delivery Remind. Printed.
+      CODEUNIT.RUN(CODEUNIT::"Iss. Delivery Remind. printed",IssuedDelivReminderHeader);
+
+      // Verify: Verify No.Printed increased by 1.
+      Assert.AreEqual(OldNoPrinted + 1 ,IssuedDelivReminderHeader."No. Printed",SameValueMsg);
+    END;
+
+    [Test]
+    [HandlerFunctions(DeliveryReminderTestReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE DeliveryRemindPrintOnPrintDocumentComfort@114000();
+    VAR
+      DeliveryReminderHeader@114000 : Record 5005270;
+      PrintDocumentComfort@114001 : Codeunit 5005396;
+    BEGIN
+      // Purpose of the test is to validate Function DeliveryRemindPrint for Codeunit 5005396 - Print Document Comfort.
+      // Setup: Create Delivery Reminder Header.
+      CreateDeliveryReminderHeader(DeliveryReminderHeader);
+
+      // Exercise.
+      PrintDocumentComfort.DeliveryRemindPrint(DeliveryReminderHeader);
+
+      // Verify: Verify Report Delivery Reminder Test executed, added Report Handler DeliveryReminderTestReportHandler.
+    END;
+
+    [Test]
+    [HandlerFunctions(IssuedDeliveryReminderReportHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE IssuedDeliveryRemindPrintOnPrintDocumentComfort@114002();
+    VAR
+      IssuedDelivReminderHeader@114000 : Record 5005272;
+      PrintDocumentComfort@114001 : Codeunit 5005396;
+    BEGIN
+      // Purpose of the test is to validate Function IssuedDeliveryRemindPrint for Codeunit 5005396 - Print Document Comfort.
+      // Setup: Create Issued Delivery Reminder Header.
+      CreateIssuedDelivReminderHeader(IssuedDelivReminderHeader);
+
+      // Exercise.
+      PrintDocumentComfort.IssuedDeliveryRemindPrint(IssuedDelivReminderHeader,FALSE);
+
+      // Verify: Verify Report Issued Delivery Reminder executed, added Report Handler IssuedDeliveryReminderReportHandler.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE DelifRemindVendOnFormatAdressComfort@114006();
+    VAR
+      DeliveryReminderHeader@114000 : Record 5005270;
+      FormatAdressComfort@114001 : Codeunit 5005397;
+      AddrArray@114002 : ARRAY [8] OF Text[100];
+    BEGIN
+      // Purpose of the test is to validate Function DelifRemindVend for Codeunit 5005397 - Print Document Comfort.
+      // Setup: Create Delivery Reminder Header.
+      CreateDeliveryReminderHeader(DeliveryReminderHeader);
+
+      // Exercise.
+      FormatAdressComfort.DelifRemindVend(AddrArray,DeliveryReminderHeader);
+
+      // Verify: Verify Name value in Address Array.
+      Assert.AreEqual(AddrArray[1],DeliveryReminderHeader.Name,SameValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE IssDelivRemindVendOnFormatAdressComfort@114007();
+    VAR
+      IssuedDelivReminderHeader@114001 : Record 5005272;
+      FormatAdressComfort@114000 : Codeunit 5005397;
+      AddrArray@114002 : ARRAY [8] OF Text[100];
+    BEGIN
+      // Purpose of the test is to validate Function IssDelivRemindVend for Codeunit 5005397 - Print Document Comfort.
+      // Setup: Create Issued Delivery Reminder Header.
+      CreateIssuedDelivReminderHeader(IssuedDelivReminderHeader);
+
+      // Exercise.
+      FormatAdressComfort.IssDelivRemindVend(AddrArray,IssuedDelivReminderHeader);
+
+      // Verify: Verify Name value in Address Array.
+      Assert.AreEqual(AddrArray[1],IssuedDelivReminderHeader.Name,SameValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE MakeUpdateFalseOnDelivRemExtTextTransfer@114028();
+    VAR
+      DeliveryReminderHeader@114000 : Record 5005270;
+      DeliveryReminderLine@114001 : Record 5005271;
+      DelivRemExtTextTransfer@114002 : Codeunit 5005272;
+    BEGIN
+      // Purpose of the test is to validate Function MakeUpdate for Codeunit 5005272 - Deliv.-Rem. Ext. Text Transfer.
+      // Setup: Create Delivery Reminder Header and Line.
+      CreateDeliveryReminderHeader(DeliveryReminderHeader);
+      CreateDeliveryReminderLine(DeliveryReminderLine,DeliveryReminderHeader."No.",1);  // 1 as Line No.
+
+      // Exercise.
+      DelivRemExtTextTransfer.ReminderCheckIfAnyExtText(DeliveryReminderLine,FALSE);
+
+      // Verify: Verify Function MakeUpdate return value as False.
+      Assert.IsFalse(DelivRemExtTextTransfer.MakeUpdate,FalseValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE MakeUpdateTrueOnDelivRemExtTextTransfer@114011();
+    VAR
+      DeliveryReminderHeader@114000 : Record 5005270;
+      DeliveryReminderLine@114001 : Record 5005271;
+      DeliveryReminderLine2@114003 : Record 5005271;
+      DelivRemExtTextTransfer@114002 : Codeunit 5005272;
+    BEGIN
+      // Purpose of the test is to validate Function MakeUpdate for Codeunit 5005272 - Deliv.-Rem. Ext. Text Transfer.
+      // Setup: Create Delivery Reminder Header and Multiple Line.
+      CreateDeliveryReminderHeader(DeliveryReminderHeader);
+      CreateDeliveryReminderLine(DeliveryReminderLine,DeliveryReminderHeader."No.",1);  // Line No as 1.
+      CreateDeliveryReminderLine(DeliveryReminderLine2,DeliveryReminderHeader."No.",2);  // Line No as 2.
+      DeliveryReminderLine2."Attached to Line No." := DeliveryReminderLine."Line No.";
+      DeliveryReminderLine2.MODIFY;
+
+      // Exercise.
+      DelivRemExtTextTransfer.ReminderCheckIfAnyExtText(DeliveryReminderLine,FALSE);
+
+      // Verify: Verify Function MakeUpdate return value as True.
+      Assert.IsTrue(DelivRemExtTextTransfer.MakeUpdate,TrueValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ReminderCheckIfAnyExtTextWithTypeItemDelivRemExtTextTransfer@114027();
+    VAR
+      DeliveryReminderLine@114001 : Record 5005271;
+    BEGIN
+      // Purpose of the test is to validate Function ReminderCheckIfAnyExtText With Type Item for Codeunit 5005272 - Deliv.-Rem. Ext. Text Transfer.
+      // Setup.
+      ReminderCheckIfAnyExtTextOnDelivRemExtTextTransfer(DeliveryReminderLine.Type::Item,LibraryUTUtility.GetNewCode,TRUE);  // Forcefully check Extended Text Header  - True.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ReminderCheckIfAnyExtTextWithTypeBlankDelivRemExtTextTransfer@114025();
+    VAR
+      DeliveryReminderLine@114001 : Record 5005271;
+    BEGIN
+      // Purpose of the test is to validate Function ReminderCheckIfAnyExtText With Type blank for Codeunit 5005272 - Deliv.-Rem. Ext. Text Transfer.
+      // Setup.
+      ReminderCheckIfAnyExtTextOnDelivRemExtTextTransfer(DeliveryReminderLine.Type::" ",'',FALSE);  // Forcefully check Extended Text Header  - False.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ReminderCheckIfAnyExtTextWithTypeGLAccountDelivRemExtTextTransfer@114031();
+    VAR
+      DeliveryReminderLine@114001 : Record 5005271;
+    BEGIN
+      // Purpose of the test is to validate Function ReminderCheckIfAnyExtText With Type Account (G/L) for Codeunit 5005272 - Deliv.-Rem. Ext. Text Transfer.
+      // Setup.
+      ReminderCheckIfAnyExtTextOnDelivRemExtTextTransfer(DeliveryReminderLine.Type::"Account (G/L)",CreateGLAccount,FALSE);  // Forcefully check Extended Text Header  - False.
+    END;
+
+    LOCAL PROCEDURE ReminderCheckIfAnyExtTextOnDelivRemExtTextTransfer@114014(Type@114007 : Option;No@114003 : Code[20];AutoCheckExtendedTextHeader@114008 : Boolean);
+    VAR
+      DeliveryReminderHeader@114000 : Record 5005270;
+      DeliveryReminderLine@114001 : Record 5005271;
+      ExtendedTextHeader@114004 : Record 279;
+      ExtendedTextLine@114005 : Record 280;
+      DelivRemExtTextTransfer@114002 : Codeunit 5005272;
+    BEGIN
+      // Create and Update Delivery Reminder Header, Delivery Reminder Line, Extended Text Header and Extended Text Line.
+      CreateDeliveryReminderHeader(DeliveryReminderHeader);
+      UpdateDeliveryReminderHeader(DeliveryReminderHeader,'ENU');  // Language Code as ENU.
+      CreateDeliveryReminderLine(DeliveryReminderLine,DeliveryReminderHeader."No.",1);  // Line No as 1.
+      UpdateDeliveryReminderLine(DeliveryReminderLine,Type,No);
+      CreateExtendedTextHeader(ExtendedTextHeader,DeliveryReminderLine.Type,DeliveryReminderLine."No.",'ENU');  // Language Code as ENU.
+      UpdateExtendedTextHeader(ExtendedTextHeader,TRUE);
+
+      CreateExtendedTextLine(ExtendedTextLine,ExtendedTextHeader."Table Name",ExtendedTextHeader."No.",ExtendedTextHeader."Language Code",ExtendedTextHeader."Text No.");
+
+      // Exercise and Verify: Verify Function ReminderCheckIfAnyExtText return value as True.
+      Assert.IsTrue(DelivRemExtTextTransfer.ReminderCheckIfAnyExtText(DeliveryReminderLine,AutoCheckExtendedTextHeader),TrueValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ReadLinesWithoutReminderLanguageCodeOnDelivRemExtTextTransfer@114037();
+    BEGIN
+      // Purpose of the test is to validate Function ReadLines with Language Code for Codeunit 5005272 - Deliv.-Rem. Ext. Text Transfer.
+      // Setup.
+      ReadLinesOnDelivRemExtTextTransfer('','ENU');  // ReminderLanguageCode as blank and ExtendedTextLanguageCode as ENU.
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ReadLinesWithReminderLanguageCodeOnDelivRemExtTextTransfer@114013();
+    BEGIN
+      // Purpose of the test is to validate Function ReadLines without Language Code for Codeunit 5005272 - Deliv.-Rem. Ext. Text Transfer.
+      // Setup.
+      ReadLinesOnDelivRemExtTextTransfer('ENU','');  // ReminderLanguageCode as ENU and ExtendedTextLanguageCode as Blank.
+    END;
+
+    LOCAL PROCEDURE ReadLinesOnDelivRemExtTextTransfer@114024(ReminderLanguageCode@114003 : Code[10];ExtendedTextLanguageCode@114005 : Code[10]);
+    VAR
+      DeliveryReminderHeader@114000 : Record 5005270;
+      DeliveryReminderLine@114001 : Record 5005271;
+      ExtendedTextHeader@114004 : Record 279;
+      DelivRemExtTextTransfer@114002 : Codeunit 5005272;
+    BEGIN
+      // Create and Update Delivery Reminder Header,Delivery Reminder Line,Extended Text Header.
+      CreateDeliveryReminderHeader(DeliveryReminderHeader);
+      UpdateDeliveryReminderHeader(DeliveryReminderHeader,ReminderLanguageCode);
+      CreateDeliveryReminderLine(DeliveryReminderLine,DeliveryReminderHeader."No.",1);  // Line No as 1.
+      UpdateDeliveryReminderLine(DeliveryReminderLine,DeliveryReminderLine.Type::" ",LibraryUTUtility.GetNewCode);
+      CreateExtendedTextHeader(ExtendedTextHeader,DeliveryReminderLine.Type,DeliveryReminderLine."No.",ExtendedTextLanguageCode);
+      UpdateExtendedTextHeader(ExtendedTextHeader,FALSE);
+
+      // Exercise and Verify : Verify Function ReminderCheckIfAnyExtText return value as False.
+      Assert.IsFalse(DelivRemExtTextTransfer.ReminderCheckIfAnyExtText(DeliveryReminderLine,TRUE),FalseValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE DelivReminInsertExtendedTextOnDelivRemExtTextTransfer@114008();
+    VAR
+      DeliveryReminderHeader@114000 : Record 5005270;
+      DeliveryReminderLine@114001 : Record 5005271;
+      ExtendedTextHeader@114004 : Record 279;
+      ExtendedTextLine@114005 : Record 280;
+      DelivRemExtTextTransfer@114002 : Codeunit 5005272;
+    BEGIN
+      // Purpose of the test is to validate Function DelivReminInsertExtendedText for Codeunit 5005272 - Deliv.-Rem. Ext. Text Transfer.
+      // Setup: Create and Update Delivery Reminder Header, Delivery Reminder Line, Extended Text Header and call function ReminderCheckIfAnyExtText.
+      CreateDeliveryReminderHeader(DeliveryReminderHeader);
+      UpdateDeliveryReminderHeader(DeliveryReminderHeader,'ENU');  // Language Code as ENU.
+      CreateDeliveryReminderLine(DeliveryReminderLine,DeliveryReminderHeader."No.",1);  // Line No as 1.
+      UpdateDeliveryReminderLine(DeliveryReminderLine,DeliveryReminderLine.Type::Item,LibraryUTUtility.GetNewCode);
+      CreateExtendedTextHeader(ExtendedTextHeader,DeliveryReminderLine.Type,DeliveryReminderLine."No.",'ENU');  // Language Code as ENU.
+      UpdateExtendedTextHeader(ExtendedTextHeader,TRUE);
+      CreateExtendedTextLine(ExtendedTextLine,ExtendedTextHeader."Table Name",ExtendedTextHeader."No.",ExtendedTextHeader."Language Code",ExtendedTextHeader."Text No.");
+      ExtendedTextLine.Text := 'Extended Text Line Text';
+      ExtendedTextLine.MODIFY;
+      DelivRemExtTextTransfer.ReminderCheckIfAnyExtText(DeliveryReminderLine,TRUE);
+
+      // Exercise.
+      DelivRemExtTextTransfer.DelivReminInsertExtendedText(DeliveryReminderLine);
+
+      // Verify: Verify New line created in Delivery Reminder with Description.
+      DeliveryReminderLine.SETRANGE("Document No.",DeliveryReminderHeader."No.");
+      DeliveryReminderLine.SETRANGE("Attached to Line No.",DeliveryReminderLine."Line No.");
+      DeliveryReminderLine.FINDFIRST;
+      DeliveryReminderLine.TESTFIELD(Description,ExtendedTextLine.Text);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE RemindPromisedReceiptDate@114016();
+    VAR
+      PurchasesPayablesSetup@114001 : Record 312;
+      PurchaseLine@114000 : Record 39;
+      DeliveryReminderTerm@114003 : Record 5005276;
+      DeliveryReminderLevel@114004 : Record 5005277;
+      CreateDeliveryReminder@114002 : Codeunit 5005271;
+    BEGIN
+      // Purpose of the test is to validate Codeunit 5005271: Create Delivery Reminder - Function Remind() -  PurchaseSetup CASE Statement.
+
+      // Setup.
+      UpdatePurchasesPayablesSetup(PurchasesPayablesSetup."Default Del. Rem. Date Field"::"Promised Receipt Date");
+
+      PurchaseLine."Promised Receipt Date" := CALCDATE('<1D>',WORKDATE);
+      PurchaseLine.INSERT;
+
+      // Exercise & Verify : Verify that the reminder line is not created for Promised Receipt Date. Return value from Function Remind must be false.
+      Assert.IsFalse(CreateDeliveryReminder.Remind(PurchaseLine,DeliveryReminderTerm,DeliveryReminderLevel,WORKDATE),FalseValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE RemindExpectedReceiptDate@114019();
+    VAR
+      PurchasesPayablesSetup@114001 : Record 312;
+      PurchaseLine@114000 : Record 39;
+      DeliveryReminderTerm@114003 : Record 5005276;
+      DeliveryReminderLevel@114004 : Record 5005277;
+      CreateDeliveryReminder@114002 : Codeunit 5005271;
+    BEGIN
+      // Purpose of the test is to validate Codeunit 5005271: Create Delivery Reminder - Function Remind() -  PurchaseSetup CASE Statement.
+
+      // Setup.
+      UpdatePurchasesPayablesSetup(PurchasesPayablesSetup."Default Del. Rem. Date Field"::"Expected Receipt Date");
+
+      PurchaseLine."Expected Receipt Date" := CALCDATE('<1D>',WORKDATE);
+      PurchaseLine.INSERT;
+
+      // Exercise & Verify : Verify that the reminder line is not created for Expected Receipt Date. Return value from Function Remind must be false.
+      Assert.IsFalse(CreateDeliveryReminder.Remind(PurchaseLine,DeliveryReminderTerm,DeliveryReminderLevel,WORKDATE),FalseValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE RemindWithoutDate@114032();
+    VAR
+      PurchasesPayablesSetup@114001 : Record 312;
+      PurchaseLine@114000 : Record 39;
+      DeliveryReminderTerm@114003 : Record 5005276;
+      DeliveryReminderLevel@114004 : Record 5005277;
+      CreateDeliveryReminder@114002 : Codeunit 5005271;
+    BEGIN
+      // Purpose of the test is to validate Codeunit 5005271: Create Delivery Reminder - Function Remind().
+
+      // Setup.
+      UpdatePurchasesPayablesSetup(PurchasesPayablesSetup."Default Del. Rem. Date Field"::"Expected Receipt Date");
+
+      // Exercise & Verify : Verify that the reminder line is not created when RemindingDate = 0D. Return value from Function Remind must be false.
+      Assert.IsFalse(CreateDeliveryReminder.Remind(PurchaseLine,DeliveryReminderTerm,DeliveryReminderLevel,WORKDATE),FalseValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE RemindWithoutOutstandingQty@114015();
+    VAR
+      PurchasesPayablesSetup@114005 : Record 312;
+      PurchaseLine@114000 : Record 39;
+      DeliveryReminderTerm@114003 : Record 5005276;
+      DeliveryReminderLevel@114004 : Record 5005277;
+      CreateDeliveryReminder@114002 : Codeunit 5005271;
+    BEGIN
+      // Purpose of the test is to validate Codeunit 5005271: Create Delivery Reminder - Function Remind().
+
+      // Setup.
+      UpdatePurchasesPayablesSetup(PurchasesPayablesSetup."Default Del. Rem. Date Field"::"Promised Receipt Date");
+
+      PurchaseLine."Promised Receipt Date" := WORKDATE;
+      PurchaseLine."Outstanding Quantity" := 0;
+      PurchaseLine.INSERT;
+
+      // Exercise & Verify : Verify that the reminder line is not created when Purchase Line - Outstanding Quantity <= 0. Return value from Function Remind must be false.
+      Assert.IsFalse(CreateDeliveryReminder.Remind(PurchaseLine,DeliveryReminderTerm,DeliveryReminderLevel,CALCDATE('<1D>',WORKDATE)),FalseValueMsg);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE RemindMaxNoOfDeliveryReminder@114012();
+    VAR
+      PurchasesPayablesSetup@114001 : Record 312;
+      PurchaseLine@114000 : Record 39;
+      DeliveryReminderTerm@114003 : Record 5005276;
+      DeliveryReminderLevel@114004 : Record 5005277;
+      DeliveryReminderLedgerEntry@114005 : Record 5005274;
+      CreateDeliveryReminder@114002 : Codeunit 5005271;
+    BEGIN
+      // Purpose of the test is to validate Codeunit 5005271: Create Delivery Reminder - Function Remind().
+
+      // Setup.
+      UpdatePurchasesPayablesSetup(PurchasesPayablesSetup."Default Del. Rem. Date Field"::"Expected Receipt Date");
+
+      PurchaseLine."Document No." := LibraryUTUtility.GetNewCode;
+      PurchaseLine."Line No." := 1;
+      PurchaseLine."Expected Receipt Date" := WORKDATE;
+      PurchaseLine."Outstanding Quantity" := 1;
+      PurchaseLine.INSERT;
+
+      DeliveryReminderTerm."Max. No. of Delivery Reminders" := 1;
+      DeliveryReminderTerm.INSERT;
+
+      DeliveryReminderLedgerEntry."Entry No." := SelectDeliveryReminderLedgerEntryNo;
+      DeliveryReminderLedgerEntry."Posting Date" := WORKDATE;
+      DeliveryReminderLedgerEntry."Document Date" := WORKDATE;
+      DeliveryReminderLedgerEntry."Order No." := PurchaseLine."Document No.";
+      DeliveryReminderLedgerEntry."Order Line No." := PurchaseLine."Line No.";
+      DeliveryReminderLedgerEntry."Reminder Level" := 1;
+      DeliveryReminderLedgerEntry.INSERT;
+
+      // Exercise & Verify : Verify that the reminder line is not created when DeliveryReminderTerms."Max. No. of Delivery Reminders"  <> 0 and does not exceed one more than Reminder levels.
+      // Return value from Function Remind must be false.
+      Assert.IsFalse(CreateDeliveryReminder.Remind(PurchaseLine,DeliveryReminderTerm,DeliveryReminderLevel,CALCDATE('<1D>',WORKDATE)),FalseValueMsg);
+    END;
+
+    LOCAL PROCEDURE CreateIssuedDelivReminderHeader@114017(VAR IssuedDelivReminderHeader@114000 : Record 5005272);
+    BEGIN
+      IssuedDelivReminderHeader."No." := LibraryUTUtility.GetNewCode;
+      IssuedDelivReminderHeader.Name := LibraryUTUtility.GetNewCode;
+      IssuedDelivReminderHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateDeliveryReminderHeader@114020(VAR DeliveryReminderHeader@114000 : Record 5005270);
+    BEGIN
+      DeliveryReminderHeader."No." := LibraryUTUtility.GetNewCode;
+      DeliveryReminderHeader.Name := LibraryUTUtility.GetNewCode;
+      DeliveryReminderHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateDeliveryReminderLine@114021(VAR DeliveryReminderLine@114000 : Record 5005271;DocumentNo@114001 : Code[20];LineNo@114002 : Integer);
+    BEGIN
+      DeliveryReminderLine."Document No." := DocumentNo;
+      DeliveryReminderLine."Line No." := LineNo;
+      DeliveryReminderLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateExtendedTextHeader@114038(VAR ExtendedTextHeader@114000 : Record 279;TableName@114001 : Option;No@114002 : Code[20];LanguageCode@114003 : Code[10]);
+    BEGIN
+      ExtendedTextHeader."Table Name" := TableName;
+      ExtendedTextHeader."No." := No;
+      ExtendedTextHeader."Language Code" := LanguageCode;
+      ExtendedTextHeader."Text No." := 1;
+      ExtendedTextHeader.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateExtendedTextLine@114048(VAR ExtendedTextLine@114004 : Record 280;TableName@114003 : Option;No@114002 : Code[20];LanguageCode@114001 : Code[10];TextNo@114000 : Integer);
+    BEGIN
+      ExtendedTextLine."Table Name" := TableName;
+      ExtendedTextLine."No." := No;
+      ExtendedTextLine."Language Code" := LanguageCode;
+      ExtendedTextLine."Text No." := TextNo;
+      ExtendedTextLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateGLAccount@114009() : Code[20];
+    VAR
+      GLAccount@114000 : Record 15;
+    BEGIN
+      GLAccount."No." := LibraryUTUtility.GetNewCode;
+      GLAccount.INSERT;
+      GLAccount."Automatic Ext. Texts" := TRUE;
+      GLAccount.MODIFY;
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE UpdateExtendedTextHeader@114010(VAR ExtendedTextHeader@114000 : Record 279;AllLanguageCodes@114002 : Boolean);
+    BEGIN
+      ExtendedTextHeader."Delivery Reminder" := TRUE;
+      ExtendedTextHeader."All Language Codes" := AllLanguageCodes;
+      ExtendedTextHeader.MODIFY;
+    END;
+
+    LOCAL PROCEDURE UpdateDeliveryReminderHeader@114033(VAR DeliveryReminderHeader@114000 : Record 5005270;LanguageCode@114001 : Code[10]);
+    BEGIN
+      DeliveryReminderHeader."Document Date" := WORKDATE;
+      DeliveryReminderHeader."Language Code" := LanguageCode;
+      DeliveryReminderHeader.MODIFY;
+    END;
+
+    LOCAL PROCEDURE UpdateDeliveryReminderLine@114044(VAR DeliveryReminderLine@114000 : Record 5005271;Type@114001 : Option;No@114002 : Code[20]);
+    BEGIN
+      DeliveryReminderLine.Type := Type;
+      DeliveryReminderLine."No." := No;
+      DeliveryReminderLine.MODIFY;
+    END;
+
+    LOCAL PROCEDURE UpdatePurchasesPayablesSetup@114018(DefaultDelRemDateField@114000 : Option);
+    VAR
+      PurchasesPayablesSetup@114001 : Record 312;
+    BEGIN
+      PurchasesPayablesSetup.GET;
+      PurchasesPayablesSetup."Default Del. Rem. Date Field" := DefaultDelRemDateField;
+      PurchasesPayablesSetup.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SelectDeliveryReminderLedgerEntryNo@114029() : Integer;
+    VAR
+      DeliveryReminderLedgerEntry@114000 : Record 5005274;
+    BEGIN
+      IF DeliveryReminderLedgerEntry.FINDLAST THEN
+        EXIT(DeliveryReminderLedgerEntry."Entry No." + 1);
+      EXIT(1);
+    END;
+
+    [ReportHandler]
+    PROCEDURE IssuedDeliveryReminderReportHandler@114004(VAR IssuedDeliveryReminder@114000 : Report 5005273);
+    BEGIN
+    END;
+
+    [ReportHandler]
+    PROCEDURE DeliveryReminderTestReportHandler@114005(VAR DeliveryReminderTest@114000 : Report 5005272);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

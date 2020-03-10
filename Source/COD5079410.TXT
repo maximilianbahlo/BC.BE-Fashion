@@ -1,0 +1,1147 @@
+﻿OBJECT Codeunit 5079410 Item Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=15:04:11;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OpenItemDetailsPage@5079205(Item_PT@5079201 : Record 27);
+    VAR
+      PDMSetup_LT@5079203 : Record 5138661;
+    BEGIN
+      // beterna KWE 22.07.2019
+      // Item Details öffnen
+      // Übernommen aus TAB27 "Item" OpenItemDetailsPage_FN()
+      IF PDMSetup_LT.GET THEN BEGIN
+        CASE PDMSetup_LT."Show Details Page" OF
+          PDMSetup_LT."Show Details Page"::"Fashion Item Card" :
+            PAGE.RUN(PAGE::"Fashion Item Card",Item_PT);
+          PDMSetup_LT."Show Details Page"::"Model Card" : BEGIN
+            IF (NOT Item_PT.Ingredient) AND (Item_PT."Item Type" = Item_PT."Item Type"::Production) THEN
+              PAGE.RUN(PAGE::"Model Card",Item_PT)
+            ELSE
+              PAGE.RUN(PAGE::"Fashion Item Card",Item_PT);
+          END;
+        END;
+      END ELSE
+        PAGE.RUN(PAGE::"Fashion Item Card",Item_PT);
+    END;
+
+    PROCEDURE WebshopCallUpdateItem@5079201(VAR Item_PT@5079200 : Record 27;VAR xItem_PT@5079201 : Record 27);
+    VAR
+      WebshopMgt_LC@5079202 : Codeunit 5407541;
+    BEGIN
+      // beterna OST 12.01.18
+      IF Item_PT.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      WebshopMgt_LC.CallUpdateItemFromItem(Item_PT,xItem_PT,'');  // Fashion BE.Commerce
+    END;
+
+    PROCEDURE UpdateWeights@60604(VAR Item_PT@60602 : Record 27;VAR xItem_PT@60601 : Record 27;CurrFieldNo_P@60600 : Integer);
+    VAR
+      Text001_L@60604 : TextConst 'DEU=Möchten Sie die Gewichte auf den Artikelvarianten ebenfalls akutalisieren?;ENU=Do You also want to update the weights on the item variants?';
+      ItemVariant_LT@60603 : Record 5401;
+    BEGIN
+      // beterna MTH 27.07.18 #1158
+      IF CurrFieldNo_P <> 0 THEN
+        IF NOT CONFIRM(Text001_L,FALSE) THEN
+          EXIT;
+
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF ItemVariant_LT.FINDSET THEN BEGIN
+        REPEAT
+          ItemVariant_LT.VALIDATE("Net Weight",Item_PT."Net Weight");
+          ItemVariant_LT.VALIDATE("Gross Weight",Item_PT."Gross Weight");
+          ItemVariant_LT.MODIFY;
+        UNTIL ItemVariant_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateItemCategory@5079200(VAR Item_PT@5079201 : Record 27;VAR xItem_PT@5079200 : Record 27);
+    VAR
+      ItemCategory_LT@5079202 : Record 5722;
+      ProductGroup_LT@5079203 : Record 5723;
+    BEGIN
+      // aus T27 ausgelagert
+      IF (Item_PT."Item Category Code" <> xItem_PT."Item Category Code")
+        OR (xItem_PT."Item Category Code"='')
+      THEN BEGIN
+        IF ItemCategory_LT.GET(Item_PT."Item Category Code") THEN BEGIN
+          IF Item_PT."Tax Group Code" = '' THEN
+            Item_PT.VALIDATE("Tax Group Code",ItemCategory_LT."Def. Tax Group Code");
+          Item_PT.VALIDATE("Costing Method",ItemCategory_LT."Def. Costing Method");
+        END;
+
+      // Obsolete: Product Groups became first level children of Item Categories.
+      //  IF NOT ProductGroup_LT.GET(Item_PT."Item Category Code",Item_PT."Product Group Code") THEN
+      //    Item_PT.VALIDATE("Product Group Code",'')
+      //  ELSE
+      //    Item_PT.VALIDATE("Product Group Code");
+      END;
+    END;
+
+    PROCEDURE CreateEANCards_FN@5079209(Item_PT@5079200 : Record 27);
+    VAR
+      Vendor_LT@5079208 : Record 23;
+      ColourAssi_LT@5079207 : Record 5079216;
+      ItemVariant_LT@5079206 : Record 5401;
+      VendorColoursAssigned_LT@5079209 : Record 5079217;
+      EAN_LT@5079205 : Record 5079220;
+      EAN2_LT@5079204 : Record 5079220;
+      FashionSetup_LT@5079203 : Record 5079200;
+      ItemJournalLine_LT@5079202 : Record 83;
+      CreateVariants_LC@5079201 : Codeunit 5079305;
+      NoSeriesManagement_LC@5079210 : Codeunit 396;
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB27
+
+      // Fashion...
+      ItemVariant_LT.SETRANGE("Item No.",Item_PT."No.");
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("EAN Codes");
+      IF ItemVariant_LT.FIND('-') THEN BEGIN
+        REPEAT
+          EAN2_LT.RESET;
+          EAN2_LT.SETCURRENTKEY("Item No.","Variant Code");
+          EAN2_LT.SETRANGE("Item No.",ItemVariant_LT."Item No.");
+          EAN2_LT.SETRANGE("Variant Code",ItemVariant_LT.Code);
+          IF EAN2_LT.ISEMPTY THEN BEGIN
+            EAN_LT.INIT;
+            EAN_LT.Code := NoSeriesManagement_LC.GetNextNo(FashionSetup_LT."EAN Codes",WORKDATE,TRUE);
+            EAN_LT.Code := CreateVariants_LC.CreateNewEAN(EAN_LT.Code);
+
+            EAN_LT."Item No." := Item_PT."No.";
+            EAN_LT."Vendor No." := Item_PT."Vendor No.";
+            EAN_LT."Vendor Item No." := Item_PT."Vendor Item No.";
+
+            EAN_LT.Description := Item_PT.Description;
+            EAN_LT.Season := Item_PT.Season;
+            EAN_LT."Unit of Measure Code" := Item_PT."Base Unit of Measure";
+            //EAN_LT."Product Group Code" := Item_PT."Product Group Code"; // beterna CLI 09.12.2018
+            EAN_LT."Item Category Code" := Item_PT."Item Category Code";
+            EAN_LT."Label Type" := Item_PT."Label Type";
+            EAN_LT."No. Series" := FashionSetup_LT."EAN Codes";
+
+            EAN_LT."Variant Code" := ItemVariant_LT.Code;
+            EAN_LT."Size Run" := ItemVariant_LT."Size Run";
+            EAN_LT.Size := ItemVariant_LT.Size;
+            EAN_LT."Colour Code" := ItemVariant_LT.Colour;  // BEDAV USC 14.10.15
+
+            ColourAssi_LT.RESET;
+            ColourAssi_LT.SETRANGE("Item No.",ItemVariant_LT."Item No.");
+            ColourAssi_LT.SETRANGE("Colour Code",ItemVariant_LT.Colour);
+            IF ColourAssi_LT.FINDFIRST THEN
+              EAN_LT."Statistic Colour Code" := ColourAssi_LT."Statistic Colour Code";  // BEDAV USC 14.10.15
+
+            // BEDAV USC 14.10.15...
+            Vendor_LT.GET(Item_PT."Vendor No.");
+            IF Vendor_LT."Use Vendor Colours" THEN BEGIN
+              VendorColoursAssigned_LT.RESET;
+              VendorColoursAssigned_LT.SETRANGE("Item No.",Item_PT."No.");
+              VendorColoursAssigned_LT.SETRANGE("Colour Code",ItemVariant_LT.Colour);
+              VendorColoursAssigned_LT.SETRANGE("Vendor No.",Item_PT."Vendor No.");
+              IF VendorColoursAssigned_LT.FIND('-') AND (VendorColoursAssigned_LT.NEXT = 0) THEN BEGIN
+                EAN_LT."Vendor Colour" := VendorColoursAssigned_LT."Vendor Colour Code";
+                EAN_LT."Vendor Colour Desription" := VendorColoursAssigned_LT."Vendor Colour Description";
+              END;
+            END;
+            // ...BEDAV USC 14.10.15
+
+            // Preisfindung anhand Artikel-Buchblattzeile
+            ItemJournalLine_LT.INIT;
+            ItemJournalLine_LT."Posting Date" := WORKDATE;
+            ItemJournalLine_LT."Entry Type" := ItemJournalLine_LT."Entry Type"::Sale;
+            ItemJournalLine_LT.VALIDATE("Item No.",Item_PT."No.");
+            ItemJournalLine_LT.VALIDATE("Variant Code",ItemVariant_LT.Code);
+
+            EAN_LT."Unit Cost (LCY)" := ItemJournalLine_LT."Unit Cost";
+            EAN_LT."Gross Sales Price (LCY)" := ItemJournalLine_LT."Gross Sales Price (LCY)";
+            EAN_LT."Label Price (LCY)" := ItemJournalLine_LT."Gross Sales Price (LCY)";
+            EAN_LT.INSERT;
+          END;
+        UNTIL ItemVariant_LT.NEXT = 0;
+      END ELSE BEGIN
+        IF Item_PT."Ident Numbers Type" = Item_PT."Ident Numbers Type"::Default THEN BEGIN
+          EAN2_LT.RESET;
+          EAN2_LT.SETCURRENTKEY("Item No.","Variant Code");
+          EAN2_LT.SETRANGE("Item No.",Item_PT."No.");  // BEDAV USC 05.05.14 korrigiert
+          IF EAN2_LT.ISEMPTY THEN BEGIN
+            EAN_LT.INIT;
+            EAN_LT.Code := NoSeriesManagement_LC.GetNextNo(FashionSetup_LT."EAN Codes",WORKDATE,TRUE);
+            EAN_LT.Code := CreateVariants_LC.CreateNewEAN(EAN_LT.Code);
+
+            EAN_LT."Item No." := Item_PT."No.";
+            EAN_LT."Vendor No." := Item_PT."Vendor No.";
+            EAN_LT."Vendor Item No." := Item_PT."Vendor Item No.";
+
+            EAN_LT.Description := Item_PT.Description;
+            EAN_LT.Season := Item_PT.Season;
+            EAN_LT."Unit of Measure Code" := Item_PT."Base Unit of Measure";
+            //EAN_LT."Product Group Code" := Item_PT."Product Group Code";  // beterna CLI 09.12.2018
+            EAN_LT."Item Category Code" := Item_PT."Item Category Code";
+            EAN_LT."Label Type" := Item_PT."Label Type";
+            EAN_LT."No. Series" := FashionSetup_LT."EAN Codes";
+
+            // Preisfindung anhand Artikel-Buchblattzeile
+            ItemJournalLine_LT.INIT;
+            ItemJournalLine_LT."Posting Date" := WORKDATE;
+            ItemJournalLine_LT."Entry Type" := ItemJournalLine_LT."Entry Type"::Sale;
+            ItemJournalLine_LT.VALIDATE("Item No.",Item_PT."No.");
+            // BEDAV USC 05.05.14 es gibt keine Variante: ItemJournalLine_LT.VALIDATE("Variant Code",ItemVariant_LT.Code);
+
+            EAN_LT."Unit Cost (LCY)" := ItemJournalLine_LT."Unit Cost";
+            EAN_LT."Gross Sales Price (LCY)" := ItemJournalLine_LT."Gross Sales Price (LCY)";
+            EAN_LT."Label Price (LCY)" := ItemJournalLine_LT."Gross Sales Price (LCY)";
+            EAN_LT.INSERT;
+          END;
+        END;
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE CheckValidateFDim_FN@5079207(ItemNo_P@1119402000 : Code[20]);
+    VAR
+      SalesLine_LT@1119402001 : Record 37;
+      PurchLine_LT@1119402002 : Record 39;
+      ValueEntry_LT@1119402005 : Record 5802;
+      ItemJnlLine_LT@1119402003 : Record 83;
+      TransferLine_LT@1119402004 : Record 5741;
+      Text001_L@1119402006 : TextConst 'DEU=Änderung nicht möglich, da bereits Einträge in Tabelle %1.;ENU=Modify not allowed, entries exists in table %1.';
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB27
+
+      // Fashion..
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETCURRENTKEY("No.");
+      SalesLine_LT.SETRANGE("No.",ItemNo_P);
+      IF NOT SalesLine_LT.ISEMPTY THEN
+        ERROR(Text001_L,SalesLine_LT.TABLECAPTION);
+
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("No.");
+      PurchLine_LT.SETRANGE("No.",ItemNo_P);
+      IF NOT PurchLine_LT.ISEMPTY THEN
+        ERROR(Text001_L,PurchLine_LT.TABLECAPTION);
+
+      ValueEntry_LT.RESET;
+      ValueEntry_LT.SETCURRENTKEY("Item No.");
+      ValueEntry_LT.SETRANGE("Item No.",ItemNo_P);
+      IF NOT ValueEntry_LT.ISEMPTY THEN
+        ERROR(Text001_L,ValueEntry_LT.TABLECAPTION);
+
+      ItemJnlLine_LT.RESET;
+      ItemJnlLine_LT.SETCURRENTKEY("Item No.");
+      ItemJnlLine_LT.SETRANGE("Item No.",ItemNo_P);
+      IF NOT ItemJnlLine_LT.ISEMPTY THEN
+        ERROR(Text001_L,ItemJnlLine_LT.TABLECAPTION);
+
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETCURRENTKEY("Item No.");
+      TransferLine_LT.SETRANGE("Item No.",ItemNo_P);
+      IF NOT TransferLine_LT.ISEMPTY THEN
+        ERROR(Text001_L,TransferLine_LT.TABLECAPTION);
+      // ..Fashion
+    END;
+
+    PROCEDURE ItemSizesInText_FN@5079206(ItemNo@5079200 : Code[20]) : Text[1024];
+    VAR
+      SizesAssi_LT@5079204 : Record 5079208;
+      ItemVariant_LT@5079203 : Record 5401;
+      SizeTemp_LT@5079202 : TEMPORARY Record 5079207;
+      SizesText_L@5079201 : Text[1024];
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB27
+
+      // Fashion..
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+      ItemVariant_LT.SETRANGE("Item No.",ItemNo);
+      IF ItemVariant_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF SizesAssi_LT.GET(ItemVariant_LT."Size Run",ItemVariant_LT.Size) THEN BEGIN
+            IF NOT SizeTemp_LT.GET(ItemVariant_LT.Size) THEN BEGIN
+              SizeTemp_LT.INIT;
+              SizeTemp_LT.Code := ItemVariant_LT.Size;
+              SizeTemp_LT.Sequence := SizesAssi_LT.Sequence;
+              SizeTemp_LT.INSERT;
+            END;
+          END;
+        UNTIL ItemVariant_LT.NEXT = 0;
+      END;
+
+      CLEAR(SizesText_L);
+      SizeTemp_LT.RESET;
+      SizeTemp_LT.SETCURRENTKEY(Sequence);
+      IF SizeTemp_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF SizesText_L = '' THEN BEGIN
+            SizesText_L := SizeTemp_LT.Code;
+          END ELSE BEGIN
+            //beterna ROP 25.10.18...
+            IF (MAXSTRLEN(SizesText_L) >= STRLEN(SizesText_L) + STRLEN('  ')  + STRLEN(SizeTemp_LT.Code)) THEN BEGIN
+            //statt:IF (MAXSTRLEN(SizesText_L) <= STRLEN(SizesText_L) + STRLEN('  ')  + STRLEN(SizeTemp_LT.Code)) THEN BEGIN //FN ROP 14.06.18
+            //...beterna ROP 25.10.18
+              SizesText_L := SizesText_L + '  '  + SizeTemp_LT.Code;
+            END;
+          END;
+        UNTIL SizeTemp_LT.NEXT = 0;
+      END;
+
+      EXIT(SizesText_L);
+      // ..Fashion
+    END;
+
+    PROCEDURE CheckTransactionData_FN@5079202(ItemNo_P@1119402000 : Code[20]) : Boolean;
+    VAR
+      ItemLedgerEntry_LT@1119402004 : Record 32;
+      ItemJournalLine_LT@1119402003 : Record 83;
+      PurchaseLine_LT@1119402002 : Record 39;
+      SalesLine_LT@1119402001 : Record 37;
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB27
+
+      // Fashion..
+      WITH ItemLedgerEntry_LT DO BEGIN
+        RESET;
+        SETCURRENTKEY("Item No.");
+        SETRANGE("Item No.",ItemNo_P);
+        IF NOT ISEMPTY THEN
+          EXIT(TRUE);
+      END;
+
+      WITH ItemJournalLine_LT DO BEGIN
+        RESET;
+        SETCURRENTKEY("Item No.");
+        SETRANGE("Item No.",ItemNo_P);
+        IF NOT ISEMPTY THEN
+          EXIT(TRUE);
+      END;
+
+      WITH PurchaseLine_LT DO BEGIN
+        RESET;
+        SETCURRENTKEY(Type,"No.");
+        SETRANGE(Type,Type::Item);
+        SETRANGE("No.",ItemNo_P);
+        IF NOT ISEMPTY THEN
+          EXIT(TRUE);
+      END;
+
+      WITH SalesLine_LT DO BEGIN
+        RESET;
+        SETCURRENTKEY(Type,"No.");
+        SETRANGE(Type,Type::Item);
+        SETRANGE("No.",ItemNo_P);
+        IF NOT ISEMPTY THEN
+          EXIT(TRUE);
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE AssistEditIngredients_FN@5079204(VAR Item_PT@5079201 : Record 27;VAR xItem_PT@5079202 : Record 27) : Boolean;
+    VAR
+      PDMSetup_LT@1119402000 : Record 5138661;
+      NoSeriesManagement_LC@5079200 : Codeunit 396;
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB27
+
+      // Fashion..
+      PDMSetup_LT.GET;
+      PDMSetup_LT.TESTFIELD(Ingredients);
+      IF NoSeriesManagement_LC.SelectSeries(PDMSetup_LT.Ingredients,xItem_PT."No. Series",Item_PT."No. Series") THEN BEGIN
+        NoSeriesManagement_LC.SetSeries(Item_PT."No.");
+        EXIT(TRUE);
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE CheckItemNo2_FN@5079231(Item_PT@5079200 : Record 27);
+    VAR
+      Item_LT@5079201 : Record 27;
+      Text001_L@5079202 : TextConst 'DEU=%1 wird bereits für %2 %3 verwendet.;ENU=%1 is used for %2 %3.';
+    BEGIN
+      // beterna KWE 26.07.2019
+      // Übernommen aus TAB27
+
+      // Fashion BEDAV LT 20.04.15...
+      IF Item_PT."No. 2" <> '' THEN BEGIN
+        Item_LT.RESET;
+        Item_LT.SETCURRENTKEY("No. 2");
+        Item_LT.SETFILTER("No.",'<>%1',Item_PT."No.");
+        Item_LT.SETRANGE("No. 2",Item_PT."No. 2");
+        IF Item_LT.FINDFIRST THEN
+          ERROR(Text001_L,Item_LT."No. 2",Item_LT.FIELDCAPTION("No."),Item_LT."No.");
+      END;
+      // ...Fashion BEDAV LT 20.04.15
+    END;
+
+    PROCEDURE CreateCorrectionEntryLineForDescription_FN@5079203(VAR Item_PT@5079200 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079202 : Integer);
+    VAR
+      CorrectionMgtItem_LC@5079203 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Description - OnValidate().
+
+      // Fashion Correction..
+      IF CurrFieldNo_P <> 0 THEN BEGIN
+        IF Item_PT.Description <> xItem_PT.Description THEN
+          CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(Description),xItem_PT.Description,Item_PT.Description);
+      END ELSE BEGIN
+        IF (Item_PT.Description <> xItem_PT.Description) AND (xItem_PT.Description <> '') THEN
+          CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(Description),xItem_PT.Description,Item_PT.Description);
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE CreateCorrectionEntryLineForVendorItemNo_FN@5079208(VAR Item_PT@5079202 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079200 : Integer);
+    VAR
+      CorrectionMgtItem_LC@5079203 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Vendor Item No. - OnValidate().
+
+      // Fashion Correction..
+      Item_PT."Vendor Item No." := UPPERCASE(Item_PT."Vendor Item No.");
+      IF CurrFieldNo_P <> 0 THEN BEGIN
+        IF Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No." THEN
+          CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO("Vendor Item No."),xItem_PT."Vendor Item No.",Item_PT."Vendor Item No.");
+      END ELSE BEGIN
+        IF (Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No.") AND (xItem_PT."Vendor Item No." <> '') THEN
+          CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO("Vendor Item No."),xItem_PT."Vendor Item No.",Item_PT."Vendor Item No.");
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateIdentNumbersType_FN@5079210(VAR Item_PT@5079202 : Record 27;VAR xItem_PT@5079203 : Record 27;CurrFieldNo_P@5079204 : Integer);
+    VAR
+      FashSetup_LT@5079201 : Record 5079200;
+      ItemLedgerEntry_LT@5079200 : Record 32;
+      Text5079201_L@5079205 : TextConst 'DEU=Sie können den Identnummerntyp %2 nicht ändern solange offene Posten auf Artikel %1 vorhanden sind.;ENU=Changing Ident No Type %2 not allowed because open entries exists for item %1.';
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Ident Numbers Type - OnValidate().
+
+      // Fashion..
+      WITH Item_PT DO BEGIN
+        ItemLedgerEntry_LT.SETCURRENTKEY("Item No.");
+        ItemLedgerEntry_LT.SETRANGE("Item No.","No.");
+        ItemLedgerEntry_LT.SETRANGE(Open,TRUE);
+        IF ItemLedgerEntry_LT.FINDFIRST THEN BEGIN
+          IF ("Ident Numbers Type" <> xItem_PT."Ident Numbers Type") AND
+             ((xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::Default) OR
+             (xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::EAN))
+          THEN
+            ERROR(Text5079201_L,"No.",xItem_PT."Ident Numbers Type");
+          IF ((xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::"Group Ident") OR
+              (xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::"Single Ident")) AND
+              (("Ident Numbers Type" = "Ident Numbers Type"::EAN) OR
+               ("Ident Numbers Type" = "Ident Numbers Type"::Default))
+          THEN
+            ERROR(Text5079201_L,"No.",xItem_PT."Ident Numbers Type");
+        END;
+
+        CASE "Ident Numbers Type" OF
+          "Ident Numbers Type"::"Single Ident":
+            BEGIN
+              FashSetup_LT.GET;
+              FashSetup_LT.TESTFIELD("Single Ident Allowed");
+              FashSetup_LT.TESTFIELD("Disable Reservation",FALSE);
+              FashSetup_LT.TESTFIELD("Tracking Code Single Ident");
+              FashSetup_LT.TESTFIELD("Single Ident Nos.");
+              VALIDATE("Item Tracking Code",FashSetup_LT."Tracking Code Single Ident");
+              VALIDATE("Serial Nos.",FashSetup_LT."Single Ident Nos.");
+            END;
+          "Ident Numbers Type"::"Group Ident":
+            BEGIN
+              FashSetup_LT.GET;
+              FashSetup_LT.TESTFIELD("Tracking Code Group Ident");
+              FashSetup_LT.TESTFIELD("Group Ident Nos.");
+              VALIDATE("Item Tracking Code",FashSetup_LT."Tracking Code Group Ident");
+              VALIDATE("Serial Nos.",'');
+              VALIDATE("Lot Nos.",FashSetup_LT."Group Ident Nos.");
+            END;
+          "Ident Numbers Type"::EAN,"Ident Numbers Type"::Default:
+            BEGIN
+              VALIDATE("Item Tracking Code",'');
+              VALIDATE("Serial Nos.",'');
+              VALIDATE("Lot Nos.",'');
+            END;
+        END;
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateSeason_FN@5079211(VAR Item_PT@5079201 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079203 : Integer);
+    VAR
+      CorrectionMgtItem_LC@5079200 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Season - OnValidate().
+
+      // Fashion Correction..
+      IF Item_PT.Season <> xItem_PT.Season THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(Season),xItem_PT.Season,Item_PT.Season);
+      // ..Fashion
+    END;
+
+    PROCEDURE CreateCorrectionEntryLineForBrand_FN@5079212(VAR Item_PT@5079200 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079202 : Integer);
+    VAR
+      CorrectionMgtItem_LC@5079203 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Brand - OnValidate().
+
+      // Fashion Correction..
+      IF CurrFieldNo_P <> 0 THEN BEGIN
+        IF Item_PT.Brand <> xItem_PT.Brand THEN
+          CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(Brand),xItem_PT.Brand,Item_PT.Brand);
+      END ELSE BEGIN
+        IF (Item_PT.Brand <> xItem_PT.Brand) AND (xItem_PT.Brand <> '') THEN
+          CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(Brand),xItem_PT.Brand,Item_PT.Brand);
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE DeleteRelatedData_FN@5079213(VAR Item_PT@5079221 : Record 27);
+    VAR
+      OverSize_LT@5079220 : Record 5079223;
+      SizeRuns_LT@5079219 : Record 5079206;
+      ColoursAssigned_LT@5079218 : Record 5079216;
+      Lots_LT@5079217 : Record 5079211;
+      EAN_LT@5079216 : Record 5079220;
+      PriceManagementDetailLine_LT@5079215 : Record 5079253;
+      RetailAction_LT@5079214 : Record 5079257;
+      ItemBonusEntries_LT@5079213 : Record 5079349;
+      KeepInStock_LT@5079212 : Record 5079395;
+      Attachment_LT@5079211 : Record 5062;
+      Calculation_LT@5079210 : Record 5138666;
+      Properties_LT@5079209 : Record 5138680;
+      ProcessChainHeader_LT@5079208 : Record 5138688;
+      AdmeasScales_LT@5079207 : Record 5138689;
+      AdmeaDevel_LT@5079206 : Record 5138692;
+      SeasonColour_LT@5079205 : Record 5079405;
+      VendorColoursAssigned_LT@5079204 : Record 5079217;
+      WashingLabelsassigned_LT@5079203 : Record 5138714;
+      FashionExtendedTextMgt_LC@5079202 : Codeunit 5232600;
+      FashionDocumentMgt_LC@5079201 : Codeunit 5232724;
+      RecRef_LRR@5079200 : RecordRef;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 DeleteRelatedData()
+
+      // Fashion...
+      WITH Item_PT DO BEGIN
+        OverSize_LT.RESET;
+        OverSize_LT.SETRANGE("Item No.","No.");
+        OverSize_LT.DELETEALL;
+
+        SizeRuns_LT.RESET;
+        SizeRuns_LT.SETRANGE("Item No.","No.");
+        SizeRuns_LT.DELETEALL;
+
+        // BEDAV USC 26.10.15...
+        ColoursAssigned_LT.RESET;
+        ColoursAssigned_LT.SETRANGE("Item No.","No.");
+        ColoursAssigned_LT.DELETEALL;
+
+        VendorColoursAssigned_LT.RESET;
+        VendorColoursAssigned_LT.SETRANGE("Item No.","No.");
+        VendorColoursAssigned_LT.DELETEALL;
+        // ...BEDAV USC 26.10.15
+
+        Lots_LT.RESET;
+        Lots_LT.SETRANGE("Item No.","No.");
+        Lots_LT.DELETEALL(TRUE);
+
+        EAN_LT.RESET;
+        EAN_LT.SETCURRENTKEY("Item No.");
+        EAN_LT.SETRANGE("Item No.","No.");
+        EAN_LT.DELETEALL(TRUE);
+
+        PriceManagementDetailLine_LT.RESET;
+        PriceManagementDetailLine_LT.SETCURRENTKEY("Item No.");
+        PriceManagementDetailLine_LT.SETRANGE("Item No.","No.");
+        PriceManagementDetailLine_LT.DELETEALL;
+
+        RetailAction_LT.RESET;
+        RetailAction_LT.SETCURRENTKEY("Item No.");
+        RetailAction_LT.SETRANGE("Item No.","No.");
+        RetailAction_LT.DELETEALL;
+
+        ItemBonusEntries_LT.RESET;
+        ItemBonusEntries_LT.SETRANGE("Item No.","No.");
+        ItemBonusEntries_LT.DELETEALL;
+
+        KeepInStock_LT.RESET;
+        KeepInStock_LT.SETCURRENTKEY("Item No.");
+        KeepInStock_LT.SETRANGE("Item No.","No.");
+        KeepInStock_LT.DELETEALL;
+
+        // Fashion PDM...
+        // Fashion FDOC ...
+        RecRef_LRR.GETTABLE(Item_PT);
+        FashionDocumentMgt_LC.SetCalledFromItemDelete(TRUE);  //BEDAV DAN 06.12.16
+        FashionDocumentMgt_LC.RemoveDocumentsforRec(RecRef_LRR,FALSE);
+        // ...Fashion FDOC
+
+        Calculation_LT.RESET;
+        Calculation_LT.SETCURRENTKEY("Item No.");
+        Calculation_LT.SETRANGE("Item No.","No.");
+        Calculation_LT.DELETEALL;
+
+        Properties_LT.RESET;
+        Properties_LT.SETRANGE("Item No.","No.");
+        Properties_LT.DELETEALL;
+
+        ProcessChainHeader_LT.RESET;
+        ProcessChainHeader_LT.SETRANGE("Item No.","No.");
+        ProcessChainHeader_LT.DELETEALL(TRUE);
+
+        AdmeasScales_LT.RESET;
+        AdmeasScales_LT.SETRANGE("Item No.","No.");
+        AdmeasScales_LT.DELETEALL;
+
+        AdmeaDevel_LT.RESET;
+        AdmeaDevel_LT.SETRANGE("Item No.","No.");
+        AdmeaDevel_LT.DELETEALL;
+        // ...Fashion PDM
+
+        // Fashion TB...
+        RecRef_LRR.GETTABLE(Item_PT);
+        FashionExtendedTextMgt_LC.TraceRecordDelete(RecRef_LRR);
+        // ...Fashion TB
+
+        // Fashion...
+        SeasonColour_LT.RESET;
+        SeasonColour_LT.SETRANGE("Item No.","No.");
+        SeasonColour_LT.DELETEALL;
+
+        // beterna DAN 11.08.17
+        WashingLabelsassigned_LT.RESET;
+        WashingLabelsassigned_LT.SETRANGE("Item No.","No.");
+        WashingLabelsassigned_LT.DELETEALL;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE OnAfterValidateReplenishmentBy_FN@5079214(VAR Item_PT@5079201 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079203 : Integer);
+    VAR
+      ReplenishmentMgt_LC@5079200 : Codeunit 5079327;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Replenishment By - OnValidate().
+
+      // Fashion NOS...
+      ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item_PT,Item_PT.FIELDNO("Replenishment by"));
+      // ...Fashion NOS
+    END;
+
+    PROCEDURE OnAfterValidateDivision_FN@5079215(VAR Item_PT@5079200 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079202 : Integer);
+    VAR
+      CorrectionMgtItem_LC@5079203 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Division - OnValidate().
+
+      // Fashion Correction..
+      IF (Item_PT.Division <> xItem_PT.Division) AND (xItem_PT.Division <> '') THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(Division),xItem_PT.Division,Item_PT.Division);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateMainWaregroup_FN@5079216(VAR Item_PT@5079202 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079200 : Integer);
+    VAR
+      CorrectionMgtItem_LC@5079203 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Main Waregroup - OnValidate().
+
+      // Fashion Correction..
+      IF (Item_PT."Main Waregroup" <> xItem_PT."Main Waregroup") AND (xItem_PT."Main Waregroup" <> '') THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO("Main Waregroup"),xItem_PT."Main Waregroup",Item_PT."Main Waregroup");
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateNOSStartingDate_FN@5079217(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ReplenishmentMgt_LC@5079200 : Codeunit 5079327;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 NOS Starting Date - OnValidate().
+
+      // Fashion NOS...
+      ReplenishmentMgt_LC.CheckStartEndDate(Item_PT."NOS Starting Date",Item_PT."NOS Ending Date");
+      ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item_PT,Item_PT.FIELDNO("NOS Starting Date"));
+      // ...Fashion NOS
+    END;
+
+    PROCEDURE OnAfterValidateNOSEndingDate_FN@5079218(VAR Item_PT@5079202 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079200 : Integer);
+    VAR
+      ReplenishmentMgt_LC@5079203 : Codeunit 5079327;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 NOS Ending Date - OnValidate().
+
+      // Fashion NOS...
+      ReplenishmentMgt_LC.CheckStartEndDate(Item_PT."NOS Starting Date",Item_PT."NOS Ending Date");
+      ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item_PT,Item_PT.FIELDNO("NOS Ending Date"));
+      // ...Fashion NOS
+    END;
+
+    PROCEDURE OnAfterValidateNOS_FN@5079219(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ReplenishmentMgt_LC@5079200 : Codeunit 5079327;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 NOS - OnValidate().
+
+      // Fashion NOS...
+      ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item_PT,Item_PT.FIELDNO(NOS));
+      // ...Fashion NOS
+    END;
+
+    PROCEDURE OnAfterValidateFDim1_FN@5079220(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim1 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim1 <> xItem_PT.FDim1 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+
+      // Correction
+      IF Item_PT.FDim1 <> xItem_PT.FDim1 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim1),xItem_PT.FDim1,Item_PT.FDim1);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateFDim2_FN@5079221(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim2 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim2 <> xItem_PT.FDim2 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+      // Correction
+      IF Item_PT.FDim2 <> xItem_PT.FDim2 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim2),xItem_PT.FDim2,Item_PT.FDim2);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateFDim3_FN@5079222(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim3 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim3 <> xItem_PT.FDim3 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+      // Correction
+      IF Item_PT.FDim3 <> xItem_PT.FDim3 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim3),xItem_PT.FDim3,Item_PT.FDim3);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateFDim4_FN@5079224(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim4 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim4 <> xItem_PT.FDim4 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+      // Correction
+      IF Item_PT.FDim4 <> xItem_PT.FDim4 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim4),xItem_PT.FDim4,Item_PT.FDim4);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateFDim5_FN@5079223(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim5 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim5 <> xItem_PT.FDim5 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+      // Correction
+      IF Item_PT.FDim5 <> xItem_PT.FDim5 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim5),xItem_PT.FDim5,Item_PT.FDim5);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateFDim6_FN@5079225(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim6 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim6 <> xItem_PT.FDim6 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+      // Correction
+      IF Item_PT.FDim6 <> xItem_PT.FDim6 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim6),xItem_PT.FDim6,Item_PT.FDim6);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateFDim7_FN@5079226(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim7 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim7 <> xItem_PT.FDim7 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+      // Correction
+      IF Item_PT.FDim7 <> xItem_PT.FDim7 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim7),xItem_PT.FDim7,Item_PT.FDim7);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateFDim8_FN@5079227(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim8 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim8 <> xItem_PT.FDim8 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+      // Correction
+      IF Item_PT.FDim8 <> xItem_PT.FDim8 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim8),xItem_PT.FDim8,Item_PT.FDim8);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateFDim9_FN@5079228(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim9 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim9 <> xItem_PT.FDim9 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+      // Correction
+      IF Item_PT.FDim9 <> xItem_PT.FDim9 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim9),xItem_PT.FDim9,Item_PT.FDim9);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateFDim10_FN@5079229(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      CorrectionMgtItem_LC@5079204 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 FDim10 - OnValidate().
+
+      // Fashion..
+      IF Item_PT.FDim10 <> xItem_PT.FDim10 THEN
+        ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
+      // Correction
+      IF Item_PT.FDim10 <> xItem_PT.FDim10 THEN
+        CorrectionMgtItem_LC.CreateEntryLine(Item_PT,Item_PT.FIELDNO(FDim10),xItem_PT.FDim10,Item_PT.FDim10);
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidatePurchaseType_FN@5079230(VAR Item_PT@5079202 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079200 : Integer);
+    VAR
+      PurchReceiptLine_LT@5079203 : Record 121;
+      Text001_L@5079204 : TextConst 'DEU=Änderung des Einkaufstyps ist nicht erlaubt, da noch nocht fakturierte Lieferungen für den Artikel existieren.;ENU=Change purchase type is not allowed, because they are exists  not invoiceed shipments.';
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Purchase Type - OnValidate().
+
+      // Fashion..
+      WITH Item_PT DO BEGIN
+        IF "Purchase Type" <> xItem_PT."Purchase Type" THEN BEGIN
+          PurchReceiptLine_LT.RESET;
+          PurchReceiptLine_LT.SETCURRENTKEY("No.",Type);
+          PurchReceiptLine_LT.SETRANGE(Type,PurchReceiptLine_LT.Type::Item);
+          PurchReceiptLine_LT.SETRANGE("No.","No.");
+          PurchReceiptLine_LT.SETFILTER("Qty. Rcd. Not Invoiced",'<>0');
+          IF NOT PurchReceiptLine_LT.ISEMPTY THEN
+            ERROR(Text001_L);
+        END;
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE OnAfterValidateIngredient_FN@5079232(VAR Item_PT@5079202 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079200 : Integer);
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Ingredient - OnValidate().
+
+      // beterna MTH 11.09.18...
+      WITH Item_PT DO BEGIN
+        IF Ingredient THEN
+          "Providing Unit of Measure" := "Base Unit of Measure"
+        ELSE
+          "Providing Unit of Measure" := '';
+      END;
+      // ...beterna MTH 11.09.18
+    END;
+
+    PROCEDURE OnAfterValidateDepositoryItem_FN@5079233(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
+      Text5079202_L@5079204 : TextConst 'DEU=Es existieren bereits Buchungen / Belege für Artikel %1.;ENU=Documents / Postings already exist for Item %1.';
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Depository Item - OnValidate().
+
+      WITH Item_PT DO BEGIN
+        IF ItemFunctions_LC.CheckTransactionData_FN("No.") THEN
+          ERROR(Text5079202_L,"No.");
+
+        // Fashion..
+        IF "Depository Item" THEN
+          "Purchase Type" := "Purchase Type"::"Consigned Goods"
+        // ..Fashion
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateNoCheckUnitCostNecessary_FN@5079234(VAR Item_PT@5079202 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079200 : Integer);
+    VAR
+      Text001_L@5079203 : TextConst 'DEU=Alle Zugangsbuchungen für den Artikel %1 können nun OHNE Einstandspreis gebucht werden. Wollen Sie wirklich fortfahren?;ENU=Post any Pos. Adjustment without Unit Cost for Item %1. Continue?';
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 No Check Unit Cost necessary - OnValidate().
+
+      // Fashion beterna SFI 08.06.18 ...
+      WITH Item_PT DO BEGIN
+        IF "No Check Unit Cost necessary" AND (CurrFieldNo_P = FIELDNO("No Check Unit Cost necessary")) THEN
+          IF NOT CONFIRM(Text001_L,FALSE,"No.") THEN
+            VALIDATE("No Check Unit Cost necessary",FALSE);
+        // ... Fashion beterna SFI 08.06.18
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateWebshopItem_FN@5079235(VAR Item_PT@5079204 : Record 27;VAR xItem_PT@5079203 : Record 27;CurrFieldNo_P@5079202 : Integer);
+    VAR
+      WebshopMgt_LC@5079201 : Codeunit 5407541;
+      WebshopItemSelectionMgt_LC@5079200 : Codeunit 5407546;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Webshop Item - OnValidate().
+
+      // Fashion BE.Commerce...
+      WITH Item_PT DO BEGIN
+        CLEAR(WebshopMgt_LC);
+        WebshopMgt_LC.UpdateItemFieldsOnWebshopAssigned(Item_PT,FIELDCAPTION("Webshop Item"));
+
+        CLEAR(WebshopItemSelectionMgt_LC);
+        WebshopItemSelectionMgt_LC.StartCalculateWebshopItem(Item_PT,CurrFieldNo_P <> 0);
+      END;
+      // ...Fashion BE.Commerce
+    END;
+
+    PROCEDURE OnAfterValidateRetailConsigmentType_FN@5079236(VAR Item_PT@5079202 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079200 : Integer);
+    VAR
+      ConsignmentMgt_LC@5079203 : Codeunit 5407705;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Retail Consigment - OnValidate().
+
+      ConsignmentMgt_LC.ChangePostingGroupsForItemConsignment(Item_PT,TRUE);  // Fashion BEDAV CZ 12.02.16
+    END;
+
+    PROCEDURE OnAfterValidateItemCategoryCode_FN@5079237(VAR Item_PT@5079207 : Record 27;VAR xItem_PT@5079206 : Record 27;CurrFieldNo_P@5079205 : Integer);
+    VAR
+      ItemCategory_LT@5079208 : Record 5722;
+      FashionSetup_LT@5079204 : Record 5079200;
+      DefaultDimensionCategory_LT@5079202 : Record 352;
+      DefaultDimensionItem_LT@5079201 : Record 352;
+      UnitOfMeasure_LT@5079200 : Record 5404;
+      GLSetup_LT@5079209 : Record 98;
+      ConsignmentMgt_LC@5079203 : Codeunit 5407705;
+      CorrectionMgtItem_LC@5079210 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Item Category Code - OnValidate().
+
+      // Fashion...
+      WITH Item_PT DO BEGIN
+        IF ("Item Category Code" <> xItem_PT."Item Category Code")
+          OR (xItem_PT."Item Category Code"='')
+        THEN BEGIN
+          IF ItemCategory_LT.GET("Item Category Code") THEN BEGIN
+
+            FashionSetup_LT.GET;
+            IF (FashionSetup_LT."Item Numbering" = FashionSetup_LT."Item Numbering"::"Item Category") AND ("No. Series" <> '') THEN
+              TESTFIELD("No. Series",ItemCategory_LT."Def. No. Series");
+
+            // KONSI BEDAV CZ 12.02.16 ...
+            ConsignmentMgt_LC.ChangePostingGroupsForItemConsignment(Item_PT,TRUE);
+            // ...KONSI BEDAV CZ 12.02.16
+
+            VALIDATE("Ident Numbers Type",ItemCategory_LT."Def. Ident No. Type");
+            FashionSetup_LT.GET;
+            IF FashionSetup_LT."Division used" THEN
+              ItemCategory_LT.TESTFIELD(Division);
+            IF FashionSetup_LT."Main Waregroups used" THEN
+              ItemCategory_LT.TESTFIELD("Main Waregroup");
+            Division := ItemCategory_LT.Division;
+            "Main Waregroup" := ItemCategory_LT."Main Waregroup";
+            IF "VAT Bus. Posting Gr. (Price)" = '' THEN BEGIN
+              ItemCategory_LT.TESTFIELD("Def. VAT Bus. PostingGr.(Pr.)");
+              VALIDATE("VAT Bus. Posting Gr. (Price)",ItemCategory_LT."Def. VAT Bus. PostingGr.(Pr.)");
+            END;
+          END;
+        END;
+
+        IF ("Item Category Code" <> xItem_PT."Item Category Code") AND ("Item Category Code" <> '') THEN BEGIN
+          DefaultDimensionCategory_LT.SETRANGE("Table ID",DATABASE::"Item Category");
+          DefaultDimensionCategory_LT.SETRANGE("No.","Item Category Code");
+          IF DefaultDimensionCategory_LT.FIND('-') THEN
+            REPEAT
+              DefaultDimensionItem_LT.INIT;
+              DefaultDimensionItem_LT."Table ID" := DATABASE::Item;
+              DefaultDimensionItem_LT."No." := "No.";
+              DefaultDimensionItem_LT."Dimension Code" := DefaultDimensionCategory_LT."Dimension Code";
+              DefaultDimensionItem_LT."Dimension Value Code" := DefaultDimensionCategory_LT."Dimension Value Code";
+              DefaultDimensionItem_LT."Value Posting" := DefaultDimensionCategory_LT."Value Posting";
+              IF DefaultDimensionItem_LT.INSERT THEN BEGIN
+              // beterna USC 25.04.2017 (#900)...
+                GLSetup_LT.GET;
+                IF GLSetup_LT."Global Dimension 1 Code" = DefaultDimensionItem_LT."Dimension Code" THEN
+                    "Global Dimension 1 Code" := DefaultDimensionItem_LT."Dimension Value Code";
+                  IF GLSetup_LT."Global Dimension 2 Code" = DefaultDimensionItem_LT."Dimension Code" THEN
+                    "Global Dimension 2 Code" := DefaultDimensionItem_LT."Dimension Value Code";
+              END;
+              // ...beterna USC 25.04.2017
+            UNTIL DefaultDimensionCategory_LT.NEXT = 0;
+        END;
+        IF "Base Unit of Measure" = '' THEN BEGIN
+          IF ItemCategory_LT.GET("Item Category Code") THEN BEGIN
+            IF ItemCategory_LT."Base Unit of Measure" <> '' THEN BEGIN
+              IF NOT UnitOfMeasure_LT.GET("No.",ItemCategory_LT."Base Unit of Measure") THEN BEGIN
+                UnitOfMeasure_LT.INIT;
+                UnitOfMeasure_LT."Item No." := "No.";
+                UnitOfMeasure_LT.Code := ItemCategory_LT."Base Unit of Measure";
+                UnitOfMeasure_LT."Qty. per Unit of Measure" := ItemCategory_LT."Quantity per Unit Of Measure";
+                UnitOfMeasure_LT.INSERT;
+              END;
+              VALIDATE("Base Unit of Measure",UnitOfMeasure_LT.Code);
+            END;
+          END;
+        END;
+        // Correction
+        IF ("Item Category Code" <> xItem_PT."Item Category Code") AND (xItem_PT."Item Category Code" <> '')
+        THEN BEGIN
+          CorrectionMgtItem_LC.CreateEntryLine(Item_PT,FIELDNO("Item Category Code"),xItem_PT."Item Category Code","Item Category Code");
+          CorrectionMgtItem_LC.CreateEntryLine(Item_PT,FIELDNO("Main Waregroup"),xItem_PT."Main Waregroup","Main Waregroup");
+          CorrectionMgtItem_LC.CreateEntryLine(Item_PT,FIELDNO(Division),xItem_PT.Division,Division);
+        END;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE OnAfterValidateVendorNo_FN@5079238(VAR Item_PT@5079203 : Record 27;VAR xItem_PT@5079202 : Record 27;CurrFieldNo_P@5079201 : Integer);
+    VAR
+      Vendor_LT@5079204 : Record 23;
+      CorrectionMgtItem_LC@5079200 : Codeunit 5079311;
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Vendor No. - OnValidate().
+
+      // Fashion Correction..
+      WITH Item_PT DO BEGIN
+        IF (xItem_PT."Vendor No." <> "Vendor No.") AND
+         ("Vendor No." <> '')
+        THEN
+          IF Vendor_LT.GET("Vendor No.") THEN BEGIN
+            VALIDATE("Retail Consigment Type",Vendor_LT."Retail Consigment Type");    // Fashion KONSI BEDAV CZ 12.02.16
+          END;
+
+          IF ("Vendor No." <> xItem_PT."Vendor No.") AND (xItem_PT."Vendor No." <> '') THEN
+            CorrectionMgtItem_LC.CreateEntryLine(Item_PT,FIELDNO("Vendor No."),xItem_PT."Vendor No.","Vendor No.");
+      END;
+      // ..Fashion
+    END;
+
+    PROCEDURE OnBeforeValidateBaseUnitOfMeasure_FN@5079239(VAR Item_PT@5079202 : Record 27;VAR xItem_PT@5079201 : Record 27;CurrFieldNo_P@5079200 : Integer);
+    BEGIN
+      // beterna KWE 09.08.2019
+      // Übernommen aus TAB27 Base Unit of Measure - OnValidate().
+
+      WITH Item_PT DO BEGIN
+        IF "Base Unit of Measure" <> xItem_PT."Base Unit of Measure" THEN BEGIN
+          TestNoOpenEntriesExist(FIELDCAPTION("Base Unit of Measure"));
+
+          // beterna MTH 11.09.18...
+          IF Ingredient THEN
+            "Providing Unit of Measure" := "Base Unit of Measure";
+          // ...beterna MTH 11.09.18
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna MTH 27.07.18 #1158
+      beterna CLI 19.10.18 Objekt angelegt
+      beterna KWE 22.07.2019 - Fkt. "OpenItemDetailsPage" angelegt
+      beterna KWE 26.07.2019 - Fkt. "CreateEANCards_FN", "CheckValidateFDim_FN", "ItemSizesInText_FN"
+                               "CheckTransactionData_FN", "AssistEditIngredients_FN", "CheckItemNo2_FN" aus TAB27 übernommen
+      beterna KWE 09.08.2019 - "CreateCorrectionEntryLineForDescription_FN", "CreateCorrectionEntryLineForVendorItemNo_FN",
+                               "OnAfterValidateIdentNumbersType_FN", "OnAfterValidateSeason_FN", "CreateCorrectionEntryLineForBrand_FN",
+                               "DeleteRelatedData_FN", "OnAfterValidateReplenishmentBy_FN", "OnAfterValidateDivision_FN",
+                               "OnAfterValidateMainWaregroup_FN", "OnAfterValidateNOSStartingDate_FN",
+                               "OnAfterValidateNOSEndingDate_FN", "OnAfterValidateNOS_FN", "OnAfterValidateFDim1_FN",
+                               "OnAfterValidateFDim2_FN", "OnAfterValidateFDim3_FN", "OnAfterValidateFDim4_FN",
+                               "OnAfterValidateFDim5_FN", "OnAfterValidateFDim6_FN", "OnAfterValidateFDim7_FN",
+                               "OnAfterValidateFDim8_FN", "OnAfterValidateFDim9_FN", "OnAfterValidateFDim10_FN",
+                               "OnAfterValidatePurchaseType_FN", "OnAfterValidateIngredient_FN", "OnAfterValidateDepositoryItem_FN",
+                               "OnAfterValidateNoCheckUnitCostNecessary_FN", "OnAfterValidateWebshopItem_FN",
+                               "OnAfterValidateRetailConsigmentType_FN", "OnAfterValidateItemCategoryCode_FN",
+                               "OnAfterValidateVendorNo_FN", "OnBeforeValidateBaseUnitOfMeasure_FN" angelegt
+    }
+    END.
+  }
+}
+

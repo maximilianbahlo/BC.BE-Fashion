@@ -1,0 +1,53 @@
+﻿OBJECT Codeunit 131033 Active Directory Mock Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      IsEnabled@1000 : Boolean;
+      TestEmailTxt@1002 : TextConst '@@@=Locked;ENU=test@microsoft.com';
+
+    [External]
+    PROCEDURE Enabled@1() : Boolean;
+    BEGIN
+      EXIT(IsEnabled);
+    END;
+
+    [External]
+    PROCEDURE Enable@2();
+    BEGIN
+      IsEnabled := TRUE;
+    END;
+
+    [External]
+    PROCEDURE Disable@3();
+    BEGIN
+      IsEnabled := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,397,OnGetEmailAddressFromActiveDirectory)]
+    LOCAL PROCEDURE OnGetEmailAddressFromActiveDirectory@4(VAR Email@1000 : Text;VAR Handled@1001 : Boolean);
+    BEGIN
+      IF NOT IsEnabled THEN
+        EXIT;
+      Email := TestEmailTxt;
+      Handled := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

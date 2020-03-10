@@ -1,0 +1,527 @@
+﻿OBJECT Codeunit 136134 Jobs Stockout
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Item Availability] [Job]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1006 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryInventory@1004 : Codeunit 132201;
+      DescriptionTxt@1017 : TextConst 'ENU=NTF_TEST_NTF_TEST';
+      ValidateQuantityDocumentErr@1012 : TextConst 'ENU=DocNo %1 not found in following objects: Job.';
+      ReceiptDateDocumentErr@1011 : TextConst 'ENU=No Purchase Line found with sales order no %1.';
+      LibraryWarehouse@1015 : Codeunit 132204;
+      LibraryPurchase@1014 : Codeunit 130512;
+      LibraryRandom@1019 : Codeunit 130440;
+      LibraryJob@1013 : Codeunit 131920;
+      JobPlanningLines@1003 : TestPage 1007;
+      IsInitialized@1010 : Boolean;
+      ZeroQuantity@1008 : Integer;
+      PlanningLineQuantity@1002 : Integer;
+      QuantityToSet@1001 : Integer;
+
+    [Normal]
+    LOCAL PROCEDURE Initialize@11();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Jobs Stockout");
+      // Clear the needed globals
+      ClearGlobals;
+
+      // Lazy Setup.
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Jobs Stockout");
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Jobs Stockout");
+    END;
+
+    [Test]
+    [HandlerFunctions(SendAvailabilityNotificationHandler,NotificationDetailsHandler,RecallNotificationHandler)]
+    PROCEDURE JobDemandHigherThanSupply@7();
+    VAR
+      TempNotificationContext@1006 : TEMPORARY Record 1519;
+      JobPlanningLine@1007 : Record 1003;
+      Item@1005 : Record 27;
+      NotificationLifecycleMgt@1000 : Codeunit 1511;
+      JobNo@1002 : Code[20];
+      PurchaseOrderNo@1004 : Code[20];
+      PurchaseQuantity@1003 : Integer;
+      NbNotifs@1001 : Integer;
+    BEGIN
+      // Test availability warning for Job Demand higher than Supply.
+
+      // SETUP: Create Supply with Purchase Order for Item X, Quantity = Y.
+      // SETUP: Create Job Planning Line Demand for Item X,with zero quantity
+      Initialize;
+      PurchaseQuantity := LibraryRandom.RandInt(10);
+      PlanningLineQuantity := PurchaseQuantity + 1;
+      CreateItem(Item);
+      PurchaseOrderNo := CreatePurchaseSupply(Item."No.",PurchaseQuantity);
+      JobNo := CreateJobDemandAfter(Item."No.",PurchaseQuantity + 5,GetReceiptDate(PurchaseOrderNo));
+
+      // EXECUTE: Open the Job Planning Lines Card.
+      // EXECUTE: Change Demand Quantity on Job Planning Line Through UI to Quantity = Y + 1.
+      // EXECUTE: (Quantity Change set in EditJobPlanningLinesQuantity).
+      EditJobPlaningLinesQuantity(JobNo,PlanningLineQuantity);
+
+      // VERIFY: that quantity change is reflected when availability warning is ignored
+      ValidateQuantity(JobNo,PlanningLineQuantity);
+
+      // WHEN we decrease the quantity so the item is available (0 items ordered)
+      NotificationLifecycleMgt.GetTmpNotificationContext(TempNotificationContext);
+      NbNotifs := TempNotificationContext.COUNT;
+      EditJobPlaningLinesQuantity(JobNo,0);
+
+      // THEN the item availability notification is recalled
+      Assert.AreEqual(NbNotifs - 1,TempNotificationContext.COUNT,'Unexpected number of notifications after decreasing Quantity.');
+
+      // WHEN we change the planning line type
+      EditJobPlaningLinesQuantity(JobNo,PlanningLineQuantity);
+      Assert.AreEqual(NbNotifs,TempNotificationContext.COUNT,'Unexpected number of notifications after increasing Quantity.');
+      EditJobPlanningLinesType(JobNo,FORMAT(JobPlanningLine.Type::Resource));
+
+      // THEN the item availability notification is recalled
+      Assert.AreEqual(
+        NbNotifs - 1,TempNotificationContext.COUNT,'Unexpected number of notifications after changing Type to Resource.');
+
+      // WHEN we change the planning line "Line type"
+      // first, setup everything back so we have a notification
+      EditJobPlanningLinesType(JobNo,FORMAT(JobPlanningLine.Type::Item));
+      EditJobPlanningLinesNo(JobNo,Item."No.");
+      EditJobPlaningLinesQuantity(JobNo,PlanningLineQuantity);
+      Assert.AreEqual(
+        NbNotifs,TempNotificationContext.COUNT,
+        'Unexpected number of notifications after changing Type back to item with high demand.');
+      // change the planning line "Line type"
+      EditJobPlanningLinesLineType(JobNo,FORMAT(JobPlanningLine."Line Type"::Billable));
+
+      // THEN the item availability notification is recalled
+      Assert.AreEqual(
+        NbNotifs - 1,TempNotificationContext.COUNT,'Unexpected number of notifications after changing Line type to Billable.');
+
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    PROCEDURE JobDemandLowerThanSupply@1();
+    VAR
+      Item@1005 : Record 27;
+      JobNo@1002 : Code[20];
+      PurchaseOrderNo@1003 : Code[20];
+      PurchaseQuantity@1004 : Integer;
+    BEGIN
+      // Test supply cover Job Planning Line demand and therefore no warning.
+
+      // SETUP: Create Supply for Item X.
+      Initialize;
+      PurchaseQuantity := LibraryRandom.RandInt(10);
+      CreateItem(Item);
+      PurchaseOrderNo := CreatePurchaseSupply(Item."No.",PurchaseQuantity);
+      JobNo := CreateJobDemandAfter(Item."No.",ZeroQuantity,GetReceiptDate(PurchaseOrderNo));
+      PlanningLineQuantity := PurchaseQuantity - 1;
+
+      // EXECUTE: Open the Job Planning Lines Card.
+      // EXECUTE: Create Job Plannnig Line Demand for Item X at a date after Supply is arrived and quantity less than supply
+      EditJobPlaningLinesQuantity(JobNo,PlanningLineQuantity);
+
+      // VERIFY: Quantity is not changed. Availability warning is not displayed.
+      ValidateQuantity(JobNo,PlanningLineQuantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(SendAvailabilityNotificationHandler,NotificationDetailsHandler,RecallNotificationHandler)]
+    PROCEDURE JobDemandBeforeSupplyArrive@8();
+    VAR
+      Item@1005 : Record 27;
+      NotificationLifecycleMgt@1000 : Codeunit 1511;
+      JobNo@1002 : Code[20];
+      PurchaseQuantity@1004 : Integer;
+    BEGIN
+      // Test availability warning if Job Demand is at a date before Supply arrives.
+
+      // SETUP: Create Job Planning Line Demand for Item X,with zero quantity.
+      // SETUP: Create Supply with Purchase Order for Item X, Qantity=Y, at a date after Job Demand.
+      Initialize;
+      PurchaseQuantity := LibraryRandom.RandInt(10) * 2;  // Taking Minimum Value as 2 as the Sale Quantity should not be zero.
+      PlanningLineQuantity := PurchaseQuantity - 1;
+      CreateItem(Item);
+      JobNo := CreateJobDemand(Item."No.",PurchaseQuantity - 5);
+      CreatePurchaseSupplyAfter(Item."No.",PurchaseQuantity,GetPlanningDate(JobNo));
+
+      // EXECUTE: Open the Job Planning Lines Card.
+      // EXECUTE: Change Demand Quantity on Job Planning Line Through UI to Quantity = Y - 1.
+      // EXECUTE: (Quantity Change set in EditJobPlanningLinesQuantity).
+      EditJobPlaningLinesQuantity(JobNo,PlanningLineQuantity);
+
+      // VERIFY: Quantity on Job Planning Line after warning is Y - 1.
+      ValidateQuantity(JobNo,PlanningLineQuantity);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(SendAvailabilityNotificationHandler,NotificationDetailsHandler,RecallNotificationHandler)]
+    PROCEDURE JobLocationDifferentFromSupply@14();
+    VAR
+      Item@1005 : Record 27;
+      NotificationLifecycleMgt@1000 : Codeunit 1511;
+      JobNo@1002 : Code[20];
+      LocationA@1007 : Code[10];
+      LocationB@1006 : Code[10];
+      PurchaseOrderNo@1008 : Code[20];
+      PurchaseQuantity@1004 : Integer;
+    BEGIN
+      // Test availability warning if Job Demand is at a different Location than a supply from purchase.
+
+      // SETUP: Create Supply with Purchase Order for Item X, Qantity=Y, Location = Z.
+      // SETUP: Create Job Planning Line Demand for Item X, Quantity=0, Location = M.
+      Initialize;
+      PurchaseQuantity := LibraryRandom.RandInt(10) * 2;  // Taking Minimum Value as 2 as the Sale Quantity should not be zero.
+      PlanningLineQuantity := PurchaseQuantity - 1;
+      CreateItem(Item);
+      LocationA := CreateLocation;
+      LocationB := CreateLocation;
+      PurchaseOrderNo := CreatePurchaseSupplyAtLocation(Item."No.",PurchaseQuantity,LocationA);
+      JobNo := CreateJobDemandLocationAfter(Item."No.",PurchaseQuantity - 5,LocationB,GetReceiptDate(PurchaseOrderNo));
+
+      // EXECUTE: Open the Job Planning Lines Card.
+      // EXECUTE: Change Demand Quantity on Job Planning Line Through UI to Quantity = Y - 1.
+      // EXECUTE: (Quantity Change set in EditJobPlanningLinesQuantity).
+      EditJobPlaningLinesQuantity(JobNo,PlanningLineQuantity);
+
+      // VERIFY: Verify Quantity on Job Planning Line after warning is Y - 1.
+      ValidateQuantity(JobNo,PlanningLineQuantity);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Test]
+    [HandlerFunctions(SendAvailabilityNotificationHandler,NotificationDetailsHandler,RecallNotificationHandler)]
+    PROCEDURE JobChangeDate@23();
+    VAR
+      Item@1005 : Record 27;
+      NotificationLifecycleMgt@1000 : Codeunit 1511;
+      JobNo@1002 : Code[20];
+      PurchaseOrderNo@1003 : Code[20];
+      PurchaseQuantity@1004 : Integer;
+    BEGIN
+      // Test availability warning if the date of Job Demand is modified to a date where demand cannot be met
+
+      // SETUP: Create Supply with Purchase Order for Item X, Qantity=Y, Date = Workdate.
+      // SETUP: Create Job Planning Line Demand for Item X, Quantity=Y, Date = Workdate + 1
+      Initialize;
+      PurchaseQuantity := LibraryRandom.RandInt(10);
+      CreateItem(Item);
+      JobNo := CreateJobDemand(Item."No.",PurchaseQuantity);
+      PurchaseOrderNo := CreatePurchaseSupplyAfter(Item."No.",PurchaseQuantity,GetPlanningDate(JobNo));
+      JobNo := CreateJobDemandAfter(Item."No.",PurchaseQuantity,GetReceiptDate(PurchaseOrderNo));
+
+      // EXECUTE: Open the Job Planning Lines Card.
+      // EXECUTE: Change Date on Job Planning Line Through UI to Date = Workdate - 1.
+      // EXECUTE: (Date Change set in EditJobPlanningLinesDate).
+      QuantityToSet := PurchaseQuantity;
+      EditJobPlaningLinesPlanDate(JobNo);
+
+      // VERIFY: Quantity on Job Planning Line after warning is Y and Date is Workdate - 1.
+      ValidateQuantity(JobNo,QuantityToSet);
+      NotificationLifecycleMgt.RecallAllNotifications;
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE ClearGlobals@30();
+    BEGIN
+      // Clear all global variables
+      ZeroQuantity := 0;
+      CLEAR(JobPlanningLines);
+      PlanningLineQuantity := 0;
+      QuantityToSet := 0;
+    END;
+
+    LOCAL PROCEDURE CreateJobDemandAtBasis@31(ItemNo@1002 : Code[20];ItemQuantity@1001 : Integer;LocationCode@1003 : Code[10];PlanDate@1010 : Date) : Code[20];
+    VAR
+      Job@1000 : Record 167;
+      JobTaskLine@1004 : Record 1001;
+      JobPlanningLine@1005 : Record 1003;
+      DocNo@1007 : Code[20];
+    BEGIN
+      // Create Job
+      LibraryJob.CreateJob(Job);
+      Job.VALIDATE("Apply Usage Link",TRUE);
+      Job.VALIDATE("Description 2",DescriptionTxt);
+      Job.MODIFY;
+
+      // Job Task Line:
+      LibraryJob.CreateJobTask(Job,JobTaskLine);
+      JobTaskLine.MODIFY;
+
+      // Job Planning Line:
+      LibraryJob.CreateJobPlanningLine(JobPlanningLine."Line Type"::Budget,JobPlanningLine.Type::Item,JobTaskLine,JobPlanningLine);
+
+      JobPlanningLine.VALIDATE("Planning Date",PlanDate);
+      JobPlanningLine.VALIDATE("Usage Link",TRUE);
+
+      DocNo := DELCHR(FORMAT(TODAY),'=','-/') + '_' + DELCHR(FORMAT(TIME),'=',':');
+      JobPlanningLine.VALIDATE("Document No.",DocNo);
+      JobPlanningLine.VALIDATE("No.",ItemNo);
+      JobPlanningLine.VALIDATE(Quantity,ItemQuantity);
+      JobPlanningLine.VALIDATE("Location Code",LocationCode);
+      JobPlanningLine.MODIFY;
+
+      EXIT(Job."No.");
+    END;
+
+    LOCAL PROCEDURE CreateJobDemand@49(ItemNo@1003 : Code[20];Quantity@1000 : Integer) : Code[20];
+    BEGIN
+      EXIT(CreateJobDemandAtBasis(ItemNo,Quantity,'',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreateJobDemandAfter@13(ItemNo@1004 : Code[20];Quantity@1000 : Integer;PlanningDate@1001 : Date) : Code[20];
+    BEGIN
+      EXIT(CreateJobDemandAtBasis(ItemNo,Quantity,'',CALCDATE('<+1D>',PlanningDate)));
+    END;
+
+    LOCAL PROCEDURE CreateJobDemandLocationAfter@40(ItemNo@1004 : Code[20];Quantity@1000 : Integer;LocationCode@1002 : Code[10];PlanningDate@1001 : Date) : Code[20];
+    BEGIN
+      EXIT(CreateJobDemandAtBasis(ItemNo,Quantity,LocationCode,CALCDATE('<+1D>',PlanningDate)));
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateItem@12(VAR Item@1000 : Record 27);
+    BEGIN
+      // Creates a new item. Wrapper for the library method.
+      LibraryInventory.CreateItem(Item);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateLocation@15() : Code[10];
+    VAR
+      Location@1001 : Record 14;
+    BEGIN
+      // Creates a new Location. Wrapper for the library method.
+      LibraryWarehouse.CreateLocation(Location);
+      EXIT(Location.Code);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseSupplyBasis@36(ItemNo@1008 : Code[20];Quantity@1000 : Integer;LocationCode@1006 : Code[10];ReceiptDate@1001 : Date) : Code[20];
+    VAR
+      PurchaseHeader@1004 : Record 38;
+      PurchaseLine@1005 : Record 39;
+    BEGIN
+      // Creates a Purchase order for the given item.
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,ItemNo,Quantity);
+      PurchaseLine.VALIDATE(Quantity,Quantity);
+      PurchaseLine.VALIDATE("Location Code",LocationCode);
+      PurchaseLine.VALIDATE("Expected Receipt Date",ReceiptDate);
+      PurchaseLine.MODIFY;
+      EXIT(PurchaseHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseSupply@25(ItemNo@1003 : Code[20];ItemQuantity@1002 : Integer) : Code[20];
+    BEGIN
+      // Creates a Purchase order for the given item.
+      EXIT(CreatePurchaseSupplyBasis(ItemNo,ItemQuantity,'',WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseSupplyAtLocation@9(ItemNo@1003 : Code[20];ItemQuantity@1002 : Integer;LocationCode@1000 : Code[10]) : Code[20];
+    BEGIN
+      // Creates a Purchase order for the given item at the specified location.
+      EXIT(CreatePurchaseSupplyBasis(ItemNo,ItemQuantity,LocationCode,WORKDATE));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseSupplyAfter@26(ItemNo@1004 : Code[20];Quantity@1000 : Integer;ReceiptDate@1001 : Date) : Code[20];
+    BEGIN
+      // Creates a Purchase order for the given item After a source document date.
+      EXIT(CreatePurchaseSupplyBasis(ItemNo,Quantity,'',CALCDATE('<+1D>',ReceiptDate)));
+    END;
+
+    LOCAL PROCEDURE GetReceiptDate@20(PurchaseHeaderNo@1000 : Code[20]) : Date;
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      // Method returns the receipt date from a purchase order.
+      PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::Order);
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeaderNo);
+      PurchaseLine.FINDFIRST;
+      IF PurchaseLine.COUNT > 0 THEN
+        EXIT(PurchaseLine."Expected Receipt Date");
+      ERROR(ReceiptDateDocumentErr,PurchaseHeaderNo);
+    END;
+
+    LOCAL PROCEDURE GetPlanningDate@18(JobNo@1000 : Code[20]) : Date;
+    VAR
+      JobPlanningLine@1001 : Record 1003;
+    BEGIN
+      // Method returns the planning date from Job.
+      JobPlanningLine.SETRANGE("Job No.",JobNo);
+      JobPlanningLine.FINDFIRST;
+      EXIT(JobPlanningLine."Planning Date");
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE OpenJobPlanningLines@65(VAR JobPlanningLinesToReturn@1000 : TestPage 1007;JobNo@1001 : Code[20]);
+    VAR
+      Job@1003 : Record 167;
+      JobTaskLine@1002 : Record 1001;
+    BEGIN
+      JobPlanningLinesToReturn.OPENEDIT;
+      IF Job.GET(JobNo) THEN BEGIN
+        JobTaskLine.SETRANGE("Job No.",Job."No.");
+        JobTaskLine.FINDFIRST;
+        JobPlanningLinesToReturn.FILTER.SETFILTER("Job No.",Job."No.");
+        JobPlanningLinesToReturn.FILTER.SETFILTER("Job Task No.",JobTaskLine."Job Task No.");
+        JobPlanningLinesToReturn.FIRST;
+      END;
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE EditJobPlanningLinesNo@22(JobNo@1001 : Code[20];PlanningLineNo@1002 : Code[20]);
+    VAR
+      DummyJobPlanningLinesToEdit@1000 : TestPage 1007;
+    BEGIN
+      // Open Job Planning Lines Page.
+      // Change the line number (item number for example).
+      OpenJobPlanningLines(DummyJobPlanningLinesToEdit,JobNo);
+      JobPlanningLines := DummyJobPlanningLinesToEdit;
+      DummyJobPlanningLinesToEdit."No.".SETVALUE(PlanningLineNo);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE EditJobPlanningLinesLineType@33(JobNo@1001 : Code[20];PlanningLineLineType@1002 : Text);
+    VAR
+      DummyJobPlanningLinesToEdit@1000 : TestPage 1007;
+    BEGIN
+      // Open Job Planning Lines Page.
+      // Change the line "Line Type".
+      OpenJobPlanningLines(DummyJobPlanningLinesToEdit,JobNo);
+      JobPlanningLines := DummyJobPlanningLinesToEdit;
+      DummyJobPlanningLinesToEdit."Line Type".SETVALUE(PlanningLineLineType);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE EditJobPlanningLinesType@4(JobNo@1001 : Code[20];PlanningLineType@1002 : Text);
+    VAR
+      DummyJobPlanningLinesToEdit@1000 : TestPage 1007;
+    BEGIN
+      // Open Job Planning Lines Page.
+      // Change the line Type.
+      OpenJobPlanningLines(DummyJobPlanningLinesToEdit,JobNo);
+      JobPlanningLines := DummyJobPlanningLinesToEdit;
+      DummyJobPlanningLinesToEdit.Type.SETVALUE(PlanningLineType);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE EditJobPlaningLinesQuantity@60(JobNo@1001 : Code[20];PlanningLineQuantity@1002 : Integer);
+    VAR
+      DummyJobPlanningLinesToEdit@1000 : TestPage 1007;
+    BEGIN
+      // Open Job Planning Lines Page.
+      // Change the line quantity.
+      OpenJobPlanningLines(DummyJobPlanningLinesToEdit,JobNo);
+      JobPlanningLines := DummyJobPlanningLinesToEdit;
+      QuantityToSet := PlanningLineQuantity;
+      DummyJobPlanningLinesToEdit.Quantity.SETVALUE(FORMAT(QuantityToSet));
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE EditJobPlaningLinesPlanDate@78(JobNo@1001 : Code[20]);
+    VAR
+      DummyJobPlanningLinesToEdit@1000 : TestPage 1007;
+    BEGIN
+      // Open Job Planning Lines Page.
+      // Change the line Planning Date.
+      OpenJobPlanningLines(DummyJobPlanningLinesToEdit,JobNo);
+      JobPlanningLines := DummyJobPlanningLinesToEdit;
+      DummyJobPlanningLinesToEdit."Planning Date".SETVALUE(FORMAT(WORKDATE));
+    END;
+
+    LOCAL PROCEDURE ValidateQuantity@97(DocumentNo@1000 : Code[20];Quantity@1001 : Integer);
+    VAR
+      Job@1003 : Record 167;
+      JobPlanningLine@1002 : Record 1003;
+    BEGIN
+      // Method verifies the quantity on a Job.
+      IF Job.GET(DocumentNo) THEN BEGIN
+        JobPlanningLine.SETRANGE("Job No.",Job."No.");
+        JobPlanningLine.FINDFIRST;
+        Assert.AreEqual(Quantity,JobPlanningLine.Quantity,'Verify Job Planning Line Quantity matches expected');
+        EXIT;
+      END;
+
+      ERROR(ValidateQuantityDocumentErr,DocumentNo);
+    END;
+
+    [RecallNotificationHandler]
+    PROCEDURE RecallNotificationHandler@2(VAR Notification@1000 : Notification) : Boolean;
+    BEGIN
+    END;
+
+    [SendNotificationHandler]
+    PROCEDURE SendAvailabilityNotificationHandler@3(VAR Notification@1000 : Notification) : Boolean;
+    VAR
+      Item@1002 : Record 27;
+      ItemCheckAvail@1010 : Codeunit 311;
+      Quantity@1001 : Integer;
+      Inventory@1003 : Decimal;
+      TotalQuantity@1004 : Decimal;
+      ReservedQty@1005 : Decimal;
+      SchedRcpt@1006 : Decimal;
+      ReservedRcpt@1007 : Decimal;
+      GrossReq@1008 : Decimal;
+      ReservedReq@1009 : Decimal;
+    BEGIN
+      Item.GET(JobPlanningLines."No.".VALUE);
+      Assert.AreEqual(Notification.GETDATA('ItemNo'),Item."No.",'Item No. was different than expected');
+      Item.CALCFIELDS(Inventory);
+      EVALUATE(Inventory,Notification.GETDATA('InventoryQty'));
+      Assert.AreEqual(Inventory,Item.Inventory,'Available Inventory was different than expected');
+      EVALUATE(Quantity,Notification.GETDATA('CurrentQuantity'));
+      EVALUATE(TotalQuantity,Notification.GETDATA('TotalQuantity'));
+      EVALUATE(ReservedQty,Notification.GETDATA('CurrentReservedQty'));
+      EVALUATE(ReservedReq,Notification.GETDATA('ReservedReq'));
+      EVALUATE(SchedRcpt,Notification.GETDATA('SchedRcpt'));
+      EVALUATE(GrossReq,Notification.GETDATA('GrossReq'));
+      EVALUATE(ReservedRcpt,Notification.GETDATA('ReservedRcpt'));
+      Assert.AreEqual(TotalQuantity,Inventory - Quantity + (SchedRcpt - ReservedRcpt) - (GrossReq - ReservedReq),
+        'Total quantity different than expected');
+      Assert.AreEqual(Quantity,QuantityToSet,'Quantity was different than expected');
+      ItemCheckAvail.ShowNotificationDetails(Notification);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE NotificationDetailsHandler@5(VAR ItemAvailabilityCheck@1000 : TestPage 1872);
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      Item.GET(JobPlanningLines."No.".VALUE);
+      Item.CALCFIELDS(Inventory);
+      ItemAvailabilityCheck.AvailabilityCheckDetails."No.".ASSERTEQUALS(Item."No.");
+      ItemAvailabilityCheck.AvailabilityCheckDetails.Description.ASSERTEQUALS(Item.Description);
+      ItemAvailabilityCheck.AvailabilityCheckDetails.CurrentQuantity.ASSERTEQUALS(QuantityToSet);
+      ItemAvailabilityCheck.InventoryQty.ASSERTEQUALS(Item.Inventory);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

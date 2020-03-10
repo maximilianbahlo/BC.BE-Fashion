@@ -1,0 +1,1314 @@
+﻿OBJECT Codeunit 138006 O365 Sales Totals Quote/Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Invoice Discount] [SMB] [Sales]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryERM@1006 : Codeunit 131300;
+      LibraryFiscalYear@1012 : Codeunit 131302;
+      LibraryRandom@1000 : Codeunit 130440;
+      LibrarySmallBusiness@1014 : Codeunit 132213;
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      LibraryLowerPermissions@1003 : Codeunit 132217;
+      Assert@1009 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      SalesCalcDiscountByType@1010 : Codeunit 56;
+      LibraryUtility@1005 : Codeunit 131000;
+      LibraryNotificationMgt@1007 : Codeunit 132222;
+      isInitialized@1001 : Boolean;
+      ChangeConfirmMsg@1004 : TextConst 'ENU=Do you want';
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      SalesSetup@1002 : Record 311;
+      InventorySetup@1000 : Record 313;
+      SalesHeader@1004 : Record 36;
+      InstructionMgt@1003 : Codeunit 1330;
+      LibraryApplicationArea@1005 : Codeunit 131102;
+      ItemNoSeries@1001 : Text[20];
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Sales Totals Quote/Order");
+      LibraryVariableStorage.Clear;
+      LibraryApplicationArea.EnableFoundationSetup;
+      SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyBillToCustomerAddressNotificationId);
+      SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyCustomerAddressNotificationId);
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Sales Totals Quote/Order");
+
+      ClearTable(DATABASE::"Res. Ledger Entry");
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      InstructionMgt.DisableMessageForCurrentUser(InstructionMgt.QueryPostOnCloseCode);
+
+      SalesSetup.GET;
+      SalesSetup."Stockout Warning" := FALSE;
+      SalesSetup.MODIFY;
+
+      InventorySetup.GET;
+      ItemNoSeries := LibraryUtility.GetGlobalNoSeriesCode;
+      IF InventorySetup."Item Nos." <> ItemNoSeries THEN BEGIN
+        InventorySetup.VALIDATE("Item Nos.",ItemNoSeries);
+        InventorySetup.MODIFY;
+      END;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Sales Totals Quote/Order");
+    END;
+
+    LOCAL PROCEDURE ClearTable@206(TableID@1000 : Integer);
+    VAR
+      ResLedgerEntry@1001 : Record 203;
+    BEGIN
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      CASE TableID OF
+        DATABASE::"Res. Ledger Entry":
+          ResLedgerEntry.DELETEALL;
+      END;
+      LibraryLowerPermissions.SetO365Full;
+    END;
+
+    [Test]
+    PROCEDURE QuoteAddingLinesUpdatesTotals@40();
+    VAR
+      Item@1003 : Record 27;
+      Customer@1002 : Record 18;
+      SalesQuote@1001 : TestPage 41;
+      ItemQuantity@1000 : Decimal;
+      ItemUnitPrice@1004 : Decimal;
+    BEGIN
+      Initialize;
+      ItemQuantity := LibraryRandom.RandIntInRange(1,100);
+      ItemUnitPrice := LibraryRandom.RandDecInRange(1,100,2);
+
+      CreateCustomer(Customer);
+      CreateItem(Item,ItemUnitPrice);
+
+      CreateQuoteWithOneLineThroughTestPage(Customer,Item,ItemQuantity,SalesQuote);
+
+      CheckTotals(
+        ItemQuantity * Item."Unit Price",TRUE,SalesQuote.SalesLines."Total Amount Incl. VAT".ASDECIMAL,
+        SalesQuote.SalesLines."Total Amount Excl. VAT".ASDECIMAL,SalesQuote.SalesLines."Total VAT Amount".ASDECIMAL);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE QuoteAddingLineUpdatesInvoiceDiscountWhenInvoiceDiscountTypeIsPercentage@39();
+    VAR
+      Item@1000 : Record 27;
+      Customer@1007 : Record 18;
+      SalesQuote@1002 : TestPage 41;
+      ItemQuantity@1001 : Decimal;
+      DiscPct@1005 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+
+      CreateQuoteWithOneLineThroughTestPage(Customer,Item,ItemQuantity,SalesQuote);
+      SalesQuote.CalculateInvoiceDiscount.INVOKE;
+
+      CheckQuoteDiscountTypePercentage(DiscPct,ItemQuantity * Item."Unit Price",SalesQuote,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE QuoteModifyingLineUpdatesTotalsAndInvDiscTypePct@38();
+    VAR
+      Item@1000 : Record 27;
+      Customer@1007 : Record 18;
+      SalesLine@1006 : Record 37;
+      SalesQuote@1002 : TestPage 41;
+      ItemQuantity@1001 : Decimal;
+      TotalAmount@1003 : Decimal;
+      DiscPct@1004 : Decimal;
+      NewLineAmount@1005 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+
+      CreateQuoteWithOneLineThroughTestPage(Customer,Item,ItemQuantity,SalesQuote);
+
+      ItemQuantity := ItemQuantity * 2;
+      SalesQuote.SalesLines.Quantity.SETVALUE(ItemQuantity);
+      SalesQuote.CalculateInvoiceDiscount.INVOKE;
+      TotalAmount := ItemQuantity * Item."Unit Price";
+      CheckQuoteDiscountTypePercentage(DiscPct,TotalAmount,SalesQuote,TRUE,'');
+
+      SalesQuote.SalesLines."Unit Price".SETVALUE(2 * Item."Unit Price");
+      SalesQuote.CalculateInvoiceDiscount.INVOKE;
+      TotalAmount := 2 * TotalAmount;
+      CheckQuoteDiscountTypePercentage(DiscPct,TotalAmount,SalesQuote,TRUE,'');
+
+      NewLineAmount := ROUND(SalesQuote.SalesLines."Line Amount".ASDECIMAL / 100 * DiscPct,1);
+      SalesQuote.SalesLines."Line Amount".SETVALUE(NewLineAmount);
+      SalesQuote.CalculateInvoiceDiscount.INVOKE;
+      CheckQuoteDiscountTypePercentage(DiscPct,NewLineAmount,SalesQuote,TRUE,'');
+
+      SalesQuote.SalesLines."Line Discount %".SETVALUE('0');
+      SalesQuote.CalculateInvoiceDiscount.INVOKE;
+      CheckQuoteDiscountTypePercentage(DiscPct,TotalAmount,SalesQuote,TRUE,'');
+
+      SalesQuote.SalesLines."No.".SETVALUE('');
+      SalesQuote.CalculateInvoiceDiscount.INVOKE;
+      TotalAmount := 0;
+      CheckQuoteDiscountTypePercentage(0,TotalAmount,SalesQuote,FALSE,'');
+
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Quote);
+      SalesLine.SETRANGE("Document No.",SalesQuote."No.".VALUE);
+      SalesLine.FINDFIRST;
+      LibraryNotificationMgt.RecallNotificationsForRecord(SalesLine);
+    END;
+
+    [Test]
+    PROCEDURE QuoteDiscountTypePercentageIsSetWhenInvoiceIsOpened@36();
+    VAR
+      SalesHeader@1003 : Record 36;
+      Item@1004 : Record 27;
+      Customer@1008 : Record 18;
+      SalesQuote@1002 : TestPage 41;
+      NumberOfLines@1005 : Integer;
+      DiscPct@1001 : Decimal;
+      ItemQuantity@1000 : Decimal;
+      TotalAmount@1007 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,SalesHeader);
+
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      TotalAmount := Item."Unit Price" * ItemQuantity * NumberOfLines;
+      CheckQuoteDiscountTypePercentage(DiscPct,TotalAmount,SalesQuote,TRUE,'');
+    END;
+
+    [Test]
+    PROCEDURE QuoteDiscountTypeAmountIsSetWhenInvoiceIsOpened@35();
+    VAR
+      SalesHeader@1003 : Record 36;
+      Item@1004 : Record 27;
+      Customer@1008 : Record 18;
+      SalesQuote@1001 : TestPage 41;
+      NumberOfLines@1005 : Integer;
+      ItemQuantity@1000 : Decimal;
+      InvoiceDiscountAmount@1009 : Decimal;
+      TotalAmount@1007 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypeAmt(Item,ItemQuantity,Customer,InvoiceDiscountAmount);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckQuoteDiscountTypeAmount(InvoiceDiscountAmount,TotalAmount,SalesQuote,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE QuoteChangingVATBusPostingGroupUpdatesTotalsAndDiscounts@33();
+    VAR
+      SalesHeader@1009 : Record 36;
+      Item@1008 : Record 27;
+      Customer@1001 : Record 18;
+      SalesQuote@1002 : TestPage 41;
+      NumberOfLines@1006 : Integer;
+      DiscPct@1004 : Decimal;
+      ItemQuantity@1003 : Decimal;
+      TotalAmount@1000 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      SalesQuote."VAT Bus. Posting Group".SETVALUE(
+        LibrarySmallBusiness.FindVATBusPostingGroupZeroVAT(Item."VAT Prod. Posting Group"));
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckQuoteDiscountTypePercentage(DiscPct,TotalAmount,SalesQuote,FALSE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE QuoteChangingSellToCustomerRecalculatesForInvoiceDiscountTypePercentage@32();
+    VAR
+      SalesHeader@1009 : Record 36;
+      Item@1008 : Record 27;
+      Customer@1001 : Record 18;
+      NewCustomer@1010 : Record 18;
+      SalesQuote@1005 : TestPage 41;
+      NumberOfLines@1006 : Integer;
+      DiscPct@1004 : Decimal;
+      ItemQuantity@1003 : Decimal;
+      TotalAmount@1000 : Decimal;
+      NewCustDiscPct@1002 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+      NewCustDiscPct := LibraryRandom.RandDecInRange(1,99,2);
+      CreateCustomerWithDiscount(NewCustomer,NewCustDiscPct,0);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      SalesQuote."Sell-to Customer Name".SETVALUE(NewCustomer.Name);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckQuoteDiscountTypePercentage(NewCustDiscPct,TotalAmount,SalesQuote,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE QuoteChangingSellToCustomerSetsDiscountToZeroForInvoiceDiscountTypeAmount@30();
+    VAR
+      SalesHeader@1010 : Record 36;
+      Item@1009 : Record 27;
+      Customer@1003 : Record 18;
+      NewCustomer@1000 : Record 18;
+      SalesQuote@1005 : TestPage 41;
+      NumberOfLines@1007 : Integer;
+      ItemQuantity@1004 : Decimal;
+      InvoiceDiscountAmount@1001 : Decimal;
+      TotalAmount@1002 : Decimal;
+      NewCustDiscPct@1011 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypeAmt(Item,ItemQuantity,Customer,InvoiceDiscountAmount);
+      NewCustDiscPct := LibraryRandom.RandDecInRange(1,100,2);
+      CreateCustomerWithDiscount(NewCustomer,NewCustDiscPct,0);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      SalesQuote."Sell-to Customer Name".SETVALUE(NewCustomer.Name);
+      SalesQuote.SalesLines."Invoice Discount Amount".SETVALUE(InvoiceDiscountAmount);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckQuoteDiscountTypeAmount(InvoiceDiscountAmount,TotalAmount,SalesQuote,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE QuoteChangeSellToCustomerToCustomerWithoutDiscountsSetDiscountAndCustDiscPctToZero@28();
+    VAR
+      SalesHeader@1010 : Record 36;
+      Item@1009 : Record 27;
+      Customer@1003 : Record 18;
+      NewCustomer@1000 : Record 18;
+      SalesQuote@1001 : TestPage 41;
+      NumberOfLines@1007 : Integer;
+      ItemQuantity@1004 : Decimal;
+      TotalAmount@1002 : Decimal;
+      DiscPct@1005 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+      CreateCustomer(NewCustomer);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      AnswerYesToAllConfirmDialogs;
+      SalesQuote."Sell-to Customer Name".SETVALUE(NewCustomer.Name);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckQuoteDiscountTypePercentage(0,TotalAmount,SalesQuote,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE QuoteChangingBillToCustomerRecalculatesForInvoiceDiscountTypePercentage@25();
+    VAR
+      SalesHeader@1009 : Record 36;
+      Item@1008 : Record 27;
+      Customer@1001 : Record 18;
+      NewCustomer@1010 : Record 18;
+      SalesQuote@1005 : TestPage 41;
+      NumberOfLines@1006 : Integer;
+      DiscPct@1004 : Decimal;
+      ItemQuantity@1003 : Decimal;
+      TotalAmount@1000 : Decimal;
+      NewCustomerDiscPct@1002 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+      NewCustomerDiscPct := LibraryRandom.RandDecInRange(1,99,2);
+      CreateCustomerWithDiscount(NewCustomer,NewCustomerDiscPct,0);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      SalesQuote."Bill-to Name".SETVALUE(NewCustomer.Name);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckQuoteDiscountTypePercentage(NewCustomerDiscPct,TotalAmount,SalesQuote,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE QuoteChangingBillToCustomerSetsDiscountToZeroForInvoiceDiscountTypeAmount@24();
+    VAR
+      SalesHeader@1010 : Record 36;
+      Item@1009 : Record 27;
+      Customer@1003 : Record 18;
+      NewCustomer@1000 : Record 18;
+      SalesQuote@1005 : TestPage 41;
+      NumberOfLines@1007 : Integer;
+      ItemQuantity@1004 : Decimal;
+      InvoiceDiscountAmount@1001 : Decimal;
+      TotalAmount@1002 : Decimal;
+      NewCustomerDiscPct@1011 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypeAmt(Item,ItemQuantity,Customer,InvoiceDiscountAmount);
+      NewCustomerDiscPct := LibraryRandom.RandDecInRange(1,99,2);
+      CreateCustomerWithDiscount(NewCustomer,NewCustomerDiscPct,0);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      SalesQuote."Bill-to Name".SETVALUE(NewCustomer."No.");
+      SalesQuote.SalesLines."Invoice Discount Amount".SETVALUE(InvoiceDiscountAmount);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckQuoteDiscountTypeAmount(InvoiceDiscountAmount,TotalAmount,SalesQuote,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE QuoteChangingCurrencyUpdatesTotalsAndDiscountsForInvoiceDiscountTypePercentage@22();
+    VAR
+      SalesHeader@1012 : Record 36;
+      Item@1011 : Record 27;
+      Customer@1002 : Record 18;
+      SalesLine@1001 : Record 37;
+      SalesQuote@1003 : TestPage 41;
+      NumberOfLines@1009 : Integer;
+      DiscPct@1007 : Decimal;
+      ItemQuantity@1006 : Decimal;
+      TotalAmount@1000 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,SalesHeader);
+
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      SalesQuote."Currency Code".SETVALUE(GetDifferentCurrencyCode);
+
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.FINDFIRST;
+
+      TotalAmount := NumberOfLines * SalesLine."Line Amount";
+      CheckQuoteDiscountTypePercentage(DiscPct,TotalAmount,SalesQuote,TRUE,SalesQuote."Currency Code".VALUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE QuoteChangingCurrencySetsDiscountToZeroForInvoiceDiscountTypeAmount@21();
+    VAR
+      SalesHeader@1010 : Record 36;
+      Item@1009 : Record 27;
+      Customer@1003 : Record 18;
+      SalesLine@1002 : Record 37;
+      SalesQuote@1006 : TestPage 41;
+      NumberOfLines@1007 : Integer;
+      ItemQuantity@1004 : Decimal;
+      InvoiceDiscountAmount@1001 : Decimal;
+      TotalAmount@1000 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypeAmt(Item,ItemQuantity,Customer,InvoiceDiscountAmount);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      SalesQuote."Currency Code".SETVALUE(GetDifferentCurrencyCode);
+      SalesQuote.SalesLines."Invoice Discount Amount".SETVALUE(InvoiceDiscountAmount);
+
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.FINDFIRST;
+
+      TotalAmount := NumberOfLines * SalesLine."Line Amount";
+      CheckQuoteDiscountTypeAmount(InvoiceDiscountAmount,TotalAmount,SalesQuote,TRUE,SalesQuote."Currency Code".VALUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE QuoteMakeInvoiceDiscountTypePercentageIsKept@13();
+    VAR
+      SalesHeader@1003 : Record 36;
+      Item@1004 : Record 27;
+      Customer@1008 : Record 18;
+      SalesQuote@1002 : TestPage 41;
+      SalesInvoice@1006 : TestPage 43;
+      NumberOfLines@1005 : Integer;
+      DiscPct@1001 : Decimal;
+      ItemQuantity@1000 : Decimal;
+      TotalAmount@1007 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,SalesHeader);
+
+      SalesInvoice.TRAP;
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      AnswerYesToAllConfirmDialogs;
+      SalesQuote.MakeInvoice.INVOKE;
+
+      TotalAmount := Item."Unit Price" * ItemQuantity * NumberOfLines;
+      CheckInvoiceDiscountTypePercentage(DiscPct,TotalAmount,SalesInvoice,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE QuoteMakeInvoiceDiscountTypeAmountIsKept@17();
+    VAR
+      SalesHeader@1003 : Record 36;
+      Item@1004 : Record 27;
+      Customer@1008 : Record 18;
+      SalesQuote@1001 : TestPage 41;
+      SalesInvoice@1002 : TestPage 43;
+      NumberOfLines@1005 : Integer;
+      ItemQuantity@1000 : Decimal;
+      InvoiceDiscountAmount@1009 : Decimal;
+      TotalAmount@1007 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypeAmt(Item,ItemQuantity,Customer,InvoiceDiscountAmount);
+
+      CreateQuoteWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+
+      SalesInvoice.TRAP;
+      OpenSalesQuote(SalesHeader,SalesQuote);
+
+      AnswerYesToAllConfirmDialogs;
+      SalesQuote.MakeInvoice.INVOKE;
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckInvoiceDiscountTypeAmount(InvoiceDiscountAmount,TotalAmount,SalesInvoice,TRUE,'');
+    END;
+
+    [Test]
+    PROCEDURE QuoteSetLocalCurrencySignOnTotals@89();
+    VAR
+      Customer@1006 : Record 18;
+      Item@1000 : Record 27;
+      SalesQuote@1009 : TestPage 41;
+      ItemUnitPrice@1001 : Decimal;
+    BEGIN
+      Initialize;
+
+      ItemUnitPrice := LibraryRandom.RandDecInRange(1,100,2);
+      CreateItem(Item,ItemUnitPrice);
+      CreateCustomer(Customer);
+      Customer."Currency Code" := GetDifferentCurrencyCode;
+      Customer.MODIFY(TRUE);
+      SalesQuote.OPENNEW;
+
+      SalesQuote."Sell-to Customer Name".SETVALUE(Customer.Name);
+      QuoteCheckCurrencyOnTotals(SalesQuote,Customer."Currency Code");
+
+      SalesQuote.SalesLines.NEW;
+      QuoteCheckCurrencyOnTotals(SalesQuote,Customer."Currency Code");
+
+      SalesQuote.SalesLines."No.".SETVALUE(Item."No.");
+      QuoteCheckCurrencyOnTotals(SalesQuote,Customer."Currency Code");
+    END;
+
+    [Test]
+    PROCEDURE OrderAddingLinesUpdatesTotals@100();
+    VAR
+      Item@1003 : Record 27;
+      Customer@1002 : Record 18;
+      SalesOrder@1001 : TestPage 42;
+      ItemQuantity@1000 : Decimal;
+      ItemUnitPrice@1004 : Decimal;
+    BEGIN
+      Initialize;
+      ItemQuantity := LibraryRandom.RandIntInRange(1,100);
+      ItemUnitPrice := LibraryRandom.RandDecInRange(1,100,2);
+
+      CreateCustomer(Customer);
+      CreateItem(Item,ItemUnitPrice);
+
+      CreateOrderWithOneLineThroughTestPage(Customer,Item,ItemQuantity,SalesOrder);
+
+      CheckTotals(
+        ItemQuantity * Item."Unit Price",TRUE,SalesOrder.SalesLines."Total Amount Incl. VAT".ASDECIMAL,
+        SalesOrder.SalesLines."Total Amount Excl. VAT".ASDECIMAL,SalesOrder.SalesLines."Total VAT Amount".ASDECIMAL);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE OrderAddingLineUpdatesInvoiceDiscountWhenInvoiceDiscountTypeIsPercentage@99();
+    VAR
+      Item@1000 : Record 27;
+      Customer@1007 : Record 18;
+      SalesOrder@1002 : TestPage 42;
+      ItemQuantity@1001 : Decimal;
+      DiscPct@1005 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+
+      CreateOrderWithOneLineThroughTestPage(Customer,Item,ItemQuantity,SalesOrder);
+      SalesOrder.CalculateInvoiceDiscount.INVOKE;
+
+      CheckOrderDiscountTypePercentage(DiscPct,ItemQuantity * Item."Unit Price",SalesOrder,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE OrderModifyingLineUpdatesTotalsAndInvDiscTypePct@98();
+    VAR
+      Item@1000 : Record 27;
+      Customer@1007 : Record 18;
+      SalesLine@1006 : Record 37;
+      SalesOrder@1002 : TestPage 42;
+      ItemQuantity@1001 : Decimal;
+      TotalAmount@1003 : Decimal;
+      DiscPct@1004 : Decimal;
+      NewLineAmount@1005 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+
+      CreateOrderWithOneLineThroughTestPage(Customer,Item,ItemQuantity,SalesOrder);
+
+      ItemQuantity := ItemQuantity * 2;
+      SalesOrder.SalesLines.Quantity.SETVALUE(ItemQuantity);
+      TotalAmount := ItemQuantity * Item."Unit Price";
+      SalesOrder.CalculateInvoiceDiscount.INVOKE;
+      CheckOrderDiscountTypePercentage(DiscPct,TotalAmount,SalesOrder,TRUE,'');
+
+      SalesOrder.SalesLines."Unit Price".SETVALUE(2 * Item."Unit Price");
+      TotalAmount := 2 * TotalAmount;
+      SalesOrder.CalculateInvoiceDiscount.INVOKE;
+      CheckOrderDiscountTypePercentage(DiscPct,TotalAmount,SalesOrder,TRUE,'');
+
+      NewLineAmount := ROUND(SalesOrder.SalesLines."Line Amount".ASDECIMAL / 100 * DiscPct,1);
+      SalesOrder.SalesLines."Line Amount".SETVALUE(NewLineAmount);
+      SalesOrder.CalculateInvoiceDiscount.INVOKE;
+      CheckOrderDiscountTypePercentage(DiscPct,NewLineAmount,SalesOrder,TRUE,'');
+
+      SalesOrder.SalesLines."Line Discount %".SETVALUE('0');
+      SalesOrder.CalculateInvoiceDiscount.INVOKE;
+      CheckOrderDiscountTypePercentage(DiscPct,TotalAmount,SalesOrder,TRUE,'');
+
+      SalesOrder.SalesLines."No.".SETVALUE('');
+      TotalAmount := 0;
+      SalesOrder.CalculateInvoiceDiscount.INVOKE;
+      CheckOrderDiscountTypePercentage(0,TotalAmount,SalesOrder,FALSE,'');
+
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
+      SalesLine.SETRANGE("Document No.",SalesOrder."No.".VALUE);
+      SalesLine.FINDFIRST;
+      LibraryNotificationMgt.RecallNotificationsForRecord(SalesLine);
+    END;
+
+    [Test]
+    PROCEDURE OrderDiscountTypePercentageIsSetWhenInvoiceIsOpened@96();
+    VAR
+      SalesHeader@1003 : Record 36;
+      Item@1004 : Record 27;
+      Customer@1008 : Record 18;
+      SalesOrder@1002 : TestPage 42;
+      NumberOfLines@1005 : Integer;
+      DiscPct@1001 : Decimal;
+      ItemQuantity@1000 : Decimal;
+      TotalAmount@1007 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,SalesHeader);
+
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      TotalAmount := Item."Unit Price" * ItemQuantity * NumberOfLines;
+      CheckOrderDiscountTypePercentage(DiscPct,TotalAmount,SalesOrder,TRUE,'');
+    END;
+
+    [Test]
+    PROCEDURE OrderDiscountTypeAmountIsSetWhenInvoiceIsOpened@95();
+    VAR
+      SalesHeader@1003 : Record 36;
+      Item@1004 : Record 27;
+      Customer@1008 : Record 18;
+      SalesOrder@1001 : TestPage 42;
+      NumberOfLines@1005 : Integer;
+      ItemQuantity@1000 : Decimal;
+      InvoiceDiscountAmount@1009 : Decimal;
+      TotalAmount@1007 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypeAmt(Item,ItemQuantity,Customer,InvoiceDiscountAmount);
+
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckOrderDiscountTypeAmount(InvoiceDiscountAmount,TotalAmount,SalesOrder,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE OrderChangingVATBusPostingGroupUpdatesTotalsAndDiscounts@92();
+    VAR
+      SalesHeader@1009 : Record 36;
+      Item@1008 : Record 27;
+      Customer@1001 : Record 18;
+      SalesOrder@1002 : TestPage 42;
+      NumberOfLines@1006 : Integer;
+      DiscPct@1004 : Decimal;
+      ItemQuantity@1003 : Decimal;
+      TotalAmount@1000 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      SalesOrder."VAT Bus. Posting Group".SETVALUE(
+        LibrarySmallBusiness.FindVATBusPostingGroupZeroVAT(Item."VAT Prod. Posting Group"));
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckOrderDiscountTypePercentage(DiscPct,TotalAmount,SalesOrder,FALSE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE OrderChangingSellToCustomerRecalculatesForInvoiceDiscountTypePercentage@88();
+    VAR
+      SalesHeader@1009 : Record 36;
+      Item@1008 : Record 27;
+      Customer@1001 : Record 18;
+      NewCustomer@1010 : Record 18;
+      SalesOrder@1005 : TestPage 42;
+      NumberOfLines@1006 : Integer;
+      DiscPct@1004 : Decimal;
+      ItemQuantity@1003 : Decimal;
+      TotalAmount@1000 : Decimal;
+      NewCustDiscPct@1002 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+      NewCustDiscPct := LibraryRandom.RandDecInRange(1,99,2);
+      CreateCustomerWithDiscount(NewCustomer,NewCustDiscPct,0);
+
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      SalesOrder."Sell-to Customer Name".SETVALUE(NewCustomer.Name);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckOrderDiscountTypePercentage(NewCustDiscPct,TotalAmount,SalesOrder,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE OrderChangingSellToCustomerSetsDiscountToZeroForInvoiceDiscountTypeAmount@87();
+    VAR
+      SalesHeader@1010 : Record 36;
+      Item@1009 : Record 27;
+      Customer@1003 : Record 18;
+      NewCustomer@1000 : Record 18;
+      SalesOrder@1005 : TestPage 42;
+      NumberOfLines@1007 : Integer;
+      ItemQuantity@1004 : Decimal;
+      InvoiceDiscountAmount@1001 : Decimal;
+      TotalAmount@1002 : Decimal;
+      NewCustDiscPct@1011 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypeAmt(Item,ItemQuantity,Customer,InvoiceDiscountAmount);
+      NewCustDiscPct := LibraryRandom.RandDecInRange(1,100,2);
+      CreateCustomerWithDiscount(NewCustomer,NewCustDiscPct,0);
+
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      SalesOrder."Sell-to Customer Name".SETVALUE(NewCustomer.Name);
+      SalesOrder.SalesLines."Invoice Discount Amount".SETVALUE(InvoiceDiscountAmount);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckOrderDiscountTypeAmount(InvoiceDiscountAmount,TotalAmount,SalesOrder,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE OrderChangeSellToCustomerToCustomerWithoutDiscountsSetDiscountAndCustDiscPctToZero@86();
+    VAR
+      SalesHeader@1010 : Record 36;
+      Item@1009 : Record 27;
+      Customer@1003 : Record 18;
+      NewCustomer@1000 : Record 18;
+      SalesOrder@1001 : TestPage 42;
+      NumberOfLines@1007 : Integer;
+      ItemQuantity@1004 : Decimal;
+      TotalAmount@1002 : Decimal;
+      DiscPct@1005 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+      CreateCustomer(NewCustomer);
+
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      AnswerYesToAllConfirmDialogs;
+      SalesOrder."Sell-to Customer Name".SETVALUE(NewCustomer.Name);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckOrderDiscountTypePercentage(0,TotalAmount,SalesOrder,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE OrderChangingBillToCustomerRecalculatesForInvoiceDiscountTypePercentage@84();
+    VAR
+      SalesHeader@1009 : Record 36;
+      Item@1008 : Record 27;
+      Customer@1001 : Record 18;
+      NewCustomer@1010 : Record 18;
+      SalesOrder@1005 : TestPage 42;
+      NumberOfLines@1006 : Integer;
+      DiscPct@1004 : Decimal;
+      ItemQuantity@1003 : Decimal;
+      TotalAmount@1000 : Decimal;
+      NewCustomerDiscPct@1002 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+      NewCustomerDiscPct := LibraryRandom.RandDecInRange(1,99,2);
+      CreateCustomerWithDiscount(NewCustomer,NewCustomerDiscPct,0);
+
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      SalesOrder."Bill-to Name".SETVALUE(NewCustomer.Name);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckOrderDiscountTypePercentage(NewCustomerDiscPct,TotalAmount,SalesOrder,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE OrderChangingBillToCustomerSetsDiscountToZeroForInvoiceDiscountTypeAmount@83();
+    VAR
+      SalesHeader@1010 : Record 36;
+      Item@1009 : Record 27;
+      Customer@1003 : Record 18;
+      NewCustomer@1000 : Record 18;
+      SalesOrder@1005 : TestPage 42;
+      NumberOfLines@1007 : Integer;
+      ItemQuantity@1004 : Decimal;
+      InvoiceDiscountAmount@1001 : Decimal;
+      TotalAmount@1002 : Decimal;
+      NewCustomerDiscPct@1011 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypeAmt(Item,ItemQuantity,Customer,InvoiceDiscountAmount);
+      NewCustomerDiscPct := LibraryRandom.RandDecInRange(1,99,2);
+      CreateCustomerWithDiscount(NewCustomer,NewCustomerDiscPct,0);
+
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      SalesOrder."Bill-to Name".SETVALUE(NewCustomer."No.");
+      SalesOrder.SalesLines."Invoice Discount Amount".SETVALUE(InvoiceDiscountAmount);
+
+      TotalAmount := NumberOfLines * ItemQuantity * Item."Unit Price";
+      CheckOrderDiscountTypeAmount(InvoiceDiscountAmount,TotalAmount,SalesOrder,TRUE,'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE OrderChangingCurrencyUpdatesTotalsAndDiscountsForInvoiceDiscountTypePercentage@82();
+    VAR
+      SalesHeader@1012 : Record 36;
+      Item@1011 : Record 27;
+      Customer@1002 : Record 18;
+      SalesLine@1001 : Record 37;
+      SalesOrder@1003 : TestPage 42;
+      NumberOfLines@1009 : Integer;
+      DiscPct@1007 : Decimal;
+      ItemQuantity@1006 : Decimal;
+      TotalAmount@1000 : Decimal;
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0,SalesHeader);
+
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      SalesOrder."Currency Code".SETVALUE(GetDifferentCurrencyCode);
+
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.FINDFIRST;
+
+      TotalAmount := NumberOfLines * SalesLine."Line Amount";
+      CheckOrderDiscountTypePercentage(DiscPct,TotalAmount,SalesOrder,TRUE,SalesOrder."Currency Code".VALUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerYes)]
+    PROCEDURE OrderChangingCurrencySetsDiscountToZeroForInvoiceDiscountTypeAmount@78();
+    VAR
+      SalesHeader@1010 : Record 36;
+      Item@1009 : Record 27;
+      Customer@1003 : Record 18;
+      SalesLine@1002 : Record 37;
+      CurrencyExchangeRate@1005 : Record 330;
+      SalesOrder@1006 : TestPage 42;
+      NumberOfLines@1007 : Integer;
+      ItemQuantity@1004 : Decimal;
+      InvoiceDiscountAmount@1001 : Decimal;
+      TotalAmount@1000 : Decimal;
+      CurrencyCode@1008 : Code[10];
+    BEGIN
+      Initialize;
+      SetupDataForDiscountTypeAmt(Item,ItemQuantity,Customer,InvoiceDiscountAmount);
+
+      CreateOrderWithRandomNumberOfLines(SalesHeader,Item,Customer,ItemQuantity,NumberOfLines);
+      SalesCalcDiscountByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount,SalesHeader);
+      OpenSalesOrder(SalesHeader,SalesOrder);
+
+      CurrencyCode := GetDifferentCurrencyCode;
+      SalesOrder."Currency Code".SETVALUE(CurrencyCode);
+      Assert.AreEqual(0,SalesOrder.SalesLines."Invoice Discount Amount".ASDECIMAL,'Invoice discount not set to 0');
+
+      CurrencyExchangeRate.SETRANGE("Currency Code",CurrencyCode);
+      CurrencyExchangeRate.FINDLAST;
+      InvoiceDiscountAmount := InvoiceDiscountAmount /
+        (CurrencyExchangeRate."Relational Exch. Rate Amount" / CurrencyExchangeRate."Exchange Rate Amount");
+      SalesOrder.SalesLines."Invoice Discount Amount".SETVALUE(InvoiceDiscountAmount);
+
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.FINDFIRST;
+
+      TotalAmount := NumberOfLines * SalesLine."Line Amount";
+      CheckOrderDiscountTypeAmount(InvoiceDiscountAmount,TotalAmount,SalesOrder,TRUE,SalesOrder."Currency Code".VALUE);
+    END;
+
+    [Test]
+    PROCEDURE OrderSetLocalCurrencySignOnTotals@74();
+    VAR
+      Customer@1006 : Record 18;
+      Item@1000 : Record 27;
+      SalesOrder@1009 : TestPage 42;
+      ItemUnitPrice@1001 : Decimal;
+    BEGIN
+      Initialize;
+
+      ItemUnitPrice := LibraryRandom.RandDecInRange(1,100,2);
+      CreateItem(Item,ItemUnitPrice);
+      CreateCustomer(Customer);
+      Customer."Currency Code" := GetDifferentCurrencyCode;
+      Customer.MODIFY(TRUE);
+      SalesOrder.OPENNEW;
+
+      SalesOrder."Sell-to Customer Name".SETVALUE(Customer.Name);
+      OrderCheckCurrencyOnTotals(SalesOrder,Customer."Currency Code");
+
+      SalesOrder.SalesLines.NEW;
+      OrderCheckCurrencyOnTotals(SalesOrder,Customer."Currency Code");
+
+      SalesOrder.SalesLines."No.".SETVALUE(Item."No.");
+      OrderCheckCurrencyOnTotals(SalesOrder,Customer."Currency Code");
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithDiscount@19(VAR Customer@1003 : Record 18;DiscPct@1002 : Decimal;MinimumAmount@1001 : Decimal);
+    BEGIN
+      CreateCustomer(Customer);
+      LibrarySmallBusiness.SetInvoiceDiscountToCustomer(Customer,DiscPct,MinimumAmount,'');
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@7(VAR Customer@1000 : Record 18);
+    BEGIN
+      LibrarySmallBusiness.CreateCustomer(Customer);
+      Customer.Name := Customer."No.";
+      Customer.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateItem@44(VAR Item@1000 : Record 27;UnitPrice@1001 : Decimal);
+    BEGIN
+      LibrarySmallBusiness.CreateItem(Item);
+      Item."Unit Price" := UnitPrice;
+      Item.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CheckExistOrAddCurrencyExchageRate@2(CurrencyCode@1000 : Code[10]);
+    VAR
+      CurrencyExchangeRate@1001 : Record 330;
+    BEGIN
+      CurrencyExchangeRate.SETRANGE("Currency Code",CurrencyCode);
+      CurrencyExchangeRate.SETFILTER("Starting Date",'<=%1',WORKDATE);
+      IF NOT CurrencyExchangeRate.FINDFIRST THEN
+        LibrarySmallBusiness.CreateCurrencyExchangeRate(CurrencyExchangeRate,CurrencyCode,WORKDATE);
+    END;
+
+    LOCAL PROCEDURE CheckInvoiceDiscountTypePercentage@3(DiscPct@1005 : Decimal;TotalAmountWithoutDiscount@1001 : Decimal;SalesInvoice@1003 : TestPage 43;VATApplied@1006 : Boolean;CurrencyCode@1002 : Code[10]);
+    VAR
+      DiscAmt@1000 : Decimal;
+      TotalAmount@1004 : Decimal;
+    BEGIN
+      RoundAmount(TotalAmountWithoutDiscount,CurrencyCode);
+
+      DiscAmt := TotalAmountWithoutDiscount * DiscPct / 100;
+      RoundAmount(DiscAmt,CurrencyCode);
+
+      TotalAmount := TotalAmountWithoutDiscount - DiscAmt;
+
+      Assert.AreEqual(
+        DiscPct,SalesInvoice.SalesLines."Invoice Disc. Pct.".ASDECIMAL,
+        'Customer Discount Percentage was not set to correct value');
+      Assert.AreEqual(
+        DiscAmt,SalesInvoice.SalesLines."Invoice Discount Amount".ASDECIMAL,
+        'Customer Invoice Discount Amount was not set to correct value');
+
+      CheckTotals(
+        TotalAmount,VATApplied,SalesInvoice.SalesLines."Total Amount Incl. VAT".ASDECIMAL,
+        SalesInvoice.SalesLines."Total Amount Excl. VAT".ASDECIMAL,SalesInvoice.SalesLines."Total VAT Amount".ASDECIMAL);
+    END;
+
+    LOCAL PROCEDURE CheckInvoiceDiscountTypeAmount@15(InvoiceDiscAmt@1005 : Decimal;TotalAmountWithoutDiscount@1001 : Decimal;SalesInvoice@1003 : TestPage 43;VATApplied@1006 : Boolean;CurrencyCode@1000 : Code[10]);
+    VAR
+      TotalAmount@1004 : Decimal;
+      DiscPct@1002 : Decimal;
+    BEGIN
+      RoundAmount(TotalAmountWithoutDiscount,CurrencyCode);
+      RoundAmount(InvoiceDiscAmt,CurrencyCode);
+
+      DiscPct := ROUND(InvoiceDiscAmt * 100 / TotalAmountWithoutDiscount,0.00001);
+
+      Assert.AreEqual(
+        DiscPct,SalesInvoice.SalesLines."Invoice Disc. Pct.".ASDECIMAL,
+        'Customer Discount Percentage was not set to the correct value');
+      Assert.AreEqual(
+        InvoiceDiscAmt,SalesInvoice.SalesLines."Invoice Discount Amount".ASDECIMAL,
+        'Invoice Discount Amount was not set to correct value');
+
+      TotalAmount := TotalAmountWithoutDiscount - InvoiceDiscAmt;
+      CheckTotals(
+        TotalAmount,VATApplied,SalesInvoice.SalesLines."Total Amount Incl. VAT".ASDECIMAL,
+        SalesInvoice.SalesLines."Total Amount Excl. VAT".ASDECIMAL,SalesInvoice.SalesLines."Total VAT Amount".ASDECIMAL);
+    END;
+
+    LOCAL PROCEDURE CheckQuoteDiscountTypePercentage@46(DiscPct@1005 : Decimal;TotalAmountWithoutDiscount@1001 : Decimal;SalesQuote@1003 : TestPage 41;VATApplied@1006 : Boolean;CurrencyCode@1002 : Code[10]);
+    VAR
+      DiscAmt@1000 : Decimal;
+      TotalAmount@1004 : Decimal;
+    BEGIN
+      RoundAmount(TotalAmountWithoutDiscount,CurrencyCode);
+
+      DiscAmt := TotalAmountWithoutDiscount * DiscPct / 100;
+      RoundAmount(DiscAmt,CurrencyCode);
+
+      TotalAmount := TotalAmountWithoutDiscount - DiscAmt;
+
+      SalesQuote.SalesLines."Invoice Disc. Pct.".ASSERTEQUALS(DiscPct);
+      SalesQuote.SalesLines."Invoice Discount Amount".ASSERTEQUALS(DiscAmt);
+
+      CheckTotals(
+        TotalAmount,VATApplied,SalesQuote.SalesLines."Total Amount Incl. VAT".ASDECIMAL,
+        SalesQuote.SalesLines."Total Amount Excl. VAT".ASDECIMAL,SalesQuote.SalesLines."Total VAT Amount".ASDECIMAL);
+    END;
+
+    LOCAL PROCEDURE CheckQuoteDiscountTypeAmount@45(InvoiceDiscAmt@1005 : Decimal;TotalAmountWithoutDiscount@1001 : Decimal;SalesQuote@1002 : TestPage 41;VATApplied@1006 : Boolean;CurrencyCode@1000 : Code[10]);
+    VAR
+      TotalAmount@1004 : Decimal;
+      DiscPct@1003 : Decimal;
+    BEGIN
+      DiscPct := ROUND(InvoiceDiscAmt * 100 / TotalAmountWithoutDiscount,0.00001);
+
+      RoundAmount(TotalAmountWithoutDiscount,CurrencyCode);
+      RoundAmount(InvoiceDiscAmt,CurrencyCode);
+
+      Assert.AreEqual(
+        DiscPct,SalesQuote.SalesLines."Invoice Disc. Pct.".ASDECIMAL,
+        'Customer Discount Percentage should be zero for Invoice Discount Type Amount');
+      Assert.AreEqual(
+        InvoiceDiscAmt,SalesQuote.SalesLines."Invoice Discount Amount".ASDECIMAL,
+        'Invoice Discount Amount was not set to correct value');
+
+      TotalAmount := TotalAmountWithoutDiscount - InvoiceDiscAmt;
+      CheckTotals(
+        TotalAmount,VATApplied,SalesQuote.SalesLines."Total Amount Incl. VAT".ASDECIMAL,
+        SalesQuote.SalesLines."Total Amount Excl. VAT".ASDECIMAL,SalesQuote.SalesLines."Total VAT Amount".ASDECIMAL);
+    END;
+
+    LOCAL PROCEDURE CheckOrderDiscountTypePercentage@116(DiscPct@1005 : Decimal;TotalAmountWithoutDiscount@1001 : Decimal;SalesOrder@1003 : TestPage 42;VATApplied@1006 : Boolean;CurrencyCode@1002 : Code[10]);
+    VAR
+      DiscAmt@1000 : Decimal;
+      TotalAmount@1004 : Decimal;
+    BEGIN
+      RoundAmount(TotalAmountWithoutDiscount,CurrencyCode);
+
+      DiscAmt := TotalAmountWithoutDiscount * DiscPct / 100;
+      RoundAmount(DiscAmt,CurrencyCode);
+
+      TotalAmount := TotalAmountWithoutDiscount - DiscAmt;
+
+      SalesOrder.SalesLines."Invoice Disc. Pct.".ASSERTEQUALS(DiscPct);
+      SalesOrder.SalesLines."Invoice Discount Amount".ASSERTEQUALS(DiscAmt);
+
+      CheckTotals(
+        TotalAmount,VATApplied,SalesOrder.SalesLines."Total Amount Incl. VAT".ASDECIMAL,
+        SalesOrder.SalesLines."Total Amount Excl. VAT".ASDECIMAL,SalesOrder.SalesLines."Total VAT Amount".ASDECIMAL);
+    END;
+
+    LOCAL PROCEDURE CheckOrderDiscountTypeAmount@115(InvoiceDiscAmt@1005 : Decimal;TotalAmountWithoutDiscount@1001 : Decimal;SalesOrder@1002 : TestPage 42;VATApplied@1006 : Boolean;CurrencyCode@1000 : Code[10]);
+    VAR
+      TotalAmount@1004 : Decimal;
+      DiscPct@1003 : Decimal;
+    BEGIN
+      DiscPct := ROUND(InvoiceDiscAmt * 100 / TotalAmountWithoutDiscount,0.01);
+
+      RoundAmount(TotalAmountWithoutDiscount,CurrencyCode);
+      RoundAmount(InvoiceDiscAmt,CurrencyCode);
+
+      Assert.AreEqual(
+        DiscPct,ROUND(SalesOrder.SalesLines."Invoice Disc. Pct.".ASDECIMAL,0.01),
+        'Wrong Customer Discount Percentage for Invoice Discount Type Amount');
+      Assert.AreEqual(
+        InvoiceDiscAmt,SalesOrder.SalesLines."Invoice Discount Amount".ASDECIMAL,
+        'Invoice Discount Amount was not set to correct value');
+
+      TotalAmount := TotalAmountWithoutDiscount - InvoiceDiscAmt;
+      CheckTotals(
+        TotalAmount,VATApplied,SalesOrder.SalesLines."Total Amount Incl. VAT".ASDECIMAL,
+        SalesOrder.SalesLines."Total Amount Excl. VAT".ASDECIMAL,SalesOrder.SalesLines."Total VAT Amount".ASDECIMAL);
+    END;
+
+    LOCAL PROCEDURE CheckTotals@43(ExpectedAmountExclVAT@1000 : Decimal;VATApplied@1001 : Boolean;ActualAmountInclVAT@1005 : Decimal;ActualAmountExclVAT@1006 : Decimal;ActualVATAmount@1007 : Decimal);
+    BEGIN
+      Assert.AreNearlyEqual(ExpectedAmountExclVAT,ActualAmountExclVAT,0.12,'Totals Amount was not updated correctly');
+
+      IF VATApplied THEN
+        Assert.IsTrue(ActualAmountInclVAT > ActualAmountExclVAT,'Totals Amount Incl. VAT was not updated correctly')
+      ELSE
+        Assert.AreEqual(ActualAmountInclVAT,ActualAmountExclVAT,'Totals Amount Incl. VAT was not updated correctly');
+
+      Assert.AreEqual(ActualAmountInclVAT - ActualAmountExclVAT,ActualVATAmount,'Total VAT Amount was not updated correctly');
+    END;
+
+    LOCAL PROCEDURE QuoteCheckCurrencyOnTotals@93(SalesQuote@1000 : TestPage 41;ExpectedCurrencySign@1001 : Code[10]);
+    BEGIN
+      Assert.AreNotEqual(
+        0,STRPOS(SalesQuote.SalesLines."Total Amount Excl. VAT".CAPTION,ExpectedCurrencySign),
+        'Currency sign is wrong on totals for Amount Exc. VAT');
+      Assert.AreNotEqual(
+        0,STRPOS(SalesQuote.SalesLines."Total Amount Incl. VAT".CAPTION,ExpectedCurrencySign),
+        'Currency sign is wrong on totals for Amount Inc. VAT');
+      Assert.AreNotEqual(
+        0,STRPOS(SalesQuote.SalesLines."Total VAT Amount".CAPTION,ExpectedCurrencySign),
+        'Currency sign is wrong on totals for VAT Amount');
+    END;
+
+    LOCAL PROCEDURE OrderCheckCurrencyOnTotals@113(SalesOrder@1000 : TestPage 42;ExpectedCurrencySign@1001 : Code[10]);
+    BEGIN
+      Assert.AreNotEqual(
+        0,STRPOS(SalesOrder.SalesLines."Total Amount Excl. VAT".CAPTION,ExpectedCurrencySign),
+        'Currency sign is wrong on totals for Amount Exc. VAT');
+      Assert.AreNotEqual(
+        0,STRPOS(SalesOrder.SalesLines."Total Amount Incl. VAT".CAPTION,ExpectedCurrencySign),
+        'Currency sign is wrong on totals for Amount Inc. VAT');
+      Assert.AreNotEqual(
+        0,STRPOS(SalesOrder.SalesLines."Total VAT Amount".CAPTION,ExpectedCurrencySign),
+        'Currency sign is wrong on totals for VAT Amount');
+    END;
+
+    LOCAL PROCEDURE GetDifferentCurrencyCode@11() : Code[10];
+    VAR
+      Currency@1001 : Record 4;
+    BEGIN
+      Currency.INIT;
+      Currency.SETFILTER(Code,'<>%1',LibraryERM.GetLCYCode);
+      Currency.FINDFIRST;
+      CheckExistOrAddCurrencyExchageRate(Currency.Code);
+
+      EXIT(Currency.Code);
+    END;
+
+    LOCAL PROCEDURE CreateQuoteWithOneLineThroughTestPage@42(Customer@1000 : Record 18;Item@1003 : Record 27;ItemQuantity@1004 : Integer;VAR SalesQuote@1001 : TestPage 41);
+    BEGIN
+      SalesQuote.OPENNEW;
+      SalesQuote."Sell-to Customer Name".SETVALUE(Customer.Name);
+
+      SalesQuote.SalesLines.FIRST;
+      SalesQuote.SalesLines."No.".SETVALUE(Item."No.");
+      SalesQuote.SalesLines.Quantity.SETVALUE(ItemQuantity);
+      SalesQuote.SalesLines.NEXT;
+      SalesQuote.SalesLines.PREV;
+    END;
+
+    LOCAL PROCEDURE CreateOrderWithOneLineThroughTestPage@102(Customer@1000 : Record 18;Item@1003 : Record 27;ItemQuantity@1004 : Integer;VAR SalesOrder@1001 : TestPage 42);
+    BEGIN
+      SalesOrder.OPENNEW;
+      SalesOrder."Sell-to Customer Name".SETVALUE(Customer.Name);
+
+      SalesOrder.SalesLines.FIRST;
+      SalesOrder.SalesLines."No.".SETVALUE(Item."No.");
+      SalesOrder.SalesLines.Quantity.SETVALUE(ItemQuantity);
+      SalesOrder.SalesLines.NEXT;
+      SalesOrder.SalesLines.PREV;
+    END;
+
+    LOCAL PROCEDURE OpenSalesQuote@14(SalesHeader@1000 : Record 36;VAR SalesQuote@1001 : TestPage 41);
+    BEGIN
+      SalesQuote.OPENEDIT;
+      SalesQuote.GOTORECORD(SalesHeader);
+      SalesQuote.SalesLines.NEXT;
+    END;
+
+    LOCAL PROCEDURE OpenSalesOrder@103(SalesHeader@1000 : Record 36;VAR SalesOrder@1001 : TestPage 42);
+    BEGIN
+      SalesOrder.OPENEDIT;
+      SalesOrder.GOTORECORD(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreateQuoteWithRandomNumberOfLines@5(VAR SalesHeader@1000 : Record 36;VAR Item@1002 : Record 27;VAR Customer@1003 : Record 18;ItemQuantity@1005 : Decimal;VAR NumberOfLines@1007 : Integer);
+    VAR
+      SalesLine@1006 : Record 37;
+      I@1008 : Integer;
+    BEGIN
+      NumberOfLines := LibraryRandom.RandIntInRange(1,30);
+
+      LibrarySmallBusiness.CreateSalesQuoteHeader(SalesHeader,Customer);
+
+      FOR I := 1 TO NumberOfLines DO
+        LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,ItemQuantity);
+    END;
+
+    LOCAL PROCEDURE CreateOrderWithRandomNumberOfLines@110(VAR SalesHeader@1000 : Record 36;VAR Item@1002 : Record 27;VAR Customer@1003 : Record 18;ItemQuantity@1005 : Decimal;VAR NumberOfLines@1007 : Integer);
+    VAR
+      SalesLine@1006 : Record 37;
+      I@1008 : Integer;
+    BEGIN
+      NumberOfLines := LibraryRandom.RandIntInRange(1,10);
+
+      LibrarySmallBusiness.CreateSalesOrderHeader(SalesHeader,Customer);
+
+      FOR I := 1 TO NumberOfLines DO
+        LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,ItemQuantity);
+    END;
+
+    LOCAL PROCEDURE RoundAmount@31(VAR Amount@1000 : Decimal;CurrencyCode@1001 : Code[10]);
+    VAR
+      Currency@1002 : Record 4;
+    BEGIN
+      IF CurrencyCode = '' THEN BEGIN
+        Currency.SETFILTER(Code,CurrencyCode);
+        Currency.FINDFIRST;
+        Amount := ROUND(Amount,Currency."Amount Rounding Precision");
+      END ELSE
+        Amount := ROUND(Amount,LibraryERM.GetAmountRoundingPrecision);
+    END;
+
+    LOCAL PROCEDURE SetupDataForDiscountTypePct@54(VAR Item@1000 : Record 27;VAR ItemQuantity@1007 : Decimal;VAR Customer@1002 : Record 18;VAR DiscPct@1004 : Decimal);
+    VAR
+      MinAmt@1005 : Decimal;
+      ItemUnitPrice@1001 : Decimal;
+    BEGIN
+      ItemUnitPrice := LibraryRandom.RandDecInDecimalRange(100,10000,2);
+      ItemQuantity := LibraryRandom.RandIntInRange(1,100);
+      MinAmt := LibraryRandom.RandDecInDecimalRange(ItemUnitPrice,ItemUnitPrice * 2,2);
+      DiscPct := LibraryRandom.RandDecInDecimalRange(1,100,2);
+
+      CreateItem(Item,ItemUnitPrice);
+      CreateCustomerWithDiscount(Customer,DiscPct,MinAmt);
+    END;
+
+    LOCAL PROCEDURE SetupDataForDiscountTypeAmt@64(VAR Item@1000 : Record 27;VAR ItemQuantity@1007 : Decimal;VAR Customer@1002 : Record 18;VAR InvoiceDiscountAmount@1004 : Decimal);
+    VAR
+      DiscPct@1003 : Decimal;
+    BEGIN
+      SetupDataForDiscountTypePct(Item,ItemQuantity,Customer,DiscPct);
+      InvoiceDiscountAmount := LibraryRandom.RandDecInRange(1,ROUND(Item."Unit Price" * ItemQuantity,1,'<'),2);
+    END;
+
+    LOCAL PROCEDURE AnswerYesToConfirmDialogs@26(ExpectedNumberOfDialogs@1001 : Integer);
+    VAR
+      I@1000 : Integer;
+    BEGIN
+      FOR I := 1 TO ExpectedNumberOfDialogs DO BEGIN
+        LibraryVariableStorage.Enqueue(ChangeConfirmMsg);
+        LibraryVariableStorage.Enqueue(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AnswerYesToAllConfirmDialogs@71();
+    BEGIN
+      AnswerYesToConfirmDialogs(10);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@56(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    VAR
+      ExpectedMessage@1002 : Variant;
+      Answer@1003 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ExpectedMessage);
+      LibraryVariableStorage.Dequeue(Answer);
+      Assert.IsTrue(STRPOS(Question,ExpectedMessage) > 0,Question);
+      Reply := Answer;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerYes@76(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

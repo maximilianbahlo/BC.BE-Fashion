@@ -1,0 +1,1070 @@
+﻿OBJECT Codeunit 137028 Purch. Correct Cr. Memo
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 379=ri;
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Cancelled Document] [Credit Memo] [Purchase]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryERM@1005 : Codeunit 131300;
+      LibraryInventory@1008 : Codeunit 132201;
+      LibraryPurchase@1001 : Codeunit 130512;
+      LibraryRandom@1004 : Codeunit 130440;
+      LibrarySetupStorage@1013 : Codeunit 131009;
+      LibrarySmallBusiness@1007 : Codeunit 132213;
+      LibraryJournals@1018 : Codeunit 131306;
+      LibraryUtility@1019 : Codeunit 131000;
+      LibraryLowerPermissions@1020 : Codeunit 132217;
+      IsInitialized@1003 : Boolean;
+      BlockedVendorErr@1009 : TextConst '@@@="%1 = Customer No.";ENU=You cannot cancel this posted purchase credit memo because vendor %1 is blocked.';
+      AlreadyCancelledErr@1010 : TextConst 'ENU=You cannot cancel this posted purchase credit memo because it has already been cancelled.';
+      NotCorrectiveDocErr@1011 : TextConst 'ENU=You cannot cancel this posted purchase credit memo because it is not a corrective document.';
+      InvtPeriodClosedErr@1012 : TextConst 'ENU=You cannot cancel this posted purchase credit memo because the inventory period is already closed.';
+      PostPeriodClosedErr@1014 : TextConst 'ENU=You cannot cancel this posted purchase credit memo because it was posted in a posting period that is closed.';
+      BlockedItemErr@1015 : TextConst 'ENU=You cannot cancel this posted purchase credit memo because item %1 %2 is blocked.';
+      NotCorrDocErr@1002 : TextConst 'ENU=You cannot cancel this posted purchase invoice because it represents a correction of a credit memo.';
+      NotAppliedCorrectlyErr@1016 : TextConst 'ENU=You cannot cancel this posted purchase credit memo because it is not fully applied to an invoice.';
+      CrMemoCancellationTxt@1017 : TextConst '@@@="%1 = Credit Memo No.";ENU=Cancellation of credit memo %1.';
+      IncorrectItemApplicationErr@1006 : TextConst 'ENU=Incorrect item application.';
+      InvRoundingLineDoesNotExistErr@1021 : TextConst 'ENU=Invoice rounding line does not exist.';
+
+    [Test]
+    PROCEDURE CannotCancelCrMemoIfVendorIsBlocked@1();
+    VAR
+      PurchCrMemoHdr@1000 : Record 124;
+    BEGIN
+      // [FEATURE] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo if "Pay-To Vendor No." is blocked
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo cancelled Invoice with Vendor "X"
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] Blocked Vendor "X"
+      BlockVendor(PurchCrMemoHdr."Pay-to Vendor No.");
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Posted Credit Memo
+      ASSERTERROR CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Error message "You cannot cancel this posted purchase credit memo because Vendor X is blocked" is raised
+      Assert.ExpectedError(STRSUBSTNO(BlockedVendorErr,PurchCrMemoHdr."Pay-to Vendor No."));
+    END;
+
+    [Test]
+    PROCEDURE CannotCancelCrMemoIfVendorIsPrivacyBlocked@400();
+    VAR
+      PurchCrMemoHdr@1000 : Record 124;
+      Vendor@1001 : Record 23;
+    BEGIN
+      // [FEATURE] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo if "Pay-To Vendor No." is blocked
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo cancelled Invoice with Vendor "X"
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] Privacy Blocked Vendor "X"
+      Vendor.GET(PurchCrMemoHdr."Pay-to Vendor No.");
+      Vendor.VALIDATE("Privacy Blocked",TRUE);
+      Vendor.MODIFY(TRUE);
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Posted Credit Memo
+      ASSERTERROR CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Error message "You cannot cancel this posted purchase credit memo because Vendor X is blocked" is raised
+      Assert.ExpectedError(STRSUBSTNO(BlockedVendorErr,PurchCrMemoHdr."Pay-to Vendor No."));
+    END;
+
+    [Test]
+    PROCEDURE CannotCancelCrMemoIfPostingDateNotAllowed@6();
+    VAR
+      PurchCrMemoHdr@1000 : Record 124;
+    BEGIN
+      // [FEATURE] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo if "Posting Date" is outside of allowed posting period from General Ledger Setup
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo cancelled Invoice with "Posting Date" = 01.01
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] "Allow Posting From" = 02.01 in General Ledger Setup
+      LibraryERM.SetAllowPostingFromTo(PurchCrMemoHdr."Posting Date" + 1,0D);
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Posted Credit Memo
+      ASSERTERROR CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Error message "You cannot cancel this posted purchase credit memo because it was posted in a posting period that is closed" is raised
+      Assert.ExpectedError(PostPeriodClosedErr);
+    END;
+
+    [Test]
+    PROCEDURE CannotCancelCrMemoIfAlreadyCancelled@3();
+    VAR
+      PurchCrMemoHdr@1001 : Record 124;
+    BEGIN
+      // [FEATURE] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo if it was already cancelled
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo cancelled Invoice
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] Cancelled and unapplied Posted Credit Memo
+      PurchCrMemoHdr.FIND;
+      CancelCrMemo(PurchCrMemoHdr);
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Posted Credit Memo
+      ASSERTERROR CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Error message "You cannot cancel this posted purchase credit memo because it has already been cancelled" is raised
+      Assert.ExpectedError(AlreadyCancelledErr);
+    END;
+
+    [Test]
+    PROCEDURE CannotCancelCrMemoIfNotCorrectiveDoc@5();
+    VAR
+      PurchCrMemoHdr@1000 : Record 124;
+    BEGIN
+      // [FEATURE] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo if it's not corrective document
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo
+      PostCrMemo(PurchCrMemoHdr);
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Posted Credit Memo
+      ASSERTERROR CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Error message "You cannot cancel this posted purchase credit memo because it is not corrective document" is raised
+      Assert.ExpectedError(NotCorrectiveDocErr);
+    END;
+
+    [Test]
+    PROCEDURE CannotCancelCrMemoIfInvPostPeriodIsClosed@7();
+    VAR
+      InventoryPeriod@1001 : Record 5814;
+      PurchCrMemoHdr@1000 : Record 124;
+    BEGIN
+      // [FEATURE] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo if Inventory Period is closed
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo cancelled Invoice with "Posting Date" = 01.01
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] Closed Inventoty Period with "Posting Date" = 31.01
+      CreateInvtPeriod(InventoryPeriod);
+      COMMIT;
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Posted Credit Memo
+      ASSERTERROR CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Error message "You cannot cancel this posted purchase invoice because the inventory period is already closed" is raised
+      Assert.ExpectedError(InvtPeriodClosedErr);
+
+      // Tear down
+      LibraryLowerPermissions.SetO365Setup;
+      InventoryPeriod.DELETE;
+    END;
+
+    [Test]
+    PROCEDURE CannotCancelCrMemoIfItemIsBlocked@10();
+    VAR
+      Item@1001 : Record 27;
+      PurchCrMemoHdr@1000 : Record 124;
+    BEGIN
+      // [FEATURE] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo if item is blocked
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo cancelled Invoice with Item = "X"
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] Blocked Item "X"
+      BlockItemOfPurchCrMemo(Item,PurchCrMemoHdr);
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Posted Credit Memo
+      ASSERTERROR CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] You cannot cancel this posted purchase invoice because item X is blocked.
+      Assert.ExpectedError(STRSUBSTNO(BlockedItemErr,Item."No.",Item.Description));
+    END;
+
+    [Test]
+    PROCEDURE CannotCancelCorrectiveInvoice@13();
+    VAR
+      PurchCrMemoHdr@1000 : Record 124;
+      NewPurchCrMemoHdr@1002 : Record 124;
+      PurchInvHeader@1001 : Record 122;
+    BEGIN
+      // [FEATURE] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel corrective Purchase Invoice
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B1" cancelled Invoice "A1"
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] Posted Invoice "A2" cancelled Credit Memo "B1"
+      CancelCrMemo(PurchCrMemoHdr);
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Posted Invoice "A2"
+      ASSERTERROR CancelInvoice(NewPurchCrMemoHdr,PurchInvHeader);
+
+      // [THEN] Error message "You cannot cancel this posted purchase invoice because it is corrective document to credit memo" is raised
+      Assert.ExpectedError(NotCorrDocErr);
+    END;
+
+    [Test]
+    PROCEDURE CannotCancelCreditMemoIfInvoiceAppliedPartially@50();
+    VAR
+      PurchCrMemoHdr@1003 : Record 124;
+      VendLedgEntry@1001 : Record 25;
+    BEGIN
+      // [FEATURE] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo if invoice applied partially
+
+      Initialize;
+      // [GIVEN] Posted unapplied Credit Memo "B" cancelled Invoice "A" with Amount = 100
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+      UnapplyDocument(VendLedgEntry."Document Type"::"Credit Memo",PurchCrMemoHdr."No.");
+      PurchCrMemoHdr.CALCFIELDS("Amount Including VAT");
+
+      // [GIVEN] Applied Invoice "C" to Credit Memo "B" with Amount = 50
+      PostApplyUnapplyInvoiceToCrMemoWithSpecificAmount(
+        PurchCrMemoHdr,-ROUND(PurchCrMemoHdr."Amount Including VAT" / LibraryRandom.RandIntInRange(3,5)),FALSE);
+      COMMIT;
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Posted Credi Memo "B" with corrective Invoice "D"
+      ASSERTERROR CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Error message "You cannot cancel this posted purchase credit memo because it is not fully applied to invoice" is raised
+      Assert.ExpectedError(NotAppliedCorrectlyErr);
+    END;
+
+    [Test]
+    [TestPermissions(Disabled)]
+    PROCEDURE UT_CannotCancelCreditMemoIfDetailedEntryDifferentFromInitialOrApplication@57();
+    VAR
+      PurchCrMemoHdr@1000 : Record 124;
+      VendLedgEntry@1001 : Record 25;
+      DetailedVendLedgEntry@1004 : Record 380;
+    BEGIN
+      // [FEATURE] [UT] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo if there are detailed entries applied different from "Initial Entry" and "Application"
+
+      Initialize;
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryERM.FindVendorLedgerEntry(VendLedgEntry,VendLedgEntry."Document Type"::"Credit Memo",PurchCrMemoHdr."No.");
+      MockDtldVendLedgEntry(VendLedgEntry."Entry No.",DetailedVendLedgEntry."Entry Type"::"Realized Gain");
+      COMMIT;
+      ASSERTERROR CancelCrMemo(PurchCrMemoHdr);
+      Assert.ExpectedError(NotAppliedCorrectlyErr);
+    END;
+
+    [Test]
+    PROCEDURE CancelCorrectiveCreditMemo@12();
+    VAR
+      PurchCrMemoHdr@1001 : Record 124;
+      OrigPurchInvHeader@1002 : Record 122;
+      PurchInvHeader@1000 : Record 122;
+      VendLedgEntry@1003 : Record 25;
+    BEGIN
+      // [SCENARIO 168492] Corrective Invoice is generated when cancel Corrective Credit Memo
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+      // [WHEN] Cancel Posted Credit Memo "B"
+      CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] No Cancelled Document for Posted Invoice "A"
+      OrigPurchInvHeader.GET(PurchCrMemoHdr."Applies-to Doc. No.");
+      VerifyCancelledDocumentDoesNotExist(OrigPurchInvHeader."No.");
+
+      // [THEN] Posted Invoice "A" is unapplied
+      VerifyAmountEqualRemainingAmount(VendLedgEntry."Document Type"::Invoice,OrigPurchInvHeader."No.");
+
+      // [THEN] Posted Invoice "C" is copied from Posted Credit Memo "B"
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+
+      // [THEN] First purchase Invoice Line has blank type and description "Cancellation of Credit Memo B"
+      VerifyCancellationDescrInSaleInvLine(PurchInvHeader);
+
+      // [THEN] Cancelled Document exists for Posted Invoice "C" - Posted Credit Memo "B"
+      VerifyCrMemoInvCancelledDocument(PurchCrMemoHdr."No.",PurchInvHeader."No.");
+
+      // [THEN] Posted Invoice "C" is applied to Posted Credit Memo "B" ("Remaining Amount" = 0)
+      VerifyZeroRemainingAmount(VendLedgEntry."Document Type"::Invoice,PurchInvHeader."No.");
+      VerifyZeroRemainingAmount(VendLedgEntry."Document Type"::"Credit Memo",PurchCrMemoHdr."No.");
+    END;
+
+    [Test]
+    PROCEDURE CancelCreditMemoAfterUnapplication@37();
+    VAR
+      PurchCrMemoHdr@1003 : Record 124;
+      PurchInvHeader@1001 : Record 122;
+      VendLedgEntry@1000 : Record 25;
+    BEGIN
+      // [FEATURE] [Unapplication]
+      // [SCENARIO 168492] Corrective Invoice is generated when unapply corrective credit memo from invoice before the cancellation
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] Posted Invoice "A" and Posted Credit Memo "B" are unapplied
+      UnapplyDocument(VendLedgEntry."Document Type"::"Credit Memo",PurchCrMemoHdr."No.");
+      COMMIT;
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+
+      // [WHEN] Cancel Posted Credit Memo "B"
+      CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Posted Invoice "C" that cancelled Posted Credit Memo "B" is generated
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+
+      // [THEN] Cancelled Document exists for Posted Invoice "C" - Posted Credit Memo "B"
+      VerifyCrMemoInvCancelledDocument(PurchCrMemoHdr."No.",PurchInvHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE CancelCreditMemoAfterFullyApplyUnapplySingleInvoice@26();
+    VAR
+      PurchInvHeader@1000 : Record 122;
+      NewPurchInvHeader@1004 : Record 122;
+      PurchCrMemoHdr@1001 : Record 124;
+      VendLedgEntry@1005 : Record 25;
+      CancelledDocument@1003 : Record 1900;
+    BEGIN
+      // [FEATURE] [Unapplication]
+      // [SCENARIO 168492] Corrective Invoice is generated when there is invoice different from original fully applied and unapplied to this credit memo before cancellation
+      Initialize;
+
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A" with Amount = 100
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+      CancelledDocument.FindPurchCorrectiveCrMemo(PurchCrMemoHdr."No.");
+      UnapplyDocument(VendLedgEntry."Document Type"::"Credit Memo",PurchCrMemoHdr."No.");
+
+      // [GIVEN] Unapplied Invoice "C" to Credit Memo "B" with Amount = 100
+      PostApplyUnapplyInvoiceToCrMemo(PurchCrMemoHdr);
+      FindLastPurchInvHeader(PurchInvHeader,PurchCrMemoHdr."Pay-to Vendor No.");
+      COMMIT;
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+
+      // [WHEN] Cancel Posted Credit Memo "B"
+      CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Corrective Invoice "D" is generated
+      FindLastPurchInvHeader(NewPurchInvHeader,PurchCrMemoHdr."Pay-to Vendor No.");
+
+      // [THEN] Cancelled Document is generated (Invoice = "D", "Credit Memo" = "B")
+      VerifyCrMemoInvCancelledDocument(PurchCrMemoHdr."No.",NewPurchInvHeader."No.");
+
+      // [THEN] No Cancelled Document with Invoice = "C"
+      Assert.IsFalse(
+        CancelledDocument.FindPurchCancelledInvoice(PurchInvHeader."No."),'');
+    END;
+
+    [Test]
+    PROCEDURE CancelOriginallInvoiceSecondTimeAfterCrMemoCancellation@4();
+    VAR
+      PurchCrMemoHdr@1003 : Record 124;
+      NewPurchCrMemoHdr@1004 : Record 124;
+      OrigPurchInvHeader@1002 : Record 122;
+      VendLedgEntry@1000 : Record 25;
+    BEGIN
+      // [SCENARIO 168492] It is possible to cancel original invoice after the corrective credit memo applied to this invoice was cancelled
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+      OrigPurchInvHeader.GET(PurchCrMemoHdr."Applies-to Doc. No.");
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+
+      // [GIVEN] cancelled Posted Credit Memo "B"
+      CancelCrMemo(PurchCrMemoHdr);
+
+      // [WHEN] Cancel Invoice "A" by Credit Memo "C"
+      OrigPurchInvHeader.FIND;
+      CancelInvoice(NewPurchCrMemoHdr,OrigPurchInvHeader);
+
+      // [THEN] Cancelled Document exists for Posted Invoice "A" - Posted Credit Memo "C"
+      VerifyInvCrMemoCancelledDocument(OrigPurchInvHeader."No.",NewPurchCrMemoHdr."No.");
+
+      // [THEN] Posted Credit Memo "C" is applied to Posted Invoice "A" ("Remaining Amount" = 0)
+      VerifyZeroRemainingAmount(VendLedgEntry."Document Type"::Invoice,OrigPurchInvHeader."No.");
+      VerifyZeroRemainingAmount(VendLedgEntry."Document Type"::"Credit Memo",NewPurchCrMemoHdr."No.");
+    END;
+
+    [Test]
+    PROCEDURE CancelCreditMemoAfterApplyUnapplyMultipleInvoices@29();
+    VAR
+      PurchCrMemoHdr@1001 : Record 124;
+      CancelledDocument@1003 : Record 1900;
+      VendLedgEntry@1002 : Record 25;
+      PartialAmount@1006 : Decimal;
+    BEGIN
+      // [FEATURE] [Unapplication] [Cancellation Not Allowed]
+      // [SCENARIO 168492] It's not possible to cancel Posted Credit Memo when there are other multiple invoices applied and unapplied fully to this credit memo before cancellation
+
+      Initialize;
+
+      // [GIVEN] Posted unapplied Credit Memo "B" cancelled Invoice "A" with Amount = 100
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+      UnapplyDocument(VendLedgEntry."Document Type"::"Credit Memo",PurchCrMemoHdr."No.");
+      PurchCrMemoHdr.CALCFIELDS("Amount Including VAT");
+
+      // [GIVEN] Unapplied Invoices "C" and "D" to Credit Memo "B" with total Amount = 100
+      PartialAmount := ROUND(PurchCrMemoHdr."Amount Including VAT" / LibraryRandom.RandIntInRange(3,5));
+      PostApplyUnapplyInvoiceToCrMemoWithSpecificAmount(PurchCrMemoHdr,-PartialAmount,TRUE);
+      PostApplyUnapplyInvoiceToCrMemoWithSpecificAmount(
+        PurchCrMemoHdr,-PurchCrMemoHdr."Amount Including VAT" + PartialAmount,TRUE);
+      COMMIT;
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+
+      // [WHEN] Cancel Posted Credi Memo "B" with corrective Invoice "E"
+      CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] Cancelled Document for Posted Credit Memo "B" exists
+      Assert.IsTrue(
+        CancelledDocument.FindPurchCancelledCrMemo(PurchCrMemoHdr."No."),'');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE UI_CancelCorrectiveCreditMemoFromPostedPurchCreditMemosPage@2();
+    VAR
+      PurchCrMemoHdr@1000 : Record 124;
+      PurchInvHeader@1002 : Record 122;
+      PostedPurchCreditMemos@1001 : TestPage 147;
+      PostedPurchInvoice@1004 : TestPage 138;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 168492] Action "Cancel Credit Memo" on "Posted Purchase Credit Memos" page should cancel current Credit Memo
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] Open "Posted Purchase Credit Memos" page
+      PostedPurchInvoice.TRAP;
+      PostedPurchCreditMemos.OPENEDIT;
+      PostedPurchCreditMemos.FILTER.SETFILTER("No.",PurchCrMemoHdr."No.");
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+
+      // [WHEN] Run action "Cancel Credit Memo" on "B"
+      PostedPurchCreditMemos.CancelCrMemo.INVOKE;
+
+      // [THEN] "cancelled" is Yes on "Posted Credit Memos" page
+      PostedPurchCreditMemos.Cancelled.ASSERTEQUALS(TRUE);
+
+      // [THEN] "Corrective" is Yes on "Posted Invoice" page
+      PostedPurchInvoice.Corrective.ASSERTEQUALS(TRUE);
+
+      // [THEN] Posted Invoice "C" that cancelled Posted Credit Memo "B" is generated
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE UI_CancelCorrectiveCreditMemoFromPostedPurchCreditMemoPage@9();
+    VAR
+      PurchCrMemoHdr@1002 : Record 124;
+      PurchInvHeader@1001 : Record 122;
+      PostedPurchCreditMemo@1000 : TestPage 140;
+      PostedPurchInvoice@1004 : TestPage 138;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 168492] Action "Cancel Credit Memo" on "Posted Purchase Credit Memo" page should cancel current Credit Memo
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemo(PurchCrMemoHdr);
+
+      // [GIVEN] Open "Posted Purchase Credit Memo" page
+      PostedPurchInvoice.TRAP;
+      PostedPurchCreditMemo.OPENEDIT;
+      PostedPurchCreditMemo.FILTER.SETFILTER("No.",PurchCrMemoHdr."No.");
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+
+      // [WHEN] Run action "Cancel Credit Memo" on "B"
+      PostedPurchCreditMemo.CancelCrMemo.INVOKE;
+
+      // [THEN] "cancelled" is Yes on "Posted Credit Memo" page
+      PostedPurchCreditMemo.Cancelled.ASSERTEQUALS(TRUE);
+
+      // [THEN] "Corrective" is Yes on "Posted Invoice" page
+      PostedPurchInvoice.Corrective.ASSERTEQUALS(TRUE);
+
+      // [THEN] Posted Invoice "C" that cancelled Posted Credit Memo "B" is generated
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+    END;
+
+    [Test]
+    PROCEDURE CostApplicationAfterReapplyOnSecondInvoiceCancellation@24();
+    VAR
+      PurchHeader@1001 : Record 38;
+      PurchLine@1002 : Record 39;
+      PurchInvHeader@1003 : Record 122;
+      PurchCrMemoHdr@1004 : Record 124;
+      NewPurchInvHeader@1005 : Record 122;
+      NewPurchCrMemoHdr@1010 : Record 124;
+      ItemNo@1000 : Code[20];
+      InvItemLedgEntryNo@1008 : ARRAY [2] OF Integer;
+      CrMemoItemLedgEntryNo@1009 : ARRAY [2] OF Integer;
+    BEGIN
+      // [FEATURE] [SCM] [Cost Application] [Item Application Entry]
+      // [SCENARIO 168492] Cost application posted correctly after reapply when cancel Purchase Invoice second time
+
+      Initialize;
+      // [GIVEN] Positive Adjustment "A1"
+      // [GIVEN] Positive Adjustment "A2"
+      // [GIVEN] Invoice "I1"
+      ItemNo := CreateItemNoWithFIFO;
+      CreateDocument(PurchHeader,PurchLine,PurchHeader."Document Type"::Invoice,ItemNo);
+      LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+      InvItemLedgEntryNo[1] := FindItemLedgEntryNo(ItemNo);
+
+      // [GIVEN] Corrective Credit Memo "C1" cancelled Invoice "I1"
+      FindLastPurchInvHeader(PurchInvHeader,PurchHeader."Pay-to Vendor No.");
+      CancelInvoice(PurchCrMemoHdr,PurchInvHeader);
+      CrMemoItemLedgEntryNo[1] := FindItemLedgEntryNo(ItemNo);
+
+      // [GIVEN] Corrective Invoice "I2" cancelled Corrective Credit Memo "C1"
+      CancelCrMemo(PurchCrMemoHdr);
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(NewPurchInvHeader,PurchCrMemoHdr);
+      InvItemLedgEntryNo[2] := FindItemLedgEntryNo(ItemNo);
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+
+      // [WHEN] Cancel Invoice "I1" second time with Corrective Credit Memo "C2"
+      CancelInvoice(NewPurchCrMemoHdr,PurchInvHeader);
+      CrMemoItemLedgEntryNo[2] := FindItemLedgEntryNo(ItemNo);
+
+      // [THEN] Corrective Credit Memo "I2" applied to invoice "I1"
+      VerifyItemApplicationEntry(CrMemoItemLedgEntryNo[2],InvItemLedgEntryNo[1],CrMemoItemLedgEntryNo[2]);
+      // [THEN] Corrective Credit Memo "I1" applied to invoice "I2"
+      VerifyItemApplicationEntry(CrMemoItemLedgEntryNo[1],InvItemLedgEntryNo[2],CrMemoItemLedgEntryNo[1]);
+    END;
+
+    [Test]
+    PROCEDURE CorrectiveInvoiceIsRoundedWhenCancelCrMemo@18();
+    VAR
+      PurchInvHeader@1002 : Record 122;
+      PurchCrMemoHdr@1003 : Record 124;
+    BEGIN
+      // [FEATURE] [Invoice Rounding]
+      // [SCENARIO 169199] Corrective Invoice is rounded according to "Inv. Rounding Precision" when cancel Credit Memo
+
+      Initialize;
+      // [GIVEN] "Invoice Rounding Precision" is 1.00 in "General Ledger Setup"
+      LibraryERM.SetInvRoundingPrecisionLCY(1);
+
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemoWithFixedAmount(PurchCrMemoHdr);
+      PurchCrMemoHdr.CALCFIELDS("Amount Including VAT");
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+
+      // [WHEN] Cancel Posted Credit Memo "B" with Corrective Invoice "C"
+      CancelCrMemo(PurchCrMemoHdr);
+
+      // [THEN] "Amount Including VAT" of Invoice "C" is 100
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+      PurchInvHeader.CALCFIELDS("Amount Including VAT");
+      PurchInvHeader.TESTFIELD("Amount Including VAT",PurchCrMemoHdr."Amount Including VAT");
+
+      // [THEN] Invoice Rounding Line exists in Invoice "C"
+      VerifyInvRndLineExistsInPurchInvHeader(PurchInvHeader);
+    END;
+
+    [Test]
+    PROCEDURE UI_ShowCorrectiveInvoiceFromPostedPurchCrMemoPage@39();
+    VAR
+      PurchInvHeader@1000 : Record 122;
+      PurchCrMemoHdr@1001 : Record 124;
+      PostedPurchaseInvoice@1002 : TestPage 138;
+      PostedPurchaseCreditMemo@1003 : TestPage 140;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 170460] Action "Show Canceled/Corrective Invoice" on page "Posted Purchase Credit Memo" open Corrective Invoice when called from canceled Credit Memo
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemoWithFixedAmount(PurchCrMemoHdr);
+
+      // [GIVEN] Canceled Posted Credit Memo "A" with corrective Invoice "C"
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+      CancelCrMemo(PurchCrMemoHdr);
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+
+      // [GIVEN] Opened page "Posted Purchase Credit Memo" with Credit Memo "B"
+      PostedPurchaseInvoice.TRAP;
+      PostedPurchaseCreditMemo.OPENVIEW;
+      PostedPurchaseCreditMemo.FILTER.SETFILTER("No.",PurchCrMemoHdr."No.");
+
+      // [WHEN] Run action "Show Canceled/Corrective Invoice"
+      PostedPurchaseCreditMemo.ShowInvoice.INVOKE;
+
+      // [THEN] "Posted Purchase Invoice" page with Invoice "C" is opened
+      PostedPurchaseInvoice."No.".ASSERTEQUALS(PurchInvHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE UI_ShowCorrectiveInvoiceFromPostedPurchCrMemosPage@36();
+    VAR
+      PurchInvHeader@1004 : Record 122;
+      PurchCrMemoHdr@1003 : Record 124;
+      PostedPurchaseInvoice@1006 : TestPage 138;
+      PostedPurchaseCreditMemos@1005 : TestPage 147;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 170460] Action "Show Canceled/Corrective Invoice" on page "Posted Purchase Credit Memos" open Corrective Invoice when called from canceled Credit Memo
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemoWithFixedAmount(PurchCrMemoHdr);
+
+      // [GIVEN] Canceled Posted Credit Memo "A" with corrective Invoice "C"
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+      CancelCrMemo(PurchCrMemoHdr);
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+
+      // [GIVEN] Opened page "Posted Purchase Credit Memos" with Credit Memo "B"
+      PostedPurchaseInvoice.TRAP;
+      PostedPurchaseCreditMemos.OPENVIEW;
+      PostedPurchaseCreditMemos.FILTER.SETFILTER("No.",PurchCrMemoHdr."No.");
+
+      // [WHEN] Run action "Show Canceled/Corrective Invoice"
+      PostedPurchaseCreditMemos.ShowInvoice.INVOKE;
+
+      // [THEN] "Posted Purchase Invoice" page with Invoice "C" is opened
+      PostedPurchaseInvoice."No.".ASSERTEQUALS(PurchInvHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE UI_ShowCanceledCrMemoFromPostedPurchInvoicePage@62();
+    VAR
+      PurchInvHeader@1001 : Record 122;
+      PurchCrMemoHdr@1000 : Record 124;
+      PostedPurchaseInvoice@1003 : TestPage 138;
+      PostedPurchaseCreditMemo@1002 : TestPage 140;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 170460] Action "Show Canceled/Corrective Credit Memo" on page "Posted Purchase Invoice" open Canceled Credit Memo when called from corrective Invoice
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemoWithFixedAmount(PurchCrMemoHdr);
+
+      // [GIVEN] Canceled Posted Credit Memo "A" with corrective Invoice "C"
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+      CancelCrMemo(PurchCrMemoHdr);
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+
+      // [GIVEN] Opened page "Posted Purchase Invoice" with Invoice "C"
+      PostedPurchaseCreditMemo.TRAP;
+      PostedPurchaseInvoice.OPENVIEW;
+      PostedPurchaseInvoice.FILTER.SETFILTER("No.",PurchInvHeader."No.");
+
+      // [WHEN] Run action "Show Canceled/Corrective Credit Memo"
+      PostedPurchaseInvoice.ShowCreditMemo.INVOKE;
+
+      // [THEN] "Posted Purchase Credit Memo" with Credit Memo "B" is opened
+      PostedPurchaseCreditMemo."No.".ASSERTEQUALS(PurchCrMemoHdr."No.");
+    END;
+
+    [Test]
+    PROCEDURE UI_ShowCanceledCrMemoFromPostedPurchInvoicesPage@61();
+    VAR
+      PurchInvHeader@1006 : Record 122;
+      PurchCrMemoHdr@1005 : Record 124;
+      PostedPurchaseInvoices@1004 : TestPage 146;
+      PostedPurchaseCreditMemo@1003 : TestPage 140;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 170460] Action "Show Canceled/Corrective Credit Memo" on page "Posted Purchase Invoices" open Canceled Credit Memo when called from corrective Invoice
+
+      Initialize;
+      // [GIVEN] Posted Credit Memo "B" cancelled Invoice "A"
+      CancelInvoiceByCreditMemoWithFixedAmount(PurchCrMemoHdr);
+
+      // [GIVEN] Canceled Posted Credit Memo "A" with corrective Invoice "C"
+      LibraryLowerPermissions.SetPurchDocsPost;
+      LibraryLowerPermissions.AddJobs;
+      CancelCrMemo(PurchCrMemoHdr);
+      LibrarySmallBusiness.FindPurchCorrectiveInvoice(PurchInvHeader,PurchCrMemoHdr);
+
+      // [GIVEN] Opened page "Posted Purchase Invoice" with Invoice "C"
+      PostedPurchaseCreditMemo.TRAP;
+      PostedPurchaseInvoices.OPENVIEW;
+      PostedPurchaseInvoices.FILTER.SETFILTER("No.",PurchInvHeader."No.");
+
+      // [WHEN] Run action "Show Canceled/Corrective Credit Memo"
+      PostedPurchaseInvoices.ShowCreditMemo.INVOKE;
+
+      // [THEN] "Posted Purchase Credit Memo" page with Credit Memo "B" is opened
+      PostedPurchaseCreditMemo."No.".ASSERTEQUALS(PurchCrMemoHdr."No.");
+    END;
+
+    [Test]
+    PROCEDURE UI_NotPossibleToCancelRegularPurchCreditMemo@41();
+    VAR
+      PurchCrMemoHdr@1002 : Record 124;
+      PostedPurchCreditMemo@1000 : TestPage 140;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 172717] It should not be possible to cancel regular Purchase Credit Memo
+
+      Initialize;
+
+      // [GIVEN] Posted Purchase Credit Memo "X"
+      PostCrMemo(PurchCrMemoHdr);
+      LibraryLowerPermissions.SetPurchDocsPost;
+
+      // [WHEN] Cancel Purchase Credit Memo "X"
+      PostedPurchCreditMemo.OPENEDIT;
+      PostedPurchCreditMemo.GOTORECORD(PurchCrMemoHdr);
+
+      // [THEN] Cancel action cannot be clicked
+      Assert.IsFalse(PostedPurchCreditMemo.CancelCrMemo.ENABLED,'User can cancel a non-corrective purchase credit memo.');
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Purch. Correct Cr. Memo");
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Purch. Correct Cr. Memo");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.CreateGeneralPostingSetupData;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Purch. Correct Cr. Memo");
+    END;
+
+    LOCAL PROCEDURE CancelInvoiceByCreditMemo@16(VAR PurchCrMemoHdr@1001 : Record 124);
+    VAR
+      PurchInvHeader@1000 : Record 122;
+    BEGIN
+      PostPurchInvoice(PurchInvHeader);
+      CancelInvoice(PurchCrMemoHdr,PurchInvHeader);
+    END;
+
+    LOCAL PROCEDURE CancelInvoiceByCreditMemoWithFixedAmount@31(VAR PurchCrMemoHdr@1000 : Record 124);
+    VAR
+      PurchHeader@1001 : Record 38;
+      PurchLine@1002 : Record 39;
+      PurchInvHeader@1003 : Record 122;
+    BEGIN
+      CreateDocument(PurchHeader,PurchLine,PurchHeader."Document Type"::Invoice,LibraryInventory.CreateItemNo);
+      PurchLine.VALIDATE("Direct Unit Cost",99.98);
+      PurchLine.MODIFY(TRUE);
+      LibrarySmallBusiness.UpdateInvRoundingAccountWithPurchSetup(
+        PurchHeader."Vendor Posting Group",PurchHeader."Gen. Bus. Posting Group");
+      LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+      PurchInvHeader.SETRANGE("Pre-Assigned No.",PurchHeader."No.");
+      PurchInvHeader.FINDLAST;
+      CancelInvoice(PurchCrMemoHdr,PurchInvHeader);
+    END;
+
+    LOCAL PROCEDURE PostPurchInvoice@17(VAR PurchInvHeader@1000 : Record 122);
+    VAR
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocument(PurchaseHeader,PurchaseHeader."Document Type"::Invoice);
+      PurchInvHeader.SETRANGE("Pre-Assigned No.",PurchaseHeader."No.");
+      PurchInvHeader.FINDLAST;
+    END;
+
+    LOCAL PROCEDURE PostCrMemo@21(VAR PurchCrMemoHdr@1000 : Record 124);
+    VAR
+      PurchaseHeader@1001 : Record 38;
+    BEGIN
+      PostDocument(PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo");
+      PurchCrMemoHdr.SETRANGE("Pre-Assigned No.",PurchaseHeader."No.");
+      PurchCrMemoHdr.FINDLAST;
+    END;
+
+    LOCAL PROCEDURE PostDocument@22(VAR PurchHeader@1001 : Record 38;DocType@1002 : Option);
+    VAR
+      PurchLine@1000 : Record 39;
+    BEGIN
+      CreateDocument(PurchHeader,PurchLine,DocType,LibraryInventory.CreateItemNo);
+      LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateDocument@30(VAR PurchHeader@1001 : Record 38;VAR PurchLine@1003 : Record 39;DocType@1000 : Option;ItemNo@1002 : Code[20]);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchHeader,DocType,LibraryPurchase.CreateVendorNo);
+      LibraryPurchase.CreatePurchaseLine(PurchLine,PurchHeader,PurchLine.Type::Item,ItemNo,LibraryRandom.RandInt(100));
+      PurchLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(100,2));
+      PurchLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CancelInvoice@20(VAR PurchCrMemoHdr@1002 : Record 124;PurchInvHeader@1001 : Record 122);
+    VAR
+      CorrectPostedPurchInvoice@1000 : Codeunit 1313;
+    BEGIN
+      CorrectPostedPurchInvoice.CancelPostedInvoice(PurchInvHeader);
+      LibrarySmallBusiness.FindPurchCorrectiveCrMemo(PurchCrMemoHdr,PurchInvHeader);
+    END;
+
+    LOCAL PROCEDURE CancelCrMemo@32(VAR PurchCrMemoHdr@1001 : Record 124);
+    VAR
+      CancelPostedPurchCrMemo@1000 : Codeunit 1402;
+    BEGIN
+      CancelPostedPurchCrMemo.CancelPostedCrMemo(PurchCrMemoHdr);
+    END;
+
+    LOCAL PROCEDURE CreateItemNoWithFIFO@27() : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Costing Method",Item."Costing Method"::FIFO);
+      Item.MODIFY;
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateInvtPeriod@42(VAR InventoryPeriod@1000 : Record 5814);
+    BEGIN
+      InventoryPeriod.INIT;
+      InventoryPeriod."Ending Date" := CALCDATE('<+1D>',WORKDATE);
+      InventoryPeriod.Closed := TRUE;
+      InventoryPeriod.INSERT;
+    END;
+
+    LOCAL PROCEDURE MockDtldVendLedgEntry@59(VendLedgEntryNo@1000 : Integer;EntryType@1001 : Option);
+    VAR
+      DetailedVendLedgEntry@1002 : Record 380;
+    BEGIN
+      WITH DetailedVendLedgEntry DO BEGIN
+        INIT;
+        "Entry No." := LibraryUtility.GetNewRecNo(DetailedVendLedgEntry,FIELDNO("Entry No."));
+        "Vendor Ledger Entry No." := VendLedgEntryNo;
+        "Entry Type" := EntryType;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE BlockVendor@38(VendNo@1000 : Code[20]);
+    VAR
+      Vendor@1001 : Record 23;
+    BEGIN
+      Vendor.GET(VendNo);
+      Vendor.VALIDATE(Blocked,Vendor.Blocked::All);
+      Vendor.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE BlockItemOfPurchCrMemo@73(VAR Item@1002 : Record 27;PurchCrMemoHdr@1000 : Record 124);
+    VAR
+      PurchCrMemoLine@1001 : Record 125;
+    BEGIN
+      PurchCrMemoLine.SETRANGE(Type,PurchCrMemoLine.Type::Item);
+      PurchCrMemoLine.SETRANGE("Document No.",PurchCrMemoHdr."No.");
+      PurchCrMemoLine.FINDFIRST;
+      Item.GET(PurchCrMemoLine."No.");
+      Item.VALIDATE(Blocked,TRUE);
+      Item.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UnapplyDocument@25(DocType@1002 : Option;DocNo@1003 : Code[20]);
+    VAR
+      VendLedgEntry@1001 : Record 25;
+    BEGIN
+      LibraryERM.FindVendorLedgerEntry(VendLedgEntry,DocType,DocNo);
+      LibraryERM.UnapplyVendorLedgerEntry(VendLedgEntry);
+    END;
+
+    PROCEDURE PostApplyUnapplyInvoiceToCrMemo@35(PurchCrMemoHdr@1000 : Record 124);
+    VAR
+      PurchHeader@1003 : Record 38;
+      VendLedgEntry@1004 : Record 25;
+      CopyDocMgt@1001 : Codeunit 6620;
+      DocType@1002 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Receipt,Posted Invoice,Posted Return Shipment,Posted Credit Memo';
+    BEGIN
+      WITH PurchHeader DO BEGIN
+        INIT;
+        VALIDATE("Document Type","Document Type"::Invoice);
+        INSERT(TRUE);
+      END;
+      CopyDocMgt.SetProperties(
+        TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);
+      DocType := DocType::"Posted Credit Memo";
+      CopyDocMgt.CopyPurchDoc(DocType,PurchCrMemoHdr."No.",PurchHeader);
+      PurchHeader."Vendor Invoice No." := PurchHeader."No.";
+      PurchHeader.MODIFY(TRUE);
+      LibraryERM.FindVendorLedgerEntry(
+        VendLedgEntry,VendLedgEntry."Document Type"::Invoice,LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE));
+      LibraryERM.UnapplyVendorLedgerEntry(VendLedgEntry);
+    END;
+
+    PROCEDURE PostApplyUnapplyInvoiceToCrMemoWithSpecificAmount@11(PurchCrMemoHdr@1000 : Record 124;Amount@1005 : Decimal;Unapply@1002 : Boolean);
+    VAR
+      GenJnlLine@1001 : Record 81;
+      VendLedgEntry@1004 : Record 25;
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJnlLine,GenJnlLine."Document Type"::Invoice,GenJnlLine."Account Type"::Vendor,
+        PurchCrMemoHdr."Pay-to Vendor No.",Amount);
+      GenJnlLine.VALIDATE("Applies-to Doc. Type",GenJnlLine."Applies-to Doc. Type"::"Credit Memo");
+      GenJnlLine.VALIDATE("Applies-to Doc. No.",PurchCrMemoHdr."No.");
+      GenJnlLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJnlLine);
+
+      IF Unapply THEN BEGIN
+        LibraryERM.FindVendorLedgerEntry(
+          VendLedgEntry,VendLedgEntry."Document Type"::Invoice,GenJnlLine."Document No.");
+        LibraryERM.UnapplyVendorLedgerEntry(VendLedgEntry);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindLastPurchInvHeader@54(VAR PurchInvHeader@1000 : Record 122;VendNo@1001 : Code[20]);
+    BEGIN
+      PurchInvHeader.SETRANGE("Pay-to Vendor No.",VendNo);
+      PurchInvHeader.FINDLAST;
+    END;
+
+    LOCAL PROCEDURE FindItemLedgEntryNo@40(ItemNo@1000 : Code[20]) : Integer;
+    VAR
+      ItemLedgEntry@1003 : Record 32;
+    BEGIN
+      ItemLedgEntry.SETRANGE("Item No.",ItemNo);
+      ItemLedgEntry.SETRANGE("Entry Type",ItemLedgEntry."Entry Type"::Purchase);
+      ItemLedgEntry.FINDLAST;
+      EXIT(ItemLedgEntry."Entry No.");
+    END;
+
+    LOCAL PROCEDURE VerifyAmountEqualRemainingAmount@104(DocType@1001 : Option;DocNo@1000 : Code[20]);
+    VAR
+      VendLedgEntry@1002 : Record 25;
+    BEGIN
+      LibraryERM.FindVendorLedgerEntry(VendLedgEntry,DocType,DocNo);
+      VendLedgEntry.CALCFIELDS(Amount,"Remaining Amount");
+      VendLedgEntry.TESTFIELD("Remaining Amount",VendLedgEntry.Amount);
+    END;
+
+    LOCAL PROCEDURE VerifyZeroRemainingAmount@128(DocType@1001 : Option;DocNo@1000 : Code[20]);
+    VAR
+      VendLedgEntry@1002 : Record 25;
+    BEGIN
+      LibraryERM.FindVendorLedgerEntry(VendLedgEntry,DocType,DocNo);
+      VendLedgEntry.CALCFIELDS("Remaining Amount");
+      VendLedgEntry.TESTFIELD("Remaining Amount",0);
+    END;
+
+    LOCAL PROCEDURE VerifyCancellationDescrInSaleInvLine@118(PurchInvHeader@1000 : Record 122);
+    VAR
+      PurchInvLine@1001 : Record 123;
+    BEGIN
+      PurchInvLine.SETRANGE("Document No.",PurchInvHeader."No.");
+      PurchInvLine.FINDFIRST;
+      PurchInvLine.SETRANGE(Type,PurchInvLine.Type::" ");
+      PurchInvLine.TESTFIELD(Description,STRSUBSTNO(CrMemoCancellationTxt,PurchInvHeader."Applies-to Doc. No."));
+    END;
+
+    LOCAL PROCEDURE VerifyInvCrMemoCancelledDocument@15(InvNo@1000 : Code[20];CrMemoNo@1001 : Code[20]);
+    VAR
+      CancelledDocument@1003 : Record 1900;
+    BEGIN
+      CancelledDocument.GET(DATABASE::"Purch. Inv. Header",InvNo);
+      CancelledDocument.TESTFIELD("Cancelled By Doc. No.",CrMemoNo);
+    END;
+
+    LOCAL PROCEDURE VerifyCrMemoInvCancelledDocument@14(CrMemoNo@1000 : Code[20];InvNo@1001 : Code[20]);
+    VAR
+      CancelledDocument@1003 : Record 1900;
+    BEGIN
+      CancelledDocument.GET(DATABASE::"Purch. Cr. Memo Hdr.",CrMemoNo);
+      CancelledDocument.TESTFIELD("Cancelled By Doc. No.",InvNo);
+    END;
+
+    LOCAL PROCEDURE VerifyCancelledDocumentDoesNotExist@23(InvNo@1000 : Code[20]);
+    VAR
+      CancelledDocument@1001 : Record 1900;
+    BEGIN
+      Assert.IsFalse(CancelledDocument.FindPurchCorrectiveCrMemo(InvNo),'');
+    END;
+
+    LOCAL PROCEDURE VerifyItemApplicationEntry@55(ItemLedgEntryNo@1001 : Integer;InbndItemLedgEntryNo@1002 : Integer;OutbndItemLedgEntryNo@1003 : Integer);
+    VAR
+      ItemApplicationEntry@1000 : Record 339;
+    BEGIN
+      ItemApplicationEntry.SETRANGE("Item Ledger Entry No.",ItemLedgEntryNo);
+      ItemApplicationEntry.SETRANGE("Inbound Item Entry No.",InbndItemLedgEntryNo);
+      ItemApplicationEntry.SETRANGE("Outbound Item Entry No.",OutbndItemLedgEntryNo);
+      Assert.IsFalse(ItemApplicationEntry.ISEMPTY,IncorrectItemApplicationErr);
+    END;
+
+    LOCAL PROCEDURE VerifyInvRndLineExistsInPurchInvHeader@28(PurchInvHeader@1000 : Record 122);
+    VAR
+      PurchInvLine@1001 : Record 123;
+    BEGIN
+      WITH PurchInvLine DO BEGIN
+        SETRANGE("No.",PurchInvHeader."No.");
+        SETRANGE(Type,Type::"G/L Account");
+        SETRANGE("No.",
+          LibraryPurchase.GetInvRoundingAccountOfVendPostGroup(PurchInvHeader."Vendor Posting Group"));
+        Assert.IsFalse(ISEMPTY,InvRoundingLineDoesNotExistErr);
+      END;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@19(Question@1000 : Text;VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

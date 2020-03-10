@@ -1,0 +1,500 @@
+﻿OBJECT Codeunit 137929 SCM Orders UI
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [SCM] [UI]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1008 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryItemTracking@1001 : Codeunit 130502;
+      LibraryInventory@1002 : Codeunit 132201;
+      LibraryManufacturing@1007 : Codeunit 132202;
+      LibraryWarehouse@1014 : Codeunit 132204;
+      LibrarySales@1009 : Codeunit 130509;
+      LibraryPurchase@1010 : Codeunit 130512;
+      LibraryService@1016 : Codeunit 131902;
+      LibraryVariableStorage@1004 : Codeunit 131004;
+      LibraryUtility@1000 : Codeunit 131000;
+      LibraryRandom@1003 : Codeunit 130440;
+      LibrarySetupStorage@1006 : Codeunit 131009;
+      LibraryNotificationMgt@1013 : Codeunit 132222;
+      isInitialized@1005 : Boolean;
+      ConfirmChangeMsg@1012 : TextConst 'ENU=Do you want to change';
+      ResetItemChargeAssignMsg@1011 : TextConst 'ENU=The amount of the item charge assignment will be reset to 0.';
+      WhseRequiredErr@1015 : TextConst 'ENU=Warehouse %1 is required for this line. The entered information may be disregarded by warehouse activities.';
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,ReservationPageHandler,ItemTrackingListPageHandler,ConfirmHandler)]
+    PROCEDURE LongCaptionTextOnReservationPage@109();
+    VAR
+      ProdItem@1003 : Record 27;
+      CompItem@1000 : Record 27;
+      ItemJournalLine@1001 : Record 83;
+      ProductionBOMHeader@1002 : Record 99000771;
+      ProductionOrder@1004 : Record 5405;
+      ProdOrderComponent@1006 : Record 5407;
+      LotNo@1007 : Text;
+      TrackingOption@1009 : 'AssignSerialNo,AssignLotNo,SelectEntries,AssignGivenLotNo';
+    BEGIN
+      // [FEATURE] [Reservation] [Item Tracking]
+      // [SCENARIO 213778] When prod. order component line of firm planned order is reserved for specific lot tracking, the long caption on Reservation page should not cause an overflow error. It should be possible to carry out the reservation.
+      Initialize;
+      UpdateManufacturingSetup;
+
+      // [GIVEN] Lot-tracked item "C".
+      LibraryItemTracking.CreateLotItem(CompItem);
+
+      // [GIVEN] Positive adjustment of "C" with lot no. "L" is posted. Length of assigned lot no. = maximum allowed value (20).
+      LotNo := LibraryUtility.GenerateRandomText(MAXSTRLEN(ItemJournalLine."Lot No."));
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,CompItem."No.",'','',LibraryRandom.RandIntInRange(50,100));
+      LibraryVariableStorage.Enqueue(TrackingOption::AssignGivenLotNo);
+      LibraryVariableStorage.Enqueue(LotNo);
+      LibraryVariableStorage.Enqueue(ItemJournalLine.Quantity);
+      ItemJournalLine.OpenItemTrackingLines(TRUE);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Production Item "P" with a component "C".
+      LibraryManufacturing.CreateCertifiedProductionBOM(ProductionBOMHeader,CompItem."No.",1);
+      CreateManufacturingItem(ProdItem,ProductionBOMHeader."No.");
+
+      // [GIVEN] Firm Planned production order for "P".
+      LibraryManufacturing.CreateProductionOrder(
+        ProductionOrder,ProductionOrder.Status::"Firm Planned",ProductionOrder."Source Type"::Item,ProdItem."No.",
+        LibraryRandom.RandInt(10));
+      LibraryManufacturing.RefreshProdOrder(ProductionOrder,FALSE,TRUE,TRUE,TRUE,FALSE);
+
+      // [GIVEN] Lot "L" is assigned to the prod. order component (item "C").
+      ProdOrderComponent.SETRANGE("Item No.",CompItem."No.");
+      ProdOrderComponent.FINDFIRST;
+      LibraryVariableStorage.Enqueue(TrackingOption::AssignGivenLotNo);
+      LibraryVariableStorage.Enqueue(LotNo);
+      LibraryVariableStorage.Enqueue(ProdOrderComponent.Quantity);
+      ProdOrderComponent.OpenItemTrackingLines;
+
+      // [WHEN] Reserve the prod. order component.
+      LibraryVariableStorage.Enqueue(TRUE); // reserve specific lot nos.
+      LibraryVariableStorage.Enqueue(FALSE); // do not skip caption length verification on Reservation page
+      ReserveProdOrderComponent(CompItem."No.");
+
+      // [THEN] The caption of Reservation page is longer than 80 chars.
+      // The verification is done in ReservationPageHandler.
+
+      // [THEN] The prod. order component is reserved.
+      ProdOrderComponent.CALCFIELDS("Reserved Quantity");
+      ProdOrderComponent.TESTFIELD("Reserved Quantity",ProdOrderComponent.Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerForMessageVerification)]
+    PROCEDURE WarningOfResetItemChargeAssgntOnRecreateSalesLines@5();
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      // [FEATURE] [Sales] [Item Charge]
+      // [SCENARIO 264120] A confirmation message that warns a user that sales line will be re-created, should inform them that amount of existing item charge assignment will be cleared.
+      Initialize;
+      ClearCustBusRelationCode;
+
+      // [GIVEN] Sales order with two lines - for an item and an item charge, assigned to the item line.
+      CreateSalesOrderWithItemAndItemChargeLines(SalesHeader,LibraryRandom.RandDec(10,2));
+
+      // [WHEN] Change "Sell-to Customer No." on the sales header.
+      SalesHeader.VALIDATE("Sell-to Customer No.",LibrarySales.CreateCustomerNo);
+
+      // [THEN] The warning of re-creating lines includes a message about cleared charge assignment amount.
+      Assert.ExpectedMessage(ConfirmChangeMsg,LibraryVariableStorage.DequeueText);
+      Assert.ExpectedMessage(ConfirmChangeMsg,LibraryVariableStorage.DequeueText);
+      Assert.ExpectedMessage(ResetItemChargeAssignMsg,LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerForMessageVerification)]
+    PROCEDURE NoWarningOfResetItemChargeAssgntOnRecreateSalesLines@18();
+    VAR
+      SalesHeader@1003 : Record 36;
+    BEGIN
+      // [FEATURE] [Sales] [Item Charge]
+      // [SCENARIO 264120] A confirmation message that warns a user that sales line will be re-created, should not include information of cleared item charge assignments, if there isn't any.
+      Initialize;
+      ClearCustBusRelationCode;
+
+      // [GIVEN] Sales order with two lines - for an item and an item charge, that is not assigned yet.
+      CreateSalesOrderWithItemAndItemChargeLines(SalesHeader,0);
+
+      // [WHEN] Change "Sell-to Customer No." on the sales header.
+      SalesHeader.VALIDATE("Sell-to Customer No.",LibrarySales.CreateCustomerNo);
+
+      // [THEN] The warning of re-creating lines does not mention charge assignment.
+      Assert.ExpectedMessage(ConfirmChangeMsg,LibraryVariableStorage.DequeueText);
+      Assert.ExpectedMessage(ConfirmChangeMsg,LibraryVariableStorage.DequeueText);
+      Assert.IsFalse(STRPOS(LibraryVariableStorage.DequeueText,ResetItemChargeAssignMsg) > 0,'Redundant warning is raised.');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerForMessageVerification)]
+    PROCEDURE WarningOfResetItemChargeAssgntOnRecreatePurchLines@7();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      // [FEATURE] [Purchase] [Item Charge]
+      // [SCENARIO 264120] A confirmation message that warns a user that purchase line will be re-created, should inform them that amount of existing item charge assignment will be cleared.
+      Initialize;
+
+      // [GIVEN] Purchase order with two lines - for an item and an item charge, assigned to the item line.
+      CreatePurchaseOrderWithItemAndItemChargeLines(PurchaseHeader,LibraryRandom.RandDec(10,2));
+
+      // [WHEN] Change "Buy-from Vendor No." on the purchase header.
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",LibraryPurchase.CreateVendorNo);
+
+      // [THEN] The warning of re-creating lines includes a message about cleared charge assignment amount.
+      Assert.ExpectedMessage(ConfirmChangeMsg,LibraryVariableStorage.DequeueText);
+      Assert.ExpectedMessage(ConfirmChangeMsg,LibraryVariableStorage.DequeueText);
+      Assert.ExpectedMessage(ResetItemChargeAssignMsg,LibraryVariableStorage.DequeueText);
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerForMessageVerification)]
+    PROCEDURE NoWarningOfResetItemChargeAssgntOnRecreatePurchLines@10();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      // [FEATURE] [Purchase] [Item Charge]
+      // [SCENARIO 264120] A confirmation message that warns a user that purchase line will be re-created, should not include information of cleared item charge assignments, if there isn't any.
+      Initialize;
+
+      // [GIVEN] Purchase order with two lines - for an item and an item charge, that is not assigned yet.
+      CreatePurchaseOrderWithItemAndItemChargeLines(PurchaseHeader,0);
+
+      // [WHEN] Change "Buy-from Vendor No." on the purchase header.
+      PurchaseHeader.VALIDATE("Buy-from Vendor No.",LibraryPurchase.CreateVendorNo);
+
+      // [THEN] The warning of re-creating lines does not mention charge assignment.
+      Assert.ExpectedMessage(ConfirmChangeMsg,LibraryVariableStorage.DequeueText);
+      Assert.ExpectedMessage(ConfirmChangeMsg,LibraryVariableStorage.DequeueText);
+      Assert.IsFalse(STRPOS(LibraryVariableStorage.DequeueText,ResetItemChargeAssignMsg) > 0,'Redundant warning is raised.');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEqueue)]
+    PROCEDURE MsgWhenValidateQtyToReceivePurchLineAndRequireReceiptEnabledForLocation@50();
+    VAR
+      Location@1000 : Record 14;
+      PurchaseHeader@1004 : Record 38;
+      PurchaseLine@1001 : Record 39;
+      PurchaseOrder@1003 : TestPage 50;
+      Quantity@1002 : Integer;
+    BEGIN
+      // [FEATURE] [Location] [Require Receive] [Purchase Order]
+      // [SCENARIO] Stan receives message when tries to validate Qty. to Receive in Purchase Line and Require Receipt is enabled in Location
+      Initialize;
+      Quantity := LibraryRandom.RandInt(10);
+
+      // [GIVEN] Location with Require Receive = TRUE
+      LibraryWarehouse.CreateLocation(Location);
+      Location.VALIDATE("Require Receive",TRUE);
+      Location.MODIFY(TRUE);
+
+      // [GIVEN] Purchase Order with Location and 10 PCS of Item
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,LibraryPurchase.CreateVendorNo);
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,LibraryInventory.CreateItemNo,Quantity);
+      PurchaseLine.VALIDATE("Location Code",Location.Code);
+      PurchaseLine.MODIFY(TRUE);
+
+      // [GIVEN] Stan opened Purchase Order page
+      PurchaseOrder.OPENEDIT;
+      PurchaseOrder.FILTER.SETFILTER("No.",PurchaseHeader."No.");
+      PurchaseOrder.FILTER.SETFILTER("Document Type",FORMAT(PurchaseHeader."Document Type"));
+      PurchaseOrder.FIRST;
+
+      // [WHEN] Stan set Qty. to Receive = 10 in Purchase Order Subform
+      PurchaseOrder.PurchLines."Qty. to Receive".SETVALUE(Quantity);
+
+      // [THEN] Message 'Warehouse Receive is required for this line.'
+      Assert.AreEqual(
+        STRSUBSTNO(WhseRequiredErr,Location.GetRequirementText(Location.FIELDNO("Require Receive"))),
+        LibraryVariableStorage.DequeueText,'');
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEqueue)]
+    PROCEDURE MsgWhenValidateQtyToShipSalesLineAndRequireShipEnabledForLocation@78();
+    VAR
+      Location@1000 : Record 14;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1003 : Record 37;
+      SalesOrder@1004 : TestPage 42;
+      Quantity@1002 : Integer;
+    BEGIN
+      // [FEATURE] [Location] [Require Shipment] [Sales Order]
+      // [SCENARIO] Stan receives message when tries to validate Qty. to Ship in Sales Line and Require Shipment is enabled in Location
+      Initialize;
+      Quantity := LibraryRandom.RandInt(10);
+
+      // [GIVEN] Location with Require Shipment = TRUE
+      LibraryWarehouse.CreateLocation(Location);
+      Location.VALIDATE("Require Shipment",TRUE);
+      Location.MODIFY(TRUE);
+
+      // [GIVEN] Sales Order with Location and 10 PCS of Item
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,LibraryInventory.CreateItemNo,Quantity);
+      SalesLine.VALIDATE("Location Code",Location.Code);
+      SalesLine.MODIFY(TRUE);
+
+      // [GIVEN] Stan opened Sales Order page
+      SalesOrder.OPENEDIT;
+      SalesOrder.FILTER.SETFILTER("No.",SalesHeader."No.");
+      SalesOrder.FILTER.SETFILTER("Document Type",FORMAT(SalesHeader."Document Type"));
+      SalesOrder.FIRST;
+
+      // [WHEN] Stan set Qty. to Ship = 10 in Sales Order Subform
+      SalesOrder.SalesLines."Qty. to Ship".SETVALUE(Quantity);
+
+      // [THEN] Message 'Warehouse Shipment is required for this line.'
+      Assert.AreEqual(
+        STRSUBSTNO(WhseRequiredErr,Location.GetRequirementText(Location.FIELDNO("Require Shipment"))),
+        LibraryVariableStorage.DequeueText,'');
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandlerWithEqueue)]
+    PROCEDURE MsgWhenValidateQtyToShipServiceLineAndRequireShipEnabledForLocation@6();
+    VAR
+      Location@1004 : Record 14;
+      ServiceHeader@1001 : Record 5900;
+      ServiceLine@1002 : Record 5902;
+      ServiceLines@1003 : TestPage 5905;
+      Quantity@1000 : Integer;
+    BEGIN
+      // [FEATURE] [Location] [Require Shipment] [Service Order]
+      // [SCENARIO] Stan receives message when he tries to validate Qty. to Ship in Service Line and Require Shipment is enabled in Location
+      Initialize;
+      Quantity := LibraryRandom.RandInt(10);
+
+      // [GIVEN] Location with Require Shipment = TRUE
+      LibraryWarehouse.CreateLocation(Location);
+      Location.VALIDATE("Require Shipment",TRUE);
+      Location.MODIFY(TRUE);
+
+      // [GIVEN] Service Order with Location and 10 PCS of Item in Service Line
+      LibraryService.CreateServiceHeader(ServiceHeader,ServiceHeader."Document Type"::Order,LibrarySales.CreateCustomerNo);
+      LibraryService.CreateServiceLineWithQuantity(
+        ServiceLine,ServiceHeader,ServiceLine.Type::Item,LibraryInventory.CreateItemNo,Quantity);
+      ServiceLine.VALIDATE("Location Code",Location.Code);
+      ServiceLine.MODIFY(TRUE);
+
+      // [GIVEN] Stan opened Service Lines page
+      ServiceLines.OPENEDIT;
+      ServiceLines.FILTER.SETFILTER("Document No.",ServiceLine."Document No.");
+      ServiceLines.FILTER.SETFILTER("Document Type",FORMAT(ServiceLine."Document Type"));
+      ServiceLines.FIRST;
+
+      // [WHEN] Stan set Qty. to Ship = 10 on Service Lines page
+      ServiceLines."Qty. to Ship".SETVALUE(Quantity);
+
+      // [THEN] Message 'Warehouse Shipment is required for this line.'
+      Assert.AreEqual(
+        STRSUBSTNO(WhseRequiredErr,Location.GetRequirementText(Location.FIELDNO("Require Shipment"))),
+        LibraryVariableStorage.DequeueText,'');
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    LOCAL PROCEDURE Initialize@9();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Orders UI");
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Orders UI");
+
+      LibrarySetupStorage.Save(DATABASE::"Manufacturing Setup");
+      LibrarySetupStorage.Save(DATABASE::"Marketing Setup");
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Orders UI");
+    END;
+
+    LOCAL PROCEDURE ClearCustBusRelationCode@1();
+    VAR
+      MarketingSetup@1000 : Record 5079;
+    BEGIN
+      MarketingSetup.GET;
+      MarketingSetup."Bus. Rel. Code for Customers" := '';
+      MarketingSetup.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateManufacturingItem@2(VAR Item@1000 : Record 27;ProductionBOMHeaderNo@1001 : Code[20]);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Replenishment System",Item."Replenishment System"::"Prod. Order");
+      Item.VALIDATE("Production BOM No.",ProductionBOMHeaderNo);
+      Item.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderWithItemAndItemChargeLines@39(VAR SalesHeader@1003 : Record 36;AmountToAssign@1005 : Decimal);
+    VAR
+      ItemCharge@1004 : Record 5800;
+      SalesLine@1002 : Record 37;
+      SalesLineForItemCharge@1001 : Record 37;
+      ItemChargeAssignmentSales@1000 : Record 5809;
+    BEGIN
+      LibraryNotificationMgt.DisableMyNotification(SalesHeader.GetModifyCustomerAddressNotificationId);
+      LibraryNotificationMgt.DisableMyNotification(SalesHeader.GetModifyBillToCustomerAddressNotificationId);
+
+      LibraryInventory.CreateItemCharge(ItemCharge);
+
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo,
+        LibraryInventory.CreateItemNo,LibraryRandom.RandInt(10),'',WORKDATE);
+      LibrarySales.CreateSalesLine(
+        SalesLineForItemCharge,SalesHeader,SalesLineForItemCharge.Type::"Charge (Item)",ItemCharge."No.",1);
+      SalesLineForItemCharge.VALIDATE("Unit Price",AmountToAssign);
+      SalesLineForItemCharge.MODIFY(TRUE);
+      LibrarySales.CreateItemChargeAssignment(
+        ItemChargeAssignmentSales,SalesLineForItemCharge,ItemCharge,
+        SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",SalesLine."No.",
+        SalesLineForItemCharge.Quantity,AmountToAssign);
+      ItemChargeAssignmentSales.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrderWithItemAndItemChargeLines@54(VAR PurchaseHeader@1003 : Record 38;AmountToAssign@1005 : Decimal);
+    VAR
+      ItemCharge@1004 : Record 5800;
+      PurchaseLine@1002 : Record 39;
+      PurchaseLineForItemCharge@1001 : Record 39;
+      ItemChargeAssignmentPurch@1000 : Record 5805;
+    BEGIN
+      LibraryNotificationMgt.DisableMyNotification(PurchaseHeader.GetModifyVendorAddressNotificationId);
+      LibraryNotificationMgt.DisableMyNotification(PurchaseHeader.GetModifyPayToVendorAddressNotificationId);
+
+      LibraryInventory.CreateItemCharge(ItemCharge);
+
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,LibraryPurchase.CreateVendorNo,
+        LibraryInventory.CreateItemNo,LibraryRandom.RandInt(10),'',WORKDATE);
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLineForItemCharge,PurchaseHeader,PurchaseLineForItemCharge.Type::"Charge (Item)",ItemCharge."No.",1);
+      PurchaseLineForItemCharge.VALIDATE("Direct Unit Cost",AmountToAssign);
+      PurchaseLineForItemCharge.MODIFY(TRUE);
+      LibraryPurchase.CreateItemChargeAssignment(
+        ItemChargeAssignmentPurch,PurchaseLineForItemCharge,ItemCharge,
+        PurchaseLine."Document Type",PurchaseLine."Document No.",PurchaseLine."Line No.",PurchaseLine."No.",
+        PurchaseLineForItemCharge.Quantity,AmountToAssign);
+      ItemChargeAssignmentPurch.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE ReserveProdOrderComponent@105(ItemNo@1000 : Code[20]);
+    VAR
+      ProdOrderComponents@1001 : TestPage 99000818;
+    BEGIN
+      ProdOrderComponents.OPENVIEW;
+      ProdOrderComponents.FILTER.SETFILTER("Item No.",ItemNo);
+      ProdOrderComponents.Reserve.INVOKE;
+      ProdOrderComponents.CLOSE;
+    END;
+
+    LOCAL PROCEDURE UpdateManufacturingSetup@3();
+    VAR
+      ManufacturingSetup@1000 : Record 99000765;
+    BEGIN
+      WITH ManufacturingSetup DO BEGIN
+        GET;
+        VALIDATE("Normal Starting Time",080000T);
+        VALIDATE("Normal Ending Time",160000T);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@138(ConfirmMessage@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := LibraryVariableStorage.DequeueBoolean;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerForMessageVerification@32(ConfirmMessage@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ConfirmMessage);
+      Reply := TRUE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingLinesPageHandler@4(VAR ItemTrackingLines@1000 : TestPage 6510);
+    VAR
+      OptionValue@1004 : Variant;
+      TrackingOption@1003 : 'AssignSerialNo,AssignLotNo,SelectEntries,AssignGivenLotNo';
+    BEGIN
+      LibraryVariableStorage.Dequeue(OptionValue);
+      TrackingOption := OptionValue;
+      CASE TrackingOption OF
+        TrackingOption::AssignSerialNo:
+          ItemTrackingLines."Assign Serial No.".INVOKE;
+        TrackingOption::AssignLotNo:
+          ItemTrackingLines."Assign Lot No.".INVOKE;
+        TrackingOption::SelectEntries:
+          ItemTrackingLines."Select Entries".INVOKE;
+        TrackingOption::AssignGivenLotNo:
+          BEGIN
+            ItemTrackingLines."Lot No.".SETVALUE(LibraryVariableStorage.DequeueText);
+            ItemTrackingLines."Quantity (Base)".SETVALUE(LibraryVariableStorage.DequeueDecimal);
+          END;
+      END;
+      ItemTrackingLines.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingListPageHandler@71(VAR ItemTrackingList@1000 : TestPage 6507);
+    BEGIN
+      ItemTrackingList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationPageHandler@16(VAR Reservation@1000 : TestPage 498);
+    BEGIN
+      Assert.IsTrue(
+        (STRLEN(Reservation.CAPTION) > 80) OR LibraryVariableStorage.DequeueBoolean,
+        'Caption text on Reservation page is not long enough for the test.');
+      Reservation."Reserve from Current Line".INVOKE;
+      Reservation.OK.INVOKE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandlerWithEqueue@69(Message@1000 : Text[1024]);
+    BEGIN
+      LibraryVariableStorage.Enqueue(Message);
+    END;
+
+    BEGIN
+    {
+      Time-consuming test functions for small UI bugfixes.
+    }
+    END.
+  }
+}
+

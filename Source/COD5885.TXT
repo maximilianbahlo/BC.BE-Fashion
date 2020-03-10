@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
+    Date=09.08.19;
+    Time=14:54:21;
     Version List=NAVW114.00;
   }
   PROPERTIES
@@ -16,6 +16,8 @@
               EXIT;
 
             CODEUNIT.RUN(CODEUNIT::"Phys. Invt. Order-Post",PhysInvtOrderHeader);
+
+            OnAfterPostPhysInvtOrder(PhysInvtOrderHeader); // beterna SKe 22.07.2019 NAVW114.04 Event
 
             PstdPhysInvtOrderHdr.INIT;
             PstdPhysInvtOrderHdr."No." := PhysInvtOrderHeader."Last Posting No.";
@@ -33,6 +35,12 @@
       PhysInvtOrderHeader@1001 : Record 5875;
       PstdPhysInvtOrderHdr@1002 : Record 5879;
       DocPrint@1004 : Codeunit 229;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPostPhysInvtOrder@1(VAR PhysInvtOrderHeader@1000 : Record 5875);
+    BEGIN
+       // beterna SKe 22.07.2019 NAVW114.04 Event
+    END;
 
     BEGIN
     END.

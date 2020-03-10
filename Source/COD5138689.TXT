@@ -1,0 +1,45 @@
+﻿OBJECT Codeunit 5138689 Purchase Credit Memo Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.07.19;
+    Time=13:51:10;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetReturnShipmentHeaders@5079205(PurchCrMemoHeader_PT@5079200 : Record 38);
+    VAR
+      GetPurchReturnShipments_LP@5079202 : Page 5407530;
+      GetReturnShipments_LC@5079201 : Codeunit 6648;
+    BEGIN
+      // beterna KWE 25.07.2019
+      // Übernommen aus PAG98
+
+      // Fashion BEDAV USC 28.01.2015...
+      PurchCrMemoHeader_PT.TESTFIELD("Document Type",PurchCrMemoHeader_PT."Document Type"::"Credit Memo");
+      PurchCrMemoHeader_PT.TESTFIELD("Buy-from Vendor No.");
+
+      CLEAR(GetPurchReturnShipments_LP);
+      GetPurchReturnShipments_LP.FillTempRecord(PurchCrMemoHeader_PT);
+      GetPurchReturnShipments_LP.LOOKUPMODE(TRUE);
+      GetPurchReturnShipments_LP.EDITABLE(TRUE);
+      GetPurchReturnShipments_LP.RUN;
+      // ...Fashion BEDAV USC 28.01.2015
+    END;
+
+    BEGIN
+    {
+      beterna KWE 25.07.2019 - angelegt
+    }
+    END.
+  }
+}
+

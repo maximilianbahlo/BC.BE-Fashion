@@ -1,0 +1,25 @@
+﻿OBJECT Codeunit 5407641 Block Code-Isolierung EH 132
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.19;
+    Time=14:00:58;
+    Version List=Reserviert SKe;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Reserviert SKe
+    }
+    END.
+  }
+}
+

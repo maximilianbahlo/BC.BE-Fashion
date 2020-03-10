@@ -1,0 +1,45 @@
+﻿OBJECT Codeunit 5407578 DotNet_XmlNamespaceManager_FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.05.19;
+    Time=08:06:03;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetXmlNamespaceManager@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager";
+
+    PROCEDURE GetXmlNamespaceManager@5079201(VAR DotNetXmlNamespaceManager2@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager");
+    BEGIN
+      DotNetXmlNamespaceManager2 := DotNetXmlNamespaceManager;
+    END;
+
+    PROCEDURE SetXmlNamespaceManager@5079202(DotNetXmlNamespaceManager2@5079200 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNamespaceManager");
+    BEGIN
+      DotNetXmlNamespaceManager := DotNetXmlNamespaceManager2;
+    END;
+
+    PROCEDURE XmlNamespaceManager@5079200(VAR DotNet_XmlNameTable@5079200 : Codeunit 5407580);
+    VAR
+      DotNetXmlNameTable@5079201 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNameTable";
+    BEGIN
+      DotNet_XmlNameTable.GetXmlNameTable(DotNetXmlNameTable);
+      DotNetXmlNamespaceManager := DotNetXmlNamespaceManager.XmlNamespaceManager(DotNetXmlNameTable);
+    END;
+
+    BEGIN
+    {
+      beterna KWE 07.05.19 - angelegt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,2234 @@
+﻿OBJECT Codeunit 5079468 IN INVOIC Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=09:24:04;
+    Version List=FN12.00,EDI;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            ININVOICHeader_LT@5079200 : Record 5079475;
+          BEGIN
+            BatchProcessInINVOIC(ININVOICHeader_LT,TRUE);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      HideDialog_G@5079200 : Boolean;
+
+    PROCEDURE ImportFromFile@1117300001(FileName_P@1117300000 : Text[250]);
+    VAR
+      ININVOICHeader_LT@1117300007 : Record 5079475;
+      ININVOICHeaderBuffer_LT@1117300005 : Record 5079475;
+      ININVOICLine_LT@1117300004 : Record 5079476;
+      EDIEventJournal_LT@1117300019 : Record 5079487;
+      EDISetup_LT@1117300017 : Record 5079440;
+      ININVOICHeaderTemp_LT@1117300024 : TEMPORARY Record 5079475;
+      ININVOICHeaderExtension_LT@1117300011 : Record 5079495;
+      EDIMgt_LC@1117300016 : Codeunit 5079459;
+      ConstSeparator_L@1117300006 : Text[1];
+      ConstKeyInformation_L@1117300015 : Text[6];
+      ConstKeyHeader_L@1117300009 : Text[6];
+      ConstKeyLine_L@1117300010 : Text[6];
+      ConstKeySum_L@1117300013 : Text[6];
+      ImportFile_L@1117300001 : File;
+      Line_L@1117300003 : Text[1024];
+      LineIndex_L@1117300008 : Integer;
+      RecordKey_L@1117300014 : Text[6];
+      NextLineNo_L@1117300012 : Integer;
+      Text001_L@1117300018 : TextConst 'DEU=Konnte nicht geöffnet werden.;ENU=Could not be opened.';
+      PreviousRecordKey_L@1117300020 : Text[6];
+      Text002_L@1117300021 : TextConst 'DEU=Unerwarteter Satzschlüssel in Zeile %1;ENU=Unexpected Record Key on line %1';
+      Text003_L@1117300022 : TextConst 'DEU=Importiere aus Datei;ENU=Import from file';
+      Text004_L@1117300023 : TextConst 'DEU=Unbekannter Satzschlüssel in Zeile %1;ENU=Unknown Record Key on line %1';
+      TimeStamp_L@1117300025 : Text[14];
+      ConstKeyHeaderExtension_L@1117300026 : Text[6];
+      TempFileName_L@5079202 : Text;
+      FileManagement_LC@5079201 : Codeunit 419;
+      FileNameWithoutPath_L@5079200 : Text;
+      FileIsOpen_L@5079203 : Boolean;
+      DialogMgt_L@5079204 : Codeunit 5232540;
+    BEGIN
+      EDISetup_LT.GET;
+      EDISetup_LT.TESTFIELD(Separator);
+      ConstSeparator_L := EDISetup_LT.Separator;
+      ConstKeyInformation_L := 'BTEINV';
+      ConstKeyHeader_L := 'INVKOP';
+      ConstKeyHeaderExtension_L := 'INVKO2';
+      ConstKeyLine_L := 'INVPOS';
+      ConstKeySum_L := 'INVSUM';
+
+      EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT,TRUE);
+
+      IF GUIALLOWED THEN BEGIN
+        TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P);
+      END ELSE BEGIN
+        TempFileName_L := FileName_P;
+      END;
+
+      // BEDAV CZ 14.03.16...
+      FileIsOpen_L := FALSE;
+      IF EDISetup_LT."Use UTF-8 Files" THEN
+        FileIsOpen_L := ImportFile_L.OPEN(TempFileName_L,TEXTENCODING::UTF8)
+      ELSE
+        FileIsOpen_L := ImportFile_L.OPEN(TempFileName_L);
+      // ...BEDAV CZ 14.03.16
+
+      ImportFile_L.TEXTMODE(TRUE);
+
+      IF FileIsOpen_L THEN BEGIN
+      // Fashion BEDAV YB 30.11.16 ...
+        IF NOT HideDialog_G THEN BEGIN
+          CLEAR(DialogMgt_L);
+          DialogMgt_L.OpenDialog(ImportFile_L.LEN,Text003_L);
+        END;
+      // ... Fashion BEDAV YB 30.11.16
+        LineIndex_L := 0;
+        REPEAT
+          ImportFile_L.READ(Line_L);
+
+          LineIndex_L := LineIndex_L + 1;
+
+          IF LineIndex_L = 1 THEN
+            EDIMgt_LC.RemoveBOM(Line_L);
+
+          RecordKey_L := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+          IF (PreviousRecordKey_L <> '') AND EDISetup_LT."Check BTE Key Sequence" THEN BEGIN
+            IF NOT (
+                ((PreviousRecordKey_L = ConstKeyInformation_L)
+                    AND (RecordKey_L = ConstKeyHeader_L))
+                OR
+                ((PreviousRecordKey_L = ConstKeyHeader_L)
+                    AND (RecordKey_L IN [ConstKeyHeaderExtension_L, ConstKeyLine_L]))
+                OR
+                ((PreviousRecordKey_L = ConstKeyHeaderExtension_L)
+                    AND (RecordKey_L = ConstKeyLine_L))
+                OR
+                ((PreviousRecordKey_L = ConstKeyLine_L)
+                    AND (RecordKey_L IN [ConstKeyLine_L, ConstKeySum_L]))
+                OR
+                ((PreviousRecordKey_L = ConstKeySum_L)
+                    AND (RecordKey_L = ConstKeyHeader_L))
+                )
+            THEN BEGIN
+              EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_P,TRUE,STRSUBSTNO(Text002_L,LineIndex_L),EDIEventJournal_LT."Document Type"::"IN INVOIC");
+              EDIMgt_LC.RollbackImport(DATABASE::"IN INVOIC Header",EDIEventJournal_LT."Event No.");
+              EXIT;
+            END;
+          END;
+          PreviousRecordKey_L := RecordKey_L;
+
+          CASE RecordKey_L OF
+            ConstKeyInformation_L : BEGIN
+              ININVOICHeaderBuffer_LT.INIT;
+              ININVOICHeaderBuffer_LT."Import Date" := TODAY;
+              ININVOICHeaderBuffer_LT."Import Time" := TIME;
+              ININVOICHeaderBuffer_LT."File Name" := FileName_P;
+              ININVOICHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
+
+              ININVOICHeaderBuffer_LT."Record Key" := RecordKey_L;
+              ININVOICHeaderBuffer_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeaderBuffer_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeaderBuffer_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+            END;
+            ConstKeyHeader_L : BEGIN
+              ININVOICHeader_LT.INIT;
+              ININVOICHeader_LT.TRANSFERFIELDS(ININVOICHeaderBuffer_LT);
+              ININVOICHeader_LT."No." := '';
+              ININVOICHeader_LT.INSERT(TRUE);
+
+              ININVOICHeaderTemp_LT.INIT;
+              ININVOICHeaderTemp_LT.TRANSFERFIELDS(ININVOICHeader_LT);
+              ININVOICHeaderTemp_LT.INSERT;
+
+              NextLineNo_L := 10000;
+
+              ININVOICHeader_LT."Record Key 2" := RecordKey_L;
+              ININVOICHeader_LT."INVOIC Document Type" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Invoice No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Invoice Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Valuta Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Delivery Receipt No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Customer Order No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Invoice No. Ref. Credit Memo" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."GLN Customer" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT ID Customer" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."GLN Vendor" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT ID Vendor" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."GLN Consignee" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."GLN Invoice Recipient" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT ID Invoice Recipient" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."GLN Invoicing Party" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT ID Invoicing Party" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT %" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Currency Code" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."No. of Days for Discount 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Discount % 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Transport Type Code" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Means of Transport Type Code" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Carrier Name" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Shipment Methods INCOTERMS" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge Sign 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Calculation Sequence Index 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge % 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge Amount 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge Sign 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Calculation Sequence Index 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge % 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge Amount 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge Sign 3" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Calculation Sequence Index 3" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge % 3" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge Amount 3" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Discount Date 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Discount Amount 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."No. of Days for Discount 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Discount % 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Discount Date 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Discount Amount 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Payment Target Days" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Payment Target Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Valuta Days" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Statement No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeader_LT.MODIFY;
+            END;
+            ConstKeyHeaderExtension_L : BEGIN
+              ININVOICHeaderExtension_LT.INIT;
+              ININVOICHeaderExtension_LT."No." := ININVOICHeader_LT."No.";
+              ININVOICHeaderExtension_LT."Record Key 2_2" := RecordKey_L;
+              ININVOICHeaderExtension_LT."Invoicing Party Name 1" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoicing Party Name 2" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoicing Party Name 3" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoicing Party Address" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoicing Party Post Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoicing Party City" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoicing Party Country Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoice Recipient Name 1" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoice Recipient Name 2" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoice Recipient Name 3" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoice Recipient Address" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoice Recipient Post Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoice Recipient City" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoice Recipient Country Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Accounting Period" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Regulation Method" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Performing Party Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Charge Reduction Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Charge Reduction Free Text" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Sign Intra-Community Shipment" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Sign Inventory Correction" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Delivery Receipt Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Delivery Report No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Delivery Report Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoice List No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Invoice List Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Contract No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Contract Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Credit Memo Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Return Order No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Return Order Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Referring Document No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Referring Document Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Return Shipment No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Return Shipment Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Vendor Customer No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Internal Customer No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Vendor Invoice Recipient No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Internal Invoice Recipient No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Consignee Name 1" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Consignee Name 2" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Consignee Name 3" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Consignee Address" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Consignee Post Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Consignee City" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Consignee Country Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Ship-to Aux. ID" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Vendor System Customer No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Purchase Department" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Ship-to Contact" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."GLN End Recipient" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."End Recipient Name 1" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."End Recipient Name 2" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."End Recipient Name 3" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."End Recipient Address" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."End Recipient Post Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."End Recipient City" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."End Recipient Country Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."End Recipient Aux. ID" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Business Letter Details" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Customer Vendor No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Payment Recipient Name 1" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Payment Recipient Name 2" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Payment Recipient Name 3" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Payment Recipient Address" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Payment Recipient Post Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Payment Recipient City" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Payment Recipient Country Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Payment Recipient Aux. ID" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."VAT ID Payment Recipient" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."GLN Shipment Point" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Base Amount Document Cond. 1" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Base Amount Document Cond. 2" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Base Amount Document Cond. 3" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+              ININVOICHeaderExtension_LT."Free Text" := COPYSTR(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, 250);
+              ININVOICHeaderExtension_LT.INSERT;
+            END;
+            ConstKeyLine_L : BEGIN
+              ININVOICLine_LT.INIT;
+              ININVOICLine_LT."Document No." := ININVOICHeader_LT."No.";
+              ININVOICLine_LT."Line No." := NextLineNo_L;
+              NextLineNo_L := NextLineNo_L + 10000;
+
+              ININVOICLine_LT."Record Key" := RecordKey_L;
+              ININVOICLine_LT."Position No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Flag Main-/Sub Item" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT.EAN := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Vendor Item No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Customer Item No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT.Size := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT.Colour := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Colour Description" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Item Description" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Tariff No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Product Group Code" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Invoiced Quantity" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Unit of Measure" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Not Invoiced Quantity" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Net Weight" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Origin Country Code" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Tariff Regulation Type" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Discount Code" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Net Price" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Gross Price" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Line Amount excl. Charge" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Line Amount incl. Charge" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Delivery Receipt No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Customer Order No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Charge Sign 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Calculation Sequence Index 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Charge % 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Charge Amount 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Charge Sign 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Calculation Sequence Index 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Charge % 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Charge Amount 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Charge Sign 3" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Calculation Sequence Index 3" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Charge % 3" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Charge Amount 3" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Order Response No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Vendor Order No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."VAT %" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Performance Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Salesreport No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Order Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Purchase Order Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Order Response Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Delivery Receipt Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Warehouse Receipt Report No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Warehouse Receipt Report Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Inventory Report No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Inventory Report Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Delivery Report No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Delivery Report Date" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Serial No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Assortment Classification" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Lot No." := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Promotion Item" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Sign Invoicing Unit" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Sign Invoiced Consumer Unit" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Size Description" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Delivered Amount" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Recommended Retail Price" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICLine_LT."Free Text" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+
+              ININVOICLine_LT."Origin EAN" := ININVOICLine_LT.EAN;
+
+              ININVOICLine_LT.INSERT;
+            END;
+            ConstKeySum_L : BEGIN
+              ININVOICHeader_LT."Record Key 3" := RecordKey_L;
+              ININVOICHeader_LT."Line Amount Sum" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge Amount Sum" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT Base Amount" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT Amount Sum" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Payable Amount" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Discount Base Amount" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT % 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Line Amount Sum VAT % 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT Amount Sum VAT % 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge Amount Sum VAT % 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT % 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Line Amount Sum VAT % 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT Amount Sum VAT % 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Charge Amount Sum VAT % 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."Electronic Signature" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT Base Amount VAT % 1" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT."VAT Base Amount VAT % 2" := EDIMgt_LC.GetNextToken(Line_L,ConstSeparator_L);
+              ININVOICHeader_LT.MODIFY;
+            END;
+            ELSE BEGIN
+              EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_P,TRUE,STRSUBSTNO(Text004_L,LineIndex_L),EDIEventJournal_LT."Document Type"::"IN INVOIC");
+              EDIMgt_LC.RollbackImport(DATABASE::"IN INVOIC Header",EDIEventJournal_LT."Event No.");
+              ImportFile_L.CLOSE;
+              IF GUIALLOWED THEN
+                ERASE(TempFileName_L);
+              EXIT;
+            END;
+          END;
+
+          // Fashion BEDAV YB 30.11.16 ...
+          IF NOT HideDialog_G THEN
+            DialogMgt_L.UpdateDialogToIndexValue(ImportFile_L.POS);
+          // ... Fashion BEDAV YB 30.11.16
+        UNTIL ImportFile_L.POS = ImportFile_L.LEN;
+
+        ImportFile_L.CLOSE;
+        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_P,FALSE,'',EDIEventJournal_LT."Document Type"::"IN INVOIC");
+
+        // Fashion BEDAV YB 30.11.16 ...
+        IF NOT HideDialog_G THEN
+          DialogMgt_L.CloseDialog;
+        // ... Fashion BEDAV YB 30.11.16
+
+      END ELSE
+        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_P,TRUE,Text001_L,EDIEventJournal_LT."Document Type"::"IN INVOIC");
+
+      EDIMgt_LC.ArchiveFile(FileName_P,TempFileName_L);
+
+      COMMIT;
+
+      BatchProcessInINVOIC(ININVOICHeaderTemp_LT,TRUE);
+    END;
+
+    PROCEDURE AddInvDiscountToPurchInvCrM@1117300009(VAR ININVOICHeader_PT@1117300000 : Record 5079475);
+    VAR
+      PurchaseHeader_LT@1117300002 : Record 38;
+      EDISetup_LT@1117300001 : Record 5079440;
+      DiscountPercent1_L@1117300003 : Decimal;
+      DiscountPercent2_L@1117300004 : Decimal;
+      DiscountPercent3_L@1117300005 : Decimal;
+      VATAmountLineTemp_LT@1117300007 : TEMPORARY Record 290;
+      PurchaseSetup_LT@1117300006 : Record 312;
+      PurchaseLine_LT@1117300008 : Record 39;
+      EDIChargeSign_LT@5079200 : Record 5407725;
+    BEGIN
+      PurchaseHeader_LT.GET(ININVOICHeader_PT."Document Type",ININVOICHeader_PT."Document No.");
+      EDISetup_LT.GET;
+      IF ININVOICHeader_PT."Charge Sign 1" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN BEGIN //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+        DiscountPercent1_L := ININVOICHeader_PT."Charge % 1 (internal)";
+        IF ININVOICHeader_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN BEGIN //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+          DiscountPercent2_L := ININVOICHeader_PT."Charge % 2 (internal)";
+          IF ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
+            DiscountPercent3_L := ININVOICHeader_PT."Charge % 3 (internal)";
+        END ELSE BEGIN
+          IF ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
+            DiscountPercent2_L := ININVOICHeader_PT."Charge % 3 (internal)";
+        END;
+      END ELSE BEGIN
+        IF ININVOICHeader_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN BEGIN //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+          DiscountPercent1_L := ININVOICHeader_PT."Charge % 2 (internal)";
+          IF ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
+            DiscountPercent2_L := ININVOICHeader_PT."Charge % 3 (internal)";
+        END ELSE BEGIN
+          IF ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
+            DiscountPercent1_L := ININVOICHeader_PT."Charge % 3 (internal)";
+        END;
+      END;
+
+      PurchaseHeader_LT."Invoice Discount Calculation" := PurchaseHeader_LT."Invoice Discount Calculation"::"%";
+      PurchaseHeader_LT."Invoice Discount Value" :=  (1 - (1 - DiscountPercent1_L / 100) * (1 - DiscountPercent2_L / 100) *
+        (1 - DiscountPercent3_L / 100)) * 100;
+      PurchaseHeader_LT.MODIFY;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_LT."No.");
+      PurchaseLine_LT.SETFILTER(Type,'<>0');
+      IF PurchaseLine_LT.FIND('-') THEN;
+      PurchaseLine_LT.CalcVATAmountLines(0,PurchaseHeader_LT,PurchaseLine_LT,VATAmountLineTemp_LT);
+
+      PurchaseSetup_LT.GET;
+      VATAmountLineTemp_LT.SetInvoiceDiscountPercent(PurchaseHeader_LT."Invoice Discount Value",PurchaseHeader_LT."Currency Code",
+        PurchaseHeader_LT."Prices Including VAT",PurchaseSetup_LT."Calc. Inv. Disc. per VAT ID",
+        PurchaseHeader_LT."VAT Base Discount %");
+
+      PurchaseLine_LT.UpdateVATOnLines(0,PurchaseHeader_LT,PurchaseLine_LT,VATAmountLineTemp_LT);
+    END;
+
+    PROCEDURE CalculateSumLineDiscount@1117300007(VAR ININVOICLine_PT@1117300000 : Record 5079476) : Decimal;
+    VAR
+      EDISetup_LT@1117300001 : Record 5079440;
+      EDIChargeSign_LT@5079200 : Record 5407725;
+      DiscountPercent1_L@1117300003 : Decimal;
+      DiscountPercent2_L@1117300004 : Decimal;
+      DiscountPercent3_L@1117300005 : Decimal;
+    BEGIN
+      EDISetup_LT.GET;
+      IF ININVOICLine_PT."Charge Sign 1" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN BEGIN //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+        DiscountPercent1_L := ININVOICLine_PT."Charge % 1 (internal)";
+        IF ININVOICLine_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN BEGIN //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+          DiscountPercent2_L := ININVOICLine_PT."Charge % 2 (internal)";
+          IF ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
+            DiscountPercent3_L := ININVOICLine_PT."Charge % 3 (internal)";
+        END ELSE BEGIN
+          IF ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
+            DiscountPercent2_L := ININVOICLine_PT."Charge % 3 (internal)";
+        END;
+      END ELSE BEGIN
+        IF ININVOICLine_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN BEGIN //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+          DiscountPercent1_L := ININVOICLine_PT."Charge % 2 (internal)";
+          IF ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
+            DiscountPercent2_L := ININVOICLine_PT."Charge % 3 (internal)";
+        END ELSE BEGIN
+          IF ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") THEN //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
+            DiscountPercent1_L := ININVOICLine_PT."Charge % 3 (internal)";
+        END;
+      END;
+
+      ININVOICLine_PT."Sum Line Discount %" := (1 - (1 - DiscountPercent1_L / 100) * (1 - DiscountPercent2_L / 100) *
+        (1 - DiscountPercent3_L / 100)) * 100;
+      ININVOICLine_PT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE "###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE UpdateInInvoicAmount@72321(VAR PurchaseHeader_PT@72300 : Record 38;VAR ININVOICHeader_PT@72301 : Record 5079475);
+    BEGIN
+      // MR CZ 21.09.15
+      // Aktualisiert die Kopfwerte auf dem IN INVOIC Beleg
+      PurchaseHeader_PT.CALCFIELDS("Amount Including VAT");
+      ININVOICHeader_PT."Amount all Doc. (int.)" := PurchaseHeader_PT."Amount Including VAT";
+
+      ININVOICHeader_PT."Amount Diff. all Doc. (int.)"   := ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)";
+      ININVOICHeader_PT."Amount Diff. % all Doc. (int.)" := ABS(ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)") / ABS(ININVOICHeader_PT."Amount all Doc. (int.)") * 100;
+    END;
+
+    PROCEDURE "###Check###"@71500();
+    BEGIN
+    END;
+
+    PROCEDURE BatchCheckININVOIC@71510(VAR ININVOICHeader_PT@71500 : Record 5079475);
+    VAR
+      DialogMgt_LC@71501 : Codeunit 5232540;
+      Text001_L@71502 : TextConst 'DEU="Prüfe: "';
+      HideDialog_L@71503 : Boolean;
+    BEGIN
+      // BEDAV OL CZ 14.01.15
+      HideDialog_L := HideDialog_G;
+      IF ININVOICHeader_PT.FINDSET(TRUE,FALSE) THEN BEGIN
+        IF NOT HideDialog_G THEN
+          DialogMgt_LC.OpenDialog(ININVOICHeader_PT.COUNT,Text001_L);
+
+        REPEAT
+          IF NOT HideDialog_G THEN
+            DialogMgt_LC.UpdateDialog(5);
+          SetHideDialog(TRUE);
+          CheckININVOIC(ININVOICHeader_PT);
+          SetHideDialog(HideDialog_L);
+        UNTIL ININVOICHeader_PT.NEXT = 0;
+
+        IF NOT HideDialog_G THEN
+          DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    PROCEDURE CheckININVOIC@71503(VAR ININVOICHeader_PT@1117300000 : Record 5079475) : Boolean;
+    VAR
+      Vendor_LT@72307 : Record 23;
+      PurchaseHeader_LT@71502 : Record 38;
+      PurchaseInvoiceHeader_LT@71501 : Record 122;
+      PurchaseCrMemoHeader_LT@71500 : Record 124;
+      ININVOICLine_LT@71504 : Record 5079476;
+      GLSetup_LT@71503 : Record 98;
+      EDIErrorCodesSetup_LT@71508 : Record 5407704;
+      ININVOICHeaderExtension_LT@72300 : Record 5079495;
+      OUTSLSRPTHeader_LT@72301 : Record 5079462;
+      EDIPartner_LT@5079200 : Record 5407700;
+      EDIMgt_LC@71505 : Codeunit 5079459;
+      ConsignmentMgt_LC@72305 : Codeunit 5407705;
+      EDIPartnerMgt_LC@5079201 : Codeunit 5407709;
+      DateBuffer_L@1117300002 : Date;
+      Text001_L@1117300004 : TextConst 'DEU=Keine Zeilen gefunden;ENU=No lines found';
+      Text002_L@1117300005 : TextConst 'DEU=Fehler in Zeile %1;ENU=Error in line %1';
+      ErrorText_L@71510 : Text;
+      InternalParticipantNo_L@71512 : Code[20];
+      CodeBuffer_L@1117300011 : Code[10];
+      CompanyDepartment_L@71511 : Code[10];
+      DecimalBuffer_L@71506 : Decimal;
+      HasAtLeastOneError_L@1117300007 : Boolean;
+      Text003_L@1117300014 : TextConst 'DEU=" vorhanden";ENU=" existing"';
+      Text004_L@71509 : TextConst 'DEU=Wert in Feld %1 ist ungültig.;ENU=Field %1 is not valid.';
+      Text005_L@72302 : TextConst 'DEU=Für die %1 %2 gibt es keinen SLSRPT.;ENU=No SLSRPT exists for %1 %2.';
+      Text006_L@72303 : TextConst 'DEU=SLSRPT %1 gehört zu Lieferant %2. Der SLSRPT muss aber zu Lieferant %3 gehören.';
+      Text007_L@72306 : TextConst 'DEU=Bei Kreditor %1 handelt es sich um einen Konsignationslieferanten, jedoch wurde in der INVOIC kein Bezug zu einen SLSRPT mitgeliefert.';
+    BEGIN
+      // BEDAV OL CZ 14.01.15
+      // Neue Funktion zur Überprüfung des IN INVOIC Beleges
+      ININVOICHeader_PT."Has Error" := FALSE;
+
+      EDIMgt_LC.ClearAssignedErrorCodes(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0);
+      EDIErrorCodesSetup_LT.GET;
+
+      // Prüfen, ob DESADV im akt. Mandant verarbeitet werden darf
+      IF NOT EDIMgt_LC.CheckProcess(ErrorText_L,DATABASE::"IN INVOIC Header") THEN BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."No Process",ErrorText_L,'');
+      END;
+
+      // Prüfung der Pflichtfelder im Kopf
+      CheckFieldsHeader(ININVOICHeader_PT);
+
+      // interne Teilnehmernummer Kreditor finden
+      EDIMgt_LC.GetInternalParticipantNo(ININVOICHeader_PT."GLN Vendor",0,CompanyDepartment_L,InternalParticipantNo_L,ErrorText_L);
+      IF ErrorText_L <> '' THEN BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."No Internal Participant",ErrorText_L,ININVOICHeader_PT.FIELDCAPTION("GLN Vendor"));
+      END;
+
+      ININVOICHeader_PT."Buy-from Vendor No. (int.)"       := InternalParticipantNo_L;
+
+      // Prüfen, ob INVOIC mit EdiPartnerCode verarbeitet werden darf
+      ININVOICHeader_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(ININVOICHeader_PT."Buy-from Vendor No. (int.)",1);
+
+      IF ININVOICHeader_PT."EDI Partner Code" <> '' THEN BEGIN
+        IF EDIPartnerMgt_LC.CheckEdiPartnerBlocked(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."EDI Partner Code") THEN BEGIN
+          ININVOICHeader_PT."Has Error" := TRUE;
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                              EDIErrorCodesSetup_LT."No Process EDI Partner",'',ININVOICHeader_PT.FIELDCAPTION("EDI Partner Code"));
+        END;
+      END;
+
+      // Prüfen, ob gütlige Dokumentenart gefüllt wurde..
+      ININVOICHeader_PT."Create Purchase Invoice"   := FALSE;
+      ININVOICHeader_PT."Create Purchase Cr. Memo"  := FALSE;
+
+      EDIPartner_LT.GET(ININVOICHeader_PT."EDI Partner Code");
+
+      ININVOICHeader_PT."Create Purchase Invoice"   := ININVOICHeader_PT."INVOIC Document Type" = EDIPartner_LT."IN INVOIC Doc. Type Invoice";
+      ININVOICHeader_PT."Create Purchase Cr. Memo"  := ININVOICHeader_PT."INVOIC Document Type" = EDIPartner_LT."IN INVOIC Doc. Type Cr. Memo";
+
+      IF NOT (ININVOICHeader_PT."Create Purchase Cr. Memo" OR ININVOICHeader_PT."Create Purchase Invoice") THEN BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",
+                                            STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("INVOIC Document Type")),
+                                            ININVOICHeader_PT.FIELDCAPTION("INVOIC Document Type"));
+      END;
+
+      // Prüfen, ob Rechnungsdatum befüllt werden kann
+      IF (STRLEN(ININVOICHeader_PT."Invoice Date") = 8) AND
+         EVALUATE(DateBuffer_L,EDIMgt_LC.ConvertEDIDate(ININVOICHeader_PT."Invoice Date"))
+      THEN
+        ININVOICHeader_PT."Invoice Date (internal)" := DateBuffer_L
+      ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("Invoice Date")),ININVOICHeader_PT.FIELDCAPTION("Invoice Date"));
+      END;
+
+      // Prüfen, ob Valutadatum richtig gefüllt werden kann
+      IF ININVOICHeader_PT."Valuta Date" <> '' THEN BEGIN
+        IF (STRLEN(ININVOICHeader_PT."Valuta Date") = 8) AND
+           EVALUATE(DateBuffer_L,EDIMgt_LC.ConvertEDIDate(ININVOICHeader_PT."Valuta Date"))
+        THEN
+          ININVOICHeader_PT."Valuta Date (internal)" := DateBuffer_L
+        ELSE BEGIN
+          ININVOICHeader_PT."Has Error" := TRUE;
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                              EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("Valuta Date")),ININVOICHeader_PT.FIELDCAPTION("Valuta Date"));
+        END;
+      END;
+
+      // Prüfen, ob Lagerort gefunden werden kann
+
+      EDIMgt_LC.GetInternalParticipantNo(ININVOICHeader_PT."GLN Consignee",2,CompanyDepartment_L,InternalParticipantNo_L,ErrorText_L);
+      IF ErrorText_L <> '' THEN BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."No Internal Participant",ErrorText_L,ININVOICHeader_PT.FIELDCAPTION("GLN Consignee"));
+      END;
+
+      ININVOICHeader_PT."Location Code" := InternalParticipantNo_L;
+
+      // Prüfen, ob Pay-To Vendor No. gefüllt werden kann
+      IF ININVOICHeader_PT."GLN Invoicing Party" <> '' THEN BEGIN
+        CompanyDepartment_L := '';
+        InternalParticipantNo_L := '';
+        EDIMgt_LC.GetInternalParticipantNo(ININVOICHeader_PT."GLN Invoicing Party",0,CompanyDepartment_L,InternalParticipantNo_L,ErrorText_L);
+        IF ErrorText_L <> '' THEN BEGIN
+          ININVOICHeader_PT."Has Error" := TRUE;
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                              EDIErrorCodesSetup_LT."No Internal Participant",ErrorText_L,ININVOICHeader_PT.FIELDCAPTION("GLN Invoicing Party"));
+        END;
+        ININVOICHeader_PT."Pay-to Vendor No. (int.)"       := InternalParticipantNo_L;
+      END;
+
+      // Prüfen, ob Währungscode richtig gefüllt ist
+      CodeBuffer_L := EDIMgt_LC.GetCurrency(ININVOICHeader_PT."Currency Code");
+      IF CodeBuffer_L <> '' THEN BEGIN
+        GLSetup_LT.GET;
+        IF CodeBuffer_L <> GLSetup_LT."LCY Code" THEN
+          ININVOICHeader_PT."Currency Code (internal)" := CodeBuffer_L
+        ELSE
+          ININVOICHeader_PT."Currency Code (internal)" := '';
+      END ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."IN ORDRSP Currency Not Valid",'',ININVOICHeader_PT.FIELDCAPTION("Currency Code"));
+      END;
+
+      // Prüfen, ob es bereits Belege existieren
+      PurchaseHeader_LT.RESET;
+      PurchaseHeader_LT.SETCURRENTKEY("Document Type","Buy-from Vendor No.","No.");
+
+      CASE ININVOICHeader_PT."INVOIC Document Type" OF
+        '380' : BEGIN
+          PurchaseHeader_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type"::Invoice);
+          PurchaseHeader_LT.SETRANGE("Vendor Invoice No.",ININVOICHeader_PT."Invoice No.");
+          PurchaseInvoiceHeader_LT.RESET;
+          PurchaseInvoiceHeader_LT.SETCURRENTKEY("Vendor Invoice No.","Posting Date");
+          PurchaseInvoiceHeader_LT.SETRANGE("Vendor Invoice No.",ININVOICHeader_PT."Invoice No.");
+          PurchaseInvoiceHeader_LT.SETRANGE("Buy-from Vendor No.",ININVOICHeader_PT."Buy-from Vendor No. (int.)");
+        END;
+        '381' : BEGIN
+          PurchaseHeader_LT.SETRANGE("Document Type",PurchaseHeader_LT."Document Type"::"Credit Memo");
+          PurchaseHeader_LT.SETRANGE("Vendor Cr. Memo No.",ININVOICHeader_PT."Invoice No.");
+          PurchaseCrMemoHeader_LT.RESET;
+          PurchaseCrMemoHeader_LT.SETCURRENTKEY("Vendor Cr. Memo No.","Posting Date");
+          PurchaseCrMemoHeader_LT.SETRANGE("Vendor Cr. Memo No.",ININVOICHeader_PT."Invoice No.");
+          PurchaseCrMemoHeader_LT.SETRANGE("Buy-from Vendor No.",ININVOICHeader_PT."Buy-from Vendor No. (int.)");
+        END;
+      END;
+      PurchaseHeader_LT.SETRANGE("Buy-from Vendor No.",ININVOICHeader_PT."Buy-from Vendor No. (int.)");
+
+      IF PurchaseHeader_LT.FINDFIRST THEN BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",PurchaseHeader_LT.TABLECAPTION + Text003_L,ININVOICHeader_PT.FIELDCAPTION("Invoice No."));
+      END;
+
+      IF ININVOICHeader_PT."INVOIC Document Type" = '380' THEN BEGIN
+        IF PurchaseInvoiceHeader_LT.FINDFIRST THEN BEGIN
+          ININVOICHeader_PT."Has Error" := TRUE;
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                              EDIErrorCodesSetup_LT."Default Error Code",PurchaseInvoiceHeader_LT.TABLECAPTION + Text003_L,ININVOICHeader_PT.FIELDCAPTION("Invoice No."));
+        END;
+      END;
+
+      IF ININVOICHeader_PT."INVOIC Document Type" = '381' THEN BEGIN
+        IF PurchaseCrMemoHeader_LT.FINDFIRST THEN BEGIN
+          ININVOICHeader_PT."Has Error" := TRUE;
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                              EDIErrorCodesSetup_LT."Default Error Code",PurchaseCrMemoHeader_LT.TABLECAPTION + Text003_L,ININVOICHeader_PT.FIELDCAPTION("Invoice No."));
+        END;
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen ...
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 1")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICHeader_PT."Charge % 1 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("Charge % 1")),ININVOICHeader_PT.FIELDCAPTION("Charge % 1"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen ...
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge Amount 1")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICHeader_PT."Charge Amount 1 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("Charge Amount 1")),ININVOICHeader_PT.FIELDCAPTION("Charge Amount 1"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen ...
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 2")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICHeader_PT."Charge % 2 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("Charge % 2")),ININVOICHeader_PT.FIELDCAPTION("Charge % 2"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen ...
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge Amount 2")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICHeader_PT."Charge Amount 2 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("Charge Amount 2")),ININVOICHeader_PT.FIELDCAPTION("Charge Amount 2"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen ...
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 3")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICHeader_PT."Charge % 3 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("Charge % 3")),ININVOICHeader_PT.FIELDCAPTION("Charge % 3"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen ...
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge Amount 3")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICHeader_PT."Charge Amount 3 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("Charge Amount 3")),ININVOICHeader_PT.FIELDCAPTION("Charge Amount 3"));
+      END;
+
+      // Prüfen, ob Gesamtrechnungsbetrag gefüllt ist
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Payable Amount")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICHeader_PT."Payable Amount (int.)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text004_L,ININVOICHeader_PT.FIELDCAPTION("Payable Amount")),ININVOICHeader_PT.FIELDCAPTION("Payable Amount"));
+      END;
+
+      // Prüfem, ob SLSRPT Referenz gefüllt ist
+      ININVOICHeader_PT."Referring Document No. (int.)" := '';
+      ININVOICHeader_PT."Consignment Invoice (int.)" := FALSE;
+      IF ININVOICHeaderExtension_LT.GET(ININVOICHeader_PT."No.") THEN BEGIN
+
+        IF (ININVOICHeaderExtension_LT."Referring Document No." <> '') AND
+           Vendor_LT.GET(ININVOICHeader_PT."Buy-from Vendor No. (int.)") AND
+           (Vendor_LT."Retail Consigment Type" IN [Vendor_LT."Retail Consigment Type"::"Consignment (Inventory)",Vendor_LT."Retail Consigment Type"::"Consignment (Inventory)"])
+        THEN BEGIN
+          ININVOICHeader_PT."Referring Document No. (int.)" := ININVOICHeaderExtension_LT."Referring Document No.";
+
+          // Prüfen, ob es einen SLSRPT dafür gibt
+          IF NOT OUTSLSRPTHeader_LT.GET(ININVOICHeader_PT."Referring Document No. (int.)") THEN BEGIN
+            ININVOICHeader_PT."Has Error" := TRUE;
+            ErrorText_L := STRSUBSTNO(Text005_L,ININVOICHeader_PT.FIELDCAPTION("Referring Document No. (int.)"),ININVOICHeader_PT."Referring Document No. (int.)");
+            EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                                EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,ININVOICHeader_PT.FIELDCAPTION("Referring Document No. (int.)"));
+          END ELSE BEGIN
+
+            // Prüfen, ob SLSRPT zum Lieferanten gehört
+            IF ININVOICHeader_PT."Buy-from Vendor No. (int.)" <> OUTSLSRPTHeader_LT."Vendor No." THEN BEGIN
+
+              ININVOICHeader_PT."Has Error" := TRUE;
+              ErrorText_L := STRSUBSTNO(Text006_L,ININVOICHeader_PT."Referring Document No. (int.)",OUTSLSRPTHeader_LT."Vendor No.",ININVOICHeader_PT."Buy-from Vendor No. (int.)");
+              EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                                  EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,ININVOICHeader_PT.FIELDCAPTION("Referring Document No. (int.)"));
+
+            END;
+
+          END;
+
+          ININVOICHeader_PT."Consignment Invoice (int.)" := TRUE;
+
+        END;
+      END;
+
+      // Prüfen ob Konsi Lieferant
+      IF (ININVOICHeader_PT."Referring Document No. (int.)" = '') AND
+         ConsignmentMgt_LC.CheckVendorConsignmentVendor(ININVOICHeader_PT."Buy-from Vendor No. (int.)",FALSE)
+      THEN BEGIN
+          ININVOICHeader_PT."Has Error" := TRUE;
+          ErrorText_L := STRSUBSTNO(Text007_L,ININVOICHeader_PT."Buy-from Vendor No. (int.)");
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                              EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,ININVOICHeader_PT.FIELDCAPTION("Referring Document No. (int.)"));
+      END;
+
+      // Prüfung der Zeilen
+      ININVOICLine_LT.RESET;
+      ININVOICLine_LT.SETRANGE("Document No.",ININVOICHeader_PT."No.");
+      ININVOICLine_LT.SETRANGE("Ignore Line",FALSE); // beterna BL 30.07.2018
+      IF ININVOICLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF NOT CheckININVOICLine(ININVOICHeader_PT,ININVOICLine_LT) AND NOT HasAtLeastOneError_L THEN BEGIN
+            ININVOICHeader_PT."Has Error" := TRUE;
+            EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                                EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_LT."Line No."),'');
+            HasAtLeastOneError_L := TRUE;
+          END;
+        UNTIL ININVOICLine_LT.NEXT = 0;
+      END ELSE BEGIN
+        ININVOICHeader_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",Text001_L,'');
+      END;
+
+      ININVOICHeader_PT.MODIFY;
+      EXIT(NOT ININVOICHeader_PT."Has Error");
+    END;
+
+    PROCEDURE CheckFieldsHeader@71570(VAR ININVOICHeader_PT@71500 : Record 5079475);
+    VAR
+      EDIErrorCodesSetup_LT@71503 : Record 5407704;
+      RecordRef_LTR@71502 : RecordRef;
+      EDIMgt_LC@71501 : Codeunit 5079459;
+    BEGIN
+      RecordRef_LTR.GETTABLE(ININVOICHeader_PT);
+
+      EDIErrorCodesSetup_LT.GET;
+
+      // Prüfen, ob Belegart gefüllt ist
+      EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICHeader_PT.FIELDNO("INVOIC Document Type"),ININVOICHeader_PT.FIELDNO("Has Error"),
+                              DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                              '','',ININVOICHeader_PT.FIELDCAPTION("INVOIC Document Type"));
+
+      // Prüfen, ob Rechnungsnummer gefüllt ist
+      EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICHeader_PT.FIELDNO("Invoice No."),ININVOICHeader_PT.FIELDNO("Has Error"),
+                              DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                              '','',ININVOICHeader_PT.FIELDCAPTION("Invoice No."));
+
+      // Prüfen, ob Rechnungsdatum gefüllt ist
+      EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICHeader_PT.FIELDNO("Invoice Date"),ININVOICHeader_PT.FIELDNO("Has Error"),
+                              DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                              '','',ININVOICHeader_PT.FIELDCAPTION("Invoice Date"));
+
+      // Prüfen, ob GLN Vendor gefüllt ist
+      EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICHeader_PT.FIELDNO("GLN Vendor"),ININVOICHeader_PT.FIELDNO("Has Error"),
+                              DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                              '','',ININVOICHeader_PT.FIELDCAPTION("GLN Vendor"));
+
+      // Prüfen, ob Currency Code Korrekt gefüllt ist
+      EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICHeader_PT.FIELDNO("Currency Code"),ININVOICHeader_PT.FIELDNO("Has Error"),
+                              DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                              '','',ININVOICHeader_PT.FIELDCAPTION("Currency Code"));
+
+      //Prüfen, ob Gesamtrechnungsbetrag gefüllt ist
+      EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICHeader_PT.FIELDNO("Payable Amount"),ININVOICHeader_PT.FIELDNO("Has Error"),
+                              DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,
+                              '','',ININVOICHeader_PT.FIELDCAPTION("Payable Amount"));
+
+      RecordRef_LTR.SETTABLE(ININVOICHeader_PT);
+    END;
+
+    PROCEDURE CheckININVOICLine@71502(ININVOICHeader_PT@71506 : Record 5079475;VAR ININVOICLine_PT@1117300000 : Record 5079476) : Boolean;
+    VAR
+      Vendor_LT@71504 : Record 23;
+      EAN_LT@1117300001 : Record 5079220;
+      EDIErrorCodesSetup_LT@71503 : Record 5407704;
+      PurchRcptLine_LT@71507 : Record 121;
+      EDIExportEntry_LT@72300 : Record 5407709;
+      EDIMgt_LC@1117300003 : Codeunit 5079459;
+      FashionCheckMgt_LC@1117300004 : Codeunit 5079310;
+      Text001_L@71500 : TextConst 'DEU=Wert %2 in Feld %1 ist ungültig.;ENU=Value %2 in Field %1 is not valid.';
+      ErrorText_L@72303 : Text;
+      DecimalBuffer_L@71502 : Decimal;
+      Text002_L@71505 : TextConst 'DEU=%1 %2 ist im System nicht vorhanden.;ENU=%1 %2 does not exist.';
+      Text003_L@71508 : TextConst 'DEU=Für EAN %1 ist in Lieferschein %2 keine Position vorhanden.;ENU=For EAN %1 there is no Position in Delivery Receipt %2.';
+      Text004_L@72301 : TextConst 'DEU=Im OUT SLSRPT Bericht %1 wurde EAN %2 nicht gemeldet.';
+      Text005_L@72302 : TextConst 'DEU="%1 und %2 müssen das selbe Vorzeichen haben. Aktuelle Werte: %1 = %3, %2 = %4.";ENU=Wrong Values for %1 and %2.';
+      Text006_L@72304 : TextConst 'DEU=Für EAN %1 ist in Rücklieferung %2 keine Position vorhanden.;ENU=For EAN %1 there is no Position in Delivery Receipt %2.';
+    BEGIN
+      // beterna BL 30.07.2018 ...
+      IF ININVOICLine_PT."Ignore Line" THEN
+        EXIT(TRUE);
+      // ... beterna BL 30.07.2018
+
+      // Neue Funktion zur Überprüfung des IN INVOIC Beleges
+      ININVOICLine_PT."Has Error" := FALSE;
+
+      EDIMgt_LC.ClearAssignedErrorCodes(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.");
+      EDIErrorCodesSetup_LT.GET;
+
+      // Pflichtfeldprüfung
+      CheckFieldsLine(ININVOICHeader_PT,ININVOICLine_PT);
+
+      // Prüfen auf gültige EAN
+      IF FashionCheckMgt_LC.CheckEANCode(ININVOICLine_PT.EAN,FALSE) THEN
+        ININVOICLine_PT."EAN (internal)" := ININVOICLine_PT.EAN
+      ELSE BEGIN
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text001_L,ININVOICLine_PT.FIELDCAPTION(EAN),ININVOICLine_PT.EAN),ININVOICLine_PT.FIELDCAPTION(EAN));
+      END;
+
+      // Prüfen ob EAN im System vorhanden ist
+      IF NOT EAN_LT.GET(ININVOICLine_PT."EAN (internal)") THEN BEGIN
+        ININVOICLine_PT."Item No. (internal)"     := '';
+        ININVOICLine_PT."Variant Code (internal)" := '';
+
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION(EAN),ININVOICLine_PT.EAN),ININVOICLine_PT.FIELDCAPTION(EAN));
+      END ELSE BEGIN
+        ININVOICLine_PT."Item No. (internal)"     := EAN_LT."Item No.";
+        ININVOICLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+      END;
+
+      // Prüfen, ob eine gültige Menge enthalten ist
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIQuantity(ININVOICLine_PT."Invoiced Quantity")) // AND
+         // (DecimalBuffer_L >= 0)
+      THEN
+        ININVOICLine_PT."Invoiced Quantity (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text001_L,ININVOICLine_PT.FIELDCAPTION("Invoiced Quantity"),ININVOICLine_PT."Invoiced Quantity"),ININVOICLine_PT.FIELDCAPTION("Invoiced Quantity"));
+      END;
+
+      // Prüfen, ob ein richtiger Netto EK-Preis enthalten ist
+      IF Vendor_LT.GET(ININVOICHeader_PT."Buy-from Vendor No. (int.)") THEN BEGIN
+        IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Net Price")) AND
+           ((DecimalBuffer_L > 0) OR  Vendor_LT."Prices Including VAT")
+        THEN
+          ININVOICLine_PT."Net Price (internal)" := DecimalBuffer_L
+        ELSE BEGIN
+          ININVOICLine_PT."Has Error" := TRUE;
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Net Price"),ININVOICLine_PT."Net Price"),ININVOICLine_PT.FIELDCAPTION("Net Price"));
+        END;
+      END;
+
+      // Prüfen, ob ein gütliger Brutto EK-Preis enthalten ist
+      {
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Gross Price")) AND
+         ((DecimalBuffer_L > 0) OR  (NOT Vendor_LT."Prices Including VAT"))
+      THEN
+        ININVOICLine_PT."Gross Price (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Gross Price"),ININVOICLine_PT."Gross Price"),ININVOICLine_PT.FIELDCAPTION("Gross Price"));
+      END;
+      }
+
+      // Prüfen, ob Lieferschein vorhanden ist...
+      ININVOICLine_PT."Delivery Receipt No. (int.)" := ININVOICLine_PT."Delivery Receipt No.";
+      ININVOICLine_PT."Purch. Rcpt. No. (int.)" := '';
+      ININVOICLine_PT."Purch. Rcpt. Line No. (int.)" := 0;
+      IF (NOT ININVOICHeader_PT."Consignment Invoice (int.)")
+      THEN BEGIN
+        CASE TRUE OF
+          ININVOICHeader_PT."Create Purchase Invoice":
+            BEGIN
+              IF NOT FindPurchaseRcptLine(ININVOICHeader_PT,ININVOICLine_PT,FALSE) THEN BEGIN
+                ININVOICLine_PT."Has Error" := TRUE;
+                ErrorText_L := STRSUBSTNO(Text003_L,ININVOICLine_PT.EAN,ININVOICLine_PT."Delivery Receipt No.");
+                EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."Error in Lines",ErrorText_L,ININVOICLine_PT.FIELDCAPTION("Delivery Receipt No."));
+              END;
+            END;
+          ININVOICHeader_PT."Create Purchase Cr. Memo":
+            BEGIN
+              IF NOT FindPurchaseRetShptLine(ININVOICHeader_PT,ININVOICLine_PT,FALSE) THEN BEGIN
+                ININVOICLine_PT."Has Error" := TRUE;
+                ErrorText_L := STRSUBSTNO(Text006_L,ININVOICLine_PT.EAN,ININVOICLine_PT."Delivery Receipt No.");
+                EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."Error in Lines",ErrorText_L,ININVOICLine_PT.FIELDCAPTION("Delivery Receipt No."));
+              END;
+            END;
+        END;
+      END;
+
+      // Falls Konsignationsrechnung, prüfen, ob Artikel im refer. Bericht auch gesendet wurde...
+      IF ININVOICHeader_PT."Consignment Invoice (int.)" THEN BEGIN
+        IF (ININVOICLine_PT."Item No. (internal)" <> '') AND
+           (ININVOICLine_PT."Variant Code (internal)" <> '')
+        THEN BEGIN
+          EDIExportEntry_LT.RESET;
+          EDIExportEntry_LT.SETCURRENTKEY("OUT Document No.");
+          EDIExportEntry_LT.SETRANGE("Item No.",ININVOICLine_PT."Item No. (internal)");
+          EDIExportEntry_LT.SETRANGE("Variant Code",ININVOICLine_PT."Variant Code (internal)");
+          EDIExportEntry_LT.SETRANGE("EDI Export Entry Type",EDIExportEntry_LT."EDI Export Entry Type"::"OUT SLSRPT");
+          EDIExportEntry_LT.SETRANGE("OUT Document No.",ININVOICHeader_PT."Referring Document No. (int.)");
+          EDIExportEntry_LT.SETRANGE("OUT Document Exported",TRUE);
+
+          CASE TRUE OF
+            ININVOICHeader_PT."Create Purchase Invoice":
+              BEGIN
+                IF ININVOICLine_PT."Invoiced Quantity (internal)" < 0 THEN
+                  EDIExportEntry_LT.SETFILTER(Quantity,'>%1',0);
+                IF ININVOICLine_PT."Invoiced Quantity (internal)" > 0 THEN
+                  EDIExportEntry_LT.SETFILTER(Quantity,'<%1',0);
+              END;
+            ININVOICHeader_PT."Create Purchase Cr. Memo":
+              BEGIN
+                IF ININVOICLine_PT."Invoiced Quantity (internal)" < 0 THEN
+                  EDIExportEntry_LT.SETFILTER(Quantity,'<%1',0);
+                IF ININVOICLine_PT."Invoiced Quantity (internal)" > 0 THEN
+                  EDIExportEntry_LT.SETFILTER(Quantity,'>%1',0);
+              END;
+          END;
+
+          IF EDIExportEntry_LT.ISEMPTY THEN BEGIN
+            ININVOICLine_PT."Has Error" := TRUE;
+            EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                                EDIErrorCodesSetup_LT."Error in Lines",
+                                                STRSUBSTNO(Text004_L,ININVOICHeader_PT."Referring Document No. (int.)",ININVOICLine_PT.EAN),ININVOICLine_PT.FIELDCAPTION("Delivery Receipt No."));
+          END;
+        END;
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 1")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICLine_PT."Charge % 1 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Charge % 1"),ININVOICLine_PT."Charge % 1"),ININVOICLine_PT.FIELDCAPTION("Charge % 1"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge Amount 1")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICLine_PT."Charge Amount 1 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Charge Amount 1"),ININVOICLine_PT."Charge Amount 1"),ININVOICLine_PT.FIELDCAPTION("Charge Amount 1"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 2")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICLine_PT."Charge % 2 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Charge % 2"),ININVOICLine_PT."Charge % 2"),ININVOICLine_PT.FIELDCAPTION("Charge % 2"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge Amount 2")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICLine_PT."Charge Amount 2 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Charge Amount 2"),ININVOICLine_PT."Charge Amount 2"),ININVOICLine_PT.FIELDCAPTION("Charge Amount 2"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 3")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICLine_PT."Charge % 3 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Charge % 3"),ININVOICLine_PT."Charge % 3"),ININVOICLine_PT.FIELDCAPTION("Charge % 3"));
+      END;
+
+      // Prüfen der Zu-/Abschlagskennzeichen
+      IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge Amount 3")) AND (DecimalBuffer_L >= 0) THEN
+        ININVOICLine_PT."Charge Amount 3 (internal)" := DecimalBuffer_L
+      ELSE BEGIN
+        ININVOICLine_PT."Has Error" := TRUE;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                            EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Charge Amount 3"),ININVOICLine_PT."Charge Amount 3"),ININVOICLine_PT.FIELDCAPTION("Charge Amount 3"));
+      END;
+
+      // Holen des Zeilenbetrags
+      IF ININVOICLine_PT."Line Amount excl. Charge" <> '' THEN BEGIN
+
+        // Prüfen der Zeilenbetrags
+        IF EVALUATE(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Line Amount excl. Charge")) // !AND
+           // !(DecimalBuffer_L >= 0)
+        THEN
+          ININVOICLine_PT."Purchase Amount (int.)" := DecimalBuffer_L
+        ELSE BEGIN
+          ININVOICLine_PT."Has Error" := TRUE;
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines",
+                                              STRSUBSTNO(Text001_L,ININVOICLine_PT.FIELDCAPTION("Line Amount excl. Charge"),ININVOICLine_PT."Line Amount excl. Charge"),
+                                              ININVOICLine_PT.FIELDCAPTION("Line Amount excl. Charge"));
+        END;
+
+        // Prüfen, ob Berechnete Menge und Zeilenbetrag gleiches Vorzeichen haben
+        IF ((ININVOICLine_PT."Invoiced Quantity (internal)" < 0) AND (ININVOICLine_PT."Purchase Amount (int.)" > 0)) OR
+           ((ININVOICLine_PT."Invoiced Quantity (internal)" > 0) AND (ININVOICLine_PT."Purchase Amount (int.)" < 0))
+        THEN BEGIN
+          ININVOICLine_PT."Has Error" := TRUE;
+          ErrorText_L := STRSUBSTNO(Text005_L,ININVOICLine_PT.FIELDCAPTION("Invoiced Quantity (internal)"),ININVOICLine_PT.FIELDCAPTION("Purchase Amount (int.)"),
+                                              ININVOICLine_PT."Invoiced Quantity (internal)",ININVOICLine_PT."Purchase Amount (int.)");
+          EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,ININVOICLine_PT.FIELDCAPTION("Line Amount excl. Charge"));
+        END;
+
+      END;
+
+      CalculateSumLineDiscount(ININVOICLine_PT);
+
+      ININVOICLine_PT.MODIFY;
+      EXIT(NOT ININVOICLine_PT."Has Error");
+    END;
+
+    PROCEDURE CheckFieldsLine@71518(ININVOICHeader_PT@71504 : Record 5079475;VAR ININVOICLine_PT@71500 : Record 5079476);
+    VAR
+      EDIErrorCodesSetup_LT@71503 : Record 5407704;
+      RecordRef_LTR@71502 : RecordRef;
+      EDIMgt_LC@71501 : Codeunit 5079459;
+    BEGIN
+      // BEDAV OL CZ 14.01.15
+
+      RecordRef_LTR.GETTABLE(ININVOICLine_PT);
+
+      EDIErrorCodesSetup_LT.GET;
+
+      // Prüfen, ob EAN gefüllt ist
+      EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICLine_PT.FIELDNO(EAN),ININVOICLine_PT.FIELDNO("Has Error"),
+                              DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                              '','',ININVOICLine_PT.FIELDCAPTION(EAN));
+
+      // Prüfen, ob Rechnungsmenge gefüllt ist
+      EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICLine_PT.FIELDNO("Invoiced Quantity"),ININVOICLine_PT.FIELDNO("Has Error"),
+                              DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                              '','',ININVOICLine_PT.FIELDCAPTION("Invoiced Quantity"));
+
+      // Prüfen, ob NettoPreis gefüllt ist
+      EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICLine_PT.FIELDNO("Net Price"),ININVOICLine_PT.FIELDNO("Has Error"),
+                              DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                              '','',ININVOICLine_PT.FIELDCAPTION("Net Price"));
+
+      // Prüfen, ob Lieferschein gefüllt ist
+      IF NOT ININVOICHeader_PT."Consignment Invoice (int.)" THEN BEGIN
+        EDIMgt_LC.CheckFields(RecordRef_LTR,ININVOICLine_PT.FIELDNO("Delivery Receipt No."),ININVOICLine_PT.FIELDNO("Has Error"),
+                                DATABASE::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
+                                '','',ININVOICLine_PT.FIELDCAPTION("Delivery Receipt No."));
+      END;
+      RecordRef_LTR.SETTABLE(ININVOICLine_PT);
+    END;
+
+    PROCEDURE FindPurchaseRcptLine@71505(VAR ININVOICHeader_PT@71501 : Record 5079475;VAR ININVOICLine_PT@71500 : Record 5079476;HasQtyRcdNotInvoiced_P@71502 : Boolean) : Boolean;
+    VAR
+      PurchRcptLine_LT@71503 : Record 121;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+    BEGIN
+      // BEDAV OL CZ 19.01.15
+      // Finden der Purchase Rcpt Line zu einer IN INVOIC Line
+
+      //Artikelnr., Variantencode, Vendor No. müssen gefüllt sein!!
+      IF ININVOICLine_PT."Item No. (internal)" = '' THEN
+        EXIT(FALSE);
+
+      IF ININVOICLine_PT."Variant Code (internal)" = '' THEN
+        EXIT(FALSE);
+
+      IF ININVOICHeader_PT."Buy-from Vendor No. (int.)" = '' THEN
+        EXIT(FALSE);
+
+      // IF ININVOICHeader_PT."Pay-to Vendor No." = '' THEN
+      //   EXIT(FALSE);
+
+      //Suchen der EK-Lieferzeile für komprimierte IN INVOIC Zeile
+      //0. Prüfen, ob EK-Lieferungsnr. + EK-Lieferungszeilennr. in komprimierter IN DESADV Zeile bereits vorhanden
+      IF (ININVOICLine_PT."Purch. Rcpt. No. (int.)" <> '') AND
+         (ININVOICLine_PT."Purch. Rcpt. Line No. (int.)" <> 0)
+      THEN BEGIN
+        IF PurchRcptLine_LT.GET(ININVOICLine_PT."Purch. Rcpt. No. (int.)",ININVOICLine_PT."Purch. Rcpt. Line No. (int.)") THEN
+          EXIT(TRUE);
+      END;
+
+      //1. Suchen der EK-Lieferungszeile mit (geb. Menge) > 0 und (nichtfakt. Menge) > 0
+      IF EDIMgt_LC.FindPurchaseRcptByQuery(ININVOICLine_PT."Purch. Rcpt. No. (int.)",          // EK-Lieferungsnr.        (als Var übergeben)
+                                             ININVOICLine_PT."Purch. Rcpt. Line No. (int.)",     // EK-Lieferungszeilennr.  (als Var übergeben)
+                                             '',                                                 // Belegnr.
+                                             ININVOICLine_PT."Delivery Receipt No. (int.)",      // Kred.-Lieferungsnr.
+                                             ININVOICHeader_PT."Buy-from Vendor No. (int.)",            // Kreditorennummernfilter
+                                             ININVOICHeader_PT."Pay-to Vendor No. (int.)",              // Zahlg. an Kreditorennummernfilter
+                                             ININVOICLine_PT."Item No. (internal)",              // Artikelnummernfilter
+                                             ININVOICLine_PT."Variant Code (internal)",          // Variantenfilter
+                                             '',                                                 // Lagerortfilter
+                                             TRUE,                                               // nur Zeilen mit geb. Menge suchen
+                                             TRUE,                                               // nur Zeilen mit nichfakt. Mengen suchen
+                                             ININVOICHeader_PT."Currency Code (internal)")       // Währungscode
+      THEN
+        EXIT(TRUE);
+
+      //2. Suchen der EK-Lieferungszeile mit (geb. Menge) = 0 und (nichtfakt. Menge) = 0
+      IF EDIMgt_LC.FindPurchaseRcptByQuery(ININVOICLine_PT."Purch. Rcpt. No. (int.)",          // EK-Lieferungsnr.        (als Var übergeben)
+                                             ININVOICLine_PT."Purch. Rcpt. Line No. (int.)",     // EK-Lieferungszeilennr.  (als Var übergeben)
+                                             '',                                                 // Belegnr.
+                                             ININVOICLine_PT."Delivery Receipt No. (int.)",      // Kred.-Lieferungsnr.
+                                             ININVOICHeader_PT."Buy-from Vendor No. (int.)",            // Kreditorennummernfilter
+                                             ININVOICHeader_PT."Pay-to Vendor No. (int.)",              // Zahlg. an Kreditorennummernfilter
+                                             ININVOICLine_PT."Item No. (internal)",              // Artikelnummernfilter
+                                             ININVOICLine_PT."Variant Code (internal)",          // Variantenfilter
+                                             '',                                                 // Lagerortfilter
+                                             FALSE,                                              // nur Zeilen mit geb. Menge suchen
+                                             FALSE,                                              // nur Zeilen mit nichfakt. Mengen suchen
+                                             ININVOICHeader_PT."Currency Code (internal)")       // Währungscode
+      THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE FindPurchaseRetShptLine@72309(VAR ININVOICHeader_PT@71501 : Record 5079475;VAR ININVOICLine_PT@71500 : Record 5079476;HasQtyRcdNotInvoiced_P@71502 : Boolean) : Boolean;
+    VAR
+      PurchRcptLine_LT@71503 : Record 121;
+      EDIMgt_LC@71504 : Codeunit 5079459;
+    BEGIN
+      // BEDAV MR CZ 04.02.16
+      // Finden der Purchase Rcpt Line zu einer IN INVOIC Line
+
+      //Artikelnr., Variantencode, Vendor No. müssen gefüllt sein!!
+      IF ININVOICLine_PT."Item No. (internal)" = '' THEN
+        EXIT(FALSE);
+
+      IF ININVOICLine_PT."Variant Code (internal)" = '' THEN
+        EXIT(FALSE);
+
+      IF ININVOICHeader_PT."Buy-from Vendor No. (int.)" = '' THEN
+        EXIT(FALSE);
+
+      // IF ININVOICHeader_PT."Pay-to Vendor No." = '' THEN
+      //   EXIT(FALSE);
+
+      //Suchen der EK-Lieferzeile für komprimierte IN INVOIC Zeile
+      //0. Prüfen, ob EK-Lieferungsnr. + EK-Lieferungszeilennr. in komprimierter IN DESADV Zeile bereits vorhanden
+      IF (ININVOICLine_PT."Purch. Rcpt. No. (int.)" <> '') AND
+         (ININVOICLine_PT."Purch. Rcpt. Line No. (int.)" <> 0)
+      THEN BEGIN
+        IF PurchRcptLine_LT.GET(ININVOICLine_PT."Purch. Rcpt. No. (int.)",ININVOICLine_PT."Purch. Rcpt. Line No. (int.)") THEN
+          EXIT(TRUE);
+      END;
+
+      //1. Suchen der EK-RückLieferungszeile mit (geb. Menge) > 0 und (nichtfakt. Menge) > 0
+      IF EDIMgt_LC.FindPurchaseRetShptByQuery(ININVOICLine_PT."Purch. Rcpt. No. (int.)",          // EK-Lieferungsnr.        (als Var übergeben)
+                                                ININVOICLine_PT."Purch. Rcpt. Line No. (int.)",     // EK-Lieferungszeilennr.  (als Var übergeben)
+                                                '',                                                 // Belegnr.
+                                                ININVOICLine_PT."Delivery Receipt No. (int.)",      // Kred.-Lieferungsnr.
+                                                ININVOICHeader_PT."Buy-from Vendor No. (int.)",     // Kreditorennummernfilter
+                                                ININVOICHeader_PT."Pay-to Vendor No. (int.)",              // Zahlg. an Kreditorennummernfilter
+                                                ININVOICLine_PT."Item No. (internal)",              // Artikelnummernfilter
+                                                ININVOICLine_PT."Variant Code (internal)",          // Variantenfilter
+                                                '',                                                 // Lagerortfilter
+                                                TRUE,                                               // nur Zeilen mit geb. Menge suchen
+                                                TRUE,                                               // nur Zeilen mit nichfakt. Mengen suchen
+                                                ININVOICHeader_PT."Currency Code (internal)")       // Währungscode
+      THEN
+        EXIT(TRUE);
+
+      //2. Suchen der EK-EückLieferungszeile mit (geb. Menge) = 0 und (nichtfakt. Menge) = 0
+      IF EDIMgt_LC.FindPurchaseRetShptByQuery(ININVOICLine_PT."Purch. Rcpt. No. (int.)",          // EK-Lieferungsnr.        (als Var übergeben)
+                                                ININVOICLine_PT."Purch. Rcpt. Line No. (int.)",     // EK-Lieferungszeilennr.  (als Var übergeben)
+                                                '',                                                 // Belegnr.
+                                                ININVOICLine_PT."Delivery Receipt No. (int.)",      // Kred.-Lieferungsnr.
+                                                ININVOICHeader_PT."Buy-from Vendor No. (int.)",     // Kreditorennummernfilter
+                                                ININVOICHeader_PT."Pay-to Vendor No. (int.)",              // Zahlg. an Kreditorennummernfilter
+                                                ININVOICLine_PT."Item No. (internal)",              // Artikelnummernfilter
+                                                ININVOICLine_PT."Variant Code (internal)",          // Variantenfilter
+                                                '',                                                 // Lagerortfilter
+                                                FALSE,                                              // nur Zeilen mit geb. Menge suchen
+                                                FALSE,                                              // nur Zeilen mit nichfakt. Mengen suchen
+                                                ININVOICHeader_PT."Currency Code (internal)")       // Währungscode
+      THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE "###Process###"@71506();
+    BEGIN
+    END;
+
+    PROCEDURE BatchProcessInINVOIC@71531(VAR ININVOICHeader_PT@71500 : Record 5079475;FileImport_P@71507 : Boolean) : Boolean;
+    VAR
+      DialogMgt_LC@71503 : Codeunit 5232540;
+      Text001_L@71502 : TextConst 'DEU=Für den IN DESADV Beleg %1 konnte die Verarbeitung nicht abgeschlossen werden, da bei der Überprüfung Fehler aufgetreten sind.;ENU=IN DESADV Document %1 could not be processed, because there are error in checking process.';
+      ErrorText_L@71504 : Text;
+      Text002_L@71508 : TextConst 'DEU=Keine Verarbeitung bei Datei Import erlaubt.;ENU=No Process on File Import.';
+      Text003_L@71509 : TextConst 'DEU="Verarbeite IN DESADV Belege: ";ENU="Process IN DESADV Documents: "';
+      Text004_L@71511 : TextConst 'DEU=Fehler bei Verarbeitung.;ENU=Error in Process.';
+    BEGIN
+      //Neue Funktion zur Stapelverarbeitung IN INVOIC
+      IF ININVOICHeader_PT.FINDSET(TRUE,FALSE) THEN BEGIN
+        IF NOT HideDialog_G THEN BEGIN
+          CLEAR(DialogMgt_LC);
+          DialogMgt_LC.OpenDialog(ININVOICHeader_PT.COUNT,Text003_L);
+        END;
+
+        SetHideDialog(TRUE);
+
+        REPEAT
+          IF NOT HideDialog_G THEN
+            DialogMgt_LC.UpdateDialog(5);
+
+          StartProcessInINVOIC(ININVOICHeader_PT,FileImport_P);
+
+        UNTIL ININVOICHeader_PT.NEXT = 0;
+
+        SetHideDialog(FALSE);
+
+        IF NOT HideDialog_G THEN
+          DialogMgt_LC.CloseDialog;
+
+      END;
+    END;
+
+    PROCEDURE StartProcessInINVOIC@71507(VAR ININVOICHeader_PT@71507 : Record 5079475;FileImport_P@71506 : Boolean);
+    VAR
+      EDIErrorCodesSetup_LT@71503 : Record 5407704;
+      ININVOICHeader_LT@71502 : Record 5079475;
+      EDIMgt_LC@71500 : Codeunit 5079459;
+    BEGIN
+      //Verarbeitung enthält COMMIT !!!!
+      IF NOT EDIMgt_LC.StartEdiProcessMgt(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."No.",0,FileImport_P,HideDialog_G) THEN BEGIN
+        ININVOICHeader_LT.GET(ININVOICHeader_PT."No.");
+        ININVOICHeader_LT."Has Error" := TRUE;
+
+        EDIErrorCodesSetup_LT.GET;
+        EDIMgt_LC.CreateAssignedErrorCode(DATABASE::"IN INVOIC Header",ININVOICHeader_LT."No.",0,
+                                            EDIErrorCodesSetup_LT."Default Error Code",GETLASTERRORTEXT,'');
+        ININVOICHeader_LT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE ProcessInINVOIC@71512(VAR ININVOICHeader_PT@71501 : Record 5079475;FileImport_P@71500 : Boolean) : Boolean;
+    VAR
+      Text001_L@71502 : TextConst 'DEU=Für den IN INVOIC Beleg %1 konnte die Verarbeitung nicht abgeschlossen werden, da bei der Überprüfung Fehler aufgetreten sind.;ENU=IN INVOIC Document %1 could not be processed, because there are error in checking process.';
+      Text002_L@71504 : TextConst 'DEU=Keine Verarbeitung bei Datei Import erlaubt.;ENU=No Process on File Import.';
+      PurchaseHeader_LT@72300 : Record 38;
+      PurchaseHeader_LTT@71507 : TEMPORARY Record 38;
+      ININVOICLine_LTT@71505 : TEMPORARY Record 5079476;
+      EDIMgt_LC@71503 : Codeunit 5079459;
+      EDIPartnerMgt_LC@5079200 : Codeunit 5407709;
+    BEGIN
+      // neue Verarbeitung für IN INVOIC
+      // Prüfen, ob Beleg verarbeitet werden darf..
+      IF ININVOICHeader_PT."Document created" THEN
+        EXIT(FALSE);
+
+      IF NOT CheckININVOIC(ININVOICHeader_PT) THEN BEGIN
+        IF GUIALLOWED AND
+           NOT HideDialog_G
+        THEN BEGIN
+          MESSAGE(STRSUBSTNO(Text001_L,ININVOICHeader_PT."No."));
+        END;
+
+        EXIT(FALSE);
+      END;
+
+      //Prüfen, ob bei File-Import INVOIC automatisch verarbeitet werden darf
+      IF FileImport_P AND
+         NOT EDIPartnerMgt_LC.CheckEdiPartnerAdhocImport(DATABASE::"IN INVOIC Header",ININVOICHeader_PT."EDI Partner Code")
+      THEN BEGIN
+        IF GUIALLOWED AND
+           NOT HideDialog_G
+        THEN BEGIN
+          MESSAGE(Text002_L);
+        END;
+
+        EXIT(FALSE);
+      END;
+
+      PurchaseHeader_LTT.RESET;
+      PurchaseHeader_LTT.DELETEALL;
+
+      // 0. Komprimieren der IN INVOIC Zeilen
+      CompressInINVOICLine(ININVOICHeader_PT,ININVOICLine_LTT);
+
+      // 1. Verarbeiten der Zeilen zur EK-Rechnung
+      CreatePurchInvCrMFromININVOIC(ININVOICHeader_PT,ININVOICLine_LTT,PurchaseHeader_LTT);
+
+      // 2. Zu-/Abschläge hinzufügen ...
+      PurchaseHeader_LT.GET(PurchaseHeader_LTT."Document Type",PurchaseHeader_LTT."No.");
+      AddHeaderChargesToPurchInvCrM(ININVOICHeader_PT,PurchaseHeader_LT);
+
+      // 1.1. Belegerstellung abgeschlossen
+      // COMMIT;
+
+      // 2. Versuchen, erstellte EK-Belege freizugeben
+      ReleasePurchDocuments(ININVOICHeader_PT,PurchaseHeader_LTT);
+
+      // 3. Prüfen, ob EK-Belege zu verbuchen sind und evtl. verbuchen...
+      StartAutoPosting(ININVOICHeader_PT,PurchaseHeader_LTT);
+    END;
+
+    PROCEDURE CompressInINVOICLine@71514(VAR ININVOICHeader_PT@71500 : Record 5079475;VAR ININVOICLine_PT@71502 : TEMPORARY Record 5079476);
+    VAR
+      ININVOICLine_LT@71501 : Record 5079476;
+    BEGIN
+      // Komprimieren der IN INVOIC Zeilen
+      ININVOICLine_PT.RESET;
+      ININVOICLine_PT.DELETEALL;
+
+      ININVOICLine_LT.RESET;
+      ININVOICLine_LT.SETCURRENTKEY("Delivery Receipt No. (int.)","Item No. (internal)","Variant Code (internal)","Net Price (internal)","Purch. Rcpt. No. (int.)","Purch. Rcpt. Line No. (int.)");
+      ININVOICLine_LT.SETRANGE("Document No.",ININVOICHeader_PT."No.");
+      ININVOICLine_LT.SETRANGE("Ignore Line",FALSE); // beterna BL 30.07.2018
+      IF ININVOICLine_LT.FINDSET THEN BEGIN
+        REPEAT
+
+          ININVOICLine_PT.RESET;
+          ININVOICLine_PT.SETRANGE("Delivery Receipt No. (int.)",ININVOICLine_LT."Delivery Receipt No. (int.)");
+          ININVOICLine_PT.SETRANGE("Item No. (internal)",ININVOICLine_LT."Item No. (internal)");
+          ININVOICLine_PT.SETRANGE("Variant Code (internal)",ININVOICLine_LT."Variant Code (internal)");
+          ININVOICLine_PT.SETRANGE("Net Price (internal)",ININVOICLine_LT."Net Price (internal)");
+          ININVOICLine_PT.SETRANGE("Purch. Rcpt. No. (int.)",ININVOICLine_LT."Purch. Rcpt. No. (int.)");
+          ININVOICLine_PT.SETRANGE("Purch. Rcpt. Line No. (int.)",ININVOICLine_LT."Purch. Rcpt. Line No. (int.)");
+
+          IF ININVOICLine_LT."Invoiced Quantity (internal)" > 0 THEN
+            ININVOICLine_PT.SETFILTER("Invoiced Quantity (internal)",'>=%1',0)
+          ELSE
+            ININVOICLine_PT.SETFILTER("Invoiced Quantity (internal)",'<%1',0);
+
+          IF NOT ININVOICLine_PT.FINDFIRST THEN BEGIN
+            ININVOICLine_PT.INIT;
+            ININVOICLine_PT.TRANSFERFIELDS(ININVOICLine_LT);
+            ININVOICLine_PT.INSERT;
+          END ELSE BEGIN
+            ININVOICLine_PT."Invoiced Quantity (internal)" := ININVOICLine_PT."Invoiced Quantity (internal)" + ININVOICLine_LT."Invoiced Quantity (internal)";
+            ININVOICLine_PT.MODIFY;
+          END;
+
+        UNTIL ININVOICLine_LT.NEXT = 0;
+
+      END;
+    END;
+
+    PROCEDURE CreatePurchInvCrMFromININVOIC@71519(VAR ININVOICHeader_PT@1117300000 : Record 5079475;VAR ININVOICLine_PT@71500 : TEMPORARY Record 5079476;VAR PurchaseHeader_PT@71510 : Record 38) : Boolean;
+    VAR
+      PurchaseLine_LT@1117300002 : Record 39;
+      ININVOICLine_LT@1117300005 : Record 5079476;
+      PurchaseReceiptLine_LT@71505 : Record 121;
+      EAN_LT@71504 : Record 5079220;
+      Item_LT@71503 : Record 27;
+      PurchaseLineForChange_LT@71502 : Record 39;
+      PurchaseReceiptLineToInsert_LT@71501 : Record 121;
+      ININVOICHeader_LTT@72300 : TEMPORARY Record 5079475;
+      Window_L@71506 : Dialog;
+      QuantityBuffer_L@71509 : Decimal;
+      AvailQuantity_L@71508 : Decimal;
+      AmountBuffer_L@71507 : Decimal;
+      NextLineNo_L@1117300006 : Integer;
+      Index_L@1117300003 : Integer;
+      Count_L@1117300004 : Integer;
+      Text001_L@1117300008 : TextConst 'DEU=Errichte Beleg;ENU=Creating Document';
+    BEGIN
+      // BEDAV OL CZ 16.01.15
+      // Verarbeitung der IN INVOIC zu EK-Rechnung oder EK-Gutschrift
+      ININVOICHeader_PT.TESTFIELD("Document created",FALSE);
+
+      ININVOICHeader_PT."Amount all Doc. (int.)" := 0;
+      ININVOICHeader_PT."Amount Diff. all Doc. (int.)" := 0;
+      ININVOICHeader_PT."Amount Diff. % all Doc. (int.)" := 0;
+
+      // 0. Unterscheidung zwischen Consignment und nicht Consignment !!!
+      IF NOT ININVOICHeader_PT."Consignment Invoice (int.)" THEN BEGIN
+
+        // 1.1. Erstellen des EK-Rechnungs-/EK-Gutschriftskopf
+        CreatePurchHeaderFromININVOIC(ININVOICHeader_PT,PurchaseHeader_PT);
+
+        // 1.2. Erstellen der EK-Rechnungs/EK-Gutschriftszeilen
+        CASE PurchaseHeader_PT."Document Type" OF
+          PurchaseHeader_PT."Document Type"::Invoice:           CreatePurchInvLinesFromININVOIC(ININVOICHeader_PT,ININVOICLine_PT,PurchaseHeader_PT);
+          PurchaseHeader_PT."Document Type"::"Credit Memo": CreatePurchCrMemoLinesFromININVOIC(ININVOICHeader_PT,ININVOICLine_PT,PurchaseHeader_PT);
+        END;
+
+      END ELSE BEGIN
+
+        // 2. Erstellen der Konsignationsrechnung ....
+
+        // 2.1. EK-Rechnung erstellen
+        CreatePurchHeaderFromININVOIC(ININVOICHeader_PT,PurchaseHeader_PT);
+
+        // Es werden die getätigten Abverkäufe fakturiert ...
+        ININVOICLine_PT.RESET;
+        ININVOICLine_PT.SETRANGE("Document No.",ININVOICHeader_PT."No.");
+      //  ININVOICLine_PT.SETFILTER("Invoiced Quantity (internal)",'>%1',0);
+        IF ININVOICLine_PT.FINDFIRST THEN BEGIN
+          // 2.2. EK-Rechnungszeilen erstellen
+          CreatePurchLinesConsignmentFromININVOIC(ININVOICHeader_PT,ININVOICLine_PT,PurchaseHeader_PT);
+        END;
+
+      END;
+
+      ININVOICHeader_PT."Document created" := TRUE;
+      ININVOICHeader_PT."Document Creation Date" := WORKDATE;
+      ININVOICHeader_PT."Document Creation Time" := TIME;
+      ININVOICHeader_PT."Document Type" := PurchaseHeader_PT."Document Type";
+      ININVOICHeader_PT."Document No." := PurchaseHeader_PT."No.";
+      ININVOICHeader_PT.MODIFY;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CreatePurchHeaderFromININVOIC@71582(VAR ININVOICHeader_PT@71500 : Record 5079475;VAR PurchaseHeader_PT@71501 : Record 38);
+    VAR
+      PurchaseHeader_LT@71502 : Record 38;
+    BEGIN
+      // BEDAV OL CZ 19.01.15
+      // Erstellen des EK-Kopfes
+      PurchaseHeader_LT.INIT;
+
+      CASE TRUE OF
+        ININVOICHeader_PT."Create Purchase Invoice"  : PurchaseHeader_LT."Document Type" := PurchaseHeader_LT."Document Type"::Invoice;
+        ININVOICHeader_PT."Create Purchase Cr. Memo" : PurchaseHeader_LT."Document Type" := PurchaseHeader_LT."Document Type"::"Credit Memo";
+      END;
+
+      PurchaseHeader_LT."No." := '';
+      PurchaseHeader_LT.INSERT(TRUE);
+
+      PurchaseHeader_LT.VALIDATE("Buy-from Vendor No.",ININVOICHeader_PT."Buy-from Vendor No. (int.)");
+      IF NOT (ININVOICHeader_PT."Pay-to Vendor No. (int.)" IN ['',ININVOICHeader_PT."Buy-from Vendor No. (int.)"]) THEN
+        PurchaseHeader_LT.VALIDATE("Pay-to Vendor No.",ININVOICHeader_PT."Pay-to Vendor No. (int.)");
+
+      PurchaseHeader_LT.VALIDATE("Currency Code",ININVOICHeader_PT."Currency Code (internal)");
+
+      PurchaseHeader_LT.VALIDATE("Document Date",ININVOICHeader_PT."Invoice Date (internal)");
+      PurchaseHeader_LT.VALIDATE("Posting Date",ININVOICHeader_PT."Invoice Date (internal)");
+      PurchaseHeader_LT.VALIDATE("Currency Code",ININVOICHeader_PT."Currency Code (internal)");
+      CASE TRUE OF
+        ININVOICHeader_PT."Create Purchase Invoice"  : PurchaseHeader_LT."Vendor Invoice No." := ININVOICHeader_PT."Invoice No.";
+        ININVOICHeader_PT."Create Purchase Cr. Memo" : PurchaseHeader_LT."Vendor Cr. Memo No." := ININVOICHeader_PT."Invoice No.";
+      END;
+
+      // Verknüpfung merken
+      PurchaseHeader_LT."Source Type"    := DATABASE::"IN INVOIC Header";
+      PurchaseHeader_LT."Source Subtype" := 0;
+      PurchaseHeader_LT."Source No."     := ININVOICHeader_PT."No.";
+
+      PurchaseHeader_LT."OUT SLSRPT No. Consigment" := ININVOICHeader_PT."Referring Document No. (int.)";
+
+      PurchaseHeader_LT.MODIFY;
+
+      IF NOT PurchaseHeader_PT.GET(PurchaseHeader_LT."Document Type",PurchaseHeader_LT."No.") THEN BEGIN
+        PurchaseHeader_PT.INIT;
+        PurchaseHeader_PT.TRANSFERFIELDS(PurchaseHeader_LT);
+        PurchaseHeader_PT.INSERT;
+      END;
+    END;
+
+    PROCEDURE CreatePurchInvLinesFromININVOIC@71504(VAR ININVOICHeader_PT@71501 : Record 5079475;VAR ININVOICLine_PT@71500 : TEMPORARY Record 5079476;VAR PurchaseHeader_PT@71502 : Record 38);
+    VAR
+      EDIPartner_LT@71507 : Record 5407700;
+      PurchRcptLines_LT@71505 : Record 121;
+      PurchaseLine_LT@71506 : Record 39;
+      Currency_LT@72301 : Record 4;
+      GeneralLedgerSetup_LT@72302 : Record 98;
+      ININVOICCountDelRcptNo_LQ@71503 : Query 5407707;
+      PurchGetReceipt_LC@71504 : Codeunit 74;
+      LineAmount_L@72300 : Decimal;
+      RoundingPrecision_L@72303 : Decimal;
+    BEGIN
+      // Erstellt EK-Rechnungszeilen aus den IN INVOIC Zeilen
+
+      IF PurchaseHeader_PT."Currency Code" = '' THEN BEGIN
+        GeneralLedgerSetup_LT.GET;
+        RoundingPrecision_L := GeneralLedgerSetup_LT."Amount Rounding Precision";
+      END ELSE BEGIN
+        Currency_LT.GET(PurchaseHeader_PT."Currency Code");
+        RoundingPrecision_L := Currency_LT."Amount Rounding Precision";
+      END;
+
+      CASE TRUE OF
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice:
+          BEGIN
+            // Zuerst werden alle Lieferzeilen zu einer Lieferscheinnummer in die Rechnung gezogen..
+            CLEAR(ININVOICCountDelRcptNo_LQ);
+            ININVOICCountDelRcptNo_LQ.SETFILTER(DocumentNo,ININVOICHeader_PT."No.");
+            ININVOICCountDelRcptNo_LQ.OPEN;
+
+            EDIPartner_LT.GET(ININVOICHeader_PT."EDI Partner Code");
+
+            WHILE ININVOICCountDelRcptNo_LQ.READ DO BEGIN
+              IF ININVOICHeader_PT."Location Code" = '' THEN
+                ININVOICHeader_PT."Location Code" := ININVOICCountDelRcptNo_LQ.LocationCode;
+
+              // 1. Alle Lieferzeilen in die Rechnung ziehen
+
+              PurchRcptLines_LT.RESET;
+              PurchRcptLines_LT.SETRANGE("Document No.",ININVOICCountDelRcptNo_LQ.RcptNo);
+              PurchRcptLines_LT.SETRANGE("Pay-to Vendor No.",PurchaseHeader_PT."Pay-to Vendor No.");
+              PurchRcptLines_LT.SETRANGE("Currency Code",PurchaseHeader_PT."Currency Code");
+              PurchRcptLines_LT.SETRANGE("Vendor Shipment No.",ININVOICCountDelRcptNo_LQ.DeliveryReceiptNo);
+              IF PurchRcptLines_LT.FINDSET THEN BEGIN
+                PurchGetReceipt_LC.SetPurchHeader(PurchaseHeader_PT);
+                PurchGetReceipt_LC.CreateInvLines(PurchRcptLines_LT);
+              END;
+
+              // 2. Durchlaufen der komprimierten IN INVOIC Lines
+              //    Filtern auf "Purch. Rcpt. No. (int.)" <> ''
+              //    Filtern auf "Purch. Rcpt. Line No. (int.)" <> 0
+              //    Eintragen der Rechnungsmengen aus IN INVOIC + Differenzbeträge..
+
+              ININVOICLine_PT.RESET;
+              ININVOICLine_PT.SETRANGE("Document No.",ININVOICHeader_PT."No.");
+              ININVOICLine_PT.SETRANGE("Purch. Rcpt. No. (int.)",ININVOICCountDelRcptNo_LQ.RcptNo);
+              ININVOICLine_PT.SETFILTER("Purch. Rcpt. Line No. (int.)",'<>%1',0);
+              ININVOICLine_PT.SETRANGE("Ignore Line",FALSE); // beterna BL 30.07.2018
+              IF ININVOICLine_PT.FINDSET THEN BEGIN
+                REPEAT
+                  PurchaseLine_LT.RESET;
+                  PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+                  PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+                  PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+                  PurchaseLine_LT.SETRANGE("No.",ININVOICLine_PT."Item No. (internal)");
+                  PurchaseLine_LT.SETRANGE("Variant Code",ININVOICLine_PT."Variant Code (internal)");
+                  PurchaseLine_LT.SETRANGE("Receipt No.",ININVOICLine_PT."Purch. Rcpt. No. (int.)");
+                  PurchaseLine_LT.SETRANGE("Receipt Line No.",ININVOICLine_PT."Purch. Rcpt. Line No. (int.)");
+                  IF PurchaseLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                    PurchaseLine_LT."IN INVOICE Qty." := ININVOICLine_PT."Invoiced Quantity (internal)";
+                    PurchaseLine_LT."IN INVOICE Direct Unit Cost" := ININVOICLine_PT."Net Price (internal)";
+                    PurchaseLine_LT."IN INVOICE Line Discount %" := ININVOICLine_PT."Sum Line Discount %";
+
+                    IF EDIPartner_LT."IN INVOIC Use Direct Unit Cost" THEN BEGIN
+                      PurchaseLine_LT.VALIDATE("Direct Unit Cost",ININVOICLine_PT."Net Price (internal)");
+                      PurchaseLine_LT.VALIDATE("Line Discount %",ININVOICLine_PT."Sum Line Discount %");
+
+                      // Nur den anteilig vorh. Zeilenbetrag übertragen
+                      IF ININVOICLine_PT."Purchase Amount (int.)" <> 0 THEN BEGIN
+                        IF ININVOICLine_PT."Invoiced Quantity (internal)" <> 0 THEN BEGIN
+                          LineAmount_L := (PurchaseLine_LT.Quantity / ININVOICLine_PT."Invoiced Quantity (internal)") * (ININVOICLine_PT."Purchase Amount (int.)" * (1- (ININVOICLine_PT."Sum Line Discount %"/100)));
+                          LineAmount_L := ROUND(LineAmount_L,RoundingPrecision_L);
+                          PurchaseLine_LT.VALIDATE("Line Amount",LineAmount_L);
+                        END ELSE
+                          PurchaseLine_LT.VALIDATE("Line Amount",0);
+                      END;
+
+                    END;
+
+                    PurchaseLine_LT.UpdateININVOICEAmount_FN;
+                    PurchaseLine_LT.MODIFY;
+                  END;
+                UNTIL ININVOICLine_PT.NEXT = 0;
+              END;
+
+            END;
+          END;
+      END;
+
+      PurchaseHeader_PT.CALCFIELDS("Amount Including VAT");
+      CASE TRUE OF
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice:       ININVOICHeader_PT."Amount all Doc. (int.)" := ININVOICHeader_PT."Amount all Doc. (int.)" + PurchaseHeader_PT."Amount Including VAT";
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo": ININVOICHeader_PT."Amount all Doc. (int.)" := ININVOICHeader_PT."Amount all Doc. (int.)" - PurchaseHeader_PT."Amount Including VAT";
+      END;
+
+      ININVOICHeader_PT."Amount Diff. all Doc. (int.)"   := ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)";
+      ININVOICHeader_PT."Amount Diff. % all Doc. (int.)" := ABS(ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)") / ABS(ININVOICHeader_PT."Amount all Doc. (int.)") * 100;
+    END;
+
+    PROCEDURE CreatePurchCrMemoLinesFromININVOIC@72307(VAR ININVOICHeader_PT@71501 : Record 5079475;VAR ININVOICLine_PT@71500 : TEMPORARY Record 5079476;VAR PurchaseHeader_PT@71502 : Record 38);
+    VAR
+      EDIPartner_LT@71507 : Record 5407700;
+      ReturnShipmentLine_LT@71505 : Record 6651;
+      PurchaseLine_LT@71506 : Record 39;
+      Currency_LT@72301 : Record 4;
+      GeneralLedgerSetup_LT@72302 : Record 98;
+      ININVOICCountRetShipNo_LQ@71503 : Query 5407708;
+      PurchGetReturnShipments_LC@71504 : Codeunit 6648;
+      LineAmount_L@72300 : Decimal;
+      RoundingPrecision_L@72303 : Decimal;
+    BEGIN
+      // Erstellt EK-Gutschriftszeilen aus den IN INVOIC Zeilen
+
+      IF PurchaseHeader_PT."Currency Code" = '' THEN BEGIN
+        GeneralLedgerSetup_LT.GET;
+        RoundingPrecision_L := GeneralLedgerSetup_LT."Amount Rounding Precision";
+      END ELSE BEGIN
+        Currency_LT.GET(PurchaseHeader_PT."Currency Code");
+        RoundingPrecision_L := Currency_LT."Amount Rounding Precision";
+      END;
+
+      CASE TRUE OF
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo":
+          BEGIN
+            // Zuerst werden alle Lieferzeilen zu einer Lieferscheinnummer in die Rechnung gezogen..
+
+            CLEAR(ININVOICCountRetShipNo_LQ);
+            ININVOICCountRetShipNo_LQ.SETFILTER(DocumentNo,ININVOICHeader_PT."No.");
+            ININVOICCountRetShipNo_LQ.OPEN;
+
+            EDIPartner_LT.GET(ININVOICHeader_PT."EDI Partner Code");
+
+            WHILE ININVOICCountRetShipNo_LQ.READ DO BEGIN
+              IF ININVOICHeader_PT."Location Code" = '' THEN
+                ININVOICHeader_PT."Location Code" := ININVOICCountRetShipNo_LQ.LocationCode;
+
+              // 1. Alle Lieferzeilen in die Rechnung ziehen
+
+              ReturnShipmentLine_LT.RESET;
+              ReturnShipmentLine_LT.SETRANGE("Document No.",ININVOICCountRetShipNo_LQ.RcptNo);
+              ReturnShipmentLine_LT.SETRANGE("Pay-to Vendor No.",PurchaseHeader_PT."Pay-to Vendor No.");
+              ReturnShipmentLine_LT.SETRANGE("Currency Code",PurchaseHeader_PT."Currency Code");
+              // !! ReturnShipmentLine_LT.SETRANGE("Vendor Shipment No.",ININVOICCountRetShipNo_LQ.DeliveryReceiptNo);
+              IF ReturnShipmentLine_LT.FINDSET THEN BEGIN
+                PurchGetReturnShipments_LC.SetPurchHeader(PurchaseHeader_PT);
+                PurchGetReturnShipments_LC.CreateInvLines(ReturnShipmentLine_LT);
+              END;
+
+              // 2. Durchlaufen der komprimierten IN INVOIC Lines
+              //    Filtern auf "Purch. Rcpt. No. (int.)" <> ''
+              //    Filtern auf "Purch. Rcpt. Line No. (int.)" <> 0
+              //    Eintragen der Rechnungsmengen aus IN INVOIC + Differenzbeträge..
+
+              ININVOICLine_PT.RESET;
+              ININVOICLine_PT.SETRANGE("Document No.",ININVOICHeader_PT."No.");
+              ININVOICLine_PT.SETRANGE("Purch. Rcpt. No. (int.)",ININVOICCountRetShipNo_LQ.RcptNo);
+              ININVOICLine_PT.SETFILTER("Purch. Rcpt. Line No. (int.)",'<>%1',0);
+              ININVOICLine_PT.SETRANGE("Ignore Line",TRUE); // beterna BL 30.07.2018
+              IF ININVOICLine_PT.FINDSET THEN BEGIN
+                REPEAT
+                  PurchaseLine_LT.RESET;
+                  PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+                  PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+                  PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+                  PurchaseLine_LT.SETRANGE("No.",ININVOICLine_PT."Item No. (internal)");
+                  PurchaseLine_LT.SETRANGE("Variant Code",ININVOICLine_PT."Variant Code (internal)");
+                  PurchaseLine_LT.SETRANGE("Receipt No.",ININVOICLine_PT."Purch. Rcpt. No. (int.)");
+                  PurchaseLine_LT.SETRANGE("Receipt Line No.",ININVOICLine_PT."Purch. Rcpt. Line No. (int.)");
+                  IF PurchaseLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                    PurchaseLine_LT."IN INVOICE Qty." := ININVOICLine_PT."Invoiced Quantity (internal)";
+                    PurchaseLine_LT."IN INVOICE Direct Unit Cost" := ININVOICLine_PT."Net Price (internal)";
+                    PurchaseLine_LT."IN INVOICE Line Discount %" := ININVOICLine_PT."Sum Line Discount %";
+
+                    IF EDIPartner_LT."IN INVOIC Use Direct Unit Cost" THEN BEGIN
+                      PurchaseLine_LT.VALIDATE("Direct Unit Cost",ININVOICLine_PT."Net Price (internal)");
+                      PurchaseLine_LT.VALIDATE("Line Discount %",ININVOICLine_PT."Sum Line Discount %");
+
+                      // Nur den anteilig vorh. Zeilenbetrag übertragen
+                      IF ININVOICLine_PT."Purchase Amount (int.)" <> 0 THEN BEGIN
+                        IF ININVOICLine_PT."Invoiced Quantity (internal)" <> 0 THEN BEGIN
+                          LineAmount_L := (PurchaseLine_LT.Quantity / ININVOICLine_PT."Invoiced Quantity (internal)") * (ININVOICLine_PT."Purchase Amount (int.)" * (1- (ININVOICLine_PT."Sum Line Discount %"/100)));
+                          LineAmount_L := ROUND(LineAmount_L,RoundingPrecision_L);
+                          PurchaseLine_LT.VALIDATE("Line Amount",LineAmount_L);
+                        END ELSE
+                          PurchaseLine_LT.VALIDATE("Line Amount",0);
+                      END;
+
+                    END;
+
+                    PurchaseLine_LT.UpdateININVOICEAmount_FN;
+                    PurchaseLine_LT.MODIFY;
+                  END;
+                UNTIL ININVOICLine_PT.NEXT = 0;
+              END;
+
+            END;
+          END;
+
+      END;
+
+      PurchaseHeader_PT.CALCFIELDS("Amount Including VAT");
+      CASE TRUE OF
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice:       ININVOICHeader_PT."Amount all Doc. (int.)" := ININVOICHeader_PT."Amount all Doc. (int.)" + PurchaseHeader_PT."Amount Including VAT";
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo": ININVOICHeader_PT."Amount all Doc. (int.)" := ININVOICHeader_PT."Amount all Doc. (int.)" - PurchaseHeader_PT."Amount Including VAT";
+      END;
+
+      ININVOICHeader_PT."Amount Diff. all Doc. (int.)"   := ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)";
+      ININVOICHeader_PT."Amount Diff. % all Doc. (int.)" := ABS(ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)") / ABS(ININVOICHeader_PT."Amount all Doc. (int.)") * 100;
+    END;
+
+    PROCEDURE CreatePurchLinesConsignmentFromININVOIC@72302(VAR ININVOICHeader_PT@72302 : Record 5079475;VAR ININVOICLine_PT@72301 : TEMPORARY Record 5079476;VAR PurchaseHeader_PT@72300 : Record 38);
+    VAR
+      PurchaseHeader_LT@72310 : Record 38;
+      PurchaseLine_LT@72305 : Record 39;
+      EDIExportEntry_LT@72304 : Record 5407709;
+      EDIPartner_LT@72306 : Record 5407700;
+      Currency_LT@72307 : Record 4;
+      GeneralLedgerSetup_LT@72314 : Record 98;
+      ConsignmentMgt_LC@72303 : Codeunit 5407705;
+      LineAmount_L@72308 : Decimal;
+      QtyBuffer_L@72309 : Decimal;
+      PayableAmount_L@72311 : Decimal;
+      ININVOICELineDiscountAmount_L@72312 : Decimal;
+      ININVOICELineAmount_L@72313 : Decimal;
+      RoundingPrecision_L@72315 : Decimal;
+      TempBuffer_L@72316 : Decimal;
+    BEGIN
+      // KONSI BEDAV MR CZ 21.09.2015
+      // Erstellt eine Konsignationsabrechnung für die IN INVOIC
+      EDIPartner_LT.GET(ININVOICHeader_PT."EDI Partner Code");
+
+      IF PurchaseHeader_PT."Currency Code" = '' THEN BEGIN
+        GeneralLedgerSetup_LT.GET;
+        RoundingPrecision_L := GeneralLedgerSetup_LT."Amount Rounding Precision";
+      END ELSE BEGIN
+        Currency_LT.GET(PurchaseHeader_PT."Currency Code");
+        RoundingPrecision_L := Currency_LT."Amount Rounding Precision";
+      END;
+
+      EDIExportEntry_LT.RESET;
+      EDIExportEntry_LT.SETRANGE("Vendor No.",PurchaseHeader_PT."Buy-from Vendor No.");
+      EDIExportEntry_LT.SETRANGE("OUT Document No.",ININVOICHeader_PT."Referring Document No. (int.)");
+      EDIExportEntry_LT.SETRANGE("OUT Document Exported",TRUE);
+      EDIExportEntry_LT.SETRANGE(Invoiced,FALSE);
+
+      // Erstellt aus geb. EK-Lieferzeilen / EK-Rücklieferzeilen Rechnungszeilen
+      CLEAR(ConsignmentMgt_LC);
+      ConsignmentMgt_LC.StartCreatePurchInvFromOutSlsrptEntry(PurchaseHeader_PT,EDIExportEntry_LT,FALSE,FALSE);
+
+      // ININVOICLine_PT.RESET;
+      ININVOICLine_PT.SETRANGE("Document No.",ININVOICHeader_PT."No.");
+      ININVOICLine_PT.SETRANGE("Ignore Line",FALSE); // beterna BL 30.07.2018
+      IF ININVOICLine_PT.FINDSET THEN BEGIN
+        REPEAT
+          QtyBuffer_L := ININVOICLine_PT."Invoiced Quantity (internal)";
+
+          IF SetFilterForPurchLine(PurchaseHeader_PT,PurchaseLine_LT,ININVOICLine_PT,QtyBuffer_L) THEN BEGIN
+
+            IF PurchaseLine_LT.FINDSET THEN BEGIN
+              REPEAT
+
+                IF ININVOICLine_PT."Invoiced Quantity (internal)" > 0 THEN BEGIN
+                  IF (QtyBuffer_L - PurchaseLine_LT.Quantity >= 0) AND
+                     (PurchaseLine_LT.Quantity > PurchaseLine_LT."IN INVOICE Qty.")
+                  THEN BEGIN
+                    PurchaseLine_LT."IN INVOICE Qty." := PurchaseLine_LT."IN INVOICE Qty." + PurchaseLine_LT.Quantity;
+                    PurchaseLine_LT."IN INVOICE Direct Unit Cost" := ININVOICLine_PT."Net Price (internal)";
+                    PurchaseLine_LT."IN INVOICE Line Discount %" := ININVOICLine_PT."Sum Line Discount %";
+                    QtyBuffer_L := QtyBuffer_L - PurchaseLine_LT.Quantity;
+                  END;
+                END ELSE BEGIN
+                  IF (QtyBuffer_L - PurchaseLine_LT.Quantity <= 0) AND
+                     (PurchaseLine_LT.Quantity < PurchaseLine_LT."IN INVOICE Qty.")
+                  THEN BEGIN
+                    PurchaseLine_LT."IN INVOICE Qty." := PurchaseLine_LT."IN INVOICE Qty." +  PurchaseLine_LT.Quantity;
+                    PurchaseLine_LT."IN INVOICE Direct Unit Cost" := ININVOICLine_PT."Net Price (internal)";
+                    PurchaseLine_LT."IN INVOICE Line Discount %" := ININVOICLine_PT."Sum Line Discount %";
+                    QtyBuffer_L := QtyBuffer_L - PurchaseLine_LT.Quantity;
+                  END;
+
+                END;
+
+                IF EDIPartner_LT."IN INVOIC Use Direct Unit Cost" THEN BEGIN
+                  PurchaseLine_LT.VALIDATE("Direct Unit Cost",ININVOICLine_PT."Net Price (internal)");
+                  PurchaseLine_LT.VALIDATE("Line Discount %",ININVOICLine_PT."Sum Line Discount %");
+
+                  // Nur den anteilig vorh. Zeilenbetrag übertragen
+                  IF ININVOICLine_PT."Purchase Amount (int.)" <> 0 THEN BEGIN
+                    IF ININVOICLine_PT."Invoiced Quantity (internal)" <> 0 THEN BEGIN
+                      LineAmount_L := (PurchaseLine_LT.Quantity / ININVOICLine_PT."Invoiced Quantity (internal)") * (ININVOICLine_PT."Purchase Amount (int.)" * (1- (ININVOICLine_PT."Sum Line Discount %"/100)));
+                      LineAmount_L := ROUND(LineAmount_L,RoundingPrecision_L);
+                      PurchaseLine_LT.VALIDATE("Line Amount",LineAmount_L);
+                    END ELSE
+                      PurchaseLine_LT.VALIDATE("Line Amount",0);
+                  END;
+
+                END;
+
+                PurchaseLine_LT.UpdateININVOICEAmount_FN;
+                PurchaseLine_LT.MODIFY;
+              UNTIL PurchaseLine_LT.NEXT = 0;
+
+            END;
+
+          END;
+
+
+          // IN INVOICE Beträge ausrechnen...
+          ININVOICELineAmount_L := ROUND(ININVOICLine_PT."Invoiced Quantity (internal)" * ININVOICLine_PT."Net Price (internal)",RoundingPrecision_L);
+          ININVOICELineDiscountAmount_L := ROUND(ININVOICELineAmount_L * ININVOICLine_PT."Sum Line Discount %" / 100, RoundingPrecision_L);
+          PayableAmount_L := PayableAmount_L +  ININVOICELineAmount_L - ININVOICELineDiscountAmount_L;
+
+        UNTIL ININVOICLine_PT.NEXT = 0;
+      END;
+
+
+      PurchaseHeader_PT.CALCFIELDS("Amount Including VAT");
+      ININVOICHeader_PT."Amount all Doc. (int.)" := PurchaseHeader_PT."Amount Including VAT";
+
+      ININVOICHeader_PT."Amount Diff. all Doc. (int.)"   := ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)";
+      ININVOICHeader_PT."Amount Diff. % all Doc. (int.)" := ABS(ININVOICHeader_PT."Payable Amount (int.)" - ININVOICHeader_PT."Amount all Doc. (int.)") / ABS(ININVOICHeader_PT."Amount all Doc. (int.)") * 100;
+
+      PurchaseHeader_LT.GET(PurchaseHeader_PT."Document Type",PurchaseHeader_PT."No.");
+      PurchaseHeader_LT."Check Total (Document)" := ININVOICHeader_PT."Payable Amount (int.)";
+      PurchaseHeader_LT.MODIFY;
+    END;
+
+    PROCEDURE SetFilterForPurchLine@72303(VAR PurchaseHeader_PT@72303 : Record 38;VAR PurchaseLine_PT@72300 : Record 39;VAR ININVOICLine_PT@72301 : Record 5079476;VAR QtyBuffer_P@72302 : Decimal) : Boolean;
+    VAR
+      Item_LT@72304 : Record 27;
+      ItemVariant_LT@72305 : Record 5401;
+    BEGIN
+      // KONSI BEDAV MR CZ 28.09.15
+
+
+      // 1. Mit Artikelnr., Variante + gar. EK-Preis suchen
+      PurchaseLine_PT.RESET;
+      PurchaseLine_PT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_PT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_PT.SETRANGE(Type,PurchaseLine_PT.Type::Item);
+      PurchaseLine_PT.SETRANGE("No.",ININVOICLine_PT."Item No. (internal)");
+      PurchaseLine_PT.SETRANGE("Variant Code",ININVOICLine_PT."Variant Code (internal)");
+      PurchaseLine_PT.SETRANGE("Direct Unit Cost",ININVOICLine_PT."Net Price (internal)");
+      IF ININVOICLine_PT."Invoiced Quantity (internal)" > 0 THEN
+        PurchaseLine_PT.SETFILTER(Quantity,'>%1',0)
+      ELSE
+        PurchaseLine_PT.SETFILTER(Quantity,'<%1',0);
+
+      IF NOT PurchaseLine_PT.ISEMPTY THEN
+        EXIT(TRUE);
+
+      // 2. Mit Artikelnr., Variante suchen
+      PurchaseLine_PT.RESET;
+      PurchaseLine_PT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_PT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_PT.SETRANGE(Type,PurchaseLine_PT.Type::Item);
+      PurchaseLine_PT.SETRANGE("No.",ININVOICLine_PT."Item No. (internal)");
+      PurchaseLine_PT.SETRANGE("Variant Code",ININVOICLine_PT."Variant Code (internal)");
+      IF ININVOICLine_PT."Invoiced Quantity (internal)" > 0 THEN
+        PurchaseLine_PT.SETFILTER(Quantity,'>%1',0)
+      ELSE
+        PurchaseLine_PT.SETFILTER(Quantity,'<%1',0);
+
+      IF NOT PurchaseLine_PT.ISEMPTY THEN
+        EXIT(TRUE);
+
+      // 3. Mit Sachkonto, Kred. Artikelnr., GG, Größe, Farbe + gar. EK-Preis suchen
+      Item_LT.GET(ININVOICLine_PT."Item No. (internal)");
+      ItemVariant_LT.GET(ININVOICLine_PT."Item No. (internal)",ININVOICLine_PT."Variant Code (internal)");
+
+      PurchaseLine_PT.RESET;
+      PurchaseLine_PT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_PT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_PT.SETRANGE(Type,PurchaseLine_PT.Type::"G/L Account");
+      PurchaseLine_PT.SETRANGE("Vendor Item No.",Item_LT."Vendor Item No.");
+      PurchaseLine_PT.SETRANGE("Size Run",ItemVariant_LT."Size Run");
+      PurchaseLine_PT.SETRANGE(Size,ItemVariant_LT.Size);
+      PurchaseLine_PT.SETRANGE(Colour,ItemVariant_LT.Colour);
+      PurchaseLine_PT.SETRANGE("Direct Unit Cost",ININVOICLine_PT."Net Price (internal)");
+      IF ININVOICLine_PT."Invoiced Quantity (internal)" > 0 THEN
+        PurchaseLine_PT.SETFILTER(Quantity,'>%1',0)
+      ELSE
+        PurchaseLine_PT.SETFILTER(Quantity,'<%1',0);
+
+      IF NOT PurchaseLine_PT.ISEMPTY THEN
+        EXIT(TRUE);
+
+      // 4. Mit Sachkonto, Kred. Artikelnr., GG, Größe, Farbe suchen
+      PurchaseLine_PT.RESET;
+      PurchaseLine_PT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_PT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_PT.SETRANGE(Type,PurchaseLine_PT.Type::"G/L Account");
+      PurchaseLine_PT.SETRANGE("Vendor Item No.",Item_LT."Vendor Item No.");
+      PurchaseLine_PT.SETRANGE("Size Run",ItemVariant_LT."Size Run");
+      PurchaseLine_PT.SETRANGE(Size,ItemVariant_LT.Size);
+      PurchaseLine_PT.SETRANGE(Colour,ItemVariant_LT.Colour);
+      IF ININVOICLine_PT."Invoiced Quantity (internal)" > 0 THEN
+        PurchaseLine_PT.SETFILTER(Quantity,'>%1',0)
+      ELSE
+        PurchaseLine_PT.SETFILTER(Quantity,'<%1',0);
+
+      IF NOT PurchaseLine_PT.ISEMPTY THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE ReleasePurchDocuments@71515(VAR ININVOICHeader_PT@71503 : Record 5079475;VAR PurchaseHeader_PT@71500 : Record 38);
+    VAR
+      PurchaseHeader_LT@71501 : Record 38;
+      ReleasePurchaseDocument_LC@71502 : Codeunit 415;
+    BEGIN
+      // BEDAV OL CZ 19.01.15
+      PurchaseHeader_PT.RESET;
+      IF PurchaseHeader_PT.FINDSET THEN BEGIN
+        REPEAT
+
+          PurchaseHeader_LT.RESET;
+          PurchaseHeader_LT.GET(PurchaseHeader_PT."Document Type",PurchaseHeader_PT."No.");
+
+          IF PurchaseHeader_LT."Check Total (Document)" = 0 THEN
+            PurchaseHeader_LT."Check Total (Document)" := ININVOICHeader_PT."Payable Amount (int.)";
+
+          PurchaseHeader_LT.MODIFY;
+          PurchaseHeader_LT.SETRECFILTER;
+
+          CLEAR(ReleasePurchaseDocument_LC);
+          ReleasePurchaseDocument_LC.PerformManualRelease(PurchaseHeader_LT);
+
+        UNTIL PurchaseHeader_PT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE "###Default###"@71501();
+    BEGIN
+    END;
+
+    PROCEDURE AddHeaderChargesToPurchInvCrM@72300(VAR ININVOICHeader_PT@1117300000 : Record 5079475;VAR PurchaseHeader_PT@72300 : Record 38);
+    VAR
+      EDISetup_LT@1117300002 : Record 5079440;
+    BEGIN
+      // BEDAV MR CZ 23.09.15 ...
+
+      PurchaseHeader_PT."Freight Charge" := ININVOICHeader_PT."Charge Amount 1 (internal)" +
+                                            ININVOICHeader_PT."Charge Amount 2 (internal)" +
+                                            ININVOICHeader_PT."Charge Amount 3 (internal)";
+
+      // ... BEDAV MR CZ 23.09.15
+    END;
+
+    PROCEDURE AddItemChargeLineToPurchInvCrM@72304(ININVOICHeader_PT@72300 : Record 5079475;ChargeAmount_P@1117300004 : Decimal;VAR PurchaseHeader_PT@1117300001 : Record 38;ItemChargeCode_P@1117300002 : Code[20]);
+    VAR
+      PurchaseLine_LT@1117300003 : Record 39;
+      NextLineNo_L@1117300005 : Integer;
+    BEGIN
+      // MR CZ 20.07.15
+      IF ChargeAmount_P = 0 THEN
+        EXIT;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      IF PurchaseLine_LT.FINDLAST THEN
+        NextLineNo_L := PurchaseLine_LT."Line No." + 10000
+      ELSE
+        NextLineNo_L := 10000;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.INIT;
+      PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";
+      PurchaseLine_LT."Document No." := PurchaseHeader_PT."No.";
+      PurchaseLine_LT."Line No." := NextLineNo_L;
+      PurchaseLine_LT.INSERT(TRUE);
+      PurchaseLine_LT.VALIDATE(Type,PurchaseLine_LT.Type::"Charge (Item)");
+      PurchaseLine_LT.VALIDATE("No.",ItemChargeCode_P);
+      PurchaseLine_LT.VALIDATE(Quantity,1);
+      PurchaseLine_LT.VALIDATE("Direct Unit Cost",ChargeAmount_P);
+      PurchaseLine_LT.VALIDATE("Location Code",ININVOICHeader_PT."Location Code");
+      PurchaseLine_LT.MODIFY;
+
+      // beterna CLI 09.08.19...
+      // PurchaseLine_LT.DontOpenItemChargePage_FN(TRUE);
+      PurchaseHeader_PT."Do not open Item Charge Page" := TRUE;
+      PurchaseHeader_PT.MODIFY;
+      // ...beterna CLI 09.08.19
+      PurchaseLine_LT.ShowItemChargeAssgnt();
+
+      StartSuggestAssgnt(PurchaseLine_LT,PurchaseLine_LT.Quantity,PurchaseLine_LT."Line Amount",1);
+    END;
+
+    PROCEDURE StartSuggestAssgnt@5079203(PurchaseLine_PT@72303 : Record 39;TotalQtyToAssign_P@72302 : Decimal;TotalAmtToAssign_P@72301 : Decimal;Selection_P@72300 : Integer);
+    VAR
+      ItemChargeAssgntPurch_LC@72304 : Codeunit 5805;
+    BEGIN
+      // MR CZ 20.07.15
+      // Fkt. wurde aus Codeunit 5805 kopiert
+
+      // PurchLine2        = Zu-/Abschlagszeile die gerade erstellt wurde
+      // TotalQtyToAssign  = Menge die zu verteilen ist auf die EK-Rechnungszeilen
+      // TotalAmtToAssign  = Gesamtbetrag der zu verteilen ist
+      // Selection         = entsprechend ausgewählte Methode, (&Zu gleichen Teilen,&Betrag)
+
+      PurchaseLine_PT.TESTFIELD(Type,PurchaseLine_PT.Type::"Charge (Item)");
+
+      CLEAR(ItemChargeAssgntPurch_LC);
+      ItemChargeAssgntPurch_LC.SuggestAssgnt2(PurchaseLine_PT,TotalQtyToAssign_P,TotalAmtToAssign_P,Selection_P);
+    END;
+
+    PROCEDURE StartAutoPosting@5079202(ININVOICHeader_PT@72302 : Record 5079475;VAR PurchaseHeader_PT@72300 : Record 38);
+    VAR
+      EDIPartner_LT@72301 : Record 5407700;
+      PurchaseHeader_LT@72304 : Record 38;
+      PurchPost_LC@72305 : Codeunit 90;
+      PercDiff_L@72307 : Decimal;
+    BEGIN
+      // MR CZ 21.07.15
+      EDIPartner_LT.GET(ININVOICHeader_PT."EDI Partner Code");
+      IF NOT EDIPartner_LT."IN INVOIC Post Inv./Cr. Memo" THEN
+        EXIT;
+
+      // ! EXIT;
+
+      PurchaseHeader_PT.RESET;
+      IF PurchaseHeader_PT.FINDSET THEN BEGIN
+        REPEAT
+          PurchaseHeader_LT.GET(PurchaseHeader_PT."Document Type",PurchaseHeader_PT."No.");
+
+          // Prüfen ob es Rechnungsdifferenzen gibt ...
+          IF PurchaseHeader_LT."Invoice Amount Difference" = 0 THEN BEGIN
+            CLEAR(PurchPost_LC);
+            PurchaseHeader_LT.Invoice := TRUE;
+            PurchPost_LC.RUN(PurchaseHeader_LT);
+          END;
+
+        UNTIL PurchaseHeader_PT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SetHideDialog@5079201(HideDialog_P@71501 : Boolean);
+    BEGIN
+      HideDialog_G := HideDialog_P;
+    END;
+
+    PROCEDURE OpenDocuments@72305(ININVOICHeader_PT@5079200 : Record 5079475;DocType_P@5079203 : Integer);
+    VAR
+      PurchaseHeader_LT@72302 : Record 38;
+      FashionPurchaseInvoice_LP@5079201 : Page 5079391;
+      PurchaseList_LP@72301 : Page 53;
+      PurchaseCreditMemo_LP@5079202 : Page 52;
+    BEGIN
+      PurchaseHeader_LT.RESET;
+      PurchaseHeader_LT.SETRANGE(PurchaseHeader_LT."Document Type",DocType_P);
+      PurchaseHeader_LT.SETRANGE("Source Type",DATABASE::"IN INVOIC Header");
+      PurchaseHeader_LT.SETRANGE("Source No.",ININVOICHeader_PT."No.");
+      PurchaseHeader_LT.SETRANGE("Buy-from Vendor No.",ININVOICHeader_PT."Buy-from Vendor No. (int.)");
+
+
+      IF ININVOICHeader_PT."Create Purchase Invoice" THEN BEGIN
+        PurchaseHeader_LT.SETRANGE("Vendor Invoice No.",ININVOICHeader_PT."Invoice No.");
+        IF NOT PurchaseHeader_LT.ISEMPTY THEN BEGIN
+          FashionPurchaseInvoice_LP.SETTABLEVIEW(PurchaseHeader_LT);
+          FashionPurchaseInvoice_LP.RUN;
+          EXIT;
+        END;
+      END;
+
+      IF ININVOICHeader_PT."Create Purchase Cr. Memo" THEN BEGIN
+        PurchaseHeader_LT.SETRANGE("Vendor Cr. Memo No.",ININVOICHeader_PT."Invoice No.");
+        IF NOT PurchaseHeader_LT.ISEMPTY THEN BEGIN
+          PurchaseCreditMemo_LP.SETTABLEVIEW(PurchaseHeader_LT);
+          PurchaseCreditMemo_LP.RUN;
+          EXIT;
+        END;
+      END;
+
+      PurchaseList_LP.SETTABLEVIEW(PurchaseHeader_LT);
+      PurchaseList_LP.RUN;
+    END;
+
+    LOCAL PROCEDURE "###MISC###"@5079208();
+    BEGIN
+    END;
+
+    PROCEDURE SetIgnoreLine@71000(VAR ININVOICLine_PT@71000 : Record 5079476;SetIgnore_P@71001 : Boolean);
+    VAR
+      ININVOICHeader_LT@5079200 : Record 5079475;
+    BEGIN
+      //beterna BL 10.05.2017
+      IF ININVOICLine_PT.FINDSET(TRUE,FALSE) THEN BEGIN
+        IF ININVOICHeader_LT."No." <> ININVOICLine_PT."Document No." THEN BEGIN
+          ININVOICHeader_LT.GET(ININVOICLine_PT."Document No.");
+          ININVOICHeader_LT.TESTFIELD("Document created",FALSE);
+        END;
+
+        REPEAT
+          ININVOICLine_PT."Ignore Line" := SetIgnore_P;
+          ININVOICLine_PT.MODIFY;
+        UNTIL ININVOICLine_PT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE UpdateEAN@71002(VAR ININVOICLine_PT@5079202 : Record 5079476);
+    VAR
+      ININVOICHeader_LT@5079200 : Record 5079475;
+      EAN_LT@71002 : Record 5079220;
+    BEGIN
+      //beterna BL 10.05.2017
+
+      ININVOICHeader_LT.GET(ININVOICLine_PT."Document No.");
+      ININVOICHeader_LT.TESTFIELD("Document created",FALSE);
+      ININVOICLine_PT.TESTFIELD("Ignore Line",FALSE);
+
+      IF PAGE.RUNMODAL(0,EAN_LT) = ACTION::LookupOK THEN BEGIN
+        ININVOICLine_PT.EAN := EAN_LT.Code;
+        ININVOICLine_PT.MODIFY;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
+      beterna BL 10.05.2017 : Fkt. UpdateEAN,SetIgnoreLine
+      beterna BL 30.07.2018 : Ignore Line beachten
+      beterna CLI 09.08.2019 setzen "Do not open Item Charge Page" in Fkt. AddItemChargeLineToPurchInvCrM
+    }
+    END.
+  }
+}
+

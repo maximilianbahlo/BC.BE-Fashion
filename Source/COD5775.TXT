@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
+    Date=09.08.19;
+    Time=14:34:34;
     Version List=NAVW114.03;
   }
   PROPERTIES
@@ -22,6 +22,7 @@
     PROCEDURE GetSourceDocument@2(SourceType@1001 : Integer;SourceSubtype@1002 : Integer) : Integer;
     VAR
       SourceDocument@1000 : ',S. Order,S. Invoice,S. Credit Memo,S. Return Order,P. Order,P. Invoice,P. Credit Memo,P. Return Order,Inb. Transfer,Outb. Transfer,Prod. Consumption,Item Jnl.,Phys. Invt. Jnl.,Reclass. Jnl.,Consumption Jnl.,Output Jnl.,BOM Jnl.,Serv. Order,Job Jnl.,Assembly Consumption,Assembly Order';
+      IsHandled@5079201 : Boolean;
     BEGIN
       CASE SourceType OF
         DATABASE::"Sales Line":
@@ -77,6 +78,11 @@
         DATABASE::"Job Journal Line":
           EXIT(SourceDocument::"Job Jnl.");
       END;
+      // beterna SKe 09.08.2019 ... NAVW114.04 Event
+      OnAfterGetSourceDocument(SourceType,SourceSubtype,SourceDocument,IsHandled);
+      IF IsHandled THEN
+        EXIT(SourceDocument);
+      // ... beterna SKe 09.08.2019
       ERROR(Text000);
     END;
 
@@ -211,6 +217,12 @@
     [Integration]
     LOCAL PROCEDURE OnAfterGetSrcDocLineQtyOutstanding@4(SourceType@1006 : Integer;SourceSubType@1005 : Integer;SourceNo@1004 : Code[20];SourceLineNo@1003 : Integer;SourceSubLineNo@1002 : Integer;VAR QtyOutstanding@1001 : Decimal;VAR QtyBaseOutstanding@1000 : Decimal);
     BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetSourceDocument@6(SourceType@1000 : Integer;SourceSubtype@1001 : Integer;VAR SourceDocument@1002 : Option;VAR IsHandled@1003 : Boolean);
+    BEGIN
+      // beterna SKe 09.08.2019 NAVW114.04 Event
     END;
 
     BEGIN
