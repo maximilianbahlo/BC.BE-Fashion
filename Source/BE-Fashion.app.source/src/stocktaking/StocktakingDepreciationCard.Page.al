@@ -1,0 +1,170 @@
+page 5079359 "Stocktaking Depreciation Card"
+{
+    Caption = 'Stocktaking  Depreciation Card';
+    PageType = Card;
+    SourceTable = "Stocktaking Depreciation";
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                field("No."; "No.")
+                {
+
+                    trigger OnAssistEdit()
+                    begin
+                        if AssistEdit(xRec) then
+                            CurrPage.Update();
+                    end;
+                }
+                field("Stocktaking Date"; "Stocktaking Date")
+                {
+                }
+                field("Calculation Base"; "Calculation Base")
+                {
+                    Editable = "Calculation BaseEditable";
+                }
+                field(Status; Status)
+                {
+                }
+                field(Description; Description)
+                {
+                }
+                field("Depreciation Type"; "Depreciation Type")
+                {
+                }
+                field("Number of Item Categories"; "Number of Item Categories")
+                {
+                }
+                field("No. of Divisions"; "No. of Divisions")
+                {
+                }
+                field(Quantity; Quantity)
+                {
+                }
+                field("Value before Depreciation"; "Value before Depreciation")
+                {
+                }
+                field("Value after Depreciation"; "Value after Depreciation")
+                {
+                }
+                field("Depreciation Amount"; "Depreciation Amount")
+                {
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("&Stockt. Depreciation")
+            {
+                Caption = '&Stockt. Depreciation';
+                action("&Division")
+                {
+                    Caption = '&Division';
+                    RunObject = Page "Stockt. Depr. Division List";
+                    RunPageLink = "No." = FIELD("No.");
+                }
+                action("Item &Category")
+                {
+                    Caption = 'Item &Category';
+                    RunObject = Page "Stockt. Depr. Item Cat. List";
+                    RunPageLink = "No." = FIELD("No."),
+                                  "Stocktaking Date" = FIELD("Stocktaking Date");
+                }
+                action("&Items")
+                {
+                    Caption = '&Items';
+                    RunObject = Page "Stockt. Depr. Inventory";
+                    RunPageLink = "No." = FIELD("No.");
+                }
+            }
+        }
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                action("Prepare Evaluation")
+                {
+                    Caption = 'Prepare Evaluation';
+                    Ellipsis = true;
+
+                    trigger OnAction()
+                    begin
+                        TestField("Stocktaking Date");
+                        TestField(Status, Status::Open);
+
+                        StocktakingAmortise_GT.SetRange("No.", "No.");
+                        StocktakingAmortise_GT.SetRange("Stocktaking Date", "Stocktaking Date");
+                        Report.RunModal(Report::"Prepare Stockt. Depreciation", true, false, StocktakingAmortise_GT);
+                    end;
+                }
+                action("&Calculate Values")
+                {
+                    Caption = '&Calculate Values';
+                    Ellipsis = true;
+
+                    trigger OnAction()
+                    begin
+                        StocktakingAmortise_GT.SetRange("No.", "No.");
+                        Report.RunModal(Report::"Calculate Stockt. Depreciation", true, false, StocktakingAmortise_GT);
+                    end;
+                }
+            }
+            group("&Print")
+            {
+                Caption = '&Print';
+                action("&Print Stocktaking")
+                {
+                    Caption = '&Print Stocktaking';
+                    Ellipsis = true;
+
+                    trigger OnAction()
+                    begin
+                        StocktakingAmortise_GT.SetRange("No.", "No.");
+                        if StocktakingAmortise_GT.Find('-') then
+                            Report.Run(Report::"Stocktaking by Valuation", true, false, StocktakingAmortise_GT);
+                    end;
+                }
+                action("Print &Stocktaking Item Category/Season")
+                {
+                    Caption = 'Print &Stocktaking Item Category/Season';
+                    Ellipsis = true;
+
+                    trigger OnAction()
+                    begin
+                        StocktakingAmortise_GT.SetRange("No.", "No.");
+                        if StocktakingAmortise_GT.Find('-') then
+                            Report.Run(Report::"Stocktaking Item Cat/Season", true, false, StocktakingAmortise_GT);
+                    end;
+                }
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        if Status = Status::Open then
+            "Calculation BaseEditable" := true
+        else
+            "Calculation BaseEditable" := false;
+    end;
+
+    trigger OnInit()
+    begin
+        "Calculation BaseEditable" := true;
+    end;
+
+    var
+        StocktakingAmortise_GT: Record "Stocktaking Depreciation";
+        [InDataSet]
+        "Calculation BaseEditable": Boolean;
+}
+

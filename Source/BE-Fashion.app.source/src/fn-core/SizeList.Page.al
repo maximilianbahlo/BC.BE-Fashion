@@ -1,0 +1,68 @@
+page 5079204 "Size List"
+{
+    // BEDAV USC 23.07.14 - Fktn. GetSelectionFilter, SetSelection
+    // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
+
+    Caption = 'Size List';
+    DataCaptionFields = "Code";
+    PageType = List;
+    SourceTable = "Sizes Total";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1)
+            {
+                ShowCaption = false;
+                field("Code"; Code)
+                {
+                }
+                field(Description; Description)
+                {
+                }
+                field(Sequence; Sequence)
+                {
+                }
+                field("Transfer To Cash Reg."; "Transfer To Cash Reg.")
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1117300000; Notes)
+            {
+                Visible = false;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    [Scope('OnPrem')]
+    procedure GetSelectionFilter(): Text
+    var
+        SizesTotal_LT: Record "Sizes Total";
+        SelectionFilterManagement_LC: Codeunit "SelectionFilterManagement Fct.";
+    begin
+        // BEDAV USC 23.07.14..
+        CurrPage.SetSelectionFilter(SizesTotal_LT);
+        exit(SelectionFilterManagement_LC.GetSelectionFilterForSize_FN(SizesTotal_LT));
+        // ..BEDAV USC 23.07.14
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetSelection(var SizesTotal_PT: Record "Sizes Total")
+    begin
+        // BEDAV USC 23.07.14
+        CurrPage.SetSelectionFilter(SizesTotal_PT);
+    end;
+}
+

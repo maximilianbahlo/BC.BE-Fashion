@@ -1,0 +1,58 @@
+table 5079347 "Sales Bonus"
+{
+    Caption = 'Sales Bonus Codes';
+    DrillDownPageID = "Sales Bonus";
+    LookupPageID = "Sales Bonus";
+
+    fields
+    {
+        field(1; "Code"; Code[10])
+        {
+            Caption = 'Code';
+        }
+        field(2; Description; Text[30])
+        {
+            Caption = 'Description';
+        }
+        field(3; Amount; Decimal)
+        {
+            Caption = 'Amount';
+        }
+        field(4; Type; Option)
+        {
+            Caption = 'Type';
+            OptionCaption = 'Amount,Percent';
+            OptionMembers = Amount,Percent;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        SalesBonusItem_LT: Record "Sales Bonus Item";
+        DeleteNotAllowedErr: Label 'Delete is not allowed, because item bonus exists for this code.';
+    begin
+        SalesBonusItem_LT.SetRange("Bonus Code", Code);
+        if not SalesBonusItem_LT.IsEmpty() then
+            Error(DeleteNotAllowedErr);
+    end;
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Rename is not allowed.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+}
+

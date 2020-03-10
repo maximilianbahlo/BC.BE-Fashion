@@ -1,0 +1,67 @@
+table 5407609 "OLAP - Setup"
+{
+    Caption = 'OLAP Setup';
+
+    fields
+    {
+        field(1; "List ID"; Code[10])
+        {
+            Caption = 'List ID';
+            Editable = false;
+        }
+        field(2; Description; Text[30])
+        {
+            Caption = 'Description';
+        }
+        field(3; Server; Text[50])
+        {
+            Caption = 'Server';
+        }
+        field(4; Database; Text[50])
+        {
+            Caption = 'Database';
+        }
+        field(5; "OLEDB User"; Text[30])
+        {
+            Caption = 'OLEDB User';
+        }
+        field(6; "OLEDB PW"; Text[30])
+        {
+            Caption = 'OLEDB PW';
+            ExtendedDatatype = Masked;
+        }
+        field(7; "Connection Timeout"; Integer)
+        {
+            Caption = 'Connection Timeout';
+        }
+        field(8; "Command Timeout"; Integer)
+        {
+            Caption = 'Command Timeout';
+        }
+        field(9; "SQL Procedure Analysis Month"; Text[30])
+        {
+            Caption = 'SQL Procedure Analysis Month';
+        }
+        field(10; "SQL Procedure Top 10"; Text[30])
+        {
+            Caption = 'SQL Procedure Top 10';
+        }
+        field(11; Processed; Boolean)
+        {
+            Caption = 'Processed';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "List ID")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

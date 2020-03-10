@@ -1,0 +1,46 @@
+page 5079449 "EDI Brand Conversion"
+{
+    Caption = 'EDI Brand Conversion';
+    PageType = List;
+    SourceTable = "EDI Brand Conversion";
+    UsageCategory = Administration;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1)
+            {
+                ShowCaption = false;
+                field("Vendor No. internal"; "Vendor No. internal")
+                {
+                }
+                field("Vendor Name"; "Vendor Name")
+                {
+                }
+                field("Vendor Brand"; "Vendor Brand")
+                {
+                }
+                field("Brand (internal)"; "Brand (internal)")
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

@@ -1,0 +1,32 @@
+codeunit 5407825 P_7002_SalesPrices_EH
+{
+    // beterna OST 12.01.18 Objekt angelegt
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Page, 7002, 'OnClosePageEvent', '', false, false)]
+    local procedure OnClosePageEvent_FN(var Rec: Record "Sales Price")
+    begin
+        // beterna OST 12.01.18
+        WebshopCalculateSingleItem(Rec);
+    end;
+
+    local procedure WebshopCalculateSingleItem(var Rec: Record "Sales Price")
+    var
+        Item_LT: Record Item;
+        WebshopDailySalesPriceMgt_LC: Codeunit "Webshop Daily Sales Price Mgt.";
+    begin
+        // beterna OST 12.01.18
+        if Rec.IsTemporary() or (Rec."Item No." = '') then
+            exit;
+
+        Clear(WebshopDailySalesPriceMgt_LC);
+
+        if Item_LT.Get(Rec."Item No.") then
+            WebshopDailySalesPriceMgt_LC.CalculateSingleItem(Item_LT);
+    end;
+}
+

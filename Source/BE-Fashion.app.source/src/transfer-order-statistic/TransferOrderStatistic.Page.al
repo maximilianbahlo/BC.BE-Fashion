@@ -1,0 +1,307 @@
+page 5407540 "Transfer Order Statistic"
+{
+    // BEDAV OL FL 10.11.14 Objekt NEU
+
+    Caption = 'Transfer Order Statistik';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = Worksheet;
+    SourceTable = "Transfer Order Statistic";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Document No."; "Document No.")
+                {
+                }
+                field("Transfer-from Code"; "Transfer-from Code")
+                {
+                }
+                field("Transfer-from Name"; "Transfer-from Name")
+                {
+                    Visible = false;
+                }
+                field("Transfer-from Name 2"; "Transfer-from Name 2")
+                {
+                    Visible = false;
+                }
+                field("Transfer-from Address"; "Transfer-from Address")
+                {
+                    Visible = false;
+                }
+                field("Transfer-from Address 2"; "Transfer-from Address 2")
+                {
+                    Visible = false;
+                }
+                field("Transfer-from Post Code"; "Transfer-from Post Code")
+                {
+                    Visible = false;
+                }
+                field("Transfer-from City"; "Transfer-from City")
+                {
+                }
+                field("Trsf.-from Country/Region Code"; "Trsf.-from Country/Region Code")
+                {
+                }
+                field("Transfer-to Code"; "Transfer-to Code")
+                {
+                }
+                field("Transfer-to Name"; "Transfer-to Name")
+                {
+                    Visible = false;
+                }
+                field("Transfer-to Name 2"; "Transfer-to Name 2")
+                {
+                    Visible = false;
+                }
+                field("Transfer-to Address"; "Transfer-to Address")
+                {
+                    Visible = false;
+                }
+                field("Transfer-to Address 2"; "Transfer-to Address 2")
+                {
+                    Visible = false;
+                }
+                field("Transfer-to Post Code"; "Transfer-to Post Code")
+                {
+                    Visible = false;
+                }
+                field("Transfer-to City"; "Transfer-to City")
+                {
+                }
+                field("Trsf.-to Country/Region Code"; "Trsf.-to Country/Region Code")
+                {
+                }
+                field(Status; Status)
+                {
+                    Visible = false;
+                }
+                field("Order Season"; "Order Season")
+                {
+                    Visible = false;
+                }
+                field("Item No."; "Item No.")
+                {
+                    Visible = false;
+                }
+                field("Item No. 2"; "Item No. 2")
+                {
+                }
+                field("Item Description"; "Item Description")
+                {
+                }
+                field("Item Description 2"; "Item Description 2")
+                {
+                    Visible = false;
+                }
+                field("Size Run"; "Size Run")
+                {
+                }
+                field(Colour; Colour)
+                {
+                }
+                field("Colour Description"; "Colour Description")
+                {
+                }
+                field("Shipment Date"; "Shipment Date")
+                {
+                }
+                field("Receipt Date"; "Receipt Date")
+                {
+                }
+                field(Quantity; Quantity)
+                {
+                }
+                field("Outstanding Quantity"; "Outstanding Quantity")
+                {
+                }
+                field("Quantity Shipped Col"; "Quantity Shipped")
+                {
+                }
+                field("Quantity Received"; "Quantity Received")
+                {
+                }
+                field("Quantity in Whs. Shipment"; "Quantity in Whs. Shipment")
+                {
+                }
+                field("Quantity in Whs. Receipt"; "Quantity in Whs. Receipt")
+                {
+                }
+            }
+            group(Total)
+            {
+                Caption = 'Total';
+                fixed(Control5079212)
+                {
+                    ShowCaption = false;
+                    group(Control5079211)
+                    {
+                        Caption = 'Total';
+                        field("Quantity Total"; QuantityTotal_G)
+                        {
+                            BlankZero = true;
+                            Caption = 'Quantity';
+                            DecimalPlaces = 0 : 2;
+                            Editable = false;
+                        }
+                        field(TempValue1; TempValue_G)
+                        {
+                            BlankZero = true;
+                            Caption = 'Betrag';
+                            Editable = false;
+                        }
+                    }
+                    group("Outst. Transfer Order")
+                    {
+                        Caption = 'Outst. Transfer Order';
+                        field("Quantity Outstanding"; QuantityOutstanding_G)
+                        {
+                            BlankZero = true;
+                            Caption = 'Quantity';
+                            DecimalPlaces = 0 : 2;
+                            Editable = false;
+                        }
+                        field(TempValue2; TempValue_G)
+                        {
+                            BlankZero = true;
+                            Caption = 'Betrag';
+                            Editable = false;
+                        }
+                    }
+                    group("Posted Transfer Shipment")
+                    {
+                        Caption = 'Posted Transfer Shipment';
+                        field("Quantity Shipped"; QuantityShipped_G)
+                        {
+                            BlankZero = true;
+                            Caption = 'Quantity';
+                            DecimalPlaces = 0 : 2;
+                            Editable = false;
+                        }
+                        field(TempValue3; TempValue_G)
+                        {
+                            BlankZero = true;
+                            Caption = 'Betrag';
+                            Editable = false;
+                        }
+                    }
+                    group("geb. Umlagerungseingang")
+                    {
+                        Caption = 'geb. Umlagerungseingang';
+                        field("Quantity Received Col"; QuantityReceived_G)
+                        {
+                            BlankZero = true;
+                            Caption = 'Quantity';
+                            DecimalPlaces = 0 : 2;
+                            Editable = false;
+                        }
+                        field(TempValue4; TempValue_G)
+                        {
+                            BlankZero = true;
+                            Caption = 'Betrag';
+                            Editable = false;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("&Purchase Order Statistic")
+            {
+                Caption = '&Purchase Order Statistic';
+                action("Transfer Order")
+                {
+                    Caption = 'Transfer Order';
+                    Image = Document;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    ShortCutKey = 'Shift+F7';
+
+                    trigger OnAction()
+                    begin
+                        OpenReleatedTransferDocument(Rec);
+                    end;
+                }
+                action("Transfer Order Lines")
+                {
+                    Caption = 'Transfer Order Lines';
+                    Image = SourceDocLine;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    begin
+                        OpenReleatedTransferLines(Rec);
+                    end;
+                }
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        CalcValues();
+    end;
+
+    trigger OnFindRecord(Which: Text): Boolean
+    var
+        Found_L: Boolean;
+    begin
+        TransferOrderStatistic_GTT.Copy(Rec);
+        Found_L := TransferOrderStatistic_GTT.Find(Which);
+        Rec := TransferOrderStatistic_GTT;
+        exit(Found_L);
+    end;
+
+    trigger OnNextRecord(Steps: Integer): Integer
+    var
+        ResultSteps_L: Integer;
+    begin
+        TransferOrderStatistic_GTT.Copy(Rec);
+        ResultSteps_L := TransferOrderStatistic_GTT.Next(Steps);
+        Rec := TransferOrderStatistic_GTT;
+        exit(ResultSteps_L);
+    end;
+
+    trigger OnOpenPage()
+    begin
+        Reset();
+    end;
+
+    var
+        TransferOrderStatistic_GTT: Record "Transfer Order Statistic" temporary;
+        QuantityTotal_G: Decimal;
+        QuantityOutstanding_G: Decimal;
+        QuantityShipped_G: Decimal;
+        QuantityReceived_G: Decimal;
+        TempValue_G: Decimal;
+
+    [Scope('OnPrem')]
+    procedure CopyTempRec(var TransferOrderStatistic_PT: Record "Transfer Order Statistic")
+    begin
+        TransferOrderStatistic_GTT.Copy(TransferOrderStatistic_PT, true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalcValues()
+    begin
+        TransferOrderStatistic_GTT.CalcSums(Quantity, "Outstanding Quantity", "Quantity Shipped", "Quantity Received");
+
+        QuantityTotal_G := Quantity;
+        QuantityOutstanding_G := "Outstanding Quantity";
+        QuantityShipped_G := "Quantity Shipped";
+        QuantityReceived_G := "Quantity Received";
+    end;
+}
+

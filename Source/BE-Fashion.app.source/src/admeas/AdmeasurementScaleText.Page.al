@@ -1,0 +1,60 @@
+page 5138693 "Admeasurement Scale Text"
+{
+    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
+    //                      - Texteditor
+
+    AutoSplitKey = true;
+    Caption = 'Admeasurement Scale Text';
+    PageType = List;
+    PopulateAllFields = true;
+    SourceTable = "Admeasurement Scale Text";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field(Description; Description)
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = false;
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action(EditText)
+            {
+                Caption = 'Edit &Text';
+                Image = EditLines;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ShortCutKey = 'Ctrl+E';
+
+                trigger OnAction()
+                begin
+                    // beterna FD 21.06.17
+                    CurrPage.Update();
+                    EditTextLines();
+                end;
+            }
+        }
+    }
+}
+

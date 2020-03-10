@@ -1,0 +1,27 @@
+codeunit 5079215 "IC Inbox Transaction EH"
+{
+    trigger OnRun()
+    begin
+
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"IC Inbox Transaction", 'OnBeforeInsertEvent', '', false, false)]
+    local procedure OnBeforeInsertEvent_FN(var Rec: Record "IC Inbox Transaction"; RunTrigger: Boolean)
+    var
+        ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
+    begin
+        // beterna SKe 10.02.2020
+        // Clone "Document Type" to "Document Type FN"
+        ICPostingMgt_LC.SetICInboxDocumentTypeFN(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"IC Inbox Transaction", 'OnBeforeModifyEvent', '', false, false)]
+    local procedure OnBeforeModifyEvent_FN(var Rec: Record "IC Inbox Transaction"; RunTrigger: Boolean)
+    var
+        ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
+    begin
+        // beterna SKe 10.02.2020
+        // Clone "Document Type" to "Document Type FN"
+        ICPostingMgt_LC.SetICInboxDocumentTypeFN(Rec);
+    end;
+}

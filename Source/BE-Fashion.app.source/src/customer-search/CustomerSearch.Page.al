@@ -1,0 +1,419 @@
+page 5407526 "Customer Search"
+{
+    // BEDAV USC 23.07.14
+    // BEDAV USC 28.07.15 - OnLookUp-Trigger korrigiert (Fehler ID 452)
+    // BEDAV USC 17.09.15 - Action: Neuer Verkaufsauftrag eingebaut
+    // BEDAV CLI 17.12.15 - OnLookUp-Trigger erweitert
+
+    Caption = 'Customer Search';
+    DataCaptionExpression = CustomerSearchLbl;
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = Worksheet;
+    PromotedActionCategories = 'New,Process,Report,Find,Customer';
+    SourceTable = "Customer Search";
+    UsageCategory = Tasks;
+    SourceTableTemporary = true;
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                field("Customer No. Filter"; CustomerSearch_GT."Customer No. Filter")
+                {
+                    Caption = 'Customer No. Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        CustomerList_LP: Page "Customer List";
+                    begin
+                        CustomerList_LP.LookupMode(true);
+                        if CustomerList_LP.RunModal() = Action::LookupOK then begin
+                            Text := CustomerList_LP.GetSelectionFilter();
+                            exit(true);
+                        end;
+                    end;
+                }
+                field("Name Filter"; CustomerSearch_GT."Name Filter")
+                {
+                    Caption = 'Customer Name Filter';
+                }
+                field("Address Filter"; CustomerSearch_GT."Address Filter")
+                {
+                    Caption = 'Customer Address Filter';
+                }
+                field("Post Code Filter"; CustomerSearch_GT."Post Code Filter")
+                {
+                    Caption = 'Post Code Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        // PostCode_LT: Record "Post Code";
+                        PostCodeSelection_LP: Page "Post Code Selection";
+                    begin
+                        //BEDAV CLI 17.12.15 ...
+                        /*
+                        // BEDAV USC 28.07.15 korrigiert
+                        IF Page.RunModal(0,PostCode_LT) = Action::LookupOK THEN BEGIN
+                          IF (STRPOS(Text,'..') <> 0) OR
+                             (STRPOS(Text,'|') <> 0) OR
+                             (STRPOS(Text,'&') <> 0)
+                          THEN
+                            CustomerSearch_GT."Post Code Filter" := Text + PostCode_LT.Code
+                          ELSE
+                            CustomerSearch_GT."Post Code Filter" := PostCode_LT.Code;
+                        END;
+                        */
+
+                        PostCodeSelection_LP.LookupMode(true);
+                        if PostCodeSelection_LP.RunModal() = Action::LookupOK then begin
+                            Text := PostCodeSelection_LP.GetSelectionFilterPostCode_FN();
+                            exit(true);
+                        end;
+                        //... BEDAV CLI 17.12.15
+
+                    end;
+                }
+                field("City Filter"; CustomerSearch_GT."City Filter")
+                {
+                    Caption = 'City Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        // PostCode_LT: Record "Post Code";
+                        PostCodeSelection_LP: Page "Post Code Selection";
+                    begin
+                        //BEDAV CLI 17.12.15 ...
+                        /*
+                        // BEDAV USC 28.07.15 korrigiert
+                        IF Page.RunModal(0,PostCode_LT) = Action::LookupOK THEN BEGIN
+                          IF (STRPOS(Text,'..') <> 0) OR
+                             (STRPOS(Text,'|') <> 0) OR
+                             (STRPOS(Text,'&') <> 0)
+                          THEN
+                            CustomerSearch_GT."City Filter" := Text + PostCode_LT.City
+                          ELSE
+                            CustomerSearch_GT."City Filter" := PostCode_LT.City;
+                        END;
+                        */
+
+                        PostCodeSelection_LP.LookupMode(true);
+                        if PostCodeSelection_LP.RunModal() = Action::LookupOK then begin
+                            Text := PostCodeSelection_LP.GetSelectionFilterCity_FN();
+                            exit(true);
+                        end;
+                        //... BEDAV CLI 17.12.15
+
+                    end;
+                }
+                field("Country/Region Filter"; CustomerSearch_GT."Country/Region Filter")
+                {
+                    Caption = 'Country Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        // CountriesRegions_LP: Page "Countries/Regions";
+                    begin
+                        // # todo wird erst supportet wenn page in be-fashion extension liegt
+                        // CountriesRegions_LP.LookupMode(true);
+                        // if CountriesRegions_LP.RunModal() = Action::LookupOK then begin
+                        //     Text := CountriesRegions_LP.GetSelectionFilter()_FN;
+                        //     exit(true);
+                        // end;
+                    end;
+                }
+                field("Season Filter"; CustomerSearch_GT."Season Filter")
+                {
+                    Caption = 'Season Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        // Season_LT: Record Season;
+                        Season_LP: Page Season;
+                    begin
+                        //BEDAV CLI 17.12.15 ...
+                        /*
+                        //BEDAV USC 28.07.15 korrigiert
+                        IF Page.RunModal(0,Season_LT) = Action::LookupOK THEN BEGIN
+                          IF (STRPOS(Text,'..') <> 0) OR
+                             (STRPOS(Text,'|') <> 0) OR
+                             (STRPOS(Text,'&') <> 0)
+                          THEN
+                            CustomerSearch_GT."Season Filter" := Text + Season_LT.Code
+                          ELSE
+                            CustomerSearch_GT."Season Filter" := Season_LT.Code;
+                        END;
+                        */
+
+                        Season_LP.LookupMode(true);
+                        if Season_LP.RunModal() = Action::LookupOK then begin
+                            Text := Season_LP.GetSelectionFilter_FN();
+                            exit(true);
+                        end;
+                        //... BEDAV CLI 17.12.15
+
+                    end;
+                }
+                field("Item No. Filter"; CustomerSearch_GT."Item No. Filter")
+                {
+                    Caption = 'Item No. Filter';
+
+                    trigger OnAssistEdit()
+                    var
+                        ItemSearch_LP: Page "Item Search";
+                    begin
+                        ItemSearch_LP.LookupMode(true);
+                        if ItemSearch_LP.RunModal() = Action::LookupOK then
+                            CustomerSearch_GT."Item No. Filter" := ItemSearch_LP.GetSelectedItemNo();
+                        CurrPage.Update(false);
+                    end;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        ItemList_LP: Page "Item List";
+                    begin
+                        ItemList_LP.LookupMode(true);
+                        if ItemList_LP.RunModal() = Action::LookupOK then begin
+                            Text := ItemList_LP.GetSelectionFilter();
+                            exit(true);
+                        end;
+                    end;
+                }
+                field("Calc. Order"; CalcOrder_G)
+                {
+                    Caption = 'Calculate Sales Orders';
+                }
+                field("Calc. Item"; CalcItem_G)
+                {
+                    Caption = 'Calculate Items';
+                }
+            }
+            repeater(Control5079218)
+            {
+                ShowCaption = false;
+                field("Customer No."; "Customer No.")
+                {
+                }
+                field(Name; Name)
+                {
+                }
+                field("Name 2"; "Name 2")
+                {
+                }
+                field(Address; Address)
+                {
+                }
+                field("Address 2"; "Address 2")
+                {
+                    Visible = false;
+                }
+                field("Post Code"; "Post Code")
+                {
+                }
+                field(City; City)
+                {
+                }
+                field("Country/Region Code"; "Country/Region Code")
+                {
+                }
+            }
+            group("Search Criteria")
+            {
+                Caption = 'Search Criteria';
+                field("Search Option"; SearchOption_G)
+                {
+                    Caption = 'Match';
+                    OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
+                }
+                field("Respect Tall Small"; RespectTallSmall_G)
+                {
+                    Caption = 'Match Case';
+
+                    trigger OnValidate()
+                    begin
+                        if RespectTallSmall_G then
+                            ParaTallSmall_G := ''
+                        else
+                            ParaTallSmall_G := '@';
+                    end;
+                }
+                field("Max No. Of Entries"; MaxNoOfEntries_G)
+                {
+                    Caption = 'Max. No. of Entries';
+                }
+                field("No. Of Cust."; NoOfCust_G)
+                {
+                    Caption = 'No. of Customers';
+                    Importance = Promoted;
+                }
+            }
+        }
+        area(factboxes)
+        {
+            part(RelatedSalesOrder_Ctrl; "Related Sales Orders FactBox")
+            {
+                Caption = 'Assigned Sales Order';
+                SubPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+            }
+            part(RelatedItems_Ctrl; "Related Items FactBox")
+            {
+                Caption = 'Assigned Items';
+                SubPageLink = "Customer No." = FIELD("Customer No.");
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group(Customer)
+            {
+                Caption = 'Customer';
+                action(Card)
+                {
+                    Caption = 'Card';
+                    Image = View;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    RunObject = Page "Customer Card";
+                    RunPageLink = "No." = FIELD("Customer No.");
+                }
+            }
+        }
+        area(processing)
+        {
+            group(Find)
+            {
+                Caption = 'Find';
+                action(Search)
+                {
+                    Caption = 'Search';
+                    Image = Find;
+                    Promoted = true;
+                    PromotedIsBig = true;
+                    PromotedCategory = Category4;
+
+                    trigger OnAction()
+                    begin
+                        CopyFiltersFromPage();
+                        CallSearch();
+                    end;
+                }
+                action("Clear Filters")
+                {
+                    Caption = 'Clear Filters';
+                    Image = ClearFilter;
+                    Promoted = true;
+                    PromotedCategory = Category4;
+
+                    trigger OnAction()
+                    begin
+                        ReleaseFilters();
+                    end;
+                }
+            }
+            group(Functions)
+            {
+                Caption = 'Functions';
+                action("New Sales Order")
+                {
+                    Caption = 'New Sales Order';
+                    Image = Document;
+                    Promoted = true;
+                    PromotedCategory = New;
+                    RunObject = Page "Sales Order";
+                    RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                    RunPageMode = Create;
+                }
+            }
+        }
+    }
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        if CalcOrder_G then
+            CurrPage.RelatedSalesOrder_Ctrl.Page.CallTempTableCreationFromCust(Rec);
+        if CalcItem_G then
+            CurrPage.RelatedItems_Ctrl.Page.CallTempTableCreation(Rec);
+    end;
+
+    trigger OnOpenPage()
+    begin
+        Reset();
+        DeleteAll();
+
+        MaxNoOfEntries_G := 50;
+        Clear(NoOfCust_G);
+        ParaTallSmall_G := '@';
+        SearchOption_G := 2;
+        CalcItem_G := false;
+        CalcOrder_G := false;
+    end;
+
+    var
+        CustomerSearch_GT: Record "Customer Search";
+        SearchMgt_GC: Codeunit "Search Mgt.";
+        CalcOrder_G: Boolean;
+        CalcItem_G: Boolean;
+        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
+        RespectTallSmall_G: Boolean;
+        MaxNoOfEntries_G: Integer;
+        ParaTallSmall_G: Code[10];
+        NoOfCust_G: Integer;
+        CustomerSearchLbl: Label 'Customer Search';
+
+    local procedure CopyFiltersFromPage()
+    begin
+        SetFlowFilters(FieldNo("Customer No. Filter"), CustomerSearch_GT."Customer No. Filter");
+        SetFlowFilters(FieldNo("Name Filter"), CustomerSearch_GT."Name Filter");
+        SetFlowFilters(FieldNo("Address Filter"), CustomerSearch_GT."Address Filter");
+        SetFlowFilters(FieldNo("Post Code Filter"), CustomerSearch_GT."Post Code Filter");
+        SetFlowFilters(FieldNo("City Filter"), CustomerSearch_GT."City Filter");
+        SetFlowFilters(FieldNo("Country/Region Filter"), CustomerSearch_GT."Country/Region Filter");
+        SetFlowFilters(FieldNo("Season Filter"), CustomerSearch_GT."Season Filter");
+        SetFlowFilters(FieldNo("Item No. Filter"), CustomerSearch_GT."Item No. Filter");
+    end;
+
+    local procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
+    var
+        RecRef_LRR: RecordRef;
+        FieldRef_LFR: FieldRef;
+    begin
+        RecRef_LRR.GetTable(Rec);
+        FieldRef_LFR := RecRef_LRR.Field(FieldNo_P);
+        FieldRef_LFR.SetFilter(FilterText_P);
+        RecRef_LRR.SetTable(Rec);
+    end;
+
+    local procedure CallSearch()
+    begin
+        Clear(SearchMgt_GC);
+        SearchMgt_GC.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
+        SearchMgt_GC.CustomerSearch(Rec);
+        NoOfCust_G := Count();
+
+        Reset();
+        if FindFirst() then;
+        CurrPage.Update(false);
+    end;
+
+    local procedure ReleaseFilters()
+    begin
+        Reset();
+        DeleteAll();
+        Clear(CustomerSearch_GT);
+        CurrPage.Update();
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetSelectedCustomerNo(): Code[20]
+    begin
+        exit("Customer No.");
+    end;
+}
+

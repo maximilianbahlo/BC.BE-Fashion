@@ -472,7 +472,10 @@ table 36 "Sales Header"
                 if ("Payment Terms Code" <> '') and ("Document Date" <> 0D) then begin
                     PaymentTerms.Get("Payment Terms Code");
                     if IsCreditDocType and not PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" then begin
-                        Validate("Due Date", "Document Date");
+                        IsHandled := false;
+                        OnValidatePaymentTermsCodeOnBeforeValidateDueDate(Rec, xRec, CurrFieldNo, IsHandled);
+                        if not IsHandled then
+                            Validate("Due Date", "Document Date");
                         Validate("Pmt. Discount Date", 0D);
                         Validate("Payment Discount %", 0);
                     end else begin
@@ -488,7 +491,10 @@ table 36 "Sales Header"
                             Validate("Payment Discount %", PaymentTerms."Discount %")
                     end;
                 end else begin
-                    Validate("Due Date", "Document Date");
+                    IsHandled := false;
+                    OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank(Rec, xRec, CurrFieldNo, IsHandled);
+                    if not IsHandled then
+                        Validate("Due Date", "Document Date");
                     if not UpdateDocumentDate then begin
                         Validate("Pmt. Discount Date", 0D);
                         Validate("Payment Discount %", 0);
@@ -1509,6 +1515,8 @@ table 36 "Sales Header"
             MinValue = 0;
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
                 if not (CurrFieldNo in [0, FieldNo("Posting Date"), FieldNo("Document Date")]) then
                     TestStatusOpen;
@@ -1523,6 +1531,11 @@ table 36 "Sales Header"
                 if ("VAT Base Discount %" = xRec."VAT Base Discount %") and
                    (CurrFieldNo <> 0)
                 then
+                    exit;
+
+                IsHandled := false;
+                OnBeforeUpdateSalesLineAmounts(Rec, xRec, CurrFieldNo, IsHandled);
+                if IsHandled then
                     exit;
 
                 SalesLine.SetRange("Document Type", "Document Type");
@@ -3073,6 +3086,11 @@ table 36 "Sales Header"
         IsHandled: Boolean;
     begin
         if not SalesLinesExist then
+            exit;
+
+        IsHandled := false;
+        OnBeforeRecreateSalesLinesHandler(Rec, xRec, ChangedFieldName, IsHandled);
+        if IsHandled then
             exit;
 
         OnRecreateSalesLinesOnBeforeConfirm(Rec, xRec, ChangedFieldName, HideValidationDialog, Confirmed, IsHandled);
@@ -6115,6 +6133,11 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeRecreateSalesLinesHandler(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; ChangedFieldName: Text[100]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeSalesLineByChangedFieldNo(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; ChangedFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
@@ -6141,6 +6164,11 @@ table 36 "Sales Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateLocationCode(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateSalesLineAmounts(SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
@@ -6271,6 +6299,16 @@ table 36 "Sales Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDate(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 

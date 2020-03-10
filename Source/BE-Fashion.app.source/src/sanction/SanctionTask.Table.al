@@ -1,0 +1,48 @@
+table 5407669 "Sanction Task"
+{
+    Caption = 'Sanction Task';
+    DrillDownPageID = "Sanction Task";
+    LookupPageID = "Sanction Task";
+
+    fields
+    {
+        field(1; "Code"; Code[10])
+        {
+            Caption = 'Code';
+            NotBlank = true;
+        }
+        field(2; Description; Text[80])
+        {
+            Caption = 'Description';
+        }
+        field(3; "Base Quantity"; Decimal)
+        {
+            Caption = 'Base Quantity';
+            DecimalPlaces = 0 : 5;
+            MaxValue = 1;
+            MinValue = 0;
+        }
+        field(4; "Price (LCY)"; Decimal)
+        {
+            Caption = 'Price (LCY)';
+            MinValue = 0;
+        }
+        field(6; "Description 2"; Text[80])
+        {
+            Caption = 'Description 2';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

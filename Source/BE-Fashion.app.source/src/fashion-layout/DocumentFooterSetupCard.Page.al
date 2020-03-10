@@ -1,0 +1,123 @@
+page 5407827 "Document Footer Setup Card"
+{
+    Caption = 'Document Footer Setup';
+    PageType = Card;
+    SourceTable = "Document Footer Setup";
+
+    layout
+    {
+        area(content)
+        {
+            group(Allgemein)
+            {
+                field("Report ID"; "Report ID")
+                {
+                }
+                field("Language Code"; "Language Code")
+                {
+                }
+                field("Country/Region Code"; "Country/Region Code")
+                {
+                }
+            }
+            group(Texte)
+            {
+                Caption = 'Footer Texts';
+                group("Spalte 1")
+                {
+                    Caption = 'Spalte 1';
+                    field("Footer Column 1 Row 1"; "Footer Column 1 Row 1")
+                    {
+                        Caption = 'Row 1';
+                    }
+                    field("Footer Column 1 Row 2"; "Footer Column 1 Row 2")
+                    {
+                        Caption = 'Row 2';
+                    }
+                    field("Footer Column 1 Row 3"; "Footer Column 1 Row 3")
+                    {
+                        Caption = 'Row 3';
+                    }
+                    field("Footer Column 1 Row 4"; "Footer Column 1 Row 4")
+                    {
+                        Caption = 'Row 4';
+                    }
+                }
+                group("Spalte 2")
+                {
+                    Caption = 'Spalte 2';
+                    field("Footer Column 2 Row 1"; "Footer Column 2 Row 1")
+                    {
+                        Caption = 'Row 1';
+                    }
+                    field("Footer Column 2 Row 2"; "Footer Column 2 Row 2")
+                    {
+                        Caption = 'Row 2';
+                    }
+                    field("Footer Column 2 Row 3"; "Footer Column 2 Row 3")
+                    {
+                        Caption = 'Row 3';
+                    }
+                    field("Footer Column 2 Row 4"; "Footer Column 2 Row 4")
+                    {
+                        Caption = 'Row 4';
+                    }
+                }
+                group("Spalte 3")
+                {
+                    Caption = 'Spalte 3';
+                    field("Footer Column 3 Row 1"; "Footer Column 3 Row 1")
+                    {
+                        Caption = 'Row 1';
+                    }
+                    field("Footer Column 3 Row 2"; "Footer Column 3 Row 2")
+                    {
+                        Caption = 'Row 2';
+                    }
+                    field("Footer Column 3 Row 3"; "Footer Column 3 Row 3")
+                    {
+                        Caption = 'Row 3';
+                    }
+                    field("Footer Column 3 Row 4"; "Footer Column 3 Row 4")
+                    {
+                        Caption = 'Row 4';
+                    }
+                }
+                group("Spalte 4")
+                {
+                    Caption = 'Spalte 4';
+                    field("Footer Column 4 Row 1"; "Footer Column 4 Row 1")
+                    {
+                        Caption = 'Row 1';
+                    }
+                    field("Footer Column 4 Row 2"; "Footer Column 4 Row 2")
+                    {
+                        Caption = 'Row 2';
+                    }
+                    field("Footer Column 4 Row 3"; "Footer Column 4 Row 3")
+                    {
+                        Caption = 'Row 3';
+                    }
+                    field("Footer Column 4 Row 4"; "Footer Column 4 Row 4")
+                    {
+                        Caption = 'Row 4';
+                    }
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control5079223; Links)
+            {
+            }
+            systempart(Control5079224; Notes)
+            {
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

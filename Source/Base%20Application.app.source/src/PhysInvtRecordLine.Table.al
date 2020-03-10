@@ -46,6 +46,8 @@ table 5878 "Phys. Invt. Record Line"
                 Init;
                 "Item No." := TempPhysInvtRecordLine."Item No.";
 
+                OnValidateItemNoOnAfterInitFromTempRecord(Rec, TempPhysInvtRecordLine);
+
                 if "Item No." <> xRec."Item No." then
                     "Variant Code" := '';
 
@@ -433,6 +435,11 @@ table 5878 "Phys. Invt. Record Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnShowUsedTrackLinesSetWhseEntryFilters(var WarehouseEntry: Record "Warehouse Entry"; PhysInvtRecordLine: Record "Phys. Invt. Record Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateItemNoOnAfterInitFromTempRecord(var PhysInvtRecordLine: Record "Phys. Invt. Record Line"; TempPhysInvtRecordLine: Record "Phys. Invt. Record Line" temporary)
     begin
     end;
 }

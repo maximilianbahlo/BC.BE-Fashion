@@ -1,0 +1,100 @@
+report 5079304 "Sales Price List Export"
+{
+    DefaultLayout = RDLC;
+    RDLCLayout = 'layout/SalesPriceListExport.rdlc';
+    Caption = 'Sales Price List';
+
+    dataset
+    {
+        dataitem(Item; Item)
+        {
+            RequestFilterFields = "No. 2", "Main Waregroup", "Item Category Code", Season;
+
+            trigger OnAfterGetRecord()
+            var
+                MasterDataMgt_LC: Codeunit "Sales Price Export Mgt.";
+            begin
+                MasterDataMgt_LC.CalculateSalesPrices(Item, Level_G, PriceGroup1_G, PriceGroup2_G, Date_G, Currency1_G, Currency2_G);
+                CurrReport.Quit();
+            end;
+        }
+    }
+
+    requestpage
+    {
+        SaveValues = true;
+
+        layout
+        {
+            area(content)
+            {
+                group(Options)
+                {
+                    Caption = 'Options';
+                    field(Date; Date_G)
+                    {
+                        Caption = 'Date';
+                    }
+                    field(PriceGroup1; PriceGroup1_G)
+                    {
+                        Caption = 'Pricegroup 1';
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            CustomerPriceGroup_LT: Record "Customer Price Group";
+                        begin
+                            PriceGroup1_G := '';
+                            if Page.RunModal(0, CustomerPriceGroup_LT) = Action::LookupOK then
+                                PriceGroup1_G := CustomerPriceGroup_LT.Code;
+                        end;
+                    }
+                    field(PriceGroup2; PriceGroup2_G)
+                    {
+                        Caption = 'Pricegroup 2';
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            CustomerPriceGroup_LT: Record "Customer Price Group";
+                        begin
+                            PriceGroup2_G := '';
+                            if Page.RunModal(0, CustomerPriceGroup_LT) = Action::LookupOK then
+                                PriceGroup2_G := CustomerPriceGroup_LT.Code;
+                        end;
+                    }
+                    field(Currency1; Currency1_G)
+                    {
+                        Caption = 'Currency 1';
+                        TableRelation = Currency;
+                    }
+                    field(Currency2; Currency2_G)
+                    {
+                        Caption = 'Currency 2';
+                        TableRelation = Currency;
+                    }
+                    field(Level; Level_G)
+                    {
+                        Caption = 'Details';
+                        OptionCaption = 'Item,Item Colour,Item Variant';
+                    }
+                }
+            }
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+    }
+
+    var
+        Level_G: Option Item,"Item Colour","Item Variant";
+        PriceGroup1_G: Code[10];
+        PriceGroup2_G: Code[10];
+        Currency2_G: Code[10];
+        Currency1_G: Code[10];
+        Date_G: Date;
+}
+

@@ -1,0 +1,102 @@
+codeunit 5138708 "Sales Comment Line Functions"
+{
+    // beterna KWE 05.08.2019 - angelegt
+    // beterna KWE 08.08.2019 - OnInsert_FN() angelegt
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [Scope('OnPrem')]
+    procedure CopyDiffDocsCommentLines_FN(FromDocumentType_P: Integer; ToDocumentType_P: Integer; FromNo_P: Code[20]; ToNo_P: Code[20])
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+        NewSalesCommentLine_LT: Record "Sales Comment Line";
+        NextLineNo_L: Integer;
+    begin
+        // beterna KWE 05.08.2019
+        // Übernommen aus TAB44
+        NewSalesCommentLine_LT.Reset();
+        NewSalesCommentLine_LT.SetRange("Document Type", ToDocumentType_P);
+        NewSalesCommentLine_LT.SetRange("No.", ToNo_P);
+        NewSalesCommentLine_LT.SetRange("Document Line No.", 0);
+        NewSalesCommentLine_LT.SetRange("Source Document Type", FromDocumentType_P);
+        NewSalesCommentLine_LT.SetRange("Source No.", FromNo_P);
+        if not NewSalesCommentLine_LT.IsEmpty() then
+            exit;
+
+        SalesCommentLine_LT.Reset();
+        SalesCommentLine_LT.SetRange("Document Type", FromDocumentType_P);
+        SalesCommentLine_LT.SetRange("No.", FromNo_P);
+        SalesCommentLine_LT.SetRange("Document Line No.", 0);
+        if SalesCommentLine_LT.Find('-') then begin
+            NewSalesCommentLine_LT.Reset();
+            NewSalesCommentLine_LT.SetRange("Document Type", ToDocumentType_P);
+            NewSalesCommentLine_LT.SetRange("Document Line No.", 0);
+            NewSalesCommentLine_LT.SetRange("No.", ToNo_P);
+            if NewSalesCommentLine_LT.FindLast() then
+                NextLineNo_L := NewSalesCommentLine_LT."Line No." + 10000
+            else
+                NextLineNo_L := 10000;
+
+            repeat
+                NewSalesCommentLine_LT := SalesCommentLine_LT;
+                NewSalesCommentLine_LT."Document Type" := ToDocumentType_P;
+                NewSalesCommentLine_LT."No." := ToNo_P;
+                NewSalesCommentLine_LT."Line No." := NextLineNo_L;
+                NextLineNo_L := NextLineNo_L + 10000;
+                NewSalesCommentLine_LT."Source Document Type" := FromDocumentType_P;
+                NewSalesCommentLine_LT."Source No." := FromNo_P;
+                NewSalesCommentLine_LT.Insert();
+            until SalesCommentLine_LT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CopyExtCommentLines_FN(FromDocumentType_P: Integer; ToDocumentType_P: Integer; FromNo_P: Code[20]; ToNo_P: Code[20]; FromLineNo_P: Integer; ToLineNo_P: Integer)
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+        NewSalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        // beterna KWE 05.08.2019
+        // Übernommen aus TAB44
+        SalesCommentLine_LT.Reset();
+        SalesCommentLine_LT.SetRange("Document Type", FromDocumentType_P);
+        SalesCommentLine_LT.SetRange("No.", FromNo_P);
+        SalesCommentLine_LT.SetRange("Document Line No.", FromLineNo_P);
+
+        if SalesCommentLine_LT.Find('-') then
+            repeat
+                NewSalesCommentLine_LT := SalesCommentLine_LT;
+                NewSalesCommentLine_LT."Document Type" := ToDocumentType_P;
+                NewSalesCommentLine_LT."No." := ToNo_P;
+                NewSalesCommentLine_LT."Document Line No." := ToLineNo_P;
+                NewSalesCommentLine_LT.Insert();
+            until SalesCommentLine_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnInsert_FN(var SalesCommentLine_PT: Record "Sales Comment Line")
+    begin
+        // beterna KWE 08.08.2019
+        // Set FN categorization fields on Sales Comment Line
+        with SalesCommentLine_PT do
+            case "Document Type" of
+                "Document Type"::Order:
+                    begin
+                        "Order Confirmation" := true;
+                        "Delivery Note" := true;
+                        Invoice := true;
+                        "Picking Document" := true;
+                    end;
+                "Document Type"::Invoice:
+                    Invoice := true;
+                "Document Type"::"Credit Memo":
+                    "Credit Memo" := true;
+                "Document Type"::"Return Order":
+                    "Credit Memo" := true;
+            end;
+    end;
+}
+

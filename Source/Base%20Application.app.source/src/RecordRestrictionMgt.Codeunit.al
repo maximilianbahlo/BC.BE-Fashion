@@ -20,6 +20,7 @@ codeunit 1550 "Record Restriction Mgt."
         if RecRef.IsTemporary then
             exit;
 
+        RestrictedRecord.SetCurrentKey("Record ID"); // Fashion TK 23.04.2018 #1119 Performance
         RestrictedRecord.SetRange("Record ID", RecRef.RecordId);
         if RestrictedRecord.FindFirst then begin
             RestrictedRecord.Details := CopyStr(RestrictionDetails, 1, MaxStrLen(RestrictedRecord.Details));
@@ -85,6 +86,7 @@ codeunit 1550 "Record Restriction Mgt."
         if RestrictedRecord.IsEmpty then
             exit;
 
+        RestrictedRecord.SetCurrentKey("Record ID"); // Fashion TK 23.04.2018 #1119 Performance
         RestrictedRecord.SetRange("Record ID", RecRef.RecordId);
         RestrictedRecord.DeleteAll(true);
     end;
@@ -101,6 +103,7 @@ codeunit 1550 "Record Restriction Mgt."
         if RecRef.IsTemporary then
             exit;
 
+        RestrictedRecord.SetCurrentKey("Record ID"); // Fashion TK 23.04.2018 #1119 Performance
         if RestrictedRecord.IsEmpty then
             exit;
 
@@ -167,6 +170,7 @@ codeunit 1550 "Record Restriction Mgt."
         if RestrictedRecord.IsEmpty then
             exit;
 
+        RestrictedRecord.SetCurrentKey("Record ID"); // Fashion TK 23.04.2018 #1119 Performance
         RestrictedRecord.SetRange("Record ID", RecRef.RecordId);
         if not RestrictedRecord.FindFirst then
             exit;

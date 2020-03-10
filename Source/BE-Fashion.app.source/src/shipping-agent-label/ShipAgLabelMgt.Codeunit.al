@@ -1,0 +1,5975 @@
+codeunit 5232715 "Ship. Ag. Label Mgt."
+{
+    // beterna YB 31.08.17 für Post CH "Create Label"
+    // beterna MTH 07.03.17 Anp. GetCountryIsoCode
+    // beterna bsf 02.10.2018 - neue Option "Interface Type"::"DHL Express"
+    // beterna CLI 07.12.18 Code im Zuge Upgrade auf BC 130 CU1 in Funktion "FindPrinter" auskommentiert
+    // beterna KWE 09.05.19 - Code-Isolierung: XML gekapselt
+    // beterna KWE 12.07.19 - HttpWebRequest gekapselt
+
+
+    trigger OnRun()
+    var
+        InterfaceModeUnknownErr: Label 'Interface "General": Mode %1 unknown.', Comment = '%1';
+    begin
+        case RunMode_G of
+            10:
+                SaveZplToImage(ZplPath_G, ImageFileFormat_G, NewFilePath_G); // ZPL als Bild speichern
+            else
+                Error(InterfaceModeUnknownErr, RunMode_G);
+        end;
+        ClearAll();
+    end;
+
+    var
+        [WithEvents]
+        PrintDoc_G: DotNet PrintDocument;
+        LastHttpStatus_G: Integer;
+        DotNetPicturePath_G: Text;
+        ZplPath_G: Text;
+        ImageFileFormat_G: Text;
+        NewFilePath_G: Text;
+        RunMode_G: Integer;
+        GlobalLineSpacer_G: Integer;
+
+    [Scope('OnPrem')]
+    procedure SetMode_Ship(ZplPath_P: Text; ImageFileFormat_P: Text; NewFilePath_P: Text)
+    begin
+        RunMode_G := 10;
+        ZplPath_G := ZplPath_P;
+        ImageFileFormat_G := ImageFileFormat_P;
+        NewFilePath_G := NewFilePath_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateShipment(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary)
+    var
+        ShipAgLabelDHLI_LC: Codeunit "Ship. Ag. Label DHL Intraship";
+        ShipAgLabelDHLV_LC: Codeunit "Ship. Ag. Label DHL Versenden";
+        ShipAgLabelDHLE_LC: Codeunit "Ship. Ag. Label DHL Express";
+        ShipAgLabelUPS_LC: Codeunit "Ship. Ag. Label UPS";
+        ShipAgLabelDPDCloud_LC: Codeunit "Ship. Ag. Label DPD Cloud";
+        ShipAgLabelDPDCore_LC: Codeunit "Ship. Ag. Label DPD Core";
+        ShipAgLabelPCH_LC: Codeunit "Ship. Ag. Label PCH";
+        Try_L: Boolean;
+        TryCount_L: Integer;
+        UnknownInterfaceTypeErr: Label 'Unknown interface type %1', Comment = '%1';
+        ErrorInInterfaceErr: Label 'Error in interface %1:\\%2', Comment = '%1 %2';
+        DeliveryDateCannotBeInThePastErr: Label 'The delivery date %1 can not be in the past.', Comment = '%1';
+    begin
+        with SalBufferHeader_PTT do begin
+            Reset();
+            FindSet();
+            TestField("Interface Type");
+            case "Interface Type" of
+                "Interface Type"::"DHL Intraship":
+                    begin
+                        if "Shipment Date" < Today() then
+                            Error(DeliveryDateCannotBeInThePastErr, "Shipment Date");
+                        ShipAgLabelDHLI_LC.SetMode_CreateShipmentDD(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLI_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLI_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                "Interface Type"::"DHL Versenden":
+                    begin
+                        if "Shipment Date" < Today() then
+                            Error(DeliveryDateCannotBeInThePastErr, "Shipment Date");
+                        ShipAgLabelDHLV_LC.SetMode_CreateShipmentOrder(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLV_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLV_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                // beterna bsf 02.10.2018...
+                "Interface Type"::"DHL Express":
+                    begin
+                        if "Shipment Date" < Today() then
+                            Error(DeliveryDateCannotBeInThePastErr, "Shipment Date");
+                        ShipAgLabelDHLE_LC.SetMode_ShipmentRequest(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLE_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLE_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                // ... beterna bsf 02.10.2018
+                "Interface Type"::"DPD Cloud":
+                    begin
+                        if "Shipment Date" < Today() then
+                            Error(DeliveryDateCannotBeInThePastErr, "Shipment Date");
+                        ShipAgLabelDPDCloud_LC.SetMode_setOrder(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDPDCloud_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDPDCloud_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                "Interface Type"::"Core DPD":
+                    begin
+                        if "Shipment Date" < Today() then
+                            Error(DeliveryDateCannotBeInThePastErr, "Shipment Date");
+                        ShipAgLabelDPDCore_LC.SetMode_storeOrders(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDPDCore_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDPDCore_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                "Interface Type"::UPS:
+                    begin
+                        if "Shipment Date" < Today() then
+                            Error(DeliveryDateCannotBeInThePastErr, "Shipment Date");
+                        TryCount_L := 10;
+                        Try_L := true;
+                        while Try_L do begin
+                            TryCount_L -= 1;
+                            Clear(ShipAgLabelUPS_LC);
+                            ShipAgLabelUPS_LC.SetMode_Ship(SalBufferHeader_PTT, SalBufferLine_PTT);
+                            if not ShipAgLabelUPS_LC.Run() then begin
+                                if StrPos(GetLastErrorText(), 'SSL/TLS') > 0 then begin
+                                    Try_L := TryCount_L > 0;
+                                    if Try_L then
+                                        Sleep(696);
+                                end else
+                                    Try_L := false;
+                                if not Try_L then
+                                    Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                            end else
+                                //MESSAGE('Versuche %1',5 - TryCount_L); <- DEBUG
+                                Try_L := false;
+                        end;
+                        ShipAgLabelUPS_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                "Interface Type"::GLS:
+                    Error('Schnittstelle %1 nicht eingebaut', "Interface Type");
+                // beterna YB 01.09.17 ...
+                "Interface Type"::"Post CH":
+                    begin
+                        if "Shipment Date" < Today() then
+                            Error(DeliveryDateCannotBeInThePastErr, "Shipment Date");
+                        ShipAgLabelPCH_LC.SetMode_GenerateLabel(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelPCH_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelPCH_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                // ... beterna YB 01.09.17
+
+                else
+                    Error(UnknownInterfaceTypeErr, "Interface Type");
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateShipment_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
+    var
+        CreateReturnLabel_L: Boolean;
+    begin
+        CreateReturnLabel_L := CreateShipment_WhseShipmentLoop(WarehouseShipmentHeader_PT, PackageNoFilter_P, PrintLabel_P, false);
+        if CreateReturnLabel_L then begin
+            Commit();
+            CreateShipment_WhseShipmentLoop(WarehouseShipmentHeader_PT, PackageNoFilter_P, PrintLabel_P, true);
+        end;
+    end;
+
+    local procedure CreateShipment_WhseShipmentLoop(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean; CreateReturnLabel_P: Boolean) CreateReturnLabel_R: Boolean
+    var
+        ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
+        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        PackageHeader_LT: Record "Package Header";
+        ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
+        NextCounter_L: Integer;
+        CODAmount_L: Decimal;
+        CODText_L: Text;
+        ShippingLabelLbl: Label '%1 Shipping Label', Comment = '%1';
+        WhseShipLbl: Label 'Whse.Ship.: %1', Comment = '%1';
+        ExportDocumentLbl: Label '%1 Export Document', Comment = '%1';
+        ReturnLabelLbl: Label '%1 Return Label', Comment = '%1';
+    begin
+        with WarehouseShipmentHeader_PT do begin
+            // Kopf Buffer füllen..............................................
+            // Buffer initial befüllen...
+            InitBufferHeader(SalBufferHeader_LTT, "Shipping Agent Code", "Shipping Agent Service Code", "Shipment Date", PrintLabel_P);
+
+            // Von Adressfelder füllen...
+            SetBufferHeaderFromAdressFields(SalBufferHeader_LTT, "Location Code");
+
+            // An Adressfelder füllen...
+            SetBufferHeaderToAdressFields(SalBufferHeader_LTT, WarehouseShipmentHeader_PT);
+
+            // An Packstation / Postfiliale füllen...
+            if not CreateReturnLabel_P then
+                SetBufferHeaderDHLReceivingType(SalBufferHeader_LTT, WarehouseShipmentHeader_PT);
+
+            // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
+            CreateReturnLabel_R := SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_P);
+
+            // für Retourenlabel die Adressen tauschen
+            if CreateReturnLabel_P then
+                SetBufferHeaderSwitchAdressFields(SalBufferHeader_LTT);
+
+            // Nachnahme Felder füllen...
+            CODAmount_L := GetCODAmount(WarehouseShipmentHeader_PT);
+            CODText_L := StrSubstNo(WhseShipLbl, "No.");
+            SetBufferHeaderCODFields(SalBufferHeader_LTT, "Payment Method Code", CODAmount_L, "Currency Code", CODText_L);
+            SalBufferHeader_LTT."Own Auth. Type" := SalBufferHeader_LTT."Own Auth. Type"::Location;
+            SalBufferHeader_LTT."Own Auth. Code" := "Location Code";
+            SalBufferHeader_LTT."Ext. Doc. No." := "External Document No.";
+            SalBufferHeader_LTT."Ship. Reference No." := "No.";
+
+            // Felder für Zollanmeldung
+            SetBufferHeaderCustomsValue(SalBufferHeader_LTT, WarehouseShipmentHeader_PT, PackageNoFilter_P);
+            SetBufferHeaderIncoterm(SalBufferHeader_LTT, "Shipment Method Code");
+
+            // Buffer in Tabelle speichern....
+            InsertBufferHeader(SalBufferHeader_LTT);
+
+            // Prüfungen Kopf Buffer......
+            CheckBufferHeader(SalBufferHeader_LTT, true);
+
+            // Zeilen Buffer füllen..............................................
+            // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
+
+            PackageHeader_LT.Reset();
+            PackageHeader_LT.SetCurrentKey("Shipment No.");
+            PackageHeader_LT.SetRange("Shipment No.", "No.");
+            if PackageNoFilter_P <> '' then
+                PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
+            if PackageHeader_LT.FindSet(false, false) then
+                repeat
+                    SetBufferLineFields(SalBufferLine_LTT,
+                                        SalBufferHeader_LTT,
+                                        PackageHeader_LT,
+                                        NextCounter_L,
+                                        PackageHeader_LT."No.",            // Paket Nr.
+                                        PackageHeader_LT.Weight,           // Paket Gewicht
+                                        PackageHeader_LT."No.",            // Referenz Nr.
+                                        "No.",                             // Referenz Nr. 2        WA-Nr.
+                                        '',                                // Paketinhaltstext
+                                        '');                               // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+                    CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                until PackageHeader_LT.Next() = 0
+            else begin
+                SetBufferLineFields(SalBufferLine_LTT,
+                                    SalBufferHeader_LTT,
+                                    WarehouseShipmentHeader_PT,
+                                    NextCounter_L,
+                                    "No.",                             // Paket Nr.
+                                    0,                                 // Paket Gewicht
+                                    "No.",                             // Referenz Nr.
+                                    '',                                // Referenz Nr. 2
+                                    '',                                // Paketinhaltstext
+                                    '');                               // Tracking ID --> nur für Nachdruck oder Sendungsverfolgung
+
+                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+
+            end;
+
+            // XML Port und WEB Service erstellen / Verarbeiten / Etikett drucken
+            CreateShipment(SalBufferHeader_LTT, SalBufferLine_LTT);
+
+            // Tracking ID auf Paket / Beleg schreiben......
+            SalBufferLine_LTT.Reset();
+            if SalBufferLine_LTT.FindSet() then
+                repeat
+                    if not FindShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
+                                                       SalBufferLine_LTT."Response - Tracking-ID",
+                                                       SalBufferHeader_LTT, SalBufferLine_LTT) then
+                        InsertShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
+                                                      SalBufferLine_LTT."Response - Tracking-ID",
+                                                      SalBufferHeader_LTT, SalBufferLine_LTT);
+                    case true of
+                        PackageHeader_LT.Get(SalBufferLine_LTT."Package No."):
+                            if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> PackageHeader_LT."Tracking ID") then begin
+                                if not CreateReturnLabel_P then begin
+                                    PackageHeader_LT."Tracking ID" := SalBufferLine_LTT."Response - Tracking-ID";
+                                    //PackageHeader_LT."UPS Total Charge" := SalBufferLine_LTT."Total Charge";
+                                    PackageHeader_LT.Modify();
+                                end;  // hier ggf. im Else-Zweig die Retouren-Trackingnr. auf ein separates Feld schreiben
+
+                                if SalBufferLine_LTT."Label Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Package Header", PackageHeader_LT, CreateReturnLabel_P);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        if CreateReturnLabel_P then
+                                            PackageHeader_LT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        else
+                                            PackageHeader_LT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                                if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Package Header", PackageHeader_LT);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        PackageHeader_LT.AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                            end;
+                        "No." = SalBufferLine_LTT."Package No.":
+                            if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> "Last Tracking ID") then begin
+                                if not CreateReturnLabel_P then begin
+                                    "Last Tracking ID" := SalBufferLine_LTT."Response - Tracking-ID";
+                                    Modify();
+                                end;  // hier ggf. im Else-Zweig die Retouren-Trackingnr. auf ein separates Feld schreiben
+
+                                if SalBufferLine_LTT."Label Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", WarehouseShipmentHeader_PT, CreateReturnLabel_P);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        if CreateReturnLabel_P then
+                                            AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        else
+                                            AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                                if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", WarehouseShipmentHeader_PT);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                            end;
+                    end;
+                until SalBufferLine_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateShipment_PstWhseShipment(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
+    var
+        CreateReturnLabel_L: Boolean;
+    begin
+        CreateReturnLabel_L := CreateShipment_PstWhseShipmentLoop(PostedWhseShipmentHeader_PT, PackageNoFilter_P, PrintLabel_P, false);
+        if CreateReturnLabel_L then
+            CreateShipment_PstWhseShipmentLoop(PostedWhseShipmentHeader_PT, PackageNoFilter_P, PrintLabel_P, true);
+    end;
+
+    local procedure CreateShipment_PstWhseShipmentLoop(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean; CreateReturnLabel_P: Boolean) CreateReturnLabel_R: Boolean
+    var
+        ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
+        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        PackageHeaderArchive_LT: Record "Package Header Archive";
+        NextCounter_L: Integer;
+        CODAmount_L: Decimal;
+        CODText_L: Text;
+        ShippingLabelLbl: Label '%1 Shipping Label', Comment = '%1';
+        WHSShipLbl: Label 'Whse.Ship.: %1', Comment = '%1';
+        ExportDocumentLbl: Label '%1 Export Document', Comment = '%1';
+        ReturnLabelLbl: Label '%1 Return Label', Comment = '%1';
+    begin
+        with PostedWhseShipmentHeader_PT do begin
+            // Kopf Buffer füllen..............................................
+            // Buffer initial befüllen...
+            InitBufferHeader(SalBufferHeader_LTT, "Shipping Agent Code", "Shipping Agent Service Code", "Shipment Date", PrintLabel_P);
+
+            // Von Adressfelder füllen...
+            SetBufferHeaderFromAdressFields(SalBufferHeader_LTT, "Location Code");
+
+            // An Adressfelder füllen...
+            SetBufferHeaderToAdressFields(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT);
+
+            // An Packstation / Postfiliale füllen...
+            if not CreateReturnLabel_P then
+                SetBufferHeaderDHLReceivingType(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT);
+
+            // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
+            CreateReturnLabel_R := SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_P);
+
+            // für Retourenlabel die Adressen tauschen
+            if CreateReturnLabel_P then
+                SetBufferHeaderSwitchAdressFields(SalBufferHeader_LTT);
+
+            // Nachnahme Felder füllen...
+            CODAmount_L := GetCODAmount(PostedWhseShipmentHeader_PT);
+            CODText_L := StrSubstNo(WHSShipLbl, "No.");
+            SetBufferHeaderCODFields(SalBufferHeader_LTT, "Payment Method Code", CODAmount_L, "Currency Code", CODText_L);
+            SalBufferHeader_LTT."Own Auth. Type" := SalBufferHeader_LTT."Own Auth. Type"::Location;
+            SalBufferHeader_LTT."Own Auth. Code" := "Location Code";
+            SalBufferHeader_LTT."Ext. Doc. No." := "External Document No.";
+            SalBufferHeader_LTT."Ship. Reference No." := "No.";
+
+            // Felder für Zollanmeldung
+            SetBufferHeaderCustomsValue(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT, PackageNoFilter_P);
+            SetBufferHeaderIncoterm(SalBufferHeader_LTT, "Shipment Method Code");
+
+            // Buffer in Tabelle speichern....
+            InsertBufferHeader(SalBufferHeader_LTT);
+
+            // Prüfungen Kopf Buffer......
+            CheckBufferHeader(SalBufferHeader_LTT, true);
+
+            // Zeilen Buffer füllen..............................................
+            // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
+
+            PackageHeaderArchive_LT.Reset();
+            PackageHeaderArchive_LT.SetCurrentKey("Shipment No.");
+            PackageHeaderArchive_LT.SetRange("Shipment No.", "Whse. Shipment No.");
+            if PackageNoFilter_P <> '' then
+                PackageHeaderArchive_LT.SetFilter("No.", PackageNoFilter_P);
+            if PackageHeaderArchive_LT.FindSet(false, false) then
+                repeat
+                    SetBufferLineFields(SalBufferLine_LTT,
+                                        SalBufferHeader_LTT,
+                                        PackageHeaderArchive_LT,
+                                        NextCounter_L,
+                                        PackageHeaderArchive_LT."No.",     // Paket Nr.
+                                        PackageHeaderArchive_LT.Weight,    // Paket Gewicht
+                                                                           //PackageHeaderArchive_LT."No.",     // Referenz Nr.
+                                        "Source No.",                      // Referenz Nr.
+                                        "No.",                             // Referenz Nr. 2        WA-Nr.
+                                        '',                                // Paketinhaltstext
+                                        '');                               // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+                    CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                until PackageHeaderArchive_LT.Next() = 0
+            else begin
+                SetBufferLineFields(SalBufferLine_LTT,
+                                    SalBufferHeader_LTT,
+                                    PostedWhseShipmentHeader_PT,
+                                    NextCounter_L,
+                                    "No.",                             // Paket Nr.
+                                    0,                                 // Paket Gewicht
+                                                                       //"No.",                             // Referenz Nr.
+                                    "Source No.",                      // Referenz Nr.
+                                    '',                                // Referenz Nr. 2
+                                    '',                                // Paketinhaltstext
+                                    '');                               // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+
+            end;
+
+            // XML Port und WEB Service erstellen / Verarbeiten / Etikett drucken
+            CreateShipment(SalBufferHeader_LTT, SalBufferLine_LTT);
+
+            // Tracking ID auf Paket / Beleg schreiben......
+            SalBufferLine_LTT.Reset();
+            if SalBufferLine_LTT.FindSet() then
+                repeat
+                    case true of
+                        PackageHeaderArchive_LT.Get(SalBufferLine_LTT."Package No."):
+                            if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> PackageHeaderArchive_LT."Tracking ID") then begin
+                                if not CreateReturnLabel_P then begin
+                                    PackageHeaderArchive_LT.Validate("Tracking ID", SalBufferLine_LTT."Response - Tracking-ID");
+                                    //PackageHeader_LT."UPS Total Charge" := SalBufferLine_LTT."Total Charge";
+                                    PackageHeaderArchive_LT.Modify();
+                                end; // hier ggf. im Else-Zweig die Retourentrackingnr. auf ein separates Feld schreiben
+
+                                if SalBufferLine_LTT."Label Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Package Header Archive", PackageHeaderArchive_LT, CreateReturnLabel_P);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        if CreateReturnLabel_P then
+                                            PackageHeaderArchive_LT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        else
+                                            PackageHeaderArchive_LT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                                if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Package Header Archive", PackageHeaderArchive_LT);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        PackageHeaderArchive_LT.AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                            end;
+                        "No." = SalBufferLine_LTT."Package No.":
+                            if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> "Last Tracking ID") then begin
+                                if not CreateReturnLabel_P then begin
+                                    "Last Tracking ID" := SalBufferLine_LTT."Response - Tracking-ID";
+                                    Modify();
+                                end; // hier ggf. im Else-Zweig die Retourentrackingnr. auf ein separates Feld schreiben
+
+                                if SalBufferLine_LTT."Label Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", PostedWhseShipmentHeader_PT, CreateReturnLabel_P);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        if CreateReturnLabel_P then
+                                            AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        else
+                                            AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                                if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", PostedWhseShipmentHeader_PT);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                            end;
+                    end;
+                until SalBufferLine_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateShipment_Package(PackageHeader_PT: Record "Package Header"; PrintLabel_P: Boolean)
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+    begin
+        PackageHeader_PT.TestField("Shipment No.");
+
+        WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.");
+        // hier ev. auch Pakete für Umlagerungen zulassen
+        WarehouseShipmentHeader_LT.TestField("Destination Type", WarehouseShipmentHeader_LT."Destination Type"::Customer);
+        WarehouseShipmentHeader_LT.TestField("Destination No.");
+
+        CreateShipment_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.", PrintLabel_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateShipment_PackagePstShip(PackageHeaderArchive_PT: Record "Package Header Archive"; PrintLabel_P: Boolean)
+    var
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+    begin
+        PackageHeaderArchive_PT.TestField("Shipment No.");
+
+        PostedWhseShipmentHeader_LT.Get(PackageHeaderArchive_PT."Posted Ship. No.");
+        // hier ev. auch Pakete für Umlagerungen zulassen
+        PostedWhseShipmentHeader_LT.TestField("Destination Type", PostedWhseShipmentHeader_LT."Destination Type"::Customer);
+        PostedWhseShipmentHeader_LT.TestField("Destination No.");
+
+        CreateShipment_PstWhseShipment(PostedWhseShipmentHeader_LT, PackageHeaderArchive_PT."No.", PrintLabel_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateShipment_SalesHeader(SalesHeader_PT: Record "Sales Header"; PrintLabel_P: Boolean)
+    var
+        CreateReturnLabel_L: Boolean;
+    begin
+        CreateReturnLabel_L := CreateShipment_SalesHeaderLoop(SalesHeader_PT, PrintLabel_P, false);
+        if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order" then
+            CreateReturnLabel_L := false;
+        if CreateReturnLabel_L then
+            CreateShipment_SalesHeaderLoop(SalesHeader_PT, PrintLabel_P, true);
+    end;
+
+    local procedure CreateShipment_SalesHeaderLoop(SalesHeader_PT: Record "Sales Header"; PrintLabel_P: Boolean; CreateReturnLabel_P: Boolean) CreateReturnLabel_R: Boolean
+    var
+        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
+        ShipToLocation_LT: Record Location;
+        NextCounter_L: Integer;
+        CODAmount_L: Decimal;
+        CODText_L: Text;
+        ShippingLabelLbl: Label '%1 Shipping Label', Comment = '%1';
+        ReceiptNoLbl: Label 'Receipt no.: %1', Comment = '%1';
+        ExportDocumentLbl: Label '%1 Export Document', Comment = '%1';
+        ReturnLabelLbl: Label '%1 Return Label', Comment = '%1';
+    begin
+        with SalesHeader_PT do begin
+            // Kopf Buffer füllen..............................................
+            // Buffer initial befüllen...
+            InitBufferHeader(SalBufferHeader_LTT, "Shipping Agent Code", "Shipping Agent Service Code", "Shipment Date", PrintLabel_P);
+
+            if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order" then begin
+                // Von Adressfelder füllen...
+                SetBufferHeaderFromAdressFields(SalBufferHeader_LTT, SalesHeader_PT);    // Sell-to Felder
+
+                // An Adressfelder füllen...
+                if ShipToLocation_LT.Get(SalesHeader_PT."Location Code") then
+                    SetBufferHeaderToAdressFields(SalBufferHeader_LTT, ShipToLocation_LT)  // Lief.-an Lagerort
+                else
+                    SetBufferHeaderToAdressFields(SalBufferHeader_LTT, '');                // Firmendaten
+
+                SalBufferHeader_LTT.Pickup := true;                                     // Abholauftrag
+                SalBufferHeader_LTT."Pickup Date" := SalesHeader_PT."Shipment Date";    // Abholdatum
+                if SalBufferHeader_LTT."Pickup Date" = 0D then
+                    SalBufferHeader_LTT."Pickup Date" := WorkDate();
+            end else begin
+                // Von Adressfelder füllen...
+                SetBufferHeaderFromAdressFields(SalBufferHeader_LTT, '');                // hier ggf. Lagerort angeben bei '' Firmendaten
+
+                // An Adressfelder füllen...
+                SetBufferHeaderToAdressFields(SalBufferHeader_LTT, SalesHeader_PT);      // Ship-to Felder
+            end;
+
+            // An Packstation / Postfiliale füllen...
+            SetBufferHeaderDHLReceivingType(SalBufferHeader_LTT, SalesHeader_PT);
+
+            // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
+            CreateReturnLabel_R := SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_P);
+
+            if SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::"Return Order" then
+                // für Retourenlabel die Adressen tauschen
+                if CreateReturnLabel_P then
+                    SetBufferHeaderSwitchAdressFields(SalBufferHeader_LTT);
+
+            SalBufferHeader_LTT."Ext. Doc. No." := "External Document No.";
+
+            // Nachnahme Felder füllen...
+            CODAmount_L := GetCODAmount(SalesHeader_PT);
+            CODText_L := StrSubstNo(ReceiptNoLbl, "No.");
+            SetBufferHeaderCODFields(SalBufferHeader_LTT, "Payment Method Code", CODAmount_L, "Currency Code", CODText_L);
+
+            // Felder für Zollanmeldung
+            SetBufferHeaderCustomsValue(SalBufferHeader_LTT, SalesHeader_PT, '');
+            SetBufferHeaderIncoterm(SalBufferHeader_LTT, "Shipment Method Code");
+
+            // Buffer in Tabelle speichern....
+            InsertBufferHeader(SalBufferHeader_LTT);
+
+            // Prüfungen Kopf Buffer......
+            CheckBufferHeader(SalBufferHeader_LTT, true);
+
+            // Zeilen Buffer füllen..............................................
+            SetBufferLineFields(SalBufferLine_LTT,
+                                SalBufferHeader_LTT,
+                                SalesHeader_PT,
+                                NextCounter_L,
+                                "No.",                             // Paket Nr.
+                                0,                                 // Paket Gewicht
+                                "No.",                             // Referenz Nr.
+                                '',                                // Referenz Nr. 2
+                                '',                                // Paketinhaltstext
+                                '');                               // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+            CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+
+            // XML Port und WEB Service erstellen / Verarbeiten / Etikett drucken
+            CreateShipment(SalBufferHeader_LTT, SalBufferLine_LTT);
+
+            // Tracking ID auf Paket / Beleg schreiben......
+            SalBufferLine_LTT.Reset();
+            if SalBufferLine_LTT.FindSet() then
+                repeat
+                    case true of
+                        "No." = SalBufferLine_LTT."Package No.":
+                            if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> "Last Tracking ID") then begin
+                                if not CreateReturnLabel_P then begin
+                                    "Last Tracking ID" := SalBufferLine_LTT."Response - Tracking-ID";
+                                    Modify();
+                                end; // hier ggf. im Else-Zweig die Retourentrackingnr. auf ein separates Feld schreiben
+
+                                if SalBufferLine_LTT."Label Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", SalesHeader_PT, CreateReturnLabel_P);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        if CreateReturnLabel_P then
+                                            AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        else
+                                            AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                                if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                                    ShipAgLabelSetup_LT.Get();
+                                    if ShipAgLabelSetup_LT."Create FN Document" then
+                                        CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", SalesHeader_PT);
+                                    if ShipAgLabelSetup_LT."Create Link" then
+                                        AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                end;
+                            end;
+                    end;
+                until SalBufferLine_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLabel(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary)
+    var
+        ShipAgLabelDHLI_LC: Codeunit "Ship. Ag. Label DHL Intraship";
+        ShipAgLabelDHLV_LC: Codeunit "Ship. Ag. Label DHL Versenden";
+        ShipAgLabelDHLE_LC: Codeunit "Ship. Ag. Label DHL Express";
+        ShipAgLabelUPS_LC: Codeunit "Ship. Ag. Label UPS";
+        ShipAgLabelPCH_LC: Codeunit "Ship. Ag. Label PCH";
+        UnknownInterfaceTypeErr: Label 'Unknown interface type %1', Comment = '%1';
+        ErrorInInterfaceErr: Label 'Error in interface %1\%2', Comment = '%1 %2';
+    begin
+        with SalBufferHeader_PTT do begin
+            Reset();
+            FindSet();
+            TestField("Interface Type");
+            case "Interface Type" of
+                "Interface Type"::"DHL Intraship":
+                    begin
+                        ShipAgLabelDHLI_LC.SetMode_GetLabelDD(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLI_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLI_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                "Interface Type"::"DHL Versenden":
+                    begin
+                        ShipAgLabelDHLV_LC.SetMode_GetLabel(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLV_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLV_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                // beterna bsf 02.10.2018...
+                "Interface Type"::"DHL Express":
+                    begin
+                        ShipAgLabelDHLE_LC.SetMode_RateRequest(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLE_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLE_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                // ...beterna bsf 02.10.2018
+                // beterna YB 31.08.17 ...
+                "Interface Type"::"Post CH":
+                    begin
+                        ShipAgLabelPCH_LC.SetMode_GenerateLabel(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelPCH_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelPCH_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                // ... beterna YB 31.08.17
+                "Interface Type"::"DPD Cloud":
+                    Error('Schnittstelle %1 nicht eingebaut', "Interface Type");
+                "Interface Type"::"Core DPD":
+                    Error('Schnittstelle %1 nicht eingebaut', "Interface Type");
+                "Interface Type"::UPS:
+                    begin
+                        ShipAgLabelUPS_LC.SetMode_LBRecovery(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelUPS_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelUPS_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                "Interface Type"::GLS:
+                    Error('Schnittstelle %1 nicht eingebaut', "Interface Type");
+                else
+                    Error(UnknownInterfaceTypeErr, "Interface Type");
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLabel_Package(PackageHeader_PT: Record "Package Header"; PrintLabel_P: Boolean)
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        InterfaceType_L: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express";
+    begin
+        PackageHeader_PT.GetShippingAgentPackageType(PackageHeader_PT, InterfaceType_L);
+        case true of
+            InterfaceType_L = InterfaceType_L::" ":
+                PackageHeader_PT.PrintDefaultLabel(PackageHeader_PT, true);
+            else begin
+                    PackageHeader_PT.TestField("Shipment No.");
+                    PackageHeader_PT.TestField("Tracking ID");
+
+                    WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.");
+                    WarehouseShipmentHeader_LT.TestField("Destination Type", WarehouseShipmentHeader_LT."Destination Type"::Customer);
+                    WarehouseShipmentHeader_LT.TestField("Destination No.");
+
+                    GetLabel_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.", PrintLabel_P);
+                end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLabel_PackageArchive(PackageHeaderArchive_PT: Record "Package Header Archive"; PrintLabel_P: Boolean)
+    var
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        InterfaceType_L: Option " ","DHL Intraship",DPD,UPS,GLS;
+    begin
+        // beterna LF JU 04.04.18 #167
+        GetShippingAgentPackageType(PackageHeaderArchive_PT, InterfaceType_L);
+        case true of
+            InterfaceType_L = InterfaceType_L::" ":
+                PackageHeaderArchivePrintDefaultLabel(PackageHeaderArchive_PT, true);
+            else begin
+                    PackageHeaderArchive_PT.TestField("Shipment No.");
+                    PackageHeaderArchive_PT.TestField("Tracking ID");
+
+                    PostedWhseShipmentHeader_LT.Reset();
+                    PostedWhseShipmentHeader_LT.SetRange("Whse. Shipment No.", PackageHeaderArchive_PT."Shipment No.");
+                    PostedWhseShipmentHeader_LT.FindFirst();
+                    PostedWhseShipmentHeader_LT.TestField("Destination Type", PostedWhseShipmentHeader_LT."Destination Type"::Customer);
+                    PostedWhseShipmentHeader_LT.TestField("Destination No.");
+
+                    GetLabel_PstdWhseShipment(PostedWhseShipmentHeader_LT, PackageHeaderArchive_PT."No.", PrintLabel_P);
+                end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLabel_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
+    var
+        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        PackageHeader_LT: Record "Package Header";
+        NextCounter_L: Integer;
+        CreateReturnLabel_L: Boolean;
+    begin
+        with WarehouseShipmentHeader_PT do begin
+            // Kopf Buffer füllen..............................................
+            // Buffer initial bewfüllen...
+            InitBufferHeader(SalBufferHeader_LTT, "Shipping Agent Code", "Shipping Agent Service Code", "Shipment Date", PrintLabel_P);
+
+            // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
+            CreateReturnLabel_L := false;
+            SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+
+            SalBufferHeader_LTT."Ext. Doc. No." := "External Document No.";
+
+            // Buffer in Tabelle speichern....
+            InsertBufferHeader(SalBufferHeader_LTT);
+
+            CheckBufferHeader(SalBufferHeader_LTT, true);
+
+
+            // Zeilen Buffer füllen..............................................
+            // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
+
+            PackageHeader_LT.Reset();
+            PackageHeader_LT.SetCurrentKey("Shipment No.");
+            PackageHeader_LT.SetRange("Shipment No.", "No.");
+            PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
+            PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
+            if PackageHeader_LT.FindSet(false, false) then 
+                repeat
+                    SetBufferLineFields(SalBufferLine_LTT,
+                                        SalBufferHeader_LTT,
+                                        PackageHeader_LT,
+                                        NextCounter_L,
+                                        PackageHeader_LT."No.",            // Paket Nr.
+                                        PackageHeader_LT.Weight,           // Paket Gewicht
+                                        PackageHeader_LT."No.",            // Referenz Nr.
+                                        "No.",                             // Referenz Nr. 2
+                                        '',                                // Paketinhaltstext
+                                        PackageHeader_LT."Tracking ID");   // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+                    CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                until PackageHeader_LT.Next() = 0
+            else
+                if WarehouseShipmentHeader_PT."Last Tracking ID" <> '' then begin
+                    SetBufferLineFields(SalBufferLine_LTT,
+                                        SalBufferHeader_LTT,
+                                        WarehouseShipmentHeader_PT,
+                                        NextCounter_L,
+                                        "No.",                             // Paket Nr.
+                                        0,                                 // Paket Gewicht
+                                        "No.",                             // Referenz Nr.
+                                        "No.",                             // Referenz Nr. 2
+                                        '',                                // Paketinhaltstext
+                                        "Last Tracking ID");               // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+                    CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                end;
+
+            // Label nochmals abrufen und ggf. drucken.....
+            if not SalBufferLine_LTT.IsEmpty() then
+                GetLabel(SalBufferHeader_LTT, SalBufferLine_LTT);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLabel_PstdWhseShipment(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
+    var
+        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        PackageHeaderArchive_LT: Record "Package Header Archive";
+        NextCounter_L: Integer;
+        CreateReturnLabel_L: Boolean;
+    begin
+        // beterna LF JU 04.04.18 #167
+        with PostedWhseShipmentHeader_PT do begin
+            // Kopf Buffer füllen..............................................
+            // Buffer initial bewfüllen...
+            InitBufferHeader(SalBufferHeader_LTT, "Shipping Agent Code", "Shipping Agent Service Code", "Shipment Date", PrintLabel_P);
+
+            // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
+            CreateReturnLabel_L := false;
+            SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+
+            SalBufferHeader_LTT."Ext. Doc. No." := "External Document No.";
+
+            // Buffer in Tabelle speichern....
+            InsertBufferHeader(SalBufferHeader_LTT);
+
+            CheckBufferHeader(SalBufferHeader_LTT, true);
+
+            // Zeilen Buffer füllen..............................................
+            // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
+
+            PackageHeaderArchive_LT.Reset();
+            PackageHeaderArchive_LT.SetCurrentKey("Shipment No.");
+            PackageHeaderArchive_LT.SetRange("Shipment No.", PostedWhseShipmentHeader_PT."Whse. Shipment No.");
+            PackageHeaderArchive_LT.SetFilter("No.", PackageNoFilter_P);
+            PackageHeaderArchive_LT.SetFilter("Tracking ID", '<>%1', '');
+            if PackageHeaderArchive_LT.FindSet(false, false) then
+                repeat
+                    SetBufferLineFields(SalBufferLine_LTT,
+                                        SalBufferHeader_LTT,
+                                        PackageHeaderArchive_LT,
+                                        NextCounter_L,
+                                        PackageHeaderArchive_LT."No.",          // Paket Nr.
+                                        PackageHeaderArchive_LT.Weight,         // Paket Gewicht
+                                        PackageHeaderArchive_LT."No.",          // Referenz Nr.
+                                        "No.",                                  // Referenz Nr. 2
+                                        '',                                     // Paketinhaltstext
+                                        PackageHeaderArchive_LT."Tracking ID"); // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+                    CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                until PackageHeaderArchive_LT.Next() = 0
+            else
+                if PostedWhseShipmentHeader_PT."Last Tracking ID" <> '' then begin
+                    SetBufferLineFields(SalBufferLine_LTT,
+                                        SalBufferHeader_LTT,
+                                        PostedWhseShipmentHeader_PT,
+                                        NextCounter_L,
+                                        "No.",                             // Paket Nr.
+                                        0,                                 // Paket Gewicht
+                                                                           //"No.",                             // Referenz Nr.
+                                        "Source No.",                      // Referenz Nr.
+                                        "No.",                             // Referenz Nr. 2
+                                        '',                                // Paketinhaltstext
+                                        "Last Tracking ID");               // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+                    CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                end;
+
+            // Label nochmals abrufen und ggf. drucken.....
+            if not SalBufferLine_LTT.IsEmpty() then
+                GetLabel(SalBufferHeader_LTT, SalBufferLine_LTT);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLabel_SalesHeader(SalesHeader_PT: Record "Sales Header"; PrintLabel_P: Boolean)
+    begin
+        Error('Funktion muss zunächst realisiert werden.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteShipment(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary)
+    var
+        ShipAgLabelDHLI_LC: Codeunit "Ship. Ag. Label DHL Intraship";
+        ShipAgLabelDHLV_LC: Codeunit "Ship. Ag. Label DHL Versenden";
+        ShipAgLabelDHLE_LC: Codeunit "Ship. Ag. Label DHL Express";
+        ShipAgLabelUPS_LC: Codeunit "Ship. Ag. Label UPS";
+        UnknownInterfaceTypeErr: Label 'Unknown interface type %1', Comment = '%1';
+        ErrorInInterfaceErr: Label 'Error in interface %1\%2', Comment = '%1 %2';
+        CancellationOfDpdParcelLabelNotNecessaryErr: Label 'The cancellation of a DPD parcel label is not necessary.\If you do not need a label wrongly created, you can destroy this easy.';
+    begin
+        with SalBufferHeader_PTT do begin
+            Reset();
+            FindSet();
+            TestField("Interface Type");
+            case "Interface Type" of
+                "Interface Type"::"DHL Intraship":
+                    begin
+                        ShipAgLabelDHLI_LC.SetMode_DeleteShipmentDD(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLI_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLI_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                "Interface Type"::"DHL Versenden":
+                    begin
+                        ShipAgLabelDHLV_LC.SetMode_DeleteShipmentOrder(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLV_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLV_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                // beterna bsf 02.10.2018...
+                "Interface Type"::"DHL Express":
+                    begin
+                        ShipAgLabelDHLE_LC.SetMode_ShipmentDeleteRequest(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLE_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLE_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                // ...beterna bsf 02.10.2018
+                "Interface Type"::"DPD Cloud":
+                    // Die Stornierung eines Paketscheins ist nicht nötig. Dieser wird dem Versender niemals in Rechnung gestellt,
+                    // solange der DPD Zusteller den Paketschein nicht einscannt.
+                    // Wenn Sie einen fälschlicherweise erstellten Paketschein nicht benötigen, können Sie diesen einfach
+                    // vernichten. Es folgen keine Konsequenzen, außer dass eine Paketscheinnummer aus dem von DPD dem
+                    // Versender zugeteilten Paketscheinnummernkreis umsonst verbraucht wurde.
+                    Error(CancellationOfDpdParcelLabelNotNecessaryErr);
+                "Interface Type"::"Core DPD":
+                    // Die Stornierung eines Paketscheins ist nicht nötig. Dieser wird dem Versender niemals in Rechnung gestellt,
+                    // solange der DPD Zusteller den Paketschein nicht einscannt.
+                    // Wenn Sie einen fälschlicherweise erstellten Paketschein nicht benötigen, können Sie diesen einfach
+                    // vernichten. Es folgen keine Konsequenzen, außer dass eine Paketscheinnummer aus dem von DPD dem
+                    // Versender zugeteilten Paketscheinnummernkreis umsonst verbraucht wurde.
+                    Error(CancellationOfDpdParcelLabelNotNecessaryErr);
+                "Interface Type"::UPS:
+                    begin
+                        ShipAgLabelUPS_LC.SetMode_Void(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelUPS_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelUPS_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                    end;
+                "Interface Type"::GLS:
+                    Error('Schnittstelle %1 nicht eingebaut', "Interface Type");
+                "Interface Type"::"Post CH":
+                    Error('Schnittstelle %1 nicht eingebaut', "Interface Type"); // beterna YB 01.09.17
+
+                else
+                    Error(UnknownInterfaceTypeErr, "Interface Type");
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteShipment_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text)
+    var
+        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        PackageHeader_LT: Record "Package Header";
+        NextCounter_L: Integer;
+        CreateReturnLabel_L: Boolean;
+    begin
+        with WarehouseShipmentHeader_PT do begin
+            // Kopf Buffer füllen..............................................
+            // Buffer initial bewfüllen...
+            InitBufferHeader(SalBufferHeader_LTT, "Shipping Agent Code", "Shipping Agent Service Code", "Shipment Date", false);
+
+            // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
+            CreateReturnLabel_L := false;
+            SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+
+            SalBufferHeader_LTT."Ext. Doc. No." := "External Document No.";
+
+            // Buffer in Tabelle speichern....
+            InsertBufferHeader(SalBufferHeader_LTT);
+
+            CheckBufferHeader(SalBufferHeader_LTT, true);
+
+
+            // Zeilen Buffer füllen..............................................
+            // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
+
+            PackageHeader_LT.Reset();
+            PackageHeader_LT.SetCurrentKey("Shipment No.");
+            PackageHeader_LT.SetRange("Shipment No.", "No.");
+            PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
+            PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
+            if PackageHeader_LT.FindSet(false, false) then
+                repeat
+                    SetBufferLineFields(SalBufferLine_LTT,
+                                        SalBufferHeader_LTT,
+                                        PackageHeader_LT,
+                                        NextCounter_L,
+                                        PackageHeader_LT."No.",            // Paket Nr.
+                                        PackageHeader_LT.Weight,           // Paket Gewicht
+                                        PackageHeader_LT."No.",            // Refferenz Nr.
+                                        "No.",                             // Refferenz Nr. 2
+                                        '',                                // Paketinhaltstext
+                                        PackageHeader_LT."Tracking ID");   // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+                    CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                until PackageHeader_LT.Next() = 0
+            else
+                if WarehouseShipmentHeader_PT."Last Tracking ID" <> '' then begin
+                    SetBufferLineFields(SalBufferLine_LTT,
+                                        SalBufferHeader_LTT,
+                                        WarehouseShipmentHeader_PT,
+                                        NextCounter_L,
+                                        "No.",                             // Paket Nr.
+                                        0,                                 // Paket Gewicht
+                                        "No.",                             // Refferenz Nr.
+                                        "No.",                             // Refferenz Nr. 2
+                                        '',                                // Paketinhaltstext
+                                        "Last Tracking ID");               // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+                    CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                end;
+
+            // Label nochmals abrufen und ggf. drucken.....
+            if not SalBufferLine_LTT.IsEmpty() then
+                DeleteShipment(SalBufferHeader_LTT, SalBufferLine_LTT);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteShipment_Package(PackageHeader_PT: Record "Package Header")
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        InterfaceType_L: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express";
+    begin
+        PackageHeader_PT.GetShippingAgentPackageType(PackageHeader_PT, InterfaceType_L);
+        case true of
+            InterfaceType_L = InterfaceType_L::" ":
+                exit;
+            else begin
+                    PackageHeader_PT.TestField("Shipment No.");
+                    PackageHeader_PT.TestField("Tracking ID");
+
+                    WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.");
+                    WarehouseShipmentHeader_LT.TestField("Destination Type", WarehouseShipmentHeader_LT."Destination Type"::Customer);
+                    WarehouseShipmentHeader_LT.TestField("Destination No.");
+
+                    DeleteShipment_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.");
+                end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteShipment_SalesHeader(SalesHeader_PT: Record "Sales Header")
+    begin
+        Error('Funktion muss zunächst realisiert werden.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure TrackParcel(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; var SalTracking_PTT: Record "Ship. Ag. Tacking Buffer" temporary)
+    var
+        ShipAgLabelDHLV_LC: Codeunit "Ship. Ag. Label DHL Versenden";
+        ShipAgLabelDHLE_LC: Codeunit "Ship. Ag. Label DHL Express";
+        ShipAgLabelUPS_LC: Codeunit "Ship. Ag. Label UPS";
+        ShipAgLabelDPDCloud_LC: Codeunit "Ship. Ag. Label DPD Cloud";
+        ShipAgLabelDPDCore_LC: Codeunit "Ship. Ag. Label DPD Core";
+        UnknownInterfaceTypeErr: Label 'Unknown interface type %1', Comment = '%1';
+        ErrorInInterfaceErr: Label 'Error in interface %1:\\%2', Comment = '%1 %2';
+        ParcelTrackingNotAvailableForInterfaceErr: Label 'Sendungsverfolgung ist nicht für Schnittstelle %1 eingebaut.', Comment = '%1';
+    begin
+        with SalBufferHeader_PTT do begin
+            Reset();
+            FindSet();
+            TestField("Interface Type");
+            case "Interface Type" of
+                "Interface Type"::"DHL Intraship":
+                    Error(ParcelTrackingNotAvailableForInterfaceErr, "Interface Type");
+                "Interface Type"::"DHL Versenden":
+                    begin
+                        ShipAgLabelDHLV_LC.SetMode_Sendungsverfolgung(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLV_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLV_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        ShipAgLabelDHLV_LC.GetResponseTrackingBuffer(SalTracking_PTT);
+                    end;
+                // beterna bsf 02.10.2018...
+                "Interface Type"::"DHL Express":
+                    begin
+                        ShipAgLabelDHLE_LC.SetMode_TrackingRequest(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDHLE_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDHLE_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        ShipAgLabelDHLE_LC.GetResponseTrackingBuffer(SalTracking_PTT);
+                    end;
+                // ...beterna bsf 02.10.2018
+                "Interface Type"::"DPD Cloud":
+                    begin
+                        ShipAgLabelDPDCloud_LC.SetMode_getOrderStatus(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDPDCloud_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDPDCloud_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        ShipAgLabelDPDCloud_LC.GetResponseTrackingBuffer(SalTracking_PTT);
+                    end;
+                "Interface Type"::"Core DPD":
+                    begin
+                        ShipAgLabelDPDCore_LC.SetMode_getTrackingData(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelDPDCore_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelDPDCore_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        ShipAgLabelDPDCore_LC.GetResponseTrackingBuffer(SalTracking_PTT);
+                    end;
+                "Interface Type"::UPS:
+                    begin
+                        ShipAgLabelUPS_LC.SetMode_Track(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        if not ShipAgLabelUPS_LC.Run() then
+                            Error(ErrorInInterfaceErr, "Interface Type", GetLastErrorText());
+                        ShipAgLabelUPS_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
+                        ShipAgLabelUPS_LC.GetResponseTrackingBuffer(SalTracking_PTT);
+                    end;
+                "Interface Type"::GLS:
+                    Error(ParcelTrackingNotAvailableForInterfaceErr, "Interface Type");
+                "Interface Type"::"Post CH":
+                    Error(ParcelTrackingNotAvailableForInterfaceErr, "Interface Type");
+                else
+                    Error(UnknownInterfaceTypeErr, "Interface Type");
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure TrackParcel_Package(PackageHeader_PT: Record "Package Header")
+    var
+        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        SalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
+        ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
+        ShippingAgentTackingEvent_LT: Record "Shipping Agent Tacking Event";
+        NextCounter_L: Integer;
+        CreateReturnLabel_L: Boolean;
+    begin
+        with PackageHeader_PT do begin
+            // Kopf Buffer füllen..............................................
+            // Buffer initial befüllen...
+            InitBufferHeader(SalBufferHeader_LTT, "Shipping Agent Code", "Shipping Agent Service Code", "Shipment Date", false);
+
+            // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
+            CreateReturnLabel_L := false;
+            SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+
+            // Buffer in Tabelle speichern....
+            InsertBufferHeader(SalBufferHeader_LTT);
+
+            // Prüfungen Kopf Buffer......
+            CheckBufferHeader(SalBufferHeader_LTT, true);
+
+            // Zeilen Buffer füllen..............................................
+            SetBufferLineFields(SalBufferLine_LTT,
+                                SalBufferHeader_LTT,
+                                PackageHeader_PT,
+                                NextCounter_L,
+                                "No.",                             // Paket Nr.
+                                Weight,                            // Paket Gewicht
+                                "No.",                             // Referenz Nr.
+                                '',                                // Referenz Nr. 2
+                                '',                                // Paketinhaltstext
+                                "Tracking ID");                    // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+            CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+
+            // XML erstellen und WEB Service abrufen
+            TrackParcel(SalBufferHeader_LTT, SalBufferLine_LTT, SalTracking_LTT);
+
+            // Versand-Paketstatus speichern
+            SalBufferHeader_LTT.Reset();
+            if SalBufferHeader_LTT.FindFirst() then
+                repeat
+                    SalBufferLine_LTT.Reset();
+                    SalBufferLine_LTT.SetRange("Entry No.", SalBufferHeader_LTT."Entry No.");
+                    if SalBufferLine_LTT.FindFirst() then
+                        repeat
+                            if not FindShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
+                                                               SalBufferLine_LTT."Response - Tracking-ID",
+                                                               SalBufferHeader_LTT, SalBufferLine_LTT) then
+                                InsertShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
+                                                              SalBufferLine_LTT."Response - Tracking-ID",
+                                                              SalBufferHeader_LTT, SalBufferLine_LTT);
+
+                            SalTracking_LTT.Reset();
+                            SalTracking_LTT.SetRange("Entry No.", SalBufferLine_LTT."Entry No.");
+                            SalTracking_LTT.SetRange("Label Line No.", SalBufferLine_LTT."Line No.");
+                            if SalTracking_LTT.FindSet() then begin
+                                ShippingAgentTackingEvent_LT.Reset();
+                                ShippingAgentTackingEvent_LT.SetRange("Entry No.", ShippingAgentTackingNo_LT."Entry No.");
+                                if not ShippingAgentTackingEvent_LT.IsEmpty() then
+                                    ShippingAgentTackingEvent_LT.DeleteAll();
+                                repeat
+                                    InsertShippingAgentTackingEvent(ShippingAgentTackingNo_LT."Entry No.", ShippingAgentTackingEvent_LT, SalTracking_LTT);
+                                until SalTracking_LTT.Next() = 0;
+                                ShippingAgentTackingSetRecentEvent(ShippingAgentTackingNo_LT, ShippingAgentTackingEvent_LT);
+                            end;
+                        until SalBufferLine_LTT.Next() = 0;
+                    ShippingAgentTackingNoSetDelivered(ShippingAgentTackingNo_LT);
+                    ShippingAgentTackingNo_LT.Modify();
+                until SalBufferHeader_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure TrackParcel_PackageArchive(PackageHeaderArchive_PT: Record "Package Header Archive")
+    var
+        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        SalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
+        ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
+        ShippingAgentTackingEvent_LT: Record "Shipping Agent Tacking Event";
+        NextCounter_L: Integer;
+        CreateReturnLabel_L: Boolean;
+    begin
+        with PackageHeaderArchive_PT do begin
+            // Kopf Buffer füllen..............................................
+            // Buffer initial befüllen...
+            InitBufferHeader(SalBufferHeader_LTT, "Shipping Agent Code", "Shipping Agent Service Code", "Shipment Date", false);
+
+            // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
+            CreateReturnLabel_L := false;
+            SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+
+            // Buffer in Tabelle speichern....
+            InsertBufferHeader(SalBufferHeader_LTT);
+
+            // Prüfungen Kopf Buffer......
+            CheckBufferHeader(SalBufferHeader_LTT, true);
+
+            // Zeilen Buffer füllen..............................................
+            SetBufferLineFields(SalBufferLine_LTT,
+                                SalBufferHeader_LTT,
+                                PackageHeaderArchive_PT,
+                                NextCounter_L,
+                                "No.",                             // Paket Nr.
+                                Weight,                            // Paket Gewicht
+                                "No.",                             // Referenz Nr.
+                                '',                                // Referenz Nr. 2
+                                '',                                // Paketinhaltstext
+                                "Tracking ID");                    // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+            CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+
+            // XML erstellen und WEB Service abrufen
+            TrackParcel(SalBufferHeader_LTT, SalBufferLine_LTT, SalTracking_LTT);
+
+            // Versand-Paketstatus speichern
+            SalBufferHeader_LTT.Reset();
+            if SalBufferHeader_LTT.FindFirst() then
+                repeat
+                    SalBufferLine_LTT.Reset();
+                    SalBufferLine_LTT.SetRange("Entry No.", SalBufferHeader_LTT."Entry No.");
+                    if SalBufferLine_LTT.FindFirst() then
+                        repeat
+                            if not FindShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
+                                                               SalBufferLine_LTT."Response - Tracking-ID",
+                                                               SalBufferHeader_LTT, SalBufferLine_LTT) then
+                                InsertShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
+                                                              SalBufferLine_LTT."Response - Tracking-ID",
+                                                              SalBufferHeader_LTT, SalBufferLine_LTT);
+
+                            SalTracking_LTT.Reset();
+                            SalTracking_LTT.SetRange("Entry No.", SalBufferLine_LTT."Entry No.");
+                            SalTracking_LTT.SetRange("Label Line No.", SalBufferLine_LTT."Line No.");
+                            if SalTracking_LTT.FindSet() then begin
+                                ShippingAgentTackingEvent_LT.Reset();
+                                ShippingAgentTackingEvent_LT.SetRange("Entry No.", ShippingAgentTackingNo_LT."Entry No.");
+                                if not ShippingAgentTackingEvent_LT.IsEmpty() then
+                                    ShippingAgentTackingEvent_LT.DeleteAll();
+                                repeat
+                                    InsertShippingAgentTackingEvent(ShippingAgentTackingNo_LT."Entry No.", ShippingAgentTackingEvent_LT, SalTracking_LTT);
+                                until SalTracking_LTT.Next() = 0;
+                                ShippingAgentTackingSetRecentEvent(ShippingAgentTackingNo_LT, ShippingAgentTackingEvent_LT);
+                            end;
+                        until SalBufferLine_LTT.Next() = 0;
+                    ShippingAgentTackingNoSetDelivered(ShippingAgentTackingNo_LT);
+                    ShippingAgentTackingNo_LT.Modify();
+                until SalBufferHeader_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure TrackParcel_TrackingNo(ShippingAgentTackingNo_PT: Record "Shipping Agent Tacking No.")
+    var
+        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        SalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
+        ShippingAgentTackingEvent_LT: Record "Shipping Agent Tacking Event";
+        NextCounter_L: Integer;
+        CreateReturnLabel_L: Boolean;
+    begin
+        with ShippingAgentTackingNo_PT do begin
+            // Kopf Buffer füllen..............................................
+            // Buffer initial befüllen...
+            InitBufferHeader(SalBufferHeader_LTT, "Shipping Agent Code", "Shipping Agent Service Code", "Shipment Date", false);
+
+            // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
+            CreateReturnLabel_L := false;
+            SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+
+            // Buffer in Tabelle speichern....
+            InsertBufferHeader(SalBufferHeader_LTT);
+
+            // Prüfungen Kopf Buffer......
+            CheckBufferHeader(SalBufferHeader_LTT, true);
+
+            // Zeilen Buffer füllen..............................................
+            SetBufferLineFields(SalBufferLine_LTT,
+                                SalBufferHeader_LTT,
+                                '',                                // SourceDoc_PV
+                                NextCounter_L,
+                                "Source No.",                      // Paket Nr.
+                                0,                                 // Paket Gewicht
+                                "Source No.",                      // Referenz Nr.
+                                '',                                // Referenz Nr. 2
+                                '',                                // Paketinhaltstext
+                                "Tracking-ID");                    // Tracking ID --> für Nachdruck oder Sendungsverfolgung
+
+            SalBufferLine_LTT."Source Document" := "Source Document";
+            SalBufferLine_LTT."Source No." := "Source No.";
+            SalBufferLine_LTT."Request - Shipment Number" := "Shipment Number";
+
+            CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+
+            // XML erstellen und WEB Service abrufen
+            TrackParcel(SalBufferHeader_LTT, SalBufferLine_LTT, SalTracking_LTT);
+
+            // Versand-Paketstatus speichern
+            SalBufferHeader_LTT.Reset();
+            if SalBufferHeader_LTT.FindFirst() then
+                repeat
+                    SalBufferLine_LTT.Reset();
+                    SalBufferLine_LTT.SetRange("Entry No.", SalBufferHeader_LTT."Entry No.");
+                    if SalBufferLine_LTT.FindFirst() then
+                        repeat
+                            SalTracking_LTT.Reset();
+                            SalTracking_LTT.SetRange("Entry No.", SalBufferLine_LTT."Entry No.");
+                            SalTracking_LTT.SetRange("Label Line No.", SalBufferLine_LTT."Line No.");
+                            if SalTracking_LTT.FindSet() then begin
+                                ShippingAgentTackingEvent_LT.Reset();
+                                ShippingAgentTackingEvent_LT.SetRange("Entry No.", "Entry No.");
+                                if not ShippingAgentTackingEvent_LT.IsEmpty() then
+                                    ShippingAgentTackingEvent_LT.DeleteAll();
+                                repeat
+                                    InsertShippingAgentTackingEvent("Entry No.", ShippingAgentTackingEvent_LT, SalTracking_LTT);
+                                until SalTracking_LTT.Next() = 0;
+                                ShippingAgentTackingSetRecentEvent(ShippingAgentTackingNo_PT, ShippingAgentTackingEvent_LT);
+                            end;
+                        until SalBufferLine_LTT.Next() = 0;
+                    ShippingAgentTackingNoSetDelivered(ShippingAgentTackingNo_PT);
+                    Modify();
+                until SalBufferHeader_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLabelFromExternalDocuments_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text)
+    var
+        ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
+        PackageHeader_LT: Record "Package Header";
+        FashionDocument_LT: Record "Fashion Document";
+        ShippingAgent_LT: Record "Shipping Agent";
+        FileName_L: Text;
+        InterfaceType_L: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express";
+    begin
+        ShipAgLabelSetup_LT.Get();
+
+        if not ShippingAgent_LT.Get(WarehouseShipmentHeader_PT."Shipping Agent Code") then
+            Clear(ShippingAgent_LT);
+        InterfaceType_L := ShippingAgent_LT."Interface Type";
+
+        PackageHeader_LT.Reset();
+        PackageHeader_LT.SetCurrentKey("Shipment No.");
+        PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
+        PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
+        PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
+        if PackageHeader_LT.FindSet(false, false) then
+            repeat
+                FashionDocument_LT.Reset();
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                FashionDocument_LT.SetRange("Source Table", Database::"Package Header");
+                FashionDocument_LT.SetRange("Source Field 1", PackageHeader_LT."No.");
+                FashionDocument_LT.SetRange("Tracking-ID", PackageHeader_LT."Tracking ID");
+                if FashionDocument_LT.FindLast() then
+                    //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
+                    PrintFile(ShipAgLabelSetup_LT, FileName_L, '', ShipAgLabelSetup_LT."DHL Label File Type Intras.", InterfaceType_L, false);
+            until PackageHeader_LT.Next() = 0
+        else
+            if WarehouseShipmentHeader_PT."Last Tracking ID" <> '' then begin
+                FashionDocument_LT.Reset();
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                FashionDocument_LT.SetRange("Source Table", Database::"Warehouse Shipment Header");
+                FashionDocument_LT.SetRange("Source Field 1", WarehouseShipmentHeader_PT."No.");
+                FashionDocument_LT.SetRange("Tracking-ID", WarehouseShipmentHeader_PT."Last Tracking ID");
+                if not FashionDocument_LT.IsEmpty() then
+                    //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
+                    PrintFile(ShipAgLabelSetup_LT, FileName_L, '', ShipAgLabelSetup_LT."DHL Label File Type Intras.", InterfaceType_L, false);
+            end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLabelFromExternalDocuments_Package(PackageHeader_PT: Record "Package Header")
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+    begin
+        PackageHeader_PT.TestField("Shipment No.");
+        PackageHeader_PT.TestField("Tracking ID");
+        WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.");
+
+        GetLabelFromExternalDocuments_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.");
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLabelFromExternalDocuments_SalesHeader(SalesHeader_PT: Record "Sales Header")
+    begin
+        Error('Funktion muss zunächst realisiert werden.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetFileName(Path_P: Text; Name_P: Text; Ext_P: Text; WithTimeStamp_P: Boolean): Text[250]
+    var
+        TimeStamp_L: Text;
+        SpecifyPathForFileErr: Label 'Specify a path for file %1.\Check the setup.', Comment = '%1';
+    begin
+        if Path_P = '' then
+            Error(SpecifyPathForFileErr, Name_P + '.' + Ext_P);
+        if Format(Path_P[StrLen(Path_P)]) <> '\' then
+            Path_P := Path_P + '\';
+
+        if Ext_P <> '' then
+            if Format(Ext_P[1]) <> '.' then
+                Ext_P := '.' + Ext_P;
+        
+        if WithTimeStamp_P then
+            TimeStamp_L := Format(WorkDate(), 0, '<Closing><Year><Month,2><Day,2>_') +
+                           Format(Time(), 0, '<Hours24,2><Filler Character,0><Minutes,2><Filler Character,0>_<Seconds,2><Filler Character,0><Thousands,3><Filler Character,0>') + '_';
+
+        exit(TimeStamp_L + Name_P + Ext_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure DelFromBigText(TextToDelete_P: Text; var ResponseText_P: BigText)
+    var
+        BigPart1_L: BigText;
+        BigPart2_L: BigText;
+    begin
+        while ResponseText_P.TextPos(TextToDelete_P) > 0 do begin
+            ResponseText_P.GetSubText(BigPart1_L, 1, ResponseText_P.TextPos(TextToDelete_P) - 1);
+            ResponseText_P.GetSubText(BigPart2_L, ResponseText_P.TextPos(TextToDelete_P) + StrLen(TextToDelete_P));
+            Clear(ResponseText_P);
+            BigPart1_L.AddText(BigPart2_L);
+            ResponseText_P.AddText(BigPart1_L);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure StrRScan(Value: Text; What: Text[1]): Integer
+    var
+        i: Integer;
+    begin
+        if StrPos(Value, What) = 0 then
+            exit(0);
+        for i := StrLen(Value) downto 1 do
+            if Format(Value[i]) = What then
+                exit(i);
+    end;
+
+    [Scope('OnPrem')]
+    procedure NextStrPos(String_P: Text; SubString_P: Text; StartPos_P: Integer): Integer
+    var
+        Part1_L: Text;
+        Part2_L: Text;
+        SubStrPos_L: Integer;
+    begin
+        if (String_P = '') or (SubString_P = '') then
+            exit(0);
+        if StartPos_P > StrLen(String_P) then
+            exit(0);
+        if StartPos_P > 0 then begin
+            Part1_L := CopyStr(String_P, 1, StartPos_P - 1);
+            Part2_L := CopyStr(String_P, StartPos_P);
+        end else
+            Part2_L := String_P;
+        SubStrPos_L := StrPos(Part2_L, SubString_P);
+        if SubStrPos_L = 0 then
+            exit(0)
+        else
+            exit(StrLen(Part1_L) + SubStrPos_L);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SplitText(var Text1_P: Text; var Text2_P: Text; NewMaxLen_P: Integer)
+    var
+        Buffer_L: Text;
+        BlankPos_L: Integer;
+    begin
+        Text1_P := StrReplace(Text1_P, '  ', ' ');              // doppelte Leerzeichen löschen
+        Text2_P := StrReplace(Text2_P, '  ', ' ');
+
+        // beide passen jeweils in neuen Text
+        if (StrLen(Text1_P) <= NewMaxLen_P) and
+           (StrLen(Text2_P) <= NewMaxLen_P) then
+            exit;
+
+        if StrLen(Text1_P) > NewMaxLen_P then begin           // erster Text am Leerzeichen abschneiden und Rest1 mit Text2 verketten
+            BlankPos_L := StrRScan(CopyStr(Text1_P, 1, NewMaxLen_P), ' ');
+            if (BlankPos_L > 0) and ((StrLen(Text2_P) + StrLen(Text1_P) - BlankPos_L + 1) <= NewMaxLen_P) then begin
+                Buffer_L := CopyStr(Text1_P, 1, BlankPos_L - 1);
+                Text2_P := CopyStr(Text1_P, BlankPos_L + 1) + ' ' + Text2_P;
+                Text1_P := Buffer_L;
+                exit;
+            end;
+        end else
+            if StrLen(Text2_P) > NewMaxLen_P then begin  // zweiten Text am Leerzeichen abschneiden und Rest2 mit Text1 verketten
+                BlankPos_L := StrPos(CopyStr(Text2_P, StrLen(Text2_P) - NewMaxLen_P), ' ');
+                if BlankPos_L > 0 then
+                    BlankPos_L := StrLen(Text2_P) - NewMaxLen_P + BlankPos_L - 1;
+                if (BlankPos_L > 0) and ((StrLen(Text1_P) + BlankPos_L) <= NewMaxLen_P) then begin
+                    Buffer_L := CopyStr(Text2_P, BlankPos_L + 1);
+                    if Text1_P <> '' then
+                        Text1_P := Text1_P + ' ';
+                    Text1_P := Text1_P + CopyStr(Text2_P, 1, BlankPos_L - 1);
+                    Text2_P := Buffer_L;
+                    exit;
+                end;
+            end;
+
+        Buffer_L := Text1_P + ' ' + Text2_P;                  // einfach Verketten und ohne Rücksicht auf Leerzeichen trennen
+        Text1_P := CopyStr(Buffer_L, 1, NewMaxLen_P);
+        Text2_P := CopyStr(Buffer_L, NewMaxLen_P + 1, NewMaxLen_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteNonPrintableCharacters(String_P: Text) NewString_R: Text
+    var
+        TempBlob_LT: Record TempBlob;
+        BigT_L: BigText;
+        InStream_L: InStream;
+        OutStream_L: OutStream;
+        SaveText_L: Text;
+        LastQuestionMark_L: Integer;
+        StopIt_L: Boolean;
+    begin
+        // diese Zeichen können ggf. bei Adressanlage aus Webshops in das System gelangen
+        NewString_R := String_P;
+        SaveText_L := String_P;
+        TempBlob_LT.Blob.CreateOutStream(OutStream_L, TextEncoding::MSDos);
+
+        BigT_L.AddText(NewString_R);
+        BigT_L.GetSubText(NewString_R, 1);
+        BigT_L.Write(OutStream_L);
+
+        TempBlob_LT.Blob.CreateInStream(InStream_L, TextEncoding::UTF8);
+        InStream_L.ReadText(NewString_R);
+
+        while StopIt_L = false do begin
+            LastQuestionMark_L := NextStrPos(NewString_R, '?', LastQuestionMark_L);
+            StopIt_L := LastQuestionMark_L = 0;
+            if not StopIt_L then
+                if LastQuestionMark_L = 1 then
+                    if StrLen(NewString_R) = 1 then
+                        NewString_R := ''
+                    else
+                        NewString_R := CopyStr(NewString_R, 2)
+                else
+                    NewString_R := CopyStr(NewString_R, 1, LastQuestionMark_L - 1) + CopyStr(NewString_R, LastQuestionMark_L + 1);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DownloadFileFromStream(var InStream_P: InStream; FileName_P: Text)
+    var
+        ToFolder_L: Text;
+        ToFilter_L: Text;
+        DownloadFailedErr: Label 'Download failed. \%1 \%2', Comment = '%1 %2';
+        DownloadSuccessfulMsg: Label 'Download successful.';
+        DownloadFileLbl: Label 'Download file';
+    begin
+        ToFolder_L := '';
+        ToFilter_L := 'All Files (*.*)|*.*';
+        if DownloadFromStream(InStream_P, DownloadFileLbl, ToFolder_L, ToFilter_L, FileName_P) then
+            Message(DownloadSuccessfulMsg)
+        else
+            Message(DownloadFailedErr);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetCountryIsoCode(CountryCode_P: Code[10]): Text
+    var
+        CountryRegion_LT: Record "Country/Region";
+    begin
+        // beterna MTH 07.03.17...
+        if CountryCode_P = '' then
+            exit('');
+        // ...beterna MTH 07.03.17
+
+        CountryRegion_LT.Get(CountryCode_P);
+        CountryRegion_LT.TestField("ISO Code");
+        exit(CountryRegion_LT."ISO Code");
+    end;
+
+    [Scope('OnPrem')]
+    procedure DecUsFormat(Input_P: Decimal) Output_R: Text
+    begin
+        Output_R := Format(Input_P);
+        if (StrPos(Output_R, '.') > 0) and
+           (StrPos(Output_R, ',') > 0) and
+           (StrPos(Output_R, '.') > StrPos(Output_R, ',')) then
+            exit;
+        Output_R := ConvertStr(Output_R, '.', '#');
+        Output_R := ConvertStr(Output_R, ',', '.');
+        Output_R := ConvertStr(Output_R, '#', ',');
+    end;
+
+    [Scope('OnPrem')]
+    procedure StrConvUs2Dec(Input_P: Text): Text
+    var
+        TestDec_L: Decimal;
+        TestTxt_L: Text;
+    begin
+        // erzeugt aus einem Text im US-Format das normale Format als Text (dieser kann dann per Evaluate weiterverarbeitet werden)
+        TestDec_L := 1.1;
+        TestTxt_L := Format(TestDec_L);
+        if StrPos(TestTxt_L, '.') > 0 then
+            exit(Input_P);
+        if (StrPos(Input_P, '.') > 0) and
+           (StrPos(Input_P, ',') > 0) and
+           (StrPos(Input_P, '.') < StrPos(Input_P, ',')) then
+            exit(Input_P);
+        Input_P := ConvertStr(Input_P, '.', '#');
+        Input_P := ConvertStr(Input_P, ',', '.');
+        Input_P := ConvertStr(Input_P, '#', ',');
+        exit(Input_P);
+    end;
+
+    local procedure GetStreetNumber(var Address_P: Text; var StreetNo_P: Text)
+    var
+        BlankPos_L: Integer;
+    begin
+        if (StreetNo_P <> '') or (Address_P = '') then
+            exit;
+        Address_P := DelChr(Address_P, '>', ' ');         // Leerzeichen am Ende abschneiden
+        if StrPos(Address_P, ' ') = 0 then               // Hausnummer sollte mit Leerzeichen von Straßennamen getrennt sein
+            exit;
+        BlankPos_L := StrRScan(Address_P, ' ');
+        if not (Address_P[BlankPos_L + 1] in ['1', '2', '3', '4', '5', '6', '7', '8', '9']) then
+            exit;                                         // Hausnummer sollte mit einer Zahl beginnen
+        StreetNo_P := CopyStr(Address_P, BlankPos_L + 1);
+        Address_P := CopyStr(Address_P, 1, BlankPos_L - 1);
+    end;
+
+    local procedure GetPhoneExt(var PhoneNo_P: Text; var ExtNo_P: Text; MaxPhoneNoLen_P: Integer; MaxExtLen_P: Integer)
+    var
+        ExtPos_L: Integer;
+        PosBuf_L: Integer;
+        ExtNo_L: Text;
+    begin
+        if PhoneNo_P = '' then
+            exit;
+        if ExtNo_P <> '' then
+            exit;
+
+        PhoneNo_P := DelChr(PhoneNo_P, '<>', ' /-');
+
+        PosBuf_L := StrRScan(PhoneNo_P, ' ');
+        if PosBuf_L > ExtPos_L then
+            ExtPos_L := PosBuf_L;
+        PosBuf_L := StrRScan(PhoneNo_P, '-');
+        if PosBuf_L > ExtPos_L then
+            ExtPos_L := PosBuf_L;
+        PosBuf_L := StrRScan(PhoneNo_P, '/');
+        if PosBuf_L > ExtPos_L then
+            ExtPos_L := PosBuf_L;
+
+        if ExtPos_L = 0 then begin
+            if MaxPhoneNoLen_P > 0 then begin
+                PhoneNo_P := DelChr(PhoneNo_P, '=', ' /-');
+                if StrLen(PhoneNo_P) > MaxPhoneNoLen_P then begin
+                    ExtNo_P := CopyStr(PhoneNo_P, MaxPhoneNoLen_P + 1);
+                    PhoneNo_P := CopyStr(PhoneNo_P, 1, MaxPhoneNoLen_P);
+                end;
+            end;
+        end else begin
+            ExtNo_L := CopyStr(PhoneNo_P, ExtPos_L + 1);
+            if (MaxExtLen_P > 0) and (StrLen(ExtNo_L) > MaxExtLen_P) then begin
+                ExtNo_P := '';
+                PhoneNo_P := PhoneNo_P;
+            end else begin
+                PhoneNo_P := CopyStr(PhoneNo_P, 1, ExtPos_L - 1);
+                ExtNo_P := ExtNo_L;
+            end;
+        end;
+
+        if (MaxPhoneNoLen_P > 0) and (StrLen(PhoneNo_P) > MaxPhoneNoLen_P) then
+            PhoneNo_P := CopyStr(PhoneNo_P, 1, MaxPhoneNoLen_P);
+
+        if (MaxExtLen_P > 0) and (StrLen(ExtNo_P) > MaxExtLen_P) then
+            ExtNo_P := CopyStr(ExtNo_P, 1, MaxExtLen_P);
+    end;
+
+    local procedure GetCurrCode(CurrCode_P: Code[10]): Code[10]
+    var
+        GeneralLedgerSetup_LT: Record "General Ledger Setup";
+    begin
+        if CurrCode_P = '' then begin
+            GeneralLedgerSetup_LT.Get();
+            exit(GeneralLedgerSetup_LT."LCY Code");
+        end else
+            exit(CurrCode_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure InitSetup(var ShipAgLabelSetup_PT: Record "Ship. Ag. Label Setup")
+    var
+        AttachmentType_LT: Record "Attachment Type";
+    begin
+        with ShipAgLabelSetup_PT do begin
+            "Print Type PDF" := "Print Type PDF"::"Ghost Script";
+            "Ghost Script Path" := 'GHOST';
+            SetUrl('GHOST', '');
+            "Create Event Jnl. Entries" := true;
+
+            if not AttachmentType_LT.Get('LABEL') then begin
+                AttachmentType_LT.Init();
+                AttachmentType_LT.Code := 'LABEL';
+                AttachmentType_LT.Description := 'Versandlabel';
+                AttachmentType_LT.Insert();
+            end;
+            ShipAgLabelSetup_PT."Attachment Type for Label" := 'LABEL';
+            if not AttachmentType_LT.Get('RET_LABEL') then begin
+                AttachmentType_LT.Init();
+                AttachmentType_LT.Code := 'RET_LABEL';
+                AttachmentType_LT.Description := 'Retouren-Versandlabel';
+                AttachmentType_LT.Insert();
+            end;
+            ShipAgLabelSetup_PT."Attachment Type for Label" := 'RET_LABEL';
+
+            // DHL Intraship -----
+            "DHL Application ID Intras." := 'BeFashion_1';
+            "DHL Application Token Intras." := 'pvvXCxERQGxMoTf6hAwxarvpwRbIGs';
+            "DHL Url Intras." := 'DHL_URL';
+            SetUrl('DHL_URL', 'https://cig.dhl.de/services/production/soap');
+            "DHL Test Url Intras." := 'DHL_TEST_URL';
+            SetUrl('DHL_TEST_URL', 'https://cig.dhl.de/services/sandbox/soap');
+            "DHL Test Cis User Intras." := 'geschaeftskunden_api';
+            "DHL Test Cis Signature Intras." := 'Dhl_ep_test1';
+            "DHL Test Cis EKP Intras." := '5000000000';
+            "DHL Test Cis Partner ID Intras" := '01';
+            "DHL Label File Type Intras." := "DHL Label File Type Intras."::PDF;
+            "DHL Label Report No. Intras." := 5232727;
+            "DHL def. Pack. Weight Intras." := 3;
+
+            // DHL Versenden -----
+            "DHL Application ID Vers." := 'BeFashion_2_1';
+            "DHL Application Token Vers." := 'LZQVlD2bSNF3iZ68zrEFwbeLexmdeE';
+            "DHL Url Vers. SOAP" := 'DHL_URL2';
+            SetUrl('DHL_URL2', 'https://cig.dhl.de/services/production/soap');
+            "DHL Test Url Vers. SOAP" := 'DHL_TEST_URL2';
+            SetUrl('DHL_TEST_URL2', 'https://cig.dhl.de/services/sandbox/soap');
+            "DHL Test Cis User Vers." := '2222222222_01';
+            "DHL Test Cis Signature Vers." := 'pass';
+            "DHL Test Cis EKP Vers." := '2222222222';
+            "DHL Label File Type Vers." := "DHL Label File Type Intras."::PDF;
+            "DHL Label Report No. Vers." := 5232727;
+            "DHL def. Pack. Weight Vers." := 3;
+
+            // beterna bsf 02.10.2018
+            // DHL Express -----
+            // WSDL https://wsbexpress.dhl.com:443/sndpt/expressRateBook?WSDL
+            "DHL Test Username Express" := 'DeveloperTest';
+            "DHL Test Password Express" := 'G!7sI^0dC^7w';
+            "DHL Url Express" := 'DHL_URL3';
+            SetUrl('DHL_URL3', '');
+            "DHL Test Url Express" := 'DHL_TEST_URL3';
+            SetUrl('DHL_TEST_URL3', 'https://wsbexpress.dhl.com:443/sndpt');
+            "DHL Label File Type Express" := "DHL Label File Type Express"::PDF;
+            "DHL Label Report No. Express" := 5232727;
+            "DHL def. Pack. Weight Express" := 3;
+            // ...beterna bsf 02.10.2018
+
+            // UPS -------
+            "UPS Url" := 'UPS_URL';
+            SetUrl('UPS_URL', 'https://onlinetools.ups.com/webservices');
+            "UPS Test Url" := 'UPS_TEST_URL';
+            SetUrl('UPS_TEST_URL', 'https://wwwcie.ups.com/webservices');
+            "UPS Label File Type" := "UPS Label File Type"::GIF;
+            "UPS Label Report No." := 5232728;
+            "UPS def. Pack. Weight" := 3;
+            "Goods Description" := 'Textilien';
+
+            // DPD Cloud -------
+            "DPD Cloud Partner Name" := 'BE.Fashion';
+            "DPD Cloud Partner Token" := '43051324E453533557A6';
+            "DPD Cloud Url" := 'DPD_CLOUD_URL';
+            SetUrl('DPD_CLOUD_URL', 'https://cloud.dpd.com/services/v1/DPDCloudService.asmx');
+            "DPD Cloud Test Url" := 'DPD_CLOUD_TEST_URL';
+            SetUrl('DPD_CLOUD_TEST_URL', 'https://cloud-stage.dpd.com/services/v1/DPDCloudService.asmx');
+            "DPD Cloud Test Partner Name" := 'DPD Sandbox';
+            "DPD Cloud Label File Type" := "DPD Cloud Label File Type"::PDF;
+            "DPD Cloud Label Report No." := 5232729;
+            "DPD Cloud def. Pack. Weight" := 3;
+
+            // DPD Core -------
+            // Versandsystem: BEDAV GmbH
+            // Benutzername: BEDAV104
+            // Kennwort: dpd
+
+            "DPD Core Delis. ID" := 'BEDAV104';
+            "DPD Core Password" := 'dpd';
+            "DPD Core Url" := 'DPD_CORE_URL';
+            SetUrl('DPD_CORE_URL', '');
+            "DPD Core Test Url" := 'DPD_CORE_TEST_URL';
+            SetUrl('DPD_CORE_TEST_URL', 'https://public-ws-stage.dpd.com/services');
+            "DPD Core Test Delis. ID" := 'BEDAV GmbH';
+            "DPD Core Test Cust. No." := '01040000000060856';
+            "DPD Core Label File Type" := "DPD Cloud Label File Type"::PDF;
+            "DPD Core Label Report No." := 5232729;
+            "DPD Core def. Pack. Weight" := 3;
+
+            //"GLS Label Report No."  := 5232730;
+            //"GLS def. Pack. Weight" := 3;
+
+            // beterna YB 01.09.17 ...
+            "PCH Url" := 'POST_CH_URL';
+            SetUrl('POST_CH_URL', 'https://wsbc.post.ch/wsbc/barcode/v2_3');
+            "PCH Label File Type" := "PCH Label File Type"::PDF;
+            "PCH Label Report No." := 5232727;
+            "PCH def. Pack. Weight" := 100;
+            // ... beterna 01.09.17
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetSalUrl(Code_P: Code[20]): Text
+    var
+        ShipAgLabelUrl_LT: Record "Ship. Ag. Label URL";
+    begin
+        if Code_P = '' then
+            exit('');
+        if not ShipAgLabelUrl_LT.Get(Code_P) then
+            Clear(ShipAgLabelUrl_LT);
+        exit(ShipAgLabelUrl_LT.URL);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetUrl(Code_P: Code[20]; Url_P: Text)
+    var
+        ShipAgLabelUrl_LT: Record "Ship. Ag. Label URL";
+    begin
+        if Code_P = '' then
+            exit;
+        if ShipAgLabelUrl_LT.Get(Code_P) then
+            ShipAgLabelUrl_LT.Delete();
+        ShipAgLabelUrl_LT.Init();
+        ShipAgLabelUrl_LT.Code := Code_P;
+        ShipAgLabelUrl_LT.URL := Url_P;
+        ShipAgLabelUrl_LT.Insert();
+    end;
+
+    [Scope('OnPrem')]
+    procedure UrlDirectFolderSelection(var UrlCode_P: Code[20]; InitCode_P: Code[20])
+    var
+        ShipAgLabelUrl_LT: Record "Ship. Ag. Label URL";
+        OldUrl_L: Text;
+    begin
+        if UrlCode_P = '' then
+            UrlCode_P := InitCode_P;
+        if not ShipAgLabelUrl_LT.Get(UrlCode_P) then begin
+            ShipAgLabelUrl_LT.Init();
+            ShipAgLabelUrl_LT.Code := UrlCode_P;
+            ShipAgLabelUrl_LT.Insert();
+        end;
+        OldUrl_L := ShipAgLabelUrl_LT.URL;
+        FolderSelection(ShipAgLabelUrl_LT.URL, MaxStrLen(ShipAgLabelUrl_LT.URL));
+        if OldUrl_L <> ShipAgLabelUrl_LT.URL then
+            ShipAgLabelUrl_LT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure FolderSelection(var FolderPath_P: Text; MaxLen_P: Integer)
+    // var
+    // ShellControl_L: Automation;
+    // SelectedFolder_L: Automation;
+    // FolderItem_L: Automation;
+    // NewFolder_L: Text;
+    // Text001_L: Label 'Select a folder ...';
+    // Text002_L: Label 'The selected path is too long.\There are a maximum of %1 characters allowed.';
+    begin
+        // if IsClear(ShellControl_L) then
+        //     Create(ShellControl_L, true, true);
+        // SelectedFolder_L := ShellControl_L.BrowseForFolder(0, Text001_L, 0, '');
+        // if not IsClear(SelectedFolder_L) then begin
+        //     FolderItem_L := SelectedFolder_L.Self;
+        //     NewFolder_L := FolderItem_L.Path;
+        // end;
+        // if NewFolder_L = '' then
+        //     exit;
+        // if (StrLen(NewFolder_L) > MaxLen_P) and (MaxLen_P > 0) then
+        //     Error(Text002_L, MaxLen_P);
+        // FolderPath_P := NewFolder_L;
+        Error('Must be reimplemented.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure Base64ToFile(Base64Text_P: BigText; FilePath_P: Text; Rotate_P: Boolean): Boolean
+    var
+        FileMgt_LC: Codeunit "File Management";
+        Bytes_L: DotNet Array;
+        MemoryStream_L: DotNet MemoryStream;
+        Convert_L: DotNet Convert;
+        Bitmap_L: DotNet Bitmap;
+        FilpType_L: DotNet RotateFlipType;
+        ImageFormat_L: DotNet ImageFormat;
+        OutStream_L: OutStream;
+        File_L: File;
+        TempFileName_L: Text;
+    begin
+        if Base64Text_P.Length() = 0 then
+            exit(false);
+        TempFileName_L := GetFileName(TemporaryPath(), 'NAVBASE64', 'TMP', true);
+        File_L.Create(TempFileName_L);
+        File_L.TextMode(false);
+        File_L.CreateOutStream(OutStream_L);
+        Bytes_L := Convert_L.FromBase64String(Base64Text_P);
+        MemoryStream_L := MemoryStream_L.MemoryStream(Bytes_L);
+
+        if Rotate_P then begin
+            Bitmap_L := Bitmap_L.Bitmap(MemoryStream_L);
+            Bitmap_L.RotateFlip(FilpType_L.Rotate90FlipNone);
+            Bitmap_L.Save(OutStream_L, ImageFormat_L.Gif());
+        end else
+            MemoryStream_L.WriteTo(OutStream_L);
+
+        File_L.Close();
+        if GuiAllowed() then begin
+            FileMgt_LC.DownloadToFile(TempFileName_L, FilePath_P);
+            Erase(TempFileName_L);
+        end else
+            Rename(TempFileName_L, FilePath_P);
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure EventJnlStart(var EDIEventJournal_PT: Record "EDI Event Journal"; SalSetup_PT: Record "Ship. Ag. Label Setup")
+    var
+        EDISetup_LT: Record "EDI Setup";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+    begin
+        if not SalSetup_PT."Create Event Jnl. Entries" then
+            exit;
+        if not EDISetup_LT.Get() then
+            exit;
+        EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_PT, false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure EventJnlFinish(var EDIEventJournal_PT: Record "EDI Event Journal"; SalSetup_PT: Record "Ship. Ag. Label Setup"; FileName_P: Text)
+    var
+        EDISetup_LT: Record "EDI Setup";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+    begin
+        if not SalSetup_PT."Create Event Jnl. Entries" then
+            exit;
+        if not EDISetup_LT.Get() then
+            exit;
+        EDIMgt_LC.SetSkipGetStamp(true);
+        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, false, '', 0);
+    end;
+
+    local procedure CreateFashionAttachLabel(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; var SalBufferLine_PT: Record "Ship. Ag. Label Buffer Line"; TableID_P: Integer; VariantTable_PV: Variant; CreateReturnLabel_P: Boolean)
+    var
+        ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
+        FashionDocument_LT: Record "Fashion Document";
+        FashionDocTypesAssigned_LT: Record "Fashion Doc. Types Assigned";
+        FashionDocumentSourceTables_LT: Record "Fashion Document Source Tables";
+        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+        RecRef_L: RecordRef;
+        FnLabelCode_L: Code[20];
+        ShippingLabelLbl: Label '%1 Shipping Label', Comment = '%1';
+        ReturnLabelLbl: Label '%1 Return Label', Comment = '%1';
+    begin
+        ShipAgLabelSetup_LT.Get();
+
+        if CreateReturnLabel_P then
+            FnLabelCode_L := ShipAgLabelSetup_LT."Attachment Type Return Label"
+        else
+            FnLabelCode_L := ShipAgLabelSetup_LT."Attachment Type for Label";
+
+        if FnLabelCode_L = '' then
+            exit;
+
+        if (TableID_P = 0) then
+            exit;
+
+        if not FashionDocumentSourceTables_LT.Get(TableID_P) then
+            exit;
+
+        if not FashionDocTypesAssigned_LT.Get(TableID_P, FnLabelCode_L) then begin
+            Clear(FashionDocTypesAssigned_LT);
+            FashionDocTypesAssigned_LT.Init();
+            FashionDocTypesAssigned_LT.Validate("Source Table", TableID_P);
+            FashionDocTypesAssigned_LT.Validate("Attachment Type", FnLabelCode_L);
+            FashionDocTypesAssigned_LT."Output Sequence" := 10;
+            FashionDocTypesAssigned_LT.Insert();
+        end;
+
+
+        case true of
+            VariantTable_PV.IsRecord():
+                begin
+                    RecRef_L.GetTable(VariantTable_PV);
+                    FashionDocumentMgt_LC.CreateNewFashionDocFromRecRef(RecRef_L, FashionDocument_LT);
+                    FashionDocument_LT.Validate("Attachment Type", FnLabelCode_L);
+                    if CreateReturnLabel_P then
+                        FashionDocument_LT.Description := StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_PT."Interface Type"))
+                    else
+                        FashionDocument_LT.Description := StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_PT."Interface Type"));
+                    //      FashionDocumentMgt_LC.ImportNewFile(FashionDocument_LT,
+                    //                                          SalBufferLine_PT."Label Path",
+                    //                                          TRUE,
+                    //                                          '',
+                    //                                          '',
+                    //                                          FALSE);
+                    FashionDocument_LT."Tracking-ID" := SalBufferLine_PT."Response - Tracking-ID";
+                    FashionDocument_LT.Modify();
+                end;
+        end;
+    end;
+
+    local procedure CreateFashionAttachExpDoc(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; var SalBufferLine_PT: Record "Ship. Ag. Label Buffer Line"; TableID_P: Integer; VariantTable_PV: Variant)
+    var
+        ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
+        FashionDocument_LT: Record "Fashion Document";
+        FashionDocTypesAssigned_LT: Record "Fashion Doc. Types Assigned";
+        FashionDocumentSourceTables_LT: Record "Fashion Document Source Tables";
+        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+        RecRef_L: RecordRef;
+        ExportDocumentLbl: Label '%1 Export Document';
+    begin
+        ShipAgLabelSetup_LT.Get();
+        if ShipAgLabelSetup_LT."Attachment Type for Exp. Doc." = '' then
+            exit;
+
+        if (TableID_P = 0) then
+            exit;
+
+        if not FashionDocumentSourceTables_LT.Get(TableID_P) then
+            exit;
+
+        if not FashionDocTypesAssigned_LT.Get(TableID_P, ShipAgLabelSetup_LT."Attachment Type for Exp. Doc.") then begin
+            Clear(FashionDocTypesAssigned_LT);
+            FashionDocTypesAssigned_LT.Init();
+            FashionDocTypesAssigned_LT.Validate("Source Table", TableID_P);
+            FashionDocTypesAssigned_LT.Validate("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Exp. Doc.");
+            FashionDocTypesAssigned_LT."Output Sequence" := 10;
+            FashionDocTypesAssigned_LT.Insert();
+        end;
+
+
+        case true of
+            VariantTable_PV.IsRecord():
+                begin
+                    RecRef_L.GetTable(VariantTable_PV);
+                    FashionDocumentMgt_LC.CreateNewFashionDocFromRecRef(RecRef_L, FashionDocument_LT);
+                    FashionDocument_LT.Validate("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Exp. Doc.");
+                    FashionDocument_LT.Description := StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_PT."Interface Type"));
+                    //      FashionDocumentMgt_LC.ImportNewFile(FashionDocument_LT,
+                    //                                          SalBufferLine_PT."Exp. Doc. Path",
+                    //                                          TRUE,
+                    //                                          '',
+                    //                                          '',
+                    //                                          FALSE);
+                    FashionDocument_LT."Tracking-ID" := SalBufferLine_PT."Response - Tracking-ID";
+                    FashionDocument_LT.Modify();
+                end;
+        end;
+    end;
+
+    local procedure GetCODAmount(Variant_PV: Variant) CODAmount_RP: Decimal
+    // var
+    //     WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+    //     PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+    //     PackageHeader_LT: Record "Package Header";
+    //     SalesHeader_LT: Record "Sales Header";
+    //     RecRef_L: RecordRef;
+    begin
+        // Die Berechnung der Nachnamebeträge muss im Projekt individuell geklärt werden
+        CODAmount_RP := 0;
+
+        exit;
+
+        // if not Variant_PV.IsRecord() then
+        //     Error(FunctionNotDefinedErr);
+
+        // RecRef_L.GetTable(Variant_PV);
+        // case RecRef_L.Number() of
+        //     Database::"Warehouse Shipment Header":
+        //         begin
+        //             RecRef_L.SetTable(WarehouseShipmentHeader_LT);
+        //             Error('Berechnung Nachnahmebetrag muss im Projekt definiert werden.');
+        //         end;
+
+        //     Database::"Posted Whse. Shipment Header":
+        //         begin
+        //             RecRef_L.SetTable(PostedWhseShipmentHeader_LT);
+        //             Error('Berechnung Nachnahmebetrag muss im Projekt definiert werden.');
+        //         end;
+
+        //     Database::"Package Header":
+        //         begin
+        //             RecRef_L.SetTable(PackageHeader_LT);
+        //             Error('Berechnung Nachnahmebetrag muss im Projekt definiert werden.');
+
+        //         end;
+        //     Database::"Sales Header":
+        //         begin
+        //             RecRef_L.SetTable(SalesHeader_LT);
+        //             Error('Berechnung Nachnahmebetrag muss im Projekt definiert werden.');
+
+        //         end;
+
+        //     else
+        //         Error(FunctionNotDefinedErr);
+        // end;
+
+        // exit(CODAmount_RP);
+    end;
+
+    [Scope('OnPrem')]
+    procedure StrReplace(Text_P: Text; Replace_P: Text; With_P: Text): Text
+    begin
+        if StrPos(With_P, Replace_P) > 0 then
+            exit(Text_P);
+        while StrPos(Text_P, Replace_P) > 0 do
+            Text_P := CopyStr(Text_P, 1, StrPos(Text_P, Replace_P) - 1) + With_P +
+                      CopyStr(Text_P, StrPos(Text_P, Replace_P) + StrLen(Replace_P));
+        exit(Text_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ConvChar(Value_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") ConvValue_R: Text
+    begin
+        ConvValue_R := Value_P;
+        case InterfaceType_P of
+            InterfaceType_P::"DHL Intraship":
+                ;
+            InterfaceType_P::"DHL Versenden":
+                ;
+            InterfaceType_P::"DHL Express":
+                ;
+            InterfaceType_P::"DPD Cloud":
+                ;
+            InterfaceType_P::"Core DPD":
+                ;
+            InterfaceType_P::"Post CH":
+                ;
+            InterfaceType_P::UPS:
+                begin
+                    ConvValue_R := StrReplace(ConvValue_R, '–', '-');
+                    ConvValue_R := StrReplace(ConvValue_R, '&', 'und');
+                    ConvValue_R := StrReplace(ConvValue_R, '¦', ':');
+                    ConvValue_R := StrReplace(ConvValue_R, '¨', '-');
+                    ConvValue_R := StrReplace(ConvValue_R, '¯', '-');
+                    ConvValue_R := StrReplace(ConvValue_R, '´', '');
+                    ConvValue_R := StrReplace(ConvValue_R, '’', ',');
+                    ConvValue_R := StrReplace(ConvValue_R, '“', '"');
+                    ConvValue_R := StrReplace(ConvValue_R, '”', '"');
+                    ConvValue_R := StrReplace(ConvValue_R, '„', '"');
+                    ConvValue_R := StrReplace(ConvValue_R, '÷', ':');
+                    ConvValue_R := StrReplace(ConvValue_R, '°', '');
+                    ConvValue_R := StrReplace(ConvValue_R, 'µ', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, '·', '.');
+                    ConvValue_R := StrReplace(ConvValue_R, '²', '2');
+                    ConvValue_R := StrReplace(ConvValue_R, '³', '3');
+                    ConvValue_R := StrReplace(ConvValue_R, '¾', '3/4');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ª', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, 'á', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Á', 'A');
+                    ConvValue_R := StrReplace(ConvValue_R, 'à', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, 'À', 'A');
+                    ConvValue_R := StrReplace(ConvValue_R, 'â', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Â', 'A');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ä', 'ae');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ä', 'AE');
+                    ConvValue_R := StrReplace(ConvValue_R, 'a', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, 'A', 'A');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ã', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ã', 'A');
+                    ConvValue_R := StrReplace(ConvValue_R, 'å', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Å', 'A');
+                    ConvValue_R := StrReplace(ConvValue_R, 'a', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, 'A', 'A');
+                    ConvValue_R := StrReplace(ConvValue_R, 'æ', 'ae');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Æ', 'AE');
+                    ConvValue_R := StrReplace(ConvValue_R, 'c', 'c');
+                    ConvValue_R := StrReplace(ConvValue_R, 'C', 'C');
+                    ConvValue_R := StrReplace(ConvValue_R, 'c', 'c');
+                    ConvValue_R := StrReplace(ConvValue_R, 'C', 'C');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ç', 'c');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ç', 'C');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', '%');
+                    ConvValue_R := StrReplace(ConvValue_R, 'd', 'd');
+                    ConvValue_R := StrReplace(ConvValue_R, 'd', 'D');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ð', 'D');
+                    ConvValue_R := StrReplace(ConvValue_R, 'é', 'e');
+                    ConvValue_R := StrReplace(ConvValue_R, 'É', 'E');
+                    ConvValue_R := StrReplace(ConvValue_R, 'è', 'e');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ê', 'e');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ë', 'e');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ë', 'E');
+                    ConvValue_R := StrReplace(ConvValue_R, 'e', 'e');
+                    ConvValue_R := StrReplace(ConvValue_R, 'E', 'E');
+                    ConvValue_R := StrReplace(ConvValue_R, 'e', 'e');
+                    ConvValue_R := StrReplace(ConvValue_R, 'E', 'E');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ƒ', 'f');
+                    ConvValue_R := StrReplace(ConvValue_R, 'g', 'g');
+                    ConvValue_R := StrReplace(ConvValue_R, 'í', 'i');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Í', 'i');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ì', 'i');
+                    ConvValue_R := StrReplace(ConvValue_R, 'î', 'i');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ï', 'i');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ï', 'I');
+                    ConvValue_R := StrReplace(ConvValue_R, 'l', 'I');
+                    ConvValue_R := StrReplace(ConvValue_R, 'L', 'L');
+                    ConvValue_R := StrReplace(ConvValue_R, 'n', 'n');
+                    ConvValue_R := StrReplace(ConvValue_R, 'l', 'w');
+                    ConvValue_R := StrReplace(ConvValue_R, 'L', 'W');
+                    ConvValue_R := StrReplace(ConvValue_R, 'N', 'N');
+                    ConvValue_R := StrReplace(ConvValue_R, 'n', 'n');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ñ', 'n');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ñ', 'N');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'No');
+                    ConvValue_R := StrReplace(ConvValue_R, 'º', '');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ó', 'o');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ó', 'O');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ò', 'o');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ô', 'o');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ô', 'O');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ö', 'oe');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ö', 'OE');
+                    ConvValue_R := StrReplace(ConvValue_R, 'õ', 'o');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Õ', 'O');
+                    ConvValue_R := StrReplace(ConvValue_R, 'o', 'o');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ø', 'oe');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ø', 'OE');
+                    ConvValue_R := StrReplace(ConvValue_R, 'r', 'r');
+                    ConvValue_R := StrReplace(ConvValue_R, 'R', 'R');
+                    ConvValue_R := StrReplace(ConvValue_R, 's', 's');
+                    ConvValue_R := StrReplace(ConvValue_R, 'S', 'S');
+                    ConvValue_R := StrReplace(ConvValue_R, 'š', 's');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Š', 'S');
+                    ConvValue_R := StrReplace(ConvValue_R, 's', 's');
+                    ConvValue_R := StrReplace(ConvValue_R, 'S', 'S');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ß', 'ss');
+                    ConvValue_R := StrReplace(ConvValue_R, 't', 't');
+                    ConvValue_R := StrReplace(ConvValue_R, 'T', 'T');
+                    ConvValue_R := StrReplace(ConvValue_R, '™', '(TM)');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ú', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ú', 'U');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ù', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, 'û', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ü', 'ue');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ü', 'UE');
+                    ConvValue_R := StrReplace(ConvValue_R, 'u', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, 'U', 'U');
+                    ConvValue_R := StrReplace(ConvValue_R, 'u', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, 'u', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, 'U', 'U');
+                    ConvValue_R := StrReplace(ConvValue_R, 'u', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ý', 'y');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ý', 'Y');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ÿ', 'y');
+                    ConvValue_R := StrReplace(ConvValue_R, 'z', 'z');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Z', 'Z');
+                    ConvValue_R := StrReplace(ConvValue_R, 'z', 'z');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Z', 'Z');
+                    ConvValue_R := StrReplace(ConvValue_R, 'ž', 'z');
+                    ConvValue_R := StrReplace(ConvValue_R, 'Ž', 'Z');
+                    ConvValue_R := StrReplace(ConvValue_R, 'a', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'A');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'B');
+                    ConvValue_R := StrReplace(ConvValue_R, 'd', 'b');
+                    ConvValue_R := StrReplace(ConvValue_R, 'e', 'g');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'E');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'N');
+                    ConvValue_R := StrReplace(ConvValue_R, 'T', 'O');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'l');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'k');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'M');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'v');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'N');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'o');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'O');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'P');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'r');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'R');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'c');
+                    ConvValue_R := StrReplace(ConvValue_R, 'S', 'S');
+                    ConvValue_R := StrReplace(ConvValue_R, 't', 't');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'Y');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'a');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'A');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'b');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'B');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'w');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'W');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'g');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'G');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'd');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'D');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'e');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'E');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'e');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'E');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'je');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'JE');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'sch');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'SCH');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 's');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'S');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'i');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'I');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'i');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'I');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ji');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'JI');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'j');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'J');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'k');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'K');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'l');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'L');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'm');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'M');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'n');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'N');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'o');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'O');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'p');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'P');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'r');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'R');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 's');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'S');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 't');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'T');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'u');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'U');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'f');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'F');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ch');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'CH');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'z');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'Z');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'tsch');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'TSCH');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'sch');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'SCH');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'schtsch');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'SCHTSCH');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ä');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'Ä');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ju');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'JU');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ja');
+                    ConvValue_R := StrReplace(ConvValue_R, '?', 'JA');
+                end;
+        //InterfaceType_P::GLS : ;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckMailAddr(MailInput_P: Text) CheckedMail_R: Text
+    var
+        EmailNotValidErr: Label 'E-Mail %1 is not valid.', Comment = '%1';
+    begin
+        if MailInput_P = '' then
+            exit;
+        CheckedMail_R := MailInput_P;
+        CheckedMail_R := DelChr(CheckedMail_R, '=', ' ');
+        if StrPos(CheckedMail_R, ';') > 0 then
+            CheckedMail_R := CopyStr(CheckedMail_R, 1, StrPos(CheckedMail_R, ';') - 1);
+        if StrPos(CheckedMail_R, ',') > 0 then
+            CheckedMail_R := CopyStr(CheckedMail_R, 1, StrPos(CheckedMail_R, ',') - 1);
+        if StrPos(CheckedMail_R, '@') = 0 then
+            Error(EmailNotValidErr, CheckedMail_R);
+        if StrPos(CopyStr(CheckedMail_R, StrPos(CheckedMail_R, '@') + 1), '.') = 0 then
+            Error(EmailNotValidErr, CheckedMail_R);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetShippingAgentPackageType(PackageHeaderArchive_PT: Record "Package Header Archive"; var InterfaceType_P: Option)
+    var
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        ShippingAgent_LT: Record "Shipping Agent";
+        ShippingAgentServices_LT: Record "Shipping Agent Services";
+    begin
+        if PackageHeaderArchive_PT."No." = '' then
+            exit;
+
+        PostedWhseShipmentHeader_LT.Reset();
+        PostedWhseShipmentHeader_LT.SetRange("Whse. Shipment No.", PackageHeaderArchive_PT."Shipment No.");
+        if not PostedWhseShipmentHeader_LT.FindFirst() then
+            Clear(PostedWhseShipmentHeader_LT);
+
+        if not ShippingAgent_LT.Get(PostedWhseShipmentHeader_LT."Shipping Agent Code") then
+            Clear(ShippingAgent_LT);
+
+        if not ShippingAgentServices_LT.Get(PostedWhseShipmentHeader_LT."Shipping Agent Service Code") then
+            Clear(ShippingAgentServices_LT);
+
+        InterfaceType_P := ShippingAgent_LT."Interface Type";
+    end;
+
+    [Scope('OnPrem')]
+    procedure PackageHeaderArchivePrintDefaultLabel(PackageHeaderArchive_PT: Record "Package Header Archive"; CheckPackageHeader_P: Boolean)
+    var
+        PackageArchiveLabel_LR: Report "FASHION FREIER REPORT 1";
+    begin
+        if PackageHeaderArchive_PT."No." = '' then
+            exit;
+
+        if CheckPackageHeader_P then
+            PackageHeaderArchive_PT.TestField("Package was weighted");
+
+        PackageHeaderArchive_PT.Reset();
+        PackageHeaderArchive_PT.SetRange("No.", PackageHeaderArchive_PT."No.");
+
+        Clear(PackageArchiveLabel_LR);
+        PackageArchiveLabel_LR.SetTableView(PackageHeaderArchive_PT);
+        PackageArchiveLabel_LR.UseRequestPage(false);
+        PackageArchiveLabel_LR.RunModal();
+    end;
+
+    local procedure CalcPackageTotalAmount(PackageHeader_PT: Record "Package Header") PackageTotalAmt_R: Decimal
+    var
+        PackageLine_LT: Record "Package Line";
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+    begin
+        PackageLine_LT.Reset();
+        PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
+        if PackageLine_LT.FindSet() then
+            repeat
+                if WarehouseShipmentLine_LT.Get(PackageLine_LT."Shipment No.", PackageLine_LT."Shipment Line No.") then
+                    PackageTotalAmt_R += WarehouseShipmentLine_LT.Amount;
+            until PackageLine_LT.Next() = 0;
+    end;
+
+    local procedure CalcPackageArchiveTotalAmount(PackageHeaderArchive_PT: Record "Package Header Archive") PackageTotalAmt_R: Decimal
+    var
+        PackageLineArchive_LT: Record "Package Line Archive";
+        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
+    begin
+        PackageLineArchive_LT.Reset();
+        PackageLineArchive_LT.SetRange("Document No.", PackageHeaderArchive_PT."No.");
+        if PackageLineArchive_LT.FindSet() then
+            repeat
+                if PostedWhseShipmentLine_LT.Get(PackageHeaderArchive_PT."Posted Ship. No.", PackageLineArchive_LT."Shipment Line No.") then
+                    PackageTotalAmt_R += PostedWhseShipmentLine_LT.Amount;
+            until PackageLineArchive_LT.Next() = 0;
+    end;
+
+    local procedure GetShipmentNoByTracking(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; TrackingId_P: Text): Text
+    var
+        ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
+    begin
+        if not FindShippingAgentTrackingNo(ShippingAgentTackingNo_LT, TrackingId_P,
+                                           SalBufferHeader_PTT, SalBufferLine_PTT) then
+            Clear(ShippingAgentTackingNo_LT);
+        exit(ShippingAgentTackingNo_LT."Shipment Number");
+    end;
+
+    local procedure FindShippingAgentTrackingNo(var ShippingAgentTackingNo_PT: Record "Shipping Agent Tacking No."; TrackingId_P: Text; var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary): Boolean
+    begin
+        ShippingAgentTackingNo_PT.Reset();
+        ShippingAgentTackingNo_PT.SetCurrentKey("Tracking-ID", "Source No.", "Shipping Agent Code", "Source Document");
+        ShippingAgentTackingNo_PT.SetRange("Shipping Agent Code", SalBufferHeader_PTT."Shipping Agent Code");
+        ShippingAgentTackingNo_PT.SetRange("Tracking-ID", TrackingId_P);
+        ShippingAgentTackingNo_PT.SetRange("Source Document", SalBufferLine_PTT."Source Document");
+        ShippingAgentTackingNo_PT.SetRange("Source No.", SalBufferLine_PTT."Source No.");
+
+        exit(ShippingAgentTackingNo_PT.FindLast());
+    end;
+
+    local procedure InsertShippingAgentTrackingNo(var ShippingAgentTackingNo_PT: Record "Shipping Agent Tacking No."; TrackingId_P: Text; var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary)
+    begin
+        with ShippingAgentTackingNo_PT do begin
+            Init();
+            "Entry No." := 0; // autoincrement
+            "Source Document" := SalBufferLine_PTT."Source Document";
+            "Source No." := SalBufferLine_PTT."Source No.";
+            "Tracking-ID" := TrackingId_P;
+            "Shipment Number" := SalBufferLine_PTT."Response - Shipment Number";
+            "Shipping Agent Code" := SalBufferHeader_PTT."Shipping Agent Code";
+            "Shipping Agent Service Code" := SalBufferHeader_PTT."Shipping Agent Service Code";
+            "Shipment Date" := SalBufferHeader_PTT."Shipment Date";
+            "Timestamp Created" := CurrentDateTime();
+            Insert();
+        end;
+    end;
+
+    local procedure InsertShippingAgentTackingEvent(EntryNo_P: Integer; var ShippingAgentTackingEvent_PT: Record "Shipping Agent Tacking Event"; var SalTracking_PTT: Record "Ship. Ag. Tacking Buffer" temporary)
+    begin
+        with ShippingAgentTackingEvent_PT do begin
+            Init();
+            "Entry No." := EntryNo_P;
+            "Line No." := SalTracking_PTT."Label Line No.";
+            "Shipment Number" := SalTracking_PTT."Shipment Number";
+            "Line No." := SalTracking_PTT."Tracking Line No.";
+            "Tracking Status" := SalTracking_PTT."Tracking Status";
+            "Tracking Date" := SalTracking_PTT."Tracking Date";
+            "Tracking Time" := SalTracking_PTT."Tracking Time";
+            "Tracking City" := SalTracking_PTT."Tracking City";
+            "Tracking Country" := SalTracking_PTT."Tracking Country";
+            "Tracking Recipient" := SalTracking_PTT."Tracking Recipient";
+            "Tracking Recipient Descr." := SalTracking_PTT."Tracking Recipient Descr.";
+            "Event Code" := SalTracking_PTT."Event Code";
+            Insert();
+        end;
+    end;
+
+    local procedure ShippingAgentTackingNoSetDelivered(var ShippingAgentTackingNo_PT: Record "Shipping Agent Tacking No.")
+    begin
+        // falls Überschneidungen in den Codes auftreten ggf. noch je Schnittstellenart prüfen
+        ShippingAgentTackingNo_PT.Delivered :=
+          ShippingAgentTackingNo_PT."Event Code" in ['DLVRD', 'OK', 'DELIVERED', 'D'];
+    end;
+
+    local procedure ShippingAgentTackingSetRecentEvent(var ShippingAgentTackingNo_PT: Record "Shipping Agent Tacking No."; ShippingAgentTackingEvent_PT: Record "Shipping Agent Tacking Event")
+    begin
+        with ShippingAgentTackingNo_PT do begin
+            "Tracking Status" := ShippingAgentTackingEvent_PT."Tracking Status";
+            "Tracking Date" := ShippingAgentTackingEvent_PT."Tracking Date";
+            "Tracking Time" := ShippingAgentTackingEvent_PT."Tracking Time";
+            "Tracking City" := ShippingAgentTackingEvent_PT."Tracking City";
+            "Tracking Country" := ShippingAgentTackingEvent_PT."Tracking Country";
+            "Tracking Recipient" := ShippingAgentTackingEvent_PT."Tracking Recipient";
+            "Tracking Recipient Descr." := ShippingAgentTackingEvent_PT."Tracking Recipient Descr.";
+            "Event Code" := ShippingAgentTackingEvent_PT."Event Code";
+        end;
+    end;
+
+    local procedure GetSourceDocFromTrackingNo(ShippingAgentTackingNo_PT: Record "Shipping Agent Tacking No."; var SourceDoc_PV: Variant)
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        PackageHeader_LT: Record "Package Header";
+        PackageHeaderArchive_LT: Record "Package Header Archive";
+        SalesHeader_LT: Record "Sales Header";
+    begin
+        with ShippingAgentTackingNo_PT do
+            case "Source Document" of
+                "Source Document"::"Whse. Shipment":
+                    begin
+                        WarehouseShipmentHeader_LT.Get("Source No.");
+                        SourceDoc_PV := WarehouseShipmentHeader_LT;
+                    end;
+                "Source Document"::"Pst. Whse. Shipment":
+                    begin
+                        PostedWhseShipmentHeader_LT.Get("Source No.");
+                        SourceDoc_PV := PostedWhseShipmentHeader_LT;
+                    end;
+                "Source Document"::Package:
+                    begin
+                        PackageHeader_LT.Get("Source No.");
+                        SourceDoc_PV := PackageHeader_LT;
+                    end;
+                "Source Document"::"Pack. Archive":
+                    begin
+                        PackageHeaderArchive_LT.Get("Source No.");
+                        SourceDoc_PV := PackageHeaderArchive_LT;
+                    end;
+                "Source Document"::"Sales Order":
+                    begin
+                        SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, "Source No.");
+                        SourceDoc_PV := SalesHeader_LT;
+                    end;
+                "Source Document"::"Sales Return Order":
+                    begin
+                        SalesHeader_LT.Get(SalesHeader_LT."Document Type"::"Return Order", "Source No.");
+                        SourceDoc_PV := SalesHeader_LT;
+                    end;
+                else
+                    Clear(SourceDoc_PV);
+            end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendHttpRequestDotNet_DHL_Intra(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
+    var
+        TempBlob_LC: Codeunit "Temp Blob";
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+        DotNet_Uri_LC: Codeunit DotNet_Uri_FN;
+        InStream_L: InStream;
+        OutStream_L: OutStream;
+        ResponseText_L: Text;
+    begin
+        Clear(Response_P);
+        LastHttpStatus_G := 0;
+        if URL_P = '' then
+            exit;
+
+        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+            exit;
+
+        DotNet_Uri_LC.EscapeUriString(URL_P);
+        HttpWebRequestMgt_LC.Initialize(URL_P);
+
+        if RqstHdrValue_PTT.FindSet() then
+            repeat
+                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
+            until RqstHdrValue_PTT.Next() = 0;
+
+        case HttpMethod_P of
+            HttpMethod_P::GET:
+                HttpWebRequestMgt_LC.SetMethod('GET');
+            HttpMethod_P::POST:
+                begin
+                    HttpWebRequestMgt_LC.SetMethod('POST');
+                    HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+                end;
+        end;
+
+        if User_P <> '' then
+            HttpWebRequestMgt_LC.AddBasicAuthentication(User_P, Pwd_P);
+
+        if RequestBody_P.Length() <> 0 then begin
+            if ContentType_P <> '' then
+                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
+
+            HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+            TempBlob_LC.CreateOutStream(OutStream_L);
+            RequestBody_P.Write(OutStream_L);
+            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        end;
+
+        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
+        while not InStream_L.EOS() do begin
+            InStream_L.ReadText(ResponseText_L);
+            Response_P.AddText(ResponseText_L);
+        end;
+
+        // IF StatusCode <> 'OK' THEN BEGIN
+        //  IF ShowError_P THEN
+        //    ERROR(Text002 + 'TODO....');
+        //  EXIT(FALSE);
+        // END;
+
+        // TODO: Error Code
+        // WebResponse := WebRequest.GetResponse;
+        // HttpStatusCode := WebResponse.StatusCode;
+        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        //  WebResponse.Close;
+        //  IF ShowError_P THEN
+        //    ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        //  EXIT(FALSE);
+        // END;
+        //
+        // IF WebResponse.ContentLength > 0 THEN BEGIN
+        //  ResponseStream := WebResponse.GetResponseStream;
+        //
+        //  CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        //  IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        //    ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
+        //  ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        //    ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
+        //
+        //  IF ConvertCodePage_P THEN
+        //    StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
+        //  ELSE
+        //    StreamReader := StreamReader.StreamReader(ResponseStream);
+        //  Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        //
+        //  StreamReader.Close;
+        //  ResponseStream.Close;
+        //  StreamReader.Dispose;
+        //  ResponseStream.Dispose;
+        // END;
+        //
+        // WebResponse.Close;
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendHttpRequestDotNet_DHL_Versenden(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean; WebRequestHost_P: Text): Boolean
+    var
+        TempBlob_LC: Codeunit "Temp Blob";
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+        DotNet_Uri_LC: Codeunit DotNet_Uri_FN;
+        OutStream_L: OutStream;
+        InStream_L: InStream;
+        ResponseText_L: Text;
+    begin
+        Clear(Response_P);
+        LastHttpStatus_G := 0;
+        if URL_P = '' then
+            exit;
+
+        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+            exit;
+
+        DotNet_Uri_LC.EscapeUriString(URL_P);
+        HttpWebRequestMgt_LC.Initialize(URL_P);
+        HttpWebRequestMgt_LC.AddSecurityProtocolTls12();
+
+
+        // beterna KWE 12.07.19 - existiert nicht für HttpWebRequestMgt.
+        // IF WebRequestHost_P <> '' THEN
+        //  WebRequest.Host := WebRequestHost_P;
+
+
+
+
+
+        if RqstHdrValue_PTT.FindSet() then
+            repeat
+                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
+            until RqstHdrValue_PTT.Next() = 0;
+
+        case HttpMethod_P of
+            HttpMethod_P::GET:
+                HttpWebRequestMgt_LC.SetMethod('GET');
+            HttpMethod_P::POST:
+                begin
+                    HttpWebRequestMgt_LC.SetMethod('POST');
+                    HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+                end;
+        end;
+
+        if User_P <> '' then
+            HttpWebRequestMgt_LC.AddBasicAuthentication(User_P, Pwd_P);
+
+        if RequestBody_P.Length() <> 0 then begin
+            if ContentType_P <> '' then
+                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
+
+            HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+            TempBlob_LC.CreateOutStream(OutStream_L);
+            RequestBody_P.Write(OutStream_L);
+            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        end;
+
+        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
+        while not InStream_L.EOS() do begin
+            InStream_L.ReadText(ResponseText_L);
+            Response_P.AddText(ResponseText_L);
+        end;
+
+        // WebResponse := WebRequest.GetResponse;
+        // HttpStatusCode := WebResponse.StatusCode;
+        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // WebResponse.Close;
+        // IF ShowError_P THEN
+        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // EXIT(FALSE);
+        // END;
+        //
+        // //IF WebResponse.ContentLength > 0 THEN BEGIN
+        // ResponseStream := WebResponse.GetResponseStream;
+        //
+        // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
+        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
+        //
+        // IF ConvertCodePage_P THEN
+        //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
+        // ELSE
+        //  StreamReader := StreamReader.StreamReader(ResponseStream);
+        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        //
+        // StreamReader.Close;
+        // ResponseStream.Close;
+        // StreamReader.Dispose;
+        // ResponseStream.Dispose;
+        // //END;
+        //
+        // WebResponse.Close;
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendHttpRestRequest_DHL_Versenden(URL_P: Text; MsgType_P: Text; RequestParameter_P: Text; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean; WebRequestHost_P: Text): Boolean
+    var
+        TempBlob_LC: Codeunit "Temp Blob";
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+        DotNet_Uri_LC: Codeunit DotNet_Uri_FN;
+        OutStream_L: OutStream;
+        InStream_L: InStream;
+        ResponseText_L: Text;
+    begin
+        Clear(Response_P);
+        LastHttpStatus_G := 0;
+        if URL_P = '' then
+            exit;
+
+        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+            exit;
+
+        if MsgType_P <> '' then
+            URL_P += '/' + MsgType_P;
+
+        URL_P := URL_P + RequestParameter_P;
+
+        DotNet_Uri_LC.EscapeUriString(URL_P);
+        HttpWebRequestMgt_LC.Initialize(URL_P);
+        HttpWebRequestMgt_LC.AddSecurityProtocolTls12();
+
+        // beterna KWE 12.07.19 - existiert nicht für HttpWebRequestMgt.
+        // IF WebRequestHost_P <> '' THEN
+        //  WebRequest.Host := WebRequestHost_P;
+
+        if RqstHdrValue_PTT.FindSet() then
+            repeat
+                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
+            until RqstHdrValue_PTT.Next() = 0;
+
+        case HttpMethod_P of
+            HttpMethod_P::GET:
+                HttpWebRequestMgt_LC.SetMethod('GET');
+            HttpMethod_P::POST:
+                begin
+                    HttpWebRequestMgt_LC.SetMethod('POST');
+                    HttpWebRequestMgt_LC.SetContentLength(StrLen(RequestParameter_P));
+                end;
+        end;
+
+        if User_P <> '' then
+            HttpWebRequestMgt_LC.AddBasicAuthentication(User_P, Pwd_P);
+
+        /*
+        IF STRLEN(RequestParameter_P) <> 0 THEN BEGIN
+        IF ContentType_P <> '' THEN
+          WebRequest.ContentType(ContentType_P);
+        WebRequest.ContentLength := STRLEN(RequestParameter_P);
+        RequestStream := WebRequest.GetRequestStream;
+        RequestStream.Write(Encoding.UTF8.GetBytes(RequestParameter_P),0,STRLEN(RequestParameter_P));
+        RequestStream.Close;
+        END;
+        */
+
+        if StrLen(RequestParameter_P) <> 0 then begin
+            if ContentType_P <> '' then
+                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
+
+            HttpWebRequestMgt_LC.SetContentLength(StrLen(RequestParameter_P));
+            TempBlob_LC.CreateOutStream(OutStream_L);
+            OutStream_L.WriteText(RequestParameter_P);
+            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        end;
+
+        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
+        while not InStream_L.EOS() do begin
+            InStream_L.ReadText(ResponseText_L);
+            Response_P.AddText(ResponseText_L);
+        end;
+
+        // WebResponse := WebRequest.GetResponse;
+        // HttpStatusCode := WebResponse.StatusCode;
+        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // WebResponse.Close;
+        // IF ShowError_P THEN
+        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // EXIT(FALSE);
+        // END;
+        //
+        // //IF WebResponse.ContentLength > 0 THEN BEGIN
+        // ResponseStream := WebResponse.GetResponseStream;
+        //
+        // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
+        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
+        //
+        // IF ConvertCodePage_P THEN
+        //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
+        // ELSE
+        //  StreamReader := StreamReader.StreamReader(ResponseStream);
+        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        //
+        // StreamReader.Close;
+        // ResponseStream.Close;
+        // StreamReader.Dispose;
+        // ResponseStream.Dispose;
+        // //END;
+        //
+        // WebResponse.Close;
+        exit(true);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendHttpRequestDotNet_DHL_Express(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
+    var
+        TempBlob_LC: Codeunit "Temp Blob";
+        DotNet_Uri_LC: Codeunit DotNet_Uri_FN;
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+        OutStream_L: OutStream;
+        InStream_L: InStream;
+        ResponseText_L: Text;
+    begin
+        Clear(Response_P);
+        LastHttpStatus_G := 0;
+        if URL_P = '' then
+            exit;
+
+        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+            exit;
+
+        DotNet_Uri_LC.EscapeUriString(URL_P);
+        HttpWebRequestMgt_LC.Initialize(URL_P);
+
+        if RqstHdrValue_PTT.FindSet() then
+            repeat
+                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
+            until RqstHdrValue_PTT.Next() = 0;
+
+        case HttpMethod_P of
+            HttpMethod_P::GET:
+                HttpWebRequestMgt_LC.SetMethod('GET');
+            HttpMethod_P::POST:
+                begin
+                    HttpWebRequestMgt_LC.SetMethod('POST');
+                    HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+                end;
+        end;
+
+        if User_P <> '' then
+            HttpWebRequestMgt_LC.AddBasicAuthentication(User_P, Pwd_P);
+
+        if RequestBody_P.Length() <> 0 then begin
+            if ContentType_P <> '' then
+                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
+
+            HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+            TempBlob_LC.CreateOutStream(OutStream_L);
+            RequestBody_P.Write(OutStream_L);
+            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        end;
+
+        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
+        while not InStream_L.EOS() do begin
+            InStream_L.ReadText(ResponseText_L);
+            Response_P.AddText(ResponseText_L);
+        end;
+
+        // WebResponse := WebRequest.GetResponse;
+        // HttpStatusCode := WebResponse.StatusCode;
+        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // WebResponse.Close;
+        // IF ShowError_P THEN
+        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // EXIT(FALSE);
+        // END;
+        //
+        // //IF WebResponse.ContentLength > 0 THEN BEGIN
+        // ResponseStream := WebResponse.GetResponseStream;
+        //
+        // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
+        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
+        //
+        // IF ConvertCodePage_P THEN
+        //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
+        // ELSE
+        //  StreamReader := StreamReader.StreamReader(ResponseStream);
+        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        //
+        // StreamReader.Close;
+        // ResponseStream.Close;
+        // StreamReader.Dispose;
+        // ResponseStream.Dispose;
+        // //END;
+        //
+        // WebResponse.Close;
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendHttpRequestDotNet_UPS(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
+    var
+        TempBlob_LC: Codeunit "Temp Blob";
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+        DotNet_Uri_LC: Codeunit DotNet_Uri_FN;
+        OutStream_L: OutStream;
+        InStream_L: InStream;
+        ResponseText_L: Text;
+    begin
+        Clear(Response_P);
+        LastHttpStatus_G := 0;
+        if URL_P = '' then
+            exit;
+
+        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+            exit;
+
+        DotNet_Uri_LC.EscapeUriString(URL_P);
+        HttpWebRequestMgt_LC.Initialize(URL_P);
+        HttpWebRequestMgt_LC.AddSecurityProtocolTls12();
+
+        if RqstHdrValue_PTT.FindSet() then
+            repeat
+                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
+            until RqstHdrValue_PTT.Next() = 0;
+
+        case HttpMethod_P of
+            HttpMethod_P::GET:
+                HttpWebRequestMgt_LC.SetMethod('GET');
+            HttpMethod_P::POST:
+                begin
+                    HttpWebRequestMgt_LC.SetMethod('POST');
+                    HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+                end;
+        end;
+
+        if RequestBody_P.Length() <> 0 then begin
+            if ContentType_P <> '' then
+                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
+
+            HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+            TempBlob_LC.CreateOutStream(OutStream_L);
+            RequestBody_P.Write(OutStream_L);
+            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        end;
+
+        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
+        while not InStream_L.EOS() do begin
+            InStream_L.ReadText(ResponseText_L);
+            Response_P.AddText(ResponseText_L);
+        end;
+
+        // WebResponse := WebRequest.GetResponse;
+        // HttpStatusCode := WebResponse.StatusCode;
+        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // WebResponse.Close;
+        // IF ShowError_P THEN
+        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // EXIT(FALSE);
+        // END;
+        //
+        // //IF WebResponse.ContentLength > 0 THEN BEGIN   UPS gibt leider keine Länge der Antwort zurück
+        // ResponseStream := WebResponse.GetResponseStream;
+        //
+        // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
+        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
+        //
+        // IF ConvertCodePage_P THEN
+        //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
+        // ELSE
+        //  StreamReader := StreamReader.StreamReader(ResponseStream);
+        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        //
+        // StreamReader.Close;
+        // ResponseStream.Close;
+        // StreamReader.Dispose;
+        // ResponseStream.Dispose;
+        // //END;
+        //
+        // WebResponse.Close;
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendHttpRequestDotNet_DPD_Cloud(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
+    var
+        TempBlob_LC: Codeunit "Temp Blob";
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+        DotNet_Uri_LC: Codeunit DotNet_Uri_FN;
+        OutStream_L: OutStream;
+        InStream_L: InStream;
+        ResponseText_L: Text;
+    begin
+        Clear(Response_P);
+        LastHttpStatus_G := 0;
+        if URL_P = '' then
+            exit;
+
+        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+            exit;
+
+        DotNet_Uri_LC.EscapeUriString(URL_P);
+        HttpWebRequestMgt_LC.Initialize(URL_P);
+
+        if RqstHdrValue_PTT.FindSet() then
+            repeat
+                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
+            until RqstHdrValue_PTT.Next() = 0;
+
+        case HttpMethod_P of
+            HttpMethod_P::GET:
+                HttpWebRequestMgt_LC.SetMethod('GET');
+            HttpMethod_P::POST:
+                begin
+                    HttpWebRequestMgt_LC.SetMethod('POST');
+                    HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+                end;
+        end;
+
+        if RequestBody_P.Length() <> 0 then begin
+            if ContentType_P <> '' then
+                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
+
+            HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+            TempBlob_LC.CreateOutStream(OutStream_L);
+            RequestBody_P.Write(OutStream_L);
+            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        end;
+
+        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
+        while not InStream_L.EOS() do begin
+            InStream_L.ReadText(ResponseText_L);
+            Response_P.AddText(ResponseText_L);
+        end;
+
+        // WebResponse := WebRequest.GetResponse;
+        // HttpStatusCode := WebResponse.StatusCode;
+        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // WebResponse.Close;
+        // IF ShowError_P THEN
+        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // EXIT(FALSE);
+        // END;
+        //
+        // IF WebResponse.ContentLength > 0 THEN BEGIN
+        // ResponseStream := WebResponse.GetResponseStream;
+        //
+        // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
+        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
+        //
+        // IF ConvertCodePage_P THEN
+        //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
+        // ELSE
+        //  StreamReader := StreamReader.StreamReader(ResponseStream);
+        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        //
+        // StreamReader.Close;
+        // ResponseStream.Close;
+        // StreamReader.Dispose;
+        // ResponseStream.Dispose;
+        // END;
+        //
+        // WebResponse.Close;
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendHttpRequestDotNet_DPD_Core(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
+    var
+        TempBlob_LC: Codeunit "Temp Blob";
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+        DotNet_Uri_LC: Codeunit DotNet_Uri_FN;
+        OutStream_L: OutStream;
+        InStream_L: InStream;
+        ResponseText_L: Text;
+    begin
+        Clear(Response_P);
+        LastHttpStatus_G := 0;
+        if URL_P = '' then
+            exit;
+
+        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+            exit;
+
+        DotNet_Uri_LC.EscapeUriString(URL_P);
+        HttpWebRequestMgt_LC.Initialize(URL_P);
+
+        if RqstHdrValue_PTT.FindSet() then
+            repeat
+                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
+            until RqstHdrValue_PTT.Next() = 0;
+
+        case HttpMethod_P of
+            HttpMethod_P::GET:
+                HttpWebRequestMgt_LC.SetMethod('GET');
+            HttpMethod_P::POST:
+                begin
+                    HttpWebRequestMgt_LC.SetMethod('POST');
+                    HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+                end;
+        end;
+
+        if RequestBody_P.Length() <> 0 then begin
+            if ContentType_P <> '' then
+                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
+
+            HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+            TempBlob_LC.CreateOutStream(OutStream_L);
+            RequestBody_P.Write(OutStream_L);
+            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        end;
+
+        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
+        while not InStream_L.EOS() do begin
+            InStream_L.ReadText(ResponseText_L);
+            Response_P.AddText(ResponseText_L);
+        end;
+
+        // WebResponse := WebRequest.GetResponse;
+        // HttpStatusCode := WebResponse.StatusCode;
+        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // WebResponse.Close;
+        // IF ShowError_P THEN
+        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // EXIT(FALSE);
+        // END;
+        //
+        // //IF WebResponse.ContentLength > 0 THEN BEGIN
+        // ResponseStream := WebResponse.GetResponseStream;
+        //
+        // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
+        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
+        //
+        // IF ConvertCodePage_P THEN
+        //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
+        // ELSE
+        //  StreamReader := StreamReader.StreamReader(ResponseStream);
+        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        //
+        // StreamReader.Close;
+        // ResponseStream.Close;
+        // StreamReader.Dispose;
+        // ResponseStream.Dispose;
+        // //END;
+        //
+        // WebResponse.Close;
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendHttpRequestDotNet_PostCh(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
+    var
+        TempBlob_LC: Codeunit "Temp Blob";
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+        DotNet_Uri_LC: Codeunit DotNet_Uri_FN;
+        OutStream_L: OutStream;
+        InStream_L: InStream;
+        ResponseText_L: Text;
+    begin
+        LastHttpStatus_G := 0;
+        if URL_P = '' then
+            exit;
+
+        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+            exit;
+
+        DotNet_Uri_LC.EscapeUriString(URL_P);
+        HttpWebRequestMgt_LC.Initialize(URL_P);
+
+        //   IF RqstHdrValue_PTT.FINDSET THEN
+        //    REPEAT
+        //      WebRequest.Headers.Add(RqstHdrValue_PTT.Name,RqstHdrValue_PTT.Value);
+        //    UNTIL RqstHdrValue_PTT.NEXT = 0;
+        //WebRequest.TransferEncoding('chunked');
+
+        // TODO beterna KWE 12.07.19 - SendChunked nicht vorhanden in HttpWebRequestMgt.
+        //WebRequest.SendChunked(TRUE);
+
+        //  IF (RequestHeaderSingleValueName <> '') AND (RequestHeaderSingleValue <> '') THEN
+        //   WebRequest.Headers.Add(RequestHeaderSingleValueName,RequestHeaderSingleValue);
+
+        case HttpMethod_P of
+            HttpMethod_P::GET:
+                HttpWebRequestMgt_LC.SetMethod('GET');
+            HttpMethod_P::POST:
+                begin
+                    HttpWebRequestMgt_LC.SetMethod('POST');
+                    HttpWebRequestMgt_LC.SetContentLength(0);
+                end;
+        end;
+
+        if User_P <> '' then
+            HttpWebRequestMgt_LC.AddBasicAuthentication(User_P, Pwd_P);
+
+        if RequestBody_P.Length() <> 0 then begin
+            if ContentType_P <> '' then
+                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
+
+            HttpWebRequestMgt_LC.AddHeader('accept', 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8');
+            HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+            TempBlob_LC.CreateOutStream(OutStream_L);
+            RequestBody_P.Write(OutStream_L);
+            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        end;
+
+        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
+        while not InStream_L.EOS() do begin
+            InStream_L.ReadText(ResponseText_L);
+            Response_P.AddText(ResponseText_L);
+        end;
+
+        /*
+        //
+        CLEAR(RequestBody_L);
+        RequestBody_L := SystemWebHttpUtility.UrlEncode(FORMAT(RequestBody_G));
+        Bytes := Encoding.ASCII.GetBytes(FORMAT(RequestBody_L));
+        RequestStream.Write(Bytes,0,Bytes.Length);
+        //
+        */
+
+        // WebResponse := WebRequest.GetResponse;
+        // HttpStatusCode := WebResponse.StatusCode;
+        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // IF NOT ShowError_P THEN
+        //  MESSAGE(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // WebResponse.Close;
+        // EXIT(FALSE);
+        // END;
+        //
+        // //IF WebResponse.ContentLength > 0 THEN BEGIN        ... BEDAV BG BSF 12.0.2015 ... hat "0" obwohl Antwort enthalten
+        // ResponseStream := WebResponse.GetResponseStream;
+        //
+        // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
+        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
+        //
+        // IF ConvertCodePage_P THEN
+        //  StreamReader := StreamReader.StreamReader(ResponseStream)
+        // ELSE
+        //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer));
+        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        //
+        // StreamReader.Close;
+        // ResponseStream.Close;
+        // StreamReader.Dispose;
+        // ResponseStream.Dispose;
+        // //END;                                               ... BEDAV BG BSF 12.0.2015 ... hat "0" obwohl Antwort enthalten
+        //
+        // WebResponse.Close;
+        exit(true);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendHttpRequestDotNet_Labelary(URL_P: Text; RequestBody_P: BigText; NewFilePath_P: Text; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
+    var
+        TempBlob_LC: Codeunit "Temp Blob";
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+        DotNet_Uri_LC: Codeunit DotNet_Uri_FN;
+        FileMgt_LC: Codeunit "File Management";
+        File_L: File;
+        OutStream_L: OutStream;
+        InStream_L: InStream;
+        TempFileName_L: Text;
+    begin
+        LastHttpStatus_G := 0;
+        if URL_P = '' then
+            exit;
+
+        if not (HttpMethod_P in [HttpMethod_P::GET, HttpMethod_P::POST]) then
+            exit;
+
+        DotNet_Uri_LC.EscapeUriString(URL_P);
+        HttpWebRequestMgt_LC.Initialize(URL_P);
+
+        if RqstHdrValue_PTT.FindSet() then
+            repeat
+                HttpWebRequestMgt_LC.AddHeader(RqstHdrValue_PTT.Name, RqstHdrValue_PTT.Value);
+            until RqstHdrValue_PTT.Next() = 0;
+
+        case HttpMethod_P of
+            HttpMethod_P::GET:
+                HttpWebRequestMgt_LC.SetMethod('GET');
+            HttpMethod_P::POST:
+                begin
+                    HttpWebRequestMgt_LC.SetMethod('POST');
+                    HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+                end;
+        end;
+
+        HttpWebRequestMgt_LC.AddHeader('accept', 'application/pdf');
+
+        if RequestBody_P.Length() <> 0 then begin
+            if ContentType_P <> '' then
+                HttpWebRequestMgt_LC.SetContentType(ContentType_P);
+
+            HttpWebRequestMgt_LC.SetContentLength(RequestBody_P.Length());
+            TempBlob_LC.CreateOutStream(OutStream_L);
+            RequestBody_P.Write(OutStream_L);
+            HttpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
+        end;
+
+        // TODO: WebResponse kann nicht über die MS Methoden abgefragt werden ...
+        HttpWebRequestMgt_LC.CreateInstream(InStream_L);
+        HttpWebRequestMgt_LC.GetResponseStream(InStream_L);
+
+        TempFileName_L := GetFileName(TemporaryPath(), 'NAV_ZPLCONV', 'TMP', true);
+        File_L.Create(TempFileName_L);
+        File_L.TextMode(false);
+        File_L.CreateOutStream(OutStream_L);
+        CopyStream(OutStream_L, InStream_L);
+        File_L.Close();
+
+        if GuiAllowed() then begin
+            FileMgt_LC.DownloadToFile(TempFileName_L, NewFilePath_P);
+            Erase(TempFileName_L);
+        end else
+            Rename(TempFileName_L, NewFilePath_P);
+
+        // WebResponse := WebRequest.GetResponse;
+        // HttpStatusCode := WebResponse.StatusCode;
+        // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // WebResponse.Close;
+        // IF ShowError_P THEN
+        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // EXIT(FALSE);
+        // END;
+        //
+        // ResponseStream := WebResponse.GetResponseStream;
+        //
+        // TempFileName_L := GetFileName(TEMPORARYPATH,'NAV_ZPLCONV','TMP',TRUE);
+        // File_L.CREATE(TempFileName_L);
+        // File_L.TEXTMODE(FALSE);
+        // File_L.CREATEOUTSTREAM(OutStream_L);
+        // ResponseStream.CopyTo(OutStream_L);
+        // File_L.CLOSE;
+        //
+        // IF GUIALLOWED THEN BEGIN
+        // FileMgt_LC.DownloadToFile(TempFileName_L,NewFilePath_P);
+        // ERASE(TempFileName_L);
+        // END ELSE
+        // RENAME(TempFileName_L,NewFilePath_P);
+        //
+        // ResponseStream.Close;
+        // ResponseStream.Dispose;
+        // WebResponse.Close;
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetRequestHeaderValue(var HeaderValue_PTT: Record "Name/Value Buffer" temporary; Name_P: Text; Value_P: Text)
+    begin
+        if (Name_P = '') or (Value_P = '') then
+            exit;
+
+        HeaderValue_PTT.Reset();
+        if HeaderValue_PTT.FindLast() then;
+        HeaderValue_PTT.Init();
+        HeaderValue_PTT.ID := HeaderValue_PTT.ID + 1;
+        HeaderValue_PTT.Name := Name_P;
+        HeaderValue_PTT.Value := Value_P;
+        HeaderValue_PTT.Insert();
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLastHttpStatus(): Integer
+    begin
+        exit(LastHttpStatus_G);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SaveRequestToFile(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; SalSetup_PT: Record "Ship. Ag. Label Setup"; FileNamePart_P: Text; var RequestText_P: BigText; FileExt_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") FileName_R: Text
+    var
+        TempBlob_LTT: Record TempBlob temporary;
+        InStream_L: InStream;
+        InStream2_L: InStream;
+        OutStream_L: OutStream;
+        Count_L: Integer;
+        Index_L: Integer;
+        Line_L: Text;
+        Value_L: Text;
+        Indent_L: Text;
+        Attributes_L: Text;
+        LastUpdate_L: DateTime;
+        Window_L: Dialog;
+        SaveRequestLbl: Label 'Save request "%1"', Comment = '%1';
+        FormatTxt: Label '<%1%2>', Comment = '%1 %2';
+        Format2Txt: Label '</%1>', Comment = '%1';
+        Format3Txt: Label '<%1%3>%2</%1>', Comment = '%1 %2 %3';
+        Format4Txt: Label '<%1%2/>', Comment = '%1 %2';
+    begin
+        with Buffer_PTT do begin
+            Clear(RequestText_P);
+            FileName_R := '';
+            if IsEmpty() then
+                exit;
+            LastUpdate_L := CurrentDateTime();
+            if GuiAllowed() then
+                Window_L.Open(StrSubstNo(SaveRequestLbl, Format(InterfaceType_P)) + '@1@@@@@@@@@@@@@@@@@@@@');
+            Reset();
+            FindFirst();
+            while FindSet() do begin
+                FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
+                TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
+                Count_L := Count();
+                repeat
+                    Index_L += 1;
+                    if GuiAllowed() and
+                       (CurrentDateTime() - LastUpdate_L > 100) then begin
+                        Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+                        LastUpdate_L := CurrentDateTime();
+                    end;
+                    Indent_L := GetIndent(Buffer_PTT);
+                    Attributes_L := GetAtributes(Buffer_PTT);
+                    if "Is big Value Node" then begin
+                        CalcFields("Big Value");
+                        "Big Value".CreateInStream(InStream2_L);
+                        InStream2_L.ReadText(Value_L);
+                    end else
+                        Value_L := Value;
+                    case "Line Type" of
+                        "Line Type"::Declaration:
+                            Line_L := '<?xml version="1.0" encoding="UTF-8" standalone="no"?>';
+                        "Line Type"::Start:
+                            Line_L := Indent_L + StrSubstNo(FormatTxt, "Node Name", Attributes_L);
+                        "Line Type"::"End":
+                            Line_L := Indent_L + StrSubstNo(Format2Txt, "Node Name");
+                        "Line Type"::Empty:
+                            Line_L := Indent_L + StrSubstNo(Format4Txt, "Node Name", Attributes_L);
+                        "Line Type"::Value:
+                            Line_L := Indent_L + StrSubstNo(Format3Txt, "Node Name", Value_L, Attributes_L);
+                        else
+                            Line_L := '';
+                    end;
+                    OutStream_L.WriteText(XmlEncodeSpecialChars(Line_L));
+                //OutStream_L.WRITETEXT(); // Fehler "Unexpected end of file" bei UPS Multipack - auch bei anderen Webservices benötigt ?
+
+                until Next() = 0;
+
+                TempBlob_LTT.Blob.CreateInStream(InStream_L);
+
+                if SalSetup_PT."Archive Request Files" then
+                    DownloadFileFromStream(InStream_L, FileName_R);
+
+                RequestText_P.Read(InStream_L);
+
+                DeleteAll();
+                Reset();
+            end;
+            if GuiAllowed() then
+                Window_L.Close();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SaveRestRequestToFile(var Parameter_P: Text; SalSetup_PT: Record "Ship. Ag. Label Setup"; FileNamePart_P: Text; FileExt_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") FileName_R: Text
+    var
+        TempBlob_LTT: Record TempBlob temporary;
+        InStream_L: InStream;
+        OutStream_L: OutStream;
+    begin
+        if not SalSetup_PT."Archive Request Files" then
+            exit;
+
+        FileName_R := '';
+        if Parameter_P = '' then
+            exit;
+
+        FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
+
+        TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
+        OutStream_L.WriteText(XmlEncodeSpecialChars(Parameter_P));
+        // OutStream_L.WriteLine(); // Fehler "Unexpected end of file" bei UPS Multipack - auch bei anderen Webservices benötigt ?
+
+        if SalSetup_PT."Archive Request Files" then
+            DownloadFileFromStream(InStream_L, FileName_R);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetIndent(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary): Text
+    begin
+        exit(PadStr('', Buffer_PTT.Level * 2, ' '));
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetAtributes(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary) return: Text
+    begin
+        with Buffer_PTT do begin
+            if "Attribute Count" > 0 then
+                return := ' ' + "Attribute 1";
+            if "Attribute Count" > 1 then
+                return := return + ' ' + "Attribute 2";
+            if "Attribute Count" > 2 then
+                return := return + ' ' + "Attribute 3";
+            if "Attribute Count" > 3 then
+                return := return + ' ' + "Attribute 4";
+            if "Attribute Count" > 4 then
+                return := return + ' ' + "Attribute 5";
+            if "Attribute Count" > 5 then
+                return := return + ' ' + "Attribute 6";
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text; Value_P: Text)
+    var
+        EntryNo_L: Integer;
+        Level_L: Integer;
+        OutStream_L: OutStream;
+    begin
+        with Buffer_PTT do begin
+            Reset();
+            if FindLast() then begin
+                EntryNo_L := "Entry No.";
+                Level_L := Level;
+                if "Line Type" = "Line Type"::Start then
+                    Level_L += 1;
+            end;
+            if LineType_P = "Line Type"::"End" then
+                Level_L -= 1;
+
+            if (LineType_P = "Line Type"::Value) and (Value_P = '') then
+                LineType_P := "Line Type"::Empty;
+
+            EntryNo_L += 1;
+            Init();
+            "Entry No." := EntryNo_L;
+            "Line Type" := LineType_P;
+            "Node Name" := NodeName_P;
+            Level := Level_L;
+
+            if StrLen(Value_P) > 250 then begin
+                "Is big Value Node" := true;
+                "Big Value".CreateOutStream(OutStream_L);
+                OutStream_L.WriteText(Value_P);
+            end else
+                Value := Value_P;
+
+            Insert();
+
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindNodeNS(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; var DotNet_XmlNode_PC: Codeunit DotNet_XmlNode_FN; NodePath_P: Text[250]; var DotNet_XmlNamespaceManager_PC: Codeunit DotNet_XmlNamespaceManager_FN): Boolean
+    begin
+        if DotNet_XmlDocument_PC.IsDotNetNull() then
+            exit(false);
+        DotNet_XmlDocument_PC.SelectSingleNode(DotNet_XmlNode_PC, DotNet_XmlNamespaceManager_PC, NodePath_P);
+        if DotNet_XmlNode_PC.IsDotNetNull() then
+            exit(false);
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindNodeByXmlDocument(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; var DotNet_XmlNode_PC: Codeunit DotNet_XmlNode_FN; NodePath_P: Text): Boolean
+    var
+        DotNet_XmlNamespaceManager_LC: Codeunit DotNet_XmlNamespaceManager_FN;
+    begin
+        if DotNet_XmlDocument_PC.IsDotNetNull() then
+            exit(false);
+        DotNet_XmlDocument_PC.SelectSingleNode(DotNet_XmlNode_PC, DotNet_XmlNamespaceManager_LC, NodePath_P);
+        if DotNet_XmlNode_PC.IsDotNetNull() then
+            exit(false);
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindNode(var DotNet_XmlNode_PC: Codeunit DotNet_XmlNode_FN; var DotNet_XmlNode2_PC: Codeunit DotNet_XmlNode_FN; NodePath_P: Text[250]): Boolean
+    var
+        DotNet_XmlNamespaceManager_LC: Codeunit DotNet_XmlNamespaceManager_FN;
+    begin
+        if DotNet_XmlNode_PC.IsDotNetNull() then
+            exit(false);
+        DotNet_XmlNode_PC.SelectSingleNode(DotNet_XmlNode2_PC, DotNet_XmlNamespaceManager_LC, NodePath_P);
+        if DotNet_XmlNode2_PC.IsDotNetNull() then
+            exit(false);
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindNodeListNs(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; var DotNet_XmlNodeList_PC: Codeunit DotNet_XmlNodeList_FN; var DotNet_XmlNameTable_PC: Codeunit DotNet_XmlNameTable_FN; NodePath_P: Text[250]): Boolean
+    var
+        DotNet_XmlNamespaceManager_LC: Codeunit DotNet_XmlNamespaceManager_FN;
+    begin
+        if DotNet_XmlDocument_PC.IsDotNetNull() then
+            exit(false);
+
+        DotNet_XmlNamespaceManager_LC.XmlNamespaceManager(DotNet_XmlNameTable_PC);
+        DotNet_XmlDocument_PC.SelectNodes(NodePath_P, DotNet_XmlNamespaceManager_LC, DotNet_XmlNodeList_PC);
+
+        if DotNet_XmlNodeList_PC.IsDotNetNull() then
+            exit(false);
+
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindNodeList(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; var DotNet_XmlNodeList_PC: Codeunit DotNet_XmlNodeList_FN; NodePath_P: Text[250]): Boolean
+    var
+        DotNet_XmlNamespaceManager_LC: Codeunit DotNet_XmlNamespaceManager_FN;
+    begin
+        if DotNet_XmlDocument_PC.IsDotNetNull() then
+            exit(false);
+
+        DotNet_XmlDocument_PC.SelectNodes(NodePath_P, DotNet_XmlNamespaceManager_LC, DotNet_XmlNodeList_PC);
+
+        if DotNet_XmlNodeList_PC.IsDotNetNull() then
+            exit(false);
+
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindAttribute(var DotNet_XmlNode_PC: Codeunit DotNet_XmlNode_FN; var DotNet_XmlAttribute_PC: Codeunit DotNet_XmlAttribute_FN; AttributeName_P: Text): Boolean
+    begin
+        if DotNet_XmlNode_PC.IsDotNetNull() then
+            exit(false);
+        DotNet_XmlNode_PC.GetNamedItem(AttributeName_P, DotNet_XmlAttribute_PC);
+        exit(not DotNet_XmlAttribute_PC.IsDotNetNull());
+    end;
+
+    [Scope('OnPrem')]
+    procedure XmlEncodeSpecialChars(InputString_P: Text): Text
+    var
+        NewString_L: Text;
+    begin
+        NewString_L := InputString_P;
+        NewString_L := XmlConvertStrings(NewString_L, '&nbsp;', ' ');
+        NewString_L := XmlConvertStrings(NewString_L, 'ä', 'ae');
+        NewString_L := XmlConvertStrings(NewString_L, 'ö', 'oe');
+        NewString_L := XmlConvertStrings(NewString_L, 'ü', 'ue');
+        NewString_L := XmlConvertStrings(NewString_L, 'Ä', 'Ae');
+        NewString_L := XmlConvertStrings(NewString_L, 'Ö', 'Oe');
+        NewString_L := XmlConvertStrings(NewString_L, 'Ü', 'Ue');
+        NewString_L := XmlConvertStrings(NewString_L, 'ß', 'ss');
+        exit(NewString_L);
+    end;
+
+    local procedure XmlConvertStrings(InputString_P: Text; FromString_P: Text[10]; ToString_P: Text[10]) OutputString: Text
+    var
+        Pos_L: Integer;
+    begin
+        if (InputString_P = '') or (FromString_P = '') or (ToString_P = '') then
+            exit(InputString_P);
+
+        Pos_L := StrPos(InputString_P, FromString_P);
+        if (Pos_L = 0) or (Pos_L = StrPos(InputString_P, ToString_P)) then
+            exit(InputString_P)
+        else begin
+            while Pos_L > 0 do begin
+                if Pos_L > 1 then
+                    OutputString := OutputString + CopyStr(InputString_P, 1, Pos_L - 1) + ToString_P
+                else
+                    OutputString := OutputString + ToString_P;
+
+                //Der Ausgangs-String muss schrittweise abgebaut werden, da der "FromString" im "ToString" enthalten sein kann.
+                if Pos_L < StrLen(InputString_P) then
+                    InputString_P := CopyStr(InputString_P, Pos_L + StrLen(FromString_P))
+                else
+                    InputString_P := '';
+
+                Pos_L := StrPos(InputString_P, FromString_P);
+            end;
+            if InputString_P <> '' then
+                OutputString := OutputString + InputString_P;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckBufferHeader(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; ShowError_P: Boolean): Boolean
+    var
+        ShippingAgent_LT: Record "Shipping Agent";
+        UnknownCodeForErr: Label 'Unknown code %1 %2 for %3.', Comment = '%1 %2 %3';
+        UnknownProductCodeErr: Label 'Unknown product code %1.', Comment = '%1';
+        UnknownReturnProductCodeErr: Label 'Unknown return product code %1.', Comment = '%1';
+    begin
+        with SalBufferHeader_PTT do begin
+            ShippingAgent_LT.Get("Shipping Agent Code");
+            if ShippingAgent_LT."Interface Type" = ShippingAgent_LT."Interface Type"::" " then begin
+                if ShowError_P then
+                    ShippingAgent_LT.TestField("Interface Type");
+                exit(false);
+            end;
+
+            "Interface Type" := ShippingAgent_LT."Interface Type";
+            case "Interface Type" of
+                "Interface Type"::"DHL Intraship":
+                    begin
+                        GetStreetNumber("To Address", "To Street No.");
+                        GetStreetNumber("From Address", "From Street No.");
+                        if not ("DHL ProductCode" in ['BPI', 'EPI', 'EPN', 'EUP', 'EXI', 'EXP', 'OFP', 'RPN', '']) then begin
+                            if ShowError_P then
+                                Error(UnknownProductCodeErr, "DHL ProductCode");
+                            exit(false);
+                        end;
+                        if "DHL ProductCode" = 'EPI' then
+                            TestField("To Contact");
+                    end;
+
+                "Interface Type"::"DHL Versenden":
+                    begin
+                        GetStreetNumber("To Address", "To Street No.");
+                        GetStreetNumber("From Address", "From Street No.");
+
+                        "To Name" := ConvChar("To Name", "Interface Type");
+                        "To Name 2" := ConvChar("To Name 2", "Interface Type");
+                        "To Contact" := ConvChar("To Contact", "Interface Type");
+                        "To Address" := ConvChar("To Address", "Interface Type");
+                        "To Address 2" := ConvChar("To Address 2", "Interface Type");
+                        "To City" := ConvChar("To City", "Interface Type");
+
+                        if "DHL Retoure" then begin
+                            if not ("DHL ProductCode" in ['V01PAK', 'V06PAK', 'V86PARCEL', 'V87PARCEL']) then begin
+                                if ShowError_P then
+                                    Error(UnknownReturnProductCodeErr, "DHL ProductCode");
+                                exit(false);
+                            end;
+                            case "DHL ProductCode" of
+                                'V01PAK', 'V06PAK':
+                                    "DHL Verfahren" := '07';
+                                'V86PARCEL', 'V87PARCEL':
+                                    "DHL Verfahren" := '83';
+                            end;
+                        end else begin
+                            if not ("DHL ProductCode" in ['V01PAK', 'V01PRIO', 'V06PAK', 'V53WPAK', 'V54EPAK', 'V55PAK',
+                                                          'V06TG', 'V06WZ', 'V86PARCEL', 'V87PARCEL', 'V82PARCEL']) then begin
+                                if ShowError_P then
+                                    Error(UnknownProductCodeErr, "DHL ProductCode");
+                                exit(false);
+                            end;
+                            case "DHL ProductCode" of
+                                'V01PAK', 'V01PRIO', 'V06TG', 'V06WZ':
+                                    "DHL Verfahren" := '01';
+                                'V06PAK':
+                                    "DHL Verfahren" := '06';
+                                'V53WPAK':
+                                    "DHL Verfahren" := '53';
+                                'V54EPAK':
+                                    "DHL Verfahren" := '54';
+                                'V55PAK':
+                                    "DHL Verfahren" := '55';
+                                'V86PARCEL', 'V82PARCEL':
+                                    "DHL Verfahren" := '82';
+                                'V87PARCEL':
+                                    "DHL Verfahren" := '86';
+                            end;
+                        end;
+                    end;
+
+                // beterna bsf 02.10.2018...
+                "Interface Type"::"DHL Express":
+                    begin
+                        GlobalLineSpacer_G := 1;  // Rückgabe von DHL Express liefert nicht die Zeilennr. sondern zählt selbst von 1,2,3... hoch :-<
+                                                  //GetStreetNumber("To Address"  ,"To Street No.");
+                                                  //GetStreetNumber("From Address","From Street No.");
+                        if not ("DHL Express Service Type" in ['I', 'O', '1', 'N', 'X', 'D', 'K', 'L', 'T', 'U', 'E', 'M', 'Y', 'P', 'W', 'H']) then begin
+                            if ShowError_P then
+                                Error(UnknownProductCodeErr, "DHL ProductCode");
+                            exit(false);
+                        end;
+                        if Incoterm = '' then
+                            Incoterm := 'DAP';
+                    end;
+                // ...beterna bsf 02.10.2018
+
+                "Interface Type"::UPS:
+                    begin
+                        GetPhoneExt("From Phone", "From Phone Ext.", 15, 4);
+                        GetPhoneExt("To Phone", "To Phone Ext.", 15, 4);
+                        "To Post Code" := DelChr("To Post Code", '=', ' '); // UPS verträgt keine Leerzeichen in der PLZ z.B. GB und NL
+                        "From Name" := ConvChar("From Name", "Interface Type");
+                        "From Name 2" := ConvChar("From Name 2", "Interface Type");
+                        "To Name" := ConvChar("To Name", "Interface Type");
+                        "To Name 2" := ConvChar("To Name 2", "Interface Type");
+                        "To Contact" := ConvChar("To Contact", "Interface Type");
+                        "From Name" := XmlEncodeSpecialChars("From Name");
+                        "From Name 2" := XmlEncodeSpecialChars("From Name 2");
+                        "To Name" := XmlEncodeSpecialChars("To Name");
+                        "To Name 2" := XmlEncodeSpecialChars("To Name 2");
+                        if StrLen("From Name") > 35 then
+                            "From Name" := CopyStr("From Name", 1, 35);
+                        if StrLen("From Name 2") > 35 then
+                            "From Name 2" := CopyStr("From Name 2", 1, 35);
+                        if StrLen("From Phone" + "From Phone Ext.") > 15 then
+                            "From Phone" := DelChr("From Phone", '=', ' ');
+                        if StrLen("To Phone" + "To Phone Ext.") > 15 then
+                            "To Phone" := DelChr("To Phone", '=', ' ');
+                        if StrLen("From Phone" + "From Phone Ext.") > 15 then
+                            "From Phone" := DelChr("From Phone", '=', '()');
+                        if StrLen("To Phone" + "To Phone Ext.") > 15 then
+                            "To Phone" := DelChr("To Phone", '=', '()');
+                        if StrLen("To Name") > 35 then
+                            "To Name" := CopyStr("To Name", 1, 35);
+                        if StrLen("To Name 2") > 35 then
+                            "To Name 2" := CopyStr("To Name 2", 1, 35);
+                        if not CheckBufferFieldLenHeader(SalBufferHeader_PTT, ShowError_P) then
+                            exit(false);
+                        if not ("UPS Service Code" in ['01', '02', '03', '07', '08', '11', '12', '13', '14', '54', '59', '65',
+                                                       'M2', 'M3', 'M4', 'M5', 'M6',
+                                                       '70', '82', '83', '84', '85', '86', '96']) then begin
+                            if ShowError_P then
+                                Error(UnknownProductCodeErr, "UPS Service Code");
+                            exit(false);
+                        end;
+                        if "UPS Return Shipment" then begin
+                            TestField("UPS Ret. Ship. Code");
+                            if not ("UPS Ret. Ship. Code" in ['2', '3', '5', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20']) then begin
+                                if ShowError_P then
+                                    Error(UnknownCodeForErr, FieldCaption("UPS Ret. Ship. Code"), "UPS Ret. Ship. Code", Format(SalBufferHeader_PTT."Interface Type"));
+                                exit(false);
+                            end;
+                        end;
+                    end;
+
+                "Interface Type"::"Core DPD":
+                    begin
+                        if "To Country/Region Code" = '' then
+                            "To Country/Region Code" := 'DE';
+                        if "From Country/Region Code" = '' then
+                            "From Country/Region Code" := 'DE';
+                        GetStreetNumber("To Address", "To Street No.");
+                        GetStreetNumber("From Address", "From Street No.");
+                        if SalBufferHeader_PTT."To Address 2" <> '' then
+                            SalBufferHeader_PTT."To Address" :=
+                              CopyStr(SalBufferHeader_PTT."To Address" + ' ' + SalBufferHeader_PTT."To Address 2", 1, 35);
+                        if SalBufferHeader_PTT."From Address 2" <> '' then
+                            SalBufferHeader_PTT."From Address" :=
+                              CopyStr(SalBufferHeader_PTT."From Address" + ' ' + SalBufferHeader_PTT."From Address 2", 1, 35);
+                        if "COD Amount" > 0 then begin // Nachnahme
+                            "Is COD" := true;
+                            "DPD Complete Delivery" := true;
+                        end;
+                        SalBufferHeader_PTT."DPD Shop Del./Ret." := LowerCase("DPD Ship. Service") in ['shop_delivery', 'shop_return'];
+                        SalBufferHeader_PTT."DPD Predict" := LowerCase("DPD Ship. Service") in ['classic_predict', 'Classic_Predict'];
+                        SalBufferHeader_PTT."DPD COD" :=
+                          LowerCase("DPD Ship. Service") in ['classic_cod', 'classic_cod_predict', 'express_830_cod', 'express_10_cod', 'express_12_cod', 'express_18_cod'];
+                        SalBufferHeader_PTT."DPD Return" := LowerCase("DPD Ship. Service") in ['shop_return', 'classic_return'];
+                        // freigeschaltete/konfigurierte Produkte: Classic; E8 - E18; Express; Nachnahme; Samstag; Unfrei; Predict; Retoure; Paketshop Zustellung; Reifen
+                        case LowerCase("DPD Ship. Service") of
+                            'classic', 'classic_predict', 'classic_cod', 'classic_cod_predict', 'classic_return':
+                                "DPD Ship. Service" := 'CL'; // DPD CLASSIC
+                            'express_830', 'express_830_cod':
+                                "DPD Ship. Service" := 'E830';                                               // DPD 8:30
+                            'express_10', 'express_10_cod':
+                                "DPD Ship. Service" := 'E10';                                                // DPD 10:00
+                            'express_12', 'express_12_cod':
+                                "DPD Ship. Service" := 'E12';                                                // DPD 12:00
+                            'express_18', 'express_18_cod':
+                                "DPD Ship. Service" := 'E18';                                                // DPD 18:00
+                            'express':
+                                "DPD Ship. Service" := 'IE2';                                                // DPD EXPRESS
+                            'parcelletter':
+                                "DPD Ship. Service" := 'PL';                                                 // DPD PARCELLetter
+                            'parcelletterplus':
+                                "DPD Ship. Service" := 'PL+';                                                // DPD PARCELLetterPlus
+                            'mail':
+                                "DPD Ship. Service" := 'MAIL';                                               // DPD International Mail
+                            else
+                                if ShowError_P then
+                                    Error(UnknownProductCodeErr, "DPD Ship. Service");
+                                exit(false);
+                        end;
+                        if "Is COD" then begin
+                            if "COD Payment Type" = '' then
+                                "COD Payment Type" := '0'; // Cash
+                            TestField("COD Amount");
+                            case LowerCase("COD Payment Type") of
+                                'cash', '0':
+                                    "COD Payment Type" := '0';
+                                'crossed cheque',
+                              'cheque', '1':
+                                    "COD Payment Type" := '1';
+                                else
+                                    if ShowError_P then
+                                        Error(UnknownCodeForErr, FieldCaption("COD Payment Type"), "COD Payment Type", Format(SalBufferHeader_PTT."Interface Type"));
+                                    exit(false);
+                            end;
+                        end;
+                    end;
+
+                "Interface Type"::"DPD Cloud":
+                    begin
+                        GetStreetNumber("To Address", "To Street No.");
+                        GetStreetNumber("From Address", "From Street No.");
+                        if "To Country/Region Code" in ['USA', 'CAN', 'US', 'CA'] then begin
+                            if ShowError_P then
+                                TestField("To County");
+                            exit(false);
+                        end;
+                        case LowerCase("DPD Ship. Service") of
+                            'classic':
+                                "DPD Ship. Service" := 'Classic';
+                            'classic_predict':
+                                "DPD Ship. Service" := 'Classic_Predict';
+                            'classic_cod':
+                                "DPD Ship. Service" := 'Classic_COD';
+                            'classic_cod_predict':
+                                "DPD Ship. Service" := 'Classic_COD_Predict';
+                            'shop_delivery':
+                                "DPD Ship. Service" := 'Shop_Delivery';
+                            'shop_return':
+                                "DPD Ship. Service" := 'Shop_Return';
+                            'classic_return':
+                                "DPD Ship. Service" := 'Classic_Return';
+                            'express_830':
+                                "DPD Ship. Service" := 'Express_830';
+                            'express_830_cod':
+                                "DPD Ship. Service" := 'Express_830_COD';
+                            'express_10':
+                                "DPD Ship. Service" := 'Express_10';
+                            'express_10_cod':
+                                "DPD Ship. Service" := 'Express_10_COD';
+                            'express_12':
+                                "DPD Ship. Service" := 'Express_12';
+                            'express_12_cod':
+                                "DPD Ship. Service" := 'Express_12_COD';
+                            'express_18':
+                                "DPD Ship. Service" := 'Express_18';
+                            'express_18_cod':
+                                "DPD Ship. Service" := 'Express_18_COD';
+                            else
+                                if ShowError_P then
+                                    Error(UnknownProductCodeErr, "DPD Ship. Service");
+                                exit(false);
+                        end;
+                        if "Is COD" then begin
+                            if "COD Payment Type" = '' then
+                                "COD Payment Type" := 'Cash';
+                            TestField("COD Amount");
+                            case LowerCase("COD Payment Type") of
+                                'cash':
+                                    "COD Payment Type" := 'Cash';
+                                'cheque':
+                                    "COD Payment Type" := 'Cheque';
+                                else
+                                    if ShowError_P then
+                                        Error(UnknownCodeForErr, FieldCaption("COD Payment Type"), "COD Payment Type", Format(SalBufferHeader_PTT."Interface Type"));
+                                    exit(false);
+                            end;
+                        end;
+                    end;
+                "Interface Type"::"Post CH":
+                    begin
+                        SalBufferHeader_PTT."From Phone" := DelChr(SalBufferHeader_PTT."From Phone", '=', '-,./\|');
+                        SalBufferHeader_PTT."To Phone" := DelChr(SalBufferHeader_PTT."To Phone", '=', '-,./\|');
+                        //IF COPYSTR(SalBufferHeader_PTT."From Phone" , 1, 1) NOT in ['0','7']
+                    end;
+
+            end;
+
+            Modify();
+            exit(true);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckBufferLine(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; ShowError_P: Boolean): Boolean
+    var
+        SalSetup_LT: Record "Ship. Ag. Label Setup";
+        UnknownCodeErr: Label 'Unknown code %1 %2 for %3.', Comment = '%1 %2 %3';
+        MaxAllowedPerPackageErr: Label 'For interface %1 maximum %2 %3 allowed per package.', Comment = '%1 %2 %3';
+    begin
+        with SalBufferLine_PTT do begin
+            // Allgemeine Prüfungen unabhängig vom Interface Typ......................
+            if "Parcel Content" = '' then begin
+                SalSetup_LT.Get();
+                SalSetup_LT.TestField("Goods Description");
+                "Parcel Content" := SalSetup_LT."Goods Description";
+            end;
+
+            // Prüfungen je Interface Typ......................
+            case SalBufferHeader_PTT."Interface Type" of
+                SalBufferHeader_PTT."Interface Type"::"DHL Intraship":
+                    begin
+                        if "Pack. Weight" = 0 then begin                                  // DHL kann nur KG
+                            SalSetup_LT.Get();
+                            SalSetup_LT.TestField("DHL def. Pack. Weight Intras.");
+                            "Pack. Weight" := SalSetup_LT."DHL def. Pack. Weight Intras.";  // DHL benötigt das/irgendein Paketgewicht
+                        end;
+                        if "Pack. Weight" > 31.5 then begin
+                            if ShowError_P then
+                                Error(MaxAllowedPerPackageErr, Format(SalBufferHeader_PTT."Interface Type"), 31.5, 'KG');
+                            exit(false);
+                        end;
+                    end;
+                SalBufferHeader_PTT."Interface Type"::"DHL Versenden":
+                    begin
+                        if "Pack. Weight" = 0 then begin                                  // DHL kann nur KG
+                            SalSetup_LT.Get();
+                            SalSetup_LT.TestField("DHL def. Pack. Weight Vers.");
+                            "Pack. Weight" := SalSetup_LT."DHL def. Pack. Weight Vers.";    // DHL benötigt das/irgendein Paketgewicht
+                        end;
+                        if "Pack. Weight" > 31.5 then begin
+                            if ShowError_P then
+                                Error(MaxAllowedPerPackageErr, Format(SalBufferHeader_PTT."Interface Type"), 31.5, 'KG');
+                            exit(false);
+                        end;
+                    end;
+                // beterna bsf 02.10.2018...
+                SalBufferHeader_PTT."Interface Type"::"DHL Express":
+                    begin
+                        if "Pack. Weight" = 0 then begin
+                            SalSetup_LT.Get();
+                            SalSetup_LT.TestField("DHL def. Pack. Weight Express");
+                            "Pack. Weight" := SalSetup_LT."DHL def. Pack. Weight Express";
+                        end;
+                        if "Pack. Length" = 0 then begin
+                            SalSetup_LT.Get();
+                            SalSetup_LT.TestField("DHL Def. Pack. Length");
+                            "Pack. Length" := SalSetup_LT."DHL Def. Pack. Length";
+                        end;
+                        if "Pack. Width" = 0 then begin
+                            SalSetup_LT.Get();
+                            SalSetup_LT.TestField("DHL Def. Pack. Width");
+                            "Pack. Width" := SalSetup_LT."DHL Def. Pack. Width";
+                        end;
+                        if "Pack. Height" = 0 then begin
+                            SalSetup_LT.Get();
+                            SalSetup_LT.TestField("DHL Def. Pack. Height");
+                            "Pack. Height" := SalSetup_LT."DHL Def. Pack. Height";
+                        end;
+                    end;
+                // ...beterna bsf 02.10.2018
+                SalBufferHeader_PTT."Interface Type"::UPS:
+                    begin
+                        if "Pack. Weight" = 0 then begin
+                            SalSetup_LT.Get();
+                            SalSetup_LT.TestField("UPS def. Pack. Weight");
+                            "Pack. Weight" := SalSetup_LT."UPS def. Pack. Weight";          // UPS benötigt das/irgendein Paketgewicht
+                            "Weight UoM" := 'KGS';                                        // UPS kann auch LBS
+                        end;
+
+                        // Umrechnung Pfund - ggf. abhängig von Einrichtung bei Versand aus USA
+                        //"Pack. Weight" := ROUND("Pack. Weight" * 2.20462,0.01,'=');
+                        //"Weight UoM"   := 'LBS';
+
+                        if "UPS Packaging Code" = '' then
+                            "UPS Packaging Code" := '02';                                   // Customer Supplied Package
+                        if not ("UPS Packaging Code" in ['01', '02', '03', '04', '21', '24', '25', '30',
+                                                         '2a', '2b', '2c',
+                                                         '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67']) then begin
+                            if ShowError_P then
+                                Error(UnknownCodeErr, FieldCaption("UPS Packaging Code"), "UPS Packaging Code", Format(SalBufferHeader_PTT."Interface Type"));
+                            exit(false);
+                        end;
+                        if "Weight UoM" = '' then
+                            "Weight UoM" := 'KGS';
+                        if "Pack. Dim.  UoM" = '' then
+                            "Pack. Dim.  UoM" := 'CM';
+                        if not ("Pack. Dim.  UoM" in ['IN', 'CM', '00', '01']) then
+                            if ShowError_P then
+                                Error(UnknownCodeErr, FieldCaption("Pack. Dim.  UoM"), "Pack. Dim.  UoM", Format(SalBufferHeader_PTT."Interface Type"));
+                            exit(false);
+                        
+                        // if not ("Weight UoM" in ['LBS', 'KGS', 'OZS']) then
+                        //     if ShowError_P then
+                        //         Error(UnknownCodeErr, FieldCaption("Weight UoM"), "Weight UoM", Format(SalBufferHeader_PTT."Interface Type"));
+                        //     exit(false);
+                    end;
+                SalBufferHeader_PTT."Interface Type"::"DPD Cloud":
+                    begin
+                        if "Pack. Weight" = 0 then begin
+                            SalSetup_LT.Get();
+                            SalSetup_LT.TestField("DPD Cloud def. Pack. Weight");
+                            "Pack. Weight" := SalSetup_LT."DPD Cloud def. Pack. Weight";          // DPD benötigt das/irgendein Paketgewicht
+                        end;
+                        if "Pack. Weight" > 31.5 then begin
+                            if ShowError_P then
+                                Error(MaxAllowedPerPackageErr, Format(SalBufferHeader_PTT."Interface Type"), 31.5, 'KG');
+                            exit(false);
+                        end;
+                    end;
+                SalBufferHeader_PTT."Interface Type"::"Core DPD":
+                    begin
+                        if "Pack. Weight" = 0 then begin
+                            SalSetup_LT.Get();
+                            SalSetup_LT.TestField("DPD Core def. Pack. Weight");
+                            "Pack. Weight" := SalSetup_LT."DPD Core def. Pack. Weight";     // DPD benötigt das/irgendein Paketgewicht
+                        end;
+                        if "Pack. Weight" > 31.5 then begin
+                            if ShowError_P then
+                                Error(MaxAllowedPerPackageErr, Format(SalBufferHeader_PTT."Interface Type"), 31.5, 'KG');
+                            exit(false);
+                        end;
+                    end;
+                // beterna YB 01.09.17 ...
+                SalBufferHeader_PTT."Interface Type"::"Post CH":
+                    if "Pack. Weight" = 0 then begin
+                        SalSetup_LT.Get();
+                        SalSetup_LT.TestField("PCH def. Pack. Weight");
+                        "Pack. Weight" := SalSetup_LT."PCH def. Pack. Weight";
+                    end;
+            // ... beterna YB 01.09.17
+
+            end;
+
+            Modify();
+            exit(true);
+        end;
+    end;
+
+    local procedure CheckBufferFieldLenHeader(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; ShowError_P: Boolean): Boolean
+    begin
+        with SalBufferHeader_PTT do begin
+            case "Interface Type" of
+                "Interface Type"::UPS:
+                    begin
+                        if not CheckFieldLen(SalBufferHeader_PTT, FieldCaption("From Phone"), "From Phone", 15, ShowError_P) then
+                            exit(false);
+                        if not CheckFieldLen(SalBufferHeader_PTT, FieldCaption("To Phone"), "To Phone", 15, ShowError_P) then
+                            exit(false);
+                        if not CheckFieldLen(SalBufferHeader_PTT, FieldCaption("From Phone Ext."), "From Phone Ext.", 4, ShowError_P) then
+                            exit(false);
+                        if not CheckFieldLen(SalBufferHeader_PTT, FieldCaption("To Phone Ext."), "To Phone Ext.", 4, ShowError_P) then
+                            exit(false);
+                    end;
+            end;
+            exit(true);
+        end;
+    end;
+
+    local procedure CheckBufferFieldLenLine(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; ShowError_P: Boolean): Boolean
+    begin
+        with SalBufferLine_PTT do begin
+            case SalBufferHeader_PTT."Interface Type" of
+                SalBufferHeader_PTT."Interface Type"::UPS:
+                    begin
+                        if not CheckFieldLen(SalBufferHeader_PTT, FieldCaption("Pack. Dim.  UoM"), "Pack. Dim.  UoM", 2, ShowError_P) then
+                            exit(false);
+                        if not CheckFieldLen(SalBufferHeader_PTT, FieldCaption("Weight UoM"), "Weight UoM", 3, ShowError_P) then
+                            exit(false);
+                    end;
+            end;
+            exit(true);
+        end;
+    end;
+
+    local procedure CheckFieldLen(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; FieldCaption_P: Text; Value_P: Text; MaxLen_P: Integer; ShowError_P: Boolean): Boolean
+    var
+        FieldMustNotBeLongerErr: Label 'Feld %1 darf nicht länger als %2 sein für Schnittstelle %3.\\Wert %4', Comment = '%1 %2 %3 %4';
+    begin
+        if ShowError_P and (StrLen(Value_P) > MaxLen_P) then
+            Error(FieldMustNotBeLongerErr, FieldCaption_P, MaxLen_P, Format(SalBufferHeader_PTT."Interface Type"), Value_P);
+        exit(StrLen(Value_P) <= MaxLen_P);
+    end;
+
+    local procedure PrintFile_DirectPdf(PdfPath_P: Text; Printer_P: Text): Boolean
+    // var
+        //WshShell_L: Automation;
+        // Mode_L: Integer;
+        // Wait_L: Boolean;
+    begin
+        // LPR -S printerdnsalias -P raw C:\files\file.pdf
+        // IP-Adresse des Druckers geht auch
+        // Drucker muss direkt PDF Printing unterstützen
+
+        // if IsClear(WshShell_L) then
+        //     Create(WshShell_L, false, true);
+
+        // Mode_L := 1;
+        // Wait_L := false;
+        // WshShell_L.Run(StrSubstNo('LPR -S "%1" -P raw "%2"', Printer_P, PdfPath_P), Mode_L, Wait_L);
+        // Clear(WshShell_L);
+
+        // exit(true);
+        Error('Must be reimplemented.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure PrintFile_Win(Path_P: Text)
+    // var
+        // MShell: Automation;
+        // Folder: Automation;
+        // FolderItems: Automation;
+        // FolderItem: Automation;
+        // FolderItemVerbs: Automation;
+        // FolderItemVerb: Automation;
+        // i: Integer;
+        // Dir: Text;
+        // FileName: Text;
+        // FoundPrintVerb: Boolean;
+        // PrintVerb: Label 'PRINT';
+        // FileNamePos_L: Integer;
+    begin
+        // Create(MShell, true, true);
+        // FileNamePos_L := StrRScan(Path_P, '\');
+        // Dir := CopyStr(Path_P, 1, FileNamePos_L - 1);
+        // FileName := CopyStr(Path_P, FileNamePos_L + 1);
+        // Folder := MShell.NameSpace(Dir);
+        // FolderItems := Folder.Items;
+        // FolderItem := FolderItems.Item(FileName);
+        // FolderItemVerbs := FolderItem.Verbs;
+        // i := -1;
+        // repeat
+        //     i += 1;
+        //     if i < FolderItemVerbs.Count then
+        //         FolderItemVerb := FolderItemVerbs.Item(i);
+        //     FoundPrintVerb := StrPos(UpperCase(DelChr(FolderItemVerb.Name, '=', '&')), PrintVerb) > 0;
+        // until FoundPrintVerb or (i >= FolderItemVerbs.Count);
+        // if FoundPrintVerb then begin
+        //     FolderItemVerb.DoIt;
+        //     Clear(MShell);
+        // end else begin
+        //     Clear(MShell);
+        //     Error('Could not print file %1\Make sure you use a file extension you can print from Windows Explorer', Dir + FileName);
+        // end;
+
+        Error('Must be reimplemented.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure PrintFile_Acrobat(PdfPath_P: Text; Printer_P: Text; RunOnClient_P: Boolean): Boolean
+    // var
+        // WshShell_L: Automation;
+        // Mode_L: Integer;
+        // Wait_L: Boolean;
+        // AcroPath_L: Text;
+    begin
+        // if IsClear(WshShell_L) then
+        //     Create(WshShell_L, false, true);
+        // AcroPath_L := GetAcroRdPath(RunOnClient_P);
+        // if AcroPath_L = '' then
+        //     exit(false);
+        // Mode_L := 1;
+        // Wait_L := false;
+        // WshShell_L.Run(StrSubstNo('"%1" /s /o /h /t "%2" "%3"', AcroPath_L, PdfPath_P, Printer_P), Mode_L, Wait_L);
+        // Clear(WshShell_L);
+        // exit(true);
+
+        Error('Must be reimplemented.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetDefaultPrinter() return: Text
+    // var
+        // Wsh: Automation;
+        // RegKey: Text;
+    begin
+        // Create(Wsh, true, true);
+        // RegKey := 'HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows\Device';
+        // return := Format(Wsh.RegRead(RegKey));
+        // if return <> '' then
+        //     if StrPos(return, ',') > 0 then
+        //         return := CopyStr(return, 1, StrPos(return, ',') - 1);
+        // Clear(Wsh);
+
+        Error('Must be reimplemented.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetDefaultPrinter(NewDefaultPrinter: Text)
+    // var
+        // Wsh: Automation;
+        // Style: Integer;
+        // Wait: Boolean;
+    begin
+        // if NewDefaultPrinter = '' then
+        //     exit;
+        // Create(Wsh, true, true);
+        // Style := 1;
+        // Wait := true;
+        // Wsh.Run(StrSubstNo('rundll32 printui.dll,PrintUIEntry /y /n "%1"', NewDefaultPrinter), Style, Wait);
+        // Clear(Wsh);
+
+        Error('Must be reimplemented.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure KillAcrobat()
+    // var
+        // WshShell_L: Automation;
+        // Mode_L: Integer;
+        // Wait_L: Boolean;
+    begin
+        // if IsClear(WshShell_L) then
+        //     Create(WshShell_L, false, true);
+        // Mode_L := 1;
+        // Wait_L := true;
+        // WshShell_L.Run('powershell Stop-Process -processname AcroRd*', Mode_L, Wait_L);
+        // Clear(WshShell_L);
+
+        Error('Must be reimplemented');
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetAcroRdPath(RunOnClient_P: Boolean) return: Text
+    var
+        AdobeFolder: Record File;
+        AdobeVersion: Record File;
+        AcroExe: Record File;
+        environment: DotNet Environment;
+        [RunOnClient]
+        Folder: DotNet Directory;
+        [RunOnClient]
+        Lst: DotNet List_Of_T;
+        [RunOnClient]
+        Obj: DotNet Object;
+        [RunOnClient]
+        FolderLst: DotNet List_Of_T;
+        [RunOnClient]
+        FolderObj: DotNet Object;
+        SearchPath: Text;
+        i: Integer;
+    begin
+        if RunOnClient_P then begin
+            SearchPath := environment.GetEnvironmentVariable('PROGRAMFILES(x86)') + '\Adobe';
+            FolderObj := Folder.GetDirectories(SearchPath, 'Reader*');
+            FolderLst := FolderLst.List();
+            FolderLst.AddRange(FolderObj);
+            for i := 0 to FolderLst.Count() - 1 do begin
+                Obj := Folder.GetFiles(Format(FolderLst.Item(i)) + '\Reader', 'AcroRd32.exe');
+                Lst := Lst.List();
+                Lst.AddRange(Obj);
+                if Lst.Count() > 0 then begin
+                    return := Format(Lst.Item(0));
+                    exit;
+                end;
+            end;
+        end else begin
+            AdobeFolder.SetFilter(Path, '''' + environment.GetEnvironmentVariable('PROGRAMFILES(x86)') + '\Adobe''');
+            AdobeFolder.SetRange("Is a file", false);
+            if AdobeFolder.FindSet() then
+                repeat
+                    AdobeVersion.Reset();
+                    AdobeVersion.SetFilter(Path, '''' + AdobeFolder.Path + '''');
+                    AdobeVersion.SetRange("Is a file", false);
+                    if AdobeVersion.FindSet() then
+                        repeat
+                            AcroExe.Reset();
+                            AcroExe.SetFilter(Path, '''' + AdobeVersion.Path + '\' + AdobeVersion.Name + '\Reader''');
+                            AcroExe.SetRange(Name, 'AcroRd32.exe');
+                            AcroExe.SetRange("Is a file", true);
+                            if AcroExe.FindFirst() then begin
+                                return := AcroExe.Path + '\' + AcroExe.Name;
+                                exit;
+                            end;
+                        until AdobeVersion.Next() = 0;
+                until AdobeFolder.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetPrinter(SalSetup_PT: Record "Ship. Ag. Label Setup"; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") Printer_R: Text
+    var
+        ReportId_L: Integer;
+    begin
+        case InterfaceType_P of
+            InterfaceType_P::"DHL Intraship":
+                ReportId_L := SalSetup_PT."DHL Label Report No. Intras.";
+            InterfaceType_P::"DHL Versenden":
+                ReportId_L := SalSetup_PT."DHL Label Report No. Vers.";
+            InterfaceType_P::"DHL Express":
+                ReportId_L := SalSetup_PT."DHL Label Report No. Express";  // beterna bsf 02.10.2018
+            InterfaceType_P::"DPD Cloud":
+                ReportId_L := SalSetup_PT."DPD Cloud Label Report No.";
+            InterfaceType_P::"Core DPD":
+                ReportId_L := SalSetup_PT."DPD Core Label Report No.";
+            InterfaceType_P::UPS:
+                ReportId_L := SalSetup_PT."UPS Label Report No.";
+        //InterfaceType_P::GLS : ReportId_L := SalSetup_PT."GLS Label Report No.";
+        //InterfaceType_P::"Post CH"       : ReportId_L := SalSetup_PT."PCH Label Report No."; // beterna YB 01.09.17
+        end;
+
+        if ReportId_L = 0 then begin
+            Printer_R := GetDefaultPrinter();
+            if Printer_R <> '' then
+                exit;
+        end;
+
+        /* Benutzerabh. Durcker / PC abhängiger Drucker
+        WITH Setup_PT DO BEGIN
+          Host_L := FollowMePrinting_LT.HostAssist;
+          CLEAR(FollowMePrinting_LT);
+          IF NOT FollowMePrinting_LT.GET(Host_L,USERID,ReportId_L) THEN
+            IF NOT FollowMePrinting_LT.GET(Host_L,'',ReportId_L) THEN
+              IF NOT FollowMePrinting_LT.GET(Host_L,USERID,0) THEN
+                IF NOT FollowMePrinting_LT.GET(Host_L,'',0) THEN
+                  FollowMePrinting_LT.GET(Host_L,USERID,ReportId_L); // Fehler anzeigen
+          FollowMePrinting_LT.TESTFIELD("Printer Name");
+          EXIT(FollowMePrinting_LT."Printer Name");
+        END;
+        */
+
+        // beterna bsf 02.10.2018
+        if ((InterfaceType_P = InterfaceType_P::UPS) and (SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::ZPL)) or
+           ((InterfaceType_P = InterfaceType_P::"DHL Express") and (SalSetup_PT."DHL Label File Type Express" = SalSetup_PT."DHL Label File Type Express"::ZPL)) or
+           ((InterfaceType_P = InterfaceType_P::"Core DPD") and (SalSetup_PT."DPD Core Label File Type" = SalSetup_PT."DPD Core Label File Type"::ZPL)) then
+            Printer_R := FindPrinterPath(ReportId_L)
+        else
+            // Printer_R := AppMgt_LC.FindPrinter(ReportId_L);  // beterna CLI 07.12.18
+            if Printer_R = '' then
+                Printer_R := GetDefaultPrinter();
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindPrinterPath(ReportID: Integer): Text[250]
+    var
+        PrinterSelection: Record "Printer Selection";
+    begin
+        Clear(PrinterSelection);
+
+        if not PrinterSelection.Get(UserId(), ReportID) then
+            if not PrinterSelection.Get('', ReportID) then
+                if not PrinterSelection.Get(UserId(), 0) then
+                    if PrinterSelection.Get('', 0) then;
+
+        if PrinterSelection."Printer Path" <> '' then
+            exit(PrinterSelection."Printer Path")
+        else
+            exit(PrinterSelection."Printer Name"); // hier neues Feld "Printer Path" zurückgeben
+    end;
+
+    local procedure PrintFile_GhostScript(PdfPath_P: Text; Printer_P: Text; GhostPath_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden"): Boolean
+    var
+        [RunOnClient]
+        Process_LDN: DotNet Process;
+        Command_L: Text;
+    begin
+        Printer_P := StrSubstNo('"%1"', Printer_P);
+        PdfPath_P := StrSubstNo('"%1"', PdfPath_P);
+        GhostPath_P := StrSubstNo('"%1"', GhostPath_P);
+
+        if InterfaceType_P = InterfaceType_P::"DHL Versenden" then
+            Command_L := '-G -dNoCancel=true -P ' + Printer_P + ' -F ' + PdfPath_P + ' /N 256'
+        else
+            Command_L := '-G -dNoCancel=true -P ' + Printer_P + ' -F ' + PdfPath_P;
+
+        Clear(Process_LDN);
+        Process_LDN := Process_LDN.Process();
+        Process_LDN.StartInfo().UseShellExecute(false);
+        Process_LDN.StartInfo().FileName(GhostPath_P);
+        Process_LDN.StartInfo().Arguments(Command_L);
+        Process_LDN.StartInfo().CreateNoWindow(true);
+        Process_LDN.Start();
+        Clear(Process_LDN);
+
+        exit(true);
+    end;
+
+    local procedure PrintFile_SumartraPDF(PdfPath_P: Text; Printer_P: Text; SumatraPath_P: Text): Boolean
+    var
+        [RunOnClient]
+        Process_LDN: DotNet Process;
+        Command_L: Text;
+    begin
+        //EXIT(FALSE);
+        Printer_P := StrSubstNo('"%1"', Printer_P);                //01.09.17 GGG
+        PdfPath_P := StrSubstNo('"%1"', PdfPath_P);
+        SumatraPath_P := StrSubstNo('"%1"', SumatraPath_P);
+
+        //Command_L := '-G -dNoCancel=true -P '+ Printer_P + ' -F ' + PdfPath_P;
+        Command_L := '"' + SumatraPath_P + '" -silent -exit-on-print -print-settings "noscale" -print-to "' +
+                           Printer_P + '" "' + PdfPath_P + '"';
+        //SumatraPDF.exe -silent -exit-on-print -print-to {DRUCKERNAME} {DATEINAME}
+
+        Clear(Process_LDN);
+        Process_LDN := Process_LDN.Process();
+        Process_LDN.StartInfo().UseShellExecute(false);
+        Process_LDN.StartInfo().FileName(SumatraPath_P);
+        Process_LDN.StartInfo().Arguments(Command_L);
+        Process_LDN.StartInfo().CreateNoWindow(true);
+        Process_LDN.Start();
+        Clear(Process_LDN);
+
+        exit(true);
+    end;
+
+    local procedure PrintFile_Sumatra(PdfPath_P: Text; Printer_P: Text; ProgrammPath_P: Text): Boolean
+    var
+        [RunOnClient]
+        Process_LDN: DotNet Process;
+        SrvProcess_LDN: DotNet Process;
+        Command_L: Text;
+    begin
+        Printer_P := StrSubstNo('"%1"', Printer_P);
+        PdfPath_P := StrSubstNo('"%1"', PdfPath_P);
+        ProgrammPath_P := StrSubstNo('"%1"', ProgrammPath_P);
+
+        Command_L := '-silent -exit-on-print -print-to ' + Printer_P + ' -F ' + PdfPath_P;
+
+        if GuiAllowed() then begin
+            Clear(Process_LDN);
+            Process_LDN := Process_LDN.Process();
+            Process_LDN.StartInfo().UseShellExecute(false);
+            Process_LDN.StartInfo().FileName(ProgrammPath_P);
+            Process_LDN.StartInfo().Arguments(Command_L);
+            Process_LDN.StartInfo().CreateNoWindow(true);
+            Process_LDN.Start();
+            Clear(Process_LDN);
+        end else begin //BEDAV RR 24.02.17
+            Command_L := ' -silent -exit-on-print -print-to ' + Printer_P + ' ' + PdfPath_P;
+            Clear(SrvProcess_LDN);
+            SrvProcess_LDN := SrvProcess_LDN.Process();
+            SrvProcess_LDN.StartInfo().UseShellExecute(false);
+            SrvProcess_LDN.StartInfo().FileName(ProgrammPath_P);
+            SrvProcess_LDN.StartInfo().Arguments(Command_L);
+            SrvProcess_LDN.StartInfo().CreateNoWindow(true);
+            SrvProcess_LDN.Start();
+            Clear(SrvProcess_LDN);
+        end;
+
+        exit(true);
+    end;
+
+    local procedure PrintFile_DotNet(ImagePath_P: Text; Printer_P: Text; DocName_P: Text)
+    var
+        PrinterNotValidErr: Label 'Printer %1 is not valid.', Comment = '%1';
+    begin
+        DotNetPicturePath_G := ImagePath_P;
+        PrintDoc_G := PrintDoc_G.PrintDocument();
+        PrintDoc_G.DocumentName(DocName_P);
+        PrintDoc_G.PrinterSettings().PrinterName(Printer_P);
+        if not PrintDoc_G.PrinterSettings().IsValid() then
+            Error(PrinterNotValidErr, Printer_P);
+        PrintDoc_G.Print();
+        //PrintDoc_G.Dispose;
+        DotNetPicturePath_G := '';
+    end;
+
+    local procedure PrintFile_NavReport(InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express"; FilePath_P: Text; Preview_P: Boolean)
+    var
+        ShipAgentLabelUPS_LR: Report "Ship. Agent Label UPS";
+        PrintPerNavReportNotAvailableErr: Label 'Print per NAV report not available for %1.', Comment = '%1';
+    begin
+        case InterfaceType_P of
+            InterfaceType_P::UPS:
+                begin
+                    if Preview_P then
+                        ShipAgentLabelUPS_LR.UseRequestPage(Preview_P);
+                    ShipAgentLabelUPS_LR.SetLabelImage(FilePath_P); // hier ggf. weiteren Parameter für Label-Format einbauen
+                    ShipAgentLabelUPS_LR.Run();
+                end;
+            else
+                Error(PrintPerNavReportNotAvailableErr, InterfaceType_P);
+        end;
+    end;
+
+    local procedure PrintFile_CopyToPrinter(FilePath_P: Text; Printer_P: Text): Boolean
+    // var
+        //WshShell_L: Automation;
+        // Mode_L: Integer;
+        // Wait_L: Boolean;
+    begin
+        // if IsClear(WshShell_L) then
+        //     Create(WshShell_L, false, true);
+        // Mode_L := 1;
+        // Wait_L := false;
+        // WshShell_L.Run(StrSubstNo('COPY "%1" "%2"', FilePath_P, Printer_P), Mode_L, Wait_L);
+        // Clear(WshShell_L);
+        // exit(true);
+
+        Error('Must be reimplemented.');
+    end;
+
+    local procedure PrintFile_CmdPrint(FilePath_P: Text; Printer_P: Text): Boolean
+    // var
+        // WshShell_L: Automation;
+        // Mode_L: Integer;
+        // Wait_L: Boolean;
+    begin
+        // if IsClear(WshShell_L) then
+        //     Create(WshShell_L, false, true);
+        // Mode_L := 1;
+        // Wait_L := false;
+
+        // //MESSAGE(STRSUBSTNO('print /D:%1 %2',Printer_P,FilePath_P));
+
+        // WshShell_L.Run(StrSubstNo('print /D:%1 "%2"', Printer_P, FilePath_P), Mode_L, Wait_L);
+        // Clear(WshShell_L);
+        // exit(true);
+
+        Error('Must be reimplemented.');
+    end;
+
+    [Scope('OnPrem')]
+    procedure PrintFile(SalSetup_PT: Record "Ship. Ag. Label Setup"; FilePath_P: Text; Printer_P: Text; LabelFileType_P: Option PDF,GIF,JPG,PNG,ZPL; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express"; Preview_P: Boolean)
+    var
+        DefaultPrinter_L: Text;
+        TestPrinter_L: Text;
+        Zpl2PdfFilePath_L: Text;
+        FileTypeCannotBePrintedErr: Label 'File type %1 cannot be printed.', Comment = '%1';
+        PleaseWaitQst: Label 'Please wait until %1 label are printed.\If you have all label please press "Yes".', Comment = '%1';
+    begin
+        case LabelFileType_P of
+            LabelFileType_P::PDF:
+                if not Preview_P then
+                    case SalSetup_PT."Print Type PDF" of
+                        SalSetup_PT."Print Type PDF"::"Windows Def. Prog.":
+                            begin
+                                if DefaultPrinter_L = '' then begin
+                                    DefaultPrinter_L := GetDefaultPrinter();                    // holt Standarddrucker
+                                    TestPrinter_L := DefaultPrinter_L;
+                                end else
+                                    TestPrinter_L := GetDefaultPrinter();                       // holt zur Kontrolle den aktuellen Std. Drucker
+                                if Printer_P <> TestPrinter_L then
+                                    SetDefaultPrinter(Printer_P);                             // ändert ggf. Standardrucker
+                                PrintFile_Win(FilePath_P);                                  // Druckt das Label über Windows-Std. Drucker
+                                if (DefaultPrinter_L <> '') and (Printer_P <> DefaultPrinter_L) then begin
+                                    while not Confirm(PleaseWaitQst, false, 1) do;                  // wartet bis gedruckt ist - geht das besser?
+                                    SetDefaultPrinter(DefaultPrinter_L);                      // setzt den Standardrucker auf Ursprung zurück
+                                end;
+                            end;
+                        SalSetup_PT."Print Type PDF"::Acrobat:
+                            PrintFile_Acrobat(FilePath_P, Printer_P, true);
+                        SalSetup_PT."Print Type PDF"::"Ghost Script":
+                            begin
+                                SalSetup_PT.TestField("Ghost Script Path");
+                                if Printer_P = '' then
+                                    Printer_P := 'STD';
+                                PrintFile_GhostScript(FilePath_P, Printer_P, GetSalUrl(SalSetup_PT."Ghost Script Path"), InterfaceType_P);
+                            end;
+                        // beterna YB 01.09.17 ...
+                        SalSetup_PT."Print Type PDF"::"Sumatra PDF":
+                            begin
+                                SalSetup_PT.TestField("Sumatra PDF Path");
+                                if Printer_P = '' then
+                                    Printer_P := GetDefaultPrinter();                    // holt Standarddrucker
+                                PrintFile_Sumatra(FilePath_P, Printer_P, GetSalUrl(SalSetup_PT."Sumatra PDF Path"));
+                            end;
+                    // ... beterna YB 01.09.17
+                    end
+                else
+                    HyperLink(FilePath_P);
+
+            LabelFileType_P::GIF, LabelFileType_P::JPG, LabelFileType_P::PNG:
+                //PrintFile_DotNet(FilePath_P,Printer_P,Text002_L);
+                PrintFile_NavReport(InterfaceType_P, FilePath_P, Preview_P);
+            //LabelFileType_P::EPL,
+            LabelFileType_P::ZPL:
+                if Preview_P then begin
+                    Zpl2PdfFilePath_L := CopyStr(FilePath_P, 1, StrLen(FilePath_P) - 3) + 'PDF';
+                    if not Exists(Zpl2PdfFilePath_L) then
+                        if not SaveZplToImage(FilePath_P, 'PDF', Zpl2PdfFilePath_L) then
+                            exit;
+                    HyperLink(Zpl2PdfFilePath_L);
+                end else
+                    PrintFile_CmdPrint(FilePath_P, Printer_P);
+            else
+                Error(FileTypeCannotBePrintedErr, Format(LabelFileType_P));
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure RePrintLabel_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text; AskBeforePrint_P: Boolean; Preview_P: Boolean)
+    var
+        ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
+        PackageHeader_LT: Record "Package Header";
+        FashionDocument_LT: Record "Fashion Document";
+        ShippingAgent_LT: Record "Shipping Agent";
+        RecordLink_LT: Record "Record Link";
+        RecordRef_L: RecordRef;
+        FileName_L: Text;
+        FileType_L: Option PDF,GIF,JPG,PNG,ZPL;
+        FoundDoc_L: Boolean;
+        TableCaption_L: Text;
+        DocumentNo_L: Text;
+        Printer_L: Text;
+        ReprintOfShippingLabelsNotProvidedErr: Label 'The reprint of Shipping Labels for Interface Type %1 is not provided.', Comment = '%1';
+        CouldNotFindLinkedShippingLabelErr: Label 'Could not find linked shipping label for %1 %2.', Comment = '%1 %2';
+        UserAbortErr: Label 'User abort.';
+        PrintShippingLabelQst: Label 'Do you want to print the shipping label for %1 %2?', Comment = '%1 %2';
+        OpenShippingLabelQst: Label 'Do you want to open the shipping label for %1 %2?', Comment = '%1 %2';
+    begin
+        ShipAgLabelSetup_LT.Get();
+
+        if not ShippingAgent_LT.Get(WarehouseShipmentHeader_PT."Shipping Agent Code") then
+            Clear(ShippingAgent_LT);
+        ShipAgLabelSetup_LT."Interface Type" := ShippingAgent_LT."Interface Type";
+        case ShipAgLabelSetup_LT."Interface Type" of
+            ShipAgLabelSetup_LT."Interface Type"::"DHL Intraship":
+                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Intras.";
+            ShipAgLabelSetup_LT."Interface Type"::"DHL Versenden":
+                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Vers.";
+            ShipAgLabelSetup_LT."Interface Type"::"DHL Express":
+                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Express";  // beterna bsf 02.10.2018
+            ShipAgLabelSetup_LT."Interface Type"::"DPD Cloud":
+                FileType_L := ShipAgLabelSetup_LT."DPD Cloud Label File Type";
+            ShipAgLabelSetup_LT."Interface Type"::"Core DPD":
+                FileType_L := ShipAgLabelSetup_LT."DPD Core Label File Type";
+            ShipAgLabelSetup_LT."Interface Type"::UPS:
+                FileType_L := ShipAgLabelSetup_LT."UPS Label File Type";
+            else
+                Error(ReprintOfShippingLabelsNotProvidedErr, ShippingAgent_LT."Interface Type");
+        end;
+
+        Printer_L := GetPrinter(ShipAgLabelSetup_LT, ShippingAgent_LT."Interface Type");
+
+        TableCaption_L := WarehouseShipmentHeader_PT.TableCaption();
+        if PackageNoFilter_P = '' then
+            DocumentNo_L := WarehouseShipmentHeader_PT."No."
+        else
+            DocumentNo_L := PackageNoFilter_P;
+
+        PackageHeader_LT.Reset();
+        PackageHeader_LT.SetCurrentKey("Shipment No.");
+        PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
+        PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
+        PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
+        if PackageHeader_LT.FindSet(false, false) then
+            repeat
+                FashionDocument_LT.Reset();
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                if ShipAgLabelSetup_LT."Attachment Type for Label" <> '' then
+                    FashionDocument_LT.SetRange("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Label");
+                FashionDocument_LT.SetRange("Source Table", Database::"Package Header");
+                FashionDocument_LT.SetRange("Source Field 1", PackageHeader_LT."No.");
+                FashionDocument_LT.SetRange("Tracking-ID", PackageHeader_LT."Tracking ID");
+                if FashionDocument_LT.FindLast() then begin
+                    if AskBeforePrint_P then begin
+                        if Preview_P then
+                            if not Confirm(OpenShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                Error(UserAbortErr)
+                        else
+                            if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                Error(UserAbortErr);
+                        
+                        AskBeforePrint_P := false;
+                    end;
+                    //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
+                    PrintFile(ShipAgLabelSetup_LT, FileName_L, Printer_L, FileType_L, ShippingAgent_LT."Interface Type", Preview_P);
+                    FoundDoc_L := true;
+                end;
+            until PackageHeader_LT.Next() = 0
+        else
+            if WarehouseShipmentHeader_PT."Last Tracking ID" <> '' then begin
+                FashionDocument_LT.Reset();
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                if ShipAgLabelSetup_LT."Attachment Type for Label" <> '' then
+                    FashionDocument_LT.SetRange("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Label");
+                FashionDocument_LT.SetRange("Source Table", Database::"Warehouse Shipment Header");
+                FashionDocument_LT.SetRange("Source Field 1", WarehouseShipmentHeader_PT."No.");
+                FashionDocument_LT.SetRange("Tracking-ID", WarehouseShipmentHeader_PT."Last Tracking ID");
+                //if FashionDocument_LT.FindLast() then begin
+                if not FashionDocument_LT.IsEmpty() then begin
+                    if AskBeforePrint_P then begin
+                        if Preview_P then begin
+                            if not Confirm(OpenShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                Error(UserAbortErr);
+                        end else
+                            if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                Error(UserAbortErr);
+                        AskBeforePrint_P := false;
+                    end;
+                    //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
+                    PrintFile(ShipAgLabelSetup_LT, FileName_L, Printer_L, FileType_L, ShippingAgent_LT."Interface Type", Preview_P);
+                    FoundDoc_L := true;
+                end;
+            end;
+
+        if not FoundDoc_L then begin  // falls kein FN-Dockument vorhanden - nach einem Link suchen
+            PackageHeader_LT.Reset();
+            PackageHeader_LT.SetCurrentKey("Shipment No.");
+            PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_PT."No.");
+            PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
+            PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
+            if PackageHeader_LT.FindSet(false, false) then
+                repeat
+                    Clear(RecordRef_L);
+                    RecordRef_L.GetTable(PackageHeader_LT);
+                    RecordRef_L.FindFirst();
+                    RecordLink_LT.Reset();
+                    RecordLink_LT.SetRange("Record ID", RecordRef_L.RecordId());
+                    RecordLink_LT.SetRange(Type, RecordLink_LT.Type::Link);
+                    RecordLink_LT.SetRange(Company, CompanyName());
+                    if RecordLink_LT.URL1 <> '' then
+                        RecordLink_LT.SetFilter(URL1, '@*%1', '.' + Format(FileType_L));
+                    if RecordLink_LT.FindLast() then begin
+                        if AskBeforePrint_P then begin
+                            if Preview_P then begin
+                                if not Confirm(OpenShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr);
+                            end else
+                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr);
+                            AskBeforePrint_P := false;
+                        end;
+                        FileName_L := RecordLink_LT.URL1;
+                        PrintFile(ShipAgLabelSetup_LT,
+                                  RecordLink_LT.URL1,
+                                  Printer_L,
+                                  FileType_L,
+                                  ShippingAgent_LT."Interface Type",
+                                  Preview_P);
+                        FoundDoc_L := true;
+                    end;
+                until PackageHeader_LT.Next() = 0
+            else
+                if WarehouseShipmentHeader_PT."Last Tracking ID" <> '' then begin
+                    Clear(RecordRef_L);
+                    RecordRef_L.GetTable(PackageHeader_LT);
+                    RecordRef_L.FindFirst();
+                    RecordLink_LT.Reset();
+                    RecordLink_LT.SetRange("Record ID", RecordRef_L.RecordId());
+                    RecordLink_LT.SetRange(Type, RecordLink_LT.Type::Link);
+                    RecordLink_LT.SetRange(Company, CompanyName());
+                    if RecordLink_LT.URL1 <> '' then
+                        RecordLink_LT.SetFilter(URL1, '@*%1', '.' + Format(FileType_L));
+                    if RecordLink_LT.FindLast() then begin
+                        if AskBeforePrint_P then begin
+                            if Preview_P then
+                                if not Confirm(OpenShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr)
+                            else
+                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr);
+                            AskBeforePrint_P := false;
+                        end;
+                        FileName_L := RecordLink_LT.URL1;
+                        PrintFile(ShipAgLabelSetup_LT, FileName_L, Printer_L, FileType_L, ShippingAgent_LT."Interface Type", Preview_P);
+                        FoundDoc_L := true;
+                    end;
+                end;
+        end;
+
+        if not FoundDoc_L then
+            Error(CouldNotFindLinkedShippingLabelErr, TableCaption_L, DocumentNo_L);
+    end;
+
+    [Scope('OnPrem')]
+    procedure RePrintLabel_PstWhseShipment(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; PackageNoFilter_P: Text; AskBeforePrint_P: Boolean; Preview_P: Boolean)
+    var
+        ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
+        PackageHeaderArchive_LT: Record "Package Header Archive";
+        FashionDocument_LT: Record "Fashion Document";
+        ShippingAgent_LT: Record "Shipping Agent";
+        RecordLink_LT: Record "Record Link";
+        RecordRef_L: RecordRef;
+        FileName_L: Text;
+        FileType_L: Option PDF,GIF,JPG,PNG,ZPL;
+        FoundDoc_L: Boolean;
+        TableCaption_L: Text;
+        DocumentNo_L: Text;
+        Printer_L: Text;
+        ReprintOfShippingLabelsForInterfaceTypeNotProvidedErr: Label 'The reprint of Shipping Labels for Interface Type %1 is not provided.', Comment = '%1';
+        CouldNotFindLinkedShippingLabelErr: Label 'Could not find linked shipping label for %1 %2.', Comment = '%1 %2';
+        UserAbortErr: Label 'User abort.';
+        PrintShippingLabelQst: Label 'Do you want to print the shipping label for %1 %2?', Comment = '%1 %2';
+        ViewShippingLabelQst: Label 'Do you want to view the shipping label for %1 %2?', Comment = '%1 %2';
+    begin
+        ShipAgLabelSetup_LT.Get();
+
+        if not ShippingAgent_LT.Get(PostedWhseShipmentHeader_PT."Shipping Agent Code") then
+            Clear(ShippingAgent_LT);
+        ShipAgLabelSetup_LT."Interface Type" := ShippingAgent_LT."Interface Type";
+        case ShipAgLabelSetup_LT."Interface Type" of
+            ShipAgLabelSetup_LT."Interface Type"::"DHL Intraship":
+                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Intras.";
+            ShipAgLabelSetup_LT."Interface Type"::"DHL Versenden":
+                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Vers.";
+            ShipAgLabelSetup_LT."Interface Type"::"DHL Express":
+                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Express";  // beterna bsf 02.10.2018
+            ShipAgLabelSetup_LT."Interface Type"::UPS:
+                FileType_L := ShipAgLabelSetup_LT."UPS Label File Type";
+            ShipAgLabelSetup_LT."Interface Type"::"DPD Cloud":
+                FileType_L := ShipAgLabelSetup_LT."DPD Cloud Label File Type";
+            ShipAgLabelSetup_LT."Interface Type"::"Core DPD":
+                FileType_L := ShipAgLabelSetup_LT."DPD Core Label File Type";
+            else
+                Error(ReprintOfShippingLabelsForInterfaceTypeNotProvidedErr, ShippingAgent_LT."Interface Type");
+        end;
+
+        Printer_L := GetPrinter(ShipAgLabelSetup_LT, ShippingAgent_LT."Interface Type");
+
+        TableCaption_L := PostedWhseShipmentHeader_PT.TableCaption();
+        if PackageNoFilter_P = '' then
+            DocumentNo_L := PostedWhseShipmentHeader_PT."No."
+        else
+            DocumentNo_L := PackageNoFilter_P;
+
+        PackageHeaderArchive_LT.Reset();
+        PackageHeaderArchive_LT.SetCurrentKey("Shipment No.");
+        PackageHeaderArchive_LT.SetRange("Shipment No.", PostedWhseShipmentHeader_PT."Whse. Shipment No.");
+        // statt:
+        //PackageHeaderArchive_LT.SETRANGE("Shipment No.",PostedWhseShipmentHeader_PT."No.");
+        PackageHeaderArchive_LT.SetFilter("Tracking ID", '<>%1', '');
+        PackageHeaderArchive_LT.SetFilter("No.", PackageNoFilter_P);
+        if PackageHeaderArchive_LT.FindSet(false, false) then
+            repeat
+                FashionDocument_LT.Reset();
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                if ShipAgLabelSetup_LT."Attachment Type for Label" <> '' then
+                    FashionDocument_LT.SetRange("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Label");
+                FashionDocument_LT.SetRange("Source Table", Database::"Package Header Archive");
+                FashionDocument_LT.SetRange("Source Field 1", PackageHeaderArchive_LT."No.");
+                FashionDocument_LT.SetRange("Tracking-ID", PackageHeaderArchive_LT."Tracking ID");
+                if FashionDocument_LT.FindLast() then begin
+                    if AskBeforePrint_P then begin
+                        if Preview_P then
+                            if not Confirm(ViewShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                Error(UserAbortErr)
+                        else
+                            if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                Error(UserAbortErr);
+                        AskBeforePrint_P := false;
+                    end;
+                    //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
+                    PrintFile(ShipAgLabelSetup_LT, FileName_L, Printer_L, FileType_L, ShippingAgent_LT."Interface Type", Preview_P);
+                    FoundDoc_L := true;
+                end;
+            until PackageHeaderArchive_LT.Next() = 0
+        else
+            if PostedWhseShipmentHeader_PT."Last Tracking ID" <> '' then begin
+                FashionDocument_LT.Reset();
+                FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+                if ShipAgLabelSetup_LT."Attachment Type for Label" <> '' then
+                    FashionDocument_LT.SetRange("Attachment Type", ShipAgLabelSetup_LT."Attachment Type for Label");
+                FashionDocument_LT.SetRange("Source Table", Database::"Posted Whse. Shipment Header");
+                FashionDocument_LT.SetRange("Source Field 1", PostedWhseShipmentHeader_PT."No.");
+                FashionDocument_LT.SetRange("Tracking-ID", PostedWhseShipmentHeader_PT."Last Tracking ID");
+                //if FashionDocument_LT.FindLast() then begin
+                if not FashionDocument_LT.IsEmpty() then begin
+                    if AskBeforePrint_P then begin
+                        if Preview_P then
+                            if not Confirm(ViewShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                Error(UserAbortErr)
+                        else
+                            if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                Error(UserAbortErr);
+                        AskBeforePrint_P := false;
+                    end;
+                    //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
+                    PrintFile(ShipAgLabelSetup_LT, FileName_L, Printer_L, FileType_L, ShippingAgent_LT."Interface Type", Preview_P);
+                    FoundDoc_L := true;
+                end;
+            end;
+
+        if not FoundDoc_L then begin  // falls kein FN-Dockument vorhanden - nach einem Link suchen
+            PackageHeaderArchive_LT.Reset();
+            PackageHeaderArchive_LT.SetCurrentKey("Shipment No.");
+            PackageHeaderArchive_LT.SetRange("Shipment No.", PostedWhseShipmentHeader_PT."Whse. Shipment No.");
+            PackageHeaderArchive_LT.SetFilter("Tracking ID", '<>%1', '');
+            PackageHeaderArchive_LT.SetFilter("No.", PackageNoFilter_P);
+            if PackageHeaderArchive_LT.FindSet() then
+                repeat
+                    Clear(RecordRef_L);
+                    RecordRef_L.GetTable(PackageHeaderArchive_LT);
+                    RecordRef_L.FindFirst();
+                    RecordLink_LT.Reset();
+                    RecordLink_LT.SetRange("Record ID", RecordRef_L.RecordId());
+                    RecordLink_LT.SetRange(Type, RecordLink_LT.Type::Link);
+                    RecordLink_LT.SetRange(Company, CompanyName());
+                    if RecordLink_LT.URL1 <> '' then
+                        RecordLink_LT.SetFilter(URL1, '@*%1', '.' + Format(FileType_L));
+                    if RecordLink_LT.FindLast() then begin
+                        if AskBeforePrint_P then begin
+                            if Preview_P then
+                                if not Confirm(ViewShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr)
+                            else
+                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr);
+                            AskBeforePrint_P := false;
+                        end;
+                        FileName_L := RecordLink_LT.URL1;
+                        PrintFile(ShipAgLabelSetup_LT,
+                                  RecordLink_LT.URL1,
+                                  Printer_L,
+                                  FileType_L,
+                                  ShippingAgent_LT."Interface Type",
+                                  Preview_P);
+                        FoundDoc_L := true;
+                    end;
+                until PackageHeaderArchive_LT.Next() = 0
+            else
+                if PostedWhseShipmentHeader_PT."Last Tracking ID" <> '' then begin
+                    Clear(RecordRef_L);
+                    RecordRef_L.GetTable(PackageHeaderArchive_LT);
+                    RecordRef_L.FindFirst();
+                    RecordLink_LT.Reset();
+                    RecordLink_LT.SetRange("Record ID", RecordRef_L.RecordId());
+                    RecordLink_LT.SetRange(Type, RecordLink_LT.Type::Link);
+                    RecordLink_LT.SetRange(Company, CompanyName());
+                    if RecordLink_LT.URL1 <> '' then
+                        RecordLink_LT.SetFilter(URL1, '@*%1', '.' + Format(FileType_L));
+                    if RecordLink_LT.FindLast() then begin
+                        if AskBeforePrint_P then begin
+                            if Preview_P then
+                                if not Confirm(ViewShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr)
+                            else
+                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr);
+                            AskBeforePrint_P := false;
+                        end;
+                        FileName_L := RecordLink_LT.URL1;
+                        PrintFile(ShipAgLabelSetup_LT, FileName_L, Printer_L, FileType_L, ShippingAgent_LT."Interface Type", Preview_P);
+                        FoundDoc_L := true;
+                    end;
+                end;
+        end;
+
+        if not FoundDoc_L then
+            Error(CouldNotFindLinkedShippingLabelErr, TableCaption_L, DocumentNo_L);
+    end;
+
+    [Scope('OnPrem')]
+    procedure RePrintLabel_Package(PackageHeader_PT: Record "Package Header"; AskBeforePrint_P: Boolean; Preview_P: Boolean)
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+    begin
+        PackageHeader_PT.TestField("Shipment No.");
+        PackageHeader_PT.TestField("Tracking ID");
+        WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.");
+
+        RePrintLabel_WhseShipment(WarehouseShipmentHeader_LT, PackageHeader_PT."No.", AskBeforePrint_P, Preview_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure RePrintLabel_ArchPackage(PackageHeaderArchive_PT: Record "Package Header Archive"; AskBeforePrint_P: Boolean; Preview_P: Boolean)
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+    begin
+        PackageHeaderArchive_PT.TestField("Shipment No.");
+        PackageHeaderArchive_PT.TestField("Tracking ID");
+        if not WarehouseShipmentHeader_LT.Get(PackageHeaderArchive_PT."Shipment No.") then begin
+            PostedWhseShipmentHeader_LT.Reset();
+            PostedWhseShipmentHeader_LT.SetRange("Whse. Shipment No.", PackageHeaderArchive_PT."Shipment No.");
+            PostedWhseShipmentHeader_LT.FindFirst();
+            // statt:
+            //PostedWhseShipmentHeader_LT.GET(PackageHeaderArchive_PT."Posted Ship. No.");
+            RePrintLabel_PstWhseShipment(PostedWhseShipmentHeader_LT, PackageHeaderArchive_PT."No.", AskBeforePrint_P, Preview_P);
+        end else
+            RePrintLabel_WhseShipment(WarehouseShipmentHeader_LT, PackageHeaderArchive_PT."No.", AskBeforePrint_P, Preview_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure RePrintLabel_SalesHeader(SalesHeader_PT: Record "Sales Header"; Preview_P: Boolean)
+    // var
+    //     SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+    //     SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+    begin
+        Error('Funktion muss zunächst realisiert werden.');
+    end;
+
+    local procedure InitBufferHeader(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; ShippingAgentCode_P: Code[10]; ShippingAgentServiceCode_P: Code[10]; ShipmentDate_P: Date; PrintLabel_P: Boolean)
+    begin
+        with SalBufferHeader_PT do begin
+            Init();
+            "Entry No." := 1;
+            "Shipping Agent Code" := ShippingAgentCode_P;
+            "Shipping Agent Service Code" := ShippingAgentServiceCode_P;
+            "Print Label" := PrintLabel_P;
+            if ShipmentDate_P < Today() then
+                "Shipment Date" := Today()
+            else
+                "Shipment Date" := ShipmentDate_P;
+        end;
+    end;
+
+    local procedure InsertBufferHeader(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header")
+    begin
+        if not SalBufferHeader_PT.Insert() then
+            SalBufferHeader_PT.Modify();
+    end;
+
+    local procedure SetBufferHeaderFromAdressFields(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; AddVariantInputValue_PV: Variant)
+    var
+        CompanyInformation_LT: Record "Company Information";
+        Location_LT: Record Location;
+        SalesHeader_LT: Record "Sales Header";
+        RecRef_L: RecordRef;
+        FromCompanyInformation_L: Boolean;
+    begin
+        // Initial wird der Absender aus der Firmenadresse geholt, könnte aber ggf. auch aus dem Lagerort, etc. kommen.
+        // deshalbt der 2. Input Parameter AddVariantInputValue_P als Variant
+
+        with SalBufferHeader_PT do begin
+            FromCompanyInformation_L := true;
+
+            case true of
+                AddVariantInputValue_PV.IsRecord():
+                    begin
+                        RecRef_L.GetTable(AddVariantInputValue_PV);
+                        case RecRef_L.Number() of
+                            Database::Location:
+                                begin
+                                    RecRef_L.SetTable(Location_LT);
+                                    "From Name" := Location_LT.Name;
+                                    "From Name 2" := Location_LT."Name 2";
+                                    "From Address" := Location_LT.Address;
+                                    "From Address 2" := Location_LT."Address 2";
+                                    "From Post Code" := Location_LT."Post Code";
+                                    "From City" := Location_LT.City;
+                                    "From Contact" := Location_LT.Contact;
+                                    "From County" := Location_LT.County;
+                                    "From Country/Region Code" := Location_LT."Country/Region Code";
+                                    "From Email" := Location_LT."E-Mail";
+                                    "From Phone" := Location_LT."Phone No.";
+                                    "From Fax. No." := Location_LT."Fax No.";
+
+                                    FromCompanyInformation_L := false;
+                                end;
+                            Database::"Sales Header":
+                                begin
+                                    RecRef_L.SetTable(SalesHeader_LT);
+
+                                    "From Name" := SalesHeader_LT."Sell-to Customer Name";
+                                    "From Name 2" := SalesHeader_LT."Sell-to Customer Name 2";
+                                    "From Address" := SalesHeader_LT."Sell-to Address";
+                                    "From Address 2" := SalesHeader_LT."Sell-to Address 2";
+                                    "From Post Code" := SalesHeader_LT."Sell-to Post Code";
+                                    "From City" := SalesHeader_LT."Sell-to City";
+                                    "From Contact" := SalesHeader_LT."Sell-to Contact";
+                                    "From County" := SalesHeader_LT."Sell-to County";
+                                    "From Country/Region Code" := SalesHeader_LT."Sell-to Country/Region Code";
+                                    "From Email" := '';
+                                    "From Phone" := '';
+                                    "From Fax. No." := '';
+
+                                    FromCompanyInformation_L := false;
+                                end;
+                        end;
+                    end;
+                AddVariantInputValue_PV.IsText(), AddVariantInputValue_PV.IsCode():
+                    case true of
+                        Location_LT.Get(AddVariantInputValue_PV):
+                            begin
+                                "From Name" := Location_LT.Name;
+                                "From Name 2" := Location_LT."Name 2";
+                                "From Address" := Location_LT.Address;
+                                "From Address 2" := Location_LT."Address 2";
+                                "From Post Code" := Location_LT."Post Code";
+                                "From City" := Location_LT.City;
+                                "From Contact" := Location_LT.Contact;
+                                "From County" := Location_LT.County;
+                                "From Country/Region Code" := Location_LT."Country/Region Code";
+                                "From Email" := Location_LT."E-Mail";
+                                "From Phone" := Location_LT."Phone No.";
+                                "From Fax. No." := Location_LT."Fax No.";
+
+                                FromCompanyInformation_L := false;
+                            end;
+
+                    end;
+
+            end;
+
+            if FromCompanyInformation_L then begin
+                CompanyInformation_LT.Get();
+                "From Name" := CompanyInformation_LT.Name;
+                "From Name 2" := CompanyInformation_LT."Name 2";
+                "From Address" := CompanyInformation_LT.Address;
+                "From Address 2" := CompanyInformation_LT."Address 2";
+                "From Post Code" := CompanyInformation_LT."Post Code";
+                "From City" := CompanyInformation_LT.City;
+                "From Contact" := '';
+                "From County" := CompanyInformation_LT.County;
+                "From Country/Region Code" := CompanyInformation_LT."Country/Region Code";
+                "From Email" := CompanyInformation_LT."E-Mail";
+                "From Phone" := CompanyInformation_LT."Phone No.";
+            end;
+        end;
+    end;
+
+    local procedure SetBufferHeaderToAdressFields(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; AddVariantInputValue_PV: Variant)
+    var
+        CompanyInformation_LT: Record "Company Information";
+        SalesHeader_LT: Record "Sales Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        Location_LT: Record Location;
+        RecRef_L: RecordRef;
+        SourceTable_L: Option " ",Customer,Vendor,Location;
+    begin
+        // Initial ist der Empfänger. Es kann ein WA, VK-Auftrag,... sein...
+        // deshalb der 2. Input Parameter AddVariantInputValue_P als Variant
+
+        with SalBufferHeader_PT do
+
+            case true of
+                AddVariantInputValue_PV.IsRecord():
+                    begin
+                        RecRef_L.GetTable(AddVariantInputValue_PV);
+                        case RecRef_L.Number() of
+                            Database::"Sales Header":
+                                begin
+                                    RecRef_L.SetTable(SalesHeader_LT);
+
+                                    "To Name" := SalesHeader_LT."Ship-to Name";
+                                    "To Name 2" := SalesHeader_LT."Ship-to Name 2";
+                                    "To Address" := SalesHeader_LT."Ship-to Address";
+                                    "To Address 2" := SalesHeader_LT."Ship-to Address 2";
+                                    "To Post Code" := SalesHeader_LT."Ship-to Post Code";
+                                    "To City" := SalesHeader_LT."Ship-to City";
+                                    "To Contact" := SalesHeader_LT."Ship-to Contact";
+                                    "To County" := SalesHeader_LT."Ship-to County";
+                                    "To Country/Region Code" := SalesHeader_LT."Ship-to Country/Region Code";
+                                    SetBufferHeaderToAdressPhoneNo(SalBufferHeader_PT, SourceTable_L::Customer, SalesHeader_LT."Sell-to Customer No.",
+                                                                  SalesHeader_LT."Ship-to Code", "To Phone", "To Fax. No.", "To Email");
+
+                                end;
+
+                            Database::"Warehouse Shipment Header":
+                                begin
+                                    RecRef_L.SetTable(WarehouseShipmentHeader_LT);
+
+                                    "To Name" := WarehouseShipmentHeader_LT."Ship-to Name";
+                                    "To Name 2" := WarehouseShipmentHeader_LT."Ship-to Name 2";
+                                    "To Address" := WarehouseShipmentHeader_LT."Ship-to Address";
+                                    "To Address 2" := WarehouseShipmentHeader_LT."Ship-to Address 2";
+                                    "To Post Code" := WarehouseShipmentHeader_LT."Ship-to Post Code";
+                                    "To City" := WarehouseShipmentHeader_LT."Ship-to City";
+                                    "To Contact" := WarehouseShipmentHeader_LT."Ship-to Contact";
+                                    "To County" := WarehouseShipmentHeader_LT."Ship-to County";
+                                    "To Country/Region Code" := WarehouseShipmentHeader_LT."Ship-to Country/Region Code";
+                                    SetBufferHeaderToAdressPhoneNo(SalBufferHeader_PT, WarehouseShipmentHeader_LT."Destination Type", WarehouseShipmentHeader_LT."Destination No.", '',
+                                                                   "To Phone", "To Fax. No.", "To Email");
+                                end;
+
+                            Database::"Posted Whse. Shipment Header":
+                                begin
+                                    RecRef_L.SetTable(PostedWhseShipmentHeader_LT);
+
+                                    "To Name" := PostedWhseShipmentHeader_LT."Ship-to Name";
+                                    "To Name 2" := PostedWhseShipmentHeader_LT."Ship-to Name 2";
+                                    "To Address" := PostedWhseShipmentHeader_LT."Ship-to Address";
+                                    "To Address 2" := PostedWhseShipmentHeader_LT."Ship-to Address 2";
+                                    "To Post Code" := PostedWhseShipmentHeader_LT."Ship-to Post Code";
+                                    "To City" := PostedWhseShipmentHeader_LT."Ship-to City";
+                                    "To Contact" := PostedWhseShipmentHeader_LT."Ship-to Contact";
+                                    "To County" := PostedWhseShipmentHeader_LT."Ship-to County";
+                                    "To Country/Region Code" := PostedWhseShipmentHeader_LT."Ship-to Country/Region Code";
+                                    SetBufferHeaderToAdressPhoneNo(SalBufferHeader_PT, PostedWhseShipmentHeader_LT."Destination Type", PostedWhseShipmentHeader_LT."Destination No.", '',
+                                                                   "To Phone", "To Fax. No.", "To Email");
+                                end;
+
+                            Database::Location:
+                                begin
+                                    RecRef_L.SetTable(Location_LT);
+
+                                    "To Name" := Location_LT.Name;
+                                    "To Name 2" := Location_LT."Name 2";
+                                    "To Address" := Location_LT.Address;
+                                    "To Address 2" := Location_LT."Address 2";
+                                    "To Post Code" := Location_LT."Post Code";
+                                    "To City" := Location_LT.City;
+                                    "To Contact" := '';
+                                    "To County" := Location_LT.County;
+                                    "To Country/Region Code" := Location_LT."Country/Region Code";
+                                    "To Email" := Location_LT."E-Mail";
+                                    "To Phone" := Location_LT."Phone No.";
+                                    "To Fax. No." := Location_LT."Fax No.";
+                                end;
+
+                        end;
+                    end;
+                else
+                    CompanyInformation_LT.Get();
+                    "To Name" := CompanyInformation_LT.Name;
+                    "To Name 2" := CompanyInformation_LT."Name 2";
+                    "To Address" := CompanyInformation_LT.Address;
+                    "To Address 2" := CompanyInformation_LT."Address 2";
+                    "To Post Code" := CompanyInformation_LT."Post Code";
+                    "To City" := CompanyInformation_LT.City;
+                    "To Contact" := '';
+                    "To County" := CompanyInformation_LT.County;
+                    "To Country/Region Code" := CompanyInformation_LT."Country/Region Code";
+                    "To Email" := CompanyInformation_LT."E-Mail";
+                    "To Phone" := CompanyInformation_LT."Phone No.";
+            end;
+    end;
+
+    local procedure SetBufferHeaderSwitchAdressFields(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header")
+    var
+        CopySalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header";
+    begin
+        CopySalBufferHeader_PT.Copy(SalBufferHeader_PT, false);
+        with SalBufferHeader_PT do begin
+            "From Name" := "To Name";
+            "From Name 2" := "To Name 2";
+            "From Address" := "To Address";
+            "From Address 2" := "To Address 2";
+            "From Post Code" := "To Post Code";
+            "From City" := "To City";
+            "From Contact" := "To Contact";
+            "From County" := "To County";
+            "From Country/Region Code" := "To Country/Region Code";
+            "From Email" := "To Email";
+            "From Phone" := "To Phone";
+            "From Fax. No." := "To Fax. No.";
+
+            "To Name" := CopySalBufferHeader_PT."From Name";
+            "To Name 2" := CopySalBufferHeader_PT."From Name 2";
+            "To Address" := CopySalBufferHeader_PT."From Address";
+            "To Address 2" := CopySalBufferHeader_PT."From Address 2";
+            "To Post Code" := CopySalBufferHeader_PT."From Post Code";
+            "To City" := CopySalBufferHeader_PT."From City";
+            "To Contact" := CopySalBufferHeader_PT."From Contact";
+            "To County" := CopySalBufferHeader_PT."From County";
+            "To Country/Region Code" := CopySalBufferHeader_PT."From Country/Region Code";
+            "To Email" := CopySalBufferHeader_PT."From Email";
+            "To Phone" := CopySalBufferHeader_PT."From Phone";
+            "To Fax. No." := CopySalBufferHeader_PT."From Fax. No.";
+        end;
+    end;
+
+    local procedure SetBufferHeaderShippingAgentServiceFields(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; var CreateReturnLabel_P: Boolean): Boolean
+    var
+        ShippingAgentServices_LT: Record "Shipping Agent Services";
+        ShippingAgentServiceOption_LT: Record "Shipping Agent Service Option";
+        OriginShippingAgentServiceOption_LT: Record "Shipping Agent Service Option";
+    begin
+        with SalBufferHeader_PT do begin
+            if CreateReturnLabel_P then begin
+                if not OriginShippingAgentServiceOption_LT.Get("Shipping Agent Code", "Shipping Agent Service Code") then
+                    Clear(OriginShippingAgentServiceOption_LT);
+                if not ShippingAgentServices_LT.Get("Shipping Agent Code", "Shipping Agent Service Code") then
+                    exit(false);
+                OriginShippingAgentServiceOption_LT.TestField("Return Label Code");
+                if not ShippingAgentServiceOption_LT.Get("Shipping Agent Code", OriginShippingAgentServiceOption_LT."Return Label Code") then
+                    Clear(ShippingAgentServiceOption_LT);
+            end else begin
+                if not ShippingAgentServices_LT.Get("Shipping Agent Code", "Shipping Agent Service Code") then
+                    exit(false);
+                if not ShippingAgentServiceOption_LT.Get("Shipping Agent Code", "Shipping Agent Service Code") then
+                    Clear(ShippingAgentServiceOption_LT);
+                CreateReturnLabel_P := ShippingAgentServiceOption_LT."Is Return Label";
+            end;
+
+            "DHL Express Service Type" := ShippingAgentServiceOption_LT."DHL Express Service Type";
+            "DHL Ex. Transport Insurance" := ShippingAgentServiceOption_LT."DHL Ex. Transport Insurance";
+            "DHL Ex. Early Delivery before8" := ShippingAgentServiceOption_LT."DHL Ex. Early Delivery before8";
+            "DHL Ex. Evening Delivery 17-22" := ShippingAgentServiceOption_LT."DHL Ex. Evening Delivery 17-22";
+            "DHL Ex. Saturday deliv. natio." := ShippingAgentServiceOption_LT."DHL Ex. Saturday deliv. natio.";
+            "DHL Ex. Saturday deliv. inter." := ShippingAgentServiceOption_LT."DHL Ex. Saturday deliv. inter.";
+            "DHL Ex.Sundays/Holidays Deliv." := ShippingAgentServiceOption_LT."DHL Ex.Sundays/Holidays Deliv.";
+            "DHL Ex. Late Pickup" := ShippingAgentServiceOption_LT."DHL Ex. Late Pickup";
+            "DHL Ex. Saturday Pickup" := ShippingAgentServiceOption_LT."DHL Ex. Saturday Pickup";
+            "DHL Ex. Hold for Collection" := ShippingAgentServiceOption_LT."DHL Ex. Hold for Collection";
+            "DHL Ex. Neutral Delivery" := ShippingAgentServiceOption_LT."DHL Ex. Neutral Delivery";
+            "DHL Ex. Duties and Taxes Paid" := ShippingAgentServiceOption_LT."DHL Ex. Duties and Taxes Paid";
+            "DHL Ex. Import Billing" := ShippingAgentServiceOption_LT."DHL Ex. Import Billing";
+            "DHL Ex. Deliv. on Appointment" := ShippingAgentServiceOption_LT."DHL Ex. Deliv. on Appointment";
+            "DHL Ex. Data Staging" := ShippingAgentServiceOption_LT."DHL Ex. Data Staging";
+            "DHL Express Return Label" := CreateReturnLabel_P;
+
+            "DHL ProductCode" := ShippingAgentServices_LT."DHL ProductCode";
+            "DHL allow partially delivery" := ShippingAgentServices_LT."DHL allow partially delivery";       // zusammenhalten=false; einzeln zusenden=true
+            "DHL Multipack" := ShippingAgentServices_LT."DHL Multipack";                               // Mehrpaketlieferung
+
+            "DHL Teilnahme" := ShippingAgentServices_LT."DHL Teilnahme";
+            "DHL Go Green" := ShippingAgentServices_LT."DHL Go Green";
+            "DHL Return Label" := ShippingAgentServices_LT."DHL Return Label";
+            "DHL Export Doc." := ShippingAgentServices_LT."DHL Export Doc.";
+            "DHL Add. Insurance" := ShippingAgentServices_LT."DHL Add. Insurance";
+            "DHL Notice of non Deliverabil." := ShippingAgentServices_LT."DHL Notice of non Deliverabil.";
+            Notification := ShippingAgentServices_LT."DHL Notification";
+            "Insurance Amount" := ShippingAgentServices_LT."Insurance Amount";
+
+            "UPS Multipack" := ShippingAgentServices_LT."UPS Multipack";
+            "UPS Service Code" := ShippingAgentServices_LT."UPS Service Code";
+            "UPS Return Shipment" := ShippingAgentServices_LT."UPS Return Shipment";
+            "UPS Ret. Ship. Code" := ShippingAgentServices_LT."UPS Ret. Ship. Code";
+            "DPD Ship. Service" := ShippingAgentServices_LT."DPD Ship. Service";
+
+            "PCH GAS Retoure" := ShippingAgentServices_LT."PCH Retoure";      // beterna YB 01.09.17
+
+            // nicht in Dauerschleife Retourenetiketten erzeugen
+            exit((CreateReturnLabel_P = false) and (ShippingAgentServiceOption_LT."Return Label Code" <> ''));
+        end;
+    end;
+
+    local procedure SetBufferHeaderToAdressPhoneNo(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; SourceTable_P: Option " ",Customer,Vendor,Location; SourceNo_P: Code[20]; SourceNo2_P: Code[20]; var PhoneNo_P: Text; var FaxNo_P: Text; var EMail_P: Text)
+    var
+        Customer_LT: Record Customer;
+        ShiptoAddress_LT: Record "Ship-to Address";
+        Vendor_LT: Record Vendor;
+        OrderAddress_LT: Record "Order Address";
+        Location_LT: Record Location;
+        SalSetup_LT: Record "Ship. Ag. Label Setup";
+    begin
+        // BEDAV FL 01.04.16...
+        with SalBufferHeader_PT do begin
+
+            case SourceTable_P of
+                SourceTable_P::Customer:
+                    begin
+                        if ShiptoAddress_LT.Get(SourceNo_P, SourceNo2_P) then begin
+                            if PhoneNo_P = '' then
+                                PhoneNo_P := ShiptoAddress_LT."Phone No.";
+                            if FaxNo_P = '' then
+                                FaxNo_P := ShiptoAddress_LT."Fax No.";
+                            if EMail_P = '' then
+                                EMail_P := CheckMailAddr(ShiptoAddress_LT."E-Mail");
+                        end;
+                        if (PhoneNo_P = '') or (FaxNo_P = '') or (EMail_P = '') then
+                            Customer_LT.Get(SourceNo_P);
+                        if PhoneNo_P = '' then
+                            PhoneNo_P := Customer_LT."Phone No.";
+                        if FaxNo_P = '' then
+                            FaxNo_P := Customer_LT."Fax No.";
+                        if EMail_P = '' then
+                            EMail_P := CheckMailAddr(Customer_LT."E-Mail");
+                    end;
+                SourceTable_P::Vendor:
+                    begin
+                        if OrderAddress_LT.Get(SourceNo_P, SourceNo2_P) then
+                            PhoneNo_P := OrderAddress_LT."Phone No.";
+                        if (PhoneNo_P = '') or (FaxNo_P = '') or (EMail_P = '') then
+                            Vendor_LT.Get(SourceNo_P);
+                        if PhoneNo_P = '' then
+                            PhoneNo_P := Vendor_LT."Phone No.";
+                        if FaxNo_P = '' then
+                            FaxNo_P := Vendor_LT."Fax No.";
+                        if EMail_P = '' then
+                            EMail_P := CheckMailAddr(Vendor_LT."E-Mail");
+                    end;
+                SourceTable_P::Location:
+                    begin
+                        if (PhoneNo_P = '') or (FaxNo_P = '') or (EMail_P = '') then
+                            Location_LT.Get(SourceNo_P);
+                        if PhoneNo_P = '' then
+                            PhoneNo_P := Location_LT."Phone No.";
+                        if FaxNo_P = '' then
+                            FaxNo_P := Location_LT."Fax No.";
+                        if EMail_P = '' then
+                            EMail_P := CheckMailAddr(Location_LT."E-Mail");
+                    end;
+            end;
+
+            if PhoneNo_P = '' then begin
+                SalSetup_LT.Get();
+                if SalSetup_LT."Default Phone No." <> '' then
+                    PhoneNo_P := SalSetup_LT."Default Phone No.";
+            end;
+
+        end;
+    end;
+
+    local procedure SetBufferHeaderDHLReceivingType(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; AddVariantInputValue_PV: Variant)
+    begin
+        // Initial ist der Empfänger. Es kann ein WA, VK-Auftrag,... sein...
+        // deshalbt der 2. Input Parameter AddVariantInputValue_P als Variant
+
+        // AKTUELL erfolgt KEINE Unterscheidung ob die Adresse eine Adresse, Paketstation oder Postfiliale ist. Nachfolgend nur ein Beispiel für die Umsetzung.
+        //         Tatsächlich kann die Umsetzung über den VARIANT Parameter erfolgen, der ein Customer, WA Kopf, VK-Kopf sein könnte,...
+
+        with SalBufferHeader_PT do begin
+            "DHL Receiver Type" := "DHL Receiver Type"::Address;
+
+            case "DHL Receiver Type" of
+                "DHL Receiver Type"::Address:
+                    ;
+                "DHL Receiver Type"::Packstation:
+                    begin
+                        "DHL Packstation No." := '145';
+                        "To Street No." := "DHL Packstation No.";
+                        "DHL Post No." := '12345678';
+                        "To Address" := 'Packstation';
+                        "To Address 2" := "DHL Post No.";
+                        // BEISPIELDATEN ...
+                        "To Name" := 'Max Mustermann';
+                        "To Post Code" := '53113';
+                        "To City" := 'Bonn';
+                        "To Country/Region Code" := 'DE';
+                        // ... BEISPIELDATEN
+                    end;
+                "DHL Receiver Type"::"Post Office":
+                    begin
+                        "DHL Shop No." := '501';
+                        "To Street No." := "DHL Shop No.";
+                        "DHL Post No." := '12345678';
+                        "To Address" := 'Postfiliale';
+                        "To Address 2" := "DHL Post No.";
+                        // BEISPIELDATEN ...
+                        "To Name" := 'Max Mustermann';
+                        "To Post Code" := '12345';
+                        "To City" := 'Musterstadt';
+                        "To Country/Region Code" := 'DE';
+                        // ... BEISPIELDATEN
+                    end;
+            end;
+        end;
+    end;
+
+    local procedure SetBufferHeaderCODFields(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; PaymentMethod_P: Code[10]; CODAmount_P: Decimal; CODCurrency_P: Code[10]; BankNote_P: Text)
+    var
+        PaymentMethod_LT: Record "Payment Method";
+        BankAccount_LT: Record "Bank Account";
+        CompanyInformation: Record "Company Information";
+    begin
+        with SalBufferHeader_PT do begin
+            if not PaymentMethod_LT.Get(PaymentMethod_P) then
+                exit;
+
+            "Is COD" := PaymentMethod_LT."Is COD";
+            if not "Is COD" then
+                exit;
+
+            CompanyInformation.Get();
+
+            "COD Payment Type" := 'Cash';            // es gäbe noch Scheck, aber aktuell fix auf Cash festgelegt
+            "COD Currency Code" := GetCurrCode(CODCurrency_P);
+            "COD Amount" := CODAmount_P;
+            "Bank Note" := BankNote_P;        // z. Bsp. RG Nr. ,...;
+            "DHL allow partially delivery" := false;    // zusammenhalten=false; einzeln zusenden=true
+
+            if BankAccount_LT.Get(PaymentMethod_LT."COD Bank Account") then begin
+                "Bank Account Owner" := CompanyInformation.Name;
+                "Bank Account Number" := BankAccount_LT."Bank Account No.";
+                "Bank Code" := BankAccount_LT."Bank Branch No.";
+                "Bank Name" := BankAccount_LT.Name;
+                "Bank Iban" := BankAccount_LT.IBAN;
+                "Bank Bic" := BankAccount_LT."SWIFT Code";
+            end else begin
+                "Bank Account Owner" := CompanyInformation.Name;
+                "Bank Account Number" := CompanyInformation."Bank Account No.";
+                "Bank Code" := CompanyInformation."Bank Branch No.";
+                "Bank Name" := CompanyInformation."Bank Name";
+                "Bank Iban" := CompanyInformation.IBAN;
+                "Bank Bic" := CompanyInformation."SWIFT Code";
+            end;
+        end;
+    end;
+
+    local procedure SetBufferHeaderIncoterm(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; ShipmentMethod_P: Code[10])
+    var
+        AssignedIncoterm_LT: Record "Assigned Incoterm";
+    begin
+        with SalBufferHeader_PT do
+            if AssignedIncoterm_LT.Get(ShipmentMethod_P) and
+               (AssignedIncoterm_LT.Incoterm <> '') then
+                Incoterm := AssignedIncoterm_LT.Incoterm
+            else
+                Incoterm := ShipmentMethod_P;
+    end;
+
+    local procedure SetBufferHeaderCustomsValue(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; VariantInputValue_PV: Variant; PackageNoFilter_P: Text)
+    var
+        SalesHeader_LT: Record "Sales Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        PackageHeader_LT: Record "Package Header";
+        PackageHeaderArchive_LT: Record "Package Header Archive";
+        RecRef_L: RecordRef;
+    begin
+        with SalBufferHeader_PTT do
+            case true of
+                VariantInputValue_PV.IsRecord():
+                    begin
+                        RecRef_L.GetTable(VariantInputValue_PV);
+                        case RecRef_L.Number() of
+                            Database::"Sales Header":
+                                begin
+                                    RecRef_L.SetTable(SalesHeader_LT);
+                                    SalesHeader_LT.CalcFields(Amount);
+                                    "Customs Declaration Value" := SalesHeader_LT.Amount;
+                                end;
+                            Database::"Warehouse Shipment Header":
+                                begin
+                                    RecRef_L.SetTable(WarehouseShipmentHeader_LT);
+                                    if PackageNoFilter_P = '' then begin
+                                        WarehouseShipmentHeader_LT.CalcFields("Total Amount");
+                                        "Customs Declaration Value" := WarehouseShipmentHeader_LT."Total Amount";
+                                    end else begin
+                                        PackageHeader_LT.Reset();
+                                        PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
+                                        if PackageHeader_LT.FindSet() then
+                                            repeat
+                                                "Customs Declaration Value" += CalcPackageTotalAmount(PackageHeader_LT);
+                                            until PackageHeader_LT.Next() = 0;
+                                    end;
+                                end;
+                            Database::"Posted Whse. Shipment Header":
+                                begin
+                                    RecRef_L.SetTable(PostedWhseShipmentHeader_LT);
+                                    if PackageNoFilter_P = '' then begin
+                                        PostedWhseShipmentHeader_LT.CalcFields("Total Amount");
+                                        "Customs Declaration Value" := PostedWhseShipmentHeader_LT."Total Amount";
+                                    end else begin
+                                        PackageHeader_LT.Reset();
+                                        PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
+                                        if PackageHeader_LT.FindSet() then
+                                            repeat
+                                                "Customs Declaration Value" += CalcPackageTotalAmount(PackageHeader_LT);
+                                            until PackageHeader_LT.Next() = 0;
+                                    end;
+                                end;
+                            Database::"Package Header":
+                                begin
+                                    RecRef_L.SetTable(PackageHeader_LT);
+                                    "Customs Declaration Value" := CalcPackageTotalAmount(PackageHeader_LT);
+                                end;
+                            Database::"Package Header Archive":
+                                begin
+                                    RecRef_L.SetTable(PackageHeaderArchive_LT);
+                                    "Customs Declaration Value" := CalcPackageArchiveTotalAmount(PackageHeaderArchive_LT);
+                                end;
+                        end;
+                    end;
+            end;
+    end;
+
+    local procedure SetBufferLineFields(var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; SourceDoc_PV: Variant; var NextLineNo_P: Integer; PackageNo_P: Code[20]; PackageWeight_P: Decimal; RefferenceNo_P: Text; RefferenceNo2_P: Text; ParcelContent_P: Text; TrackingID_P: Text)
+    begin
+        if GlobalLineSpacer_G > 0 then
+            NextLineNo_P += GlobalLineSpacer_G
+        else
+            NextLineNo_P += 10;
+
+        SalBufferLine_PTT.Reset();
+        SalBufferLine_PTT.Init();
+        SalBufferLine_PTT."Entry No." := SalBufferHeader_PTT."Entry No.";
+        SalBufferLine_PTT."Line No." := NextLineNo_P;
+
+        SalBufferLine_PTT."Package No." := PackageNo_P;
+        SalBufferLine_PTT."Pack. Weight" := PackageWeight_P;
+        //SalBufferLine_PTT."Length in CM" := PackageLength_p;
+        //SalBufferLine_PTT."Width in CM"  := PackageWidth_P;
+        //SalBufferLine_PTT."Height in CM" := PackageHeight_P
+        SalBufferLine_PTT."Reference No." := RefferenceNo_P;
+        SalBufferLine_PTT."Reference No. 2" := RefferenceNo2_P;
+        SalBufferLine_PTT."Parcel Content" := ParcelContent_P;
+        SalBufferLine_PTT."Request - Tracking-ID" := TrackingID_P;
+
+        // Sendungsnr. --> für Sendungsverfolgung
+        if TrackingID_P <> '' then
+            SalBufferLine_PTT."Request - Shipment Number" :=
+              GetShipmentNoByTracking(SalBufferHeader_PTT, SalBufferLine_PTT, TrackingID_P);
+        
+        SetBufferLineSourceDoc(SalBufferLine_PTT, SourceDoc_PV);
+        SalBufferLine_PTT.Insert();
+    end;
+
+    local procedure SetBufferLineSourceDoc(var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; SourceDoc_PV: Variant)
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        PackageHeader_LT: Record "Package Header";
+        PackageHeaderArchive_LT: Record "Package Header Archive";
+        SalesHeader_LT: Record "Sales Header";
+        RecRef_L: RecordRef;
+    begin
+        if not SourceDoc_PV.IsRecord() then
+            exit;
+
+        with SalBufferLine_PTT do begin
+            RecRef_L.GetTable(SourceDoc_PV);
+            case RecRef_L.Number() of
+                Database::"Warehouse Shipment Header":
+                    begin
+                        RecRef_L.SetTable(WarehouseShipmentHeader_LT);
+                        "Source Document" := "Source Document"::"Whse. Shipment";
+                        "Source No." := WarehouseShipmentHeader_LT."No.";
+                    end;
+                Database::"Posted Whse. Shipment Header":
+                    begin
+                        RecRef_L.SetTable(PostedWhseShipmentHeader_LT);
+                        "Source Document" := "Source Document"::"Pst. Whse. Shipment";
+                        "Source No." := PostedWhseShipmentHeader_LT."No.";
+                    end;
+                Database::"Package Header":
+                    begin
+                        RecRef_L.SetTable(PackageHeader_LT);
+                        "Source Document" := "Source Document"::Package;
+                        "Source No." := PackageHeader_LT."No.";
+                    end;
+                Database::"Package Header Archive":
+                    begin
+                        RecRef_L.SetTable(PackageHeaderArchive_LT);
+                        "Source Document" := "Source Document"::"Pack. Archive";
+                        "Source No." := PackageHeaderArchive_LT."No.";
+                    end;
+                Database::"Sales Header":
+                    begin
+                        RecRef_L.SetTable(SalesHeader_LT);
+                        case SalesHeader_LT."Document Type" of
+                            SalesHeader_LT."Document Type"::Order:
+                                "Source Document" := "Source Document"::"Sales Order";
+                            SalesHeader_LT."Document Type"::"Return Order":
+                                "Source Document" := "Source Document"::"Sales Return Order";
+                        end;
+                        "Source No." := SalesHeader_LT."No.";
+                    end;
+                else
+                    "Source Document" := "Source Document"::" ";
+                    "Source No." := '';
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SaveZplToImage(ZplPath_P: Text; ImageFileFormat_P: Text; NewFilePath_P: Text): Boolean
+    var
+        ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
+        HeaderValue_LTT: Record "Name/Value Buffer" temporary;
+        SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
+        ShipAgLabelUPS_LC: Codeunit "Ship. Ag. Label UPS";
+        RequestText_L: BigText;
+        RequestText2_L: BigText;
+        RequestText3_L: BigText;
+        File_L: File;
+        InStream_L: InStream;
+        HttpMethod_L: Option GET,POST;
+        URL_L: Text;
+        RequestWasNotPossibleErr: Label 'The request "ZPL to image" was not possible.\\Status %1\\%2', Comment = '%1 %2';
+    begin
+        ShipAgLabelUPS_LC.GetSetup(ShipAgLabelSetup_LT, '', URL_L);
+
+        if ImageFileFormat_P = '' then
+            ImageFileFormat_P := 'PDF';
+
+        File_L.Open(ZplPath_P);
+        File_L.CreateInStream(InStream_L);
+        RequestText_L.Read(InStream_L);
+        File_L.Close();
+
+        if RequestText_L.TextPos('^POI') > 0 then begin
+            RequestText_L.GetSubText(RequestText2_L, 1, RequestText_L.TextPos('^POI') - 1);
+            RequestText_L.GetSubText(RequestText3_L, RequestText_L.TextPos('^POI') + 4);
+            RequestText2_L.AddText('^PON');
+            RequestText2_L.AddText(RequestText3_L);
+            RequestText_L := RequestText2_L;
+        end;
+
+        URL_L := 'http://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/';
+        if not SalMgt_LC.SendHttpRequestDotNet_Labelary(URL_L,
+                                                        RequestText_L,
+                                                        NewFilePath_P,
+                                                        HttpMethod_L::POST,
+                                                        HeaderValue_LTT,
+                                                        'application/x-www-form-urlencoded', // Content Type
+                                                        false,                               // Show Error
+                                                        false) then                          // Convert CodePage
+            Error(RequestWasNotPossibleErr, SalMgt_LC.GetLastHttpStatus(), GetLastErrorText());
+
+        exit(true);
+    end;
+
+    local procedure testRunPostCH()
+    var
+        ShipAgLabelBufferHeader_LT: Record "Ship. Ag. Label Buffer Header" temporary;
+        ShipAgLabelBufferLine_LT: Record "Ship. Ag. Label Buffer Line" temporary;
+    begin
+        //PrintDoc_G := TRUE;
+        ShipAgLabelBufferHeader_LT."Ship. Reference No." := 'WA11';
+        ShipAgLabelBufferHeader_LT."Interface Type" := ShipAgLabelBufferHeader_LT."Interface Type"::"Post CH";
+        ShipAgLabelBufferHeader_LT."From Name" := 'NB';
+        ShipAgLabelBufferHeader_LT."From Address" := 'TestStraße 1';
+        ShipAgLabelBufferHeader_LT."From Post Code" := '2587';
+        ShipAgLabelBufferHeader_LT."From City" := 'Teststadt';
+        ShipAgLabelBufferHeader_LT."From Country/Region Code" := 'CH';
+        ShipAgLabelBufferHeader_LT."Ext. Doc. No." := 'B1234';
+        ShipAgLabelBufferHeader_LT."Entry No." := 10;
+        ShipAgLabelBufferHeader_LT."To Name" := 'Mustermann Max';
+        ShipAgLabelBufferHeader_LT."To Address" := 'Musterstraße 2';
+        ShipAgLabelBufferHeader_LT."To City" := 'Musterstadt';
+        ShipAgLabelBufferHeader_LT."To Country/Region Code" := 'CH';
+        ShipAgLabelBufferHeader_LT."To Post Code" := '3214';
+        ShipAgLabelBufferHeader_LT."To Phone" := '+41341 255789';
+        ShipAgLabelBufferHeader_LT."To Email" := 'kkk@tt';
+        ShipAgLabelBufferHeader_LT."Shipping Agent Code" := 'PCH';
+        ShipAgLabelBufferHeader_LT."Shipping Agent Service Code" := '1';
+        ShipAgLabelBufferHeader_LT."Print Label" := true;
+        ShipAgLabelBufferHeader_LT.Insert();
+
+        ShipAgLabelBufferLine_LT."Entry No." := 10;
+        ShipAgLabelBufferLine_LT."Line No." := 10;
+        ShipAgLabelBufferLine_LT."Package No." := '00022';
+        ShipAgLabelBufferLine_LT."Response - Shipment Number" := 'WA112';
+        ShipAgLabelBufferLine_LT."Pack. Weight" := 132;
+        ShipAgLabelBufferLine_LT.Insert();
+        GetLabel(ShipAgLabelBufferHeader_LT, ShipAgLabelBufferLine_LT);
+        Message('Fertig');
+    end;
+
+    // trigger PrintDoc_G::BeginPrint(sender: Variant; e: DotNet PrintEventArgs)
+    // begin
+    // end;
+
+    // trigger PrintDoc_G::EndPrint(sender: Variant; e: DotNet PrintEventArgs)
+    // begin
+    // end;
+
+    trigger PrintDoc_G::PrintPage(sender: Variant; e: DotNet PrintPageEventArgs)
+    var
+        PrintImage_L: DotNet Image;
+        Stream_L: DotNet Stream;
+        StreamReader: DotNet StreamReader;
+    begin
+        // wenn hier Fehler auftreten, dann bitte prüfen ob der Pfad ein verknüpftes Laufwerk ist - das geht dann nicht
+        // bitte mit IP-Adresse oder UNC-Pfad angeben
+        PrintImage_L := PrintImage_L.FromFile(DotNetPicturePath_G);
+        e.Graphics.DrawImage(PrintImage_L, 0, 0);
+        PrintImage_L.Dispose();
+    end;
+
+    // trigger PrintDoc_G::QueryPageSettings(sender: Variant; e: DotNet QueryPageSettingsEventArgs)
+    // begin
+    // end;
+
+    // trigger PrintDoc_G::Disposed(sender: Variant; e: DotNet EventArgs)
+    // begin
+    // end;
+}
+

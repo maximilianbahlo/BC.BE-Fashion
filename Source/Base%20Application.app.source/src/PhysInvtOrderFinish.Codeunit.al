@@ -7,6 +7,8 @@ codeunit 5880 "Phys. Invt. Order-Finish"
         PhysInvtOrderHeader.Copy(Rec);
         Code;
         Rec := PhysInvtOrderHeader;
+
+        OnAfterOnRun(Rec);
     end;
 
     var
@@ -85,6 +87,8 @@ codeunit 5880 "Phys. Invt. Order-Finish"
                                 PhysInvtOrderLine."Neg. Qty. (Base)" := PhysInvtOrderLine."Quantity (Base)";
 
                         PhysInvtOrderLine.CalcCosts;
+
+                        OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine);
                         PhysInvtOrderLine.Modify;
                     end;
                 until PhysInvtOrderLine.Next = 0;
@@ -341,6 +345,16 @@ codeunit 5880 "Phys. Invt. Order-Finish"
                 "Qty. Recorded (Base)" += QtyBase;
                 Modify;
             end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnRun(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePhysInvtOrderLineModify(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    begin
     end;
 
     [IntegrationEvent(false, false)]

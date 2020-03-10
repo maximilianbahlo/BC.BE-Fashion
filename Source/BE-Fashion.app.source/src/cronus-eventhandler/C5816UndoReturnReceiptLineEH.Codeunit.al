@@ -1,0 +1,20 @@
+codeunit 5407881 C_5816_UndoReturnReceiptLine
+{
+    // beterna SKe 15.07.2019 - erstellt.
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5816, 'OnAfterCopyItemJnlLineFromReturnRcpt', '', false, false)]
+    local procedure OnAfterCopyItemJnlLineFromReturnRcpt_FN(var ItemJournalLine: Record "Item Journal Line"; ReturnReceiptHeader: Record "Return Receipt Header"; ReturnReceiptLine: Record "Return Receipt Line")
+    var
+        UndoReturnReceiptLineFcts_LC: Codeunit "Undo Return Receipt Line Fcts.";
+    begin
+        // beterna SKe 15.07.2019
+        // FN-Felder füllen in COD5816 Undo Return Receipt Line PostItemJournalLine()
+        UndoReturnReceiptLineFcts_LC.FillFNFieldsInPostItemJnlLine(ItemJournalLine, ReturnReceiptLine);
+    end;
+}
+

@@ -699,6 +699,8 @@ table 5876 "Phys. Invt. Order Line"
         SourceCodeSetup.Get;
         TableID[1] := Type1;
         No[1] := No1;
+        OnAfterCreateDimTableIDs(Rec, CurrFieldNo, TableID, No);
+
         "Shortcut Dimension 1 Code" := '';
         "Shortcut Dimension 2 Code" := '';
         GetPhysInvtOrderHeader;
@@ -847,6 +849,11 @@ table 5876 "Phys. Invt. Order Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateDimTableIDs(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; CurrentFieldID: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
+    begin
+    end;
+
+[IntegrationEvent(false, false)]
     local procedure OnAfterValidateShortcutDimCode(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var xPhysInvtOrderLine: Record "Phys. Invt. Order Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
     begin
     end;

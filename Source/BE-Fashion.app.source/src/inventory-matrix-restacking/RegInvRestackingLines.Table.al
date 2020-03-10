@@ -1,0 +1,259 @@
+table 5407804 "Reg. Inv. Restacking Lines"
+{
+    // //### 090219 LINK: Gruppennummer (eine pro Umschichtungsdurchlauf)
+    // //RM 27.03.2009 Löschen der Sollbestände erst beim Freigeben
+    // BEDAV LOS 090717 Field: 64300
+    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+    // beterna CLI 05.10.2018 - #1205 Feld 63411 User ID: Code20 => Code50
+
+    Caption = 'Reg. Inv. Restacking Lines';
+    DrillDownPageID = "Reg. Inv. Restacking Lines";
+    LookupPageID = "Reg. Inv. Restacking Lines";
+
+    fields
+    {
+        field(1; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+        }
+        field(5; "Line No."; Integer)
+        {
+            Caption = 'Line No.';
+        }
+        field(7; "From Location"; Code[10])
+        {
+            Caption = 'From Location';
+            TableRelation = Location;
+        }
+        field(8; "To Location"; Code[10])
+        {
+            Caption = 'To Location';
+            TableRelation = Location;
+        }
+        field(9; Quantity; Decimal)
+        {
+            Caption = 'Quantity';
+            DecimalPlaces = 0 : 5;
+        }
+        field(60300; "Remaining Quantity"; Decimal)
+        {
+            Caption = 'Remaining Quantity';
+            DecimalPlaces = 0 : 5;
+            Description = 'RM 28.07.2008';
+        }
+        field(60301; "Applies-to Entry"; Integer)
+        {
+            Caption = 'Applies-to Entry';
+            Description = 'RM 28.07.2008';
+        }
+        field(60302; Open; Boolean)
+        {
+            Caption = 'Open';
+            Description = 'RM 28.07.2008';
+        }
+        field(60303; Positive; Boolean)
+        {
+            Caption = 'Positive';
+            Description = 'RM 28.07.2008';
+        }
+        field(60304; "External Document No."; Code[20])
+        {
+            Caption = 'External Document No.';
+            Description = 'RM 28.07.2008';
+        }
+        field(60305; "Group No."; Code[10])
+        {
+            Caption = 'Group No.';
+            Description = '090219 LINK';
+        }
+        field(63400; "Variant Code"; Code[10])
+        {
+            Caption = 'Variant Code';
+            Description = 'AC FLB 210207';
+            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+        }
+        field(63401; "Item Category Code"; Code[20])
+        {
+            Caption = 'Item Category Code';
+            Description = 'AC FLB 220207, beterna USC 01.03.18 Code10 => Code20';
+            TableRelation = "Item Category";
+        }
+        field(63402; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            Description = 'AC FLB 220207';
+            Editable = false;
+            TableRelation = Vendor;
+        }
+        field(63403; "Vendor Item No."; Text[35])
+        {
+            Caption = 'Vendor Item No.';
+            Description = 'AC FLB 220207';
+        }
+        field(63404; "Vendor Item Form"; Code[20])
+        {
+            Caption = 'Vendor Item Form';
+            Description = 'AC FLB 220207';
+        }
+        field(63405; Colour; Code[10])
+        {
+            Caption = 'Colour';
+            Description = 'AC FLB 220207';
+            TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(63406; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run';
+            Description = 'AC FLB 220207';
+            TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(63407; Size; Code[10])
+        {
+            Caption = 'Size';
+            Description = 'AC FLB 220207';
+            TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+        }
+        field(63408; "Colour Text"; Text[50])
+        {
+            Caption = 'Colour Text';
+            Description = 'AC FLB 220207 RM 12.10.2007 Item No ergänzt';
+            Editable = false;
+        }
+        field(63409; "Vendor Name"; Text[50])
+        {
+            Caption = 'Vendor Name';
+            Description = 'AC FLB 220207';
+            Editable = false;
+        }
+        field(63410; "Item Description"; Text[50])
+        {
+            Caption = 'Item Description';
+            Description = 'AC FLB 220207';
+            Editable = false;
+        }
+        field(63411; "User ID"; Code[50])
+        {
+            Caption = 'User ID';
+            Description = 'AC FLB 270207, beterna CLI 05.10.2018';
+            NotBlank = true;
+            TableRelation = User;
+            //This property is currently not supported
+            //TestTableRelation = false;
+            ValidateTableRelation = false;
+        }
+        field(63412; "Registration No."; Code[20])
+        {
+            Caption = 'Registration No.';
+            Description = 'AC FLB 270207';
+        }
+        field(63413; "Registration Date"; Date)
+        {
+            Caption = 'Registration Date';
+            Description = 'AC FLB 270207';
+        }
+        field(63414; "Registration Time"; Time)
+        {
+            Caption = 'Registration Time';
+            Description = 'AC FLB 270207';
+        }
+        field(63415; "Creation Date"; Date)
+        {
+            Caption = 'Creation Date';
+            Description = 'AC FLB 270207';
+        }
+        field(63416; "Creation Time"; Time)
+        {
+            Caption = 'Creation Time';
+            Description = 'AC FLB 270207';
+        }
+        field(63417; "First Printing Date"; Date)
+        {
+            Caption = 'First Printing Date';
+            Description = 'AC FLB 010307';
+        }
+        field(63418; "First Printing Time"; Time)
+        {
+            Caption = 'Druckzeit';
+            Description = 'RM 28.07.2008';
+        }
+        field(63419; Printed; Boolean)
+        {
+            Caption = 'Printed';
+            Description = 'RM 28.07.2008';
+        }
+        field(63420; "Entry No."; Integer)
+        {
+            AutoIncrement = true;
+            Caption = 'Entry No.';
+            Description = 'RM 29.07.2008 PRIMARY KEY';
+        }
+        field(63421; "Applied Document No."; Text[30])
+        {
+            Caption = 'Applied-Document No.';
+            Description = 'RM 29.07.2008';
+        }
+        field(64300; "Ident No."; Code[20])
+        {
+            Caption = 'Ident No.';
+            Description = 'BEDAV LOS 090717';
+            TableRelation = "Ident Card";
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Entry No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Registration No.", "Item No.", "Line No.")
+        {
+        }
+        key(Key3; "Item No.", "Variant Code", "From Location")
+        {
+            SumIndexFields = Quantity;
+        }
+        key(Key4; "Item No.", "Variant Code", "To Location")
+        {
+            SumIndexFields = Quantity;
+        }
+        key(Key5; "Registration No.", "From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size)
+        {
+        }
+        key(Key6; "Registration Date", "Registration Time")
+        {
+        }
+        key(Key7; Open, Positive, "Item No.", "Variant Code", "To Location", "Registration Date", "Registration No.")
+        {
+            SumIndexFields = Quantity;
+        }
+        key(Key8; "To Location", "From Location", "Item No.", "Variant Code", "Registration Date", "Registration No.")
+        {
+        }
+        key(Key9; "From Location", "To Location", "Item No.", "Variant Code", "Registration Date", "Registration No.")
+        {
+        }
+        key(Key10; "User ID")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnInsert()
+    begin
+        /*
+        IF "Entry No." = 0 THEN BEGIN
+          RestackingLine_LT.RESET;
+          RestackingLine_LT.SETCURRENTKEY("Entry No.");
+          IF RestackingLine_LT.FindLast() THEN BEGIN
+            "Entry No." := RestackingLine_LT."Entry No." + 1;
+          END;
+        END;
+        */
+
+    end;
+}
+

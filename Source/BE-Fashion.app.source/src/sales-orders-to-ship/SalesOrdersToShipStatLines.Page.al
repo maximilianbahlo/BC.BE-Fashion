@@ -1,0 +1,405 @@
+page 5232548 "Sales Orders To Ship StatLines"
+{
+    Caption = 'Sales Orders To Ship';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = Worksheet;
+    SourceTable = "Sales Orders To Ship Statisti";
+    SourceTableView = SORTING("Sell-to Customer No.");
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field("Document No."; "Document No.")
+                {
+                    Editable = false;
+                }
+                field(Status; Status)
+                {
+                }
+                field("Sell-to Customer No."; "Sell-to Customer No.")
+                {
+                    Editable = false;
+                }
+                field("Sell-to Customer Name"; "Sell-to Customer Name")
+                {
+                    Editable = false;
+                }
+                field("Bill-to Customer No."; "Bill-to Customer No.")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("Bill-to Customer Name"; "Bill-to Customer Name")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("Agent No."; "Agent No.")
+                {
+                    Editable = false;
+                }
+                field("Agent Name"; "Agent Name")
+                {
+                    Editable = false;
+                }
+                field("Shipment Date"; "Shipment Date")
+                {
+                    Editable = false;
+                }
+                field("Currency Code"; "Currency Code")
+                {
+                    Editable = false;
+                }
+                field("Order Amount Total"; "Order Amount Total")
+                {
+                    BlankZero = true;
+                    Editable = false;
+                }
+                field("Order Quantity Total"; "Order Quantity Total")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+                field("Order Quantity Outstanding"; "Order Quantity Outstanding")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+                field("Order Quantity shipped"; "Order Quantity shipped")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+                field("Order Quantity invoiced"; "Order Quantity invoiced")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+                field("Order Quantity not allocated"; "Order Quantity not allocated")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+                field("Quantity in Whs.Shipm."; "Quantity in Whs.Shipm.")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+                field("Quantity in Whs.Shipm. Packed"; "Quantity in Whs.Shipm. Packed")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+                field("Quantity in Whs.Shipm. To Pack"; "Quantity in Whs.Shipm. To Pack")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+            }
+            group(Total)
+            {
+                Caption = 'Total';
+                fixed(Control1907432901)
+                {
+                    ShowCaption = false;
+                    group(Control1906726501)
+                    {
+                        Caption = 'Total';
+                        field(Quantity; Qty_G)
+                        {
+                            Caption = 'Quantity';
+                            DecimalPlaces = 0 : 0;
+                            Editable = false;
+                        }
+                    }
+                    group("Outstanding Qty.")
+                    {
+                        Caption = 'Outst. Qty.';
+                        field("Outst. Qty."; OutstQty_G)
+                        {
+                            Caption = 'Outst. Qty.';
+                            DecimalPlaces = 0 : 0;
+                            Editable = false;
+                        }
+                    }
+                    group("Allocated Qty.")
+                    {
+                        Caption = 'Allocated Qty.';
+                        field("Qty. Ass."; QtyAss_G)
+                        {
+                            Caption = 'Allocation';
+                            DecimalPlaces = 0 : 0;
+                            Editable = false;
+                        }
+                    }
+                    group("Not packed Qty.")
+                    {
+                        Caption = 'Not packed Qty.';
+                        field("Not Packed Qty. Col"; NotPackedQty_G)
+                        {
+                            Caption = 'Not packed';
+                            DecimalPlaces = 0 : 0;
+                            Editable = false;
+                        }
+                    }
+                    group("Packed Qty.")
+                    {
+                        Caption = 'Packed Qty.';
+                        field("Packed Qty. Col"; PackedQty_G)
+                        {
+                            Caption = 'Packed';
+                            DecimalPlaces = 0 : 0;
+                            Editable = false;
+                        }
+                    }
+                    group("Invoiced Qty.")
+                    {
+                        Caption = 'Invoiced Qty.';
+                        field("Qty. Invoiced"; QtyInv_G)
+                        {
+                            Caption = 'Invoiced';
+                            DecimalPlaces = 0 : 0;
+                            Editable = false;
+                        }
+                    }
+                    group("Selected Documents")
+                    {
+                        Caption = 'Selected Documents';
+                        field("SOToShipStat_GTT.COUNT"; SOToShipStat_GTT.Count())
+                        {
+                            Editable = false;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("Sales Order")
+            {
+                Caption = 'Sales Order';
+                action("Show Order")
+                {
+                    Caption = 'Show Order';
+                    Image = View;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        SalesHeader_LT: Record "Sales Header";
+                    begin
+                        SalesHeader_LT.Reset();
+                        SalesHeader_LT.SetRange("Document Type", "Document Type");
+                        SalesHeader_LT.SetRange("No.", "Document No.");
+                        Page.RunModal(Page::"Sales Order", SalesHeader_LT);
+                    end;
+                }
+                action(Details)
+                {
+                    Caption = 'Details';
+                    Image = ViewPage;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        SOToShipStatDetail_LP: Page SalesOrdersToShipStatiDetails;
+                    begin
+                        Clear(SOToShipStatDetail_LP);
+                        SOToShipStatDetail_LP.CreateLines(Rec);
+                        SOToShipStatDetail_LP.RunModal();
+                    end;
+                }
+            }
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                action(Print)
+                {
+                    Caption = 'Print';
+                    Image = Print;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        PrintSOToShip_LR: Report "Sales Orders To Ship Statistic";
+                    begin
+                        Clear(PrintSOToShip_LR);
+                        PrintSOToShip_LR.GetLinesToPrint(SOToShipStat_GTT);
+                        PrintSOToShip_LR.RunModal();
+                    end;
+                }
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    var
+        SalesHeader_LT: Record "Sales Header";
+    begin
+        if SalesHeader_LT.Get("Document Type", "Document No.") then;
+    end;
+
+    trigger OnFindRecord(Which: Text): Boolean
+    var
+        Found_L: Boolean;
+    begin
+        SOToShipStat_GTT.Copy(Rec);
+        Found_L := SOToShipStat_GTT.Find(Which);
+        Rec := SOToShipStat_GTT;
+        exit(Found_L);
+    end;
+
+    trigger OnModifyRecord(): Boolean
+    begin
+        ModifyTempRecord();
+        exit(false);
+    end;
+
+    trigger OnNextRecord(Steps: Integer): Integer
+    var
+        ResultSteps_L: Integer;
+    begin
+        SOToShipStat_GTT.Copy(Rec);
+        ResultSteps_L := SOToShipStat_GTT.Next(Steps);
+        Rec := SOToShipStat_GTT;
+        exit(ResultSteps_L);
+    end;
+
+    var
+        SOToShipStat_GTT: Record "Sales Orders To Ship Statisti" temporary;
+        f: Dialog;
+        i: Integer;
+        ges: Integer;
+        Qty_G: Decimal;
+        QtyAss_G: Decimal;
+        PackedQty_G: Decimal;
+        NotPackedQty_G: Decimal;
+        OutstQty_G: Decimal;
+        QtyInv_G: Decimal;
+
+    [Scope('OnPrem')]
+    procedure CreateLines(var SOToShipStat_PT: Record "Sales Orders To Ship Statisti")
+    var
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
+        PackageLine_LT: Record "Package Line";
+    begin
+        SalesHeader_LT.Reset();
+        SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
+        SalesHeader_LT.SetFilter("No.", SOToShipStat_PT.GetFilter("Document No. Filter"));
+        SalesHeader_LT.SetFilter("Sell-to Customer No.", SOToShipStat_PT.GetFilter("Sell-to Customer No. Filter"));
+        SalesHeader_LT.SetFilter("Bill-to Customer No.", SOToShipStat_PT.GetFilter("Bill-to Customer No. Filter"));
+        SalesHeader_LT.SetFilter("Shipment Date", SOToShipStat_PT.GetFilter("Shipment Date Filter"));
+        SalesHeader_LT.SetFilter("Order Season", SOToShipStat_PT.GetFilter("Order Season Filter"));
+        SalesHeader_LT.SetFilter("Order Type (variable)", SOToShipStat_PT.GetFilter("Order Type (variable) Filter"));
+        SalesHeader_LT.SetFilter("Agent No.", SOToShipStat_PT.GetFilter("Agent No. Filter"));
+        SalesHeader_LT.SetRange(Status, SalesHeader_LT.Status::Released);
+        if SalesHeader_LT.Find('-') then begin
+            f.Open('@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+            ges := SalesHeader_LT.Count();
+            repeat
+                i := i + 1;
+                f.Update(1, Round(i / ges * 10000, 1));
+
+                SOToShipStat_GTT.Init();
+                SOToShipStat_GTT."Document Type" := SalesHeader_LT."Document Type";
+                SOToShipStat_GTT."Document No." := SalesHeader_LT."No.";
+                SOToShipStat_GTT."Sell-to Customer No." := SalesHeader_LT."Sell-to Customer No.";
+                SOToShipStat_GTT."Bill-to Customer No." := SalesHeader_LT."Bill-to Customer No.";
+                SOToShipStat_GTT."Currency Code" := SalesHeader_LT."Currency Code";
+                SOToShipStat_GTT."Shipment Date" := SalesHeader_LT."Shipment Date";
+                SOToShipStat_GTT."Order Type (variable)" := SalesHeader_LT."Order Type (variable)";
+
+                SalesHeader_LT.CalcFields("Order Quantity", "Order Amount", "Outstanding Order Quantity");
+                SOToShipStat_GTT."Order Quantity Total" := SalesHeader_LT."Order Quantity";
+                SOToShipStat_GTT."Order Amount Total" := SalesHeader_LT."Order Amount";
+                SOToShipStat_GTT."Order Quantity Outstanding" := SalesHeader_LT."Outstanding Order Quantity";
+
+                SalesLine_LT.Reset();
+                SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
+                SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
+                SalesLine_LT.CalcSums("Quantity Shipped", "Quantity Invoiced");
+
+                SOToShipStat_GTT."Order Quantity shipped" := SalesLine_LT."Quantity Shipped";
+                SOToShipStat_GTT."Order Quantity invoiced" := SalesLine_LT."Quantity Invoiced";
+
+                WhsShipLine_LT.Reset();
+                WhsShipLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                WhsShipLine_LT.SetRange("Source Type", 37);
+                WhsShipLine_LT.SetRange("Source Subtype", 1);
+                WhsShipLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
+                WhsShipLine_LT.CalcSums("Qty. Outstanding");
+                SOToShipStat_GTT."Quantity in Whs.Shipm." := WhsShipLine_LT."Qty. Outstanding";
+
+                SOToShipStat_GTT."Order Quantity not allocated" := SOToShipStat_GTT."Order Quantity Outstanding" -
+                                                                   SOToShipStat_GTT."Quantity in Whs.Shipm.";
+
+                PackageLine_LT.Reset();
+                PackageLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
+                PackageLine_LT.SetRange("Source Type", 37);
+                PackageLine_LT.SetRange("Source Subtype", 1);
+                PackageLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
+                PackageLine_LT.CalcSums(Quantity);
+                SOToShipStat_GTT."Quantity in Whs.Shipm. Packed" := PackageLine_LT.Quantity;
+
+                SOToShipStat_GTT."Quantity in Whs.Shipm. To Pack" := SOToShipStat_GTT."Quantity in Whs.Shipm." -
+                                                                       SOToShipStat_GTT."Quantity in Whs.Shipm. Packed";
+
+                SOToShipStat_GTT."Agent No." := SalesHeader_LT."Agent No.";
+                SOToShipStat_GTT.Status := SalesHeader_LT.Status;
+                SOToShipStat_GTT.Insert();
+
+            until SalesHeader_LT.Next() = 0;
+            f.Close();
+        end;
+    end;
+
+    local procedure ModifyTempRecord()
+    begin
+        SOToShipStat_GTT := Rec;
+        SOToShipStat_GTT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalcValues()
+    begin
+        SOToShipStat_GTT.CalcSums("Order Quantity Total",
+                                  "Order Quantity invoiced",
+                                  "Quantity in Whs.Shipm.",
+                                  "Order Quantity Outstanding",
+                                  "Quantity in Whs.Shipm. Packed",
+                                  "Quantity in Whs.Shipm. To Pack");
+        Qty_G := SOToShipStat_GTT."Order Quantity Total";
+        QtyAss_G := SOToShipStat_GTT."Quantity in Whs.Shipm.";
+        PackedQty_G := SOToShipStat_GTT."Quantity in Whs.Shipm. Packed";
+        NotPackedQty_G := SOToShipStat_GTT."Quantity in Whs.Shipm. To Pack";
+        QtyInv_G := SOToShipStat_GTT."Order Quantity invoiced";
+        OutstQty_G := SOToShipStat_GTT."Order Quantity Outstanding";
+    end;
+}
+

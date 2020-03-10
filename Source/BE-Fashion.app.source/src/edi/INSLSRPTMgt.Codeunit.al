@@ -1,0 +1,1671 @@
+codeunit 5079462 "IN SLSRPT Mgt."
+{
+    // BEDAV CZ 14.03.16 RemoveBom
+    //                   FinishEventJournalEntry um Parameter erweitert
+    //                   UTF-8 Files ergänzt
+    //                   ArchiveFile
+    //                   Commit nach Dateitransaktion
+    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
+    // BEDAV BL 23.12.2016 : Fkt. CheckINSLSRPTLine angepasst, Get() auf Customer ergänzt (#759)
+    // BEDAV BL 24.01.2017 : SalesHeader.Find() vor SalesPost.RUN
+    // BEDAV BL 27.02.2017 : Reklamationsgrund bei Reklamation in Zeilen füllen, Lagerort muss leer oder gleich Umlagerungslagerort sein
+    // beterna BL 30.07.2018 : CreateItemJournalLine - Real. Brutto VK mitschreiben (#1031)
+    //                         #1056 - Fehlermeldungen angepasst
+    //                         Anp. CreateItemJournalLine - Geschäftsbuchungsgrp. vom Debitoren verwenden
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    var
+        HideDialog_G: Boolean;
+
+    [Scope('OnPrem')]
+    procedure ImportFromFile(FileName_P: Text[250])
+    var
+        INSLSRPTHeader_LT: Record "IN SLSRPT Header";
+        INSLSRPTHeaderBuffer_LT: Record "IN SLSRPT Header";
+        INSLSRPTLine_LT: Record "IN SLSRPT Line";
+        EDIEventJournal_LT: Record "EDI Event Journal";
+        EDISetup_LT: Record "EDI Setup";
+        INSLSRPTHeaderTemp_LT: Record "IN SLSRPT Header" temporary;
+        FileManagement_LC: Codeunit "File Management";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        DialogMgt_L: Codeunit "Dialog Mgt.";
+        LineIndex_L: Integer;
+        RecordKey_L: Text[6];
+        NextLineNo_L: Integer;
+        PreviousRecordKey_L: Text[6];
+        TempFileName_L: Text;
+        ConstSeparator_L: Text[1];
+        ConstKeyInformation_L: Text[6];
+        ConstKeyHeader_L: Text[6];
+        ConstKeyLine_L: Text[6];
+        ImportFile_L: File;
+        Line_L: Text[1024];
+        FileIsOpen_L: Boolean;
+        CouldNotBeOpenedErr: Label 'Could not be opened.';
+        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
+        ImportFromFileTxt: Label 'Import from file';
+        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+    begin
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField(Separator);
+        ConstSeparator_L := EDISetup_LT.Separator;
+        ConstKeyInformation_L := 'BTEEDI';
+        ConstKeyHeader_L := 'KOPSLS';
+        ConstKeyLine_L := 'ORTSLS';
+
+        EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
+
+        if GuiAllowed() then
+            TempFileName_L := FileManagement_LC.UploadFileSilent(FileName_P)
+        else
+            TempFileName_L := FileName_P;
+
+        ImportFile_L.TextMode(true);
+
+        // BEDAV CZ 14.03.16...
+        FileIsOpen_L := false;
+        if EDISetup_LT."Use UTF-8 Files" then
+            FileIsOpen_L := ImportFile_L.Open(TempFileName_L, TextEncoding::UTF8)
+        else
+            FileIsOpen_L := ImportFile_L.Open(TempFileName_L);
+        // ...BEDAV CZ 14.03.16
+
+        if FileIsOpen_L then begin      // BEDAV CZ 14.03.16
+                                        // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then begin
+                Clear(DialogMgt_L);
+                DialogMgt_L.OpenDialog(ImportFile_L.Len(), ImportFromFileTxt);
+            end;
+            // ... Fashion BEDAV YB 30.11.16
+            LineIndex_L := 0;
+            repeat
+                ImportFile_L.Read(Line_L);
+
+                LineIndex_L := LineIndex_L + 1;
+
+                // BEDAV CZ 14.03.16...
+                if LineIndex_L = 1 then
+                    EDIMgt_LC.RemoveBOM(Line_L);
+                // ...BEDAV CZ 14.03.16
+
+                RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
+                    if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
+                       ((PreviousRecordKey_L = ConstKeyHeader_L) and (RecordKey_L = ConstKeyLine_L)) or
+                       ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L in [ConstKeyLine_L, ConstKeyHeader_L])))
+                    then begin
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN SLSRPT");
+                        EDIMgt_LC.RollbackImport(Database::"IN SLSRPT Header", EDIEventJournal_LT."Event No.");
+                        exit;
+                    end;
+                
+                PreviousRecordKey_L := RecordKey_L;
+
+                case RecordKey_L of
+                    ConstKeyInformation_L:
+                        begin
+                            INSLSRPTHeaderBuffer_LT.Init();
+                            INSLSRPTHeaderBuffer_LT."Import Date" := Today();
+                            INSLSRPTHeaderBuffer_LT."Import Time" := Time();
+                            INSLSRPTHeaderBuffer_LT."File Name" := FileName_P;
+                            INSLSRPTHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
+
+                            INSLSRPTHeaderBuffer_LT."Record Key" := RecordKey_L;
+                            INSLSRPTHeaderBuffer_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeaderBuffer_LT."Message Version" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeaderBuffer_LT."Message Release" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeaderBuffer_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeaderBuffer_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                        end;
+                    ConstKeyHeader_L:
+                        begin
+                            INSLSRPTHeader_LT.Init();
+                            INSLSRPTHeader_LT.TransferFields(INSLSRPTHeaderBuffer_LT);
+                            INSLSRPTHeader_LT."No." := '';
+                            INSLSRPTHeader_LT.Insert(true);
+
+                            INSLSRPTHeaderTemp_LT.Init();
+                            INSLSRPTHeaderTemp_LT.TransferFields(INSLSRPTHeader_LT);
+                            INSLSRPTHeaderTemp_LT.Insert();
+
+                            NextLineNo_L := 10000;
+
+                            INSLSRPTHeader_LT."Record Key 2" := RecordKey_L;
+                            INSLSRPTHeader_LT."Salesreport No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeader_LT."Document Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeader_LT."Sales Period Beginning" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeader_LT."Sales Period End" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeader_LT."GLN Sender/Seller" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeader_LT."GLN Receiver/Supplier" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeader_LT."Currency Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeader_LT."Purchasing Department" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeader_LT.Modify();
+                        end;
+                    ConstKeyLine_L:
+                        begin
+                            INSLSRPTLine_LT.Init();
+                            INSLSRPTLine_LT."Document No." := INSLSRPTHeader_LT."No.";
+                            INSLSRPTLine_LT."Line No." := NextLineNo_L;
+                            NextLineNo_L := NextLineNo_L + 10000;
+
+                            INSLSRPTLine_LT."Record Key" := RecordKey_L;
+                            INSLSRPTLine_LT."GLN Point of Sale" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Sales Period Beginning" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Sales Period End" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Position No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT.EAN := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Vendor Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Customer Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT.Size := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT.Colour := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Colour Description" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Sales Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Unit of Measure" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Realized Sales Price" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Original Sales Price" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Sales Slip No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Time (Sales Slip)" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Customer No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Reduction Type" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."Origin EAN" := INSLSRPTLine_LT.EAN;
+                            INSLSRPTLine_LT.Insert();
+                        end;
+                    else begin
+                            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN SLSRPT");
+                            EDIMgt_LC.RollbackImport(Database::"IN SLSRPT Header", EDIEventJournal_LT."Event No.");
+                            ImportFile_L.Close();
+                            if GuiAllowed() then
+                                Erase(TempFileName_L);
+                            exit;
+                        end;
+                end;
+                // Fashion BEDAV YB 30.11.16 ...
+                if not HideDialog_G then
+                    DialogMgt_L.UpdateDialogToIndexValue(ImportFile_L.Pos());
+            // ... Fashion BEDAV YB 30.11.16
+            until ImportFile_L.Pos() = ImportFile_L.Len();
+
+            ImportFile_L.Close();
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN SLSRPT");
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then
+                DialogMgt_L.CloseDialog();
+            // ... Fashion BEDAV YB 30.11.16
+
+        end else
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN SLSRPT");
+
+        EDIMgt_LC.ArchiveFile(FileName_P, TempFileName_L);     // BEDAV CZ 14.03.16
+
+        Commit();
+    end;
+
+    [Scope('OnPrem')]
+    procedure BatchCheckINSLSRPT(var INSLSPRTHeader_PT: Record "IN SLSRPT Header")
+    var
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        HideDialog_L: Boolean;
+        CheckTxt: Label 'Check: ';
+    begin
+        if INSLSPRTHeader_PT.FindSet(true, false) then begin
+            if not HideDialog_G then
+                DialogMgt_LC.OpenDialog(INSLSPRTHeader_PT.Count(), CheckTxt);
+
+            HideDialog_L := HideDialog_G;
+
+            repeat
+                if not HideDialog_G then
+                    DialogMgt_LC.UpdateDialog(5);
+
+                SetHideDialog(true);
+
+                CheckINSLSRPT(INSLSPRTHeader_PT);
+
+                SetHideDialog(HideDialog_L);
+
+            until INSLSPRTHeader_PT.Next() = 0;
+
+            if not HideDialog_G then
+                DialogMgt_LC.CloseDialog();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckINSLSRPT(var INSLSPRTHeader_PT: Record "IN SLSRPT Header"): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        INSLSRPTLine_LT: Record "IN SLSRPT Line";
+        CheckedCustomer_LTT: Record Customer temporary;
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        ErrorText_L: Text;
+        HasAtLeastOneError_L: Boolean;
+        NoLinesFoundErr: Label 'No lines found';
+        ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
+        CheckLinesTxt: Label 'Check Lines: ';
+    begin
+
+        INSLSPRTHeader_PT."Has Error" := false;
+        EDIErrorCodesSetup_LT.Get();
+
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0);
+
+        if INSLSPRTHeader_PT."Document created" then begin
+            INSLSPRTHeader_PT.Modify();
+            exit(true);
+        end;
+
+
+        CheckINSLSRPTHeader(INSLSPRTHeader_PT);
+
+        //Prüfen, ob SLSRPT im akt. Mandant verarbeitet werden darf
+        if not EDIMgt_LC.CheckProcess(ErrorText_L, Database::"IN SLSRPT Header") then begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
+
+        //Prüfung der Zeilen....
+        INSLSRPTLine_LT.Reset();
+        INSLSRPTLine_LT.SetRange("Document No.", INSLSPRTHeader_PT."No.");
+        INSLSRPTLine_LT.SetRange("Ignore Line", false);
+        if INSLSRPTLine_LT.FindSet(true, false) then begin
+            Clear(DialogMgt_LC);
+            if not HideDialog_G then
+                DialogMgt_LC.OpenDialog(INSLSRPTLine_LT.Count(), CheckLinesTxt);
+
+            CheckedCustomer_LTT.Reset();
+            CheckedCustomer_LTT.DeleteAll();
+
+            repeat
+                if not HideDialog_G then
+                    DialogMgt_LC.UpdateDialog(0);
+
+                if not CheckINSLSRPTLine(INSLSPRTHeader_PT, INSLSRPTLine_LT, CheckedCustomer_LTT) and
+                   not HasAtLeastOneError_L
+                then begin
+                    INSLSPRTHeader_PT."Has Error" := true;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                                      EDIErrorCodesSetup_LT."Error in Lines", StrSubstNo(ErrorInLineErr, INSLSRPTLine_LT."Line No."), '');
+                    HasAtLeastOneError_L := true;
+                end;
+            until INSLSRPTLine_LT.Next() = 0;
+
+            if not HideDialog_G then
+                DialogMgt_LC.CloseDialog();
+        end else begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", NoLinesFoundErr, '');
+        end;
+
+        INSLSPRTHeader_PT.Modify();
+        exit(not INSLSPRTHeader_PT."Has Error");
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckINSLSRPTHeader(var INSLSPRTHeader_PT: Record "IN SLSRPT Header"): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        EDISetup_LT: Record "EDI Setup";
+        INSLSRPTHeaderArchive_LT: Record "IN SLSRPT Header Archive";
+        INSLSRPTHeader_LT: Record "IN SLSRPT Header";
+        GLSetup_LT: Record "General Ledger Setup";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        DateBuffer_L: Date;
+        ErrorText_L: Text;
+        TextText_L: Text;
+        CodeBuffer_L: Code[20];
+        IDReceiverDoesNotMatchErr: Label 'ID Receiver does not match to Own GLN (%1 %2).', Comment = '%1 %2';
+        IsNotValidErr: Label '%1 is not valid for Field %2.', Comment = '%1 %2';
+    begin
+        EDISetup_LT.Get();
+
+        INSLSPRTHeader_PT."Has Error" := false;
+
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0);
+        EDIErrorCodesSetup_LT.Get();
+
+        INSLSPRTHeader_PT."Bill-to Customer No." := '';
+        INSLSPRTHeader_PT."Bill-to Address Code" := '';
+        INSLSPRTHeader_PT."EDI Partner Code" := '';
+        INSLSPRTHeader_PT."SLSRPT Proccesing Type" := INSLSPRTHeader_PT."SLSRPT Proccesing Type"::" ";
+        INSLSPRTHeader_PT."SLSRPT Invoice Posting Date" := INSLSPRTHeader_PT."SLSRPT Invoice Posting Date"::" "; //HB AxS 06.06.14
+        INSLSPRTHeader_PT."Has Error" := false;
+        INSLSPRTHeader_PT."Error Text" := '';
+
+
+        if EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L) = '' then begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("ID Receiver"));
+        end;
+
+        if INSLSPRTHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L) then begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IDReceiverDoesNotMatchErr, INSLSPRTHeader_PT."ID Receiver", EDIMgt_LC.GetGLN(5, '', '', '', TextText_L));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("ID Receiver"));
+        end;
+
+        if (StrLen(INSLSPRTHeader_PT."Document Date") = 8) and
+           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Document Date"))
+        then
+            INSLSPRTHeader_PT."Document Date (internal)" := DateBuffer_L
+        else begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSPRTHeader_PT."Document Date", INSLSPRTHeader_PT.FieldCaption("Document Date"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Document Date"));
+        end;
+
+        if (StrLen(INSLSPRTHeader_PT."Sales Period Beginning") = 8) and
+           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Sales Period Beginning"))
+        then
+            INSLSPRTHeader_PT."Sales Period Beginning (int.)" := DateBuffer_L
+        else begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSPRTHeader_PT."Sales Period Beginning", INSLSPRTHeader_PT.FieldCaption("Sales Period Beginning"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Sales Period Beginning"));
+        end;
+
+        if (StrLen(INSLSPRTHeader_PT."Sales Period End") = 8) and
+           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Sales Period End"))
+        then
+            INSLSPRTHeader_PT."Sales Period End (internal)" := DateBuffer_L
+        else begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSPRTHeader_PT."Sales Period End", INSLSPRTHeader_PT.FieldCaption("Sales Period End"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Sales Period End"));
+        end;
+
+        GLSetup_LT.Get();
+        CodeBuffer_L := EDIMgt_LC.GetCurrency(INSLSPRTHeader_PT."Currency Code");
+        if CodeBuffer_L <> '' then begin
+            if CodeBuffer_L <> GLSetup_LT."LCY Code" then
+                INSLSPRTHeader_PT."Currency Code (internal)" := CodeBuffer_L
+            else
+                INSLSPRTHeader_PT."Currency Code (internal)" := '';
+        end else begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSPRTHeader_PT."Currency Code", INSLSPRTHeader_PT.FieldCaption("Currency Code"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Currency Code"));
+        end;
+
+        //Prüfen, ob Nummer des Verkaufberichts bereits existiert...
+        INSLSRPTHeader_LT.Reset();
+        INSLSRPTHeader_LT.SetCurrentKey("Salesreport No.");
+        INSLSRPTHeader_LT.SetFilter("No.", '<>%1', INSLSPRTHeader_PT."No.");
+        INSLSRPTHeader_LT.SetFilter("Event No.", '<>%1', INSLSPRTHeader_PT."Event No.");
+        INSLSRPTHeader_LT.SetRange("ID Sender", INSLSPRTHeader_PT."ID Sender");
+        INSLSRPTHeader_LT.SetRange("Salesreport No.", INSLSPRTHeader_PT."Salesreport No.");
+        if not INSLSRPTHeader_LT.IsEmpty() then begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Document Copy", '', INSLSPRTHeader_PT.FieldCaption("Salesreport No."));
+        end;
+
+        INSLSRPTHeaderArchive_LT.Reset();
+        INSLSRPTHeaderArchive_LT.SetCurrentKey("Salesreport No.");
+        INSLSRPTHeaderArchive_LT.SetFilter("No.", '<>%1', INSLSPRTHeader_PT."No.");
+        INSLSRPTHeaderArchive_LT.SetRange("ID Sender", INSLSPRTHeader_PT."ID Sender");
+        INSLSRPTHeaderArchive_LT.SetRange("Salesreport No.", INSLSPRTHeader_PT."Salesreport No.");
+        INSLSRPTHeaderArchive_LT.SetFilter("Event No.", '<>%1', INSLSPRTHeader_PT."Event No.");
+        if not INSLSRPTHeaderArchive_LT.IsEmpty() then begin
+            INSLSPRTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Document Copy", '', INSLSPRTHeader_PT.FieldCaption("Salesreport No."));
+        end;
+
+        INSLSPRTHeader_PT.Modify();
+        exit(not INSLSPRTHeader_PT."Has Error");
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckINSLSRPTLine(var INSLSPRTHeader_PT: Record "IN SLSRPT Header"; var INSLSRPTLine_PT: Record "IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        EDIPartner_LT: Record "EDI Partner";
+        EAN_LT: Record EAN;
+        Customer_LT: Record Customer;
+        GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        DateBuffer_L: Date;
+        ErrorText_L: Text;
+        DecimalBuffer_L: Decimal;
+        PostingDateNotAllowedErr: Label 'Posting Date not allowed';
+        NotValidErr: Label '%1 not valid.', Comment = '%1';
+        DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
+    begin
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.");
+        EDIErrorCodesSetup_LT.Get();
+
+        INSLSRPTLine_PT."Has Error" := false;
+
+        if not CheckINSLSRPTGLN(INSLSPRTHeader_PT, INSLSRPTLine_PT) then begin
+            INSLSRPTLine_PT.Modify();
+            exit(false);
+        end;
+        if not CheckInternalCustomerCodes(INSLSPRTHeader_PT, INSLSRPTLine_PT, CheckedCustomer_PTT) then begin
+            INSLSRPTLine_PT.Modify();
+            exit(false);
+        end;
+
+        if (StrLen(INSLSRPTLine_PT."Sales Period Beginning") = 8) and
+           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSRPTLine_PT."Sales Period Beginning"))
+        then
+            INSLSRPTLine_PT."Sales Period Beginning (int.)" := DateBuffer_L
+        else begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(NotValidErr, INSLSRPTLine_PT.FieldCaption("Sales Period Beginning"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTLine_PT.FieldCaption("Sales Period Beginning"));
+        end;
+
+        if (StrLen(INSLSRPTLine_PT."Sales Period End") = 8) and
+           Evaluate(DateBuffer_L, EDIMgt_LC.ConvertEDIDate(INSLSRPTLine_PT."Sales Period End"))
+        then
+            INSLSRPTLine_PT."Sales Period End (internal)" := DateBuffer_L
+        else begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(NotValidErr, INSLSRPTLine_PT.FieldCaption("Sales Period End"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTLine_PT.FieldCaption("Sales Period End"));
+        end;
+
+
+        if INSLSPRTHeader_PT."SLSRPT Proccesing Type" <> INSLSPRTHeader_PT."SLSRPT Proccesing Type"::"Statistic only" then //HB AxS 18.03.15
+            if INSLSPRTHeader_PT."New Posting Date" <> 0D then
+                if GenJnlCheckLine_LC.DateNotAllowed(INSLSPRTHeader_PT."New Posting Date") then begin
+                    INSLSRPTLine_PT."Has Error" := true;
+                    ErrorText_L := PostingDateNotAllowedErr;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                      EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                end
+            else
+                if GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTLine_PT."Sales Period End (internal)") then begin
+                    INSLSRPTLine_PT."Has Error" := true;
+                    ErrorText_L := PostingDateNotAllowedErr;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                      EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                end;
+
+        if not EAN_LT.Get(INSLSRPTLine_PT.EAN) then begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(DoesNotExistErr, INSLSRPTLine_PT.FieldCaption(EAN), INSLSRPTLine_PT.EAN);
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTLine_PT.FieldCaption(EAN));
+        end;
+
+        INSLSRPTLine_PT."Item No. (internal)" := EAN_LT."Item No.";
+        INSLSRPTLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(INSLSRPTLine_PT."Sales Quantity")) then
+            INSLSRPTLine_PT."Sales Quantity (internal)" := DecimalBuffer_L
+        else begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(NotValidErr, INSLSRPTLine_PT.FieldCaption("Sales Quantity"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTLine_PT.FieldCaption("Sales Quantity"));
+        end;
+
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INSLSRPTLine_PT."Realized Sales Price")) and (DecimalBuffer_L >= 0) then
+            INSLSRPTLine_PT."Realized Sales Price (int.)" := DecimalBuffer_L
+        else begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(NotValidErr, INSLSRPTLine_PT.FieldCaption("Realized Sales Price"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTLine_PT.FieldCaption("Realized Sales Price"));
+        end;
+
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INSLSRPTLine_PT."Original Sales Price")) and (DecimalBuffer_L >= 0) then
+            INSLSRPTLine_PT."Original Sales Price (int.)" := DecimalBuffer_L
+        else begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(NotValidErr, INSLSRPTLine_PT.FieldCaption("Original Sales Price"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTLine_PT.FieldCaption("Original Sales Price"));
+        end;
+
+
+        if INSLSPRTHeader_PT."EDI Partner Code" <> '' then begin
+            EDIPartner_LT.Get(INSLSPRTHeader_PT."EDI Partner Code");
+            INSLSRPTLine_PT."Realized Sales Price incl. VAT" := EDIPartner_LT."Realized Sales Price incl. VAT";
+            INSLSRPTLine_PT."Real. Gross Sales Price VAT %" := EDIPartner_LT."Realized Sales Price VAT %";
+            if not GetINSLSRPTCalculation(INSLSPRTHeader_PT, INSLSRPTLine_PT, EDIPartner_LT) then begin
+                INSLSRPTLine_PT.Modify();
+                exit(false);
+            end;
+        end;
+
+        Customer_LT.Get(INSLSRPTLine_PT."Bill-to Customer No."); //BEDAV BL 23.12.2016
+        if not CalculateUnitPrice(INSLSPRTHeader_PT, INSLSRPTLine_PT, Customer_LT) then
+            INSLSPRTHeader_PT."Has Error" := true;
+
+        INSLSRPTLine_PT.Modify();
+        exit(not INSLSRPTLine_PT."Has Error");
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckINSLSRPTGLN(var INSLSRPTHeader_PT: Record "IN SLSRPT Header"; var INSLSRPTLine_PT: Record "IN SLSRPT Line"): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        InternalParticipantNo_L: Code[20];
+        Parameter_L: Code[10];
+        ErrorText_L: Text;
+    begin
+        //Verk. an -> GLN Verkaufsort + Abteilung, Abteilung ist Optional
+        //Rech. an -> Aus Verk. an Debitor
+        //Liefer an -> Nicht verwendet
+        EDIErrorCodesSetup_LT.Get();
+
+        //1. Verkauf an
+        INSLSRPTLine_PT."Sell-to Customer No." := '';
+
+        EDIMgt_LC.GetInternalParticipantNo(INSLSRPTLine_PT."GLN Point of Sale", 1, Parameter_L, InternalParticipantNo_L, ErrorText_L);
+        INSLSRPTLine_PT."Sell-to Customer No." := InternalParticipantNo_L;
+        if InternalParticipantNo_L = '' then begin
+            INSLSRPTLine_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
+
+        exit(not INSLSRPTLine_PT."Has Error");
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckInternalCustomerCodes(var INSLSRPTHeader_PT: Record "IN SLSRPT Header"; var INSLSRPTLine_PT: Record "IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        Customer_LT: Record Customer;
+        EDIPartner_LT: Record "EDI Partner";
+        Location_LT: Record Location;
+        EDISetup_LT: Record "EDI Setup";
+        ReturnReason_LT: Record "Return Reason";
+        GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
+        DateNotAllowed_L: Boolean;
+        ErrorText_L: Text;
+        DoesNotExistErr: Label '%1 %2 does not exist', Comment = '%1 %2';
+        IsNotAssignedErr: Label '%1 not assigned to %2 %3', Comment = '%1 %2 %3';
+        IsNotDefinedErr: Label '%1 not defined', Comment = '%1';
+        IsNotEqualToMasterDataErr: Label '%1 is not equal to Master Data';
+        PostingDateNotAllowedErr: Label 'Posting Date not allowed.';
+        HasToBeEmptyErr: Label '%1 has to be empty or %2 in %3 %4', Comment = '%1 %2 %3 %4';
+    begin
+
+        EDIErrorCodesSetup_LT.Get();
+
+        if CheckedCustomer_PTT.Get(INSLSRPTLine_PT."Sell-to Customer No.") then begin
+            if CheckedCustomer_PTT."Bill-to Customer No." <> '' then
+                INSLSRPTLine_PT."Bill-to Customer No." := CheckedCustomer_PTT."Bill-to Customer No."
+            else
+                INSLSRPTLine_PT."Bill-to Customer No." := CheckedCustomer_PTT."No.";
+            exit(true);
+        end;
+
+        if not Customer_LT.Get(INSLSRPTLine_PT."Sell-to Customer No.") then begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(DoesNotExistErr, INSLSRPTLine_PT.FieldCaption("Sell-to Customer No."), INSLSRPTLine_PT."Sell-to Customer No.");
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            exit(false);
+        end;
+
+        //EDI Partner aus ersten Verk. an Debitor ermitteln und prüfen, ob für alle Zeilen gleich
+        if INSLSRPTHeader_PT."EDI Partner Code" = '' then begin
+
+            INSLSRPTHeader_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(INSLSRPTLine_PT."Sell-to Customer No.", 0);
+            if INSLSRPTHeader_PT."EDI Partner Code" = '' then begin
+                INSLSRPTLine_PT."Has Error" := true; // beterna BL 30.07.2018 statt: INSLSRPTHeader_PT."Has Error" #1056
+                ErrorText_L := StrSubstNo(DoesNotExistErr, EDIPartner_LT.TableCaption(), Customer_LT."EDI Partner Code");
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            end;
+
+            if not EDIPartner_LT.Get(INSLSRPTHeader_PT."EDI Partner Code") then
+                Clear(EDIPartner_LT);
+
+            if EDIPartner_LT."IN SLSRPT Proccesing Type" = EDIPartner_LT."IN SLSRPT Proccesing Type"::" " then begin
+                INSLSRPTHeader_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(IsNotDefinedErr, EDIPartner_LT.FieldCaption("IN SLSRPT Proccesing Type"));
+                // beterna BL 30.07.2018 ...  #1056
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                /*
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line",INSLSRPTLine_PT."Document No.",INSLSRPTLine_PT."Line No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,'');
+                */
+                // ... beterna BL 30.07.2018
+            end;
+
+            if (EDIPartner_LT."SLSRPT Invoice Posting Date" = EDIPartner_LT."SLSRPT Invoice Posting Date"::" ")
+              and (EDIPartner_LT."IN SLSRPT Proccesing Type" = EDIPartner_LT."IN SLSRPT Proccesing Type"::"Shipment and Invoice")
+            then begin
+                // beterna BL 30.07.2018 ...  #1056
+                INSLSRPTHeader_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(IsNotDefinedErr, EDIPartner_LT.FieldCaption("SLSRPT Invoice Posting Date"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDIPartner_LT.FieldCaption("SLSRPT Invoice Posting Date"));
+                /* statt:
+                INSLSRPTHeader_PT."Has Error" := TRUE;
+                INSLSRPTHeader_PT."Error Text" := STRSUBSTNO(Text006_L,EDIPartner_LT.FIELDCAPTION("SLSRPT Invoice Posting Date"));
+                EXIT(FALSE);
+                */
+                // ... beterna BL 30.07.2018
+            end;
+            INSLSRPTHeader_PT."SLSRPT Proccesing Type" := EDIPartner_LT."IN SLSRPT Proccesing Type";
+            INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." := EDIPartner_LT."Create Inv. per Sell-to Cust."; //HB AxS 04.06.14
+            INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" := EDIPartner_LT."SLSRPT Invoice Posting Date"; //HB AxS 06.06.14
+            INSLSRPTHeader_PT."Return Order Mandatory" := EDIPartner_LT."Return Order Mandatory"; //HB AxS 07.08.14
+
+            // Buchungsdatum prüfen
+            if (INSLSRPTHeader_PT."SLSRPT Proccesing Type" = INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Shipment and Invoice") then begin
+                if INSLSRPTHeader_PT."New Posting Date" <> 0D then
+                    DateNotAllowed_L := GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."New Posting Date")
+                else
+                    case INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" of
+                        INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Document Date":
+                            DateNotAllowed_L := GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."Document Date (internal)");
+                        INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Header)":
+                            DateNotAllowed_L := GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."Sales Period End (internal)");
+                        else
+                            DateNotAllowed_L := false;
+                    end;
+                if DateNotAllowed_L then begin
+                    INSLSRPTHeader_PT."Has Error" := true;
+                    ErrorText_L := PostingDateNotAllowedErr;
+                    // beterna BL 30.07.2018 ... #1056
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                                      EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                    /*statt:
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line",INSLSRPTLine_PT."Document No.",INSLSRPTLine_PT."Line No.",
+                                                      EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,'');
+                    */
+                    // ... beterna BL 30.07.2018
+                    exit(false);
+                end;
+            end;
+        end else
+            if INSLSRPTHeader_PT."EDI Partner Code" <> Customer_LT."EDI Partner Code" then begin
+                INSLSRPTLine_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(IsNotAssignedErr, INSLSRPTHeader_PT.FieldCaption("EDI Partner Code"), INSLSRPTLine_PT.FieldCaption("Sell-to Customer No."), INSLSRPTLine_PT."Sell-to Customer No.");
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            end;
+
+        if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, false, Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.") then
+            INSLSRPTLine_PT."Has Error" := true;
+        
+        if Customer_LT."Transfer Cust. Location Code" = '' then begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotDefinedErr, Customer_LT.FieldCaption("Transfer Cust. Location Code"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
+        if not Location_LT.Get(Customer_LT."Transfer Cust. Location Code") then begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(DoesNotExistErr, Location_LT.TableCaption(), Customer_LT."Transfer Cust. Location Code");
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            //BEDAV BL 27.02.2017 ... statt: END;
+        end else begin
+            EDISetup_LT.Get();
+            EDISetup_LT.TestField("Return Reason Consignation");
+            ReturnReason_LT.Get(EDISetup_LT."Return Reason Consignation");
+            if (Customer_LT."Transfer Cust. Location Code" <> ReturnReason_LT."Default Location Code") and (ReturnReason_LT."Default Location Code" <> '') then begin
+                INSLSRPTLine_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(HasToBeEmptyErr, Customer_LT.FieldCaption("Transfer Cust. Location Code"),
+                                                    Customer_LT."Transfer Cust. Location Code",
+                                                    ReturnReason_LT.TableCaption(),
+                                                    ReturnReason_LT.Code);
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            end;
+        end;
+        //... BEDAV BL 27.02.2017
+
+        // Rechnungsempfänger kann pro Zeile definiert werden
+        if Customer_LT."Bill-to Customer No." <> '' then
+            INSLSRPTLine_PT."Bill-to Customer No." := Customer_LT."Bill-to Customer No."
+        else
+            INSLSRPTLine_PT."Bill-to Customer No." := Customer_LT."No.";
+        
+        if not Customer_LT.Get(INSLSRPTLine_PT."Bill-to Customer No.") then begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(DoesNotExistErr, INSLSRPTLine_PT.FieldCaption("Bill-to Customer No."), INSLSRPTLine_PT."Bill-to Customer No.");
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
+
+        if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, true, Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.") then begin
+            INSLSRPTLine_PT."Has Error" := true;
+            exit(false);
+        end;
+
+        // Rechnungsempfänger muss noch extra als Verk. an Debitor geprüft werden, da er in der Rechung entsprechend verwendet wird
+        if not INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." then
+            if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, false, Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.") then begin
+                INSLSRPTLine_PT."Has Error" := true;
+                exit(false);
+            end;
+
+        if Customer_LT."Currency Code" <> INSLSRPTHeader_PT."Currency Code (internal)" then begin
+            INSLSRPTLine_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotEqualToMasterDataErr, INSLSRPTHeader_PT.FieldCaption("Currency Code (internal)"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
+
+        Customer_LT.Get(INSLSRPTLine_PT."Sell-to Customer No.");
+        CheckedCustomer_PTT.Init();
+        CheckedCustomer_PTT := Customer_LT;
+        CheckedCustomer_PTT.Insert();
+
+        exit(true);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetINSLSRPTCalculation(var INSLSRPTHeader_PT: Record "IN SLSRPT Header"; var INSLSRPTLine_PT: Record "IN SLSRPT Line"; EDIPartner_PT: Record "EDI Partner"): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        ErrorText_L: Text;
+        NotDefinedErr: Label '%1 not defined', Comment = '%1';
+    begin
+        EDIErrorCodesSetup_LT.Get();
+
+        Clear(INSLSRPTLine_PT."SLSRPT Price Type");
+        Clear(INSLSRPTLine_PT."SLSRPT Price Calculation %");
+        Clear(INSLSRPTLine_PT."Invoice Disc. Code");
+
+        INSLSRPTLine_PT."SLSRPT Price Type" := EDIPartner_PT."SLSRPT Price Type";
+        INSLSRPTLine_PT."SLSRPT Price Calculation %" := EDIPartner_PT."SLSRPT Price Calculation %";
+
+        case INSLSRPTLine_PT."SLSRPT Price Type" of
+            // INSLSRPTLine_PT."SLSRPT Price Type"::"Customer Price Group":
+            //     begin
+            //     end;
+            INSLSRPTLine_PT."SLSRPT Price Type"::Calculation:
+                if INSLSRPTLine_PT."SLSRPT Price Calculation %" = 0 then begin
+                    INSLSRPTLine_PT."Has Error" := true;
+                    ErrorText_L := StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Calculation %"));
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                end;
+            else begin
+                    INSLSRPTLine_PT."Has Error" := true;
+                    ErrorText_L := StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Type"));
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                      EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                end;
+        end;
+
+        exit(not INSLSRPTLine_PT."Has Error");
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalculateUnitPrice(var INSLSRPTHeader_PT: Record "IN SLSRPT Header"; var INSLSRPTLine_PT: Record "IN SLSRPT Line"; Customer_PT: Record Customer): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        TempSalesLine_LTT: Record "Sales Line" temporary;
+        Currency_LT: Record Currency;
+        ItemVariant_LT: Record "Item Variant";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
+        ErrorText_L: Text;
+        UnitPriceNotFoundErr: Label 'Unit Price not found';
+        CannotCalculateRealizedGrossSalesPriceErr: Label 'not able to calculate Relaized Gross Sales Price';
+    begin
+        EDIErrorCodesSetup_LT.Get();
+
+        Clear(INSLSRPTLine_PT."Unit Price");
+        if INSLSRPTHeader_PT."Currency Code (internal)" <> '' then
+            Currency_LT.Get(INSLSRPTHeader_PT."Currency Code (internal)")
+        else
+            Currency_LT.InitRoundingPrecision();
+        Currency_LT.TestField("Unit-Amount Rounding Precision");
+        Currency_LT.TestField("Amount Rounding Precision");
+
+
+        case INSLSRPTLine_PT."SLSRPT Price Type" of
+            INSLSRPTLine_PT."SLSRPT Price Type"::"Customer Price Group":
+                begin
+                    if not ItemVariant_LT.Get(INSLSRPTLine_PT."Item No. (internal)", INSLSRPTLine_PT."Variant Code (internal)") then
+                        exit(false);
+                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
+                                                          INSLSRPTLine_PT."Bill-to Customer No.",
+                                                          INSLSRPTLine_PT."Item No. (internal)",
+                                                          ItemVariant_LT,
+                                                          Currency_LT.Code,
+                                                          '',
+                                                          Customer_PT."Customer Price Group",
+                                                          INSLSRPTLine_PT."Sales Period End (internal)");
+                    INSLSRPTLine_PT."Unit Price" := TempSalesLine_LTT."Unit Price";
+                end;
+            INSLSRPTLine_PT."SLSRPT Price Type"::Calculation:
+                INSLSRPTLine_PT."Unit Price" := Round(INSLSRPTLine_PT."Realized Sales Price (int.)" * (INSLSRPTLine_PT."SLSRPT Price Calculation %" / 100), Currency_LT."Unit-Amount Rounding Precision");
+        end;
+
+        INSLSRPTLine_PT."Line Amount" := Round(INSLSRPTLine_PT."Sales Quantity (internal)" * INSLSRPTLine_PT."Unit Price", Currency_LT."Amount Rounding Precision");
+
+        if (INSLSRPTLine_PT."Unit Price" = 0)
+          and (INSLSRPTHeader_PT."SLSRPT Proccesing Type" <> INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Statistic only")
+          and (INSLSRPTHeader_PT."SLSRPT Proccesing Type" <> INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Item Posting only") //HB AxS 05.03.15
+        then
+            if INSLSRPTLine_PT."No Unit Price" then begin
+                if not ItemVariant_LT.Get(INSLSRPTLine_PT."Item No. (internal)", INSLSRPTLine_PT."Variant Code (internal)") then
+                    exit(false);
+                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
+                                                      INSLSRPTLine_PT."Bill-to Customer No.",
+                                                      INSLSRPTLine_PT."Item No. (internal)",
+                                                      ItemVariant_LT,
+                                                      Currency_LT.Code,
+                                                      '',
+                                                      Customer_PT."Customer Price Group",
+                                                      INSLSRPTLine_PT."Sales Period End (internal)");
+                INSLSRPTLine_PT."Unit Price" := TempSalesLine_LTT."Unit Price";
+                if INSLSRPTLine_PT."Unit Price" = 0 then begin
+                    INSLSRPTLine_PT."Has Error" := true;
+                    ErrorText_L := UnitPriceNotFoundErr;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                      EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                end;
+                INSLSRPTLine_PT."Line Amount" := 0;
+            end else begin
+                INSLSRPTLine_PT."Has Error" := true;
+                ErrorText_L := UnitPriceNotFoundErr;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            end;
+
+        if INSLSRPTLine_PT."Realized Sales Price incl. VAT" then
+            INSLSRPTLine_PT."Real. Gross Sales Price (int.)" := INSLSRPTLine_PT."Realized Sales Price (int.)"
+        else
+            if INSLSRPTLine_PT."Real. Gross Sales Price VAT %" <> 0 then
+                INSLSRPTLine_PT."Real. Gross Sales Price (int.)" := Round(INSLSRPTLine_PT."Realized Sales Price (int.)" * (100 + INSLSRPTLine_PT."Real. Gross Sales Price VAT %") / 100, Currency_LT."Unit-Amount Rounding Precision")
+            else begin
+                INSLSRPTLine_PT."Has Error" := true;
+                ErrorText_L := CannotCalculateRealizedGrossSalesPriceErr;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            end;
+
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure BatchProcessInSLSRPT(var INSLSRPTHeader_PT: Record "IN SLSRPT Header"; FileImport_P: Boolean): Boolean
+    var
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        HideDialog_L: Boolean;
+        ProcessINSLSRPTTxt: Label 'Process IN SLSRPT Documents: ';
+    begin
+        // Funktion zur Stapelverarbeitung IN INVRPT
+        if INSLSRPTHeader_PT.FindSet(true) then begin
+            if not HideDialog_G then
+                DialogMgt_LC.OpenDialog(INSLSRPTHeader_PT.Count(), ProcessINSLSRPTTxt);
+            HideDialog_L := HideDialog_G;
+            repeat
+                if not HideDialog_G then
+                    DialogMgt_LC.UpdateDialog(5);
+                SetHideDialog(true);
+                StartProcessInSLSRPT(INSLSRPTHeader_PT, FileImport_P);
+                SetHideDialog(HideDialog_L);
+            until INSLSRPTHeader_PT.Next() = 0;
+            if not HideDialog_G then
+                DialogMgt_LC.CloseDialog();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure StartProcessInSLSRPT(var INSLSRPTHeader_PT: Record "IN SLSRPT Header"; FileImport_P: Boolean)
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        INSLSRPTHeader_LT: Record "IN SLSRPT Header";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+    begin
+        //Verarbeitung enthält ein COMMIT !!!!
+        if not EDIMgt_LC.StartEdiProcessMgt(Database::"IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0, FileImport_P, HideDialog_G) then begin
+            INSLSRPTHeader_LT.Get(INSLSRPTHeader_PT."No.");
+            INSLSRPTHeader_LT."Has Error" := true;
+
+            EDIErrorCodesSetup_LT.Get();
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Header", INSLSRPTHeader_LT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", GetLastErrorText(), '');
+
+            INSLSRPTHeader_LT.Modify();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ProcessInSLSRPT(var INSLSRPTHeader_PT: Record "IN SLSRPT Header"; FileImport_P: Boolean): Boolean
+    var
+        EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
+        NoProcessOnFileImportMsg: Label 'No Process on File Import.';
+    begin
+        //Neue Funktion zur Verarbeitung eines IN SLSRPT
+
+        INSLSRPTHeader_PT.TestField("Document created", false);
+
+        //Überprüfung des Belegs, falls Fehler keine Verabeitung...
+        if not CheckINSLSRPT(INSLSRPTHeader_PT) then
+            exit(false);
+
+        //Prüfen, ob bei File-Import SLSRPT automatisch verarbeitet werden darf
+        if FileImport_P and
+           not EDIPartnerMgt_LC.CheckEdiPartnerAdhocImport(Database::"IN SLSRPT Header", INSLSRPTHeader_PT."EDI Partner Code")
+        then begin
+            if GuiAllowed() and
+               not HideDialog_G
+            then
+                Message(NoProcessOnFileImportMsg);
+
+            exit(false);
+        end;
+
+        case INSLSRPTHeader_PT."SLSRPT Proccesing Type" of
+            INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Statistic only":
+                CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT, true);
+            INSLSRPTHeader_PT."SLSRPT Proccesing Type"::Shipment:
+                begin
+                    CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT, false);
+                    ProcessSLSRPTwithSalesOrder(INSLSRPTHeader_PT, false);
+                end;
+            INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Shipment and Invoice":
+                begin
+                    CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT, false);
+                    ProcessSLSRPTwithSalesOrder(INSLSRPTHeader_PT, true);
+                end;
+            INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Item Posting only":
+                begin
+                    CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT, false);
+                    ProcessSLSRPTwithItemJournal(INSLSRPTHeader_PT);
+                end;
+            else
+                if GuiAllowed() then
+                    INSLSRPTHeader_PT.FieldError("SLSRPT Proccesing Type")
+                else
+                    exit;
+        end;
+
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ProcessSLSRPTwithSalesOrder(var INSLSRPTHeader_PT: Record "IN SLSRPT Header"; Invoice_P: Boolean)
+    var
+        INSLSRPTLine_LT: Record "IN SLSRPT Line";
+        SalesHeader_LT: Record "Sales Header";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        ReturnReceiptHeader_LT: Record "Return Receipt Header";
+        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeaderCreated_LTT: Record "Sales Header" temporary;
+        SalesInvoiceBuffer_LTT: Record "Sales Header" temporary;
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        SalesPost_LC: Codeunit "Sales-Post";
+        SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
+        SalesGetReturnRec_LC: Codeunit "Sales-Get Return Receipts";
+        NextLineNo_L: Integer;
+        CreateDocumentTxt: Label 'Create Document';
+        PostShipmentTxt: Label 'Post Shipment';
+        PostInvoiceTxt: Label 'Post Invoice';
+    begin
+        SalesHeaderCreated_LTT.Reset();
+        SalesHeaderCreated_LTT.DeleteAll();
+        SalesInvoiceBuffer_LTT.Reset();
+        SalesInvoiceBuffer_LTT.DeleteAll();
+
+        INSLSRPTLine_LT.Reset();
+        INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
+        if INSLSRPTLine_LT.FindSet(true, false) then begin
+            Clear(DialogMgt_LC);
+            DialogMgt_LC.OpenDialog(INSLSRPTLine_LT.Count(), CreateDocumentTxt);
+
+            repeat
+                if not INSLSRPTLine_LT."Ignore Line" then begin //HB AxS 24.07.14
+                    if not FindSalesHeader(INSLSRPTHeader_PT, INSLSRPTLine_LT, Invoice_P, SalesHeaderCreated_LTT, SalesHeader_LT) then
+                        CreateSalesOrderHeader(INSLSRPTHeader_PT, INSLSRPTLine_LT, Invoice_P, SalesHeaderCreated_LTT, SalesHeader_LT);
+                    NextLineNo_L := 0;
+                    CreateSalesLine(INSLSRPTLine_LT, SalesHeader_LT, NextLineNo_L);
+                    if Invoice_P then
+                        UpdateSalesInvoiceBuffer(INSLSRPTHeader_PT, INSLSRPTLine_LT, SalesInvoiceBuffer_LTT);
+                end;
+                DialogMgt_LC.UpdateDialog(0);
+            until INSLSRPTLine_LT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
+
+        //Lieferung buchen
+        SalesHeaderCreated_LTT.Reset();
+        if SalesHeaderCreated_LTT.FindSet() then begin
+            Clear(DialogMgt_LC);
+            DialogMgt_LC.OpenDialog(SalesHeaderCreated_LTT.Count(), PostShipmentTxt);
+            repeat
+                SalesHeader_LT.Get(SalesHeaderCreated_LTT."Document Type", SalesHeaderCreated_LTT."No.");
+                SalesHeader_LT.Invoice := false;
+                case SalesHeader_LT."Document Type" of
+                    SalesHeader_LT."Document Type"::Order:
+                        SalesHeader_LT.Ship := true;
+                    SalesHeader_LT."Document Type"::"Return Order":
+                        SalesHeader_LT.Receive := true;
+                end;
+                Clear(SalesPost_LC);
+                SalesPost_LC.Run(SalesHeader_LT);
+
+                DialogMgt_LC.UpdateDialog(0);
+            until SalesHeaderCreated_LTT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
+
+        //Rechnung erstellen und buchen
+        if Invoice_P then begin
+            SalesInvoiceBuffer_LTT.Reset();
+            if SalesInvoiceBuffer_LTT.FindSet() then begin
+                Clear(DialogMgt_LC);
+                DialogMgt_LC.OpenDialog(SalesInvoiceBuffer_LTT.Count(), PostInvoiceTxt);
+                repeat
+                    DialogMgt_LC.UpdateDialog(0);
+                    CreateSalesInvoiceHeader(INSLSRPTHeader_PT, SalesInvoiceBuffer_LTT, SalesHeader_LT);
+
+                    if SalesHeader_LT."Document Type" = SalesHeader_LT."Document Type"::Invoice then begin
+                        SalesShipmentHeader_LT.Reset();
+                        SalesShipmentHeader_LT.SetRange("Bill-to Customer No.", SalesHeader_LT."Bill-to Customer No.");
+                        if INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." then
+                            SalesShipmentHeader_LT.SetRange("Sell-to Customer No.", SalesHeader_LT."Sell-to Customer No.");
+                        if (INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" = INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)") and
+                          (INSLSRPTHeader_PT."New Posting Date" = 0D) //HB AxS 16.03.15
+                        then
+                            SalesShipmentHeader_LT.SetRange("Posting Date", SalesHeader_LT."Posting Date");
+
+                        SalesShipmentHeader_LT.SetRange("Source Type", Database::"IN SLSRPT Header");
+                        SalesShipmentHeader_LT.SetRange("Source Subtype", 0);
+                        SalesShipmentHeader_LT.SetRange("Source No.", INSLSRPTHeader_PT."No.");
+
+                        if SalesShipmentHeader_LT.FindSet() then
+                            repeat
+                                SalesShipmentLine_LT.Reset();
+                                SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_LT."No.");
+                                SalesShipmentLine_LT.SetRange("Complete in Invoice", false);
+                                SalesShipmentLine_LT.SetFilter("Qty. Shipped Not Invoiced", '<>0');
+                                if not SalesShipmentLine_LT.IsEmpty() then begin
+                                    Clear(SalesGetShipment_LC);
+                                    SalesGetShipment_LC.SetSalesHeader(SalesHeader_LT);
+                                    SalesGetShipment_LC.CreateInvLines(SalesShipmentLine_LT);
+                                end;
+                            until SalesShipmentHeader_LT.Next() = 0;
+                    end else begin
+                        // Kundenrückgaben, wurden gebuchte "Return Receipt Header"
+                        ReturnReceiptHeader_LT.Reset();
+                        ReturnReceiptHeader_LT.SetRange("Bill-to Customer No.", SalesHeader_LT."Bill-to Customer No.");
+                        if INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." then
+                            ReturnReceiptHeader_LT.SetRange("Sell-to Customer No.", SalesHeader_LT."Sell-to Customer No.");
+                        if (INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" = INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)") and
+                          (INSLSRPTHeader_PT."New Posting Date" = 0D)
+                        then
+                            ReturnReceiptHeader_LT.SetRange("Posting Date", SalesHeader_LT."Posting Date");
+
+                        ReturnReceiptHeader_LT.SetRange("Source Type", Database::"IN SLSRPT Header");
+                        ReturnReceiptHeader_LT.SetRange("Source Subtype", 0);
+                        ReturnReceiptHeader_LT.SetRange("Source No.", INSLSRPTHeader_PT."No.");
+                        if ReturnReceiptHeader_LT.FindSet() then
+                            repeat
+                                ReturnReceiptLine_LT.Reset();
+                                ReturnReceiptLine_LT.SetRange("Document No.", ReturnReceiptHeader_LT."No.");
+                                ReturnReceiptLine_LT.SetFilter("Return Qty. Rcd. Not Invd.", '<>0');
+                                if not ReturnReceiptLine_LT.IsEmpty() then begin
+                                    Clear(SalesGetReturnRec_LC);
+                                    SalesGetReturnRec_LC.SetSalesHeader(SalesHeader_LT);
+                                    SalesGetReturnRec_LC.CreateInvLines(ReturnReceiptLine_LT);
+                                end;
+                            until ReturnReceiptHeader_LT.Next() = 0;
+                    end;
+
+                    Clear(SalesPost_LC);
+                    SalesHeader_LT.Find('='); //BEDAV BL 24.01.2017
+                    SalesPost_LC.Run(SalesHeader_LT);
+
+                until SalesInvoiceBuffer_LTT.Next() = 0;
+                DialogMgt_LC.CloseDialog();
+            end;
+        end;
+
+        INSLSRPTHeader_PT."Document created" := true;
+        INSLSRPTHeader_PT."Document Creation Date" := WorkDate();
+        INSLSRPTHeader_PT."Document Creation Time" := Time();
+        INSLSRPTHeader_PT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindSalesHeader(INSLSRPTHeader_PT: Record "IN SLSRPT Header"; INSLSRPTLine_PT: Record "IN SLSRPT Line"; Invoice_P: Boolean; var SalesHeaderCreated_LTT: Record "Sales Header" temporary; var SalesHeader_PT: Record "Sales Header"): Boolean
+    begin
+        SalesHeaderCreated_LTT.Reset();
+        if not Invoice_P and INSLSRPTHeader_PT."Return Order Mandatory" then
+            if INSLSRPTLine_PT."Sales Quantity (internal)" < 0 then
+                SalesHeaderCreated_LTT.SetRange("Document Type", SalesHeaderCreated_LTT."Document Type"::"Return Order")
+            else
+                SalesHeaderCreated_LTT.SetRange("Document Type", SalesHeaderCreated_LTT."Document Type"::Order);
+        SalesHeaderCreated_LTT.SetRange("Sell-to Customer No.", INSLSRPTLine_PT."Sell-to Customer No.");
+        if INSLSRPTHeader_PT."New Posting Date" <> 0D then
+            SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTHeader_PT."New Posting Date")
+        else
+            SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
+        if SalesHeaderCreated_LTT.FindFirst() then begin
+            SalesHeader_PT.Get(SalesHeaderCreated_LTT."Document Type", SalesHeaderCreated_LTT."No.");
+            exit(true);
+        end else
+            exit(false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateSalesOrderHeader(INSLSRPTHeader_PT: Record "IN SLSRPT Header"; INSLSRPTLine_PT: Record "IN SLSRPT Line"; Invoice_P: Boolean; var SalesHeaderCreated_LTT: Record "Sales Header" temporary; var SalesHeader_PT: Record "Sales Header")
+    var
+        INSLSRPTLine_LT: Record "IN SLSRPT Line";
+        EDISetup_LT: Record "EDI Setup";
+        Customer_LT: Record Customer;
+        CreateReturnOrder_L: Boolean;
+    begin
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField("Order Type Consignation");
+        EDISetup_LT.TestField("Return Reason Consignation");
+
+        Customer_LT.Get(INSLSRPTLine_PT."Sell-to Customer No.");
+        Customer_LT.TestField("Transfer Cust. Location Code");
+
+        CreateReturnOrder_L := false;
+        if Invoice_P then begin
+            INSLSRPTLine_LT.Reset();
+            INSLSRPTLine_LT.SetCurrentKey("Document No.", "Sell-to Customer No.");
+            INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
+            if INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." then
+                INSLSRPTLine_LT.SetRange("Sell-to Customer No.", INSLSRPTLine_PT."Sell-to Customer No.");
+            if INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" = INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)" then
+                INSLSRPTLine_LT.SetRange("Sales Period End (internal)", INSLSRPTLine_PT."Sales Period End (internal)");
+            INSLSRPTLine_LT.CalcSums("Line Amount");
+            if INSLSRPTLine_LT."Line Amount" < 0 then
+                CreateReturnOrder_L := true;
+        end else
+            if INSLSRPTHeader_PT."Return Order Mandatory" and (INSLSRPTLine_PT."Sales Quantity (internal)" < 0) then
+                CreateReturnOrder_L := true;
+
+        SalesHeader_PT.Init();
+        if CreateReturnOrder_L then
+            SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::"Return Order"
+        else
+            SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::Order;
+
+        SalesHeader_PT."No." := '';
+        SalesHeader_PT.Insert(true);
+        SalesHeader_PT.SetHideValidationDialog(true);
+
+        SalesHeader_PT.Validate("Order Type (variable)", EDISetup_LT."Order Type Consignation");
+        SalesHeader_PT.Validate("Sell-to Customer No.", INSLSRPTLine_PT."Sell-to Customer No.");
+
+        if SalesHeader_PT."Bill-to Customer No." <> INSLSRPTLine_PT."Bill-to Customer No." then
+            SalesHeader_PT.Validate("Bill-to Customer No.", INSLSRPTLine_PT."Bill-to Customer No.");
+
+        if SalesHeader_PT."Ship-to Code" <> '' then
+            SalesHeader_PT.Validate("Ship-to Code", '');
+
+        SalesHeader_PT.Validate("Document Date", INSLSRPTLine_PT."Sales Period End (internal)");
+        if INSLSRPTHeader_PT."New Posting Date" <> 0D then
+            SalesHeader_PT.Validate("Posting Date", INSLSRPTHeader_PT."New Posting Date")
+        else
+            SalesHeader_PT.Validate("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
+        SalesHeader_PT.Validate("Currency Code", INSLSRPTHeader_PT."Currency Code (internal)");
+
+        SalesHeader_PT.Validate("Invoice Disc. Code", INSLSRPTLine_PT."Invoice Disc. Code");
+
+        SalesHeader_PT.Validate("Transfer Customer", false);
+        SalesHeader_PT.Validate("Transfer Cust. Location Code", '');
+        SalesHeader_PT.Validate("Location Code", Customer_LT."Transfer Cust. Location Code");
+
+        if SalesHeader_PT."Shipping Agent Code" <> '' then
+            SalesHeader_PT.Validate("Shipping Agent Code", '');
+
+        SalesHeader_PT."Source Type" := Database::"IN SLSRPT Header";
+        SalesHeader_PT."Source Subtype" := 0;
+        SalesHeader_PT."Source No." := INSLSRPTHeader_PT."No.";
+
+        SalesHeader_PT."External Document No." := INSLSRPTHeader_PT."Salesreport No.";
+
+        SalesHeader_PT.Modify();
+
+        SalesHeaderCreated_LTT.Init();
+        SalesHeaderCreated_LTT := SalesHeader_PT;
+        SalesHeaderCreated_LTT.Insert();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateSalesInvoiceHeader(INSLSRPTHeader_PT: Record "IN SLSRPT Header"; SalesInvoiceBuffer_PT: Record "Sales Header" temporary; var SalesHeader_PT: Record "Sales Header")
+    var
+        INSLSRPTLine_LT: Record "IN SLSRPT Line";
+        CreateCreditMemo_L: Boolean;
+    begin
+        CreateCreditMemo_L := false;
+        INSLSRPTLine_LT.Reset();
+        INSLSRPTLine_LT.SetCurrentKey("Document No.", "Sell-to Customer No.");
+        INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
+        if INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." then
+            INSLSRPTLine_LT.SetRange("Sell-to Customer No.", SalesInvoiceBuffer_PT."Sell-to Customer No.");
+        if INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" = INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)" then
+            INSLSRPTLine_LT.SetRange("Sales Period End (internal)", SalesInvoiceBuffer_PT."Posting Date");
+
+        INSLSRPTLine_LT.CalcSums("Line Amount");
+        if INSLSRPTLine_LT."Line Amount" < 0 then
+            CreateCreditMemo_L := true;
+
+        SalesHeader_PT.Init();
+        if CreateCreditMemo_L then
+            SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::"Credit Memo"
+        else
+            SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::Invoice;
+
+        SalesHeader_PT."No." := '';
+        SalesHeader_PT.Insert(true);
+
+        SalesHeader_PT.SetHideValidationDialog(true);
+        SalesHeader_PT.Validate("Sell-to Customer No.", SalesInvoiceBuffer_PT."Sell-to Customer No.");
+        if SalesHeader_PT."Bill-to Customer No." <> SalesInvoiceBuffer_PT."Bill-to Customer No." then
+            SalesHeader_PT.Validate("Bill-to Customer No.", SalesInvoiceBuffer_PT."Bill-to Customer No.");
+
+        if SalesHeader_PT."Ship-to Code" <> '' then
+            SalesHeader_PT.Validate("Ship-to Code", '');
+
+        SalesHeader_PT.Validate("Document Date", INSLSRPTHeader_PT."Document Date (internal)");
+        SalesHeader_PT.Validate("Posting Date", SalesInvoiceBuffer_PT."Posting Date");
+        SalesHeader_PT.Validate("Currency Code", INSLSRPTHeader_PT."Currency Code (internal)");
+        SalesHeader_PT.Validate("Invoice Disc. Code", SalesInvoiceBuffer_PT."Invoice Disc. Code");
+
+        if SalesHeader_PT."Shipping Agent Code" <> '' then
+            SalesHeader_PT.Validate("Shipping Agent Code", '');
+
+        SalesHeader_PT."Source Type" := Database::"IN SLSRPT Header";
+        SalesHeader_PT."Source Subtype" := 0;
+        SalesHeader_PT."Source No." := INSLSRPTHeader_PT."No.";
+        SalesHeader_PT."External Document No." := INSLSRPTHeader_PT."Salesreport No.";
+
+        SalesHeader_PT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateSalesLine(var INSLSRPTLine_PT: Record "IN SLSRPT Line"; SalesHeader_PT: Record "Sales Header"; var NextLineNo_P: Integer)
+    var
+        SalesLine_LT: Record "Sales Line";
+        EDISetup_LT: Record "EDI Setup";
+    begin
+        if NextLineNo_P = 0 then begin
+            SalesLine_LT.Reset();
+            SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+            SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+            if SalesLine_LT.FindLast() then
+                NextLineNo_P := SalesLine_LT."Line No.";
+            SalesLine_LT.Reset();
+        end;
+
+        SalesLine_LT.Init();
+        SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
+        SalesLine_LT."Document No." := SalesHeader_PT."No.";
+
+        NextLineNo_P := NextLineNo_P + 10000;
+        SalesLine_LT."Line No." := NextLineNo_P;
+        SalesLine_LT.Insert(true);
+        SalesLine_LT.SetHideValidationDialog(true);
+        SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
+        SalesLine_LT.Validate("No.", INSLSRPTLine_PT."Item No. (internal)");
+        SalesLine_LT.Validate("Variant Code", INSLSRPTLine_PT."Variant Code (internal)");
+        SalesLine_LT."EAN-Code" := INSLSRPTLine_PT.EAN;
+        if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo")
+          or (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order")
+        then
+            SalesLine_LT.Validate(Quantity, -INSLSRPTLine_PT."Sales Quantity (internal)")
+        else
+            SalesLine_LT.Validate(Quantity, INSLSRPTLine_PT."Sales Quantity (internal)");
+
+        SalesLine_LT.Validate("Unit Price", INSLSRPTLine_PT."Unit Price");
+        SalesLine_LT."Realized Gross Sales Price (L." := INSLSRPTLine_PT."Real. Gross Sales Price (int.)";
+        ;
+
+        if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo")
+          or (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order")
+        then
+            SalesLine_LT.InitQtyToReceive()
+        else
+            SalesLine_LT.InitQtyToShip();
+
+        //BEDAV BL 27.02.2017 ...
+        if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo")
+          or (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order")
+        then begin
+            EDISetup_LT.Get();
+            SalesLine_LT.Validate("Return Reason Code", EDISetup_LT."Return Reason Consignation");
+        end;
+        //...BEDAV BL 27.02.2017
+
+        SalesLine_LT.Modify();
+
+        INSLSRPTLine_PT."Document created" := true;
+        INSLSRPTLine_PT."Destination Document Type" := SalesLine_LT."Document Type";
+        INSLSRPTLine_PT."Destination Document No." := SalesLine_LT."Document No.";
+        INSLSRPTLine_PT."Destination Document Line No." := SalesLine_LT."Line No.";
+        INSLSRPTLine_PT."Document Creation Date" := WorkDate();
+        INSLSRPTLine_PT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure ProcessSLSRPTwithItemJournal(var INSLSRPTHeader_PT: Record "IN SLSRPT Header")
+    var
+        INSLSRPTLine_LT: Record "IN SLSRPT Line";
+        ItemJournalLine_LT: Record "Item Journal Line";
+        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        CreateDocumentLbl: Label 'Create Document';
+    begin
+        INSLSRPTLine_LT.Reset();
+        INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
+        if INSLSRPTLine_LT.FindSet(true, false) then begin
+            Clear(DialogMgt_LC);
+            DialogMgt_LC.OpenDialog(INSLSRPTLine_LT.Count(), CreateDocumentLbl);
+            repeat
+                if not INSLSRPTLine_LT."Ignore Line" then begin //HB AxS 24.07.14
+                    CreateItemJournalLine(INSLSRPTHeader_PT, INSLSRPTLine_LT, ItemJournalLine_LT);
+                    Clear(ItemJnlPostLine_LC);
+                    ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
+
+                    INSLSRPTLine_LT."Document created" := true;
+                    INSLSRPTLine_LT."Document Creation Date" := WorkDate();
+                    INSLSRPTLine_LT.Modify();
+                end;
+                DialogMgt_LC.UpdateDialog(0);
+            until INSLSRPTLine_LT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
+
+        INSLSRPTHeader_PT."Document created" := true;
+        INSLSRPTHeader_PT."Document Creation Date" := WorkDate();
+        INSLSRPTHeader_PT."Document Creation Time" := Time();
+        INSLSRPTHeader_PT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateItemJournalLine(INSLSRPTHeader_PT: Record "IN SLSRPT Header"; INSLSRPTLine_PT: Record "IN SLSRPT Line"; var ItemJournalLine_PT: Record "Item Journal Line")
+    var
+        Customer_LT: Record Customer;
+    begin
+        Customer_LT.Get(INSLSRPTLine_PT."Sell-to Customer No.");
+        Customer_LT.TestField("Transfer Cust. Location Code");
+
+        ItemJournalLine_PT.Init();
+        ItemJournalLine_PT.Validate("Entry Type", ItemJournalLine_PT."Entry Type"::Sale);
+        ItemJournalLine_PT."Document No." := INSLSRPTLine_PT."Document No.";
+        ItemJournalLine_PT."Document Line No." := INSLSRPTLine_PT."Line No.";
+        if INSLSRPTHeader_PT."New Posting Date" <> 0D then
+            ItemJournalLine_PT.Validate("Posting Date", INSLSRPTHeader_PT."New Posting Date")
+        else
+            ItemJournalLine_PT.Validate("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
+
+        ItemJournalLine_PT."Source Type" := ItemJournalLine_PT."Source Type"::Customer;
+        ItemJournalLine_PT."Source No." := INSLSRPTLine_PT."Sell-to Customer No.";
+
+        // beterna BL 30.07.2018 ...
+        Customer_LT.TestField("Gen. Bus. Posting Group");
+        ItemJournalLine_PT.Validate("Gen. Bus. Posting Group", Customer_LT."Gen. Bus. Posting Group");
+        // ... beterna BL 30.07.2018
+
+        ItemJournalLine_PT.Validate("Item No.", INSLSRPTLine_PT."Item No. (internal)");
+        ItemJournalLine_PT.Validate("Variant Code", INSLSRPTLine_PT."Variant Code (internal)");
+        ItemJournalLine_PT."EAN-Code" := INSLSRPTLine_PT.EAN;
+
+        ItemJournalLine_PT.Validate("Location Code", Customer_LT."Transfer Cust. Location Code");
+
+        ItemJournalLine_PT.Validate(Quantity, INSLSRPTLine_PT."Sales Quantity (internal)");
+        ItemJournalLine_PT.Validate("Realized Gross Sales Price (L.", INSLSRPTLine_PT."Real. Gross Sales Price (int.)"); // beterna BL 30.07.2018
+        ItemJournalLine_PT.Validate("Unit Amount", INSLSRPTLine_PT."Unit Price");
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateSalesInvoiceBuffer(INSLSRPTHeader_PT: Record "IN SLSRPT Header"; INSLSRPTLine_PT: Record "IN SLSRPT Line"; var SalesInvoiceBuffer_PTT: Record "Sales Header" temporary)
+    begin
+        SalesInvoiceBuffer_PTT.Reset();
+        SalesInvoiceBuffer_PTT.SetRange("Bill-to Customer No.", INSLSRPTLine_PT."Bill-to Customer No.");
+        if INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." then
+            SalesInvoiceBuffer_PTT.SetRange("Sell-to Customer No.", INSLSRPTLine_PT."Sell-to Customer No.");
+        if INSLSRPTHeader_PT."New Posting Date" <> 0D then
+            SalesInvoiceBuffer_PTT.SetRange("Posting Date", INSLSRPTHeader_PT."New Posting Date")
+        else
+            case INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" of
+                INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Document Date":
+                    SalesInvoiceBuffer_PTT.SetRange("Posting Date", INSLSRPTHeader_PT."Document Date (internal)");
+                INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Header)":
+                    SalesInvoiceBuffer_PTT.SetRange("Posting Date", INSLSRPTHeader_PT."Sales Period End (internal)");
+                INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)":
+                    SalesInvoiceBuffer_PTT.SetRange("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
+            end;
+        SalesInvoiceBuffer_PTT.SetRange("Invoice Disc. Code", INSLSRPTLine_PT."Invoice Disc. Code"); //HB AxS 26.06.14
+
+        if not SalesInvoiceBuffer_PTT.FindFirst() then begin
+            SalesInvoiceBuffer_PTT.Init();
+            SalesInvoiceBuffer_PTT."Document Type" := SalesInvoiceBuffer_PTT."Document Type"::Invoice;
+            SalesInvoiceBuffer_PTT."No." := Format(INSLSRPTLine_PT."Line No."); //Nur Fortlaufende Nummer notwendig
+            if INSLSRPTHeader_PT."Create Inv. per Sell-to Cust." then
+                SalesInvoiceBuffer_PTT."Sell-to Customer No." := INSLSRPTLine_PT."Sell-to Customer No."
+            else
+                SalesInvoiceBuffer_PTT."Sell-to Customer No." := INSLSRPTLine_PT."Bill-to Customer No.";
+
+            SalesInvoiceBuffer_PTT."Bill-to Customer No." := INSLSRPTLine_PT."Bill-to Customer No.";
+            //HB AxS 16.03.15...
+            if INSLSRPTHeader_PT."New Posting Date" <> 0D then
+                SalesInvoiceBuffer_PTT."Posting Date" := INSLSRPTHeader_PT."New Posting Date"
+            else
+                //...HB AxS 16.03.15
+                case INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" of
+                    INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Document Date":
+                        SalesInvoiceBuffer_PTT."Posting Date" := INSLSRPTHeader_PT."Document Date (internal)";
+                    INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Header)":
+                        SalesInvoiceBuffer_PTT."Posting Date" := INSLSRPTHeader_PT."Sales Period End (internal)";
+                    INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)":
+                        SalesInvoiceBuffer_PTT."Posting Date" := INSLSRPTLine_PT."Sales Period End (internal)";
+                end;
+            SalesInvoiceBuffer_PTT."Invoice Disc. Code" := INSLSRPTLine_PT."Invoice Disc. Code"; //HB AxS 26.06.14
+
+            SalesInvoiceBuffer_PTT.Insert();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure FillStatisticEntry(var INSLSRPTStatisticEntry_PT: Record "IN SLSRPT Statistic Entry"; INSLSRPTLine_PT: Record "IN SLSRPT Line"; var NextEntryNo_P: Integer)
+    var
+        INSLSRPTHeader_LT: Record "IN SLSRPT Header";
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
+        GLSetup_LT: Record "General Ledger Setup";
+        EAN_LT: Record EAN;
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+    begin
+        INSLSRPTHeader_LT.Get(INSLSRPTLine_PT."Document No.");
+        GLSetup_LT.Get();
+
+        INSLSRPTStatisticEntry_PT.Init();
+        INSLSRPTStatisticEntry_PT."Entry No." := NextEntryNo_P;
+        NextEntryNo_P := NextEntryNo_P + 1;
+
+        INSLSRPTStatisticEntry_PT."Statistic Only" := INSLSRPTHeader_LT."SLSRPT Proccesing Type" = INSLSRPTHeader_LT."SLSRPT Proccesing Type"::"Statistic only";
+        INSLSRPTStatisticEntry_PT."Posting Date" := WorkDate();
+        INSLSRPTStatisticEntry_PT."IN SLSRPT Document No." := INSLSRPTLine_PT."Document No.";
+        INSLSRPTStatisticEntry_PT."IN SLSRPT Line No." := INSLSRPTLine_PT."Line No.";
+        INSLSRPTStatisticEntry_PT."IN SLSPRT Position No." := INSLSRPTLine_PT."Position No.";
+        INSLSRPTStatisticEntry_PT."Sales Period Beginning" := INSLSRPTLine_PT."Sales Period Beginning (int.)";
+        INSLSRPTStatisticEntry_PT."Sales Period End" := INSLSRPTLine_PT."Sales Period End (internal)";
+        INSLSRPTStatisticEntry_PT."Sales Quantity" := INSLSRPTLine_PT."Sales Quantity (internal)";
+        if INSLSRPTHeader_LT."Currency Code (internal)" <> '' then begin
+            INSLSRPTStatisticEntry_PT."Realized Sales Price (LCY)" :=
+              CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(INSLSRPTHeader_LT."Document Date (internal)",
+                                                          INSLSRPTHeader_LT."Currency Code (internal)",
+                                                          INSLSRPTLine_PT."Real. Gross Sales Price (int.)",
+                                                          CurrencyExchangeRate_LT.ExchangeRate(INSLSRPTHeader_LT."Document Date (internal)",
+                                                                                               INSLSRPTHeader_LT."Currency Code (internal)"));
+
+            INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" :=
+              CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(INSLSRPTHeader_LT."Document Date (internal)",
+                                                          INSLSRPTHeader_LT."Currency Code (internal)",
+                                                          INSLSRPTLine_PT."Original Sales Price (int.)",
+                                                          CurrencyExchangeRate_LT.ExchangeRate(INSLSRPTHeader_LT."Document Date (internal)",
+                                                                                               INSLSRPTHeader_LT."Currency Code (internal)"));
+        end else begin
+            INSLSRPTStatisticEntry_PT."Realized Sales Price (LCY)" := INSLSRPTLine_PT."Real. Gross Sales Price (int.)";
+            INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" := INSLSRPTLine_PT."Original Sales Price (int.)";
+        end;
+
+        if INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" <> 0 then
+            INSLSRPTStatisticEntry_PT."Discount Amount Gross (LCY)" :=
+                    Round((INSLSRPTLine_PT."Original Sales Price (int.)" - INSLSRPTLine_PT."Real. Gross Sales Price (int.)") *
+                           INSLSRPTLine_PT."Sales Quantity (internal)", GLSetup_LT."Amount Rounding Precision")
+        else
+            INSLSRPTStatisticEntry_PT."Discount Amount Gross (LCY)" := 0;
+
+        //HB AxS 17.10.14...
+        INSLSRPTStatisticEntry_PT."Currency Code" := INSLSRPTHeader_LT."Currency Code (internal)";
+        INSLSRPTStatisticEntry_PT."Currency Factor" := CurrencyExchangeRate_LT.ExchangeRate(INSLSRPTHeader_LT."Document Date (internal)",
+                                                                                            INSLSRPTHeader_LT."Currency Code (internal)");
+        INSLSRPTStatisticEntry_PT."Realized Sales Price" := INSLSRPTLine_PT."Real. Gross Sales Price (int.)";
+        INSLSRPTStatisticEntry_PT."Original Sales Price" := INSLSRPTLine_PT."Original Sales Price (int.)";
+
+        INSLSRPTStatisticEntry_PT."Amount Gross (LCY)" := Round(INSLSRPTStatisticEntry_PT."Realized Sales Price (LCY)" *
+                                   INSLSRPTLine_PT."Sales Quantity (internal)", GLSetup_LT."Amount Rounding Precision");
+
+        INSLSRPTStatisticEntry_PT.EAN := INSLSRPTLine_PT.EAN;
+        if EAN_LT.Get(INSLSRPTLine_PT.EAN) then begin
+            ItemVariant_LT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
+            Item_LT.Get(EAN_LT."Item No.");
+
+            INSLSRPTStatisticEntry_PT."Item No." := ItemVariant_LT."Item No.";
+            INSLSRPTStatisticEntry_PT."Variant Code" := ItemVariant_LT.Code;
+            INSLSRPTStatisticEntry_PT."Size Run" := ItemVariant_LT."Size Run";
+            INSLSRPTStatisticEntry_PT.Size := ItemVariant_LT.Size;
+            INSLSRPTStatisticEntry_PT.Colour := ItemVariant_LT.Colour;
+        end;
+
+        INSLSRPTStatisticEntry_PT."Sell-to Customer No." := INSLSRPTLine_PT."Sell-to Customer No.";
+        INSLSRPTStatisticEntry_PT."Bill-to Customer No." := INSLSRPTLine_PT."Bill-to Customer No.";
+    end;
+
+    [Scope('OnPrem')]
+    procedure InsertStatisticEntry(var INSLSRPTStatisticEntry_PT: Record "IN SLSRPT Statistic Entry")
+    var
+        INSLSRPTStatisticEntry_LT: Record "IN SLSRPT Statistic Entry";
+    begin
+        if INSLSRPTStatisticEntry_PT."Entry No." = 0 then begin
+            INSLSRPTStatisticEntry_LT.LockTable();
+            if INSLSRPTStatisticEntry_LT.FindLast() then
+                INSLSRPTStatisticEntry_PT."Entry No." := INSLSRPTStatisticEntry_LT."Entry No." + 1
+            else
+                INSLSRPTStatisticEntry_PT."Entry No." := 1;
+        end;
+
+        INSLSRPTStatisticEntry_PT.Insert();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT: Record "IN SLSRPT Header"; UpdateSalesReport_P: Boolean)
+    var
+        INSLSRPTHeader_LT: Record "IN SLSRPT Header";
+        INSLSRPTLine_LT: Record "IN SLSRPT Line";
+        INSLSRPTStatisticEntry_LT: Record "IN SLSRPT Statistic Entry";
+        NextEntryNo_L: Integer;
+    begin
+        if INSLSRPTHeader_PT."Has Error" or INSLSRPTHeader_PT."Document created" then
+            exit;
+
+        INSLSRPTLine_LT.Reset();
+        INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
+        if INSLSRPTLine_LT.FindSet(false, false) then begin
+            INSLSRPTStatisticEntry_LT.LockTable();
+            INSLSRPTStatisticEntry_LT.Reset();
+            if INSLSRPTStatisticEntry_LT.FindLast() then
+                NextEntryNo_L := INSLSRPTStatisticEntry_LT."Entry No." + 1
+            else
+                NextEntryNo_L := 1;
+            Clear(INSLSRPTStatisticEntry_LT);
+            repeat
+                FillStatisticEntry(INSLSRPTStatisticEntry_LT, INSLSRPTLine_LT, NextEntryNo_L);
+                InsertStatisticEntry(INSLSRPTStatisticEntry_LT);
+            until INSLSRPTLine_LT.Next() = 0;
+        end;
+
+        if UpdateSalesReport_P then begin
+            INSLSRPTHeader_LT.Get(INSLSRPTHeader_PT."No.");
+            INSLSRPTHeader_LT."Document created" := true;
+            INSLSRPTHeader_LT."Document Creation Date" := WorkDate();
+            INSLSRPTHeader_LT."Document Creation Time" := Time();
+            INSLSRPTHeader_LT.Modify();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetHideDialog(HideDialog_P: Boolean)
+    begin
+        HideDialog_G := HideDialog_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetIgnoreLine(var INSLSRPTLine_PT: Record "IN SLSRPT Line"; SetIgnore_P: Boolean)
+    var
+        INSLSRPTHeader_LT: Record "IN SLSRPT Header";
+    begin
+        if INSLSRPTLine_PT.FindSet(true, false) then
+            repeat
+                if INSLSRPTHeader_LT."No." <> INSLSRPTLine_PT."Document No." then begin
+                    INSLSRPTHeader_LT.Get(INSLSRPTLine_PT."Document No.");
+                    INSLSRPTHeader_LT.TestField("Document created", false);
+                end;
+                INSLSRPTLine_PT."Ignore Line" := SetIgnore_P;
+                INSLSRPTLine_PT.Modify();
+            until INSLSRPTLine_PT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateEAN(var INSLSRPTLine_PT: Record "IN SLSRPT Line")
+    var
+        EAN_LT: Record EAN;
+        INSLSRPTHeader_LT: Record "IN SLSRPT Header";
+    begin
+        if INSLSRPTLine_PT.FindSet() then begin
+            INSLSRPTHeader_LT.Get(INSLSRPTLine_PT."Document No.");
+            INSLSRPTHeader_LT.TestField("Document created", false);
+
+            if Page.RunModal(0, EAN_LT) = Action::LookupOK then
+                repeat
+                    INSLSRPTLine_PT.EAN := EAN_LT.Code;
+                    INSLSRPTLine_PT.Modify();
+                until INSLSRPTLine_PT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetNoUnitPrice(var INSLSRPTLine_PT: Record "IN SLSRPT Line"; SetNoUnitPrice_P: Boolean)
+    var
+        INSLSRPTHeader_LT: Record "IN SLSRPT Header";
+    begin
+        if INSLSRPTLine_PT.FindSet(true, false) then
+            repeat
+                if INSLSRPTHeader_LT."No." <> INSLSRPTLine_PT."Document No." then begin
+                    INSLSRPTHeader_LT.Get(INSLSRPTLine_PT."Document No.");
+                    INSLSRPTHeader_LT.TestField("Document created", false);
+                end;
+                INSLSRPTLine_PT."No Unit Price" := SetNoUnitPrice_P;
+                INSLSRPTLine_PT.Modify();
+            until INSLSRPTLine_PT.Next() = 0;
+    end;
+}
+

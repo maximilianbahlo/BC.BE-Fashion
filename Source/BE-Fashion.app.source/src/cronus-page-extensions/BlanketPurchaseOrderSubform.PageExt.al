@@ -1,0 +1,24 @@
+pageextension 5407691 "Blanket Purchase Order Sub Ext" extends "Blanket Purchase Order Subform"
+{
+    actions
+    {
+        addlast("F&unctions")
+        {
+            action("Matri&x Input")
+            {
+                Caption = 'Matri&x Input';
+                Description = 'FN';
+                Image = CalculateLines;
+                ShortCutKey = 'Alt+F7';
+
+                trigger OnAction()
+                var
+                    PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
+                begin
+                    // beterna CLI 07.08.19
+                    PurchaseLineFunctions_LC.MatrixOpenPrefacing_FN(Rec);
+                end;
+            }
+        }
+    }
+}

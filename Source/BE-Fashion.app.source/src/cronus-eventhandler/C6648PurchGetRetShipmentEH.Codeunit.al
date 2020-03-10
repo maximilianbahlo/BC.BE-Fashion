@@ -1,0 +1,20 @@
+codeunit 5407895 C_6648_PurchGetRetShipment_EH
+{
+    // beterna SKe 18.07.2019 - erstellt.
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 6648, 'OnRunOnAfterSetReturnShptLineFilters', '', false, false)]
+    local procedure OnRunOnAfterSetReturnShptLineFilters_FN(var ReturnShipmentLine: Record "Return Shipment Line"; PurchaseHeader: Record "Purchase Header")
+    var
+        PurchGetRetShipFunction_LC: Codeunit "Purch.-Get Ret. Ship. Function";
+    begin
+        // beterna SKe 18.07.2019
+        // FN-Währungsfeld filtern
+        PurchGetRetShipFunction_LC.SetFNFilters(ReturnShipmentLine, PurchaseHeader);
+    end;
+}
+

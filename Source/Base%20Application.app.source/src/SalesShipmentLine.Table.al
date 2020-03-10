@@ -636,6 +636,11 @@ table 111 "Sales Shipment Line"
             SalesInvHeader.Get(TempSalesLine."Document Type", TempSalesLine."Document No.");
 
         if SalesLine."Shipment No." <> "Document No." then begin
+            
+            // beterna SKe 03.01.2020 FN Event ... kann evtl. auch in OnBeforeInsertInvLineFromShptLineBeforeInsertTextLine
+            OnBeforeInitSalesLine_FN(Rec, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
+            // ... beterna SKe 03.01.2020
+           
             SalesLine.Init;
             SalesLine."Line No." := NextLineNo;
             SalesLine."Document Type" := TempSalesLine."Document Type";
@@ -701,7 +706,10 @@ table 111 "Sales Shipment Line"
             SalesLine."Shipment Line No." := "Line No.";
             ClearSalesLineValues(SalesLine);
             if not ExtTextLine and (SalesLine.Type <> 0) then begin
-                SalesLine.Validate(Quantity, Quantity - "Quantity Invoiced");
+                IsHandled := false;
+                OnInsertInvLineFromShptLineOnBeforeValidateQuantity(Rec, SalesLine, IsHandled);
+                if not IsHandled then
+                    SalesLine.Validate(Quantity, Quantity - "Quantity Invoiced");
                 CalcBaseQuantities(SalesLine, "Quantity (Base)" / Quantity);
 
                 OnInsertInvLineFromShptLineOnAfterCalcQuantities(SalesLine, SalesOrderLine);
@@ -749,8 +757,12 @@ table 111 "Sales Shipment Line"
             SalesLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
             SalesLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
             SalesLine."Dimension Set ID" := "Dimension Set ID";
-            OnBeforeInsertInvLineFromShptLine(Rec, SalesLine, SalesOrderLine);
-            SalesLine.Insert;
+            // Fashion ..
+            IsHandled := false;
+            OnBeforeInsertInvLineFromShptLine(Rec, SalesLine, SalesOrderLine, IsHandled); // FN param IsHandled
+            if not IsHandled then 
+                SalesLine.Insert;
+            // .. Fashion
             OnAfterInsertInvLineFromShptLine(SalesLine, SalesOrderLine, NextLineNo, Rec);
 
             ItemTrackingMgt.CopyHandledItemTrkgToInvLine(SalesOrderLine, SalesLine);
@@ -1013,8 +1025,9 @@ table 111 "Sales Shipment Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertInvLineFromShptLine(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line")
+    local procedure OnBeforeInsertInvLineFromShptLine(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
+        // beterna SKe 03.01.2020 FN param IsHandled
     end;
 
     [IntegrationEvent(false, false)]
@@ -1039,6 +1052,17 @@ table 111 "Sales Shipment Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertInvLineFromShptLineOnAfterUpdatePrepaymentsAmounts(var SalesLine: Record "Sales Line"; var SalesOrderLine: Record "Sales Line"; var SalesShipmentLine: Record "Sales Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitSalesLine_FN(var SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
+    begin
+        // beterna SKe 03.01.2020 FN Event
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertInvLineFromShptLineOnBeforeValidateQuantity(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 }

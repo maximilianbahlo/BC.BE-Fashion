@@ -1,0 +1,57 @@
+table 5079499 "Country Size Translation"
+{
+    Caption = 'Sizes (Country) Assigned';
+
+    fields
+    {
+        field(1; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run';
+            NotBlank = true;
+            TableRelation = "Size Runs Total";
+        }
+        field(2; Size; Code[10])
+        {
+            Caption = 'Size';
+            NotBlank = true;
+            TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+        }
+        field(3; "Country Code"; Code[10])
+        {
+            Caption = 'Country Code';
+            NotBlank = true;
+            TableRelation = "Country/Region".Code WHERE("Reference Size" = CONST(true));
+        }
+        field(4; "Reference Size"; Code[10])
+        {
+            Caption = 'Reference Size';
+        }
+        field(5; Description; Text[50])
+        {
+            Caption = 'Description';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Size Run", Size, "Country Code")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Country Code")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'You cannot rename a %1.', Comment = '%1';
+    begin
+        Error(RenameNotAllowedErr, TableCaption());
+    end;
+}
+

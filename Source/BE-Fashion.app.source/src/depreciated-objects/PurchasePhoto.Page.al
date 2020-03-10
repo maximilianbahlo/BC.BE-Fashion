@@ -1,0 +1,258 @@
+page 5079337 "Purchase Photo"
+{
+    Caption = 'Purchase Photo';
+    PageType = Card;
+
+    layout
+    {
+        area(content)
+        {
+            label(Control1117300000)
+            {
+                CaptionClass = Format(Comments_G);
+                Editable = false;
+                ShowCaption = false;
+                Style = Strong;
+                StyleExpr = TRUE;
+            }
+            label(Control1117300003)
+            {
+                // CaptionClass = Format(StatusComments_G);
+                Editable = false;
+                ShowCaption = false;
+            }
+            field("Time Var"; TimeVar_G)
+            {
+                Editable = false;
+                ShowCaption = false;
+            }
+            field("Progress Var"; ProgressVar_G)
+            {
+                ExtendedDatatype = Ratio;
+                ShowCaption = false;
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnOpenPage()
+    var
+        PhotoForItemLbl: Label 'Photo for Item %1.';
+    // DeletePhotoInTempFolderErr: Label 'You have to delete the fotos in the temp-folder.';
+    // DeletePhotosQst: Label 'There are photos on the camera. They need to be deleted. Delete them?';
+    begin
+        UserSetup_GT.Get(UserId());
+        UserSetup_GT.TestField("Photo Camera Path");
+        PDMSetup_GT.Get();
+        PDMSetup_GT.TestField("Photo Path");
+
+        FileTab_GT.Reset();
+        FileTab_GT.SetRange(Path, 'c:\');
+        FileTab_GT.Find('-');
+
+        /* USC...
+        IF PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") THEN BEGIN
+          FileTab_GT.SETRANGE(Path,PDMSetup_GT."Temp Photo Path");
+          FileTab_GT.SETRANGE("Is a file",TRUE);
+          FileTab_GT.SETFILTER(Name,'%1|%2','@*.jpg','@*.jpeg');
+          IF FileTab_GT.FIND('-') THEN BEGIN
+            IF CONFIRM(DeletePhotosQst,FALSE) THEN
+              REPEAT
+                ERASE(FileTab_GT.Path + FileTab_GT.Name);
+              UNTIL FileTab_GT.Next() = 0
+            ELSE
+              ERROR(DeletePhotoInTempFolderErr);
+          END;
+        END;
+        */
+
+        if (ItemNo_G <> '') then
+            Comments_G := StrSubstNo(PhotoForItemLbl, ItemNo_G)
+        else
+            Comments_G := StrSubstNo(PhotoForItemLbl, VendItemNo_G);
+
+        TimeVar_G := WaitingLbl + ' 00:00:00';
+        StartTime_G := Time();
+
+        SetCounter();
+
+    end;
+
+    var
+        UserSetup_GT: Record "User Setup";
+        PDMSetup_GT: Record "PDM Setup";
+        FileTab_GT: Record File;
+        ItemNo_G: Code[20];
+        VendItemNo_G: Code[30];
+        OrderNo_G: Code[20];
+        Comments_G: Text[50];
+        // StatusComments_G: Text[50];
+        TimeVar_G: Text[30];
+        StartTime_G: Time;
+        Cnt_G: Integer;
+        ProgressVar_G: Integer;
+        WaitingLbl: Label 'Waiting:';
+
+    [Scope('OnPrem')]
+    procedure ParamTransfer(ItemNo_P: Code[20]; VendorItemNo_P: Code[30]; OrderNo_P: Code[20])
+    begin
+        ItemNo_G := ItemNo_P;
+        VendItemNo_G := VendorItemNo_P;
+        OrderNo_G := OrderNo_P;
+    end;
+
+    local procedure UpdateWaiting(StartTime_P: Time; Time_P: Time): Text[30]
+    var
+        Sec_L: Integer;
+        Min_L: Integer;
+        Hour_L: Integer;
+        Int_L: Integer;
+    begin
+        Int_L := (Time_P - StartTime_P) div 1000;
+        Sec_L := Int_L mod 60;
+        Hour_L := Int_L div 3600;
+        Min_L := (Int_L div 60) - (Hour_L * 60);
+        exit(Format(Hour_L, 2, '<Integer,2><Filler Character,0>') + ':' +
+             Format(Min_L, 2, '<Integer,2><Filler Character,0>') + ':' +
+             Format(Sec_L, 2, '<Integer,2><Filler Character,0>'));
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetCounter()
+    var
+        FileTab_LT: Record File;
+        JPGFilter_L: Text[1024];
+        JPEGFilter_L: Text[1024];
+    begin
+        Cnt_G := 0;
+
+        FileTab_LT.Reset();
+        FileTab_LT.SetRange(Path, 'c:\');
+        FileTab_LT.Find('-');
+        FileTab_LT.SetRange(Path, PDMSetup_GT."Photo Path");
+        FileTab_LT.SetRange("Is a file", true);
+        if OrderNo_G <> '' then begin
+            JPGFilter_L := '@_' + VendItemNo_G + '_' + OrderNo_G + '_*.jpg';
+            JPEGFilter_L := '@_' + VendItemNo_G + '_' + OrderNo_G + '_*.jpeg';
+
+            FileTab_LT.SetFilter(Name, '%1|%2', JPGFilter_L, JPEGFilter_L);
+            if FileTab_LT.Find('+') then
+                case UpperCase(CopyStr(FileTab_LT.Name, StrLen(FileTab_LT.Name) - 3, 4)) of
+                    '.JPG':
+                        Evaluate(Cnt_G, CopyStr(FileTab_LT.Name, StrLen(FileTab_LT.Name) - 5, 2));
+                    'JPEG':
+                        Evaluate(Cnt_G, CopyStr(FileTab_LT.Name, StrLen(FileTab_LT.Name) - 6, 2));
+                end;
+        end else begin
+            JPGFilter_L := '@' + ItemNo_G + '___*.jpg';
+            JPEGFilter_L := '@' + ItemNo_G + '___*.jpeg';
+
+            FileTab_LT.SetFilter(Name, '%1|%2', JPGFilter_L, JPEGFilter_L);
+            if FileTab_LT.Find('+') then
+                case UpperCase(CopyStr(FileTab_LT.Name, StrLen(FileTab_LT.Name) - 3, 4)) of
+                    '.JPG':
+                        Evaluate(Cnt_G, CopyStr(FileTab_LT.Name, StrLen(FileTab_LT.Name) - 5, 2));
+                    'JPEG':
+                        Evaluate(Cnt_G, CopyStr(FileTab_LT.Name, StrLen(FileTab_LT.Name) - 6, 2));
+                end;
+        end;
+    end;
+
+    local procedure OnTimer()
+    var
+        // MaxC_L: Integer;
+        // CurrC_L: Integer;
+        CloseForm_L: Boolean;
+    // CamCurrNotAvailLbl: Label 'The camera is currently not available.';
+    // CamAvailableLbl: Label 'The camera is available.';
+    begin
+        TimeVar_G := WaitingLbl + ' ' + UpdateWaiting(StartTime_G, Time());
+        CurrPage.Update();
+
+        if CloseForm_L then
+            CurrPage.Close();
+
+        CloseForm_L := false;
+
+        FileTab_GT.Reset();
+        FileTab_GT.SetRange(Path, 'c:\');
+        FileTab_GT.Find('-');
+        /* USC...
+        IF PictureManagement_GC.CheckDir(UserSetup_GT."Photo Camera Path") THEN BEGIN
+          StatusComments_G := CamAvailableLbl;
+          FileTab_GT.SETRANGE(Path,UserSetup_GT."Photo Camera Path");
+          FileTab_GT.SETRANGE("Is a file",TRUE);
+          FileTab_GT.SETFILTER(Name,'%1|%2','@*.jpg','@*.jpeg');
+          IF FileTab_GT.FIND('-') THEN BEGIN
+            MaxC_L := FileTab_GT.COUNT;
+            CurrC_L := 0;
+            REPEAT
+              CurrC_L += 1;
+              ProgressVar_G := ROUND(10000 / MaxC_L * CurrC_L,1);
+              SetCounter();
+              Cnt_G += 1;
+        
+              IF PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") THEN BEGIN
+                RENAME(FileTab_GT.Path + FileTab_GT.Name,PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name);
+                CASE PictureManagement_GC.ConfirmPicture(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name) OF
+                  1:
+                    RENAME(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name,PDMSetup_GT."Photo Path" + ItemNo_G + '_' +
+        VendItemNo_G + '_' +
+                           OrderNo_G + '_' + FORMAT(Cnt_G,2,'<Integer,2><Filler Character,0>') + '.jpg');
+                  0:
+                    ERASE(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name);
+                  99:
+                    BEGIN
+                      COMMIT;
+                      CurrPage.CLOSE;
+                      SLEEP(2000);
+                    END;
+                END;
+              END ELSE BEGIN
+                CASE PictureManagement_GC.ConfirmPicture(FileTab_GT.Path + FileTab_GT.Name) OF
+                  1:
+                    RENAME(FileTab_GT.Path + FileTab_GT.Name,PDMSetup_GT."Photo Path" + ItemNo_G + '_' + VendItemNo_G + '_' +
+                           OrderNo_G + '_' + FORMAT(Cnt_G,2,'<Integer,2><Filler Character,0>') + '.jpg');
+                  0:
+                    ERASE(FileTab_GT.Path + FileTab_GT.Name);
+                  99:
+                    BEGIN
+                      COMMIT;
+                      CurrPage.CLOSE;
+                      SLEEP(2000);
+                    END;
+                END;
+              END;
+            UNTIL (FileTab_GT.Next() = 0) OR CloseForm_L;
+            StatusComments_G := CamAvailableLbl;
+          END ELSE BEGIN
+            FileTab_GT.SETRANGE("Is a file");
+            FileTab_GT.SETRANGE(Name);
+            IF NOT FileTab_GT.FIND('-') THEN
+              StatusComments_G := CamCurrNotAvailLbl
+            ELSE
+              StatusComments_G := CamAvailableLbl;
+          END;
+        END ELSE
+          StatusComments_G := CamCurrNotAvailLbl;
+        */
+
+        ProgressVar_G := 0;
+
+    end;
+}
+

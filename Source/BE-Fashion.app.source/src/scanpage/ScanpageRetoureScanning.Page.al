@@ -1,0 +1,1193 @@
+page 5407510 "Scanpage Retoure Scanning"
+{
+    // beterna MTH 07.03.17 Anp. Caption + AddIn
+    // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
+
+    Caption = 'Scanpage Retoure Scanning';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = Card;
+    PromotedActionCategories = 'New,Process,Report,Package,Warehouse Shipment';
+
+    layout
+    {
+        area(content)
+        {
+            group("Scan Value")
+            {
+                Caption = 'Scan Value';
+                field(Input; Input_G)
+                {
+                    Caption = 'Input';
+
+                    trigger OnValidate()
+                    begin
+                        EvaluateInput();
+                    end;
+                }
+                field(Multiplier_N; Multiplier_G)
+                {
+                    Caption = 'No.';
+                    Visible = MultiplierEditable_G;
+
+                    trigger OnValidate()
+                    var
+                        FactorHasToBe1Msg: Label 'Factor must be at least 1.';
+                        NegativesNotAllowedMsg: Label 'Negatives not allowed.\ To remove, you must use the return function.';
+                    begin
+                        if Multiplier_G = 0 then begin
+                            Message(FactorHasToBe1Msg);
+                            Multiplier_G := 1;
+                        end else
+                            if Multiplier_G < 0 then begin
+                                Message(NegativesNotAllowedMsg);
+                                Multiplier_G := 1;
+                            end;
+                    end;
+                }
+                field("Error Msg"; ErrorMsg_G)
+                {
+                    Caption = 'Error Msg.';
+                    Editable = false;
+                    Style = Unfavorable;
+                    StyleExpr = TRUE;
+                }
+                field(Hint; Hint_G)
+                {
+                    Caption = 'Hint';
+                    Editable = false;
+                }
+            }
+            group(InfoFrame)
+            {
+                Caption = 'Information';
+                group("Shipment Informations")
+                {
+                    Caption = 'Shipment Informations';
+                    field("Whse. Shipment No."; WarehouseShipmentHeader_GT."No.")
+                    {
+                        Caption = 'Whs. Shipment No.';
+                        Editable = false;
+                    }
+                    field("Shipping Agent Code"; WarehouseShipmentHeader_GT."Shipping Agent Code")
+                    {
+                        Caption = 'Shipment Agent';
+                        Editable = false;
+                    }
+                    field("Customer No."; Customer_GT."No.")
+                    {
+                        Caption = 'Customer No.';
+                        Editable = false;
+                    }
+                    field("Customer_GT.Name"; Customer_GT.Name)
+                    {
+                        Caption = 'Customer Name';
+                        Editable = false;
+                    }
+                    field("Qty. Total To Pack"; QtyTotalToPack_G)
+                    {
+                        BlankZero = true;
+                        Caption = 'Total Whs. Ship. to pick';
+                        DecimalPlaces = 0 : 2;
+                        Editable = false;
+                        Style = Unfavorable;
+                        StyleExpr = TRUE;
+                    }
+                    field("Total Qty."; GetTextQtyRemOfTotal())
+                    {
+                        Caption = 'Qty. packed / Total Qty.';
+                        Editable = false;
+                    }
+                    field("Package Count"; PackageCount_G)
+                    {
+                        BlankZero = true;
+                        Caption = 'Package Count';
+                        Editable = false;
+                    }
+                }
+                group("Package Informations")
+                {
+                    Caption = 'Package Informations';
+                    field("ShippingUnit_GT.Code"; ShippingUnit_GT.Code)
+                    {
+                        Caption = 'Package Type';
+                        Editable = false;
+                    }
+                    field("ShippingUnit_GT.Description"; ShippingUnit_GT.Description)
+                    {
+                        Caption = 'Package Type Descr.';
+                        Editable = false;
+                    }
+                    field("Package No."; PackageHeader_GT."No.")
+                    {
+                        Caption = 'Package No.';
+                        Editable = false;
+                    }
+                    field(Weight; PackageHeader_GT.Weight)
+                    {
+                        BlankZero = true;
+                        Caption = 'Package Weight';
+                        DecimalPlaces = 0 : 2;
+                        Editable = false;
+                    }
+                    field("PackageHeader_GT.Quantity"; PackageHeader_GT.Quantity)
+                    {
+                        BlankZero = true;
+                        Caption = 'Items in Package';
+                        DecimalPlaces = 0 : 2;
+                        Editable = false;
+                    }
+                }
+                group("Item Informations")
+                {
+                    Caption = 'Item Informations';
+                    field("Item No. 2"; Item_GT."No. 2")
+                    {
+                        Caption = 'Item No.';
+                        Editable = false;
+                    }
+                    field("Item_GT.Description"; Item_GT.Description)
+                    {
+                        Caption = 'Description';
+                        Editable = false;
+                    }
+                    field("Colour_GT.Code"; Colour_GT.Code)
+                    {
+                        Caption = 'Colour Code';
+                        Editable = false;
+                    }
+                    field("Colour_GT.Description"; Colour_GT.Description)
+                    {
+                        Caption = 'Farbbeschreibung';
+                        Editable = false;
+                    }
+                    field("Size_GT.Code"; Size_GT.Code)
+                    {
+                        Caption = 'Größe';
+                        Editable = false;
+                    }
+                    field(Total; GetTextEanQtyRemOfTotal())
+                    {
+                        Caption = 'Actual No. / Total';
+                        Editable = false;
+                        Style = Unfavorable;
+                        StyleExpr = TRUE;
+                    }
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            group("&Shipment")
+            {
+                Caption = '&Shipment';
+                Image = Shipment;
+                action("Main Scanpage")
+                {
+                    Caption = 'Main Scanpage';
+                    Image = BarCode;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        MainScanpage_LP: Page "Scanpage Control Scanning";
+                    begin
+                        MainScanpage_LP.SetParameter(WarehouseShipmentHeader_GT."No.", PackageHeader_GT."No.");
+                        MainScanpage_LP.Run();
+                    end;
+                }
+                action("Choose Package manually")
+                {
+                    Caption = 'Choose Package manually';
+                    Image = CopyItem;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    begin
+                        PackageLookUp('');
+                    end;
+                }
+                action("Paket &löschen")
+                {
+                    Caption = 'Paket &löschen';
+                    Image = Delete;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    begin
+                        DeletePackage();
+                    end;
+                }
+                action("Open Whse. Shipment for posting")
+                {
+                    Caption = 'Open Whse. Shipment for posting';
+                    Enabled = false;
+                    Image = PostedShipment;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    begin
+                        OpenShipmentForPosting();
+                    end;
+                }
+                action("P&ost Shipment")
+                {
+                    Caption = 'P&ost Shipment';
+                    Ellipsis = true;
+                    Image = PostPrint;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    ShortCutKey = 'F9';
+
+                    trigger OnAction()
+                    begin
+                        DirectShipmentPosting();
+                    end;
+                }
+            }
+        }
+        area(reporting)
+        {
+            group(Statistics)
+            {
+                Caption = 'Statistics';
+                Image = Shipment;
+                action(PStatistic_N)
+                {
+                    Caption = '&Pack. Statistic';
+                    Image = Statistics;
+                    Promoted = true;
+                    PromotedCategory = "Report";
+                    PromotedIsBig = true;
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        ScanformPackStatistic_GF: Page "Scanpage Pack. Statistic";
+                    begin
+                        Clear(ScanformPackStatistic_GF);
+                        ScanformPackStatistic_GF.SetPackage(PackageHeader_GT."No.");
+                        ScanformPackStatistic_GF.CalculateValues();
+                        ScanformPackStatistic_GF.Run();  //MODAL;
+                    end;
+                }
+                action("&Details")
+                {
+                    Caption = '&Details';
+                    Image = Statistics;
+                    Promoted = true;
+                    PromotedCategory = "Report";
+                    PromotedIsBig = true;
+                    ShortCutKey = 'F6';
+
+                    trigger OnAction()
+                    var
+                        ScanformPackStatisticDet_LF: Page "Scanpage Pack. Statistic Det.";
+                    begin
+                        ScanformPackStatisticDet_LF.SetPackageHeader(PackageHeader_GT);
+                        ScanformPackStatisticDet_LF.CreateLines(PackageHeader_GT);
+                        ScanformPackStatisticDet_LF.RunModal();
+                    end;
+                }
+                action(Statistic_N)
+                {
+                    Caption = '&WS Statistic';
+                    Image = Statistics;
+                    Promoted = true;
+                    PromotedCategory = "Report";
+                    PromotedIsBig = true;
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        ScanformStatistic_GF: Page "Scanpage WS Statistic";
+                    begin
+                        Clear(ScanformStatistic_GF);
+                        ScanformStatistic_GF.SetWhsShipNo(WarehouseShipmentHeader_GT);
+                        ScanformStatistic_GF.CalculateValues();
+                        ScanformStatistic_GF.Run();  //MODAL;
+                    end;
+                }
+                action("Shipemtn &Details")
+                {
+                    Caption = 'Shipemtn &Details';
+                    Image = Statistics;
+                    Promoted = true;
+                    PromotedCategory = "Report";
+                    PromotedIsBig = true;
+                    ShortCutKey = 'F7';
+
+                    trigger OnAction()
+                    var
+                        ScanformStatisticDetails_LF: Page "Scanpage WS Statistic Details";
+                    begin
+                        ScanformStatisticDetails_LF.SetWhseShipmentHeader(WarehouseShipmentHeader_GT);
+                        ScanformStatisticDetails_LF.RunModal();
+                    end;
+                }
+            }
+        }
+    }
+
+    trigger OnOpenPage()
+    begin
+        BEWarehouseSetup_GT.Get();
+        BEWarehouseSetup_GT.TestField("Scan Code Weight");
+
+        if not UserSetup_GT.Get(UserId()) then
+            Clear(UserSetup_GT);
+        MultiplierEditable_G := false;
+        Multiplier_G := 1;
+
+        if OpenShipment_G <> '' then begin
+            Input_G := OpenShipment_G;
+            EvaluateInput();
+        end;
+        if OpenPackage_G <> '' then
+            PackageLookUp(OpenPackage_G);
+        OpenShipment_G := '';
+        OpenPackage_G := '';
+    end;
+
+    var
+        UserSetup_GT: Record "User Setup";
+        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
+        PackageHeader_GT: Record "Package Header";
+        ShippingUnit_GT: Record "Shipping Unit";
+        EAN_GT: Record EAN;
+        Customer_GT: Record Customer;
+        Item_GT: Record Item;
+        Size_GT: Record "Sizes Total";
+        Colour_GT: Record Colour;
+        BEWarehouseSetup_GT: Record "BE.Warehouse Setup";
+        QtyTotalToPack_G: Decimal;
+        QtyTotal_G: Decimal;
+        QtyTotalPacked_G: Decimal;
+        QtyEanPacked_G: Decimal;
+        QtyEanTotal_G: Decimal;
+        PackageCount_G: Integer;
+        Multiplier_G: Integer;
+        OpenShipment_G: Code[20];
+        OpenPackage_G: Code[20];
+        Input_G: Text;
+        ErrorMsg_G: Text;
+        Hint_G: Text;
+        [InDataSet]
+        MultiplierEditable_G: Boolean;
+        ModeWeight_G: Boolean;
+        ScanFirstWhseShipmOrPackHeaderErr: Label 'Scan at first a Whse. Shipment or Package Header.';
+        NoPackageSelectedErr: Label 'No package selected';
+        WeightExpectedTxt: Label 'Weight expected';
+        ChosenPackageManuallyTxt: Label 'Chosen package %1 manually', Comment = '%1';
+        PackageHasNoPackageTypeTxt: Label 'Package %1 has no package type', Comment = '%1';
+        NoPackagesAvailForShipmTxt: Label 'No packages available for Shipment %1', Comment = '%1';
+        PackageTypeDoesNotExistTxt: Label 'Package type %1 does not exist', Comment = '%1';
+        DeletePackageQst: Label 'Do you want to delete the package %1?', Comment = '%1';
+        FieldNotEnteredTxt: Label 'Field %1 in %2 %3 is not entered.', Comment = '%1 %2 %3';
+
+    [Scope('OnPrem')]
+    procedure SetError(ErrorMsg_P: Text)
+    begin
+        ErrorMsg_G := ErrorMsg_P;
+        if Confirm(ErrorMsg_G, true) then;
+    end;
+
+    local procedure UpdateQuantities()
+    var
+        PackageLine_LT: Record "Package Line";
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        PackageHeader_LT: Record "Package Header";
+    begin
+        QtyEanPacked_G := 0;
+        QtyEanTotal_G := 0;
+        QtyTotalPacked_G := 0;
+        QtyTotalToPack_G := 0;
+        QtyTotal_G := 0;
+
+        if WarehouseShipmentHeader_GT."No." <> '' then begin
+            WarehouseShipmentHeader_GT.CalcFields("Total Quantity Outstanding");
+            QtyTotal_G := WarehouseShipmentHeader_GT."Total Quantity Outstanding";
+
+            PackageLine_LT.Reset();
+            PackageLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
+            PackageLine_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
+            PackageLine_LT.CalcSums(Quantity);
+
+            QtyTotalPacked_G := PackageLine_LT.Quantity;
+            QtyTotalToPack_G := WarehouseShipmentHeader_GT."Total Quantity Outstanding" - QtyTotalPacked_G;
+
+            PackageHeader_LT.SetCurrentKey("Shipment No.");
+            PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
+            PackageCount_G := PackageHeader_LT.Count();
+        end;
+
+        if EAN_GT.Code <> '' then begin
+            WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
+            WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
+            WarehouseShipmentLine_LT.SetRange("Item No.", EAN_GT."Item No.");
+            WarehouseShipmentLine_LT.SetRange("Variant Code", EAN_GT."Variant Code");
+            if WarehouseShipmentLine_LT.FindSet() then
+                repeat
+                    WarehouseShipmentLine_LT.CalcFields("Quantity in Package");
+                    QtyEanPacked_G += WarehouseShipmentLine_LT."Quantity in Package";
+                    QtyEanTotal_G += WarehouseShipmentLine_LT."Qty. Outstanding";
+                until WarehouseShipmentLine_LT.Next() = 0;
+        end;
+
+        if PackageHeader_GT."No." <> '' then
+            PackageHeader_GT.CalcFields(Quantity);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetCustomer()
+    var
+        LogisticMgt_LC: Codeunit "General Scan Mgt.";
+        CustNo_L: Code[20];
+        CustFromCompany_L: Text[30];
+    begin
+        LogisticMgt_LC.GetCustNoForWhsShip(WarehouseShipmentHeader_GT, CustNo_L, CustFromCompany_L);
+        Clear(Customer_GT);
+        Customer_GT.ChangeCompany(CustFromCompany_L);
+        if not Customer_GT.Get(CustNo_L) then
+            Clear(Customer_GT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetItem(ItemNo_P: Code[20]): Boolean
+    var
+        ItemNotFoundTxt: Label 'Item %1 not found', Comment = '%1';
+    begin
+        if not Item_GT.Get(ItemNo_P) then begin
+            SetError(StrSubstNo(ItemNotFoundTxt, ItemNo_P));
+            ClearValues(2);
+            exit(false);
+        end;
+        // if Multiplier_G > 1 then begin
+        //     /*Später vll.
+        //     IF NOT Item_GT."Whs. Shipm. Scanfactor allowed" THEN BEGIN
+        //       SetError(STRSUBSTNO(Text036,ItemNo_P));
+        //       ClearValues(2);
+        //       EXIT(FALSE);
+        //     END;
+        //     */
+        // end;
+
+        exit(true);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetColour(Colour_P: Code[20]): Boolean
+    var
+        ColourNotFoundTxt: Label 'Colour %1 not found', Comment = '%1';
+    begin
+        if not Colour_GT.Get(Colour_P) then begin
+            SetError(StrSubstNo(ColourNotFoundTxt, Colour_P));
+            ClearValues(2);
+            exit(false);
+        end else
+            exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetSize(Size_P: Code[20]): Boolean
+    var
+        SizeNotFoundTxt: Label 'Size %1 not found', Comment = '%1';
+    begin
+        if not Size_GT.Get(Size_P) then begin
+            SetError(StrSubstNo(SizeNotFoundTxt, Size_P));
+            ClearValues(2);
+            exit(false);
+        end else
+            exit(true);
+    end;
+
+    local procedure ClearValues(Step_P: Integer)
+    var
+        InvalidValueTxt: Label 'Invalid Value.';
+    begin
+        case Step_P of
+            0: // alles
+                begin
+                    Clear(WarehouseShipmentHeader_GT);
+                    Clear(Customer_GT);
+                    Clear(ShippingUnit_GT);
+                    Clear(PackageHeader_GT);
+                    Clear(Item_GT);
+                    Clear(Colour_GT);
+                    Clear(Size_GT);
+                    Clear(EAN_GT);
+                    //Multiplier_G := 1;
+                    ModeWeight_G := false;
+                    QtyEanPacked_G := 0;
+                    QtyTotalPacked_G := 0;
+                    QtyTotalToPack_G := 0;
+                    QtyTotal_G := 0;
+                end;
+            1: // Wareneingang
+                begin
+                    Clear(PackageHeader_GT);
+                    Clear(ShippingUnit_GT);
+                    Clear(Item_GT);
+                    Clear(Colour_GT);
+                    Clear(Size_GT);
+                    Clear(EAN_GT);
+                    //Multiplier_G := 1;
+                    ModeWeight_G := false;
+                end;
+            2: // Paketkopf
+                begin
+                    Clear(EAN_GT);
+                    Clear(Item_GT);
+                    Clear(Colour_GT);
+                    Clear(Size_GT);
+                    //Multiplier_G := 1;
+                    ModeWeight_G := false;
+                    QtyEanPacked_G := 0;
+                    QtyEanTotal_G := 0;
+                end;
+            3: // EAN oder Gewicht-Barcode
+                //Multiplier_G := 1;
+                if ModeWeight_G then
+                    Hint_G := WeightExpectedTxt;
+            4: // Gewichtseingabe
+                begin
+                    Clear(ShippingUnit_GT);
+                    Clear(PackageHeader_GT);
+                    Clear(EAN_GT);
+                    Clear(Item_GT);
+                    Clear(Colour_GT);
+                    Clear(Size_GT);
+                    //Multiplier_G := 1;
+                    ModeWeight_G := false;
+                    QtyEanPacked_G := 0;
+                    QtyEanTotal_G := 0;
+                end;
+            5: // ungültiger Wert
+                SetError(InvalidValueTxt);
+        end;
+        Input_G := '';
+    end;
+
+    local procedure CheckWhseShipQty(var WhseShipHeader_PT: Record "Warehouse Shipment Header"; CancelQty_P: Integer): Boolean
+    var
+        QtyForShipmExceededTxt: Label 'Qty. for Shipment %1 exceeded.', Comment = '%1';
+    begin
+        WhseShipHeader_PT.CalcFields("Quantity in Package");
+        if (WhseShipHeader_PT."Quantity in Package" - CancelQty_P) < 0 then
+            SetError(StrSubstNo(QtyForShipmExceededTxt, WhseShipHeader_PT."No."));
+        exit((WhseShipHeader_PT."Quantity in Package" - CancelQty_P) >= 0);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"): Boolean
+    begin
+        // Adressprüfung
+        with WhseShipHeader_PT do begin
+            if "Ship-to Name" = '' then begin
+                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to Name"), TableCaption(), "No."));
+                exit(false);
+            end;
+            if "Ship-to Address" = '' then begin
+                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to Address"), TableCaption(), "No."));
+                exit(false);
+            end;
+            if "Ship-to City" = '' then begin
+                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to City"), TableCaption(), "No."));
+                exit(false);
+            end;
+            if "Ship-to Post Code" = '' then begin
+                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to Post Code"), TableCaption(), "No."));
+                exit(false);
+            end;
+            if "Ship-to Country/Region Code" = '' then begin
+                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to Country/Region Code"), TableCaption(), "No."));
+                exit(false);
+            end;
+
+            exit(true);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckWhseShipment(): Boolean
+    begin
+        if WarehouseShipmentHeader_GT."No." = '' then begin
+            SetError(ScanFirstWhseShipmOrPackHeaderErr);
+            exit(false);
+        end;
+        if not CheckWhseShipQty(WarehouseShipmentHeader_GT, 0) then
+            exit(false);
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckPackage(): Boolean
+    var
+        PackageDoesNotExistTxt: Label 'Package does not exist %1', Comment = '%1';
+    begin
+        if PackageHeader_GT."No." = '' then begin
+            SetError(NoPackageSelectedErr);
+            exit(false);
+        end;
+        if not PackageHeader_GT.Get(PackageHeader_GT."No.") then begin
+            SetError(StrSubstNo(PackageDoesNotExistTxt, PackageHeader_GT."No."));
+            ClearValues(1);
+            exit(false);
+        end else
+            PackageHeader_GT.CalcFields(Quantity);
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckWeight(Weight_P: Decimal): Boolean
+    var
+        WeightMustNotBeNegativeTxt: Label 'The weight must not be negative';
+        EnterWeightTxt: Label 'Enter the weight';
+    begin
+        if Weight_P < 0 then begin
+            SetError(WeightMustNotBeNegativeTxt);
+            exit(false);
+        end;
+        if Weight_P = 0 then begin
+            SetError(EnterWeightTxt);
+            exit(false);
+        end;
+        exit(true);
+    end;
+
+    local procedure CheckEanQty(EAN_PT: Record EAN; ReduceQty_P: Integer): Boolean
+    var
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        PackageLine_LT: Record "Package Line";
+        QtyPackage_L: Decimal;
+        QtyWhSpt_L: Decimal;
+        PackageQtyNegativeTxt: Label 'Package Qty negative %1 (EAN %2)', Comment = '%1 %2';
+        NoShipLineTxt: Label 'No Ship. Line for %1', Comment = '%1';
+        EanQtyNegativeForShipTxt: Label 'EAN-Qty for Shipment negative %1 (EAN %2)', Comment = '%1 %2';
+        EanNotInPackageTxt: Label 'EAN not in this package (EAN %1)', Comment = '%1';
+    begin
+        WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
+        WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
+        WarehouseShipmentLine_LT.SetRange("Item No.", EAN_PT."Item No.");
+        WarehouseShipmentLine_LT.SetRange("Variant Code", EAN_PT."Variant Code");
+        if WarehouseShipmentLine_LT.FindSet() then
+            repeat
+                WarehouseShipmentLine_LT.CalcFields("Quantity in Package");
+                QtyPackage_L += WarehouseShipmentLine_LT."Quantity in Package";
+                QtyWhSpt_L += WarehouseShipmentLine_LT."Qty. Outstanding";
+            until WarehouseShipmentLine_LT.Next() = 0
+        else begin
+            SetError(StrSubstNo(NoShipLineTxt, WarehouseShipmentLine_LT.GetFilters()));
+            exit(false);
+        end;
+
+        QtyEanPacked_G := QtyPackage_L;
+        QtyEanTotal_G := QtyWhSpt_L;
+
+        QtyPackage_L -= ReduceQty_P;                                 // zunächst prüfen ob EAN insgesamt negagtiv wird
+        if QtyPackage_L < 0 then begin
+            SetError(StrSubstNo(EanQtyNegativeForShipTxt, QtyPackage_L, EAN_PT.Code));
+            exit(QtyPackage_L >= 0);
+        end;
+
+        QtyPackage_L := 0;
+        PackageLine_LT.SetRange("Document No.", PackageHeader_GT."No.");
+        PackageLine_LT.SetRange("Item No.", EAN_PT."Item No.");
+        PackageLine_LT.SetRange("Variant Code", EAN_PT."Variant Code");
+        if PackageLine_LT.FindSet() then
+            repeat
+                QtyPackage_L += PackageLine_LT.Quantity;
+            until PackageLine_LT.Next() = 0
+        else begin
+            SetError(StrSubstNo(EanNotInPackageTxt, EAN_PT.Code));
+            exit(false);
+        end;
+
+        QtyPackage_L -= ReduceQty_P;                                 // dann prüfen ob EAN im Paket negagtiv wird
+        if QtyPackage_L < 0 then
+            SetError(StrSubstNo(PackageQtyNegativeTxt, QtyPackage_L, EAN_PT.Code));
+
+        exit(QtyPackage_L >= 0);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckStep(Step_P: Integer; Input_P: Text): Boolean
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        PackageHeader_LT: Record "Package Header";
+        ShippingUnit_LT: Record "Shipping Unit";
+    begin
+        case Step_P of
+            //BEDAV bf LT 10.08.15...
+            0:  //Paket
+                PackageHeader_LT.Get(Input_P);
+            //...BEDAV bf LT 10.08.15
+            1: // Warenausgang
+                begin
+                    WarehouseShipmentHeader_LT.Get(Input_P);
+                    if not CheckWhseShipAddr(WarehouseShipmentHeader_LT) then
+                        exit(false);
+                    if not CheckWhseShipQty(WarehouseShipmentHeader_LT, 0) then
+                        exit(false);
+                end;
+            2: // Paketkopf
+                begin
+                    PackageHeader_LT.Get(Input_P);
+                    if PackageHeader_LT."Shipping Unit" = '' then begin
+                        SetError(StrSubstNo(PackageHasNoPackageTypeTxt, PackageHeader_LT."No."));
+                        exit(false);
+                    end;
+                    if not ShippingUnit_LT.Get(PackageHeader_LT."Shipping Unit") then begin
+                        SetError(StrSubstNo(PackageTypeDoesNotExistTxt, PackageHeader_LT."Shipping Unit"));
+                        exit(false);
+                    end;
+                end;
+            3: // EAN
+                begin
+                    if not CheckWhseShipment() then
+                        exit(false);
+                    if not CheckPackage() then
+                        exit(false);
+                end;
+            4: // Gewicht
+                begin
+                    if not CheckWhseShipment() then
+                        exit(false);
+                    if not CheckPackage() then
+                        exit(false);
+                end;
+            else
+                exit(true);
+        end;
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ReducePackage()
+    var
+        PackageLine_LT: Record "Package Line";
+        LogisticMgt_LC: Codeunit "General Scan Mgt.";
+        PackageIsEmptyMsg: Label 'Now the package is empty.\Do you want to delete the package?';
+    begin
+        LogisticMgt_LC.ScannEANRetourePackage(PackageHeader_GT, EAN_GT.Code, Multiplier_G);
+
+        PackageLine_LT.SetRange("Document No.", PackageHeader_GT."No.");
+        if PackageLine_LT.IsEmpty() then
+            if Confirm(PackageIsEmptyMsg, false) then begin
+                PackageHeader_GT.Delete(true);
+                ClearValues(1);
+            end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeletePackage()
+    var
+        PackageLine_LT: Record "Package Line";
+        LogisticMgt_LC: Codeunit "General Scan Mgt.";
+    begin
+        if PackageHeader_GT."No." = '' then begin
+            SetError(NoPackageSelectedErr);
+            exit;
+        end;
+
+        if not Confirm(DeletePackageQst, false, PackageHeader_GT."No.") then
+            exit;
+
+        PackageLine_LT.SetRange("Document No.", PackageHeader_GT."No.");
+        if PackageLine_LT.FindSet() then
+            repeat
+                LogisticMgt_LC.ScannEANRetourePackage(PackageHeader_GT, PackageLine_LT."EAN-Code", PackageLine_LT.Quantity);
+            until PackageLine_LT.Next() = 0;
+
+        PackageHeader_GT.Delete(true);
+        ClearValues(1);
+    end;
+
+    [Scope('OnPrem')]
+    procedure EvaluateInput()
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        PackageHeader_LT: Record "Package Header";
+        EAN_LT: Record EAN;
+        Weight_L: Decimal;
+        WeigthSavedToPackageTxt: Label 'Weight %1 saved to package %2', Comment = '%1 %2';
+        ItemQtyCanceledTxt: Label 'Qty. %1 of item %2 canceled', Comment = '%1 %2';
+        PackageScannedTxt: Label 'Package %1 scanned', Comment = '%1';
+        WhseShipmScannedTxt: Label 'Whse. Ship. %1 scanned', Comment = '%1';
+        NoValidWeightTxt: Label 'No valid weight: %1', Comment = '%1';
+    begin
+        ErrorMsg_G := '';
+        Hint_G := '';
+        if Input_G = '' then
+            exit;
+
+        //BEDAV bf LT 10.08.15...
+        if StrLen(Input_G) <= MaxStrLen(PackageHeader_GT."No.") then
+            if PackageHeader_GT.Get(Input_G) then begin
+                PackageHeader_GT.CalcFields(Quantity);
+                WarehouseShipmentHeader_LT.Get(PackageHeader_GT."Shipment No.");
+                WarehouseShipmentHeader_LT.CalcFields("Shipping Agent Name");
+                WarehouseShipmentHeader_LT.CalcFields("Shipment Method Description");
+                if CheckStep(1, WarehouseShipmentHeader_LT."No.") then begin
+                    WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
+                    GetCustomer();
+                    UpdateQuantities();
+                    Hint_G := StrSubstNo(ChosenPackageManuallyTxt, PackageHeader_GT."No.");
+                    ShippingUnit_GT.Get(PackageHeader_GT."Shipping Unit");
+                    ClearValues(2);
+                end else
+                    ClearValues(0);
+                exit;
+            end;
+        //...BEDAV bf LT 10.08.15
+
+        if StrLen(Input_G) <= MaxStrLen(WarehouseShipmentHeader_LT."No.") then
+            if WarehouseShipmentHeader_LT.Get(Input_G) then begin                // Warenausgang
+                if CheckStep(1, Input_G) then begin
+                    WarehouseShipmentHeader_GT := WarehouseShipmentHeader_LT;
+                    GetCustomer();
+                    UpdateQuantities();
+                    ClearValues(1);
+                    Hint_G := StrSubstNo(WhseShipmScannedTxt, WarehouseShipmentHeader_GT."No.");
+                end else
+                    ClearValues(0);
+                exit;
+            end;
+
+        if StrLen(Input_G) <= MaxStrLen(PackageHeader_LT."No.") then
+            if PackageHeader_LT.Get(Input_G) then begin                           // Paketkopf
+                if CheckStep(2, Input_G) then begin
+                    PackageHeader_GT := PackageHeader_LT;
+                    ShippingUnit_GT.Get(PackageHeader_GT."Shipping Unit");
+                    if PackageHeader_GT."Shipment No." <> WarehouseShipmentHeader_GT."No." then
+                        if not CheckStep(1, PackageHeader_GT."Shipment No.") then begin
+                            ClearValues(1);
+                            exit;
+                        end else begin
+                            WarehouseShipmentHeader_GT.Get(PackageHeader_GT."Shipment No.");
+                            GetCustomer();
+                            UpdateQuantities();
+                        end;
+                    Hint_G := StrSubstNo(PackageScannedTxt, PackageHeader_GT."No.");
+                    ClearValues(2);
+                end else
+                    ClearValues(1);
+                exit;
+            end;
+
+        if StrLen(Input_G) <= MaxStrLen(BEWarehouseSetup_GT."Scan Code Weight") then
+            if Input_G = BEWarehouseSetup_GT."Scan Code Weight" then begin               // Modus Gewicht
+                if CheckStep(3, Input_G) then begin
+                    ModeWeight_G := true;
+                    Hint_G := WeightExpectedTxt;
+                    ClearValues(3);
+                    exit;
+                end else
+                    ClearValues(2);
+                exit;
+            end;
+
+        if StrLen(Input_G) <= MaxStrLen(EAN_LT.Code) then
+            if EAN_LT.Get(Input_G) then begin                                    // EAN
+                if CheckStep(3, Input_G) then begin
+                    if not GetItem(EAN_LT."Item No.") then begin
+                        ClearValues(2);
+                        exit;
+                    end;
+                    if not GetColour(EAN_LT."Vendor Colour") then begin
+                        ClearValues(2);
+                        exit;
+                    end;
+                    if not GetSize(EAN_LT.Size) then begin
+                        ClearValues(2);
+                        exit;
+                    end;
+                    if not CheckEanQty(EAN_LT, Multiplier_G) then begin
+                        ClearValues(2);
+                        exit;
+                    end;
+                    if not CheckWhseShipQty(WarehouseShipmentHeader_GT, Multiplier_G) then begin
+                        ClearValues(2);
+                        exit;
+                    end;
+                    EAN_GT := EAN_LT;
+                    ReducePackage();
+                    Hint_G := StrSubstNo(ItemQtyCanceledTxt, Multiplier_G, Item_GT."No.");
+                    UpdateQuantities();
+                    ClearValues(3);
+                end else
+                    ClearValues(2);
+                exit;
+            end;
+
+        if ModeWeight_G then
+            if Evaluate(Weight_L, Input_G) then begin                             // Gewicht
+                if CheckStep(4, Input_G) then begin
+                    if not CheckWeight(Weight_L) then begin
+                        ClearValues(3);
+                        exit;
+                    end;
+                    PackageHeader_GT.Validate(Weight, Weight_L);
+                    PackageHeader_GT.Modify();
+                    Commit();
+
+                    case Customer_GT."Package List" of
+                        Customer_GT."Package List"::Label:                              // auf Etikett
+                            begin
+                                PackageHeader_LT := PackageHeader_GT;
+                                PackageHeader_LT.SetRecFilter();
+                                Report.RunModal(Report::"Package Content Label", false, false, PackageHeader_LT);
+                            end;
+
+                        Customer_GT."Package List"::Document:                         //Auf Papier
+                            begin
+                                PackageHeader_LT := PackageHeader_GT;
+                                PackageHeader_LT.SetRecFilter();
+                                Report.RunModal(Report::"Package Contentlist", false, false, PackageHeader_LT);
+                            end;
+
+
+                        Customer_GT."Package List"::"Label and Document":
+                            begin
+                                PackageHeader_LT := PackageHeader_GT;
+                                PackageHeader_LT.SetRecFilter();
+                                Report.RunModal(Report::"Package Content Label", true, false, PackageHeader_LT);
+
+                                Clear(PackageHeader_LT);
+                                PackageHeader_LT := PackageHeader_GT;
+                                PackageHeader_LT.SetRecFilter();
+                                Report.RunModal(Report::"Package Contentlist", false, false, PackageHeader_LT);
+                            end;
+                    end;
+
+                    //Versandaukfleber (UPS etc.)
+                    PackageHeader_GT.PrintShippingAgentLabel(PackageHeader_GT, true);
+
+                    Hint_G := StrSubstNo(WeigthSavedToPackageTxt, Weight_L, PackageHeader_GT."No.");
+                    ClearValues(4);
+                end else
+                    ClearValues(3);
+                exit;
+            end else begin
+                SetError(StrSubstNo(NoValidWeightTxt, Input_G));
+                ClearValues(3);
+                exit;
+            end;
+
+        ClearValues(5);                                                        // ungültiger Wert
+    end;
+
+    [Scope('OnPrem')]
+    procedure PackageLookUp(OpenThisPackage_P: Code[20])
+    var
+        PackageHeader_LT: Record "Package Header";
+        PackageDoesNotExistTxt: Label 'Package %1 does not exist', Comment = '%1';
+        ManualPackageChoiceAbortedTxt: Label 'Manual Package Choice aborted';
+    begin
+        ErrorMsg_G := '';
+        Hint_G := '';
+        Input_G := '';
+
+        if WarehouseShipmentHeader_GT."No." = '' then begin
+            SetError(ScanFirstWhseShipmOrPackHeaderErr);
+            exit;
+        end;
+
+        PackageHeader_LT.SetCurrentKey("Shipment No.");
+        PackageHeader_LT.FilterGroup(10);
+        PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
+        PackageHeader_LT.FilterGroup(0);
+        if OpenThisPackage_P <> '' then
+            PackageHeader_LT.SetRange("No.", OpenThisPackage_P);
+        if PackageHeader_LT.IsEmpty() then begin
+            SetError(StrSubstNo(NoPackagesAvailForShipmTxt, WarehouseShipmentHeader_GT."No."));
+            ClearValues(1);
+            exit;
+        end;
+        if PackageHeader_LT.Count() > 1 then begin
+            if Page.RunModal(0, PackageHeader_LT) <> Action::LookupOK then begin
+                SetError(ManualPackageChoiceAbortedTxt);
+                ClearValues(1);
+                exit;
+            end;
+        end else
+            PackageHeader_LT.FindFirst();
+        if not PackageHeader_GT.Get(PackageHeader_LT."No.") then begin
+            SetError(StrSubstNo(PackageDoesNotExistTxt, PackageHeader_LT."No."));
+            ClearValues(1);
+            exit;
+        end;
+        if PackageHeader_GT."Shipping Unit" = '' then begin
+            SetError(StrSubstNo(PackageHasNoPackageTypeTxt, PackageHeader_GT."No."));
+            ClearValues(1);
+            exit;
+        end;
+        if not ShippingUnit_GT.Get(PackageHeader_GT."Shipping Unit") then begin
+            SetError(StrSubstNo(PackageTypeDoesNotExistTxt, PackageHeader_GT."Shipping Unit"));
+            ClearValues(1);
+            exit;
+        end;
+        if PackageHeader_GT."Shipment No." <> WarehouseShipmentHeader_GT."No." then
+            if not CheckStep(1, PackageHeader_GT."Shipment No.") then begin
+                ClearValues(1);
+                exit;
+            end else begin
+                WarehouseShipmentHeader_GT.Get(PackageHeader_GT."Shipment No.");
+                GetCustomer();
+            end;
+        UpdateQuantities();
+        Hint_G := StrSubstNo(ChosenPackageManuallyTxt, PackageHeader_GT."No.");
+        ClearValues(2);
+    end;
+
+    [Scope('OnPrem')]
+    procedure OpenShipmentForPosting()
+    begin
+        if WarehouseShipmentHeader_GT."No." <> '' then begin
+            if not CheckBeforePosting(false) then
+                exit;
+            Page.Run(Page::"Warehouse Shipment", WarehouseShipmentHeader_GT);
+        end else
+            SetError(ScanFirstWhseShipmOrPackHeaderErr);
+    end;
+
+    [Scope('OnPrem')]
+    procedure DirectShipmentPosting()
+    var
+        PackageHeader_LT: Record "Package Header";
+        WhseShptLine_LT: Record "Warehouse Shipment Line";
+        WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
+        WhsShipmentAdInform_LP: Page "Whs. Shipment Ad Inform.";
+        PackWithNoWeight_L: Integer;
+        PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
+    begin
+        if WarehouseShipmentHeader_GT."No." <> '' then begin
+            PackageHeader_LT.SetCurrentKey("Shipment No.");
+            PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
+            if not PackageHeader_LT.FindSet() then begin
+                SetError(StrSubstNo(NoPackagesAvailForShipmTxt, WarehouseShipmentHeader_GT."No."));
+                exit;
+            end;
+            repeat
+                if PackageHeader_LT.Weight = 0 then
+                    PackWithNoWeight_L += 1;
+            until PackageHeader_LT.Next() = 0;
+            if PackWithNoWeight_L > 0 then begin
+                SetError(StrSubstNo(PacketsWithoutWeightTxt, PackWithNoWeight_L));
+                exit;
+            end;
+            if not CheckBeforePosting(true) then
+                exit;
+
+            Clear(WhsShipmentAdInform_LP);
+            WhsShipmentAdInform_LP.SetWhsShipment(WarehouseShipmentHeader_GT);
+            WhsShipmentAdInform_LP.RunModal();
+
+            WhseShptLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
+            WhseShptLine_LT.FindSet();
+
+            Clear(WhsePostShipmentFN_LC);
+            WhsePostShipmentFN_LC.SetCreateInvoice_FN(true);
+            WhsePostShipmentFN_LC.SetPostingSettings(true);
+            WhsePostShipmentFN_LC.SetPrint(false);
+            WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
+            WhsePostShipmentFN_LC.GetResultMessage();
+
+            ClearValues(0);
+        end else
+            SetError(ScanFirstWhseShipmOrPackHeaderErr);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckBeforePosting(ShowError_P: Boolean): Boolean
+    var
+        PackageHeader_LT: Record "Package Header";
+        PackWithNoWeight_L: Integer;
+        PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
+        NoPackageScannedForWhseShipTxt: Label 'There was still no package scanned for Whse. Shipment %1.\ Do you want to continue?', Comment = '%1';
+        WhseShipNotFullyScannedTxt: Label 'The Whse. Shipment %1 has not been fully scanned.\\Remaining Qty.: %2\\Do you want to under deliver?', Comment = '%1 %2';
+    begin
+        UpdateQuantities();
+        if PackageCount_G = 0 then
+            if ShowError_P then begin
+                SetError(StrSubstNo(NoPackagesAvailForShipmTxt, WarehouseShipmentHeader_GT."No."));
+                exit(false);
+            end else
+                if not Confirm(NoPackageScannedForWhseShipTxt, false, WarehouseShipmentHeader_GT."No.") then
+                    exit(false);
+        if QtyTotalToPack_G > 0 then
+            /*
+            IF NOT UserSetup_LT.GET(UserId()) THEN BEGIN
+              SetError(STRSUBSTNO(Text002_L,USERID));
+              EXIT(FALSE);
+            END;
+            IF NOT UserSetup_LT."Allow Underdel. Shipment" THEN BEGIN
+              SetError(STRSUBSTNO(Text003_L,USERID));
+              EXIT(FALSE);
+            END;
+            */
+            if not Confirm(WhseShipNotFullyScannedTxt, false, WarehouseShipmentHeader_GT."No.", QtyTotalToPack_G) then
+                exit(false);
+
+        PackageHeader_LT.SetCurrentKey("Shipment No.");
+        PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
+        if PackageHeader_LT.FindSet() then
+            repeat
+                if PackageHeader_LT.Weight = 0 then
+                    PackWithNoWeight_L += 1;
+            until PackageHeader_LT.Next() = 0;
+        if PackWithNoWeight_L > 0 then
+            if ShowError_P then begin
+                SetError(StrSubstNo(PacketsWithoutWeightTxt, WarehouseShipmentHeader_GT."No."));
+                exit(false);
+            end else
+                if Confirm(DeletePackageQst, true, PackWithNoWeight_L) then
+                    exit(false);
+
+        exit(true);
+
+    end;
+
+    local procedure GetTextEanQtyRemOfTotal(): Text
+    var
+        QtyEANTxt: Label '%1 / %2', Comment = '%1 %2';
+    begin
+        if (QtyEanPacked_G + QtyEanTotal_G) = 0 then
+            exit('')
+        else
+            exit(StrSubstNo(QtyEANTxt, QtyEanPacked_G, QtyEanTotal_G));
+    end;
+
+    local procedure GetTextQtyRemOfTotal(): Text
+    var
+        QtyEANTxt: Label '%1 / %2', Comment = '%1 %2';
+    begin
+        if (QtyTotalPacked_G + QtyTotal_G) = 0 then
+            exit('')
+        else
+            exit(StrSubstNo(QtyEANTxt, QtyTotalPacked_G, QtyTotal_G));
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetParameter(OpenShipment_P: Code[20]; OpenPackage_P: Code[20])
+    begin
+        OpenShipment_G := OpenShipment_P;
+        OpenPackage_G := OpenPackage_P;
+    end;
+}
+

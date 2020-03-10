@@ -1,0 +1,323 @@
+table 5079231 "Job Queue Statistic"
+{
+    // BEDAV CLI 29.08.16 Fkt. JobQueueStatSetFields --> TODO von Merge
+
+    Caption = 'Job Queue Statistic';
+
+    fields
+    {
+        field(1; "Company Name"; Text[50])
+        {
+            Caption = 'Company Name';
+        }
+        field(101; "Entry Count 1"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(102; "Entry Count 2"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(103; "Entry Count 3"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(104; "Entry Count 4"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(105; "Entry Count 5"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(106; "Entry Count 6"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(107; "Entry Count 7"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(108; "Entry Count 8"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(109; "Entry Count 9"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(110; "Entry Count 10"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(111; "Entry Count 11"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(112; "Entry Count 12"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(113; "Entry Count 13"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(114; "Entry Count 14"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(115; "Entry Count 15"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(116; "Entry Count 16"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(117; "Entry Count 17"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(118; "Entry Count 18"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(119; "Entry Count 19"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(120; "Entry Count 20"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(201; "Error Count 1"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(202; "Error Count 2"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(203; "Error Count 3"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(204; "Error Count 4"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(205; "Error Count 5"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(206; "Error Count 6"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(207; "Error Count 7"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(208; "Error Count 8"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(209; "Error Count 9"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(210; "Error Count 10"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(211; "Error Count 11"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(212; "Error Count 12"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(213; "Error Count 13"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(214; "Error Count 14"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(215; "Error Count 15"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(216; "Error Count 16"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(217; "Error Count 17"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(218; "Error Count 18"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(219; "Error Count 19"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(220; "Error Count 20"; Integer)
+        {
+            BlankZero = true;
+        }
+        field(301; "Started 1"; Boolean)
+        {
+            Caption = 'Started';
+            Editable = false;
+        }
+        field(302; "Started 2"; Boolean)
+        {
+        }
+        field(303; "Started 3"; Boolean)
+        {
+        }
+        field(304; "Started 4"; Boolean)
+        {
+        }
+        field(305; "Started 5"; Boolean)
+        {
+        }
+        field(306; "Started 6"; Boolean)
+        {
+        }
+        field(307; "Started 7"; Boolean)
+        {
+        }
+        field(308; "Started 8"; Boolean)
+        {
+        }
+        field(309; "Started 9"; Boolean)
+        {
+        }
+        field(310; "Started 10"; Boolean)
+        {
+        }
+        field(311; "Started 11"; Boolean)
+        {
+        }
+        field(312; "Started 12"; Boolean)
+        {
+        }
+        field(313; "Started 13"; Boolean)
+        {
+        }
+        field(314; "Started 14"; Boolean)
+        {
+        }
+        field(315; "Started 15"; Boolean)
+        {
+        }
+        field(316; "Started 16"; Boolean)
+        {
+        }
+        field(317; "Started 17"; Boolean)
+        {
+        }
+        field(318; "Started 18"; Boolean)
+        {
+        }
+        field(319; "Started 19"; Boolean)
+        {
+        }
+        field(320; "Started 20"; Boolean)
+        {
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Company Name")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    [Scope('OnPrem')]
+    procedure ShowJobQueueStatistic()
+    var
+        JobQueueStatistic_LTT: Record "Job Queue Statistic" temporary;
+        JobQueueStatisticFieldNo_LTT: Record "Job Queue Statistic Field No." temporary;
+        JobQueueStatistic_LP: Page "Job Queue Statistic";
+    begin
+        GetJobQueueStatistic(JobQueueStatistic_LTT, JobQueueStatisticFieldNo_LTT);
+        JobQueueStatistic_LP.SetRec(JobQueueStatistic_LTT, JobQueueStatisticFieldNo_LTT);
+        JobQueueStatistic_LP.Run();
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetJobQueueStatistic(var JobQueueStatistic_PTT: Record "Job Queue Statistic" temporary; var JobQueueStatisticFieldNo_PTT: Record "Job Queue Statistic Field No." temporary)
+    var
+        Company_LT: Record Company;
+    begin
+        JobQueueStatistic_PTT.DeleteAll();
+        JobQueueStatisticFieldNo_PTT.DeleteAll();
+        if Company_LT.FindSet() then
+            repeat
+                JobQueueStatistic_PTT.Init();
+                JobQueueStatistic_PTT."Company Name" := Company_LT.Name;
+                JobQueueStatistic_PTT.Insert();
+                // JobQueueStatSetFields(JobQueueStatistic_PTT, JobQueueStatisticFieldNo_PTT);
+            until Company_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure JobQueueStatSetFields(var JobQueueStatistic_PTT: Record "Job Queue Statistic" temporary; var JobQueueStatisticFieldNo_PTT: Record "Job Queue Statistic Field No." temporary)
+    var
+        // JobQueueEntry_LT: Record "Job Queue Entry";
+        // ThisFieldNo_L: Integer;
+        // FieldRef_L: FieldRef;
+        // RecRef_L: RecordRef;
+    begin
+        //BEDAV CLI 29.08.16 TODO
+        /*
+        IF JobQueueStatistic_PTT."Company Name" <> '' THEN
+          JobQueue_LT.CHANGECOMPANY(JobQueueStatistic_PTT."Company Name");
+        IF JobQueue_LT.FINDSET THEN BEGIN
+          RecRef_L.GETTABLE(JobQueueStatistic_PTT);
+          REPEAT
+            IF NOT JobQueueStatisticFieldNo_PTT.GET(JobQueue_LT.Code) THEN BEGIN
+              ThisFieldNo_L := JobQueueStatisticFieldNo_PTT.Count() + 1;
+              JobQueueStatisticFieldNo_PTT.INIT;
+              JobQueueStatisticFieldNo_PTT."Queue Code" := JobQueue_LT.Code;
+              JobQueueStatisticFieldNo_PTT."Field No." := ThisFieldNo_L;
+              JobQueueStatisticFieldNo_PTT.INSERT;
+            END ELSE
+              ThisFieldNo_L := JobQueueStatisticFieldNo_PTT."Field No.";
+        
+            JobQueueEntry_LT.CHANGECOMPANY(JobQueueStatistic_PTT."Company Name");
+            IF JobQueue_LT."Job Queue Category Filter" <> '' THEN
+              JobQueueEntry_LT.SETFILTER("Job Queue Category Code",JobQueue_LT."Job Queue Category Filter");
+        
+            JobQueueEntry_LT.SETRANGE(Status,JobQueueEntry_LT.Status::Ready);
+            FieldRef_L := RecRef_L.FIELD(100 + ThisFieldNo_L);  // Entry Count
+            FieldRef_L.VALUE(JobQueueEntry_LT.COUNT);
+        
+            JobQueueEntry_LT.SETRANGE(Status,JobQueueEntry_LT.Status::Error);
+            FieldRef_L := RecRef_L.FIELD(200 + ThisFieldNo_L);  // Error Count
+            FieldRef_L.VALUE(JobQueueEntry_LT.COUNT);
+        
+            FieldRef_L := RecRef_L.FIELD(300 + ThisFieldNo_L);  // Started
+            FieldRef_L.VALUE(JobQueue_LT.Started);
+        
+          UNTIL JobQueue_LT.NEXT=0;
+          RecRef_L.MODIFY;
+        END;
+        */
+
+    end;
+}
+

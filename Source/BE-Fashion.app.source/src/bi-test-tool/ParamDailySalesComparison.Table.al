@@ -1,0 +1,72 @@
+table 5407658 "Param. Daily Sales Comparison"
+{
+    // FN CLI 22.02.16 Objekt angelegt
+
+    Caption = 'Param. Daily Sales Comparison';
+
+    fields
+    {
+        field(1; "Request ID"; Integer)
+        {
+            Caption = 'Request ID';
+        }
+        field(2; "List ID"; Integer)
+        {
+            Caption = 'List ID';
+            TableRelation = "Dynamic Attribute Assigned"."Item No.";
+        }
+        field(3; "Key Date"; Date)
+        {
+            Caption = 'Key Date';
+        }
+        field(4; Processed; Boolean)
+        {
+            Caption = 'Processed';
+        }
+        field(10; "Item Filter Text"; Text[250])
+        {
+            Caption = 'Item Filter Text';
+        }
+        field(11; "Brand Filter Text"; Text[250])
+        {
+            Caption = 'Brand Filter Text';
+        }
+        field(12; "Location Filter Text"; Text[250])
+        {
+            Caption = 'Location Filter Text';
+        }
+        field(13; "Season Filter Text"; Text[250])
+        {
+            Caption = 'Season Filter Text';
+        }
+        field(14; "Item Category Filter Text"; Text[250])
+        {
+            Caption = 'Item Category Filter Text';
+        }
+        field(15; "Main Waregroup Filter Text"; Text[250])
+        {
+            Caption = 'Main Waregroup Filter Text';
+        }
+        field(16; "Division Filter Text"; Text[250])
+        {
+            Caption = 'Division Filter Text';
+        }
+        field(17; "Vendor Filter Text"; Text[250])
+        {
+            Caption = 'Vendor Filter Text';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Request ID")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

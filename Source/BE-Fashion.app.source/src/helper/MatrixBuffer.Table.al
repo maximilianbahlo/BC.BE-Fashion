@@ -1,0 +1,403 @@
+table 5079202 "Matrix Buffer"
+{
+    // BEDAV   USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    // BEDAV   THK 30.12.15 - Felder 15 und 16 hinzugefügt
+    // BEDAV   THK 14.04.16 - "Lot Type": Options an "Lot Header" angepasst
+    // Beterna ROP 11.06.18 - #1141, Fields 1021..1040
+    // Beterna ROP 26.06.18 - #1139, Option "Line Type" erweitert ("Reference Size")
+
+    Caption = 'Matrix Buffer';
+
+    fields
+    {
+        field(1; "Entry No."; Integer)
+        {
+            Caption = 'Entry No.';
+        }
+        field(2; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            TableRelation = Item;
+        }
+        field(3; Colour; Code[35])
+        {
+            Caption = 'Colour Code';
+            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
+            TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            ValidateTableRelation = false;
+        }
+        field(4; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run Code';
+            TableRelation = "Size Runs Total";
+        }
+        field(5; Price; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Price';
+            DecimalPlaces = 2 : 2;
+        }
+        field(6; "Discount %"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Discount %';
+            DecimalPlaces = 0 : 5;
+            MaxValue = 100;
+            MinValue = 0;
+        }
+        field(7; "Delivery Date"; Date)
+        {
+            Caption = 'Delivery Date';
+        }
+        field(8; "Location Code"; Code[10])
+        {
+            Caption = 'Location Code';
+            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+        }
+        field(9; "Delivery Date 2"; Date)
+        {
+            Caption = 'Delivery Date 2';
+        }
+        field(10; "Price 2"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Price 2';
+            DecimalPlaces = 2 : 2;
+        }
+        field(11; Description; Text[80])
+        {
+            Caption = 'Description';
+        }
+        field(12; "Description 2"; Text[80])
+        {
+            Caption = 'Description 2';
+        }
+        field(13; "Description 3"; Text[80])
+        {
+            Caption = 'Description 3';
+        }
+        field(14; Picture; BLOB)
+        {
+            Caption = 'Picture';
+            Description = 'PDM';
+            SubType = Bitmap;
+        }
+        field(15; "Vendor Colour Code"; Code[35])
+        {
+            Caption = 'Vendor Colour Code';
+            Description = 'BEDAV THK 30.12.15';
+        }
+        field(16; "Vendor Colour Description"; Text[50])
+        {
+            Caption = 'Vendor Colour Description';
+            Description = 'BEDAV THK 30.12.15';
+        }
+        field(501; "Line Type"; Option)
+        {
+            Caption = 'Line Type';
+            Description = 'Fashion EKM';
+            Editable = false;
+            OptionCaption = 'Quantity,Size,Total,----------,Price,Quantity to Receive,Total Receipt,Quantity Lot Base,Reference Size';
+            OptionMembers = Quantity,Size,Total,Space,Price,"Quantity to Receive","Total Receipt","Quantity Lot Base","Reference Size";
+        }
+        field(502; "Entry No. Size"; Integer)
+        {
+            Caption = 'Entry No. Size';
+        }
+        field(503; "Source Type"; Integer)
+        {
+            Caption = 'Source Type';
+            Editable = false;
+        }
+        field(504; "Source Subtype"; Option)
+        {
+            Caption = 'Source Subtype';
+            Editable = false;
+            OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
+            OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
+        }
+        field(505; "Source No."; Code[20])
+        {
+            Caption = 'Source No.';
+            Editable = false;
+        }
+        field(506; "Line Modified"; Boolean)
+        {
+            Caption = 'Line Modified';
+        }
+        field(1001; "Field 1"; Code[10])
+        {
+            Caption = 'Size 1';
+        }
+        field(1002; "Field 2"; Code[10])
+        {
+            Caption = 'Size 2';
+        }
+        field(1003; "Field 3"; Code[10])
+        {
+            Caption = 'Size 3';
+        }
+        field(1004; "Field 4"; Code[10])
+        {
+            Caption = 'Size 4';
+        }
+        field(1005; "Field 5"; Code[10])
+        {
+            Caption = 'Size 5';
+        }
+        field(1006; "Field 6"; Code[10])
+        {
+            Caption = 'Size 6';
+        }
+        field(1007; "Field 7"; Code[10])
+        {
+            Caption = 'Size 7';
+        }
+        field(1008; "Field 8"; Code[10])
+        {
+            Caption = 'Size 8';
+        }
+        field(1009; "Field 9"; Code[10])
+        {
+            Caption = 'Size 9';
+        }
+        field(1010; "Field 10"; Code[10])
+        {
+            Caption = 'Size 10';
+        }
+        field(1011; "Field 11"; Code[10])
+        {
+            Caption = 'Size 11';
+        }
+        field(1012; "Field 12"; Code[10])
+        {
+            Caption = 'Size 12';
+        }
+        field(1013; "Field 13"; Code[10])
+        {
+            Caption = 'Size 13';
+        }
+        field(1014; "Field 14"; Code[10])
+        {
+            Caption = 'Size 14';
+        }
+        field(1015; "Field 15"; Code[10])
+        {
+            Caption = 'Size 15';
+        }
+        field(1016; "Field 16"; Code[10])
+        {
+            Caption = 'Size 16';
+        }
+        field(1017; "Field 17"; Code[10])
+        {
+            Caption = 'Size 17';
+        }
+        field(1018; "Field 18"; Code[10])
+        {
+            Caption = 'Size 18';
+        }
+        field(1019; "Field 19"; Code[10])
+        {
+            Caption = 'Size 19';
+        }
+        field(1020; "Field 20"; Code[10])
+        {
+            Caption = 'Size 20';
+        }
+        field(1021; "Field 21"; Code[10])
+        {
+            Caption = 'Size 21';
+        }
+        field(1022; "Field 22"; Code[10])
+        {
+            Caption = 'Size 22';
+        }
+        field(1023; "Field 23"; Code[10])
+        {
+            Caption = 'Size 23';
+        }
+        field(1024; "Field 24"; Code[10])
+        {
+            Caption = 'Size 24';
+        }
+        field(1025; "Field 25"; Code[10])
+        {
+            Caption = 'Size 25';
+        }
+        field(1026; "Field 26"; Code[10])
+        {
+            Caption = 'Size 26';
+        }
+        field(1027; "Field 27"; Code[10])
+        {
+            Caption = 'Size 27';
+        }
+        field(1028; "Field 28"; Code[10])
+        {
+            Caption = 'Size 28';
+        }
+        field(1029; "Field 29"; Code[10])
+        {
+            Caption = 'Size 29';
+        }
+        field(1030; "Field 30"; Code[10])
+        {
+            Caption = 'Size 30';
+        }
+        field(1031; "Field 31"; Code[10])
+        {
+            Caption = 'Size 31';
+        }
+        field(1032; "Field 32"; Code[10])
+        {
+            Caption = 'Size 32';
+        }
+        field(1033; "Field 33"; Code[10])
+        {
+            Caption = 'Size 33';
+        }
+        field(1034; "Field 34"; Code[10])
+        {
+            Caption = 'Size 34';
+        }
+        field(1035; "Field 35"; Code[10])
+        {
+            Caption = 'Size 35';
+        }
+        field(1036; "Field 36"; Code[10])
+        {
+            Caption = 'Size 36';
+        }
+        field(1037; "Field 37"; Code[10])
+        {
+            Caption = 'Size 37';
+        }
+        field(1038; "Field 38"; Code[10])
+        {
+            Caption = 'Size 38';
+        }
+        field(1039; "Field 39"; Code[10])
+        {
+            Caption = 'Size 39';
+        }
+        field(1040; "Field 40"; Code[10])
+        {
+            Caption = 'Size 40';
+        }
+        field(2001; "Quantity Total"; Decimal)
+        {
+            Caption = 'Quantity Total';
+            DecimalPlaces = 0 : 5;
+        }
+        field(2002; "Amount Total"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Amount Total';
+            DecimalPlaces = 2 : 2;
+        }
+        field(65201; "Lot Code"; Code[10])
+        {
+            Caption = 'Lot Code';
+            Description = 'Fashion EKM';
+        }
+        field(65202; "Lot Quantity"; Integer)
+        {
+            BlankZero = true;
+            Caption = 'Number of Lots';
+            Description = 'Fashion EKM';
+        }
+        field(65203; "Lot Type"; Option)
+        {
+            Caption = 'Lot Type';
+            Description = 'Fashion EKM   BEDAV THK 14.04.16 - Anpassung an "Lot Header"';
+            OptionCaption = 'Single Colour,Multi Colour';
+            OptionMembers = "Single Colour","Multi Colour";
+        }
+        field(65204; "Lot Exists"; Boolean)
+        {
+            Caption = 'Lot exists';
+            Description = 'Fashion EKM';
+        }
+        field(65206; "Entry No. Price"; Integer)
+        {
+            Caption = 'Entry No. Price';
+            Description = 'Fashion EKM';
+        }
+        field(65207; Rest; Boolean)
+        {
+            Caption = 'Rest';
+            Description = 'Fashion EKM';
+        }
+        field(65208; "Origin Order No."; Code[20])
+        {
+            Caption = 'Origin Order No.';
+            Description = 'Fashion EKM';
+        }
+        field(65209; "Item No. (Old)"; Code[20])
+        {
+            CalcFormula = Lookup ("Colours Assigned"."Item No." WHERE("Item No." = FIELD("Item No."),
+                                                                      "Colour Code" = FIELD(Colour)));
+            Caption = 'Item No. (Old)';
+            Description = 'Fashion EKM';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(65210; "Item No. Filter"; Code[20])
+        {
+            Caption = 'Item Filter';
+            Description = 'Fashion EKM';
+            FieldClass = FlowFilter;
+            TableRelation = Item;
+        }
+        field(65211; "Date Filter Txt"; Text[30])
+        {
+            Caption = 'Date Filter';
+            Description = 'Fashion EKM';
+            FieldClass = FlowFilter;
+        }
+        field(65212; "Item Colour Filter"; Code[35])
+        {
+            Caption = 'Colour Filter';
+            Description = 'Fashion EKM BEDAV USC 15.10.15 Code10 => Code35';
+            FieldClass = FlowFilter;
+            TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(65213; "Size Run Group"; Code[10])
+        {
+            Caption = 'Size Run Group';
+            Description = 'Fashion EKM';
+        }
+        field(65214; "Statistic Colour Code"; Code[10])
+        {
+            CalcFormula = Lookup ("Colours Assigned"."Statistic Colour Code" WHERE("Item No." = FIELD("Item No."),
+                                                                                   "Colour Code" = FIELD(Colour)));
+            Caption = 'Statistic Colour Code';
+            Description = 'BEDAV USC 15.10.15';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Entry No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Item No.", Colour, "Size Run", "Delivery Date")
+        {
+        }
+        key(Key3; "Item No.", "Lot Code")
+        {
+        }
+        key(Key4; "Item No.", "Size Run", Colour)
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

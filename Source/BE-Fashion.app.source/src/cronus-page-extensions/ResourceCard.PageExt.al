@@ -1,0 +1,13 @@
+pageextension 5407891 "Resource Card Ext" extends "Resource Card"
+{
+    layout
+    {
+        addafter("Time Sheet Approver User ID")
+        {
+            field("EDI Charge Sign Code"; "EDI Charge Sign Code")
+            {
+                Importance = Additional;
+            }
+        }
+    }
+}

@@ -1,5 +1,15 @@
 report 5753 "Get Source Documents"
 {
+    // Fashion
+    // 
+    // BEDAV CZ 12.02.16 Setzen WhseRequest bei Erstellung aus WE aus IN DESADV
+    // BEDAV SF 09.03.16 Zuweisung Felder von AVIS auf phys. WE
+    // BEDAV FD 15.03.16 - Zuweisung weitere Felder vom Avis auf phys. WE
+    //                   - WE-Vorbelegung aus unterschiedlichen Belegarten
+    // BEDAV LT 16.03.16 WE Kopf Felder ergänzen
+    // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "CreateShptHeader" angepasst
+    // beterna CLI 25.10.19 Code-Isolierung: FN-Code in COD ausgelagert
+
     Caption = 'Get Source Documents';
     ProcessingOnly = true;
 
@@ -29,6 +39,9 @@ report 5753 "Get Source Documents"
                                           "Sales Line", "Warehouse Request", WhseReceiptHeader, WhseHeaderCreated, OneHeaderCreated);
                                         if not OneHeaderCreated and not WhseHeaderCreated then
                                             CreateReceiptHeader;
+
+                                        OnSalesLineOnAfterGetRecordOnAfterCreateRcptHeader_FN("Warehouse Request", WhseReceiptHeader);  // beterna CLI 25.10.19
+
                                         if not WhseActivityCreate.SalesLine2ReceiptLine(WhseReceiptHeader, "Sales Line") then
                                             ErrorOccured := true;
                                         LineCreated := true;
@@ -46,6 +59,9 @@ report 5753 "Get Source Documents"
                                           "Sales Line", "Warehouse Request", WhseShptHeader, WhseHeaderCreated, OneHeaderCreated);
                                         if not OneHeaderCreated and not WhseHeaderCreated then
                                             CreateShptHeader;
+
+                                        OnSalesLineOnAfterGetRecordOnAfterCreateShptHeader_FN("Warehouse Request", WhseShptHeader, OneHeaderCreated);  // beterna CLI 25.10.19
+
                                         if not WhseActivityCreate.FromSalesLine2ShptLine(WhseShptHeader, "Sales Line") then
                                             ErrorOccured := true;
                                         LineCreated := true;
@@ -59,8 +75,8 @@ report 5753 "Get Source Documents"
                             UpdateReceiptHeaderStatus;
                             CheckFillQtyToHandle;
                         end;
-
-                        OnAfterProcessDocumentLine(WhseShptHeader, "Warehouse Request", LineCreated);
+                        
+                        OnAfterProcessDocumentLine(WhseShptHeader, "Warehouse Request", LineCreated, RequestType);  // beterna CLI 25.10.19 Parameter RequestType added
                     end;
 
                     trigger OnPreDataItem()
@@ -127,6 +143,9 @@ report 5753 "Get Source Documents"
                                     if WhseActivityCreate.CheckIfPurchLine2ReceiptLine("Purchase Line") then begin
                                         if not OneHeaderCreated and not WhseHeaderCreated then
                                             CreateReceiptHeader;
+                                        
+                                        OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader_FN("Warehouse Request", WhseReceiptHeader);  // beterna CLI 25.10.19
+
                                         if not WhseActivityCreate.PurchLine2ReceiptLine(WhseReceiptHeader, "Purchase Line") then
                                             ErrorOccured := true;
                                         LineCreated := true;
@@ -149,7 +168,7 @@ report 5753 "Get Source Documents"
                             CheckFillQtyToHandle;
                         end;
 
-                        OnAfterProcessDocumentLine(WhseShptHeader, "Warehouse Request", LineCreated);
+                        OnAfterProcessDocumentLine(WhseShptHeader, "Warehouse Request", LineCreated, RequestType);  // beterna CLI 25.10.19 Parameter RequestType added
                     end;
 
                     trigger OnPreDataItem()
@@ -194,6 +213,9 @@ report 5753 "Get Source Documents"
                                       "Transfer Line", "Warehouse Request", WhseReceiptHeader, WhseHeaderCreated, OneHeaderCreated);
                                     if not OneHeaderCreated and not WhseHeaderCreated then
                                         CreateReceiptHeader;
+                                    
+                                    OnTransferLineOnAfterGetRecordOnAfterCreateRcptHeader_FN("Warehouse Request", WhseReceiptHeader);  // beterna CLI 25.10.19
+
                                     if not WhseActivityCreate.TransLine2ReceiptLine(WhseReceiptHeader, "Transfer Line") then
                                         ErrorOccured := true;
                                     LineCreated := true;
@@ -218,7 +240,7 @@ report 5753 "Get Source Documents"
                             CheckFillQtyToHandle;
                         end;
 
-                        OnAfterProcessDocumentLine(WhseShptHeader, "Warehouse Request", LineCreated);
+                        OnAfterProcessDocumentLine(WhseShptHeader, "Warehouse Request", LineCreated, RequestType);  // beterna CLI 25.10.19 Parameter RequestType added
                     end;
 
                     trigger OnPreDataItem()
@@ -310,7 +332,6 @@ report 5753 "Get Source Documents"
                         CurrReport.Break;
                 end;
             }
-
             trigger OnAfterGetRecord()
             var
                 WhseSetup: Record "Warehouse Setup";
@@ -504,7 +525,7 @@ report 5753 "Get Source Documents"
     end;
 
     local procedure CreateShptHeader()
-    var
+    var        
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -519,15 +540,16 @@ report 5753 "Get Source Documents"
             WhseShptHeader."Bin Code" := Location."Shipment Bin Code";
         WhseShptHeader."External Document No." := "Warehouse Request"."External Document No.";
         WhseShptLine.LockTable;
-        OnBeforeWhseShptHeaderInsert(WhseShptHeader, "Warehouse Request");
-        WhseShptHeader.Insert(true);
+        OnBeforeWhseShptHeaderInsert(WhseShptHeader, "Warehouse Request", "Sales Line", "Transfer Line"); // beterna SKe 29.01.2020 FN params ergänzt: TransferLine, SalesLine
+        
+		WhseShptHeader.Insert(true);
         ActivitiesCreated := ActivitiesCreated + 1;
         WhseHeaderCreated := true;
 
         OnAfterCreateShptHeader(WhseShptHeader, "Warehouse Request", "Sales Line");
     end;
 
-    local procedure CreateReceiptHeader()
+    procedure CreateReceiptHeader()
     var
         IsHandled: Boolean;
     begin
@@ -650,8 +672,9 @@ report 5753 "Get Source Documents"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterProcessDocumentLine(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseRequest: Record "Warehouse Request"; var LineCreated: Boolean)
+    local procedure OnAfterProcessDocumentLine(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseRequest: Record "Warehouse Request"; var LineCreated: Boolean; RequestType: Option)
     begin
+        // beterna CLI 25.10.19 Parameter RequestType added
     end;
 
     [IntegrationEvent(false, false)]
@@ -720,8 +743,9 @@ report 5753 "Get Source Documents"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeWhseShptHeaderInsert(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseRequest: Record "Warehouse Request")
+    local procedure OnBeforeWhseShptHeaderInsert(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseRequest: Record "Warehouse Request"; SalesLine: Record "Sales Line"; TransferLine: Record "Transfer Line")
     begin
+	// beterna SKe 29.01.2020 FN params ergänzt: TransferLine, SalesLine
     end;
 
     [IntegrationEvent(false, false)]
@@ -743,5 +767,36 @@ report 5753 "Get Source Documents"
     local procedure OnTransferLineOnAfterGetRecordOnBeforeCreateShptHeader(TransferLine: Record "Transfer Line"; var WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WhseHeaderCreated: Boolean; var OneHeaderCreated: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSalesLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+        // beterna CLI 25.10.19 angelegt
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSalesLineOnAfterGetRecordOnAfterCreateShptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WhseHeaderCreated: Boolean)
+    begin
+        // beterna CLI 25.10.19 angelegt
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+        // beterna CLI 25.10.19 angelegt
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnTransferLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+        // beterna CLI 25.10.19 angelegt
+    end;
+
+    // [IntegrationEvent(false, false)]
+    // local procedure OnAdviceLineOnAfterGetRecord_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var AdviceLine: Record "Advice Line"; var WhseHeaderCreated: Boolean; var OneHeaderCreated: Boolean; var LineCreated: Boolean)
+    // begin
+    //     // beterna CLI 25.10.19 angelegt
+    // end;
+
 }
 

@@ -1,0 +1,18 @@
+codeunit 5407863 C_5765_PrintWhsePShipPrint_EH
+{
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5765, 'OnBeforeCode', '', false, false)]
+    local procedure OnBeforeCode(var WhseShptLine: Record "Warehouse Shipment Line"; var HideDialog: Boolean; var Invoice: Boolean; var IsPosted: Boolean)
+    var
+        WhsePostShipPrintFunc_LC: Codeunit "Whse.-Post Ship. + Print Func.";
+    begin
+        // beterna SKe 17.05.2019
+        // Warenausgang buchen und drucken. Ersetzt COD5765 Whse.-Post Shipment + Print
+        WhsePostShipPrintFunc_LC.WhsePostShipmentPrint_FN(WhseShptLine, HideDialog, Invoice, IsPosted);
+    end;
+}
+

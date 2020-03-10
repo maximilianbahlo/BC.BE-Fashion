@@ -1,0 +1,47 @@
+page 5079271 "Redistribution Rank"
+{
+    Caption = 'Redistribution Rank';
+    DataCaptionFields = "Document No.", "Item No.";
+    Editable = false;
+    PageType = List;
+    SourceTable = "Redistribution Ranking";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1)
+            {
+                ShowCaption = false;
+                field("Item No."; "Item No.")
+                {
+                }
+                field("Location Code"; "Location Code")
+                {
+                }
+                field("Sales Total"; "Sales Total")
+                {
+                }
+                field("Inventory Total"; "Inventory Total")
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

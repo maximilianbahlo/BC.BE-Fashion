@@ -1,0 +1,49 @@
+table 5079326 Commission
+{
+    // Fashion PROV
+
+    Caption = 'Commission';
+    LookupPageID = "Commission List";
+
+    fields
+    {
+        field(1; "Code"; Code[10])
+        {
+            Caption = 'Code';
+            NotBlank = true;
+        }
+        field(2; Type; Option)
+        {
+            Caption = 'Type';
+            InitValue = "Net Turnover";
+            OptionCaption = 'Gross Turnover,Net Turnover';
+            OptionMembers = "Gross Turnover","Net Turnover";
+        }
+        field(3; Description; Text[50])
+        {
+            Caption = 'Description';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    begin
+        CommLine_GT.SetRange("Commission Code", Code);
+        CommLine_GT.DeleteAll();
+    end;
+
+    var
+        CommLine_GT: Record "Commission Line";
+}
+

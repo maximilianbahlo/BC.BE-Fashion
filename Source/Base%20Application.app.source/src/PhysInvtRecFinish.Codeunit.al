@@ -7,6 +7,8 @@ codeunit 5876 "Phys. Invt. Rec.-Finish"
         PhysInvtRecordHeader.Copy(Rec);
         Code;
         Rec := PhysInvtRecordHeader;
+
+        OnAfterOnRun(Rec);
     end;
 
     var
@@ -118,6 +120,11 @@ codeunit 5876 "Phys. Invt. Rec.-Finish"
             Status := Status::Finished;
             Modify;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnRun(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
+    begin
     end;
 
     [IntegrationEvent(false, false)]

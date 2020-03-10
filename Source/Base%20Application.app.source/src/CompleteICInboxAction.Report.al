@@ -1,5 +1,7 @@
 report 511 "Complete IC Inbox Action"
 {
+    // Fashion IC
+
     Caption = 'Complete IC Inbox Action';
     ProcessingOnly = true;
 
@@ -167,6 +169,7 @@ report 511 "Complete IC Inbox Action"
                    ICPartner.Get(InboxTransaction2."IC Partner Code")
                 then
                     ICPartner.TestField(Blocked, false);
+
                 HandledInboxTransaction2.TransferFields(InboxTransaction2);
                 case InboxTransaction2."Line Action" of
                     InboxTransaction2."Line Action"::Accept:
@@ -176,7 +179,7 @@ report 511 "Complete IC Inbox Action"
                     InboxTransaction2."Line Action"::Cancel:
                         HandledInboxTransaction2.Status := HandledInboxTransaction2.Status::Cancelled;
                 end;
-                OnBeforeHandledInboxTransactionInsert(HandledInboxTransaction2);
+                OnBeforeHandledInboxTransactionInsert(HandledInboxTransaction2, InboxTransaction2);
                 if not HandledInboxTransaction2.Insert then
                     Error(
                       Text001, InboxTransaction2.FieldCaption("Transaction No."),
@@ -422,7 +425,7 @@ report 511 "Complete IC Inbox Action"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeHandledInboxTransactionInsert(var HandledICInboxTrans: Record "Handled IC Inbox Trans.")
+    local procedure OnBeforeHandledInboxTransactionInsert(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 }

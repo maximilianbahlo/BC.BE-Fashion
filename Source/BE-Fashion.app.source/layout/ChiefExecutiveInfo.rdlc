@@ -1,0 +1,1363 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="Accumulated_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Accumulated_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Accumulated_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="AgentFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>AgentFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>AgentFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="AverageSalesPrice_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>AverageSalesPrice_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>AverageSalesPrice_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="BrandFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>BrandFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>BrandFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="CostAmount_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>CostAmount_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>CostAmount_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Customer_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Customer_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Customer_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="CustomerFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>CustomerFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>CustomerFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DivisionFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>DivisionFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>DivisionFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="EvaluationPeriod_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>EvaluationPeriod_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>EvaluationPeriod_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="GrossAmount_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>GrossAmount_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>GrossAmount_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="GrossProfit_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>GrossProfit_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>GrossProfit_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="GrossProfitPctg_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>GrossProfitPctg_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>GrossProfitPctg_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Inventory_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Inventory_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Inventory_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="InventoryCostAmountNew_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>InventoryCostAmountNew_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>InventoryCostAmountNew_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="InventoryCostAmountOld_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>InventoryCostAmountOld_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>InventoryCostAmountOld_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="InventoryCostAmountOldPctg_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>InventoryCostAmountOldPctg_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>InventoryCostAmountOldPctg_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Item_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Item_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Item_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ItemCategory_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ItemCategory_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ItemCategory_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ItemCategoryFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ItemCategoryFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ItemCategoryFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ItemFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ItemFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ItemFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="LocationFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>LocationFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>LocationFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="LUG_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>LUG_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>LUG_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="MainWaregroupFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>MainWaregroupFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>MainWaregroupFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Margin_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Margin_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Margin_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="New_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>New_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>New_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Of_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Of_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Of_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Old_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Old_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Old_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="OldGoods_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>OldGoods_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>OldGoods_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="OldPctg_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>OldPctg_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>OldPctg_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Order_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Order_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Order_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="OrderTypeFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>OrderTypeFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>OrderTypeFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Overall_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Overall_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Overall_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Page_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Page_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Page_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Period_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Period_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Period_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Purchase_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Purchase_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Purchase_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Quantity_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Quantity_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Quantity_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ReturnOnInvestment_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ReturnOnInvestment_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ReturnOnInvestment_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SalePctg_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>SalePctg_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SalePctg_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Sales_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Sales_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Sales_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SalesCostAmountNew_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>SalesCostAmountNew_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SalesCostAmountNew_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SalesCostAmountOld_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>SalesCostAmountOld_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SalesCostAmountOld_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SalesCostAmountOldPctg_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>SalesCostAmountOldPctg_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SalesCostAmountOldPctg_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SeasonFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>SeasonFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SeasonFilter_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Share_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Share_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Share_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Size_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Size_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Size_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="SuccessFigure_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>SuccessFigure_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>SuccessFigure_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="Vendor_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>Vendor_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Vendor_Lbl</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="VendorFilter_Lbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>VendorFilter_Lbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>VendorFilter_Lbl</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="ReportName_G">
+          <DataField>ReportName_G</DataField>
+        </Field>
+        <Field Name="ServerName_G">
+          <DataField>ServerName_G</DataField>
+        </Field>
+        <Field Name="CompanyName_G">
+          <DataField>CompanyName_G</DataField>
+        </Field>
+        <Field Name="ShowOldGoods_G">
+          <DataField>ShowOldGoods_G</DataField>
+        </Field>
+        <Field Name="ShowSizeMatrix_G">
+          <DataField>ShowSizeMatrix_G</DataField>
+        </Field>
+        <Field Name="ItemFilterText_Parameter">
+          <DataField>ItemFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="BrandFilterText_Parameter">
+          <DataField>BrandFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="LocationFilterText_Parameter">
+          <DataField>LocationFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="SeasonFilterText_Parameter">
+          <DataField>SeasonFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="ItemCategoryFilterText_Parameter">
+          <DataField>ItemCategoryFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="MainWaregroupFilterText_Parameter">
+          <DataField>MainWaregroupFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="DivisionFilterText_Parameter">
+          <DataField>DivisionFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="VendorFilterText_Parameter">
+          <DataField>VendorFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="CustomerFilterText_Parameter">
+          <DataField>CustomerFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="OrderTypeFilterText_Parameter">
+          <DataField>OrderTypeFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="AgentFilterText_Parameter">
+          <DataField>AgentFilterText_Parameter</DataField>
+        </Field>
+        <Field Name="StartDate_Parameter">
+          <DataField>StartDate_Parameter</DataField>
+        </Field>
+        <Field Name="EndDate_Parameter">
+          <DataField>EndDate_Parameter</DataField>
+        </Field>
+        <Field Name="RecID_Results">
+          <DataField>RecID_Results</DataField>
+        </Field>
+        <Field Name="RequestID_Results">
+          <DataField>RequestID_Results</DataField>
+        </Field>
+        <Field Name="ItemCategory_Results">
+          <DataField>ItemCategory_Results</DataField>
+        </Field>
+        <Field Name="ItemCatDescription_Results">
+          <DataField>ItemCatDescription_Results</DataField>
+        </Field>
+        <Field Name="VendorNo_Results">
+          <DataField>VendorNo_Results</DataField>
+        </Field>
+        <Field Name="VendorName_Results">
+          <DataField>VendorName_Results</DataField>
+        </Field>
+        <Field Name="LineType_Results">
+          <DataField>LineType_Results</DataField>
+        </Field>
+        <Field Name="ItemNo_Results">
+          <DataField>ItemNo_Results</DataField>
+        </Field>
+        <Field Name="ItemDescription_Results">
+          <DataField>ItemDescription_Results</DataField>
+        </Field>
+        <Field Name="StartDate_Results">
+          <DataField>StartDate_Results</DataField>
+        </Field>
+        <Field Name="EndDate_Results">
+          <DataField>EndDate_Results</DataField>
+        </Field>
+        <Field Name="Quantity_Results">
+          <DataField>Quantity_Results</DataField>
+        </Field>
+        <Field Name="Quantity_ResultsFormat">
+          <DataField>Quantity_ResultsFormat</DataField>
+        </Field>
+        <Field Name="CostAmount_Results">
+          <DataField>CostAmount_Results</DataField>
+        </Field>
+        <Field Name="CostAmount_ResultsFormat">
+          <DataField>CostAmount_ResultsFormat</DataField>
+        </Field>
+        <Field Name="CostAmountNew_Results">
+          <DataField>CostAmountNew_Results</DataField>
+        </Field>
+        <Field Name="CostAmountNew_ResultsFormat">
+          <DataField>CostAmountNew_ResultsFormat</DataField>
+        </Field>
+        <Field Name="CostAmountOld_Results">
+          <DataField>CostAmountOld_Results</DataField>
+        </Field>
+        <Field Name="CostAmountOld_ResultsFormat">
+          <DataField>CostAmountOld_ResultsFormat</DataField>
+        </Field>
+        <Field Name="GrossSalesAmount_Results">
+          <DataField>GrossSalesAmount_Results</DataField>
+        </Field>
+        <Field Name="GrossSalesAmount_ResultsFormat">
+          <DataField>GrossSalesAmount_ResultsFormat</DataField>
+        </Field>
+        <Field Name="GrossSalesAmountNew_Results">
+          <DataField>GrossSalesAmountNew_Results</DataField>
+        </Field>
+        <Field Name="GrossSalesAmountNew_ResultsFormat">
+          <DataField>GrossSalesAmountNew_ResultsFormat</DataField>
+        </Field>
+        <Field Name="GrossSalesAmountOld_Results">
+          <DataField>GrossSalesAmountOld_Results</DataField>
+        </Field>
+        <Field Name="GrossSalesAmountOld_ResultsFormat">
+          <DataField>GrossSalesAmountOld_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Margin_Results">
+          <DataField>Margin_Results</DataField>
+        </Field>
+        <Field Name="Margin_ResultsFormat">
+          <DataField>Margin_ResultsFormat</DataField>
+        </Field>
+        <Field Name="AverageGrossSalesPrice_Results">
+          <DataField>AverageGrossSalesPrice_Results</DataField>
+        </Field>
+        <Field Name="AverageGrossSalesPrice_ResultsFormat">
+          <DataField>AverageGrossSalesPrice_ResultsFormat</DataField>
+        </Field>
+        <Field Name="GrossProfit_Results">
+          <DataField>GrossProfit_Results</DataField>
+        </Field>
+        <Field Name="GrossProfit_ResultsFormat">
+          <DataField>GrossProfit_ResultsFormat</DataField>
+        </Field>
+        <Field Name="LUG_Results">
+          <DataField>LUG_Results</DataField>
+        </Field>
+        <Field Name="LUG_ResultsFormat">
+          <DataField>LUG_ResultsFormat</DataField>
+        </Field>
+        <Field Name="SuccessFigure_Results">
+          <DataField>SuccessFigure_Results</DataField>
+        </Field>
+        <Field Name="SuccessFigure_ResultsFormat">
+          <DataField>SuccessFigure_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Size1_Results">
+          <DataField>Size1_Results</DataField>
+        </Field>
+        <Field Name="Size2_Results">
+          <DataField>Size2_Results</DataField>
+        </Field>
+        <Field Name="Size3_Results">
+          <DataField>Size3_Results</DataField>
+        </Field>
+        <Field Name="Size4_Results">
+          <DataField>Size4_Results</DataField>
+        </Field>
+        <Field Name="Size5_Results">
+          <DataField>Size5_Results</DataField>
+        </Field>
+        <Field Name="Size6_Results">
+          <DataField>Size6_Results</DataField>
+        </Field>
+        <Field Name="Size7_Results">
+          <DataField>Size7_Results</DataField>
+        </Field>
+        <Field Name="Size8_Results">
+          <DataField>Size8_Results</DataField>
+        </Field>
+        <Field Name="Size9_Results">
+          <DataField>Size9_Results</DataField>
+        </Field>
+        <Field Name="Size10_Results">
+          <DataField>Size10_Results</DataField>
+        </Field>
+        <Field Name="Size11_Results">
+          <DataField>Size11_Results</DataField>
+        </Field>
+        <Field Name="Size12_Results">
+          <DataField>Size12_Results</DataField>
+        </Field>
+        <Field Name="Size13_Results">
+          <DataField>Size13_Results</DataField>
+        </Field>
+        <Field Name="Size14_Results">
+          <DataField>Size14_Results</DataField>
+        </Field>
+        <Field Name="Size15_Results">
+          <DataField>Size15_Results</DataField>
+        </Field>
+        <Field Name="Size16_Results">
+          <DataField>Size16_Results</DataField>
+        </Field>
+        <Field Name="Size17_Results">
+          <DataField>Size17_Results</DataField>
+        </Field>
+        <Field Name="Size18_Results">
+          <DataField>Size18_Results</DataField>
+        </Field>
+        <Field Name="Size19_Results">
+          <DataField>Size19_Results</DataField>
+        </Field>
+        <Field Name="Size20_Results">
+          <DataField>Size20_Results</DataField>
+        </Field>
+        <Field Name="QuantityTotal_Results">
+          <DataField>QuantityTotal_Results</DataField>
+        </Field>
+        <Field Name="QuantityTotal_ResultsFormat">
+          <DataField>QuantityTotal_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity1_Results">
+          <DataField>Quantity1_Results</DataField>
+        </Field>
+        <Field Name="Quantity1_ResultsFormat">
+          <DataField>Quantity1_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity2_Results">
+          <DataField>Quantity2_Results</DataField>
+        </Field>
+        <Field Name="Quantity2_ResultsFormat">
+          <DataField>Quantity2_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity3_Results">
+          <DataField>Quantity3_Results</DataField>
+        </Field>
+        <Field Name="Quantity3_ResultsFormat">
+          <DataField>Quantity3_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity4_Results">
+          <DataField>Quantity4_Results</DataField>
+        </Field>
+        <Field Name="Quantity4_ResultsFormat">
+          <DataField>Quantity4_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity5_Results">
+          <DataField>Quantity5_Results</DataField>
+        </Field>
+        <Field Name="Quantity5_ResultsFormat">
+          <DataField>Quantity5_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity6_Results">
+          <DataField>Quantity6_Results</DataField>
+        </Field>
+        <Field Name="Quantity6_ResultsFormat">
+          <DataField>Quantity6_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity7_Results">
+          <DataField>Quantity7_Results</DataField>
+        </Field>
+        <Field Name="Quantity7_ResultsFormat">
+          <DataField>Quantity7_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity8_Results">
+          <DataField>Quantity8_Results</DataField>
+        </Field>
+        <Field Name="Quantity8_ResultsFormat">
+          <DataField>Quantity8_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity9_Results">
+          <DataField>Quantity9_Results</DataField>
+        </Field>
+        <Field Name="Quantity9_ResultsFormat">
+          <DataField>Quantity9_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity10_Results">
+          <DataField>Quantity10_Results</DataField>
+        </Field>
+        <Field Name="Quantity10_ResultsFormat">
+          <DataField>Quantity10_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity11_Results">
+          <DataField>Quantity11_Results</DataField>
+        </Field>
+        <Field Name="Quantity11_ResultsFormat">
+          <DataField>Quantity11_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity12_Results">
+          <DataField>Quantity12_Results</DataField>
+        </Field>
+        <Field Name="Quantity12_ResultsFormat">
+          <DataField>Quantity12_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity13_Results">
+          <DataField>Quantity13_Results</DataField>
+        </Field>
+        <Field Name="Quantity13_ResultsFormat">
+          <DataField>Quantity13_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity14_Results">
+          <DataField>Quantity14_Results</DataField>
+        </Field>
+        <Field Name="Quantity14_ResultsFormat">
+          <DataField>Quantity14_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity15_Results">
+          <DataField>Quantity15_Results</DataField>
+        </Field>
+        <Field Name="Quantity15_ResultsFormat">
+          <DataField>Quantity15_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity16_Results">
+          <DataField>Quantity16_Results</DataField>
+        </Field>
+        <Field Name="Quantity16_ResultsFormat">
+          <DataField>Quantity16_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity17_Results">
+          <DataField>Quantity17_Results</DataField>
+        </Field>
+        <Field Name="Quantity17_ResultsFormat">
+          <DataField>Quantity17_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity18_Results">
+          <DataField>Quantity18_Results</DataField>
+        </Field>
+        <Field Name="Quantity18_ResultsFormat">
+          <DataField>Quantity18_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity19_Results">
+          <DataField>Quantity19_Results</DataField>
+        </Field>
+        <Field Name="Quantity19_ResultsFormat">
+          <DataField>Quantity19_ResultsFormat</DataField>
+        </Field>
+        <Field Name="Quantity20_Results">
+          <DataField>Quantity20_Results</DataField>
+        </Field>
+        <Field Name="Quantity20_ResultsFormat">
+          <DataField>Quantity20_ResultsFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesQty_G">
+          <DataField>ItemCatSalesQty_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesQty_GFormat">
+          <DataField>ItemCatSalesQty_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesCostAmount_G">
+          <DataField>ItemCatSalesCostAmount_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesCostAmount_GFormat">
+          <DataField>ItemCatSalesCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesCostAmountOld_G">
+          <DataField>ItemCatSalesCostAmountOld_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesCostAmountOld_GFormat">
+          <DataField>ItemCatSalesCostAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesCostAmountNew_G">
+          <DataField>ItemCatSalesCostAmountNew_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesCostAmountNew_GFormat">
+          <DataField>ItemCatSalesCostAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesGrossAmount_G">
+          <DataField>ItemCatSalesGrossAmount_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesGrossAmount_GFormat">
+          <DataField>ItemCatSalesGrossAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesGrossAmountOld_G">
+          <DataField>ItemCatSalesGrossAmountOld_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesGrossAmountOld_GFormat">
+          <DataField>ItemCatSalesGrossAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesGrossAmountNew_G">
+          <DataField>ItemCatSalesGrossAmountNew_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesGrossAmountNew_GFormat">
+          <DataField>ItemCatSalesGrossAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesAverageSalesPrice_G">
+          <DataField>ItemCatSalesAverageSalesPrice_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesAverageSalesPrice_GFormat">
+          <DataField>ItemCatSalesAverageSalesPrice_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesMargin_G">
+          <DataField>ItemCatSalesMargin_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesMargin_GFormat">
+          <DataField>ItemCatSalesMargin_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesRate_G">
+          <DataField>ItemCatSalesRate_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesRate_GFormat">
+          <DataField>ItemCatSalesRate_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatSalesOld_G">
+          <DataField>ItemCatSalesOld_G</DataField>
+        </Field>
+        <Field Name="ItemCatSalesOld_GFormat">
+          <DataField>ItemCatSalesOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatPurchQty_G">
+          <DataField>ItemCatPurchQty_G</DataField>
+        </Field>
+        <Field Name="ItemCatPurchQty_GFormat">
+          <DataField>ItemCatPurchQty_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatPurchCostAmount_G">
+          <DataField>ItemCatPurchCostAmount_G</DataField>
+        </Field>
+        <Field Name="ItemCatPurchCostAmount_GFormat">
+          <DataField>ItemCatPurchCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatPurchGrossAmount_G">
+          <DataField>ItemCatPurchGrossAmount_G</DataField>
+        </Field>
+        <Field Name="ItemCatPurchGrossAmount_GFormat">
+          <DataField>ItemCatPurchGrossAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatPurchMargin_G">
+          <DataField>ItemCatPurchMargin_G</DataField>
+        </Field>
+        <Field Name="ItemCatPurchMargin_GFormat">
+          <DataField>ItemCatPurchMargin_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatInvtQty_G">
+          <DataField>ItemCatInvtQty_G</DataField>
+        </Field>
+        <Field Name="ItemCatInvtQty_GFormat">
+          <DataField>ItemCatInvtQty_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatInvtCostAmount_G">
+          <DataField>ItemCatInvtCostAmount_G</DataField>
+        </Field>
+        <Field Name="ItemCatInvtCostAmount_GFormat">
+          <DataField>ItemCatInvtCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatInvtCostAmountOld_G">
+          <DataField>ItemCatInvtCostAmountOld_G</DataField>
+        </Field>
+        <Field Name="ItemCatInvtCostAmountOld_GFormat">
+          <DataField>ItemCatInvtCostAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatInvtCostAmountNew_G">
+          <DataField>ItemCatInvtCostAmountNew_G</DataField>
+        </Field>
+        <Field Name="ItemCatInvtCostAmountNew_GFormat">
+          <DataField>ItemCatInvtCostAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatInvtMargin_G">
+          <DataField>ItemCatInvtMargin_G</DataField>
+        </Field>
+        <Field Name="ItemCatInvtMargin_GFormat">
+          <DataField>ItemCatInvtMargin_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatInvtOld_G">
+          <DataField>ItemCatInvtOld_G</DataField>
+        </Field>
+        <Field Name="ItemCatInvtOld_GFormat">
+          <DataField>ItemCatInvtOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatOrderQty_G">
+          <DataField>ItemCatOrderQty_G</DataField>
+        </Field>
+        <Field Name="ItemCatOrderQty_GFormat">
+          <DataField>ItemCatOrderQty_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatOrderCostAmount_G">
+          <DataField>ItemCatOrderCostAmount_G</DataField>
+        </Field>
+        <Field Name="ItemCatOrderCostAmount_GFormat">
+          <DataField>ItemCatOrderCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatProfitGrossProfit_G">
+          <DataField>ItemCatProfitGrossProfit_G</DataField>
+        </Field>
+        <Field Name="ItemCatProfitGrossProfit_GFormat">
+          <DataField>ItemCatProfitGrossProfit_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatProfitGrossProfitRate_G">
+          <DataField>ItemCatProfitGrossProfitRate_G</DataField>
+        </Field>
+        <Field Name="ItemCatProfitGrossProfitRate_GFormat">
+          <DataField>ItemCatProfitGrossProfitRate_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatProfitLUG_G">
+          <DataField>ItemCatProfitLUG_G</DataField>
+        </Field>
+        <Field Name="ItemCatProfitLUG_GFormat">
+          <DataField>ItemCatProfitLUG_GFormat</DataField>
+        </Field>
+        <Field Name="ItemCatProfitSuccessFigure_G">
+          <DataField>ItemCatProfitSuccessFigure_G</DataField>
+        </Field>
+        <Field Name="ItemCatProfitSuccessFigure_GFormat">
+          <DataField>ItemCatProfitSuccessFigure_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesQty_G">
+          <DataField>ItemSalesQty_G</DataField>
+        </Field>
+        <Field Name="ItemSalesQty_GFormat">
+          <DataField>ItemSalesQty_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesCostAmount_G">
+          <DataField>ItemSalesCostAmount_G</DataField>
+        </Field>
+        <Field Name="ItemSalesCostAmount_GFormat">
+          <DataField>ItemSalesCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesCostAmountOld_G">
+          <DataField>ItemSalesCostAmountOld_G</DataField>
+        </Field>
+        <Field Name="ItemSalesCostAmountOld_GFormat">
+          <DataField>ItemSalesCostAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesCostAmountNew_G">
+          <DataField>ItemSalesCostAmountNew_G</DataField>
+        </Field>
+        <Field Name="ItemSalesCostAmountNew_GFormat">
+          <DataField>ItemSalesCostAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesGrossAmount_G">
+          <DataField>ItemSalesGrossAmount_G</DataField>
+        </Field>
+        <Field Name="ItemSalesGrossAmount_GFormat">
+          <DataField>ItemSalesGrossAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesGrossAmountOld_G">
+          <DataField>ItemSalesGrossAmountOld_G</DataField>
+        </Field>
+        <Field Name="ItemSalesGrossAmountOld_GFormat">
+          <DataField>ItemSalesGrossAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesGrossAmountNew_G">
+          <DataField>ItemSalesGrossAmountNew_G</DataField>
+        </Field>
+        <Field Name="ItemSalesGrossAmountNew_GFormat">
+          <DataField>ItemSalesGrossAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesAverageSalesPrice_G">
+          <DataField>ItemSalesAverageSalesPrice_G</DataField>
+        </Field>
+        <Field Name="ItemSalesAverageSalesPrice_GFormat">
+          <DataField>ItemSalesAverageSalesPrice_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesMargin_G">
+          <DataField>ItemSalesMargin_G</DataField>
+        </Field>
+        <Field Name="ItemSalesMargin_GFormat">
+          <DataField>ItemSalesMargin_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesRate_G">
+          <DataField>ItemSalesRate_G</DataField>
+        </Field>
+        <Field Name="ItemSalesRate_GFormat">
+          <DataField>ItemSalesRate_GFormat</DataField>
+        </Field>
+        <Field Name="ItemSalesOld_G">
+          <DataField>ItemSalesOld_G</DataField>
+        </Field>
+        <Field Name="ItemSalesOld_GFormat">
+          <DataField>ItemSalesOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemPurchQty_G">
+          <DataField>ItemPurchQty_G</DataField>
+        </Field>
+        <Field Name="ItemPurchQty_GFormat">
+          <DataField>ItemPurchQty_GFormat</DataField>
+        </Field>
+        <Field Name="ItemPurchCostAmount_G">
+          <DataField>ItemPurchCostAmount_G</DataField>
+        </Field>
+        <Field Name="ItemPurchCostAmount_GFormat">
+          <DataField>ItemPurchCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemPurchGrossAmount_G">
+          <DataField>ItemPurchGrossAmount_G</DataField>
+        </Field>
+        <Field Name="ItemPurchGrossAmount_GFormat">
+          <DataField>ItemPurchGrossAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemPurchMargin_G">
+          <DataField>ItemPurchMargin_G</DataField>
+        </Field>
+        <Field Name="ItemPurchMargin_GFormat">
+          <DataField>ItemPurchMargin_GFormat</DataField>
+        </Field>
+        <Field Name="ItemInvtQty_G">
+          <DataField>ItemInvtQty_G</DataField>
+        </Field>
+        <Field Name="ItemInvtQty_GFormat">
+          <DataField>ItemInvtQty_GFormat</DataField>
+        </Field>
+        <Field Name="ItemInvtCostAmount_G">
+          <DataField>ItemInvtCostAmount_G</DataField>
+        </Field>
+        <Field Name="ItemInvtCostAmount_GFormat">
+          <DataField>ItemInvtCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemInvtCostAmountOld_G">
+          <DataField>ItemInvtCostAmountOld_G</DataField>
+        </Field>
+        <Field Name="ItemInvtCostAmountOld_GFormat">
+          <DataField>ItemInvtCostAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemInvtCostAmountNew_G">
+          <DataField>ItemInvtCostAmountNew_G</DataField>
+        </Field>
+        <Field Name="ItemInvtCostAmountNew_GFormat">
+          <DataField>ItemInvtCostAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="ItemInvtMargin_G">
+          <DataField>ItemInvtMargin_G</DataField>
+        </Field>
+        <Field Name="ItemInvtMargin_GFormat">
+          <DataField>ItemInvtMargin_GFormat</DataField>
+        </Field>
+        <Field Name="ItemInvtOld_G">
+          <DataField>ItemInvtOld_G</DataField>
+        </Field>
+        <Field Name="ItemInvtOld_GFormat">
+          <DataField>ItemInvtOld_GFormat</DataField>
+        </Field>
+        <Field Name="ItemOrderCostAmount_G">
+          <DataField>ItemOrderCostAmount_G</DataField>
+        </Field>
+        <Field Name="ItemOrderCostAmount_GFormat">
+          <DataField>ItemOrderCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="ItemOrderQty_G">
+          <DataField>ItemOrderQty_G</DataField>
+        </Field>
+        <Field Name="ItemOrderQty_GFormat">
+          <DataField>ItemOrderQty_GFormat</DataField>
+        </Field>
+        <Field Name="ItemProfitGrossProfit_G">
+          <DataField>ItemProfitGrossProfit_G</DataField>
+        </Field>
+        <Field Name="ItemProfitGrossProfit_GFormat">
+          <DataField>ItemProfitGrossProfit_GFormat</DataField>
+        </Field>
+        <Field Name="ItemProfitGrossProfitRate_G">
+          <DataField>ItemProfitGrossProfitRate_G</DataField>
+        </Field>
+        <Field Name="ItemProfitGrossProfitRate_GFormat">
+          <DataField>ItemProfitGrossProfitRate_GFormat</DataField>
+        </Field>
+        <Field Name="ItemProfitLUG_G">
+          <DataField>ItemProfitLUG_G</DataField>
+        </Field>
+        <Field Name="ItemProfitLUG_GFormat">
+          <DataField>ItemProfitLUG_GFormat</DataField>
+        </Field>
+        <Field Name="ItemProfitSuccessFigure_G">
+          <DataField>ItemProfitSuccessFigure_G</DataField>
+        </Field>
+        <Field Name="ItemProfitSuccessFigure_GFormat">
+          <DataField>ItemProfitSuccessFigure_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesQty_G">
+          <DataField>VendorSalesQty_G</DataField>
+        </Field>
+        <Field Name="VendorSalesQty_GFormat">
+          <DataField>VendorSalesQty_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesQtyOld_G">
+          <DataField>VendorSalesQtyOld_G</DataField>
+        </Field>
+        <Field Name="VendorSalesQtyOld_GFormat">
+          <DataField>VendorSalesQtyOld_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesGrossAmount_G">
+          <DataField>VendorSalesGrossAmount_G</DataField>
+        </Field>
+        <Field Name="VendorSalesGrossAmount_GFormat">
+          <DataField>VendorSalesGrossAmount_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesGrossAmountOld_G">
+          <DataField>VendorSalesGrossAmountOld_G</DataField>
+        </Field>
+        <Field Name="VendorSalesGrossAmountOld_GFormat">
+          <DataField>VendorSalesGrossAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesGrossAmountNew_G">
+          <DataField>VendorSalesGrossAmountNew_G</DataField>
+        </Field>
+        <Field Name="VendorSalesGrossAmountNew_GFormat">
+          <DataField>VendorSalesGrossAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesCostAmount_G">
+          <DataField>VendorSalesCostAmount_G</DataField>
+        </Field>
+        <Field Name="VendorSalesCostAmount_GFormat">
+          <DataField>VendorSalesCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesCostAmountOld_G">
+          <DataField>VendorSalesCostAmountOld_G</DataField>
+        </Field>
+        <Field Name="VendorSalesCostAmountOld_GFormat">
+          <DataField>VendorSalesCostAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesCostAmountNew_G">
+          <DataField>VendorSalesCostAmountNew_G</DataField>
+        </Field>
+        <Field Name="VendorSalesCostAmountNew_GFormat">
+          <DataField>VendorSalesCostAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesAverageSalesPrice_G">
+          <DataField>VendorSalesAverageSalesPrice_G</DataField>
+        </Field>
+        <Field Name="VendorSalesAverageSalesPrice_GFormat">
+          <DataField>VendorSalesAverageSalesPrice_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesMargin_G">
+          <DataField>VendorSalesMargin_G</DataField>
+        </Field>
+        <Field Name="VendorSalesMargin_GFormat">
+          <DataField>VendorSalesMargin_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesRate_G">
+          <DataField>VendorSalesRate_G</DataField>
+        </Field>
+        <Field Name="VendorSalesRate_GFormat">
+          <DataField>VendorSalesRate_GFormat</DataField>
+        </Field>
+        <Field Name="VendorSalesOld_G">
+          <DataField>VendorSalesOld_G</DataField>
+        </Field>
+        <Field Name="VendorSalesOld_GFormat">
+          <DataField>VendorSalesOld_GFormat</DataField>
+        </Field>
+        <Field Name="VendorPurchQty_G">
+          <DataField>VendorPurchQty_G</DataField>
+        </Field>
+        <Field Name="VendorPurchQty_GFormat">
+          <DataField>VendorPurchQty_GFormat</DataField>
+        </Field>
+        <Field Name="VendorPurchCostAmount_G">
+          <DataField>VendorPurchCostAmount_G</DataField>
+        </Field>
+        <Field Name="VendorPurchCostAmount_GFormat">
+          <DataField>VendorPurchCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="VendorPurchGrossAmount_G">
+          <DataField>VendorPurchGrossAmount_G</DataField>
+        </Field>
+        <Field Name="VendorPurchGrossAmount_GFormat">
+          <DataField>VendorPurchGrossAmount_GFormat</DataField>
+        </Field>
+        <Field Name="VendorPurchMargin_G">
+          <DataField>VendorPurchMargin_G</DataField>
+        </Field>
+        <Field Name="VendorPurchMargin_GFormat">
+          <DataField>VendorPurchMargin_GFormat</DataField>
+        </Field>
+        <Field Name="VendorInvtQty_G">
+          <DataField>VendorInvtQty_G</DataField>
+        </Field>
+        <Field Name="VendorInvtQty_GFormat">
+          <DataField>VendorInvtQty_GFormat</DataField>
+        </Field>
+        <Field Name="VendorInvtCostAmount_G">
+          <DataField>VendorInvtCostAmount_G</DataField>
+        </Field>
+        <Field Name="VendorInvtCostAmount_GFormat">
+          <DataField>VendorInvtCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="VendorInvtCostAmountOld_G">
+          <DataField>VendorInvtCostAmountOld_G</DataField>
+        </Field>
+        <Field Name="VendorInvtCostAmountOld_GFormat">
+          <DataField>VendorInvtCostAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="VendorInvtCostAmountNew_G">
+          <DataField>VendorInvtCostAmountNew_G</DataField>
+        </Field>
+        <Field Name="VendorInvtCostAmountNew_GFormat">
+          <DataField>VendorInvtCostAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="VendorInvtGrossAmount_G">
+          <DataField>VendorInvtGrossAmount_G</DataField>
+        </Field>
+        <Field Name="VendorInvtGrossAmount_GFormat">
+          <DataField>VendorInvtGrossAmount_GFormat</DataField>
+        </Field>
+        <Field Name="VendorInvtGrossAmountOld_G">
+          <DataField>VendorInvtGrossAmountOld_G</DataField>
+        </Field>
+        <Field Name="VendorInvtGrossAmountOld_GFormat">
+          <DataField>VendorInvtGrossAmountOld_GFormat</DataField>
+        </Field>
+        <Field Name="VendorInvtGrossAmountNew_G">
+          <DataField>VendorInvtGrossAmountNew_G</DataField>
+        </Field>
+        <Field Name="VendorInvtGrossAmountNew_GFormat">
+          <DataField>VendorInvtGrossAmountNew_GFormat</DataField>
+        </Field>
+        <Field Name="VendorInvtMargin_G">
+          <DataField>VendorInvtMargin_G</DataField>
+        </Field>
+        <Field Name="VendorInvtMargin_GFormat">
+          <DataField>VendorInvtMargin_GFormat</DataField>
+        </Field>
+        <Field Name="VendorInvtOld_G">
+          <DataField>VendorInvtOld_G</DataField>
+        </Field>
+        <Field Name="VendorInvtOld_GFormat">
+          <DataField>VendorInvtOld_GFormat</DataField>
+        </Field>
+        <Field Name="VendorOrderQty_G">
+          <DataField>VendorOrderQty_G</DataField>
+        </Field>
+        <Field Name="VendorOrderQty_GFormat">
+          <DataField>VendorOrderQty_GFormat</DataField>
+        </Field>
+        <Field Name="VendorOrderCostAmount_G">
+          <DataField>VendorOrderCostAmount_G</DataField>
+        </Field>
+        <Field Name="VendorOrderCostAmount_GFormat">
+          <DataField>VendorOrderCostAmount_GFormat</DataField>
+        </Field>
+        <Field Name="VendorProfitGrossProfit_G">
+          <DataField>VendorProfitGrossProfit_G</DataField>
+        </Field>
+        <Field Name="VendorProfitGrossProfit_GFormat">
+          <DataField>VendorProfitGrossProfit_GFormat</DataField>
+        </Field>
+        <Field Name="VendorProfitGrossProfitRate_G">
+          <DataField>VendorProfitGrossProfitRate_G</DataField>
+        </Field>
+        <Field Name="VendorProfitGrossProfitRate_GFormat">
+          <DataField>VendorProfitGrossProfitRate_GFormat</DataField>
+        </Field>
+        <Field Name="VendorProfitLUG_G">
+          <DataField>VendorProfitLUG_G</DataField>
+        </Field>
+        <Field Name="VendorProfitLUG_GFormat">
+          <DataField>VendorProfitLUG_GFormat</DataField>
+        </Field>
+        <Field Name="VendorProfitSuccessFigure_G">
+          <DataField>VendorProfitSuccessFigure_G</DataField>
+        </Field>
+        <Field Name="VendorProfitSuccessFigure_GFormat">
+          <DataField>VendorProfitSuccessFigure_GFormat</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+</Report>

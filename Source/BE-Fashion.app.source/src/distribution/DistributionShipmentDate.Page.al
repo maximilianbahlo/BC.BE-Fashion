@@ -1,0 +1,162 @@
+page 5079295 "Distribution Shipment Date"
+{
+    // BEDAV DAN #790 12.12.2016 Optimierung Modul
+
+    Caption = 'Distribution Shipment Date';
+    PageType = Worksheet;
+    PopulateAllFields = true;
+    SourceTable = "Distribution Header Sale";
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                Editable = false;
+                field("Sell-to Customer No."; "Sell-to Customer No.")
+                {
+                }
+                field("Sell-to Customer Name"; "Sell-to Customer Name")
+                {
+                }
+                field("Document Type"; "Document Type")
+                {
+                }
+                field("Document No."; "Document No.")
+                {
+                }
+                field("Item No."; "Item No.")
+                {
+                }
+                field("Item Description"; "Item Description")
+                {
+                }
+                field("Size Run"; "Size Run")
+                {
+                }
+                field(Colour; Colour)
+                {
+                }
+                field("Colour Description"; "Colour Description")
+                {
+                }
+            }
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field("No."; "No.")
+                {
+                    Editable = false;
+                }
+                field("Orders created"; "Orders created")
+                {
+                }
+                field("Shipment Date"; "Shipment Date")
+                {
+                    Style = Strong;
+                    StyleExpr = TRUE;
+                }
+                field("Item Allocation Type"; "Item Allocation Type")
+                {
+                    Style = Strong;
+                    StyleExpr = TRUE;
+                }
+                field(Description; Description)
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = false;
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("&Input Quantities")
+            {
+                Caption = '&Input Quantities';
+                Image = EditLines;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    DistribHead_LT: Record "Distribution Header Sale";
+                    DistributionLine_LT: Record "Distribution Line Sale";
+                    EnterFirstErr: Label 'Please enter a %1 in the line first.', Comment = '%1';
+                begin
+                    // BEDAV DAN #790 12.12.16..
+                    if "Shipment Date" = 0D then
+                        Error(EnterFirstErr, FieldCaption("Shipment Date"));
+                    //TESTFIELD("Shipment Date");
+                    // ..BEDAV DAN #790 12.12.16
+                    case "Item Allocation Type" of
+                        "Item Allocation Type"::Size, "Item Allocation Type"::Lot:
+                            begin
+                                // Initialisieren des Verteilers, wenn keine Zeilen vorhanden sind
+                                DistributionLine_LT.Reset();
+                                DistributionLine_LT.SetRange("Distribution No.", "No.");
+                                if DistributionLine_LT.IsEmpty() then begin
+                                    case "Item Allocation Type" of
+                                        "Item Allocation Type"::Size:
+                                            CreateDistributionTypeSize(Rec);
+                                        "Item Allocation Type"::Lot:
+                                            CreateDistributionTypeLot(Rec);
+                                    end;
+                                    Commit();
+                                end;
+                                // Anzeige des Verteilers
+                                DistribHead_LT.Reset();
+                                FilterGroup(2);
+                                DistribHead_LT.SetRange(DistribHead_LT."No.", "No.");
+                                FilterGroup(0);
+                                Page.RunModal(Page::"Distribution Order", DistribHead_LT);
+                            end;
+                        // "Item Allocation Type"::Branch:
+                        //     begin
+                        //         /*
+                        //         CLEAR(DistributionBranch_LP);
+                        //         SalesLine_LT.RESET;
+                        //         SalesLine_LT.SETRANGE("Document Type","Document Type");
+                        //         SalesLine_LT.SETRANGE("Document No.","Document No.");
+                        //         SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+                        //         SalesLine_LT.SETRANGE(Colour,Colour);
+                        //         SalesLine_LT.SETRANGE("Size Run","Size Run");
+                        //         DistributionBranch_LP.GetDistributionHeader(Rec);
+                        //         DistributionBranch_LP.SETTABLEVIEW(SalesLine_LT);
+
+                        //         DistributionLine_LT.RESET;
+                        //         DistributionLine_LT.SETRANGE("Distribution No.","No.");
+                        //         IF DistributionLine_LT.ISEMPTY THEN
+                        //           CreateDistributionTypeSize(Rec);
+
+                        //         DistributionBranch_LP.RUN;
+                        //         */
+                        //     end;
+                    end;
+
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        if "Item No." <> '' then
+            CalcFields("Sell-to Customer Name", "Item Description", "Colour Description");
+    end;
+}
+

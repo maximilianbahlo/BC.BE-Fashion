@@ -1,0 +1,408 @@
+codeunit 5138702 "Whse. Rcpt. Line Functions"
+{
+    // beterna CLI 24.07.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD5750 ausgelagert:
+    //                                   - BEDAV CZ 12.02.16 Konsignation
+    // beterna CLI 30.07.19 Code-Isolierung: - FN-Funktionen aus TAB7317 "Warehouse Receipt Line" ausgelagert:
+    //                                           - GetVariant_FN
+    //                                           - ChangeOutstandQty_FN
+    //                                           - FillWhseRcptLineFields_FN
+    //                                           - UpdateAmount_FN
+    //                                           - GetSingleFashionAttributes_FN
+    //                                           - CheckQuantities_FN
+    //                                       - Kommentare aus TAB7317 "Warehouse Receipt Line" übernommen:
+    //                                           - BEDAV LT 11.08.15 Field 5079309
+    //                                           - BEDAV LT 11.08.15 FillWhseRcptLineFields_FN Größensequenz
+    // beterna KWE 27.08.2019 - "OnBeforeValidateVariantCode_FN", "OnBeforeValidateItemNo_FN","OnBeforeValidateQtytoReceive_FN"
+    //                          "CalcBaseQty", "OnAfterValidateQtytoReceive_FN" aus TAB7317 ausgelagert
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnSalesLine2ReceiptLineOnAfterInitNewLine_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; SalesLine_PT: Record "Sales Line")
+    begin
+        // beterna CLI 24.07.19 aus COD5750 Fkt. SalesLine2ReceiptLine
+        with WhseReceiptLine_PT do begin
+            Validate("Item No.", SalesLine_PT."No.");
+            Validate("Variant Code", SalesLine_PT."Variant Code");
+            "EAN-Code" := SalesLine_PT."EAN-Code";
+            "Retail Consigment Type" := SalesLine_PT."Retail Consigment Type";  // BEDAV CZ 12.02.16
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnPurchLine2ReceiptLineOnAfterInitNewLine_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchLine_PT: Record "Purchase Line")
+    begin
+        // beterna CLI 24.07.19 aus COD5750 Fkt. SalesLine2ReceiptLine
+        with WhseReceiptLine_PT do begin
+            Validate("Item No.", PurchLine_PT."No.");
+            Validate("Variant Code", PurchLine_PT."Variant Code");
+            "EAN-Code" := PurchLine_PT."EAN-Code";
+            //beterna MTH 15.02.17...
+            "Vendor Colour Code" := PurchLine_PT."Vendor Colour Code";
+            "Vendor Colour Description" := PurchLine_PT."Vendor Colour Description";
+            //...beterna MTH 15.02.17
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchaseLine_PT: Record "Purchase Line")
+    begin
+        // beterna CLI 24.07.19 aus COD5750 Fkt. PurchLine2ReceiptLine
+        with WarehouseReceiptLine_PT do
+            FillWhseRcptLineFields_FN(WarehouseReceiptLine_PT, PurchaseLine_PT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnTransLine2ReceiptLineOnAfterInitNewLine_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; TransLine_PT: Record "Transfer Line")
+    begin
+        // beterna CLI 25.07.19 aus COD5750 Fkt. TransLine2ReceiptLine
+        with WhseReceiptLine_PT do begin
+            Validate("Item No.", TransLine_PT."Item No.");
+            Validate("Variant Code", TransLine_PT."Variant Code");
+            "EAN-Code" := TransLine_PT."EAN-Code";
+            "Retail Consigment Type" := TransLine_PT."Retail Consigment Type";    // BEDAV CZ 12.02.16
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnBeforeValidateVariantCode_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
+    var
+        ItemVariant_LT: Record "Item Variant";
+    begin
+        // beterna KWE 27.08.2019
+        // Übernommen aus TAB7317 "Warehouse Receipt Line" Variant Code - OnValidate().
+
+        with WarehouseReceiptLine_PT do begin
+            if (CurrFieldNo_P = FieldNo("Variant Code")) and ("Variant Code" <> xWarehouseReceiptLine_PT."Variant Code") then
+                TestField("Source No.", '');
+
+            if "Variant Code" <> '' then begin
+                ItemVariant_LT.Reset();
+                ItemVariant_LT.Get("Item No.", "Variant Code");
+                Validate(Colour, ItemVariant_LT.Colour);
+                Validate("Size Run", ItemVariant_LT."Size Run");
+                Validate(Size, ItemVariant_LT.Size);
+            end else begin
+                Validate(Colour, '');
+                Validate("Size Run", '');
+                Validate(Size, '');
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnBeforeValidateItemNo_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
+    var
+        Item_LT: Record Item;
+        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
+    begin
+        // beterna KWE 27.08.2019
+        // Übernommen aus TAB7317 "Warehouse Receipt Line" Item No. - OnValidate().
+
+        with WarehouseReceiptLine_PT do begin
+            if (CurrFieldNo_P = FieldNo("Item No.")) and ("Item No." <> xWarehouseReceiptLine_PT."Item No.") then
+                TestField("Source No.", '');
+
+            if Item_LT.Get("Item No.") then begin
+                "Vendor No." := Item_LT."Vendor No.";
+                "Vendor Item No." := Item_LT."Vendor Item No.";
+                Description := Item_LT.Description;
+
+                WhseRcptHeader_LT.Get("No.");
+                "Vendor No." := WhseRcptHeader_LT."Vendor No.";
+                "Location Code" := WhseRcptHeader_LT."Location Code";
+
+                if (CurrFieldNo_P = FieldNo("Item No."))
+                  or (CurrFieldNo_P = FieldNo("Vendor Item No."))
+                then
+                    GetSingleFashionAttributes_FN(WarehouseReceiptLine_PT);
+
+                "Item No. 2" := Item_LT."No. 2";
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnBeforeValidateQtytoReceive_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
+    var
+        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
+        IncreaseOrderQuantityQst: Label 'Increase Order Quantity from %1 up to %2 ?', Comment = '%1 %2';
+    begin
+        // beterna KWE 27.08.2019
+        // Übernommen aus TAB7317 "Warehouse Receipt Line" Qty. to Receive - OnValidate().
+
+        CheckQuantities_FN(WarehouseReceiptLine_PT);
+
+        with WarehouseReceiptLine_PT do
+            case "Source Type" of
+                Database::"Purchase Line":
+                    begin
+                        "Change Outstanding Qty" := false;
+                        if "Qty. to Receive" > "Qty. Outstanding" then begin
+                            // beterna CLI 09.08.19...
+                            // IF (NOT OverShipAllowed_G) AND (CurrFieldNo = FIELDNO("Qty. to Receive")) THEN
+                            WarehouseReceiptHeader_LT.Get("No.");
+                            if (not WarehouseReceiptHeader_LT."Allow Overship") and (CurrFieldNo_P = FieldNo("Qty. to Receive")) then
+                                // ...beterna CLI 09.08.19
+                                if Confirm(IncreaseOrderQuantityQst, false, "Qty. Outstanding", "Qty. to Receive") then
+                                    // beterna CLI 09.08.19...
+                                    // OverShipAllowed_G :=TRUE;
+                                    WarehouseReceiptHeader_LT."Allow Overship" := true;
+                            WarehouseReceiptHeader_LT.Modify();
+                            // ...beterna CLI 09.08.19
+                            // beterna CLI 09.08.19...
+                            // IF OverShipAllowed_G THEN BEGIN
+                            if WarehouseReceiptHeader_LT."Allow Overship" then begin
+                                // ...beterna CLI 09.08.19
+                                Quantity := "Qty. to Receive" + "Qty. Received";
+                                "Qty. Outstanding" := Quantity - "Qty. Received";
+                                "Qty. (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, Quantity);
+                                "Qty. Outstanding (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, "Qty. Outstanding");
+                                ChangeOutstandQty_FN(WarehouseReceiptLine_PT);
+                                "Change Outstanding Qty" := true;
+                            end;
+                        end;
+                    end;
+
+                Database::"Advice Line":
+                    if "Qty. to Receive" > "Qty. Outstanding" then begin
+                        Quantity := "Qty. to Receive" + "Qty. Received";
+                        "Qty. Outstanding" := Quantity - "Qty. Received";
+                        "Qty. (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, Quantity);
+                        "Qty. Outstanding (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, "Qty. Outstanding");
+                    end;
+            end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnAfterValidateQtytoReceive_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
+    begin
+        // beterna KWE 27.08.2019
+        // Übernommen aus TAB7317 "Warehouse Receipt Line" Qty. to Receive - OnValidate().
+
+        UpdateAmount_FN(WarehouseReceiptLine_PT);
+    end;
+
+    local procedure CalcBaseQty(var WarehouseReceiptLine_LT: Record "Warehouse Receipt Line"; Qty_P: Decimal): Decimal
+    var
+        UOMMgt_LC: Codeunit "Unit of Measure Management";
+    begin
+        // beterna KWE 27.08.2019
+        // Übernommen aus TAB7317 "Warehouse Receipt Line" CalcBaseQty().
+
+        WarehouseReceiptLine_LT.TestField(WarehouseReceiptLine_LT."Qty. per Unit of Measure");
+        exit(Round(Qty_P * WarehouseReceiptLine_LT."Qty. per Unit of Measure", UOMMgt_LC.QtyRndPrecision()));
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetVariant_FN(var WhsReceiptLine_PT: Record "Warehouse Receipt Line")
+    var
+        Variant_LT: Record "Item Variant";
+    begin
+        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
+        Variant_LT.Reset();
+        if (WhsReceiptLine_PT.Colour = '') or (WhsReceiptLine_PT."Size Run" = '') or (WhsReceiptLine_PT.Size = '') then begin
+            if WhsReceiptLine_PT."Variant Code" <> '' then
+                WhsReceiptLine_PT."Variant Code" := '';
+        end else
+            if WhsReceiptLine_PT."Variant Code" <> '' then begin
+                Variant_LT.Get(WhsReceiptLine_PT."Item No.", WhsReceiptLine_PT."Variant Code");
+                WhsReceiptLine_PT.TestField(Colour, Variant_LT.Colour);
+                WhsReceiptLine_PT.TestField("Size Run", Variant_LT."Size Run");
+                WhsReceiptLine_PT.TestField(Size, Variant_LT.Size);
+            end else begin
+                Variant_LT.SetRange("Item No.", WhsReceiptLine_PT."Item No.");
+                Variant_LT.SetRange(Colour, WhsReceiptLine_PT.Colour);
+                Variant_LT.SetRange("Size Run", WhsReceiptLine_PT."Size Run");
+                Variant_LT.SetRange(Size, WhsReceiptLine_PT.Size);
+                Variant_LT.FindFirst();
+                WhsReceiptLine_PT."Variant Code" := Variant_LT.Code;
+            end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ChangeOutstandQty_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
+    var
+        PurchLine_LT: Record "Purchase Line";
+        PurchHeader_LT: Record "Purchase Header";
+        ReleasePurchDocument_LC: Codeunit "Release Purchase Document";
+        PurchaseLineFlags_LC: Codeunit "Purchase Line Flags";
+        IsToRelease_L: Boolean;
+    begin
+        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
+        if (WarehouseReceiptLine_PT."Source Type" = 39) and (WarehouseReceiptLine_PT."Source Subtype" = 1) then begin
+            Clear(PurchLine_LT);
+
+            Clear(IsToRelease_L);
+
+            PurchLine_LT.Get(WarehouseReceiptLine_PT."Source Subtype", WarehouseReceiptLine_PT."Source No.", WarehouseReceiptLine_PT."Source Line No.");
+            PurchHeader_LT.Get(PurchLine_LT."Document Type", PurchLine_LT."Document No.");
+
+            if (WarehouseReceiptLine_PT."Qty. to Receive" > PurchLine_LT."Outstanding Quantity") and
+              (PurchHeader_LT.Status = PurchHeader_LT.Status::Released)
+            then begin
+                ReleasePurchDocument_LC.Reopen(PurchHeader_LT);
+                IsToRelease_L := true;
+            end;
+
+            PurchLine_LT.Get(WarehouseReceiptLine_PT."Source Subtype", WarehouseReceiptLine_PT."Source No.", WarehouseReceiptLine_PT."Source Line No.");
+            // beterna CLI 08.08.19...
+            // PurchLine_LT.NonPriceActualization_FN(TRUE);
+            // PurchLine_LT.WareHouseAllowOvership_FN(TRUE);
+            // PurchLine_LT.WareHouseAllowChangeQty_FN(TRUE);
+            // PurchHeader_LT."No Price Actualization" := true;
+            // PurchHeader_LT."Whse. Allow Overship" := true;
+            // PurchHeader_LT."Whse. Allow Change Qty." := true;
+            // 	PurchHeader_LT.Modify();
+            PurchaseLineFlags_LC.SetFashNoPriceActualizing(true);
+            PurchaseLineFlags_LC.SetWhseAllowOvership(true);
+            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
+            // ...beterna CLI 08.08.19
+
+            PurchLine_LT.Validate(PurchLine_LT."Qty. to Receive", WarehouseReceiptLine_PT."Qty. to Receive");
+
+            PurchLine_LT.UpdateUnitCost();
+            PurchLine_LT.UpdateAmounts();
+
+            PurchLine_LT.Modify();
+
+            if IsToRelease_L then
+                ReleasePurchDocument_LC.Run(PurchHeader_LT);
+
+            Clear(PurchLine_LT);
+
+            // beterna SKe 27.01.2020 ...
+            PurchaseLineFlags_LC.SetFashNoPriceActualizing(false);
+            PurchaseLineFlags_LC.SetWhseAllowOvership(false);
+            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
+            // ... beterna SKe 27.01.2020 
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure FillWhseRcptLineFields_FN(var WhseRcptLine_PT: Record "Warehouse Receipt Line"; PurchLine_PT: Record "Purchase Line")
+    var
+        SizesAss_LT: Record "Sizes Assigned";
+    begin
+        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
+        WhseRcptLine_PT."Direct Unit Cost" := PurchLine_PT."Direct Unit Cost";
+        WhseRcptLine_PT."Line Discount %" := PurchLine_PT."Line Discount %";
+
+        if PurchLine_PT.Quantity <> 0 then begin
+            WhseRcptLine_PT.Amount := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity) * WhseRcptLine_PT."Qty. Outstanding";
+            WhseRcptLine_PT."Amount (LCY)" := Round(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
+                                              WhseRcptLine_PT."Qty. Outstanding";
+
+            WhseRcptLine_PT."Amount Qty. to Receive" := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity) *
+                                                        WhseRcptLine_PT."Qty. to Receive";
+            WhseRcptLine_PT."Amount (LCY) Qty. to Receive" := Round(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
+                                                             WhseRcptLine_PT."Qty. to Receive";
+        end;
+
+        WhseRcptLine_PT."Currency Code" := PurchLine_PT."Currency Code";
+
+        WhseRcptLine_PT."Order No." := PurchLine_PT."Document No.";
+        WhseRcptLine_PT."Order Line No." := PurchLine_PT."Line No.";
+
+        // BEDAV LT 11.08.15...
+        if WhseRcptLine_PT.Size <> '' then begin
+            SizesAss_LT.Reset();
+            SizesAss_LT.Get(WhseRcptLine_PT."Size Run", WhseRcptLine_PT.Size);
+            WhseRcptLine_PT."Size Sequence" := SizesAss_LT.Sequence;
+        end;
+        // ...BEDAV LT 11.08.15
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateAmount_FN(var WhsRecLine_PT: Record "Warehouse Receipt Line")
+    var
+        PurchHeader_LT: Record "Purchase Header";
+        CurrExchangeRate_LT: Record "Currency Exchange Rate";
+        AdviceLine_LT: Record "Advice Line";
+        DocNo_L: Code[20];
+        TmpBuffer_L: Decimal;
+    begin
+        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
+        if WhsRecLine_PT."Direct Unit Cost" <> 0 then begin
+            TmpBuffer_L := WhsRecLine_PT."Direct Unit Cost"
+                           - Round(WhsRecLine_PT."Line Discount %" * WhsRecLine_PT."Direct Unit Cost" / 100);
+            WhsRecLine_PT.Amount := TmpBuffer_L * WhsRecLine_PT."Qty. Outstanding";
+            WhsRecLine_PT."Amount Qty. to Receive" := TmpBuffer_L * WhsRecLine_PT."Qty. to Receive";
+
+            if WhsRecLine_PT."Currency Code" <> '' then begin
+                case WhsRecLine_PT."Source Type" of
+                    Database::"Purchase Line":
+                        DocNo_L := WhsRecLine_PT."Source No.";
+                    Database::"Advice Line":
+                        begin
+                            AdviceLine_LT.Get(WhsRecLine_PT."Source No.", WhsRecLine_PT."Source Line No.");
+                            DocNo_L := AdviceLine_LT."Source No.";
+                        end;
+                end;
+                PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, DocNo_L);
+
+                WhsRecLine_PT."Amount (LCY)" := CurrExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
+                                                                                        WhsRecLine_PT."Currency Code",
+                                                                                        WhsRecLine_PT.Amount,
+                                                                                        PurchHeader_LT."Currency Factor");
+
+                WhsRecLine_PT."Amount (LCY) Qty. to Receive" := CurrExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
+                                                                                        WhsRecLine_PT."Currency Code",
+                                                                                        WhsRecLine_PT."Amount Qty. to Receive",
+                                                                                        PurchHeader_LT."Currency Factor");
+
+            end else begin
+                WhsRecLine_PT."Amount (LCY)" := WhsRecLine_PT.Amount;
+                WhsRecLine_PT."Amount (LCY) Qty. to Receive" := WhsRecLine_PT."Amount Qty. to Receive";
+            end;
+        end else begin
+            WhsRecLine_PT.Amount := 0;
+            WhsRecLine_PT."Amount (LCY)" := 0;
+            WhsRecLine_PT."Amount Qty. to Receive" := 0;
+            WhsRecLine_PT."Amount (LCY) Qty. to Receive" := 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetSingleFashionAttributes_FN(var WhsRecLine_PT: Record "Warehouse Receipt Line")
+    var
+        ColoursAssigned_LT: Record "Colours Assigned";
+        SizeRunsAssigned_LT: Record "Size Runs Assigned";
+        ItemVariant_LT: Record "Item Variant";
+    begin
+        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
+        if WhsRecLine_PT."Item No." = '' then
+            exit;
+
+        ItemVariant_LT.Reset();
+        ItemVariant_LT.SetRange("Item No.", WhsRecLine_PT."Item No.");
+        if ItemVariant_LT.FindFirst() and (ItemVariant_LT.Next() = 0) then
+            WhsRecLine_PT.Validate("Variant Code", ItemVariant_LT.Code)
+        else begin
+            ColoursAssigned_LT.Reset();
+            ColoursAssigned_LT.SetRange("Item No.", WhsRecLine_PT."Item No.");
+            if ColoursAssigned_LT.FindFirst() and (ColoursAssigned_LT.Next() = 0) then
+                WhsRecLine_PT.Validate(Colour, ColoursAssigned_LT."Colour Code");
+
+            SizeRunsAssigned_LT.Reset();
+            SizeRunsAssigned_LT.SetRange("Item No.", WhsRecLine_PT."Item No.");
+            if SizeRunsAssigned_LT.FindFirst() and (SizeRunsAssigned_LT.Next() = 0) then
+                WhsRecLine_PT.Validate("Size Run", SizeRunsAssigned_LT."Size Run");
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckQuantities_FN(WhseReceiptLine_PT: Record "Warehouse Receipt Line")
+    var
+        CannotBeLargerThanErr: Label '%1 cannot be larger than %2.', Comment = '%1 %2';
+    begin
+        // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
+        if WhseReceiptLine_PT."Qty. to Receive Part QM" > WhseReceiptLine_PT."Qty. to Receive" then
+            Error(CannotBeLargerThanErr, WhseReceiptLine_PT.FieldCaption("Qty. to Receive Part QM"),
+                            WhseReceiptLine_PT.FieldCaption("Qty. to Receive"));
+    end;
+}
+

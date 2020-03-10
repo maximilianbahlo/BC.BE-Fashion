@@ -1,0 +1,220 @@
+page 5232648 "Process Chain Subpage"
+{
+    // BEDAV NKD LOS 20.07.12 Create Object
+    // BEDAV NKD LOS 24.07.12 Show "Create Check Document","Check Document No." + Aktion Erzeuge / Anzeige Prüfbeleg
+    // BEDAV LW 23042013 neues Feld Umsetzung > für Anzeige von Procedure Status
+    // BEDAV LW 25042013 neue Funktion "Copy Status Color" zum Laden der Status Bilder
+
+    Caption = 'Lines';
+    DataCaptionExpression = ProcessChainLbl;
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    PageType = ListPart;
+    SourceTable = "Model Procedure Line";
+    SourceTableView = SORTING("Process Chain No.", "Item No.", "Line No.");
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field(Description; Description)
+                {
+                    Editable = false;
+                    StyleExpr = StyleActionDesc_G;
+                }
+                field("Task Code"; "Task Code")
+                {
+                    Editable = false;
+                    StyleExpr = StyleActionDesc_G;
+                    Visible = false;
+                }
+                field("Affects Ending Date"; "Affects Ending Date")
+                {
+                    Editable = false;
+                }
+                field("Calculation Condition"; "Calculation Condition")
+                {
+                    Editable = false;
+                }
+                field("Description 2"; "Description 2")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field(Dependency; Dependency)
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("Start Date"; "Start Date")
+                {
+                    StyleExpr = StyleStartDate_G;
+                }
+                field(Duration; Duration)
+                {
+                    Editable = false;
+                }
+                field("Confirmed Date"; "Confirmed Date")
+                {
+                    StyleExpr = StyleConfirmedDate_G;
+                }
+                field("Due Date"; "Due Date")
+                {
+                    Editable = false;
+                    StyleExpr = StyleDueDate_G;
+                }
+                field(Responsibility; Responsibility)
+                {
+                    Editable = false;
+                }
+                field(Status; Status)
+                {
+                    Editable = true;
+                }
+                field("Sample Type"; "Sample Type")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("Document Type"; "Document Type")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("Document No."; "Document No.")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("Kind of receiver"; "Kind of receiver")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field(Receiver; Receiver)
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("Receiver Name"; "Receiver Name")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("Employee Card")
+            {
+                Caption = 'Employee Card';
+                Image = Employee;
+                RunObject = Page "Salesperson/Purchaser Card";
+                RunPageLink = Code = FIELD(Responsibility);
+            }
+            action("Create Order")
+            {
+                Caption = 'Create Order';
+                Image = MakeOrder;
+                RunObject = Page "Model Procedure Card";
+                RunPageLink = "Item No." = FIELD("Item No."),
+                              "Line No." = FIELD("Line No.");
+                RunPageView = SORTING("Item No.", "Line No.");
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        // Festlegen der Formatierung
+        StyleDueDate_G := SetStyleDueDate();
+        StyleStartDate_G := SetStyleStartDate();
+        StyleActionDesc_G := SetStyleActionDesc();
+        StyleConfirmedDate_G := SetStyleConfDate();
+
+        //CopyStatusColor; //  Bedav LW 25042013 Aufruf neue Funktion zum Laden der Status-Bilder
+    end;
+
+    var
+        StyleActionDesc_G: Text[30];
+        StyleStartDate_G: Text[30];
+        StyleDueDate_G: Text[30];
+        StyleConfirmedDate_G: Text;
+        ProcessChainLbl: Label 'Process Chain';
+
+    [Scope('OnPrem')]
+    procedure SetStyleDueDate(): Text
+    begin
+        // Style von Fälligkeitsdatum
+        if ("Manual Due Date" or "Affects Ending Date") then begin
+            if ("Due Date" > "Start Date") then
+                exit('Unfavorable')
+            else
+                exit('Favorable');
+        end else
+            exit('Standard');
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetStyleStartDate(): Text
+    begin
+        // Style von Startdatum
+        /*IF ("Start Date" < WORKDATE) AND (Status = Status::Open) THEN BEGIN
+          IF "Manual Start Date" THEN
+            StyleStartDate_G := 'Unfavorable'
+          ELSE
+            StyleStartDate_G := 'Attention';
+        END ELSE BEGIN
+          IF "Manual Start Date" THEN
+            StyleStartDate_G := 'Strong'
+          ELSE
+            StyleStartDate_G := 'Standard';
+        END; */
+
+        exit('Standard');
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetStyleActionDesc(): Text
+    begin
+        // Style Beschreibung
+        /*IF ("Manual Start Date" OR "Manual Due Date")  THEN BEGIN
+          IF SuccessorExists(Rec) THEN
+            StyleActionDesc_G := 'Strong'
+          ELSE
+            StyleActionDesc_G := 'StrongAccent';
+        END ELSE BEGIN
+          IF SuccessorExists(Rec) THEN
+            StyleActionDesc_G := 'Standard'
+          ELSE
+            StyleActionDesc_G := 'StandardAccent';
+        END;  */
+
+        if "Manual Start Date" or "Manual Due Date" then
+            exit('Strong')
+        else
+            if SuccessorExists(Rec) then
+                exit('Standard')
+            else
+                exit('Accent');
+        exit('Standard');
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetStyleConfDate(): Text
+    begin
+        if ("Start Date" < xRec."Due Date") then
+            exit('Attention')
+        else
+            exit('Standard');
+    end;
+}
+

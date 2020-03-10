@@ -1,0 +1,23 @@
+codeunit 5232546 "Shipment Method Functions"
+{
+    // beterna KWE 07.08.2019 - angelegt
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckIfDeleteIsAllowed(var ShipmentMethod_PT: Record "Shipment Method")
+    var
+        FashionCheckMgt_LC: Codeunit "Fashion Check Mgt.";
+        RecRefToCheck_LTR: RecordRef;
+    begin
+        // beterna KWE 07.08.2019
+        // Übernommen aus TAB10 OnDelete()
+        // Check if Delete is Allowed
+        RecRefToCheck_LTR.GetTable(ShipmentMethod_PT);
+        FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+    end;
+}
+

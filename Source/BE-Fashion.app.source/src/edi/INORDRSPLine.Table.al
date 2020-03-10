@@ -1,0 +1,306 @@
+table 5079470 "IN ORDRSP Line"
+{
+    Caption = 'IN ORDRSP Line';
+
+    fields
+    {
+        field(1; "Document No."; Code[20])
+        {
+            Caption = 'Document No.';
+            TableRelation = "IN ORDRSP Header"."No.";
+        }
+        field(2; "Line No."; Integer)
+        {
+            Caption = 'Line No.';
+        }
+        field(3; "Has Error"; Boolean)
+        {
+            Caption = 'Has Error';
+        }
+        field(4; "Error Text"; Text[250])
+        {
+            CalcFormula = Lookup ("EDI Error Codes Assigned"."Error Description" WHERE("Source Type" = CONST(5079470),
+                                                                                       "Source No." = FIELD("Document No."),
+                                                                                       "Source Line No." = FIELD("Line No.")));
+            Caption = 'Error Text';
+            Description = '80 -> 250 BEDAV CZ 12.02.16 FlowField';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(101; "EAN (internal)"; Code[20])
+        {
+            Caption = 'EAN (internal)';
+        }
+        field(102; "Shipment Date from (internal)"; Date)
+        {
+            Caption = 'Shipment Date from (internal)';
+        }
+        field(103; "Shipment Date to (internal)"; Date)
+        {
+            Caption = 'Shipment Date to (internal)';
+        }
+        field(104; "Location Code"; Code[10])
+        {
+            Caption = 'Location Code';
+            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+        }
+        field(105; "Order Quantity (internal)"; Decimal)
+        {
+            Caption = 'Order Quantity (internal)';
+        }
+        field(106; "Net Price (internal)"; Decimal)
+        {
+            Caption = 'Net Price (internal)';
+        }
+        field(1001; "Record Key"; Text[6])
+        {
+            Caption = 'Record Key';
+            Description = '#ORDRSP';
+        }
+        field(1002; "Order Response No."; Text[35])
+        {
+            Caption = 'Order Response No.';
+        }
+        field(1003; "Message Function Code"; Text[2])
+        {
+            Caption = 'Message Function Code';
+        }
+        field(1004; "Order Response Date"; Text[8])
+        {
+            Caption = 'Order Response Date';
+        }
+        field(1005; "Vendor Order No."; Text[35])
+        {
+            Caption = 'Order No. Vendor';
+        }
+        field(1006; "Mobi Order No."; Text[35])
+        {
+            Caption = 'Mobi Order No.';
+        }
+        field(1007; "Customer Order No."; Text[35])
+        {
+            Caption = 'Customer Order No.';
+        }
+        field(1008; "Shipment Date from"; Text[8])
+        {
+            Caption = 'Shipment Date from';
+        }
+        field(1009; "Shipment Date to"; Text[8])
+        {
+            Caption = 'Shipment Date to';
+        }
+        field(1010; "GLN Customer"; Text[13])
+        {
+            Caption = 'GLN Customer';
+        }
+        field(1011; "GLN Vendor"; Text[13])
+        {
+            Caption = 'GLN Vendor';
+        }
+        field(1012; "GLN Consignee"; Text[13])
+        {
+            Caption = 'GLN Consignee';
+        }
+        field(1013; "GLN Invoice Recipient"; Text[13])
+        {
+            Caption = 'ILN Invoice Recipient';
+        }
+        field(1014; "GLN Invoicing Party"; Text[13])
+        {
+            Caption = 'ILN Invoicing Party';
+        }
+        field(1015; "Currency Code"; Text[3])
+        {
+            Caption = 'Currency Code';
+        }
+        field(1016; "Sales Campaign Code"; Text[35])
+        {
+            Caption = 'Sales Campaign Code';
+        }
+        field(1017; "Price Catalog Code"; Text[35])
+        {
+            Caption = 'Price Catalog Code';
+        }
+        field(1018; "Position No."; Text[6])
+        {
+            Caption = 'Position No.';
+        }
+        field(1019; "Flag Main-/Sub Item"; Text[3])
+        {
+            Caption = 'Flag Main-/Sub Item';
+        }
+        field(1020; "Activity Type"; Text[2])
+        {
+            Caption = 'Activity Type';
+        }
+        field(1021; EAN; Text[13])
+        {
+            Caption = 'EAN';
+        }
+        field(1022; "Vendor Item No."; Text[35])
+        {
+            Caption = 'Vendor Item No.';
+        }
+        field(1023; "Customer Item No."; Text[35])
+        {
+            Caption = 'Customer Item No.';
+        }
+        field(1024; Size; Text[35])
+        {
+            Caption = 'Size';
+        }
+        field(1025; Colour; Text[35])
+        {
+            Caption = 'Colour Code';
+        }
+        field(1026; "Colour Description"; Text[35])
+        {
+            Caption = 'Colour Description';
+        }
+        field(1027; "Item Description"; Text[70])
+        {
+            Caption = 'Item Description';
+        }
+        field(1028; "Order Quantity"; Text[15])
+        {
+            Caption = 'Order Quantity';
+        }
+        field(1029; "Unit of Measure"; Text[3])
+        {
+            Caption = 'Unit of Measure';
+        }
+        field(1030; "Quantity Difference"; Text[15])
+        {
+            Caption = 'Quantity Difference';
+        }
+        field(1031; "Qty. Difference Reason Code"; Text[3])
+        {
+            Caption = 'Qty. Difference Reason Code';
+        }
+        field(1032; "Changing Reason Code"; Text[3])
+        {
+            Caption = 'Changing Reason Code';
+        }
+        field(1033; "Net Price"; Text[17])
+        {
+            Caption = 'Net Price';
+        }
+        field(1034; "Suggested Retail Price"; Text[17])
+        {
+            Caption = 'Suggested Retail Price';
+        }
+        field(1035; "Cancelling Reason Code"; Text[35])
+        {
+            Caption = 'Cancelling Reason Code';
+        }
+        field(1036; "GLN Branch"; Text[13])
+        {
+            Caption = 'GLN Branch';
+        }
+        field(1037; "Miscellaneous Text"; Text[70])
+        {
+            Caption = 'Miscellaneous Text';
+        }
+        field(1038; "Price Base"; Text[6])
+        {
+            Caption = 'Price Base';
+        }
+        field(5407700; "Manual Archived"; Boolean)
+        {
+            Caption = 'Manual Archived';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407701; "Item No. (internal)"; Code[20])
+        {
+            Caption = 'Item No. (internal)';
+            Description = 'BEDAV CZ 12.02.16';
+            TableRelation = Item;
+        }
+        field(5407702; "Variant Code (internal)"; Code[10])
+        {
+            Caption = 'Variant Code (internal)';
+            Description = 'BEDAV CZ 12.02.16';
+            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+        }
+        field(5407703; "EDI Partner Code"; Code[10])
+        {
+            Caption = 'EDI Partner Code';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407704; "Suggested Retail Price (int.)"; Decimal)
+        {
+            Caption = 'Suggested Retail Price (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407705; "Purchase Order No."; Code[20])
+        {
+            Caption = 'Purchase Order No.';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407706; "Purchase Order Line No."; Integer)
+        {
+            Caption = 'Purchase Order Line No.';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407707; "Customer Order No. (int.)"; Code[35])
+        {
+            Caption = 'Customer Order No. (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407708; "Location Name (int.)"; Text[80])
+        {
+            CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
+            Caption = 'Location Name (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5407709; "Net Price (LCY) (internal)"; Decimal)
+        {
+            Caption = 'Net Price (internal)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407710; "Gr. Sales Price (internal)"; Decimal)
+        {
+            Caption = 'Gr. Sales Price (internal)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407711; "Origin EAN"; Text[13])
+        {
+            Caption = 'Origin EAN';
+            Description = 'BEDAV CZ 02.05.16';
+        }
+        field(5407712; "Ignore Line"; Boolean)
+        {
+            Caption = 'Ignore Line';
+            Description = 'BEDAV CZ 02.05.16';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Document No.", "Line No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "EAN (internal)")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        RecRef_LTR: RecordRef;
+    begin
+        RecRef_LTR.GetTable(Rec);
+        EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
+
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"IN PRICAT Line", "Document No.", "Line No.");
+    end;
+}
+

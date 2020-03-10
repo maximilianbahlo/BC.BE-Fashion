@@ -1,0 +1,125 @@
+table 5407607 "In-Season Loc. Cont. Matrix"
+{
+    // beterna BB GVO 15.11.17 - Feld 67805 "Location Name" hinzugefügt
+    //                         - Sec.-Key "Branch Sales Rate,Location Code" hinzugefügt
+
+    Caption = 'In-Season Loc. Cont. Matrix';
+
+    fields
+    {
+        field(1; "Entry No."; Integer)
+        {
+            Caption = 'Entry No.';
+        }
+        field(2; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            TableRelation = Item;
+        }
+        field(3; "Colour Code"; Code[35])
+        {
+            Caption = 'Colour Code';
+            TableRelation = IF ("Item No." = FILTER(<> '')) "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(4; "Size Run Code"; Code[10])
+        {
+            Caption = 'Size Run Code';
+            TableRelation = IF ("Item No." = FILTER(<> '')) "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(9; Brand; Text[30])
+        {
+            Caption = 'Brand';
+        }
+        field(10; Description; Text[50])
+        {
+            Caption = 'Description';
+        }
+        field(11; "From Date"; Date)
+        {
+            Caption = 'From Date';
+        }
+        field(12; "To Date"; Date)
+        {
+            Caption = 'To Date';
+        }
+        field(14; "Total Sales Quantity"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Total Sales Quantity';
+            DecimalPlaces = 0 : 5;
+        }
+        field(16; "Total Ending Inventory"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Total Ending Inventory';
+            DecimalPlaces = 0 : 5;
+        }
+        field(18; "Colour Text"; Text[50])
+        {
+            Caption = 'Colour Text';
+        }
+        field(19; "Total Stock Turnover"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Total Stock Turnover';
+        }
+        field(23; "Branch Ending Inventory"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Branch Ending Inventory';
+            DecimalPlaces = 0 : 5;
+        }
+        field(53; "Total Sales Rate"; Decimal)
+        {
+            Caption = 'Total Sales Rate';
+        }
+        field(67801; "Branch Sales Rate"; Decimal)
+        {
+            Caption = 'Branch Sales Rate';
+        }
+        field(67802; "Location Code"; Code[10])
+        {
+            Caption = 'Location';
+            TableRelation = Location;
+
+            trigger OnValidate()
+            var
+                Location_LT: Record Location;
+            begin
+                if Location_LT.Get("Location Code") then
+                    "Location Name" := Location_LT.Name;
+            end;
+        }
+        field(67803; "Branch Stock Turnover"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Branch Stock Turnover';
+        }
+        field(67804; "Branch Sales Quantity"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Branch Sales Quantity';
+            DecimalPlaces = 0 : 5;
+        }
+        field(67805; "Location Name"; Text[50])
+        {
+            Caption = 'Location Name';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Entry No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Branch Sales Rate", "Location Code")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

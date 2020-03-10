@@ -1,0 +1,51 @@
+page 5232644 "Replenishment Statistic"
+{
+    // Fashion NOS
+
+    Caption = 'Replenishment Statistic';
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = Card;
+    SourceTable = "Replenishment Header";
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                field("Quantity to replace"; QtyToReplace_G)
+                {
+                    BlankZero = true;
+                    Caption = 'Quantity to replace';
+                    DecimalPlaces = 0 : 2;
+                }
+                field("Quantity not to replace"; QtyNotToReplace_G)
+                {
+                    BlankZero = true;
+                    Caption = 'Quantity not possible to replace';
+                    DecimalPlaces = 0 : 2;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnOpenPage()
+    var
+        ReplacementMgt_LC: Codeunit "Replenishment Mgt.";
+    begin
+        ReplacementMgt_LC.CalcReplenishmentStatistic(Rec, QtyToReplace_G, QtyNotToReplace_G);
+    end;
+
+    var
+        QtyToReplace_G: Decimal;
+        QtyNotToReplace_G: Decimal;
+}
+

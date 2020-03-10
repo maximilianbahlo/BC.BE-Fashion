@@ -1,0 +1,22 @@
+codeunit 5407702 "EDI Import Start Mgt."
+{
+
+    trigger OnRun()
+    var
+        EDISetup_LT: Record "EDI Setup";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+    begin
+        EDISetup_LT.Get();
+
+        // 0. Import der EDI Nachrichten
+        EDIMgt_LC.StartEdiProcessMgt(Database::"EDI File Browser", '', 0, true, true);
+
+        // 1. Stapelverarbeitung für bereits importierte und stehen gebliebene Nachrichten
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."PRICAT Message Name",TRUE,TRUE);
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."ORDRSP Message name",TRUE,TRUE);
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."DESADV Message name",TRUE,TRUE);
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."INVOIC Message name",TRUE,TRUE);
+        // !! EDIMgt_LC.StartEdiBatchProcessMgt(EDISetup_LT."ORDERS Message name",TRUE,TRUE);
+    end;
+}
+

@@ -1,0 +1,12 @@
+pageextension 5407700 "Customer Price Groups Ext" extends "Customer Price Groups"
+{
+    layout
+    {
+        addafter(Description)
+        {
+            field("Currency Code"; "Currency Code")
+            {
+            }
+        }
+    }
+}

@@ -1,0 +1,153 @@
+page 5079319 "Sales Orders by Date"
+{
+    Caption = 'Sales Orders by Date';
+    PageType = Card;
+    SaveValues = true;
+    SourceTable = Customer;
+    SourceTableView = SORTING("No.");
+    UsageCategory = ReportsAndAnalysis;
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                label(Control2)
+                {
+                    Caption = 'New Orders Booked';
+                }
+                field("Date Option"; DateOption_G)
+                {
+                    OptionCaption = 'Outst. Orders Amount (by Shipment Date),New Orders booked (by Order Date)';
+                }
+                field("Only Moved"; OnlyMoved_G)
+                {
+                    OptionCaption = 'All,Only with Values';
+
+                    trigger OnValidate()
+                    begin
+                        if OnlyMoved_G = OnlyMoved_G::Moved then
+                            MovedOnlyMovedGOnValidate();
+                        if OnlyMoved_G = OnlyMoved_G::All then
+                            AllOnlyMovedGOnValidate();
+                    end;
+                }
+            }
+            group("Matrix Options")
+            {
+                Caption = 'Matrix Options';
+                field("MATRIX Caption Range"; MATRIX_CaptionRange)
+                {
+                    Caption = 'Column Set';
+                    Editable = false;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("Previous Set")
+            {
+                Caption = 'Previous Set';
+                Image = PreviousSet;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ToolTip = 'Previous Set';
+
+                trigger OnAction()
+                begin
+                    SetColumns(MATRIX_SetWanted::Previous);
+                end;
+            }
+            action("Next Set")
+            {
+                Caption = 'Next Set';
+                Image = NextSet;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ToolTip = 'Next Set';
+
+                trigger OnAction()
+                begin
+                    SetColumns(MATRIX_SetWanted::Next);
+                end;
+            }
+        }
+    }
+
+    trigger OnOpenPage()
+    begin
+        SetFilter("Customer Posting Group", '<>ZAMI');
+    end;
+
+    var
+        MatrixRecord: Record Date;
+        MatrixRecords: Record Date;
+        MatrixRecordRef: RecordRef;
+        DateOption_G: Option "Shipping Date","Order Date";
+        OnlyMoved_G: Option All,Moved;
+        MATRIX_CaptionSet: array[32] of Text[1024];
+        MATRIX_CaptionRange: Text[100];
+        MATRIX_PKFirstRecInCurrSet: Text[100];
+        MATRIX_CurrSetLength: Integer;
+        MATRIX_SetWanted: Option Initial,Previous,Same,Next;
+
+    [Scope('OnPrem')]
+    procedure SetColumns(SetWanted: Option Initial,Previous,Same,Next)
+    var
+        MatrixMgt: Codeunit "Matrix Management";
+        CaptionFieldNo: Integer;
+        CurrentMatrixRecordOrdinal: Integer;
+    begin
+        // MatrixRecord.SETRANGE("Use As In-Transit",ShowInTransit);
+
+        Clear(MATRIX_CaptionSet);
+        Clear(MatrixRecords);
+        CurrentMatrixRecordOrdinal := 1;
+
+        MatrixRecordRef.GetTable(MatrixRecord);
+        MatrixRecordRef.SetTable(MatrixRecord);
+
+        CaptionFieldNo := MatrixRecord.FieldNo("Period Name");
+
+        MatrixMgt.GenerateMatrixData(MatrixRecordRef, SetWanted, MatrixRecords.Count(), CaptionFieldNo, MATRIX_PKFirstRecInCurrSet,
+          MATRIX_CaptionSet, MATRIX_CaptionRange, MATRIX_CurrSetLength);
+
+        if MATRIX_CurrSetLength > 0 then begin
+            MatrixRecord.SetPosition(MATRIX_PKFirstRecInCurrSet);
+            MatrixRecord.Find();
+            repeat
+                MatrixRecords.Copy(MatrixRecord);
+                CurrentMatrixRecordOrdinal := CurrentMatrixRecordOrdinal + 1;
+            until (CurrentMatrixRecordOrdinal > MATRIX_CurrSetLength) or (MatrixRecord.Next() <> 1);
+        end;
+    end;
+
+    local procedure AllOnlyMovedGOnPush()
+    begin
+        SetRange("Outstanding Orders (LCY)");
+    end;
+
+    local procedure MovedOnlyMovedGOnPush()
+    begin
+        SetFilter("Outstanding Orders (LCY)", '<>0');
+    end;
+
+    local procedure AllOnlyMovedGOnValidate()
+    begin
+        AllOnlyMovedGOnPush();
+    end;
+
+    local procedure MovedOnlyMovedGOnValidate()
+    begin
+        MovedOnlyMovedGOnPush();
+    end;
+}
+

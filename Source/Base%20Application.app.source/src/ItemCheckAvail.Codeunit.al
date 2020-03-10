@@ -134,6 +134,7 @@ codeunit 311 "Item-Check Avail."
         OldSalesLine: Record "Sales Line";
         CompanyInfo: Record "Company Information";
         LookAheadDate: Date;
+        IsHandled_L: Boolean;
     begin
         if SalesLine."Drop Shipment" then
             exit(false);
@@ -174,6 +175,14 @@ codeunit 311 "Item-Check Avail."
 
         if SalesLine."Document Type" = SalesLine."Document Type"::Order then
             UseOrderPromise := true;
+
+        // Fahion beterna CLI 09.05.19...
+        IsHandled_L := false;
+        OnSalesLineShowWarning_FN(SalesLine, OldSalesLine, IsHandled_L);
+        if IsHandled_L then
+            exit(false);
+        // Fashion ...beterna CLI 09.05.19
+
         exit(
           ShowWarning(
             SalesLine."No.",
@@ -609,6 +618,11 @@ codeunit 311 "Item-Check Avail."
           ItemAvailabilityNotificationTxt,
           ItemAvailabilityNotificationDescriptionTxt,
           DATABASE::Item);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSalesLineShowWarning_FN(var SalesLine: Record "Sales Line"; var OldSalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 

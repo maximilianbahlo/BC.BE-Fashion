@@ -1,0 +1,1338 @@
+page 5232545 "Item Availability Matrix"
+{
+    // BEDAV   FD  29.04.16 Colour_P Code10 -> Code35
+    // beterna ROP 12.06.18 - #1141, Field 21..Field 40
+    // beterna CLI 17.10.2018 - #1222: Variablennamen und Verwendung geändert:
+    //                             - "Total QuantityAttention" -> TotalQuantityAttention_G
+
+    Caption = 'Item Availability Matrix';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    PageType = Worksheet;
+    SourceTable = "Whole Sale Availability";
+    SourceTableView = SORTING("Line No.");
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                field("Item No. Filter"; ItemNoFilter_G)
+                {
+                    Caption = 'Item No. Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        ItemList_LP: Page "Item List";
+                    begin
+                        ItemList_LP.LookupMode(true);
+                        if not (ItemList_LP.RunModal() = Action::LookupOK) then
+                            exit(false)
+                        else
+                            Text := ItemList_LP.GetSelectionFilter();
+                        exit(true);
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        ItemNoFilterGOnAfterValidate();
+                    end;
+                }
+                field("Item No.2 Filter"; ItemNo2Filter_G)
+                {
+                    Caption = 'Item No. 2 Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        ItemSelectionList_LP: Page "Item Selection List";
+                    begin
+                        ItemSelectionList_LP.LookupMode(true);
+                        if not (ItemSelectionList_LP.RunModal() = Action::LookupOK) then
+                            exit(false)
+                        else
+                            Text := ItemSelectionList_LP.GetSelectionFilterItemNo2_FN();
+                        exit(true);
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        ItemNo2FilterGOnAfterValidate();
+                    end;
+                }
+                field("Colour Filter"; ColourFilter_G)
+                {
+                    Caption = 'Colour Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        ColoursAssigned_LT: Record "Colours Assigned";
+                    begin
+                        ColoursAssigned_LT.Reset();
+                        ColoursAssigned_LT.SetFilter("Item No.", GetFilter("Item No. Filter"));
+                        if Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK then begin
+                            if ColourFilter_G = '' then
+                                ColourFilter_G := ColoursAssigned_LT."Colour Code"
+                            else
+                                ColourFilter_G := ColourFilter_G + '|' + ColoursAssigned_LT."Colour Code";
+
+                            //FN ROP 13.06.18...
+                            Text := ColourFilter_G;
+                            ColourFilterGOnAfterValidate();
+                            exit(true);
+                            // ...FN ROP 13.06.18
+
+                        end;
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        ColourFilterGOnAfterValidate();
+                    end;
+                }
+                field("Size Run Filter"; SizeRunFilter_G)
+                {
+                    Caption = 'Size Run Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        SizeRunsAssigned_LT: Record "Size Runs Assigned";
+                    begin
+                        SizeRunsAssigned_LT.Reset();
+                        SizeRunsAssigned_LT.SetCurrentKey("Item No.");
+                        SizeRunsAssigned_LT.SetFilter("Item No.", GetFilter("Item No. Filter"));
+                        if Page.RunModal(0, SizeRunsAssigned_LT) = Action::LookupOK then begin
+                            if SizeRunFilter_G = '' then
+                                SizeRunFilter_G := SizeRunsAssigned_LT."Size Run"
+                            else
+                                SizeRunFilter_G := SizeRunFilter_G + '|' + SizeRunsAssigned_LT."Size Run";
+
+                            //FN ROP 13.06.18...
+                            Text := SizeRunFilter_G;
+                            SizeRunFilterGOnAfterValidate();
+                            exit(true);
+                            // ...FN ROP 13.06.18
+
+                        end else
+                            exit(false);
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        SizeRunFilterGOnAfterValidate();
+                    end;
+                }
+                field("Location Code"; LocationCode_G)
+                {
+                    Caption = 'Location Code';
+                    TableRelation = Location;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        LocationList_LP: Page "Location List";
+                    begin
+                        LocationList_LP.LookupMode(true);
+                        if not (LocationList_LP.RunModal() = Action::LookupOK) then
+                            exit(false)
+                        else
+                            Text := LocationList_LP.GetSelectionFilter();
+                        exit(true);
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        LocationCodeGOnAfterValidate();
+                    end;
+                }
+                field(AllColours; ShowAllColours_G)
+                {
+                    Caption = 'All colours (else act. colour season)';
+
+                    trigger OnValidate()
+                    begin
+                        ShowAllColoursGOnAfterValidate();
+                    end;
+                }
+            }
+            repeater(Control5079235)
+            {
+                Editable = false;
+                ShowCaption = false;
+                field("Loc. Code"; "Location Code")
+                {
+                }
+                field("Item No."; "Item No.")
+                {
+                }
+                field("Item Description"; "Item Description")
+                {
+                }
+                field(Colour; Colour)
+                {
+                }
+                field("Colour Description"; "Colour Description")
+                {
+                }
+                field("Size Run"; "Size Run")
+                {
+                }
+                field(DateCol; Date)
+                {
+                    Editable = false;
+                }
+                field(WeekCol; Week_G)
+                {
+                    Caption = 'Week';
+                }
+                field(Text; Text)
+                {
+                    Editable = false;
+                }
+                field("Total Quantity"; "Total Quantity")
+                {
+                    BlankZero = true;
+                    Style = Attention;
+                    StyleExpr = TotalQuantityAttention_G;
+                }
+                field("Field 1"; "Field 1")
+                {
+                    CaptionClass = SizeCaption_G[1];
+                    Style = Attention;
+                    StyleExpr = FieldAttention1_G;
+                }
+                field("Field 2"; "Field 2")
+                {
+                    CaptionClass = SizeCaption_G[2];
+                    Style = Attention;
+                    StyleExpr = FieldAttention2_G;
+                }
+                field("Field 3"; "Field 3")
+                {
+                    CaptionClass = SizeCaption_G[3];
+                    Style = Attention;
+                    StyleExpr = FieldAttention3_G;
+                }
+                field("Field 4"; "Field 4")
+                {
+                    CaptionClass = SizeCaption_G[4];
+                    Style = Attention;
+                    StyleExpr = FieldAttention4_G;
+                }
+                field("Field 5"; "Field 5")
+                {
+                    CaptionClass = SizeCaption_G[5];
+                    Style = Attention;
+                    StyleExpr = FieldAttention5_G;
+                }
+                field("Field 6"; "Field 6")
+                {
+                    CaptionClass = SizeCaption_G[6];
+                    Style = Attention;
+                    StyleExpr = FieldAttention6_G;
+                }
+                field("Field 7"; "Field 7")
+                {
+                    CaptionClass = SizeCaption_G[7];
+                    Style = Attention;
+                    StyleExpr = FieldAttention7_G;
+                }
+                field("Field 8"; "Field 8")
+                {
+                    CaptionClass = SizeCaption_G[8];
+                    Style = Attention;
+                    StyleExpr = FieldAttention8_G;
+                }
+                field("Field 9"; "Field 9")
+                {
+                    CaptionClass = SizeCaption_G[9];
+                    Style = Attention;
+                    StyleExpr = FieldAttention9_G;
+                }
+                field("Field 10"; "Field 10")
+                {
+                    CaptionClass = SizeCaption_G[10];
+                    Style = Attention;
+                    StyleExpr = FieldAttention10_G;
+                }
+                field("Field 11"; "Field 11")
+                {
+                    CaptionClass = SizeCaption_G[11];
+                    Style = Attention;
+                    StyleExpr = FieldAttention11_G;
+                }
+                field("Field 12"; "Field 12")
+                {
+                    CaptionClass = SizeCaption_G[12];
+                    Style = Attention;
+                    StyleExpr = FieldAttention12_G;
+                }
+                field("Field 13"; "Field 13")
+                {
+                    CaptionClass = SizeCaption_G[13];
+                    Style = Attention;
+                    StyleExpr = FieldAttention13_G;
+                }
+                field("Field 14"; "Field 14")
+                {
+                    CaptionClass = SizeCaption_G[14];
+                    Style = Attention;
+                    StyleExpr = FieldAttention14_G;
+                }
+                field("Field 15"; "Field 15")
+                {
+                    CaptionClass = SizeCaption_G[15];
+                    Style = Attention;
+                    StyleExpr = FieldAttention15_G;
+                }
+                field("Field 16"; "Field 16")
+                {
+                    CaptionClass = SizeCaption_G[16];
+                    Style = Attention;
+                    StyleExpr = FieldAttention16_G;
+                }
+                field("Field 17"; "Field 17")
+                {
+                    CaptionClass = SizeCaption_G[17];
+                    Style = Attention;
+                    StyleExpr = FieldAttention17_G;
+                }
+                field("Field 18"; "Field 18")
+                {
+                    CaptionClass = SizeCaption_G[18];
+                    Style = Attention;
+                    StyleExpr = FieldAttention18_G;
+                }
+                field("Field 19"; "Field 19")
+                {
+                    CaptionClass = SizeCaption_G[19];
+                    Style = Attention;
+                    StyleExpr = FieldAttention19_G;
+                }
+                field("Field 20"; "Field 20")
+                {
+                    CaptionClass = SizeCaption_G[20];
+                    Style = Attention;
+                    StyleExpr = FieldAttention20_G;
+                }
+                field("Field 21"; "Field 21")
+                {
+                    CaptionClass = SizeCaption_G[21];
+                    Style = Attention;
+                    StyleExpr = FieldAttention21_G;
+                }
+                field("Field 22"; "Field 22")
+                {
+                    CaptionClass = SizeCaption_G[22];
+                    Style = Attention;
+                    StyleExpr = FieldAttention22_G;
+                }
+                field("Field 23"; "Field 23")
+                {
+                    CaptionClass = SizeCaption_G[23];
+                    Style = Attention;
+                    StyleExpr = FieldAttention23_G;
+                }
+                field("Field 24"; "Field 24")
+                {
+                    CaptionClass = SizeCaption_G[24];
+                    Style = Attention;
+                    StyleExpr = FieldAttention24_G;
+                }
+                field("Field 25"; "Field 25")
+                {
+                    CaptionClass = SizeCaption_G[25];
+                    Style = Attention;
+                    StyleExpr = FieldAttention25_G;
+                }
+                field("Field 26"; "Field 26")
+                {
+                    CaptionClass = SizeCaption_G[26];
+                    Style = Attention;
+                    StyleExpr = FieldAttention26_G;
+                }
+                field("Field 27"; "Field 27")
+                {
+                    CaptionClass = SizeCaption_G[27];
+                    Style = Attention;
+                    StyleExpr = FieldAttention27_G;
+                }
+                field("Field 28"; "Field 28")
+                {
+                    CaptionClass = SizeCaption_G[28];
+                    Style = Attention;
+                    StyleExpr = FieldAttention28_G;
+                }
+                field("Field 29"; "Field 29")
+                {
+                    CaptionClass = SizeCaption_G[29];
+                    Style = Attention;
+                    StyleExpr = FieldAttention29_G;
+                }
+                field("Field 30"; "Field 30")
+                {
+                    CaptionClass = SizeCaption_G[30];
+                    Style = Attention;
+                    StyleExpr = FieldAttention30_G;
+                }
+                field("Field 31"; "Field 31")
+                {
+                    CaptionClass = SizeCaption_G[31];
+                    Style = Attention;
+                    StyleExpr = FieldAttention31_G;
+                }
+                field("Field 32"; "Field 32")
+                {
+                    CaptionClass = SizeCaption_G[32];
+                    Style = Attention;
+                    StyleExpr = FieldAttention32_G;
+                }
+                field("Field 33"; "Field 33")
+                {
+                    CaptionClass = SizeCaption_G[33];
+                    Style = Attention;
+                    StyleExpr = FieldAttention33_G;
+                }
+                field("Field 34"; "Field 34")
+                {
+                    CaptionClass = SizeCaption_G[34];
+                    Style = Attention;
+                    StyleExpr = FieldAttention34_G;
+                }
+                field("Field 35"; "Field 35")
+                {
+                    CaptionClass = SizeCaption_G[35];
+                    Style = Attention;
+                    StyleExpr = FieldAttention35_G;
+                }
+                field("Field 36"; "Field 36")
+                {
+                    CaptionClass = SizeCaption_G[36];
+                    Style = Attention;
+                    StyleExpr = FieldAttention36_G;
+                }
+                field("Field 37"; "Field 37")
+                {
+                    CaptionClass = SizeCaption_G[37];
+                    Style = Attention;
+                    StyleExpr = FieldAttention37_G;
+                }
+                field("Field 38"; "Field 38")
+                {
+                    CaptionClass = SizeCaption_G[38];
+                    Style = Attention;
+                    StyleExpr = FieldAttention38_G;
+                }
+                field("Field 39"; "Field 39")
+                {
+                    CaptionClass = SizeCaption_G[39];
+                    Style = Attention;
+                    StyleExpr = FieldAttention39_G;
+                }
+                field("Field 40"; "Field 40")
+                {
+                    CaptionClass = SizeCaption_G[40];
+                    Style = Attention;
+                    StyleExpr = FieldAttention40_G;
+                }
+            }
+        }
+        area(factboxes)
+        {
+            part(Control5079203; "Item Picture Part")
+            {
+                SubPageLink = "No." = FIELD("Item No.");
+                Visible = true;
+            }
+            part(Control5079202; "Item Replenishment FactBox")
+            {
+                SubPageLink = "No." = FIELD("Item No.");
+                Visible = true;
+            }
+            systempart(Control5079201; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control5079200; Notes)
+            {
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            group(FnBtn)
+            {
+                Caption = 'F&unctions';
+                action(Calculate)
+                {
+                    Caption = 'Calculate';
+                    Image = Refresh;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    ShortCutKey = 'F7';
+
+                    trigger OnAction()
+                    begin
+                        CallCalculation();
+                    end;
+                }
+                action("Inventory Matrix")
+                {
+                    Caption = 'Inventory Matrix';
+                    Image = ShowMatrix;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        InventoryMatrix_LP: Page "Inventory Matrix";
+                    begin
+                        Clear(InventoryMatrix_LP);
+                        InventoryMatrix_LP.SetItemNoFilter("Item No.");
+                        InventoryMatrix_LP.SetColourFilter(Colour);
+                        InventoryMatrix_LP.SetLocationFilter("Location Code");
+                        InventoryMatrix_LP.SetSizeRunFilter("Size Run");
+                        // if IsServiceTier then
+                        //     InventoryMatrix_LP.Run
+                        // else
+                        InventoryMatrix_LP.RunModal();
+                    end;
+                }
+            }
+        }
+    }
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        WholeSaleAvailabilityTemp_GTT.Reset();
+
+        if not "Date horizontal" then begin
+            WholeSaleAvailabilityTemp_GTT.SetRange("Item No.", "Item No.");
+            WholeSaleAvailabilityTemp_GTT.SetRange(Colour, Colour);
+            WholeSaleAvailabilityTemp_GTT.SetRange("Size Run", "Size Run");
+        end;
+
+        WholeSaleAvailabilityTemp_GTT.SetRange("Line Type", "Line Type"::Size);
+        if WholeSaleAvailabilityTemp_GTT.Find('-') then
+            ShowSize(WholeSaleAvailabilityTemp_GTT)
+        else
+            Clear(SizeCaption_G);
+    end;
+
+    trigger OnAfterGetRecord()
+    var
+        CWLbl: Label 'CW';
+    begin
+        if Date = 0D then
+            Week_G := ''
+        else
+            Week_G := CWLbl + ' ' + Format(Date2DWY(Date, 2));
+
+        TotalQuantityOnFormat(Format("Total Quantity"));
+        Field1_OnFormat(Format("Field 1"));
+        Field2_OnFormat(Format("Field 2"));
+        Field3_OnFormat(Format("Field 3"));
+        Field4_OnFormat(Format("Field 4"));
+        Field5_OnFormat(Format("Field 5"));
+        Field6_OnFormat(Format("Field 6"));
+        Field7_OnFormat(Format("Field 7"));
+        Field8_OnFormat(Format("Field 8"));
+        Field9_OnFormat(Format("Field 9"));
+        Field10_OnFormat(Format("Field 10"));
+        Field11_OnFormat(Format("Field 11"));
+        Field12_OnFormat(Format("Field 12"));
+        Field13_OnFormat(Format("Field 13"));
+        Field14_OnFormat(Format("Field 14"));
+        Field15_OnFormat(Format("Field 15"));
+        Field16_OnFormat(Format("Field 16"));
+        Field17_OnFormat(Format("Field 17"));
+        Field18_OnFormat(Format("Field 18"));
+        Field19_OnFormat(Format("Field 19"));
+        Field20_OnFormat(Format("Field 20"));
+
+        //FN ROP 12.06.18...
+        Field21_OnFormat(Format("Field 21"));
+        Field22_OnFormat(Format("Field 22"));
+        Field23_OnFormat(Format("Field 23"));
+        Field24_OnFormat(Format("Field 24"));
+        Field25_OnFormat(Format("Field 25"));
+        Field26_OnFormat(Format("Field 26"));
+        Field27_OnFormat(Format("Field 27"));
+        Field28_OnFormat(Format("Field 28"));
+        Field29_OnFormat(Format("Field 29"));
+        Field30_OnFormat(Format("Field 30"));
+        Field31_OnFormat(Format("Field 31"));
+        Field32_OnFormat(Format("Field 32"));
+        Field33_OnFormat(Format("Field 33"));
+        Field34_OnFormat(Format("Field 34"));
+        Field35_OnFormat(Format("Field 35"));
+        Field36_OnFormat(Format("Field 36"));
+        Field37_OnFormat(Format("Field 37"));
+        Field38_OnFormat(Format("Field 38"));
+        Field39_OnFormat(Format("Field 39"));
+        Field40_OnFormat(Format("Field 40"));
+        // ...FN ROP 12.06.18
+    end;
+
+    trigger OnFindRecord(Which: Text): Boolean
+    var
+        Found_L: Boolean;
+    begin
+        WholeSaleAvailabilityTemp_GTT.Copy(Rec);
+        Found_L := WholeSaleAvailabilityTemp_GTT.Find(Which);
+        Rec := WholeSaleAvailabilityTemp_GTT;
+        exit(Found_L);
+    end;
+
+    trigger OnNextRecord(Steps: Integer): Integer
+    var
+        ResultSteps_L: Integer;
+    begin
+        WholeSaleAvailabilityTemp_GTT.Copy(Rec);
+        ResultSteps_L := WholeSaleAvailabilityTemp_GTT.Next(Steps);
+        Rec := WholeSaleAvailabilityTemp_GTT;
+        exit(ResultSteps_L);
+    end;
+
+    trigger OnOpenPage()
+    var
+        FashionSetup_LT: Record "Fashion Setup";
+    begin
+        FashionSetup_LT.Get();
+        ShowAllColours_G := not FashionSetup_LT."Use Colour Seasons";
+
+        SetFormFilters();
+
+        if SetFilter_G then begin
+            if ItemNoFilter_G <> '' then
+                SetFilter("Item No. Filter", ItemNoFilter_G);
+            if ColourFilter_G <> '' then
+                SetFilter("Colour Filter", ColourFilter_G);
+            if LocationFilter_G <> '' then
+                LocationCode_G := LocationFilter_G;
+            if SizeRunFilter_G <> '' then
+                SetFilter("Size Run", SizeRunFilter_G);
+            CallCalculation();
+        end;
+    end;
+
+    var
+        WholeSaleAvailabilityTemp_GTT: Record "Whole Sale Availability" temporary;
+        AvailabilityCalcMgt_GC: Codeunit "Availability Calc. Mgt.";
+        SizeCaption_G: array[40] of Code[30];
+        LocationCode_G: Code[10];
+        ItemNoFilter_G: Code[50];
+        ColourFilter_G: Code[50];
+        LocationFilter_G: Code[50];
+        SizeRunFilter_G: Code[50];
+        ItemNo2Filter_G: Code[50];
+        Week_G: Text[30];
+        ShowAllColours_G: Boolean;
+        SetFilter_G: Boolean;
+        [InDataSet]
+        TotalQuantityAttention_G: Boolean;
+        [InDataSet]
+        FieldAttention1_G: Boolean;
+        [InDataSet]
+        FieldAttention2_G: Boolean;
+        [InDataSet]
+        FieldAttention3_G: Boolean;
+        [InDataSet]
+        FieldAttention4_G: Boolean;
+        [InDataSet]
+        FieldAttention5_G: Boolean;
+        [InDataSet]
+        FieldAttention6_G: Boolean;
+        [InDataSet]
+        FieldAttention7_G: Boolean;
+        [InDataSet]
+        FieldAttention8_G: Boolean;
+        [InDataSet]
+        FieldAttention9_G: Boolean;
+        [InDataSet]
+        FieldAttention10_G: Boolean;
+        [InDataSet]
+        FieldAttention11_G: Boolean;
+        [InDataSet]
+        FieldAttention12_G: Boolean;
+        [InDataSet]
+        FieldAttention13_G: Boolean;
+        [InDataSet]
+        FieldAttention14_G: Boolean;
+        [InDataSet]
+        FieldAttention15_G: Boolean;
+        [InDataSet]
+        FieldAttention16_G: Boolean;
+        [InDataSet]
+        FieldAttention17_G: Boolean;
+        [InDataSet]
+        FieldAttention18_G: Boolean;
+        [InDataSet]
+        FieldAttention19_G: Boolean;
+        [InDataSet]
+        FieldAttention20_G: Boolean;
+        [InDataSet]
+        FieldAttention21_G: Boolean;
+        [InDataSet]
+        FieldAttention22_G: Boolean;
+        [InDataSet]
+        FieldAttention23_G: Boolean;
+        [InDataSet]
+        FieldAttention24_G: Boolean;
+        [InDataSet]
+        FieldAttention25_G: Boolean;
+        [InDataSet]
+        FieldAttention26_G: Boolean;
+        [InDataSet]
+        FieldAttention27_G: Boolean;
+        [InDataSet]
+        FieldAttention28_G: Boolean;
+        [InDataSet]
+        FieldAttention29_G: Boolean;
+        [InDataSet]
+        FieldAttention30_G: Boolean;
+        [InDataSet]
+        FieldAttention31_G: Boolean;
+        [InDataSet]
+        FieldAttention32_G: Boolean;
+        [InDataSet]
+        FieldAttention33_G: Boolean;
+        [InDataSet]
+        FieldAttention34_G: Boolean;
+        [InDataSet]
+        FieldAttention35_G: Boolean;
+        [InDataSet]
+        FieldAttention36_G: Boolean;
+        [InDataSet]
+        FieldAttention37_G: Boolean;
+        [InDataSet]
+        FieldAttention38_G: Boolean;
+        [InDataSet]
+        FieldAttention39_G: Boolean;
+        [InDataSet]
+        FieldAttention40_G: Boolean;
+
+    [Scope('OnPrem')]
+    procedure ShowSize(WholeSaleAvail_PT: Record "Whole Sale Availability")
+    begin
+        Clear(SizeCaption_G);
+        SizeCaption_G[1] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '1' + ',' + WholeSaleAvail_PT."Field 1";
+        SizeCaption_G[2] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '2' + ',' + WholeSaleAvail_PT."Field 2";
+        SizeCaption_G[3] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '3' + ',' + WholeSaleAvail_PT."Field 3";
+        SizeCaption_G[4] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '4' + ',' + WholeSaleAvail_PT."Field 4";
+        SizeCaption_G[5] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '5' + ',' + WholeSaleAvail_PT."Field 5";
+        SizeCaption_G[6] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '6' + ',' + WholeSaleAvail_PT."Field 6";
+        SizeCaption_G[7] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '7' + ',' + WholeSaleAvail_PT."Field 7";
+        SizeCaption_G[8] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '8' + ',' + WholeSaleAvail_PT."Field 8";
+        SizeCaption_G[9] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '9' + ',' + WholeSaleAvail_PT."Field 9";
+        SizeCaption_G[10] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '10' + ',' + WholeSaleAvail_PT."Field 10";
+        SizeCaption_G[11] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '11' + ',' + WholeSaleAvail_PT."Field 11";
+        SizeCaption_G[12] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '12' + ',' + WholeSaleAvail_PT."Field 12";
+        SizeCaption_G[13] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '13' + ',' + WholeSaleAvail_PT."Field 13";
+        SizeCaption_G[14] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '14' + ',' + WholeSaleAvail_PT."Field 14";
+        SizeCaption_G[15] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '15' + ',' + WholeSaleAvail_PT."Field 15";
+        SizeCaption_G[16] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '16' + ',' + WholeSaleAvail_PT."Field 16";
+        SizeCaption_G[17] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '17' + ',' + WholeSaleAvail_PT."Field 17";
+        SizeCaption_G[18] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '18' + ',' + WholeSaleAvail_PT."Field 18";
+        SizeCaption_G[19] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '19' + ',' + WholeSaleAvail_PT."Field 19";
+        SizeCaption_G[20] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '20' + ',' + WholeSaleAvail_PT."Field 20";
+
+        //FN ROP 12.06.18...
+        SizeCaption_G[21] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '21' + ',' + WholeSaleAvail_PT."Field 21";
+        SizeCaption_G[22] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '22' + ',' + WholeSaleAvail_PT."Field 22";
+        SizeCaption_G[23] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '23' + ',' + WholeSaleAvail_PT."Field 23";
+        SizeCaption_G[24] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '24' + ',' + WholeSaleAvail_PT."Field 24";
+        SizeCaption_G[25] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '25' + ',' + WholeSaleAvail_PT."Field 25";
+        SizeCaption_G[26] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '26' + ',' + WholeSaleAvail_PT."Field 26";
+        SizeCaption_G[27] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '27' + ',' + WholeSaleAvail_PT."Field 27";
+        SizeCaption_G[28] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '28' + ',' + WholeSaleAvail_PT."Field 28";
+        SizeCaption_G[29] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '29' + ',' + WholeSaleAvail_PT."Field 29";
+        SizeCaption_G[30] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '30' + ',' + WholeSaleAvail_PT."Field 30";
+        SizeCaption_G[31] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '31' + ',' + WholeSaleAvail_PT."Field 31";
+        SizeCaption_G[32] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '32' + ',' + WholeSaleAvail_PT."Field 32";
+        SizeCaption_G[33] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '33' + ',' + WholeSaleAvail_PT."Field 33";
+        SizeCaption_G[34] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '34' + ',' + WholeSaleAvail_PT."Field 34";
+        SizeCaption_G[35] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '35' + ',' + WholeSaleAvail_PT."Field 35";
+        SizeCaption_G[36] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '36' + ',' + WholeSaleAvail_PT."Field 36";
+        SizeCaption_G[37] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '37' + ',' + WholeSaleAvail_PT."Field 37";
+        SizeCaption_G[38] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '38' + ',' + WholeSaleAvail_PT."Field 38";
+        SizeCaption_G[39] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '39' + ',' + WholeSaleAvail_PT."Field 39";
+        SizeCaption_G[40] := '11,' + ConvertStr(WholeSaleAvail_PT."Size Run", ',', '.') + ',' + '40' + ',' + WholeSaleAvail_PT."Field 40";
+        // ...FN ROP 12.06.18
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteTempRecord()
+    begin
+        WholeSaleAvailabilityTemp_GTT.Reset();
+        WholeSaleAvailabilityTemp_GTT.DeleteAll();
+
+        CurrPage.Update();
+    end;
+
+    [Scope('OnPrem')]
+    procedure IsRed(FieldValue_P: Code[10]): Boolean
+    var
+        DecimalBuffer_L: Decimal;
+    begin
+        if not Evaluate(DecimalBuffer_L, FieldValue_P) then
+            DecimalBuffer_L := 0;
+
+        exit(DecimalBuffer_L < 0);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetFormFilters()
+    var
+        FashionSetup_LT: Record "Fashion Setup";
+    begin
+        FilterGroup(2);
+        SetFilter("Line Type", '<>%1', "Line Type"::Size);
+        FilterGroup(0);
+
+        FashionSetup_LT.Get();
+        LocationCode_G := FashionSetup_LT."Central Warehouse Whole Sale";
+
+        CurrPage.Update(false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CallCalculation()
+    var
+        AvailabilityCalcMgt_LC: Codeunit "Availability Calc. Mgt.";
+    begin
+        "Location Code" := LocationCode_G;
+        AvailabilityCalcMgt_LC.CreatePrecalculation(ShowAllColours_G, true, Rec, WholeSaleAvailabilityTemp_GTT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetItemNoFilter(ItemNo_P: Code[20])
+    begin
+        Reset();
+        ClearAll();
+        ItemNoFilter_G := ItemNo_P;
+        SetFilter_G := true;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetColourFilter(Colour_P: Code[35])
+    begin
+        //BEDAV FD 29.04.16 Colour_P Code10 -> Code35
+        ColourFilter_G := Colour_P;
+        SetFilter_G := true;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetLocationFilter(Location_P: Code[10])
+    begin
+        LocationFilter_G := Location_P;
+        SetFilter_G := true;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetSizeRunFilter(SizeRun_P: Code[10])
+    begin
+        SizeRunFilter_G := SizeRun_P;
+        SetFilter_G := true;
+    end;
+
+    local procedure LocationCodeGOnAfterValidate()
+    begin
+        DeleteTempRecord();
+    end;
+
+    local procedure ColourFilterGOnAfterValidate()
+    begin
+        DeleteTempRecord();
+        SetFilter("Colour Filter", ColourFilter_G);
+    end;
+
+    local procedure SizeRunFilterGOnAfterValidate()
+    begin
+        DeleteTempRecord();
+        SetFilter("Size Run Filter", SizeRunFilter_G);
+    end;
+
+    local procedure ShowAllColoursGOnAfterValidate()
+    begin
+        DeleteTempRecord();
+    end;
+
+    local procedure ItemNoFilterGOnAfterValidate()
+    begin
+        SetFilter("Item No. Filter", ItemNoFilter_G);
+        ColourFilter_G := '';
+        SetFilter("Colour Filter", ColourFilter_G);
+        SizeRunFilter_G := '';
+        SetFilter("Size Run Filter", SizeRunFilter_G);
+        DeleteTempRecord();
+    end;
+
+    local procedure ItemNo2FilterGOnAfterValidate()
+    begin
+        SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
+        ColourFilter_G := '';
+        SetFilter("Colour Filter", ColourFilter_G);
+        SizeRunFilter_G := '';
+        SetFilter("Size Run Filter", SizeRunFilter_G);
+        DeleteTempRecord();
+    end;
+
+    local procedure TotalQuantityOnFormat(Text: Text[1024])
+    begin
+        if IsRed(Format("Total Quantity")) then
+            TotalQuantityAttention_G := true
+        else
+            TotalQuantityAttention_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field1_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 1") then
+            FieldAttention1_G := true
+        else
+            FieldAttention1_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field2_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 2") then
+            FieldAttention2_G := true
+        else
+            FieldAttention2_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field3_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 3") then
+            FieldAttention3_G := true
+        else
+            FieldAttention3_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field4_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 4") then
+            FieldAttention4_G := true
+        else
+            FieldAttention4_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field5_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 5") then
+            FieldAttention5_G := true
+        else
+            FieldAttention5_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field6_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 6") then
+            FieldAttention6_G := true
+        else
+            FieldAttention6_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field7_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 7") then
+            FieldAttention7_G := true
+        else
+            FieldAttention7_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field8_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 8") then
+            FieldAttention8_G := true
+        else
+            FieldAttention8_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field9_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 9") then
+            FieldAttention9_G := true
+        else
+            FieldAttention9_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field10_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 10") then
+            FieldAttention10_G := true
+        else
+            FieldAttention10_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field11_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 11") then
+            FieldAttention11_G := true
+        else
+            FieldAttention11_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field12_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 12") then
+            FieldAttention12_G := true
+        else
+            FieldAttention12_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field13_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 13") then
+            FieldAttention13_G := true
+        else
+            FieldAttention13_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field14_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 14") then
+            FieldAttention14_G := true
+        else
+            FieldAttention14_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field15_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 15") then
+            FieldAttention15_G := true
+        else
+            FieldAttention15_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field16_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 16") then
+            FieldAttention16_G := true
+        else
+            FieldAttention16_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field17_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 17") then
+            FieldAttention17_G := true
+        else
+            FieldAttention17_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field18_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 18") then
+            FieldAttention18_G := true
+        else
+            FieldAttention18_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field19_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 19") then
+            FieldAttention19_G := true
+        else
+            FieldAttention19_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field20_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 20") then
+            FieldAttention20_G := true
+        else
+            FieldAttention20_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field21_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 21") then
+            FieldAttention21_G := true
+        else
+            FieldAttention21_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field22_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 22") then
+            FieldAttention22_G := true
+        else
+            FieldAttention22_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field23_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 23") then
+            FieldAttention23_G := true
+        else
+            FieldAttention23_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field24_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 24") then
+            FieldAttention24_G := true
+        else
+            FieldAttention24_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field25_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 25") then
+            FieldAttention25_G := true
+        else
+            FieldAttention25_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field26_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 26") then
+            FieldAttention26_G := true
+        else
+            FieldAttention26_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field27_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 27") then
+            FieldAttention27_G := true
+        else
+            FieldAttention27_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field28_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 28") then
+            FieldAttention28_G := true
+        else
+            FieldAttention28_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field29_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 29") then
+            FieldAttention29_G := true
+        else
+            FieldAttention29_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field30_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 30") then
+            FieldAttention30_G := true
+        else
+            FieldAttention30_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field31_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 31") then
+            FieldAttention31_G := true
+        else
+            FieldAttention31_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field32_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 32") then
+            FieldAttention32_G := true
+        else
+            FieldAttention32_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field33_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 33") then
+            FieldAttention33_G := true
+        else
+            FieldAttention33_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field34_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 34") then
+            FieldAttention34_G := true
+        else
+            FieldAttention34_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field35_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 35") then
+            FieldAttention35_G := true
+        else
+            FieldAttention35_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field36_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 36") then
+            FieldAttention36_G := true
+        else
+            FieldAttention36_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field37_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 37") then
+            FieldAttention37_G := true
+        else
+            FieldAttention37_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field38_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 38") then
+            FieldAttention38_G := true
+        else
+            FieldAttention38_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field39_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 39") then
+            FieldAttention39_G := true
+        else
+            FieldAttention39_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+
+    local procedure Field40_OnFormat(Text: Text[1024])
+    begin
+        if IsRed("Field 40") then
+            FieldAttention40_G := true
+        else
+            FieldAttention40_G := false;
+
+        if "Line Type" = "Line Type"::Available then
+            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+    end;
+}
+

@@ -1,0 +1,32 @@
+table 5079361 "Fashion Dimension 5"
+{
+    Caption = 'Fashion Dimension 5';
+    DrillDownPageID = "Fashion Dimension 5";
+    LookupPageID = "Fashion Dimension 5";
+
+    fields
+    {
+        field(1; "Code"; Code[10])
+        {
+            Caption = 'Code';
+        }
+        field(2; Description; Text[50])
+        {
+            Caption = 'Description';
+            Description = 'USC 11.06.14 Text30 =>Text50';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

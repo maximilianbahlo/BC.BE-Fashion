@@ -719,7 +719,7 @@ table 121 "Purch. Rcpt. Line"
         TranslationHelper: Codeunit "Translation Helper";
         NextLineNo: Integer;
         ExtTextLine: Boolean;
-        Handled: Boolean;
+        IsHandled: Boolean;
     begin
         SetRange("Document No.", "Document No.");
 
@@ -740,8 +740,8 @@ table 121 "Purch. Rcpt. Line"
             TranslationHelper.SetGlobalLanguageByCode(PurchInvHeader."Language Code");
             PurchLine.Description := StrSubstNo(Text000, "Document No.");
             TranslationHelper.RestoreGlobalLanguage;
-            OnBeforeInsertInvLineFromRcptLineBeforeInsertTextLine(Rec, PurchLine, NextLineNo, Handled);
-            if not Handled then begin
+            OnBeforeInsertInvLineFromRcptLineBeforeInsertTextLine(Rec, PurchLine, NextLineNo, IsHandled);
+            if not IsHandled then begin
                 PurchLine.Insert;
                 NextLineNo := NextLineNo + 10000;
             end;
@@ -813,8 +813,12 @@ table 121 "Purch. Rcpt. Line"
             PurchLine."Appl.-to Item Entry" := 0;
             OnAfterCopyFromPurchRcptLine(PurchLine, Rec);
             if not ExtTextLine then begin
-                PurchLine.Validate(Quantity, Quantity - "Quantity Invoiced");
 
+                IsHandled := false;
+                OnInsertInvLineFromRcptLineOnBeforeValidateQuantity(Rec, PurchLine, IsHandled);
+                if not IsHandled then
+                    PurchLine.Validate(Quantity, Quantity - "Quantity Invoiced");
+                
                 OnInsertInvLineFromRcptLineOnAfterCalcQuantities(PurchLine, PurchOrderLine);
 
                 PurchLine.Validate("Direct Unit Cost", PurchOrderLine."Direct Unit Cost");
@@ -861,9 +865,13 @@ table 121 "Purch. Rcpt. Line"
             else
                 PurchLine."Drop Shipment" := true;
 
-            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine);
-            PurchLine.Insert;
+            // Fashion beterna SKe 03.01.2020 ..
+            IsHandled := false;
+            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine, IsHandled);
+            if not IsHandled then
+                PurchLine.Insert;
             OnAfterInsertInvLineFromRcptLine(PurchLine, PurchOrderLine, NextLineNo, Rec);
+            // .. beterna SKe 03.01.2020
 
             ItemTrackingMgt.CopyHandledItemTrkgToInvLine(PurchOrderLine, PurchLine);
 
@@ -1080,8 +1088,9 @@ table 121 "Purch. Rcpt. Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line")
+    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
+        // beterna SKe 03.01.2020 FN param IsHandled
     end;
 
     [IntegrationEvent(false, false)]
@@ -1096,6 +1105,11 @@ table 121 "Purch. Rcpt. Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertInvLineFromRcptLineOnAfterCalcQuantities(var PurchaseLine: Record "Purchase Line"; PurchaseOrderLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertInvLineFromRcptLineOnBeforeValidateQuantity(PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 }

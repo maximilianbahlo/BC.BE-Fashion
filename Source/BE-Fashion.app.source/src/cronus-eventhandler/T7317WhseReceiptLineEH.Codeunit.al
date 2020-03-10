@@ -1,0 +1,46 @@
+codeunit 5232640 T_7317_WhseReceiptLine_EH
+{
+    // beterna KWE 27.08.2019 - angelegt
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Table, 7317, 'OnBeforeValidateEvent', 'Variant Code', false, false)]
+    local procedure OnBeforeValidateVariantCode(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    var
+        WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
+    begin
+        // beterna KWE 27.08.2019
+        WhseRcptLineFunctions_LC.OnBeforeValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 7317, 'OnBeforeValidateEvent', 'Item No.', false, false)]
+    local procedure OnBeforeValidateItemNo(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    var
+        WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
+    begin
+        // beterna KWE 27.08.2019
+        WhseRcptLineFunctions_LC.OnBeforeValidateItemNo_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 7317, 'OnBeforeValidateEvent', 'Qty. to Receive', false, false)]
+    local procedure OnBeforeValidateQtytoReceive(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    var
+        WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
+    begin
+        // beterna KWE 27.08.2019
+        WhseRcptLineFunctions_LC.OnBeforeValidateQtytoReceive_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 7317, 'OnAfterValidateEvent', 'Qty. to Receive', false, false)]
+    local procedure OnAfterValidateQtytoReceive(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
+    var
+        WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
+    begin
+        // beterna KWE 27.08.2019
+        WhseRcptLineFunctions_LC.OnAfterValidateQtytoReceive_FN(Rec, xRec, CurrFieldNo);
+    end;
+}
+

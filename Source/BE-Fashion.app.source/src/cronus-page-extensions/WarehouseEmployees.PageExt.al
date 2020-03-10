@@ -1,0 +1,23 @@
+pageextension 5079227 "Warehouse Employees Ext" extends "Warehouse Employees"
+{
+    actions
+    {
+        addlast(Processing)
+        {
+            action("New Warehouse Employee (copy locations)")
+            {
+                Caption = 'New Warehouse Employee (copy locations)';
+                Image = New;
+                Promoted = true;
+                PromotedCategory = New;
+
+                trigger OnAction()
+                var
+                    WarehouseEmployeeFunctions_LC: Codeunit "Warehouse Employee Functions";
+                begin
+                    WarehouseEmployeeFunctions_LC.CreateWhseEmployee_FN(Rec);
+                end;
+            }
+        }
+    }
+}

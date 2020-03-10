@@ -1,0 +1,367 @@
+table 5407719 "IN INVRPT Header Archive"
+{
+    // BEDAV BL 01.02.2017 : div. Felder eingefügt
+    // 
+    // BEDAV FL 09.02.17 - Zeilen löschen im Delete Trigger
+    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
+
+    Caption = 'IN INVRPT Header';
+    DrillDownPageID = "IN INVRPT Archive List";
+    LookupPageID = "IN INVRPT Archive List";
+
+    fields
+    {
+        field(1; "No."; Code[20])
+        {
+            Caption = 'No.';
+            Editable = false;
+        }
+        field(2; Description; Text[50])
+        {
+            Caption = 'Description';
+        }
+        field(3; "No. Series"; Code[20])
+        {
+            Caption = 'No. Series';
+            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
+            Editable = false;
+            TableRelation = "No. Series";
+        }
+        field(4; "Has Error"; Boolean)
+        {
+            Caption = 'Has Error';
+        }
+        field(5; "Error Text"; Text[250])
+        {
+            CalcFormula = Lookup ("EDI Error Codes Ass. Archive"."Error Description" WHERE("Source Type" = CONST(5079465),
+                                                                                           "Source No." = FIELD("No."),
+                                                                                           "Source Line No." = CONST(0),
+                                                                                           "Version No." = FIELD("Version No.")));
+            Caption = 'Error Text';
+            Description = 'beterna BL 16.03.2017 CalcFormula ang.';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(6; "Document created"; Boolean)
+        {
+            Caption = 'Document created';
+        }
+        field(9; "Document Creation Date"; Date)
+        {
+            Caption = 'Document Creation Date';
+        }
+        field(10; "Import Date"; Date)
+        {
+            Caption = 'Import Date';
+        }
+        field(13; "File Name"; Text[250])
+        {
+            Caption = 'File Name';
+        }
+        field(14; "Document Creation Time"; Time)
+        {
+            Caption = 'Document Creation Time';
+        }
+        field(15; "Import Time"; Time)
+        {
+            Caption = 'Import Time';
+        }
+        field(16; "Event No."; Code[20])
+        {
+            Caption = 'Event No.';
+            TableRelation = "EDI Event Journal"."Event No.";
+        }
+        field(19; "Inventory Calculated"; Boolean)
+        {
+            Caption = 'Inventory Calculated';
+        }
+        field(20; "Item Jnl. Templ."; Code[10])
+        {
+            Caption = 'Item Jnl. Templ.';
+        }
+        field(21; "Item Jnl. Name"; Code[10])
+        {
+            Caption = 'Item Jnl. Name';
+            TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Item Jnl. Templ."));
+        }
+        field(100; "Document Date (internal)"; Date)
+        {
+            Caption = 'Document Date (internal)';
+        }
+        field(101; "Inventory Report Date (int.)"; Date)
+        {
+            Caption = 'Inventory Report Date (int.)';
+        }
+        field(102; "Location Code (internal)"; Code[10])
+        {
+            Caption = 'Location Code (internal)';
+            Description = 'BEDAV OL CZ 22.10.14 Caption geändert';
+            TableRelation = Location.Code;
+        }
+        field(103; "Transfer-From Loc. Code (int.)"; Code[10])
+        {
+            Caption = 'Transfer-From Loc. Code (int.)';
+            TableRelation = Location.Code;
+        }
+        field(104; "Transfer-To Loc. Code (int.)"; Code[10])
+        {
+            Caption = 'Transfer-To Loc. Code (int.)';
+            TableRelation = Location.Code;
+        }
+        field(105; "Transfer Date (internal)"; Date)
+        {
+            Caption = 'Transfer Date (internal)';
+        }
+        field(106; "Sell-to Customer No."; Code[20])
+        {
+            Caption = 'Sell-to Customer No.';
+            Description = 'BEDAV BL 01.02.2017';
+            TableRelation = Customer;
+        }
+        field(107; "Bill-to Customer No."; Code[20])
+        {
+            Caption = 'Bill-to Customer No.';
+            Description = 'BEDAV BL 01.02.2017';
+            TableRelation = Customer;
+        }
+        field(109; "Currency Code (internal)"; Code[10])
+        {
+            Caption = 'Currency Code (internal)';
+            Description = 'BEDAV BL 01.02.2017';
+            TableRelation = Currency;
+        }
+        field(110; "EDI Partner Code"; Code[10])
+        {
+            Caption = 'EDI Partner Code';
+            Description = 'BEDAV BL 01.02.2017';
+            TableRelation = "EDI Partner";
+        }
+        field(111; "Process Inventory"; Boolean)
+        {
+            Caption = 'Process Inventory';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(112; "Process Transfer"; Boolean)
+        {
+            Caption = 'Process Transfer';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(113; "Process Transit Transfer"; Boolean)
+        {
+            Caption = 'Process Transit Transfer';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(114; "Process Inventory Correction"; Boolean)
+        {
+            Caption = 'Process Inventory Correction';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(115; "Process Returned Quantity"; Boolean)
+        {
+            Caption = 'Process Returned Quantity';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(116; "Process Inventory Withdraw"; Boolean)
+        {
+            Caption = 'Process Inventory Withdraw';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(118; "Post INVRPT Correction as Sale"; Boolean)
+        {
+            Caption = 'Post INVRPT Correction as Sale';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(119; "Transit Location Code Branch"; Code[10])
+        {
+            Caption = 'Transit Location Code Branch';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(120; "Transit Location Code Central"; Code[10])
+        {
+            Caption = 'Transit Location Central Warehouse';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(121; "Post INVRPT Returned Qty Imm."; Boolean)
+        {
+            Caption = 'Post INVRPT Returned Qty Immediately';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(122; "Post INVRPT Inventory Imm."; Boolean)
+        {
+            Caption = 'Post INVRPT Phys. Inventory Immediately';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(123; "Allow Lines without Phys. Inv"; Boolean)
+        {
+            Caption = 'Allow Lines without Phys. Inventory';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(124; "Return Order Mandatory"; Boolean)
+        {
+            Caption = 'Return Order Mandatory for Customer Returns';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(125; "Return Order for Invt. Withdr."; Boolean)
+        {
+            Caption = 'Create Return Order for neg. Inventory Withdraw';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(126; "Multiple INVRPTs allowed"; Boolean)
+        {
+            Caption = 'Multiple INVRPTs allowed';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(127; "Invoice No. is SLSRPT No."; Boolean)
+        {
+            Caption = 'Invoice No. is INVRPT / SLSRPT No.';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(128; "New Posting Date"; Date)
+        {
+            Caption = 'New Posting Date';
+            Description = 'BEDAV BL 01.02.2017';
+        }
+        field(1001; "Record Key"; Text[6])
+        {
+            Caption = 'Record Key';
+        }
+        field(1002; "Message Name"; Text[6])
+        {
+            Caption = 'Message Name';
+        }
+        field(1003; "Message Version"; Text[3])
+        {
+            Caption = 'Message Version';
+        }
+        field(1004; "Message Release"; Text[3])
+        {
+            Caption = 'Message Release';
+        }
+        field(1005; "ID Receiver"; Text[35])
+        {
+            Caption = 'ID Receiver';
+        }
+        field(1006; "ID Sender"; Text[35])
+        {
+            Caption = 'ID Sender';
+        }
+        field(2001; "Record Key 2"; Text[6])
+        {
+            Caption = 'Record Key 2';
+        }
+        field(2002; "Inventory Report No."; Text[35])
+        {
+            Caption = 'Inventory Report No.';
+        }
+        field(2003; "Document Date"; Text[8])
+        {
+            Caption = 'Document Date';
+        }
+        field(2004; "Inventory Report Date"; Text[8])
+        {
+            Caption = 'Inventory Report Date';
+        }
+        field(2005; "Start Date"; Text[8])
+        {
+            Caption = 'Start Date';
+        }
+        field(2006; "End Date"; Text[8])
+        {
+            Caption = 'End Date';
+        }
+        field(2007; "GLN Seller"; Text[13])
+        {
+            Caption = 'GLN Seller';
+        }
+        field(2008; "GLN Supplier"; Text[13])
+        {
+            Caption = 'GLN Supplier';
+        }
+        field(2009; "GLN Reporter"; Text[13])
+        {
+            Caption = 'ILN Reporter';
+        }
+        field(2010; "Purchasing Department"; Text[17])
+        {
+            Caption = 'Purchasing Department';
+        }
+        field(2011; "GLN Location"; Text[13])
+        {
+            Caption = 'GLN Location';
+        }
+        field(2012; "Report Document Type"; Text[3])
+        {
+            Caption = 'Report Document Type';
+        }
+        field(2013; "GLN Sender Location"; Text[13])
+        {
+            Caption = 'GLN Sender Location';
+        }
+        field(2014; "GLN Receiver Location"; Text[13])
+        {
+            Caption = 'GLN Receiver Location';
+        }
+        field(2015; "Transfer Date"; Text[8])
+        {
+            Caption = 'Transfer Date';
+        }
+        field(2016; "Department of Branch Inv. Rep."; Text[35])
+        {
+            Caption = 'Department of Branch Inv. Rep.';
+        }
+        field(2017; "Department of Receiving Branch"; Text[35])
+        {
+            Caption = 'Department of Receiving Branch';
+        }
+        field(10001; "Time Archived"; Time)
+        {
+            Caption = 'Time Archived';
+        }
+        field(10002; "Date Archived"; Date)
+        {
+            Caption = 'Date Archived';
+        }
+        field(10003; "Archived By"; Code[50])
+        {
+            Caption = 'Archived By';
+            Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
+        }
+        field(10004; "Version No."; Integer)
+        {
+            Caption = 'Version No.';
+        }
+        field(10005; "Manual Archived"; Boolean)
+        {
+            Caption = 'Manual Archived';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "No.", "Version No.")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        ININVRPTLineArchive_LT: Record "IN INVRPT Line Archive";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+    begin
+        // BEDAV FL 09.02.17...
+        ININVRPTLineArchive_LT.Reset();
+        ININVRPTLineArchive_LT.SetRange("Document No.", "No.");
+        ININVRPTLineArchive_LT.SetRange("Version No.", "Version No.");
+        if not ININVRPTLineArchive_LT.IsEmpty() then
+            ININVRPTLineArchive_LT.DeleteAll(true);
+
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"IN INVRPT Header", "No.", 0);
+        // ...BEDAV FL 09.02.17
+    end;
+}
+

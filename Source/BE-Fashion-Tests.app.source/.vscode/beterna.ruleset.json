@@ -1,0 +1,61 @@
+{
+    "name": "BE-terna ruleset",
+    "description": "These rules hide unnecessary warnings for now",
+    "rules": [
+        {
+            "id": "AL0254",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0269",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0273",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0299",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0432",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0482",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0486",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0523",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0547",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0568",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        },
+        {
+            "id": "AL0667",
+            "action": "Hidden",
+            "justification": "Will be resolved at a later time"
+        }
+    ]
+}

@@ -1,0 +1,90 @@
+table 5407566 "Webshop Order History Header"
+{
+    // BE.Commerce
+
+    Caption = 'Webshop Order History Header';
+    DrillDownPageID = "Webshop Order Histories";
+    LookupPageID = "Webshop Order Histories";
+
+    fields
+    {
+        field(1; "Entry No."; Integer)
+        {
+            Caption = 'Entry No.';
+            Editable = false;
+        }
+        field(8; "Webshop Channel Code"; Code[20])
+        {
+            Caption = 'Webshop Channel Code';
+            NotBlank = true;
+            TableRelation = "Webshop Channel".Code;
+        }
+        field(9; "Webshop Order No."; Code[20])
+        {
+            Caption = 'Webshop Order No.';
+        }
+        field(10; "Sales Order No."; Code[20])
+        {
+            Caption = 'Order No.';
+            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+        }
+        field(11; "Created at"; DateTime)
+        {
+            Caption = 'Created at';
+        }
+        field(12; Type; Option)
+        {
+            Caption = 'Type';
+            OptionCaption = ',Cancel,Ship,Return,Credit,Invoice';
+            OptionMembers = ,Cancel,Ship,Return,Credit,Invoice;
+        }
+        field(13; "Posted Document No."; Code[20])
+        {
+            Caption = 'Posted Document No.';
+        }
+        field(14; "Tracking No."; Code[20])
+        {
+            Caption = 'Tracking No.';
+        }
+        field(15; "Package No."; Code[20])
+        {
+            Caption = 'Package No.';
+            TableRelation = "Package Header";
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Entry No.")
+        {
+            Clustered = true;
+            MaintainSIFTIndex = false;
+        }
+        key(Key2; "Webshop Channel Code", "Sales Order No.")
+        {
+        }
+        key(Key3; "Webshop Channel Code", "Webshop Order No.", "Created at")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnInsert()
+    var
+        WebshopOrderHistoryHeader_LT: Record "Webshop Order History Header";
+    begin
+        TestField("Entry No.", 0);
+
+        WebshopOrderHistoryHeader_LT.Reset();
+        WebshopOrderHistoryHeader_LT.LockTable();
+
+        if WebshopOrderHistoryHeader_LT.FindLast() then
+            "Entry No." := WebshopOrderHistoryHeader_LT."Entry No." + 1
+        else
+            "Entry No." := 1;
+    end;
+}
+

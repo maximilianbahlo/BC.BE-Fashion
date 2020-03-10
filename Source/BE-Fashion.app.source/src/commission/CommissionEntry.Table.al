@@ -1,0 +1,262 @@
+table 5079324 "Commission Entry"
+{
+    // Fashion PROV
+    // 
+    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    // beterna MTH 07.03.18 Neuer Key 5
+    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+    // beterna MTH 02.05.18 Währungsfaktor vom Beleg
+
+    Caption = 'Commission Entry';
+    DrillDownPageID = "Commission Entries";
+    LookupPageID = "Commission Entries";
+
+    fields
+    {
+        field(1; "Entry No."; Integer)
+        {
+            Caption = 'Entry No.';
+        }
+        field(2; "Document Type"; Option)
+        {
+            Caption = 'Document Type';
+            OptionCaption = ',Sales Invoice,Sales Credit Memo,Purchase Invoice,Purchase Credit Memo';
+            OptionMembers = ,"Sales Invoice","Sales Credit Memo","Purchase Invoice","Purchase Credit Memo";
+        }
+        field(3; "Document No."; Code[20])
+        {
+            Caption = 'Document No.';
+            TableRelation = IF ("Document Type" = CONST("Sales Invoice")) "Sales Invoice Header"
+            ELSE
+            IF ("Document Type" = CONST("Sales Credit Memo")) "Sales Cr.Memo Header";
+        }
+        field(4; "Document Line No."; Integer)
+        {
+            Caption = 'Document Line No.';
+        }
+        field(5; Amount; Decimal)
+        {
+            Caption = 'Amount';
+        }
+        field(6; "Amount Including VAT"; Decimal)
+        {
+            AutoFormatType = 1;
+            Caption = 'Amount Including VAT';
+        }
+        field(7; "Amount (LCY)"; Decimal)
+        {
+            Caption = 'Amount (LCY)';
+        }
+        field(8; "Amount Including VAT (LCY)"; Decimal)
+        {
+            AutoFormatType = 1;
+            Caption = 'Amount Including VAT (LCY)';
+        }
+        field(9; "Discount Amount"; Decimal)
+        {
+            Caption = 'Discount Amount';
+        }
+        field(10; "Discount Amount (LCY)"; Decimal)
+        {
+            Caption = 'Discount Amount (LCY)';
+        }
+        field(11; Quantity; Decimal)
+        {
+            Caption = 'Quantity';
+        }
+        field(12; "Shipment Date"; Date)
+        {
+            Caption = 'Shipment Date';
+        }
+        field(13; "Posting Date"; Date)
+        {
+            Caption = 'Posting Date';
+        }
+        field(14; "Commission %"; Decimal)
+        {
+            Caption = 'Commission %';
+        }
+        field(15; "Manual Commission"; Boolean)
+        {
+            Caption = 'Manual Commission';
+        }
+        field(16; "Commission Code"; Code[20])
+        {
+            Caption = 'Commission Code';
+            TableRelation = Commission;
+        }
+        field(17; "Currency Code (Document)"; Code[10])
+        {
+            Caption = 'Currency Code (Document)';
+            TableRelation = Currency;
+        }
+        field(18; "Agent No."; Code[20])
+        {
+            Caption = 'Agent No.';
+            TableRelation = Agent;
+        }
+        field(19; "Sell-To Customer No."; Code[20])
+        {
+            Caption = 'Sell-To Customer No.';
+        }
+        field(20; "Bill-to Customer No."; Code[20])
+        {
+            Caption = 'Bill-to Customer No.';
+            TableRelation = Customer;
+        }
+        field(21; "Currency Factor (Document)"; Decimal)
+        {
+            Caption = 'Currency Factor (Document)';
+            DecimalPlaces = 0 : 15;
+            Description = 'beterna MTH 02.05.18';
+        }
+        field(23; "Sell-to Customer Name"; Text[50])
+        {
+            CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Sell-To Customer No.")));
+            Caption = 'Sell-to Customer Name';
+            Description = 'USC 03.07.14 Text30 => Text50';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(25; "Source Document No."; Code[20])
+        {
+            Caption = 'Source Document No.';
+        }
+        field(26; "Source Order Date"; Date)
+        {
+            Caption = 'Source Order Date';
+        }
+        field(27; "Original Commission %"; Decimal)
+        {
+            Caption = 'Original Commission %';
+        }
+        field(28; "Original Commission Code"; Code[10])
+        {
+            Caption = 'Original Commission Code';
+            TableRelation = Commission;
+        }
+        field(29; "Sales Person"; Code[20])
+        {
+            Caption = 'Sales Person';
+            Description = 'beterna USC 13.03.2018 Code10 => Code20';
+            Editable = false;
+            TableRelation = "Salesperson/Purchaser".Code;
+        }
+        field(30; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            TableRelation = Item;
+        }
+        field(31; "Variant Code"; Code[10])
+        {
+            Caption = 'Variant Code';
+            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+        }
+        field(32; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run Code';
+            TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(33; Size; Code[10])
+        {
+            Caption = 'Size';
+            TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+        }
+        field(34; Colour; Code[35])
+        {
+            Caption = 'Colour Code';
+            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
+            TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(35; "Order Season"; Code[10])
+        {
+            Caption = 'Order Season';
+            TableRelation = Season;
+        }
+        field(100; "Created by"; Code[50])
+        {
+            Caption = 'Created by';
+            TableRelation = User;
+        }
+        field(101; "Creating Date"; DateTime)
+        {
+            Caption = 'Creating Date';
+        }
+        field(102; "Commission captured"; Boolean)
+        {
+            Caption = 'Commission captured';
+        }
+        field(103; "Commission Calculation No."; Code[20])
+        {
+            Caption = 'Commission Calculation No.';
+            TableRelation = "Commission Calculation Header";
+        }
+        field(104; "Com. Calculation Line No."; Integer)
+        {
+            Caption = 'Commission Calculation Line No.';
+        }
+        field(105; "Commission posted"; Boolean)
+        {
+            Caption = 'Commission posted';
+        }
+        field(106; "Document Comm. Blocked"; Boolean)
+        {
+            Caption = 'Document Commission Blocked';
+            Description = 'beterna MTH 07.03.18';
+        }
+        field(111; "Discount Amount Including VAT"; Decimal)
+        {
+            Caption = 'Discount Amount Including VAT';
+        }
+        field(112; "Discount %"; Decimal)
+        {
+            Caption = 'Discount %';
+        }
+        field(113; "Disc. Amount Incl. VAT (LCY)"; Decimal)
+        {
+            Caption = 'Disc. Amount Incl. VAT (LCY)';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Entry No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Commission captured")
+        {
+        }
+        key(Key3; "Agent No.")
+        {
+        }
+        key(Key4; "Document Type", "Document No.", "Document Line No.")
+        {
+            SumIndexFields = Amount, "Amount (LCY)", "Amount Including VAT", "Amount Including VAT (LCY)", "Discount Amount", "Discount Amount (LCY)";
+        }
+        key(Key5; "Agent No.", "Commission captured", "Document Type", "Document No.", "Document Line No.")
+        {
+            SumIndexFields = Amount, "Amount (LCY)", "Amount Including VAT", "Amount Including VAT (LCY)", "Discount Amount", "Discount Amount (LCY)";
+        }
+    }
+
+    fieldgroups
+    {
+        fieldgroup(DropDown; "Entry No.", "Document No.", "Sell-To Customer No.")
+        {
+        }
+    }
+
+    trigger OnInsert()
+    var
+        CommissionEntry_LT: Record "Commission Entry";
+    begin
+        "Creating Date" := CurrentDateTime();
+        "Created by" := UserId();
+
+        CommissionEntry_LT.Reset();
+        if CommissionEntry_LT.FindLast() then;
+        "Entry No." := CommissionEntry_LT."Entry No." + 1;
+    end;
+}
+

@@ -1,0 +1,37 @@
+page 5407577 "Webshop Properties Assignments"
+{
+    // BE.Commerce
+
+    Caption = 'Webshop Properties Assignments';
+    DataCaptionFields = "Source Type Description", "Source Code 1";
+    PageType = List;
+    SourceTable = "Webshop Properties Assigned";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Destination Type Description"; "Destination Type Description")
+                {
+                    Editable = false;
+                }
+                field("Destination Code 1"; "Destination Code 1")
+                {
+                }
+                field("Destination Code 2"; "Destination Code 2")
+                {
+                }
+                field("Destination Code 3"; "Destination Code 3")
+                {
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

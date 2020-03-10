@@ -1,0 +1,201 @@
+table 5138641 "Planning Level"
+{
+    Caption = 'Planning Level';
+    DrillDownPageID = "Planning Levels List";
+    LookupPageID = "Planning Levels List";
+
+    fields
+    {
+        field(1; "Index Code"; Code[20])
+        {
+            Caption = 'Index Code';
+
+            trigger OnValidate()
+            begin
+                if xRec."Index Code" <> Rec."Index Code" then
+                    if CheckUsed(xRec) then
+                        Error(RenameNotAllowedErr);
+            end;
+        }
+        field(2; "Index Description"; Text[30])
+        {
+            Caption = 'Index Description';
+        }
+        field(3; "Index Table No."; Integer)
+        {
+            Caption = 'Index Table No.';
+            TableRelation = Object.ID WHERE(Type = CONST(Table));
+
+            trigger OnValidate()
+            var
+                Object_LT: Record "Object";
+            begin
+                if xRec."Index Table No." <> Rec."Index Table No." then
+                    if CheckUsed(xRec) then
+                        Error(IndexAlreadyInUseErr);
+                if not Object_LT.Get(Object_LT.Type::Table, '', "Index Table No.") then
+                    Error(IndexTableNotFoundErr);
+                Object_LT.CalcFields(Caption);
+                "Index Description" := Object_LT.Caption;
+            end;
+        }
+        field(4; "Assigned to Index"; Code[20])
+        {
+            Caption = 'Assigned to Index';
+            TableRelation = "Planning Level"."Index Code";
+
+            trigger OnValidate()
+            begin
+                if xRec."Assigned to Index" <> Rec."Assigned to Index" then
+                    if CheckUsed(xRec) then
+                        Error(IndexAlreadyInUseErr);
+                if "Assigned to Index" = "Index Code" then
+                    "Assigned to Index" := '';
+            end;
+        }
+        field(7; "Primary Key Field No."; Integer)
+        {
+            Caption = 'Primary Key Field No.';
+            TableRelation = Field."No." WHERE(TableNo = FIELD("Index Table No."));
+
+            trigger OnLookup()
+            var
+                Field_LT: Record "Field";
+            begin
+                Field_LT.Reset();
+                Field_LT.FilterGroup := 2;
+                Field_LT.SetRange(TableNo, "Index Table No.");
+                Field_LT.FilterGroup := 0;
+                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                    Validate("Primary Key Field No.", Field_LT."No.");
+            end;
+        }
+        field(8; "Description Field No."; Integer)
+        {
+            Caption = 'Description Field No.';
+            TableRelation = Field."No." WHERE(TableNo = FIELD("Index Table No."));
+
+            trigger OnLookup()
+            var
+                Field_LT: Record "Field";
+            begin
+                Field_LT.Reset();
+                Field_LT.FilterGroup := 2;
+                Field_LT.SetRange(TableNo, "Index Table No.");
+                Field_LT.FilterGroup := 0;
+                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                    Validate("Description Field No.", Field_LT."No.");
+            end;
+        }
+        field(20; "Planning Statistic Field"; Integer)
+        {
+            Caption = 'Planning Statistic Field';
+            TableRelation = Field."No." WHERE(TableNo = CONST(5138652));
+
+            trigger OnLookup()
+            var
+                Field_LT: Record "Field";
+            begin
+                Field_LT.Reset();
+                Field_LT.FilterGroup := 2;
+                Field_LT.SetRange(TableNo, Database::"Planning Statistic");
+                Field_LT.FilterGroup := 0;
+                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                    Validate("Planning Statistic Field", Field_LT."No.");
+            end;
+        }
+        field(21; Activated; Boolean)
+        {
+            Caption = 'Activated';
+        }
+        field(31; "Export Field No."; Integer)
+        {
+            Caption = 'Export Field No.';
+            TableRelation = Field."No." WHERE(TableNo = CONST(5138634));
+
+            trigger OnLookup()
+            var
+                Field_LT: Record "Field";
+            begin
+                Field_LT.Reset();
+                Field_LT.FilterGroup := 2;
+                Field_LT.SetRange(TableNo, Database::"Planning Entry (DWH)");
+                Field_LT.FilterGroup := 0;
+                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                    Validate("Export Field No.", Field_LT."No.");
+            end;
+        }
+        field(32; "Fash. Stat. Entry Field"; Integer)
+        {
+            Caption = 'Fash. Stat. Entry Field';
+            TableRelation = Field."No." WHERE(TableNo = CONST(5138632));
+
+            trigger OnLookup()
+            var
+                Field_LT: Record "Field";
+            begin
+                Field_LT.Reset();
+                Field_LT.FilterGroup := 2;
+                Field_LT.SetRange(TableNo, Database::"Fashion Statistic Entry");
+                Field_LT.FilterGroup := 0;
+                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                    Validate("Fash. Stat. Entry Field", Field_LT."No.");
+            end;
+        }
+        field(40; "Assigned to Index Field No."; Integer)
+        {
+            Caption = 'Assigned to Index Field No.';
+            Description = 'Feldnummer der zugeordneten Ebene (z.B. HWG-Feld in WG-Tabelle)';
+        }
+        field(41; "Description in Document"; Option)
+        {
+            Caption = 'Description in Document';
+            Description = 'optional im Beleg anzeigen: Code oder Beschreibung oder beides';
+            OptionCaption = 'Code,Description,Both';
+            OptionMembers = "Code",Description,Both;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Index Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    begin
+        CheckUsed(Rec);
+    end;
+
+    trigger OnRename()
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+
+    var
+        RenameNotAllowedErr: Label 'Rename not possible. Please delete and create new.';
+        IndexAlreadyInUseErr: Label 'Index allready in use.';
+        IndexTableNotFoundErr: Label 'Index table not found.';
+
+    [Scope('OnPrem')]
+    procedure CheckUsed(PlanLevel_P: Record "Planning Level"): Boolean
+    // var
+    //     PlanDocLevel_LT: Record "Planning Document Level";
+    begin
+        exit(false);    //### BEDAV LINK 120523 : Prüfung deaktiviert
+
+        // PlanDocLevel_LT.Reset();
+        // PlanDocLevel_LT.SetRange("Index Code", PlanLevel_P."Index Code");
+        // if PlanDocLevel_LT.Find('-') then
+        //     exit(true)
+        // else
+        //     exit(false);
+    end;
+}
+

@@ -1,0 +1,241 @@
+page 5079388 "Sales Zone"
+{
+    Caption = 'Sales Zone';
+    PageType = List;
+    SourceTable = "Sales Zone";
+    UsageCategory = Lists;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1000000000)
+            {
+                ShowCaption = false;
+                field("Code"; Code)
+                {
+                }
+                field(Description; Description)
+                {
+                }
+                field(Brand; Brand)
+                {
+                    Visible = false;
+                }
+                field("Area Type"; "Area Type")
+                {
+                }
+                field("Sales Area"; "Sales Area")
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("&Sales Area")
+            {
+                Caption = '&Sales Area';
+                action("Area")
+                {
+                    Caption = 'Area';
+                    Image = WorkCenter;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    RunObject = Page "Sales Area";
+                    RunPageLink = "Area Code" = FIELD(Code);
+                    RunPageView = SORTING("Area Code", "Location Code", "Start Date", Type, Code);
+                }
+            }
+        }
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                group("Initialize Branches")
+                {
+                    Caption = 'Initialize Branches';
+                    Image = CreateDocument;
+                    action("Initialize &Sales Area level")
+                    {
+                        Caption = 'Initialize &Sales Area level';
+                        Image = CreateDocument;
+                        Promoted = true;
+                        PromotedCategory = Process;
+
+                        trigger OnAction()
+                        var
+                            InitLevelSalesZoneQst: Label 'Initialize level sales zone for %1?', Comment = '%1';
+                        begin
+                            if not Confirm(InitLevelSalesZoneQst, false, Code + ' ' + Description) then
+                                exit;
+                            Location_GT.Reset();
+                            Location_GT.SetRange(Shop, true);
+                            Location_GT.SetRange(Active, true);
+                            if Location_GT.Find('-') then begin
+                                SalesArea_GT.SetFilter("Area Code", '%1', Code);
+                                SalesArea_GT.DeleteAll();
+                                repeat
+                                    if not SalesArea_GT.Get(Code, Location_GT.Code, WorkDate(), SalesArea_GT.Type::"Sales Zone", Code) then begin
+                                        SalesArea_GT."Area Code" := Code;
+                                        SalesArea_GT."Location Code" := Location_GT.Code;
+                                        SalesArea_GT."Start Date" := WorkDate();
+                                        SalesArea_GT.Type := SalesArea_GT.Type::"Sales Zone";
+                                        SalesArea_GT.Code := Code;
+                                        SalesArea_GT.Description := Description;
+                                        SalesArea_GT.Insert();
+                                    end;
+                                until Location_GT.Next() = 0;
+                            end;
+                        end;
+                    }
+                    action("Initialize &Division level")
+                    {
+                        Caption = 'Initialize &Division level';
+                        Image = CreateDocument;
+                        Promoted = true;
+                        PromotedCategory = Process;
+
+                        trigger OnAction()
+                        var
+                            InitLevelDivQst: Label 'Initialize level division for %1?', Comment = '%1';
+                        begin
+                            if not Confirm(InitLevelDivQst, false, Code + ' ' + Description) then
+                                exit;
+                            Division_GT.Reset();
+                            Location_GT.Reset();
+                            Location_GT.SetRange(Shop, true);
+                            Location_GT.SetRange(Active, true);
+                            if Location_GT.Find('-') then begin
+                                SalesArea_GT.SetFilter("Area Code", '%1', Code);
+                                SalesArea_GT.DeleteAll();
+                                repeat
+                                    if Division_GT.Find('-') then
+                                        repeat
+                                            if not SalesArea_GT.Get(Code, Location_GT.Code, WorkDate(), SalesArea_GT.Type::Division, Division_GT.Code) then begin
+                                                SalesArea_GT."Area Code" := Code;
+                                                SalesArea_GT."Location Code" := Location_GT.Code;
+                                                SalesArea_GT."Start Date" := WorkDate();
+                                                SalesArea_GT.Type := SalesArea_GT.Type::Division;
+                                                SalesArea_GT.Code := Division_GT.Code;
+                                                SalesArea_GT.Description := Division_GT.Description;
+                                                SalesArea_GT.Insert();
+                                            end
+                                        until Division_GT.Next() = 0;
+                                until Location_GT.Next() = 0;
+                            end;
+                        end;
+                    }
+                    action("Initialize &Main Waregroup level")
+                    {
+                        Caption = 'Initialize &Main Waregroup level';
+                        Image = CreateDocument;
+                        Promoted = true;
+                        PromotedCategory = Process;
+
+                        trigger OnAction()
+                        var
+                            InitLevelMainWaregroupQst: Label 'Initialize level main waregroup for %1?', Comment = '%1';
+                        begin
+                            if not Confirm(InitLevelMainWaregroupQst, false, Code + ' ' + Description) then
+                                exit;
+                            MWGroup_GT.Reset();
+                            Location_GT.Reset();
+                            Location_GT.SetRange(Shop, true);
+                            Location_GT.SetRange(Active, true);
+                            if Location_GT.Find('-') then begin
+                                SalesArea_GT.SetFilter("Area Code", '%1', Code);
+                                SalesArea_GT.DeleteAll();
+                                repeat
+                                    if MWGroup_GT.Find('-') then
+                                        repeat
+                                            if not SalesArea_GT.Get(Code, Location_GT.Code, WorkDate(), SalesArea_GT.Type::"Main Waregroup", MWGroup_GT.Code) then begin
+                                                SalesArea_GT."Area Code" := Code;
+                                                SalesArea_GT."Location Code" := Location_GT.Code;
+                                                SalesArea_GT."Start Date" := WorkDate();
+                                                SalesArea_GT.Type := SalesArea_GT.Type::"Main Waregroup";
+                                                SalesArea_GT.Code := MWGroup_GT.Code;
+                                                SalesArea_GT.Description := MWGroup_GT.Description;
+                                                SalesArea_GT.Insert();
+                                            end
+                                        until MWGroup_GT.Next() = 0;
+                                until Location_GT.Next() = 0;
+                            end;
+                        end;
+                    }
+                    action("Initialize &Item Category level")
+                    {
+                        Caption = 'Initialize &Item Category level';
+                        Image = CreateDocument;
+                        Promoted = true;
+                        PromotedCategory = Process;
+
+                        trigger OnAction()
+                        var
+                            InitLevelWaregroupQst: Label 'Initialize level waregroup for %1?', Comment = '%1';
+                        begin
+                            if not Confirm(InitLevelWaregroupQst, false, Code + ' ' + Description) then
+                                exit;
+                            ItemCat_GT.Reset();
+                            Location_GT.Reset();
+                            Location_GT.SetRange(Shop, true);
+                            Location_GT.SetRange(Active, true);
+                            if Location_GT.Find('-') then begin
+                                SalesArea_GT.SetFilter("Area Code", '%1', Code);
+                                SalesArea_GT.DeleteAll();
+                                repeat
+                                    if ItemCat_GT.Find('-') then
+                                        repeat
+                                            if not SalesArea_GT.Get(Code, Location_GT.Code, WorkDate(), SalesArea_GT.Type::"Item Category", ItemCat_GT.Code) then begin
+                                                SalesArea_GT."Area Code" := Code;
+                                                SalesArea_GT."Location Code" := Location_GT.Code;
+                                                SalesArea_GT."Start Date" := WorkDate();
+                                                SalesArea_GT.Type := SalesArea_GT.Type::"Item Category";
+                                                SalesArea_GT.Code := ItemCat_GT.Code;
+                                                SalesArea_GT.Description := ItemCat_GT.Description;
+                                                SalesArea_GT.Insert();
+                                            end
+                                        until ItemCat_GT.Next() = 0;
+                                until Location_GT.Next() = 0;
+                            end;
+                        end;
+                    }
+                }
+            }
+            group("&Print")
+            {
+                Caption = '&Print';
+                action("Turnover by Sales Zones")
+                {
+                    Caption = 'Turnover by Sales Zones';
+                    Ellipsis = true;
+                    Image = WorkCenter;
+                    RunObject = Report "Sales Zone Turnover";
+                }
+            }
+        }
+    }
+
+    var
+        Location_GT: Record Location;
+        SalesArea_GT: Record "Sales Area";
+        Division_GT: Record Division;
+        MWGroup_GT: Record "Main Waregroup";
+        ItemCat_GT: Record "Item Category";
+}
+

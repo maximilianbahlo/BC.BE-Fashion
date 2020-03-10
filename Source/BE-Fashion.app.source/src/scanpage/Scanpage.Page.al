@@ -1,0 +1,206 @@
+page 5407507 Scanpage
+{
+    // beterna MTH 07.03.17 Anp. Caption
+
+    Caption = 'Scanpage';
+    Editable = false;
+    PageType = Worksheet;
+    PromotedActionCategories = 'New,Process,Report,Package,Warehouse Shipment';
+    SourceTable = "Company Information";
+    UsageCategory = Tasks;
+
+    layout
+    {
+        area(content)
+        {
+            group(Control5079213)
+            {
+                ShowCaption = false;
+                group(Control5079212)
+                {
+                    ShowCaption = false;
+                    label("The following scan functions are available:")
+                    {
+                        Caption = 'The following scan functions are available:';
+                        Editable = false;
+                        Enabled = false;
+                        Style = Strong;
+                        StyleExpr = TRUE;
+                    }
+                    label("- Control scanning in packages of goods issue")
+                    {
+                        Caption = '- Control scanning in packages of goods issue';
+                    }
+                    label("- Create package for goods issue")
+                    {
+                        Caption = '- Create package for goods issue';
+                        Enabled = false;
+                        StyleExpr = TRUE;
+                    }
+                    label("- Unpack from package")
+                    {
+                        Caption = '- Unpack from package';
+                    }
+                    label("- Weigh the package")
+                    {
+                        Caption = '- Weigh the package';
+                    }
+                    label("- Scan Tracking")
+                    {
+                        Caption = '- Scan Tracking';
+                    }
+                    label("- Package Statistic")
+                    {
+                        Caption = '- Package Statistic';
+                    }
+                    label("- Warehouse Shipment Statistic")
+                    {
+                        Caption = '- Warehouse Shipment Statistic';
+                    }
+                    label("- Post Warehouse Shipment")
+                    {
+                        Caption = '- Post Warehouse Shipment';
+                    }
+                }
+                group(Control5079202)
+                {
+                    ShowCaption = false;
+                    field(Picture; Picture)
+                    {
+                        Editable = false;
+                    }
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action(ControlScan_N)
+            {
+                Caption = 'Main Scanpage';
+                Image = BarCode;
+                Promoted = true;
+                PromotedCategory = Category4;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    Clear(ScanformControlScanning_GP);
+                    ScanformControlScanning_GP.Run();
+                end;
+            }
+            action(CreatePackage_N)
+            {
+                Caption = '&Create Package';
+                Image = NewItem;
+                Promoted = true;
+                PromotedCategory = Category4;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    Clear(ScanformCreatePackage_GP);
+                    ScanformCreatePackage_GP.Run();
+                end;
+            }
+            action(RetoureScan_N)
+            {
+                Caption = '&Retoure Scanning';
+                Image = Delete;
+                Promoted = true;
+                PromotedCategory = Category4;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    Clear(ScanformRetoureScanning_GP);
+                    ScanformRetoureScanning_GP.Run();
+                end;
+            }
+            action(PackageWeighing_N)
+            {
+                Caption = '&Weighing Package';
+                Image = Balance;
+                Promoted = true;
+                PromotedCategory = Category4;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    Clear(ScanformPackageWeighing_GP);
+                    ScanformPackageWeighing_GP.Run();
+                end;
+            }
+            action(PackageTracking_N)
+            {
+                Caption = 'Scan &Tracking';
+                Image = Track;
+                Promoted = true;
+                PromotedCategory = Category4;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    Clear(ScanpagePackageTracking_GP);
+                    ScanpagePackageTracking_GP.Run();
+                end;
+            }
+            action(PStatistic_N)
+            {
+                Caption = '&Pack. Statistic';
+                Image = Statistics;
+                Promoted = true;
+                PromotedCategory = Category4;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    Clear(ScanformPackStatistic_GP);
+                    ScanformPackStatistic_GP.Run();
+                end;
+            }
+            action(Statistic_N)
+            {
+                Caption = '&WS Statistic';
+                Image = Statistics;
+                Promoted = true;
+                PromotedCategory = Category5;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    Clear(ScanformStatistic_GP);
+                    ScanformStatistic_GP.Run();
+                end;
+            }
+            action(PostWhse_N)
+            {
+                Caption = 'Post WS';
+                Image = PostedOrder;
+                Promoted = true;
+                PromotedCategory = Category5;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    Clear(ScanPagePostWhse_GP);
+                    ScanPagePostWhse_GP.Run();
+                end;
+            }
+        }
+    }
+
+    var
+        ScanformCreatePackage_GP: Page "Scanpage Create Package";
+        ScanformControlScanning_GP: Page "Scanpage Control Scanning";
+        ScanformRetoureScanning_GP: Page "Scanpage Retoure Scanning";
+        ScanformPackageWeighing_GP: Page "Scanpage Package Weight";
+        ScanformStatistic_GP: Page "Scanpage WS Statistic";
+        ScanformPackStatistic_GP: Page "Scanpage Pack. Statistic";
+        ScanpagePackageTracking_GP: Page "Scanpage Package Tracking";
+        ScanPagePostWhse_GP: Page "Scanpage Whse. Ship. Posting";
+}
+

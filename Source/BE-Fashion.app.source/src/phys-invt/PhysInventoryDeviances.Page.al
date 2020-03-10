@@ -1,0 +1,508 @@
+page 5407534 "Phys. Inventory Deviances"
+{
+    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
+
+    Caption = 'Temp. Phys. Inventory Deviances';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = Worksheet;
+    SourceTable = "Temp. Phys. Inventory Deviance";
+    SourceTableTemporary = true;
+
+    layout
+    {
+        area(content)
+        {
+            group(Allgemein)
+            {
+                Caption = 'Allgemein';
+                field("Sort Order"; SortOrder_G)
+                {
+                    Caption = 'Sort Order';
+                    OptionCaption = ' ,Location';
+
+                    trigger OnValidate()
+                    begin
+                        SetSortOrder();
+                    end;
+                }
+                field("Starting Level"; StartingLevel_G)
+                {
+                    Caption = 'Starting Point';
+                    OptionCaption = ' ,Division,Main Waregroup,Item Category,Item';
+
+                    trigger OnValidate()
+                    begin
+                        if (xStartingLevel_G <> StartingLevel_G) then
+                            if Confirm(RecalculatePhysInvtDevianceQst, true) then
+                                CallCalcFunctionFast();
+                        xStartingLevel_G := StartingLevel_G;
+                    end;
+                }
+                field(SourceTypeCol; SourceType_G)
+                {
+                    Caption = 'Document Type';
+
+                    trigger OnValidate()
+                    begin
+                        if (xSourceType_G <> SourceType_G) then
+                            if Confirm(RecalculatePhysInvtDevianceQst, true) then
+                                CallCalcFunctionFast();
+                        xStartingLevel_G := StartingLevel_G;
+                    end;
+                }
+                field("Document Filter"; DocumentFilter_G)
+                {
+                    Caption = 'Document Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
+                        PostPhysInvtOrderHeader_LT: Record "Post. Phys. Invt. Order Header";
+                    begin
+                        if SourceType_G <> SourceType_G::" " then
+                            if SourceType_G = SourceType_G::Inventurauftrag then begin
+                                if Page.RunModal(0, PhysInventoryOrderHeader_LT) = Action::LookupOK then
+                                    if StrLen(DocumentFilter_G) > 0 then
+                                        DocumentFilter_G := DocumentFilter_G + '|' + PhysInventoryOrderHeader_LT."No."
+                                    else
+                                        DocumentFilter_G := PhysInventoryOrderHeader_LT."No.";
+                            end else
+                                if SourceType_G = SourceType_G::"Geb. Inventurauftrag" then
+                                    if Page.RunModal(0, PostPhysInvtOrderHeader_LT) = Action::LookupOK then
+                                        if StrLen(DocumentFilter_G) > 0 then
+                                            DocumentFilter_G := DocumentFilter_G + '|' + PostPhysInvtOrderHeader_LT."No."
+                                        else
+                                            DocumentFilter_G := PostPhysInvtOrderHeader_LT."No.";
+
+                        if (xDocumentFilter_G <> DocumentFilter_G) then
+                            if Confirm(RecalculatePhysInvtDevianceQst, true) then
+                                CallCalcFunctionFast();
+                        xDocumentFilter_G := DocumentFilter_G;
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        if (xDocumentFilter_G <> DocumentFilter_G) then
+                            if Confirm(RecalculatePhysInvtDevianceQst, true) then
+                                CallCalcFunctionFast();
+                        xDocumentFilter_G := DocumentFilter_G;
+                    end;
+                }
+                field("Location Filter"; LocationFilter_G)
+                {
+                    Caption = 'Location Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Location_LT: Record Location;
+                    begin
+                        Location_LT.Reset();
+                        if Page.RunModal(0, Location_LT) = Action::LookupOK then
+                            if StrLen(LocationFilter_G) > 0 then
+                                LocationFilter_G := LocationFilter_G + '|' + Location_LT.Code
+                            else
+                                LocationFilter_G := Location_LT.Code;
+                    end;
+                }
+                field("Item Category Filter"; FilterTempPhysInventoryDeviances_GTT."Item Category Filter")
+                {
+                    Caption = 'Item Category Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        ItemCategory_LT: Record "Item Category";
+                    begin
+                        ItemCategory_LT.Reset();
+                        if Page.RunModal(0, ItemCategory_LT) = Action::LookupOK then
+                            if StrLen(FilterTempPhysInventoryDeviances_GTT."Item Category Filter") > 0 then
+                                FilterTempPhysInventoryDeviances_GTT."Item Category Filter" := FilterTempPhysInventoryDeviances_GTT."Item Category Filter" + '|' + ItemCategory_LT.Code
+                            else
+                                FilterTempPhysInventoryDeviances_GTT."Item Category Filter" := ItemCategory_LT.Code;
+
+                        SetFlowFilters(FieldNo("Item Category Filter"), FilterTempPhysInventoryDeviances_GTT."Item Category Filter");
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        SetFlowFilters(FieldNo("Item Category Filter"), FilterTempPhysInventoryDeviances_GTT."Item Category Filter");
+                    end;
+                }
+                field("Item No. Filter"; FilterTempPhysInventoryDeviances_GTT."Item No. Filter")
+                {
+                    Caption = 'Item Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Item_LT: Record Item;
+                    begin
+                        Item_LT.Reset();
+                        if Page.RunModal(0, Item_LT) = Action::LookupOK then
+                            if StrLen(FilterTempPhysInventoryDeviances_GTT."Item No. Filter") > 0 then
+                                FilterTempPhysInventoryDeviances_GTT."Item No. Filter" := FilterTempPhysInventoryDeviances_GTT."Item No. Filter" + '|' + Item_LT."No."
+                            else
+                                FilterTempPhysInventoryDeviances_GTT."Item No. Filter" := Item_LT."No.";
+
+                        SetFlowFilters(FieldNo("Item No. Filter"), FilterTempPhysInventoryDeviances_GTT."Item No. Filter");
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        SetFlowFilters(FieldNo("Item No. Filter"), FilterTempPhysInventoryDeviances_GTT."Item No. Filter");
+                    end;
+                }
+                field("Item No.2 Filter"; FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter")
+                {
+                    Caption = 'Item No. 2 Filter';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Item_LT: Record Item;
+                    begin
+                        Item_LT.Reset();
+                        if Page.RunModal(0, Item_LT) = Action::LookupOK then
+                            if StrLen(FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter") > 0 then
+                                FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter" := FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter" + '|' + Item_LT."No. 2"
+                            else
+                                FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter" := Item_LT."No. 2";
+
+                        SetFlowFilters(FieldNo("Item No.2 Filter"), FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter");
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        SetFlowFilters(FieldNo("Item No.2 Filter"), FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter");
+                    end;
+                }
+                field("Date Filter"; DateFilter_G)
+                {
+                    Caption = 'Date Filter Inventory';
+                }
+                field("Level Filter"; LevelFilter_G)
+                {
+                    Caption = 'Filter Level';
+                    OptionCaption = ' ,Division,Main Waregroup,Item Category,Item';
+
+                    trigger OnValidate()
+                    begin
+                        SetDifferenceFilter();
+                        CurrPage.Update();
+                    end;
+                }
+                field("Difference Quantity"; DifferenceQuantity_G)
+                {
+                    Caption = 'Filter Quantity';
+                    //The DecimalPlaces property is only supported on fields of type Decimal.
+                    //DecimalPlaces = 0:5;
+
+                    trigger OnValidate()
+                    begin
+                        SetDifferenceFilter();
+                        CurrPage.Update();
+                    end;
+                }
+                field("Difference Value"; DifferenceValue_G)
+                {
+                    Caption = 'Filter Amount';
+                    //The DecimalPlaces property is only supported on fields of type Decimal.
+                    //DecimalPlaces = 2:5;
+
+                    trigger OnValidate()
+                    begin
+                        SetDifferenceFilter();
+                        CurrPage.Update();
+                    end;
+                }
+                field("Has Difference"; HasDifference_G)
+                {
+                    Caption = 'Show Differences';
+
+                    trigger OnValidate()
+                    begin
+                        SetShowDifference();
+                    end;
+                }
+            }
+            repeater(Control5079214)
+            {
+                Editable = false;
+                IndentationColumn = Indentation;
+                ShowAsTree = true;
+                ShowCaption = false;
+                field(Description; Description)
+                {
+                }
+                field("Variant Code"; "Variant Code")
+                {
+                    Visible = false;
+                }
+                field(Level; Level)
+                {
+                }
+                field("Location Code"; "Location Code")
+                {
+                }
+                field("Source Type"; "Source Type")
+                {
+                }
+                field("Source Doc. No"; "Source Doc. No")
+                {
+                }
+                field("Qty. Expected (Base)"; "Qty. Expected (Base)")
+                {
+                    BlankZero = true;
+                }
+                field("Qty. Recorded (Base)"; "Qty. Recorded (Base)")
+                {
+                    BlankZero = true;
+                }
+                field(Deviance; Deviance)
+                {
+                    BlankZero = true;
+                }
+                field("Pos. Qty. (Base)"; "Pos. Qty. (Base)")
+                {
+                    BlankZero = true;
+                }
+                field("Neg. Qty. (Base)"; "Neg. Qty. (Base)")
+                {
+                    BlankZero = true;
+                }
+                field("Sales Quantity"; "Sales Quantity")
+                {
+                    BlankZero = true;
+                }
+                field("Purchase Amount"; "Purchase Amount")
+                {
+                    BlankZero = true;
+                    Caption = 'Purchase Amount';
+                }
+                field(HasDifferenceCol; "Has Difference")
+                {
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("Calculate Inventory Deviance")
+            {
+                Caption = 'Calculate Inventory Deviance';
+                Image = Calculate;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    CallCalcFunctionFast();
+
+                    SetShowDifference();
+                    SetSortOrder();
+                end;
+            }
+            // action("Set Difference Filter")
+            // {
+            //     Caption = 'Set Difference Filter';
+            // }
+        }
+        area(navigation)
+        {
+            group(Item)
+            {
+                Caption = 'Item';
+                action("Item Card")
+                {
+                    Caption = 'Item Card';
+                    Image = ViewPage;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    RunObject = Page "Model Card";
+                    RunPageLink = "No." = FIELD("Item No.");
+                }
+            }
+            group(Entries)
+            {
+                Caption = 'Entries';
+                Image = Entries;
+                action("Ledger E&ntries")
+                {
+                    Caption = 'Ledger E&ntries';
+                    Image = ItemLedger;
+                    RunObject = Page "Item Ledger Entries";
+                    RunPageLink = "Item No." = FIELD("Item No."),
+                                  "Location Code" = FIELD("Location Code");
+                    RunPageView = SORTING("Item No.");
+                    ShortCutKey = 'Ctrl+F7';
+                }
+                action("&Value Entries")
+                {
+                    Caption = '&Value Entries';
+                    Image = ValueLedger;
+                    RunObject = Page "Value Entries";
+                    RunPageLink = "Item No." = FIELD("Item No."),
+                                  "Location Code" = FIELD("Location Code");
+                    RunPageView = SORTING("Item No.");
+                }
+                action("Stock Value Entry")
+                {
+                    Caption = 'Stock Value Entry';
+                    Image = CostLedger;
+                    RunObject = Page "Stock Value Entries";
+                    RunPageLink = "Item No." = FIELD("Item No."),
+                                  "Location Code" = FIELD("Location Code");
+                    RunPageView = SORTING("Item No.");
+                }
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        ShowShipmentsEnabled_G := ShowShipmentsEnabled();
+    end;
+
+    trigger OnOpenPage()
+    begin
+        FilterTempPhysInventoryDeviances_GTT.DeleteAll();
+
+        HasDifference_G := true;
+        SetShowDifference();
+    end;
+
+    var
+        FilterTempPhysInventoryDeviances_GTT: Record "Temp. Phys. Inventory Deviance" temporary;
+        PhysInventoryOrderHeader_GT: Record "Phys. Invt. Order Header";
+        PostPhysInvtOrderHeader_GT: Record "Post. Phys. Invt. Order Header";
+        StartingLevel_G: Option "0","1","2","3","4","5";
+        SourceType_G: Option " ",Inventurauftrag,"Geb. Inventurauftrag";
+        xStartingLevel_G: Option " ",Artikelkategorie,Artikel;
+        xSourceType_G: Option " ",Inventurauftrag,"Geb. Inventurauftrag";
+        SortOrder_G: Option "0","1";
+        LevelFilter_G: Option "0","1","2","3","4","5";
+        LocationFilter_G: Text;
+        DateFilter_G: Text;
+        DocumentFilter_G: Text;
+        xDocumentFilter_G: Text;
+        DifferenceQuantity_G: Text;
+        DifferenceValue_G: Text;
+        HasDifference_G: Boolean;
+        ShowShipmentsEnabled_G: Boolean;
+        RecalculatePhysInvtDevianceQst: Label 'Do you want recalculate the Phys. Inventory Deviance?';
+
+    [Scope('OnPrem')]
+    procedure CallCalcFunctionFast()
+    var
+        CalcPhysInventoryDeviances_LC: Codeunit "Calc Phys.Inventory Deviances";
+    begin
+        Clear(CalcPhysInventoryDeviances_LC);
+        CalcPhysInventoryDeviances_LC.CalcFromTempInventoryDeviancePageFast(Rec, LocationFilter_G, DateFilter_G, SourceType_G, StartingLevel_G,
+                                                                            DocumentFilter_G, FilterTempPhysInventoryDeviances_GTT);
+
+        SetDifferenceFilter();
+    end;
+
+    local procedure SetSourceTypeAndDoc(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PostPhysInvtOrderHeader_PT: Record "Post. Phys. Invt. Order Header"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
+    begin
+        PhysInventoryOrderHeader_GT := PhysInventoryOrderHeader_PT;
+        PostPhysInvtOrderHeader_GT := PostPhysInvtOrderHeader_PT;
+        SourceType_G := SourceType_P;
+        if SourceType_P = SourceType_P::"Phys. Invt. Order" then begin
+            LocationFilter_G := PhysInventoryOrderHeader_PT."Location Code";
+            DocumentFilter_G := PhysInventoryOrderHeader_PT."No.";
+            SourceType_G := SourceType_P;
+        end else
+            if SourceType_P = SourceType_P::"Post. Phys. Invt. Order" then begin
+                LocationFilter_G := PostPhysInvtOrderHeader_PT."Location Code";
+                DocumentFilter_G := PostPhysInvtOrderHeader_PT."No.";
+                SourceType_G := SourceType_P;
+            end;
+
+        CallCalcFunctionFast();
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetSourceTypeAndDocFast(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PostPhysInvtOrderHeader_PT: Record "Post. Phys. Invt. Order Header"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
+    begin
+        PhysInventoryOrderHeader_GT := PhysInventoryOrderHeader_PT;
+        PostPhysInvtOrderHeader_GT := PostPhysInvtOrderHeader_PT;
+        SourceType_G := SourceType_P;
+        if SourceType_P = SourceType_P::"Phys. Invt. Order" then begin
+            LocationFilter_G := PhysInventoryOrderHeader_PT."Location Code";
+            DocumentFilter_G := PhysInventoryOrderHeader_PT."No.";
+            SourceType_G := SourceType_P;
+        end else
+            if SourceType_P = SourceType_P::"Post. Phys. Invt. Order" then begin
+                LocationFilter_G := PostPhysInvtOrderHeader_PT."Location Code";
+                DocumentFilter_G := PostPhysInvtOrderHeader_PT."No.";
+                SourceType_G := SourceType_P;
+            end;
+
+        CallCalcFunctionFast();
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
+    var
+        RecRef_LRR: RecordRef;
+        FieldRef_LFR: FieldRef;
+    begin
+        RecRef_LRR.GetTable(FilterTempPhysInventoryDeviances_GTT);
+        FieldRef_LFR := RecRef_LRR.Field(FieldNo_P);
+        FieldRef_LFR.SetFilter(FilterText_P);
+        RecRef_LRR.SetTable(FilterTempPhysInventoryDeviances_GTT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetShowDifference()
+    begin
+        if HasDifference_G then
+            SetRange("Has Difference", true)
+        else
+            SetRange("Has Difference");
+
+        CurrPage.Update(false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetSortOrder()
+    begin
+        case SortOrder_G of
+            SortOrder_G::"0":
+                SetCurrentKey("Source Type", "Source Doc. No", "Entry No.");
+            SortOrder_G::"1":
+                SetCurrentKey("Location Code");
+        end;
+        CurrPage.Update(false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetDifferenceFilter()
+    begin
+        if LevelFilter_G <> LevelFilter_G::"0" then begin
+            SetRange(Level, LevelFilter_G);
+            if DifferenceValue_G <> '' then
+                SetFilter("Purchase Amount", DifferenceValue_G);
+            // SETFILTER("Purchase Amount",'>%1|<%2',ABS(DifferenceValue_G),-ABS(DifferenceValue_G));
+            if DifferenceQuantity_G <> '' then
+                SetFilter(Deviance, DifferenceQuantity_G);
+            // SETFILTER(Deviance,'>%1|<%2',ABS(DifferenceQuantity_G),-ABS(DifferenceQuantity_G));
+        end else begin
+            SetRange(Level);
+            SetRange("Purchase Amount");
+            SetRange(Deviance);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowShipmentsEnabled(): Boolean
+    begin
+        exit((Level in [Level::Item, Level::"Item Colour", Level::"Item Variant"]) and
+             ("Source Type" = "Source Type"::"Phys. Invt. Order"));
+    end;
+}
+

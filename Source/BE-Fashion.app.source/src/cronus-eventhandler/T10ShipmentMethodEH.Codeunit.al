@@ -1,0 +1,21 @@
+codeunit 5407635 "T_10_Shipment Method_EH"
+{
+    // beterna KWE 07.08.2019 - angelegt
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Table, 10, 'OnBeforeDeleteEvent', '', false, false)]
+    local procedure OnBeforeDelete(var Rec: Record "Shipment Method"; RunTrigger: Boolean)
+    var
+        ShipmentMethodFunctions_LC: Codeunit "Shipment Method Functions";
+    begin
+        // beterna KWE 07.08.2019
+        // Check if Delete is Allowed
+        if RunTrigger then
+            ShipmentMethodFunctions_LC.CheckIfDeleteIsAllowed(Rec);
+    end;
+}
+

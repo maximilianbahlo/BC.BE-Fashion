@@ -14,6 +14,10 @@ codeunit 5884 "Phys. Invt. Order-Post"
         PhysInvtOrderHeader.Copy(Rec);
         Code;
         Rec := PhysInvtOrderHeader;
+
+        // Be-Fashion ...
+        OnAfterOnRun(Rec, PstdPhysInvtOrderHdr);
+        // ... Be-Fashion
     end;
 
     var
@@ -83,7 +87,7 @@ codeunit 5884 "Phys. Invt. Order-Post"
 
             if ModifyHeader then begin
                 Modify;
-                Commit;
+                // COMMIT;  // Fashion BEDAV CLI 12.10.15
             end;
 
             CheckDim;
@@ -295,8 +299,12 @@ codeunit 5884 "Phys. Invt. Order-Post"
             Validate("Unit Amount", PhysInvtOrderLine."Unit Amount");
             Validate("Unit Cost", PhysInvtOrderLine."Unit Cost");
             "Phys Invt Counting Period Code" := PhysInvtOrderLine."Phys Invt Counting Period Code";
-            "Phys Invt Counting Period Type" := PhysInvtOrderLine."Phys Invt Counting Period Type";
+            "Phys Invt Counting Period Type" := PhysInvtOrderLine."Phys Invt Counting Period Type";            
             PhysInvtTrackingMgt.TransferResEntryToItemJnlLine(PhysInvtOrderLine, ItemJnlLine, Qty, Positive);
+
+            // Be-Fashion ..
+            OnBeforeItemJnlPostLine(ItemJnlLine, PhysInvtOrderLine);
+            // .. Be-Fashion
             ItemJnlPostLine.RunWithCheck(ItemJnlLine);
         end;
     end;
@@ -501,5 +509,19 @@ codeunit 5884 "Phys. Invt. Order-Post"
     local procedure OnInsertEntryRelationOnBeforeInsert(var ItemEntryRelation: Record "Item Entry Relation"; TrackingSpecification: Record "Tracking Specification"; PstdPhysInvtOrderLine: Record "Pstd. Phys. Invt. Order Line")
     begin
     end;
+
+    // Be-Fashion ..
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnRun(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr")
+    begin
+    end;
+    // .. Be-Fashion
+
+    // Be-Fashion ..
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeItemJnlPostLine(var ItemJournalLine: Record "Item Journal Line"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    begin
+    end;
+    // .. Be-Fashion
 }
 

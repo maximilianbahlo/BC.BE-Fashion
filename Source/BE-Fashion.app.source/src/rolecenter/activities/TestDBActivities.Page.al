@@ -1,0 +1,78 @@
+page 5407736 "Test DB Activities"
+{
+    Caption = 'Test DB Activities';
+    Editable = false;
+    PageType = CardPart;
+
+    layout
+    {
+        area(content)
+        {
+            cuegroup("Testcenter Einkauf")
+            {
+                Caption = 'Testcenter Einkauf';
+
+                actions
+                {
+                    action("Whse. Receipt")
+                    {
+                        Caption = 'Whse. Receipt';
+
+                        trigger OnAction()
+                        begin
+                            Message('TBD');
+                        end;
+                    }
+                }
+            }
+            cuegroup("Testcenter Verkauf")
+            {
+                Caption = 'Testcenter Verkauf';
+
+                actions
+                {
+                    action("Aufträge erstellen")
+                    {
+                        Caption = 'Aufträge erstellen';
+
+                        trigger OnAction()
+                        begin
+                            Message('TBD');
+                        end;
+                    }
+                    // action("WEB Auftrag")
+                    // {
+                    //     Caption = 'WEB Auftrag';
+                    //     // RunObject = Page Page5407820;
+                    // }
+                }
+            }
+            cuegroup("Testcenter Bestand / Verkäufe")
+            {
+                Caption = 'Testcenter Bestand / Verkäufe';
+
+                actions
+                {
+                    action("Bestand / Abverkäufe buchen")
+                    {
+                        Caption = 'Bestand / Abverkäufe buchen';
+
+                        trigger OnAction()
+                        begin
+                            Clear(TestFunctions_GT);
+                            TestFunctions_GT.Post_Random_WithRequestPage(true);
+                        end;
+                    }
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    var
+        TestFunctions_GT: Codeunit "Test Functions";
+}
+

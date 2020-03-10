@@ -1,0 +1,129 @@
+table 5232731 "Sales Area Mgt. Cue"
+{
+    // BEDAV USC 13.07.16 Tabelle angelegt, auf Basis Vorlage aus ENTW_FN_Demo_2016 (Ticket 719)
+
+    Caption = 'Sales Area Managment Cue';
+
+    fields
+    {
+        field(1; "Primary Key"; Code[10])
+        {
+            Caption = 'Primary Key';
+        }
+        field(20; "Date Filter"; Date)
+        {
+            Caption = 'Date Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
+        field(100; "Printjobs - All"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count (Printjob);
+            Caption = 'Printjobs - All';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(101; "Printjobs - Open"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count (Printjob WHERE("Yet To Print" = FILTER(> 0)));
+            Caption = 'Printjobs - Open';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(102; "Distribution - All"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count ("Distribution Header Purchase");
+            Caption = 'Distribution - All';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(103; "Distribution - Open"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count ("Distribution Header Purchase" WHERE(Stored = CONST(false)));
+            Caption = 'Distribution - Open';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(104; "Replenishment - From Location"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count ("Replenishment Header" WHERE("Type of Replenishment" = CONST("From Location")));
+            Caption = 'Replenishment - From Location';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(105; "Replenishment - Reorder"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count ("Replenishment Header" WHERE("Type of Replenishment" = FILTER(<> "From Location")));
+            Caption = 'Replenishment - Reorder';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(106; "Price Management - Open"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count ("Price Management" WHERE(Status = CONST(Open)));
+            Caption = 'Price Management - Open';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(107; "Price Management - Released"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count ("Price Management" WHERE(Status = CONST(Released)));
+            Caption = 'Price Management - Released';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(108; "Price Management - Posted"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count ("Posted Price Management");
+            Caption = 'Price Management - Posted';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(111; "NOS Items"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count (Item WHERE(NOS = CONST(true)));
+            Caption = 'NOS Items';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(112; "NOS-Item-Colours"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count ("Colours Assigned" WHERE(NOS = CONST(true)));
+            Caption = 'NOS-Item-Colours';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(113; "NOS-Locations"; Integer)
+        {
+            BlankZero = true;
+            CalcFormula = Count (Location WHERE("Replenishment from Location" = FILTER(<> '')));
+            Caption = 'NOS-Locations';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Primary Key")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

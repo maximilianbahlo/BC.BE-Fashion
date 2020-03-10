@@ -468,6 +468,7 @@ report 5899 "Calculate Inventory Value"
     var
         Item: Record Item;
         SKU: Record "Stockkeeping Unit";
+        IsHandled: Boolean;
     begin
         if Quantity2 = 0 then
             exit;
@@ -496,7 +497,14 @@ report 5899 "Calculate Inventory Value"
             Validate("Document No.", NextDocNo);
             Validate("Item No.", ItemNo2);
             "Reason Code" := ItemJnlBatch."Reason Code";
-            "Variant Code" := VariantCode2;
+            // beterna CLI 30.10.19...
+            // beterna SKe 13.02.2020 #todo BC16 update: Event entfernen
+			// Variant Code validieren in neuem Event OnAfterInitItemJnlLine()
+            IsHandled := false;
+            OnInsertItemJnlLineOnBeforeInsertVariantCode_FN(ItemJnlLine, VariantCode2, IsHandled);
+            If not IsHandled then
+              "Variant Code" := VariantCode2;
+            // ...beterna CLI 30.10.19
             "Location Code" := LocationCode2;
             "Source Code" := SourceCodeSetup."Revaluation Journal";
             Validate("Unit Amount", 0);
@@ -640,6 +648,12 @@ report 5899 "Calculate Inventory Value"
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertItemJnlLine(var ItemJournalLine: Record "Item Journal Line")
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertItemJnlLineOnBeforeInsertVariantCode_FN(var ItemJnlLine: Record "Item Journal Line"; VariantCode2: Code[10]; var IsHandled: Boolean);
+    begin
+        // beterna CLI 30.10.19 Event created
     end;
 }
 

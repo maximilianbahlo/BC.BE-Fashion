@@ -1,0 +1,81 @@
+table 5079217 "Vendor Colours Assigned"
+{
+    // BEDAV USC 14.10.15 neues Frabdatenmodell
+
+    Caption = 'Vendor Colours Assigned';
+    LookupPageID = "Vendor Colours Assigned";
+
+    fields
+    {
+        field(1; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            NotBlank = true;
+            TableRelation = Item."No.";
+        }
+        field(2; "Colour Code"; Code[35])
+        {
+            Caption = 'Colour Code';
+            NotBlank = true;
+            TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+
+            trigger OnValidate()
+            var
+                ColoursAssigned_LT: Record "Colours Assigned";
+            begin
+                if ColoursAssigned_LT.Get("Item No.", "Colour Code") then
+                    "Colour Description" := ColoursAssigned_LT."Colour Description";
+            end;
+        }
+        field(3; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            NotBlank = true;
+            TableRelation = Vendor;
+        }
+        field(4; "Vendor Colour Code"; Code[35])
+        {
+            Caption = 'Vendor Colour Code';
+            NotBlank = true;
+            TableRelation = "Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("Vendor No."));
+            //This property is currently not supported
+            //TestTableRelation = false;
+            ValidateTableRelation = false;
+
+            trigger OnValidate()
+            var
+                VendorColour_LT: Record "Vendor Colour";
+            begin
+                if VendorColour_LT.Get("Vendor No.", "Vendor Colour Code") then
+                    "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
+            end;
+        }
+        field(5; "Vendor Colour Description"; Text[50])
+        {
+            Caption = 'Vendor Colour Description';
+        }
+        field(6; "Colour Description"; Text[50])
+        {
+            Caption = 'Colour Description';
+        }
+        field(7; "Statistic Colour Code"; Code[10])
+        {
+            Caption = 'Statistic Colour Code';
+            Editable = false;
+            TableRelation = "Statistic Colour";
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Item No.", "Colour Code", "Vendor No.", "Vendor Colour Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

@@ -1,0 +1,66 @@
+query 5407636 "Advanced Inv. Information PRO"
+{
+    // BEDAV SCH ASH 151209 : HEader mit eingebaut für Beschreibung
+
+    Caption = 'Advanced Inv. Information Production Order';
+    OrderBy = Ascending (Location_Code), Ascending (Due_Date), Ascending (Prod_Order_No);
+
+    elements
+    {
+        dataitem(ProdOrderLine; "Prod. Order Line")
+        {
+            filter(ProdOrderNo_Filter; "Prod. Order No.")
+            {
+            }
+            filter(Location_Code_Filter; "Location Code")
+            {
+            }
+            filter(ItemNo_Filter; "Item No.")
+            {
+            }
+            filter(Colour_Filter; Colour)
+            {
+            }
+            filter(Size_Run_Filter; "Size Run")
+            {
+            }
+            filter(Variant_Code_Filter; "Variant Code")
+            {
+            }
+            filter(DueDate_Filter; "Due Date")
+            {
+            }
+            filter(Quantity_Filter; Quantity)
+            {
+            }
+            filter(RemainingQtyBase_Filter; "Remaining Qty. (Base)")
+            {
+            }
+            column(No; "Item No.")
+            {
+            }
+            column(Variant_Code; "Variant Code")
+            {
+            }
+            column(Location_Code; "Location Code")
+            {
+            }
+            column(Due_Date; "Due Date")
+            {
+            }
+            column(Prod_Order_No; "Prod. Order No.")
+            {
+            }
+            column(Sum_Quantity; Quantity)
+            {
+                Caption = 'Sum Quantity';
+                Method = Sum;
+            }
+            column(RemainingQtyBase; "Remaining Qty. (Base)")
+            {
+                Method = Sum;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,43 @@
+table 5079222 "Vendor Oversizes"
+{
+    Caption = 'Vendor Oversizes';
+    DataCaptionFields = "Vendor No.", "Size Run";
+    DrillDownPageID = "Vendor Oversizes";
+    LookupPageID = "Vendor Oversizes";
+
+    fields
+    {
+        field(1; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            TableRelation = Vendor;
+        }
+        field(2; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run Code';
+            TableRelation = "Size Runs Total";
+        }
+        field(3; Size; Code[10])
+        {
+            Caption = 'Size';
+            TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+        }
+        field(4; "Oversize Charge %"; Decimal)
+        {
+            Caption = 'Oversize Charge %';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Vendor No.", "Size Run", Size)
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

@@ -1,0 +1,81 @@
+tableextension 5232676 "Job Queue Entry Ext" extends "Job Queue Entry"
+{
+    // Fashion NOT (Benachrichtigung)
+    // 
+    // BEDAV FL 24.04.15 RunJobQueueManually
+    // BEDAV SF 16.03.16 new field 5079304 -->Alte Daten löschen
+    // BEDAV TB 13.07.16 #703 Anpassung Aufruf von Reports in RunJobQueueManually
+    // beterna USC 10.11.17 #1025 Fehlerbenachrichtigung
+    // beterna CLI 17.05.19 Code-Isolierung: Fkt. "RunJobQueueManually_FN" gelöscht da diese nicht verwendet wird
+    // beterna KWE 15.08.2019 - FN-Code aus "InsertLogEntry" in COD5407643 ausgelagert
+
+    fields
+    {
+        field(5079300; "Error Notification"; Code[10])
+        {
+            Caption = 'Error Notification';
+            Description = 'FN NOT';
+            TableRelation = "Notification Use Setup".Code WHERE("Type of Use" = CONST("Job Queue"));
+        }
+        field(5079301; "Success Notification"; Code[10])
+        {
+            Caption = 'Success Notification';
+            Description = 'FN NOT';
+            TableRelation = "Notification Use Setup".Code WHERE("Type of Use" = CONST("Job Queue"));
+        }
+        field(5079302; "Next Start Calculation"; DateFormula)
+        {
+            Caption = 'Next Start Calculation';
+            Description = 'FN';
+
+            trigger OnValidate()
+            var
+                EmptyDF_L: DateFormula;
+            begin
+                // Fashion NOT...
+                if "Next Start Calculation" <> EmptyDF_L then begin
+                    "Run on Mondays" := false;
+                    "Run on Tuesdays" := false;
+                    "Run on Wednesdays" := false;
+                    "Run on Thursdays" := false;
+                    "Run on Fridays" := false;
+                    "Run on Saturdays" := false;
+                    "Run on Sundays" := false;
+                    Validate("No. of Minutes between Runs", 0);
+                    "Recurring Job" := true;
+                end;
+                // ...Fashion NOT
+            end;
+        }
+        field(5079303; "No. of Seconds between Runs"; Integer)
+        {
+            Caption = 'No. of Seconds between Runs';
+            Description = 'FN';
+
+            trigger OnValidate()
+            begin
+                if "No. of Seconds between Runs" <> 0 then
+                    TestField("No. of Minutes between Runs", 0);
+
+                SetRecurringField_BETFN();
+            end;
+        }
+        field(5079304; "Delete Date Formular Job Q. L."; DateFormula)
+        {
+            Caption = 'Delete Date Formular Job Queue Log Entry';
+            Description = 'FN BEDAV SF 16.03.16';
+        }
+    }
+
+    local procedure SetRecurringField_BETFN()
+    var
+        UserSessionJobsCannotBeRecurringErr: Label 'You cannot set up recurring user session job queue entries.';
+    begin
+        "Recurring Job" :=
+          "Run on Mondays" or "Run on Tuesdays" or "Run on Wednesdays" or "Run on Thursdays" or
+          "Run on Fridays" or "Run on Saturdays" or "Run on Sundays" or (Format("Next Run Date Formula") <> '');
+
+        if "Recurring Job" and "Run in User Session" then
+            Error(UserSessionJobsCannotBeRecurringErr);
+    end;
+}

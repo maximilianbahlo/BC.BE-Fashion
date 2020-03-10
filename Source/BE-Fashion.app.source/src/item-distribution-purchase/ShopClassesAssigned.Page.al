@@ -1,0 +1,52 @@
+page 5079317 "Shop Classes Assigned"
+{
+    Caption = 'Shop Classes Assigned';
+    PageType = List;
+    SourceTable = "Shop Classes Assigned";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Location Code"; "Location Code")
+                {
+                }
+                field("Item Category Code"; "Item Category Code")
+                {
+                }
+                field("Item Category Description"; "Item Category Description")
+                {
+                }
+                field("Shop Class Code"; "Shop Class Code")
+                {
+                }
+                field("Location Active"; "Location Active")
+                {
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action(CalcOverall)
+            {
+                Caption = 'Recalculate Shop Classes';
+                Image = CalculateHierarchy;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    CalcTurnoverDistribution(GetFilter("Location Code"), GetFilter("Item Category Code"));
+                end;
+            }
+        }
+    }
+}
+

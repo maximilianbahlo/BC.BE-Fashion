@@ -1,0 +1,18 @@
+codeunit 5407862 C_5764_WhsePostShipYesNo_EH
+{
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5764, 'OnBeforeConfirmWhseShipmentPost', '', false, false)]
+    local procedure OnBeforeConfirmWhseShipmentPost_FN(var WhseShptLine: Record "Warehouse Shipment Line"; var HideDialog: Boolean; var Invoice: Boolean; var IsPosted: Boolean)
+    var
+        WhsePostShipYesNoFun_LC: Codeunit "Whse.-Post Ship. (Yes/No) Fun.";
+    begin
+        // beterna SKe 17.05.2019
+        // Warenausgang buchen. Ersetzt COD5764 Whse.-Post Shipment (Yes/No)
+        WhsePostShipYesNoFun_LC.WhsePostShipmentYesNo_FN(WhseShptLine, HideDialog, Invoice, IsPosted);
+    end;
+}
+

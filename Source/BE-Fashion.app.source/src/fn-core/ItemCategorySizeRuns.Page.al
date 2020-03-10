@@ -1,0 +1,62 @@
+page 5079210 "Item Category Size Runs"
+{
+    Caption = 'Item Category Size Runs';
+    DataCaptionFields = "Item Category Code", "Size Run";
+    PageType = List;
+    SourceTable = "Item Category Size Run";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1)
+            {
+                ShowCaption = false;
+                field("Item Category Code"; "Item Category Code")
+                {
+                    Visible = false;
+                }
+                field("Size Run"; "Size Run")
+                {
+                }
+                field("Description Size Run"; "Description Size Run")
+                {
+                    Caption = 'Description Size Run';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1117300000; Notes)
+            {
+                Visible = false;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        AllSizes_G := '';
+        SizesAssigned_GT.Reset();
+        SizesAssigned_GT.SetCurrentKey("Size Run", Sequence);
+        SizesAssigned_GT.SetRange("Size Run", "Size Run");
+        if SizesAssigned_GT.Find('-') then
+            repeat
+                AllSizes_G := AllSizes_G + SizesAssigned_GT.Size + '  ';
+            until SizesAssigned_GT.Next() = 0;
+        AllSizes_G := DelChr(AllSizes_G, '>', ' ');
+    end;
+
+    var
+        SizesAssigned_GT: Record "Sizes Assigned";
+        AllSizes_G: Text[250];
+}
+

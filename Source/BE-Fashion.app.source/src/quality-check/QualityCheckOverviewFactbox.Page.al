@@ -1,0 +1,44 @@
+page 5232678 "Quality Check Overview Factbox"
+{
+    Caption = 'Quality Check Overview Factbox';
+    Editable = false;
+    PageType = ListPart;
+    SourceTable = "Quality Check Header";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("No."; "No.")
+                {
+                }
+                field("Creation Date"; "Creation Date")
+                {
+                }
+                field("Item No."; "Item No.")
+                {
+                }
+                field("Tech. Status Comment"; "Tech. Status Comment")
+                {
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("Open Document")
+            {
+                Caption = 'Open Document';
+                Image = CheckList;
+                RunObject = Page "Quality Check";
+                RunPageLink = "No." = FIELD("No.");
+            }
+        }
+    }
+}
+

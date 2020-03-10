@@ -1,0 +1,19 @@
+codeunit 5407650 "T_123_Purch.Inv.Line_EH"
+{
+    // beterna KWE 15.08.2019 - angelegt
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Table, 123, 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
+    local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Purch. Inv. Line"; var xRec: Record "Purch. Inv. Line"; CurrFieldNo: Integer)
+    var
+        PurchInvLineFunctions_LC: Codeunit "Purch. Inv. Line Functions";
+    begin
+        // beterna KWE 15.08.2019
+        PurchInvLineFunctions_LC.ValidateVendorItemNo_FN(Rec, xRec, CurrFieldNo);
+    end;
+}
+

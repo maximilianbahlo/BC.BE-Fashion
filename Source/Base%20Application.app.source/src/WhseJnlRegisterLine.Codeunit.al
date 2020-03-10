@@ -142,6 +142,8 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                 if BinCode <> Location."Adjustment Bin Code" then
                     DeleteFromBinContent(WhseEntry);
             end;
+
+            OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(WhseEntry);  // beterna CLI 07.05.19
         end;
     end;
 
@@ -336,6 +338,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                     BinContent.Default := true;
                 BinContent.Fixed := BinContent.Default;
             end;
+            OnBeforeBinContentInsert(BinContent, WhseEntry);
             BinContent.Insert;
         end;
     end;
@@ -467,6 +470,11 @@ codeunit 7301 "Whse. Jnl.-Register Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeBinContentInsert(var BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeCode(var WarehouseJournalLine: Record "Warehouse Journal Line")
     begin
     end;
@@ -493,6 +501,11 @@ codeunit 7301 "Whse. Jnl.-Register Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnDeleteFromBinContentOnBeforeFieldError(BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(var WarehouseEntry: Record "Warehouse Entry")
     begin
     end;
 }

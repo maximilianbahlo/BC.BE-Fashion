@@ -1,0 +1,1057 @@
+codeunit 5079261 "Order Correction Mgt."
+{
+    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
+    // BEDAV USC 06.07.15 Setrange in GetAllVariantsinCorrectionLine korrigiert
+    // BEDAV SF 22.02.16 bei Austausch Preis/Rabatt erhalten lassen
+    // beterna USC 03.07.17 in Fkt. GetNewLineNo
+    //                       - FINDFIRST anstatt FINDSET (#948)
+    //                       - CASE Purchase Line ergänzt (#948)...
+    // beterna MTH 06.08.18 Finden der zugehörigen Variante beim Ersatzartikel
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    var
+        SalesHeader_GTT: Record "Sales Header" temporary;
+        LastCorrectionEntryNo_G: Integer;
+
+    [Scope('OnPrem')]
+    procedure ReleaseDocument(var OrderCorrectionHeader_PT: Record "Order Correction Header")
+    var
+        OrderCorrectionLine_LT: Record "Order Correction Line";
+        NothingToReleaseErr: Label 'Nothing to release.';
+    begin
+        with OrderCorrectionHeader_PT do begin
+            if Status = Status::Released then
+                exit;
+
+            case Type of
+                Type::Substitute:
+                    TestField("Cancel Reason Code");
+            end;
+
+            OrderCorrectionLine_LT.Reset();
+            OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
+            if OrderCorrectionLine_LT.IsEmpty() then
+                Error(NothingToReleaseErr);
+
+            CheckLines(OrderCorrectionHeader_PT);
+
+            Status := Status::Released;
+            Modify();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ReopenDocument(var OrderCorrectionHeader_PT: Record "Order Correction Header")
+    begin
+        with OrderCorrectionHeader_PT do begin
+            if Status = Status::Open then
+                exit;
+
+            Status := Status::Open;
+            Modify();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetAllVariantsinCorrectionLine(var OrderCorrectionLine_PT: Record "Order Correction Line")
+    var
+        OrderCorrectionHeader_LT: Record "Order Correction Header";
+        ItemVariant_LT: Record "Item Variant";
+        OrderCorrectionLine_LT: Record "Order Correction Line";
+        TempOrderCorrectionLine_LT: Record "Order Correction Line";
+        Nextcounter_L: Integer;
+    begin
+        TempOrderCorrectionLine_LT := OrderCorrectionLine_PT;
+        if OrderCorrectionLine_PT.Delete(true) then;
+
+        OrderCorrectionHeader_LT.Get(OrderCorrectionLine_PT."Document No.");
+        OrderCorrectionHeader_LT.TestField(Status, OrderCorrectionHeader_LT.Status::Open);
+
+        OrderCorrectionLine_LT.Reset();
+        OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionLine_PT."Document No.");
+        if OrderCorrectionLine_LT.FindLast() then
+            Nextcounter_L := OrderCorrectionLine_LT."Line No." + 10000
+        else
+            Nextcounter_L := 10000;
+
+        ItemVariant_LT.Reset();
+        ItemVariant_LT.SetRange("Item No.", TempOrderCorrectionLine_LT."Item No.");
+        if ItemVariant_LT.FindSet() then
+            repeat
+                Clear(OrderCorrectionLine_LT);
+                OrderCorrectionLine_LT.Init();
+                OrderCorrectionLine_LT."Document No." := OrderCorrectionHeader_LT."No.";
+                OrderCorrectionLine_LT."Line No." := Nextcounter_L;
+                Nextcounter_L += 10000;
+
+                OrderCorrectionLine_LT.Validate("Item No.", ItemVariant_LT."Item No.");
+                OrderCorrectionLine_LT.Validate("Substitute Item No.", TempOrderCorrectionLine_LT."Substitute Item No.");
+                OrderCorrectionLine_LT.Validate("Variant Code", ItemVariant_LT.Code);
+                //beterna MTH 06.08.18...
+                // in Variant Code - OnValidate() verschoben
+                /*
+                OrderCorrectionLine_LT."Substitute Colour" := TempOrderCorrectionLine_LT."Substitute Colour";
+                OrderCorrectionLine_LT."Substitute Size Run" := TempOrderCorrectionLine_LT."Substitute Size Run";
+
+                ItemVariant2_LT.RESET;
+                ItemVariant2_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+                ItemVariant2_LT.SETRANGE("Item No.",TempOrderCorrectionLine_LT."Substitute Item No.");
+                ItemVariant2_LT.SETRANGE("Size Run",TempOrderCorrectionLine_LT."Substitute Size Run");
+                ItemVariant2_LT.SETRANGE(Size,ItemVariant_LT.Size);
+                ItemVariant2_LT.SETRANGE(Colour,TempOrderCorrectionLine_LT.Colour);  // BEDAV USC 06.07.15 korrigiert
+                IF ItemVariant2_LT.FINDFIRST THEN
+                  OrderCorrectionLine_LT.VALIDATE("Substitute Size",ItemVariant2_LT.Size);
+                */
+                //...beterna MTH 06.08.18
+                OrderCorrectionLine_LT.Insert(true);
+            until ItemVariant_LT.Next() = 0;
+
+        if OrderCorrectionLine_PT.Get(TempOrderCorrectionLine_LT."Document No.", TempOrderCorrectionLine_LT."Line No.") then;
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateStatisticBuffer(OrderCorrectionHeader_PT: Record "Order Correction Header"; var OrderCorrectionLine_PT: Record "Order Correction Line"; CorrectionDocInfoBuffer_PT: Record "Order Correction Buffer"; CompressType_P: Option "Source No.","Source No - Item Variant"; ShowForm_P: Boolean)
+    var
+        OrderCorrectionLine_LT: Record "Order Correction Line";
+        SalesLine_LT: Record "Sales Line";
+        Window_L: Dialog;
+        Count1_L: Integer;
+        Count2_L: Integer;
+        a_L: Integer;
+        QuantityToCancel_L: Decimal;
+        LineTxt: Label 'Line #1####### @2@@@@@@@@@@@@@@@@@@@@@@@';
+    begin
+        CorrectionDocInfoBuffer_PT.DeleteAll();
+
+        OrderCorrectionLine_LT.Reset();
+        OrderCorrectionLine_LT.CopyFilters(OrderCorrectionLine_PT);
+        OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
+        Window_L.Open(LineTxt);
+        Count1_L := OrderCorrectionLine_LT.Count();
+        Count2_L := Count1_L div 100;
+        if Count2_L = 0 then
+            Count2_L := 1;
+        a_L := 0;
+
+        if OrderCorrectionLine_LT.FindSet(true, false) then
+            repeat
+                a_L += 1;
+                if a_L mod Count2_L = 0 then begin
+                    Window_L.Update(1, OrderCorrectionLine_LT."Line No.");
+                    Window_L.Update(2, Round(a_L / Count1_L * 9999, 1));
+                end;
+
+                if OrderCorrectionHeader_PT."Process Sales Orders" then begin
+                    FilterSalesLines(OrderCorrectionHeader_PT, OrderCorrectionLine_LT, SalesLine_LT);
+                    if SalesLine_LT.FindSet() then
+                        repeat
+                            if Decide2CorrectSourceLine(OrderCorrectionHeader_PT.Type,
+                                                        Database::"Sales Line", SalesLine_LT."Document Type",
+                                                        SalesLine_LT."Document No.", SalesLine_LT."Line No.",
+                                                        SalesLine_LT."Outstanding Quantity",
+                                                        SalesLine_LT."Shipment Date",
+                                                        OrderCorrectionLine_PT."New Shipment Date",
+                                                        QuantityToCancel_L)
+                            then
+                                FillStatisticBuffer(OrderCorrectionLine_LT, CorrectionDocInfoBuffer_PT, CompressType_P,
+                                                    Database::"Sales Line",                  //--> Sales Line
+                                                    SalesLine_LT."Document Type",
+                                                    SalesLine_LT."Document No.",
+                                                    0,                                       //--> Customer
+                                                    SalesLine_LT."Sell-to Customer No.",
+                                                    QuantityToCancel_L);
+                        until SalesLine_LT.Next() = 0;
+                end;
+
+            until OrderCorrectionLine_LT.Next() = 0;
+        Window_L.Close();
+
+        if ShowForm_P then
+            Page.Run(Page::"Order Correction Buffer", CorrectionDocInfoBuffer_PT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure FillStatisticBuffer(OrderCorrectionLine_PT: Record "Order Correction Line"; var CorrectionDocInfoBuffer_PT: Record "Order Correction Buffer"; CompressType_P: Option "Source No.","Source No - Item Variant"; DocumentTableNo_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[20]; SourceType_P: Integer; SourceNo_P: Code[20]; OutStandingQty_P: Decimal)
+    var
+        Customer_LT: Record Customer;
+        Location_LT: Record Location;
+        FormatAddress_LC: Codeunit "Format Address";
+        Addr_L: array[8] of Text[50];
+    begin
+        CorrectionDocInfoBuffer_PT.Reset();
+        CorrectionDocInfoBuffer_PT.SetRange("Document Table No.", DocumentTableNo_P);
+        CorrectionDocInfoBuffer_PT.SetRange("Document Type", DocumentType_P);
+        CorrectionDocInfoBuffer_PT.SetRange("Document No.", DocumentNo_P);
+        CorrectionDocInfoBuffer_PT.SetRange("Source Type", SourceType_P);
+        CorrectionDocInfoBuffer_PT.SetRange("Source No.", SourceNo_P);
+        if CompressType_P = CompressType_P::"Source No - Item Variant" then begin
+            CorrectionDocInfoBuffer_PT.SetRange("Item No.", OrderCorrectionLine_PT."Item No.");
+            CorrectionDocInfoBuffer_PT.SetRange("Variant Code", OrderCorrectionLine_PT."Variant Code");
+        end;
+        if CorrectionDocInfoBuffer_PT.FindSet() then begin
+            CorrectionDocInfoBuffer_PT."Affected Quantity" += OutStandingQty_P;
+            CorrectionDocInfoBuffer_PT.Modify();
+        end else begin
+            CorrectionDocInfoBuffer_PT.Init();
+            CorrectionDocInfoBuffer_PT."Document Table No." := DocumentTableNo_P;
+            CorrectionDocInfoBuffer_PT."Document Type" := DocumentType_P;
+            CorrectionDocInfoBuffer_PT."Document No." := DocumentNo_P;
+            CorrectionDocInfoBuffer_PT."Source Type" := SourceType_P;
+            CorrectionDocInfoBuffer_PT."Source No." := SourceNo_P;
+            CorrectionDocInfoBuffer_PT."Line Type" := CompressType_P;
+
+            case SourceType_P of
+                0:
+                    begin
+                        Customer_LT.Get(CorrectionDocInfoBuffer_PT."Source No.");
+                        FormatAddress_LC.Customer(Addr_L, Customer_LT);
+                    end;
+                1:
+                    begin
+                        Location_LT.Get(CorrectionDocInfoBuffer_PT."Source No.");
+                        LocationAddr(Addr_L, Location_LT);
+                    end;
+            end;
+            CorrectionDocInfoBuffer_PT."Source No. Address" := Addr_L[1];
+            CorrectionDocInfoBuffer_PT."Source No. Address 2" := Addr_L[2];
+            CorrectionDocInfoBuffer_PT."Source No. Address 3" := Addr_L[3];
+            CorrectionDocInfoBuffer_PT."Source No. Address 4" := Addr_L[4];
+            CorrectionDocInfoBuffer_PT."Source No. Address 5" := Addr_L[5];
+            CorrectionDocInfoBuffer_PT."Source No. Address 6" := Addr_L[6];
+            CorrectionDocInfoBuffer_PT."Source No. Address 7" := Addr_L[7];
+            CorrectionDocInfoBuffer_PT."Source No. Address 8" := Addr_L[8];
+            CorrectionDocInfoBuffer_PT."Affected Quantity" := OutStandingQty_P;
+
+            if CompressType_P = CompressType_P::"Source No - Item Variant" then begin
+                CorrectionDocInfoBuffer_PT."Item No." := OrderCorrectionLine_PT."Item No.";
+                CorrectionDocInfoBuffer_PT."Variant Code" := OrderCorrectionLine_PT."Variant Code";
+                CorrectionDocInfoBuffer_PT.Colour := OrderCorrectionLine_PT.Colour;
+                CorrectionDocInfoBuffer_PT."Size Run" := OrderCorrectionLine_PT."Size Run";
+                CorrectionDocInfoBuffer_PT.Size := OrderCorrectionLine_PT.Size;
+                CorrectionDocInfoBuffer_PT.Description := OrderCorrectionLine_PT.Description;
+                CorrectionDocInfoBuffer_PT."Description 2" := OrderCorrectionLine_PT."Description 2";
+                CorrectionDocInfoBuffer_PT."Colour Description" := OrderCorrectionLine_PT."Colour Description";
+                CorrectionDocInfoBuffer_PT."Item No. 2" := OrderCorrectionLine_PT."Item No. 2";
+
+                CorrectionDocInfoBuffer_PT."Substitute Item No." := OrderCorrectionLine_PT."Substitute Item No.";
+                CorrectionDocInfoBuffer_PT."Substitute Variant Code" := OrderCorrectionLine_PT."Substitute Variant Code";
+                CorrectionDocInfoBuffer_PT."Substitute Colour" := OrderCorrectionLine_PT."Substitute Colour";
+                CorrectionDocInfoBuffer_PT."Substitute Size Run" := OrderCorrectionLine_PT."Substitute Size Run";
+                CorrectionDocInfoBuffer_PT."Substitute Size" := OrderCorrectionLine_PT."Substitute Size";
+                CorrectionDocInfoBuffer_PT."Substitute Description" := OrderCorrectionLine_PT."Substitute Item Description";
+                CorrectionDocInfoBuffer_PT."Substitute Description 2" := '';
+                CorrectionDocInfoBuffer_PT."Substitute Colour Description" := OrderCorrectionLine_PT."Substitute Colour Description";
+                CorrectionDocInfoBuffer_PT."New Shipment Date" := OrderCorrectionLine_PT."New Shipment Date";
+            end;
+            CorrectionDocInfoBuffer_PT.Insert();
+        end;
+
+        CorrectionDocInfoBuffer_PT.Reset();
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowDocumentofStatisticBuffer(var OrderCorrectionBuffer_PT: Record "Order Correction Buffer")
+    var
+        SalesHeader_LT: Record "Sales Header";
+    begin
+        case OrderCorrectionBuffer_PT."Document Table No." of
+            Database::"Sales Line":
+                begin
+                    SalesHeader_LT.Reset();
+                    SalesHeader_LT.SetRange("Document Type", OrderCorrectionBuffer_PT."Document Type");
+                    SalesHeader_LT.SetRange("No.", OrderCorrectionBuffer_PT."Document No.");
+                    Page.Run(0, SalesHeader_LT);
+                end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowDocumentofCorrEntry(var PostOrderCorrectionEntry_LT: Record "Post. Order Correction Entry")
+    var
+        SalesLine_LT: Record "Sales Line";
+    begin
+        case PostOrderCorrectionEntry_LT."Source Document Table No." of
+            Database::"Sales Line":
+                begin
+                    SalesLine_LT.Reset();
+                    SalesLine_LT.SetRange("Document Type", PostOrderCorrectionEntry_LT."Source Document Type");
+                    SalesLine_LT.SetRange("Document No.", PostOrderCorrectionEntry_LT."Source Document No.");
+                    SalesLine_LT.SetRange("Line No.", PostOrderCorrectionEntry_LT."Source Document Line No.");
+                    Page.Run(0, SalesLine_LT);
+                end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure Decide2CorrectSourceLine(CorrectionType_P: Option Substitute,Cancel,"New Shipment Date"; SourceType_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; OutStandingQty_P: Decimal; OldShipmentDate_P: Date; NewShipmentDate_P: Date; var QtyToCorrect_P: Decimal) CorrectSourceLine_RP: Boolean
+    var
+        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
+        SalesLine_LT: Record "Sales Line";
+    begin
+        CorrectSourceLine_RP := false;
+        QtyToCorrect_P := 0;
+
+        if OutStandingQty_P = 0 then
+            exit;
+
+        case CorrectionType_P of
+            CorrectionType_P::"New Shipment Date":
+                if OldShipmentDate_P = NewShipmentDate_P then
+                    exit;
+        end;
+
+        WhseShpmtLine_LT.Reset();
+        WhseShpmtLine_LT.SetCurrentKey("Source No.", "Source Line No.", "Source Subtype", "Source Type");
+        WhseShpmtLine_LT.SetRange("Source Type", SourceType_P);  // BEDAV USC 01.09.14 korrigiert
+        WhseShpmtLine_LT.SetRange("Source Subtype", DocumentType_P);
+        WhseShpmtLine_LT.SetRange("Source No.", DocumentNo_P);
+        WhseShpmtLine_LT.SetRange("Source Line No.", DocumentLineNo_P);
+
+        WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
+        QtyToCorrect_P := OutStandingQty_P - WhseShpmtLine_LT."Qty. Outstanding (Base)";
+
+        if SourceType_P = Database::"Sales Line" then begin
+            SalesLine_LT.Get(DocumentType_P, DocumentNo_P, DocumentLineNo_P);
+            CheckAssocPurchOrder(SalesLine_LT, QtyToCorrect_P);
+        end;
+
+        if QtyToCorrect_P = 0 then
+            exit(false);
+
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckAssocPurchOrder(SalesLine_PT: Record "Sales Line"; var QtytoCancel_P: Decimal)
+    begin
+        if (SalesLine_PT."Purch. Order Line No." <> 0) or
+         (SalesLine_PT."Special Order Purch. Line No." <> 0) then
+            QtytoCancel_P := 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetNewLineNo(DocumentTableNo_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer): Integer
+    var
+        SalesLine_LT: Record "Sales Line";
+        PurchaseLine_LT: Record "Purchase Line";
+        LineNoNotKnownErr: Label 'Line No. ist not known.';
+    begin
+        case DocumentTableNo_P of
+            Database::"Sales Line":
+                begin
+                    SalesLine_LT.Reset();
+                    SalesLine_LT.SetRange("Document Type", DocumentType_P);
+                    SalesLine_LT.SetRange("Document No.", DocumentNo_P);
+                    SalesLine_LT.SetFilter("Line No.", '>%1', DocumentLineNo_P);
+                    if SalesLine_LT.FindFirst() then  // beterna USC 03.07.17 FINDFIRST anstatt FINDSET (#948)
+                        exit(DocumentLineNo_P + Round((SalesLine_LT."Line No." - DocumentLineNo_P) / 2, 1))
+                    else
+                        exit(DocumentLineNo_P + 10000);
+                end;
+            // beterna USC 03.07.17 CASE Purchase Line ergänzt (#948)...
+            Database::"Purchase Line":
+                begin
+                    PurchaseLine_LT.Reset();
+                    PurchaseLine_LT.SetRange("Document Type", DocumentType_P);
+                    PurchaseLine_LT.SetRange("Document No.", DocumentNo_P);
+                    PurchaseLine_LT.SetFilter("Line No.", '>%1', DocumentLineNo_P);
+                    if PurchaseLine_LT.FindFirst() then
+                        exit(DocumentLineNo_P + Round((PurchaseLine_LT."Line No." - DocumentLineNo_P) / 2, 1))
+                    else
+                        exit(DocumentLineNo_P + 10000);
+                end;
+            // ...beterna USC 03.07.17
+            else
+                Error(LineNoNotKnownErr);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure FilterSalesLines(OrderCorrectionHeader_PT: Record "Order Correction Header"; OrderCorrectionLine_PT: Record "Order Correction Line"; var SalesLine_PT: Record "Sales Line")
+    begin
+        SalesLine_PT.Reset();
+        SalesLine_PT.SetCurrentKey("No.", "Variant Code");
+        SalesLine_PT.SetRange("Document Type", SalesLine_PT."Document Type"::Order);
+        SalesLine_PT.SetRange(Type, SalesLine_PT.Type::Item);
+        SalesLine_PT.SetRange("No.", OrderCorrectionLine_PT."Item No.");
+        SalesLine_PT.SetRange("Variant Code", OrderCorrectionLine_PT."Variant Code");
+        SalesLine_PT.SetFilter("Outstanding Quantity", '>%1', 0);
+
+        SalesLine_PT.SetRange("Lot Code", '');
+        SalesLine_PT.SetFilter("Order Type (variable)", OrderCorrectionHeader_PT."Order Type (variable)");
+        SalesLine_PT.SetFilter("Sell-to Customer No.", OrderCorrectionHeader_PT."Customer Filter");
+        SalesLine_PT.SetFilter("Shipment Date", OrderCorrectionHeader_PT."Shipment Date Filter");
+        SalesLine_PT.SetFilter("Order Season", OrderCorrectionHeader_PT."Order Season");
+        SalesLine_PT.SetFilter("Agent No.", OrderCorrectionHeader_PT."Agent Filter");
+        SalesLine_PT.SetFilter("Location Code", OrderCorrectionHeader_PT."Location Filter");
+
+        if (OrderCorrectionHeader_PT."From Order No." <> '') and (OrderCorrectionHeader_PT."To Order No." = '') then
+            SalesLine_PT.SetFilter("Document No.", '%1..', OrderCorrectionHeader_PT."From Order No.");
+
+        if (OrderCorrectionHeader_PT."From Order No." = '') and (OrderCorrectionHeader_PT."To Order No." <> '') then
+            SalesLine_PT.SetFilter("Document No.", '..%1', OrderCorrectionHeader_PT."To Order No.");
+
+        if (OrderCorrectionHeader_PT."From Order No." <> '') and (OrderCorrectionHeader_PT."To Order No." <> '') then
+            SalesLine_PT.SetRange("Document No.", OrderCorrectionHeader_PT."From Order No.", OrderCorrectionHeader_PT."To Order No.");
+    end;
+
+    [Scope('OnPrem')]
+    procedure PostDocument(OrderCorrectionHeader_PT: Record "Order Correction Header"; AskQuestion_P: Boolean)
+    var
+        OrderCorrectionLine_LT: Record "Order Correction Line";
+        FashionSetup_LT: Record "Fashion Setup";
+        PostOrderCorrectionHeader_LT: Record "Post. Order Correction Header";
+        PostOrderCorrectionLine_LT: Record "Post. Order Correction Line";
+        CorrectionEntry_LT: Record "Post. Order Correction Entry";
+        NoSeriesMgmt_LC: Codeunit NoSeriesManagement;
+        Window_L: Dialog;
+        Count1: Integer;
+        Count2: Integer;
+        a: Integer;
+        QuestionText_L: Text[250];
+        EntriesExisting_L: Boolean;
+        PostCorrectionDocumentQst: Label 'Post Correction Document %1?', Comment = '%1';
+        DocumentLbl: Label 'Document #3########  #1######## @2@@@@@@@@@@@@@@@@@@';
+    begin
+        if AskQuestion_P then begin
+            /*
+            IF Print_P THEN
+              QuestionText_L := Text003_L
+            ELSE
+            */
+            QuestionText_L := StrSubstNo(PostCorrectionDocumentQst, OrderCorrectionHeader_PT."No.");
+            if not Confirm(QuestionText_L, false) then
+                exit;
+        end;
+        OrderCorrectionHeader_PT.TestField(Status, OrderCorrectionHeader_PT.Status::Released);
+        if OrderCorrectionHeader_PT.Type in [OrderCorrectionHeader_PT.Type::Substitute, OrderCorrectionHeader_PT.Type::Cancel] then
+            OrderCorrectionHeader_PT.TestField("Cancel Reason Code");
+
+        FashionSetup_LT.Get();
+        FashionSetup_LT.TestField("Posted Sales Order Corrections");
+
+        CorrectionEntry_LT.Reset();
+        CorrectionEntry_LT.LockTable();
+        if CorrectionEntry_LT.FindLast() then
+            LastCorrectionEntryNo_G := CorrectionEntry_LT."Entry No." + 1
+        else
+            LastCorrectionEntryNo_G := 1;
+
+        // Geb. Korrekturbelegkopf erstellen
+        Clear(PostOrderCorrectionHeader_LT);
+        PostOrderCorrectionHeader_LT.Init();
+        PostOrderCorrectionHeader_LT.TransferFields(OrderCorrectionHeader_PT);
+        PostOrderCorrectionHeader_LT."No. Series" := FashionSetup_LT."Posted Sales Order Corrections";
+        PostOrderCorrectionHeader_LT."No." := NoSeriesMgmt_LC.GetNextNo(FashionSetup_LT."Posted Sales Order Corrections", WorkDate(), true);
+        PostOrderCorrectionHeader_LT."Posting Date" := WorkDate();
+        PostOrderCorrectionHeader_LT."Correction Document No." := OrderCorrectionHeader_PT."No.";
+        PostOrderCorrectionHeader_LT.Insert(true);
+
+        CorrTextCopyToPst(OrderCorrectionHeader_PT, PostOrderCorrectionHeader_LT);
+
+        OrderCorrectionHeader_PT."Posted Corr. Document No." := PostOrderCorrectionHeader_LT."No.";
+
+        SalesHeader_GTT.DeleteAll();
+
+        // Korrekturbelegzeile buchen
+        OrderCorrectionLine_LT.Reset();
+        OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
+        Window_L.Open(DocumentLbl);
+        Count1 := OrderCorrectionLine_LT.Count();
+        Count2 := Count1 div 100;
+        if Count2 = 0 then
+            Count2 := 1;
+        a := 0;
+        Window_L.Update(3, OrderCorrectionHeader_PT."No.");
+        if OrderCorrectionLine_LT.FindSet(true, false) then
+            repeat
+                a += 1;
+                if a mod Count2 = 0 then begin
+                    Window_L.Update(1, OrderCorrectionLine_LT."Line No.");
+                    Window_L.Update(2, Round(a / Count1 * 9999, 1));
+                end;
+                EntriesExisting_L := false;
+
+                // Verkaufszeilen korrigieren
+                CorrectSalesLines(OrderCorrectionHeader_PT, OrderCorrectionLine_LT, false, EntriesExisting_L);
+
+                // Geb. Korrekturbelegzeile erstellen
+                PostOrderCorrectionLine_LT.Init();
+                PostOrderCorrectionLine_LT.TransferFields(OrderCorrectionLine_LT);
+                PostOrderCorrectionLine_LT."Document No." := PostOrderCorrectionHeader_LT."No.";
+                PostOrderCorrectionLine_LT."Posting Date" := PostOrderCorrectionHeader_LT."Posting Date";
+                PostOrderCorrectionLine_LT."Entries Existing" := EntriesExisting_L;
+                PostOrderCorrectionLine_LT.Insert();
+
+            until OrderCorrectionLine_LT.Next() = 0;
+        Window_L.Close();
+
+        // Globale Offene Belege wieder freigeben
+        // Achtung: Muss global sein und nicht in den Unterfunktionen, da in einem Korrekturbeleg der gleiche betroffene Beleg enthalten sein
+        //          sein kann. Wenn dieser über IC als VK-/ EK-Beleg in einen anderen Mandanten übertragen wird und mehrfach freigegegeben
+        //          wird, werden jeweils Eingangstransaktionen versendet, welche doppelt jedoch nicht verarbeitet werden können!!!
+        ReleaseGlobalOpenDocuments();
+
+        // Korrekturbeleg löschen
+        OrderCorrectionHeader_PT.Delete(true);
+
+        /*
+        IF Print_P THEN BEGIN
+          PostOrderCorrectionHeader_LT.SETRECFILTER;
+          PrintCorrectionDocument(PostOrderCorrectionHeader_LT,FALSE,TRUE);
+        END;
+        */
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrectSalesLines(OrderCorrectionHeader_PT: Record "Order Correction Header"; OrderCorrectionLine_PT: Record "Order Correction Line"; ShowWindow_P: Boolean; var EntriesExisting_P: Boolean)
+    var
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
+        NewSalesLine_LT: Record "Sales Line";
+        OldSalesLine_LT: Record "Sales Line";
+        SourceItem_LT: Record Item;
+        NewItem_LT: Record Item;
+        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
+        Window_L: Dialog;
+        Count1: Integer;
+        Count2: Integer;
+        a: Integer;
+        QuantityToCancel_L: Decimal;
+        CorrectionSalesLinesLbl: Label 'Correction Sales Lines #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1';
+    begin
+        if not OrderCorrectionHeader_PT."Process Sales Orders" then
+            exit;
+
+        FilterSalesLines(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine_LT);
+        if ShowWindow_P then begin
+            Window_L.Open(CorrectionSalesLinesLbl);
+            Count1 := SalesLine_LT.Count();
+            Count2 := Count1 div 100;
+            if Count2 = 0 then
+                Count2 := 1;
+            a := 0;
+        end;
+
+        if SalesLine_LT.FindSet(true, false) then
+            repeat
+                if ShowWindow_P then begin
+                    a += 1;
+                    if a mod Count2 = 0 then begin
+                        Window_L.Update(1, SalesLine_LT."Document No.");
+                        Window_L.Update(2, Round(a / Count1 * 9999, 1));
+                    end;
+                end;
+                // Ursprungsartikel Prüfung ob Standardartikel
+                SourceItem_LT.Get(OrderCorrectionLine_PT."Item No.");
+                if SourceItem_LT."Ident Numbers Type" <> SourceItem_LT."Ident Numbers Type"::Default then
+                    OrderCorrectionLine_PT.TestField("Variant Code");
+
+                if Decide2CorrectSourceLine(OrderCorrectionHeader_PT.Type,
+                                            Database::"Sales Line", SalesLine_LT."Document Type",
+                                            SalesLine_LT."Document No.", SalesLine_LT."Line No.",
+                                            SalesLine_LT."Outstanding Quantity",
+                                            SalesLine_LT."Shipment Date",
+                                            OrderCorrectionLine_PT."New Shipment Date",
+                                            QuantityToCancel_L) then begin
+
+                    OldSalesLine_LT := SalesLine_LT;
+
+                    // VK-Auftrag Status zurücksetzen
+                    if not SalesHeader_GTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
+                        SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
+                        if SalesHeader_LT.Status <> SalesHeader_LT.Status::Open then begin
+                            ReleaseSalesDocument_LC.PerformManualReopen(SalesHeader_LT);
+                            SalesHeader_GTT := SalesHeader_LT;
+                            SalesHeader_GTT.Insert();
+
+                            SalesLine_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+                        end;
+                    end;
+
+                    case OrderCorrectionLine_PT.Type of
+                        OrderCorrectionLine_PT.Type::Substitute,
+                        OrderCorrectionLine_PT.Type::Cancel:
+                            begin
+                                SalesLine_LT.Validate("Canceled Quantity", SalesLine_LT."Canceled Quantity" + QuantityToCancel_L);
+                                SalesLine_LT.Validate("Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
+
+                                if OrderCorrectionLine_PT.Type = OrderCorrectionLine_PT.Type::Substitute then begin
+                                    // Ursprungsartikel Prüfung ob Standardartikel
+                                    NewItem_LT.Get(OrderCorrectionLine_PT."Substitute Item No.");
+                                    if NewItem_LT."Ident Numbers Type" <> NewItem_LT."Ident Numbers Type"::Default then
+                                        OrderCorrectionLine_PT.TestField("Substitute Variant Code");
+
+                                    Clear(NewSalesLine_LT);
+                                    NewSalesLine_LT.Init();
+                                    NewSalesLine_LT."Document Type" := SalesLine_LT."Document Type";
+                                    NewSalesLine_LT."Document No." := SalesLine_LT."Document No.";
+                                    NewSalesLine_LT."Line No." := GetNewLineNo(Database::"Sales Line", SalesLine_LT."Document Type",
+                                                                               SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+                                    NewSalesLine_LT.Validate(Type, SalesLine_LT.Type);
+                                    NewSalesLine_LT.Validate("No.", OrderCorrectionLine_PT."Substitute Item No.");
+                                    NewSalesLine_LT.Validate("Variant Code", OrderCorrectionLine_PT."Substitute Variant Code");
+                                    NewSalesLine_LT.Validate("Location Code", NewSalesLine_LT."Location Code");
+                                    NewSalesLine_LT.Validate(Quantity, QuantityToCancel_L);
+                                    if OrderCorrectionHeader_PT."By Substitute Save Price/Disc" then begin //BEDAV SF 22.02.16
+                                        NewSalesLine_LT.Validate("Unit Price", SalesLine_LT."Unit Price");
+                                        NewSalesLine_LT.Validate("Line Discount %", SalesLine_LT."Line Discount %");
+                                    end;//BEDAV SF 22.02.16
+                                    NewSalesLine_LT.Insert(true);
+                                    CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
+                                    CorrTextCopyToSalesSubs(OrderCorrectionLine_PT, NewSalesLine_LT);
+                                end;
+                            end;
+                        OrderCorrectionLine_PT.Type::"New Shipment Date":
+                            begin
+                                UpdateShipmentDateWhseShip(OrderCorrectionLine_PT, Database::"Sales Line", SalesLine_LT."Document Type",
+                                                           SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+                                SalesLine_LT.Validate("Shipment Date", OrderCorrectionLine_PT."New Shipment Date");
+                            end;
+                        OrderCorrectionLine_PT.Type::"Order Text":
+                            CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
+                    end;
+
+                    if SalesLine_LT."Unit Price" <> OldSalesLine_LT."Unit Price" then
+                        SalesLine_LT.Validate("Unit Price", OldSalesLine_LT."Unit Price");
+                    if SalesLine_LT."Line Discount %" <> OldSalesLine_LT."Line Discount %" then
+                        SalesLine_LT.Validate("Line Discount %", SalesLine_LT."Line Discount %");
+                    SalesLine_LT.Modify();
+
+                    EntriesExisting_P := true;
+
+                    // Korrekturposten schreiben
+                    CreateCorrectionEntry(OrderCorrectionLine_PT, OrderCorrectionHeader_PT."Posted Corr. Document No.",
+                                          Database::"Sales Line", SalesLine_LT."Document Type", SalesLine_LT."Document No.",
+                                          SalesLine_LT."Line No.",
+                                          NewSalesLine_LT."Line No.",
+                                          0, SalesLine_LT."Sell-to Customer No.",
+                                          OldSalesLine_LT.Quantity, SalesLine_LT."Canceled Quantity" - OldSalesLine_LT."Canceled Quantity",
+                                          SalesLine_LT."Shipment Date");
+                end;
+            until SalesLine_LT.Next() = 0;
+
+        if ShowWindow_P then
+            Window_L.Close();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateCorrectionEntry(OrderCorrectionLine_PT: Record "Order Correction Line"; PostedDocumentNo_P: Code[20]; DocumentTableNo_P: Integer; DocumentType_P: Option; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; NewDocumentLineNo_P: Integer; SourceType_P: Option Customer,Locaton; SourceNo_P: Code[20]; Qty_P: Decimal; CanceldeQty_P: Decimal; OldShipmentDate_P: Date)
+    var
+        PostOrderCorrectionEntry_LT: Record "Post. Order Correction Entry";
+        Customer_LT: Record Customer;
+        Location_LT: Record Location;
+        SalesHeader_LT: Record "Sales Header";
+    begin
+        Clear(PostOrderCorrectionEntry_LT);
+        PostOrderCorrectionEntry_LT.Init();
+        PostOrderCorrectionEntry_LT."Entry No." := LastCorrectionEntryNo_G;
+        LastCorrectionEntryNo_G += 1;
+
+        PostOrderCorrectionEntry_LT."Posting Date" := OrderCorrectionLine_PT."Posting Date";
+        PostOrderCorrectionEntry_LT.Type := OrderCorrectionLine_PT.Type;
+        PostOrderCorrectionEntry_LT."Item No." := OrderCorrectionLine_PT."Item No.";
+        PostOrderCorrectionEntry_LT.Colour := OrderCorrectionLine_PT.Colour;
+        PostOrderCorrectionEntry_LT."Size Run" := OrderCorrectionLine_PT."Size Run";
+        PostOrderCorrectionEntry_LT.Size := OrderCorrectionLine_PT.Size;
+        PostOrderCorrectionEntry_LT."Variant Code" := OrderCorrectionLine_PT."Variant Code";
+        PostOrderCorrectionEntry_LT.Description := OrderCorrectionLine_PT.Description;
+        PostOrderCorrectionEntry_LT."Description 2" := OrderCorrectionLine_PT."Description 2";
+        PostOrderCorrectionEntry_LT."Substitute Item No." := OrderCorrectionLine_PT."Substitute Item No.";
+        PostOrderCorrectionEntry_LT."Substitute Item No. 2" := OrderCorrectionLine_PT."Substitute Item No. 2";
+        PostOrderCorrectionEntry_LT."Substitute Colour" := OrderCorrectionLine_PT."Substitute Colour";
+        PostOrderCorrectionEntry_LT."Substitute Size Run" := OrderCorrectionLine_PT."Substitute Size Run";
+        PostOrderCorrectionEntry_LT."Substitute Size" := OrderCorrectionLine_PT."Substitute Size";
+        PostOrderCorrectionEntry_LT."Substitute Variant Code" := OrderCorrectionLine_PT."Substitute Variant Code";
+        PostOrderCorrectionEntry_LT."Substitute Item Description" := OrderCorrectionLine_PT."Substitute Item Description";
+        PostOrderCorrectionEntry_LT."Posted Corr. Document No." := PostedDocumentNo_P;
+        PostOrderCorrectionEntry_LT."Posted Corr. Document Line No." := OrderCorrectionLine_PT."Line No.";
+        PostOrderCorrectionEntry_LT."Source Document Table No." := DocumentTableNo_P;
+        PostOrderCorrectionEntry_LT."Source Document Type" := DocumentType_P;
+        PostOrderCorrectionEntry_LT."Source Document No." := DocumentNo_P;
+        PostOrderCorrectionEntry_LT."Source Document Line No." := DocumentLineNo_P;
+        PostOrderCorrectionEntry_LT."Source Document Sub. Line No." := NewDocumentLineNo_P;
+        PostOrderCorrectionEntry_LT."Source Type" := SourceType_P;
+        PostOrderCorrectionEntry_LT."Source No." := SourceNo_P;
+
+        case PostOrderCorrectionEntry_LT."Source Document Type" of
+            PostOrderCorrectionEntry_LT."Source Document Type"::Order:
+                if SalesHeader_LT.Get(DocumentType_P, DocumentNo_P) then begin
+                    PostOrderCorrectionEntry_LT."Agent No." := SalesHeader_LT."Agent No.";
+                    PostOrderCorrectionEntry_LT."Customer Country" := SalesHeader_LT."Sell-to Country/Region Code";
+                end;
+        end;
+
+        case PostOrderCorrectionEntry_LT."Source Type" of
+            PostOrderCorrectionEntry_LT."Source Type"::Customer:
+                if Customer_LT.Get(PostOrderCorrectionEntry_LT."Source No.") then
+                    PostOrderCorrectionEntry_LT."Source No. Name" := Customer_LT.Name;
+            PostOrderCorrectionEntry_LT."Source Type"::Location:
+                if Location_LT.Get(PostOrderCorrectionEntry_LT."Source No.") then
+                    PostOrderCorrectionEntry_LT."Source No. Name" := Location_LT.Name;
+
+        end;
+        PostOrderCorrectionEntry_LT.Quantity := Qty_P;
+        PostOrderCorrectionEntry_LT."Source Doc. Quantity Canceled" := CanceldeQty_P;
+        PostOrderCorrectionEntry_LT."Shipment Date" := OldShipmentDate_P;
+        PostOrderCorrectionEntry_LT.Insert(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateShipmentDateWhseShip(OrderCorrectionLine_PT: Record "Order Correction Line"; DocumentTableNo_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer)
+    var
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        UpdateLine_L: Boolean;
+    begin
+        WarehouseShipmentLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+        WarehouseShipmentLine_LT.SetRange("Source Type", DocumentTableNo_P);
+        WarehouseShipmentLine_LT.SetRange("Source Subtype", DocumentType_P);
+        WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
+        WarehouseShipmentLine_LT.SetRange("Source Line No.", DocumentLineNo_P);
+        if WarehouseShipmentLine_LT.FindSet() then
+            repeat
+                UpdateLine_L := WarehouseShipmentLine_LT."Shipment Date" <> OrderCorrectionLine_PT."New Shipment Date";
+                if UpdateLine_L then begin
+                    WarehouseShipmentLine_LT."Shipment Date" := OrderCorrectionLine_PT."New Shipment Date";
+                    WarehouseShipmentLine_LT.Modify();
+                end;
+            until WarehouseShipmentLine_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckLines(OrderCorrectionHeader_PT: Record "Order Correction Header")
+    var
+        OrderCorrectionLine_LT: Record "Order Correction Line";
+    begin
+        OrderCorrectionLine_LT.Reset();
+        OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
+        if OrderCorrectionLine_LT.FindSet() then
+            repeat
+                OrderCorrectionLine_LT.TestField("Item No.");
+                OrderCorrectionLine_LT.TestField(Colour);
+                OrderCorrectionLine_LT.TestField("Size Run");
+                OrderCorrectionLine_LT.TestField(Size);
+                OrderCorrectionLine_LT.TestField("Variant Code");
+
+                case OrderCorrectionHeader_PT.Type of
+                    OrderCorrectionHeader_PT.Type::Substitute:
+                        begin
+                            OrderCorrectionLine_LT.TestField("Substitute Item No.");
+                            OrderCorrectionLine_LT.TestField("Substitute Colour");
+                            OrderCorrectionLine_LT.TestField("Substitute Size Run");
+                            OrderCorrectionLine_LT.TestField("Substitute Size");
+                            OrderCorrectionLine_LT.TestField("Substitute Variant Code");
+                        end;
+                    OrderCorrectionHeader_PT.Type::"New Shipment Date":
+                        OrderCorrectionLine_LT.TestField("New Shipment Date");
+                end;
+            until OrderCorrectionLine_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckDoubleLines(OrderCorrectionLine_PT: Record "Order Correction Line")
+    var
+        OrderCorrectionLine_LT: Record "Order Correction Line";
+        LineExistingWithSameItemVariantErr: Label 'Line existing with same Item (%1) Variant (%2).', Comment = '%1 %2';
+    begin
+        OrderCorrectionLine_LT.Reset();
+        OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionLine_PT."Document No.");
+        OrderCorrectionLine_LT.SetFilter("Line No.", '<>%1', OrderCorrectionLine_PT."Line No.");
+        OrderCorrectionLine_LT.SetRange("Item No.", OrderCorrectionLine_PT."Item No.");
+        OrderCorrectionLine_LT.SetRange("Variant Code", OrderCorrectionLine_PT."Variant Code");
+        if not OrderCorrectionLine_LT.IsEmpty() then
+            Error(LineExistingWithSameItemVariantErr, OrderCorrectionLine_PT."Item No.", OrderCorrectionLine_PT."Variant Code");
+    end;
+
+    [Scope('OnPrem')]
+    procedure ReleaseGlobalOpenDocuments()
+    var
+        SalesHeader_LT: Record "Sales Header";
+        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
+    begin
+        SalesHeader_GTT.Reset();
+        if SalesHeader_GTT.FindSet() then
+            repeat
+                SalesHeader_LT.Get(SalesHeader_GTT."Document Type", SalesHeader_GTT."No.");
+                ReleaseSalesDocument_LC.PerformManualRelease(SalesHeader_LT);  // Offene Auftragsköpfe wieder freigeben
+            until SalesHeader_GTT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure LocationAddr(var AddrArray: array[8] of Text[50]; var Location_PT: Record Location)
+    var
+        FormatAddress_LC: Codeunit "Format Address";
+    begin
+        with Location_PT do
+            FormatAddress_LC.FormatAddr(AddrArray, Name, "Name 2", Contact, Address, "Address 2", City, "Post Code", County, "Country/Region Code");
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrLineTextExistItem(OrderCorrectionLine_PT: Record "Order Correction Line"): Boolean
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        SalesCommentLine_LT.SetRange("Source No.", '5079261');
+        SalesCommentLine_LT.SetRange("No.", OrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", OrderCorrectionLine_PT."Line No.");
+        exit(not SalesCommentLine_LT.IsEmpty());
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrLineTextShowItem(OrderCorrectionLine_PT: Record "Order Correction Line")
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        SalesCommentLine_LT.FilterGroup(10);
+        SalesCommentLine_LT.SetRange("Source No.", '5079261');
+        SalesCommentLine_LT.SetRange("No.", OrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", OrderCorrectionLine_PT."Line No.");
+        SalesCommentLine_LT.FilterGroup(0);
+        Page.Run(Page::"Sales Comment Sheet", SalesCommentLine_LT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrLineTextExistSubst(OrderCorrectionLine_PT: Record "Order Correction Line"): Boolean
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        SalesCommentLine_LT.SetRange("Source No.", '5079262');
+        SalesCommentLine_LT.SetRange("No.", OrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", OrderCorrectionLine_PT."Line No.");
+        exit(not SalesCommentLine_LT.IsEmpty());
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrLineTextShowSubst(OrderCorrectionLine_PT: Record "Order Correction Line")
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        SalesCommentLine_LT.FilterGroup(10);
+        SalesCommentLine_LT.SetRange("Source No.", '5079262');
+        SalesCommentLine_LT.SetRange("No.", OrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", OrderCorrectionLine_PT."Line No.");
+        SalesCommentLine_LT.FilterGroup(0);
+        Page.Run(Page::"Sales Comment Sheet", SalesCommentLine_LT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrLineTextDelete(OrderCorrectionLine_PT: Record "Order Correction Line")
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        SalesCommentLine_LT.SetRange("Source No.", '5079261', '5079262');
+        SalesCommentLine_LT.SetRange("No.", OrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", OrderCorrectionLine_PT."Line No.");
+        if not SalesCommentLine_LT.IsEmpty() then
+            SalesCommentLine_LT.DeleteAll();
+    end;
+
+    [Scope('OnPrem')]
+    procedure PstCorrLineTextShowItem(PostOrderCorrectionLine_PT: Record "Post. Order Correction Line")
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        SalesCommentLine_LT.FilterGroup(10);
+        SalesCommentLine_LT.SetRange("Source No.", '5079308');
+        SalesCommentLine_LT.SetRange("No.", PostOrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", PostOrderCorrectionLine_PT."Line No.");
+        SalesCommentLine_LT.FilterGroup(0);
+        Page.Run(0, SalesCommentLine_LT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure PstCorrLineTextShowSubs(PostOrderCorrectionLine_PT: Record "Post. Order Correction Line")
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        SalesCommentLine_LT.FilterGroup(10);
+        SalesCommentLine_LT.SetRange("Source No.", '5079309');
+        SalesCommentLine_LT.SetRange("No.", PostOrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", PostOrderCorrectionLine_PT."Line No.");
+        SalesCommentLine_LT.FilterGroup(0);
+        Page.Run(0, SalesCommentLine_LT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure PstCorrLineTextDelete(PostOrderCorrectionLine_PT: Record "Post. Order Correction Line")
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        SalesCommentLine_LT.SetRange("Source No.", '5079308', '5079309');
+        SalesCommentLine_LT.SetRange("No.", PostOrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", PostOrderCorrectionLine_PT."Line No.");
+        if not SalesCommentLine_LT.IsEmpty() then
+            SalesCommentLine_LT.DeleteAll();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrTextCopyToPst(OrderCorrectionHeader_PT: Record "Order Correction Header"; PostOrderCorrectionHeader_PT: Record "Post. Order Correction Header")
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+        PstSalesCommentLine_LT: Record "Sales Comment Line";
+    begin
+        SalesCommentLine_LT.SetRange("Source No.", '5079261', '5079262');
+        SalesCommentLine_LT.SetRange("No.", OrderCorrectionHeader_PT."No.");
+        if SalesCommentLine_LT.FindSet() then
+            repeat
+                PstSalesCommentLine_LT.Init();
+                case SalesCommentLine_LT."Source No." of
+                    '5079261':
+                        PstSalesCommentLine_LT."Source No." := '5079308';
+                    '5079262':
+                        PstSalesCommentLine_LT."Source No." := '5079309';
+                end;
+                PstSalesCommentLine_LT."No." := PostOrderCorrectionHeader_PT."No.";
+                PstSalesCommentLine_LT."Document Line No." := SalesCommentLine_LT."Document Line No.";
+                PstSalesCommentLine_LT."Line No." := SalesCommentLine_LT."Line No.";
+                PstSalesCommentLine_LT.Comment := SalesCommentLine_LT.Comment;
+                PstSalesCommentLine_LT."Order Confirmation" := SalesCommentLine_LT."Order Confirmation";
+                PstSalesCommentLine_LT."Delivery Note" := SalesCommentLine_LT."Delivery Note";
+                PstSalesCommentLine_LT.Invoice := SalesCommentLine_LT.Invoice;
+                PstSalesCommentLine_LT."Credit Memo" := SalesCommentLine_LT."Credit Memo";
+                PstSalesCommentLine_LT."Picking Document" := SalesCommentLine_LT."Picking Document";
+                PstSalesCommentLine_LT.Insert();
+            until SalesCommentLine_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrTextCopyToSalesItem(OrderCorrectionLine_PT: Record "Order Correction Line"; SalesLine_PT: Record "Sales Line")
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+        NewSalesCommentLine_LT: Record "Sales Comment Line";
+        LineNo_L: Integer;
+    begin
+        SalesCommentLine_LT.SetRange("Source No.", '5079261');
+        SalesCommentLine_LT.SetRange("No.", OrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", OrderCorrectionLine_PT."Line No.");
+        if SalesCommentLine_LT.FindSet() then begin
+            NewSalesCommentLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
+            NewSalesCommentLine_LT.SetRange("No.", SalesLine_PT."Document No.");
+            NewSalesCommentLine_LT.SetRange("Document Line No.", SalesLine_PT."Line No.");
+            if NewSalesCommentLine_LT.FindLast() then
+                LineNo_L := NewSalesCommentLine_LT."Line No.";
+            NewSalesCommentLine_LT.Reset();
+            repeat
+                LineNo_L += 10000;
+                NewSalesCommentLine_LT.Init();
+                NewSalesCommentLine_LT."Document Type" := SalesLine_PT."Document Type";
+                NewSalesCommentLine_LT."No." := SalesLine_PT."Document No.";
+                NewSalesCommentLine_LT."Document Line No." := SalesLine_PT."Line No.";
+                NewSalesCommentLine_LT."Line No." := LineNo_L;
+                NewSalesCommentLine_LT.Comment := SalesCommentLine_LT.Comment;
+                NewSalesCommentLine_LT."Order Confirmation" := SalesCommentLine_LT."Order Confirmation";
+                NewSalesCommentLine_LT."Delivery Note" := SalesCommentLine_LT."Delivery Note";
+                NewSalesCommentLine_LT.Invoice := SalesCommentLine_LT.Invoice;
+                NewSalesCommentLine_LT."Credit Memo" := SalesCommentLine_LT."Credit Memo";
+                NewSalesCommentLine_LT."Picking Document" := SalesCommentLine_LT."Picking Document";
+                NewSalesCommentLine_LT.Insert();
+            until SalesCommentLine_LT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrTextCopyToSalesSubs(OrderCorrectionLine_PT: Record "Order Correction Line"; SalesLine_PT: Record "Sales Line")
+    var
+        SalesCommentLine_LT: Record "Sales Comment Line";
+        NewSalesCommentLine_LT: Record "Sales Comment Line";
+        LineNo_L: Integer;
+    begin
+        SalesCommentLine_LT.SetRange("Source No.", '5079262');
+        SalesCommentLine_LT.SetRange("No.", OrderCorrectionLine_PT."Document No.");
+        SalesCommentLine_LT.SetRange("Document Line No.", OrderCorrectionLine_PT."Line No.");
+        if SalesCommentLine_LT.FindSet() then begin
+            NewSalesCommentLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
+            NewSalesCommentLine_LT.SetRange("No.", SalesLine_PT."Document No.");
+            NewSalesCommentLine_LT.SetRange("Document Line No.", SalesLine_PT."Line No.");
+            if NewSalesCommentLine_LT.FindLast() then
+                LineNo_L := NewSalesCommentLine_LT."Line No.";
+            NewSalesCommentLine_LT.Reset();
+            repeat
+                LineNo_L += 10000;
+                NewSalesCommentLine_LT.Init();
+                NewSalesCommentLine_LT."Document Type" := SalesLine_PT."Document Type";
+                NewSalesCommentLine_LT."No." := SalesLine_PT."Document No.";
+                NewSalesCommentLine_LT."Document Line No." := SalesLine_PT."Line No.";
+                NewSalesCommentLine_LT."Line No." := LineNo_L;
+                NewSalesCommentLine_LT.Comment := SalesCommentLine_LT.Comment;
+                NewSalesCommentLine_LT."Order Confirmation" := SalesCommentLine_LT."Order Confirmation";
+                NewSalesCommentLine_LT."Delivery Note" := SalesCommentLine_LT."Delivery Note";
+                NewSalesCommentLine_LT.Invoice := SalesCommentLine_LT.Invoice;
+                NewSalesCommentLine_LT."Credit Memo" := SalesCommentLine_LT."Credit Memo";
+                NewSalesCommentLine_LT."Picking Document" := SalesCommentLine_LT."Picking Document";
+                NewSalesCommentLine_LT.Insert();
+            until SalesCommentLine_LT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CorrTextSelect(var SalesCommentLine_PT: Record "Sales Comment Line")
+    var
+        StandardText_LT: Record "Standard Text";
+        ExtTextLine_LT: Record "Extended Text Line";
+        SalesCommentLine_LT: Record "Sales Comment Line";
+        LineNo_L: Integer;
+    begin
+        if Page.RunModal(0, StandardText_LT) = Action::LookupOK then begin
+            LineNo_L := SalesCommentLine_PT."Line No.";
+            SalesCommentLine_PT.Code := StandardText_LT.Code;
+
+            ExtTextLine_LT.SetRange("Table Name", ExtTextLine_LT."Table Name"::"Standard Text");
+            ExtTextLine_LT.SetRange("No.", StandardText_LT.Code);
+            if ExtTextLine_LT.FindSet() then begin
+                if SalesCommentLine_PT."Line No." = 0 then begin
+                    LineNo_L += 10000;
+                    SalesCommentLine_PT."Line No." := LineNo_L;
+                end;
+                SalesCommentLine_PT.Comment := ExtTextLine_LT.Text;
+                //SalesCommentLine_PT."Language Code" := GetLngCode(ExtTextLine_LT."Language Code");
+                if not SalesCommentLine_PT.Insert() then
+                    SalesCommentLine_PT.Modify();
+                if ExtTextLine_LT.Next() > 0 then
+                    repeat
+                        LineNo_L += 10000;
+                        SalesCommentLine_LT.Init();
+                        SalesCommentLine_LT."Document Type" := SalesCommentLine_PT."Document Type";
+                        SalesCommentLine_LT."No." := SalesCommentLine_PT."No.";
+                        SalesCommentLine_LT."Document Line No." := SalesCommentLine_PT."Document Line No.";
+                        SalesCommentLine_LT."Line No." := LineNo_L;
+                        SalesCommentLine_LT.Comment := ExtTextLine_LT.Text;
+                        SalesCommentLine_LT."Order Confirmation" := SalesCommentLine_PT."Order Confirmation";
+                        SalesCommentLine_LT."Delivery Note" := SalesCommentLine_PT."Delivery Note";
+                        SalesCommentLine_LT.Invoice := SalesCommentLine_PT.Invoice;
+                        SalesCommentLine_LT."Credit Memo" := SalesCommentLine_PT."Credit Memo";
+                        SalesCommentLine_LT."Picking Document" := SalesCommentLine_PT."Picking Document";
+                        //SalesCommentLine_LT."Language Code" := GetLngCode(ExtTextLine_LT."Language Code");
+                        SalesCommentLine_LT.Insert();
+                    until ExtTextLine_LT.Next() = 0;
+            end else begin
+                if StandardText_LT.Description <> '' then
+                    SalesCommentLine_PT.Comment := StandardText_LT.Description
+                else
+                    SalesCommentLine_PT.Comment := StandardText_LT.Code;
+                if SalesCommentLine_PT."Line No." = 0 then begin
+                    LineNo_L += 10000;
+                    SalesCommentLine_PT."Line No." := LineNo_L;
+                end;
+                //SalesCommentLine_PT."Language Code" := GetLngCode(ExtTextLine_LT."Language Code");
+                if not SalesCommentLine_PT.Insert() then
+                    SalesCommentLine_PT.Modify();
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetLngCode(Input_P: Code[10]): Code[10]
+    begin
+        if Input_P <> '' then
+            exit(Input_P);
+        exit('DEU');
+    end;
+}
+

@@ -904,7 +904,16 @@ table 5740 "Transfer Header"
     end;
 
     procedure ShouldDeleteOneTransferOrder(var TransLine2: Record "Transfer Line"): Boolean
+    var
+        IsHandled: Boolean;
+        ShouldDelete: Boolean;
     begin
+        // beterna KWE 28.01.2020 ...
+        OnBeforeShouldDeleteOneTransferOrder(TransLine2, ShouldDelete, IsHandled);
+        if IsHandled then
+            exit(ShouldDelete);
+        // ... beterna KWE 28.01.2020
+
         if TransLine2.Find('-') then
             repeat
                 if (TransLine2.Quantity <> TransLine2."Quantity Shipped") or
@@ -1221,6 +1230,12 @@ table 5740 "Transfer Header"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShortcutDimCode(var TransferHeader: Record "Transfer Header"; var xTransferHeader: Record "Transfer Header"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShouldDeleteOneTransferOrder(var TransferLine: Record "Transfer Line"; var ShouldDelete: Boolean; var IsHandled: Boolean)
+    begin
+        // beterna KWE 28.01.2020 - Event angelegt
     end;
 }
 

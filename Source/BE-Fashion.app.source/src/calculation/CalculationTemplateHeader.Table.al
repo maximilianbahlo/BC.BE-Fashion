@@ -1,0 +1,349 @@
+table 5138668 "Calculation Template Header"
+{
+    Caption = 'Calculation Template Header';
+    DrillDownPageID = "Calculation Templates";
+    LookupPageID = "Calculation Templates";
+
+    fields
+    {
+        field(1; "Code"; Code[20])
+        {
+            Caption = 'Code';
+        }
+        field(2; Description; Text[80])
+        {
+            Caption = 'Description';
+        }
+        field(15; "Compare Type"; Option)
+        {
+            Caption = 'Compare Type';
+            OptionCaption = ' ,Vendor,Material,Colour,Country,Shipping Method';
+            OptionMembers = " ",Vendor,Material,Colour,Country,"Shipping Method";
+
+            trigger OnValidate()
+            begin
+                if "Compare Type" = "Compare Type"::" " then begin
+                    "Compare Code 1" := '';
+                    "Compare Code 2" := '';
+                    "Compare Code 3" := '';
+                    "Compare Code 4" := '';
+                    "Compare Code 5" := '';
+                end;
+            end;
+        }
+        field(16; "Compare Code 1"; Code[20])
+        {
+            Caption = 'Compare Code 1';
+            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
+            ELSE
+            IF ("Compare Type" = CONST(Country)) "Country/Region"
+            ELSE
+            IF ("Compare Type" = CONST(Colour)) Colour
+            ELSE
+            IF ("Compare Type" = CONST(Material)) Material
+            ELSE
+            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+
+            trigger OnValidate()
+            var
+                Vend_LT: Record Vendor;
+                Country_LT: Record "Country/Region";
+                ShipMeth_LT: Record "Shipment Method";
+                Mat_LT: Record Material;
+                Colour_LT: Record Colour;
+            begin
+                // ,Vendor,Material,Colour,Country,Shipping Method
+
+                if "Compare Code 1" <> '' then
+                    case "Compare Type" of
+                        "Compare Type"::Vendor:
+                            if "Compare Code 1" <> '' then begin
+                                Vend_LT.Get("Compare Code 1");
+                                "Description Calculation 1" := Vend_LT.Name;
+                            end;
+                        "Compare Type"::Material:
+                            if "Compare Code 1" <> '' then begin
+                                Mat_LT.Get("Compare Code 1");
+                                "Description Calculation 1" := Mat_LT.Description;
+                            end;
+                        "Compare Type"::Colour:
+                            if "Compare Code 1" <> '' then begin
+                                Colour_LT.Get("Compare Code 1");
+                                "Description Calculation 1" := Colour_LT.Description;
+                            end;
+                        "Compare Type"::Country:
+                            if "Compare Code 1" <> '' then begin
+                                Country_LT.Get("Compare Code 1");
+                                "Description Calculation 1" := Country_LT.Name;
+                            end;
+                        "Compare Type"::"Shipping Method":
+                            if "Compare Code 1" <> '' then begin
+                                ShipMeth_LT.Get("Compare Code 1");
+                                "Description Calculation 1" := ShipMeth_LT.Description;
+                            end;
+                    end;
+            end;
+        }
+        field(17; "Compare Code 2"; Code[20])
+        {
+            Caption = 'Compare Code 2';
+            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
+            ELSE
+            IF ("Compare Type" = CONST(Country)) "Country/Region"
+            ELSE
+            IF ("Compare Type" = CONST(Colour)) Colour
+            ELSE
+            IF ("Compare Type" = CONST(Material)) Material
+            ELSE
+            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+
+            trigger OnValidate()
+            var
+                Vend_LT: Record Vendor;
+                Country_LT: Record "Country/Region";
+                ShipMeth_LT: Record "Shipment Method";
+                Mat_LT: Record Material;
+                Colour_LT: Record Colour;
+            begin
+                // ,Vendor,Material,Colour,Country,Shipping Method
+
+                if "Compare Code 2" <> '' then
+                    case "Compare Type" of
+                        "Compare Type"::Vendor:
+                            if "Compare Code 2" <> '' then begin
+                                Vend_LT.Get("Compare Code 2");
+                                "Description Calculation 2" := Vend_LT.Name;
+                            end;
+                        "Compare Type"::Material:
+                            if "Compare Code 2" <> '' then begin
+                                Mat_LT.Get("Compare Code 2");
+                                "Description Calculation 2" := Mat_LT.Description;
+                            end;
+                        "Compare Type"::Colour:
+                            if "Compare Code 2" <> '' then begin
+                                Colour_LT.Get("Compare Code 2");
+                                "Description Calculation 2" := Colour_LT.Description;
+                            end;
+                        "Compare Type"::Country:
+                            if "Compare Code 2" <> '' then begin
+                                Country_LT.Get("Compare Code 2");
+                                "Description Calculation 2" := Country_LT.Name;
+                            end;
+                        "Compare Type"::"Shipping Method":
+                            if "Compare Code 2" <> '' then begin
+                                ShipMeth_LT.Get("Compare Code 2");
+                                "Description Calculation 2" := ShipMeth_LT.Description;
+                            end;
+                    end;
+            end;
+        }
+        field(18; "Compare Code 3"; Code[20])
+        {
+            Caption = 'Compare Code 3';
+            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
+            ELSE
+            IF ("Compare Type" = CONST(Country)) "Country/Region"
+            ELSE
+            IF ("Compare Type" = CONST(Colour)) Colour
+            ELSE
+            IF ("Compare Type" = CONST(Material)) Material
+            ELSE
+            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+
+            trigger OnValidate()
+            var
+                Vend_LT: Record Vendor;
+                Country_LT: Record "Country/Region";
+                ShipMeth_LT: Record "Shipment Method";
+                Mat_LT: Record Material;
+                Colour_LT: Record Colour;
+            begin
+                // ,Vendor,Material,Colour,Country,Shipping Method
+
+                if "Compare Code 3" <> '' then
+                    case "Compare Type" of
+                        "Compare Type"::Vendor:
+                            if "Compare Code 3" <> '' then begin
+                                Vend_LT.Get("Compare Code 3");
+                                "Description Calculation 3" := Vend_LT.Name;
+                            end;
+                        "Compare Type"::Material:
+                            if "Compare Code 3" <> '' then begin
+                                Mat_LT.Get("Compare Code 3");
+                                "Description Calculation 3" := Mat_LT.Description;
+                            end;
+                        "Compare Type"::Colour:
+                            if "Compare Code 3" <> '' then begin
+                                Colour_LT.Get("Compare Code 3");
+                                "Description Calculation 3" := Colour_LT.Description;
+                            end;
+                        "Compare Type"::Country:
+                            if "Compare Code 3" <> '' then begin
+                                Country_LT.Get("Compare Code 3");
+                                "Description Calculation 3" := Country_LT.Name;
+                            end;
+                        "Compare Type"::"Shipping Method":
+                            if "Compare Code 3" <> '' then begin
+                                ShipMeth_LT.Get("Compare Code 3");
+                                "Description Calculation 3" := ShipMeth_LT.Description;
+                            end;
+                    end;
+            end;
+        }
+        field(19; "Compare Code 4"; Code[20])
+        {
+            Caption = 'Compare Code 4';
+            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
+            ELSE
+            IF ("Compare Type" = CONST(Country)) "Country/Region"
+            ELSE
+            IF ("Compare Type" = CONST(Colour)) Colour
+            ELSE
+            IF ("Compare Type" = CONST(Material)) Material
+            ELSE
+            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+
+            trigger OnValidate()
+            var
+                Vend_LT: Record Vendor;
+                Country_LT: Record "Country/Region";
+                ShipMeth_LT: Record "Shipment Method";
+                Mat_LT: Record Material;
+                Colour_LT: Record Colour;
+            begin
+                // ,Vendor,Material,Colour,Country,Shipping Method
+
+                if "Compare Code 4" <> '' then
+                    case "Compare Type" of
+                        "Compare Type"::Vendor:
+                            if "Compare Code 4" <> '' then begin
+                                Vend_LT.Get("Compare Code 4");
+                                "Description Calculation 4" := Vend_LT.Name;
+                            end;
+                        "Compare Type"::Material:
+                            if "Compare Code 4" <> '' then begin
+                                Mat_LT.Get("Compare Code 4");
+                                "Description Calculation 4" := Mat_LT.Description;
+                            end;
+                        "Compare Type"::Colour:
+                            if "Compare Code 4" <> '' then begin
+                                Colour_LT.Get("Compare Code 4");
+                                "Description Calculation 4" := Colour_LT.Description;
+                            end;
+                        "Compare Type"::Country:
+                            if "Compare Code 4" <> '' then begin
+                                Country_LT.Get("Compare Code 4");
+                                "Description Calculation 4" := Country_LT.Name;
+                            end;
+                        "Compare Type"::"Shipping Method":
+                            if "Compare Code 4" <> '' then begin
+                                ShipMeth_LT.Get("Compare Code 4");
+                                "Description Calculation 4" := ShipMeth_LT.Description;
+                            end;
+                    end;
+            end;
+        }
+        field(20; "Compare Code 5"; Code[20])
+        {
+            Caption = 'Compare Code 5';
+            TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
+            ELSE
+            IF ("Compare Type" = CONST(Country)) "Country/Region"
+            ELSE
+            IF ("Compare Type" = CONST(Colour)) Colour
+            ELSE
+            IF ("Compare Type" = CONST(Material)) Material
+            ELSE
+            IF ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+
+            trigger OnValidate()
+            var
+                Vend_LT: Record Vendor;
+                Country_LT: Record "Country/Region";
+                ShipMeth_LT: Record "Shipment Method";
+                Mat_LT: Record Material;
+                Colour_LT: Record Colour;
+            begin
+                // ,Vendor,Material,Colour,Country,Shipping Method
+
+                if "Compare Code 5" <> '' then
+                    case "Compare Type" of
+                        "Compare Type"::Vendor:
+                            if "Compare Code 5" <> '' then begin
+                                Vend_LT.Get("Compare Code 5");
+                                "Description Calculation 5" := Vend_LT.Name;
+                            end;
+                        "Compare Type"::Material:
+                            if "Compare Code 5" <> '' then begin
+                                Mat_LT.Get("Compare Code 5");
+                                "Description Calculation 5" := Mat_LT.Description;
+                            end;
+                        "Compare Type"::Colour:
+                            if "Compare Code 5" <> '' then begin
+                                Colour_LT.Get("Compare Code 5");
+                                "Description Calculation 5" := Colour_LT.Description;
+                            end;
+                        "Compare Type"::Country:
+                            if "Compare Code 5" <> '' then begin
+                                Country_LT.Get("Compare Code 5");
+                                "Description Calculation 5" := Country_LT.Name;
+                            end;
+                        "Compare Type"::"Shipping Method":
+                            if "Compare Code 5" <> '' then begin
+                                ShipMeth_LT.Get("Compare Code 5");
+                                "Description Calculation 5" := ShipMeth_LT.Description;
+                            end;
+                    end;
+            end;
+        }
+        field(100; "Description Calculation 1"; Text[50])
+        {
+            Caption = 'Description Calculation 1';
+        }
+        field(101; "Description Calculation 2"; Text[50])
+        {
+            Caption = 'Description Calculation 2';
+        }
+        field(102; "Description Calculation 3"; Text[50])
+        {
+            Caption = 'Description Calculation 3';
+        }
+        field(103; "Description Calculation 4"; Text[50])
+        {
+            Caption = 'Description Calculation 4';
+        }
+        field(104; "Description Calculation 5"; Text[50])
+        {
+            Caption = 'Description Calculation 5';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        CalcTemplateLine_LT: Record "Calculation Template Line";
+    begin
+        CalcTemplateLine_LT.Reset();
+        CalcTemplateLine_LT.SetRange(Code, Code);
+        CalcTemplateLine_LT.DeleteAll();
+    end;
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Rename not allowed.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+}
+

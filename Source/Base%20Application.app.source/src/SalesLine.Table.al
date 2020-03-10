@@ -2218,7 +2218,7 @@ table 37 "Sales Line"
                             "Unit Volume" := Item."Unit Volume" * "Qty. per Unit of Measure";
                             "Units per Parcel" :=
                               Round(Item."Units per Parcel" / "Qty. per Unit of Measure", UOMMgt.QtyRndPrecision);
-                            OnAfterAssignItemUOM(Rec, Item);
+                            OnAfterAssignItemUOM(Rec, Item, CurrFieldNo);
                             if (xRec."Unit of Measure Code" <> "Unit of Measure Code") and (Quantity <> 0) then
                                 WhseValidateSourceLine.SalesLineVerifyChange(Rec, xRec);
                             if "Qty. per Unit of Measure" > xRec."Qty. per Unit of Measure" then
@@ -3481,7 +3481,7 @@ table 37 "Sales Line"
             Reserve := Item.Reserve;
 
         "Unit of Measure Code" := Item."Sales Unit of Measure";
-        OnAfterCopyFromItem(Rec, Item);
+        OnAfterCopyFromItem(Rec, Item, CurrFieldNo);
 
         InitDeferralCode;
         SetDefaultItemQuantity;
@@ -5180,7 +5180,14 @@ table 37 "Sales Line"
     end;
 
     procedure UpdateDates()
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateDates(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         if CurrFieldNo = 0 then begin
             PlannedShipmentDateCalculated := false;
             PlannedDeliveryDateCalculated := false;
@@ -6669,6 +6676,8 @@ table 37 "Sales Line"
             "Prepmt. Line Amount" := Amount;
         if SalesHeader."Prices Including VAT" and ("Amount Including VAT" > 0) and ("Amount Including VAT" < "Prepmt. Line Amount") then
             "Prepmt. Line Amount" := "Amount Including VAT";
+
+        OnAfterUpdateBaseAmounts(Rec, xRec, CurrFieldNo);
     end;
 
     procedure CalcPlannedDate(): Date
@@ -6727,7 +6736,7 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterAssignItemUOM(var SalesLine: Record "Sales Line"; Item: Record Item)
+    local procedure OnAfterAssignItemUOM(var SalesLine: Record "Sales Line"; Item: Record Item; CurrentFieldNo: Integer)
     begin
     end;
 
@@ -6742,7 +6751,7 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCopyFromItem(var SalesLine: Record "Sales Line"; Item: Record Item)
+    local procedure OnAfterCopyFromItem(var SalesLine: Record "Sales Line"; Item: Record Item; CurrentFieldNo: Integer)
     begin
     end;
 
@@ -6807,7 +6816,7 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeAutoReserve(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure OnBeforeAutoReserve(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -6862,7 +6871,7 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetUnitCost(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure OnBeforeGetUnitCost(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -6892,12 +6901,12 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeShowReservation(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure OnBeforeShowReservation(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeShowReservationEntries(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure OnBeforeShowReservationEntries(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -6908,6 +6917,11 @@ table 37 "Sales Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateDates(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7027,6 +7041,11 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateBaseAmounts(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrentFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateDates(var SalesLine: Record "Sales Line")
     begin
     end;
@@ -7047,7 +7066,7 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterValidateCrossReferenceNo(SalesLine: Record "Sales Line"; ItemCrossReference: Record "Item Cross Reference")
+    local procedure OnAfterValidateCrossReferenceNo(var SalesLine: Record "Sales Line"; ItemCrossReference: Record "Item Cross Reference")
     begin
     end;
 

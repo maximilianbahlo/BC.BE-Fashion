@@ -11,6 +11,10 @@ codeunit 5885 "Phys. Invt. Order-Post + Print"
 
         CODEUNIT.Run(CODEUNIT::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
 
+        // Be-Fashion ..
+        OnAfterPostPhysInvtOrder(PhysInvtOrderHeader);
+        // .. Be-Fashion
+
         PstdPhysInvtOrderHdr.Init;
         PstdPhysInvtOrderHdr."No." := PhysInvtOrderHeader."Last Posting No.";
         PstdPhysInvtOrderHdr.SetRecFilter;
@@ -24,5 +28,12 @@ codeunit 5885 "Phys. Invt. Order-Post + Print"
         PhysInvtOrderHeader: Record "Phys. Invt. Order Header";
         PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr";
         DocPrint: Codeunit "Document-Print";
+
+    // Be-Fashion ..
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostPhysInvtOrder(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    begin
+    end;
+    // .. Be-Fashion
 }
 

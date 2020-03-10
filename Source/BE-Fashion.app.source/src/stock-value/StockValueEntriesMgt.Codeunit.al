@@ -1,0 +1,427 @@
+codeunit 5232589 "Stock Value Entries Mgt."
+{
+    // BEDAV USC + TK
+    // BEDAV TK 25.01.2013 Ausgleichslagerort für BI
+    // BEDAV USC 03.06.13 ItemApplicationEntry_LT.SETRANGE("Cost Application",TRUE); auskommentiert, da sonst Artikel mit Lagerabgangsmethode Durchschnitt nicht funktionieren
+    //              Document No. mit eingebaut
+    // BEDAV USC 19.06.13 Ber³cksichtigung, ob bewertete Menge > Ausgleichsmenge ist bei Berechnung der geplanten und realisierten Abschrift
+    // BEDAV TK 21.06.13 "Reduction Quantity"
+    // 
+    // BEDAV FL 26.09.14 Prüfung, dass bei Zugängen jeglicher Art ein Lagerwert VK-Eingetragen ist, AUßER Kennzeichen im FN Setup ist aktiviert, dass diese Prüfung nicht durchgeführt werden soll
+    // BEDAV USC 09.10.2014 Umlagerung von Durchschnittstpreis bewerteteten Artikeln
+    // BEDAV LT 06.01.15 Fkt. InsertEntriesFromReduction Parameter DocumentNo_P von Code 10 auf Code 20
+    // BEDAV SF 22.04.15 Div. FN Felder hinzugefügt
+    // beterna MTH 15.02.17 div. Anpassungen Identnummern
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    var
+        FashionSetup_GT: Record "Fashion Setup";
+        StockValueEntry_GT: Record "Stock Value Entry";
+        NextEntryNo_G: Integer;
+
+    [Scope('OnPrem')]
+    procedure InsertEntriesFromItemLedgerEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
+    begin
+        // BEDAV FL 26.09.14...
+        FashionSetup_GT.Get();
+        // ...BEDAV FL 26.09.14
+
+        //exit; //Test
+        InitGrossSalesValueEntry(ItemLedgerEntry_PT);
+        InsertGrossSalesValueEntry(ItemLedgerEntry_PT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure InitGrossSalesValueEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
+    begin
+        NextEntryNo_G := 1;
+        StockValueEntry_GT.Reset();
+        StockValueEntry_GT.LockTable();
+        if StockValueEntry_GT.FindLast() then
+            NextEntryNo_G := StockValueEntry_GT."Entry No." + 1;
+
+        StockValueEntry_GT.Init();
+        StockValueEntry_GT."Entry No." := NextEntryNo_G;
+        StockValueEntry_GT."Posting Date" := ItemLedgerEntry_PT."Posting Date";
+        StockValueEntry_GT."Item No." := ItemLedgerEntry_PT."Item No.";
+        StockValueEntry_GT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
+        StockValueEntry_GT."Location Code" := ItemLedgerEntry_PT."Location Code";
+        StockValueEntry_GT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
+        StockValueEntry_GT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+        StockValueEntry_GT.Positive := ItemLedgerEntry_PT.Positive;
+        StockValueEntry_GT."Equation Location Code" := ItemLedgerEntry_PT."Equation Location Code";
+        StockValueEntry_GT."Document No." := ItemLedgerEntry_PT."Document No.";
+
+        //BEDAV SF 22.04.15...
+        StockValueEntry_GT."Size Run" := ItemLedgerEntry_PT."Size Run";
+        StockValueEntry_GT.Size := ItemLedgerEntry_PT.Size;
+        StockValueEntry_GT.Colour := ItemLedgerEntry_PT.Colour;
+        StockValueEntry_GT."EAN-Code" := ItemLedgerEntry_PT."EAN-Code";
+        //...BEDAV SF 22.04.15
+
+        //beterna MTH 15.02.17...
+        StockValueEntry_GT."Ident Numbers Type" := ItemLedgerEntry_PT."Ident Numbers Type";
+        StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
+        StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";
+        //...beterna MTH 15.02.17
+    end;
+
+    [Scope('OnPrem')]
+    procedure InsertGrossSalesValueEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
+    var
+        ValuationPrice_L: Decimal;
+        ReductionExp_L: Decimal;
+        ReductionAct_L: Decimal;
+        TotalApplQty_L: Decimal;
+        NonGrossSalesValueFoundForPostingErr: Label 'Non Gross Sales Value found for posting %1 (Item %2, Variant %3, Quantity %4).', Comment = '%1';
+    begin
+        ValuationPrice_L := 0;
+        ReductionExp_L := 0;
+        ReductionAct_L := 0;
+
+        with StockValueEntry_GT do begin
+            // VK Lagerbewertung
+            if ItemLedgerEntry_PT."Entry Type" <> ItemLedgerEntry_PT."Entry Type"::Transfer then begin
+                "Stock Value Entry Type" := "Stock Value Entry Type"::"Stock Value";
+                "Valued Quantity" := ItemLedgerEntry_PT.Quantity;
+                if "Valued Quantity" >= 0 then begin
+                    "Valuation Price" := ItemLedgerEntry_PT."Valuation Price";
+                    "Reduction (Actual)" := 0;
+                end else
+                    if ItemLedgerEntry_PT.Quantity <> ItemLedgerEntry_PT."Remaining Quantity" then begin  // ein Ausgleich ist vorhanden
+                        FindAppliedEntries(ItemLedgerEntry_PT, ValuationPrice_L, ReductionExp_L, ReductionAct_L, TotalApplQty_L);
+                        "Valuation Price" := ValuationPrice_L;
+                        if "Valued Quantity" < 0 then
+                            if ItemLedgerEntry_PT."Entry Type" = ItemLedgerEntry_PT."Entry Type"::Sale then begin
+                                if ("Valued Quantity" * -1) <= TotalApplQty_L then begin
+                                    "Reduction (Expected)" := ReductionExp_L * "Valued Quantity";
+                                    "Reduction (Actual)" := ReductionExp_L * "Valued Quantity" * -1;
+                                    if ("Reduction (Expected)" <> 0) or ("Reduction (Actual)" <> 0) then
+                                        "Reduction Quantity" := "Valued Quantity";
+                                end else begin
+                                    "Reduction (Expected)" := ReductionExp_L * TotalApplQty_L * -1;
+                                    "Reduction (Actual)" := ReductionExp_L * TotalApplQty_L;
+                                    if ("Reduction (Expected)" <> 0) or ("Reduction (Actual)" <> 0) then
+                                        "Reduction Quantity" := TotalApplQty_L * -1;
+                                end;
+                            end else
+                                if ("Valued Quantity" * -1) <= TotalApplQty_L then begin
+                                    "Reduction (Expected)" := ReductionExp_L * "Valued Quantity";
+                                    if ("Reduction (Expected)" <> 0) or ("Reduction (Actual)" <> 0) then
+                                        "Reduction Quantity" := "Valued Quantity";
+                                end else begin
+                                    "Reduction (Expected)" := ReductionExp_L * TotalApplQty_L * -1;
+                                    if ("Reduction (Expected)" <> 0) or ("Reduction (Actual)" <> 0) then
+                                        "Reduction Quantity" := TotalApplQty_L * -1;
+                                end;
+                    end else
+                        // kein Ausgleich, Bewertung mit Preis
+                        "Valuation Price" := ItemLedgerEntry_PT."Valuation Price";
+                "Sales Stock Value" := "Valuation Price" * "Valued Quantity";
+            end else begin  // Transfer
+                FashionSetup_GT.Get();
+                "Stock Value Entry Type" := "Stock Value Entry Type"::"Stock Value";
+                "Valued Quantity" := ItemLedgerEntry_PT.Quantity;
+                FindAppliedEntries(ItemLedgerEntry_PT, ValuationPrice_L, ReductionExp_L, ReductionAct_L, TotalApplQty_L);
+                "Valuation Price" := ValuationPrice_L;
+                "Sales Stock Value" := "Valuation Price" * "Valued Quantity";
+                if FashionSetup_GT."Reduction realized by transfer" then begin  // abgebender Lagerort realisiert die geplante Abschrift
+                    if ItemLedgerEntry_PT.Quantity < 0 then begin  // Abgang
+                        "Reduction (Expected)" := ReductionExp_L * "Valued Quantity";
+                        "Reduction (Actual)" := ReductionExp_L * "Valued Quantity" * -1;
+                        if ("Reduction (Expected)" <> 0) or ("Reduction (Actual)" <> 0) then
+                            "Reduction Quantity" := "Valued Quantity";
+                    end else begin  // Zugang, neuer Lagerort hat keine geplante Abschrift
+                        "Reduction (Expected)" := 0;
+                        "Reduction (Actual)" := 0;
+                        "Reduction Quantity" := 0;
+                    end;
+                end else begin  // geplante Abschrift wird an den neuen Lagerort übergeben
+                    "Reduction (Expected)" := ReductionExp_L * "Valued Quantity";
+                    "Reduction (Actual)" := 0;
+                    if ("Reduction (Expected)" <> 0) or ("Reduction (Actual)" <> 0) then
+                        "Reduction Quantity" := "Valued Quantity";
+                end;
+            end;
+
+            // BEDAV FL 26.09.14...
+            // Prüfung, dass bei Zugängen jeglicher Art ein Lagerwert VK-Eingetragen ist....
+            if StockValueEntry_GT."Valued Quantity" > 0 then
+                if not FashionSetup_GT."Non Gross Sales Price necess." then
+                    if StockValueEntry_GT."Sales Stock Value" = 0 then
+                        Error(StrSubstNo(NonGrossSalesValueFoundForPostingErr, StockValueEntry_GT."Item Ledger Entry Type", StockValueEntry_GT."Item No.", StockValueEntry_GT."Variant Code", StockValueEntry_GT."Valued Quantity"));
+            // ...BEDAV FL 26.09.14
+
+            Insert();
+
+            if ("Valued Quantity" >= 0) and
+               (ItemLedgerEntry_PT.Quantity <> ItemLedgerEntry_PT."Remaining Quantity")
+            then // Ausgleich von offen negativen Posten
+                FindAppliedEntriesToAdjust(ItemLedgerEntry_PT, "Valuation Price", "Reduction (Expected)");
+
+        end;
+    end;
+
+    local procedure FindAppliedEntries(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var StockValue_P: Decimal; var ReductionExp_P: Decimal; var ReductionAct_P: Decimal; var TotalApplQty_P: Decimal)
+    var
+        ItemApplicationEntry_LT: Record "Item Application Entry";
+        FromLocation_LT: Record Location;
+        ToLocation_LT: Record Location;
+        FromItemLedgerEntry_LT: Record "Item Ledger Entry";
+        TotalQuantity_L: Decimal;
+        TotalStockValue_L: Decimal;
+        TotalReductionExp_L: Decimal;
+        TotalReductionAct_L: Decimal;
+        OldTotalQuantity_L: Decimal;
+        OldTotalStockValue_L: Decimal;
+        OldTotalReductionExp_L: Decimal;
+        OldTotalReductionAct_L: Decimal;
+    begin
+        // Holt Bewertungspreis und wieder freizugebende Erwartete Abschrift über die zugehörigen Artikelausgleichsposten
+        TotalQuantity_L := 0;
+        TotalStockValue_L := 0;
+        TotalReductionExp_L := 0;
+        TotalReductionAct_L := 0;
+
+        ItemApplicationEntry_LT.Reset();
+
+        with ItemLedgerEntry_PT do
+            if Positive then begin
+                ItemApplicationEntry_LT.Reset();
+                ItemApplicationEntry_LT.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.", "Cost Application");
+                ItemApplicationEntry_LT.SetRange("Inbound Item Entry No.", "Entry No.");
+                ItemApplicationEntry_LT.SetFilter("Outbound Item Entry No.", '<>%1', 0);
+                // BEDAV USC 03.06.13: ItemApplicationEntry_LT.SETRANGE("Cost Application",TRUE);
+                if ItemLedgerEntry_PT."Entry Type" = ItemLedgerEntry_PT."Entry Type"::Transfer then
+                    // BEDAV USC 09.10.14...
+                    // statt: ItemApplicationEntry_LT.SETFILTER("Transferred-from Entry No.",'<>%1',0);
+                    ItemApplicationEntry_LT.SetFilter("FN Old Entry No.", '<>%1', 0);
+                //  ...BEDAV USC 09.10.14
+                if ItemApplicationEntry_LT.FindSet() then
+                    repeat
+                        if ItemLedgerEntry_PT."Entry Type" <> ItemLedgerEntry_PT."Entry Type"::Transfer then
+                            CalcValues(ItemApplicationEntry_LT."Outbound Item Entry No.",
+                                       TotalStockValue_L,
+                                       TotalReductionExp_L,
+                                       TotalReductionAct_L,
+                                       ItemApplicationEntry_LT.Quantity)
+                        else
+                            CalcValues(ItemApplicationEntry_LT."FN Old Entry No.",  // BEDAV USC 09.10.14 statt: ItemApplicationEntry_LT."Transferred-from Entry No.",
+                                       TotalStockValue_L,
+                                       TotalReductionExp_L,
+                                       TotalReductionAct_L,
+                                       ItemApplicationEntry_LT.Quantity);
+                        TotalQuantity_L := TotalQuantity_L + ItemApplicationEntry_LT.Quantity;
+                    until ItemApplicationEntry_LT.Next() = 0;
+
+                // BEDAV FL 29.09.14...
+                // Bei Umlagerung zw. Lagerorten mit unterschiedlicher Preisgruppe, muss für den Zugang der NEUE Lagerwert VK verwendet werden
+                // Im Feld "Valuation Price" wird in der C22 der New Valuation Price bei Umlagerung gefüllt
+
+                // ACHTUNG: Aktuell funktioniert das ganze mit folgenden Einschränkungen:
+                //          - Reduzierung wird bei Umlagerung realisiert = JA
+                //          - Differenz Brutto VK zw. Abgebendem Lagerort & Empfangenden Lagerort wird NICHT ausgewiesen und in KEINEN Posten geschrieben!!!
+
+                if ItemLedgerEntry_PT."Entry Type" = ItemLedgerEntry_PT."Entry Type"::Transfer then begin
+                    // BEDAV USC 09.10.14..
+                    // statt: FromItemLedgerEntry_LT.GET(ItemApplicationEntry_LT."Transferred-from Entry No.");
+                    FromItemLedgerEntry_LT.Get(ItemApplicationEntry_LT."FN Old Entry No.");
+                    FromLocation_LT.Get(FromItemLedgerEntry_LT."Location Code");
+                    ToLocation_LT.Get(ItemLedgerEntry_PT."Location Code");
+                    if FromLocation_LT."Location Price Group" <> ToLocation_LT."Location Price Group" then begin
+
+                        FashionSetup_GT.TestField("Reduction realized by transfer");
+
+                        // Werte von der Artikelbuchblattzeile neu holen und nicht aus den Ausgleich Lagerwertposten
+                        OldTotalQuantity_L := TotalQuantity_L;
+                        OldTotalStockValue_L := TotalStockValue_L;
+                        OldTotalReductionExp_L := TotalReductionExp_L;
+                        OldTotalReductionAct_L := TotalReductionAct_L;
+
+                        TotalQuantity_L := ItemLedgerEntry_PT.Quantity;
+                        TotalStockValue_L := Round(ItemLedgerEntry_PT.Quantity * ItemLedgerEntry_PT."Valuation Price", 0.01);
+
+                        TotalReductionExp_L := 0;
+                        TotalReductionAct_L := 0;
+
+                        // Hier können zu einem späteren Zeitpunkt die Differenzen behandelt werden zw. Abgebendem und empfangenden Lagerort....
+                        // if TotalStockValue_L <> OldTotalStockValue_L then begin
+                            //...
+                            //...
+                            //...
+                        // end;
+                    end;
+                end;
+                // ...BEDAV FL 29.09.14
+
+            end else begin
+                ItemApplicationEntry_LT.Reset();
+                ItemApplicationEntry_LT.SetCurrentKey("Outbound Item Entry No.", "Item Ledger Entry No.", "Cost Application");
+                ItemApplicationEntry_LT.SetRange("Outbound Item Entry No.", "Entry No.");
+                ItemApplicationEntry_LT.SetRange("Item Ledger Entry No.", "Entry No.");
+                // BEDAV USC 03.06.13: ItemApplicationEntry_LT.SETRANGE("Cost Application",TRUE);
+                if ItemApplicationEntry_LT.FindSet() then
+                    repeat
+                        CalcValues(ItemApplicationEntry_LT."Inbound Item Entry No.",
+                                   TotalStockValue_L,
+                                   TotalReductionExp_L,
+                                   TotalReductionAct_L,
+                                   (ItemApplicationEntry_LT.Quantity * -1));
+                        TotalQuantity_L := TotalQuantity_L + (ItemApplicationEntry_LT.Quantity * -1);
+                    until ItemApplicationEntry_LT.Next() = 0;
+            end;
+
+        if TotalQuantity_L <> 0 then begin
+            StockValue_P := TotalStockValue_L / TotalQuantity_L;
+            ReductionExp_P := TotalReductionExp_L / TotalQuantity_L;
+            ReductionAct_P := TotalReductionAct_L / TotalQuantity_L;
+            TotalApplQty_P := TotalQuantity_L;
+        end else begin
+            StockValue_P := 0;
+            ReductionExp_P := 0;
+            ReductionAct_P := 0;
+            TotalApplQty_P := 0;
+        end;
+    end;
+
+    local procedure CalcValues(ItemLedgerEntryNo_P: Integer; var TotalStockValue_P: Decimal; var TotalReductionExp_P: Decimal; var TotalReductionAct_P: Decimal; ItemApplicationEntryQuantity_P: Decimal)
+    var
+        StockValueEntry_LT: Record "Stock Value Entry";
+    begin
+        // Holt Bewertungspreis und wieder freizugebende Erwartete Abschrift über die zugehörigen Artikelausgleichsposten
+        StockValueEntry_LT.Reset();
+        StockValueEntry_LT.SetCurrentKey("Item Ledger Entry No.", Adjustment);
+        StockValueEntry_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntryNo_P);
+        StockValueEntry_LT.SetRange(Adjustment, false);
+        if not StockValueEntry_LT.IsEmpty() then begin
+            StockValueEntry_LT.FindSet();
+            repeat
+                if StockValueEntry_LT."Valued Quantity" * ItemApplicationEntryQuantity_P <> 0 then begin
+                    TotalStockValue_P := TotalStockValue_P + (StockValueEntry_LT."Sales Stock Value" / StockValueEntry_LT."Valued Quantity" * ItemApplicationEntryQuantity_P);
+                    TotalReductionExp_P := TotalReductionExp_P + (StockValueEntry_LT."Reduction (Expected)" / StockValueEntry_LT."Valued Quantity" * ItemApplicationEntryQuantity_P);
+                    if StockValueEntry_LT."Reduction Quantity" <> 0 then  // TK 21.06.13
+                        TotalReductionAct_P := TotalReductionAct_P + (StockValueEntry_LT."Reduction (Actual)" / StockValueEntry_LT."Reduction Quantity" * ItemApplicationEntryQuantity_P);  // TK 21.06.2013 statt StockValueEntry_LT."Valued Quantity"
+                end;
+            until StockValueEntry_LT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure InsertEntriesFromReduction(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PostingDate_P: Date; ValuationPrice_P: Decimal; DocumentNo_P: Code[20])
+    begin
+        // VK-Lagerwertposten aus Brutto-Preisabschrift
+        NextEntryNo_G := 1;
+        with StockValueEntry_GT do begin
+            Reset();
+            LockTable();
+            if FindLast() then
+                NextEntryNo_G := "Entry No." + 1;
+
+            Init();
+            "Entry No." := NextEntryNo_G;
+            "Posting Date" := PostingDate_P;
+            "Item No." := ItemLedgerEntry_PT."Item No.";
+            "Variant Code" := ItemLedgerEntry_PT."Variant Code";
+            "Location Code" := ItemLedgerEntry_PT."Location Code";
+            "Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
+            "Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+            Positive := ItemLedgerEntry_PT.Positive;
+            "Stock Value Entry Type" := "Stock Value Entry Type"::Reduction;
+            "Valued Quantity" := ItemLedgerEntry_PT."Remaining Quantity";
+            "Valuation Price" := ValuationPrice_P;
+            "Sales Stock Value" := "Valued Quantity" * "Valuation Price";
+            "Reduction (Expected)" := -"Sales Stock Value";
+            "Reduction (Actual)" := 0;
+            "Reduction Quantity" := ItemLedgerEntry_PT."Remaining Quantity";
+            Expected := true;
+            "Equation Location Code" := ItemLedgerEntry_PT."Equation Location Code";
+            "Document No." := DocumentNo_P;
+            //BEDAV SF 22.04.15...
+            "Size Run" := ItemLedgerEntry_PT."Size Run";
+            Size := ItemLedgerEntry_PT.Size;
+            Colour := ItemLedgerEntry_PT.Colour;
+            "EAN-Code" := ItemLedgerEntry_PT."EAN-Code";
+            //...BEDAV SF 22.04.15
+            //beterna MTH 15.02.17...
+            "Ident Numbers Type" := ItemLedgerEntry_PT."Ident Numbers Type";
+            "Serial No." := ItemLedgerEntry_PT."Serial No.";
+            "Lot No." := ItemLedgerEntry_PT."Lot No.";
+            //...beterna MTH 15.02.17
+            Insert();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindAppliedEntriesToAdjust(ItemLedgerEntry_PT: Record "Item Ledger Entry"; StockValue_P: Decimal; ReductionExp_P: Decimal)
+    var
+        ItemApplicationEntry_LT: Record "Item Application Entry";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        TotalStockValue_L: Decimal;
+        TotalReductionExp_L: Decimal;
+        TotalReductionAct_L: Decimal;
+        InsertGrossValueEntry_L: Boolean;
+        ReductionPrice_L: Decimal;
+    begin
+        // Holt Bewertungspreis und wieder freizugebende Erwartete Abschrift über die zugehörigen Artikelausgleichsposten
+
+        ItemApplicationEntry_LT.Reset();
+        InsertGrossValueEntry_L := false;
+
+        with ItemLedgerEntry_PT do
+            if Positive then begin
+                ItemApplicationEntry_LT.Reset();
+                ItemApplicationEntry_LT.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.", "Cost Application");
+                ItemApplicationEntry_LT.SetRange("Inbound Item Entry No.", "Entry No.");
+                ItemApplicationEntry_LT.SetFilter("Outbound Item Entry No.", '<>%1', 0);
+                // BEDAV USC 03.06.13: ItemApplicationEntry_LT.SETRANGE("Cost Application",TRUE);
+                if ItemLedgerEntry_PT."Entry Type" = ItemLedgerEntry_PT."Entry Type"::Transfer then begin
+                    ItemApplicationEntry_LT.SetRange("Transferred-from Entry No.", 0);
+                    ItemApplicationEntry_LT.SetRange("FN Old Entry No.", 0);  // BEDAV USC 09.10.2014
+                end;
+                if ItemApplicationEntry_LT.FindSet() then
+                    repeat
+                        Clear(TotalStockValue_L);
+                        Clear(TotalReductionExp_L);
+                        Clear(TotalReductionAct_L);
+                        CalcValues(ItemApplicationEntry_LT."Outbound Item Entry No.",
+                                   TotalStockValue_L,
+                                   TotalReductionExp_L,
+                                   TotalReductionAct_L,
+                                   ItemApplicationEntry_LT.Quantity);
+
+                        if ((TotalStockValue_L / ItemApplicationEntry_LT.Quantity) <> StockValue_P) or
+                           ((TotalReductionExp_L / ItemApplicationEntry_LT.Quantity) <> (ReductionExp_P / ItemLedgerEntry_PT.Quantity))
+                        then begin
+                            ItemLedgerEntry_LT.Get(ItemApplicationEntry_LT."Outbound Item Entry No.");
+                            InitGrossSalesValueEntry(ItemLedgerEntry_LT);
+                            StockValueEntry_GT."Stock Value Entry Type" := StockValueEntry_GT."Stock Value Entry Type"::"Stock Value";
+                            StockValueEntry_GT."Valuation Price" := StockValue_P - (TotalStockValue_L / ItemApplicationEntry_LT.Quantity);
+                            StockValueEntry_GT."Valued Quantity" := ItemApplicationEntry_LT.Quantity;
+                            StockValueEntry_GT."Sales Stock Value" := StockValueEntry_GT."Valuation Price" * ItemApplicationEntry_LT.Quantity;
+
+                            if (TotalReductionExp_L / ItemApplicationEntry_LT.Quantity) <> (ReductionExp_P / ItemLedgerEntry_PT.Quantity) then begin
+                                ReductionPrice_L := (TotalReductionExp_L / ItemApplicationEntry_LT.Quantity) - (ReductionExp_P / ItemLedgerEntry_PT.Quantity);
+
+                                if ItemLedgerEntry_LT."Entry Type" = ItemLedgerEntry_LT."Entry Type"::Sale then begin
+                                    StockValueEntry_GT."Reduction (Expected)" := ReductionPrice_L * StockValueEntry_GT."Valued Quantity" * -1;
+                                    StockValueEntry_GT."Reduction (Actual)" := ReductionPrice_L * StockValueEntry_GT."Valued Quantity";
+                                    if (StockValueEntry_GT."Reduction (Expected)" <> 0) or (StockValueEntry_GT."Reduction (Actual)" <> 0) then
+                                        StockValueEntry_GT."Reduction Quantity" := StockValueEntry_GT."Valued Quantity";
+                                end else begin
+                                    StockValueEntry_GT."Reduction (Expected)" := ReductionPrice_L * StockValueEntry_GT."Valued Quantity" * -1;
+                                    if (StockValueEntry_GT."Reduction (Expected)" <> 0) or (StockValueEntry_GT."Reduction (Actual)" <> 0) then
+                                        StockValueEntry_GT."Reduction Quantity" := StockValueEntry_GT."Valued Quantity";
+                                end;
+                            end;
+                            StockValueEntry_GT.Adjustment := true;
+                            StockValueEntry_GT.Insert();
+                        end;
+                    until ItemApplicationEntry_LT.Next() = 0;
+            end;
+    end;
+}
+

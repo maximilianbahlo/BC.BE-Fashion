@@ -1,0 +1,171 @@
+table 5407711 "EDI Export Header"
+{
+    // beterna TSC 21.08.2017 Neue Option "Adjustment" in Feld "OUT INVRPT Type"
+    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
+
+    Caption = 'EDI Export Header';
+    DrillDownPageID = "EDI Export List";
+    LookupPageID = "EDI Export List";
+
+    fields
+    {
+        field(1; "No."; Code[20])
+        {
+            Caption = 'No.';
+        }
+        field(2; Description; Text[80])
+        {
+            Caption = 'Description';
+        }
+        field(3; "No. Series"; Code[20])
+        {
+            Caption = 'No. Series';
+            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
+            Editable = false;
+            TableRelation = "No. Series";
+        }
+        field(4; "EDI Partner Code"; Code[10])
+        {
+            Caption = 'EDI Partner Code';
+        }
+        field(5; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            TableRelation = Vendor;
+        }
+        field(6; "Location Code"; Code[10])
+        {
+            Caption = 'Location Code';
+            TableRelation = Location;
+        }
+        field(7; "Posting Date From"; Date)
+        {
+            Caption = 'Posting Date From';
+        }
+        field(8; "Posting Date To"; Date)
+        {
+            Caption = 'Posting Date To';
+        }
+        field(9; "Document Type"; Option)
+        {
+            Caption = 'Belegart';
+            OptionCaption = ' ,OUT SLSRPT,OUT INVRPT';
+            OptionMembers = " ","OUT SLSRPT","OUT INVRPT";
+        }
+        field(10; Brand; Code[10])
+        {
+            Caption = 'Brand';
+            TableRelation = IF ("Document Type" = FILTER("OUT INVRPT" | "OUT SLSRPT")) "Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Vendor No."));
+        }
+        field(100; "EDI Export Entry Created"; Boolean)
+        {
+            Caption = 'EDI Export Entry Created';
+        }
+        field(101; "EDI Export Handler Entry No."; Integer)
+        {
+            Caption = 'EDI Export Entry No.';
+            TableRelation = "EDI Export Handler";
+        }
+        field(400; "OUT INVRPT Document Type"; Code[3])
+        {
+            Caption = 'OUT INVRPT Document Type';
+        }
+        field(401; "Inventory Location Code"; Code[10])
+        {
+            Caption = 'Inventory Location Code';
+            TableRelation = Location;
+        }
+        field(402; "OUT INVRPT Document No."; Code[20])
+        {
+            Caption = 'OUT INVRPT Document No.';
+            TableRelation = IF ("OUT INVRPT Type" = CONST(Transfer)) "Transfer Receipt Header"
+            ELSE
+            IF ("OUT INVRPT Type" = CONST(Inventory)) "Post. Phys. Invt. Order Header";
+        }
+        field(403; "Transfer from Location Code"; Code[10])
+        {
+            Caption = 'Transfer from Location Code';
+            TableRelation = Location;
+        }
+        field(404; "Transfer To Location Code"; Code[10])
+        {
+            Caption = 'Transfer To Location Code';
+            TableRelation = Location;
+        }
+        field(406; "OUT INVRPT Type"; Option)
+        {
+            Caption = 'OUT INVRPT Type';
+            OptionCaption = ' ,Transfer,Inventory,Adjustment';
+            OptionMembers = " ",Transfer,Inventory,Adjustment;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Location Code", "EDI Partner Code", "Vendor No.")
+        {
+            MaintainSIFTIndex = false;
+        }
+    }
+
+    fieldgroups
+    {
+        fieldgroup(DropDown; "No.", "EDI Partner Code", "Vendor No.", "Location Code")
+        {
+        }
+    }
+
+    trigger OnDelete()
+    var
+        EDIExportLine_LT: Record "EDI Export Line";
+    begin
+        EDIExportLine_LT.Reset();
+        EDIExportLine_LT.SetRange("Document No.", "No.");
+        if not EDIExportLine_LT.IsEmpty() then
+            EDIExportLine_LT.DeleteAll(true);
+    end;
+
+    trigger OnInsert()
+    var
+        EDISetup_LT: Record "EDI Setup";
+        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+    begin
+        EDISetup_LT.Get();
+        if "No." = '' then begin
+            Clear(NoSeriesManagement_LC);
+            EDISetup_LT.TestField("EDI Export Nos.");
+            NoSeriesManagement_LC.InitSeries(EDISetup_LT."EDI Export Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
+        end;
+    end;
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Renam forbidden.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+
+    [Scope('OnPrem')]
+    procedure AssistEdit(OldEDIExportHeader_PT: Record "EDI Export Header"): Boolean
+    var
+        EDIExportHeader_LT: Record "EDI Export Header";
+        EDISetup_LT: Record "EDI Setup";
+        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+    begin
+        with EDIExportHeader_LT do begin
+            EDIExportHeader_LT := Rec;
+            EDISetup_LT.Get();
+            EDISetup_LT.TestField("EDI Export Nos.");
+            if NoSeriesManagement_LC.SelectSeries(EDISetup_LT."EDI Export Nos.", OldEDIExportHeader_PT."No. Series", "No. Series") then begin
+                NoSeriesManagement_LC.SetSeries("No.");
+                Rec := EDIExportHeader_LT;
+                exit(true);
+            end;
+        end;
+    end;
+}
+

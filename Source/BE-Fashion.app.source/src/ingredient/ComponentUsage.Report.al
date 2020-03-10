@@ -1,0 +1,157 @@
+report 5138646 "Component Usage"
+{
+    DefaultLayout = RDLC;
+    RDLCLayout = 'layout/ComponentUsage.rdlc';
+    Caption = 'Component Usage';
+
+    dataset
+    {
+        dataitem("Integer"; "Integer")
+        {
+            DataItemTableView = SORTING(Number);
+            column(ProdBOMLine_GTTmp__No____________Item_GT_Description; ProdBOMLine_GTT."No." + '  ' + Item_GT.Description)
+            {
+            }
+            column(ProdBOMLine_GTTmp__Model_No__; ProdBOMLine_GTT."Model No.")
+            {
+            }
+            column(ProdBOMLine_GTTmp__Model_Colour_; ProdBOMLine_GTT."Model Colour")
+            {
+            }
+            column(ProdBOMLine_GTTmp__Ingredient_Vendor_No__; ProdBOMLine_GTT."Ingredient Vendor No.")
+            {
+            }
+            column(VendorName_G; VendorName_G)
+            {
+            }
+            column(ModelCaption; ModelCaptionLbl)
+            {
+            }
+            column(Model_ColourCaption; Model_ColourCaptionLbl)
+            {
+            }
+            column(Vendorno_Caption; Vendorno_CaptionLbl)
+            {
+            }
+            column(Componentusage_for_Caption; Componentusage_for_CaptionLbl)
+            {
+            }
+            column(Vendor_NameCaption; Vendor_NameCaptionLbl)
+            {
+            }
+            column(Integer_Number; Number)
+            {
+            }
+
+            trigger OnAfterGetRecord()
+            var
+                Vendor_LT: Record Vendor;
+            begin
+                Vendor_LT.Reset();
+                VendorName_G := '';
+
+                if FirstLine_G then begin
+                    if ProdBOMLine_GTT.Find('-') then begin
+                        FirstLine_G := false;
+                        if Vendor_LT.Get(ProdBOMLine_GTT."Ingredient Vendor No.") then
+                            VendorName_G := Vendor_LT.Name;
+                    end;
+                end else begin
+                    ProdBOMLine_GTT.Next(1);
+                    if Vendor_LT.Get(ProdBOMLine_GTT."Ingredient Vendor No.") then
+                        VendorName_G := Vendor_LT.Name;
+                end;
+            end;
+
+            trigger OnPreDataItem()
+            var
+                ComponentNotInBomMsg: Label 'Component not in Prod. BOM.';
+            begin
+                ProdBOMLine_GTT.Reset();
+
+                SetRange(Number, 1, ProdBOMLine_GTT.Count());
+                FirstLine_G := true;
+
+                if ProdBOMLine_GTT.Count() = 0 then
+                    Message(ComponentNotInBomMsg);
+            end;
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+    }
+
+    var
+        ProdBOMLine_GTT: Record "Production BOM Line" temporary;
+        Item_GT: Record Item;
+        FirstLine_G: Boolean;
+        VendorName_G: Text[30];
+        ModelCaptionLbl: Label 'Model';
+        Model_ColourCaptionLbl: Label 'Model Colour';
+        Vendorno_CaptionLbl: Label 'Vendorno.';
+        Componentusage_for_CaptionLbl: Label 'Componentusage for:';
+        Vendor_NameCaptionLbl: Label 'Vendor Name';
+
+    [Scope('OnPrem')]
+    procedure GetUsage(ComponentnNo_P: Code[20])
+    var
+        ProdBOMHeader_LT: Record "Production BOM Header";
+        ProdBOMLine_LT: Record "Production BOM Line";
+        F_L: Dialog;
+        I_L: Integer;
+        Ges_L: Integer;
+    begin
+        Item_GT.Get(ComponentnNo_P);
+
+        ProdBOMLine_LT.Reset();
+        ProdBOMLine_LT.SetCurrentKey(Type, "No.");
+        ProdBOMLine_LT.SetFilter("Model Variant", '<>%1', '');
+        ProdBOMLine_LT.SetFilter("Version Code", '%1', '');
+        ProdBOMLine_LT.SetRange("No.", ComponentnNo_P);
+        if ProdBOMLine_LT.Find('-') then begin
+            F_L.Open('@1@@@@@@@@@@@@@@@@@@@@@@@@@@');
+            Ges_L := ProdBOMLine_LT.Count();
+            repeat
+                I_L := I_L + 1;
+                F_L.Update(1, Round(I_L / Ges_L * 10000, 1));
+
+                ProdBOMHeader_LT.Reset();
+                ProdBOMHeader_LT.Get(ProdBOMLine_LT."Production BOM No.");
+
+                ProdBOMLine_GTT.Reset();
+                ProdBOMLine_GTT.SetRange("No.", ProdBOMLine_LT."No.");
+                ProdBOMLine_GTT.SetRange("Model No.", ProdBOMLine_LT."Model No.");
+                ProdBOMLine_GTT.SetRange("Model Colour", ProdBOMLine_LT."Model Colour");
+                ProdBOMLine_GTT.SetRange("Ingredient Vendor No.", ProdBOMHeader_LT."Vendor No.");
+                if not ProdBOMLine_GTT.Find('-') then begin
+                    ProdBOMLine_GTT.Init();
+                    ProdBOMLine_GTT."Production BOM No." := ProdBOMLine_LT."Production BOM No.";
+                    ProdBOMLine_GTT."Version Code" := ProdBOMLine_LT."Version Code";
+                    ProdBOMLine_GTT."Model Variant" := ProdBOMLine_LT."Model Variant";
+                    ProdBOMLine_GTT."Line No." := ProdBOMLine_LT."Line No.";
+
+                    ProdBOMLine_GTT."No." := ProdBOMLine_LT."No.";
+                    ProdBOMLine_GTT."Model No." := ProdBOMLine_LT."Model No.";
+                    ProdBOMLine_GTT."Model Colour" := ProdBOMLine_LT."Model Colour";
+                    ProdBOMLine_GTT."Ingredient Vendor No." := ProdBOMHeader_LT."Vendor No.";
+                    ProdBOMLine_GTT.Insert();
+                end;
+            until ProdBOMLine_LT.Next() = 0;
+            F_L.Close();
+        end;
+    end;
+}
+

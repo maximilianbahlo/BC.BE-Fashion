@@ -1,0 +1,325 @@
+page 5232549 SalesOrdersToShipStatiDetails
+{
+    // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
+
+    Caption = 'SalesOrdersToShipStatiDetail';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = Worksheet;
+    SourceTable = SalesOrdersToShipStatiDetail;
+
+    layout
+    {
+        area(content)
+        {
+            group(Control50000)
+            {
+                ShowCaption = false;
+                field("Order No."; OrderNo_G)
+                {
+                    Caption = 'Order No.';
+                    Editable = false;
+                }
+                field("Sell To"; SellTo_G)
+                {
+                    Caption = 'Sell-to Customer No.';
+                    Editable = false;
+                }
+                field("Sell To Name"; SellToName_G)
+                {
+                    Caption = 'Sell-to Customer Name';
+                    Editable = false;
+                }
+            }
+            repeater(Control1117300000)
+            {
+                Editable = false;
+                ShowCaption = false;
+                field("Item No."; "Item No.")
+                {
+                }
+                field("Item Description"; "Item Description")
+                {
+                    DrillDown = false;
+                    Lookup = false;
+                }
+                field("Size Run"; "Size Run")
+                {
+                    Visible = false;
+                }
+                field(Size; Size)
+                {
+                }
+                field(Colour; Colour)
+                {
+                }
+                field("Colour Description"; "Colour Description")
+                {
+                    DrillDown = false;
+                    Lookup = false;
+                }
+                field("Shipment Date"; "Shipment Date")
+                {
+                }
+                field("Order Quantity Total"; "Order Quantity Total")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                }
+                field("Order Quantity Outstanding"; "Order Quantity Outstanding")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                }
+                field("Order Quantity not allocated"; "Order Quantity not allocated")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                }
+                field("Quantity in Whs.Shipm."; "Quantity in Whs.Shipm.")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                }
+                field("Quantity in Whs.Shipm. Packed"; "Quantity in Whs.Shipm. Packed")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                }
+                field("Quantity in Whs.Shipm. To Pack"; "Quantity in Whs.Shipm. To Pack")
+                {
+                    BlankZero = true;
+                    DecimalPlaces = 0 : 2;
+                }
+            }
+            group(Control50001)
+            {
+                ShowCaption = false;
+                field("Order Qty."; OrderQty_G)
+                {
+                    BlankZero = true;
+                    Caption = 'Order Qty.';
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+                field("Not Allocated Order Qty."; NotAllocatedOrderQty_G)
+                {
+                    BlankZero = true;
+                    Caption = 'Not allocated Qty.';
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+                field("Qty. In Whse. Ship To Pack"; QtyInWhsShipToPack_G)
+                {
+                    BlankZero = true;
+                    Caption = 'Qty. to pack in Whs. Shipment';
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1908000107; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = true;
+            }
+            systempart(Control1908000207; Notes)
+            {
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                action("Inventory Matri&x")
+                {
+                    Caption = 'Inventory Matri&x';
+                    Image = ItemTrackingLines;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        InventoryMatrix_LP: Page "Inventory Matrix";
+                    begin
+                        Clear(InventoryMatrix_LP);
+                        InventoryMatrix_LP.SetItemNoFilter("Item No.");
+                        InventoryMatrix_LP.SetColourFilter(Colour);
+                        InventoryMatrix_LP.SetSizeRunFilter("Size Run");
+                        InventoryMatrix_LP.RunModal();
+                    end;
+                }
+                action("&Availability")
+                {
+                    Caption = '&Availability';
+                    Image = CalculateLines;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        ItemAvailabilityMatrix_LP: Page "Item Availability Matrix";
+                    begin
+                        Clear(ItemAvailabilityMatrix_LP);
+                        ItemAvailabilityMatrix_LP.SetItemNoFilter("Item No.");
+                        ItemAvailabilityMatrix_LP.SetColourFilter(Colour);
+                        ItemAvailabilityMatrix_LP.RunModal();
+                    end;
+                }
+            }
+        }
+    }
+
+    trigger OnFindRecord(Which: Text): Boolean
+    var
+        Found_L: Boolean;
+    begin
+        SOToShipStatDet_GTTmp.Copy(Rec);
+        Found_L := SOToShipStatDet_GTTmp.Find(Which);
+        Rec := SOToShipStatDet_GTTmp;
+        exit(Found_L);
+    end;
+
+    trigger OnNextRecord(Steps: Integer): Integer
+    var
+        ResultSteps_L: Integer;
+    begin
+        SOToShipStatDet_GTTmp.Copy(Rec);
+        ResultSteps_L := SOToShipStatDet_GTTmp.Next(Steps);
+        Rec := SOToShipStatDet_GTTmp;
+        exit(ResultSteps_L);
+    end;
+
+    trigger OnOpenPage()
+    var
+        SalesHeader_LT: Record "Sales Header";
+    begin
+        if SOToShipStatDet_GTTmp.FindFirst() then begin
+            repeat
+                OrderQty_G := OrderQty_G + SOToShipStatDet_GTTmp."Order Quantity Total";
+                NotAllocatedOrderQty_G := NotAllocatedOrderQty_G + SOToShipStatDet_GTTmp."Order Quantity not allocated";
+                QtyInWhsShipToPack_G := QtyInWhsShipToPack_G + SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. To Pack";
+            until SOToShipStatDet_GTTmp.Next() = 0;
+
+            SalesHeader_LT.Get(SOToShipStatDet_GTTmp."Document Type", SOToShipStatDet_GTTmp."Document No.");
+            OrderNo_G := SalesHeader_LT."No.";
+            SellTo_G := SalesHeader_LT."Sell-to Customer No.";
+            SellToName_G := SalesHeader_LT."Sell-to Customer Name";
+        end;
+    end;
+
+    var
+        SOToShipStatDet_GTTmp: Record SalesOrdersToShipStatiDetail temporary;
+        OrderQty_G: Decimal;
+        NotAllocatedOrderQty_G: Decimal;
+        QtyInWhsShipToPack_G: Decimal;
+        OrderNo_G: Code[20];
+        SellTo_G: Code[20];
+        SellToName_G: Text[30];
+        CallFromItemStatitsic_G: Boolean;
+        ItemFilter_G: Code[10];
+        ColourFilter_G: Code[35];
+
+    [Scope('OnPrem')]
+    procedure CreateLines(var SOToShipStat_PT: Record "Sales Orders To Ship Statisti")
+    var
+        SalesLine_LT: Record "Sales Line";
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
+        PackageLine_LT: Record "Package Line";
+    begin
+        SalesLine_LT.Reset();
+
+        if not CallFromItemStatitsic_G then begin
+            SalesLine_LT.SetRange("Document Type", SOToShipStat_PT."Document Type");
+            SalesLine_LT.SetRange("Document No.", SOToShipStat_PT."Document No.");
+            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
+            SalesLine_LT.SetFilter("No.", '<>%1', '');
+        end else begin
+            SalesLine_LT.SetFilter("Document Type", SOToShipStat_PT.GetFilter("Document Type"));
+            SalesLine_LT.SetFilter("Document No.", SOToShipStat_PT.GetFilter("Document No."));
+            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            SalesLine_LT.SetRange("No.", ItemFilter_G);
+            SalesLine_LT.SetRange(Colour, ColourFilter_G);
+        end;
+        if SalesLine_LT.Find('-') then
+            repeat
+                if not SOToShipStatDet_GTTmp.Get(SalesLine_LT."Document Type",
+                                                 SalesLine_LT."Document No.",
+                                                 SalesLine_LT."No.",
+                                                 SalesLine_LT."Size Run",
+                                                 SalesLine_LT.Size,
+                                                 SalesLine_LT.Colour,
+                                                 SalesLine_LT."Shipment Date")
+                then begin
+                    SOToShipStatDet_GTTmp.Init();
+                    SOToShipStatDet_GTTmp."Document Type" := SalesLine_LT."Document Type";
+                    SOToShipStatDet_GTTmp."Document No." := SalesLine_LT."Document No.";
+                    SOToShipStatDet_GTTmp."Item No." := SalesLine_LT."No.";
+                    SOToShipStatDet_GTTmp."Size Run" := SalesLine_LT."Size Run";
+                    SOToShipStatDet_GTTmp.Size := SalesLine_LT.Size;
+                    SOToShipStatDet_GTTmp.Colour := SalesLine_LT.Colour;
+                    SOToShipStatDet_GTTmp."Shipment Date" := SalesLine_LT."Shipment Date";
+                    SOToShipStatDet_GTTmp.Insert();
+                end;
+
+                SOToShipStatDet_GTTmp."Order Quantity Total" := SOToShipStatDet_GTTmp."Order Quantity Total" + SalesLine_LT.Quantity;
+                SOToShipStatDet_GTTmp."Order Quantity Outstanding" := SOToShipStatDet_GTTmp."Order Quantity Outstanding" +
+                                                                      SalesLine_LT."Outstanding Quantity";
+
+                WhsShipLine_LT.Reset();
+                WhsShipLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                WhsShipLine_LT.SetRange("Source Type", 37);
+                WhsShipLine_LT.SetRange("Source Subtype", 1);
+                WhsShipLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
+                WhsShipLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
+                WhsShipLine_LT.CalcSums("Qty. Outstanding");
+
+                SOToShipStatDet_GTTmp."Quantity in Whs.Shipm." := SOToShipStatDet_GTTmp."Quantity in Whs.Shipm." +
+                                                                  WhsShipLine_LT."Qty. Outstanding";
+
+                PackageLine_LT.Reset();
+                PackageLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
+                PackageLine_LT.SetRange("Source Type", 37);
+                PackageLine_LT.SetRange("Source Subtype", 1);
+                PackageLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
+                PackageLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
+                PackageLine_LT.CalcSums(Quantity);
+                SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. Packed" := SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. Packed" +
+                                                                          PackageLine_LT.Quantity;
+                SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. To Pack" := SOToShipStatDet_GTTmp."Quantity in Whs.Shipm." -
+                                                                          SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. Packed";
+
+                SOToShipStatDet_GTTmp."Order Quantity not allocated" := SOToShipStatDet_GTTmp."Order Quantity Outstanding" -
+                                                                      SOToShipStatDet_GTTmp."Quantity in Whs.Shipm.";
+                SOToShipStatDet_GTTmp.Modify();
+            until SalesLine_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CallFromItemStatistic(ItemFilter_P: Code[10]; ColourFilter_P: Code[35])
+    begin
+        CallFromItemStatitsic_G := true;
+        ItemFilter_G := ItemFilter_P;
+        ColourFilter_G := ColourFilter_P;
+    end;
+}
+

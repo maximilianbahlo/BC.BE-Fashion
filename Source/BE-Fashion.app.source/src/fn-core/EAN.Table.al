@@ -1,0 +1,570 @@
+table 5079220 EAN
+{
+    // BEDAV USC 30.07.15 Korrektur in Variant Code - OnValidate
+    // BEDAV USC 14.10.15 - Feld Vendor Colour: Code10 => Code35, TableRealtion geändert
+    //                    - Feld Vendor Colour Description: Text30 => Text50, deutsche Caption geändert
+    //                    - neues Feld Colour Code
+    //                    - neues Feld Statistic Colour Code
+    //                    - diverse Anpassungen an neues Farbdatenmodell
+    // BEDAV THK 29.01.16 - Ticket 600: Löschung von EANs überprüfen
+    // BEDAV SF 22.02.16 Zentrale GetEAN Fkt. GetEAN_FN
+    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
+    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+    // beterna CLI 09.12.2018 - Feld 11 Product Group Code im Zuge Upgrade auf BC130 gelöscht
+    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5 No. Series
+
+    Caption = 'EAN';
+    DataCaptionFields = "Code", "Item No.";
+    DrillDownPageID = "EAN List";
+    LookupPageID = "EAN List";
+
+    fields
+    {
+        field(1; "Code"; Code[20])
+        {
+            Caption = 'Code';
+            NotBlank = true;
+
+            trigger OnValidate()
+            var
+                LengthInvalidErr: Label 'You have to enter 12 figures. Check digit will be added.';
+            begin
+                if Code = '' then begin
+                    FashSetup_GT.Get();
+                    FashSetup_GT.TestField(FashSetup_GT."EAN Codes");
+                    NoSeriesMgmt_GC.InitSeries(FashSetup_GT."EAN Codes", xRec."Vendor Item No.", 0D, Code, "Vendor Item No.");
+                end;
+
+                if StrLen(Code) <> 12 then
+                    Error(LengthInvalidErr)
+                else
+                    CreateNewEAN();
+            end;
+        }
+        field(2; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            TableRelation = Item;
+
+            trigger OnValidate()
+            begin
+                GetItem();
+
+                "Item Category Code" := Item_GT."Item Category Code";
+                "Vendor No." := Item_GT."Vendor No.";
+                "Vendor Item No." := Item_GT."Vendor Item No.";
+                Description := Item_GT.Description;
+                Season := Item_GT.Season;
+                "Unit Cost (LCY)" := Item_GT."Standard Cost";
+                Brand := Item_GT.Brand;
+                if Item_GT."Price Includes VAT" then
+                    "Gross Sales Price (LCY)" := Item_GT."Unit Price";
+
+                // BEDAV USC 14.10.15...
+                ColoursAssigned_GT.SetRange("Item No.", "Item No.");
+                if ColoursAssigned_GT.Find('-') and (ColoursAssigned_GT.Next() = 0) then begin
+                    "Colour Code" := ColoursAssigned_GT."Colour Code";
+                    "Statistic Colour Code" := ColoursAssigned_GT."Statistic Colour Code";
+                end;
+                // ...BEDAV USC 14.10.15
+
+                SizeRunsAssigned_GT.SetRange("Item No.", "Item No.");
+                if SizeRunsAssigned_GT.Find('-') and (SizeRunsAssigned_GT.Next() = 0) then
+                    "Size Run" := SizeRunsAssigned_GT."Size Run";
+            end;
+        }
+        field(3; "Variant Code"; Code[10])
+        {
+            Caption = 'Variant Code';
+            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+
+            trigger OnValidate()
+            var
+                ItemVariant: Record "Item Variant";
+                ColoursAssigned_LT: Record "Colours Assigned";
+            begin
+                if "Variant Code" <> '' then
+                    ItemVariant.Get("Item No.", "Variant Code");
+
+                "Size Run" := ItemVariant."Size Run";
+                Size := ItemVariant.Size;
+
+                // BEDAV USC 30.07.15...
+                ColoursAssigned_LT.Reset();
+                ColoursAssigned_LT.SetRange("Item No.", ItemVariant."Item No.");
+                ColoursAssigned_LT.SetRange("Colour Code", ItemVariant.Colour);
+                if ColoursAssigned_LT.FindFirst() then begin
+                    "Colour Code" := ColoursAssigned_LT."Colour Code";  // BEDAV USC 14.10.15
+                    "Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 14.10.15
+                end;
+                // ...BEDAV USC 30.07.15
+            end;
+        }
+        field(4; "Unit of Measure Code"; Code[10])
+        {
+            Caption = 'Unit of Measure Code';
+            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+
+            trigger OnValidate()
+            begin
+                if "Item No." <> '' then
+                    GetItemUnitOfMeasure();
+            end;
+        }
+        field(5; "No. Series"; Code[20])
+        {
+            Caption = 'No. Series';
+            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
+            Editable = false;
+            TableRelation = "No. Series";
+        }
+        field(6; "EAN Type"; Option)
+        {
+            Caption = 'EAN Type';
+            Editable = false;
+            OptionCaption = 'Item Variant,Lot';
+            OptionMembers = "Item Variant",Lot;
+        }
+        field(7; "Lot Code"; Code[10])
+        {
+            Caption = 'Lot Code';
+            TableRelation = "Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(10; "Item Category Code"; Code[20])
+        {
+            Caption = 'Item Category Code';
+            Description = 'beterna USC 01.03.18 Code10 => Code20';
+            TableRelation = "Item Category";
+        }
+        field(12; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run Code';
+            TableRelation = IF ("Item No." = FILTER(<> '')) "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            ELSE
+            IF ("Item No." = FILTER(= '')) "Size Runs Total";
+        }
+        field(13; Size; Code[10])
+        {
+            Caption = 'Size';
+            TableRelation = IF ("Size Run" = FILTER(<> '')) "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
+            ELSE
+            IF ("Size Run" = FILTER(= '')) "Sizes Total".Code;
+        }
+        field(15; Season; Code[10])
+        {
+            Caption = 'Season Code';
+            TableRelation = Season;
+        }
+        field(16; Description; Text[50])
+        {
+            Caption = 'Description';
+            Description = 'USC 11.06.14 Text30 => Text50';
+        }
+        field(17; "Colour Code"; Code[35])
+        {
+            Caption = 'Colour Code';
+            Description = 'USC 14.10.15';
+            TableRelation = Colour;
+        }
+        field(18; "Statistic Colour Code"; Code[10])
+        {
+            Caption = 'Statistic Colour Code';
+            Description = 'USC 14.10.15';
+            TableRelation = "Statistic Colour";
+        }
+        field(20; "Vendor Item No."; Code[35])
+        {
+            Caption = 'Vendor Item No.';
+            Description = 'Fashion Code20 -> Code35';
+        }
+        field(21; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            TableRelation = Vendor;
+        }
+        field(22; "Vendor Colour"; Code[35])
+        {
+            Caption = 'Vendor Colour';
+            Description = 'Fashion Code 10 -> Code 35';
+            TableRelation = "Vendor Colour";
+
+            trigger OnValidate()
+            var
+                VendorColourAss_LT: Record "Vendor Colours Assigned";
+            begin
+                // BEDAV USC 14.10.15 ..
+                if "Vendor Colour" = '' then
+                    "Vendor Colour Desription" := ''
+                else
+                    if VendorColourAss_LT.Get("Item No.", "Colour Code", "Vendor No.", "Vendor Colour") then
+                        "Vendor Colour Desription" := VendorColourAss_LT."Vendor Colour Description";
+                // .. BEDAV USC 14.10.15
+            end;
+        }
+        field(23; "Vendor Name"; Text[50])
+        {
+            CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            Caption = 'Vendor Name';
+            Description = '30->50';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(24; "Vendor Size Run"; Code[10])
+        {
+            Caption = 'Vendor Size Run';
+        }
+        field(25; "Vendor Size"; Code[10])
+        {
+            Caption = 'Vendor Size';
+        }
+        field(26; "Vendor Colour Desription"; Text[50])
+        {
+            Caption = 'Vendor Colour Desription';
+            Description = 'USC 14.10.15 Text30 => Text50';
+        }
+        field(30; "Unit Cost (LCY)"; Decimal)
+        {
+            Caption = 'Unit Cost (LCY)';
+        }
+        field(31; "Gross Sales Price (LCY)"; Decimal)
+        {
+            Caption = 'Gross Sales Amount (LCY)';
+        }
+        field(32; "Label Price (LCY)"; Decimal)
+        {
+            Caption = 'Label Price (LCY)';
+        }
+        field(40; "First Possible Order Date"; Date)
+        {
+            Caption = 'First Possible Order Date';
+        }
+        field(41; "Last Possible Order Date"; Date)
+        {
+            Caption = 'Last Possible Order Date';
+        }
+        field(42; "Earliest Shipment Date"; Date)
+        {
+            Caption = 'Earliest Shipment Date';
+        }
+        field(43; "Latest Shipment Date"; Date)
+        {
+            Caption = 'Latest Shipment Date';
+        }
+        field(44; "Lead Time Calculation"; Code[20])
+        {
+            Caption = 'Lead Time Calculation';
+        }
+        field(50; "Document No."; Code[20])
+        {
+            Caption = 'Document No.';
+        }
+        field(51; "Posting Date"; Date)
+        {
+            Caption = 'Posting Date';
+        }
+        field(52; "Transfer To Cash Reg."; Boolean)
+        {
+            Caption = 'Transfer To Cash Reg.';
+            Editable = false;
+        }
+        field(53; "Currency Code"; Code[10])
+        {
+            Caption = 'Currency Code';
+            TableRelation = Currency;
+        }
+        field(54; "Starting Date"; Date)
+        {
+            Caption = 'Starting Date';
+        }
+        field(55; "Manual EAN-Code"; Boolean)
+        {
+            Caption = 'Manual EAN-Code';
+            InitValue = true;
+        }
+        field(56; "Label Type"; Code[10])
+        {
+            Caption = 'Label Type';
+            TableRelation = "Label Type";
+        }
+        field(60; Brand; Code[10])
+        {
+            Caption = 'Brand';
+            Description = 'USC 30.11.11 Text => Code';
+            TableRelation = Brand;
+        }
+        field(61; FDim1; Code[20])
+        {
+            CaptionClass = '12,1,1';
+            Caption = 'Fashion Dimension 1 Code';
+            TableRelation = "Fashion Dimension 1".Code;
+        }
+        field(62; FDim2; Code[20])
+        {
+            CaptionClass = '12,2,1';
+            Caption = 'Fashion Dimension 2 Code';
+            TableRelation = "Fashion Dimension 2".Code;
+        }
+        field(63; FDim3; Code[20])
+        {
+            CaptionClass = '12,3,1';
+            Caption = 'Fashion Dimension 3 Code';
+            TableRelation = "Fashion Dimension 3".Code;
+        }
+        field(64; FDim4; Code[20])
+        {
+            CaptionClass = '12,4,1';
+            Caption = 'Fashion Dimension 4 Code';
+            TableRelation = "Fashion Dimension 4".Code;
+        }
+        field(65; FDim5; Code[20])
+        {
+            CaptionClass = '12,5,1';
+            Caption = 'Fashion Dimension 5 Code';
+            TableRelation = "Fashion Dimension 5".Code;
+        }
+        field(66; FDim6; Code[20])
+        {
+            CaptionClass = '12,6,1';
+            Caption = 'Fashion Dimension 6 Code';
+            TableRelation = "Fashion Dimension 6".Code;
+        }
+        field(67; FDim7; Code[20])
+        {
+            CaptionClass = '12,7,1';
+            Caption = 'Fashion Dimension 7 Code';
+            TableRelation = "Fashion Dimension 7".Code;
+        }
+        field(68; FDim8; Code[20])
+        {
+            CaptionClass = '12,8,1';
+            Caption = 'Fashion Dimension 8 Code';
+            TableRelation = "Fashion Dimension 8".Code;
+        }
+        field(69; FDim9; Code[20])
+        {
+            CaptionClass = '12,9,1';
+            Caption = 'Fashion Dimension 9 Code';
+            TableRelation = "Fashion Dimension 9".Code;
+        }
+        field(70; FDim10; Code[20])
+        {
+            CaptionClass = '12,10,1';
+            Caption = 'Fashion Dimension 10 Code';
+            TableRelation = "Fashion Dimension 10".Code;
+        }
+        field(75; "Location Filter"; Code[10])
+        {
+            Caption = 'Location Filter';
+            FieldClass = FlowFilter;
+            TableRelation = Location;
+        }
+        field(76; "Date Filter"; Date)
+        {
+            Caption = 'Date Filter';
+            FieldClass = FlowFilter;
+        }
+        field(80; Inventory; Decimal)
+        {
+            BlankZero = true;
+            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item No." = FIELD("Item No."),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Inventory';
+            DecimalPlaces = 0 : 2;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(81; "Sales (Qty.)"; Decimal)
+        {
+            BlankZero = true;
+            CalcFormula = - Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Sale),
+                                                                                 "Item No." = FIELD("Item No."),
+                                                                                 "Posting Date" = FIELD("Date Filter"),
+                                                                                 "Location Code" = FIELD("Location Filter"),
+                                                                                 "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Sales (Qty.)';
+            DecimalPlaces = 0 : 2;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(83; "Purchases (Qty.)"; Decimal)
+        {
+            BlankZero = true;
+            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Purchase),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Purchases (Qty.)';
+            DecimalPlaces = 0 : 2;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(100; "Depository Item"; Boolean)
+        {
+            CalcFormula = Lookup (Item."Depository Item" WHERE("No." = FIELD("Item No.")));
+            Caption = 'Depository Item';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(64000; "From EDI Import"; Boolean)
+        {
+            Caption = 'From EDI Import';
+            Editable = false;
+        }
+        field(5079207; Tmp2; Code[10])
+        {
+            Caption = 'Tmp2';
+        }
+        field(5079225; Tmp; Code[10])
+        {
+            Caption = 'Tmp';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Item No.", "Variant Code", "Unit of Measure Code")
+        {
+        }
+        key(Key3; "Item No.", "Vendor Colour", "Size Run", Size, "Vendor No.")
+        {
+        }
+        key(Key4; "Vendor No.", "Vendor Item No.")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        FashCheckMgt_GC: Codeunit "Fashion Check Mgt.";
+        RecRefToCheck_GTR: RecordRef;
+    begin
+        // BEDAV THK 29.01.16...
+        RecRefToCheck_GTR.GetTable(Rec);
+        FashCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
+        // ...BEDAV THK 29.01.16
+    end;
+
+    trigger OnInsert()
+    begin
+        if (Code = '') or (StrLen(Code) < 13) then
+            CreateNewEAN();
+    end;
+
+    trigger OnModify()
+    begin
+        "Transfer To Cash Reg." := false;
+    end;
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Rename is not allowed.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+
+    var
+        Item_GT: Record Item;
+        ItemUnitOfMeasure_GT: Record "Item Unit of Measure";
+        EAN2_GT: Record EAN;
+        FashSetup_GT: Record "Fashion Setup";
+        ColoursAssigned_GT: Record "Colours Assigned";
+        SizeRunsAssigned_GT: Record "Size Runs Assigned";
+        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        CreateEAN_GC: Codeunit "Create Variants and more";
+        
+    local procedure GetItem()
+    begin
+        if Item_GT."No." <> "Item No." then
+            Item_GT.Get("Item No.");
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetItemUnitOfMeasure()
+    begin
+        GetItem();
+        Item_GT.TestField("No.");
+        if (Item_GT."No." <> ItemUnitOfMeasure_GT."Item No.") or
+           ("Unit of Measure Code" <> ItemUnitOfMeasure_GT.Code)
+        then
+            if not ItemUnitOfMeasure_GT.Get(Item_GT."No.", "Unit of Measure Code") then
+                ItemUnitOfMeasure_GT.Get(Item_GT."No.", Item_GT."Base Unit of Measure");
+    end;
+
+    [Scope('OnPrem')]
+    procedure VerifyItem(): Boolean
+    var
+        ItemIdent_LT: Record EAN;
+    begin
+        ItemIdent_LT.SetCurrentKey("Item No.");
+        ItemIdent_LT.SetRange("Item No.", "Item No.");
+        ItemIdent_LT.SetRange("Variant Code", "Variant Code");
+        ItemIdent_LT.SetRange("Unit of Measure Code", "Unit of Measure Code");
+        if not ItemIdent_LT.IsEmpty() then
+            exit(false)
+        else
+            exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure AssistEdit(OldEAN_PT: Record EAN): Boolean
+    begin
+        EAN2_GT.Reset();
+        with EAN2_GT do begin
+            EAN2_GT := Rec;
+            FashSetup_GT.Get();
+            FashSetup_GT.TestField("EAN Codes");
+            if NoSeriesMgmt_GC.SelectSeries(FashSetup_GT."EAN Codes", OldEAN_PT."Vendor Item No.", "Vendor Item No.")
+            then begin
+                FashSetup_GT.Get();
+                FashSetup_GT.TestField("EAN Codes");
+                NoSeriesMgmt_GC.SetSeries(Code);
+                Rec := EAN2_GT;
+                exit(true);
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateNewEAN()
+    var
+        EANAlreadyExistsErr: Label 'EAN %1 already exists.', Comment = '%1';
+    begin
+        Code := CreateEAN_GC.CreateNewEAN(Code);
+        EAN2_GT.Reset();
+        EAN2_GT.SetRange(EAN2_GT.Code, Code);
+        if EAN2_GT.Find('-') then
+            Error(EANAlreadyExistsErr, Code);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetEAN_FN(ItemNo_P: Code[20]; ItemVariantCode_P: Code[10]; var EAN_PT: Record EAN): Boolean
+    begin
+        // BEDAV SF 22.02.16
+        if ItemNo_P = '' then
+            exit(false);
+
+        if ItemVariantCode_P = '' then
+            exit(false);
+
+        EAN_PT.Reset();
+        EAN_PT.SetCurrentKey("Item No.", "Variant Code");
+        EAN_PT.SetRange("Item No.", ItemNo_P);
+        EAN_PT.SetRange("Variant Code", ItemVariantCode_P);
+        if EAN_PT.Find('-') and (EAN_PT.Next() = 0) then
+            exit(true);
+
+        exit(false);
+    end;
+}
+

@@ -1,0 +1,112 @@
+page 5232640 "Adv. Text Mgt. Tables"
+{
+    Caption = 'Text Management Tables';
+    PageType = List;
+    SourceTable = "Advanced Text Mgt. Table";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Table No."; "Table No.")
+                {
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                    end;
+                }
+                field(TableCaption; TableCaption_G)
+                {
+                    Caption = 'Table Caption';
+                    Editable = false;
+                    Enabled = false;
+                }
+                field(Sale; Sale)
+                {
+                }
+                field(Purchase; Purchase)
+                {
+                }
+                field(Service; Service)
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control5079207; Links)
+            {
+            }
+            systempart(Control5079208; Notes)
+            {
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action(TextCategories)
+            {
+                Caption = 'Text Categories';
+                Image = CheckDuplicates;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                RunObject = Page "Advanced Text Mgt. Categories";
+            }
+            action(AssignTextCategories)
+            {
+                Caption = 'Assign Text Categories';
+                Image = AssemblyBOM;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    AdvTextMgtTableCatAss_LT: Record "Adv. Text Mgt. Table Cat. Ass.";
+                    AdvTextMgtTablesCatAss_LP: Page "Adv. Text Mgt. Tables Cat. Ass";
+                begin
+                    if "Table No." = 0 then
+                        exit;
+
+                    AdvTextMgtTableCatAss_LT.Reset();
+                    AdvTextMgtTableCatAss_LT.SetRange("Source Table", "Table No.");
+                    AdvTextMgtTablesCatAss_LP.SetSourceTable("Table No.");
+                    AdvTextMgtTablesCatAss_LP.ManageColumns();
+                    AdvTextMgtTablesCatAss_LP.SetTableView(AdvTextMgtTableCatAss_LT);
+                    AdvTextMgtTablesCatAss_LP.RunModal();
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        GetTableCaption();
+    end;
+
+    var
+        TableCaption_G: Text[250];
+
+    [Scope('OnPrem')]
+    procedure GetTableCaption()
+    var
+        Object_LT: Record "Object";
+    begin
+        Clear(TableCaption_G);
+        Object_LT.Reset();
+        Object_LT.SetRange(Type, Object_LT.Type::Table);
+        Object_LT.SetRange(ID, "Table No.");
+        if Object_LT.FindFirst() then begin
+            Object_LT.CalcFields(Caption);
+            TableCaption_G := Object_LT.Caption;
+        end;
+    end;
+}
+

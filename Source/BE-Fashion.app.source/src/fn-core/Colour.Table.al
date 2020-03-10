@@ -1,0 +1,150 @@
+table 5079215 Colour
+{
+    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
+    // Fashion EKM - neues Feld "Dummy"
+    // BEDAV CLI 30.09.15 Fkt. SynchronizeVendorColours entfernt
+    // BEDAV USC 14.10.15 - Feld 3 "Main Colour" entfernt
+    //                    - Key "Main Colour, Code" entfernt
+    //                    - Feld 4 "Statistic Colour Code" angelegt
+    //                    - neuer Key "Statistic Colour Code, Code"
+    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt
+
+    Caption = 'Colour';
+    DataCaptionFields = "Code";
+    DrillDownPageID = Colours;
+    LookupPageID = Colours;
+
+    fields
+    {
+        field(1; "Code"; Code[10])
+        {
+            Caption = 'Code';
+            NotBlank = true;
+        }
+        field(2; Description; Text[30])
+        {
+            Caption = 'Description';
+        }
+        field(4; "Statistic Colour Code"; Code[10])
+        {
+            Caption = 'Statistic Colour Code';
+            Description = 'BEDAV USC 14.10.15';
+            TableRelation = "Statistic Colour";
+        }
+        field(5; "Transfer To Cash Reg."; Boolean)
+        {
+            Caption = 'Transfer To Cash Reg.';
+        }
+        field(65201; Dummy; Boolean)
+        {
+            Caption = 'Dummy';
+            Description = 'Fashion EKM';
+        }
+        field(5138670; "RGB Value"; Integer)
+        {
+            Caption = 'RGB Value';
+            Description = 'PDM';
+
+            trigger OnValidate()
+            begin
+                ValidateColour("RGB Value");
+                if CurrFieldNo = FieldNo("RGB Value") then
+                    ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
+            end;
+        }
+        field(5138671; "RGB Value (Red)"; Integer)
+        {
+            Caption = 'RGB Value (Red)';
+            Description = 'PDM';
+
+            trigger OnValidate()
+            begin
+                Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
+                ValidateColour("RGB Value");
+            end;
+        }
+        field(5138672; "RGB Value (Green)"; Integer)
+        {
+            Caption = 'RGB Value (Green)';
+            Description = 'PDM';
+
+            trigger OnValidate()
+            begin
+                Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
+                ValidateColour("RGB Value");
+            end;
+        }
+        field(5138673; "RGB Value (Blue)"; Integer)
+        {
+            Caption = 'RGB Value (Blue)';
+            Description = 'PDM';
+
+            trigger OnValidate()
+            begin
+                Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
+                ValidateColour("RGB Value");
+            end;
+        }
+        field(5138674; Picture; BLOB)
+        {
+            Caption = 'Picture';
+            SubType = Bitmap;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Statistic Colour Code", "Code")
+        {
+        }
+        key(Key3; Description)
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        ColoursAssigned_LT: Record "Colours Assigned";
+        ColourInUseByItemErr: Label 'You cannot delete the colour. It is already used by an item.';
+    begin
+        // BEDAV USC 15.10.15
+        ColoursAssigned_LT.Reset();
+        ColoursAssigned_LT.SetRange("Colour Code", Code);
+        if not ColoursAssigned_LT.IsEmpty() then
+            Error(ColourInUseByItemErr);
+    end;
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Rename not allowed.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+
+    var
+        ColorFunctions_GC: Codeunit ColorFunctions_FN;
+
+    [Scope('OnPrem')]
+    procedure ValidateColour(Color_P: Integer)
+    var
+        OutStream_L: OutStream;
+        Width_L: Integer;
+        Height_L: Integer;
+    begin
+        Clear(Picture);
+        Picture.CreateOutStream(OutStream_L);
+        Width_L := 40;
+        Height_L := 25;
+        ColorFunctions_GC.CreateImageFromColor(Color_P, Width_L, Height_L, OutStream_L);
+    end;
+}
+

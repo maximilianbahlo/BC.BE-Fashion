@@ -481,7 +481,10 @@ table 38 "Purchase Header"
                 if ("Payment Terms Code" <> '') and ("Document Date" <> 0D) then begin
                     PaymentTerms.Get("Payment Terms Code");
                     if IsCreditDocType and not PaymentTerms."Calc. Pmt. Disc. on Cr. Memos" then begin
-                        Validate("Due Date", "Document Date");
+                        IsHandled := false;
+                        OnValidatePaymentTermsCodeOnBeforeValidateDueDate(Rec, xRec, CurrFieldNo, IsHandled);
+                        if not IsHandled then
+                            Validate("Due Date", "Document Date");
                         Validate("Pmt. Discount Date", 0D);
                         Validate("Payment Discount %", 0);
                     end else begin
@@ -497,7 +500,10 @@ table 38 "Purchase Header"
                             Validate("Payment Discount %", PaymentTerms."Discount %")
                     end;
                 end else begin
-                    Validate("Due Date", "Document Date");
+                    IsHandled := false;
+                    OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank(Rec, xRec, CurrFieldNo, IsHandled);
+                    if not IsHandled then
+                        Validate("Due Date", "Document Date");
                     if not UpdateDocumentDate then begin
                         Validate("Pmt. Discount Date", 0D);
                         Validate("Payment Discount %", 0);
@@ -1262,6 +1268,8 @@ table 38 "Purchase Header"
             TableRelation = "Order Address".Code WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
                 if "Order Address Code" <> '' then begin
                     OrderAddr.Get("Buy-from Vendor No.", "Order Address Code");
@@ -1294,8 +1302,11 @@ table 38 "Purchase Header"
                         CopyShipToVendorAddressFieldsFromVendor(Vend, true);
                         "Ship-to Contact" := Vend.Contact;
                         "Shipment Method Code" := Vend."Shipment Method Code";
-                        if Vend."Location Code" <> '' then
-                            Validate("Location Code", Vend."Location Code");
+                        IsHandled := false;
+                        OnValidateOrderAddressCodeOnBeforeUpdateLocationCode(Rec, xRec, CurrFieldNo, IsHandled);
+                        if not IsHandled then
+                            if Vend."Location Code" <> '' then
+                                Validate("Location Code", Vend."Location Code");
                     end
                 end;
             end;
@@ -1489,6 +1500,8 @@ table 38 "Purchase Header"
             MinValue = 0;
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
                 GLSetup.Get;
                 if "VAT Base Discount %" > GLSetup."VAT Tolerance %" then begin
@@ -1509,6 +1522,11 @@ table 38 "Purchase Header"
                 if ("VAT Base Discount %" = xRec."VAT Base Discount %") and
                    (CurrFieldNo <> 0)
                 then
+                    exit;
+
+                IsHandled := false;
+                OnBeforeUpdatePurchLineAmounts(Rec, xRec, CurrFieldNo, IsHandled);
+                if IsHandled then
                     exit;
 
                 PurchLine.SetRange("Document Type", "Document Type");
@@ -4844,6 +4862,8 @@ table 38 "Purchase Header"
             if Location.Get("Location Code") then;
             "Inbound Whse. Handling Time" := Location."Inbound Whse. Handling Time";
         end;
+
+        OnAfterUpdateInboundWhseHandlingTime(Rec, CurrFieldNo);
     end;
 
     [IntegrationEvent(false, false)]
@@ -4987,6 +5007,11 @@ table 38 "Purchase Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateInboundWhseHandlingTime(var PurchaseHeader: Record "Purchase Header"; CurrentFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterAppliesToDocNoOnLookup(var PurchaseHeader: Record "Purchase Header"; VendorLedgerEntry: Record "Vendor Ledger Entry")
     begin
     end;
@@ -5044,6 +5069,11 @@ table 38 "Purchase Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateCurrencyFactor(var PurchaseHeader: Record "Purchase Header"; var Updated: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePurchLineAmounts(var PurchaseHeader: Record "Purchase Header"; var xPurchaseHeader: Record "Purchase Header"; CurrentFieldNo: Integer; var IsHandled: Boolean);
     begin
     end;
 
@@ -5153,6 +5183,11 @@ table 38 "Purchase Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnValidateOrderAddressCodeOnBeforeUpdateLocationCode(var PurchaseHeader: Record "Purchase Header"; var xPurchaseHeader: Record "Purchase Header"; CurrentFieldNo: Integer; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeCalcDueDate(var PurchaseHeader: Record "Purchase Header"; var xPurchaseHeader: Record "Purchase Header"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
@@ -5163,8 +5198,18 @@ table 38 "Purchase Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDate(var PurchaseHeader: Record "Purchase Header"; xPurchaseHeader: Record "Purchase Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank(var PurchaseHeader: Record "Purchase Header"; xPurchaseHeader: Record "Purchase Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+    [IntegrationEvent(false, false)]
     local procedure OnValidatePaytoVendorNoBeforeRecreateLines(var PurchaseHeader: Record "Purchase Header"; CallingFieldNo: Integer)
     begin
     end;
+
 }
 

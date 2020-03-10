@@ -1,0 +1,284 @@
+table 5079482 "IN DESADV Line"
+{
+    Caption = 'IN DESADV Line';
+    DrillDownPageID = "IN DESADV List";
+    LookupPageID = "IN DESADV List";
+
+    fields
+    {
+        field(1; "Document No."; Code[20])
+        {
+            Caption = 'Document No.';
+            TableRelation = "IN DESADV Header"."No.";
+        }
+        field(2; "Line No."; Integer)
+        {
+            Caption = 'Line No.';
+        }
+        field(3; "Has Error"; Boolean)
+        {
+            Caption = 'Has Error';
+        }
+        field(4; "Error Text"; Text[250])
+        {
+            CalcFormula = Lookup ("EDI Error Codes Assigned"."Error Description" WHERE("Source Type" = CONST(5079482),
+                                                                                       "Source No." = FIELD("Document No."),
+                                                                                       "Source Line No." = FIELD("Line No.")));
+            Caption = 'Error Text';
+            Description = '80 -> 250 BEDAV CZ 12.02.16';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(101; "EAN (internal)"; Code[20])
+        {
+            Caption = 'EAN (internal)';
+        }
+        field(102; "Delivery Qty (internal)"; Decimal)
+        {
+            Caption = 'Delivery Qty (internal)';
+        }
+        field(103; "Location Code (internal)"; Code[10])
+        {
+            Caption = 'Location Code';
+            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+        }
+        field(1001; "Record Key"; Text[6])
+        {
+            Caption = 'Record Key';
+            Description = '#DESADV';
+        }
+        field(1002; "Position No."; Text[6])
+        {
+            Caption = 'Position No.';
+        }
+        field(1003; "Vendor Order No."; Text[35])
+        {
+            Caption = 'Vendor Order No.';
+        }
+        field(1004; "Delivery Receipt No."; Text[35])
+        {
+            Caption = 'Delivery Receipt No.';
+        }
+        field(1005; "Delivery Receipt Date"; Text[8])
+        {
+            Caption = 'Delivery Receipt Date';
+        }
+        field(1006; "Shipping Date"; Text[8])
+        {
+            Caption = 'Shipping Date';
+        }
+        field(1007; "Customer Order No."; Text[35])
+        {
+            Caption = 'Customer Order No.';
+        }
+        field(1008; "Order Position No."; Text[6])
+        {
+            Caption = 'Order Position No.';
+        }
+        field(1009; "Order Date"; Text[8])
+        {
+            Caption = 'Order Date';
+        }
+        field(1010; "GLN Customer"; Text[13])
+        {
+            Caption = 'GLN Customer';
+        }
+        field(1011; "GLN Vendor"; Text[13])
+        {
+            Caption = 'GLN Vendor';
+        }
+        field(1012; "GLN Consignee"; Text[13])
+        {
+            Caption = 'GLN Consignee';
+        }
+        field(1013; EAN; Text[13])
+        {
+            Caption = 'EAN';
+        }
+        field(1014; "Vendor Item No."; Text[35])
+        {
+            Caption = 'Vendor Item No.';
+        }
+        field(1015; Size; Text[35])
+        {
+            Caption = 'Size';
+        }
+        field(1016; Colour; Text[35])
+        {
+            Caption = 'Colour Code';
+        }
+        field(1017; "Colour Description"; Text[35])
+        {
+            Caption = 'Colour Description';
+        }
+        field(1018; "Item Description"; Text[70])
+        {
+            Caption = 'Item Description';
+        }
+        field(1019; "Delivery Qty"; Text[15])
+        {
+            Caption = 'Delivery Qty';
+        }
+        field(1020; "Measuring Unit"; Text[3])
+        {
+            Caption = 'Measuring Unit';
+        }
+        field(1021; "Order Response No."; Text[35])
+        {
+            Caption = 'Order Response No.';
+        }
+        field(1022; "Customer Item No."; Text[35])
+        {
+            Caption = 'Customer Item No.';
+        }
+        field(1023; "GLN Distributive Channel"; Text[13])
+        {
+            Caption = 'GLN Distributive Channel';
+        }
+        field(1024; "Additional Partner ID Vendor"; Text[35])
+        {
+            Caption = 'Additional Partner ID Vendor';
+        }
+        field(1025; "GLN Branch"; Text[13])
+        {
+            Caption = 'GLN Branch';
+        }
+        field(1026; "GLN Carrier"; Text[13])
+        {
+            Caption = 'GLN Carrier';
+        }
+        field(1027; "Purchasing Dept. Code"; Text[35])
+        {
+            Caption = 'Purchasing Dept. Code';
+        }
+        field(1028; EPC; Text[24])
+        {
+        }
+        field(1029; EK; Text[15])
+        {
+        }
+        field(5407700; "Manual Archived"; Boolean)
+        {
+            Caption = 'Manual Archived';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407701; "Item No. (internal)"; Code[20])
+        {
+            Caption = 'Item No. (internal)';
+            Description = 'BEDAV CZ 12.02.16';
+            TableRelation = Item;
+        }
+        field(5407702; "Variant Code (internal)"; Code[10])
+        {
+            Caption = 'Variant Code (internal)';
+            Description = 'BEDAV CZ 12.02.16';
+            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+        }
+        field(5407703; "EDI Partner Code"; Code[10])
+        {
+            Caption = 'EDI Partner Code';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407704; "Purchase Order No. (int.)"; Code[20])
+        {
+            Caption = 'Purchase Order No. (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            //This property is currently not supported
+            //TestTableRelation = false;
+            ValidateTableRelation = false;
+        }
+        field(5407705; "Purchase Order Line No. (int.)"; Integer)
+        {
+            Caption = 'Purchase Order Line No. (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407706; "Whse. Rcpt. No. (int.)"; Code[20])
+        {
+            Caption = 'Wareneingangsnr. (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407707; "Whse. Rcpt. Line No. (int.)"; Integer)
+        {
+            Caption = 'Whse. Rcpt. Line No. (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407708; "Check Purchase Order"; Boolean)
+        {
+            Caption = 'Check Purchase Order';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407709; "Delivery Receipt No. (int.)"; Code[35])
+        {
+            Caption = 'Delivery Receipt No. (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407710; "Vendor No. (int.)"; Code[20])
+        {
+            Caption = 'Vendor No. (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407711; "Vendor Order No. (int.)"; Code[35])
+        {
+            Caption = 'Vendor Order No. (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407712; "Location Name (int.)"; Text[80])
+        {
+            CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code (internal)")));
+            Caption = 'Location Name (int.)';
+            Description = 'BEDAV CZ 12.02.16';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5407713; "Purchase Price (int.)"; Decimal)
+        {
+            Description = 'BEDAV CZ 12.02.16';
+        }
+        field(5407714; "VERPAC Line No."; Integer)
+        {
+            Caption = 'VERPAC Line No.';
+            Description = 'BEDAV CZ 22.04.16';
+        }
+        field(5407715; "Origin EAN"; Text[13])
+        {
+            Caption = 'Origin EAN';
+            Description = 'BEDAV CZ 02.05.16';
+        }
+        field(5407716; "Ignore Line"; Boolean)
+        {
+            Caption = 'Ignore Line';
+            Description = 'BEDAV CZ 02.05.16';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Document No.", "Line No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "EAN (internal)")
+        {
+        }
+        key(Key3; "Document No.", "Vendor Order No.")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        RecRef_LTR: RecordRef;
+    begin
+        RecRef_LTR.GetTable(Rec);
+        EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
+
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"IN DESADV Line", "Document No.", "Line No.");
+    end;
+}
+

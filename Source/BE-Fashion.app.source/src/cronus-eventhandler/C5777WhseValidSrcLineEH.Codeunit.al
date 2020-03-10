@@ -1,0 +1,18 @@
+codeunit 5232636 "C5777_WhseValidSrcLine_EH" 
+{
+
+    trigger OnRun()
+    begin
+    end;
+	
+	[EventSubscriber(ObjectType::Codeunit, 5777, 'OnBeforeVerifyFieldNotChanged', '', false, false)]
+    local procedure OnBeforeVerifyFieldNotChanged_FN(NewRecRef: RecordRef; OldRecRef: RecordRef; FieldNumber: Integer; var IsHandled: Boolean)
+    var
+        PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
+    begin
+        // beterna SKe 27.01.2020
+		// Skip verification
+		PurchaseLineFunctions_LC.SkipQtyVerification(NewRecRef, OldRecRef, FieldNumber, IsHandled);
+    end;
+
+}

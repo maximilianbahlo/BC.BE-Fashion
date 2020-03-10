@@ -1,0 +1,50 @@
+pageextension 5407715 "Item Registers Ext" extends "Item Registers"
+{
+    actions
+    {
+        addlast(reporting)
+        {
+            group("&Reports")
+            {
+                Caption = '&Reports';
+                Image = Register;
+                action("Item Register - Quantity")
+                {
+                    Caption = 'Item Register - Quantity';
+                    Image = ItemRegisters;
+                    Promoted = true;
+                    PromotedCategory = "Report";
+
+                    trigger OnAction()
+                    var
+                        ItemRegister_LT: Record "Item Register";
+                    begin
+                        // BSF 26.01.2015 ...
+                        ItemRegister_LT := Rec;
+                        ItemRegister_LT.SetRecFilter();
+                        Report.Run(Report::"Item Register - Quantity", true, true, ItemRegister_LT);
+                        // ... BSF 26.01.2015
+                    end;
+                }
+                action("Item Register - Value")
+                {
+                    Caption = 'Item Register - Value';
+                    Image = JobRegisters;
+                    Promoted = true;
+                    PromotedCategory = "Report";
+
+                    trigger OnAction()
+                    var
+                        ItemRegister_LT: Record "Item Register";
+                    begin
+                        // BSF 26.01.2015 ...
+                        ItemRegister_LT := Rec;
+                        ItemRegister_LT.SetRecFilter();
+                        Report.Run(Report::"Item Register - Value", true, true, ItemRegister_LT);
+                        // ... BSF 26.01.2015
+                    end;
+                }
+            }
+        }
+    }
+}

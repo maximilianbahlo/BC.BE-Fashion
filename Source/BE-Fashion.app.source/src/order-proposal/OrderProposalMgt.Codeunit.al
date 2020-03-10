@@ -1,0 +1,633 @@
+codeunit 5232710 "Order Proposal Mgt."
+{
+    // BEDAV USC 14.10.14 Korrektur in Fkt. BuildBuffer vorgenommen
+    // beterna MTH 17.08.18 KBS
+    // beterna MTH 10.09.18 Umstellung auf Basismengen
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    var
+        CalculateOrderProposalLbl: Label 'Calculate order proposal...\Item:   #1######################\Quantity: #2######################';
+        SalesOrderQuantityLbl: Label 'Sales Order Quantity';
+        OutstandingQtyPurchOrderLbl: Label 'Outstanding Qty. Purch.-Order';
+        OutstandingQtyProductionOrderLbl: Label 'Outstanding Qty. Production Order';
+        OutstandingQtyAdviceLbl: Label 'Outstanding Qty. Advice';
+        InventoryLbl: Label 'Inventory';
+        AllItemsInSalesOrdersLbl: Label 'All Items in Sales Orders';
+        CreateReplenishmentDocumentsQst: Label 'Do you want to create the replenishment documents for the order proposal %1?', Comment = '%1';
+        OrderProposalHasNoLinesErr: Label 'The order proposal by %1 has no lines.', Comment = '%1';
+        NoRowsSelectedForOrderProposalErr: Label 'No rows were selected for order proposal %1 to create replenishment documents.', Comment = '%1';
+        CreateOrdersLbl: Label 'Create Orders...\#1###############################';
+
+    [Scope('OnPrem')]
+    procedure CreateReplenishmentDoc(var OrderProposalHeader_PT: Record "Order Proposal Header")
+    var
+        OrderProposalLine_LT: Record "Order Proposal Line";
+    begin
+        with OrderProposalHeader_PT do begin
+            TestField("No.");
+            TestField("Replenishment Date");
+            if not Confirm(CreateReplenishmentDocumentsQst, true, "No.") then
+                Error('');
+            if not (Status in [Status::Open, Status::Ordered]) then
+                TestField(Status, Status::Open);
+            OrderProposalLine_LT.SetRange("Order Proposal No.", "No.");
+            if OrderProposalLine_LT.IsEmpty() then
+                Error(OrderProposalHasNoLinesErr, "No.");
+            OrderProposalLine_LT.SetCurrentKey("Create Replenishment", "Replenishment Created");
+            OrderProposalLine_LT.SetRange("Create Replenishment", true);
+            OrderProposalLine_LT.SetRange("Replenishment Created", false);
+            if OrderProposalLine_LT.IsEmpty() then
+                Error(NoRowsSelectedForOrderProposalErr, "No.");
+            CreatePurchOrders(OrderProposalHeader_PT);
+            if Status <> Status::Ordered then begin
+                Status := Status::Ordered;
+                Modify();
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePurchOrders(OrderProposalHeader_PT: Record "Order Proposal Header")
+    var
+        OrderProposalLine_LT: Record "Order Proposal Line";
+        OrderProposalLine2_LT: Record "Order Proposal Line";
+        PurchHeader_LT: Record "Purchase Header";
+        LineNo_L: Integer;
+        Window_L: Dialog;
+        i: Integer;
+    begin
+        if GuiAllowed() then
+            Window_L.Open(CreateOrdersLbl);
+        with OrderProposalLine_LT do begin
+            Clear(PurchHeader_LT);
+            SetCurrentKey("Vendor No.", "Create Replenishment", "Replenishment Created");
+            SetRange("Order Proposal No.", OrderProposalHeader_PT."No.");
+            SetRange("Create Replenishment", true);
+            SetRange("Replenishment Created", false);
+            if FindSet() then
+                repeat
+                    if not Sum then begin
+                        TestField("Vendor No.");
+                        if GuiAllowed() then
+                            if PurchHeader_LT."Buy-from Vendor No." <> "Vendor No." then
+                                Window_L.Update(1, "Vendor No." + ' ' + "Vendor Name");
+                        GetPurchOrderHeader(OrderProposalLine_LT, PurchHeader_LT, LineNo_L, OrderProposalHeader_PT."Replenishment Date");
+                        CreatePurchOrderLine(OrderProposalLine_LT, PurchHeader_LT, LineNo_L);
+                        OrderProposalLine2_LT := OrderProposalLine_LT;
+                        OrderProposalLine2_LT."Replenishment Created" := true;
+                        OrderProposalLine2_LT."Replenishment No." := PurchHeader_LT."No.";
+                        OrderProposalLine2_LT.Modify();
+                        i += 1;
+                        if (i mod 10) = 0 then
+                            Commit();
+                    end;
+                until Next() = 0;
+        end;
+        if GuiAllowed() then
+            Window_L.Close();
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetPurchOrderHeader(OrderProposalLine_PT: Record "Order Proposal Line"; var PurchHeader_PT: Record "Purchase Header"; var LineNo_P: Integer; ReplenDate_P: Date)
+    var
+        PurchaseLine_LT: Record "Purchase Line";
+        ProvidingSetup_LT: Record "Providing Setup";
+    begin
+        if PurchHeader_PT."Buy-from Vendor No." = OrderProposalLine_PT."Vendor No." then
+            exit;
+        PurchHeader_PT.SetCurrentKey("Buy-from Vendor No.", "Order Proposal No.");
+        PurchHeader_PT.SetRange("Buy-from Vendor No.", OrderProposalLine_PT."Vendor No.");
+        PurchHeader_PT.SetRange("Order Proposal No.", OrderProposalLine_PT."Order Proposal No.");
+        PurchHeader_PT.SetRange(Status, PurchHeader_PT.Status::Open);
+        // beterna MTH 17.08.18...
+        PurchHeader_PT.SetRange("Location Code", OrderProposalLine_PT."Location Code");
+        if OrderProposalLine_PT."Component Line" then begin
+            ProvidingSetup_LT.Get();
+            ProvidingSetup_LT.TestField("Purch. Component Order Type");
+
+            PurchHeader_PT.SetRange("Order Type (variable)", ProvidingSetup_LT."Purch. Component Order Type");
+        end;
+        // ...beterna MTH 17.08.18
+        if not PurchHeader_PT.FindFirst() then begin
+            CreatePurchOrderHeader(OrderProposalLine_PT, PurchHeader_PT, ReplenDate_P);
+            LineNo_P := 0;
+        end else begin
+            PurchaseLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
+            PurchaseLine_LT.SetRange("Document No.", PurchHeader_PT."No.");
+            if PurchaseLine_LT.FindLast() then
+                LineNo_P := PurchaseLine_LT."Line No."
+            else
+                LineNo_P := 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePurchOrderHeader(OrderProposalLine_PT: Record "Order Proposal Line"; var PurchHeader_PT: Record "Purchase Header"; ReplenDate_P: Date)
+    var
+        ProvidingSetup_LT: Record "Providing Setup";
+    begin
+        Clear(PurchHeader_PT);
+        PurchHeader_PT.Init();
+        PurchHeader_PT."Document Type" := PurchHeader_PT."Document Type"::Order;
+        PurchHeader_PT."No." := '';
+        PurchHeader_PT.Insert(true);
+        PurchHeader_PT.Validate("Expected Receipt Date", ReplenDate_P);
+        PurchHeader_PT.Validate("Buy-from Vendor No.", OrderProposalLine_PT."Vendor No.");
+        PurchHeader_PT."Order Proposal No." := OrderProposalLine_PT."Order Proposal No.";
+        // beterna MTH 17.08.18...
+        PurchHeader_PT.Validate("Location Code", OrderProposalLine_PT."Location Code");
+        if OrderProposalLine_PT."Component Line" then begin
+            ProvidingSetup_LT.Get();
+            ProvidingSetup_LT.TestField("Purch. Component Order Type");
+
+            PurchHeader_PT.Validate("Order Type (variable)", ProvidingSetup_LT."Purch. Component Order Type");
+        end;
+        // ...beterna MTH 17.08.18
+        PurchHeader_PT.Modify(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePurchOrderLine(OrderProposalLine_PT: Record "Order Proposal Line"; PurchHeader_PT: Record "Purchase Header"; var LineNo_P: Integer)
+    var
+        PurchaseLine_LT: Record "Purchase Line";
+    begin
+        LineNo_P += 10000;
+        PurchaseLine_LT.Init();
+        PurchaseLine_LT."Document Type" := PurchHeader_PT."Document Type";
+        PurchaseLine_LT."Document No." := PurchHeader_PT."No.";
+        PurchaseLine_LT."Line No." := LineNo_P;
+        PurchaseLine_LT."Buy-from Vendor No." := OrderProposalLine_PT."Vendor No.";
+        PurchaseLine_LT.Insert(true);
+        PurchaseLine_LT.Validate(Type, PurchaseLine_LT.Type::Item);
+        PurchaseLine_LT.Validate("No.", OrderProposalLine_PT."Item No.");
+        PurchaseLine_LT.Validate("Variant Code", OrderProposalLine_PT."Variant Code");
+        PurchaseLine_LT.Validate("Location Code", OrderProposalLine_PT."Location Code");
+        PurchaseLine_LT.Validate(Quantity, OrderProposalLine_PT."Replenishment Qty.");
+        PurchaseLine_LT.Modify(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateOrderProposal(var OrderProposalHeader_PT: Record "Order Proposal Header")
+    var
+        OrderProposalLine_LT: Record "Order Proposal Line";
+        OrderProposalLine_LTT: Record "Order Proposal Line" temporary;
+        SumItem_LTT: Record Item temporary;
+        LineNo_L: Integer;
+        Window_L: Dialog;
+        i: Integer;
+        SumLineNo_L: Integer;
+    begin
+        with OrderProposalHeader_PT do begin
+            TestField("No.");
+            TestField("Sales Orders until Ship.-Date");
+            TestField("Purch.-Orders until Rcpt.-Date");
+            OrderProposalLine_LT.SetRange("Order Proposal No.", "No.");
+            if OrderProposalLine_LT.IsEmpty() then
+                Status := Status::New;
+            TestField(Status, Status::New);
+
+            if GuiAllowed() then begin
+                Window_L.Open(CalculateOrderProposalLbl);
+                Window_L.Update(1, AllItemsInSalesOrdersLbl);
+                Window_L.Update(2, SalesOrderQuantityLbl + ', ' + InventoryLbl);
+            end;
+            BuildBuffer(OrderProposalHeader_PT, OrderProposalLine_LTT);
+
+            Window_L.Update(2, OutstandingQtyPurchOrderLbl + ', ' + OutstandingQtyProductionOrderLbl + ', ' + OutstandingQtyAdviceLbl);
+            OrderProposalLine_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Size Sequence", "Location Code");
+            if OrderProposalLine_LTT.FindSet() then
+                repeat
+                    if GuiAllowed() then begin
+                        i += 1;
+                        if (i mod 50) = 0 then
+                            Window_L.Update(1, OrderProposalLine_LTT."Item No." + ' ' +
+                                              OrderProposalLine_LTT.Colour + ' ' +
+                                              OrderProposalLine_LTT.Size);
+                    end;
+                    OrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)" := GetPurchOrderQty(OrderProposalLine_LTT, "Purch.-Orders until Rcpt.-Date");
+                    OrderProposalLine_LTT."Outs. Qty. Advice (Base)" := GetAdviceQty(OrderProposalLine_LTT, "Purch.-Orders until Rcpt.-Date");
+                    OrderProposalLine_LTT."Outs. Qty. To Provide (Base)" := GetPurchCompQty(OrderProposalLine_LTT, "Purch.-Comp. until Provi.-Date");   // beterna MTH 17.08.18
+                    OrderProposalLine_LTT."Balance (Base)" := OrderProposalLine_LTT."Outs. Qty. Sales Order (Base)"
+                                                     - OrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)"
+                                                     - OrderProposalLine_LTT."Outs. Qty. Advice (Base)";
+                    if OrderProposalLine_LTT."Inventory Quantity" > 0 then
+                        OrderProposalLine_LTT."Balance (Base)" -= OrderProposalLine_LTT."Inventory Quantity";
+                    // beterna MTH 17.08.18...
+                    if OrderProposalLine_LTT."Outs. Qty. To Provide (Base)" > 0 then
+                        OrderProposalLine_LTT."Balance (Base)" += OrderProposalLine_LTT."Outs. Qty. To Provide (Base)";    //Addieren!
+                                                                                                                           // ...beterna MTH 17.08.18
+                    if OrderProposalLine_LTT."Balance (Base)" < 0 then
+                        OrderProposalLine_LTT."Balance (Base)" := 0;
+
+                    // beterna MTH 10.09.18...
+                    OrderProposalLine_LTT.TestField("Qty. per Unit of Measure");
+                    OrderProposalLine_LTT.Balance := Round(OrderProposalLine_LTT."Balance (Base)" / OrderProposalLine_LTT."Qty. per Unit of Measure", 0.00001);
+                    // ...beterna MTH 10.09.18
+
+                    // beterna MTH 17.08.18
+                    if (OrderProposalLine_LTT."Inventory Quantity" <> 0) or
+                       (OrderProposalLine_LTT."Outs. Qty. Sales Order (Base)" <> 0) or
+                       (OrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)" <> 0) or
+                       (OrderProposalLine_LTT."Outs. Qty. To Provide (Base)" <> 0) or 
+                       (OrderProposalLine_LTT."Outs. Qty. Advice (Base)" <> 0)
+                    then begin
+                        if "Build Sum Lines" then
+                            SumLineNo_L := WriteSumLine(OrderProposalLine_LTT, SumItem_LTT, LineNo_L);
+                        LineNo_L += 10000;
+                        OrderProposalLine_LT.Init();
+                        OrderProposalLine_LT.TransferFields(OrderProposalLine_LTT);
+                        OrderProposalLine_LT."Order Proposal No." := "No.";
+                        OrderProposalLine_LT."Line No." := LineNo_L;
+                        if "Build Sum Lines" then begin
+                            OrderProposalLine_LT.Indention := 1;
+                            OrderProposalLine_LT."Sum Line No." := SumLineNo_L;
+                        end;
+                        // beterna MTH 10.09.18...
+                        if OrderProposalLine_LT.Balance > 0 then begin
+                            OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_LT.Balance;
+                            // IF OrderProposalLine_LT."Balance (Base)" > 0 THEN BEGIN
+                            //   OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_LT."Balance (Base)";
+                            // ...beterna MTH 10.09.18
+                            if OrderProposalLine_LT."Vendor No." <> '' then
+                                OrderProposalLine_LT."Create Replenishment" := true;
+                        end;
+                        OrderProposalLine_LT.Insert();
+                    end;
+                until OrderProposalLine_LTT.Next() = 0;
+
+            Status := Status::Open;
+            Modify(true);
+        end;
+        if GuiAllowed() then
+            Window_L.Close();
+    end;
+
+    [Scope('OnPrem')]
+    procedure WriteSumLine(OrderProposalLine_PT: Record "Order Proposal Line"; var SumItem_PTT: Record Item temporary; var LineNo_P: Integer) Return: Decimal
+    var
+        OrderProposalLine_LT: Record "Order Proposal Line";
+    begin
+        SumItem_PTT.Reset();
+        SumItem_PTT.SetRange("No.", OrderProposalLine_PT."Item No.");
+        if SumItem_PTT.IsEmpty() then begin
+            LineNo_P += 10000;
+
+            OrderProposalLine_LT.Init();
+            OrderProposalLine_LT."Order Proposal No." := OrderProposalLine_PT."Order Proposal No.";
+            OrderProposalLine_LT."Line No." := LineNo_P;
+            OrderProposalLine_LT."Vendor No." := OrderProposalLine_PT."Vendor No.";
+            OrderProposalLine_LT."Vendor Name" := OrderProposalLine_PT."Vendor Name";
+            OrderProposalLine_LT."Item No." := OrderProposalLine_PT."Item No.";
+            OrderProposalLine_LT."Item No. 2" := OrderProposalLine_PT."Item No. 2";
+            // beterna MTH 10.09.18...
+            OrderProposalLine_LT."Purch. Unit of Measure" := OrderProposalLine_PT."Purch. Unit of Measure";
+            OrderProposalLine_LT."Qty. per Unit of Measure" := OrderProposalLine_PT."Qty. per Unit of Measure";
+            // ...beterna MTH 10.09.18
+            OrderProposalLine_LT.Description := OrderProposalLine_PT.Description;
+            OrderProposalLine_LT."Description 2" := OrderProposalLine_PT."Description 2";
+            OrderProposalLine_LT."Item Category Code" := OrderProposalLine_PT."Item Category Code";
+            OrderProposalLine_LT.Sum := true;
+
+            //beterna MTH 17.08.18...
+            OrderProposalLine_LT."Component Line" := OrderProposalLine_PT."Component Line";
+            OrderProposalLine_LT."Inventory Quantity" := OrderProposalLine_PT."Inventory Quantity";
+            OrderProposalLine_LT."Outs. Qty. Sales Order (Base)" := OrderProposalLine_PT."Outs. Qty. Sales Order (Base)";
+            OrderProposalLine_LT."Outs. Qty. Purch. Order (Base)" := OrderProposalLine_PT."Outs. Qty. Purch. Order (Base)";
+            OrderProposalLine_LT."Outs. Qty. Advice (Base)" := OrderProposalLine_PT."Outs. Qty. Advice (Base)";
+            OrderProposalLine_LT."Outs. Qty. To Provide (Base)" := OrderProposalLine_PT."Outs. Qty. To Provide (Base)";
+            OrderProposalLine_LT."Balance (Base)" := OrderProposalLine_PT."Balance (Base)";
+            OrderProposalLine_LT.Balance := OrderProposalLine_PT.Balance;   // beterna MTH 10.09.18
+            if OrderProposalLine_PT.Balance > 0 then
+                OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_PT.Balance;
+            //...beterna MTH 17.08.18
+            OrderProposalLine_LT.Insert();
+
+            SumItem_PTT.Init();
+            SumItem_PTT."No." := OrderProposalLine_PT."Item No.";
+            SumItem_PTT."Maximum Inventory" := LineNo_P;
+            SumItem_PTT.Insert();
+
+            Return := LineNo_P;
+        end else begin
+            SumItem_PTT.FindFirst();
+            Return := SumItem_PTT."Maximum Inventory"; // Zeilennr. der Summenzeile
+
+            //beterna MTH 17.08.18...
+            OrderProposalLine_LT.Get(OrderProposalLine_PT."Order Proposal No.", SumItem_PTT."Maximum Inventory");
+            OrderProposalLine_LT."Inventory Quantity" += OrderProposalLine_PT."Inventory Quantity";
+            OrderProposalLine_LT."Outs. Qty. Sales Order (Base)" += OrderProposalLine_PT."Outs. Qty. Sales Order (Base)";
+            OrderProposalLine_LT."Outs. Qty. Purch. Order (Base)" += OrderProposalLine_PT."Outs. Qty. Purch. Order (Base)";
+            OrderProposalLine_LT."Outs. Qty. Advice (Base)" += OrderProposalLine_PT."Outs. Qty. Advice (Base)";
+            OrderProposalLine_LT."Outs. Qty. To Provide (Base)" += OrderProposalLine_PT."Outs. Qty. To Provide (Base)";
+            OrderProposalLine_LT."Balance (Base)" += OrderProposalLine_PT."Balance (Base)";
+            OrderProposalLine_LT.Balance += OrderProposalLine_PT.Balance;   // beterna MTH 10.09.18
+            if OrderProposalLine_PT.Balance > 0 then
+                OrderProposalLine_LT."Replenishment Qty." += OrderProposalLine_PT.Balance;
+            OrderProposalLine_LT.Modify();
+            //...beterna MTH 17.08.18
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure BuildBuffer(OrderProposalHeader_PT: Record "Order Proposal Header"; var OrderProposalLine_PTT: Record "Order Proposal Line" temporary)
+    var
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        ProvidingSetup_LT: Record "Providing Setup";
+        UnitofMeasureManagement_LC: Codeunit "Unit of Measure Management";
+        SalesLineOrdProp_LQ: Query "Sales Line OrdProp";
+        InventoryPerLocation_LQ: Query "Inventory per Location";
+        LineNo_L: Integer;
+    begin
+        if OrderProposalHeader_PT."Type of Calculation" in [OrderProposalHeader_PT."Type of Calculation"::Model, OrderProposalHeader_PT."Type of Calculation"::"Model and Component"] then begin    // beterna MTH 17.08.18
+            with OrderProposalHeader_PT do begin
+                if "Sales Orders until Ship.-Date" <> 0D then
+                    SalesLineOrdProp_LQ.SetFilter(ShipmenDateFilter, '..%1', "Sales Orders until Ship.-Date");
+                if "Location Filter" <> '' then
+                    SalesLineOrdProp_LQ.SetFilter(LocationFilter, "Location Filter");
+                if "Order Season Filter" <> '' then
+                    SalesLineOrdProp_LQ.SetFilter(OrderSaesonFilter, "Order Season Filter");
+                if "Item Category Filter" <> '' then
+                    SalesLineOrdProp_LQ.SetFilter(ItemCategoryFilter, "Item Category Filter");
+                if "Item No. Filter" <> '' then
+                    SalesLineOrdProp_LQ.SetFilter(NoFilter, "Item No. Filter");
+                if "Item No. 2 Filter" <> '' then
+                    SalesLineOrdProp_LQ.SetFilter(No2Filter, "Item No. 2 Filter");
+                if "Vendor Filter" <> '' then
+                    SalesLineOrdProp_LQ.SetFilter(VendorNoFilter, "Vendor Filter");
+            end;
+
+            SalesLineOrdProp_LQ.Open();
+            while SalesLineOrdProp_LQ.Read() do
+                with OrderProposalLine_PTT do begin
+                    // beterna MTH 10.09.18...
+                    Item_LT.Get(SalesLineOrdProp_LQ.No);
+                    Item_LT.TestField("Purch. Unit of Measure");
+                    // ...beterna MTH 10.09.18
+
+                    LineNo_L += 10000;
+                    Init();
+                    "Order Proposal No." := OrderProposalHeader_PT."No.";
+                    "Line No." := LineNo_L;
+                    "Location Code" := SalesLineOrdProp_LQ.Location_Code;
+                    "Item No." := SalesLineOrdProp_LQ.No;
+                    "Variant Code" := SalesLineOrdProp_LQ.Variant_Code;
+                    Description := SalesLineOrdProp_LQ.Description;
+                    "Description 2" := SalesLineOrdProp_LQ.Description_2;
+                    "Item No. 2" := SalesLineOrdProp_LQ.No_2;
+                    "Size Run" := SalesLineOrdProp_LQ.Size_Run;
+                    "Size Sequence" := SalesLineOrdProp_LQ.Size_Sequence;
+                    Size := SalesLineOrdProp_LQ.Size;
+                    Colour := SalesLineOrdProp_LQ.Colour;
+                    "Colour Description" := SalesLineOrdProp_LQ.Colour_Description;
+                    "Vendor No." := SalesLineOrdProp_LQ.Vendor_No;
+                    "Vendor Name" := SalesLineOrdProp_LQ.VendorName;
+                    "Item Category Code" := SalesLineOrdProp_LQ.Item_Category_Code;
+                    // beterna MTH 10.09.18...
+                    "Purch. Unit of Measure" := Item_LT."Purch. Unit of Measure";
+                    "Qty. per Unit of Measure" := UnitofMeasureManagement_LC.GetQtyPerUnitOfMeasure(Item_LT, "Purch. Unit of Measure");
+                    // ...beterna MTH 10.09.18
+                    "Outs. Qty. Sales Order (Base)" := SalesLineOrdProp_LQ.SumOutstandingQuantitySales;
+                    // beterna MTH 17.08.18...
+                    Item_LT.Get(OrderProposalLine_PTT."Item No.");
+                    "Component Line" := Item_LT.Ingredient;
+                    // ...beterna MTH 17.08.18
+
+                    Clear(InventoryPerLocation_LQ);
+                    InventoryPerLocation_LQ.SetRange(ItemNo_Filter, OrderProposalLine_PTT."Item No.");
+                    InventoryPerLocation_LQ.SetRange(Variant_Filter, OrderProposalLine_PTT."Variant Code");
+                    InventoryPerLocation_LQ.SetRange(Location_Filter, OrderProposalLine_PTT."Location Code");
+                    InventoryPerLocation_LQ.Open();
+                    InventoryPerLocation_LQ.Read();
+
+                    "Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
+                    Insert();
+            end;
+            SalesLineOrdProp_LQ.Close();
+            // beterna MTH 17.08.18...
+        end;
+        if OrderProposalHeader_PT."Type of Calculation" in [OrderProposalHeader_PT."Type of Calculation"::Component, OrderProposalHeader_PT."Type of Calculation"::"Model and Component"] then begin
+            OrderProposalHeader_PT.TestField("Purch.-Comp. until Provi.-Date");
+
+            ProvidingSetup_LT.Get();
+            ProvidingSetup_LT.TestField("Prod. Component Location Code");
+
+            Item_LT.Reset();
+            Item_LT.SetRange(Ingredient, true);
+            if OrderProposalHeader_PT."Item Category Filter" <> '' then
+                Item_LT.SetFilter("Item Category Code", OrderProposalHeader_PT."Item Category Filter");
+            if OrderProposalHeader_PT."Item No. Filter" <> '' then
+                Item_LT.SetFilter("No.", OrderProposalHeader_PT."Item No. Filter");
+            if OrderProposalHeader_PT."Item No. 2 Filter" <> '' then
+                Item_LT.SetFilter("No. 2", OrderProposalHeader_PT."Item No. 2 Filter");
+            if OrderProposalHeader_PT."Vendor Filter" <> '' then
+                Item_LT.SetFilter("Vendor No.", OrderProposalHeader_PT."Vendor Filter");
+            if Item_LT.FindSet(false, false) then
+                repeat
+                    Item_LT.TestField("Purch. Unit of Measure");    // beterna MTH 10.09.18
+
+                    ItemVariant_LT.Reset();
+                    ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
+                    if ItemVariant_LT.FindSet() then
+                        repeat
+                            OrderProposalLine_PTT.Reset();
+                            OrderProposalLine_PTT.SetRange("Order Proposal No.", OrderProposalHeader_PT."No.");
+                            OrderProposalLine_PTT.SetRange("Item No.", ItemVariant_LT."Item No.");
+                            OrderProposalLine_PTT.SetRange("Variant Code", ItemVariant_LT.Code);
+                            OrderProposalLine_PTT.SetRange("Location Code", ProvidingSetup_LT."Prod. Component Location Code");
+                            if OrderProposalLine_PTT.IsEmpty() then
+                                with OrderProposalLine_PTT do begin
+                                    Reset();
+
+                                    LineNo_L += 10000;
+                                    Init();
+                                    "Order Proposal No." := OrderProposalHeader_PT."No.";
+                                    "Line No." := LineNo_L;
+                                    "Location Code" := ProvidingSetup_LT."Prod. Component Location Code";
+                                    "Item No." := ItemVariant_LT."Item No.";
+                                    "Variant Code" := ItemVariant_LT.Code;
+                                    Description := Item_LT.Description;
+                                    "Description 2" := Item_LT."Description 2";
+                                    "Item No. 2" := Item_LT."No. 2";
+                                    "Size Run" := ItemVariant_LT."Size Run";
+                                    "Size Sequence" := ItemVariant_LT."Sequence Size";
+                                    Size := ItemVariant_LT.Size;
+                                    Colour := ItemVariant_LT.Colour;
+                                    ItemVariant_LT.CalcFields("Colour Description");
+                                    "Colour Description" := ItemVariant_LT."Colour Description";
+                                    "Vendor No." := Item_LT."Vendor No.";
+                                    Item_LT.CalcFields("Vendor Name");
+                                    "Vendor Name" := Item_LT."Vendor Name";
+                                    "Item Category Code" := Item_LT."Item Category Code";
+                                    // beterna MTH 10.09.18...
+                                    "Purch. Unit of Measure" := Item_LT."Purch. Unit of Measure";
+                                    "Qty. per Unit of Measure" := UnitofMeasureManagement_LC.GetQtyPerUnitOfMeasure(Item_LT, "Purch. Unit of Measure");
+                                    // ...beterna MTH 10.09.18
+                                    "Outs. Qty. Sales Order (Base)" := 0;
+                                    "Component Line" := Item_LT.Ingredient;
+
+                                    Clear(InventoryPerLocation_LQ);
+                                    InventoryPerLocation_LQ.SetRange(ItemNo_Filter, OrderProposalLine_PTT."Item No.");
+                                    InventoryPerLocation_LQ.SetRange(Variant_Filter, OrderProposalLine_PTT."Variant Code");
+                                    InventoryPerLocation_LQ.SetRange(Location_Filter, OrderProposalLine_PTT."Location Code");
+                                    InventoryPerLocation_LQ.Open();
+                                    InventoryPerLocation_LQ.Read();
+
+                                    "Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
+                                    Insert();
+                                end;
+                        until ItemVariant_LT.Next() = 0;
+                until Item_LT.Next() = 0;
+        end;
+        // ...beterna MTH 17.08.18
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetPurchOrderQty(OrderProposalLine_PT: Record "Order Proposal Line"; ToDate_P: Date): Decimal
+    var
+        PurchaseLine_LT: Record "Purchase Line";
+    begin
+        SetFilter39(PurchaseLine_LT, OrderProposalLine_PT, ToDate_P);
+        PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
+        exit(PurchaseLine_LT."Outstanding Qty. (Base)");
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetAdviceQty(OrderProposalLine_PT: Record "Order Proposal Line"; ToDate_P: Date): Decimal
+    var
+        AdviceLine_LT: Record "Advice Line";
+    begin
+        SetFilter5079407(AdviceLine_LT, OrderProposalLine_PT, ToDate_P);
+        AdviceLine_LT.CalcSums("Outstanding Quantity (Base)");    // beterna MTH 10.09.18 Basismenge
+        exit(AdviceLine_LT."Outstanding Quantity (Base)");        // beterna MTH 10.09.18 Basismenge
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetPurchCompQty(OrderProposalLine_PT: Record "Order Proposal Line"; ToDate_P: Date): Decimal
+    var
+        PurchaseComponentLine_LT: Record "Purchase Component Line";
+    begin
+        // beterna MTH 17.08.18
+        PurchaseComponentLine_LT.Reset();
+        PurchaseComponentLine_LT.SetCurrentKey("Item No.", "Variant Code", "Providing Date");
+        PurchaseComponentLine_LT.SetRange("Document Type", PurchaseComponentLine_LT."Document Type"::Order);
+        PurchaseComponentLine_LT.SetRange("Item No.", OrderProposalLine_PT."Item No.");
+        PurchaseComponentLine_LT.SetRange("Variant Code", OrderProposalLine_PT."Variant Code");
+        PurchaseComponentLine_LT.SetRange("Component Location Code", OrderProposalLine_PT."Location Code");
+        PurchaseComponentLine_LT.SetRange("Providing Date", 0D, ToDate_P);
+        PurchaseComponentLine_LT.CalcSums("Outstanding Quantity (Base)");
+        exit(PurchaseComponentLine_LT."Outstanding Quantity (Base)");
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetFilter37(var SalesLine_PT: Record "Sales Line"; OrderProposalLine_PT: Record "Order Proposal Line"; ToDate_P: Date)
+    begin
+        SalesLine_PT.Reset();
+        SalesLine_PT.SetCurrentKey("No.", "Variant Code", "Location Code", "Shipment Date", Type);
+        SalesLine_PT.SetRange("Document Type", SalesLine_PT."Document Type"::Order);
+        SalesLine_PT.SetRange(Type, SalesLine_PT.Type::Item);
+        SalesLine_PT.SetRange("No.", OrderProposalLine_PT."Item No.");
+        SalesLine_PT.SetRange("Variant Code", OrderProposalLine_PT."Variant Code");
+        SalesLine_PT.SetRange("Location Code", OrderProposalLine_PT."Location Code");
+        SalesLine_PT.SetRange("Shipment Date", 0D, ToDate_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetFilter39(var PurchaseLine_PT: Record "Purchase Line"; OrderProposalLine_PT: Record "Order Proposal Line"; ToDate_P: Date)
+    begin
+        PurchaseLine_PT.Reset();
+        PurchaseLine_PT.SetCurrentKey("No.", "Variant Code", "Location Code", "Expected Receipt Date", "Document Type", Type, Colour, Size, "Size Run");
+        PurchaseLine_PT.SetRange("Document Type", PurchaseLine_PT."Document Type"::Order);
+        PurchaseLine_PT.SetRange(Type, PurchaseLine_PT.Type::Item);
+        PurchaseLine_PT.SetRange("No.", OrderProposalLine_PT."Item No.");
+        PurchaseLine_PT.SetRange("Variant Code", OrderProposalLine_PT."Variant Code");
+        PurchaseLine_PT.SetRange("Location Code", OrderProposalLine_PT."Location Code");
+        PurchaseLine_PT.SetRange("Expected Receipt Date", 0D, ToDate_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetFilter5079407(var AdviceLine_PT: Record "Advice Line"; OrderProposalLine_PT: Record "Order Proposal Line"; ToDate_P: Date)
+    begin
+        AdviceLine_PT.Reset();
+        AdviceLine_PT.SetCurrentKey("Item No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size);
+        AdviceLine_PT.SetRange("Item No.", OrderProposalLine_PT."Item No.");
+        AdviceLine_PT.SetRange(Colour, OrderProposalLine_PT.Colour);
+        AdviceLine_PT.SetRange("Size Run", OrderProposalLine_PT."Size Run");
+        AdviceLine_PT.SetRange(Size, OrderProposalLine_PT.Size);
+        AdviceLine_PT.SetRange("Location Code", OrderProposalLine_PT."Location Code");
+        AdviceLine_PT.SetRange("Expected Receipt Date", 0D, ToDate_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowOrders(OrderProposalHeader_PT: Record "Order Proposal Header")
+    var
+        PurchHeader_LT: Record "Purchase Header";
+    begin
+        PurchHeader_LT.SetCurrentKey("Order Proposal No.");
+        PurchHeader_LT.SetRange("Order Proposal No.", OrderProposalHeader_PT."No.");
+        Page.RunModal(Page::"Purchase Order List", PurchHeader_LT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowSalesOrderLines(OrderProposalLine_PT: Record "Order Proposal Line")
+    var
+        SalesLine_LT: Record "Sales Line";
+        OrderProposalHeader_LT: Record "Order Proposal Header";
+        SalesOrders_LF: Page "Sales Orders";
+    begin
+        OrderProposalHeader_LT.Get(OrderProposalLine_PT."Order Proposal No.");
+        SetFilter37(SalesLine_LT, OrderProposalLine_PT, OrderProposalHeader_LT."Sales Orders until Ship.-Date");
+        SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
+        if OrderProposalHeader_LT."Order Season Filter" <> '' then
+            SalesLine_LT.SetFilter("Order Season", OrderProposalHeader_LT."Order Season Filter");
+        SalesOrders_LF.SetTableView(SalesLine_LT);
+        SalesOrders_LF.RunModal();
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowPurchOrderLines(OrderProposalLine_PT: Record "Order Proposal Line")
+    var
+        OrderProposalHeader_LT: Record "Order Proposal Header";
+        PurchLine_LT: Record "Purchase Line";
+        PurchaseOrders_LF: Page "Purchase Orders";
+    begin
+        OrderProposalHeader_LT.Get(OrderProposalLine_PT."Order Proposal No.");
+        SetFilter39(PurchLine_LT, OrderProposalLine_PT, OrderProposalHeader_LT."Purch.-Orders until Rcpt.-Date");
+        PurchLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
+        Clear(PurchaseOrders_LF);
+        PurchaseOrders_LF.SetTableView(PurchLine_LT);
+        PurchaseOrders_LF.RunModal();
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowAdviceLines(OrderProposalLine_PT: Record "Order Proposal Line")
+    var
+        OrderProposalHeader_LT: Record "Order Proposal Header";
+        AdviceLine_LT: Record "Advice Line";
+        AdviceLine_LF: Page "Advice Lines";
+    begin
+        OrderProposalHeader_LT.Get(OrderProposalLine_PT."Order Proposal No.");
+        SetFilter5079407(AdviceLine_LT, OrderProposalLine_PT, OrderProposalHeader_LT."Purch.-Orders until Rcpt.-Date");
+        AdviceLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
+        Clear(AdviceLine_LF);
+        AdviceLine_LF.SetTableView(AdviceLine_LT);
+        AdviceLine_LF.RunModal();
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteLines(var OrderProposalLine_PT: Record "Order Proposal Line")
+    var
+        OrderProposalLine_LT: Record "Order Proposal Line";
+    begin
+        if OrderProposalLine_PT.FindSet() then
+            repeat
+                OrderProposalLine_LT := OrderProposalLine_PT;
+                OrderProposalLine_LT.Delete(true);
+            until OrderProposalLine_PT.Next() = 0;
+    end;
+}
+

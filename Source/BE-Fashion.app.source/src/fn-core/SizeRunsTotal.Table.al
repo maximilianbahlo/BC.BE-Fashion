@@ -1,0 +1,81 @@
+table 5079205 "Size Runs Total"
+{
+    // BEDAV USC 11.06.13 Felder 6..7 angelegt
+
+    Caption = 'Size Runs Total';
+    DataCaptionFields = "Code";
+    LookupPageID = "Size Run List";
+
+    fields
+    {
+        field(1; "Code"; Code[10])
+        {
+            Caption = 'Code';
+            NotBlank = true;
+        }
+        field(2; Description; Text[30])
+        {
+            Caption = 'Description';
+        }
+        field(4; "No. of Sizes"; Integer)
+        {
+            CalcFormula = Count ("Sizes Assigned" WHERE("Size Run" = FIELD(Code)));
+            Caption = 'No. of Sizes';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5; "Size Run Group"; Code[10])
+        {
+            Caption = 'Size Run Group';
+            TableRelation = "Size Run Group";
+
+            trigger OnValidate()
+            var
+                SizeRunGroup_LT: Record "Size Run Group";
+                SizesAssignedTemp_LTT: Record "Sizes Assigned" temporary;
+            begin
+                if "Size Run Group" <> '' then begin
+                    SizeRunGroup_LT.Get("Size Run Group");
+                    SizeRunGroup_LT.CreateSizesAssignedComp(SizesAssignedTemp_LTT, Code);
+                    SizeRunGroup_LT.CheckSizeRunGroup(SizeRunGroup_LT, SizesAssignedTemp_LTT);
+                end;
+            end;
+        }
+        field(6; "Short Description"; Text[30])
+        {
+            Caption = 'Short Description';
+            Description = 'BEDAV USC 11.06.13';
+        }
+        field(7; "Size Run Group Sequence"; Integer)
+        {
+            Caption = 'Size Run Group Sequence';
+            Description = 'BEDAV USC 11.06.13';
+            MinValue = 0;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Size Run Group", "Size Run Group Sequence")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        SizesAssigned_LT: Record "Sizes Assigned";
+    begin
+        SizesAssigned_LT.Reset();
+        SizesAssigned_LT.SetRange("Size Run", Code);
+        SizesAssigned_LT.DeleteAll(true);
+    end;
+}
+

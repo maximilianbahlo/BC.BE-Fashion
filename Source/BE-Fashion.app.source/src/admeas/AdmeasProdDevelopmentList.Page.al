@@ -1,0 +1,69 @@
+page 5138694 "Admeas. Prod. Development List"
+{
+    // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
+    // beterna FD 21.06.17  - #859 Primärschlüssel
+
+    Caption = 'Admeas. Prod. Development List';
+    CardPageID = "Admeas. Prod. Development";
+    Editable = false;
+    PageType = List;
+    SourceTable = "Admeas. Prod. Development";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field("No."; "No.")
+                {
+                }
+                field("Item No."; "Item No.")
+                {
+                }
+                field("Size Run"; "Size Run")
+                {
+                }
+                field(Description; Description)
+                {
+                }
+                field("Admeasurement Scale No."; "Admeasurement Scale No.")
+                {
+                }
+                field("Gradin Size Run"; "Gradin Size Run")
+                {
+                }
+                field("Gradin Reference Size"; "Gradin Reference Size")
+                {
+                }
+                field(Status; Status)
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            part(Control5079200; "Attachment Preview Part")
+            {
+                SubPageLink = "Source Table" = CONST(5138689),
+                              "Source Field 1" = FIELD("Item No."),
+                              "Source Field 2" = FIELD("Size Run"),
+                              "Show on Card" = CONST(true);
+                SubPageView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+            }
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

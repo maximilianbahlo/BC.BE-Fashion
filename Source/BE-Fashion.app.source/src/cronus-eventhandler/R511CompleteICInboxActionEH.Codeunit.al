@@ -1,0 +1,19 @@
+codeunit 5407879 R_511_CompleteICInboxAction_EH
+{
+    // beterna SKe 05.07.2019 - erstellt.
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Report, 511, 'OnBeforeHandledInboxTransactionInsert', '', false, false)]
+    local procedure OnBeforeHandledInboxTransactionInsert_FN(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
+    var
+        CompleteICInboxAFunctions_LC: Codeunit "Complete IC Inbox A. Functions";
+    begin
+        // beterna SKe 05.07.2019
+        CompleteICInboxAFunctions_LC.ProcessICInboxTransaction(InboxTransaction);
+    end;
+}
+

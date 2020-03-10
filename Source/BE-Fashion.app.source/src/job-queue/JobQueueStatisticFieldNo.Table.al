@@ -1,0 +1,30 @@
+table 5079232 "Job Queue Statistic Field No."
+{
+    Caption = 'Job Queue Statistic';
+
+    fields
+    {
+        field(1; "Queue Code"; Code[10])
+        {
+        }
+        field(2; "Field No."; Integer)
+        {
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Queue Code")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Field No.")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

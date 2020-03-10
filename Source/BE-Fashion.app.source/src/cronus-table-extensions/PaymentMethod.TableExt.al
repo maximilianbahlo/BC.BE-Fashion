@@ -1,0 +1,36 @@
+tableextension 5407867 "Payment Method Ext" extends "Payment Method"
+{
+    // Fashion SAL,WHS
+    // 
+    // BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
+    // BEDAV FL 01.04.16 - Feld 5079201 "COD Bank Account"   --> Verwendung im Modul SAL --> Druck Paketetlabel mit Nachnahme
+    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+    // beterna KWE 14.08.2019 - OnDelete() in COD5407648 ausgelagert
+
+    fields
+    {
+        field(5079200; "Is COD"; Boolean)
+        {
+            Caption = 'COD';
+            Description = 'FN WHS';
+
+            trigger OnValidate()
+            begin
+                if not "Is COD" then
+                    "COD Bank Account" := '';
+            end;
+        }
+        field(5079201; "COD Bank Account"; Code[20])
+        {
+            Caption = 'COD Bank Account';
+            Description = 'FN SAL, beterna USC 13.03.2018 Code10 => Code20';
+            TableRelation = "Bank Account"."No.";
+
+            trigger OnValidate()
+            begin
+                if "COD Bank Account" <> '' then
+                    "Is COD" := true;
+            end;
+        }
+    }
+}

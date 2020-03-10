@@ -1,0 +1,113 @@
+report 5407804 "Transfer Allocation"
+{
+    // beterna CLI 13.11.17 Objekt aus Schortmann-DB (ID=50000) übernommen und angepasst
+    DefaultLayout = RDLC;
+    RDLCLayout = 'layout/TransferAllocation.rdlc';
+
+    Caption = 'Transfer Allocation';
+    PreviewMode = PrintLayout;
+
+    dataset
+    {
+        dataitem("Integer"; "Integer")
+        {
+            DataItemTableView = SORTING(Number);
+            MaxIteration = 1;
+            column(Companyname_Integer; CompanyName())
+            {
+            }
+            column(ReportName_G; TransferAllocLbl)
+            {
+            }
+        }
+        dataitem("Replenishment Header"; "Replenishment Header")
+        {
+            DataItemTableView = SORTING("No.");
+            RequestFilterFields = "No.";
+            column(No_ReplenishmentHeader; "Replenishment Header"."No.")
+            {
+            }
+            dataitem("Replenishment Line"; "Replenishment Line")
+            {
+                DataItemLink = "Document No." = FIELD("No.");
+                DataItemTableView = SORTING("Document No.", "Line No.");
+                column(ReplenishmentfromLocation_ReplenishmentLine; "Replenishment Line"."Replenishment from Location")
+                {
+                }
+                column(ReplenishmentfromLocationName_ReplenishmentLine; FromLocation_GT.Name)
+                {
+                }
+                column(LocationCode_ReplenishmentLine; "Replenishment Line"."Location Code")
+                {
+                }
+                column(LocationCodeName_ReplenishmentLine; ToLocation_GT.Name)
+                {
+                }
+                column(ItemCategoryCode_Item; Item_GT."Item Category Code")
+                {
+                }
+                column(ItemNo_ReplenishmentLine; "Replenishment Line"."Item No.")
+                {
+                }
+                column(ItemDescription_ReplenishmentLine; "Replenishment Line"."Item Description")
+                {
+                }
+                column(Colour_ReplenishmentLine; "Replenishment Line".Colour)
+                {
+                }
+                column(SizeRun_ReplenishmentLine; "Replenishment Line"."Size Run")
+                {
+                }
+                column(Size_ReplenishmentLine; "Replenishment Line".Size)
+                {
+                }
+                column(Quantity_ReplenishmentLine; "Replenishment Line".Quantity)
+                {
+                }
+
+                trigger OnAfterGetRecord()
+                begin
+                    FromLocation_GT.Get("Replenishment from Location");
+                    ToLocation_GT.Get("Location Code");
+                    Item_GT.Get("Item No.");
+                end;
+            }
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+        Page_CaptionLbl = 'Page';
+        Of_CaptionLbl = 'of';
+        LocationCode_CaptionLbl = 'Location';
+        ReplenishmentLocation_CaptionLbl = 'Replenishment Location';
+        DocumentNo_CaptionLbl = 'Doc. No.';
+        ItemCategory_CaptionLbl = 'Item Cat.';
+        ItemNo_CaptionLbl = 'Item No.';
+        Description_CaptionLbl = 'Description';
+        Colour_CaptionLbl = 'Colour';
+        SizeRun_CaptionLbl = 'Size Run';
+        Size_CaptionLbl = 'Size';
+        QtyToReplenish_CaptionLbl = 'Qty. to#replenish';
+        Total_CaptionLbl = 'Total';
+    }
+
+    var
+        FromLocation_GT: Record Location;
+        ToLocation_GT: Record Location;
+        Item_GT: Record Item;
+        TransferAllocLbl: Label 'Transfer Allocation';
+}
+

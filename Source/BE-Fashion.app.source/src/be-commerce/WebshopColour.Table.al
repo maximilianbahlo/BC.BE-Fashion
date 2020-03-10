@@ -1,0 +1,49 @@
+table 5407569 "Webshop Colour"
+{
+    // BE.Commerce
+    // 
+    // beterna USC 03.07.17 LookupPageID und DrillDownPageID ergänzt (#948)
+
+    Caption = 'Webshop Colour';
+    DrillDownPageID = "Webshop Colours";
+    LookupPageID = "Webshop Colours";
+
+    fields
+    {
+        field(1; "Code"; Code[10])
+        {
+            Caption = 'Code';
+            NotBlank = true;
+        }
+        field(2; Description; Text[50])
+        {
+            CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407569),
+                                                                 Code = FIELD(Code),
+                                                                 "Line Type" = CONST("Table ID")));
+            Caption = 'Description';
+            Description = 'Flow';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Renaming is not allowed.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+}
+

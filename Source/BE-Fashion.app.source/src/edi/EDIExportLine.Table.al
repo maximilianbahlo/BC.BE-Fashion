@@ -1,0 +1,172 @@
+table 5407712 "EDI Export Line"
+{
+    Caption = 'EDI Export Line';
+
+    fields
+    {
+        field(1; "Document No."; Code[20])
+        {
+            Caption = 'Document No.';
+        }
+        field(2; "Line No."; Integer)
+        {
+            Caption = 'Line No.';
+        }
+        field(20; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            TableRelation = Item;
+        }
+        field(21; "Variant Code"; Code[10])
+        {
+            Caption = 'Variant Code';
+            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+        }
+        field(22; "Vendor Item No."; Code[35])
+        {
+            Caption = 'Vendor Item No.';
+            TableRelation = Item."No. 2" WHERE("No." = FIELD("Item No."));
+        }
+        field(23; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run Code';
+            TableRelation = IF ("Item No." = FILTER(<> '')) "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            ELSE
+            IF ("Item No." = FILTER('')) "Size Runs Total";
+        }
+        field(24; Size; Code[10])
+        {
+            Caption = 'Size';
+            TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+        }
+        field(26; Colour; Code[35])
+        {
+            Caption = 'Colour Code';
+            TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(27; "Item Description"; Text[50])
+        {
+            CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
+            Caption = 'Item Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(28; "Colour Description"; Text[30])
+        {
+            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+                                                                                "Colour Code" = FIELD(Colour)));
+            Caption = 'Colour Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(29; "EDI Partner Code"; Code[10])
+        {
+            Caption = 'EDI Partner Code';
+            TableRelation = "EDI Partner";
+        }
+        field(30; EAN; Code[20])
+        {
+            Caption = 'EAN';
+            TableRelation = EAN.Code WHERE("Item No." = FIELD("Item No."),
+                                            "Variant Code" = FIELD("Variant Code"));
+        }
+        field(31; Brand; Code[10])
+        {
+            CalcFormula = Lookup (Item.Brand WHERE("No." = FIELD("Item No.")));
+            Caption = 'Brand';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(40; "Realized Gross Sales Price"; Decimal)
+        {
+            Caption = 'Realized Gross Sales Amount';
+        }
+        field(41; Quantity; Decimal)
+        {
+            Caption = 'Quantity';
+            DecimalPlaces = 0 : 5;
+        }
+        field(42; "Posting Date"; Date)
+        {
+            Caption = 'Posting Date';
+        }
+        field(50; "Location Code"; Code[10])
+        {
+            Caption = 'Location Code';
+            TableRelation = Location;
+        }
+        field(51; "Location Name"; Text[50])
+        {
+            CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
+            Caption = 'Location Name';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(100; "Source Entry No."; Integer)
+        {
+            Caption = 'OUT SLSRPT Entry No.';
+        }
+        field(101; "Source Type"; Integer)
+        {
+        }
+        field(102; "Source Subtype"; Integer)
+        {
+        }
+        field(103; "Source No."; Code[20])
+        {
+        }
+        field(104; "Source Line No."; Integer)
+        {
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Document No.", "Line No.")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        EDIExportEntry_LT: Record "EDI Export Entry";
+    begin
+        if "Source Type" = Database::"EDI Export Entry" then begin
+            EDIExportEntry_LT.Get("Source Entry No.");
+            EDIExportEntry_LT."EDI Export Document Created" := false;
+            EDIExportEntry_LT."EDI Export Document No." := '';
+            EDIExportEntry_LT.Modify();
+        end;
+    end;
+
+    trigger OnModify()
+    begin
+        TestExportDocumentCreated();
+    end;
+
+    trigger OnRename()
+    begin
+        Error('Verboten.');
+    end;
+
+    var
+        EDIExportHeader_GT: Record "EDI Export Header";
+
+    local procedure GetHeader()
+    begin
+        if EDIExportHeader_GT."No." <> "Document No." then
+            EDIExportHeader_GT.Get("Document No.");
+    end;
+
+    local procedure TestExportDocumentCreated()
+    begin
+        GetHeader();
+        EDIExportHeader_GT.TestField("EDI Export Entry Created", false);
+    end;
+}
+

@@ -1,0 +1,1735 @@
+report 5079321 "Return Order FN"
+{
+    // HB      TB  23.07.14 Bericht 6641 kopiert und angepasst
+    // FN      TB  12.08.14 Artikelbild wird jetzt aus Fashion-Dokumenten geholt
+    // BEDAV   HW  09.09.16 Picture auskommentiert
+    // beterna CLI 13.11.17 - Druck Lieferantenartikelnr. wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist
+    //                      - wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist wird keine Farbbeschreibung gedruckt
+    //                      - Druck Reklamationsgrundbeschreibung
+    // beterna ROP 14.06.18 #1141, Anp. Purchase Header - OnAfterGetRecord()
+    DefaultLayout = RDLC;
+    RDLCLayout = 'layout/ReturnOrderFN.rdlc';
+
+    Caption = 'Return Order';
+    PreviewMode = PrintLayout;
+
+    dataset
+    {
+        dataitem("Purchase Header"; "Purchase Header")
+        {
+            DataItemTableView = SORTING("Document Type", "No.") WHERE("Document Type" = CONST("Return Order"));
+            RequestFilterFields = "No.", "Buy-from Vendor No.", "No. Printed";
+            RequestFilterHeading = 'Purchase Return Order';
+            column(No_PurchHdr; "No.")
+            {
+            }
+            dataitem(CopyLoop; "Integer")
+            {
+                DataItemTableView = SORTING(Number);
+                column(Number_CopyLoop; Number)
+                {
+                }
+                dataitem(SendHeaderFields; "Integer")
+                {
+                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    column(ReturnOrderCopyText; StrSubstNo(ReturnOrderLbl, CopyText))
+                    {
+                    }
+                    column(CompanyAddr1; CompanyAddr[1])
+                    {
+                    }
+                    column(CompanyAddr2; CompanyAddr[2])
+                    {
+                    }
+                    column(CompanyAddr3; CompanyAddr[3])
+                    {
+                    }
+                    column(CompanyAddr4; CompanyAddr[4])
+                    {
+                    }
+                    column(CompanyInfoPhoneNo; CompanyInfo."Phone No.")
+                    {
+                    }
+                    column(CompanyInfoHomePage; CompanyInfo."Home Page")
+                    {
+                    }
+                    column(CompanyInfoEmail; CompanyInfo."E-Mail")
+                    {
+                    }
+                    column(CompanyInfoVATRegNo; CompanyInfo."VAT Registration No.")
+                    {
+                    }
+                    column(CompanyInfoGiroNo; CompanyInfo."Giro No.")
+                    {
+                    }
+                    column(CompanyInfoBankName; CompanyInfo."Bank Name")
+                    {
+                    }
+                    column(CompanyInfoBankAccountNo; CompanyInfo."Bank Account No.")
+                    {
+                    }
+                    column(DocumentDate_PurchHdr; Format("Purchase Header"."Document Date", 0, 4))
+                    {
+                    }
+                    column(VATNoText; VATNoText)
+                    {
+                    }
+                    column(VATRegNo_PurchHdr; "Purchase Header"."VAT Registration No.")
+                    {
+                    }
+                    column(PurchaserText; PurchaserText)
+                    {
+                    }
+                    column(SalesPurchPersonName; SalesPurchPerson.Name)
+                    {
+                    }
+                    column(ReferenceText; ReferenceText)
+                    {
+                    }
+                    column(yourReference_PurchHdr; "Purchase Header"."Your Reference")
+                    {
+                    }
+                    column(CompanyAddr5; CompanyAddr[5])
+                    {
+                    }
+                    column(CompanyAddr6; CompanyAddr[6])
+                    {
+                    }
+                    column(BuyfromVendNo_PurchHdr; "Purchase Header"."Buy-from Vendor No.")
+                    {
+                    }
+                    column(BuyFromAddr1; BuyFromAddr[1])
+                    {
+                    }
+                    column(BuyFromAddr2; BuyFromAddr[2])
+                    {
+                    }
+                    column(BuyFromAddr3; BuyFromAddr[3])
+                    {
+                    }
+                    column(BuyFromAddr4; BuyFromAddr[4])
+                    {
+                    }
+                    column(BuyFromAddr5; BuyFromAddr[5])
+                    {
+                    }
+                    column(BuyFromAddr6; BuyFromAddr[6])
+                    {
+                    }
+                    column(BuyFromAddr7; BuyFromAddr[7])
+                    {
+                    }
+                    column(BuyFromAddr8; BuyFromAddr[8])
+                    {
+                    }
+                    column(PageCaption; StrSubstNo(PageLbl, ''))
+                    {
+                    }
+                    column(PhoneNoCaption; PhoneNoCaptionLbl)
+                    {
+                    }
+                    column(VATRegNoCaption; VATRegNoCaptionLbl)
+                    {
+                    }
+                    column(GiroNoCaption; GiroNoCaptionLbl)
+                    {
+                    }
+                    column(BankNameCaption; BankNameCaptionLbl)
+                    {
+                    }
+                    column(BankAccNoCaption; BankAccNoCaptionLbl)
+                    {
+                    }
+                    column(ReturnOrderNoCaption; ReturnOrderNoCaptionLbl)
+                    {
+                    }
+                    column(DocumentDateCaption; DocumentDateCaptionLbl)
+                    {
+                    }
+                    column(EmailCaption; EmailCaptionLbl)
+                    {
+                    }
+                    column(HomePageCaption; HomePageCaptionLbl)
+                    {
+                    }
+                    column(BuyfromVendNo_PurchHdrCaption; "Purchase Header".FieldCaption("Buy-from Vendor No."))
+                    {
+                    }
+                    column(Picture_CompanyInfo; CompanyInfo.Picture)
+                    {
+                    }
+                }
+                dataitem(DimensionLoop1; "Integer")
+                {
+                    DataItemLinkReference = "Purchase Header";
+                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    column(DimText; DimText)
+                    {
+                    }
+                    column(DimensionLoop1Number; Number)
+                    {
+                    }
+                    column(HdrDimsCaption; HdrDimsCaptionLbl)
+                    {
+                    }
+
+                    trigger OnAfterGetRecord()
+                    begin
+                        if Number = 1 then begin
+                            if not DimSetEntry1.FindSet() then
+                                CurrReport.Break();
+                        end else
+                            if not Continue then
+                                CurrReport.Break();
+
+                        Clear(DimText);
+                        Continue := false;
+                        repeat
+                            OldDimText := DimText;
+                            if DimText = '' then
+                                DimText := StrSubstNo('%1 %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
+                            else
+                                DimText :=
+                                  StrSubstNo(
+                                    '%1, %2 %3', DimText,
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                            if StrLen(DimText) > MaxStrLen(OldDimText) then begin
+                                DimText := OldDimText;
+                                Continue := true;
+                                exit;
+                            end;
+                        until DimSetEntry1.Next() = 0;
+                    end;
+
+                    trigger OnPreDataItem()
+                    begin
+                        if not ShowInternalInfo then
+                            CurrReport.Break();
+                    end;
+                }
+                dataitem("Purch. Comment Line"; "Purch. Comment Line")
+                {
+                    DataItemLink = "Document Type" = FIELD("Document Type"), "No." = FIELD("No.");
+                    DataItemLinkReference = "Purchase Header";
+                    DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.") WHERE("Document Line No." = CONST(0));
+                    column(LineNo_PurchCommentLine; "Line No.")
+                    {
+                    }
+                    column(Comment_PurchCommentLine; Comment)
+                    {
+                    }
+                }
+                dataitem("Purchase Line"; "Purchase Line")
+                {
+                    DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
+                    DataItemLinkReference = "Purchase Header";
+                    DataItemTableView = SORTING("Document Type", "Document No.", "Line No.");
+
+                    trigger OnPreDataItem()
+                    begin
+                        CurrReport.Break();
+                    end;
+                }
+                dataitem(RoundLoop; "Integer")
+                {
+                    DataItemTableView = SORTING(Number);
+                    column(TypeInt; TypeInt)
+                    {
+                    }
+                    column(LineAmt_PurchLine; PurchLine."Line Amount")
+                    {
+                        AutoFormatExpression = "Purchase Line"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(Description_PurchLine; "Purchase Line".Description)
+                    {
+                    }
+                    column(Description_PurchLineCaption; "Purchase Line".FieldCaption(Description))
+                    {
+                    }
+                    column(No_PurchLine; ReportItemNo_G)
+                    {
+                    }
+                    column(No_PurchLineCaption; "Purchase Line".FieldCaption("No."))
+                    {
+                    }
+                    column(Quantity_PurchLine; "Purchase Line".Quantity)
+                    {
+                    }
+                    column(Quantity_PurchLineCaption; "Purchase Line".FieldCaption(Quantity))
+                    {
+                    }
+                    column(UnitofMeasure_PurchLine; "Purchase Line"."Unit of Measure")
+                    {
+                    }
+                    column(UnitofMeasure_PurchLineCaption; "Purchase Line".FieldCaption("Unit of Measure"))
+                    {
+                    }
+                    column(DirectUnitCost_PurchLine; "Purchase Line"."Direct Unit Cost")
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 2;
+                    }
+                    column(DirectUnitCostCaption; DirectUnitCostCaptionLbl)
+                    {
+                    }
+                    column(LineDiscount_PurchLine; "Purchase Line"."Line Discount %")
+                    {
+                    }
+                    column(DiscPercentCaption; DiscPercentCaptionLbl)
+                    {
+                    }
+                    column(AllowInvDisc_PurchLine; "Purchase Line"."Allow Invoice Disc.")
+                    {
+                    }
+                    column(VATIdentifier_PurchLine; "Purchase Line"."VAT Identifier")
+                    {
+                    }
+                    column(VATIdentifier_PurchLineCaption; "Purchase Line".FieldCaption("VAT Identifier"))
+                    {
+                    }
+                    column(AllInvDiscYesNo_PurchLine; Format("Purchase Line"."Allow Invoice Disc."))
+                    {
+                    }
+                    column(PurchLineInvDiscountAmt; -PurchLine."Inv. Discount Amount")
+                    {
+                        AutoFormatExpression = "Purchase Line"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(PurchLineLnAmtInvDiscAmt; PurchLine."Line Amount" - PurchLine."Inv. Discount Amount")
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(TotalInclVATText; TotalInclVATText)
+                    {
+                    }
+                    column(TotalSubTotal; TotalSubTotal)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(TotalInvoiceDiscountAmount; TotalInvoiceDiscountAmount)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(TotalAmount; TotalAmount)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    {
+                    }
+                    column(VATAmt; VATAmount)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(PurchLnLnAmtInvDiscAmtVATAmt; PurchLine."Line Amount" - PurchLine."Inv. Discount Amount" + VATAmount)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(TotalExclVATText; TotalExclVATText)
+                    {
+                    }
+                    column(VATDiscountAmt; -VATDiscountAmount)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(VATBaseDisc_PurchHdr; "Purchase Header"."VAT Base Discount %")
+                    {
+                    }
+                    column(VATBaseAmt; VATBaseAmount)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(TotalAmtInclVAT; TotalAmountInclVAT)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(AllowInvDisc_PurchLineCaption; "Purchase Line".FieldCaption("Allow Invoice Disc."))
+                    {
+                    }
+                    column(AllowInvoiceDiscCaption; AllowInvoiceDiscCaptionLbl)
+                    {
+                    }
+                    column(AmtCaption; AmtCaptionLbl)
+                    {
+                    }
+                    column(PurchLineInvDiscAmtCaption; PurchLineInvDiscAmtCaptionLbl)
+                    {
+                    }
+                    column(SubtotalCaption; SubtotalCaptionLbl)
+                    {
+                    }
+                    column(VATDiscAmtCaption; VATDiscAmtCaptionLbl)
+                    {
+                    }
+                    column(TotalText; TotalText)
+                    {
+                    }
+                    column(PricesIncVAT_PurchHdr; "Purchase Header"."Prices Including VAT")
+                    {
+                    }
+                    column(SizeRun_PurchaseLineCaption; SrLbl)
+                    {
+                    }
+                    column(SizeRun_PurchaseLine; "Purchase Line"."Size Run")
+                    {
+                    }
+                    column(Size_PurchaseLineCaption; SizeLbl)
+                    {
+                    }
+                    column(Size_PurchaseLine; "Purchase Line".Size)
+                    {
+                    }
+                    column(Colour_PurchaseLineCaption; ColourLbl)
+                    {
+                    }
+                    column(Colour_PurchaseLine; "Purchase Line".Colour)
+                    {
+                    }
+                    column(ColourDescription_PurchaseLine; "Purchase Line"."Colour Description")
+                    {
+                    }
+                    column(Picture_Item; TempBlob_GTT.Blob)
+                    {
+                    }
+                    column(LineNo_PurchaseLine; "Purchase Line"."Line No.")
+                    {
+                    }
+                    column(ReturnReasonDescription_PurchLineCaption; ReturnReasonLbl)
+                    {
+                    }
+                    column(ReturnReasonDescription_PurchLine; ReturnReasonDescription_G)
+                    {
+                    }
+                    dataitem(DimensionLoop2; "Integer")
+                    {
+                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        column(DimText1; DimText)
+                        {
+                        }
+                        column(DimensionLoop2Number; Number)
+                        {
+                        }
+                        column(LineDimsCaption; LineDimsCaptionLbl)
+                        {
+                        }
+
+                        trigger OnAfterGetRecord()
+                        begin
+                            if Number = 1 then begin
+                                if not DimSetEntry2.FindSet() then
+                                    CurrReport.Break();
+                            end else
+                                if not Continue then
+                                    CurrReport.Break();
+
+                            Clear(DimText);
+                            Continue := false;
+                            repeat
+                                OldDimText := DimText;
+                                if DimText = '' then
+                                    DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
+                                else
+                                    DimText :=
+                                      StrSubstNo(
+                                        '%1, %2 %3', DimText,
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                if StrLen(DimText) > MaxStrLen(OldDimText) then begin
+                                    DimText := OldDimText;
+                                    Continue := true;
+                                    exit;
+                                end;
+                            until DimSetEntry2.Next() = 0;
+                        end;
+
+                        trigger OnPreDataItem()
+                        begin
+                            if not ShowInternalInfo then
+                                CurrReport.Break();
+
+                            DimSetEntry2.SetRange("Dimension Set ID", "Purchase Line"."Dimension Set ID");
+                        end;
+                    }
+                    dataitem("Purch. Comment Line 2"; "Purch. Comment Line")
+                    {
+                        DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.");
+                        column(LineNo_PurchCommentLine2; "Line No.")
+                        {
+                        }
+                        column(Comment_PurchCommentLine2; Comment)
+                        {
+                        }
+
+                        trigger OnPreDataItem()
+                        begin
+                            SetRange("Document Type", "Purchase Line"."Document Type");
+                            SetRange("No.", "Purchase Line"."Document No.");
+                            SetRange("Document Line No.", "Purchase Line"."Line No.");
+                        end;
+                    }
+
+                    trigger OnAfterGetRecord()
+                    var
+                        SizesAssigned_LT: Record "Sizes Assigned";
+                        VendorColoursAssigned_LT: Record "Vendor Colours Assigned";
+                        ReturnReason_LT: Record "Return Reason";
+                        // FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                        // RecRef_LTR: RecordRef;
+                    begin
+                        if Number = 1 then
+                            PurchLine.Find('-')
+                        else
+                            PurchLine.Next();
+                        "Purchase Line" := PurchLine;
+
+                        if (PurchLine.Type = PurchLine.Type::"G/L Account") and (not ShowInternalInfo) then
+                            "Purchase Line"."No." := '';
+
+                        TypeInt := "Purchase Line".Type;
+
+                        // FN TB 23.07.14 ...
+                        // Berechnung in OnAftergetRecord vom Purchase Header aus VAT Amount Lines
+                        //TotalSubTotal += "Purchase Line"."Line Amount";
+                        //TotalInvoiceDiscountAmount -= "Purchase Line"."Inv. Discount Amount";
+                        //TotalAmount += "Purchase Line".Amount;
+
+                        //BEDAV HW 09.09.16
+                        /*// FN TB 12.08.14 ...
+                        IF "Purchase Line".Type = "Purchase Line".Type::Item THEN BEGIN
+                          Item_GT.GET("Purchase Line"."No.");
+                          IF PrintItemPicture_G THEN BEGIN
+                            RecRef_LTR.GETTABLE(Item_GT);
+                            IF NOT FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT,RecRef_LTR) THEN BEGIN
+                              Item_GT.CALCFIELDS(Picture);
+                              TempBlob_GTT.Blob := Item_GT.Picture;
+                            END;
+                          END;
+                        END;
+                        */// ... FN TB 12.08.14
+
+                        if SizesAssigned_LT.Get("Purchase Line"."Size Run", "Purchase Line".Size) then
+                            if SizesAssigned_LT."Print Size" <> '' then
+                                "Purchase Line".Size := SizesAssigned_LT."Print Size";
+                        // ... FN TB 23.07.14
+
+                        //FN CLI 13.11.17 ...
+                        if "Purchase Line".Type = "Purchase Line".Type::Item then begin
+                            Item_GT.Get("Purchase Line"."No.");
+
+                            if Vendor_GT."Use Vendor Colours" then
+                                if VendorColoursAssigned_LT.Get("Purchase Line"."No.", "Purchase Line".Colour, "Purchase Header"."Buy-from Vendor No.", "Purchase Line"."Vendor Colour Code") then begin
+                                    "Purchase Line".Colour := VendorColoursAssigned_LT."Vendor Colour Code";
+                                    "Purchase Line"."Colour Description" := '';
+                                end;
+
+                            if Vendor_GT."Use Vendor Colours" then
+                                ReportItemNo_G := Item_GT."Vendor Item No."
+                            else
+                                ReportItemNo_G := GetReportItemNo("Purchase Line"."No.");
+
+                            if ReturnReason_LT.Get("Purchase Line"."Return Reason Code") then
+                                ReturnReasonDescription_G := ReturnReason_LT.Description
+                            else
+                                ReturnReasonDescription_G := '';
+
+                        end;
+                        // ... FN CLI 13.11.17
+
+                    end;
+
+                    trigger OnPostDataItem()
+                    begin
+                        //PurchLine.DELETEALL; FN TB: wird schon vor Zeilenaufbaufunktion gemacht
+                    end;
+
+                    trigger OnPreDataItem()
+                    begin
+                        // FN TB 23.07.14 ...
+                        if PrintMatrix_G then
+                            CurrReport.Break();
+                        // ... FN TB 23.07.14
+
+                        MoreLines := PurchLine.Find('+');
+                        while MoreLines and (PurchLine.Description = '') and (PurchLine."Description 2" = '') and
+                              (PurchLine."No." = '') and (PurchLine.Quantity = 0) and
+                              (PurchLine.Amount = 0)
+                        do
+                            MoreLines := PurchLine.Next(-1) <> 0;
+                        if not MoreLines then
+                            CurrReport.Break();
+                        PurchLine.SetRange("Line No.", 0, PurchLine."Line No.");
+                        SetRange(Number, 1, PurchLine.Count());
+                    end;
+                }
+                dataitem("Print Matrix Loop"; "Integer")
+                {
+                    DataItemTableView = SORTING(Number);
+                    column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
+                    {
+                    }
+                    column(MatrixLine_Type; Format(TempPrintMatrixContainer_GTT.Type, 0, 2))
+                    {
+                    }
+                    column(MatrixLine_NoCaption; TempPrintMatrixContainer_GTT.FieldCaption("No."))
+                    {
+                    }
+                    column(MatrixLine_No; ReportItemNo_G)
+                    {
+                    }
+                    column(MatrixLine_ColourCaption; TempPrintMatrixContainer_GTT.FieldCaption(Colour))
+                    {
+                    }
+                    column(MatrixLine_Colour; TempPrintMatrixContainer_GTT.Colour)
+                    {
+                    }
+                    column(MatrixLine_ColourDescription; TempPrintMatrixContainer_GTT."Colour Description")
+                    {
+                    }
+                    column(MatrixLine_SizeRunCaption; SrLbl)
+                    {
+                    }
+                    column(MatrixLine_SizeRun; TempPrintMatrixContainer_GTT."Size Run")
+                    {
+                    }
+                    column(MatrixLine_UnitPriceCaption; DirectUnitCostCaptionLbl)
+                    {
+                    }
+                    column(MatrixLine_UnitPrice; TempPrintMatrixContainer_GTT.Price)
+                    {
+                    }
+                    column(MatrixLine_LineDiscountCaption; DiscPercentCaptionLbl)
+                    {
+                    }
+                    column(MatrixLine_LineDiscount; TempPrintMatrixContainer_GTT."Line Discount %")
+                    {
+                    }
+                    column(MatrixLine_DescriptionCaption; TempPrintMatrixContainer_GTT.FieldCaption(Description))
+                    {
+                    }
+                    column(MatrixLine_Description; TempPrintMatrixContainer_GTT.Description)
+                    {
+                    }
+                    column(MatrixLine_UnitOfMeasureCaption; UomLbl)
+                    {
+                    }
+                    column(MatrixLine_UnitOfMeasure; TempPrintMatrixContainer_GTT."Unit of Measure")
+                    {
+                    }
+                    column(MatrixLine_QuantityCaption; QuantityLbl)
+                    {
+                    }
+                    column(MatrixLine_SizeCaption; SizeLbl)
+                    {
+                    }
+                    column(MatrixLine_Quantity01; TempPrintMatrixContainer_GTT."Quantity 1")
+                    {
+                    }
+                    column(MatrixLine_Quantity02; TempPrintMatrixContainer_GTT."Quantity 2")
+                    {
+                    }
+                    column(MatrixLine_Quantity03; TempPrintMatrixContainer_GTT."Quantity 3")
+                    {
+                    }
+                    column(MatrixLine_Quantity04; TempPrintMatrixContainer_GTT."Quantity 4")
+                    {
+                    }
+                    column(MatrixLine_Quantity05; TempPrintMatrixContainer_GTT."Quantity 5")
+                    {
+                    }
+                    column(MatrixLine_Quantity06; TempPrintMatrixContainer_GTT."Quantity 6")
+                    {
+                    }
+                    column(MatrixLine_Quantity07; TempPrintMatrixContainer_GTT."Quantity 7")
+                    {
+                    }
+                    column(MatrixLine_Quantity08; TempPrintMatrixContainer_GTT."Quantity 8")
+                    {
+                    }
+                    column(MatrixLine_Quantity09; TempPrintMatrixContainer_GTT."Quantity 9")
+                    {
+                    }
+                    column(MatrixLine_Quantity10; TempPrintMatrixContainer_GTT."Quantity 10")
+                    {
+                    }
+                    column(MatrixLine_Quantity11; TempPrintMatrixContainer_GTT."Quantity 11")
+                    {
+                    }
+                    column(MatrixLine_Quantity12; TempPrintMatrixContainer_GTT."Quantity 12")
+                    {
+                    }
+                    column(MatrixLine_Quantity13; TempPrintMatrixContainer_GTT."Quantity 13")
+                    {
+                    }
+                    column(MatrixLine_Quantity14; TempPrintMatrixContainer_GTT."Quantity 14")
+                    {
+                    }
+                    column(MatrixLine_Quantity15; TempPrintMatrixContainer_GTT."Quantity 15")
+                    {
+                    }
+                    column(MatrixLine_Quantity16; TempPrintMatrixContainer_GTT."Quantity 16")
+                    {
+                    }
+                    column(MatrixLine_Quantity17; TempPrintMatrixContainer_GTT."Quantity 17")
+                    {
+                    }
+                    column(MatrixLine_Quantity18; TempPrintMatrixContainer_GTT."Quantity 18")
+                    {
+                    }
+                    column(MatrixLine_Quantity19; TempPrintMatrixContainer_GTT."Quantity 19")
+                    {
+                    }
+                    column(MatrixLine_Quantity20; TempPrintMatrixContainer_GTT."Quantity 20")
+                    {
+                    }
+                    column(MatrixLine_Quantity21; TempPrintMatrixContainer_GTT."Quantity 21")
+                    {
+                    }
+                    column(MatrixLine_Quantity22; TempPrintMatrixContainer_GTT."Quantity 22")
+                    {
+                    }
+                    column(MatrixLine_Quantity23; TempPrintMatrixContainer_GTT."Quantity 23")
+                    {
+                    }
+                    column(MatrixLine_Quantity24; TempPrintMatrixContainer_GTT."Quantity 24")
+                    {
+                    }
+                    column(MatrixLine_Quantity25; TempPrintMatrixContainer_GTT."Quantity 25")
+                    {
+                    }
+                    column(MatrixLine_Quantity26; TempPrintMatrixContainer_GTT."Quantity 26")
+                    {
+                    }
+                    column(MatrixLine_Quantity27; TempPrintMatrixContainer_GTT."Quantity 27")
+                    {
+                    }
+                    column(MatrixLine_Quantity28; TempPrintMatrixContainer_GTT."Quantity 28")
+                    {
+                    }
+                    column(MatrixLine_Quantity29; TempPrintMatrixContainer_GTT."Quantity 29")
+                    {
+                    }
+                    column(MatrixLine_Quantity30; TempPrintMatrixContainer_GTT."Quantity 30")
+                    {
+                    }
+                    column(MatrixLine_Quantity31; TempPrintMatrixContainer_GTT."Quantity 31")
+                    {
+                    }
+                    column(MatrixLine_Quantity32; TempPrintMatrixContainer_GTT."Quantity 32")
+                    {
+                    }
+                    column(MatrixLine_Quantity33; TempPrintMatrixContainer_GTT."Quantity 33")
+                    {
+                    }
+                    column(MatrixLine_Quantity34; TempPrintMatrixContainer_GTT."Quantity 34")
+                    {
+                    }
+                    column(MatrixLine_Quantity35; TempPrintMatrixContainer_GTT."Quantity 35")
+                    {
+                    }
+                    column(MatrixLine_Quantity36; TempPrintMatrixContainer_GTT."Quantity 36")
+                    {
+                    }
+                    column(MatrixLine_Quantity37; TempPrintMatrixContainer_GTT."Quantity 37")
+                    {
+                    }
+                    column(MatrixLine_Quantity38; TempPrintMatrixContainer_GTT."Quantity 38")
+                    {
+                    }
+                    column(MatrixLine_Quantity39; TempPrintMatrixContainer_GTT."Quantity 39")
+                    {
+                    }
+                    column(MatrixLine_Quantity40; TempPrintMatrixContainer_GTT."Quantity 40")
+                    {
+                    }
+                    column(MatrixLine_Size01; TempPrintMatrixContainer_GTT."Size 1")
+                    {
+                    }
+                    column(MatrixLine_Size02; TempPrintMatrixContainer_GTT."Size 2")
+                    {
+                    }
+                    column(MatrixLine_Size03; TempPrintMatrixContainer_GTT."Size 3")
+                    {
+                    }
+                    column(MatrixLine_Size04; TempPrintMatrixContainer_GTT."Size 4")
+                    {
+                    }
+                    column(MatrixLine_Size05; TempPrintMatrixContainer_GTT."Size 5")
+                    {
+                    }
+                    column(MatrixLine_Size06; TempPrintMatrixContainer_GTT."Size 6")
+                    {
+                    }
+                    column(MatrixLine_Size07; TempPrintMatrixContainer_GTT."Size 7")
+                    {
+                    }
+                    column(MatrixLine_Size08; TempPrintMatrixContainer_GTT."Size 8")
+                    {
+                    }
+                    column(MatrixLine_Size09; TempPrintMatrixContainer_GTT."Size 9")
+                    {
+                    }
+                    column(MatrixLine_Size10; TempPrintMatrixContainer_GTT."Size 10")
+                    {
+                    }
+                    column(MatrixLine_Size11; TempPrintMatrixContainer_GTT."Size 11")
+                    {
+                    }
+                    column(MatrixLine_Size12; TempPrintMatrixContainer_GTT."Size 12")
+                    {
+                    }
+                    column(MatrixLine_Size13; TempPrintMatrixContainer_GTT."Size 13")
+                    {
+                    }
+                    column(MatrixLine_Size14; TempPrintMatrixContainer_GTT."Size 14")
+                    {
+                    }
+                    column(MatrixLine_Size15; TempPrintMatrixContainer_GTT."Size 15")
+                    {
+                    }
+                    column(MatrixLine_Size16; TempPrintMatrixContainer_GTT."Size 16")
+                    {
+                    }
+                    column(MatrixLine_Size17; TempPrintMatrixContainer_GTT."Size 17")
+                    {
+                    }
+                    column(MatrixLine_Size18; TempPrintMatrixContainer_GTT."Size 18")
+                    {
+                    }
+                    column(MatrixLine_Size19; TempPrintMatrixContainer_GTT."Size 19")
+                    {
+                    }
+                    column(MatrixLine_Size20; TempPrintMatrixContainer_GTT."Size 20")
+                    {
+                    }
+                    column(MatrixLine_Size21; TempPrintMatrixContainer_GTT."Size 21")
+                    {
+                    }
+                    column(MatrixLine_Size22; TempPrintMatrixContainer_GTT."Size 22")
+                    {
+                    }
+                    column(MatrixLine_Size23; TempPrintMatrixContainer_GTT."Size 23")
+                    {
+                    }
+                    column(MatrixLine_Size24; TempPrintMatrixContainer_GTT."Size 24")
+                    {
+                    }
+                    column(MatrixLine_Size25; TempPrintMatrixContainer_GTT."Size 25")
+                    {
+                    }
+                    column(MatrixLine_Size26; TempPrintMatrixContainer_GTT."Size 26")
+                    {
+                    }
+                    column(MatrixLine_Size27; TempPrintMatrixContainer_GTT."Size 27")
+                    {
+                    }
+                    column(MatrixLine_Size28; TempPrintMatrixContainer_GTT."Size 28")
+                    {
+                    }
+                    column(MatrixLine_Size29; TempPrintMatrixContainer_GTT."Size 29")
+                    {
+                    }
+                    column(MatrixLine_Size30; TempPrintMatrixContainer_GTT."Size 30")
+                    {
+                    }
+                    column(MatrixLine_Size31; TempPrintMatrixContainer_GTT."Size 31")
+                    {
+                    }
+                    column(MatrixLine_Size32; TempPrintMatrixContainer_GTT."Size 32")
+                    {
+                    }
+                    column(MatrixLine_Size33; TempPrintMatrixContainer_GTT."Size 33")
+                    {
+                    }
+                    column(MatrixLine_Size34; TempPrintMatrixContainer_GTT."Size 34")
+                    {
+                    }
+                    column(MatrixLine_Size35; TempPrintMatrixContainer_GTT."Size 35")
+                    {
+                    }
+                    column(MatrixLine_Size36; TempPrintMatrixContainer_GTT."Size 36")
+                    {
+                    }
+                    column(MatrixLine_Size37; TempPrintMatrixContainer_GTT."Size 37")
+                    {
+                    }
+                    column(MatrixLine_Size38; TempPrintMatrixContainer_GTT."Size 38")
+                    {
+                    }
+                    column(MatrixLine_Size39; TempPrintMatrixContainer_GTT."Size 39")
+                    {
+                    }
+                    column(MatrixLine_Size40; TempPrintMatrixContainer_GTT."Size 40")
+                    {
+                    }
+                    column(MatrixLine_SumCaption; TotalLbl)
+                    {
+                    }
+                    column(MatrixLine_Sum; TempPrintMatrixContainer_GTT.Sum)
+                    {
+                    }
+                    column(MatrixLine_Item_Picture; TempBlob_GTT.Blob)
+                    {
+                    }
+                    column(MatrixLine_LineAmountCaption; AmountLbl)
+                    {
+                    }
+                    column(MatrixLine_LineAmount; TempPrintMatrixContainer_GTT."Line Amount")
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(MatrixLine_PrintNonItemLineCaptions; PrintNonItemLineCaptions_G)
+                    {
+                    }
+                    column(MatrixLine_PrintNonItemDiscountCaption; PrintNonItemDiscountCaption_G)
+                    {
+                    }
+                    column(MatrixLine_PrintSecondMatrixLine; PrintSecondMatrixLine_G)
+                    {
+                    }
+                    column(PrintThirdMatrixLine; PrintThirdMatrixLine_G)
+                    {
+                    }
+                    column(PrintFourthMatrixLine; PrintFourthMatrixLine_G)
+                    {
+                    }
+                    column(MatrixLine_SubtotalCaption; SubtotalCaptionLbl)
+                    {
+                    }
+                    column(MatrixLine_PurchLineInvDiscAmtCaption; PurchLineInvDiscAmtCaptionLbl)
+                    {
+                    }
+                    column(MatrixLine_TotalExclVATText; TotalExclVATText)
+                    {
+                    }
+                    column(MatrixLine_TotalInclVATText; TotalInclVATText)
+                    {
+                    }
+                    column(MatrixLine_VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    {
+                    }
+                    column(MatrixLine_VATDiscountAmountCaption; VATDiscAmtCaptionLbl)
+                    {
+                    }
+                    column(MatrixLine_TotalText; TotalText)
+                    {
+                    }
+                    column(MatrixLine_PricesIncVAT_PurchHdr; "Purchase Header"."Prices Including VAT")
+                    {
+                    }
+                    column(MatrixLine_CurrencyCode; CurrencyCode_G)
+                    {
+                    }
+                    column(MatrixLine_TotalLineAmount; TotalSubTotal)
+                    {
+                    }
+                    column(MatrixLine_TotalInvDiscAmount; TotalInvoiceDiscountAmount)
+                    {
+                    }
+                    column(MatrixLine_VATDiscountAmount; -VATDiscountAmount)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(MatrixLine_VATBaseAmount; VATBaseAmount)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(MatrixLine_VATAmount; VATAmount)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(MatrixLine_TotalAmountInclVAT; TotalAmountInclVAT)
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(MatrixLine_ReturnReasonDescriptionCaption; ReturnReasonLbl)
+                    {
+                    }
+                    column(MatrixLine_ReturnReasonDescription; ReturnReasonDescription_G)
+                    {
+                    }
+                    dataitem("Print Matrix Entry Loop"; "Integer")
+                    {
+                        DataItemTableView = SORTING(Number);
+                        column(MatrixLine_Size_PurchLine; PurchLine.Size)
+                        {
+                        }
+                        dataitem(DimensionLoop3; "Integer")
+                        {
+                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            column(DimText3; DimText)
+                            {
+                            }
+                            column(DimensionLoop3Number; Number)
+                            {
+                            }
+                            column(LineDimsCaption2; LineDimsCaptionLbl)
+                            {
+                            }
+
+                            trigger OnAfterGetRecord()
+                            begin
+                                if Number = 1 then begin
+                                    if not DimSetEntry2.FindSet() then
+                                        CurrReport.Break();
+                                end else
+                                    if not Continue then
+                                        CurrReport.Break();
+
+                                Clear(DimText);
+                                Continue := false;
+                                repeat
+                                    OldDimText := DimText;
+                                    if DimText = '' then
+                                        DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
+                                    else
+                                        DimText :=
+                                          StrSubstNo(
+                                            '%1, %2 %3', DimText,
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                    if StrLen(DimText) > MaxStrLen(OldDimText) then begin
+                                        DimText := OldDimText;
+                                        Continue := true;
+                                        exit;
+                                    end;
+                                until DimSetEntry2.Next() = 0;
+                            end;
+
+                            trigger OnPreDataItem()
+                            begin
+                                if not ShowInternalInfo then
+                                    CurrReport.Break();
+
+                                DimSetEntry2.SetRange("Dimension Set ID", PurchLine."Dimension Set ID");
+                            end;
+                        }
+                        dataitem("Purch. Comment Line 3"; "Purch. Comment Line")
+                        {
+                            DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST("Return Order"));
+                            column(LineNo_PurchCommentLine3; "Line No.")
+                            {
+                            }
+                            column(SizeFromComment; SizeFromComment_G)
+                            {
+                            }
+                            column(Comment_PurchCommentLine3; Comment)
+                            {
+                            }
+
+                            trigger OnAfterGetRecord()
+                            begin
+                                // FN TB 22.07.14 ...
+                                if FirstCommentLine_G then begin
+                                    SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, PurchLine.Size);
+                                    FirstCommentLine_G := false;
+                                end else
+                                    Clear(SizeFromComment_G);
+                                // ... FN TB 22.07.14
+                            end;
+
+                            trigger OnPreDataItem()
+                            begin
+                                // FN TB 22.07.14 ...
+                                SetRange("No.", PurchLine."Document No.");
+                                SetRange("Document Line No.", PurchLine."Line No.");
+
+                                FirstCommentLine_G := true;
+                                // ... FN TB 22.07.14
+                            end;
+                        }
+
+                        trigger OnAfterGetRecord()
+                        begin
+                            // FN TB 22.07.14 ...
+                            if Number = 1 then
+                                TempPrintMatrixContainerEntry_GTT.FindSet()
+                            else
+                                TempPrintMatrixContainerEntry_GTT.Next();
+
+                            PurchLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                              TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
+                            // ... FN TB 22.07.14
+                        end;
+
+                        trigger OnPreDataItem()
+                        begin
+                            // FN TB 22.07.14 ...
+                            TempPrintMatrixContainerEntry_GTT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
+
+                            SetRange(Number, 1, TempPrintMatrixContainerEntry_GTT.Count());
+                            // ... FN TB 22.07.14
+                        end;
+                    }
+
+                    trigger OnAfterGetRecord()
+                    var
+                        VendorColoursAssigned_LT: Record "Vendor Colours Assigned";
+                        ReturnReason_LT: Record "Return Reason";
+                        // FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                        // RecRef_LTR: RecordRef;
+                        LastLineWasItemLine_L: Boolean;
+                    begin
+                        // FN TB 22.07.14 ...
+                        if Number = 1 then begin
+                            TempPrintMatrixContainer_GTT.FindSet();
+                            PrintNonItemLineCaptions_G := not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
+                        end else begin // Nichtartikelzeilen-Überschriften drucken, wenn nach einer Artikelzeile eine Nichtartikelzeile kommt
+                            LastLineWasItemLine_L := TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "];
+                            TempPrintMatrixContainer_GTT.Next();
+                            PrintNonItemLineCaptions_G := LastLineWasItemLine_L and not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
+                        end;
+
+                        // FN TB 12.08.14 ...
+                        if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then
+                            Item_GT.Get(TempPrintMatrixContainer_GTT."No.")
+                            //BEDAV HW 09.09.16...
+                            /*
+                            IF PrintItemPicture_G THEN BEGIN
+                              RecRef_LTR.GETTABLE(Item_GT);
+                              IF NOT FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT,RecRef_LTR) THEN BEGIN
+                                Item_GT.CALCFIELDS(Picture);
+                                TempBlob_GTT.Blob := Item_GT.Picture;
+                              END;
+                            END;
+                            */
+                        else begin
+                            Clear(Item_GT);
+                            PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
+                        end;
+                        // ... FN TB 12.08.14
+
+                        if (TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::"G/L Account") and (not ShowInternalInfo) then
+                            TempPrintMatrixContainer_GTT."No." := '';
+
+                        TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, Vendor_GT."Language Code");
+
+                        PrintSecondMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 13" <> ''); // 12 Größen in einer Zeile
+                        PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 18.06.18
+                        PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 18.06.18
+                                                                                                    // ... FN TB 22.07.14
+
+                        // FN CLI 13.11.17 ...
+                        if Vendor_GT."Use Vendor Colours" then begin
+                            VendorColoursAssigned_LT.Reset();
+                            VendorColoursAssigned_LT.SetRange("Item No.", TempPrintMatrixContainer_GTT."No.");
+                            VendorColoursAssigned_LT.SetRange("Colour Code", TempPrintMatrixContainer_GTT.Colour);
+                            VendorColoursAssigned_LT.SetRange("Vendor No.", "Purchase Header"."Buy-from Vendor No.");
+                            if VendorColoursAssigned_LT.FindFirst() then begin
+                                TempPrintMatrixContainer_GTT.Colour := VendorColoursAssigned_LT."Vendor Colour Code";
+                                TempPrintMatrixContainer_GTT."Colour Description" := '';
+                                TempPrintMatrixContainer_GTT.Modify();
+                            end;
+                        end;
+
+                        if Vendor_GT."Use Vendor Colours" then
+                            ReportItemNo_G := Item_GT."Vendor Item No."
+                        else
+                            ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No.");
+
+                        if ReturnReason_LT.Get(TempPrintMatrixContainer_GTT."Reason Code") then
+                            ReturnReasonDescription_G := ReturnReason_LT.Description
+                        else
+                            ReturnReasonDescription_G := '';
+                        //... FN CLI 13.11.17
+
+                    end;
+
+                    trigger OnPreDataItem()
+                    begin
+                        // FN TB 22.07.14 ...
+                        if not PrintMatrix_G then
+                            CurrReport.Break();
+
+                        TempPrintMatrixContainer_GTT.Reset();
+                        SetRange(Number, 1, TempPrintMatrixContainer_GTT.Count());
+
+                        PrintNonItemDiscountCaption_G := false;
+                        // ... FN TB 22.07.14
+                    end;
+                }
+                dataitem(VATCounter; "Integer")
+                {
+                    DataItemTableView = SORTING(Number);
+                    column(VATAmtLineVATBase; VATAmountLine."VAT Base")
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(VATAmtLineVATAmt; VATAmountLine."VAT Amount")
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(VATAmtLineLineAmt; VATAmountLine."Line Amount")
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(VATAmtLineInvDiscBaseAmt; VATAmountLine."Inv. Disc. Base Amount")
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(VATAmtLineInvDiscAmt; VATAmountLine."Invoice Discount Amount")
+                    {
+                        AutoFormatExpression = "Purchase Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(VATAmtLineVAT; VATAmountLine."VAT %")
+                    {
+                        DecimalPlaces = 0 : 5;
+                    }
+                    column(VATAmtLineVATIdentifier; VATAmountLine."VAT Identifier")
+                    {
+                    }
+                    column(VATPercentCaption; VATPercentCaptionLbl)
+                    {
+                    }
+                    column(VATBaseCaption; VATBaseCaptionLbl)
+                    {
+                    }
+                    column(VATAmtCaption; VATAmtCaptionLbl)
+                    {
+                    }
+                    column(VATAmtSpecCaption; VATAmtSpecCaptionLbl)
+                    {
+                    }
+                    column(VATIdentifierCaption; VATIdentifierCaptionLbl)
+                    {
+                    }
+                    column(InvDiscBaseAmtCaption; InvDiscBaseAmtCaptionLbl)
+                    {
+                    }
+                    column(LineAmtCaption; LineAmtCaptionLbl)
+                    {
+                    }
+                    column(InvDisAmtCaption; InvDisAmtCaptionLbl)
+                    {
+                    }
+                    column(VATTotalCaption; VATTotalCaptionLbl)
+                    {
+                    }
+
+                    trigger OnAfterGetRecord()
+                    begin
+                        VATAmountLine.GetLine(Number);
+                    end;
+
+                    trigger OnPreDataItem()
+                    begin
+                        if VATAmount = 0 then
+                            CurrReport.Break();
+                        SetRange(Number, 1, VATAmountLine.Count());
+                    end;
+                }
+                dataitem(VATCounterLCY; "Integer")
+                {
+                    DataItemTableView = SORTING(Number);
+                    column(VALExchRate; VALExchRate)
+                    {
+                    }
+                    column(VALSpecLCYHdr; VALSpecLCYHeader)
+                    {
+                    }
+                    column(VALVATAmtLCY; VALVATAmountLCY)
+                    {
+                        AutoFormatType = 1;
+                    }
+                    column(VALVATBaseLCY; VALVATBaseLCY)
+                    {
+                        AutoFormatType = 1;
+                    }
+                    column(VATAmtLineVAT1; VATAmountLine."VAT %")
+                    {
+                        DecimalPlaces = 0 : 5;
+                    }
+                    column(VATAmtLineVATIdentifier1; VATAmountLine."VAT Identifier")
+                    {
+                    }
+                    column(VATIdentifierCaption1; VATIdentifierCaption1Lbl)
+                    {
+                    }
+                    column(VATPctCaption; VATPctCaptionLbl)
+                    {
+                    }
+                    column(VATBaseCaption2; VATBaseCaption2Lbl)
+                    {
+                    }
+                    column(VATAmountCaption; VATAmountCaptionLbl)
+                    {
+                    }
+                    column(TotalCaption1; TotalCaption1Lbl)
+                    {
+                    }
+
+                    trigger OnAfterGetRecord()
+                    begin
+                        VATAmountLine.GetLine(Number);
+
+                        VALVATBaseLCY := Round(CurrExchRate.ExchangeAmtFCYToLCY(
+                              "Purchase Header"."Posting Date", "Purchase Header"."Currency Code",
+                              VATAmountLine."VAT Base", "Purchase Header"."Currency Factor"));
+                        VALVATAmountLCY := Round(CurrExchRate.ExchangeAmtFCYToLCY(
+                              "Purchase Header"."Posting Date", "Purchase Header"."Currency Code",
+                              VATAmountLine."VAT Amount", "Purchase Header"."Currency Factor"));
+                    end;
+
+                    trigger OnPreDataItem()
+                    begin
+                        if (not GLSetup."Print VAT specification in LCY") or
+                           ("Purchase Header"."Currency Code" = '') or
+                           (VATAmountLine.GetTotalVATAmount() = 0)
+                        then
+                            CurrReport.Break();
+
+                        SetRange(Number, 1, VATAmountLine.Count());
+
+                        if GLSetup."LCY Code" = '' then
+                            VALSpecLCYHeader := VatAmountSpecificationLbl + LocalCurrencyLbl
+                        else
+                            VALSpecLCYHeader := VatAmountSpecificationLbl + Format(GLSetup."LCY Code");
+
+                        CurrExchRate.FindCurrency("Purchase Header"."Posting Date", "Purchase Header"."Currency Code", 1);
+                        VALExchRate := StrSubstNo(ExchangeRateLbl, CurrExchRate."Relational Exch. Rate Amount", CurrExchRate."Exchange Rate Amount");
+                    end;
+                }
+                dataitem(Total; "Integer")
+                {
+                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+
+                    trigger OnPreDataItem()
+                    begin
+                        if "Purchase Header"."Buy-from Vendor No." = "Purchase Header"."Pay-to Vendor No." then
+                            CurrReport.Break();
+                    end;
+                }
+                dataitem(Total2; "Integer")
+                {
+                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    column(SelltoCustNo_PurchHdr; "Purchase Header"."Sell-to Customer No.")
+                    {
+                    }
+                    column(ShipToAddr1; ShipToAddr[1])
+                    {
+                    }
+                    column(ShipToAddr2; ShipToAddr[2])
+                    {
+                    }
+                    column(ShipToAddr3; ShipToAddr[3])
+                    {
+                    }
+                    column(ShipToAddr4; ShipToAddr[4])
+                    {
+                    }
+                    column(ShipToAddr5; ShipToAddr[5])
+                    {
+                    }
+                    column(ShipToAddr6; ShipToAddr[6])
+                    {
+                    }
+                    column(ShipToAddr7; ShipToAddr[7])
+                    {
+                    }
+                    column(ShipToAddr8; ShipToAddr[8])
+                    {
+                    }
+                    column(ShiptoAddressCaption; ShiptoAddressCaptionLbl)
+                    {
+                    }
+                    column(SelltoCustNo_PurchHdrCaption; "Purchase Header".FieldCaption("Sell-to Customer No."))
+                    {
+                    }
+
+                    trigger OnPreDataItem()
+                    begin
+                        if ("Purchase Header"."Sell-to Customer No." = '') and (ShipToAddr[1] = '') then
+                            CurrReport.Break();
+                    end;
+                }
+
+                trigger OnAfterGetRecord()
+                begin
+                    // FN TB 23.07.14: Aufbau der gerundeten Zeilen und MwSt.-Zeilen in OnAfterGetRecord vom Purchase Header
+
+                    if Number > 1 then
+                        CopyText := CopyLbl;
+
+                    // FN TB 23.07.14 ... berechnung im OnAfterGetRecord vom Purchase Header
+                    //TotalSubTotal := 0;
+                    //TotalInvoiceDiscountAmount := 0;
+                    //TotalAmount := 0;
+                    // ... FN TB 23.07.14
+                end;
+
+                trigger OnPostDataItem()
+                begin
+                    if not CurrReport.Preview() then
+                        PurchCountPrinted.Run("Purchase Header");
+                end;
+
+                trigger OnPreDataItem()
+                begin
+                    NoOfLoops := Abs(NoOfCopies) + 1;
+                    CopyText := '';
+                    SetRange(Number, 1, NoOfLoops);
+                end;
+            }
+
+            trigger OnAfterGetRecord()
+            var
+                Language_LC: Codeunit Language;
+            begin
+                // FN TB 23.07.14 ...
+                Vendor_GT.Get("Buy-from Vendor No.");
+                "Language Code" := Vendor_GT."Language Code";
+                // ... FN TB 23.07.14
+
+                CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
+
+                if RespCenter.Get("Responsibility Center") then begin
+                    FormatAddr.RespCenter(CompanyAddr, RespCenter);
+                    CompanyInfo."Phone No." := RespCenter."Phone No.";
+                    CompanyInfo."Fax No." := RespCenter."Fax No.";
+                end else
+                    FormatAddr.Company(CompanyAddr, CompanyInfo);
+
+                DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
+
+                if "Purchaser Code" = '' then begin
+                    SalesPurchPerson.Init();
+                    PurchaserText := '';
+                end else begin
+                    SalesPurchPerson.Get("Purchaser Code");
+                    PurchaserText := PurchaserLbl
+                end;
+                if "Your Reference" = '' then
+                    ReferenceText := ''
+                else
+                    ReferenceText := FieldCaption("Your Reference");
+                if "VAT Registration No." = '' then
+                    VATNoText := ''
+                else
+                    VATNoText := FieldCaption("VAT Registration No.");
+                if "Currency Code" = '' then begin
+                    GLSetup.TestField("LCY Code");
+                    TotalText := StrSubstNo(TotalLbl, GLSetup."LCY Code");
+                    TotalInclVATText := StrSubstNo(TotalInclVatLbl, GLSetup."LCY Code");
+                    TotalExclVATText := StrSubstNo(TotalExclVatLbl, GLSetup."LCY Code");
+                    CurrencyCode_G := GLSetup."LCY Code"; // FN TB 23.07.14
+                end else begin
+                    TotalText := StrSubstNo(TotalLbl, "Currency Code");
+                    TotalInclVATText := StrSubstNo(TotalInclVatLbl, "Currency Code");
+                    TotalExclVATText := StrSubstNo(TotalExclVatLbl, "Currency Code");
+                    CurrencyCode_G := "Currency Code"; // FN TB 23.07.14
+                end;
+
+                FormatAddr.PurchHeaderBuyFrom(BuyFromAddr, "Purchase Header");
+                if "Buy-from Vendor No." <> "Pay-to Vendor No." then
+                    FormatAddr.PurchHeaderPayTo(VendAddr, "Purchase Header");
+
+                FormatAddr.PurchHeaderShipTo(ShipToAddr, "Purchase Header");
+                if LogInteraction then
+                    if not CurrReport.Preview() then
+                        if "Buy-from Contact No." <> '' then
+                            SegManagement.LogDocument(
+                              22, "No.", 0, 0, Database::Contact, "Buy-from Contact No.", "Purchaser Code", '', "Posting Description", '')
+                        else
+                            SegManagement.LogDocument(
+                              22, "No.", 0, 0, Database::Vendor, "Buy-from Vendor No.", "Purchaser Code", '', "Posting Description", '');
+
+                // aus OnAfterGetRecord vom CopyLoop geholt ...
+                Clear(PurchLine);
+                Clear(PurchPost);
+                PurchLine.DeleteAll();
+                VATAmountLine.DeleteAll();
+                PurchPost.GetPurchLines("Purchase Header", PurchLine, 0);
+                PurchLine.CalcVATAmountLines(0, "Purchase Header", PurchLine, VATAmountLine);
+                PurchLine.UpdateVATOnLines(0, "Purchase Header", PurchLine, VATAmountLine);
+                VATAmount := VATAmountLine.GetTotalVATAmount();
+                VATBaseAmount := VATAmountLine.GetTotalVATBase();
+                VATDiscountAmount :=
+                  VATAmountLine.GetTotalVATDiscount("Purchase Header"."Currency Code", "Purchase Header"."Prices Including VAT");
+                TotalAmountInclVAT := VATAmountLine.GetTotalAmountInclVAT();
+                // ... aus OnAfterGetRecord vom Copyloop
+                TotalSubTotal := VATAmountLine.GetTotalLineAmount(false, ''); // 2. Parameter (Currency Code) egal, wenn 1. = FALSE
+                TotalInvoiceDiscountAmount := VATAmountLine.GetTotalInvDiscAmount();
+                TotalAmount := VATAmountLine.GetTotalVATBase();
+
+                if PrintMatrix_G then begin
+                    TempPrintMatrixContainer_GTT.Reset();
+                    TempPrintMatrixContainer_GTT.DeleteAll();
+                    TempPrintMatrixContainerEntry_GTT.Reset();
+                    TempPrintMatrixContainerEntry_GTT.DeleteAll();
+                    TempPrintMatrixContainer_GTT.FillPrintContainerFromT38RetOr("Purchase Header", TempPrintMatrixContainer_GTT,
+                                                   TempPrintMatrixContainerEntry_GTT
+                                                   , PrintAllSizes_G
+                                                   , CompressSizes_G //FN ROP 14.06.18
+                                                   );
+                end;
+                // ... FN TB 23.07.14
+            end;
+        }
+    }
+
+    requestpage
+    {
+        SaveValues = true;
+
+        layout
+        {
+            area(content)
+            {
+                group(Options)
+                {
+                    Caption = 'Options';
+                    field("No. Of Copies"; NoOfCopies)
+                    {
+                        Caption = 'No. of Copies';
+                    }
+                    field("Show Internal Info"; ShowInternalInfo)
+                    {
+                        Caption = 'Show Internal Information';
+                    }
+                    field("Log Interaction"; LogInteraction)
+                    {
+                        Caption = 'Log Interaction';
+                        Enabled = LogInteractionEnable;
+                    }
+                    field(PrintMatrix; PrintMatrix_G)
+                    {
+                        Caption = 'Print Matrix';
+
+                        trigger OnValidate()
+                        begin
+                            if not PrintMatrix_G then begin
+                                PrintAllSizes_G := false;
+                                CompressSizes_G := false;//FN ROP 18.06.18
+                            end;
+                        end;
+                    }
+                    field(PrintAllSizes; PrintAllSizes_G)
+                    {
+                        Caption = 'Print all sizes';
+                        Enabled = PrintMatrix_G;
+
+                        trigger OnValidate()
+                        begin
+                            //FN ROP 18.06.18...
+                            if PrintAllSizes_G then
+                                CompressSizes_G := false;
+                            // ...FN ROP 18.06.18
+                        end;
+                    }
+                    field(CompressSizes; CompressSizes_G)
+                    {
+                        Caption = 'Compress Sizes';
+                        Enabled = PrintMatrix_G;
+
+                        trigger OnValidate()
+                        begin
+                            //FN ROP 14.06.18...
+                            if CompressSizes_G then
+                                PrintAllSizes_G := false;
+                            // ...FN ROP 14.06.18
+                        end;
+                    }
+                    field(PrintLogo; PrintLogo_G)
+                    {
+                        Caption = 'Print Logo';
+                    }
+                    field(PrintItemPicture; PrintItemPicture_G)
+                    {
+                        Caption = 'Print Item Picture';
+                    }
+                }
+            }
+        }
+
+        actions
+        {
+        }
+
+        trigger OnInit()
+        begin
+            LogInteractionEnable := true;
+        end;
+
+        trigger OnOpenPage()
+        begin
+            LogInteraction := SegManagement.FindInteractTmplCode(22) <> '';
+            LogInteractionEnable := LogInteraction;
+        end;
+    }
+
+    labels
+    {
+    }
+
+    trigger OnInitReport()
+    begin
+        GLSetup.Get();
+    end;
+
+    trigger OnPreReport()
+    begin
+        // FN TB 23.07.14 ...
+        CompanyInfo.Get(); // aus OnAfterGetRecord von Purchase Header geholt
+        if PrintLogo_G then
+            CompanyInfo.CalcFields(Picture);
+        // ... FN TB 23.07.14
+    end;
+
+    var
+        GLSetup: Record "General Ledger Setup";
+        CompanyInfo: Record "Company Information";
+        SalesPurchPerson: Record "Salesperson/Purchaser";
+        VATAmountLine: Record "VAT Amount Line" temporary;
+        PurchLine: Record "Purchase Line" temporary;
+        DimSetEntry1: Record "Dimension Set Entry";
+        DimSetEntry2: Record "Dimension Set Entry";
+        RespCenter: Record "Responsibility Center";
+        CurrExchRate: Record "Currency Exchange Rate";
+        TempPrintMatrixContainer_GTT: Record "Print Matrix Container" temporary;
+        TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
+        Vendor_GT: Record Vendor;
+        Item_GT: Record Item;
+        TempBlob_GTT: Record TempBlob temporary;
+        PurchCountPrinted: Codeunit "Purch.Header-Printed";
+        FormatAddr: Codeunit "Format Address";
+        PurchPost: Codeunit "Purch.-Post";
+        SegManagement: Codeunit SegManagement;
+        VendAddr: array[8] of Text[50];
+        ShipToAddr: array[8] of Text[50];
+        CompanyAddr: array[8] of Text[50];
+        BuyFromAddr: array[8] of Text[50];
+        PurchaserText: Text[30];
+        VATNoText: Text[80];
+        ReferenceText: Text[80];
+        TotalText: Text[50];
+        TotalInclVATText: Text[50];
+        TotalExclVATText: Text[50];
+        MoreLines: Boolean;
+        NoOfCopies: Integer;
+        NoOfLoops: Integer;
+        CopyText: Text[30];
+        DimText: Text[120];
+        OldDimText: Text[75];
+        ShowInternalInfo: Boolean;
+        Continue: Boolean;
+        VATAmount: Decimal;
+        VATBaseAmount: Decimal;
+        VATDiscountAmount: Decimal;
+        TotalAmountInclVAT: Decimal;
+        LogInteraction: Boolean;
+        VALVATBaseLCY: Decimal;
+        VALVATAmountLCY: Decimal;
+        VALSpecLCYHeader: Text[80];
+        VALExchRate: Text[50];
+        TypeInt: Integer;
+        [InDataSet]
+        LogInteractionEnable: Boolean;
+        TotalSubTotal: Decimal;
+        TotalAmount: Decimal;
+        TotalInvoiceDiscountAmount: Decimal;
+        CurrencyCode_G: Code[10];
+        SizeFromComment_G: Code[10];
+        PrintAllSizes_G: Boolean;
+        PrintSecondMatrixLine_G: Boolean;
+        PrintThirdMatrixLine_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintLogo_G: Boolean;
+        PrintItemPicture_G: Boolean;
+        FirstCommentLine_G: Boolean;
+        PrintNonItemDiscountCaption_G: Boolean;
+        PrintNonItemLineCaptions_G: Boolean;
+        ReportItemNo_G: Code[20];
+        ReturnReasonDescription_G: Text;
+        [InDataSet]
+        CompressSizes_G: Boolean;
+        PurchaserLbl: Label 'Purchaser';
+        TotalLbl: Label 'Total %1', Comment = '%1';
+        TotalInclVatLbl: Label 'Total %1 Incl. VAT', Comment = '%1';
+        CopyLbl: Label 'COPY';
+        ReturnOrderLbl: Label 'Return Order %1', Comment = '%1';
+        PageLbl: Label 'Page %1';
+        TotalExclVatLbl: Label 'Total %1 Excl. VAT', Comment = '%1';
+        VatAmountSpecificationLbl: Label 'VAT Amount Specification in ';
+        LocalCurrencyLbl: Label 'Local Currency';
+        ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
+        DirectUnitCostCaptionLbl: Label 'Direct Unit Cost';
+        AmtCaptionLbl: Label 'Amount';
+        PurchLineInvDiscAmtCaptionLbl: Label 'Invoice Discount Amount';
+        SubtotalCaptionLbl: Label 'Subtotal';
+        VATDiscAmtCaptionLbl: Label 'Payment Discount on VAT';
+        PhoneNoCaptionLbl: Label 'Phone No.';
+        VATRegNoCaptionLbl: Label 'VAT Reg. No.';
+        GiroNoCaptionLbl: Label 'Giro No.';
+        BankNameCaptionLbl: Label 'Bank';
+        BankAccNoCaptionLbl: Label 'Account No.';
+        ReturnOrderNoCaptionLbl: Label 'Return Order No.';
+        DocumentDateCaptionLbl: Label 'Document Date';
+        EmailCaptionLbl: Label 'E-Mail';
+        HomePageCaptionLbl: Label 'Home Page';
+        HdrDimsCaptionLbl: Label 'Header Dimensions';
+        LineDimsCaptionLbl: Label 'Line Dimensions';
+        VATPercentCaptionLbl: Label 'VAT %';
+        VATBaseCaptionLbl: Label 'VAT Base';
+        VATAmtCaptionLbl: Label 'VAT Amount';
+        VATAmtSpecCaptionLbl: Label 'VAT Amount Specification';
+        VATIdentifierCaptionLbl: Label 'VAT Identifier';
+        InvDiscBaseAmtCaptionLbl: Label 'Invoice Discount Base Amount';
+        LineAmtCaptionLbl: Label 'Line Amount';
+        InvDisAmtCaptionLbl: Label 'Invoice Discount Amount';
+        VATTotalCaptionLbl: Label 'Total';
+        ShiptoAddressCaptionLbl: Label 'Ship-to Address';
+        DiscPercentCaptionLbl: Label 'Discount %';
+        AllowInvoiceDiscCaptionLbl: Label 'Allow Invoice Discount';
+        VATIdentifierCaption1Lbl: Label 'VAT Identifier';
+        VATPctCaptionLbl: Label 'VAT %';
+        VATBaseCaption2Lbl: Label 'VAT Base';
+        VATAmountCaptionLbl: Label 'VAT Amount';
+        TotalCaption1Lbl: Label 'Total';
+        [InDataSet]
+        PrintMatrix_G: Boolean;
+        ColourLbl: Label 'Colour';
+        SrLbl: Label 'SR';
+        SizeLbl: Label 'Size';
+        UomLbl: Label 'UOM';
+        QuantityLbl: Label 'Quantity';
+        AmountLbl: Label 'Amount';
+        ReturnReasonLbl: Label 'Return Reason';
+
+    [Scope('OnPrem')]
+    procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
+    var
+        FashionSetup_LT: Record "Fashion Setup";
+        Item_LT: Record Item;
+    begin
+        //FN CLI 13.11.17...
+        if not FashionSetup_LT.Get() then
+            exit(ItemNo_P);
+
+        if not Item_LT.Get(ItemNo_P) then
+            exit(ItemNo_P);
+
+        if FashionSetup_LT."Use Item No. 2 in Reports" then
+            exit(Item_LT."No. 2");
+
+        exit(ItemNo_P);
+        //...FN CLI 13.11.17
+    end;
+}
+

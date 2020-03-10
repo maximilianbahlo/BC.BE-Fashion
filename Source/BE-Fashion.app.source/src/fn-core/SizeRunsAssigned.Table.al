@@ -1,0 +1,153 @@
+table 5079206 "Size Runs Assigned"
+{
+    // BEDAV   USC 11.06.13  Felder 4..5 angelegt
+    //                       Key Item No.,Size Run Group Sequence angelegt
+    // 
+    // BEDAV   FL  08.05.14  Fkt. ValidateSizeRun
+    //                       Wenn der Artikelkategorie Größengänge zugeordnet sind, dann diese verwenden, andernfalls alle Größengänge anzeigen
+    // beterna ROP 11.06.18  #1141, Fkt. ValidateSizeRun (Pflege Texte)
+
+    Caption = 'Size Runs Assigned';
+    DataCaptionFields = "Item No.", "Size Run";
+    DrillDownPageID = "Assigned Size Runs";
+    LookupPageID = "Assigned Size Runs";
+
+    fields
+    {
+        field(1; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            TableRelation = Item;
+        }
+        field(2; "Size Run"; Code[10])
+        {
+            Caption = 'Size Run Code';
+            NotBlank = true;
+            TableRelation = "Size Runs Total";
+
+            trigger OnLookup()
+            begin
+                ValidateSizeRun(Rec, true);
+            end;
+
+            trigger OnValidate()
+            begin
+                ValidateSizeRun(Rec, false);
+            end;
+        }
+        field(3; Description; Text[30])
+        {
+            Caption = 'Description';
+        }
+        field(4; "Size Run Group"; Code[10])
+        {
+            CalcFormula = Lookup ("Size Runs Total"."Size Run Group" WHERE(Code = FIELD("Size Run")));
+            Caption = 'Size Run Group';
+            Description = 'BEDAV USC 11.06.13';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5; "Size Run Group Sequence"; Integer)
+        {
+            Caption = 'Size Run Group Sequence';
+            Description = 'BEDAV USC 11.06.13';
+            MinValue = 0;
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Size Run", "Item No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Item No.", "Size Run")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key3; "Item No.", "Size Run Group Sequence")
+        {
+            MaintainSIFTIndex = false;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    var
+        FashCheckMgt_LC: Codeunit "Fashion Check Mgt.";
+        RecRefToCheck_LTR: RecordRef;
+    begin
+        RecRefToCheck_LTR.GetTable(Rec);
+        FashCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+    end;
+
+    trigger OnInsert()
+    var
+        Item_LT: Record Item;
+        SizeRunAllocationErr: Label 'It is not allowed to allocate a Size Run to a Default Item.';
+    begin
+        Item_LT.Get("Item No.");
+        if Item_LT."Ident Numbers Type" = Item_LT."Ident Numbers Type"::Default then
+            Error(SizeRunAllocationErr);
+    end;
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Rename not allowed.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ValidateSizeRun(var SizeRunsAssigned_PT: Record "Size Runs Assigned"; OnlyLookup_P: Boolean)
+    var
+        Item_LT: Record Item;
+        SizeRunsTotal_LT: Record "Size Runs Total";
+        ItemCategorySizeRun_LT: Record "Item Category Size Run";
+        ItemCategory_LT: Record "Item Category";
+        ShowItemCategorySizeRunsAssigned_L: Boolean;
+        SizeRunNotFoundErr: Label 'Size Run %1 not found.', Comment = '%1';
+        SizeRunDoesNotExistErr: Label 'Size Run %1 not existing.', Comment = '%1';
+    begin
+        ShowItemCategorySizeRunsAssigned_L := false;
+
+        if Item_LT.Get(SizeRunsAssigned_PT."Item No.") then
+            if ItemCategory_LT.Get(Item_LT."Item Category Code") then begin
+                ItemCategorySizeRun_LT.Reset();
+                ItemCategorySizeRun_LT.SetRange("Item Category Code", ItemCategory_LT.Code);
+                ShowItemCategorySizeRunsAssigned_L := not ItemCategorySizeRun_LT.IsEmpty();
+            end;
+
+
+        if ShowItemCategorySizeRunsAssigned_L then begin
+            if OnlyLookup_P then begin
+                ItemCategorySizeRun_LT.Reset();
+                ItemCategorySizeRun_LT.FilterGroup(2);
+                ItemCategorySizeRun_LT.SetRange("Item Category Code", ItemCategory_LT.Code);
+                ItemCategorySizeRun_LT.FilterGroup(0);
+                if Page.RunModal(0, ItemCategorySizeRun_LT) = Action::LookupOK then
+                    SizeRunsAssigned_PT.Validate("Size Run", ItemCategorySizeRun_LT."Size Run");
+            end else begin
+                if not ItemCategorySizeRun_LT.Get(ItemCategory_LT.Code, SizeRunsAssigned_PT."Size Run") then
+                    Error(StrSubstNo(SizeRunNotFoundErr, SizeRunsAssigned_PT."Size Run"));
+
+                SizeRunsTotal_LT.Get(ItemCategorySizeRun_LT."Size Run");
+                SizeRunsAssigned_PT.Description := SizeRunsTotal_LT.Description;
+            end;
+        end else
+            if OnlyLookup_P then begin
+                SizeRunsTotal_LT.Reset();
+                if Page.RunModal(0, SizeRunsTotal_LT) = Action::LookupOK then
+                    SizeRunsAssigned_PT.Validate("Size Run", SizeRunsTotal_LT.Code);
+            end else begin
+                if not SizeRunsTotal_LT.Get(SizeRunsAssigned_PT."Size Run") then
+                    Error(StrSubstNo(SizeRunDoesNotExistErr, SizeRunsAssigned_PT."Size Run"));
+
+                SizeRunsAssigned_PT.Description := SizeRunsTotal_LT.Description;
+            end;
+    end;
+}
+

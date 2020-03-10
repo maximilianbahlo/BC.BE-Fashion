@@ -1,0 +1,67 @@
+page 5138697 "Admeas. Column Template"
+{
+    Caption = 'Admeas. Column Template';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    PageType = List;
+    SourceTable = "Admeas. Column Template";
+    UsageCategory = Administration;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field("Code"; Code)
+                {
+                }
+                field(Description; Description)
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = false;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("&Admeasurement scale column")
+            {
+                Caption = '&Admeasurement scale column';
+                action("&Column")
+                {
+                    Caption = '&Column';
+                    Image = Column;
+                    RunObject = Page "Admeas. Column Template Line";
+                    RunPageLink = "Admeas. Template Column Header" = FIELD(Code);
+                    RunPageView = SORTING("Admeas. Template Column Header", Caption);
+                }
+            }
+        }
+    }
+
+    trigger OnInit()
+    begin
+        CurrPage.LookupMode(true);
+    end;
+
+    trigger OnOpenPage()
+    begin
+        CurrPage.Editable(not CurrPage.LookupMode());
+    end;
+}
+

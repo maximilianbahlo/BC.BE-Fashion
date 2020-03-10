@@ -1,0 +1,47 @@
+codeunit 5079431 "PurchasePost Functions"
+{
+    // beterna CLI 15.03.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD91 ausgelagert
+    // beterna CLI 13.05.19 CallPurchPostWithSupressedCommit eingefügt
+    // beterna CLI 14.05.19 keine Änderung
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    var
+        PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
+
+    [Scope('OnPrem')]
+    procedure CallPurchPostWithSupressedCommit(var PurchaseHeader_PT: Record "Purchase Header")
+    var
+        PurchPost_LC: Codeunit "Purch.-Post";
+    begin
+        // beterna CLI 13.05.19
+        // Buchung CU 90 ohne COMMIT.
+        PurchPost_LC.SetSuppressCommit(true);
+        PurchPost_LC.Run(PurchaseHeader_PT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ConfirmPostICPurchase(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
+    begin
+        // beterna CLI 15.03.19
+        with PurchaseHeader_PT do
+            case "Document Type" of
+                "Document Type"::"Return Order":
+                    // Fashion IC
+                    if "Buy-from IC Partner Code" <> '' then
+                        if not Confirm(PostConfirmQst, false, "Document Type") then begin
+                            IsHandled_P := true;
+                            exit;
+                        end else begin
+                            Ship := true;
+                            Invoice := false;
+                            HideDialog_P := true;
+                            "Print Posted Documents" := false;
+                        end;
+            end;
+    end;
+}
+

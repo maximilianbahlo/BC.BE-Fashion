@@ -1,0 +1,877 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="en-US" original="Please update this value">
+    <body>
+      <group id="body">
+        <trans-unit id="Codeunit 1314838800 - NamedType 3499056126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Amount must be %1 in %2.</source>
+          <target>VAT Amount must be %1 in %2.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = value, %2 = field'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType VATAmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079245-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 3555830849" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of Lines for %1 and %2  must be Equal.</source>
+          <target>Number of Lines for %1 and %2  must be Equal.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1,%2 = table name'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType FieldErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079244-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 1947391627" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be %2 in %3.</source>
+          <target>%1 must be %2 in %3.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = field, %2 = value, %3  = table'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType AmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079243-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 3415091118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be equal in %2.</source>
+          <target>%1 must be equal in %2.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = field, %2 = table'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType CurrencyErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079242-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 2983229909" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incorrect Dimension Set ID in %1.</source>
+          <target>Incorrect Dimension Set ID in %1.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType IncorrectDimSetIDErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079241-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 1167773202" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Discount Amount must be equal to %1.</source>
+          <target>Discount Amount must be equal to %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = value'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType ValueErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079240-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 2845165943" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.</source>
+          <target>%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType PostingErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079239-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 3152294443" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status must be equal to 'Open'  in %1: Document Type=%2, No.=%3. Current value is 'Released'.</source>
+          <target>Status must be equal to 'Open'  in %1: Document Type=%2, No.=%3. Current value is 'Released'.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = table,%2 = document type,%3 = document no.'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType StatusErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079238-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 4171454311" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong dimension value in Sales Header %1.</source>
+          <target>Wrong dimension value in Sales Header %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = value'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType WrongDimValueErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079237-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 3728268573" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field Invoice in copied Sales Order must be 'No'.</source>
+          <target>The value of field Invoice in copied Sales Order must be 'No'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType WrongValueSalesHeaderInvoiceErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079236-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 1842040188" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field Ship in copied Sales Order must be 'No'.</source>
+          <target>The value of field Ship in copied Sales Order must be 'No'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType WrongValueSalesHeaderShipErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079235-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 216721394" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong sales orders shipped not invoiced count</source>
+          <target>Wrong sales orders shipped not invoiced count</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType ShippedNotInvoicedErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079234-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 1349773906" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Invoice Discount Amount in Sales Line.</source>
+          <target>Wrong Invoice Discount Amount in Sales Line.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType WrongInvDiscAmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079233-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 1145734191" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Ship (Base) must be equal to Qty. to Shipe in Sales Line</source>
+          <target>Qty. to Ship (Base) must be equal to Qty. to Shipe in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType QtyToShipBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079232-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 4202832386" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Qty. to Receive (Base) must be equal to Return Qty. to Receive in Sales Line</source>
+          <target>Return Qty. to Receive (Base) must be equal to Return Qty. to Receive in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType ReturnQtyToReceiveBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079231-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 614400577" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Ship (Base) must be equal to Quantity in Sales Line</source>
+          <target>Qty. to Ship (Base) must be equal to Quantity in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType QuantitytyToShipBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079230-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 1651483779" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Qty. to Receive (Base) must be equal to Quantity in Sales Line</source>
+          <target>Return Qty. to Receive (Base) must be equal to Quantity in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType ReturnQuantityToReceiveBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079229-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 4246301938" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You must delete the existing sales lines before you can change %1.</source>
+          <target>You must delete the existing sales lines before you can change %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 - Field Caption'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType YouMustDeleteExistingLinesErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079228-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 3211338091" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.</source>
+          <target>One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType PostedDocsToPrintCreatedMsg</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079227-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 22568445" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Amount to Assign on reassigned lines</source>
+          <target>Wrong Amount to Assign on reassigned lines</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType AmountToAssignErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079226-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 1302664052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact should not be editable when customer is not selected.</source>
+          <target>Contact should not be editable when customer is not selected.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType ContactShouldNotBeEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079225-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 2902331735" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact should be editable when customer is selected.</source>
+          <target>Contact should be editable when customer is selected.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType ContactShouldBeEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079224-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 3562086363" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bill-to address fields should not be editable.</source>
+          <target>Bill-to address fields should not be editable.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType BillToAddressFieldsNotEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079223-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 656399808" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bill-to address fields should be editable.</source>
+          <target>Bill-to address fields should be editable.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType BillToAddressFieldsEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079222-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 975095402" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incorrect amount returned by SalesLine.GetLineAmountToHandle().</source>
+          <target>Incorrect amount returned by SalesLine.GetLineAmountToHandle().</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType SalesLineGetLineAmountToHandleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079221-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 2389148204" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quote No. must be visible.</source>
+          <target>Quote No. must be visible.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType QuoteNoMustBeVisibleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079220-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - NamedType 3685191679" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quote No. must not be visible.</source>
+          <target>Quote No. must not be visible.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - NamedType QuoteNoMustNotBeVisibleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-Q5079219-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - Method 3356100259 - NamedType 3555830849" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of Lines for %1 and %2  must be Equal.</source>
+          <target>Number of Lines for %1 and %2  must be Equal.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1,%2 = table name'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - Method SalesOrderAsShip_FN - NamedType FieldErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-U5079200-Q5079209-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - Method 743866078 - NamedType 3555830849" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of Lines for %1 and %2  must be Equal.</source>
+          <target>Number of Lines for %1 and %2  must be Equal.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1,%2 = table name'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - Method SalesOrderAsShipWithFNWhsePosting_FN - NamedType FieldErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-U5079207-Q5079209-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - Method 493413305 - NamedType 3555830849" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of Lines for %1 and %2  must be Equal.</source>
+          <target>Number of Lines for %1 and %2  must be Equal.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1,%2 = table name'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - Method SalesOrderWarehouseShipmentWithFNWhsePosting_FN - NamedType FieldErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-U5079206-Q5079209-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - Method 744175609 - NamedType 3555830849" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of Lines for %1 and %2  must be Equal.</source>
+          <target>Number of Lines for %1 and %2  must be Equal.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1,%2 = table name'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - Method MultipleSalesOrderWarehouseShipmentWithFNWhsePosting_FN - NamedType FieldErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-U5079209-Q5079209-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - Method 1740518365 - NamedType 819791705" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer</source>
+          <target>Customer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - Method SalesOrderWhseShipmentReleaseChecks - NamedType Text001_L</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-U5079219-Q5079211-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1314838800 - Method 3327759612 - NamedType 819791705" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer</source>
+          <target>Customer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Sales Documents - Method SalesOrderWhseShipmentForBlockedCustomer - NamedType Text001_L</note>
+          <note from="Transitional" annotates="general" priority="4">C92003-U5079212-Q5079211-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3742820574" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of Lines for %1 and %2  must be Equal.</source>
+          <target>Number of Lines for %1 and %2  must be Equal.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType FieldError</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079257-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 1091973633" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be Equal in %2.</source>
+          <target>%1 must be Equal in %2.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType CurrencyError</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079256-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3420941840" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be %2 in %3.</source>
+          <target>%1 must be %2 in %3.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType AmountError</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079255-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3008900764" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Amount must be negative in %1 %2='',%3='',%4='0'.</source>
+          <target>Amount must be negative in %1 %2='',%3='',%4='0'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType PostError</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079254-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 2996293092" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.</source>
+          <target>%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType PostingError</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079253-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3152294443" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status must be equal to 'Open'  in %1: Document Type=%2, No.=%3. Current value is 'Released'.</source>
+          <target>Status must be equal to 'Open'  in %1: Document Type=%2, No.=%3. Current value is 'Released'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType StatusErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079252-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 1377788994" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There must be %1 record(-s) in table %2 with the following filters: %3</source>
+          <target>There must be %1 record(-s) in table %2 with the following filters: %3</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType CountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079251-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 1746233826" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Column[%1] has wrong visibility</source>
+          <target>Column[%1] has wrong visibility</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType ColumnWrongVisibilityErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079250-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3552946879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incorrect %1 field value.</source>
+          <target>Incorrect %1 field value.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType IncorrectFieldValueErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079249-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 2983229909" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incorrect Dimension Set ID in %1.</source>
+          <target>Incorrect Dimension Set ID in %1.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType IncorrectDimSetIDErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079248-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3313249086" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Receive should not be non zero because Quantity was not changed.</source>
+          <target>Qty. to Receive should not be non zero because Quantity was not changed.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType WrongQtyToReceiveErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079247-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 1802381603" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Unit Price is incorrect.</source>
+          <target>Job Unit Price is incorrect.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType JobUnitPriceErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079246-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 4171454311" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong dimension value in Sales Header %1.</source>
+          <target>Wrong dimension value in Sales Header %1.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType WrongDimValueErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079245-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3219374004" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field Invoice in copied Purchase Order must be 'No'.</source>
+          <target>The value of field Invoice in copied Purchase Order must be 'No'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType WrongValuePurchaseHeaderInvoiceErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079244-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 381805694" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field Receive in copied Purchase Order must be 'No'.</source>
+          <target>The value of field Receive in copied Purchase Order must be 'No'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType WrongValuePurchaseHeaderReceiveErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079243-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 1349773906" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Invoice Discount Amount in Purchase Line.</source>
+          <target>Wrong Invoice Discount Amount in Purchase Line.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType WrongInvDiscAmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079242-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 2681987655" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Receive (Base) must be equal to Qty. to Receive in Purchase Line</source>
+          <target>Qty. to Receive (Base) must be equal to Qty. to Receive in Purchase Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType QtyToRecvBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079241-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3595436889" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Qty. to Ship (Base) must be equal to Return Qty. to Ship in Purchase Line</source>
+          <target>Return Qty. to Ship (Base) must be equal to Return Qty. to Ship in Purchase Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType ReturnQtyToShipBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079240-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 893395366" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Receive (Base) must be equal to Quantity in Purchase Line</source>
+          <target>Qty. to Receive (Base) must be equal to Quantity in Purchase Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType QuantityToRecvBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079239-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3719961703" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Qty. to Ship (Base) must be equal to Quantity in Purchase Line</source>
+          <target>Return Qty. to Ship (Base) must be equal to Quantity in Purchase Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType ReturnQuantitytyToShipBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079238-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 4211179250" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Job Total Price in Purchase Line.</source>
+          <target>Wrong Job Total Price in Purchase Line.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType WrongJobTotalPriceErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079237-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 597455548" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Job Total Price (LCY) in Purchase Line.</source>
+          <target>Wrong Job Total Price (LCY) in Purchase Line.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType WrongJobTotalPriceLCYErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079236-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 4246301938" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You must delete the existing purchase lines before you can change %1.</source>
+          <target>You must delete the existing purchase lines before you can change %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 - FieldCaption'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType YouMustDeleteExistingLinesErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079235-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3211338091" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.</source>
+          <target>One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType PostedDocsToPrintCreatedMsg</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079234-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 22568445" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Amount to Assign on reassigned lines</source>
+          <target>Wrong Amount to Assign on reassigned lines</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType AmountToAssignErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079233-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 1313775381" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice Discount % must not be auto calculated for header on open page.</source>
+          <target>Invoice Discount % must not be auto calculated for header on open page.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType InvoiceDiscountChangedErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079232-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 2421338123" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You cannot print the purchase order because it contains one or more lines for drop shipment in addition to regular purchase lines.</source>
+          <target>You cannot print the purchase order because it contains one or more lines for drop shipment in addition to regular purchase lines.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType MixedDropshipmentErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079231-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 1302664052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact should not be editable when vendor is not selected.</source>
+          <target>Contact should not be editable when vendor is not selected.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType ContactShouldNotBeEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079230-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 2902331735" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact should be editable when vendorr is selected.</source>
+          <target>Contact should be editable when vendorr is selected.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType ContactShouldBeEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079229-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 4153735886" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pay-to address fields should not be editable.</source>
+          <target>Pay-to address fields should not be editable.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType PayToAddressFieldsNotEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079228-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 4187336553" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pay-to address fields should be editable.</source>
+          <target>Pay-to address fields should be editable.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType PayToAddressFieldsEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079227-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 867934239" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment Method Code field on Purchase Order Page is disabled.</source>
+          <target>Shipment Method Code field on Purchase Order Page is disabled.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType ShipmentMethodCodeIsDisabledErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079226-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 1882394319" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One of Ship-To Address fields on Company Information page is disabled.</source>
+          <target>One of Ship-To Address fields on Company Information page is disabled.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType ShipToAddrOnCompanyInfoIsDisabledErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079225-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3580409022" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incorrect amount returned by PurchLine.GetLineAmountToHandle().</source>
+          <target>Incorrect amount returned by PurchLine.GetLineAmountToHandle().</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType PurchLineGetLineAmountToHandleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079224-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3428583113 - NamedType 3828303654" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Invoice must have a value in Purchase Line</source>
+          <target>Qty. to Invoice must have a value in Purchase Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Purchase Documents - NamedType SuggestAssignmentErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92005-Q5079223-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1528520653 - Method 1187565101 - NamedType 819791705" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Intercompany posting is not supported for directly posted orders (ship/invoice). Please use a warehouse shipment document for posting.</source>
+          <target>Intercompany posting is not supported for directly posted orders (ship/invoice). Please use a warehouse shipment document for posting.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Intercompany - Method CreateSOandShipAndInvoice - NamedType Text001_L</note>
+          <note from="Transitional" annotates="general" priority="4">C92009-U5079206-Q5079214-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 344332697 - NamedType 1947391627" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be %2 in %3.</source>
+          <target>%1 must be %2 in %3.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = field, %2 = value, %3  = table'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Transfer Documents - NamedType AmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92011-Q5079211-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 3499056126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Amount must be %1 in %2.</source>
+          <target>VAT Amount must be %1 in %2.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = value, %2 = field'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType VATAmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079245-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 3555830849" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of Lines for %1 and %2  must be Equal.</source>
+          <target>Number of Lines for %1 and %2  must be Equal.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1,%2 = table name'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType FieldErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079244-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 1947391627" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be %2 in %3.</source>
+          <target>%1 must be %2 in %3.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = field, %2 = value, %3  = table'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType AmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079243-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 3415091118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be equal in %2.</source>
+          <target>%1 must be equal in %2.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = field, %2 = table'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType CurrencyErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079242-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 2983229909" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incorrect Dimension Set ID in %1.</source>
+          <target>Incorrect Dimension Set ID in %1.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType IncorrectDimSetIDErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079241-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 1167773202" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Discount Amount must be equal to %1.</source>
+          <target>Discount Amount must be equal to %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = value'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType ValueErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079240-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 2845165943" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.</source>
+          <target>%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType PostingErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079239-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 3152294443" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status must be equal to 'Open'  in %1: Document Type=%2, No.=%3. Current value is 'Released'.</source>
+          <target>Status must be equal to 'Open'  in %1: Document Type=%2, No.=%3. Current value is 'Released'.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = table,%2 = document type,%3 = document no.'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType StatusErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079238-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 4171454311" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong dimension value in Sales Header %1.</source>
+          <target>Wrong dimension value in Sales Header %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = value'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType WrongDimValueErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079237-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 3728268573" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field Invoice in copied Sales Order must be 'No'.</source>
+          <target>The value of field Invoice in copied Sales Order must be 'No'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType WrongValueSalesHeaderInvoiceErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079236-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 1842040188" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field Ship in copied Sales Order must be 'No'.</source>
+          <target>The value of field Ship in copied Sales Order must be 'No'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType WrongValueSalesHeaderShipErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079235-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 216721394" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong sales orders shipped not invoiced count</source>
+          <target>Wrong sales orders shipped not invoiced count</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType ShippedNotInvoicedErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079234-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 1349773906" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Invoice Discount Amount in Sales Line.</source>
+          <target>Wrong Invoice Discount Amount in Sales Line.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType WrongInvDiscAmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079233-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 1145734191" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Ship (Base) must be equal to Qty. to Shipe in Sales Line</source>
+          <target>Qty. to Ship (Base) must be equal to Qty. to Shipe in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType QtyToShipBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079232-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 4202832386" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Qty. to Receive (Base) must be equal to Return Qty. to Receive in Sales Line</source>
+          <target>Return Qty. to Receive (Base) must be equal to Return Qty. to Receive in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType ReturnQtyToReceiveBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079231-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 614400577" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Ship (Base) must be equal to Quantity in Sales Line</source>
+          <target>Qty. to Ship (Base) must be equal to Quantity in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType QuantitytyToShipBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079230-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 1651483779" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Qty. to Receive (Base) must be equal to Quantity in Sales Line</source>
+          <target>Return Qty. to Receive (Base) must be equal to Quantity in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType ReturnQuantityToReceiveBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079229-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 4246301938" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You must delete the existing sales lines before you can change %1.</source>
+          <target>You must delete the existing sales lines before you can change %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 - Field Caption'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType YouMustDeleteExistingLinesErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079228-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 3211338091" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.</source>
+          <target>One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType PostedDocsToPrintCreatedMsg</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079227-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 22568445" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Amount to Assign on reassigned lines</source>
+          <target>Wrong Amount to Assign on reassigned lines</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType AmountToAssignErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079226-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 1302664052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact should not be editable when customer is not selected.</source>
+          <target>Contact should not be editable when customer is not selected.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType ContactShouldNotBeEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079225-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 2902331735" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact should be editable when customer is selected.</source>
+          <target>Contact should be editable when customer is selected.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType ContactShouldBeEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079224-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 3562086363" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bill-to address fields should not be editable.</source>
+          <target>Bill-to address fields should not be editable.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType BillToAddressFieldsNotEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079223-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 656399808" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bill-to address fields should be editable.</source>
+          <target>Bill-to address fields should be editable.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType BillToAddressFieldsEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079222-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 975095402" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incorrect amount returned by SalesLine.GetLineAmountToHandle().</source>
+          <target>Incorrect amount returned by SalesLine.GetLineAmountToHandle().</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType SalesLineGetLineAmountToHandleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079221-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 2389148204" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quote No. must be visible.</source>
+          <target>Quote No. must be visible.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType QuoteNoMustBeVisibleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079220-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2641962883 - NamedType 3685191679" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quote No. must not be visible.</source>
+          <target>Quote No. must not be visible.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Archive Management - NamedType QuoteNoMustNotBeVisibleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92016-Q5079219-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 3499056126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Amount must be %1 in %2.</source>
+          <target>VAT Amount must be %1 in %2.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = value, %2 = field'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType VATAmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079245-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 3555830849" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Number of Lines for %1 and %2  must be Equal.</source>
+          <target>Number of Lines for %1 and %2  must be Equal.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1,%2 = table name'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType FieldErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079244-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 1947391627" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be %2 in %3.</source>
+          <target>%1 must be %2 in %3.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = field, %2 = value, %3  = table'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType AmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079243-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 3415091118" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must be equal in %2.</source>
+          <target>%1 must be equal in %2.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = field, %2 = table'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType CurrencyErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079242-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 2983229909" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incorrect Dimension Set ID in %1.</source>
+          <target>Incorrect Dimension Set ID in %1.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType IncorrectDimSetIDErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079241-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 1167773202" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Discount Amount must be equal to %1.</source>
+          <target>Discount Amount must be equal to %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = value'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType ValueErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079240-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 2845165943" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.</source>
+          <target>%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 must have a value in %2: %3=%4, %5=%6. It cannot be zero or empty.'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType PostingErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079239-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 3152294443" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status must be equal to 'Open'  in %1: Document Type=%2, No.=%3. Current value is 'Released'.</source>
+          <target>Status must be equal to 'Open'  in %1: Document Type=%2, No.=%3. Current value is 'Released'.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = table,%2 = document type,%3 = document no.'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType StatusErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079238-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 4171454311" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong dimension value in Sales Header %1.</source>
+          <target>Wrong dimension value in Sales Header %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 = value'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType WrongDimValueErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079237-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 3728268573" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field Invoice in copied Sales Order must be 'No'.</source>
+          <target>The value of field Invoice in copied Sales Order must be 'No'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType WrongValueSalesHeaderInvoiceErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079236-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 1842040188" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field Ship in copied Sales Order must be 'No'.</source>
+          <target>The value of field Ship in copied Sales Order must be 'No'.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType WrongValueSalesHeaderShipErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079235-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 216721394" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong sales orders shipped not invoiced count</source>
+          <target>Wrong sales orders shipped not invoiced count</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType ShippedNotInvoicedErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079234-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 1349773906" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Invoice Discount Amount in Sales Line.</source>
+          <target>Wrong Invoice Discount Amount in Sales Line.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType WrongInvDiscAmountErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079233-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 1145734191" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Ship (Base) must be equal to Qty. to Shipe in Sales Line</source>
+          <target>Qty. to Ship (Base) must be equal to Qty. to Shipe in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType QtyToShipBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079232-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 4202832386" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Qty. to Receive (Base) must be equal to Return Qty. to Receive in Sales Line</source>
+          <target>Return Qty. to Receive (Base) must be equal to Return Qty. to Receive in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType ReturnQtyToReceiveBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079231-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 614400577" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Qty. to Ship (Base) must be equal to Quantity in Sales Line</source>
+          <target>Qty. to Ship (Base) must be equal to Quantity in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType QuantitytyToShipBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079230-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 1651483779" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Return Qty. to Receive (Base) must be equal to Quantity in Sales Line</source>
+          <target>Return Qty. to Receive (Base) must be equal to Quantity in Sales Line</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType ReturnQuantityToReceiveBaseErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079229-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 4246301938" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You must delete the existing sales lines before you can change %1.</source>
+          <target>You must delete the existing sales lines before you can change %1.</target>
+          <note from="Developer" annotates="general" priority="2">, Comment='%1 - Field Caption'</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType YouMustDeleteExistingLinesErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079228-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 3211338091" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.</source>
+          <target>One or more related posted documents have been generated during deletion to fill gaps in the posting number series. You can view or print the documents from the respective document archive.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType PostedDocsToPrintCreatedMsg</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079227-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 22568445" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wrong Amount to Assign on reassigned lines</source>
+          <target>Wrong Amount to Assign on reassigned lines</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType AmountToAssignErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079226-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 1302664052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact should not be editable when customer is not selected.</source>
+          <target>Contact should not be editable when customer is not selected.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType ContactShouldNotBeEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079225-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 2902331735" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact should be editable when customer is selected.</source>
+          <target>Contact should be editable when customer is selected.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType ContactShouldBeEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079224-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 3562086363" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bill-to address fields should not be editable.</source>
+          <target>Bill-to address fields should not be editable.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType BillToAddressFieldsNotEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079223-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 656399808" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bill-to address fields should be editable.</source>
+          <target>Bill-to address fields should be editable.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType BillToAddressFieldsEditableErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079222-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 975095402" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Incorrect amount returned by SalesLine.GetLineAmountToHandle().</source>
+          <target>Incorrect amount returned by SalesLine.GetLineAmountToHandle().</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType SalesLineGetLineAmountToHandleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079221-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 2389148204" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quote No. must be visible.</source>
+          <target>Quote No. must be visible.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType QuoteNoMustBeVisibleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079220-P26171</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3652085279 - NamedType 3685191679" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quote No. must not be visible.</source>
+          <target>Quote No. must not be visible.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FN Warehouse - NamedType QuoteNoMustNotBeVisibleErr</note>
+          <note from="Transitional" annotates="general" priority="4">C92017-Q5079219-P26171</note>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>

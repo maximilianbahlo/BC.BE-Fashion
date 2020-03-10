@@ -75,8 +75,13 @@ codeunit 410 "Update Analysis View"
     procedure UpdateAll(Which: Option "Ledger Entries","Budget Entries",Both; DirectlyFromPosting: Boolean)
     var
         AnalysisView2: Record "Analysis View";
+        IsHandled_L: Boolean;
     begin
-        OnBeforeUpdateAll(Which, DirectlyFromPosting, AnalysisView2);
+        // beterna CLI 12.08.19 Fashion Event ...
+        OnBeforeUpdateAll(Which, DirectlyFromPosting, AnalysisView2, IsHandled_L);
+        if IsHandled_L then
+            exit;
+        // ... beterna CLI 12.08.19 Fashion Event
 
         AnalysisView2.SetRange(Blocked, false);
         if DirectlyFromPosting then
@@ -624,8 +629,9 @@ codeunit 410 "Update Analysis View"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeUpdateAll(Which: Option "Ledger Entries","Budget Entries",Both; DirectlyFromPosting: Boolean; var AnalysisView: Record "Analysis View")
+    local procedure OnBeforeUpdateAll(Which: Option "Ledger Entries","Budget Entries",Both; DirectlyFromPosting: Boolean; var AnalysisView: Record "Analysis View"; var IsHandled: Boolean)
     begin
+        // beterna CLI 12.08.19 Fashion Parameter IsHandled ergänzt
     end;
 
     [IntegrationEvent(false, false)]

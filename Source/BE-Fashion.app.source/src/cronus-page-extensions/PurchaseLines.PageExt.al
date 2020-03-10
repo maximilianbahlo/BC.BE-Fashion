@@ -1,0 +1,12 @@
+pageextension 5407874 "Purchase Lines Ext" extends "Purchase Lines"
+{
+    layout
+    {
+        addafter("Line Amount")
+        {
+            field("Amount Including VAT"; "Amount Including VAT")
+            {
+            }
+        }
+    }
+}

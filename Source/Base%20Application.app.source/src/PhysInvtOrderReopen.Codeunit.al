@@ -7,6 +7,10 @@ codeunit 5882 "Phys. Invt. Order-Reopen"
         PhysInvtOrderHeader.Copy(Rec);
         Code;
         Rec := PhysInvtOrderHeader;
+
+        // Be-Fashion ..
+        OnAfterOnRun(Rec);
+        // .. Be-Fashion
     end;
 
     var
@@ -49,6 +53,9 @@ codeunit 5882 "Phys. Invt. Order-Reopen"
                         PhysInvtOrderLine."Neg. Qty. (Base)" := 0;
                         PhysInvtOrderLine."Quantity (Base)" := 0;
                         PhysInvtOrderLine."Entry Type" := PhysInvtOrderLine."Entry Type"::" ";
+                        // Be-Fashion ..
+                        OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine);
+                        // .. Be-Fashion
                         PhysInvtOrderLine.Modify;
                     end;
                 until PhysInvtOrderLine.Next = 0;
@@ -57,5 +64,19 @@ codeunit 5882 "Phys. Invt. Order-Reopen"
             Modify;
         end;
     end;
+
+    // Be-Fashion ..
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnRun(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    begin
+    end;
+    // .. Be-Fashion
+
+    // Be-Fashion ..
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePhysInvtOrderLineModify(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    begin
+    end;
+    // .. Be-Fashion
 }
 

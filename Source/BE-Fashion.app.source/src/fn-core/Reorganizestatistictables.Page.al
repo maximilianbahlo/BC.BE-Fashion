@@ -1,0 +1,174 @@
+page 5079335 "Reorganize statistic tables"
+{
+    // generell prüfen
+    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    // beterna CLI 09.12.2018 Objekt im Zuge Upgrade auf BC130 angepasst
+    //                     - Feld "ProdGroupDel_G" und "ProdGroupCreate_G" entfernt
+    //                     - Variablen "ProductGroup_GT", "ProdGroupCreate_G", "ProdGroupDel_G" gelöscht
+    //                     - Fkt. "ProdGroupCreateGOnPush" gelöscht
+
+    Caption = 'Reorganize statistic tables';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    PageType = Card;
+    SourceTable = "Fashion Setup";
+
+    layout
+    {
+        area(content)
+        {
+            group(Control1)
+            {
+                ShowCaption = false;
+                fixed(Control1900116701)
+                {
+                    ShowCaption = false;
+                    group(Add)
+                    {
+                        Caption = 'Add';
+                        field("Item Cat. Vendor Create"; ItemCatVendorCreate_G)
+                        {
+                            Caption = 'Item Category Vendor';
+
+                            trigger OnValidate()
+                            begin
+                                ItemCatVendorCreateGOnPush();
+                            end;
+                        }
+                        field("Item Cat. Size Run Create"; ItemCatSizeRunCreate_G)
+                        {
+                            Caption = 'Item Category Size Runs';
+
+                            trigger OnValidate()
+                            begin
+                                ItemCatSizeRunCreateGOnPush();
+                            end;
+                        }
+                    }
+                    group("Delete at first")
+                    {
+                        Caption = 'Delete at first';
+                        field("Item Cat. Vendor Del"; ItemCatVendorDel_G)
+                        {
+                        }
+                        field("Item Cat. Size Run Del"; ItemCatSizeRunDel_G)
+                        {
+
+                            trigger OnValidate()
+                            begin
+                                ItemCatSizeRunDelGOnPush();
+                            end;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("&Start")
+            {
+                Caption = '&Start';
+                Image = Start;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    ItemLedgerEntriesLbl: Label 'Item Ledger Entries @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+                    StartQst: Label 'Start?';
+                    DeleteLbl: Label 'Delete #1###############################', Comment = '#1';
+                    ItemCategoryVendorTxt: Label 'Item category Vendor';
+                    ItemCategorySizeRunsTxt: Label 'Item Category Size Runs';
+                begin
+                    if not Confirm(StartQst, false) then
+                        exit;
+
+                    DialWindow_G.Open(DeleteLbl);
+                    if ItemCatVendorDel_G then begin
+                        DialWindow_G.Update(1, ItemCategoryVendorTxt);
+                        ItemCatVendor_GT.DeleteAll();
+                    end;
+                    // beterna CLI 09.12.2018...
+                    // IF ProdGroupDel_G THEN BEGIN
+                    //  DialWindow_G.UPDATE(1,Text003_G);
+                    //  ProductGroup_GT.DELETEALL;
+                    // END;
+                    // ...beterna CLI 09.12.2018
+                    if ItemCatSizeRunDel_G then begin
+                        DialWindow_G.Update(1, ItemCategorySizeRunsTxt);
+                        ItemCatSizeRun_GT.DeleteAll();
+                    end;
+
+                    DialWindow_G.Close();
+
+                    ItemLedgerEntry_GT.Reset();
+                    TotalQty_G := ItemLedgerEntry_GT.Count();
+                    i_G := 0;
+                    DialWindow_G.Open(ItemLedgerEntriesLbl);
+
+                    if ItemLedgerEntry_GT.Find('-') then
+                        repeat
+                            i_G := i_G + 1;
+                            DialWindow_G.Update(1, Round(i_G / TotalQty_G * 10000, 1));
+                            if ItemCatVendorCreate_G then
+                                if not ItemCatVendor_GT.Get(ItemCatVendor_GT."Item Category Code", ItemLedgerEntry_GT."Vendor No.") then begin
+                                    ItemCatVendor_GT."Item Category Code" := ItemLedgerEntry_GT."Item Category Code";
+                                    ItemCatVendor_GT."Vendor No." := ItemLedgerEntry_GT."Vendor No.";
+                                    ItemCatVendor_GT.Insert();
+                                end;
+                            // beterna CLI 09.12.2018...
+                            //    IF ProdGroupCreate_G THEN BEGIN
+                            //      IF NOT ProductGroup_GT.GET(ItemLedgerEntry_GT."Item Category Code",ItemLedgerEntry_GT."Product Group Code") THEN BEGIN
+                            //        ProductGroup_GT."Item Category Code":=ItemLedgerEntry_GT."Item Category Code";
+                            //        ProductGroup_GT.Code:=ItemLedgerEntry_GT."Product Group Code";
+                            //        ProductGroup_GT.INSERT;
+                            //      END;
+                            //    END;
+                            // ...beterna CLI 09.12.2018
+                            if ItemCatSizeRunCreate_G then
+                                if not ItemCatSizeRun_GT.Get(ItemLedgerEntry_GT."Item Category Code", ItemLedgerEntry_GT."Size Run") then begin
+                                    ItemCatSizeRun_GT."Item Category Code" := ItemLedgerEntry_GT."Item Category Code";
+                                    ItemCatSizeRun_GT."Size Run" := ItemLedgerEntry_GT."Size Run";
+                                    ItemCatSizeRun_GT.Insert();
+                                end;
+                        until ItemLedgerEntry_GT.Next() = 0;
+
+                    DialWindow_G.Close();
+                end;
+            }
+        }
+    }
+
+    var
+        ItemCatVendor_GT: Record "Item Category Vendor";
+        ItemCatSizeRun_GT: Record "Item Category Size Run";
+        ItemLedgerEntry_GT: Record "Item Ledger Entry";
+        ItemCatVendorCreate_G: Boolean;
+        ItemCatSizeRunCreate_G: Boolean;
+        ItemCatVendorDel_G: Boolean;
+        ItemCatSizeRunDel_G: Boolean;
+        DialWindow_G: Dialog;
+        TotalQty_G: Decimal;
+        i_G: Decimal;
+        
+    local procedure ItemCatVendorCreateGOnPush()
+    begin
+        ItemCatVendorDel_G := ItemCatVendorCreate_G;
+    end;
+
+    local procedure ItemCatSizeRunCreateGOnPush()
+    begin
+        ItemCatSizeRunDel_G := ItemCatSizeRunCreate_G;
+    end;
+
+    local procedure ItemCatSizeRunDelGOnPush()
+    begin
+        ItemCatSizeRunDel_G := ItemCatSizeRunCreate_G;
+    end;
+}
+

@@ -1,0 +1,378 @@
+codeunit 5232661 "OUT RECADV Mgt."
+{
+    // BEDAV USC 20.03.15 aus Pohland übernommen
+
+
+    trigger OnRun()
+    var
+        OUTRECADVHeader_LT: Record "OUT RECADV Header";
+    begin
+        OUTRECADVHeader_LT.Reset();
+        OUTRECADVHeader_LT.SetCurrentKey("File created");
+        OUTRECADVHeader_LT.SetRange("File created", false);
+        if OUTRECADVHeader_LT.Find('-') then
+            repeat
+                OUTRECADVHeader_GTT.DeleteAll();
+                AddRECADVToGlobalTempRec(OUTRECADVHeader_LT);
+                ExportGlobalTempRecToFile();
+            until OUTRECADVHeader_LT.Next() = 0;
+    end;
+
+    var
+        OUTRECADVHeader_GTT: Record "OUT RECADV Header" temporary;
+
+    [Scope('OnPrem')]
+    procedure CreateRECADVFromWhseReceipt(var PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; var OUTRECADVHeader_PT: Record "OUT RECADV Header")
+    var
+        EDISetup_LT: Record "EDI Setup";
+        EDIParticipant_LT: Record "Job Queue Entry Cockpit";
+        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
+        RecRef_LTR: RecordRef;
+        Window_L: Dialog;
+        NextLineNo_L: Integer;
+        Count_L: Integer;
+        Index_L: Integer;
+        CreatingOutRecadvLbl: Label 'Creating OUT RECADV';
+    begin
+        RecRef_LTR.GetTable(PostedWhseReceiptHeader_PT);
+
+        EDISetup_LT.Get();
+
+        EDIParticipant_LT.FindFirst();
+
+        Window_L.Open(CreatingOutRecadvLbl + '@1@@@@@@@@@@@@@@@@@@@@');
+
+        PostedWhseReceiptLine_LT.Reset();
+        PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseReceiptHeader_PT."No.");
+        if PostedWhseReceiptLine_LT.FindSet(false, false) then begin
+            CreateRECADVHeader(OUTRECADVHeader_PT, '', EDIParticipant_LT.ID, '', 1, PostedWhseReceiptHeader_PT."No.");
+            Count_L := PostedWhseReceiptLine_LT.Count();
+            repeat
+                NextLineNo_L := NextLineNo_L + 1;
+                CreateRECADVLine(OUTRECADVHeader_PT, NextLineNo_L, PostedWhseReceiptLine_LT);
+                Index_L := Index_L + 1;
+                Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+            until PostedWhseReceiptLine_LT.Next() = 0;
+            PostedWhseReceiptHeader_PT.Modify();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateRECADVHeader(var OUTRECADVHeader_PT: Record "OUT RECADV Header"; Description_P: Text[250]; IDReceiver_P: Text[35]; IDSender_P: Text[35]; SourceType_P: Integer; SourceNo_P: Code[20])
+    var
+        EDISetup_LT: Record "EDI Setup";
+        ConstMessageName_L: Text[6];
+        ConstKeyInformation_L: Text[6];
+        ConstKeyHeader_L: Text[6];
+    begin
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField(EDISetup_LT."RECADV Message name");
+        ConstMessageName_L := EDISetup_LT."RECADV Message name";
+        ConstKeyInformation_L := 'BTEEDI';
+        ConstKeyHeader_L := 'KOPREC';
+
+        OUTRECADVHeader_PT.Init();
+        OUTRECADVHeader_PT."No." := '';
+        OUTRECADVHeader_PT.Insert(true);
+
+        OUTRECADVHeader_PT.Description := Description_P;
+        OUTRECADVHeader_PT."Creation Date" := WorkDate();
+        OUTRECADVHeader_PT."Creation Time" := Time();
+
+        OUTRECADVHeader_PT."Record Key" := ConstKeyInformation_L;
+        OUTRECADVHeader_PT."Message Name" := ConstMessageName_L;
+        OUTRECADVHeader_PT."Message Version" := 'D';
+        OUTRECADVHeader_PT."Message Release" := '93A';
+        OUTRECADVHeader_PT."ID Receiver" := IDReceiver_P;
+        OUTRECADVHeader_PT."ID Sender" := IDSender_P;
+
+        OUTRECADVHeader_PT."Source Type" := SourceType_P;
+        OUTRECADVHeader_PT."Source No." := SourceNo_P;
+
+        GetHeaderValues(OUTRECADVHeader_PT, SourceNo_P);
+
+        OUTRECADVHeader_PT."Record Key 2" := ConstKeyHeader_L;
+        OUTRECADVHeader_PT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateRECADVLine(OUTRECADVHeader_PT: Record "OUT RECADV Header"; NextLineNo_P: Integer; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
+    var
+        OUTRECADVLine_LT: Record "OUT RECADV Line";
+        ColoursAssigned_LT: Record "Colours Assigned";
+        Item_LT: Record Item;
+        EAN_LT: Record EAN;
+        PurchaseLine_LT: Record "Purchase Line";
+        RECADVDiffinQtyCause_LT: Record "RECADV Diff. in Qty. Cause";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        ConstKeyLine_L: Text[6];
+    begin
+        ConstKeyLine_L := 'POSREC';
+
+        OUTRECADVLine_LT.Init();
+        OUTRECADVLine_LT."Document No." := OUTRECADVHeader_PT."No.";
+        OUTRECADVLine_LT."Line No." := NextLineNo_P * 10000;
+        OUTRECADVLine_LT.Insert();
+
+        OUTRECADVLine_LT."Source Line No." := PostedWhseReceiptLine_PT."Line No.";
+
+        Item_LT.Get(PostedWhseReceiptLine_PT."Item No.");
+        ColoursAssigned_LT.Get(PostedWhseReceiptLine_PT."Item No.", PostedWhseReceiptLine_PT.Colour);
+
+        EAN_LT.Reset();
+        EAN_LT.SetCurrentKey("Item No.", "Variant Code");
+        EAN_LT.SetRange("Item No.", PostedWhseReceiptLine_PT."Item No.");
+        EAN_LT.SetRange("Variant Code", PostedWhseReceiptLine_PT."Variant Code");
+        EAN_LT.SetFilter(Code, '<>%1', '2*');
+        if EAN_LT.Find('-') and (EAN_LT.Next() = 0) then
+            PostedWhseReceiptLine_PT."EAN-Code" := EAN_LT.Code;
+
+        PostedWhseReceiptLine_PT.TestField("EAN-Code");
+
+        if not PurchaseLine_LT.Get(PurchaseLine_LT."Document Type"::Order, PostedWhseReceiptLine_PT."Source No.",
+                                   PostedWhseReceiptLine_PT."Source Line No.") then
+            Clear(PurchaseLine_LT);
+
+        OUTRECADVLine_LT."Record Key" := ConstKeyLine_L;
+        OUTRECADVLine_LT."Position No." := Format(NextLineNo_P);
+        OUTRECADVLine_LT.EAN := PostedWhseReceiptLine_PT."EAN-Code";
+        OUTRECADVLine_LT."Vendor Item No." := PostedWhseReceiptLine_PT."Vendor Item No.";
+        OUTRECADVLine_LT."Customer Item No." := PostedWhseReceiptLine_PT."Item No.";
+        OUTRECADVLine_LT.Size := EDIMgt_LC.CreateSizeString(PostedWhseReceiptLine_PT."Size Run", PostedWhseReceiptLine_PT.Size);
+        OUTRECADVLine_LT.Colour := PostedWhseReceiptLine_PT.Colour;
+        OUTRECADVLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
+        OUTRECADVLine_LT."Item Description" := Item_LT.Description;
+        OUTRECADVLine_LT."Order Quantity" := EDIMgt_LC.ConvertInternalQuantity(PurchaseLine_LT.Quantity);
+        //!!OUTRECADVLine_LT."Shipment Quantity" := EDIMgt_LC.ConvertInternalQuantity(PostedWhseReceiptLine_PT."IN DESADV Quantity");
+        OUTRECADVLine_LT."Accepted Quantity" := EDIMgt_LC.ConvertInternalQuantity(PostedWhseReceiptLine_PT.Quantity);
+        OUTRECADVLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(PostedWhseReceiptLine_PT."Unit of Measure Code");
+
+        //!!OUTRECADVLine_LT."Difference in Quantity" := EDIMgt_LC.ConvertInternalQuantity(PostedWhseReceiptLine_PT.Quantity - PostedWhseReceiptLine_PT."IN DESADV Quantity");
+
+        if (OUTRECADVLine_LT."Difference in Quantity" <> '0') then
+            //!!  RECADVDiffinQtyCause_LT.GET(PostedWhseReceiptLine_PT."Difference in Quantity Reason");
+            //!!  OUTRECADVLine_LT."Difference in Quantity Reason" := RECADVDiffinQtyCause_LT.Reason;
+            OUTRECADVLine_LT."Difference in Quantity Type" := RECADVDiffinQtyCause_LT.Type;
+        
+        OUTRECADVLine_LT."Change Reason" := '';
+        OUTRECADVLine_LT."Reversal Date" := EDIMgt_LC.ConvertInternalDate(0D);
+        OUTRECADVLine_LT."Delivered Quantity" := EDIMgt_LC.ConvertInternalQuantity(0);
+        OUTRECADVLine_LT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure ExportGlobalTempRecToFile()
+    // var
+    //     EDISetup_LT: Record "EDI Setup";
+    //     OUTRECADVLine_LT: Record "IN INVOIC Header Extension";
+    //     EDIEventJournal_LT: Record "EDI Event Journal";
+    //     EDIParticipantTemp_LTT: Record "Job Queue Entry Cockpit" temporary;
+    //     OUTRECADVHeader_LT: Record "OUT RECADV Header";
+    //     EDIParticipant_LT: Record "Job Queue Entry Cockpit";
+    //     EDIMgt_LC: Codeunit "EDI Mgt.";
+    //     RecRef_LTR: RecordRef;
+    //     FieldRef_LFR: FieldRef;
+    //     Window_L: Dialog;
+    //     File_L: File;
+    //     VendorNo_L: Code[20];
+    //     FileName_L: Text[250];
+    //     Line_L: Text[1024];
+    //     ConstSeparator_L: Text[1];
+    //     ColIndex_L: Integer;
+    //     Count_L: Integer;
+    //     Index_L: Integer;
+    //     LastFieldNo_L: Integer;
+    //     FileCreated_L: Boolean;
+    //     FileDate_L: Date;
+    //     FileTime_L: Time;
+    //     LoopStartTime_L: Time;
+    //     Text001_L: Label 'File already exists.';
+    //     Text002_L: Label 'Exporting to file';
+    begin
+        /*!!
+        IF OUTRECADVHeader_GTT.ISEMPTY THEN
+          EXIT;
+        
+        EDISetup_LT.GET;
+        EDISetup_LT.TESTFIELD(Separator);
+        ConstSeparator_L := EDISetup_LT.Separator;
+        
+        Window_L.OPEN(Text002_L + '@1@@@@@@@@@@@@@@@@@@@@');
+        
+        OUTRECADVHeader_GTT.RESET;
+        OUTRECADVHeader_GTT.SETCURRENTKEY("ID Receiver");
+        IF OUTRECADVHeader_GTT.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            IF NOT EDIParticipantTemp_LTT.GET(OUTRECADVHeader_GTT."ID Receiver") THEN BEGIN
+              IF FileCreated_L THEN BEGIN
+                File_L.CLOSE;
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_L,FALSE,'');
+                COMMIT;
+              END;
+        
+              IF EDIParticipant_LT.GET(OUTRECADVHeader_GTT."ID Receiver") THEN
+                VendorNo_L := EDIParticipant_LT."Participant No. internal"
+              ELSE
+                VendorNo_L := '';
+        
+              IF VendorNo_L <> '' THEN
+                FileName_L := EDIMgt_LC.GetFileName(OUTRECADVHeader_GTT."Message Name" + '_' + VendorNo_L + '_')
+              ELSE
+                FileName_L := EDIMgt_LC.GetFileName(OUTRECADVHeader_GTT."Message Name");
+        
+              LoopStartTime_L := TIME;
+              WHILE EXISTS(FileName_L) AND (TIME - LoopStartTime_L < 10000) DO BEGIN
+                IF VendorNo_L <> '' THEN
+                  FileName_L := EDIMgt_LC.GetFileName(OUTRECADVHeader_GTT."Message Name" + '_' + VendorNo_L + '_')
+                ELSE
+                  FileName_L := EDIMgt_LC.GetFileName(OUTRECADVHeader_GTT."Message Name");
+              END;
+        
+              EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT,FALSE);
+              IF EXISTS(FileName_L) THEN BEGIN
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_L,TRUE,Text001_L);
+                EXIT;
+              END;
+        
+              File_L.CREATE(FileName_L);
+              File_L.WRITEMODE(TRUE);
+              File_L.TEXTMODE(TRUE);
+              Line_L := OUTRECADVHeader_GTT."Record Key" + ConstSeparator_L + OUTRECADVHeader_GTT."Message Name" +
+                ConstSeparator_L + OUTRECADVHeader_GTT."Message Version" + ConstSeparator_L +
+                OUTRECADVHeader_GTT."Message Release" + ConstSeparator_L + OUTRECADVHeader_GTT."ID Receiver" +
+                ConstSeparator_L + OUTRECADVHeader_GTT."ID Sender";
+              File_L.WRITE(Line_L);
+        
+              EDIParticipantTemp_LTT.INIT;
+              EDIParticipantTemp_LTT.ILN := OUTRECADVHeader_GTT."ID Receiver";
+              EDIParticipantTemp_LTT.INSERT;
+        
+              FileCreated_L := TRUE;
+              FileDate_L := TODAY;
+              FileTime_L := TIME;
+            END;
+        
+            Line_L := '';
+            RecRef_LTR.GETTABLE(OUTRECADVHeader_GTT);
+            FieldRef_LFR := RecRef_LTR.FIELDINDEX(RecRef_LTR.FIELDCOUNT);
+            LastFieldNo_L := FieldRef_LFR.NUMBER;
+            FOR ColIndex_L := OUTRECADVHeader_GTT.FIELDNO("Record Key 2") TO LastFieldNo_L DO BEGIN
+              IF RecRef_LTR.FIELDEXIST(ColIndex_L) THEN BEGIN
+                FieldRef_LFR := RecRef_LTR.FIELD(ColIndex_L);
+                IF ColIndex_L < LastFieldNo_L THEN
+                  Line_L := Line_L + FORMAT(FieldRef_LFR.Value()) + ConstSeparator_L
+                ELSE
+                  Line_L := Line_L + FORMAT(FieldRef_LFR.Value());
+              END;
+            END;
+            File_L.WRITE(Line_L);
+        
+            RecRef_LTR.GETTABLE(OUTRECADVLine_LT);
+            FieldRef_LFR := RecRef_LTR.FIELDINDEX(RecRef_LTR.FIELDCOUNT);
+            LastFieldNo_L := FieldRef_LFR.NUMBER;
+        
+            OUTRECADVLine_LT.RESET;
+            OUTRECADVLine_LT.SETRANGE("Document No.",OUTRECADVHeader_GTT."No.");
+            IF OUTRECADVLine_LT.FIND('-') THEN BEGIN
+              Count_L := OUTRECADVLine_LT.COUNT;
+              Index_L := 0;
+              REPEAT
+                Line_L := '';
+                RecRef_LTR.GETTABLE(OUTRECADVLine_LT);
+                FOR ColIndex_L := OUTRECADVLine_LT.FIELDNO("Record Key") TO LastFieldNo_L DO BEGIN
+                  IF RecRef_LTR.FIELDEXIST(ColIndex_L) THEN BEGIN
+                    FieldRef_LFR := RecRef_LTR.FIELD(ColIndex_L);
+                    IF ColIndex_L < LastFieldNo_L THEN
+                      Line_L := Line_L + FORMAT(FieldRef_LFR.Value()) + ConstSeparator_L
+                    ELSE
+                      Line_L := Line_L + FORMAT(FieldRef_LFR.Value());
+                  END;
+                END;
+        
+                EDIMgt_LC.ConvertOutCharacters(Line_L);
+        
+                File_L.WRITE(Line_L);
+        
+                Index_L := Index_L + 1;
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+              UNTIL OUTRECADVLine_LT.Next() = 0;
+            END;
+        
+            OUTRECADVHeader_LT.GET(OUTRECADVHeader_GTT."No.");
+            OUTRECADVHeader_LT."File created" := TRUE;
+            OUTRECADVHeader_LT."File Creation Date" := FileDate_L;
+            OUTRECADVHeader_LT."File Creation Time" := FileTime_L;
+            OUTRECADVHeader_LT."File Name" := FileName_L;
+            OUTRECADVHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
+            OUTRECADVHeader_LT.MODIFY;
+          UNTIL OUTRECADVHeader_GTT.Next() = 0;
+        END;
+        
+        File_L.CLOSE;
+        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT,FileName_L,FALSE,'');
+        COMMIT;
+        */
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure AddRECADVToGlobalTempRec(OUTRECADVHeader_PT: Record "OUT RECADV Header")
+    var
+        OUTRECADVHeader_LT: Record "OUT RECADV Header";
+    begin
+        if not OUTRECADVHeader_LT.Get(OUTRECADVHeader_PT."No.") then
+            exit;
+
+        OUTRECADVHeader_LT.TestField("File created", false);
+
+        OUTRECADVHeader_GTT.Init();
+        OUTRECADVHeader_GTT.TransferFields(OUTRECADVHeader_LT);
+        OUTRECADVHeader_GTT.Insert();
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetHeaderValues(var OUTRECADVHeader_PT: Record "OUT RECADV Header"; SourceNo_P: Code[20])
+    // var
+    //     PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+    //     PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
+    //     INDESADVHeaderArchive_LT: Record "IN DESADV Header Archive";
+    //     PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
+    //     EDIMgt_LC: Codeunit "EDI Mgt.";
+    begin
+        /*!!
+        PostedWhseReceiptHeader_LT.GET(SourceNo_P);
+        
+        INDESADVHeaderArchive_LT.SETRANGE("ILN Vendor (internal)",EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',FALSE));
+        INDESADVHeaderArchive_LT.SETRANGE("Delivery Receipt No. (int.)",PostedWhseReceiptHeader_LT."Vendor Shipment No.");
+        IF NOT INDESADVHeaderArchive_LT.FINDFIRST THEN
+          CLEAR(INDESADVHeaderArchive_LT);
+        
+        PurchRcptHeader_LT.SETRANGE("Buy-from Vendor No.",PostedWhseReceiptHeader_LT."Vendor No.");
+        PurchRcptHeader_LT.SETRANGE("Vendor Shipment No.",PostedWhseReceiptHeader_LT."Vendor Shipment No.");
+        IF NOT PurchRcptHeader_LT.FINDFIRST THEN
+          CLEAR(PurchRcptHeader_LT);
+        
+        OUTRECADVHeader_PT."Receipt Advice No." := OUTRECADVHeader_GTT."No.";
+        OUTRECADVHeader_PT."Receipt Advice Date" := EDIMgt_LC.ConvertInternalDate(OUTRECADVHeader_GTT."Creation Date");
+        OUTRECADVHeader_PT."Receipt Date" := EDIMgt_LC.ConvertInternalDate(PostedWhseReceiptHeader_LT."Posting Date");
+        OUTRECADVHeader_PT."Shipment No." := PostedWhseReceiptHeader_LT."Vendor Shipment No.";
+        OUTRECADVHeader_PT."Despatch Advice Date" := EDIMgt_LC.ConvertInternalDate(INDESADVHeaderArchive_LT."Document Creation Date");
+        OUTRECADVHeader_PT."Order No." := PurchRcptHeader_LT."Order No.";
+        OUTRECADVHeader_PT."Order Date" := EDIMgt_LC.ConvertInternalDate(PurchRcptHeader_LT."Order Date");
+        OUTRECADVHeader_PT."ILN Vendor" := EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',FALSE);
+        OUTRECADVHeader_PT."ILN Customer" := EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',TRUE);
+        OUTRECADVHeader_PT."ILN Invoice Recipient" := EDIMgt_LC.GetILN(0,PostedWhseReceiptHeader_LT."Vendor No.",'',TRUE);
+        OUTRECADVHeader_PT."Purchasing Dept. Code" := '';
+        OUTRECADVHeader_PT."Contact Customer" := '';
+        OUTRECADVHeader_PT."Receipt Advice No." := OUTRECADVHeader_PT."No.";
+        OUTRECADVHeader_PT."Receipt Advice Date" := EDIMgt_LC.ConvertInternalDate(OUTRECADVHeader_PT."Creation Date");
+        
+        PostedWhseReceiptLine_LT.RESET;
+        PostedWhseReceiptLine_LT.SETRANGE("No.",PostedWhseReceiptHeader_LT."No.");
+        IF PostedWhseReceiptLine_LT.FINDFIRST THEN
+          OUTRECADVHeader_PT."ILN Consignee" := EDIMgt_LC.GetILN(2,PostedWhseReceiptLine_LT."Location Code",'',FALSE);
+        */
+
+    end;
+}
+

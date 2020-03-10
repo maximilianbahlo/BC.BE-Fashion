@@ -1,0 +1,28 @@
+page 5232554 "Location Assigned"
+{
+    Caption = 'Location Assigned';
+    PageType = List;
+    SourceTable = "Location assigned";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control5079202)
+            {
+                ShowCaption = false;
+                field("Location Code"; "Location Code")
+                {
+                }
+                field("Location Name"; "Location Name")
+                {
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

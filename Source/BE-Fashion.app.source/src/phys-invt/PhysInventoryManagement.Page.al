@@ -1,0 +1,496 @@
+page 5407531 "Phys. Inventory Management"
+{
+    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
+
+    Caption = 'Phys. Inventory Management';
+    DelayedInsert = true;
+    PageType = List;
+    SourceTable = "Phys. Inventory Management";
+    UsageCategory = Tasks;
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                Enabled = false;
+                Visible = false;
+                field("Date Filter"; DateFilter_G)
+                {
+                    Caption = 'Date Filter';
+
+                    trigger OnValidate()
+                    begin
+                        UpdateRecFilters();
+                        GetRecFilters();
+                    end;
+                }
+                field("Location Filter"; LocationFilter_G)
+                {
+                    Caption = 'Location Filter';
+
+                    trigger OnValidate()
+                    begin
+                        UpdateRecFilters();
+                    end;
+                }
+                field("Phys. Inventory Type Filter"; PhysInventoryTypeFilter_G)
+                {
+                    Caption = 'Phys. Inventory Type Filter';
+                    OptionCaption = 'None,Phys. Inventory,Inventory Adjustment';
+
+                    trigger OnValidate()
+                    begin
+                        UpdateRecFilters();
+                    end;
+                }
+            }
+            repeater(Control5079213)
+            {
+                ShowCaption = false;
+                field("Location Code"; "Location Code")
+                {
+                }
+                field(Control5079211; "Phys. Inventory Date")
+                {
+                }
+                field("Phys. Inventory Date Precision"; "Phys. Inventory Date Precision")
+                {
+                    Editable = false;
+                    Visible = false;
+                }
+                field("Phys. Inventory Type"; "Phys. Inventory Type")
+                {
+                }
+                field("Qty. Exp."; QtyExpected_G)
+                {
+                    BlankZero = true;
+                    Caption = 'Qty. Exp.';
+                    DecimalPlaces = 0 : 5;
+                    Editable = false;
+                }
+                field("Qty. Rec."; QtyRecorded_G)
+                {
+                    BlankZero = true;
+                    Caption = 'Qty. Recorded';
+                    DecimalPlaces = 0 : 5;
+                    Editable = false;
+                }
+                field(Difference; Difference_G)
+                {
+                    BlankZero = true;
+                    Caption = 'Differenz';
+                    DecimalPlaces = 0 : 5;
+                    Editable = false;
+                }
+                field("Phys. Inventory Date Confirmed"; "Phys. Inventory Date Confirmed")
+                {
+
+                    trigger OnValidate()
+                    begin
+                        TestField("Journal Created", false);
+                    end;
+                }
+                field("Journal Created"; "Journal Created")
+                {
+                    Caption = 'Doc. Created';
+                    Editable = false;
+                }
+                field("Not Finish Recording exists"; "Not Finish Recording exists")
+                {
+                }
+                field("Phys. Inventory Checked"; "Phys. Inventory Checked")
+                {
+                    Editable = false;
+                }
+                field("Phys. Inventory Posted"; "Phys. Inventory Posted")
+                {
+                }
+                field("Document No."; "Document No.")
+                {
+                    Editable = false;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("Phys. Inventory Date")
+            {
+                Caption = 'Phys. Inventory Date';
+                action(Archive)
+                {
+                    Caption = 'Archive';
+                    Image = Archive;
+                    RunObject = Page "Phys. Inventory Date Archive";
+                }
+            }
+        }
+        area(processing)
+        {
+            group(Functions)
+            {
+                Caption = 'Functions';
+                action("Create Phys. Inventory for confirmed Dates")
+                {
+                    Caption = 'Create Phys. Inventory for confirmed Dates';
+                    Image = PhysicalInventory;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    ShortCutKey = 'Ctrl+B';
+
+                    trigger OnAction()
+                    var
+                    CreateInvtForConfirmedKeyDatesQst: Label 'Do you really want to create the inventories for confirmed key dates?';
+                    begin
+                        if not Confirm(CreateInvtForConfirmedKeyDatesQst, false) then
+                            exit;
+
+                        Clear(PhysInventoryMgt_GC);
+                        PhysInventoryMgt_GC.CreatePhysInventoryOrderFromInvMgtBatch();
+                    end;
+                }
+                action("Calculate Phys. Inventory Rates")
+                {
+                    Caption = 'Calculate Phys. Inventory Rates';
+                    Enabled = false;
+                    Image = Recalculate;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    ShortCutKey = 'F7';
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        PhysInvMgt_LT: Record "Phys. Inventory Management";
+                    begin
+                        Clear(PhysInventoryMgt_GC);
+                        PhysInvMgt_LT.Reset();
+                        PhysInvMgt_LT.CopyFilters(Rec);
+                        if PhysInvMgt_LT.FindSet(true, false) then
+                            repeat
+                                PhysInventoryMgt_GC.CalcPhysInventoryRate(Rec);
+                            until PhysInvMgt_LT.Next() = 0;
+
+                        CurrPage.Update();
+                    end;
+                }
+                action("Create Phys. Inventory")
+                {
+                    Caption = 'Create Phys. Inventory';
+                    Image = CreateDocument;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    ShortCutKey = 'Ctrl+I';
+
+                    trigger OnAction()
+                    var
+                    SetupInvtForBranchQst: Label 'Do you really want to set up inventory for branch %1 on %2?', Comment = '%1 %2';
+                    begin
+                        if not Confirm(StrSubstNo(SetupInvtForBranchQst, "Location Code", "Phys. Inventory Date"), false) then
+                            exit;
+
+                        Clear(PhysInventoryMgt_GC);
+                        PhysInventoryMgt_GC.CreatePhysInventoryOrderFromInvMgt(Rec);
+                    end;
+                }
+                action("Create Phys. Inv. for Transit Location")
+                {
+                    Caption = 'Create Phys. Inv. for Transit Location';
+                    Enabled = false;
+                    Image = CreateCreditMemo;
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                    CreateInvtForTransitLocOfBranchQst: Label 'Do you really want to create the inventory for the transit location of branch %1 at %2?', Comment = '%1 %2';
+                    begin
+                        if not Confirm(StrSubstNo(CreateInvtForTransitLocOfBranchQst, "Location Code", "Phys. Inventory Date"), false) then
+                            exit;
+
+                        Clear(PhysInventoryMgt_GC);
+                        PhysInventoryMgt_GC.CreatePhysInvTransit(Rec);
+                    end;
+                }
+                action("Calc. Phys. Inv. Transit Quantity")
+                {
+                    Caption = 'Calc. Phys. Inv. Transit Quantity';
+                    Enabled = false;
+                    Image = Calculate;
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                    RecalculateInvtQtyFromTransitLocQst: Label 'Do you really want to recalculate the inventory quantities from transit storage location %1?', Comment = '%1';
+                    begin
+                        if "In-Transit" then begin
+                            if not Confirm(StrSubstNo(RecalculateInvtQtyFromTransitLocQst, "Location Code"), false) then
+                                exit;
+
+                            PhysInventoryMgt_GC.UpdateTransitQuantities(Rec);
+                        end;
+                    end;
+                }
+                action("Calculate Phys. Inv. Rate")
+                {
+                    Caption = 'Calculate Phys. Inv. Rate';
+                    Enabled = false;
+                    Image = CalculateDepreciation;
+                    Visible = false;
+
+                    trigger OnAction()
+                    begin
+                        Clear(PhysInventoryMgt_GC);
+                        PhysInventoryMgt_GC.CalcPhysInventoryRate(Rec);
+                    end;
+                }
+                action("Set checked manually")
+                {
+                    Caption = 'Set checked manually';
+                    Enabled = false;
+                    Image = Confirm;
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                        SteInventoryManuallyToCheckedQst: Label 'Do you really want to manually set the inventory to checked?';
+                    begin
+                        if Confirm(SteInventoryManuallyToCheckedQst, false) then begin
+                            "POS Data imported" := true;
+                            "Phys. Inventory Checked" := true;
+                            "POS Data assigned to Journal" := true;
+                            Modify();
+                        end;
+                    end;
+                }
+                action("Post Line")
+                {
+                    Caption = 'Post Line';
+                    Enabled = false;
+                    Image = PostApplication;
+                    Visible = false;
+
+                    trigger OnAction()
+                    var
+                    PostInvtForBranchQst: Label 'Do you really want to post inventory for branch %1 at %2?', Comment = '%1 %2';
+                    begin
+                        if not Confirm(StrSubstNo(PostInvtForBranchQst, "Location Code", "Phys. Inventory Date"), false) then
+                            exit;
+
+                        Clear(PhysInventoryMgt_GC);
+                        PhysInventoryMgt_GC.PostItemJnlByBatch(Rec, false);
+                    end;
+                }
+                action(Action5079223)
+                {
+                    Caption = 'Archive';
+                    Image = Archive;
+
+                    trigger OnAction()
+                    var
+
+                    ArchiveInvtDateforBranchQst: Label 'Do you really want to archive the inventory date for branch %1 on %2?', Comment = '%1 %2';
+                    begin
+                        if not Confirm(StrSubstNo(ArchiveInvtDateforBranchQst, "Location Code", "Phys. Inventory Date"), false) then
+                            exit;
+
+                        Clear(PhysInventoryMgt_GC);
+                        PhysInventoryMgt_GC.ArchivePhysInventoryDate(Rec);
+                    end;
+                }
+                action("Open Phys. Inventory öffnen")
+                {
+                    Caption = 'Open Phys. Inventory öffnen';
+                    Image = OpenWorksheet;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    ShortCutKey = 'Ctrl+N';
+
+                    trigger OnAction()
+                    var
+                        PhysInventoryMgt_LC: Codeunit "Phys. Inventory Mgt.";
+                    begin
+                        PhysInventoryMgt_LC.OpenPhysInvtOrder(Rec);
+                    end;
+                }
+                action("Calculace Phys. Inventory Deviances")
+                {
+                    Caption = 'Calculace Phys. Inventory Deviances';
+                    Image = CalculateInventory;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    ShortCutKey = 'Ctrl+D';
+
+                    trigger OnAction()
+                    var
+                        PhysInventoryMgt_LC: Codeunit "Phys. Inventory Mgt.";
+                    begin
+                        PhysInventoryMgt_LC.CalcInventoryDeviances(Rec);
+                    end;
+                }
+            }
+            group(Test)
+            {
+                Caption = 'Test';
+                Image = TestFile;
+                Visible = false;
+                action("Test Import")
+                {
+                    Caption = 'Test Import';
+                    Image = Import;
+                    Visible = false;
+
+                    trigger OnAction()
+                    begin
+                        "POS Data imported" := true;
+                        Modify();
+                    end;
+                }
+            }
+        }
+    }
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        //BEDAV OL CZ 05.08.14
+        Clear(QtyRecorded_G);
+        Clear(QtyExpected_G);
+        Clear(Difference_G);
+        if "Document No." <> '' then
+            if "Journal Created" then begin
+                CalcQtyExpected(QtyExpected_G, "Document No.", "Phys. Inventory Posted");
+                CalcQtyRecorded(QtyRecorded_G, "Document No.", "Phys. Inventory Posted");
+            end;
+
+        Difference_G := QtyRecorded_G - QtyExpected_G;
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        //BEDAV OL CZ 05.08.14
+        Clear(QtyRecorded_G);
+        Clear(QtyExpected_G);
+        Clear(Difference_G);
+        if "Document No." <> '' then
+            if "Journal Created" then begin
+                CalcQtyExpected(QtyExpected_G, "Document No.", "Phys. Inventory Posted");
+                CalcQtyRecorded(QtyRecorded_G, "Document No.", "Phys. Inventory Posted");
+            end;
+
+        Difference_G := QtyRecorded_G - QtyExpected_G;
+    end;
+
+    trigger OnFindRecord(Which: Text): Boolean
+    begin
+        exit(FindFirstAllowedRec(Which));//BEDAV bg LT 04.03.15
+    end;
+
+    trigger OnNextRecord(Steps: Integer): Integer
+    begin
+        exit(FindNextAllowedRec(Steps));//BEDAV bg LT 04.03.15
+    end;
+
+    trigger OnOpenPage()
+    begin
+        GetRecFilters();
+        UpdateRecFilters();
+
+        ErrorIfUserIsNotWhseEmployee();//BEDAV bg LT 04.03.15
+    end;
+
+    var
+        PhysInventoryMgt_GC: Codeunit "Phys. Inventory Mgt.";
+        DateFilter_G: Text[30];
+        LocationFilter_G: Text[250];
+        PhysInventoryTypeFilter_G: Option "None","Phys. Inventory","Inventory Adjustment";
+        QtyRecorded_G: Decimal;
+        QtyExpected_G: Decimal;
+        Difference_G: Decimal;
+
+    [Scope('OnPrem')]
+    procedure UpdateRecFilters()
+    begin
+        if DateFilter_G <> '' then
+            SetFilter("Phys. Inventory Date", DateFilter_G)
+        else
+            SetRange("Phys. Inventory Date");
+
+        if LocationFilter_G <> '' then
+            SetFilter("Location Code", LocationFilter_G)
+        else
+            SetRange("Location Code");
+
+        case PhysInventoryTypeFilter_G of
+            PhysInventoryTypeFilter_G::None:
+                SetRange("Phys. Inventory Type");
+            PhysInventoryTypeFilter_G::"Phys. Inventory":
+                SetRange("Phys. Inventory Type", "Phys. Inventory Type"::"Phys. Inventory");
+            PhysInventoryTypeFilter_G::"Inventory Adjustment":
+                SetRange("Phys. Inventory Type", "Phys. Inventory Type"::"Inventory Adjustment");
+        end;
+        CurrPage.Update(false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetRecFilters()
+    begin
+        if GetFilters() <> '' then begin
+            DateFilter_G := GetFilter("Phys. Inventory Date");
+            LocationFilter_G := GetFilter("Location Code");
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalcQtyRecorded(var QtyRecorded_P: Decimal; DocNo_P: Code[20]; IsPosted_P: Boolean)
+    var
+        PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
+        PostedPhysInvtOrderLine_LT: Record "Pstd. Phys. Invt. Order Line";
+    begin
+        if not IsPosted_P then begin
+            PhysInventoryOrderLine_LT.Reset();
+            PhysInventoryOrderLine_LT.SetRange("Document No.", DocNo_P);
+            if not PhysInventoryOrderLine_LT.IsEmpty() then
+                PhysInventoryOrderLine_LT.CalcSums("Qty. Recorded (Base)");
+            QtyRecorded_P := PhysInventoryOrderLine_LT."Qty. Recorded (Base)";
+        end else begin
+            PostedPhysInvtOrderLine_LT.Reset();
+            PostedPhysInvtOrderLine_LT.SetRange("Document No.", DocNo_P);
+            if not PostedPhysInvtOrderLine_LT.IsEmpty() then
+                PostedPhysInvtOrderLine_LT.CalcSums("Qty. Recorded (Base)");
+            QtyRecorded_P := PostedPhysInvtOrderLine_LT."Qty. Recorded (Base)";
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalcQtyExpected(var QtyExpected_P: Decimal; DocNo_P: Code[20]; IsPosted_P: Boolean)
+    var
+        PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
+        PostedPhysInvtOrderLine_LT: Record "Pstd. Phys. Invt. Order Line";
+    begin
+        if not IsPosted_P then begin
+            PhysInventoryOrderLine_LT.Reset();
+            PhysInventoryOrderLine_LT.SetCurrentKey("Qty. Exp. Calculated");
+            PhysInventoryOrderLine_LT.SetRange("Qty. Exp. Calculated", true);
+            PhysInventoryOrderLine_LT.SetRange("Document No.", DocNo_P);
+            if not PhysInventoryOrderLine_LT.IsEmpty() then
+                PhysInventoryOrderLine_LT.CalcSums("Qty. Expected (Base)");
+            QtyExpected_P := PhysInventoryOrderLine_LT."Qty. Expected (Base)";
+        end else begin
+            PostedPhysInvtOrderLine_LT.Reset();
+            PostedPhysInvtOrderLine_LT.SetRange("Document No.", DocNo_P);
+            if not PostedPhysInvtOrderLine_LT.IsEmpty() then
+                PostedPhysInvtOrderLine_LT.CalcSums("Qty. Expected (Base)");
+            QtyExpected_P := PostedPhysInvtOrderLine_LT."Qty. Expected (Base)";
+        end;
+    end;
+}
+

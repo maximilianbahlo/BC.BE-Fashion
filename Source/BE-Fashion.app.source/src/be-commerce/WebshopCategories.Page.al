@@ -1,0 +1,163 @@
+page 5407563 "Webshop Categories"
+{
+    // BE.Commerce
+    // BEDAV CLI 18.12.15 Action Export -> XMLport geändert
+
+    Caption = 'Webshop Categories';
+    PageType = List;
+    SourceTable = "Webshop Category";
+    UsageCategory = Lists;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Webshop Channel Code"; "Webshop Channel Code")
+                {
+                }
+                field("Code"; Code)
+                {
+                }
+                field(Description; Description)
+                {
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        WebshopTextMgt_LC: Codeunit "Webshop Text Mgt.";
+                    begin
+                        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"Webshop Category",
+                                                                   "Webshop Channel Code",
+                                                                   Code,
+                                                                   '',
+                                                                   '',
+                                                                   false,
+                                                                   true,
+                                                                   FieldNo(Description));
+                        CalcFields(Description);
+                    end;
+                }
+                field("Parent Category Code"; "Parent Category Code")
+                {
+                }
+                field(Active; Active)
+                {
+                }
+                field(Path; Path)
+                {
+                    Visible = false;
+                }
+                field("GetCategoryDescriptionPath(Rec)"; GetCategoryDescriptionPath(Rec))
+                {
+                    CaptionClass = '3,' + FieldCaption(Path);
+                }
+                field(Level; Level)
+                {
+                }
+                field("Lowest Level"; "Lowest Level")
+                {
+                }
+                field(Hidden; Hidden)
+                {
+                }
+                field("Show Code"; "Show Code")
+                {
+                }
+                field("Assignment Count"; "Assignment Count")
+                {
+                }
+                field("Meta Title"; "Meta Title")
+                {
+                }
+                field("Meta Description"; "Meta Description")
+                {
+                }
+                field("Meta Tags"; "Meta Tags")
+                {
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control5079219; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control5079218; Notes)
+            {
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("Master Data")
+            {
+                Caption = 'Master Data';
+                action(Translations)
+                {
+                    Caption = 'Translations';
+                    Image = Translations;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        WebshopTextMgt_LC: Codeunit "Webshop Text Mgt.";
+                    begin
+                        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"Webshop Category",
+                                                                   "Webshop Channel Code",
+                                                                   Code,
+                                                                   '',
+                                                                   '',
+                                                                   false,
+                                                                   true,
+                                                                   FieldNo(Description));
+                        CalcFields(Description);
+                    end;
+                }
+            }
+        }
+        area(processing)
+        {
+            group("Function")
+            {
+                Caption = 'Function';
+                action(Export)
+                {
+                    Caption = 'Export';
+                    Image = XMLFile;
+                    RunObject = XMLport "Category Export";
+                }
+                action("Copy Categorie to Webshop Channel")
+                {
+                    Caption = 'Copy Categorie to Webshop Channel';
+                    Image = Copy;
+
+                    trigger OnAction()
+                    var
+                        WebshopCategory_LT: Record "Webshop Category";
+                        WebshopMgt_LC: Codeunit "Webshop Mgt.";
+                    begin
+                        CurrPage.SetSelectionFilter(WebshopCategory_LT);
+                        Clear(WebshopMgt_LC);
+                        WebshopMgt_LC.CopyWebshopCategorieToNewWebshopChannel(WebshopCategory_LT);
+                    end;
+                }
+            }
+        }
+    }
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    var
+        WebshopMgt_LC: Codeunit "Webshop Mgt.";
+    begin
+        "Webshop Channel Code" := WebshopMgt_LC.GetDefaulltWebshopChannel();
+    end;
+}
+

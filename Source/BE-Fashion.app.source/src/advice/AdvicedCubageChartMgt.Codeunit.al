@@ -1,0 +1,155 @@
+codeunit 5407514 "Adviced Cubage Chart Mgt."
+{
+    // BEDAV FD 17.03.16 New object to display adviced volume (bar chart) with total volume trend (line chart)
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    var
+        UserChartPeriodSetup_GT: Record "User Chart Period Setup";
+        TotalCubageTxt: Label 'Total Cubage';
+
+    [Scope('OnPrem')]
+    procedure OnInitPage()
+    begin
+        GetChartSetupForCurrentUser();
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
+    var
+        NoOfPeriods_L: Integer;
+    begin
+        GetChartSetupForCurrentUser();
+
+        with BusChartBuf_PT do begin
+            Initialize();
+            "Period Length" := UserChartPeriodSetup_GT."Period Length";
+            "Period Filter Start Date" := UserChartPeriodSetup_GT."Start Date";
+            "Period Filter End Date" := 0D;
+
+            NoOfPeriods_L := 5;
+            CalcExpectedReceipts(BusChartBuf_PT, NoOfPeriods_L);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
+    var
+        AdviceHeader_LT: Record "Advice Header";
+        ToDate_L: Date;
+        FromDate_L: Date;
+        MeasureValueString_L: Text;
+    begin
+        GetChartSetupForCurrentUser();
+
+        with BusChartBuf_PT do begin
+            "Period Length" := UserChartPeriodSetup_GT."Period Length";
+            ToDate_L := GetXValueAsDate("Drill-Down X Index");
+            FromDate_L := CalcFromDate(ToDate_L);
+            MeasureValueString_L := GetMeasureValueString("Drill-Down Measure Index");
+        end;
+
+        if MeasureValueString_L <> '' then begin
+            MeasureValueString_L := CopyStr(MeasureValueString_L, 1, StrPos(MeasureValueString_L, '-') - 1);
+            AdviceHeader_LT.SetRange("Transport Method", MeasureValueString_L);
+        end;
+        AdviceHeader_LT.SetRange("Expected Receipt Date", FromDate_L, ToDate_L);
+        Page.RunModal(Page::"Advice List", AdviceHeader_LT);
+    end;
+
+    local procedure CalcExpectedReceipts(var BusChartBuf_PT: Record "Business Chart Buffer"; NoOfPeriods_P: Decimal)
+    var
+        AdviceHeader_LT: Record "Advice Header";
+        TransportMethod_LT: Record "Transport Method";
+        TransportMethod_LTT: Record "Transport Method" temporary;
+        TotalVolume_L: array[100] of Decimal;
+        Volume_L: array[100] of Decimal;
+    begin
+        BusChartBuf_PT.SetPeriodXAxis();
+
+        AddAdviceMeasure(BusChartBuf_PT, TotalCubageTxt, '', BusChartBuf_PT."Chart Type"::Line);
+
+        AdviceHeader_LT.SetCurrentKey("Transport Method");
+        if AdviceHeader_LT.IsEmpty() then begin
+            BusChartBuf_PT.SetXAxis('Empty', BusChartBuf_PT."Data Type"::String);
+            exit;
+        end;
+
+        AdviceHeader_LT.FindSet();
+        repeat
+            if not TransportMethod_LTT.Get(AdviceHeader_LT."Transport Method") then begin
+                if TransportMethod_LT.Get(AdviceHeader_LT."Transport Method") then;
+                TransportMethod_LTT.Init();
+                TransportMethod_LTT := TransportMethod_LT;
+                TransportMethod_LTT.Insert();
+
+                AddAdviceMeasure(
+                  BusChartBuf_PT,
+                  TransportMethod_LT.Code + '-' + TransportMethod_LT.Description,
+                  TransportMethod_LT.Code + '-' + TransportMethod_LT.Description,
+                  BusChartBuf_PT."Chart Type"::Column);
+                AddAdviceBoxes(BusChartBuf_PT, AdviceHeader_LT."Transport Method", Volume_L, TotalVolume_L, NoOfPeriods_P);
+                AddAdviceValues(BusChartBuf_PT, TransportMethod_LT.Code + '-' + TransportMethod_LT.Description, Volume_L, NoOfPeriods_P);
+            end;
+        until AdviceHeader_LT.Next() = 0;
+
+        AddAdviceValues(BusChartBuf_PT, TotalCubageTxt, TotalVolume_L, NoOfPeriods_P);
+    end;
+
+    local procedure AddAdviceBoxes(var BusChartBuf_PT: Record "Business Chart Buffer"; TransportMethod_P: Code[10]; var Volume_P: array[100] of Decimal; var TotalVolume_P: array[100] of Decimal; NoOfPeriods_P: Integer)
+    var
+        AdviceHeader_LT: Record "Advice Header";
+        FromDate_L: Date;
+        ToDate_L: Date;
+        PeriodNo_L: Integer;
+    begin
+        FromDate_L := BusChartBuf_PT.CalcFromDate(BusChartBuf_PT."Period Filter Start Date");
+        for PeriodNo_L := 1 to NoOfPeriods_P do begin
+            ToDate_L := BusChartBuf_PT.CalcToDate(FromDate_L);
+
+            AdviceHeader_LT.Reset();
+            AdviceHeader_LT.SetRange("Expected Receipt Date", FromDate_L, ToDate_L);
+            AdviceHeader_LT.SetRange("Transport Method", TransportMethod_P);
+            AdviceHeader_LT.CalcSums("Unit Volume");
+            Volume_P[PeriodNo_L] := AdviceHeader_LT."Unit Volume";
+            TotalVolume_P[PeriodNo_L] += AdviceHeader_LT."Unit Volume";
+
+            FromDate_L := CalcDate('<1D>', ToDate_L);
+        end;
+
+        if BusChartBuf_PT."Period Filter End Date" = 0D then begin
+            BusChartBuf_PT."Period Filter End Date" := ToDate_L;
+            BusChartBuf_PT.AddPeriods(BusChartBuf_PT.CalcFromDate(BusChartBuf_PT."Period Filter Start Date"), ToDate_L);
+        end;
+    end;
+
+    local procedure AddAdviceMeasure(var BusChartBuf_PT: Record "Business Chart Buffer"; Measure_P: Text; MeasureValue_P: Text; ChartType_P: Integer)
+    begin
+        BusChartBuf_PT.AddMeasure(Measure_P, MeasureValue_P, BusChartBuf_PT."Data Type"::Decimal, ChartType_P);
+    end;
+
+    local procedure AddAdviceValues(var BusChartBuf_PT: Record "Business Chart Buffer"; Measure_P: Text; var AdviceValues_P: array[100] of Decimal; NoOfPeriods_P: Integer)
+    var
+        PeriodNo_L: Integer;
+    begin
+        for PeriodNo_L := 1 to NoOfPeriods_P do begin
+            BusChartBuf_PT.SetValue(Measure_P, PeriodNo_L - 1, AdviceValues_P[PeriodNo_L]);
+            AdviceValues_P[PeriodNo_L] := 0;
+        end;
+    end;
+
+    local procedure GetChartSetupForCurrentUser()
+    begin
+        with UserChartPeriodSetup_GT do
+            if not Get(UserId()) then begin
+                "User ID" := UserId();
+                "Start Date" := WorkDate();
+                "Period Length" := "Period Length"::Week;
+                Insert();
+            end;
+    end;
+}
+

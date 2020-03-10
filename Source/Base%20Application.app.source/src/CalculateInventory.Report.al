@@ -141,6 +141,7 @@ report 790 "Calculate Inventory"
                 ItemJnlTemplate: Record "Item Journal Template";
                 ItemJnlBatch: Record "Item Journal Batch";
             begin
+                OnItemOnPreDataItemOnBeforeGetItemJnlTemplate_FN(ItemJnlTemplate, ItemJnlBatch);  // beterna CLI 04.11.19
                 if PostingDate = 0D then
                     Error(Text000);
 
@@ -891,5 +892,12 @@ report 790 "Calculate Inventory"
     local procedure OnAfterFunctionInsertItemJnlLine(ItemNo: Code[20]; VariantCode2: Code[10]; DimEntryNo2: Integer; BinCode2: Code[20]; Quantity2: Decimal; PhysInvQuantity: Decimal; var ItemJournalLine: Record "Item Journal Line")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnItemOnPreDataItemOnBeforeGetItemJnlTemplate_FN(var ItemJournalTemplate: Record "Item Journal Template"; var ItemJournalBatch: Record "Item Journal Batch")
+    begin
+        // beterna CLI 04.11.19 Event added
+    end;
+
 }
 

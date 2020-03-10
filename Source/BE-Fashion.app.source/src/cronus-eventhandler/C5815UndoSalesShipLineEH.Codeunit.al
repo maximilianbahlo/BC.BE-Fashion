@@ -1,0 +1,50 @@
+codeunit 5407739 C_5815_UndoSalesShipLine_EH
+{
+    // beterna SKe 16.04.2019 - erstellt.
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5815, 'OnAfterCode', '', false, false)]
+    local procedure OnAfterCode_FN(var SalesShipmentLine: Record "Sales Shipment Line")
+    var
+        UndoSalesShipLineFunction_LC: Codeunit "Undo Sales Ship. Line Function";
+    begin
+        // beterna SKe 16.04.2019
+        // "Shipped Not Invoiced" bei Storno der Verkaufslieferzeile setzen
+        UndoSalesShipLineFunction_LC.UpdateShippedNotInvoicedOnSalesShptHeader(SalesShipmentLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5815, 'OnBeforeCheckSalesShptLine', '', false, false)]
+    local procedure OnBeforeCheckSalesShptLine_FN(var SalesShipmentLine: Record "Sales Shipment Line")
+    var
+        UndoSalesShipLineFunction_LC: Codeunit "Undo Sales Ship. Line Function";
+    begin
+        // beterna SKe 16.04.2019
+        // Fashion Checks
+        UndoSalesShipLineFunction_LC.CheckSalesShptLine_FN(SalesShipmentLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5815, 'OnAfterCopyItemJnlLineFromSalesShpt', '', false, false)]
+    local procedure OnAfterCopyItemJnlLineFromSalesShpt_FN(var ItemJournalLine: Record "Item Journal Line"; SalesShipmentHeader: Record "Sales Shipment Header"; SalesShipmentLine: Record "Sales Shipment Line")
+    var
+        UndoSalesShipLineFunction_LC: Codeunit "Undo Sales Ship. Line Function";
+    begin
+        // beterna SKe 16.04.2019
+        // Fashion Felder auf Item Journal Line füllen
+        UndoSalesShipLineFunction_LC.FillFashionFieldsOnItemJnlLine(ItemJournalLine, SalesShipmentHeader, SalesShipmentLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5815, 'OnBeforeNewSalesShptLineInsert', '', false, false)]
+    local procedure OnBeforeNewSalesShptLineInsert_FN(var NewSalesShipmentLine: Record "Sales Shipment Line"; OldSalesShipmentLine: Record "Sales Shipment Line")
+    var
+        UndoSalesShipLineFunction_LC: Codeunit "Undo Sales Ship. Line Function";
+    begin
+        // beterna SKe 16.04.2019
+        // Fashion Felder auf neuer (Storno-) Verkaufslieferzeile füllen
+        UndoSalesShipLineFunction_LC.FillFashionFieldsOnNewSalesShptLine(NewSalesShipmentLine, OldSalesShipmentLine);
+    end;
+}
+

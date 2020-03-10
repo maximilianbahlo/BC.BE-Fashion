@@ -1,0 +1,77 @@
+page 5079214 "Vendor Colours"
+{
+    // BEDAV USC 14.10.15
+    // beterna DAN 09.11.17 #1024 Kreditorfarbe als Interne Farbe
+
+    Caption = 'Vendor Colours';
+    PageType = List;
+    SourceTable = "Vendor Colour";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1117300000)
+            {
+                // ShowCaption = false;
+                field("Vendor No."; "Vendor No.")
+                {
+                    // Visible = false;
+                }
+                field("Vendor Colour Code"; "Vendor Colour Code")
+                {
+                }
+                field("Vendor Colour Description"; "Vendor Colour Description")
+                {
+                }
+                field("Colour Code"; "Colour Code")
+                {
+                }
+                field("Statistic Colour Code"; "Statistic Colour Code")
+                {
+                    Visible = (NOT UseVendorColourInternal_G);
+                }
+                field("Edit Statistic Colour Code"; "Edit Statistic Colour Code")
+                {
+                    Visible = UseVendorColourInternal_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update(true);
+                    end;
+                }
+                field("Statistic Colour Description"; "Statistic Colour Description")
+                {
+                    Visible = UseVendorColourInternal_G;
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnInit()
+    var
+        FashionSetup_LT: Record "Fashion Setup";
+    begin
+        FashionSetup_LT.Get();
+        UseVendorColourInternal_G := FashionSetup_LT."Use Vendor Colour as Internal";
+    end;
+
+    var
+        UseVendorColourInternal_G: Boolean;
+}
+

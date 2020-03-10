@@ -1,0 +1,156 @@
+report 5079252 "Gross Sales Price Mod."
+{
+    // BEDAV TB 16.01.15 komplett Überarbeitung
+    DefaultLayout = RDLC;
+    RDLCLayout = 'layout/GrossSalesPriceMod.rdlc';
+
+    Caption = 'Gross Saale Price Modifications';
+    PreviewMode = PrintLayout;
+
+    dataset
+    {
+        dataitem("Price Management"; "Price Management")
+        {
+            DataItemTableView = SORTING("No.");
+            RequestFilterFields = "No.", Status;
+            column(No_PriceManagement; "No.")
+            {
+            }
+            column(ReductionDate_PriceManagement; Format("Reduction Date", 0, 7))
+            {
+            }
+            column(DefaultCustomerPriceGroup_PriceManagement; "Customer Price Group")
+            {
+            }
+            dataitem("Price Management Detail Line"; "Price Management Detail Line")
+            {
+                DataItemLink = "Document No." = FIELD("No.");
+                DataItemTableView = SORTING("Document No.", "Item No.", "Colour Code");
+                column(LineNo_PriceManagementDetailLine; "Line No.")
+                {
+                }
+                column(EntryNo_PriceManagementDetailLine; "Entry No.")
+                {
+                }
+                column(ItemNo_PriceManagementDetailLine; "Item No.")
+                {
+                }
+                column(SizeRun_PriceManagementDetailLine; "Size Run")
+                {
+                }
+                column(SizeCode_PriceManagementDetailLine; "Size Code")
+                {
+                }
+                column(ColourCode_PriceManagementDetailLine; Colour_G)
+                {
+                }
+                column(CurrGrossSalesPriceLCY_PriceManagementDetailLine; "Curr. Gross Sales Price (LCY)")
+                {
+                }
+                column(NewGrossSalesPriceLCY_PriceManagementDetailLine; "New Gross Sales Price (LCY)")
+                {
+                }
+
+                trigger OnAfterGetRecord()
+                begin
+                    SetAggregationLevel("Price Management Detail Line");
+                    Colour_G := "Colour Code";
+
+                    // Überspringen von gleichen Zeilen
+                    // Sortierung beachten !
+                    case AggregationLevel_G of
+                        AggregationLevel_G::Item:
+                            begin
+                                SetRange("Item No.", "Item No.");
+                                FindLast();
+                                SetRange("Item No.");
+
+                                "Size Run" := '';
+                                "Size Code" := '';
+                                Colour_G := '';
+                            end;
+                        AggregationLevel_G::Colour:
+                            begin
+                                SetRange("Item No.", "Item No.");
+                                SetRange("Colour Code", "Colour Code");
+                                FindLast();
+                                SetRange("Item No.");
+                                SetRange("Colour Code");
+
+                                "Size Run" := '';
+                                "Size Code" := '';
+                            end;
+                    end;
+                end;
+            }
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+        DocumentCaption = 'Gross Sales Price Modifications';
+        PageCaption = 'Page';
+        ItemNoCaption = 'Item';
+        ColourCaption = 'Colour';
+        SizeCaption = 'Colour';
+        OldPriceCaption = 'Old Price';
+        NewPriceCaption = 'New Price';
+        PriceGroupCaption = 'Customer Price Group';
+        DateCaption = 'Date';
+    }
+
+    var
+        Colour_G: Text[50];
+        AggregationLevel_G: Option Variant,Colour,Item;
+
+    local procedure SetAggregationLevel(PriceManagementDetailLine_PT: Record "Price Management Detail Line")
+    var
+        PriceManagementDetailLine_LT: Record "Price Management Detail Line";
+        Continue_L: Boolean;
+    begin
+        with PriceManagementDetailLine_PT do begin
+            PriceManagementDetailLine_LT.SetCurrentKey("Document No.", "Item No.", "Colour Code");
+            PriceManagementDetailLine_LT.SetRange("Document No.", "Document No.");
+            PriceManagementDetailLine_LT.SetRange("Item No.", "Item No.");
+            Continue_L := PriceManagementDetailLine_LT.FindSet();
+            while (PriceManagementDetailLine_LT."Curr. Gross Sales Price (LCY)" = "Curr. Gross Sales Price (LCY)")
+              and (PriceManagementDetailLine_LT."New Gross Sales Price (LCY)" = "New Gross Sales Price (LCY)")
+              and Continue_L
+            do
+                Continue_L := PriceManagementDetailLine_LT.Next() <> 0;
+
+            if not Continue_L then begin
+                AggregationLevel_G := AggregationLevel_G::Item;
+                exit;
+            end;
+
+            PriceManagementDetailLine_LT.SetRange("Colour Code", "Colour Code");
+            Continue_L := PriceManagementDetailLine_LT.FindSet();
+            while (PriceManagementDetailLine_LT."Curr. Gross Sales Price (LCY)" = "Curr. Gross Sales Price (LCY)")
+              and (PriceManagementDetailLine_LT."New Gross Sales Price (LCY)" = "New Gross Sales Price (LCY)")
+              and Continue_L
+            do
+                Continue_L := PriceManagementDetailLine_LT.Next() <> 0;
+
+            if not Continue_L then begin
+                AggregationLevel_G := AggregationLevel_G::Colour;
+                exit;
+            end;
+
+            AggregationLevel_G := AggregationLevel_G::Variant;
+        end;
+    end;
+}
+

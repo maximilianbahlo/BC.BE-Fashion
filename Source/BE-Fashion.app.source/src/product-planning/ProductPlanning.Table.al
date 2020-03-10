@@ -1,0 +1,413 @@
+table 5079305 "Product Planning"
+{
+    // BEDAV USC 15.10.15 + 27.10.15 Anpassungen an neues Farbdatenmodell
+    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+    // beterna CLI 09.12.2018 - Feld 26 Product Group Code im Zuge Upgrade auf BC130 gelöscht
+    //                        - Key "Season,Item No.,Colour,Vendor No.,Division,Item Category Code,Product Group Code" angepasst
+    //                        - Code angepasst
+    //                        - Parameter in Fkt. "FindPlan" gelöscht
+    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 61 No. Series
+
+    Caption = 'Product Planning';
+    DrillDownPageID = "Product Planning List";
+    LookupPageID = "Product Planning List";
+
+    fields
+    {
+        field(1; "Code"; Code[20])
+        {
+            Caption = 'Code';
+
+            trigger OnValidate()
+            begin
+                if Code <> xRec.Code then begin
+                    FashSetup_GT.Get();
+                    NoSeriesMgt_GC.TestManual(FashSetup_GT.Productplanning);
+                    "No. Series" := '';
+                end;
+            end;
+        }
+        field(2; Season; Code[10])
+        {
+            Caption = 'Season Code';
+            TableRelation = Season;
+        }
+        field(3; "Plan Type"; Option)
+        {
+            Caption = 'Plan Type';
+            InitValue = Item;
+            OptionCaption = 'Colour,Item,Vendor,Product Group,Item Category,Division';
+            OptionMembers = Colour,Item,Vendor,"Product Group","Item Category",Division;
+
+            trigger OnValidate()
+            begin
+                TestField(Code);
+            end;
+        }
+        field(21; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            TableRelation = Item;
+        }
+        field(22; Colour; Code[35])
+        {
+            Caption = 'Colour Code';
+            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
+            TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(23; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            TableRelation = Vendor;
+        }
+        field(24; Division; Code[10])
+        {
+            Caption = 'Divison Code';
+            TableRelation = Division;
+        }
+        field(25; "Item Category Code"; Code[20])
+        {
+            Caption = 'Item Category Code';
+            Description = 'beterna USC 01.03.18 Code10 => Code20';
+            TableRelation = "Item Category";
+        }
+        field(50; "Delivery Type"; Option)
+        {
+            Caption = 'Delivery Type';
+            OptionCaption = 'Date,Periodicly';
+            OptionMembers = Date,Periodicly;
+        }
+        field(51; "1. Delivery Date"; Date)
+        {
+            Caption = '1. Delivery Date';
+        }
+        field(52; "Delivery Rhythm"; DateFormula)
+        {
+            Caption = 'Delivery Rhythm';
+        }
+        field(54; "Creating Date"; Date)
+        {
+            Caption = 'Creating Date';
+            Editable = false;
+        }
+        field(55; "End Date"; Date)
+        {
+            Caption = 'End Date';
+        }
+        field(60; "Not activ"; Boolean)
+        {
+            Caption = 'Not activ';
+            InitValue = true;
+
+            trigger OnValidate()
+            begin
+                if not "Not activ" then
+                    TestField("End Date");
+            end;
+        }
+        field(61; "No. Series"; Code[20])
+        {
+            Caption = 'No. Series';
+            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
+            TableRelation = "No. Series";
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Code")
+        {
+            Clustered = true;
+        }
+        key(Key2; Season, "Item No.", Colour, "Vendor No.", Division, "Item Category Code")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnInsert()
+    begin
+        FashSetup_GT.Get();
+        if Code = '' then begin
+            FashSetup_GT.TestField(Productplanning);
+            NoSeriesMgt_GC.InitSeries(FashSetup_GT.Productplanning, xRec."No. Series", 0D, Code, "No. Series");
+        end;
+
+        "Creating Date" := WorkDate();
+    end;
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Rename not allowed.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+
+    var
+        FashSetup_GT: Record "Fashion Setup";
+        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        CompanyName_G: Text[30];
+
+    [Scope('OnPrem')]
+    procedure FindPlan(ItemNo_P: Code[20]; ColourCode_P: Code[35]; VendorNo_P: Code[20]; DivisCode_P: Code[10]; ItemCatCode_P: Code[10]; SeasCode_P: Code[10]; FirstDeliveryDate_P: Date; var PlanningCode_P: Code[10]) FullAvailabDate: Date
+    var
+        Item_LT: Record Item;
+        Plan_LT: Record "Product Planning";
+        Season_LT: Record Season;
+        Vend_LT: Record Vendor;
+        ItemCat_LT: Record "Item Category";
+        Divis_LT: Record Division;
+        Found_L: Boolean;
+    begin
+        // BEDAV USC 27.10.15 ColourCode_P Code10 => Code35
+        // beterna CLI 09.12.2018 Parameter ProdGroupCode_P gelöscht, Variable ProdGroup_LT gelöscht
+        Found_L := false;
+        Season_LT.Get(SeasCode_P);
+        Plan_LT.Reset();
+
+        if CompanyName_G <> '' then
+            Plan_LT.ChangeCompany(CompanyName_G);
+
+        Plan_LT.SetRange(Season, SeasCode_P);
+        Plan_LT.SetRange("Not activ", false);
+        Plan_LT.SetFilter("End Date", '>%1', WorkDate());
+
+        // Farbe
+        if (ColourCode_P <> '') and (ItemNo_P <> '') then begin
+            Item_LT.Get(ItemNo_P);
+            Plan_LT.SetRange("Plan Type", Plan_LT."Plan Type"::Colour);
+            Plan_LT.SetRange("Item No.", ItemNo_P);
+            Plan_LT.SetRange(Colour, ColourCode_P);
+            if not Plan_LT.IsEmpty() then begin
+                Found_L := true;
+                Plan_LT.Find('-');
+            end else
+                Plan_LT.SetRange(Colour);
+        end;
+
+        // Artikel
+        if not Found_L then
+            if ItemNo_P <> '' then begin
+                Plan_LT.SetRange("Plan Type", Plan_LT."Plan Type"::Item);
+                if not Plan_LT.IsEmpty() then begin
+                    Found_L := true;
+                    Plan_LT.Find('-');
+                end else
+                    Plan_LT.SetRange(Plan_LT."Item No.");
+            end;
+
+        // Lieferant
+        if not Found_L then
+            if VendorNo_P <> '' then begin
+                Vend_LT.Get(VendorNo_P);
+                Plan_LT.SetRange("Plan Type", Plan_LT."Plan Type"::Vendor);
+                Plan_LT.SetRange("Vendor No.", VendorNo_P);
+                if not Plan_LT.IsEmpty() then begin
+                    Found_L := true;
+                    Plan_LT.Find('-');
+                end else
+                    Plan_LT.SetRange(Plan_LT."Vendor No.");
+            end;
+
+        // beterna CLI 09.12.2018...
+        // // Produktgruppe
+        // IF NOT Found_L THEN BEGIN
+        //  IF (ProdGroupCode_P <>'') AND (ItemCatCode_P <> '') THEN BEGIN
+        //    ItemCat_LT.GET(ItemCatCode_P);
+        //    ProdGroup_LT.GET(ItemCatCode_P,ProdGroupCode_P);
+        //    Plan_LT.SETRANGE("Plan Type",Plan_LT."Plan Type"::"Product Group");
+        //    Plan_LT.SETRANGE("Product Group Code",ProdGroupCode_P);
+        //    Plan_LT.SETRANGE("Item Category Code",ItemCatCode_P);
+        //    IF NOT Plan_LT.ISEMPTY THEN BEGIN
+        //      Found_L := TRUE;
+        //      Plan_LT.FIND('-');
+        //    END ELSE BEGIN
+        //      Plan_LT.SETRANGE("Product Group Code");
+        //      Plan_LT.SETRANGE("Item Category Code");
+        //    END;
+        //  END;
+        // END;
+        // ...beterna CLI 09.12.2018
+
+        // Warengruppe
+        if not Found_L then
+            if ItemCatCode_P <> '' then begin
+                ItemCat_LT.Get(ItemCatCode_P);
+                Plan_LT.SetRange("Plan Type", Plan_LT."Plan Type"::"Item Category");
+                Plan_LT.SetRange("Item Category Code", ItemCatCode_P);
+                if not Plan_LT.IsEmpty() then begin
+                    Found_L := true;
+                    Plan_LT.Find('-');
+                end else
+                    Plan_LT.SetRange("Item Category Code");
+            end;
+
+        // Abteilung
+        if not Found_L then
+            if DivisCode_P <> '' then begin
+                Divis_LT.Get(DivisCode_P);
+                Plan_LT.SetRange("Plan Type", Plan_LT."Plan Type"::Division);
+                Plan_LT.SetRange(Division, DivisCode_P);
+                if not Plan_LT.IsEmpty() then begin
+                    Found_L := true;
+                    Plan_LT.Find('-');
+                end else
+                    Plan_LT.SetRange(Division, DivisCode_P);
+            end;
+
+        if not Found_L then begin
+            FullAvailabDate := 0D;
+            PlanningCode_P := '';
+        end else begin
+            PlanningCode_P := Plan_LT.Code;
+            if Plan_LT."Delivery Type" = Plan_LT."Delivery Type"::Date then
+                FullAvailabDate := Plan_LT."1. Delivery Date"
+            else
+                FullAvailabDate := CalcDate(Plan_LT."Delivery Rhythm", FirstDeliveryDate_P);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure AssistEdit(OldPlanning_PT: Record "Product Planning"): Boolean
+    var
+        ProdPlanning_LT: Record "Product Planning";
+    begin
+        with ProdPlanning_LT do begin
+            ProdPlanning_LT := Rec;
+            FashSetup_GT.Get();
+            FashSetup_GT.TestField(Productplanning);
+            if NoSeriesMgt_GC.SelectSeries(FashSetup_GT.Productplanning, OldPlanning_PT."No. Series", "No. Series") then begin
+                NoSeriesMgt_GC.SetSeries(Code);
+                Rec := ProdPlanning_LT;
+                exit(true);
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetCompanyName(CompanyName_P: Text[30])
+    begin
+        CompanyName_G := CompanyName_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure PlanExistsForItem(Item_PT: Record Item; var ProdPlanning_PT: Record "Product Planning") Found: Boolean
+    var
+        FashionSetup_LT: Record "Fashion Setup";
+        ColourAssi_LT: Record "Colours Assigned";
+        Colours_L: Text[250];
+    begin
+        FashionSetup_LT.Get();
+        FashionSetup_LT.TestField("Current Purchase Season");
+
+        ColourAssi_LT.Reset();
+        ColourAssi_LT.SetRange("Item No.", Item_PT."No.");
+        if ColourAssi_LT.Find('-') then
+            repeat
+                Colours_L := Colours_L + ColourAssi_LT."Colour Code" + '|';
+            until ColourAssi_LT.Next() = 0;
+        Colours_L := DelChr(Colours_L, '>', '|');
+
+        Found := false;
+        ProdPlanning_PT.Reset();
+        ProdPlanning_PT.SetRange(Season, FashionSetup_LT."Current Purchase Season");
+        ProdPlanning_PT.SetRange("Not activ", false);
+        ProdPlanning_PT.SetFilter("End Date", '>%1', WorkDate());
+
+        // Colour
+        if Colours_L <> '' then begin
+            ProdPlanning_PT.SetRange("Plan Type", ProdPlanning_PT."Plan Type"::Colour);
+            ProdPlanning_PT.SetRange("Item No.", Item_PT."No.");
+            ProdPlanning_PT.SetFilter(Colour, Colours_L);
+            if ProdPlanning_PT.Find('-') then begin
+                Found := true;
+                repeat
+                    ProdPlanning_PT.Mark(true);
+                until ProdPlanning_PT.Next() = 0;
+            end;
+            ProdPlanning_PT.SetRange(Colour);
+
+            // Item
+            ProdPlanning_PT.SetRange("Plan Type", ProdPlanning_PT."Plan Type"::Item);
+            if ProdPlanning_PT.Find('-') then begin
+                Found := true;
+                repeat
+                    ProdPlanning_PT.Mark(true);
+                until ProdPlanning_PT.Next() = 0;
+            end;
+        end;
+        ProdPlanning_PT.SetRange("Item No.");
+
+        // Vendor
+        if not Found then
+            if Item_PT."Vendor No." <> '' then begin
+                ProdPlanning_PT.SetRange("Plan Type", ProdPlanning_PT."Plan Type"::Vendor);
+                ProdPlanning_PT.SetRange("Vendor No.", Item_PT."Vendor No.");
+                if ProdPlanning_PT.Find('-') then begin
+                    Found := true;
+                    repeat
+                        ProdPlanning_PT.Mark(true);
+                    until ProdPlanning_PT.Next() = 0;
+                end;
+            end;
+        ProdPlanning_PT.SetRange("Vendor No.");
+
+        // Product Group
+        if not Found then begin
+            // beterna CLI 09.12.2018...
+            //  IF (Item_PT."Product Group Code" <> '') AND (Item_PT."Item Category Code" <> '') THEN BEGIN
+            //    ProdPlanning_PT.SETRANGE("Plan Type",ProdPlanning_PT."Plan Type"::"Product Group");
+            //    ProdPlanning_PT.SETRANGE("Product Group Code",Item_PT."Product Group Code");
+            //    ProdPlanning_PT.SETRANGE("Item Category Code",Item_PT."Item Category Code");
+            //    IF ProdPlanning_PT.FIND('-') THEN BEGIN
+            //      Found := TRUE;
+            //      REPEAT
+            //        ProdPlanning_PT.MARK(TRUE);
+            //      UNTIL ProdPlanning_PT.Next() = 0;
+            //    END;
+            //    ProdPlanning_PT.SETRANGE("Product Group Code");
+            //    ProdPlanning_PT.SETRANGE("Item Category Code");
+            //  END;
+            // ...beterna CLI 09.12.2018
+
+            // Item Category
+            if Item_PT."Item Category Code" <> '' then begin
+                ProdPlanning_PT.SetRange("Plan Type", ProdPlanning_PT."Plan Type"::"Item Category");
+                ProdPlanning_PT.SetRange("Item Category Code", Item_PT."Item Category Code");
+                if ProdPlanning_PT.Find('-') then begin
+                    Found := true;
+                    repeat
+                        ProdPlanning_PT.Mark(true);
+                    until ProdPlanning_PT.Next() = 0;
+                end;
+                ProdPlanning_PT.SetRange("Item Category Code");
+            end;
+
+            // Division
+            if Item_PT.Division <> '' then begin
+                ProdPlanning_PT.SetRange("Plan Type", ProdPlanning_PT."Plan Type"::Division);
+                ProdPlanning_PT.SetRange(Division, Item_PT.Division);
+                if ProdPlanning_PT.Find('-') then begin
+                    Found := true;
+                    repeat
+                        ProdPlanning_PT.Mark(true);
+                    until ProdPlanning_PT.Next() = 0;
+                end;
+                ProdPlanning_PT.SetRange(Division);
+            end;
+        end;
+
+        if Found then begin
+            ProdPlanning_PT.SetRange("Plan Type");
+            // ProdPlanning_PT.SETRANGE("Product Group Code");  //beterna CLI 09.12.2018
+            ProdPlanning_PT.SetRange("Item Category Code");
+            ProdPlanning_PT.SetRange(Division);
+            ProdPlanning_PT.MarkedOnly(true);
+            ProdPlanning_PT.FindFirst();
+        end;
+    end;
+}
+

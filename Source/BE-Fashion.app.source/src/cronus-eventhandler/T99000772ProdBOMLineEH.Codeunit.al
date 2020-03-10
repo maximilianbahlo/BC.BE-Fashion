@@ -1,0 +1,53 @@
+codeunit 5232620 T_99000772_ProdBOMLine_EH
+{
+    // beterna KWE 03.01.2020 - angelegt
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Table, 99000772, 'OnBeforeDeleteEvent', '', false, false)]
+    local procedure OnBeforeDelete(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
+    var
+        ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
+    begin
+        // beterna KWE 03.01.2020
+        ProductionBOMLineFunctions_LC.OnBeforeDelete_FN(Rec, RunTrigger);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 99000772, 'OnBeforeInsertEvent', '', false, false)]
+    local procedure OnBeforeInsert(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
+    var
+        ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
+    begin
+        // beterna KWE 03.01.2020
+        ProductionBOMLineFunctions_LC.OnBeforeInsert_FN(Rec, RunTrigger);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 99000772, 'OnAfterInsertEvent', '', false, false)]
+    local procedure OnAfterInsert(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
+    var
+        ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
+    begin
+        // beterna KWE 03.01.2020
+        ProductionBOMLineFunctions_LC.OnAfterInsert_FN(Rec, RunTrigger);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 99000772, 'OnBeforeValidateEvent', 'No.', false, false)]
+    local procedure OnBeforeValidateNo(var Rec: Record "Production BOM Line")
+    var
+        ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
+    begin
+        // beterna KWE 03.01.2020
+        ProductionBOMLineFunctions_LC.OnBeforeValidateNo_FN(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 99000772, 'OnValidateNoOnAfterAssignItemFields', '', false, false)]
+    local procedure OnValidateNoOnAfterAssignItemFields(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item; var xProductionBOMLine: Record "Production BOM Line"; CallingFieldNo: Integer)
+    var
+        ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
+    begin
+        // beterna KWE 03.01.2020
+        ProductionBOMLineFunctions_LC.OnValidateNoOnAfterAssignItemFields_FN(ProductionBOMLine, Item);
+    end;
+}

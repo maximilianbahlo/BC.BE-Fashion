@@ -1,0 +1,416 @@
+codeunit 5407731 "Component Providing Mgt."
+{
+    // beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateComponentProvidingLinesFromPurchaseOrder(ComponentProvidingHeader_PT: Record "Component Providing Header")
+    var
+        PurchaseComponentLine_LT: Record "Purchase Component Line";
+        TEMPPurchaseComponentLine_LTT: Record "Purchase Component Line" temporary;
+        MODPurchaseComponentLine_LT: Record "Purchase Component Line";
+        ComponentProvidingLine_LT: Record "Component Providing Line";
+        CompProvidingDetailLine_LT: Record "Comp. Providing Detail Line";
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        GetPurchaseComponentLines_LP: Page "Get Purchase Component Lines";
+        LineNo_L: Integer;
+        DetailLineNo_L: Integer;
+        CreateMaterialResourcingTxt: Label 'Create Material Resourcing';
+    begin
+
+        ComponentProvidingHeader_PT.TestField("No.");
+        ComponentProvidingHeader_PT.TestField("Vendor No.");
+        ComponentProvidingHeader_PT.TestField("Providing Registered", false);
+
+        PurchaseComponentLine_LT.Reset();
+        PurchaseComponentLine_LT.SetCurrentKey("Vendor Component Location Code", "In Providing Document");
+        PurchaseComponentLine_LT.FilterGroup(2);
+        PurchaseComponentLine_LT.SetRange("Vendor Component Location Code", ComponentProvidingHeader_PT."Vendor Component Location Code");
+        PurchaseComponentLine_LT.SetRange("In Providing Document", false);
+        PurchaseComponentLine_LT.SetFilter("Outstanding Quantity (Base)", '<>%1', 0);
+        PurchaseComponentLine_LT.FilterGroup(0);
+
+        Clear(GetPurchaseComponentLines_LP);
+        GetPurchaseComponentLines_LP.SetTableView(PurchaseComponentLine_LT);
+        GetPurchaseComponentLines_LP.LookupMode(true);
+        if GetPurchaseComponentLines_LP.RunModal() <> Action::LookupOK then
+            exit;
+
+        TEMPPurchaseComponentLine_LTT.Reset();
+        TEMPPurchaseComponentLine_LTT.DeleteAll();
+
+        GetPurchaseComponentLines_LP.GetTemporayTable(TEMPPurchaseComponentLine_LTT);
+
+        TEMPPurchaseComponentLine_LTT.Reset();
+        TEMPPurchaseComponentLine_LTT.SetCurrentKey("Item No.", "Variant Code");
+        if TEMPPurchaseComponentLine_LTT.FindSet(true, false) then begin
+
+            DialogMgt_LC.OpenDialog(TEMPPurchaseComponentLine_LTT.Count(), CreateMaterialResourcingTxt);
+
+            Clear(LineNo_L);
+
+            ComponentProvidingLine_LT.Reset();
+            ComponentProvidingLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
+            if ComponentProvidingLine_LT.FindLast() then
+                LineNo_L := ComponentProvidingLine_LT."Line No.";
+
+            repeat
+                PurchaseComponentLine_LT.Get(TEMPPurchaseComponentLine_LTT."Document Type", TEMPPurchaseComponentLine_LTT."Document No.", TEMPPurchaseComponentLine_LTT."Document Line No.", TEMPPurchaseComponentLine_LTT."Line No.");
+                PurchaseComponentLine_LT.TestField("Item No.");
+                PurchaseComponentLine_LT.TestField("Variant Code");
+
+                if PurchaseComponentLine_LT."Outstanding Quantity (Base)" <> 0 then begin
+                    ComponentProvidingLine_LT.Reset();
+                    ComponentProvidingLine_LT.SetCurrentKey("Item No.", "Variant Code");
+                    ComponentProvidingLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
+                    ComponentProvidingLine_LT.SetRange("Item No.", PurchaseComponentLine_LT."Item No.");
+                    ComponentProvidingLine_LT.SetRange("Variant Code", PurchaseComponentLine_LT."Variant Code");
+                    ComponentProvidingLine_LT.SetRange("Component Base Unit of Measure", PurchaseComponentLine_LT."Unit of Measure Code");
+                    if not ComponentProvidingLine_LT.FindFirst() then begin
+                        ComponentProvidingLine_LT.Init();
+                        ComponentProvidingLine_LT."Document No." := ComponentProvidingHeader_PT."No.";
+                        LineNo_L += 10000;
+                        ComponentProvidingLine_LT."Line No." := LineNo_L;
+                        ComponentProvidingLine_LT.Insert(true);
+                        ComponentProvidingLine_LT.Validate("Item No.", PurchaseComponentLine_LT."Item No.");
+                        ComponentProvidingLine_LT.Validate("Variant Code", PurchaseComponentLine_LT."Variant Code");
+                        ComponentProvidingLine_LT."Component Location Code" := PurchaseComponentLine_LT."Component Location Code";
+                        ComponentProvidingLine_LT."Component Base Unit of Measure" := PurchaseComponentLine_LT."Unit of Measure Code";
+                    end;
+
+                    ComponentProvidingLine_LT."Quantity Reqiured (Base)" += PurchaseComponentLine_LT."Outstanding Quantity (Base)";
+                    ComponentProvidingLine_LT.Modify();
+
+                    Clear(DetailLineNo_L);
+
+                    CompProvidingDetailLine_LT.Init();
+                    CompProvidingDetailLine_LT.SetRange("Document No.", ComponentProvidingLine_LT."Document No.");
+                    CompProvidingDetailLine_LT.SetRange("Document Line No.", ComponentProvidingLine_LT."Line No.");
+                    if CompProvidingDetailLine_LT.FindLast() then
+                        DetailLineNo_L := CompProvidingDetailLine_LT."Line No.";
+
+                    CompProvidingDetailLine_LT.Init();
+                    CompProvidingDetailLine_LT."Document No." := ComponentProvidingLine_LT."Document No.";
+                    CompProvidingDetailLine_LT."Document Line No." := ComponentProvidingLine_LT."Line No.";
+                    DetailLineNo_L += 10000;
+                    CompProvidingDetailLine_LT."Line No." := DetailLineNo_L;
+                    CompProvidingDetailLine_LT."Purch. Comp. Document Type" := PurchaseComponentLine_LT."Document Type";
+                    CompProvidingDetailLine_LT."Purch. Comp. Document No." := PurchaseComponentLine_LT."Document No.";
+                    CompProvidingDetailLine_LT."Purch. Comp. Document Line No." := PurchaseComponentLine_LT."Document Line No.";
+                    CompProvidingDetailLine_LT."Purch. Comp. Line No." := PurchaseComponentLine_LT."Line No.";
+                    CompProvidingDetailLine_LT."Quantity Provided" := PurchaseComponentLine_LT."Outstanding Quantity";    //hier nicht mit Basis rechnen!
+                    CompProvidingDetailLine_LT.Insert();
+
+                    //damit eine Komponentenzeile nicht mehrfach in einem Beistellungsbeleg landen kann
+                    MODPurchaseComponentLine_LT.Get(PurchaseComponentLine_LT."Document Type", PurchaseComponentLine_LT."Document No.", PurchaseComponentLine_LT."Document Line No.", PurchaseComponentLine_LT."Line No.");
+                    MODPurchaseComponentLine_LT."In Providing Document" := true;
+                    MODPurchaseComponentLine_LT.Modify();
+                end;
+
+                DialogMgt_LC.UpdateDialog(0);
+
+            until TEMPPurchaseComponentLine_LTT.Next() = 0;
+
+            DialogMgt_LC.CloseDialog();
+        end;
+
+        //### Berechnung der Bestände und Vorbelegung der Mengen
+        UpdateInventory(ComponentProvidingHeader_PT, false, false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateInventory(ComponentProvidingHeader_PT: Record "Component Providing Header"; ShowDialog_P: Boolean; ConfirmIfCalcQuantity_P: Boolean)
+    var
+        ComponentProvidingLine_LT: Record "Component Providing Line";
+        Item_LT: Record Item;
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        UpdateQuantity_L: Boolean;
+        UpdateInventoryQst: Label 'Update inventory?';
+        UpdateInventoryTxt: Label 'Update inventory';
+        CalculateProposalForQtyToTransferQst: Label 'Calculate proposal for quantity to transfer and quantity to provide? Existing quantities will be deleted.';
+    begin
+        ComponentProvidingHeader_PT.TestField("Providing Registered", false);
+
+        if ShowDialog_P then
+            if not Confirm(UpdateInventoryQst, false) then
+                exit;
+
+        UpdateQuantity_L := true;
+        if ConfirmIfCalcQuantity_P then
+            UpdateQuantity_L := Confirm(CalculateProposalForQtyToTransferQst, true);
+
+        ComponentProvidingLine_LT.Reset();
+        ComponentProvidingLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
+        if ComponentProvidingLine_LT.FindSet(true, false) then begin
+            if ShowDialog_P then
+                DialogMgt_LC.OpenDialog(ComponentProvidingLine_LT.Count(), UpdateInventoryTxt);
+
+            repeat
+                Item_LT.Get(ComponentProvidingLine_LT."Item No.");
+
+                UpdateInventoryForOneLine(ComponentProvidingHeader_PT, ComponentProvidingLine_LT, UpdateQuantity_L);
+                ComponentProvidingLine_LT.Modify();
+
+                if ShowDialog_P then
+                    DialogMgt_LC.UpdateDialog(0);
+            until ComponentProvidingLine_LT.Next() = 0;
+
+            if ShowDialog_P then
+                DialogMgt_LC.CloseDialog();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateInventoryForOneLine(ComponentProvidingHeader_PT: Record "Component Providing Header"; var ComponentProvidingLine_PT: Record "Component Providing Line"; CalcQuantity_P: Boolean)
+    var
+        Inventory_L: Decimal;
+        QtyToTransfer_L: Decimal;
+    begin
+
+        ComponentProvidingLine_PT.TestField("Providing Registered", false);
+        ComponentProvidingLine_PT.TestField("Component Location Code");
+        ComponentProvidingLine_PT.TestField("Qty. per Unit of Measure");
+        ComponentProvidingHeader_PT.TestField("Vendor Component Location Code");
+
+        //### Bestand Rohwarenlager:
+        Inventory_L := CalculateInventory(ComponentProvidingLine_PT."Item No.",
+                                           ComponentProvidingLine_PT."Variant Code",
+                                           ComponentProvidingLine_PT."Component Location Code");
+
+        QtyToTransfer_L := CalculateQuantityToTransfer(ComponentProvidingLine_PT."Item No.",
+                                                        ComponentProvidingLine_PT."Variant Code",
+                                                        ComponentProvidingLine_PT."Component Location Code");
+
+        ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)" := Inventory_L - QtyToTransfer_L;
+
+        //### Bestand Produzentenlager:
+        ComponentProvidingLine_PT."Inv.Qty. Vend. Location (Base)" := CalculateInventory(ComponentProvidingLine_PT."Item No.",
+                                                                                          ComponentProvidingLine_PT."Variant Code",
+                                                                                          ComponentProvidingHeader_PT."Vendor Component Location Code");
+
+        //### bereitgestellte Menge:
+        ComponentProvidingLine_PT.Validate("Quantity Provided (Base)", CalculateProvidedQuantity(ComponentProvidingLine_PT."Item No.",
+                                                                                                 ComponentProvidingLine_PT."Variant Code",
+                                                                                                 ComponentProvidingHeader_PT."Vendor Component Location Code"));
+
+        //### Umlagerungseingang auf Produzentenlager:
+        ComponentProvidingLine_PT."Qty. in Transf (Vendor) (Base)" := CalculateQuantityInTransit(ComponentProvidingLine_PT."Item No.",
+                                                                                                  ComponentProvidingLine_PT."Variant Code",
+                                                                                                  ComponentProvidingHeader_PT."Vendor Component Location Code");
+
+        ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" := ComponentProvidingLine_PT."Inv.Qty. Vend. Location (Base)" +
+                                                                    ComponentProvidingLine_PT."Qty. in Transf (Vendor) (Base)" -
+                                                                    ComponentProvidingLine_PT."Quantity Provided (Base)";
+        if ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" < 0 then
+            ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" := 0;
+
+        //### Vorbelegung der Eingabefelder...
+        if CalcQuantity_P then begin
+            if ComponentProvidingLine_PT."Quantity Reqiured (Base)" = 0 then begin
+                //### wenn kein Bedarf: keine Vorbelegungen
+                ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", 0);
+                ComponentProvidingLine_PT.Validate("Quantity to Provide (Base)", 0);
+            end else begin
+
+                //########################
+                //### Menge umzulagern ###
+                //########################
+
+                //### Verfügbare Menge Produzent reicht nicht:
+                if ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" < ComponentProvidingLine_PT."Quantity Reqiured (Base)" then
+                    //### Bestand RWL > Bedarf: Bedarf umlagern
+                    if ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)" >= ComponentProvidingLine_PT."Quantity Reqiured (Base)" then
+                        ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", ComponentProvidingLine_PT."Quantity Reqiured (Base)")
+                    else
+                        //### sonst kompletten Bestand RWL umlagern
+                        ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", ComponentProvidingLine_PT."Inv. Qty. Comp. Loc. (Base)")
+                else
+                    //### Verfügbare Menge Produzent reicht: nichts umlagern
+                    ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", 0);
+                
+                if ComponentProvidingLine_PT."Quantity to Transfer (Base)" < 0 then
+                    ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", 0);
+
+                //#############################
+                //### Menge bereitzustellen ###
+                //#############################
+
+                //### wenn verf. Menge + umzulagernde Menge >= Bedarf:  Menge Bereitstellung := Bedarf
+                if (ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" + ComponentProvidingLine_PT."Quantity to Transfer (Base)") >= ComponentProvidingLine_PT."Quantity Reqiured (Base)" then
+                    //### bereitszustellende Menge:
+                    ComponentProvidingLine_PT.Validate("Quantity to Provide (Base)", ComponentProvidingLine_PT."Quantity Reqiured (Base)")
+                else
+                    //### Bedarf kann nicht gedeckt werden: Bereitstellung auf Maximum
+                    ComponentProvidingLine_PT.Validate("Quantity to Provide (Base)", ComponentProvidingLine_PT."Avail. Qty. (Vendor) (Base)" + ComponentProvidingLine_PT."Quantity to Transfer (Base)");
+                if ComponentProvidingLine_PT."Quantity to Provide (Base)" < 0 then
+                    ComponentProvidingLine_PT.Validate("Quantity to Provide (Base)", 0);
+            end;
+
+            ComponentProvidingLine_PT."Balance to Provide" := ComponentProvidingLine_PT."Quantity to Provide";
+            ComponentProvidingLine_PT."Balance to Provide (Base)" := ComponentProvidingLine_PT."Quantity to Provide (Base)";
+            ComponentProvidingLine_PT."Balance to Transfer" := ComponentProvidingLine_PT."Quantity to Transfer";
+            ComponentProvidingLine_PT."Balance to Transfer (Base)" := ComponentProvidingLine_PT."Quantity to Transfer (Base)";
+        end;
+    end;
+
+    local procedure CalculateInventory(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
+    var
+        InventoryperLocation_LQ: Query "Inventory per Location";
+        InventoryQty_L: Decimal;
+    begin
+        //### Berechnung Bestand Rohwarenlager:
+        Clear(InventoryperLocation_LQ);
+        InventoryperLocation_LQ.SetRange(ItemNo_Filter, ItemNo_P);
+        InventoryperLocation_LQ.SetRange(Variant_Filter, VariantCode_P);
+        InventoryperLocation_LQ.SetFilter(Location_Filter, LocationCode_P);
+        InventoryperLocation_LQ.Open();
+        if InventoryperLocation_LQ.Read() then
+            InventoryQty_L := InventoryperLocation_LQ.InventoryQty_Sum
+        else
+            InventoryQty_L := 0;
+
+        exit(InventoryQty_L);
+    end;
+
+    local procedure CalculateQuantityToTransfer(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
+    var
+        TransferLine_LT: Record "Transfer Line";
+    begin
+        //### Berechnung noch umzulagernde Menge:
+        TransferLine_LT.Reset();
+        TransferLine_LT.SetCurrentKey("Item No.", "Variant Code", "Transfer-from Code", "Derived From Line No.", "Shipment Date");
+        TransferLine_LT.SetRange("Item No.", ItemNo_P);
+        TransferLine_LT.SetRange("Variant Code", VariantCode_P);
+        TransferLine_LT.SetRange("Transfer-from Code", LocationCode_P);     //### von Lagerort
+        if not TransferLine_LT.IsEmpty() then begin
+            TransferLine_LT.CalcSums("Outstanding Qty. (Base)");
+            exit(TransferLine_LT."Outstanding Qty. (Base)");
+        end else
+            exit(0);
+    end;
+
+    local procedure CalculateProvidedQuantity(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocCode_P: Code[20]): Decimal
+    var
+        PurchaseComponentLine_LT: Record "Purchase Component Line";
+    begin
+        //### Berechnung bereitgestellte Menge:
+        PurchaseComponentLine_LT.Reset();
+        PurchaseComponentLine_LT.SetCurrentKey("Item No.", "Variant Code", "Vendor Component Location Code");
+        PurchaseComponentLine_LT.SetRange("Item No.", ItemNo_P);
+        PurchaseComponentLine_LT.SetRange("Variant Code", VariantCode_P);
+        PurchaseComponentLine_LT.SetRange("Vendor Component Location Code", LocCode_P);
+        PurchaseComponentLine_LT.CalcSums("Qty. Prov. not Consumed (Base)");
+        exit(PurchaseComponentLine_LT."Qty. Prov. not Consumed (Base)");
+    end;
+
+    local procedure CalculateQuantityInTransit(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
+    var
+        TransferLine_LT: Record "Transfer Line";
+    begin
+        //### Berechnung der Menge in Transit:
+        TransferLine_LT.Reset();
+        TransferLine_LT.SetCurrentKey("Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date");
+        TransferLine_LT.SetRange("Item No.", ItemNo_P);
+        TransferLine_LT.SetRange("Variant Code", VariantCode_P);
+        TransferLine_LT.SetRange("Transfer-to Code", LocationCode_P);       //### an Lagerort
+        if not TransferLine_LT.IsEmpty() then begin
+            TransferLine_LT.CalcSums("Outstanding Qty. (Base)", "Qty. in Transit (Base)");
+            exit(TransferLine_LT."Outstanding Qty. (Base)" + TransferLine_LT."Qty. in Transit (Base)");
+        end else
+            exit(0);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetPurchaseOrders(ComponentProvidingHeader_PT: Record "Component Providing Header")
+    var
+        PurchaseHeader_LT: Record "Purchase Header";
+        CompProvidingDetailLine_LT: Record "Comp. Providing Detail Line";
+    begin
+
+        Clear(PurchaseHeader_LT);
+
+        CompProvidingDetailLine_LT.Reset();
+        CompProvidingDetailLine_LT.SetCurrentKey("Purch. Comp. Document No.");
+        CompProvidingDetailLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
+        CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document Type", CompProvidingDetailLine_LT."Purch. Comp. Document Type"::Order);
+        CompProvidingDetailLine_LT.FindSet(false, false);
+        repeat
+            CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document No.", CompProvidingDetailLine_LT."Purch. Comp. Document No.");
+
+            PurchaseHeader_LT.Get(CompProvidingDetailLine_LT."Purch. Comp. Document Type", CompProvidingDetailLine_LT."Purch. Comp. Document No.");
+            PurchaseHeader_LT.Mark(true);
+
+            CompProvidingDetailLine_LT.FindLast();
+            CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document No.");
+
+        until CompProvidingDetailLine_LT.Next() = 0;
+
+        PurchaseHeader_LT.MarkedOnly(true);
+
+        Page.RunModal(0, PurchaseHeader_LT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CallRegisterComponentProviding(var ComponentProvidingHeader_PT: Record "Component Providing Header"; AskConfirm_P: Boolean)
+    var
+        ComponentProvidingLine_LT: Record "Component Providing Line";
+        RegisterCompProvidingMgt_LC: Codeunit "Register Component Providing";
+        SomethingToRegister_L: Boolean;
+        CreateTransferOrderQst: Label 'Do You really want to create a transfer order for providing document "%1"?', Comment = '%1';
+        NothingToRegistrateErr: Label 'There is nothing to registrate';
+    begin
+        Clear(SomethingToRegister_L);
+        ComponentProvidingLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
+        if ComponentProvidingLine_LT.FindSet() then
+            repeat
+                if (ComponentProvidingLine_LT."Quantity to Provide (Base)" <> 0) or
+                   (ComponentProvidingLine_LT."Quantity to Transfer (Base)" <> 0)
+                then
+                    SomethingToRegister_L := true;
+            until (ComponentProvidingLine_LT.Next() = 0) or SomethingToRegister_L;
+        if not SomethingToRegister_L then
+            Error(NothingToRegistrateErr);
+
+        if AskConfirm_P then
+            if not Confirm(CreateTransferOrderQst, false, ComponentProvidingHeader_PT."No.") then
+                exit;
+
+        Clear(RegisterCompProvidingMgt_LC);
+        RegisterCompProvidingMgt_LC.Run(ComponentProvidingHeader_PT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckAvailableInventory(ComponentProvidingLine_PT: Record "Component Providing Line"; ThrowError_P: Boolean): Boolean
+    var
+        Inventory_L: Decimal;
+        QtyToTransfer_L: Decimal;
+        CompLocInventory_L: Decimal;
+        InventoryNotAvailableErr: Label 'Inventory not available for component %1, colour %2, size run %3, size %4', Comment = '%1 %2 %3 %4';
+    begin
+        //### Bestand Rohwarenlager:
+        Inventory_L := CalculateInventory(ComponentProvidingLine_PT."Item No.",
+                                          ComponentProvidingLine_PT."Variant Code",
+                                          ComponentProvidingLine_PT."Component Location Code");
+
+        QtyToTransfer_L := CalculateQuantityToTransfer(ComponentProvidingLine_PT."Item No.",
+                                                       ComponentProvidingLine_PT."Variant Code",
+                                                       ComponentProvidingLine_PT."Component Location Code");
+
+        //### ausgehende Umlagerungen vom verfügbaren Bestand abziehen:
+        CompLocInventory_L := Inventory_L - QtyToTransfer_L;
+
+        //### verfügbarer Bestand zu gering? --> Fehlermeldung
+        if ComponentProvidingLine_PT."Quantity to Transfer (Base)" > CompLocInventory_L then begin
+            if ThrowError_P then
+                Error(InventoryNotAvailableErr, ComponentProvidingLine_PT."Item No. 2", ComponentProvidingLine_PT.Colour, ComponentProvidingLine_PT."Size Run", ComponentProvidingLine_PT.Size)
+            else
+                exit(false);
+        end else
+            exit(true);
+    end;
+}
+

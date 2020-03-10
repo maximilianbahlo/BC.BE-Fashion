@@ -1,0 +1,60 @@
+codeunit 5232588 "Return Shipment Line Functions"
+{
+    // beterna KWE 02.09.2019 - angelegt
+    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnBeforeValidateVendorItemNo_FN(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var xReturnShipmentLine_PT: Record "Return Shipment Line"; CurrFieldNo_P: Integer)
+    begin
+        // beterna 02.09.2019
+        // Übernommen aus TAB6651 "Return Shipment Line" Vendor Item No. - OnValidate().
+        with ReturnShipmentLine_PT do
+            "Vendor Item No." := UpperCase("Vendor Item No.");
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnAfterCopyFieldsFromReturnShipmentLine_FN(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line")
+    var
+        PurchaseHeader_LT: Record "Purchase Header";
+    begin
+        // beterna KWE 02.09.2019
+        // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().
+        with ReturnShipmentLine_PT do begin
+            PurchaseHeader_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
+
+            PurchaseLine_PT.Status := PurchaseHeader_LT.Status;  // Fashion BEDAV USC 26.01.15
+            PurchaseLine_PT."Return Qty. Shipped" := Quantity - "Quantity Invoiced";
+            PurchaseLine_PT."Return Qty. Shipped (Base)" := "Quantity (Base)" - "Qty. Invoiced (Base)";
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine_FN(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line"; var IsHandled_P: Boolean)
+    begin
+        // beterna KWE 02.09.2019
+        // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().
+        with ReturnShipmentLine_PT do
+            if (Abs(Quantity) - Abs("Quantity in Cr. Memo")) > 0 then begin
+                PurchaseLine_PT.Validate(Quantity, Quantity - "Quantity in Cr. Memo");
+                IsHandled_P := true;
+            end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnBeforeInsertInvLineFromRetShptLine_FN(var PurchLine_PT: Record "Purchase Line"; var PurchOrderLine_PT: Record "Purchase Line"; var ReturnShipmentLine_PT: Record "Return Shipment Line"; var IsHandled_P: Boolean)
+    begin
+        // beterna KWE 02.09.2019
+        // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().
+        with ReturnShipmentLine_PT do
+            if (Abs(Quantity) - Abs("Quantity in Cr. Memo")) > 0 then
+                IsHandled_P := false
+            else
+                IsHandled_P := true // skip line
+    end;
+}
+

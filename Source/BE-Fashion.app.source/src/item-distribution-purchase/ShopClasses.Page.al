@@ -1,0 +1,72 @@
+page 5079266 "Shop Classes"
+{
+    Caption = 'Shop Classes';
+    PageType = List;
+    SourceTable = "Shop Class";
+    UsageCategory = Lists;
+    SourceTableView = SORTING(Sequence);
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Code"; Code)
+                {
+                }
+                field(Description; Description)
+                {
+                }
+                field(Sequence; Sequence)
+                {
+                }
+                field("Default Turnover Distrib. %"; "Default Turnover Distrib. %")
+                {
+                    Editable = (NOT ShareVisible_G);
+                    Enabled = (NOT ShareVisible_G);
+                    Visible = (NOT ShareVisible_G);
+                }
+                field("Share of Branches %"; "Share of Branches %")
+                {
+                    Editable = ShareVisible_G;
+                    Enabled = ShareVisible_G;
+                    Visible = ShareVisible_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                    end;
+                }
+                field("Share Total %"; "Share Total %")
+                {
+                    DrillDown = false;
+                    Lookup = false;
+                    Visible = ShareVisible_G;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnOpenPage()
+    var
+        FashionSetup_LT: Record "Fashion Setup";
+    begin
+        FashionSetup_LT.Get();
+
+        ShareVisible_G := FashionSetup_LT."Calculation Type Shop Class" = FashionSetup_LT."Calculation Type Shop Class"::"Share of Branches %";
+    end;
+
+    trigger OnQueryClosePage(CloseAction: Action): Boolean
+    begin
+        TestShare();
+    end;
+
+    var
+        ShareVisible_G: Boolean;
+}
+

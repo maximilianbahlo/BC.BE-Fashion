@@ -1,0 +1,792 @@
+tableextension 5407857 "Item Ext" extends Item
+{
+    // Fashion Keys: Sorting
+    //               Ident Numbers Type
+    //               Item Category Code
+    //               Ingredient,Item Category Code
+    //               NOS,Replenishment by
+    //               Collection
+    //               To Correct
+    //               Webshop Item  => BE.Commerce (BC)
+    // Fashion BC, EDI, FDOC, KBS, KONSI, NOS, PDM, TB
+    // 
+    // BEDAV USC 08.01.14 Feld 5079377: Name and ENU Caption changed
+    // BEDAV DAN 15.04.14 Anpassung für FDOC
+    // BEDAV USC 05.05.14 Korrektur in Fkt. CreateEANCard_FN vorgenommen
+    // BEDAV USC 19.09.14 Löschen der Saisonfarben
+    // BEDAV LT 20.04.15 No.2 Prüfung eindeutig
+    // BEDAV SF 23.04.15 Caption Class FDIM Fields
+    // BEDAV USC 14.10.15 + 26.10.15 diverse Anpassungen an neues Farbdatenmodell
+    // BEDAV USC 26.10.15 Fkt CopyItem_FN entfernt, wird nicht benötigt (ID 567)
+    // BEDAV USC 06.01.15 Feld 5138671 Workflow Caption geändert
+    // BEDAV CZ 12.02.16 Konsignation
+    // BEDAV FD 17.03.16 CaptionClass für FDim und "FDim Description" erneuert
+    // BEDAV DAN 08.11.16 Feld 5138678 Preview Picture für Anzeige Bild in Übersicht und Karte
+    // BEDAV DAN 06.12.16 Anpassung Löschen FDOC beim Löschen des Artikels
+    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
+    // beterna USC 25.04.2017 (#900)
+    // beterna DAN 11.08.17 #989 Löschen zug. Pflegesymbole
+    // beterna OST 12.01.18 Umbau BE.Commerce auf Events
+    // beterna SFI 08.06.18 new field 5138679 No Check Unit Cost necessary Ticket 1118
+    // beterna ROP 14.06.18 #1141, Anp. ItemSizesInText_FN
+    // beterna MTH 25.07.18 KBS Erweiterung TableRelation "Production BOM No." WHERE(Model No.=FIELD(No.))
+    // beterna FD 05.09.18  - In-Season Steuerung (5138680..5138681)
+    // beterna MTH 11.09.18 KBS Feld 5407830 "Providing Unit of Measure"
+    // beterna ROP 25.10.18 Anp. ItemSizesInText_FN
+    // beterna CLI 09.12.2018 - Feld 5704 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken, Anpassung Code
+    //                        - Keys "Item Category Code,Product Group Code" und "Ingredient,Item Category Code,Product Group Code" angepasst
+    // beterna KWE 22.07.2019 - Fkt. "OpenItemDetailsPage_FN" ausgelagert in COD5079410
+    // beterna KWE 26.07.2019 - Fkt. "CreateEANCards_FN", "CheckValidateFDim_FN", "ItemSizesInText_FN"
+    //                          "CheckTransactionData_FN", "AssistEditIngredients_FN", "CheckItemNo2_FN" ausgelagert in COD5079410
+    // beterna KWE 09.08.2019 - No. 2 - OnValidate(), Description - OnValidate(), Vendor Item No. - OnValidate(),
+    //                          Ident Numbers Type - OnValidate(), Season - OnValidate(), Brand - OnValidate(),
+    //                          DeleteRelatedData(), Replenishment by - OnValidate(), Division - OnValidate(),
+    //                          Main Waregroup - OnValidate(), NOS Starting Date - OnValidate(),
+    //                          NOS Ending Date - OnValidate(), NOS - OnValidate(), FDim1 - OnValidate(),
+    //                          FDim2 - OnValidate(), FDim3 - OnValidate(), FDim4 - OnValidate(), FDim5 - OnValidate(),
+    //                          FDim6 - OnValidate(), FDim7 - OnValidate(), FDim8 - OnValidate(), FDim9 - OnValidate(),
+    //                          FDim10 - OnValidate(), Purchase Type - OnValidate(), Ingredient - OnValidate(),
+    //                          Depository Item - OnValidate(), No Check Unit Cost necessary - OnValidate(),
+    //                          Webshop Item - OnValidate(), Retail Consigment Type - OnValidate(),
+    //                          Item Category Code - OnValidate(), Vendor No. - OnValidate(),
+    //                          Base Unit of Measure - OnValidate() in COD5407812 ausgelagert
+    //                        - Product Group Code: ObsoleteState=Removed gesetzt
+    // beterna CLI 06.09.19 #1344 LookupPageID angepasst (Item Lookup -> Item List)
+
+    // Alte FN-Keys:
+    // key(Key17; Sorting)
+    // {
+    //     MaintainSIFTIndex = false;
+    // }
+    // key(Key18; "Ident Numbers Type")
+    // {
+    //     MaintainSIFTIndex = false;
+    // }
+    // key(Key19; "Item Category Code")
+    // {
+    //     MaintainSIFTIndex = false;
+    // }
+    // key(Key20; Ingredient, "Item Category Code")
+    // {
+    //     MaintainSIFTIndex = false;
+    // }
+    // key(Key21; NOS, "Replenishment by")
+    // {
+    //     MaintainSIFTIndex = false;
+    // }
+    // key(Key22; Collection)
+    // {
+    //     MaintainSIFTIndex = false;
+    // }
+    // key(Key23; "To Correct")
+    // {
+    //     MaintainSIFTIndex = false;
+    //     MaintainSQLIndex = false;
+    // }
+    // key(Key24; "Webshop Item")
+    // {
+    //     MaintainSIFTIndex = false;
+    // }
+
+    fields
+    {
+        field(5079204; "Ident Numbers Type"; Option)
+        {
+            Caption = 'Ident Numbers Type';
+            Description = 'FN';
+            InitValue = EAN;
+            OptionCaption = 'Default,Single Ident,Group Ident,EAN';
+            OptionMembers = Default,"Single Ident","Group Ident",EAN;
+        }
+        field(5079230; Season; Code[10])
+        {
+            Caption = 'Season Code';
+            Description = 'FN';
+            TableRelation = Season;
+        }
+        field(5079231; "Sales Zone"; Code[10])
+        {
+            Caption = 'Sales Zone Code';
+            Description = 'FN';
+            TableRelation = "Sales Zone";
+        }
+        field(5079257; "Season Type"; Option)
+        {
+            Caption = 'Season Type';
+            Description = 'FN';
+            Editable = false;
+            OptionCaption = 'Complete Year,Summer,Winter';
+            OptionMembers = "Complete Year",Summer,Winter;
+        }
+        field(5079265; Brand; Code[10])
+        {
+            Caption = 'Brand';
+            Description = 'FN BEDAV USC 30.11.11 Text => Code';
+            TableRelation = Brand;
+        }
+        field(5079266; "Replenishment by"; Option)
+        {
+            Caption = 'Replenishment by';
+            Description = 'FN NOS';
+            OptionCaption = ' ,Keep on Stock Quantities,Sales';
+            OptionMembers = " ","Keep on Stock Quantities",Sales;
+        }
+        field(5079267; "Brand Description"; Text[30])
+        {
+            CalcFormula = Lookup (Brand.Description WHERE(Code = FIELD(Brand)));
+            Caption = 'Brand Description';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079268; "Collection Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Collection Header".Description WHERE("No." = FIELD(Collection)));
+            Caption = 'Collection Description';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079280; Division; Code[10])
+        {
+            Caption = 'Divison Code';
+            Description = 'FN';
+            Editable = false;
+            TableRelation = Division;
+        }
+        field(5079281; "Main Waregroup"; Code[10])
+        {
+            Caption = 'Main Waregroup Code';
+            Description = 'FN';
+            Editable = false;
+            TableRelation = "Main Waregroup";
+        }
+        field(5079283; "Division Description"; Text[50])
+        {
+            CalcFormula = Lookup (Division.Description WHERE(Code = FIELD(Division)));
+            Caption = 'Division Description';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079284; "Main Waregroup Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Main Waregroup".Description WHERE(Code = FIELD("Main Waregroup")));
+            Caption = 'Main Waregroup Description';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079285; "Item Category Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            Caption = 'Item Category Description';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079310; "Label Price (LCY)"; Decimal)
+        {
+            Caption = 'Label Price (LCY)';
+            Description = 'FN';
+        }
+        field(5079311; "Label Type"; Code[10])
+        {
+            Caption = 'Label Type';
+            Description = 'FN';
+            TableRelation = "Label Type";
+        }
+        field(5079339; "NOS Order Limit Quantity"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'NOS Order Limit Quantity';
+            Description = 'FN NOS';
+            MinValue = 0;
+        }
+        field(5079340; "NOS Pick Quantity"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'NOS Pick Quantity';
+            DecimalPlaces = 0 : 3;
+            Description = 'FN NOS';
+            MinValue = 0;
+        }
+        field(5079341; "NOS Starting Date"; Date)
+        {
+            Caption = 'NOS Starting Date';
+            Description = 'FN NOS';
+        }
+        field(5079342; "NOS Ending Date"; Date)
+        {
+            Caption = 'NOS Ending Date';
+            Description = 'FN NOS';
+        }
+        field(5079343; NOS; Boolean)
+        {
+            Caption = 'NOS';
+            Description = 'FN NOS';
+        }
+        field(5079344; "Set Item"; Boolean)
+        {
+            Caption = 'Set Item';
+            Description = 'FN';
+        }
+        field(5079351; FDim1; Code[20])
+        {
+            CaptionClass = '12,1,1';
+            Caption = 'Fashion Dimension 1 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 1";
+        }
+        field(5079352; FDim2; Code[20])
+        {
+            CaptionClass = '12,2,1';
+            Caption = 'Fashion Dimension 2 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 2";
+        }
+        field(5079353; FDim3; Code[20])
+        {
+            CaptionClass = '12,3,1';
+            Caption = 'Fashion Dimension 3 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 3";
+        }
+        field(5079354; FDim4; Code[20])
+        {
+            CaptionClass = '12,4,1';
+            Caption = 'Fashion Dimension 4 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 4";
+        }
+        field(5079355; FDim5; Code[20])
+        {
+            CaptionClass = '12,5,1';
+            Caption = 'Fashion Dimension 5 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 5";
+        }
+        field(5079356; FDim6; Code[20])
+        {
+            CaptionClass = '12,6,1';
+            Caption = 'Fashion Dimension 6 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 6";
+        }
+        field(5079357; FDim7; Code[20])
+        {
+            CaptionClass = '12,7,1';
+            Caption = 'Fashion Dimension 7 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 7";
+        }
+        field(5079358; FDim8; Code[20])
+        {
+            CaptionClass = '12,8,1';
+            Caption = 'Fashion Dimension 8 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 8";
+        }
+        field(5079359; FDim9; Code[20])
+        {
+            CaptionClass = '12,9,1';
+            Caption = 'Fashion Dimension 9 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 9";
+        }
+        field(5079360; FDim10; Code[20])
+        {
+            CaptionClass = '12,10,1';
+            Caption = 'Fashion Dimension 10 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 10";
+        }
+        field(5079370; "No. of Size Runs"; Integer)
+        {
+            CalcFormula = Count ("Size Runs Assigned" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Nos. of Size Runs';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079371; "No. of Colours"; Integer)
+        {
+            CalcFormula = Count ("Colours Assigned" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Nos. of Colours';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079372; "No. of Variants"; Integer)
+        {
+            CalcFormula = Count ("Item Variant" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Nos. of Variants';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079373; "No. of Lots"; Integer)
+        {
+            CalcFormula = Count ("Lot Header" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Nos. of Lots';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079374; "No. of Campaign"; Integer)
+        {
+            CalcFormula = Count ("Retail Action Assigned" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Nos. of Campaign';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079375; "Warehouse Value"; Decimal)
+        {
+            CalcFormula = Sum ("Value Entry"."Cost Amount (Actual)" WHERE("Item No." = FIELD("No."),
+                                                                          "Location Code" = FIELD("Location Filter"),
+                                                                          "Variant Code" = FIELD("Variant Filter"),
+                                                                          "Posting Date" = FIELD("Date Filter")));
+            Caption = 'Warehouse Value';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079376; "Warehouse Value Sale"; Decimal)
+        {
+            CalcFormula = Sum ("Stock Value Entry"."Sales Stock Value" WHERE("Item No." = FIELD("No."),
+                                                                             "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
+                                                                             "Variant Code" = FIELD("Variant Filter"),
+                                                                             "Location Code" = FIELD("Location Filter")));
+            Caption = 'Warehouse Value Sale';
+            Description = 'FN BEDAV TK 07.12.12';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079377; "Quantity Replenished"; Decimal)
+        {
+            CalcFormula = Sum ("Replenishment Line".Quantity WHERE("Item No." = FIELD("No.")));
+            Caption = 'Quantity Replenished';
+            DecimalPlaces = 0 : 0;
+            Description = 'FN USC 08.01.14 Name and ENU Caption changed';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079378; "Gross Sales (LCY)"; Decimal)
+        {
+            AutoFormatType = 1;
+            CalcFormula = - Sum ("Value Entry"."Realized Gross Sales Amount" WHERE("Item Ledger Entry Type" = CONST(Sale),
+                                                                                  "Item No." = FIELD("No."),
+                                                                                  "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
+                                                                                  "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
+                                                                                  "Location Code" = FIELD("Location Filter"),
+                                                                                  "Drop Shipment" = FIELD("Drop Shipment Filter"),
+                                                                                  "Variant Code" = FIELD("Variant Filter"),
+                                                                                  "Posting Date" = FIELD("Date Filter"),
+                                                                                  Colour = FIELD("Colour Filter"),
+                                                                                  "Size Run" = FIELD("Size Run Filter"),
+                                                                                  Size = FIELD("Sizes Filter")));
+            Caption = 'Gross Sales (LCY)';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079379; "Qty. on Purch. Quote"; Decimal)
+        {
+            CalcFormula = Sum ("Purchase Line"."Outstanding Qty. (Base)" WHERE("Document Type" = CONST(Quote),
+                                                                               Type = CONST(Item),
+                                                                               "No." = FIELD("No."),
+                                                                               "Shortcut Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
+                                                                               "Shortcut Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
+                                                                               "Location Code" = FIELD("Location Filter"),
+                                                                               "Drop Shipment" = FIELD("Drop Shipment Filter"),
+                                                                               "Variant Code" = FIELD("Variant Filter"),
+                                                                               "Expected Receipt Date" = FIELD("Date Filter"),
+                                                                               Colour = FIELD("Colour Filter"),
+                                                                               "Size Run" = FIELD("Size Run Filter"),
+                                                                               Size = FIELD("Sizes Filter"),
+                                                                               "Order Season" = FIELD("Season Filter")));
+            Caption = 'Qty. on Purch. Quote';
+            DecimalPlaces = 0 : 5;
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079380; "Reduction (Expected)"; Decimal)
+        {
+            CalcFormula = Sum ("Stock Value Entry"."Reduction (Expected)" WHERE("Item No." = FIELD("No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Variant Code" = FIELD("Variant Filter"),
+                                                                                "Location Code" = FIELD("Location Filter")));
+            Caption = 'Reduction (Expected)';
+            Description = 'FN BEDAV TK 07.12.12';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079381; "Reduction (Actual)"; Decimal)
+        {
+            CalcFormula = Sum ("Stock Value Entry"."Reduction (Actual)" WHERE("Item No." = FIELD("No."),
+                                                                              "Posting Date" = FIELD("Date Filter"),
+                                                                              "Variant Code" = FIELD("Variant Filter"),
+                                                                              "Location Code" = FIELD("Location Filter")));
+            Caption = 'Reduction (Actual)';
+            Description = 'FN BEDAV TK 07.12.12';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079382; "Purchase Type"; Option)
+        {
+            Caption = 'Purchase Type';
+            Description = 'FN';
+            OptionCaption = 'Default,Consigned Goods';
+            OptionMembers = Default,"Consigned Goods";
+        }
+        field(5079390; "Colour Filter"; Code[35])
+        {
+            Caption = 'Colour Filter';
+            Description = 'FN BEDAV USC 14.10.15 Code10 => Code35';
+            FieldClass = FlowFilter;
+            TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
+        }
+        field(5079391; "Size Run Filter"; Code[10])
+        {
+            Caption = 'Size Run Filter';
+            Description = 'FN';
+            FieldClass = FlowFilter;
+            TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
+        }
+        field(5079392; "Sizes Filter"; Code[10])
+        {
+            Caption = 'Sizes Filter';
+            Description = 'FN';
+            FieldClass = FlowFilter;
+            TableRelation = IF ("Size Run Filter" = FILTER(= '')) "Sizes Assigned".Size
+            ELSE
+            IF ("Size Run Filter" = FILTER(<> '')) "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run Filter"));
+        }
+        field(5079393; "Entry Type Filter"; Option)
+        {
+            Caption = 'Entry Type Filter';
+            Description = 'FN';
+            FieldClass = FlowFilter;
+            OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer';
+            OptionMembers = Einkauf,Verkauf,Zugang,Abgang,Umlagerung;
+        }
+        field(5079394; Sorting; Decimal)
+        {
+            Caption = 'Sorting';
+            Description = 'FN';
+        }
+        field(5079395; "Sorting Way"; Option)
+        {
+            Caption = 'Sorting Way';
+            Description = 'FN';
+            OptionCaption = 'Item,Quote,Sale(LCY),Sale(Quantity),Inventory,LUG';
+            OptionMembers = Item,Quote,"Sale(LCY)","Sale(Quantity)",Inventory,LUG;
+        }
+        field(5079396; "Season Filter"; Code[10])
+        {
+            Caption = 'Season Filter';
+            Description = 'FN';
+            FieldClass = FlowFilter;
+            TableRelation = Season;
+        }
+        field(5079400; Width; Decimal)
+        {
+            Caption = 'Widht';
+            Description = 'FN Manufacturing';
+        }
+        field(5079401; "Description 3"; Text[65])
+        {
+            Caption = 'Description 3';
+            Description = 'FN Manufacturing';
+        }
+        field(5079402; Ingredient; Boolean)
+        {
+            Caption = 'Ingredient';
+            Description = 'FN Manufacturing';
+        }
+        field(5079403; Collection; Code[20])
+        {
+            Caption = 'Collection';
+            Description = 'FN Manufacturing';
+            TableRelation = "Collection Header";
+        }
+        field(5079440; "Created from IN PRICAT"; Boolean)
+        {
+            Caption = 'Created from IN PRICAT';
+            Description = 'FN EDI';
+        }
+        field(5079441; "Creation Date"; Date)
+        {
+            Caption = 'Creation Date';
+            Description = 'FN';
+        }
+        field(5079442; "Keep In Stock"; Decimal)
+        {
+            CalcFormula = Sum ("Keep in Stock Quantities"."Keep in Stock Quantity" WHERE("Variant Code" = FIELD("No."),
+                                                                                         "Location Code" = FIELD("Location Filter"),
+                                                                                         "Item No." = FIELD("Variant Filter"),
+                                                                                         "Starting Date" = FIELD("Date Filter"),
+                                                                                         "Size Run" = FIELD("Size Run Filter"),
+                                                                                         Size = FIELD("Sizes Filter")));
+            Caption = 'Keep in Stock Quantity';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079443; "Vendor Name"; Text[50])
+        {
+            CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            Caption = 'Vendor Name';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079444; "Vendor Item Description"; Text[50])
+        {
+            Caption = 'Vendor Item Description';
+            Description = 'FN';
+        }
+        field(5079445; "To Correct"; Boolean)
+        {
+            Caption = 'To Correct';
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079446; "Depository Item"; Boolean)
+        {
+            Caption = 'Depository Item';
+            Description = 'FN';
+        }
+        field(5079451; "FDim1 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 1".Description WHERE(Code = FIELD(FDim1)));
+            CaptionClass = '12,1,9';
+            Caption = 'Fashion Dimension 1 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079452; "FDim2 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 2".Description WHERE(Code = FIELD(FDim2)));
+            CaptionClass = '12,2,9';
+            Caption = 'Fashion Dimension 2 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079453; "FDim3 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 3".Description WHERE(Code = FIELD(FDim3)));
+            CaptionClass = '12,3,9';
+            Caption = 'Fashion Dimension 3 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079454; "FDim4 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 4".Description WHERE(Code = FIELD(FDim4)));
+            CaptionClass = '12,4,9';
+            Caption = 'Fashion Dimension 4 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079455; "FDim5 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 5".Description WHERE(Code = FIELD(FDim5)));
+            CaptionClass = '12,5,9';
+            Caption = 'Fashion Dimension 5 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079456; "FDim6 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 6".Description WHERE(Code = FIELD(FDim6)));
+            CaptionClass = '12,6,9';
+            Caption = 'Fashion Dimension 6 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079457; "FDim7 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 7".Description WHERE(Code = FIELD(FDim7)));
+            CaptionClass = '12,7,9';
+            Caption = 'Fashion Dimension 7 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079458; "FDim8 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 8".Description WHERE(Code = FIELD(FDim8)));
+            CaptionClass = '12,8,9';
+            Caption = 'Fashion Dimension 8 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079459; "FDim9 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 9".Description WHERE(Code = FIELD(FDim9)));
+            CaptionClass = '12,9,9';
+            Caption = 'Fashion Dimension 9 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079460; "FDim10 Description"; Text[50])
+        {
+            CalcFormula = Lookup ("Fashion Dimension 10".Description WHERE(Code = FIELD(FDim10)));
+            CaptionClass = '12,10,9';
+            Caption = 'Fashion Dimension 10 Description';
+            Description = 'FN USC 19.06.14';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138661; "Model Status"; Option)
+        {
+            Caption = 'Model Status';
+            Description = 'FN PDM';
+            OptionCaption = 'Sale,Preparation,Production';
+            OptionMembers = Sale,Preparation,Production;
+        }
+        field(5138662; "Item Type"; Option)
+        {
+            Caption = 'Item Type';
+            Description = 'FN PDM';
+            OptionCaption = 'Purchase,Production,Bundle';
+            OptionMembers = Purchase,Production,Bundle;
+        }
+        field(5138665; "Target Group"; Code[10])
+        {
+            Caption = 'Target Group';
+            Description = 'FN PDM';
+            TableRelation = "Target Group";
+        }
+        field(5138666; "Price Level"; Code[10])
+        {
+            Caption = 'Price Level';
+            Description = 'FN PDM';
+            TableRelation = "Price Level";
+        }
+        field(5138667; "Main Material"; Code[10])
+        {
+            Caption = 'Main Material';
+            Description = 'FN PDM';
+            TableRelation = Material;
+        }
+        field(5138670; Attachments; Boolean)
+        {
+            CalcFormula = Exist ("Fashion Document" WHERE("Source Table" = CONST(27),
+                                                          "Source Field 1" = FIELD("No.")));
+            Caption = 'Attachments';
+            Description = 'FN PDM, FDOC';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138671; Workflows; Boolean)
+        {
+            CalcFormula = Exist ("Model Procedure Line" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Process Chain';
+            Description = 'FN PDM, BEDAV USC 06.01.15 Caption geändert';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138672; Properties; Boolean)
+        {
+            CalcFormula = Exist ("Model Property" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Properties';
+            Description = 'FN PDM';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138673; "Colour Break Down"; Boolean)
+        {
+            CalcFormula = Exist ("Colour Position" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Colour Break Down';
+            Description = 'FN PDM';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138674; "Admeasurement Scales"; Boolean)
+        {
+            CalcFormula = Exist ("Admeasurement Scale" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Admeasurements Scales';
+            Description = 'FN PDM';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138675; Calculations; Boolean)
+        {
+            CalcFormula = Exist ("Calculation Header" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Calculations';
+            Description = 'FN PDM';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138676; "Used Sizes"; Text[250])
+        {
+            Caption = 'Used Sizes';
+            Description = 'FN';
+        }
+        field(5138677; "Nos. of Washing Labels"; Integer)
+        {
+            CalcFormula = Count ("Washing Labels assigned" WHERE("Item No." = FIELD("No.")));
+            Caption = 'Nos. of Washing Labels';
+            Description = 'FN PDM';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138678; "Preview Picture"; BLOB)
+        {
+            Caption = 'Picture';
+            SubType = Bitmap;
+        }
+        field(5138679; "No Check Unit Cost necessary"; Boolean)
+        {
+            Caption = 'No Check Unit Cost necessary';
+            DataClassification = ToBeClassified;
+            Description = 'FN beterna SFI 08.06.18';
+        }
+        field(5138680; "In-Season Item Tracking Active"; Boolean)
+        {
+            Caption = 'In-Season Item Tracking Active';
+            DataClassification = ToBeClassified;
+            Description = 'FN beterna FD 05.09.18';
+            InitValue = true;
+        }
+        field(5138681; "In-Season Show Item Tracking"; Boolean)
+        {
+            Caption = 'In-Season Show Item Tracking';
+            DataClassification = ToBeClassified;
+            Description = 'FN beterna FD 05.09.18';
+            InitValue = true;
+        }
+        field(5407541; "Webshop Item"; Boolean)
+        {
+            Caption = 'Webshop Item';
+            Description = 'FN BE.Commerce';
+        }
+        field(5407700; "Retail Consigment Type"; Option)
+        {
+            Caption = 'Retail Consigment Type';
+            Description = 'FN KONSI BEDAV CZ 12.02.16';
+            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
+            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+        }
+        field(5407830; "Providing Unit of Measure"; Code[10])
+        {
+            Caption = 'Providing Unit of Measure';
+            Description = 'beterna MTH 11.09.18 KBS';
+            TableRelation = IF ("No." = FILTER(<> '')) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."))
+            ELSE
+            "Unit of Measure";
+        }
+    }
+}

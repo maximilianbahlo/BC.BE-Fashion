@@ -1,0 +1,60 @@
+codeunit 5407880 C_5813_UndoPurchRecLine_EH
+{
+    // beterna SKe 12.07.2019 - erstellt.
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5813, 'OnAfterCopyItemJnlLineFromPurchRcpt', '', false, false)]
+    local procedure OnAfterCopyItemJnlLineFromPurchRcpt_FN(var ItemJournalLine: Record "Item Journal Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchRcptLine: Record "Purch. Rcpt. Line")
+    var
+        UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
+    begin
+        // beterna SKe 12.07.2019
+        // FN-Felder füllen in COD5813 Undo Purchase Receipt Line PostItemJournalLine_PT()
+        UndoPurchReceiptLineFcts_LC.FillFNFieldsInPostItemJnlLine(ItemJournalLine, PurchRcptHeader, PurchRcptLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5813, 'OnBeforeNewPurchRcptLineInsert', '', false, false)]
+    local procedure OnBeforeNewPurchRcptLineInsert_FN(var NewPurchRcptLine: Record "Purch. Rcpt. Line"; OldPurchRcptLine: Record "Purch. Rcpt. Line")
+    var
+        UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
+    begin
+        // beterna SKe 12.07.2019
+        // FN-Felder füllen in COD5813 Undo Purchase Receipt Line InsertNewReceiptLine()
+        UndoPurchReceiptLineFcts_LC.FillFNFieldsInInsertNewReceiptLine(NewPurchRcptLine, OldPurchRcptLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5813, 'OnAfterInsertNewReceiptLine', '', false, false)]
+    local procedure OnAfterInsertNewReceiptLine_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound: Boolean; DocLineNo: Integer)
+    var
+        UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
+    begin
+        // beterna SKe 15.07.2019
+        // Prüfen, ob nicht storniertes Avis existiert
+        UndoPurchReceiptLineFcts_LC.CheckIfUncanceledAdviceExists(PurchRcptLine, PostedWhseReceiptLine, PostedWhseRcptLineFound, DocLineNo);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5813, 'OnAfterCode', '', false, false)]
+    local procedure OnAfterCode_FN(var PurchRcptLine: Record "Purch. Rcpt. Line")
+    var
+        UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
+    begin
+        // beterna SKe 15.07.2019
+        // Setzt "Received Not Invoiced" bei Storno der Einkauslieferzeile
+        UndoPurchReceiptLineFcts_LC.UpdateReceivedNotInvoicedOnWhseRecHeader(PurchRcptLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5813, 'OnBeforeCheckPurchRcptLine', '', false, false)]
+    local procedure OnBeforeCheckPurchRcptLine_FN(var PurchRcptLine: Record "Purch. Rcpt. Line")
+    var
+        UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
+    begin
+        // beterna SKe 15.07.2019
+        // Fashion Checks
+        UndoPurchReceiptLineFcts_LC.CheckPurchRcptLine_FN(PurchRcptLine);
+    end;
+}
+

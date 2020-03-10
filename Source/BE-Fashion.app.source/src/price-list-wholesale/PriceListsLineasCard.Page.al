@@ -1,0 +1,17 @@
+page 5079405 "Price Lists Line as Card"
+{
+    Caption = 'Price Lists Line as Card';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    PageType = Card;
+    SourceTable = "Price List Line Whole Sale";
+
+    layout
+    {
+    }
+
+    actions
+    {
+    }
+}
+

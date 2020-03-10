@@ -1,0 +1,271 @@
+page 5138728 "Collection Line Group Subform"
+{
+    Caption = 'Inits';
+    DelayedInsert = true;
+    PageType = ListPart;
+    PopulateAllFields = true;
+    SourceTable = "Collection Line";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field("Source Typ"; "Source Typ")
+                {
+                }
+                field("Source Code"; "Source Code")
+                {
+                }
+                field("Source Description"; "Source Description")
+                {
+                }
+                field("Target Group"; "Target Group")
+                {
+                }
+                field("Price Level"; "Price Level")
+                {
+                }
+                field("Planed Quantity of Sales"; "Planed Quantity of Sales")
+                {
+                }
+                field("Unit Cost"; "Unit Cost")
+                {
+                }
+                field("Unit Price"; "Unit Price")
+                {
+                }
+                field("Gross Sales Price"; "Gross Sales Price")
+                {
+                }
+                field("Profit %"; "Profit %")
+                {
+                }
+                field("Planed Turnover"; "Planed Turnover")
+                {
+                }
+                field("Nos. Items planned"; "Nos. Items planned")
+                {
+                }
+                field("Nos. Colours per Item planned"; "Nos. Colours per Item planned")
+                {
+                }
+                field("Nos. Styles"; "Nos. Styles")
+                {
+                }
+                field("Nos Of Items"; NosOfItems_G)
+                {
+                    Caption = 'Nos. created Items';
+                    //The DecimalPlaces property is only supported on fields of type Decimal.
+                    //DecimalPlaces = 0:0;
+                    Editable = false;
+                }
+                field("Value"; Value_G)
+                {
+                    Caption = 'Status';
+                    ExtendedDatatype = Ratio;
+                }
+                field(FDim1; FDim1)
+                {
+                    CaptionClass = DimCaption[1];
+                    Visible = false;
+                }
+                field(FDim2; FDim2)
+                {
+                    CaptionClass = DimCaption[2];
+                    Visible = false;
+                }
+                field(FDim3; FDim3)
+                {
+                    CaptionClass = DimCaption[3];
+                    Visible = false;
+                }
+                field(FDim4; FDim4)
+                {
+                    CaptionClass = DimCaption[4];
+                    Visible = false;
+                }
+                field(FDim5; FDim5)
+                {
+                    CaptionClass = DimCaption[5];
+                    Visible = false;
+                }
+                field(FDim6; FDim6)
+                {
+                    CaptionClass = DimCaption[6];
+                    Visible = false;
+                }
+                field(FDim7; FDim7)
+                {
+                    CaptionClass = DimCaption[7];
+                    Visible = false;
+                }
+                field(FDim8; FDim8)
+                {
+                    CaptionClass = DimCaption[8];
+                    Visible = false;
+                }
+                field(FDim9; FDim9)
+                {
+                    CaptionClass = DimCaption[9];
+                    Visible = false;
+                }
+                field(FDim10; FDim10)
+                {
+                    CaptionClass = DimCaption[10];
+                    Visible = false;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("<Action1140003>")
+            {
+                Caption = '&Create Item Options';
+                Image = NewItem;
+
+                trigger OnAction()
+                var
+                    CreateItemOptionsQst: Label 'Create Item Options?';
+                begin
+                    if not Confirm(CreateItemOptionsQst) then
+                        exit;
+                    FormCreateItems();
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        CalcCreatedItems(Rec, NosOfItems_G, NosOfReleasedItems_G);
+        if NosOfItems_G <> 0 then
+            Value_G := NosOfReleasedItems_G / NosOfItems_G * 10000
+        else
+            Value_G := 0;
+    end;
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        Clear(Value_G);
+    end;
+
+    var
+        DimCaption: array[10] of Text[30];
+        NosOfItems_G: Integer;
+        NosOfReleasedItems_G: Integer;
+        Value_G: Decimal;
+
+    [Scope('OnPrem')]
+    procedure ShowDim()
+    var
+        FashionSetup: Record "Fashion Setup";
+        FashionDim_LT: Record Dimension;
+    begin
+        FashionSetup.Reset();
+        FashionSetup.Get();
+
+        if FashionSetup.FDim1 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim1);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[1] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[1] := '12,' + FashionSetup.FDim1 + ',1'
+        end else
+            DimCaption[1] := '12,' + 'Dimension 1' + ',1';
+
+        if FashionSetup.FDim2 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim2);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[2] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[2] := '12,' + FashionSetup.FDim2 + ',1'
+        end else
+            DimCaption[2] := '12,' + 'Dimension 2' + ',1';
+
+        if FashionSetup.FDim3 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim3);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[3] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[3] := '12,' + FashionSetup.FDim3 + ',1'
+        end else
+            DimCaption[3] := '12,' + 'Dimension 3' + ',1';
+
+        if FashionSetup.FDim4 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim4);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[4] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[4] := '12,' + FashionSetup.FDim4 + ',1'
+        end else
+            DimCaption[4] := '12,' + 'Dimension 4' + ',1';
+
+        if FashionSetup.FDim5 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim5);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[5] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[5] := '12,' + FashionSetup.FDim5 + ',1'
+        end else
+            DimCaption[5] := '12,' + 'Dimension 5' + ',1';
+
+        if FashionSetup.FDim6 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim6);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[6] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[6] := '12,' + FashionSetup.FDim6 + ',1'
+        end else
+            DimCaption[6] := '12,' + 'Dimension 6' + ',1';
+
+        if FashionSetup.FDim7 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim7);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[7] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[7] := '12,' + FashionSetup.FDim7 + ',1'
+        end else
+            DimCaption[7] := '12,' + 'Dimension 7' + ',1';
+
+        if FashionSetup.FDim8 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim8);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[8] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[8] := '12,' + FashionSetup.FDim8 + ',1'
+        end else
+            DimCaption[8] := '12,' + 'Dimension 8' + ',1';
+
+        if FashionSetup.FDim9 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim9);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[9] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[9] := '12,' + FashionSetup.FDim9 + ',1'
+        end else
+            DimCaption[9] := '12,' + 'Dimension 9' + ',1';
+
+        if FashionSetup.FDim10 <> '' then begin
+            FashionDim_LT.Get(FashionSetup.FDim10);
+            if FashionDim_LT.Name <> '' then
+                DimCaption[10] := '12,' + FashionDim_LT.Name + ',1'
+            else
+                DimCaption[10] := '12,' + FashionSetup.FDim10 + ',1'
+        end else
+            DimCaption[10] := '12,' + 'Dimension 10' + ',1';
+    end;
+
+    [Scope('OnPrem')]
+    procedure FormCreateItems()
+    begin
+        CreateItemDummies(Rec);
+    end;
+}
+

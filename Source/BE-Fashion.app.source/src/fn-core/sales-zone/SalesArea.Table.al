@@ -1,0 +1,98 @@
+table 5079389 "Sales Area"
+{
+    Caption = 'Sales Area';
+    DrillDownPageID = "Sales Area";
+    LookupPageID = "Sales Area";
+
+    fields
+    {
+        field(1; "Area Code"; Code[10])
+        {
+            Caption = 'Area Code';
+            TableRelation = "Sales Zone";
+        }
+        field(2; "Location Code"; Code[10])
+        {
+            Caption = 'Location Code';
+            TableRelation = Location;
+        }
+        field(3; "Start Date"; Date)
+        {
+            Caption = 'Start Date';
+        }
+        field(4; Type; Option)
+        {
+            Caption = 'Type';
+            InitValue = "Sales Zone";
+            OptionCaption = 'Division,Main Waregroup,Item Category,Sales Zone';
+            OptionMembers = Division,"Main Waregroup","Item Category","Sales Zone";
+
+            trigger OnValidate()
+            begin
+                if Type = Type::"Sales Zone" then
+                    Validate(Code, "Area Code");
+            end;
+        }
+        field(5; "Code"; Code[10])
+        {
+            Caption = 'Code';
+            TableRelation = IF (Type = CONST(Division)) Division
+            ELSE
+            IF (Type = CONST("Main Waregroup")) "Main Waregroup"
+            ELSE
+            IF (Type = CONST("Item Category")) "Item Category"
+            ELSE
+            IF (Type = CONST("Sales Zone")) "Sales Zone";
+
+            trigger OnValidate()
+            begin
+                case Type of
+                    Type::Division:
+                        if Division_GT.Get(Code) then
+                            Description := Division_GT.Description;
+                    Type::"Main Waregroup":
+                        if MainWaregroup_GT.Get(Code) then
+                            Description := MainWaregroup_GT.Description;
+                    Type::"Item Category":
+                        if ItemCategory_GT.Get(Code) then
+                            Description := ItemCategory_GT.Description;
+                    Type::"Sales Zone":
+                        if SalesZone_GT.Get("Area Code") then
+                            Description := SalesZone_GT.Description;
+                end;
+            end;
+        }
+        field(6; Description; Text[30])
+        {
+            Caption = 'Description';
+            Editable = false;
+        }
+        field(7; "Area"; Decimal)
+        {
+            Caption = 'Area';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Area Code", "Location Code", "Start Date", Type, "Code")
+        {
+            Clustered = true;
+            SumIndexFields = "Area";
+        }
+        key(Key2; "Location Code", "Area Code", "Start Date", Type, "Code")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    var
+        Division_GT: Record Division;
+        MainWaregroup_GT: Record "Main Waregroup";
+        ItemCategory_GT: Record "Item Category";
+        SalesZone_GT: Record "Sales Zone";
+}
+
