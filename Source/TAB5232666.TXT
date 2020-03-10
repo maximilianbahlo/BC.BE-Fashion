@@ -1,0 +1,67 @@
+﻿OBJECT Table 5232666 Assigned Incoterm
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zugeordneter International Commercial Term;
+               ENU=Assigned International Commercial Term];
+  }
+  FIELDS
+  {
+    { 10  ;   ;Ship. Method Code   ;Code10        ;TableRelation="Shipment Method".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lieferbedingung Code;
+                                                              ENU=Shipment Method Code];
+                                                   NotBlank=Yes }
+    { 20  ;   ;Incoterm            ;Code3         ;OnValidate=BEGIN
+                                                                IF Description = '' THEN BEGIN
+                                                                  CASE Incoterm OF
+                                                                    'CFR' : Description := 'Kosten und Fracht (Cost And FReight)';
+                                                                    'CIF' : Description := 'Kosten, Versicherung und Fracht bis zum Bestimmungshafen (Cost Insurance Freight)';
+                                                                    'CIP' : Description := 'Fracht und Versicherung bezahlt bis (Carriage Insurance Paid)';
+                                                                    'CPT' : Description := 'Fracht bezahlt bis (Carriage Paid To)';
+                                                                    'DAF' : Description := 'frei Grenze (Delivered At Frontier)';
+                                                                    'DDP' : Description := 'frei verzollt (Delivered Duty Paid)';
+                                                                    'DDU' : Description := 'frei unverzollt (Delivered Duty Unpaid)';
+                                                                    'DAP' : Description := 'geliefert benannter Ort (Delivered At Place)';
+                                                                    'DEQ' : Description := 'frei ab Kai (Delivered Ex Quay), nur für Schiffstransporte';
+                                                                    'DES' : Description := 'frei ab Schiff (Delivered Ex Ship), nur für Schiffstransporte';
+                                                                    'EXW' : Description := 'ab Werk (EX Works)';
+                                                                    'FAS' : Description := 'frei längsseits Schiff (Free Alongside Ship)';
+                                                                    'FCA' : Description := 'frei Frachtführer (Free CArrier)';
+                                                                    'FOB' : Description := 'frei an Bord (Free On Board)';
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Incoterm;
+                                                              ENU=Incoterm];
+                                                   NotBlank=Yes }
+    { 30  ;   ;Description         ;Text100       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Ship. Method Code                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna bsf 25.10.2018 - Objekt angelegt
+    }
+    END.
+  }
+}
+

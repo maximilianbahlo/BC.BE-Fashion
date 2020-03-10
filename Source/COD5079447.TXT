@@ -1,0 +1,135 @@
+﻿OBJECT Codeunit 5079447 Item Jnl. Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.05.19;
+    Time=14:37:56;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnItemJnlLineBeforeItemNetChange_FN@5079202(VAR ItemJnlLine_PT@5079200 : Record 83;VAR IsHandled_P@5079201 : Boolean);
+    VAR
+      ItemJnlBatch_LT@5079204 : Record 233;
+    BEGIN
+      // Fashion...
+      IF ItemJnlBatch_LT.GET(ItemJnlLine_PT."Journal Template Name",ItemJnlLine_PT."Journal Batch Name") AND
+         NOT ItemJnlBatch_LT."Stockout Warning" THEN
+        IsHandled_P := TRUE;
+      // ...Fashion
+    END;
+
+    PROCEDURE OnItemJnlLineAfterItemNetChange_FN@5079203(VAR ItemJnlLine_PT@5079200 : Record 83;VAR ItemNetChange_P@5079201 : Decimal;VAR IsHandled_P@5079202 : Boolean);
+    VAR
+      SalesLine_LT@5079204 : Record 37;
+      FashionSetup_LT@5079203 : Record 5079200;
+    BEGIN
+      // Fashion...
+      IF ItemNetChange_P > 0 THEN BEGIN
+        IsHandled_P := TRUE;
+        EXIT;
+      END;
+
+      SalesLine_LT.INIT;
+      SalesLine_LT.Type := SalesLine_LT.Type::Item;
+      SalesLine_LT."No." := ItemJnlLine_PT."Item No.";
+      SalesLine_LT."Location Code" := ItemJnlLine_PT."Location Code";
+      SalesLine_LT."Shipment Date" := ItemJnlLine_PT."Posting Date";
+      SalesLine_LT.Quantity := -ItemNetChange_P;
+      SalesLine_LT."Variant Code" := ItemJnlLine_PT."Variant Code";
+
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Current Sales Season");  // BEDAV USC 22.09.15 Ticket 539
+      SalesLine_LT."Order Type (variable)" := FashionSetup_LT."Sales Reorder Order Type";
+
+      SalesLine_LT.Colour := ItemJnlLine_PT.Colour;
+      SalesLine_LT."Size Run" := ItemJnlLine_PT."Size Run";
+      SalesLine_LT.Size := ItemJnlLine_PT.Size;
+      SalesLine_LT."Order Season" := FashionSetup_LT."Current Sales Season";
+      CheckSalesLineAvailability_FN(SalesLine_LT,SalesLine_LT,TRUE);
+    END;
+
+    PROCEDURE CheckSalesLineAvailability_FN@5079200(SalesLine_PT@5079202 : Record 37;OldSalesLine_PT@5079201 : Record 37;SetSalesHeader_P@5079200 : Boolean);
+    VAR
+      FashionSetup_LT@5079211 : Record 5079200;
+      SalesHeader_LT@5079210 : Record 36;
+      MatrixBufferTemp_LTT@5079209 : TEMPORARY Record 5079202;
+      MatrixMgt_LC@5079208 : Codeunit 5079202;
+      SlsLineMatrix_LP@5079207 : Page 5079313;
+      RecRef_LTR@5079206 : RecordRef;
+      FieldRef_LFR@5079205 : FieldRef;
+      Index_L@5079204 : Integer;
+      FieldNo_L@5079203 : Integer;
+      OrderType_LT@5407620 : Record 5079204;
+    BEGIN
+      // Fashion...
+      // TK 30.06.2015 Ticket 464
+      IF NOT (OrderType_LT.GET(OrderType_LT.Type::Sale,SalesLine_PT."Order Type (variable)")
+             AND OrderType_LT."Check Availability")
+             OR (SalesLine_PT."Variant Code" = '')
+      THEN
+        EXIT;
+      // Ende
+
+      MatrixMgt_LC.SetNoWindows(TRUE);
+      MatrixMgt_LC.SetAttributeFilters(SalesLine_PT.Colour,SalesLine_PT."Size Run",SalesLine_PT.Size);
+
+      IF SetSalesHeader_P THEN BEGIN
+        SalesHeader_LT.INIT;
+        SalesHeader_LT."Location Code" := SalesLine_PT."Location Code";
+        SalesHeader_LT."Shipment Date" := SalesLine_PT."Shipment Date";
+        MatrixMgt_LC.SetSalesHeader(SalesHeader_LT);
+      END;
+
+      MatrixMgt_LC.CreateMatrixFromSalesLine(SalesLine_PT,MatrixBufferTemp_LTT,FALSE,TRUE);
+
+      SlsLineMatrix_LP.SetMatrixBuffer(MatrixBufferTemp_LTT);
+
+      MatrixBufferTemp_LTT.RESET;
+      MatrixBufferTemp_LTT.SETRANGE("Line Type",MatrixBufferTemp_LTT."Line Type"::Size);
+      IF MatrixBufferTemp_LTT.FINDFIRST THEN BEGIN
+        RecRef_LTR.GETTABLE(MatrixBufferTemp_LTT);
+        FOR Index_L := MatrixBufferTemp_LTT.FIELDNO("Field 1") TO MatrixBufferTemp_LTT.FIELDNO("Field 20") DO BEGIN
+          IF FORMAT(RecRef_LTR.FIELD(Index_L)) = SalesLine_PT.Size THEN BEGIN
+            FieldNo_L := Index_L;
+            Index_L := MatrixBufferTemp_LTT.FIELDNO("Field 20");
+          END;
+        END;
+
+        MatrixBufferTemp_LTT.RESET;
+        MatrixBufferTemp_LTT.SETRANGE("Line Type",MatrixBufferTemp_LTT."Line Type"::Quantity);
+        MatrixBufferTemp_LTT.SETRANGE("Delivery Date",OldSalesLine_PT."Shipment Date");
+        IF MatrixBufferTemp_LTT.FINDFIRST THEN BEGIN
+          RecRef_LTR.GETTABLE(MatrixBufferTemp_LTT);
+          FieldRef_LFR := RecRef_LTR.FIELD(FieldNo_L);
+          FieldRef_LFR.VALUE(FORMAT(SalesLine_PT.Quantity));
+
+          IF OldSalesLine_PT."Shipment Date" <> SalesLine_PT."Shipment Date" THEN BEGIN
+            FieldRef_LFR := RecRef_LTR.FIELD(MatrixBufferTemp_LTT.FIELDNO("Delivery Date"));
+            FieldRef_LFR.VALUE(SalesLine_PT."Shipment Date");
+          END;
+
+          RecRef_LTR.MODIFY;
+
+          MatrixBufferTemp_LTT.GET(MatrixBufferTemp_LTT."Entry No.");
+          SlsLineMatrix_LP.CheckAvailability(FieldNo_L,MatrixBufferTemp_LTT,SalesLine_PT,TRUE,MatrixBufferTemp_LTT);
+        END;
+      END;
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      beterna CLI 09.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD311 ausgelagert
+    }
+    END.
+  }
+}
+

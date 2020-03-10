@@ -1,0 +1,1092 @@
+﻿OBJECT Codeunit 5053745 Init Replication
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.18;
+    Time=15:40:27;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            TempFieldMapping_LT@50026 : TEMPORARY Record 5053718;
+            SourceTableRef_L@50006 : RecordRef;
+            SourceTableVariant_L@50017 : Variant;
+            SourceTableIdArray_L@50005 : ARRAY [200] OF Integer;
+            ArrayLength_L@50015 : Integer;
+            ArrayIndex_L@50016 : Integer;
+            SourceTableId_L@50018 : Integer;
+            qty_L@50001 : Integer;
+            i_L@1117300001 : Integer;
+            Divisior_L@50020 : Integer;
+            ReplTablePermissionCount_L@50022 : Integer;
+            ErrorMessage_L@50019 : Text;
+            IgnoreNonMappedColumns_L@50021 : Boolean;
+            SkipSqlProcessing_L@50024 : Boolean;
+            HasRecords_L@50023 : Boolean;
+            EventSubscriptionMgt_LC@50000 : Codeunit 5053743;
+            FashionManagement_LC@50003 : Codeunit 5053553;
+            POSReplicationSetup_LT@50004 : Record 5053718;
+            Setup_LT@50002 : Record 5053260;
+            CashRegisterSetup_LT@1117300003 : Record 5053250;
+            Denomination_LT@1117300004 : Record 5053254;
+            Tender_LT@1117300005 : Record 5053256;
+            DiscountReason_LT@1117300006 : Record 5053258;
+            Voucher_LT@1117300007 : Record 5053259;
+            CashRegisterSetupII_LT@1117300008 : Record 5053261;
+            POSService_LT@1117300009 : Record 5053267;
+            CashAccountBookAccounts_LT@1117300010 : Record 5053303;
+            SalespersonCashierPOS_LT@1117300011 : Record 5053305;
+            POSSaleActivity_LT@1117300012 : Record 5053395;
+            POSLayoutTemplate_LT@1117300013 : Record 5053600;
+            POSQuickSelection_LT@1117300015 : Record 5053522;
+            POSButton_LT@1117300016 : Record 5053606;
+            POSButtonStatus_LT@1117300017 : Record 5053607;
+            ReportSelection_LT@1117300018 : Record 5053312;
+            POSTranslation_LT@1117300019 : Record 5053396;
+            POSStyle_LT@1117300020 : Record 5053705;
+            Currency_LT@1117300021 : Record 4;
+            CustomerPriceGroup_LT@1117300022 : Record 6;
+            Location_LT@1117300023 : Record 14;
+            GLAccount_LT@1117300024 : Record 15;
+            Customer_LT@1117300025 : Record 18;
+            Contact_LT@50014 : Record 5050;
+            CustInvoiceDisc_LT@1117300026 : Record 19;
+            CompanyInformation_LT@1117300027 : Record 79;
+            GeneralLedgerSetup_LT@1117300028 : Record 98;
+            GenBusinessPostingGroup_LT@1117300029 : Record 250;
+            GenProductPostingGroup_LT@1117300030 : Record 251;
+            GeneralPostingSetup_LT@1117300031 : Record 252;
+            VATBusinessPostingGroup_LT@1117300032 : Record 323;
+            VATProductPostingGroup_LT@1117300033 : Record 324;
+            VATPostingSetup_LT@1117300034 : Record 325;
+            CurrencyExchangeRate_LT@1117300035 : Record 330;
+            ItemUnitofMeasure_LT@1117300036 : Record 5404;
+            SalesLineDiscount_LT@1117300037 : Record 7004;
+            SalesPrice_LT@1117300038 : Record 7002;
+            ItemTrackingCode_LT@1117300039 : Record 6502;
+            ItemCategory_LT@1117300040 : Record 5722;
+            ItemCrossReference_LT@1117300041 : Record 5717;
+            ItemVariant_LT@1117300042 : Record 5401;
+            Employee_LT@1117300043 : Record 5200;
+            Item_LT@1117300044 : Record 27;
+            POSItemCrossSelling_LT@1117300045 : Record 5053307;
+            DemoscopicQueries_LT@1117300046 : Record 5053316;
+            DemoscopicAnswers_LT@1117300047 : Record 5053317;
+            POSBarcodePrefix_LT@1117300048 : Record 5053280;
+            POSSaleCampaign_LT@1117300049 : Record 5053282;
+            ResourcePrice_LT@1117300050 : Record 201;
+            TenderButtonSetup_LT@1117300051 : Record 5053278;
+            POSCampaign_LT@1117300052 : Record 5053397;
+            CampaignScaleDiscount_LT@1117300053 : Record 5053398;
+            ItemAssignedPOSCampaign_LT@1117300054 : Record 5053399;
+            EFTCashRegisterSetup_LT@1117300055 : Record 5053268;
+            POSButtonTranslation_LT@1117300056 : Record 5053291;
+            ReturnReason_LT@1117300057 : Record 6635;
+            BrandsAssignedPOSCampaign_LT@1117300058 : Record 5053394;
+            PricesAssignedPOSCampaign_LT@1117300059 : Record 5053393;
+            ServiceAssigndPOSCampaign_LT@1117300060 : Record 5053392;
+            CountryRegion_LT@1117300061 : Record 9;
+            POSImageReference_LT@1117300062 : Record 5053294;
+            TransferFiles_LT@1117300063 : Record 5053560;
+            CashCardMapping_LT@1117300064 : Record 5053580;
+            POSLicense_LT@1117300065 : Record 5053296;
+            EFSTASetup_LT@1117300069 : Record 5053532;
+            TaxFreeSetup_LT@1117300070 : Record 5053735;
+            BaseUnitFactor_LT@1117300071 : Record 5053516;
+            BaseUnitFactorSelect_LT@1117300072 : Record 5053517;
+            LocationAssigndPOSCamp_LT@1117300073 : Record 5053518;
+            Addin_LT@1117300074 : Record 2000000069;
+            ItemIdentifier_LT@1117300075 : Record 7704;
+            CustLedgerEntry_LT@1117300076 : Record 21;
+            DetailedCustLedgEntry_LT@1117300077 : Record 379;
+            TenantMedia_LT@1117300078 : Record 2000000184;
+            TenantMediaSet_LT@1117300079 : Record 2000000183;
+            ReceiptAdvertisingText_LT@50007 : Record 5053266;
+            POSOmnichannelHeader_LT@50008 : Record 5053366;
+            POSOmnichannelLine_LT@50009 : Record 5053367;
+            EFSTADocumentTypeMapping_LT@50010 : Record 5053533;
+            EFSTAAuditSetup_LT@50011 : Record 5053535;
+            VoucherCardSetup_LT@50012 : Record 5053536;
+            CurrencyCodeMapping_LT@50013 : Record 5053542;
+            BOMComponent_LT@50025 : Record 90;
+          BEGIN
+            // TC100197
+            // TC100218
+            // TC100250
+            // TC100262
+            IF GUIALLOWED THEN
+              Window_G.OPEN('#1##################   #2##################   @3@@@@@@@@@@@@@@@@@@');
+
+            ArrayLength_L := ARRAYLEN(SourceTableIdArray_L);
+
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Addin_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := BaseUnitFactor_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := BaseUnitFactorSelect_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := BOMComponent_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := BrandsAssignedPOSCampaign_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CampaignScaleDiscount_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CashAccountBookAccounts_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CashCardMapping_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CashRegisterSetup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CashRegisterSetupII_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CompanyInformation_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Contact_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CountryRegion_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Currency_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CurrencyCodeMapping_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CurrencyExchangeRate_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CustInvoiceDisc_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CustLedgerEntry_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Customer_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := CustomerPriceGroup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := DemoscopicAnswers_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := DemoscopicQueries_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Denomination_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := DetailedCustLedgEntry_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := DiscountReason_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := EFSTAAuditSetup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := EFSTADocumentTypeMapping_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := EFSTASetup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := EFTCashRegisterSetup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Employee_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := GenBusinessPostingGroup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := GeneralLedgerSetup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := GeneralPostingSetup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := GenProductPostingGroup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := GLAccount_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Item_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ItemAssignedPOSCampaign_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ItemCategory_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ItemCrossReference_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ItemIdentifier_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ItemTrackingCode_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ItemUnitofMeasure_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ItemVariant_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Location_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := LocationAssigndPOSCamp_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSBarcodePrefix_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSButton_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSButtonStatus_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSButtonTranslation_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSCampaign_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSImageReference_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSItemCrossSelling_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSLayoutTemplate_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSLicense_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSOmnichannelHeader_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSOmnichannelLine_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSQuickSelection_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSSaleActivity_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSSaleCampaign_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSService_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSStyle_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := POSTranslation_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := PricesAssignedPOSCampaign_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ReceiptAdvertisingText_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ReportSelection_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ResourcePrice_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ReturnReason_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := SalesLineDiscount_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := SalespersonCashierPOS_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := SalesPrice_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := ServiceAssigndPOSCampaign_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := TaxFreeSetup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := TenantMedia_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := TenantMediaSet_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Tender_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := TenderButtonSetup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := TransferFiles_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := VATBusinessPostingGroup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := VATPostingSetup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := VATProductPostingGroup_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := Voucher_LT.RECORDID.TABLENO;
+            ArrayIndex_L += 1; SourceTableIdArray_L[ArrayIndex_L] := VoucherCardSetup_LT.RECORDID.TABLENO;
+
+            IF (ProcessMode_G = ProcessMode_G::Initialize) OR UseSql_G THEN BEGIN
+              IF ProcessMode_G = ProcessMode_G::Initialize THEN
+                POSReplicationSetup_LT.DELETEALL();
+
+              // Anzahl der hinterlegten Tabellennummern ermitteln
+              FOR ArrayIndex_L := 1 TO ArrayLength_L DO BEGIN
+                SourceTableId_L := SourceTableIdArray_L[ArrayIndex_L];
+                IF SourceTableId_L > 0 THEN BEGIN
+                  IF (ProcessMode_G = ProcessMode_G::Initialize) OR CheckSourceTableFilter(SourceTableId_L) THEN
+                    qty_L += 1;
+                END;
+              END;
+              Divisior_L := 1;
+            END ELSE BEGIN
+              Divisior_L := 100;
+            END;
+
+            EventSubscriptionMgt_LC.Initialize(ProcessMode_G, UseSql_G);
+            FOR ArrayIndex_L := 1 TO ArrayLength_L DO BEGIN
+              SourceTableId_L := SourceTableIdArray_L[ArrayIndex_L];
+              IF (SourceTableId_L > 0) AND CheckSourceTableFilter(SourceTableId_L) THEN BEGIN
+                SourceTableRef_L.OPEN(SourceTableId_L);
+                UpdateWindowCaption(ProcessMode_G, SourceTableRef_L.CAPTION);
+
+                IF UseSql_G THEN BEGIN
+                  UpdateWindowProgress(qty_L, i_L, Divisior_L);
+
+                  TempFieldMapping_LT.RESET();
+                  TempFieldMapping_LT.DELETEALL(); // Temporär !!
+                  CLEAR(IgnoreNonMappedColumns_L);
+                  CLEAR(SkipSqlProcessing_L);
+                  CASE SourceTableId_L OF
+                    Location_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.Location_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                    GLAccount_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.GLAccount_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                    Customer_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.Customer_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                    Item_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.Item_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                    BOMComponent_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.BOMComponent_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                    Contact_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.Contact_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                    Employee_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.Employee_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                    ItemVariant_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.ItemVariant_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                    ItemUnitofMeasure_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.ItemUnitOfMeasure_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                    // TC100304 (Aufruf von "ItemCategory_SQL" entfernt)
+                    ItemTrackingCode_LT.RECORDID.TABLENO:
+                      EventSubscriptionMgt_LC.ItemTrackingCode_SQL(TempFieldMapping_LT, IgnoreNonMappedColumns_L, SkipSqlProcessing_L);
+                  END;
+
+                  IF NOT SkipSqlProcessing_L THEN
+                    ProcessSqlReplication(ProcessMode_G, SourceTableId_L, TempFieldMapping_LT, IgnoreNonMappedColumns_L);
+                END ELSE BEGIN
+                  CLEAR(HasRecords_L);
+                  IF ProcessMode_G <> ProcessMode_G::Initialize THEN BEGIN
+                    UpdateWindowResetProgress();
+                    HasRecords_L := SourceTableRef_L.FINDSET(TRUE, FALSE);
+
+                    IF ProcessMode_G = ProcessMode_G::SendData THEN
+                      CleanUpDestinationTable(SourceTableId_L);
+
+                    qty_L := SourceTableRef_L.COUNT;
+                    i_L := 0;
+                  END;
+
+                  IF EventSubscriptionMgt_LC.DoProcessing() OR HasRecords_L THEN REPEAT
+                    UpdateWindowProgress(qty_L, i_L, Divisior_L);
+                    SourceTableVariant_L := SourceTableRef_L;
+
+                    CASE SourceTableId_L OF
+                      Addin_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Addin(FALSE, SourceTableVariant_L);
+                      BaseUnitFactor_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.BaseUnitFactor(FALSE, SourceTableVariant_L);
+                      BaseUnitFactorSelect_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.BaseUnitFactorSelect(FALSE, SourceTableVariant_L);
+                      BOMComponent_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.BOMComponent(FALSE, SourceTableVariant_L);
+                      BrandsAssignedPOSCampaign_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.BrandsAssignedPOSCampaign(FALSE, SourceTableVariant_L);
+                      CampaignScaleDiscount_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CampaignScaleDiscount(FALSE, SourceTableVariant_L);
+                      CashAccountBookAccounts_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CashAccountBookAccounts(FALSE, SourceTableVariant_L);
+                      CashCardMapping_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CashCardMapping(FALSE, SourceTableVariant_L);
+                      CashRegisterSetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CashRegisterSetup(FALSE, SourceTableVariant_L);
+                      CashRegisterSetupII_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CashRegisterSetupII(FALSE, SourceTableVariant_L);
+                      CompanyInformation_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CompanyInformation(FALSE, SourceTableVariant_L);
+                      Contact_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Contact(FALSE, SourceTableVariant_L);
+                      CountryRegion_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CountryRegion(FALSE, SourceTableVariant_L);
+                      Currency_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Currency(FALSE, SourceTableVariant_L);
+                      CurrencyCodeMapping_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CurrencyCodeMapping(FALSE, SourceTableVariant_L);
+                      CurrencyExchangeRate_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CurrencyExchangeRate(FALSE, SourceTableVariant_L);
+                      CustInvoiceDisc_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CustInvoiceDisc(FALSE, SourceTableVariant_L);
+                      CustLedgerEntry_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CustLedgerEntry(FALSE, SourceTableVariant_L);
+                      Customer_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Customer(FALSE, SourceTableVariant_L);
+                      CustomerPriceGroup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.CustomerPriceGroup(FALSE, SourceTableVariant_L);
+                      DemoscopicAnswers_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.DemoscopicAnswers(FALSE, SourceTableVariant_L);
+                      DemoscopicQueries_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.DemoscopicQueries(FALSE, SourceTableVariant_L);
+                      Denomination_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Denomination(FALSE, SourceTableVariant_L);
+                      DetailedCustLedgEntry_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.DetailedCustLedgEntry(FALSE, SourceTableVariant_L);
+                      DiscountReason_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.DiscountReason(FALSE, SourceTableVariant_L);
+                      EFSTAAuditSetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.EFSTAAuditSetup(FALSE, SourceTableVariant_L);
+                      EFSTADocumentTypeMapping_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.EFSTADocumentTypeMapping(FALSE, SourceTableVariant_L);
+                      EFSTASetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.EFSTASetup(FALSE, SourceTableVariant_L);
+                      EFTCashRegisterSetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.EFTCashRegisterSetup(FALSE, SourceTableVariant_L);
+                      Employee_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Employee(FALSE, SourceTableVariant_L);
+                      GenBusinessPostingGroup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.GenBusinessPostingGroup(FALSE, SourceTableVariant_L);
+                      GeneralLedgerSetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.GeneralLedgerSetup(FALSE, SourceTableVariant_L);
+                      GeneralPostingSetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.GeneralPostingSetup(FALSE, SourceTableVariant_L);
+                      GenProductPostingGroup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.GenProductPostingGroup(FALSE, SourceTableVariant_L);
+                      GLAccount_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.GLAccount(FALSE, SourceTableVariant_L);
+                      Item_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Item(FALSE, SourceTableVariant_L);
+                      ItemAssignedPOSCampaign_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ItemAssignedPOSCampaign(FALSE, SourceTableVariant_L);
+                      ItemCategory_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ItemCategory(FALSE, SourceTableVariant_L);
+                      ItemCrossReference_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ItemCrossReference(FALSE, SourceTableVariant_L);
+                      ItemIdentifier_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ItemIdentifier(FALSE, SourceTableVariant_L);
+                      ItemTrackingCode_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ItemTrackingCode(FALSE, SourceTableVariant_L);
+                      ItemUnitofMeasure_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ItemUnitofMeasure(FALSE, SourceTableVariant_L);
+                      ItemVariant_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ItemVariant(FALSE, SourceTableVariant_L);
+                      Location_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Location(FALSE, SourceTableVariant_L);
+                      LocationAssigndPOSCamp_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.LocationAssigndPOSCamp(FALSE, SourceTableVariant_L);
+                      POSBarcodePrefix_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSBarcodePrefix(FALSE, SourceTableVariant_L);
+                      POSButton_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSButton(FALSE, SourceTableVariant_L);
+                      POSButtonStatus_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSButtonStatus(FALSE, SourceTableVariant_L);
+                      POSButtonTranslation_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSButtonTranslation(FALSE, SourceTableVariant_L);
+                      POSCampaign_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSCampaign(FALSE, SourceTableVariant_L);
+                      POSImageReference_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSImageReference(FALSE, SourceTableVariant_L);
+                      POSItemCrossSelling_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSItemCrossSelling(FALSE, SourceTableVariant_L);
+                      POSLayoutTemplate_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSLayoutTemplate(FALSE, SourceTableVariant_L);
+                      POSLicense_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSLicense(FALSE, SourceTableVariant_L);
+                      POSOmnichannelHeader_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSOmnichannelHeader(FALSE, SourceTableVariant_L);
+                      POSOmnichannelLine_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSOmnichannelLine(FALSE, SourceTableVariant_L);
+                      POSQuickSelection_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSQuickSelection(FALSE, SourceTableVariant_L);
+                      POSSaleActivity_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSSaleActivity(FALSE, SourceTableVariant_L);
+                      POSSaleCampaign_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSSaleCampaign(FALSE, SourceTableVariant_L);
+                      POSService_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSService(FALSE, SourceTableVariant_L);
+                      POSStyle_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSStyle(FALSE, SourceTableVariant_L);
+                      POSTranslation_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.POSTranslation(FALSE, SourceTableVariant_L);
+                      PricesAssignedPOSCampaign_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.PricesAssignedPOSCampaign(FALSE, SourceTableVariant_L);
+                      ReceiptAdvertisingText_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ReceiptAdvertisingText(FALSE, SourceTableVariant_L);
+                      ReportSelection_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ReportSelectionPOS(FALSE, SourceTableVariant_L);
+                      ResourcePrice_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ResourcePrice(FALSE, SourceTableVariant_L);
+                      ReturnReason_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ReturnReason(FALSE, SourceTableVariant_L);
+                      SalesLineDiscount_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.SalesLineDiscount(FALSE, SourceTableVariant_L);
+                      SalespersonCashierPOS_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.SalespersonCashierPOS(FALSE, SourceTableVariant_L);
+                      SalesPrice_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.SalesPrice(FALSE, SourceTableVariant_L);
+                      ServiceAssigndPOSCampaign_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.ServiceAssigndPOSCampaign(FALSE, SourceTableVariant_L);
+                      TaxFreeSetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.TaxFreeSetup(FALSE, SourceTableVariant_L);
+                      TenantMedia_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.TenantMedia(FALSE, SourceTableVariant_L);
+                      TenantMediaSet_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.TenantMediaSet(FALSE, SourceTableVariant_L);
+                      Tender_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Tender(FALSE, SourceTableVariant_L);
+                      TenderButtonSetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.TenderButtonSetup(FALSE, SourceTableVariant_L);
+                      TransferFiles_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.TransferFiles(FALSE, SourceTableVariant_L);
+                      VATBusinessPostingGroup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.VATBusinessPostingGroup(FALSE, SourceTableVariant_L);
+                      VATPostingSetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.VATPostingSetup(FALSE, SourceTableVariant_L);
+                      VATProductPostingGroup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.VATProductPostingGroup(FALSE, SourceTableVariant_L);
+                      Voucher_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.Voucher(FALSE, SourceTableVariant_L);
+                      VoucherCardSetup_LT.RECORDID.TABLENO:
+                        EventSubscriptionMgt_LC.VoucherCardSetup(FALSE, SourceTableVariant_L);
+                      ELSE
+                        ErrorMessage_L += STRSUBSTNO(Text002_G, SourceTableRef_L.NAME, SourceTableId_L);
+                    END;
+                  UNTIL EventSubscriptionMgt_LC.CancelProcessing(SourceTableId_L) OR (SourceTableRef_L.NEXT = 0);
+                END;
+
+                SourceTableRef_L.CLOSE();
+              END;
+            END;
+
+            IF GUIALLOWED THEN
+              Window_G.CLOSE;
+
+            IF Setup_LT.GET THEN BEGIN
+              IF Setup_LT."POS Module" = Setup_LT."POS Module"::Fashion THEN
+                FashionManagement_LC.InitFashionReplication(ProcessMode_G, UseSql_G, ReplicationSetupFilter_GTT, ErrorMessage_L);
+            END;
+
+            POSReplicationSetup_LT.SETFILTER("Error Message", '<>''''');
+            IF POSReplicationSetup_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+              POSReplicationSetup_LT.CALCFIELDS("Source Table Name");
+              ErrorMessage_L += STRSUBSTNO('%1\\%2', Text008_G, POSReplicationSetup_LT."Source Table Name");
+
+              IF POSReplicationSetup_LT.NEXT() <> 0 THEN
+                REPEAT
+                  POSReplicationSetup_LT.CALCFIELDS("Source Table Name");
+                  ErrorMessage_L += STRSUBSTNO(', %1', POSReplicationSetup_LT."Source Table Name");
+                UNTIL POSReplicationSetup_LT.NEXT() = 0;
+            END;
+
+            IF ErrorMessage_L <> '' THEN
+              ERROR(ErrorMessage_L);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Window_G@50002 : Dialog;
+      ReplicationSetupFilter_GTT@50004 : TEMPORARY Record 5053718;
+      Text001_G@50003 : TextConst 'DEU=Ermittle Anzahl Zeilen ...;ENU=Calculating number of lines ...;DES=Ermittle Anzahl Zeilen ...;DEA=Ermittle Anzahl Zeilen ...';
+      Text002_G@50005 : TextConst 'DEU=Tabelle ''%1'' (ID: %2) konnte nicht verarbeitet werden.\;ENU=Record ''%1'' (id: %2) could not be processed.\;DES=Tabelle ''%1'' (ID: %2) konnte nicht verarbeitet werden.\;DEA=Tabelle ''%1'' (ID: %2) konnte nicht verarbeitet werden.\';
+      Text003_G@50006 : TextConst 'DEU=Datensätze werden verglichen ...\@1@@@@@@@@@@@@@@@@@@\#2##################\@3@@@@@@@@@@@@@@@@@@;ENU=Comparing records ...\@1@@@@@@@@@@@@@@@@@@\#2##################\@3@@@@@@@@@@@@@@@@@@;DES=Datensätze werden verglichen ...\@1@@@@@@@@@@@@@@@@@@\#2##################\@3@@@@@@@@@@@@@@@@@@;DEA=Datensätze werden verglichen ...\@1@@@@@@@@@@@@@@@@@@\#2##################\@3@@@@@@@@@@@@@@@@@@';
+      SqlMgt_GC@50001 : Codeunit 5053252;
+      ProcessMode_G@50008 : ' ,Initialize,SendData,CheckRecordDifferences';
+      UseSql_G@50007 : Boolean;
+      Text004_G@50012 : TextConst 'DEU=Initialisiere Replikation ...;ENU=Initializing replication ...;DES=Initialisiere Replikation ...;DEA=Initialisiere Replikation ...';
+      Text005_G@50011 : TextConst 'DEU=Sende Daten ...;ENU=Sending data ...;DES=Sende Daten ...;DEA=Sende Daten ...';
+      Text006_G@50010 : TextConst 'DEU=Vergleiche Datensätze ...;ENU=Comparing records ...;DES=Vergleiche Datensätze ...;DEA=Vergleiche Datensätze ...';
+      Text007_G@50009 : TextConst 'DEU=Bitte warten ...;ENU=Please wait ...;DES=Bitte warten ...;DEA=Bitte warten ...';
+      Text008_G@50000 : TextConst 'DEU=Bei der Verarbeitung der folgenden Tabellen sind Fehler aufgetreten:;ENU=Errors occurred during processing on the following tables:;DES=Bei der Verarbeitung der folgenden Tabellen sind Fehler aufgetreten:;DEA=Bei der Verarbeitung der folgenden Tabellen sind Fehler aufgetreten:';
+      Text009_G@50013 : TextConst 'DEU=[Zeilen zählen] %1;ENU=[Count lines] %1;DES=[Zeilen zählen] %1;DEA=[Zeilen zählen] %1';
+      Text010_G@50014 : TextConst 'DEU=[Repl bereinigen] %1;ENU=[Cleanup repl] %1;DES=[Repl bereinigen] %1;DEA=[Repl bereinigen] %1';
+      Text011_G@50015 : TextConst 'DEU=[Sende Daten] %1;ENU=[Send data] %1;DES=[Sende Daten] %1;DEA=[Sende Daten] %1';
+      Text012_G@50016 : TextConst 'DEU=[Datensatzvergleich] %1;ENU=[Record comparison] %1;DES=[Datensatzvergleich] %1;DEA=[Datensatzvergleich] %1';
+      Text013_G@50017 : TextConst 'DEU=[Feldzuordnung] %1;ENU=[Field mapping] %1;DES=[Feldzuordnung] %1;DEA=[Feldzuordnung] %1';
+      Text014_G@50018 : TextConst 'DEU=Feld %1 %2 "%3" <> "%4";ENU=Field %1 %2 "%3" <> "%4";DES=Feld %1 %2 "%3" <> "%4";DEA=Feld %1 %2 "%3" <> "%4"';
+      Text015_G@50019 : TextConst 'DEU=Es wird ein temporärer Parameter erwartet.;ENU=A temporary parameter is expected.;DES=Es wird ein temporärer Parameter erwartet.;DEA=Es wird ein temporärer Parameter erwartet.';
+
+    PROCEDURE Initialize@50000(ProcessMode_P@50001 : Integer;UseSql_P@50000 : Boolean);
+    BEGIN
+      // TC100197
+      // TC100250
+      ProcessMode_G := ProcessMode_P;
+      UseSql_G := UseSql_P;
+    END;
+
+    PROCEDURE ClearSourceTableFilter@50005();
+    BEGIN
+      // TC100197
+      ReplicationSetupFilter_GTT.RESET();
+      IF ReplicationSetupFilter_GTT.ISTEMPORARY THEN
+        ReplicationSetupFilter_GTT.DELETEALL();
+    END;
+
+    PROCEDURE SetSourceTableFilter@50006(VAR ReplicationSetupFilter_PT@50001 : Record 5053718);
+    BEGIN
+      // TC100197
+      ClearSourceTableFilter();
+      IF ReplicationSetupFilter_PT.FINDSET() THEN BEGIN
+        REPEAT
+          ReplicationSetupFilter_GTT.INIT();
+          ReplicationSetupFilter_GTT.TRANSFERFIELDS(ReplicationSetupFilter_PT);
+          ReplicationSetupFilter_GTT.INSERT();
+        UNTIL ReplicationSetupFilter_PT.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE CheckSourceTableFilter@50010(SourceTableId_P@50000 : Integer) : Boolean;
+    BEGIN
+      // TC100197
+      EXIT(ReplicationSetupFilter_GTT.ISEMPTY() OR ReplicationSetupFilter_GTT.GET(SourceTableId_P));
+    END;
+
+    PROCEDURE InsertReplicationSetup@50268(SourceTableId_P@50001 : Integer;DestinationTableId_P@50000 : Integer);
+    VAR
+      POSReplicationSetup_LT@50002 : Record 5053718;
+    BEGIN
+      // TC100197
+      IF NOT POSReplicationSetup_LT.GET(SourceTableId_P) THEN BEGIN
+        POSReplicationSetup_LT.INIT();
+        POSReplicationSetup_LT."Source Table ID" := SourceTableId_P;
+        POSReplicationSetup_LT."Destination Table ID" := DestinationTableId_P;
+        POSReplicationSetup_LT.Active := TRUE;
+        POSReplicationSetup_LT.INSERT();
+      END;
+    END;
+
+    PROCEDURE RecordsAreEqual@50001(SourceRef_P@50001 : RecordRef;DestinationRef_P@50000 : RecordRef) : Boolean;
+    VAR
+      SourceField_LT@50002 : Record 2000000041;
+      DestinationField_LT@50006 : Record 2000000041;
+      FieldId_L@50003 : Integer;
+      DestinationTableId_L@50007 : Integer;
+      SourceOption_L@50009 : Integer;
+      DestinationOption_L@50010 : Integer;
+      SourceFieldRef_L@50004 : FieldRef;
+      DestinationFieldRef_L@50005 : FieldRef;
+    BEGIN
+      // TC100197
+      SourceField_LT.SETRANGE(TableNo, SourceRef_P.RECORDID.TABLENO);
+      SourceField_LT.SETRANGE(Class, SourceField_LT.Class::Normal);
+      IF SourceField_LT.FINDSET() THEN BEGIN
+        DestinationTableId_L := DestinationRef_P.RECORDID.TABLENO;
+        REPEAT
+          FieldId_L := SourceField_LT."No.";
+          IF DestinationField_LT.GET(DestinationTableId_L, FieldId_L) THEN BEGIN
+            CASE SourceField_LT.Type OF
+              SourceField_LT.Type::BLOB:
+              BEGIN
+                SourceFieldRef_L := SourceRef_P.FIELD(FieldId_L);
+                SourceFieldRef_L.CALCFIELD;
+                DestinationFieldRef_L := DestinationRef_P.FIELD(FieldId_L);
+                DestinationFieldRef_L.CALCFIELD;
+                IF SourceFieldRef_L.VALUE <> DestinationFieldRef_L.VALUE THEN
+                  EXIT(FALSE);
+              END;
+              SourceField_LT.Type::Option:
+              BEGIN
+                SourceFieldRef_L := SourceRef_P.FIELD(FieldId_L);
+                SourceOption_L := SourceFieldRef_L.VALUE;
+                DestinationFieldRef_L := DestinationRef_P.FIELD(FieldId_L);
+                DestinationOption_L := DestinationFieldRef_L.VALUE;
+                IF SourceOption_L <> DestinationOption_L THEN
+                  EXIT(FALSE);
+              END;
+              ELSE
+                IF FORMAT(SourceRef_P.FIELD(FieldId_L)) <> FORMAT(DestinationRef_P.FIELD(FieldId_L)) THEN
+                  EXIT(FALSE);
+            END;
+          END;
+        UNTIL SourceField_LT.NEXT() = 0;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CleanUpDestinationTable@50008(SourceTableId_P@50000 : Integer);
+    VAR
+      POSReplicationSetup_LT@50001 : Record 5053718;
+      SourceRef_L@50002 : RecordRef;
+      DestinationRef_L@50003 : RecordRef;
+      TempRef_L@50004 : RecordRef;
+    BEGIN
+      // TC100197
+      IF NOT POSReplicationSetup_LT.GET(SourceTableId_P) THEN
+        EXIT;
+
+      IF NOT POSReplicationSetup_LT.Active THEN
+        EXIT;
+
+      SourceRef_L.OPEN(SourceTableId_P);
+      DestinationRef_L.OPEN(POSReplicationSetup_LT."Destination Table ID");
+      TempRef_L.OPEN(POSReplicationSetup_LT."Destination Table ID");
+      IF DestinationRef_L.FINDSET THEN BEGIN
+        REPEAT
+          // TC100218 +++
+          //KeyRef_L := DestinationRef_L.KEYINDEX(1);
+          //FOR FieldIndex_L := 1 TO KeyRef_L.FIELDCOUNT DO BEGIN
+          //  SourceFieldRef_L := SourceRef_L.FIELDINDEX(FieldIndex_L);
+          //  DestinationFieldRef_L := KeyRef_L.FIELDINDEX(FieldIndex_L);
+          //  SourceFieldRef_L.VALUE := DestinationFieldRef_L.VALUE;
+          //END;
+          CopyPrimaryKeyValues(DestinationRef_L, SourceRef_L); // Werte der Schlüsselfelder aus der REPL-Tabelle in die Originaltabelle kopieren
+          // TC100218 ---
+
+          SourceRef_L.SETRECFILTER;
+          IF NOT SourceRef_L.FINDFIRST() THEN BEGIN
+            TempRef_L := DestinationRef_L.RECORDID.GETRECORD;
+            TempRef_L.DELETE();
+          END;
+        UNTIL DestinationRef_L.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE CountReplSetupLines@50003(UseSql_P@50004 : Boolean);
+    VAR
+      POSReplicationSetup_LT@50000 : Record 5053718;
+      RefSourceTable_L@50001 : RecordRef;
+      RefDestinationTable_L@50002 : RecordRef;
+      LocalWindow_L@50003 : Dialog;
+      Query_L@50005 : Text;
+      SqlResult_L@50006 : Variant;
+    BEGIN
+      // TC100197
+      // TC100250
+      IF POSReplicationSetup_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        IF GUIALLOWED THEN
+          LocalWindow_L.OPEN(Text001_G);
+
+        REPEAT
+          IF UseSql_P THEN BEGIN
+            Query_L := GetSqlQueryCountRecords(POSReplicationSetup_LT."Source Table ID");
+            SqlMgt_GC.PrepareExecuteScript2(Query_L, 0);
+            COMMIT; // TC100262
+            IF SqlMgt_GC.RUN() THEN BEGIN
+              SqlMgt_GC.GetResult(SqlResult_L);
+              POSReplicationSetup_LT."Source Table Line Count" := SqlResult_L;
+            END ELSE
+              AppendReplicationSetupErrorMessage(POSReplicationSetup_LT."Source Table ID", STRSUBSTNO(Text009_G, GETLASTERRORTEXT));
+
+            Query_L := GetSqlQueryCountRecords(POSReplicationSetup_LT."Destination Table ID");
+            SqlMgt_GC.PrepareExecuteScript2(Query_L, 0);
+            COMMIT; // TC100262
+            IF SqlMgt_GC.RUN() THEN BEGIN
+              SqlMgt_GC.GetResult(SqlResult_L);
+              POSReplicationSetup_LT."Destination Table Line Count" := SqlResult_L
+            END ELSE
+              AppendReplicationSetupErrorMessage(POSReplicationSetup_LT."Source Table ID", STRSUBSTNO(Text009_G, GETLASTERRORTEXT));
+          END ELSE BEGIN
+            RefSourceTable_L.OPEN(POSReplicationSetup_LT."Source Table ID");
+            IF RefSourceTable_L.FINDSET(TRUE, FALSE) THEN ;
+            POSReplicationSetup_LT."Source Table Line Count" := RefSourceTable_L.COUNT();
+            RefSourceTable_L.CLOSE();
+
+            RefDestinationTable_L.OPEN(POSReplicationSetup_LT."Destination Table ID");
+            IF RefDestinationTable_L.FINDSET(TRUE, FALSE) THEN ;
+            POSReplicationSetup_LT."Destination Table Line Count" := RefDestinationTable_L.COUNT();
+            RefDestinationTable_L.CLOSE();
+          END;
+          POSReplicationSetup_LT.MODIFY();
+        UNTIL POSReplicationSetup_LT.NEXT() = 0;
+
+        IF GUIALLOWED THEN
+          LocalWindow_L.CLOSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateWindowCaption@1117300002(ProcessMode_P@1117300001 : Integer;TableCaption_P@1117300000 : Text);
+    BEGIN
+      // TC100250
+      IF GUIALLOWED THEN BEGIN
+        Window_G.UPDATE(1, GetProcessCaption(ProcessMode_P));
+        Window_G.UPDATE(2, TableCaption_P);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateWindowResetProgress@1117300010();
+    BEGIN
+      // TC100250
+      IF GUIALLOWED THEN
+        Window_G.UPDATE(3, 0);
+    END;
+
+    LOCAL PROCEDURE UpdateWindowProgress@50002(Quantity_P@50002 : Integer;VAR Counter_P@50003 : Integer;Divisor_P@50000 : Integer);
+    BEGIN
+      // TC100250
+      IF GUIALLOWED THEN BEGIN
+        Counter_P += 1;
+        IF Divisor_P < 1 THEN
+          Divisor_P := 1;
+        IF Counter_P MOD Divisor_P = 0 THEN BEGIN
+          IF Quantity_P < 1 THEN
+            Quantity_P := 1;
+          Window_G.UPDATE(3, ROUND(Counter_P / Quantity_P * 10000,1));
+        END;
+      END;
+    END;
+
+    PROCEDURE GetProcessCaption@1117300028(ProcessMode_P@1117300000 : Integer) : Text;
+    BEGIN
+      // TC100250
+      CASE ProcessMode_P OF
+        ProcessMode_G::Initialize:
+          EXIT(Text004_G);
+        ProcessMode_G::SendData:
+          EXIT(Text005_G);
+        ProcessMode_G::CheckRecordDifferences:
+          EXIT(Text006_G);
+        ELSE
+          EXIT(Text007_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyPrimaryKeyValues@50012(VAR SourceRef_PT@50005 : RecordRef;VAR DestinationRef_PT@50004 : RecordRef);
+    VAR
+      KeyRef_L@50003 : KeyRef;
+      SourceFieldRef_L@50002 : FieldRef;
+      DestinationFieldRef_L@50001 : FieldRef;
+      FieldIndex_L@50000 : Integer;
+    BEGIN
+      // TC100218
+      KeyRef_L := SourceRef_PT.KEYINDEX(1);
+      FOR FieldIndex_L := 1 TO KeyRef_L.FIELDCOUNT DO BEGIN
+        SourceFieldRef_L := KeyRef_L.FIELDINDEX(FieldIndex_L);
+        DestinationFieldRef_L := DestinationRef_PT.FIELDINDEX(FieldIndex_L);
+        DestinationFieldRef_L.VALUE := SourceFieldRef_L.VALUE;
+      END;
+    END;
+
+    PROCEDURE PermissionExists@50042(RoleId_P@50003 : Code[20]) : Boolean;
+    VAR
+      POSSetup_LT@50002 : Record 5053260;
+      Permission_LT@50001 : Record 2000000005;
+    BEGIN
+      // TC100239
+      Permission_LT.SETRANGE("Role ID", RoleId_P);
+      EXIT(NOT Permission_LT.ISEMPTY());
+    END;
+
+    PROCEDURE SetReplicationPermissions@50011(RoleId_P@50004 : Code[20];RoleDescription_P@50000 : Text;VAR ReplTablePermissionCount_P@50010 : Integer);
+    VAR
+      UserRole_LT@50003 : Record 2000000004;
+      Object_LT@50009 : Record 2000000001;
+      CreatePermission_LC@50001 : Codeunit 5053325;
+    BEGIN
+      // TC100239
+      CLEAR(ReplTablePermissionCount_P);
+
+      IF NOT UserRole_LT.GET(RoleId_P) THEN BEGIN
+        UserRole_LT.INIT;
+        UserRole_LT."Role ID" := RoleId_P;
+        UserRole_LT.Name := RoleDescription_P;
+        UserRole_LT.INSERT();
+      END;
+
+      Object_LT.RESET();
+      Object_LT.SETRANGE(Type, Object_LT.Type::TableData);
+      Object_LT.SETRANGE(ID, 5053250, 5053750);
+      Object_LT.SETFILTER(Name, '%1', '@*_Repl');
+      IF Object_LT.FINDSET() THEN BEGIN
+        REPEAT
+          // REPL-Tabellen: Daten lesen, einfügen, bearbeiten und löschen
+          CreatePermission_LC.InsertPermission2(Object_LT.ID, Object_LT.Type, RoleId_P, 1, 1, 1, 1, 0); // 0 = Nein, 1 = Ja, 2 = Indirekt
+          ReplTablePermissionCount_P += 1;
+        UNTIL Object_LT.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE GetSqlQuerySendData@1117300017(SourceTableId_P@1117300000 : Integer;VAR TempFieldMapping_PT@50000 : Record 5053718;IgnoreNonMappedColumns_P@50001 : Boolean) : Text;
+    VAR
+      POSReplicationSetup_LT@1117300006 : Record 5053718;
+      SourceTableName_L@1117300003 : Text;
+      DestinationTableName_L@1117300002 : Text;
+      Columns_L@1117300004 : Text;
+      Values_L@1117300005 : Text;
+      CompareColumns_L@1117300007 : Text;
+    BEGIN
+      // TC100250
+      // TC100262
+      IF NOT POSReplicationSetup_LT.GET(SourceTableId_P) THEN
+        EXIT;
+      IF NOT POSReplicationSetup_LT.Active THEN
+        EXIT;
+
+      IF GetTableNames(SourceTableId_P, POSReplicationSetup_LT."Destination Table ID", SourceTableName_L, DestinationTableName_L) THEN BEGIN
+        GetQueryColumns(SourceTableId_P, POSReplicationSetup_LT."Destination Table ID", 'orig', 'repl', TempFieldMapping_PT, IgnoreNonMappedColumns_P, Columns_L, Values_L, CompareColumns_L);
+        IF CompareColumns_L <> '' THEN BEGIN
+          EXIT(STRSUBSTNO('INSERT INTO %2 (%3) SELECT %4 FROM %1 orig WHERE NOT EXISTS (SELECT NULL FROM %2 repl WHERE %5)',
+                           SourceTableName_L, DestinationTableName_L, Columns_L, Values_L, CompareColumns_L));
+        END;
+      END;
+    END;
+
+    PROCEDURE GetSqlQueryCountRecords@1117300034(TableId_P@1117300000 : Integer) : Text;
+    VAR
+      SqlMgt_LC@1117300001 : Codeunit 5053252;
+      TableName_L@1117300003 : Text;
+    BEGIN
+      // TC100250
+      TableName_L := SqlMgt_LC.GetTableName(TableId_P);
+      IF TableName_L <> '' THEN BEGIN
+        EXIT(STRSUBSTNO('SELECT COUNT(*) FROM %1', TableName_L));
+      END;
+    END;
+
+    PROCEDURE GetSqlQueryCompareRecords@1117300035(SourceTableId_P@1117300000 : Integer;VAR TempFieldMapping_PT@50001 : Record 5053718;IgnoreNonMappedColumns_P@50000 : Boolean) : Text;
+    VAR
+      POSReplicationSetup_LT@1117300001 : Record 5053718;
+      SourceTableName_L@1117300003 : Text;
+      DestinationTableName_L@1117300002 : Text;
+      Columns_L@1117300004 : Text;
+      Values_L@1117300005 : Text;
+      CompareColumns_L@1117300007 : Text;
+    BEGIN
+      // TC100250
+      // TC100262
+      IF NOT POSReplicationSetup_LT.GET(SourceTableId_P) THEN
+        EXIT;
+      IF NOT POSReplicationSetup_LT.Active THEN
+        EXIT;
+
+      IF GetTableNames(SourceTableId_P, POSReplicationSetup_LT."Destination Table ID", SourceTableName_L, DestinationTableName_L) THEN BEGIN
+        GetQueryColumns(SourceTableId_P, POSReplicationSetup_LT."Destination Table ID", 'orig', 'repl', TempFieldMapping_PT, IgnoreNonMappedColumns_P, Columns_L, Values_L, CompareColumns_L);
+        IF CompareColumns_L <> '' THEN BEGIN
+          EXIT(STRSUBSTNO('SELECT COUNT(*) FROM %1 orig WHERE NOT EXISTS (SELECT NULL FROM %2 repl WHERE %3)',
+                           SourceTableName_L, DestinationTableName_L, CompareColumns_L));
+        END;
+      END;
+    END;
+
+    PROCEDURE GetSqlQueryCleanupDestinationTable@1117300001(SourceTableId_P@1117300001 : Integer;VAR TempFieldMapping_PT@50001 : Record 5053718;IgnoreNonMappedColumns_P@50000 : Boolean) : Text;
+    VAR
+      POSReplicationSetup_LT@1117300000 : Record 5053718;
+      SourceTableName_L@1117300006 : Text;
+      DestinationTableName_L@1117300005 : Text;
+      Columns_L@1117300004 : Text;
+      Values_L@1117300003 : Text;
+      CompareColumns_L@1117300002 : Text;
+    BEGIN
+      // TC100250
+      IF NOT POSReplicationSetup_LT.GET(SourceTableId_P) THEN
+        EXIT;
+      IF NOT POSReplicationSetup_LT.Active THEN
+        EXIT;
+
+      IF GetTableNames(SourceTableId_P, POSReplicationSetup_LT."Destination Table ID", SourceTableName_L, DestinationTableName_L) THEN BEGIN
+        GetQueryColumns(SourceTableId_P, POSReplicationSetup_LT."Destination Table ID", 'orig', 'repl', TempFieldMapping_PT, IgnoreNonMappedColumns_P, Columns_L, Values_L, CompareColumns_L);
+        IF CompareColumns_L <> '' THEN BEGIN
+          EXIT(STRSUBSTNO('DELETE repl FROM %1 repl WHERE NOT EXISTS (SELECT NULL FROM %2 orig WHERE %3)',
+                           DestinationTableName_L, SourceTableName_L, CompareColumns_L));
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetTableNames@1117300029(SourceTableId_P@1117300003 : Integer;DestinationTableId_P@1117300002 : Integer;VAR SourceTableName_P@1117300001 : Text;VAR DestinationTableName_P@1117300000 : Text) : Boolean;
+    VAR
+      SqlMgt_LC@1117300004 : Codeunit 5053252;
+    BEGIN
+      // TC100250
+      CLEAR(SourceTableName_P);
+      CLEAR(DestinationTableName_P);
+
+      SourceTableName_P := SqlMgt_LC.GetTableName(SourceTableId_P);
+      DestinationTableName_P := SqlMgt_LC.GetTableName(DestinationTableId_P);
+      EXIT((SourceTableName_P <> '') AND (DestinationTableName_P <> ''));
+    END;
+
+    LOCAL PROCEDURE GetQueryColumns@1117300008(SourceTableId_P@1117300001 : Integer;DestinationTableId_P@1117300000 : Integer;SourceAlias_P@1117300002 : Text;DestinationAlias_P@1117300003 : Text;VAR TempFieldMapping_PT@50002 : Record 5053718;IgnoreNonMappedColumns_P@50003 : Boolean;VAR DestinationColumns_P@1117300007 : Text;VAR SourceValues_P@1117300006 : Text;VAR CompareColumns_P@1117300005 : Text);
+    VAR
+      Field_LT@1117300009 : Record 2000000041;
+      FieldSource_LT@1117300010 : Record 2000000041;
+      FieldMappingResult_LTT@50004 : TEMPORARY Record 5053718;
+      SourceColumnName_L@1117300008 : Text;
+      DestinationColumnName_L@50005 : Text;
+      ErrorMessage_L@50000 : Text;
+      MaxIndex_L@1117300014 : Integer;
+      SourceFieldId_L@50007 : Integer;
+      DestinationFieldId_L@50008 : Integer;
+      SourceTableHasField_L@50001 : Boolean;
+    BEGIN
+      // TC100250
+      // TC100262
+      IF NOT TempFieldMapping_PT.ISTEMPORARY THEN
+        ERROR(Text015_G);
+
+      CLEAR(DestinationColumns_P);
+      CLEAR(SourceValues_P);
+      CLEAR(CompareColumns_P);
+
+      Field_LT.SETRANGE(TableNo, DestinationTableId_P);
+      IF Field_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        REPEAT
+          CLEAR(SourceFieldId_L);
+          DestinationFieldId_L := Field_LT."No.";
+
+          TempFieldMapping_PT.SETRANGE("Destination Table ID", DestinationFieldId_L);
+          IF TempFieldMapping_PT.FINDFIRST() THEN
+            SourceFieldId_L := TempFieldMapping_PT."Source Table ID";
+
+          IF (SourceFieldId_L = 0) THEN BEGIN
+            IF TempFieldMapping_PT.GET(DestinationFieldId_L) THEN BEGIN
+              IF TempFieldMapping_PT."Destination Table ID" = 0 THEN
+                SourceFieldId_L := TempFieldMapping_PT."Source Table ID";
+            END ELSE BEGIN
+              IF NOT IgnoreNonMappedColumns_P THEN
+                SourceFieldId_L := Field_LT."No.";
+            END;
+          END;
+
+          // Im Ergebnis wird die Logik invertiert: "Source Table ID" ist Repl-Tabellenfeld, "Destination Table ID" ist Original-Tabellenfeld
+          FieldMappingResult_LTT.INIT();
+          FieldMappingResult_LTT."Source Table ID" := DestinationFieldId_L;
+          IF FieldSource_LT.GET(SourceTableId_P, SourceFieldId_L) THEN BEGIN
+            IF Field_LT.Type = FieldSource_LT.Type THEN BEGIN
+              FieldMappingResult_LTT."Destination Table ID" := FieldSource_LT."No.";
+            END ELSE BEGIN
+              IF ErrorMessage_L <> '' THEN
+                ErrorMessage_L += ', ';
+              ErrorMessage_L += STRSUBSTNO(Text014_G, SourceFieldId_L, Field_LT.FIELDCAPTION(Type), FieldSource_LT."Type Name", Field_LT."Type Name");
+            END;
+
+            IF (SourceFieldId_L = DestinationFieldId_L) AND (Field_LT.FieldName <> FieldSource_LT.FieldName) THEN BEGIN
+              IF ErrorMessage_L <> '' THEN
+                ErrorMessage_L += ', ';
+              ErrorMessage_L += STRSUBSTNO(Text014_G, SourceFieldId_L, Field_LT.FIELDCAPTION(FieldName), FieldSource_LT.FieldName, Field_LT.FieldName);
+            END;
+          END;
+          FieldMappingResult_LTT.INSERT();
+        UNTIL Field_LT.NEXT() = 0;
+      END;
+
+      IF FieldMappingResult_LTT.FINDSET() THEN BEGIN
+        REPEAT
+          // "Source Table ID" ist Repl-Tabellenfeld
+          Field_LT.GET(DestinationTableId_P, FieldMappingResult_LTT."Source Table ID");
+          DestinationColumnName_L := STRSUBSTNO('[%1]', SqlMgt_GC.ConvertNavNameToSqlName(Field_LT.FieldName));
+          // "Destination Table ID" ist Original-Tabellenfeld
+          CLEAR(SourceColumnName_L);
+          IF FieldMappingResult_LTT."Destination Table ID" > 0 THEN BEGIN
+            FieldSource_LT.GET(SourceTableId_P, FieldMappingResult_LTT."Destination Table ID");
+            SourceColumnName_L := STRSUBSTNO('[%1]', SqlMgt_GC.ConvertNavNameToSqlName(FieldSource_LT.FieldName));
+          END;
+
+          IF DestinationColumns_P <> '' THEN
+            DestinationColumns_P += ',';
+          DestinationColumns_P += DestinationColumnName_L;
+
+          IF SourceValues_P <> '' THEN
+            SourceValues_P += ',';
+
+          IF SourceColumnName_L <> '' THEN BEGIN
+            SourceValues_P += SourceColumnName_L;
+
+            IF CompareColumns_P <> '' THEN
+              CompareColumns_P += ' AND ';
+
+            CASE Field_LT.Type OF
+              Field_LT.Type::BLOB:
+                CompareColumns_P += STRSUBSTNO('COALESCE(DATALENGTH(%1.%2),0)=COALESCE(DATALENGTH(%3.%4),0)', SourceAlias_P, SourceColumnName_L, DestinationAlias_P, DestinationColumnName_L);
+              ELSE
+                CompareColumns_P += STRSUBSTNO('%1.%2=%3.%4', SourceAlias_P, SourceColumnName_L, DestinationAlias_P, DestinationColumnName_L);
+            END;
+          END ELSE BEGIN
+            SourceValues_P += SqlMgt_GC.GetSqlDefaultValue(Field_LT.Type);
+          END;
+        UNTIL FieldMappingResult_LTT.NEXT() = 0;
+      END;
+
+      IF ErrorMessage_L <> '' THEN
+        AppendReplicationSetupErrorMessage(SourceTableId_P, STRSUBSTNO(Text013_G, ErrorMessage_L));
+    END;
+
+    LOCAL PROCEDURE ColumnIsRequired@1117300004(ColumnName_P@1117300001 : Text;RequiredColumnsArray_P@1117300000 : ARRAY [200] OF Text;MaxIndex_P@1117300002 : Integer) : Boolean;
+    VAR
+      Index_L@1117300003 : Integer;
+    BEGIN
+      // TC100250
+      FOR Index_L := 1 TO MaxIndex_P DO
+        IF RequiredColumnsArray_P[Index_L] = ColumnName_P THEN
+          EXIT(TRUE);
+    END;
+
+    PROCEDURE ProcessSqlReplication@1117300031(ProcessMode_P@1117300000 : Integer;SourceTableId_P@1117300001 : Integer;VAR TempFieldMapping_PT@50001 : Record 5053718;IgnoreNonMappedColumns_P@50000 : Boolean);
+    VAR
+      POSReplicationSetup_LT@1117300006 : Record 5053718;
+      Query_L@1117300003 : Text;
+      Count_L@1117300005 : Integer;
+      Result_L@1117300004 : Variant;
+    BEGIN
+      // TC100250
+      CASE ProcessMode_P OF
+        ProcessMode_G::SendData:
+        BEGIN
+          Query_L := GetSqlQueryCleanupDestinationTable(SourceTableId_P, TempFieldMapping_PT, IgnoreNonMappedColumns_P);
+          SqlMgt_GC.PrepareExecuteScript2(Query_L, 0);
+          COMMIT; // TC100262
+          IF NOT SqlMgt_GC.RUN() THEN
+            AppendReplicationSetupErrorMessage(SourceTableId_P, STRSUBSTNO(Text010_G, GETLASTERRORTEXT));
+
+          Query_L := GetSqlQuerySendData(SourceTableId_P, TempFieldMapping_PT, IgnoreNonMappedColumns_P);
+          SqlMgt_GC.PrepareExecuteScript2(Query_L, 0);
+          COMMIT; // TC100262
+          IF NOT SqlMgt_GC.RUN() THEN
+            AppendReplicationSetupErrorMessage(SourceTableId_P, STRSUBSTNO(Text011_G, GETLASTERRORTEXT));
+        END;
+        ProcessMode_G::CheckRecordDifferences:
+        BEGIN
+          Query_L := GetSqlQueryCompareRecords(SourceTableId_P, TempFieldMapping_PT, IgnoreNonMappedColumns_P);
+          SqlMgt_GC.PrepareExecuteScript2(Query_L, 0);
+          COMMIT; // TC100262
+          IF SqlMgt_GC.RUN() THEN BEGIN
+            SqlMgt_GC.GetResult(Result_L);
+            Count_L := Result_L;
+            IF Count_L > 0 THEN BEGIN
+              POSReplicationSetup_LT.GET(SourceTableId_P);
+              POSReplicationSetup_LT."Has Different Records" := TRUE;
+              POSReplicationSetup_LT.MODIFY();
+            END;
+          END ELSE
+            AppendReplicationSetupErrorMessage(SourceTableId_P, STRSUBSTNO(Text012_G, GETLASTERRORTEXT));
+        END;
+      END;
+    END;
+
+    PROCEDURE AppendReplicationSetupErrorMessage@50004(SourceTableId_P@50000 : Integer;ErrorMessage_P@50001 : Text);
+    VAR
+      POSReplicationSetup_LT@50002 : Record 5053718;
+      BigText_L@50003 : BigText;
+      NewLine_L@50004 : Text[2];
+      InStream_L@50005 : InStream;
+      OutStream_L@50006 : OutStream;
+    BEGIN
+      // TC100250
+      IF NOT POSReplicationSetup_LT.GET(SourceTableId_P) THEN
+        EXIT;
+
+      POSReplicationSetup_LT.CALCFIELDS("Error Message");
+      POSReplicationSetup_LT."Error Message".CREATEINSTREAM(InStream_L);
+      BigText_L.READ(InStream_L);
+      IF BigText_L.LENGTH > 0 THEN BEGIN
+        NewLine_L[1] := 13;
+        NewLine_L[2] := 10;
+        ErrorMessage_P := NewLine_L + NewLine_L + ErrorMessage_P;
+      END;
+
+      BigText_L.ADDTEXT(ErrorMessage_P);
+      POSReplicationSetup_LT."Error Message".CREATEOUTSTREAM(OutStream_L);
+      BigText_L.WRITE(OutStream_L);
+      POSReplicationSetup_LT.MODIFY();
+      COMMIT;
+    END;
+
+    BEGIN
+    {
+      TC100171
+      TC100197
+      TC100218
+      TC100239
+      TC100250
+      TC100257
+      TC100262
+      TC100304
+    }
+    END.
+  }
+}
+

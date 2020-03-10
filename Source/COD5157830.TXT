@@ -210,7 +210,7 @@
       IF PmtImportLine."Accounted by" = PmtImportLine."Accounted by"::"Pmt. Transaction" THEN BEGIN
         Handled := TRUE;
         PmtTransaction.SETRANGE(PmtTransaction."Pmt. Transaction No.",PmtImportLine."Accounting Token");
-        PAGE.RUNMODAL(PAGE::Page5157839,PmtTransaction);
+        PAGE.RUNMODAL(PAGE::"OPP Pmt. Transactions",PmtTransaction);
       END;
     END;
 

@@ -1,0 +1,384 @@
+﻿OBJECT Table 5407833 Component Providing Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               CompProvidingDetailLine_LT@5079202 : Record 5407834;
+             BEGIN
+               TESTFIELD("Providing Registered",FALSE);
+
+               CompProvidingDetailLine_LT.RESET;
+               CompProvidingDetailLine_LT.SETRANGE("Document No.","Document No.");
+               CompProvidingDetailLine_LT.SETRANGE("Document Line No.","Line No.");
+               IF NOT CompProvidingDetailLine_LT.ISEMPTY THEN
+                 CompProvidingDetailLine_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Komponente Bereitstellungszeile;
+               ENU=Component Providing Line];
+    LookupPageID=Page5407837;
+    DrillDownPageID=Page5407837;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Component Providing Header".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Description=PK }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Description=PK }
+    { 10  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@5079202 : Record 27;
+                                                                UnitofMeasureManagement_LC@5079200 : Codeunit 5402;
+                                                              BEGIN
+                                                                TESTFIELD("Providing Registered",FALSE);
+
+                                                                IF "Item No." <> '' THEN BEGIN
+                                                                  Item_LT.GET("Item No.");
+                                                                  "Item No. 2" := Item_LT."No. 2";
+                                                                  Description := Item_LT.Description;
+                                                                  "Description 2" := Item_LT."Description 2";
+                                                                  "Ident Numbers Type" := Item_LT."Ident Numbers Type";
+                                                                  Item_LT.TESTFIELD("Providing Unit of Measure");
+                                                                  "Providing Unit of Measure" := Item_LT."Providing Unit of Measure";
+                                                                  "Qty. per Unit of Measure" := UnitofMeasureManagement_LC.GetQtyPerUnitOfMeasure(Item_LT,"Providing Unit of Measure");
+                                                                END ELSE BEGIN
+                                                                  "Item No. 2" := '';
+                                                                  Description := '';
+                                                                  "Description 2" := '';
+                                                                  "Ident Numbers Type" := "Ident Numbers Type"::Default;
+                                                                  "Providing Unit of Measure" := '';
+                                                                  "Qty. per Unit of Measure" := 0;
+                                                                END;
+
+                                                                VALIDATE("Variant Code",'');
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 11  ;   ;Item No. 2          ;Code20        ;TableRelation=Item."No. 2";
+                                                   OnValidate=VAR
+                                                                Item_LT@71800 : Record 27;
+                                                              BEGIN
+                                                                IF "Item No. 2" <> '' THEN BEGIN
+                                                                  Item_LT.RESET;
+                                                                  Item_LT.SETCURRENTKEY("No. 2");
+                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
+                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN
+                                                                    VALIDATE("Item No.",Item_LT."No.");
+                                                                END ELSE
+                                                                  VALIDATE("Item No.",'');
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2] }
+    { 12  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 13  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 14  ;   ;Component Base Unit of Measure;Code10;
+                                                   TableRelation="Unit of Measure";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Komponente Basiseinheitencode;
+                                                              ENU=Component Base Unit of Measure] }
+    { 15  ;   ;Ident Numbers Type  ;Option        ;CaptionML=[DEU=Identnummerntyp;
+                                                              ENU=Ident Numbers Type];
+                                                   OptionCaptionML=[DEU=Standard,Einzelident,Gruppenident,EAN;
+                                                                    ENU=Default,Single Ident,Group Ident,EAN];
+                                                   OptionString=Default,Single Ident,Group Ident,EAN }
+    { 20  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                ItemVariant_LT@71800 : Record 5401;
+                                                                ColoursAssigned_LT@71801 : Record 5079216;
+                                                                MaterialProvidingHeader_LT@71802 : Record 5407832;
+                                                                ComponentProvidingMgt_LC@71803 : Codeunit 5407731;
+                                                              BEGIN
+                                                                TESTFIELD("Providing Registered",FALSE);
+
+                                                                IF "Variant Code" <> xRec."Variant Code" THEN BEGIN
+                                                                  Colour := '';
+                                                                  "Colour Description" := '';
+                                                                  "Size Run" := '';
+                                                                  Size := '';
+                                                                END;
+
+                                                                IF "Variant Code" <> '' THEN BEGIN
+                                                                  ItemVariant_LT.GET("Item No.","Variant Code");
+                                                                  ColoursAssigned_LT.GET("Item No.",ItemVariant_LT.Colour);
+                                                                  Colour := ItemVariant_LT.Colour;
+                                                                  "Colour Description" := ColoursAssigned_LT."Colour Description";
+                                                                  "Size Run" := ItemVariant_LT."Size Run";
+                                                                  Size := ItemVariant_LT.Size;
+                                                                  IF CurrFieldNo <> 0 THEN BEGIN
+                                                                    MaterialProvidingHeader_LT.GET("Document No.");
+
+                                                                    CLEAR(ComponentProvidingMgt_LC);
+                                                                    ComponentProvidingMgt_LC.UpdateInventoryForOneLine(MaterialProvidingHeader_LT,Rec,FALSE);
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 21  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                IF "Size Run" <> xRec."Size Run" THEN
+                                                                  VerfiyFashionAttributes;
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 22  ;   ;Size                ;Code10        ;TableRelation=IF (Size Run=FILTER(<>'')) "Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run))
+                                                                 ELSE IF (Size Run=FILTER(='')) "Sizes Total".Code;
+                                                   OnValidate=BEGIN
+                                                                IF Size <> xRec.Size THEN
+                                                                  VerfiyFashionAttributes;
+                                                              END;
+
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 23  ;   ;Colour              ;Code10        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                ColoursAssigned_LT@71800 : Record 5079216;
+                                                              BEGIN
+                                                                IF ColoursAssigned_LT.GET("Item No.",Colour) THEN BEGIN
+                                                                  "Colour Description" := ColoursAssigned_LT."Colour Description";
+                                                                END;
+
+                                                                IF Colour <> xRec.Colour THEN
+                                                                  VerfiyFashionAttributes;
+                                                              END;
+
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code] }
+    { 24  ;   ;Colour Description  ;Text30        ;CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description] }
+    { 30  ;   ;Providing Unit of Measure;Code10   ;TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Beistellung Einheitencode;
+                                                              ENU=Providing Unit of Measure] }
+    { 31  ;   ;Qty. per Unit of Measure;Decimal   ;InitValue=1;
+                                                   CaptionML=[DEU=Menge pro Einheit;
+                                                              ENU=Qty. per Unit of Measure];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 50  ;   ;Component Location Code;Code10     ;TableRelation=Location;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Komponenten Lagerortcode;
+                                                              ENU=Component Location Code] }
+    { 100 ;   ;Quantity Reqiured (Base);Decimal   ;CaptionML=[DEU=Menge Bedarf (Basis);
+                                                              ENU=Quantity Reqiured (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 101 ;   ;Inv.Qty. Vend. Location (Base);Decimal;
+                                                   CaptionML=[DEU=Bestand Kreditor Lagerort (Basis);
+                                                              ENU=Inv. Qty. Vendor Location (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 102 ;   ;Inv. Qty. Comp. Loc. (Base);Decimal;CaptionML=[DEU=Bestand Komponenten Lagerort (Basis);
+                                                              ENU=Inv. Qty. Component Location (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 103 ;   ;Quantity to Provide (Base);Decimal ;OnValidate=BEGIN
+                                                                "Quantity to Provide" := CalcQty("Quantity to Provide (Base)");
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge Bereitstellung (Basis);
+                                                              ENU=Quantity to Provide (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 104 ;   ;Quantity to Transfer (Base);Decimal;OnValidate=BEGIN
+                                                                "Quantity to Transfer" := CalcQty("Quantity to Transfer (Base)");
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge umzulagern (Basis);
+                                                              ENU=Quantity to Transfer (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 105 ;   ;Qty. in Transf (Vendor) (Base);Decimal;
+                                                   CaptionML=[DEU=Menge eingeh. Umlagerung (Kreditor) (Basis);
+                                                              ENU=Quantity in Transfer (Vendor) (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 106 ;   ;Quantity Provided (Base);Decimal   ;OnValidate=BEGIN
+                                                                "Quantity Provided" := CalcQty("Quantity Provided (Base)");
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Beigestellte Menge (Basis);
+                                                              ENU=Quantity Provided (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 107 ;   ;Avail. Qty. (Vendor) (Base);Decimal;CaptionML=[DEU=Verf. Bestand (Kreditor) (Basis);
+                                                              ENU=Available Quantity (Vendor) (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 108 ;   ;Balance to Provide  ;Decimal       ;CaptionML=[DEU=Saldo Bereitstellung;
+                                                              ENU=Balance to Provide];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 109 ;   ;Balance to Transfer ;Decimal       ;CaptionML=[DEU=Saldo umzulagern;
+                                                              ENU=Balance to Transfer];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 110 ;   ;Quantity to Provide ;Decimal       ;OnValidate=BEGIN
+                                                                "Quantity to Provide (Base)" := CalcBaseQty("Quantity to Provide");
+                                                                CheckValues;
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge Bereitstellung;
+                                                              ENU=Quantity to Provide];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 111 ;   ;Quantity to Transfer;Decimal       ;OnValidate=BEGIN
+                                                                "Quantity to Transfer (Base)" := CalcBaseQty("Quantity to Transfer");
+                                                                CheckValues;
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge umzulagern;
+                                                              ENU=Quantity to Transfer];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 112 ;   ;Balance to Provide (Base);Decimal  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Saldo Bereitstellung (Basis);
+                                                              ENU=Balance to Provide (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 113 ;   ;Balance to Transfer (Base);Decimal ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Saldo umzulagern (Basis);
+                                                              ENU=Balance to Transfer (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 114 ;   ;Quantity Provided   ;Decimal       ;OnValidate=BEGIN
+                                                                "Quantity Provided (Base)" := CalcBaseQty("Quantity Provided");
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Beigestellte Menge;
+                                                              ENU=Quantity Provided];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 200 ;   ;Providing Registered;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Bereitstellung registriert;
+                                                              ENU=Providing Registered] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Item No.,Variant Code                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CalcQty@5079201(Qty@1000 : Decimal) : Decimal;
+    BEGIN
+      TESTFIELD("Qty. per Unit of Measure");
+      EXIT(ROUND(Qty / "Qty. per Unit of Measure",0.00001));
+    END;
+
+    LOCAL PROCEDURE CalcBaseQty@14(Qty@1000 : Decimal) : Decimal;
+    BEGIN
+      TESTFIELD("Qty. per Unit of Measure");
+      EXIT(ROUND(Qty * "Qty. per Unit of Measure",0.00001));
+    END;
+
+    LOCAL PROCEDURE VerfiyFashionAttributes@5079202();
+    VAR
+      ItemVariant_LT@5079200 : Record 5401;
+    BEGIN
+      IF CheckItemVariantExists(ItemVariant_LT,"Item No.",Colour,"Size Run",Size,TRUE) THEN BEGIN
+        VALIDATE("Variant Code",ItemVariant_LT.Code);
+      END ELSE BEGIN
+        IF "Variant Code" <> '' THEN BEGIN
+          TESTFIELD("Providing Registered",FALSE);
+          "Variant Code" := '';
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckItemVariantExists@5079214(VAR ItemVariant_PT@5079205 : Record 5401;ItemNo_P@5079204 : Code[20];SizeRunCode_P@5079203 : Code[10];SizeCode_P@5079202 : Code[10];ColourCode_P@5079201 : Code[35];ThrowError_P@5079200 : Boolean) : Boolean;
+    VAR
+      Text001_L@5079206 : TextConst 'DEU=Es sind mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8 vorhanden.;ENU=There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.';
+    BEGIN
+      ItemVariant_PT.RESET;
+      ItemVariant_PT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+      ItemVariant_PT.SETRANGE("Item No.",ItemNo_P);
+      ItemVariant_PT.SETRANGE("Size Run",SizeRunCode_P);
+      ItemVariant_PT.SETRANGE(Size,SizeCode_P);
+      ItemVariant_PT.SETRANGE(Colour,ColourCode_P);
+      IF ThrowError_P THEN BEGIN
+        ItemVariant_PT.FINDFIRST;
+        IF ItemVariant_PT.NEXT <> 0 THEN
+          ERROR(Text001_L,ItemVariant_PT.FIELDCAPTION("Item No."),ItemVariant_PT."Item No.",
+            ItemVariant_PT.FIELDCAPTION("Size Run"),ItemVariant_PT."Size Run",
+            ItemVariant_PT.FIELDCAPTION(Size),ItemVariant_PT.Size,
+            ItemVariant_PT.FIELDCAPTION(Colour),ItemVariant_PT.Colour);
+      END ELSE BEGIN
+        IF ItemVariant_PT.FINDFIRST AND (ItemVariant_PT.NEXT = 0) THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckValues@5079200();
+    VAR
+      CorrectionQty_L@5079200 : Decimal;
+      Text001_L@5079205 : TextConst 'DEU=Mengen kleiner 0 sind nicht erlaubt.;ENU=Quantity less than 0 is not allowed.';
+      Text002_L@5079204 : TextConst 'DEU="Menge Bereitstellung darf nicht größer Bedarf sein. ";ENU=Quantity to provide must not be greater than required quantity.';
+      Text003_L@5079203 : TextConst 'DEU=Menge Bereitstellung darf nicht größer als verfügbare Menge (+ Menge umzulagern) sein.;ENU=Quantity to provide must not be greater than available quantity.';
+      Text004_L@5079202 : TextConst 'DEU=Menge Umlagerung darf nicht größer als Bestand (Rohwarenlager) sein.;ENU=Quantity to transfer must not be greater than inventory quantity (material location).';
+      Text005_L@5079201 : TextConst 'DEU=%1 ist zu hoch.\Sollen die Mengen angepasst werden?;ENU=%1 is invalid. Change Quantities?';
+    BEGIN
+      TESTFIELD("Providing Registered", FALSE);
+
+      //### alle Eingaben müssen >= 0 sein:
+      IF ("Quantity to Provide (Base)" < 0) OR ("Quantity to Transfer (Base)" < 0) THEN
+        ERROR(Text001_L);
+
+      //### Menge Bereitstellung darf nicht größer als Bedarf sein:
+      IF ("Quantity to Provide (Base)" > "Quantity Reqiured (Base)") AND ("Quantity to Provide (Base)" <> 0) THEN
+        ERROR(Text002_L);
+
+      //### Menge Bereitstellung + Zuschlag darf nicht größer sein als verfügbare Menge + umzulagernde Menge:
+      IF ("Quantity to Provide (Base)" > ("Avail. Qty. (Vendor) (Base)" + "Quantity to Transfer (Base)")) AND ("Quantity to Provide (Base)" <> 0)
+      THEN BEGIN
+        IF CONFIRM(Text005_L,TRUE,FIELDCAPTION("Quantity to Provide (Base)")) THEN BEGIN
+          CorrectionQty_L := "Quantity to Provide (Base)" - "Avail. Qty. (Vendor) (Base)" + "Quantity to Transfer (Base)";
+          IF CorrectionQty_L <> 0 THEN BEGIN
+            IF CorrectionQty_L > "Quantity to Provide (Base)" THEN BEGIN
+              CorrectionQty_L := CorrectionQty_L - "Quantity to Provide (Base)";
+              "Quantity to Provide (Base)" := CorrectionQty_L;
+            END ELSE BEGIN
+              "Quantity to Provide (Base)" := "Quantity to Provide (Base)" - CorrectionQty_L;
+              CorrectionQty_L := 0;
+            END;
+          END;
+          VALIDATE("Quantity to Provide (Base)");
+        END ELSE
+          ERROR(Text003_L);
+      END;
+
+      //### Menge umzulagern darf nicht kleiner Bestand RWL sein - nicht bei Vorab-Bereitstellung prüfen
+      IF ("Quantity to Transfer (Base)" > "Inv. Qty. Comp. Loc. (Base)") AND ("Quantity to Transfer (Base)" <> 0) THEN
+        ERROR(Text004_L);
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,492 @@
+﻿OBJECT XMLport 5053252 Export POS Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.01.18;
+    Time=15:06:09;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassendaten Export;
+               ENU=POS Data Export];
+    Direction=Export;
+    TextEncoding=UTF-8;
+    Format=Variable Text;
+    FieldDelimiter=<None>;
+    FieldSeparator=<TAB>;
+  }
+  ELEMENTS
+  {
+    { [{F8AB8B21-90D2-4918-A135-58397BBC5698}];  ;Root                ;Element ;Text    ;
+                                                  VariableName=TableCaption("POS Process") }
+
+    { [{FF5F8179-562C-475A-AEFB-62EC667EC5EF}];1 ;Integer             ;Element ;Table   ;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             POSProcessCaption := POSProcess_GT.TABLECAPTION;
+                                                                           END;
+                                                                            }
+
+    { [{8D92B072-0DCD-463D-8091-655185220D99}];2 ;POSProcessCaption   ;Attribute;Text    }
+
+    { [{A4E7660B-75F1-468B-A409-94A096E28B06}];1 ;Integer2            ;Element ;Table   ;
+                                                  VariableName=<Integer2>;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             "<Location_POSProcess>" := POSProcess_GT.FIELDCAPTION(Location);
+                                                                             POS_POSProcess := POSProcess_GT.FIELDCAPTION(POS);
+                                                                             POSProcessNo_POSProcess := POSProcess_GT.FIELDCAPTION("POS Process No.");
+                                                                             POSMode_POSProcess := POSProcess_GT.FIELDCAPTION("POS Mode");
+                                                                             CashierCode_POSProcess := POSProcess_GT.FIELDCAPTION("Cashier Code");
+                                                                             Date_POSProcess := POSProcess_GT.FIELDCAPTION(Date);
+                                                                             Time_POSProcess := POSProcess_GT.FIELDCAPTION(Time);
+                                                                             ClosingDate_POSProcess := POSProcess_GT.FIELDCAPTION("Closing Date");
+                                                                             ClosingTime_POSProcess := POSProcess_GT.FIELDCAPTION("Closing Time");
+                                                                             CashMoneyAtStart_POSProcess := POSProcess_GT.FIELDCAPTION("Cash Money at Start");
+                                                                             CashMoneyClosingBalance_POSProcess := POSProcess_GT.FIELDCAPTION("Cash Money Closing Balance");
+                                                                           END;
+                                                                            }
+
+    { [{290F46A2-92B6-45EE-87E6-5D15ACFBCFE3}];2 ;Location_POSProcess ;Attribute;Text   ;
+                                                  VariableName=<Location_POSProcess> }
+
+    { [{C76AD855-39CA-46DB-8ED4-E6A00212B967}];2 ;POS_POSProcess      ;Attribute;Text    }
+
+    { [{2869AA4F-1325-4910-B168-2CA7615074A8}];2 ;POSProcessNo_POSProcess;Attribute;Text }
+
+    { [{D8F1419C-383E-4ABE-81BB-A88736687FD8}];2 ;POSMode_POSProcess  ;Attribute;Text    }
+
+    { [{F2E738AB-DAAD-43AE-B249-49BCBCA9F308}];2 ;CashierCode_POSProcess;Attribute;Text  }
+
+    { [{A930D7FC-4B2D-43E8-B01D-F4F69777B168}];2 ;Date_POSProcess     ;Attribute;Text    }
+
+    { [{D536FB44-4E64-4591-9EA6-C1B1347BCE3E}];2 ;Time_POSProcess     ;Attribute;Text    }
+
+    { [{96036C62-857C-44AF-BF14-55C57044D30A}];2 ;ClosingDate_POSProcess;Attribute;Text  }
+
+    { [{39C15248-012D-4651-B31A-21D685883A5B}];2 ;ClosingTime_POSProcess;Attribute;Text  }
+
+    { [{0433680C-312F-436B-BAF8-26EADF692CB0}];2 ;CashMoneyAtStart_POSProcess;Attribute;Text }
+
+    { [{250D0DC8-4C16-4BEA-842D-AFFAEA894BA9}];2 ;CashMoneyClosingBalance_POSProcess;Attribute;Text }
+
+    { [{6DC3D5A0-2C03-4503-B9A4-45AC19AC9D72}];1 ;POSProcess          ;Element ;Table   ;
+                                                  ReqFilterFields=Field1,Field2,Field3,Field6;
+                                                  SourceTable=Table5053253 }
+
+    { [{D38D887B-AE56-4470-BE7F-819707892B78}];2 ;Location            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=POS Process::Location }
+
+    { [{D07C2E2C-81E0-4B5C-BC03-0AA5E8B39AC0}];2 ;POS                 ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=POS Process::POS }
+
+    { [{CF621138-B34B-463D-A644-3348C7489C9D}];2 ;POSProcess          ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=POS Process::POS Process No. }
+
+    { [{D95D3D62-E917-42F5-ADD1-FC394CDD0C99}];2 ;POSMode             ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=POS Process::POS Mode }
+
+    { [{B4EB6158-4E6B-44AB-837B-45BBD0738F93}];2 ;CashierCode         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=POS Process::Cashier Code }
+
+    { [{CD01B310-FE0C-4B4B-B1BD-E650783A0EDE}];2 ;Date                ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=POS Process::Date }
+
+    { [{B6E052C9-AEAC-4CCB-9D61-9EF0EC77FC0A}];2 ;Time                ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=POS Process::Time }
+
+    { [{3611E2A6-FC0D-46BE-A4BE-8985C970B9F3}];2 ;ClosingDate         ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=POS Process::Closing Date }
+
+    { [{8318748A-F109-4E01-8475-ACECBD44A15D}];2 ;ClosingTime         ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=POS Process::Closing Time }
+
+    { [{55EF4D2B-C328-4215-9F6B-50AD4CE58F86}];2 ;CashMoneyAtStart    ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Process::Cash Money at Start }
+
+    { [{AAF9E6BB-AF75-4134-BDE2-092578B69AE9}];2 ;CashMoneyClosingBalance;Element;Field ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Process::Cash Money Closing Balance }
+
+    { [{073D7134-14CB-488B-AD00-23635491A89A}];1 ;Integer3            ;Element ;Table   ;
+                                                  VariableName=<Integer3>;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             POSReceiptCaption := POSReceipt_GT.TABLECAPTION;
+                                                                           END;
+                                                                            }
+
+    { [{B63B5F9B-DDF2-4858-BC93-716C36E6E6BC}];2 ;POSReceiptCaption   ;Attribute;Text    }
+
+    { [{6C5A9753-E5DA-4B74-A42E-168A013C7E8B}];1 ;Integer4            ;Element ;Table   ;
+                                                  VariableName=<Integer4>;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             ProcessNo_POSReceipt := POSReceipt_GT.FIELDCAPTION("POS Process No.");
+                                                                             ReceiptNo_POSReceipt := POSReceipt_GT.FIELDCAPTION("Receipt No.");
+                                                                             Date_POSReceipt := POSReceipt_GT.FIELDCAPTION(Date);
+                                                                             ClockTime_POSReceipt := POSReceipt_GT.FIELDCAPTION("Clock Time");
+                                                                             CashierCode_POSReceipt := POSReceipt_GT.FIELDCAPTION("Cashier Code");
+                                                                             ReceiptType_POSReceipt := POSReceipt_GT.FIELDCAPTION("Receipt Type");
+                                                                             NumberOfItems_POSReceipt := POSReceipt_GT.FIELDCAPTION("Number of Items#");
+                                                                           END;
+                                                                            }
+
+    { [{7DCD1156-6DE2-4AE3-8D85-8A4099E30A84}];2 ;ProcessNo_POSReceipt;Attribute;Text   ;
+                                                  DataType=Integer }
+
+    { [{EA00FA86-5C9D-4D74-88E9-8AC258F8AB9E}];2 ;ReceiptNo_POSReceipt;Attribute;Text   ;
+                                                  DataType=Integer }
+
+    { [{27A58D57-BC98-42BA-98BE-5C4C4555B16D}];2 ;Date_POSReceipt     ;Attribute;Text    }
+
+    { [{08E50FC1-D438-409B-957B-E3F0D8C98066}];2 ;ClockTime_POSReceipt;Attribute;Text    }
+
+    { [{A17D82D6-085A-490C-990E-33AB44D6D76E}];2 ;CashierCode_POSReceipt;Attribute;Text  }
+
+    { [{78D1F6B5-8215-4FF7-AD58-BE58728A4BE9}];2 ;ReceiptType_POSReceipt;Attribute;Text  }
+
+    { [{C8B060C3-E878-4482-9CBF-15CDEC66FF8F}];2 ;NumberOfItems_POSReceipt;Attribute;Text }
+
+    { [{B5199350-E434-4EFC-8BB9-E7E1B2A37C5A}];1 ;POSReceipt          ;Element ;Table   ;
+                                                  SourceTable=Table5053252;
+                                                  SourceTableView=SORTING(Field31,Field1,Field30,Field3);
+                                                  CalcFields=Field45;
+                                                  LinkFields=Field31=FIELD(Field1),
+                                                             Field1=FIELD(Field2),
+                                                             Field30=FIELD(Field3);
+                                                  LinkTable=POS Process }
+
+    { [{1BB65ECC-B6B7-447E-BAB5-0513B0F556D1}];2 ;ProcessNo           ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=POS Receipt::POS Process No. }
+
+    { [{1E7E5CDD-6C8C-4996-A1B8-A1102E83A095}];2 ;ReceiptNo           ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=POS Receipt::Receipt No. }
+
+    { [{A371F187-6C9D-49C3-A435-19EE865A79A1}];2 ;Date                ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=POS Receipt::Date }
+
+    { [{14C4D4F3-0E84-42AA-8407-548765201371}];2 ;ClockTime           ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=POS Receipt::Clock Time }
+
+    { [{44ED9329-9D1A-45A2-B406-6F943121D71C}];2 ;CashierCode         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=POS Receipt::Cashier Code }
+
+    { [{BC1D97ED-936C-401C-86E7-B4DC041508A3}];2 ;ReceiptType         ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=POS Receipt::Receipt Type }
+
+    { [{A2F132DA-EA0F-4B62-837D-71FE51D88A58}];2 ;NumberOfItems       ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt::Number of Items# }
+
+    { [{4AF5986D-FF7F-4AF5-97BF-C5A576D2CBE5}];1 ;Integer7            ;Element ;Table   ;
+                                                  VariableName=<Integer7>;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             POSReceiptArchiveCaption := POSReceiptArchive_GT.TABLECAPTION;
+                                                                           END;
+                                                                            }
+
+    { [{10B89DA5-A578-4AE3-8FBB-EDF2A7F94C54}];2 ;POSReceiptArchiveCaption;Attribute;Text }
+
+    { [{19E9702D-89FB-4FF2-8F8C-A79B6E6DEF05}];1 ;Integer8            ;Element ;Table   ;
+                                                  VariableName=<Integer8>;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+
+                                                                             ProcessNo_POSReceiptArchive:= POSReceiptArchive_GT.FIELDCAPTION("POS Process No.");
+                                                                             ReceiptNo_POSReceiptArchive := POSReceiptArchive_GT.FIELDCAPTION("Receipt No.");
+                                                                             Date_POSReceiptArchive := POSReceiptArchive_GT.FIELDCAPTION(Date);
+                                                                             ClockTime_POSReceiptArchive := POSReceiptArchive_GT.FIELDCAPTION("Clock Time");
+                                                                             CashierCode_POSReceiptArchive := POSReceiptArchive_GT.FIELDCAPTION("Cashier Code");
+                                                                             ReceiptType_POSReceiptArchive := POSReceiptArchive_GT.FIELDCAPTION("Receipt Type");
+                                                                           END;
+                                                                            }
+
+    { [{E4FA29FF-C97B-43B5-AE83-4113BCB8FD77}];2 ;ProcessNo_POSReceiptArchive;Attribute;Text }
+
+    { [{030CA89A-737C-42A7-B6AA-C904E7F05582}];2 ;ReceiptNo_POSReceiptArchive;Attribute;Text }
+
+    { [{0EBCA661-5622-4C3D-98B7-DC7F2F51C0F1}];2 ;Date_POSReceiptArchive;Attribute;Text  }
+
+    { [{789BE32E-D9EF-4588-8141-7E9CFB085627}];2 ;ClockTime_POSReceiptArchive;Attribute;Text }
+
+    { [{F140D6EF-75FB-4231-B1CC-242F9B992769}];2 ;CashierCode_POSReceiptArchive;Attribute;Text }
+
+    { [{8FFCEAFF-995D-4D79-8B14-18D58FEBCBE4}];2 ;ReceiptType_POSReceiptArchive;Attribute;Text }
+
+    { [{A8DA71CC-F905-4031-8158-ACC2D1F743E6}];1 ;POSReceiptArchive   ;Element ;Table   ;
+                                                  SourceTable=Table5053274;
+                                                  SourceTableView=SORTING(Field31,Field1,Field30,Field3);
+                                                  LinkFields=Field31=FIELD(Field1),
+                                                             Field1=FIELD(Field2),
+                                                             Field30=FIELD(Field3);
+                                                  LinkTable=POS Process }
+
+    { [{BB3D82BC-DA0C-48F8-B310-D60A9EE2A14D}];2 ;ProcessNo           ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=POS Receipt Archive::POS Process No. }
+
+    { [{5556F77A-AA5D-45E5-9FAA-3B635FB075F2}];2 ;ReceiptNo           ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=POS Receipt Archive::Receipt No. }
+
+    { [{B5E9534E-55F4-4328-A0BD-56173380B540}];2 ;Date                ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=POS Receipt Archive::Date }
+
+    { [{503400FB-1A0B-4A64-B056-042B74B7BCE5}];2 ;ClockTime           ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=POS Receipt Archive::Clock Time }
+
+    { [{C21C436A-EC73-4100-AA67-009EA5B4578B}];2 ;CashierCode         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=POS Receipt Archive::Cashier Code }
+
+    { [{1CC61252-6F28-47FA-9C9D-0BE05E3F7DC4}];2 ;ReceiptType         ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=POS Receipt Archive::Receipt Type }
+
+    { [{304C5CB6-4D89-491F-A7AA-23429EFE508F}];1 ;Integer5            ;Element ;Table   ;
+                                                  VariableName=<Integer5>;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             POSReceiptLineCaption := POSReceiptLine_GT.TABLECAPTION;
+                                                                           END;
+                                                                            }
+
+    { [{412F0610-F625-4F6D-8D17-A67DEEFF93AC}];2 ;POSReceiptLineCaption;Attribute;Text   }
+
+    { [{2F8F750E-3464-4BE5-8A05-7F7236DF1BA8}];1 ;Integer6            ;Element ;Table   ;
+                                                  VariableName=<Integer6>;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             ReceiptNo_POSReceiptLine := POSReceiptLine_GT.FIELDCAPTION("Receipt No.");
+                                                                             SerNo_POSReceiptLine := POSReceiptLine_GT.FIELDCAPTION("Ser. No.");
+                                                                             ActionType_POSReceiptLine := POSReceiptLine_GT.FIELDCAPTION("Action Type");
+                                                                             LineType_POSReceiptLine := POSReceiptLine_GT.FIELDCAPTION("Line Type");
+                                                                             Quantity_POSReceiptLine := POSReceiptLine_GT.FIELDCAPTION(Quantity);
+                                                                             VAT_POSReceiptLine := POSReceiptLine_GT.FIELDCAPTION("VAT %");
+                                                                             VATAmount_POSReceiptLine := POSReceiptLine_GT.FIELDCAPTION("VAT Amount (LCY)");
+                                                                             AmountLCY_POSReceiptLine := POSReceiptLine_GT.FIELDCAPTION("Amount (LCY)");
+                                                                             RealisedCrossSalesAmount_POSReceiptLine := POSReceiptLine_GT.FIELDCAPTION("Realised Cross Sales Amount");
+                                                                           END;
+                                                                            }
+
+    { [{4A8CBFAB-FB45-4801-B269-2B1F48E3BD0F}];2 ;ReceiptNo_POSReceiptLine;Attribute;Text }
+
+    { [{5EC07C1F-CAFA-469A-8B82-D009AA93473D}];2 ;SerNo_POSReceiptLine;Attribute;Text    }
+
+    { [{76C03980-BDF1-4D4B-B2D0-83ACDD6FA789}];2 ;ActionType_POSReceiptLine;Attribute;Text }
+
+    { [{7AB44D62-65BD-488C-8768-26E99CC16DF9}];2 ;LineType_POSReceiptLine;Attribute;Text }
+
+    { [{EF06E4A8-D317-44FB-B10D-01DE477AEB76}];2 ;Quantity_POSReceiptLine;Attribute;Text }
+
+    { [{5F55234C-BF88-47E7-82F1-350B0A3C0D63}];2 ;VAT_POSReceiptLine  ;Attribute;Text    }
+
+    { [{930AC857-C0A4-4935-A662-2E568DE139A5}];2 ;VATAmount_POSReceiptLine;Attribute;Text }
+
+    { [{865C3CF6-9ADC-4DDB-981F-080A6E0006EC}];2 ;AmountLCY_POSReceiptLine;Attribute;Text }
+
+    { [{3C974369-3169-49A2-8684-2782F5E0AC11}];2 ;RealisedCrossSalesAmount_POSReceiptLine;Attribute;Text }
+
+    { [{CD119F79-0D5E-45AE-90C3-C83FE1ACA39D}];1 ;POSReceiptLine      ;Element ;Table   ;
+                                                  SourceTable=Table5053251;
+                                                  SourceTableView=SORTING(Field30,Field1,Field31,Field3,Field4);
+                                                  LinkFields=Field30=FIELD(Field31),
+                                                             Field1=FIELD(Field1),
+                                                             Field31=FIELD(Field30);
+                                                  LinkTable=POS Receipt }
+
+    { [{2CA533BF-49A6-4740-9C48-6439F2721367}];2 ;ReceiptNo           ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=POS Receipt Line::Receipt No. }
+
+    { [{37064135-3F42-48F8-82FA-C07A134E358B}];2 ;SerNo               ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=POS Receipt Line::Ser. No. }
+
+    { [{F85BE64B-52AB-4356-8A3B-4FDAFCEC4292}];2 ;ActionType          ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=POS Receipt Line::Action Type }
+
+    { [{1387670D-B146-4C05-9FEF-F54BB030C1BF}];2 ;LineType            ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=POS Receipt Line::Line Type }
+
+    { [{87A24A32-8489-41C7-B65E-20E04ADD00EF}];2 ;Quantity            ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line::Quantity }
+
+    { [{F269F594-070C-4F18-9930-E132382E2B62}];2 ;VAT                 ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line::VAT % }
+
+    { [{2AB4C518-5B36-428C-9C0F-B1F39A0A2179}];2 ;VATAmount           ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line::VAT Amount (LCY) }
+
+    { [{B2BBB0C5-5D1D-44ED-9CED-F95DD6AEFF79}];2 ;AmountLCY           ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line::Amount (LCY) }
+
+    { [{60593F59-4305-47F1-ADBC-98C60F8747E8}];2 ;RealisedCrossSalesAmount;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line::Realised Cross Sales Amount }
+
+    { [{A21372A4-9BE1-4065-8AF2-C6DD80DC9C45}];1 ;Integer9            ;Element ;Table   ;
+                                                  VariableName=<Integer9>;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             POSReceiptLineArchCaption := POSReceiptLineArchive_GT.TABLECAPTION;
+                                                                           END;
+                                                                            }
+
+    { [{EBDAD843-8AC4-46F2-82E1-E2B8DC43E131}];2 ;POSReceiptLineArchCaption;Attribute;Text }
+
+    { [{1DD36128-72D9-4054-9FD3-AAA644C23DF7}];1 ;Integer10           ;Element ;Table   ;
+                                                  VariableName=<Integer10>;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MaxOccurs=Once;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             ReceiptNo_POSReceiptLineArchive := POSReceiptLineArchive_GT.FIELDCAPTION("Receipt No.");
+                                                                             SerNo_POSReceiptLineArchive := POSReceiptLineArchive_GT.FIELDCAPTION("Ser. No.");
+                                                                             ActionType_POSReceiptLineArchive := POSReceiptLineArchive_GT.FIELDCAPTION("Action Type");
+                                                                             LineType_POSReceiptLineArchive := POSReceiptLineArchive_GT.FIELDCAPTION("Line Type");
+                                                                             Quantity_POSReceiptLineArchive := POSReceiptLineArchive_GT.FIELDCAPTION(Quantity);
+                                                                             VAT_POSReceiptLineArchive := POSReceiptLineArchive_GT.FIELDCAPTION("VAT %");
+                                                                             VATAmount_POSReceiptLineArchive := POSReceiptLineArchive_GT.FIELDCAPTION("VAT Amount (LCY)");
+                                                                             AmountLCY_POSReceiptLineArchive := POSReceiptLineArchive_GT.FIELDCAPTION("Amount (LCY)");
+                                                                             RealisedCrossSalesAmount_POSReceiptLineArchive := POSReceiptLineArchive_GT.FIELDCAPTION("Realised Cross Sales Amount");
+                                                                           END;
+                                                                            }
+
+    { [{B5744C63-A3D7-42FD-80F5-C16BD0432DA7}];2 ;ReceiptNo_POSReceiptLineArchive;Attribute;Text }
+
+    { [{FEFD4FCA-863C-4A90-B2F2-2C0E0DFC7B75}];2 ;SerNo_POSReceiptLineArchive;Attribute;Text }
+
+    { [{03111A7C-401F-4293-8701-87476165C735}];2 ;ActionType_POSReceiptLineArchive;Attribute;Text }
+
+    { [{D9F4F412-1A5A-4242-B2CD-3F9F9BC88F9A}];2 ;LineType_POSReceiptLineArchive;Attribute;Text }
+
+    { [{CFF17F31-2E68-4EF3-AECD-27617B5E3D83}];2 ;Quantity_POSReceiptLineArchive;Attribute;Text }
+
+    { [{C55B4DDA-FE3F-43DB-BF42-832587063163}];2 ;VAT_POSReceiptLineArchive;Attribute;Text }
+
+    { [{F6C48BD7-C267-4B8A-A7A8-E470AC478C0A}];2 ;VATAmount_POSReceiptLineArchive;Attribute;Text }
+
+    { [{32AFFEE1-AD20-4C04-BBE4-BD09D284F0C7}];2 ;AmountLCY_POSReceiptLineArchive;Attribute;Text }
+
+    { [{DAFE4D24-01B5-4325-835C-A079FE6EB93A}];2 ;RealisedCrossSalesAmount_POSReceiptLineArchive;Attribute;Text }
+
+    { [{E60686EC-BCDF-42AB-8FB0-E1EC096DCED3}];1 ;POSReceiptLineArchive;Element;Table   ;
+                                                  SourceTable=Table5053273;
+                                                  SourceTableView=SORTING(Field30,Field1,Field31,Field3,Field4);
+                                                  LinkFields=Field30=FIELD(Field31),
+                                                             Field1=FIELD(Field1),
+                                                             Field31=FIELD(Field30);
+                                                  LinkTable=POS Receipt }
+
+    { [{D2A3802A-571B-42A9-9B3F-3D0BE3763D4F}];2 ;ReceiptNo           ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=POS Receipt Line Archive::Receipt No. }
+
+    { [{E52F5C94-DD7D-4C44-B268-DF9468EB9866}];2 ;SerNo               ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=POS Receipt Line Archive::Ser. No. }
+
+    { [{142416BB-18B4-412C-8D32-405718ABCE8A}];2 ;ActionType          ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=POS Receipt Line Archive::Action Type }
+
+    { [{E88AB75A-9029-4B40-9428-FF85B14BC3C3}];2 ;LineType            ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=POS Receipt Line Archive::Line Type }
+
+    { [{65B74507-1065-4C9A-B0D4-706ABF425C9D}];2 ;Quantity            ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line Archive::Quantity }
+
+    { [{017FDC8D-63B7-4464-AD6C-D7F520B32BA9}];2 ;VAT                 ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line Archive::VAT % }
+
+    { [{477A615C-23E5-4709-A336-D1E304C18FA6}];2 ;VATAmount           ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line Archive::VAT Amount (LCY) }
+
+    { [{D4083CE5-E457-40EE-8D9F-88C6CC3FB5BD}];2 ;AmountLCY           ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line Archive::Amount (LCY) }
+
+    { [{7D08A323-9211-4C19-9B65-CB5AB728E181}];2 ;RealisedCrossSalesAmount;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=POS Receipt Line Archive::Realised Cross Sales Amount }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      POSProcess_GT@50001 : Record 5053253;
+      POSReceipt_GT@50000 : Record 5053252;
+      POSReceiptLine_GT@50002 : Record 5053251;
+      POSReceiptArchive_GT@50003 : Record 5053274;
+      POSReceiptLineArchive_GT@50004 : Record 5053273;
+
+    BEGIN
+    {
+      TC100148
+    }
+    END.
+  }
+}
+

@@ -2349,9 +2349,9 @@
           GLAmtTemp.INIT;
           AccountNo := Source_No;
           IF AccountNo <> '' THEN BEGIN
-            IF (Source_Type <> Source_Type::"1") AND
-               (Source_Type <> Source_Type::"2") AND
-               (Source_Type <> Source_Type::"3") THEN
+            IF (Source_Type <> Source_Type::Customer) AND
+               (Source_Type <> Source_Type::Vendor) AND
+               (Source_Type <> Source_Type::"Bank Account") THEN
               AccountNo := '';
           END;
           CASE ColumnLayout."Amount Type" OF
@@ -2396,7 +2396,7 @@
             END;
             GLAmtTemp.Dec2 := GLAmtTemp.Dec2 + ColValue;
             GLAmtTemp.MODIFY;
-          END ELSE IF Source_Type = Source_Type::"1" THEN BEGIN
+          END ELSE IF Source_Type = Source_Type::Customer THEN BEGIN
             IF NOT CustAmtTemp.GET(AccountNo) THEN BEGIN
               CustAmtTemp."No." := AccountNo;
               CustAmtTemp.INSERT;
@@ -2415,7 +2415,7 @@
             END;
             CustAmtTemp.Dec2 := CustAmtTemp.Dec2 + ColValue;
             CustAmtTemp.MODIFY;
-          END ELSE IF Source_Type = Source_Type::"2" THEN BEGIN
+          END ELSE IF Source_Type = Source_Type::Vendor THEN BEGIN
             IF NOT VendAmtTemp.GET(AccountNo) THEN BEGIN
               VendAmtTemp."No." := AccountNo;
               VendAmtTemp.INSERT;
@@ -2434,7 +2434,7 @@
             END;
             VendAmtTemp.Dec2 := VendAmtTemp.Dec2 + ColValue;
             VendAmtTemp.MODIFY;
-          END ELSE IF Source_Type = Source_Type::"3" THEN BEGIN
+          END ELSE IF Source_Type = Source_Type::"Bank Account" THEN BEGIN
             IF NOT BankAmtTemp.GET(AccountNo) THEN BEGIN
               BankAmtTemp."No." := AccountNo;
               BankAmtTemp.INSERT;

@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN8.02,INV;
   }
   PROPERTIES
   {
@@ -12,6 +12,18 @@
                ENU=Physical Inventory Order];
     SourceTable=Table5875;
     PageType=Document;
+    OnOpenPage=BEGIN
+                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
+                 END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -149,6 +161,61 @@
                                  CLEAR(CopyPhysInvtOrder);
                                END;
                                 }
+      { 5079204 ;2   ;Action    ;
+                      Name=CalcInventoryDeviances;
+                      CaptionML=[DEU=Berechne Inventurdifferenzen;
+                                 ENU=Calculate Inventory Deviances];
+                      Image=Calculate;
+                      OnAction=VAR
+                                 TempPhysInventoryDeviances_LP@5079200 : Page 5407534;
+                                 PostPhysInvtOrderHeader_LT@5079201 : Record 5005354;
+                                 StartTime_L@5079202 : DateTime;
+                               BEGIN
+                                 // Fashion...
+                                 // StartTime_L := CURRENTDATETIME;
+
+                                 CLEAR(TempPhysInventoryDeviances_LP);
+                                 TempPhysInventoryDeviances_LP.SetSourceTypeAndDocFast(Rec,PostPhysInvtOrderHeader_LT,1);
+                                 TempPhysInventoryDeviances_LP.RUN;
+
+                                 // MESSAGE('Benötigte Zeit: %1',CURRENTDATETIME - StartTime_L);
+                                 // ...Fashion
+                               END;
+                                }
+      { 5079201 ;2   ;Action    ;
+                      Name=Import Phys. Invt. File;
+                      CaptionML=[DEU=Inventurdatei einlesen;
+                                 ENU=Import Phys. Invt. File];
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PhysInventoryMgt_LC@5079200 : Codeunit 5407530;
+                                 PhysInvtRecordingHeader_LT@5079201 : Record 5877;
+                               BEGIN
+                                 // Fashion...
+                                 CLEAR(PhysInventoryMgt_LC);
+                                 PhysInventoryMgt_LC.StartImportFile(Rec);
+
+                                 PhysInvtRecordingHeader_LT.RESET;
+                                 PhysInvtRecordingHeader_LT.SETRANGE("Order No.","No.");
+                                 IF PhysInvtRecordingHeader_LT.FINDLAST THEN
+                                   PAGE.RUN(PAGE::"Phys. Inventory Recording",PhysInvtRecordingHeader_LT);
+                                 // ...Fashion
+                               END;
+                                }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU="""Brutto VK-Preis"" auf allen Zeilen aktualisieren";
+                                 ENU=Actualize Gross Sales Price in all Lines];
+                      Visible=false;
+                      Image=CalculateCost;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Fashion...
+                                 // LogisticMgtOL_LC.UpdateGrossSalesPriceInInventoryOrder(Rec,TRUE);
+                                 // ...Fashion
+                               END;
+                                }
       { 39      ;2   ;Action    ;
                       Ellipsis=Yes;
                       CaptionML=[DEU=Erwartete &Menge berechnen;
@@ -169,10 +236,26 @@
                       Promoted=Yes;
                       Image=NewDocument;
                       PromotedCategory=Process;
-                      OnAction=BEGIN
+                      OnAction=VAR
+                                 PhysInvtRecordingHeader_LT@5079202 : Record 5877;
+                                 PhysInventoryMgt_LC@5079200 : Codeunit 5407530;
+                                 RecordingNo_L@5079201 : Integer;
+                               BEGIN
                                  PhysInvtOrderHeader := Rec;
                                  PhysInvtOrderHeader.SETRECFILTER;
-                                 REPORT.RUNMODAL(REPORT::"Make Phys. Invt. Recording",TRUE,FALSE,PhysInvtOrderHeader);
+
+                                 // Fashion...
+                                 CLEAR(PhysInventoryMgt_LC);
+                                 RecordingNo_L := PhysInventoryMgt_LC.CreateManualNewPhysInvRecording(Rec);
+
+                                 IF RecordingNo_L > 0 THEN BEGIN
+                                   IF PhysInvtRecordingHeader_LT.GET(PhysInvtOrderHeader."No.",RecordingNo_L) THEN BEGIN
+                                     PhysInvtRecordingHeader_LT.SETRECFILTER;
+                                     PAGE.RUN(PAGE::"Phys. Inventory Recording",PhysInvtRecordingHeader_LT);
+                                   END;
+                                 END;
+                                 // statt: REPORT.RUNMODAL(REPORT::"Make Phys. Invt. Recording",TRUE,FALSE,PhysInvtOrderHeader);
+                                 // ...Fashion
                                END;
                                 }
       { 43      ;2   ;Action    ;
@@ -389,6 +472,11 @@
       DocPrint@1004 : Codeunit 229;
 
     BEGIN
+    {
+      Fashion INV
+      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (PAG5005350) ⁿbernommen
+      beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
+    }
     END.
   }
 }

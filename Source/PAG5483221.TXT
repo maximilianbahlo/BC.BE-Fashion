@@ -85,7 +85,7 @@
     { 5483232;1;Part      ;
                 Name=DepreciationBook;
                 ApplicationArea=#All;
-                SubPageLink=Field1=FIELD(No.);
+                SubPageLink=FA Template No.=FIELD(No.);
                 PagePartID=Page5483223;
                 PartType=Page }
 

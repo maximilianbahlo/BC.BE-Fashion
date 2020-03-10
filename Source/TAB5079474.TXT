@@ -1,0 +1,116 @@
+﻿OBJECT Table 5079474 OUT ORDRSP Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OUT ORDRSP Zeile;
+               ENU=OUT ORDRSP Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="OUT ORDRSP Header".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
+                                                              ENU=Source Line No.];
+                                                   Editable=No }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#ORDRSP }
+    { 1002;   ;Order Response No.  ;Text35        ;CaptionML=[DEU=Nummer der Bestellbestätigung;
+                                                              ENU=Order Response No.] }
+    { 1003;   ;Message Function Code;Text2        ;CaptionML=[DEU=Nachrichtenfunktion, codiert;
+                                                              ENU=Message Function Code] }
+    { 1004;   ;Order Response Date ;Text8         ;CaptionML=[DEU=Datum der Bestellbestätigung;
+                                                              ENU=Order Response Date] }
+    { 1005;   ;Vendor Order No.    ;Text35        ;CaptionML=[DEU=Kreditoren-Auftragsnr.;
+                                                              ENU=Order No. Vendor] }
+    { 1006;   ;Mobi Order No.      ;Text35        ;CaptionML=[DEU=Mobi Auftragsnr.;
+                                                              ENU=Mobi Order No.] }
+    { 1007;   ;Customer Order No.  ;Text35        ;CaptionML=[DEU=Käufer-Auftragsnr.;
+                                                              ENU=Customer Order No.] }
+    { 1008;   ;Shipment Date from  ;Text8         ;CaptionML=[DEU=Lieferdatum von;
+                                                              ENU=Shipment Date from] }
+    { 1009;   ;Shipment Date to    ;Text8         ;CaptionML=[DEU=Lieferdatum bis;
+                                                              ENU=Shipment Date to] }
+    { 1010;   ;GLN Customer        ;Text13        ;CaptionML=[DEU=GLN Käufer;
+                                                              ENU=GLN Customer] }
+    { 1011;   ;GLN Vendor          ;Text13        ;CaptionML=[DEU=GLN Kreditor;
+                                                              ENU=GLN Vendor] }
+    { 1012;   ;GLN Consignee       ;Text13        ;CaptionML=[DEU=GLN Warenempfänger;
+                                                              ENU=GLN Consignee] }
+    { 1013;   ;GLN Invoice Recipient;Text13       ;CaptionML=[DEU=GLN Rechnungsempfänger;
+                                                              ENU=GLN Invoice Recipient] }
+    { 1014;   ;GLN Invoicing Party ;Text13        ;CaptionML=[DEU=ILN Rechnungssteller;
+                                                              ENU=ILN Invoicing Party] }
+    { 1015;   ;Currency Code       ;Text3         ;CaptionML=[DEU=Währung, codiert;
+                                                              ENU=Currency Code] }
+    { 1016;   ;Sales Campaign Code ;Text35        ;CaptionML=[DEU=Nummer der Werbeaktion;
+                                                              ENU=Sales Campaign Code] }
+    { 1017;   ;Price Catalog Code  ;Text35        ;CaptionML=[DEU=Nummer der Preisliste;
+                                                              ENU=Price Catalog Code] }
+    { 1018;   ;Position No.        ;Text6         ;CaptionML=[DEU=Positionsnummer;
+                                                              ENU=Position No.] }
+    { 1019;   ;Flag Main-/Sub Item ;Text3         ;CaptionML=[DEU=Kennzeichen Haupt-/Unterposition;
+                                                              ENU=Flag Main-/Sub Item] }
+    { 1020;   ;Activity Type       ;Text2         ;CaptionML=[DEU=Art der Aktivität;
+                                                              ENU=Activity Type] }
+    { 1021;   ;EAN                 ;Text13        ;CaptionML=[DEU=EAN;
+                                                              ENU=EAN] }
+    { 1022;   ;Vendor Item No.     ;Text35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
+    { 1023;   ;Customer Item No.   ;Text35        ;CaptionML=[DEU=Käufer-Artikelnummer;
+                                                              ENU=Customer Item No.] }
+    { 1024;   ;Size                ;Text35        ;CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 1025;   ;Colour              ;Text35        ;CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code] }
+    { 1026;   ;Colour Description  ;Text35        ;CaptionML=[DEU=Farbbezeichnung;
+                                                              ENU=Colour Description] }
+    { 1027;   ;Item Description    ;Text70        ;CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description] }
+    { 1028;   ;Order Quantity      ;Text15        ;CaptionML=[DEU=Bestellmenge;
+                                                              ENU=Order Quantity] }
+    { 1029;   ;Unit of Measure     ;Text3         ;CaptionML=[DEU=Masseinheit;
+                                                              ENU=Unit of Measure] }
+    { 1030;   ;Quantity Difference ;Text15        ;CaptionML=[DEU=Mengenabweichung;
+                                                              ENU=Quantity Difference] }
+    { 1031;   ;Qty. Difference Reason Code;Text3  ;CaptionML=[DEU=Liefermengenabweichungsgrund, codiert;
+                                                              ENU=Qty. Difference Reason Code] }
+    { 1032;   ;Changing Reason Code;Text3         ;CaptionML=[DEU=Änderungsgrund, codiert;
+                                                              ENU=Changing Reason Code] }
+    { 1033;   ;Net Price           ;Text17        ;CaptionML=[DEU=Nettopreis;
+                                                              ENU=Net Price] }
+    { 1034;   ;Suggested Retail Price;Text17      ;CaptionML=[DEU=Empf. VK-Preis;
+                                                              ENU=Suggested Retail Price] }
+    { 1035;   ;Cancelling Reason Code;Text35      ;CaptionML=[DEU=Stornogrund;
+                                                              ENU=Cancelling Reason Code] }
+    { 1036;   ;GLN Branch          ;Text13        ;CaptionML=[DEU=GLN Filiale (Warenendempfänger);
+                                                              ENU=GLN Branch] }
+    { 1037;   ;Miscellaneous Text  ;Text70        ;CaptionML=[DEU=Freier Text;
+                                                              ENU=Miscellaneous Text] }
+    { 1038;   ;Price Base          ;Text6         ;CaptionML=[DEU=Preisbasis;
+                                                              ENU=Price Base] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

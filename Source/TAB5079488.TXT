@@ -1,0 +1,38 @@
+﻿OBJECT Table 5079488 BI Company
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,BI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BI Mandant;
+               ENU=BI Company];
+    LookupPageID=Page5079201;
+    DrillDownPageID=Page5079201;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company Name        ;Text30        ;TableRelation=Company;
+                                                   CaptionML=DEU=Mandant }
+    { 2   ;   ;Active              ;Boolean       ;CaptionML=[DEU=Aktiv;
+                                                              ENU=Active] }
+  }
+  KEYS
+  {
+    {    ;Company Name                            ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

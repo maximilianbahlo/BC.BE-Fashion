@@ -1,0 +1,389 @@
+﻿OBJECT Page 5079279 Ident Card Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Identkarte Statistik;
+               ENU=Ident Card Statistic];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079201;
+    PageType=Card;
+    OnInit=BEGIN
+             SerialFrameVisible := TRUE;
+             LotFrameVisible := TRUE;
+           END;
+
+    OnAfterGetRecord=VAR
+                       i_L@1117300001 : Integer;
+                       Location_LT@1117300000 : Record 14;
+                     BEGIN
+                       CalcInventoryPerLocation("No.",'',Location_G,InvQty_G);
+
+                       FOR i_L := 1 TO 20 DO BEGIN
+                         IF Location_LT.GET(Location_G[i_L]) THEN BEGIN
+                           LocationName_G[i_L] := ' ' + Location_LT.Name;
+                         END;
+                       END;
+
+                       IF "Ident Numbers Type" <> "Ident Numbers Type"::"Single Ident" THEN BEGIN
+                         SerialFrameVisible := FALSE;
+                         LotFrameVisible := TRUE;
+                       END ELSE BEGIN
+                         SerialFrameVisible := TRUE;
+                         LotFrameVisible := "Main Ident No." <> '';
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300004;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1119402024;2;Field  ;
+                SourceExpr="Ident Numbers Type";
+                Editable=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Description;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Vendor No.";
+                Editable=FALSE }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Vendor Item No.";
+                Editable=FALSE }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Size Run";
+                Editable=FALSE }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Size;
+                Editable=FALSE }
+
+    { 1117300011;2;Field  ;
+                SourceExpr=Colour;
+                Editable=FALSE }
+
+    { 1904176901;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 1117300037;2;Field  ;
+                CaptionML=[DEU=Lagerortfilter;
+                           ENU=Location Filter];
+                SourceExpr=LocationFilter_G;
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             LocationFilterGOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           LocationList_LP@1117300000 : Page 15;
+                         BEGIN
+                           LocationList_LP.LOOKUPMODE(TRUE);
+                           IF NOT (LocationList_LP.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE)
+                           ELSE BEGIN
+                             Text := LocationList_LP.GetSelectionFilter;
+                             CurrPage.UPDATE;
+                           END;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 1900337401;1;Group  ;
+                CaptionML=[DEU=Statistikwerte;
+                           ENU=Statistic Data] }
+
+    { 1119402030;2;Group  ;
+                Name=LotFrame;
+                CaptionML=[DEU=Charge (gesamt):;
+                           ENU=Lot (total):];
+                Visible=LotFrameVisible }
+
+    { 1140016;3;Field     ;
+                CaptionML=[DEU=Lagerbestand;
+                           ENU=Inventory];
+                SourceExpr="Sum Inventory" }
+
+    { 1140012;3;Field     ;
+                CaptionML=[DEU=Einkauf (Menge);
+                           ENU=Purchase (Qty)];
+                DecimalPlaces=0:3;
+                SourceExpr="Sum Purchases (Qty.)" }
+
+    { 1140008;3;Field     ;
+                CaptionML=[DEU=Verkauf (Menge);
+                           ENU=Sale (Qty)];
+                DecimalPlaces=0:3;
+                SourceExpr="Sum Sales (Qty.)" }
+
+    { 1140004;3;Field     ;
+                CaptionML=[DEU=Zugang (Menge);
+                           ENU=Pos. Adjmt. (Qty)];
+                SourceExpr="Sum Pos Adjmt. (Qty.)" }
+
+    { 1140000;3;Field     ;
+                CaptionML=[DEU=Abgang (Menge);
+                           ENU=Neg. Adjmt. (Qty)];
+                SourceExpr="Sum Neg Adjmt. (Qty.)" }
+
+    { 1140022;3;Field     ;
+                CaptionML=[DEU=Umlagerung (Menge);
+                           ENU=Transfer (Qty)];
+                SourceExpr="Sum Transfer (Qty.)" }
+
+    { 1119402031;2;Group  ;
+                Name=SerialFrame;
+                CaptionML=[DEU=Einzelident:;
+                           ENU=Single Ident:];
+                Visible=SerialFrameVisible }
+
+    { 1140017;3;Field     ;
+                Name=SerialInv;
+                CaptionML=[DEU=Lagerbestand;
+                           ENU=Inventory];
+                SourceExpr="Serial No. Inventory" }
+
+    { 1140013;3;Field     ;
+                Name=SerialPurch;
+                CaptionML=[DEU=Einkauf (Menge);
+                           ENU=Purchase (Qty)];
+                DecimalPlaces=0:3;
+                SourceExpr="Serial No. Purchases (Qty.)" }
+
+    { 1140009;3;Field     ;
+                Name=SerialSale;
+                CaptionML=[DEU=Verkauf (Menge);
+                           ENU=Sale (Qty)];
+                DecimalPlaces=0:3;
+                SourceExpr="Serial No. Sales (Qty.)" }
+
+    { 1140005;3;Field     ;
+                Name=SerZug;
+                CaptionML=[DEU=Zugang (Menge);
+                           ENU=Pos. Adjmt. (Qty)];
+                SourceExpr="Serial No. Pos Adjmt. (Qty)" }
+
+    { 1140001;3;Field     ;
+                Name=SerAbg;
+                CaptionML=[DEU=Abgang (Menge);
+                           ENU=Neg. Adjmt. (Qty)];
+                SourceExpr="Serial No. Neg Adjmt. (Qty)" }
+
+    { 1140024;3;Field     ;
+                Name=SerialTransfer;
+                CaptionML=[DEU=Umlagerung (Menge);
+                           ENU=Transfer (Qty)];
+                SourceExpr="Serial No. Transfer (Qty.)" }
+
+    { 1904162201;1;Group  ;
+                CaptionML=[DEU=Bestand;
+                           ENU=Inventory] }
+
+    { 1117300017;2;Group   }
+
+    { 1117300061;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[1];
+                CaptionClass=FORMAT (Location_G[1] + LocationName_G[1]);
+                Editable=FALSE }
+
+    { 1117300072;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[2];
+                CaptionClass=FORMAT (Location_G[2]+ LocationName_G[2]);
+                Editable=FALSE }
+
+    { 1117300062;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[3];
+                CaptionClass=FORMAT (Location_G[3]+ LocationName_G[3]);
+                Editable=FALSE }
+
+    { 1117300063;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[4];
+                CaptionClass=FORMAT (Location_G[4]+ LocationName_G[4]);
+                Editable=FALSE }
+
+    { 1117300064;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[5];
+                CaptionClass=FORMAT (Location_G[5]+ LocationName_G[5]);
+                Editable=FALSE }
+
+    { 1117300065;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[6];
+                CaptionClass=FORMAT (Location_G[6]+ LocationName_G[6]);
+                Editable=FALSE }
+
+    { 1117300066;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[7];
+                CaptionClass=FORMAT (Location_G[7]+ LocationName_G[7]);
+                Editable=FALSE }
+
+    { 1117300067;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[8];
+                CaptionClass=FORMAT (Location_G[8]+ LocationName_G[8]);
+                Editable=FALSE }
+
+    { 1119402000;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[9];
+                CaptionClass=FORMAT (Location_G[9]+ LocationName_G[9]);
+                Editable=FALSE }
+
+    { 1119402001;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[10];
+                CaptionClass=FORMAT (Location_G[10]+ LocationName_G[10]);
+                Editable=FALSE }
+
+    { 1117300019;2;Group   }
+
+    { 1119402004;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[11];
+                CaptionClass=FORMAT (Location_G[11] + LocationName_G[11]);
+                Editable=FALSE }
+
+    { 1119402005;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[12];
+                CaptionClass=FORMAT (Location_G[12]+ LocationName_G[12]);
+                Editable=FALSE }
+
+    { 1119402006;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[13];
+                CaptionClass=FORMAT (Location_G[13]+ LocationName_G[13]);
+                Editable=FALSE }
+
+    { 1119402011;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[14];
+                CaptionClass=FORMAT (Location_G[14]+ LocationName_G[14]);
+                Editable=FALSE }
+
+    { 1119402013;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[15];
+                CaptionClass=FORMAT (Location_G[15]+ LocationName_G[15]);
+                Editable=FALSE }
+
+    { 1119402015;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[16];
+                CaptionClass=FORMAT (Location_G[16]+ LocationName_G[16]);
+                Editable=FALSE }
+
+    { 1119402017;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[17];
+                CaptionClass=FORMAT (Location_G[17]+ LocationName_G[17]);
+                Editable=FALSE }
+
+    { 1119402019;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[18];
+                CaptionClass=FORMAT (Location_G[18]+ LocationName_G[18]);
+                Editable=FALSE }
+
+    { 1119402020;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[19];
+                CaptionClass=FORMAT (Location_G[19]+ LocationName_G[19]);
+                Editable=FALSE }
+
+    { 1119402022;3;Field  ;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=InvQty_G[20];
+                CaptionClass=FORMAT (Location_G[20]+ LocationName_G[20]);
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Location_G@1117300000 : ARRAY [20] OF Code[10];
+      InvQty_G@1117300001 : ARRAY [20] OF Decimal;
+      LocationName_G@1117300002 : ARRAY [20] OF Text[50];
+      LocationFilter_G@1117300003 : Code[10];
+      SerialFrameVisible@19055714 : Boolean INDATASET;
+      LotFrameVisible@5079206 : Boolean INDATASET;
+
+    LOCAL PROCEDURE LocationFilterGOnAfterValidate@19027667();
+    BEGIN
+      SETFILTER("Location Filter",LocationFilter_G);
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    {
+      FN CLI 16.12.15 Länge Variable LocationName_G geändert 30 -> 50
+    }
+    END.
+  }
+}
+

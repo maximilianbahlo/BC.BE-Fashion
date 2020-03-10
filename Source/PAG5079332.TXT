@@ -1,0 +1,309 @@
+﻿OBJECT Page 5079332 Freight Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.04.19;
+    Time=10:05:38;
+    Version List=FN11.02,LL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ladeliste;
+               ENU=Freight Document];
+    SourceTable=Table5079332;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5079236 ;2   ;Action    ;
+                      CaptionML=[DEU=Herkunftsbelege holen;
+                                 ENU=Get Source Documents];
+                      Promoted=Yes;
+                      Image=GetSourceDoc;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FreightDocumentMgt_LC@5079200 : Codeunit 5407716;
+                               BEGIN
+                                 FreightDocumentMgt_LC.GetSourceDocuments(Rec);
+                               END;
+                                }
+      { 5079247 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Freigeben;
+                                 ENU=Release];
+                      Image=ReleaseDoc }
+      { 5079246 ;2   ;Action    ;
+                      Name=Release;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=&Freigeben;
+                                 ENU=Re&lease];
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FreightDocumentMgt_LC@1000 : Codeunit 5407716;
+                               BEGIN
+                                 FreightDocumentMgt_LC.ReleaseDocument(Rec,TRUE);
+                               END;
+                                }
+      { 5079245 ;2   ;Action    ;
+                      CaptionML=[DEU=Stat&us zurücksetzen;
+                                 ENU=Re&open];
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FreightDocumentMgt_LC@5079200 : Codeunit 5407716;
+                               BEGIN
+                                 FreightDocumentMgt_LC.UnReleaseDocument(Rec,TRUE);
+                               END;
+                                }
+      { 5079250 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Registriere&n;
+                                 ENU=&Registering];
+                      Image=PostOrder }
+      { 5079249 ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=&Registrieren;
+                                 ENU=&Register];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=RegisterPutAway;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RegisterFreightDocumentMgt_LC@5079200 : Codeunit 5407717;
+                               BEGIN
+                                 RegisterFreightDocumentMgt_LC.RegisterYesNo(Rec,FALSE);
+                               END;
+                                }
+      { 5079237 ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=&Registrieren und Drucken;
+                                 ENU=&Register and Print];
+                      ApplicationArea=#Warehouse;
+                      Promoted=Yes;
+                      Image=RegisteredDocs;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RegisterFreightDocumentMgt_LC@5079200 : Codeunit 5407717;
+                               BEGIN
+                                 RegisterFreightDocumentMgt_LC.RegisterYesNo(Rec,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 5079242;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079241;2;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5079240;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079239;2;Field     ;
+                SourceExpr="Shipping Agent Code";
+                ShowMandatory=True }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Shipping Agent Name" }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Shipping Agent Service Code" }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Customer No." }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Shipment Date Filter";
+                ShowMandatory=True }
+
+    { 5079234;2;Group     ;
+                Name=Beleginformation;
+                GroupType=Group }
+
+    { 5079231;3;Field     ;
+                SourceExpr="License plate truck" }
+
+    { 5079228;3;Field     ;
+                SourceExpr="Seal Number" }
+
+    { 5079230;3;Field     ;
+                SourceExpr="Total Quantity" }
+
+    { 5079248;3;Field     ;
+                SourceExpr="Total Weight" }
+
+    { 5079244;2;Field     ;
+                SourceExpr=Status }
+
+    { 5079257;1;Group     ;
+                CaptionML=[DEU=Scan;
+                           ENU=Scan];
+                GroupType=Group }
+
+    { 5079256;2;Field     ;
+                Name=ScanField;
+                CaptionML=[DEU=Scannen;
+                           ENU=Scan];
+                SourceExpr=Barcode_G;
+                OnValidate=VAR
+                             TransferLine_LT@5079201 : Record 5741;
+                             FreightDocumentMgt_LC@5079202 : Codeunit 5407716;
+                           BEGIN
+                             IF Barcode_G = '' THEN
+                               EXIT;
+
+                             MODIFY(TRUE);
+                             FreightDocumentMgt_LC.InsertFreightDocumentLineFromScanfield(Rec,Barcode_G,Cancel_G);
+
+                             CLEAR(Barcode_G);
+                             Cancel_G := FALSE;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5079255;2;Field     ;
+                CaptionML=[DEU=Storno;
+                           ENU=Cancel];
+                SourceExpr=Cancel_G;
+                Visible=false }
+
+    { 5079243;1;Part      ;
+                SubPageView=SORTING(Document No.,Line No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079333 }
+
+    { 5079235;1;Group     ;
+                Name=Information;
+                GroupType=Group }
+
+    { 5079227;2;Group     ;
+                GroupType=Group }
+
+    { 5079226;3;Field     ;
+                SourceExpr="Created Date" }
+
+    { 5079225;3;Field     ;
+                SourceExpr="Created Time" }
+
+    { 5079224;3;Field     ;
+                SourceExpr="Created by user" }
+
+    { 5079223;2;Group     ;
+                GroupType=Group }
+
+    { 5079222;3;Field     ;
+                SourceExpr="Printed Date" }
+
+    { 5079221;3;Field     ;
+                SourceExpr="Printed Time" }
+
+    { 5079220;3;Field     ;
+                SourceExpr="Printed by user" }
+
+    { 5079219;1;Group     ;
+                CaptionML=[DEU=Lieferadresse;
+                           ENU=Ship-to Address];
+                GroupType=Group }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Ship-to Name" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Ship-to Name 2" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Ship-to Name 3" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Ship-to Address" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Ship-to Address 2" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Ship-to City" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Ship-to Contact" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Ship-to Post Code" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Ship-to County" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Ship-to Country/Region Code" }
+
+    { 5079208;1;Group     ;
+                CaptionML=[DEU=Absenderadresse;
+                           ENU=Ship-to Address];
+                GroupType=Group }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Sender Name" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Sender Name 2" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Sender Address" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Sender Address 2" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Sender City" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Sender Post Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Sender County" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Sender Country/Region Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Barcode_G@5079200 : Code[20];
+      Cancel_G@5079201 : Boolean;
+
+    BEGIN
+    {
+      Cancel_G = ist vorgesehen, aber nicht umgesetzt
+      beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,34 @@
+﻿OBJECT Table 104057 UPG Purchase Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.18;
+    Time=12:00:00;
+    Version List=UPGTK13.01.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
+    { 3   ;   ;Document No.        ;Code20         }
+    { 4   ;   ;Line No.            ;Integer        }
+    { 5005396;;Order No.           ;Code20         }
+    { 5005397;;Order Line No.      ;Integer        }
+  }
+  KEYS
+  {
+    {    ;Document Type,Document No.,Line No.     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

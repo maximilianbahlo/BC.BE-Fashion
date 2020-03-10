@@ -1,0 +1,488 @@
+﻿OBJECT Page 5053529 Voucher Card Test Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.07.18;
+    Time=10:59:07;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Gutscheinkarte Testkarte;
+               ENU=Voucher Card Test Card;
+               DES=Gutscheinkarte Testkarte;
+               DEA=Gutscheinkarte Testkarte];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5053527;
+    PageType=Card;
+    OnOpenPage=BEGIN
+
+                 VoucherCardTransactMgt_GC.PopulateTestPageTransaction(VoucherCardSetup_GT.Location, VoucherCardSetup_GT.POS, Rec);
+
+                 AdminModeActive_G := FALSE;
+                 UpdateAdminModeData();
+
+                 CurrencyCode_G := 'EUR';
+                 CardNumber_G := '';
+                 ReversalReference_G := ''
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       UpdateRequestData();
+                       UpdateResponseData();
+
+                       HasResponseData_G := VoucherCardTransactMgt_GC.HasResponseData(Rec);
+                     END;
+
+    OnQueryClosePage=BEGIN
+
+                       DeleteTransactionIfEmpty(Rec);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300042;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300043;1 ;Action    ;
+                      Name=SendRequest;
+                      CaptionML=[DEU=Sende Anfrage;
+                                 ENU=Send request;
+                                 DES=Sende Anfrage;
+                                 DEA=Sende Anfrage];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Web;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 IF VoucherCardTransactMgt_GC.SendTestPageTransaction(Rec) THEN BEGIN
+                                   UpdateResponseData();
+                                   CurrPage.UPDATE(TRUE);
+                                 END;
+                               END;
+                                }
+      { 1117300019;1 ;Action    ;
+                      Name=InitializeBalanceCheck;
+                      CaptionML=[DEU=Initialisiere Guthabenabfrage;
+                                 ENU=Initialize balance check;
+                                 DES=Initialisiere Guthabenabfrage;
+                                 DEA=Initialisiere Guthabenabfrage];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Balance;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 VoucherCardTransactMgt_GC.InitializeTestPageTransaction(CashRegisterSetup_GT, "Transaction Type"::Balance, 0.0, CurrencyCode_G, CardNumber_G, '', Rec);
+                               END;
+                                }
+      { 1117300022;1 ;Action    ;
+                      Name=InitializeCredit;
+                      CaptionML=[DEU=Initialisiere Gutschrift;
+                                 ENU=Initialize Credit;
+                                 DES=Initialisiere Gutschrift;
+                                 DEA=Initialisiere Gutschrift];
+                      Promoted=Yes;
+                      Visible=AdminModeActive_G;
+                      Enabled=AdminModeActive_G;
+                      PromotedIsBig=Yes;
+                      Image=AuthorizeCreditCard;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 VoucherCardTransactMgt_GC.InitializeTestPageTransaction(CashRegisterSetup_GT, "Transaction Type"::Credit, Amount_G, CurrencyCode_G, CardNumber_G, '', Rec);
+                               END;
+                                }
+      { 1117300044;1 ;Action    ;
+                      Name=InitializeDebit;
+                      CaptionML=[DEU=Initialisiere Lastschrift;
+                                 ENU=Initialize Debit;
+                                 DES=Initialisiere Lastschrift;
+                                 DEA=Initialisiere Lastschrift];
+                      Promoted=Yes;
+                      Visible=AdminModeActive_G;
+                      Enabled=AdminModeActive_G;
+                      PromotedIsBig=Yes;
+                      Image=CreditCard;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 VoucherCardTransactMgt_GC.InitializeTestPageTransaction(CashRegisterSetup_GT, "Transaction Type"::Debit, Amount_G, CurrencyCode_G, CardNumber_G, '', Rec);
+                               END;
+                                }
+      { 1117300045;1 ;Action    ;
+                      Name=InitializeReversal;
+                      CaptionML=[DEU=Initialisiere Storno;
+                                 ENU=Initialize Reversal;
+                                 DES=Initialisiere Storno;
+                                 DEA=Initialisiere Storno];
+                      Promoted=Yes;
+                      Visible=AdminModeActive_G;
+                      Enabled=AdminModeActive_G;
+                      PromotedIsBig=Yes;
+                      Image=VoidCreditCard;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 VoucherCardTransactMgt_GC.InitializeTestPageTransaction(CashRegisterSetup_GT, "Transaction Type"::Reversal, Amount_G, CurrencyCode_G, CardNumber_G, ReversalReference_G, Rec);
+                               END;
+                                }
+      { 1117300055;1 ;Action    ;
+                      Name=ActivateAdminMode;
+                      CaptionML=[DEU=Aktiviere Admin Modus;
+                                 ENU=Activate admin mode;
+                                 DES=Aktiviere Admin Modus;
+                                 DEA=Aktiviere Admin Modus];
+                      Visible=NOT AdminModeActive_G;
+                      Enabled=NOT AdminModeActive_G;
+                      Image=Administration;
+                      OnAction=VAR
+                                 PasswordDialog_LP@1117300000 : Page 5053530;
+                               BEGIN
+                                 IF AdminModeActive_G THEN
+                                   EXIT;
+
+                                 PasswordDialog_LP.SetPassword('');
+                                 IF PasswordDialog_LP.RUNMODAL() = ACTION::OK THEN BEGIN
+                                   IF PasswordDialog_LP.GetPassword() = 'BE-POS2018' THEN BEGIN
+                                     AdminModeActive_G := TRUE;
+                                     UpdateAdminModeData();
+                                     CurrPage.UPDATE(FALSE);
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300049;1;Group  ;
+                Name=TestData;
+                CaptionML=[DEU=Vorgabedaten;
+                           ENU=Default Data;
+                           DES=Vorgabedaten;
+                           DEA=Vorgabedaten];
+                GroupType=Group }
+
+    { 1117300051;2;Field  ;
+                Name=Card Number;
+                CaptionML=[DEU=Kartenummer;
+                           ENU=Card No.;
+                           DES=Kartenummer;
+                           DEA=Kartenummer];
+                SourceExpr=CardNumber_G }
+
+    { 1117300052;2;Field  ;
+                Name=Amount;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount;
+                           DES=Betrag;
+                           DEA=Betrag];
+                SourceExpr=Amount_G;
+                Editable=AdminModeActive_G }
+
+    { 1117300059;2;Field  ;
+                CaptionML=[DEU=Währungscode;
+                           ENU=Currency Code;
+                           DES=Währungscode;
+                           DEA=Währungscode];
+                SourceExpr=CurrencyCode_G }
+
+    { 1117300054;2;Field  ;
+                Name=Reversal Reference;
+                CaptionML=[DEU=Stornoreferenz;
+                           ENU=Reversal Reference;
+                           DES=Stornoreferenz;
+                           DEA=Stornoreferenz];
+                SourceExpr=ReversalReference_G;
+                Editable=AdminModeActive_G }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                Editable=NOT HasResponseData_G;
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Ser. No.";
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Location;
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=POS;
+                Editable=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Url }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Receipt Location";
+                Editable=AdminModeActive_G }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Receipt POS";
+                Editable=AdminModeActive_G }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Process No.";
+                Editable=AdminModeActive_G }
+
+    { 1117300047;2;Field  ;
+                SourceExpr="Receipt No.";
+                Editable=AdminModeActive_G }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Receipt Line No.";
+                Editable=AdminModeActive_G }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Request Amount";
+                Editable=FALSE }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Request Currency Code";
+                Editable=FALSE }
+
+    { 1117300057;2;Field  ;
+                SourceExpr="Request Card No.";
+                Editable=FALSE }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Request Reversal Reference No.";
+                Editable=FALSE }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Request Additional Data" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Request Type";
+                Editable=AdminModeActive_G }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Request Date";
+                Editable=AdminModeActive_G }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Request Time";
+                Editable=AdminModeActive_G }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Request Accept Header";
+                Editable=AdminModeActive_G }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Request Content Type";
+                Editable=AdminModeActive_G }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Response Type";
+                Editable=FALSE }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Response Date";
+                Editable=FALSE }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Response Time";
+                Editable=FALSE }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Transaction Status Code";
+                Editable=FALSE }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Transaction Status Message";
+                Editable=FALSE }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Http Status Code";
+                Editable=FALSE }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Http Status Text";
+                Editable=FALSE }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Transaction Type";
+                Editable=FALSE }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Transaction Version" }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Transaction Source" }
+
+    { 1117300023;1;Group  ;
+                Name=Data;
+                CaptionML=[DEU=Übertragene Daten;
+                           ENU=Transmitted Data;
+                           DES=Übertragene Daten;
+                           DEA=Übertragene Daten];
+                Editable=NOT HasResponseData_G;
+                GroupType=Group }
+
+    { 1117300040;2;Field  ;
+                Name=RequestData;
+                CaptionML=[DEU=Anfrage;
+                           ENU=Request;
+                           DES=Anfrage;
+                           DEA=Anfrage];
+                SourceExpr=RequestData_G;
+                Editable=AdminModeActive_G;
+                MultiLine=Yes;
+                OnValidate=VAR
+                             BigText_L@1117300000 : BigText;
+                           BEGIN
+                             SetRequestData(RequestData_G);
+                           END;
+                            }
+
+    { 1117300041;2;Field  ;
+                Name=ResponseData;
+                CaptionML=[DEU=Antwort;
+                           ENU=Response;
+                           DES=Antwort;
+                           DEA=Antwort];
+                SourceExpr=ResponseData_G;
+                Editable=FALSE;
+                MultiLine=Yes }
+
+    { 1117300024;1;Group  ;
+                Name=Processed Data;
+                CaptionML=[DEU=Ausgewertete Daten;
+                           ENU=Processed Data;
+                           DES=Ausgewertete Daten;
+                           DEA=Ausgewertete Daten];
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Transaction Result" }
+
+    { 1117300053;2;Field  ;
+                SourceExpr="Transaction Result Message" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Transaction Amount" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Remaining Amount" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr=Date }
+
+    { 1117300029;2;Field  ;
+                SourceExpr=Time }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Document No." }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Sequence No." }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Reversal Reference No." }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Terminal ID" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Card No." }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Expiry Date" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr=Reversal }
+
+  }
+  CODE
+  {
+    VAR
+      CashRegisterSetup_GT@1117300003 : Record 5053250;
+      VoucherCardSetup_GT@1117300004 : Record 5053536;
+      VoucherCardTransactMgt_GC@1117300006 : Codeunit 5053520;
+      CurrencyCode_G@1117300005 : Code[10];
+      RequestData_G@1117300000 : Text;
+      ResponseData_G@1117300001 : Text;
+      CardNumber_G@1117300009 : Text;
+      ReversalReference_G@1117300012 : Text;
+      Amount_G@1117300011 : Decimal;
+      AdminModeActive_G@1117300013 : Boolean;
+      HasResponseData_G@1117300002 : Boolean;
+
+    PROCEDURE SetCashRegister@1117300002(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10]);
+    BEGIN
+      CashRegisterSetup_GT.GET(Location_P, POS_P);
+      VoucherCardSetup_GT.GET(Location_P, POS_P);
+    END;
+
+    LOCAL PROCEDURE SetRequestData@1117300004(RequestData_P@1117300000 : Text);
+    VAR
+      BigText_L@1117300001 : BigText;
+    BEGIN
+      BigText_L.ADDTEXT(RequestData_P);
+      SetRequest(BigText_L);
+      MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateRequestData@1117300000();
+    VAR
+      BigText_L@1117300000 : BigText;
+    BEGIN
+      GetRequest(BigText_L);
+      BigText_L.GETSUBTEXT(RequestData_G, 1);
+    END;
+
+    LOCAL PROCEDURE UpdateResponseData@1117300001();
+    VAR
+      BigText_L@1117300000 : BigText;
+    BEGIN
+      GetResponse(BigText_L);
+      BigText_L.GETSUBTEXT(ResponseData_G, 1);
+    END;
+
+    LOCAL PROCEDURE UpdateAdminModeData@1117300017();
+    BEGIN
+      IF AdminModeActive_G THEN BEGIN
+        Amount_G := 1.0;
+      END ELSE BEGIN
+        IF "Transaction Type" = "Transaction Type"::" " THEN BEGIN
+          "Transaction Type" := "Transaction Type"::Balance;
+        END;
+        Amount_G := 0.0;
+      END;
+
+      MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE DeleteTransactionIfEmpty@1117300003(VAR VoucherCardTransaction_PT@1117300002 : Record 5053527);
+    VAR
+      VoucherCardTransaction_LT@1117300001 : Record 5053527;
+      TempText_L@1117300000 : Text;
+    BEGIN
+      IF VoucherCardTransaction_LT.GET(VoucherCardTransaction_PT."Ser. No.", VoucherCardTransaction_PT.Location, VoucherCardTransaction_PT.POS) THEN BEGIN
+        IF (NOT VoucherCardTransactMgt_GC.HasResponseData(VoucherCardTransaction_LT)) AND (NOT VoucherCardTransactMgt_GC.IsResponseSuccessfull(VoucherCardTransaction_LT, TempText_L)) THEN BEGIN
+          VoucherCardTransaction_LT.DELETE(TRUE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      TC100177
+      TC100294
+    }
+    END.
+  }
+}
+

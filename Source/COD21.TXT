@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=15.04.19;
+    Time=10:55:46;
+    Version List=NAVW114.00,FN11.02;
   }
   PROPERTIES
   {
@@ -396,7 +396,15 @@
     VAR
       TableID@1002 : ARRAY [10] OF Integer;
       No@1001 : ARRAY [10] OF Code[20];
+      "##FN"@5079200 : Integer;
+      CheckDone@5079201 : Boolean;
     BEGIN
+      // beterna SKe 15.04.2019 ... FN Event
+      OnBeforeCheckDimensions(ItemJnlLine,CalledFromAdjustment,CheckDone);
+      IF CheckDone THEN
+        EXIT;
+      // ... beterna SKe 15.04.2019
+
       WITH ItemJnlLine DO
         IF NOT IsValueEntryForDeletedItem AND NOT Correction AND NOT CalledFromAdjustment THEN BEGIN
           IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
@@ -482,6 +490,15 @@
     BEGIN
     END;
 
+    LOCAL PROCEDURE "## FN"@5079201();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckDimensions@17(VAR ItemJournalLine@1001 : Record 83;CalledFromAdjustment@5079200 : Boolean;VAR CheckDone@1000 : Boolean);
+    BEGIN
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnBeforeCheckBins@13(VAR ItemJournalLine@1001 : Record 83;VAR IsHandled@1000 : Boolean);
     BEGIN
@@ -493,6 +510,13 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV CZ 27.04.16 Kein Testfield, wenn EK-Lieferung für geb. Inventurauftrag bei Konsignationsware gebucht werden soll
+      beterna PhK 20.04.18 #1040 wie im Ticket vermerkt. MOD CheckDimensions
+      beterna SKe 03.04.2019 #11588 #11587 Fashion Check Mgt. in Event ausgelagert.
+      beterna SKe 09.04.2019 KONSI-Code entfernt (EPIC #12679).
+    }
     END.
   }
 }

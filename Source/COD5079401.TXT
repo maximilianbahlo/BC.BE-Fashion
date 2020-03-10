@@ -1,0 +1,176 @@
+﻿OBJECT Codeunit 5079401 Sales Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.05.19;
+    Time=13:57:24;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###SalesLine###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE AfterAssignHeaderValues_FN@5079200(VAR SalesLine_PT@5079200 : Record 37;SalesHeader_PT@5079201 : Record 36);
+    BEGIN
+      // beterna USC 01.02.2018
+      WITH SalesLine_PT DO BEGIN
+        "Order Date" := SalesHeader_PT."Order Date";
+        "Order Season" := SalesHeader_PT."Order Season";
+        "Agent No." := SalesHeader_PT."Agent No.";
+        "Order Type (fix)" := SalesHeader_PT."Order Type (fix)";
+        "Option Order" := SalesHeader_PT."Option Order";
+        "Option Order End Date" := SalesHeader_PT."Option Order End Date";
+        "Customer Type" := SalesHeader_PT."Customer Type";
+        "Business Type" := SalesHeader_PT."Business Type";
+        "Order Type (variable)" := SalesHeader_PT."Order Type (variable)";
+        Status := SalesHeader_PT.Status;
+        Priority := SalesHeader_PT.Priority;
+        "Ship-to Code" := SalesHeader_PT."Ship-to Code";
+        "Ship-to Country/Region Code" := SalesHeader_PT."Ship-to Country/Region Code";
+        "Block Order" := SalesHeader_PT."Block Order";
+        "Due Date" := SalesHeader_PT."Due Date";  // beterna USC 28.11.17 #1049
+      END;
+    END;
+
+    LOCAL PROCEDURE "###SalesShipmentLine###"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE BeforeInsertInvLineFromShptLine_FN@5079203(SalesShipmentLine_PT@5079200 : Record 111;VAR SalesLine_PT@5079201 : Record 37);
+    BEGIN
+      // beterna USC 01.02.2018
+      SalesLine_PT."Posted Whse. Shipment No." := SalesShipmentLine_PT."Posted Whs. Shipm. No.";  // BEDAV SF 26.02.16
+      SalesLine_PT."Posted Whs. Shipm. No." := SalesShipmentLine_PT."Posted Whs. Shipm. No.";  // EDAV FD 31.01.17
+      SalesLine_PT."Posted Whs. Shipm. Line No." := SalesShipmentLine_PT."Posted Whs. Shipm. Line No.";  // BEDAV FD 31.01.17
+    END;
+
+    LOCAL PROCEDURE "###SalesInvoiceLine###"@5079204();
+    BEGIN
+    END;
+
+    PROCEDURE BeforeInsertInvLineFromPrepayment_FN@5079208(VAR SalesInvLine_PT@5079202 : Record 113;PrepmtInvLineBuffer_PT@5079200 : Record 461);
+    VAR
+      SalesLine_LT@5079201 : Record 37;
+    BEGIN
+      // beterna USC 02.02.2018 aus C442
+      // BEDAV SF 15.03.16... Nur zuweisen, optisch für den Kunden besser
+      IF SalesLine_LT.GET(
+        SalesLine_LT."Document Type"::Order,
+        PrepmtInvLineBuffer_PT."Source Document No.",
+        PrepmtInvLineBuffer_PT."Source Document Line No.")
+      THEN BEGIN
+        SalesInvLine_PT."No. 2" := SalesLine_LT."No. 2";
+        SalesInvLine_PT."Variant Code" := SalesLine_LT."Variant Code";
+        SalesInvLine_PT."Size Run" := SalesLine_LT."Size Run";
+        SalesInvLine_PT.Size := SalesLine_LT.Size;
+        SalesInvLine_PT.Colour := SalesLine_LT.Colour;
+        SalesInvLine_PT."Colour Description" := SalesLine_LT."Colour Description";
+        IF SalesLine_LT."Prepayment %" = 100 THEN BEGIN
+          SalesInvLine_PT.Quantity := SalesLine_LT."Outstanding Quantity";
+          SalesInvLine_PT."Unit Price" := SalesLine_LT."Unit Price";
+          SalesInvLine_PT."Line Discount %" := SalesLine_LT."Line Discount %";
+        END;
+      END;
+      // ...BEDAV SF 15.03.16
+    END;
+
+    LOCAL PROCEDURE "###SalesCreditMemoLine###"@5079206();
+    BEGIN
+    END;
+
+    PROCEDURE BeforeInsertCrMemoLineFromPrepayment_FN@5079209(VAR SalesCrMemoLine_PT@5079202 : Record 115;PrepmtInvLineBuffer_PT@5079200 : Record 461);
+    VAR
+      SalesLine_LT@5079201 : Record 37;
+    BEGIN
+      // beterna USC 02.02.2018 aus C442
+      // BEDAV SF 15.03.16... Nur zuweisen, optisch für den Kunden besser
+      IF SalesLine_LT.GET(
+        SalesLine_LT."Document Type"::Order,
+        PrepmtInvLineBuffer_PT."Source Document No.",
+        PrepmtInvLineBuffer_PT."Source Document Line No.")
+      THEN BEGIN
+          SalesCrMemoLine_PT."No. 2" := SalesLine_LT."No. 2";
+          SalesCrMemoLine_PT."Variant Code" := SalesLine_LT."Variant Code";
+          SalesCrMemoLine_PT."Size Run" := SalesLine_LT."Size Run";
+          SalesCrMemoLine_PT.Size := SalesLine_LT.Size;
+          SalesCrMemoLine_PT.Colour := SalesLine_LT.Colour;
+          SalesCrMemoLine_PT."Colour Description" := SalesLine_LT."Colour Description";
+          IF SalesLine_LT."Prepayment %" = 100 THEN BEGIN
+            SalesCrMemoLine_PT.Quantity := SalesLine_LT."Outstanding Quantity";
+            SalesCrMemoLine_PT."Unit Price" := SalesLine_LT."Unit Price";
+            SalesCrMemoLine_PT."Line Discount %" := SalesLine_LT."Line Discount %";
+          END;
+        END;// ...BEDAV SF 15.03.16
+    END;
+
+    PROCEDURE "###Misc###"@5079210();
+    BEGIN
+    END;
+
+    PROCEDURE CheckSeasonInSalesLine@5079211(SalesLine_PT@5079200 : Record 37;ThrowError_P@5079201 : Boolean) : Boolean;
+    VAR
+      ColoursAssigned_LT@5079203 : Record 5079216;
+      SeasonColour_LT@5079204 : Record 5079405;
+      SalesHeaderFunctions_LC@5079202 : Codeunit 5079400;
+      Text001_L@5079206 : TextConst 'DEU=Die Farbe "%1" von Artikel "%2" gehört nicht zur aktuellen Auftragssaison "%3".;ENU=The colour "%1" from item "%2" is not assigned to order season "%3".';
+    BEGIN
+      // Fashion beterna SFI 09.07.18
+      IF NOT SalesHeaderFunctions_LC.CheckSeasonColour(1,SalesLine_PT."Order Type (variable)") THEN
+        EXIT(TRUE);
+
+      IF SalesLine_PT."Document Type" <> SalesLine_PT."Document Type"::Order THEN
+        EXIT(TRUE);
+
+      IF SalesLine_PT.Type <> SalesLine_PT.Type::Item THEN
+        EXIT(TRUE);
+
+      IF SalesLine_PT."No." = '' THEN
+        EXIT(TRUE);
+
+      IF SalesLine_PT.Colour = '' THEN
+        EXIT(TRUE);
+
+      IF SalesLine_PT."Order Season" = '' THEN
+        EXIT(TRUE);
+
+      ColoursAssigned_LT.GET(SalesLine_PT."No.",SalesLine_PT.Colour);
+      IF ColoursAssigned_LT.NOS THEN
+        EXIT(TRUE);
+
+      IF NOT SeasonColour_LT.GET(SalesLine_PT."No.",SalesLine_PT.Colour,SalesLine_PT."Order Season") THEN BEGIN
+        IF ThrowError_P THEN
+          ERROR(Text001_L,SalesLine_PT.Colour,SalesLine_PT."No.",SalesLine_PT."Order Season");
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 01.02.2018 - Objekt angelegt
+      beterna USC 01.02.2018 - Quellcode aus T37 in Fkt. AfterAssignHeaderValues_FN
+      beterna USC 01.02.2018 - Quellcode aus T111 in Fkt. BeforeInsertInvLineFromShptLine_FN
+      beterna USC 01.02.2018 - Quellcode aus C80 in Fkt. BeforeInsertInvLineFromSalesLine_FN
+        BEDAV USC 22.07.15 keine Lieferungsnr. und Lieferungszeilennr. eintragen, wenn nichts fakturiert wird (ID 484)
+        BEDAV USC 29.12.16 Liefernr. in Rechnung (#801)
+      beterna USC 01.02.2018 - Quellcode aus C80 in Fkt. BeforeInsertCrMemoLineFromSalesLine_FN
+        BEDAV USC 29.12.16 Retourenbelegnr. in VK-Gutschrift (#797)
+      beterna USC 02.02.2018 - Quellcode aus C442 in Fkt. BeforeInsertSalesInvLineFromPrepayment_FN
+        BEDAV SF 15.03.16 Vorauszahlung
+      Fashion beterna SFI 09.07.18 Saisonfarben prüfen, new fkt.CheckSeasonInSalesLine
+    }
+    END.
+  }
+}
+

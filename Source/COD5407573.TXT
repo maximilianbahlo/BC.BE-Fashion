@@ -1,0 +1,43 @@
+﻿OBJECT Codeunit 5407573 DotNet_Boolean_FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.04.19;
+    Time=17:37:40;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetBoolean@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Boolean";
+
+    PROCEDURE GetBoolean@5079201(VAR DotNetBoolean2@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Boolean");
+    BEGIN
+      DotNetBoolean2 := DotNetBoolean;
+    END;
+
+    PROCEDURE SetBoolean@5079202(DotNetBoolean2@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Boolean");
+    BEGIN
+      DotNetBoolean := DotNetBoolean2;
+    END;
+
+    [External]
+    PROCEDURE Boolean@5079200() : Boolean;
+    BEGIN
+      EXIT(DotNetBoolean.Boolean());
+    END;
+
+    BEGIN
+    {
+      beterna KWE 03.04.19 - angelegt
+    }
+    END.
+  }
+}
+

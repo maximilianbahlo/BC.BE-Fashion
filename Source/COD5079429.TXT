@@ -1,0 +1,347 @@
+﻿OBJECT Codeunit 5079429 CaptionManagement Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.03.19;
+    Time=09:46:34;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSizeAndTranslate_FN@5079200(CaptionExpr_P@5079200 : Text[80]) : Text[30];
+    VAR
+      Size_LT@5079206 : Record 5079208;
+      SizeRunType_L@5079205 : Text[80];
+      SizeFieldRef_L@5079204 : Text[80];
+      CommaPosition_L@5079203 : Integer;
+      k_L@5079202 : Integer;
+      i_L@5079201 : Integer;
+    BEGIN
+      // beterna CLI 21.03.19
+      CommaPosition_L := STRPOS(CaptionExpr_P,',');
+      IF (CommaPosition_L > 0) THEN BEGIN
+        SizeRunType_L := COPYSTR(CaptionExpr_P,1,CommaPosition_L - 1);
+        SizeFieldRef_L := COPYSTR(CaptionExpr_P,CommaPosition_L + 1);
+
+        IF EVALUATE(k_L,SizeFieldRef_L) THEN BEGIN
+          Size_LT.SETCURRENTKEY("Size Run",Sequence);
+          Size_LT.SETRANGE("Size Run",SizeRunType_L);
+          Size_LT.ASCENDING(TRUE);
+          i_L := 0;
+          IF Size_LT.FIND('-') THEN REPEAT
+            i_L := i_L + 1;
+            IF (k_L = i_L) THEN
+              EXIT(COPYSTR(STRSUBSTNO('%1',Size_LT.Size),1,30));
+          UNTIL (i_L > 40) OR (k_L = i_L) OR (Size_LT.NEXT = 0);
+        END;
+      END;
+      EXIT('');
+    END;
+
+    PROCEDURE SizeTranslate_FN@5079201(CaptionExpr_P@5079200 : Text[80]) : Text[30];
+    VAR
+      SizeRunType_L@5079204 : Text[80];
+      SizeFieldRef_L@5079203 : Text[80];
+      SizeText_L@5079202 : Text[80];
+      CommaPosition_L@5079201 : Integer;
+    BEGIN
+      // beterna CLI 21.03.19
+      CommaPosition_L := STRPOS(CaptionExpr_P,',');
+      IF (CommaPosition_L > 0) THEN BEGIN
+        SizeRunType_L := COPYSTR(CaptionExpr_P,1,CommaPosition_L - 1);
+        SizeFieldRef_L := COPYSTR(CaptionExpr_P,CommaPosition_L + 1);
+        CommaPosition_L := STRPOS(SizeFieldRef_L,',');
+        IF (CommaPosition_L > 0) THEN BEGIN
+          SizeText_L := COPYSTR(SizeFieldRef_L,CommaPosition_L + 1);
+          SizeFieldRef_L := COPYSTR(SizeFieldRef_L,1,CommaPosition_L - 1);
+        END ELSE
+          SizeText_L := '';
+        EXIT(COPYSTR(STRSUBSTNO('%1',SizeText_L),1,30))
+      END;
+      EXIT('');
+    END;
+
+    PROCEDURE DimTranslate_FN@5079202(CaptionExpr_P@5079200 : Text[80]) : Text[30];
+    VAR
+      FashionSetup_LT@5079204 : Record 5079200;
+      DimFieldRef_L@5079203 : Text[80];
+      DimText_L@5079202 : Text[80];
+      CommaPosition_L@5079201 : Integer;
+    BEGIN
+      // beterna CLI 21.03.19
+      CommaPosition_L := STRPOS(CaptionExpr_P,',');
+      IF (CommaPosition_L > 0) THEN BEGIN
+        DimText_L := COPYSTR(CaptionExpr_P,1,CommaPosition_L - 1);
+        DimFieldRef_L := COPYSTR(CaptionExpr_P,CommaPosition_L + 1);
+        CommaPosition_L := STRPOS(DimFieldRef_L,',');
+        IF (CommaPosition_L > 0) THEN
+          DimFieldRef_L := COPYSTR(DimFieldRef_L,1,CommaPosition_L - 1);
+
+        FashionSetup_LT.GET;
+        CASE DimFieldRef_L OF
+          // Code Caption
+          '1':
+            BEGIN
+              CASE DimText_L OF
+                '1':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim1,
+                      FashionSetup_LT.FIELDCAPTION(FDim1)));
+                '2':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim2,
+                      FashionSetup_LT.FIELDCAPTION(FDim2)));
+                '3':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim3,
+                      FashionSetup_LT.FIELDCAPTION(FDim3)));
+                '4':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim4,
+                      FashionSetup_LT.FIELDCAPTION(FDim4)));
+                '5':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim5,
+                      FashionSetup_LT.FIELDCAPTION(FDim5)));
+                '6':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim6,
+                      FashionSetup_LT.FIELDCAPTION(FDim6)));
+                '7':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim7,
+                      FashionSetup_LT.FIELDCAPTION(FDim7)));
+                '8':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim8,
+                      FashionSetup_LT.FIELDCAPTION(FDim8)));
+                '9':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim9,
+                      FashionSetup_LT.FIELDCAPTION(FDim9)));
+                '10':
+                  EXIT(
+                    FDimCodeCaption_FN(
+                      FashionSetup_LT.FDim10,
+                      FashionSetup_LT.FIELDCAPTION(FDim10)));
+              END;
+            END;
+          // Filter Caption
+          '4':
+            BEGIN
+              CASE DimText_L OF
+                '1':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim1,
+                      FashionSetup_LT.FIELDCAPTION(FDim1)));
+                '2':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim2,
+                      FashionSetup_LT.FIELDCAPTION(FDim2)));
+                '3':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim3,
+                      FashionSetup_LT.FIELDCAPTION(FDim3)));
+                '4':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim4,
+                      FashionSetup_LT.FIELDCAPTION(FDim4)));
+                '5':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim5,
+                      FashionSetup_LT.FIELDCAPTION(FDim5)));
+                '6':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim6,
+                      FashionSetup_LT.FIELDCAPTION(FDim6)));
+                '7':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim7,
+                      FashionSetup_LT.FIELDCAPTION(FDim7)));
+                '8':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim8,
+                      FashionSetup_LT.FIELDCAPTION(FDim8)));
+                '9':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim9,
+                      FashionSetup_LT.FIELDCAPTION(FDim9)));
+                '10':
+                  EXIT(
+                    FDimFilterCaption_FN(
+                      FashionSetup_LT.FDim10,
+                      FashionSetup_LT.FIELDCAPTION(FDim10)));
+              END;
+            END;
+          // Description
+          '9':
+            BEGIN
+              CASE DimText_L OF
+                '1':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim1,
+                      FashionSetup_LT.FIELDCAPTION(FDim1)));
+                '2':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim2,
+                      FashionSetup_LT.FIELDCAPTION(FDim2)));
+                '3':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim3,
+                      FashionSetup_LT.FIELDCAPTION(FDim3)));
+                '4':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim4,
+                      FashionSetup_LT.FIELDCAPTION(FDim4)));
+                '5':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim5,
+                      FashionSetup_LT.FIELDCAPTION(FDim5)));
+                '6':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim6,
+                      FashionSetup_LT.FIELDCAPTION(FDim6)));
+                '7':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim7,
+                      FashionSetup_LT.FIELDCAPTION(FDim7)));
+                '8':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim8,
+                      FashionSetup_LT.FIELDCAPTION(FDim8)));
+                '9':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim9,
+                      FashionSetup_LT.FIELDCAPTION(FDim9)));
+                '10':
+                  EXIT(
+                    FDimDescription_FN(
+                      FashionSetup_LT.FDim10,
+                      FashionSetup_LT.FIELDCAPTION(FDim10)));
+              END;
+            END;
+        END;
+
+        EXIT(COPYSTR(STRSUBSTNO('%1',DimText_L),1,30))
+      END;
+      EXIT('');
+    END;
+
+    PROCEDURE GetPlanningIndexAndTran_FN@5079204(CaptionExpr_P@5079200 : Text[80]) : Text[30];
+    VAR
+      PlanningDocumentLevel_LT@5079210 : Record 5138643;
+      RR_L@5079209 : RecordRef;
+      FR_L@5079208 : FieldRef;
+      PlanningDocumentNo_L@5079207 : Code[20];
+      PlanningDocumentLevelIndex@5079206 : Text[30];
+      PlanningDocumentLevelvert_L@5079205 : Text[30];
+      FieldCaptionText_L@5079202 : ARRAY [3] OF Text[50];
+      Filtertext_L@5079201 : Text[1024];
+      PlanningDocumentIndexNo_L@5079204 : Integer;
+      CommaPosition_L@5079203 : Integer;
+    BEGIN
+      // beterna CLI 21.03.19
+      CommaPosition_L := STRPOS(CaptionExpr_P, ',');
+      IF (CommaPosition_L > 0) THEN BEGIN
+        PlanningDocumentNo_L := COPYSTR(CaptionExpr_P, 1, CommaPosition_L - 1);
+
+        CaptionExpr_P := COPYSTR(CaptionExpr_P, CommaPosition_L + 1, STRLEN(CaptionExpr_P) - CommaPosition_L);
+        CommaPosition_L := STRPOS(CaptionExpr_P, ',');
+        IF (CommaPosition_L > 0) THEN BEGIN
+
+          PlanningDocumentLevelvert_L := COPYSTR(CaptionExpr_P, 1, CommaPosition_L - 1);
+          CaptionExpr_P := COPYSTR(CaptionExpr_P, CommaPosition_L + 1,STRLEN(CaptionExpr_P) - CommaPosition_L);
+
+          IF (STRLEN(CaptionExpr_P) <> 0) AND
+             (EVALUATE(PlanningDocumentIndexNo_L, CaptionExpr_P)) THEN BEGIN
+            PlanningDocumentLevel_LT.RESET;
+            FieldCaptionText_L[1] := PlanningDocumentLevel_LT.FIELDCAPTION("Planning Document No.");
+            FieldCaptionText_L[2] := PlanningDocumentLevel_LT.FIELDCAPTION("Planning Document Level Index");
+            Filtertext_L := 'WHERE(' + FieldCaptionText_L[1] + '=CONST(' + PlanningDocumentNo_L + '),' +
+                                     FieldCaptionText_L[2] + '=CONST(' + PlanningDocumentLevelvert_L + '))';
+            RR_L.OPEN(DATABASE::"Planning Document Level");
+            RR_L.SETVIEW(Filtertext_L);
+            IF RR_L.FINDFIRST THEN
+              FR_L := RR_L.FIELD(1001 + PlanningDocumentIndexNo_L * 10)
+            ELSE
+              CLEAR(FR_L);
+            RR_L.CLOSE;
+            EXIT(FORMAT(FR_L.VALUE))
+          END;
+        END;
+      END;
+      EXIT('');
+    END;
+
+    PROCEDURE FDimCodeCaption_FN@5079205(DimCode@1005 : Code[20];DimFieldCaption@1006 : Text[1024]) : Text[80];
+    VAR
+      Dim@1001 : Record 5079367;
+    BEGIN
+      // beterna CLI 21.03.19
+      IF Dim.GET(DimCode) THEN
+        EXIT(Dim."Code Caption");
+      EXIT(DimFieldCaption);
+    END;
+
+    PROCEDURE FDimFilterCaption_FN@5079207(DimCode@1005 : Code[20];DimFieldCaption@1006 : Text[1024]) : Text[80];
+    VAR
+      Dim@1001 : Record 5079367;
+    BEGIN
+      // beterna CLI 21.03.19
+      IF Dim.GET(DimCode) THEN
+        EXIT(Dim."Filter Caption");
+      EXIT(DimFieldCaption);
+    END;
+
+    PROCEDURE FDimDescription_FN@5079208(DimCode@1005 : Code[20];DimFieldCaption@1006 : Text[1024]) : Text[80];
+    VAR
+      Dim@1001 : Record 5079367;
+    BEGIN
+      // beterna CLI 21.03.19
+      IF Dim.GET(DimCode) THEN
+        EXIT(Dim.Name);
+      EXIT(DimFieldCaption);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 21.03.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD42 ausgelagert
+    }
+    END.
+  }
+}
+

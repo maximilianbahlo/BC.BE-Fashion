@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.00,NAVDACH14.00,FN7.00;
   }
   PROPERTIES
   {
@@ -88,7 +88,7 @@
                                     IF CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
                                        NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Archive Orders"
                                     THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last FALSE added
                                   END;
                                 END;
 

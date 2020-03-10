@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN7.03,BC;
   }
   PROPERTIES
   {
@@ -35,6 +35,10 @@
     { 6   ;   ;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
                                                    CaptionML=[DEU=Zustellertransportartencode;
                                                               ENU=Shipping Agent Service Code] }
+    { 5232650;;In-Transit Bin Code ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(In-Transit Code));
+                                                   CaptionML=[DEU=In Transit Lagerplatzcode;
+                                                              ENU=In-Transit Bin Code];
+                                                   Description=FN WHS }
   }
   KEYS
   {
@@ -305,6 +309,9 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS
+    }
     END.
   }
 }

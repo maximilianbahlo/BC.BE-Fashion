@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=06.05.19;
+    Time=11:00:22;
+    Version List=NAVW114.00,FN12.00,BC,EDI,FK,IC,KONSI,WHS;
   }
   PROPERTIES
   {
@@ -502,8 +502,8 @@
           ArchiveUnpostedOrder(SalesHeader);
 
         CheckICPartnerBlocked(SalesHeader);
-        SendICDocument(SalesHeader,ModifyHeader);
-        UpdateHandledICInboxTransaction(SalesHeader);
+        // Fashion: SendICDocument(SalesHeader,ModifyHeader);
+        // Fashion: UpdateHandledICInboxTransaction(SalesHeader);
 
         LockTables(SalesHeader);
 
@@ -1360,6 +1360,9 @@
         SalesHeaderCopy := SalesHeader;
         SavedStatus := Status;
         GetOpenLinkedATOs(TempAsmHeader);
+        // Fashion IC...
+        ReleaseSalesDocument.SetIsCalledByICUpdate_FN(TRUE);
+        // ...Fashion IC
         OnBeforeReleaseSalesDoc(SalesHeader);
         LinesWereModified := ReleaseSalesDocument.ReleaseSalesHeader(SalesHeader,PreviewMode);
         IF LinesWereModified THEN
@@ -1736,6 +1739,7 @@
       GenJnlPostPreview@1006 : Codeunit 19;
       ICInboxOutboxMgt@1003 : Codeunit 427;
       WhseSalesRelease@1004 : Codeunit 5771;
+      ICPostingMgt_LC@5079200 : Codeunit 5232605;
       ArchiveManagement@1007 : Codeunit 5063;
     BEGIN
       OnBeforeFinalizePosting(SalesHeader,TempSalesLineGlobal,EverythingInvoiced,SuppressCommit);
@@ -1808,11 +1812,27 @@
           COMMIT;
 
         Window.CLOSE;
+
+        // Fashion IC...
+        {statt:
         IF Invoice AND ("Bill-to IC Partner Code" <> '') THEN
           IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN
             ICInboxOutboxMgt.CreateOutboxSalesInvTrans(SalesInvHeader)
           ELSE
             ICInboxOutboxMgt.CreateOutboxSalesCrMemoTrans(SalesCrMemoHeader);
+        }
+        IF "Document Type" IN ["Document Type"::Order,"Document Type"::Invoice] THEN BEGIN
+          IF Ship AND NOT WhseShip THEN
+            ICPostingMgt_LC.CreateSalesShpmtTrans(SalesShptHeader);
+          IF Invoice THEN
+            ICPostingMgt_LC.CreateSalesInvoiceTrans(SalesInvHeader);
+        END;
+
+        IF "Document Type" = "Document Type"::"Credit Memo" THEN BEGIN
+          IF Invoice THEN
+            ICPostingMgt_LC.CreateSalesCrMemoTrans(SalesCrMemoHeader);
+        END;
+        // ...Fashion IC
 
         OnAfterFinalizePosting(
           SalesHeader,SalesShptHeader,SalesInvHeader,SalesCrMemoHeader,ReturnRcptHeader,
@@ -5274,7 +5294,7 @@
         SalesShptLine."Item Charge Base Amount" :=
           ROUND(CostBaseAmount / SalesLine.Quantity * SalesShptLine.Quantity);
       END;
-      OnBeforeSalesShptLineInsert(SalesShptLine,SalesShptHeader,SalesLine,SuppressCommit);
+      OnBeforeSalesShptLineInsert(SalesShptLine,SalesShptHeader,SalesLine,PostedWhseShptLine,SuppressCommit); // beterna SKe 06.05.2019 FN Parameter: PostedWhseShptLine
       SalesShptLine.INSERT(TRUE);
       OnAfterSalesShptLineInsert(SalesShptLine,SalesLine,ItemLedgShptEntryNo,WhseShip,WhseReceive,SuppressCommit,SalesInvHeader);
 
@@ -5347,6 +5367,11 @@
       ICPartner@1001 : Record 413;
     BEGIN
       WITH SalesHeader DO BEGIN
+        // Fashion IC...
+        IF ("Sell-to IC Partner Code" <> '') AND ("Document Type" = "Document Type"::Order) THEN
+          TESTFIELD("IC Source No.");
+        // ...Fashion IC
+
         IF "Sell-to IC Partner Code" <> '' THEN
           IF ICPartner.GET("Sell-to IC Partner Code") THEN
             ICPartner.TESTFIELD(Blocked,FALSE);
@@ -6555,8 +6580,9 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeSalesShptLineInsert@192(VAR SalesShptLine@1001 : Record 111;SalesShptHeader@1002 : Record 110;SalesLine@1000 : Record 37;CommitIsSuppressed@1003 : Boolean);
+    LOCAL PROCEDURE OnBeforeSalesShptLineInsert@192(VAR SalesShptLine@1001 : Record 111;SalesShptHeader@1002 : Record 110;SalesLine@1000 : Record 37;PostedWhseShptLine@5079200 : Record 7323;CommitIsSuppressed@1003 : Boolean);
     BEGIN
+      // beterna SKe 06.05.2019 FN Parameter: PostedWhseShptLine
     END;
 
     [Integration]
@@ -6950,6 +6976,51 @@
       EXIT(AmountRoundingPrecision);
     END;
 
+    LOCAL PROCEDURE CreateNewTransferDim_FN@5079211(VAR ItemJournalLine_PT@5079210 : Record 83;ForNewLocation_P@5079211 : Boolean;Type1@5079207 : Integer;No1@5079206 : Code[20];Type2@5079205 : Integer;No2@5079204 : Code[20];Type3@5079203 : Integer;No3@5079202 : Code[20];Type4@5079201 : Integer;No4@5079200 : Code[20]);
+    VAR
+      TableID@5079209 : ARRAY [10] OF Integer;
+      No@5079208 : ARRAY [10] OF Code[20];
+      DimMgt@5079212 : Codeunit 408;
+    BEGIN
+      // Fashion...
+      IF NOT (ItemJournalLine_PT."Entry Type" IN[ItemJournalLine_PT."Entry Type"::Transfer,ItemJournalLine_PT."Entry Type"::"Positive Adjmt.",ItemJournalLine_PT."Entry Type"::"Negative Adjmt."]) THEN
+        EXIT;
+
+      IF ForNewLocation_P THEN BEGIN
+        ItemJournalLine_PT."New Shortcut Dimension 1 Code" := '';
+        ItemJournalLine_PT."New Shortcut Dimension 2 Code" := '';
+        ItemJournalLine_PT."New Dimension Set ID" := 0;
+      END ELSE BEGIN
+        ItemJournalLine_PT."Shortcut Dimension 1 Code" := '';
+        ItemJournalLine_PT."Shortcut Dimension 2 Code" := '';
+        ItemJournalLine_PT."Dimension Set ID" := 0;
+      END;
+
+      TableID[1] := Type1;
+      No[1] := No1;
+      TableID[2] := Type2;
+      No[2] := No2;
+      TableID[3] := Type3;
+      No[3] := No3;
+
+      // Für DIM vom Lagerort
+      TableID[4] := Type4;
+      No[4] := No4;
+
+      IF ForNewLocation_P THEN BEGIN
+        ItemJournalLine_PT."New Dimension Set ID" :=
+          DimMgt.GetDefaultDimID(
+            TableID,No,ItemJournalLine_PT."Source Code",
+            ItemJournalLine_PT."New Shortcut Dimension 1 Code",ItemJournalLine_PT."New Shortcut Dimension 2 Code",0,0);
+      END ELSE BEGIN
+        ItemJournalLine_PT."Dimension Set ID" :=
+          DimMgt.GetDefaultDimID(
+            TableID,No,ItemJournalLine_PT."Source Code",
+            ItemJournalLine_PT."Shortcut Dimension 1 Code",ItemJournalLine_PT."Shortcut Dimension 2 Code",0,0);
+      END;
+      // ...Fashion
+    END;
+
     LOCAL PROCEDURE UpdateEmailParameters@197(SalesHeader@1000 : Record 36);
     VAR
       FindEmailParameter@1001 : Record 9510;
@@ -7123,6 +7194,62 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.09.14   OPplus Modules
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+      Fashion EDI, IC, PROV, WHS
+      Fashion Valuation Price fⁿr VK-Lagerwertposten
+      BEDAV LT 19.01.15 Fkt. PostItemJnlLineTransfer_FN -->abweichende Preisgruppe bei Lagerorten beachten
+      BEDAV SF 28.03.15 VK Lieferung geb. WA-Nr, geb. WA-Zeilenr. füllen, bei Rücksendung Gutschrift erstellen
+      BEDAV bc SF 17.04.15
+      BEDAV LT 09.07.15 VK Lieferung geb. WA-Nr, geb. WA-Zeilenr. füllen,
+      BEDAV USC 22.07.15 keine Lieferungsnr. und Lieferungszeilennr. eintragen, wenn nichts fakturiert wird (ID 484)
+      BEDAV FD 03.08.15 Bruttorabatt in Abhängigkeit von fakturierter Menge übertragen
+      BEDAV CLI 05.08.15 Fkt. PostItemJnlLineTransfer_FN Kostenstelle/Kostenträger von Lagerort beachten
+      BEDAV BC SF 11.09.15 Webshop Rechnungsrequest
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV HW 29.10.15 Anp. PostItemJnlLineTransfer_FN, Anp. PostNegPosAdjustment_FN, neue Fkt. CreateNewTransferDim_FN (ID 534)
+      BEDAV CZ 12.02.16 Konsignation
+      BEDAV SF 18.02.16 Filter auf Salesline raus
+      BEDAV SF 22.02.16 new fkt. CalcAmountSalesShptLine_FN
+      BEDAV FL 23.02.16 Fkt. CheckSalesInvoiceOrCRMemoItemWithoutShipment --> Prüfung ob es RG / CR Zeilen ohne zugehörige geb. Lieferung / reb. Rücklieferung gibt
+      BEDAV TK 25.02.2016 Performance
+      BEDAV SF 16.03.16 + 17.03.16 Vorauszahlung
+      BEDAV CZ 20.04.16 Erstellung OUT DESADV bei Buchung VK-Lieferung
+      BEDAV BL 25.04.2016 OUT DESADV Erstellung aus Ret. Rec. entfernt (alter Quellcode)
+      BEDAV BL 20.05.2016 OUT INVOIC Erstellung bei Buchung VK-Rechnung/VK-Gutschrift
+      BEDAV CZ 23.05.16 alter Quellcode zur Erstellung OUT DESADV entfernt
+      BEDAV USC 29.12.16 Liefernr. in Rechnung (#801)
+      BEDAV USC 19.01.17 In Fkt. PostItemJnlLineTransfer_FN Parameter im Aufruf von PostNegPosAdjustment_FN korrigiert (erst Abgang, dann Zugangsbuchung)
+      BEDAV TJ 13.02.17 Anp. Fkt. PostItemJnlLineTransfer_FN --> Innercompany
+      beterna USC 20.04.17 Ergänzen von "Gen. Bus. Posting Group" in den Fkt. "PostItemJnlLineTransfer_FN" und "PostNegPosAdjustment_FN" (#899)
+      beterna SFI 15.12.17 SalesShptHeaderTemp_GTT statt der LTT
+      beterna USC 09.01.18 #1076 Quellcode von "// Fashion BEDAV SF 22.02.16 Amount für Lieferung merken" aus PostSalesLine in TestUpdatedSalesLine verschoben, war ein Mergefehler
+      beterna MTH 08.03.17 - Löschen der Provisionszeilen als Event von T37
+                           - Erstellen der Provisionsposten als Event
+      beterna CLI 11.10.18 - Semikolon in Funktion FinalizePosting ergänzt
+      beterna CLI 12.10.18 - #1219 fehlerhafte Textkonstanten korrigiert
+      beterna CLI 30.11.18 Upgrade auf BC 130 CU1
+                        - Code aus Fkt. "PostItemJnlLine" in Fkt "PostItemJnlLineBeforePost" ausgelagert
+                        - Code aus Fkt. "PostAssocItemJnlLine" in Fkt "InitAssocItemJnlLine" ausgelagert
+                        - Code aus Fkt. "PostDropOrderShipment" in Fkt "InsertPurchRcptHeader" ausgelagert
+                        - Code aus Fkt. "PostDropOrderShipment" in Fkt "InsertPurchRcptLine" ausgelagert
+                        - Code aus Fkt. "PostItemTracking" in Fkt "PostItemTrackingForReceipt" ausgelagert
+                        - Code aus Fkt. "PostItemTracking" in Fkt "PostItemTrackingForShipment" ausgelagert
+      beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
+      beterna SKe 15.04.2019 - Code ausgelagert.
+      beterna SKe 16.04.2019 - SalesShptHeaderTemp_GTT-Entwicklung entfernt.
+      beterna SKe 24.04.2019 - Bereinigung PostItemJnlLine().
+      beterna CLI 21.05.2019 - Merge auf BC140RTM:
+                        - Fkt. aus OnPostItemJnlLineOnAfterCopyDocumentFields entfernt
+                        - Fkt. aus OnCopyToTempLinesOnAfterSetFilters entfernt
+    }
     END.
   }
 }

@@ -1,0 +1,808 @@
+﻿OBJECT Table 5138700 Bundle Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Bundle No.,Item No.;
+    OnInsert=BEGIN
+               LotMatrix.SETRANGE("Item No.","Item No.");
+               LotMatrix.SETRANGE("Line Type",LotMatrix."Line Type" :: Size);
+               IF LotMatrix.FIND('-') THEN BEGIN
+                 "Unit Cost" := LotMatrix."Unit Cost";
+                 "Unit Price" := LotMatrix."Unit Price";
+               END;
+               IF ("Line Type" = "Line Type" :: Colour) AND ("Packing Units" = 0) THEN BEGIN
+                 "Packing Units" := 1;
+               END;
+             END;
+
+    OnModify=BEGIN
+               RecRefToCheck_GTR.GETTABLE(Rec);
+               FashCheckMgt_GC.CheckModify(RecRefToCheck_GTR);
+             END;
+
+    OnDelete=BEGIN
+               RecRefToCheck_GTR.GETTABLE(Rec);
+               FashCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
+             END;
+
+    CaptionML=[DEU=Sortimentszeile;
+               ENU=Bundle Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Bundle No.          ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Sortiment Nr.;
+                                                              ENU=Bundle No.] }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 4   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 5   ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type];
+                                                   OptionCaptionML=[DEU=Farbe,Größe;
+                                                                    ENU=Colour,Size];
+                                                   OptionString=Colour,Size }
+    { 6   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                SizeRunsAssi_LT@1119402000 : Record 5079206;
+                                                              BEGIN
+                                                                IF Colour <> '' THEN BEGIN
+                                                                  ColAssi.GET("Item No.",Colour);
+                                                                  IF Text = '' THEN
+                                                                    Text := ColAssi."Colour Description";
+                                                                  SizeRunsAssi_LT.RESET;
+                                                                  SizeRunsAssi_LT.SETCURRENTKEY(SizeRunsAssi_LT."Item No.");
+                                                                  SizeRunsAssi_LT.SETRANGE(SizeRunsAssi_LT."Item No.","Item No.");
+                                                                  IF SizeRunsAssi_LT.FINDFIRST AND (SizeRunsAssi_LT.COUNT = 1) THEN
+                                                                    VALIDATE("Size Run",SizeRunsAssi_LT."Size Run");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour];
+                                                   Description=BEDAV USC 21.10.15 Code10 => Code35 }
+    { 7   ;   ;Packing Units       ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Line Type" = "Line Type" :: Size THEN
+                                                                  IF "Packing Units" <> 0 THEN
+                                                                    ERROR(Text001);
+
+                                                                CalculateSum(Rec);
+
+                                                                Lotmatrix2.SETRANGE("Item No.","Item No.");
+                                                                Lotmatrix2.SETRANGE(Lotmatrix2."Line Type","Line Type"::Colour);
+                                                                Lotmatrix2.SETRANGE(Lotmatrix2."Lot Code","Lot Code");
+                                                                Lotmatrix2.SETFILTER(Lotmatrix2."Line No.",'<>%1',"Line No.");
+                                                                IF Lotmatrix2.FIND('-') THEN
+                                                                  REPEAT
+                                                                    Lotmatrix2."Packing Units" := "Packing Units";
+                                                                    CalculateSum(Lotmatrix2);
+                                                                    Lotmatrix2.MODIFY;
+                                                                  UNTIL Lotmatrix2.NEXT = 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Packungseinheiten;
+                                                              ENU=Packing Units] }
+    { 8   ;   ;Lot Code            ;Code10        ;OnValidate=BEGIN
+                                                                IF CurrFieldNo = FIELDNO("Lot Code") THEN BEGIN
+                                                                  IF "Line Type" <> "Line Type"::Size THEN BEGIN
+                                                                    LotmatrixOld.SETRANGE(LotmatrixOld."Item No.","Item No.");
+                                                                    LotmatrixOld.SETRANGE(LotmatrixOld."Line Type",0);
+                                                                    LotmatrixOld.SETRANGE(LotmatrixOld."Lot Code","Lot Code");
+                                                                    IF LotmatrixOld.FIND('-') THEN BEGIN
+                                                                      "Packing Units" := LotmatrixOld."Packing Units";
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Lotcode;
+                                                              ENU=Lot Code] }
+    { 9   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                BundlLine_LT@1119402000 : Record 5138700;
+                                                              BEGIN
+                                                                IF "Line Type" = "Line Type"::Colour THEN
+                                                                  IF NOT BundlLine_LT.GET("Bundle No.","Item No.","Line No."-1) THEN BEGIN
+                                                                    BundlLine_LT.INIT;
+                                                                    BundlLine_LT."Bundle No." := "Bundle No.";
+                                                                    BundlLine_LT."Item No." := "Item No.";
+                                                                    BundlLine_LT."Line No." := "Line No."-1;
+                                                                    BundlLine_LT."Line Type"  := BundlLine_LT."Line Type"::Size;
+                                                                    BundlLine_LT.Colour := Colour;
+                                                                    BundlLine_LT."Size Run" := "Size Run";
+                                                                    FillSizes(BundlLine_LT);
+                                                                    BundlLine_LT.INSERT;
+                                                                  END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 10  ;   ;Text                ;Text50        ;CaptionML=[DEU=Text;
+                                                              ENU=Text] }
+    { 11  ;   ;Unit Cost           ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateSum(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Einstandspreis;
+                                                              ENU=Unit Cost] }
+    { 12  ;   ;Gross Sales Price   ;Decimal       ;CaptionML=[DEU=Brutto-VK;
+                                                              ENU=Gross Sales Price];
+                                                   AutoFormatType=2 }
+    { 13  ;   ;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=Fashion Code20 -> Code35 }
+    { 30  ;   ;Field 1             ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type" :: Colour : BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 1") THEN BEGIN
+                                                                      "Field 1" := '';
+                                                                      NewQty := 0;
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type" :: Size : BEGIN
+                                                                    IF "Field 1" <> xRec."Field 1" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 1" := xRec."Field 1";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 1;
+                                                              ENU=Size 1] }
+    { 31  ;   ;Field 2             ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type" :: Colour : BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 2") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 2":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:
+                                                                  BEGIN
+                                                                    IF "Field 2"<>xRec."Field 2" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 2":=xRec."Field 2";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 2;
+                                                              ENU=Size 2] }
+    { 32  ;   ;Field 3             ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type" :: Colour : BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 3") THEN BEGIN
+                                                                      NewQty := 0;
+                                                                      "Field 3":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type" :: Size : BEGIN
+                                                                    IF "Field 3"<>xRec."Field 3" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 3":=xRec."Field 3";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 3;
+                                                              ENU=Size 3] }
+    { 33  ;   ;Field 4             ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type" :: Colour : BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 4") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 4":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                   END;
+                                                                  "Line Type" :: Size : BEGIN
+                                                                    IF "Field 4"<>xRec."Field 4" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 4":=xRec."Field 4";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 4;
+                                                              ENU=Size 4] }
+    { 34  ;   ;Field 5             ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 5") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 5":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 5"<>xRec."Field 5" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 5":=xRec."Field 5";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 5;
+                                                              ENU=Size 5] }
+    { 35  ;   ;Field 6             ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 6") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 6":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 6"<>xRec."Field 6" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 6":=xRec."Field 6";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 6;
+                                                              ENU=Size 6] }
+    { 36  ;   ;Field 7             ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 7") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 7":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 7"<>xRec."Field 7" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                   END;
+                                                                  END;
+                                                                  ELSE "Field 7":=xRec."Field 7";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 7;
+                                                              ENU=Size 7] }
+    { 37  ;   ;Field 8             ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 8") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 8":=''
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 8"<>xRec."Field 8" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 8":=xRec."Field 8";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 8;
+                                                              ENU=Size 8] }
+    { 38  ;   ;Field 9             ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 9") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 9":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size : BEGIN
+                                                                    IF "Field 9"<>xRec."Field 9" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 9":=xRec."Field 9";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 9;
+                                                              ENU=Size 9] }
+    { 39  ;   ;Field 10            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 10") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 10":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 10"<>xRec."Field 10" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 10":=xRec."Field 10";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 10;
+                                                              ENU=Size 10] }
+    { 40  ;   ;Field 11            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 11") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 11":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 11"<>xRec."Field 11" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 11":=xRec."Field 11";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 11;
+                                                              ENU=Size 11] }
+    { 41  ;   ;Field 12            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 12") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 12":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 12"<>xRec."Field 12" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 12":=xRec."Field 12";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 12;
+                                                              ENU=Size 12] }
+    { 42  ;   ;Field 13            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 13") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 13":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 13"<>xRec."Field 13" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 13":=xRec."Field 13";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 13;
+                                                              ENU=Size 13] }
+    { 43  ;   ;Field 14            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 14") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 14":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 14"<>xRec."Field 14" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 14":=xRec."Field 14";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 14;
+                                                              ENU=Size 14] }
+    { 44  ;   ;Field 15            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 15") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 15":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 15"<>xRec."Field 15" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 15":=xRec."Field 15";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 15;
+                                                              ENU=Size 15] }
+    { 45  ;   ;Field 16            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 16") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 16":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 16"<>xRec."Field 16" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 16":=xRec."Field 16";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 16;
+                                                              ENU=Size 16] }
+    { 46  ;   ;Field 17            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 17") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 17":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 17"<>xRec."Field 17" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 17":=xRec."Field 17";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 17;
+                                                              ENU=Size 17] }
+    { 47  ;   ;Field 18            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 18") THEN  BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 18":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 18"<>xRec."Field 18" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 18":=xRec."Field 18";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 18;
+                                                              ENU=Size 18] }
+    { 48  ;   ;Field 19            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 19") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 19":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 19"<>xRec."Field 19" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 19":=xRec."Field 19";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 19;
+                                                              ENU=Size 19] }
+    { 49  ;   ;Field 20            ;Code10        ;OnValidate=BEGIN
+                                                                CASE "Line Type" OF
+                                                                  "Line Type"::Colour: BEGIN
+                                                                    IF NOT EVALUATE(NewQty,"Field 20") THEN BEGIN
+                                                                      NewQty:=0;
+                                                                      "Field 20":='';
+                                                                    END;
+                                                                    CalculateSum(Rec);
+                                                                  END;
+                                                                  "Line Type"::Size:BEGIN
+                                                                    IF "Field 20"<>xRec."Field 20" THEN BEGIN
+                                                                      LotLineSizeRun.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  ELSE "Field 20":=xRec."Field 20";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Grösse 20;
+                                                              ENU=Size 20] }
+    { 60  ;   ;Qty. per Lot Colour ;Decimal       ;CaptionML=[DEU=Menge in Artikelfarbe;
+                                                              ENU=Qty. per Lot Colour];
+                                                   DecimalPlaces=0:3;
+                                                   Description=Anzahl=1;
+                                                   Editable=No }
+    { 61  ;   ;Quantity per Lot    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Bundle Line"."Qty. per Lot Colour" WHERE (Bundle No.=FIELD(Bundle No.),
+                                                                                                              Line Type=CONST(Colour)));
+                                                   CaptionML=[DEU=Menge im Sortiment;
+                                                              ENU=Quantity per Lot];
+                                                   DecimalPlaces=0:3;
+                                                   Description=Anzahl=1 FF;
+                                                   Editable=No }
+    { 62  ;   ;Amount per Lot Colour;Decimal      ;CaptionML=[DEU=VK-Betrag im Lot (Farbe);
+                                                              ENU=Amount per Lot Colour];
+                                                   Description=Anzahl=1;
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+    { 63  ;   ;Sales Amount per Lot;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Bundle Line"."Amount per Lot Colour" WHERE (Bundle No.=FIELD(Bundle No.),
+                                                                                                                Line Type=CONST(Colour)));
+                                                   CaptionML=[DEU=VK-Betrag im Lot;
+                                                              ENU=Sales Amount per Lot];
+                                                   BlankZero=Yes;
+                                                   Description=Anzahl=1 FF;
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+    { 65  ;   ;Total Quantity (Colour,Base);Decimal;
+                                                   CaptionML=[DEU=Gesamtmenge (Farbe,Basis);
+                                                              ENU=Total Quantity (Colour,Base)];
+                                                   Description=Anzahl>1;
+                                                   Editable=No }
+    { 66  ;   ;Sales Amount (Colour,Base);Decimal ;CaptionML=[DEU=VK-Betrag (Farbe,Basis);
+                                                              ENU=Sales Amount (Colour,Base)];
+                                                   Description=Anzahl>1;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 68  ;   ;Purchase Amount (Colour,Base);Decimal;
+                                                   CaptionML=[DEU=EK-Betrag (Farbe,Basis);
+                                                              ENU=Purchase Amount (Colour,Base)];
+                                                   Description=Anzahl>1;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 72  ;   ;Unit Price          ;Decimal       ;CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price];
+                                                   Description=pro Teil;
+                                                   AutoFormatType=2 }
+    { 73  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released }
+  }
+  KEYS
+  {
+    {    ;Bundle No.,Item No.,Line No.            ;SumIndexFields=Packing Units,Qty. per Lot Colour,Amount per Lot Colour;
+                                                   Clustered=Yes }
+    {    ;Bundle No.,Item No.,Line Type,Colour    ;SumIndexFields=Packing Units,Qty. per Lot Colour,Amount per Lot Colour,"Total Quantity (Colour,Base)","Sales Amount (Colour,Base)" }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ColAssi@1117300003 : Record 5079216;
+      LotLineSizeRun@1117300002 : Record 5138700;
+      LotMatrix@1002 : Record 5138700;
+      Lotmatrix2@1014 : Record 5138700;
+      LotmatrixOld@1018 : Record 5138700;
+      NewQty@1117300000 : Decimal;
+      s@1028 : Decimal;
+      Text001@1031 : TextConst 'DEU=Anzahl gehört nicht in Größen-Zeile.;ENU=Don''t write quantity in the size line.';
+      RecRefToCheck_GTR@1117300006 : RecordRef;
+      FashCheckMgt_GC@1117300005 : Codeunit 5079310;
+
+    PROCEDURE CalculateSum@5079200(VAR "20LotZeile"@1000 : Record 5138700) : Decimal;
+    BEGIN
+      "20LotZeile"."Qty. per Lot Colour" := 0;
+      IF EVALUATE(s,"20LotZeile"."Field 1") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 2") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 3") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 4") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 5") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 6") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 7") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 8") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 9") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 10") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 11") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 12") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 13") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 14") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 15") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 16") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 17") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 18") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 19") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+      IF EVALUATE(s,"20LotZeile"."Field 20") THEN
+        "20LotZeile"."Qty. per Lot Colour" := "20LotZeile"."Qty. per Lot Colour"+s;
+
+      "20LotZeile"."Sales Amount (Colour,Base)" := "20LotZeile"."Qty. per Lot Colour" * "20LotZeile"."Unit Price";
+      "20LotZeile"."Total Quantity (Colour,Base)" := "20LotZeile"."Qty. per Lot Colour" * "20LotZeile"."Packing Units";
+      "20LotZeile"."Sales Amount (Colour,Base)" := "20LotZeile"."Sales Amount (Colour,Base)" * "20LotZeile"."Packing Units";
+      "20LotZeile"."Sales Amount (Colour,Base)" := "20LotZeile"."Unit Cost" * "20LotZeile"."Qty. per Lot Colour"
+        * "20LotZeile"."Packing Units";
+    END;
+
+    PROCEDURE FillSizes@1(VAR BundleLine_PT@1119402000 : Record 5138700);
+    VAR
+      SizesAssi_LT@1119402001 : Record 5079208;
+      Counter_L@1119402002 : Integer;
+      SizeTab_L@1119402003 : ARRAY [20] OF Code[10];
+    BEGIN
+      WITH BundleLine_PT DO BEGIN
+        SizesAssi_LT.SETCURRENTKEY("Size Run",Sequence,Size);
+        SizesAssi_LT.SETRANGE(SizesAssi_LT."Size Run","Size Run");
+        Counter_L := 1;
+        IF SizesAssi_LT.FIND('-') THEN
+          REPEAT
+            SizeTab_L[Counter_L] := SizesAssi_LT.Size;
+            Counter_L := Counter_L + 1;
+          UNTIL SizesAssi_LT.NEXT = 0;
+
+        "Lot Code" := '';
+        "Field 1" := SizeTab_L[1];
+        "Field 2" := SizeTab_L[2];
+        "Field 3" := SizeTab_L[3];
+        "Field 4" := SizeTab_L[4];
+        "Field 5" := SizeTab_L[5];
+        "Field 6" := SizeTab_L[6];
+        "Field 7" := SizeTab_L[7];
+        "Field 8" := SizeTab_L[8];
+        "Field 9" := SizeTab_L[9];
+        "Field 10" := SizeTab_L[10];
+        "Field 11" := SizeTab_L[11];
+        "Field 12" := SizeTab_L[12];
+        "Field 13" := SizeTab_L[13];
+        "Field 14" := SizeTab_L[14];
+        "Field 15" := SizeTab_L[15];
+        "Field 16" := SizeTab_L[16];
+        "Field 17" := SizeTab_L[17];
+        "Field 18" := SizeTab_L[18];
+        "Field 19" := SizeTab_L[19];
+        "Field 20" := SizeTab_L[20];
+      END;
+    END;
+
+    PROCEDURE CreateBOM@1119402000(Bundle_PT@1119402000 : Record 5138700);
+    VAR
+      SizeRuns_LT@1119402014 : Record 5079205;
+      SizeRunsAssi_LT@1119402013 : Record 5079206;
+      SizesAssi_LT@1119402016 : Record 5079208;
+      BundleColour_LT@1119402001 : Record 5138700;
+      BundleColourRef_L@1119402006 : RecordRef;
+      BundleColourFieldRef_L@1119402008 : FieldRef;
+      BundleSize_LT@1119402005 : Record 5138700;
+      BundleSizeRef_L@1119402007 : RecordRef;
+      BundleSizeFieldRef_L@1119402009 : FieldRef;
+      BOM_LT@1119402002 : Record 90;
+      Item_LT@1119402003 : Record 27;
+      ItemVar_LT@1119402004 : Record 5401;
+      Qty_L@1119402010 : Decimal;
+      i@1119402011 : Integer;
+      Size_L@1119402012 : Code[10];
+      LineNo_L@1119402015 : Integer;
+    BEGIN
+      TESTFIELD(Status,Status::Open);
+
+      BOM_LT.RESET;
+      BOM_LT.SETRANGE(BOM_LT."Parent Item No.",Bundle_PT."Bundle No.");
+      BOM_LT.DELETEALL(TRUE);
+
+      BundleColour_LT.RESET;
+      BundleColour_LT.SETRANGE(BundleColour_LT."Bundle No.",Bundle_PT."Bundle No.");
+      BundleColour_LT.SETRANGE(BundleColour_LT."Line Type",BundleColour_LT."Line Type"::Colour);
+      BundleColour_LT.SETFILTER(BundleColour_LT."Item No.",'<>%1','');
+      IF BundleColour_LT.FIND('-') THEN REPEAT
+        BundleSize_LT.GET(BundleColour_LT."Bundle No.",BundleColour_LT."Item No.",BundleColour_LT."Line No."-1);
+        BundleColourRef_L.GETTABLE(BundleColour_LT);
+        FOR i := Bundle_PT.FIELDNO(Bundle_PT."Field 1") TO Bundle_PT.FIELDNO(Bundle_PT."Field 20") DO BEGIN
+          BundleColourFieldRef_L := BundleColourRef_L.FIELD(i);
+          IF NOT EVALUATE(Qty_L,FORMAT(BundleColourFieldRef_L.VALUE)) THEN
+            Qty_L := 0;
+          IF Qty_L <> 0 THEN BEGIN
+            Size_L := '';
+            BundleSizeRef_L.GETTABLE(BundleSize_LT);
+            BundleSizeFieldRef_L := BundleSizeRef_L.FIELD(i);
+            Size_L := FORMAT(BundleSizeFieldRef_L.VALUE);
+            SizeRunsAssi_LT.GET(BundleColour_LT."Size Run",BundleColour_LT."Item No.");
+            SizeRuns_LT.GET(BundleColour_LT."Size Run");
+            SizesAssi_LT.GET(BundleColour_LT."Size Run",Size_L);
+            ItemVar_LT.RESET;
+            ItemVar_LT.SETCURRENTKEY(ItemVar_LT."Item No.",ItemVar_LT."Size Run",ItemVar_LT.Size,ItemVar_LT.Colour);
+            ItemVar_LT.SETRANGE(ItemVar_LT."Item No.",BundleColour_LT."Item No.");
+            ItemVar_LT.SETRANGE(ItemVar_LT.Colour,BundleColour_LT.Colour);
+            ItemVar_LT.SETRANGE(ItemVar_LT."Size Run",BundleColour_LT."Size Run");
+            ItemVar_LT.SETRANGE(ItemVar_LT.Size,Size_L);
+            ItemVar_LT.FINDFIRST;
+            Item_LT.GET(BundleColour_LT."Item No.");
+            BOM_LT.RESET;
+            BOM_LT.INIT;
+            BOM_LT."Parent Item No." := Bundle_PT."Bundle No.";
+            LineNo_L := LineNo_L + 1000;
+            BOM_LT."Line No." := LineNo_L;
+            BOM_LT.Type := BOM_LT.Type::Item;
+            BOM_LT."No." := BundleColour_LT."Item No.";
+            BOM_LT.Description := Item_LT.Description;
+            BOM_LT."Unit of Measure Code" := Item_LT."Purch. Unit of Measure";
+            BOM_LT."Quantity per" := Qty_L;
+            BOM_LT."Variant Code" := ItemVar_LT.Code;
+            BOM_LT."Comp. Colour" := BundleColour_LT.Colour;
+            BOM_LT."Comp. Size Run" := BundleColour_LT."Size Run";
+            BOM_LT."Comp. Size" := Size_L;
+            BOM_LT.INSERT;
+          END;
+        END;
+        BundleColour_LT.Status := BundleColour_LT.Status::Released;
+        BundleColour_LT.MODIFY;
+        BundleSize_LT.Status := BundleSize_LT.Status::Released;
+        BundleSize_LT.MODIFY;
+      UNTIL BundleColour_LT.NEXT = 0;
+    END;
+
+    PROCEDURE DeleteBOM@1119402001(Bundle_PT@1119402000 : Record 5138700);
+    VAR
+      BOM_LT@1119402002 : Record 90;
+      Bundle_LT@1119402001 : Record 5138700;
+    BEGIN
+      TESTFIELD(Status,Status::Released);
+
+      BOM_LT.RESET;
+      BOM_LT.SETRANGE(BOM_LT."Parent Item No.",Bundle_PT."Bundle No.");
+      BOM_LT.DELETEALL(TRUE);
+
+      Bundle_LT.SETRANGE(Bundle_LT."Bundle No.",Bundle_PT."Bundle No.");
+      Bundle_PT.MODIFYALL(Bundle_PT.Status,Bundle_PT.Status::Open);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV USC 29.10.15 Copy + Paste - Fehler behoben
+    }
+    END.
+  }
+}
+

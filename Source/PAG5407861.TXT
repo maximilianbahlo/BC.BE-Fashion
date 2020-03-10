@@ -1,0 +1,63 @@
+﻿OBJECT Page 5407861 External Links
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Externe Verknüpfungen;
+               ENU=External Links];
+    SourceTable=Table5407840;
+    PopulateAllFields=Yes;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Type }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Path1 }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Path2 }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Path3 }
+
+    { 5079207;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079208;1;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 5079209;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna GVO 09.11.2018 - Anlage Objekt
+    }
+    END.
+  }
+}
+

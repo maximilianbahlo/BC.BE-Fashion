@@ -1,0 +1,109 @@
+﻿OBJECT Table 5053748 Receipt Order Line Check
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Location,POS,POS Process No.,Receipt No.;
+    OnInsert=VAR
+               POSFunctions_LC@1119402000 : Codeunit 5053261;
+             BEGIN
+             END;
+
+    OnModify=VAR
+               POSFunctions_LC@1119402000 : Codeunit 5053261;
+             BEGIN
+             END;
+
+    OnDelete=VAR
+               ReceiptRollTrans_LT@1117300000 : Record 5053373;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=Bon Orderzeilenkontrolle;
+               ENU=Receipt Order Line Check;
+               ESP=Control de Bon línea de pedido;
+               FRA=Bon de commande Ligne de commande;
+               ITA=Controllo Bon Linea Order;
+               DES=Bon Orderzeilenkontrolle;
+               DEA=Bon Orderzeilenkontrolle];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Number Order Lines  ;Integer       ;CaptionML=[DEU=Anzahl für Auftrag;
+                                                              ENU=Number Order Lines;
+                                                              ESP=Número de orden;
+                                                              FRA=Nombre d'ordre;
+                                                              ITA=Numero di ordine;
+                                                              DES=Anzahl für Auftrag;
+                                                              DEA=Anzahl für Auftrag] }
+    { 6   ;   ;Insert Date         ;Date          ;CaptionML=[DEU=Eingefügt am;
+                                                              ENU=Insert Date;
+                                                              ESP=Insertado en;
+                                                              FRA=Inséré le;
+                                                              ITA=Inserito il;
+                                                              DES=Eingefügt am;
+                                                              DEA=Eingefügt am] }
+    { 7   ;   ;Closed              ;Boolean       ;CaptionML=[DEU=Geschlossen;
+                                                              ENU=Closed;
+                                                              ESP=Cerrado;
+                                                              FRA=Fermé;
+                                                              ITA=Chiuso;
+                                                              DES=Geschlossen;
+                                                              DEA=Geschlossen] }
+    { 8   ;   ;Closed at Date      ;Date          ;CaptionML=[DEU=Geschlossen am Datum;
+                                                              ENU=Closed at Date;
+                                                              ESP=Cerrado el día;
+                                                              FRA=Fermé le jour;
+                                                              ITA=Chiuso il Data;
+                                                              DES=Geschlossen am Datum;
+                                                              DEA=Geschlossen am Datum] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Receipt No.;Clustered=Yes }
+    {    ;Closed,Insert Date                       }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

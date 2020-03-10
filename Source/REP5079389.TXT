@@ -1,0 +1,115 @@
+﻿OBJECT Report 5079389 Copy Keep in Stock Quantity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kopiere Sollmengen;
+               ENU=Copy Keep in Stock Quantity];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 8129;    ;DataItem;                    ;
+               DataItemTable=Table27;
+               OnPreDataItem=BEGIN
+                               IF LocationFilter_G = '' THEN BEGIN
+                                 IF NOT CONFIRM(Text001) THEN
+                                   ERROR(Text002);
+                               END;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  CreateInventoryMatrix_LC@1140000 : Codeunit 5079330;
+                                BEGIN
+                                  CLEAR(CreateInventoryMatrix_LC);
+                                  CreateInventoryMatrix_LC.CopyKeepInStockQty(InventoryMatrixRecTmp_GTT,InventoryMatrixTmp_GTT,Item,IgnoreColours_P,
+                                                                              DeleteExistingKeepInStockQty_G,LocationFilter_G);
+
+
+                                  CurrReport.BREAK;
+                                END;
+
+               ReqFilterFields=No.,Item Category Code,Field70060,Brand }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1140012;2;Field     ;
+                  CaptionML=[DEU=Von Lagerortfilter;
+                             ENU=From Locationfilter];
+                  SourceExpr=LocationFilter_G;
+                  OnLookup=VAR
+                             Location_LT@1140000 : Record 14;
+                           BEGIN
+                             LocationFilter_G := '';
+                             Location_LT.RESET;
+                             IF PAGE.RUNMODAL(0,Location_LT) = ACTION::LookupOK THEN BEGIN
+                               LocationFilter_G := Location_LT.Code;
+                             END;
+                           END;
+                            }
+
+      { 1140000;2;Field     ;
+                  CaptionML=[DEU=Farben ignorieren;
+                             ENU=Ignore Colours];
+                  SourceExpr=IgnoreColours_P }
+
+      { 1140002;2;Field     ;
+                  CaptionML=[DEU=Für Artikelauswahl bestehende Sollmengen zuvor löschen;
+                             ENU=For itemselection delete keep in stock quantities at beginning.];
+                  SourceExpr=DeleteExistingKeepInStockQty_G }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      IgnoreColours_P@1140000 : Boolean;
+      InventoryMatrixRecTmp_GTT@1140002 : TEMPORARY Record 5079315;
+      InventoryMatrixTmp_GTT@1140001 : TEMPORARY Record 5079315;
+      DeleteExistingKeepInStockQty_G@1140004 : Boolean;
+      LocationFilter_G@1140008 : Code[50];
+      Text001@1140009 : TextConst 'DEU=Wollen Sie wirklich ohne Lagerortfilter kopieren?;ENU=Do you really want to copy without Location Filter?';
+      Text002@1140010 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+
+    PROCEDURE SetMatrix@1140000(VAR InventoryMatrixRec_PT@1140001 : Record 5079315;VAR InventoryMatrix_PT@1140000 : Record 5079315);
+    BEGIN
+      InventoryMatrixRecTmp_GTT := InventoryMatrixRec_PT;
+      InventoryMatrix_PT.RESET;
+      IF InventoryMatrix_PT.FIND('-') THEN BEGIN
+        REPEAT
+          InventoryMatrixTmp_GTT.INIT;
+          InventoryMatrixTmp_GTT.TRANSFERFIELDS(InventoryMatrix_PT);
+          InventoryMatrixTmp_GTT.INSERT;
+        UNTIL InventoryMatrix_PT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

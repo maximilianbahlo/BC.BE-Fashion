@@ -1180,7 +1180,7 @@
     BEGIN
       PmtLine2.GET("Journal Template Name","Journal Batch Name","Journal Line No.","Line No.");
       PmtLine2.SETRECFILTER;
-      PAGE.RUNMODAL(PAGE::Page5157908,PmtLine2);
+      PAGE.RUNMODAL(PAGE::"OPP Payment Proposal Line",PmtLine2);
       ResetPmtLine;
       PmtLine2.RESET;
     END;

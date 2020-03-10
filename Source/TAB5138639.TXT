@@ -1,0 +1,425 @@
+﻿OBJECT Table 5138639 Planning Layout Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planung Layoutvorlage;
+               ENU=Planning Layout Template];
+    LookupPageID=Page5138637;
+    DrillDownPageID=Page5138637;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 12010;  ;Plan Sales Amount   ;Boolean       ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Plan VK Umsatz;
+                                                              ENU=Plan Sales Amount];
+                                                   Description=Planwerte }
+    { 12011;  ;Plan Sal. Am. Difference %;Boolean ;CaptionML=[DEU=Plan VK Umsatz Entw. %;
+                                                              ENU=Plan Sal. Am. Difference %];
+                                                   Description=Planwerte }
+    { 12012;  ;Plan Sal. Am. incl. Discount;Boolean;
+                                                   CaptionML=[DEU=Plan VK Umsatz mit Rabatt;
+                                                              ENU=Plan Sal. Am. incl. Discount];
+                                                   Description=Planwerte }
+    { 12013;  ;Plan Sales Percentage;Boolean      ;CaptionML=[DEU=Plan VK Umsatz %-Anteil;
+                                                              ENU=Plan Sales Percentage];
+                                                   Description=Planwerte, BEDAV ASH 160107 }
+    { 12020;  ;Plan Sales Discount ;Boolean       ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Plan VK Rabatt;
+                                                              ENU=Plan Sales Discount];
+                                                   Description=Planwerte }
+    { 12021;  ;Plan Sales Discount %;Boolean      ;CaptionML=[DEU=Plan VK Rabatt %;
+                                                              ENU=Plan Sales Discount %];
+                                                   Description=Planwerte }
+    { 12030;  ;Plan Sales Init. Inv.;Boolean      ;CaptionML=[DEU=Plan VK Anfangsbestand;
+                                                              ENU=Plan Sales Init. Inv.];
+                                                   Description=Planwerte }
+    { 12031;  ;Plan Sales Closing Inv.;Boolean    ;CaptionML=[DEU=Plan VK Endbestand;
+                                                              ENU=Plan Sales Closing Inv.];
+                                                   Description=Planwerte }
+    { 12032;  ;Plan Sales Inv. Change;Boolean     ;CaptionML=[DEU=Plan VK Lageränderung;
+                                                              ENU=Plan Sales Inv. Change];
+                                                   Description=Planwerte }
+    { 12040;  ;Plan Gross Sales Pr. Reduction;Boolean;
+                                                   CaptionML=[DEU=Plan VK Abschrift;
+                                                              ENU=Plan Gross Sales Pr. Reduction];
+                                                   Description=Planwerte }
+    { 12041;  ;Plan Gross Sales Pr. Red. %;Boolean;CaptionML=DEU=Plan VK Abschrift %;
+                                                   Description=Planwerte }
+    { 12050;  ;Plan Sales Am. Purchase;Boolean    ;CaptionML=[DEU=Plan VK WE (Limit);
+                                                              ENU=Plan Sales Am. Purchase];
+                                                   Description=Planwerte }
+    { 12060;  ;Plan Sales Avg. Inv.;Boolean       ;CaptionML=[DEU=Plan VK DS-Bestand;
+                                                              ENU=Plan Sales Avg. Inv.];
+                                                   Description=Planwerte }
+    { 12110;  ;Plan Qty. Sale      ;Boolean       ;CaptionML=[DEU=Plan Menge Umsatz;
+                                                              ENU=Plan Qty. Sale];
+                                                   Description=Planwerte }
+    { 12111;  ;Plan Qty. Sale Diff. %;Boolean     ;CaptionML=[DEU=Plan Menge Umsatz Entw. %;
+                                                              ENU=Plan Qty. Sale Diff. %];
+                                                   Description=Planwerte }
+    { 12130;  ;Plan Qty. Init. Inv.;Boolean       ;CaptionML=[DEU=Plan Menge Anfangsbestand;
+                                                              ENU=Plan Qty. Init. Inv.];
+                                                   Description=Planwerte }
+    { 12131;  ;Plan Qty. Closing Inv.;Boolean     ;CaptionML=[DEU=Plan Menge Endbestand;
+                                                              ENU=Plan Qty. Closing Inv.];
+                                                   Description=Planwerte }
+    { 12132;  ;Plan Qty. Inv. Change;Boolean      ;CaptionML=[DEU=Plan Menge Lageränderung;
+                                                              ENU=Plan Qty. Inv. Change];
+                                                   Description=Planwerte }
+    { 12133;  ;Plan Qty. Closing Inv. %;Boolean   ;CaptionML=[DEU=Plan Menge Endbestand %;
+                                                              ENU=Plan Qty. Closing Inv. %];
+                                                   Description=Planwerte }
+    { 12150;  ;Plan Qty. Purchase  ;Boolean       ;CaptionML=[DEU=Plan Menge WE (Limit);
+                                                              ENU=Plan Qty. Purchase];
+                                                   Description=Planwerte }
+    { 12160;  ;Plan Qty. Avg. Inv. ;Boolean       ;CaptionML=[DEU=Plan Menge DS-Bestand;
+                                                              ENU=Plan Qty. Avg. Inv.];
+                                                   Description=Planwerte }
+    { 12210;  ;Plan Cost of Sales  ;Boolean       ;CaptionML=[DEU=Plan EK Umsatz;
+                                                              ENU=Plan Cost of Sales];
+                                                   Description=Planwerte }
+    { 12211;  ;Plan Cost of Sales %;Boolean       ;CaptionML=[DEU=Plan EK Umsatz Entw. %;
+                                                              ENU=Plan Cost of Sales %];
+                                                   Description=Planwerte }
+    { 12230;  ;Plan Cost Init. Inv.;Boolean       ;CaptionML=[DEU=Plan EK Anfangsbestand;
+                                                              ENU=Plan Cost Init. Inv.];
+                                                   Description=Planwerte }
+    { 12231;  ;Plan Cost Closing Inv.;Boolean     ;CaptionML=[DEU=Plan EK Endbestand;
+                                                              ENU=Plan Cost Closing Inv.];
+                                                   Description=Planwerte }
+    { 12232;  ;Plan Cost Inv. Change;Boolean      ;CaptionML=[DEU=Plan EK Lageränderung;
+                                                              ENU=Plan Cost Inv. Change];
+                                                   Description=Planwerte }
+    { 12250;  ;Plan Cost Am. Purchase;Boolean     ;CaptionML=[DEU=Plan EK WE (Limit);
+                                                              ENU=Plan Cost Val. Purchase];
+                                                   Description=Planwerte }
+    { 12251;  ;Plan Cost Am. Purch. 1-5;Boolean   ;CaptionML=[DEU=Plan EK WE (Limit) Orderarten;
+                                                              ENU=Plan Cost Am. Purch. 1-5];
+                                                   Description=Planwerte Layout - 5 separate Spalten für Limitaufteilung }
+    { 12260;  ;Plan Cost Avg. Inv. ;Boolean       ;CaptionML=[DEU=Plan EK DS-Bestand;
+                                                              ENU=Plan Cost Avg. Inv.];
+                                                   Description=Planwerte }
+    { 12310;  ;Plan S.Price Sales  ;Boolean       ;CaptionML=[DEU=Plan d.VKP Umsatz;
+                                                              ENU=Plan S.Price Sales];
+                                                   Description=Planwerte }
+    { 12320;  ;Plan S.Price incl. Discount;Boolean;CaptionML=[DEU=Plan d.VKP Umsatz mit Rabatt;
+                                                              ENU=Plan S.Price incl. Discount];
+                                                   Description=Planwerte }
+    { 12330;  ;Plan S.Price Purchase;Boolean      ;CaptionML=[DEU=Plan d.VKP WE (Limit);
+                                                              ENU=Plan S.Price Purchase];
+                                                   Description=Planwerte }
+    { 12340;  ;Plan S.Price Init. Inv.;Boolean    ;CaptionML=[DEU=Plan d.VKP Anfangsbestand;
+                                                              ENU=Plan S.Price Init. Inv.];
+                                                   Description=Planwerte }
+    { 12350;  ;Plan S.Price Closing Inv.;Boolean  ;CaptionML=[DEU=Plan d.VKP Endbestand;
+                                                              ENU=Plan S.Price Closing Inv.];
+                                                   Description=Planwerte }
+    { 12410;  ;Plan P.Price Sales  ;Boolean       ;CaptionML=[DEU=Plan d.EKP Umsatz;
+                                                              ENU=Plan P.Price Sales];
+                                                   Description=Planwerte }
+    { 12430;  ;Plan P.Price Purchase;Boolean      ;CaptionML=[DEU=Plan d.EKP WE (Limit);
+                                                              ENU=Plan P.Price Purchase];
+                                                   Description=Planwerte }
+    { 12440;  ;Plan P.Price Init. Inv.;Boolean    ;CaptionML=[DEU=Plan d.EKP Anfangsbestand;
+                                                              ENU=Plan P.Price Init. Inv.];
+                                                   Description=Planwerte }
+    { 12450;  ;Plan P.Price Closing Inv.;Boolean  ;CaptionML=[DEU=Plan d.EKP Endbestand;
+                                                              ENU=Plan P.Price Closing Inv.];
+                                                   Description=Planwerte }
+    { 12510;  ;Plan Inv. Turnover  ;Boolean       ;CaptionML=[DEU=Plan LUG;
+                                                              ENU=Plan Inv. Turnover];
+                                                   Description=Planwerte }
+    { 12520;  ;Plan Calc. Sales %  ;Boolean       ;CaptionML=[DEU=Plan Sp% Umsatz;
+                                                              ENU=Plan Calc. Sales %];
+                                                   Description=Planwerte }
+    { 12530;  ;Plan Calc. Sales incl. Disc. %;Boolean;
+                                                   CaptionML=[DEU=Plan Sp% Umsatz mit Rabatt;
+                                                              ENU=Plan Calc. Sales incl. Disc. %];
+                                                   Description=Planwerte }
+    { 12540;  ;Plan Calc. Purchase %;Boolean      ;CaptionML=[DEU=Plan Sp% WE (Limit);
+                                                              ENU=Plan Calc. Purchase %];
+                                                   Description=Planwerte }
+    { 12550;  ;Plan Calc. Init. Inv. %;Boolean    ;CaptionML=[DEU=Plan Sp% Anfangsbestand;
+                                                              ENU=Plan Calc. Init. Inv. %];
+                                                   Description=Planwerte }
+    { 12560;  ;Plan Calc. Closing Inv. %;Boolean  ;CaptionML=[DEU=Plan Sp% Endbestand;
+                                                              ENU=Plan Calc. Closing Inv. %];
+                                                   Description=Planwerte }
+    { 13010;  ;Ref. Sales Amount   ;Boolean       ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Vgl. VK Umsatz;
+                                                              ENU=Ref. Sales Amount];
+                                                   Description=Vergleichswerte }
+    { 13012;  ;Ref. Sal. Am. incl. Discount;Boolean;
+                                                   CaptionML=[DEU=Vgl. VK Umsatz mit Rabatt;
+                                                              ENU=Ref. Sal. Am. incl. Discount];
+                                                   Description=Vergleichswerte }
+    { 13013;  ;Ref. Sales Percentage;Boolean      ;CaptionML=[DEU=Vgl. VK Umsatz %-Anteil;
+                                                              ENU=Ref. Sales Percentage];
+                                                   Description=Vergleichswerte, BEDAV ASH 160107 }
+    { 13020;  ;Ref. Sales Discount ;Boolean       ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Vgl. VK Rabatt;
+                                                              ENU=Ref. Sales Discount];
+                                                   Description=Vergleichswerte }
+    { 13021;  ;Ref. Sales Discount %;Boolean      ;CaptionML=[DEU=Vgl. VK Rabatt %;
+                                                              ENU=Ref. Sales Discount %];
+                                                   Description=Vergleichswerte }
+    { 13030;  ;Ref. Sales Init. Inv.;Boolean      ;CaptionML=[DEU=Vgl. VK Anfangsbestand;
+                                                              ENU=Ref. Sales Init. Inv.];
+                                                   Description=Vergleichswerte }
+    { 13031;  ;Ref. Sales Closing Inv.;Boolean    ;CaptionML=[DEU=Vgl. VK Endbestand;
+                                                              ENU=Ref. Sales Closing Inv.];
+                                                   Description=Vergleichswerte }
+    { 13032;  ;Ref. Sales Inv. Change;Boolean     ;CaptionML=[DEU=Vgl. VK Lageränderung;
+                                                              ENU=Ref. Sales Inv. Change];
+                                                   Description=Vergleichswerte }
+    { 13040;  ;Ref. Gross Sales Pr. Reduction;Boolean;
+                                                   CaptionML=[DEU=Vgl. VK Abschrift;
+                                                              ENU=Ref. Gross Sales Pr. Reduction];
+                                                   Description=Vergleichswerte }
+    { 13041;  ;Ref. Gross Sales Pr. Red. %;Boolean;CaptionML=[DEU=Vgl. VK Abschrift %;
+                                                              ENU=Ref. Gross Sales Pr. Red. %];
+                                                   Description=Vergleichswerte }
+    { 13050;  ;Ref. Sales Am. Purchase;Boolean    ;CaptionML=[DEU=Vgl. VK WE (Limit);
+                                                              ENU=Ref. Sales Am. Purchase];
+                                                   Description=Vergleichswerte }
+    { 13060;  ;Ref. Sales Avg. Inv.;Boolean       ;CaptionML=[DEU=Vgl. VK DS-Bestand;
+                                                              ENU=Ref. Sales Avg. Inv.];
+                                                   Description=Vergleichswerte }
+    { 13110;  ;Ref. Qty. Sale      ;Boolean       ;CaptionML=[DEU=Vgl. Menge Umsatz;
+                                                              ENU=Ref. Qty. Sale];
+                                                   Description=Vergleichswerte }
+    { 13130;  ;Ref. Qty. Init. Inv.;Boolean       ;CaptionML=[DEU=Vgl. Menge Anfangsbestand;
+                                                              ENU=Ref. Qty. Init. Inv.];
+                                                   Description=Vergleichswerte }
+    { 13131;  ;Ref. Qty. Closing Inv.;Boolean     ;CaptionML=[DEU=Vgl. Menge Endbestand;
+                                                              ENU=Ref. Qty. Closing Inv.];
+                                                   Description=Vergleichswerte }
+    { 13132;  ;Ref. Qty. Inv. Change;Boolean      ;CaptionML=[DEU=Vgl. Menge Lageränderung;
+                                                              ENU=Ref. Qty. Inv. Change];
+                                                   Description=Vergleichswerte }
+    { 13133;  ;Ref. Qty. Closing Inv. %;Boolean   ;CaptionML=[DEU=Vgl. Menge Endbestand %;
+                                                              ENU=Ref. Qty. Closing Inv. %];
+                                                   Description=Vergleichswerte }
+    { 13150;  ;Ref. Qty. Purchase  ;Boolean       ;CaptionML=[DEU=Vgl. Menge WE (Limit);
+                                                              ENU=Ref. Qty. Purchase];
+                                                   Description=Vergleichswerte }
+    { 13160;  ;Ref. Qty. Avg. Inv. ;Boolean       ;CaptionML=[DEU=Vgl. Menge DS-Bestand;
+                                                              ENU=Ref. Qty. Avg. Inv.];
+                                                   Description=Vergleichswerte }
+    { 13210;  ;Ref. Cost of Sales  ;Boolean       ;CaptionML=[DEU=Vgl. EK Umsatz;
+                                                              ENU=Ref. Cost of Sales];
+                                                   Description=Vergleichswerte }
+    { 13230;  ;Ref. Cost Init. Inv.;Boolean       ;CaptionML=[DEU=Vgl. EK Anfangsbestand;
+                                                              ENU=Ref. Cost Init. Inv.];
+                                                   Description=Vergleichswerte }
+    { 13231;  ;Ref. Cost Closing Inv.;Boolean     ;CaptionML=[DEU=Vgl. EK Endbestand;
+                                                              ENU=Ref. Cost Closing Inv.];
+                                                   Description=Vergleichswerte }
+    { 13232;  ;Ref. Cost Inv. Change;Boolean      ;CaptionML=[DEU=Vgl. EK Lageränderung;
+                                                              ENU=Ref. Cost Inv. Change];
+                                                   Description=Vergleichswerte }
+    { 13250;  ;Ref. Cost Val. Purchase;Boolean    ;CaptionML=[DEU=Vgl. EK WE (Limit);
+                                                              ENU=Ref. Cost Val. Purchase];
+                                                   Description=Vergleichswerte }
+    { 13260;  ;Ref. Cost Avg. Inv. ;Boolean       ;CaptionML=[DEU=Vgl. EK DS-Bestand;
+                                                              ENU=Ref. Cost Avg. Inv.];
+                                                   Description=Vergleichswerte }
+    { 13310;  ;Ref. S.Price Sales  ;Boolean       ;CaptionML=[DEU=Vgl. d.VKP Umsatz;
+                                                              ENU=Ref. S.Price Sales];
+                                                   Description=Vergleichswerte }
+    { 13320;  ;Ref. S.Price incl. Discount;Boolean;CaptionML=[DEU=Vgl. d.VKP Umsatz mit Rabatt;
+                                                              ENU=Ref. S.Price incl. Discount];
+                                                   Description=Vergleichswerte }
+    { 13330;  ;Ref. S.Price Purchase;Boolean      ;CaptionML=[DEU=Vgl. d.VKP WE (Limit);
+                                                              ENU=Ref. S.Price Purchase];
+                                                   Description=Vergleichswerte }
+    { 13340;  ;Ref. S.Price Init. Inv.;Boolean    ;CaptionML=[DEU=Vgl. d.VKP Anfangsbestand;
+                                                              ENU=Ref. S.Price Init. Inv.];
+                                                   Description=Vergleichswerte }
+    { 13350;  ;Ref. S.Price Closing Inv.;Boolean  ;CaptionML=[DEU=Vgl. d.VKP Endbestand;
+                                                              ENU=Ref. S.Price Closing Inv.];
+                                                   Description=Vergleichswerte }
+    { 13410;  ;Ref. P.Price Sales  ;Boolean       ;CaptionML=[DEU=Vgl. d.EKP Umsatz;
+                                                              ENU=Ref. P.Price Sales];
+                                                   Description=Vergleichswerte }
+    { 13430;  ;Ref. P.Price Purchase;Boolean      ;CaptionML=[DEU=Vgl. d.EKP WE (Limit);
+                                                              ENU=Ref. P.Price Purchase];
+                                                   Description=Vergleichswerte }
+    { 13440;  ;Ref. P.Price Init. Inv.;Boolean    ;CaptionML=[DEU=Vgl. d.EKP Anfangsbestand;
+                                                              ENU=Ref. P.Price Init. Inv.];
+                                                   Description=Vergleichswerte }
+    { 13450;  ;Ref. P.Price Closing Inv.;Boolean  ;CaptionML=[DEU=Vgl. d.EKP Endbestand;
+                                                              ENU=Ref. P.Price Closing Inv.];
+                                                   Description=Vergleichswerte }
+    { 13510;  ;Ref. Inv. Turnover  ;Boolean       ;CaptionML=[DEU=Vgl. LUG;
+                                                              ENU=Ref. Inv. Turnover];
+                                                   Description=Vergleichswerte }
+    { 13520;  ;Ref. Calc. Sales %  ;Boolean       ;CaptionML=[DEU=Vgl. Sp% Umsatz;
+                                                              ENU=Ref. Calc. Sales %];
+                                                   Description=Vergleichswerte }
+    { 13530;  ;Ref. Calc. Sales incl. Disc. %;Boolean;
+                                                   CaptionML=[DEU=Vgl. Sp% Umsatz mit Rabatt;
+                                                              ENU=Ref. Calc. Sales incl. Disc. %];
+                                                   Description=Vergleichswerte }
+    { 13540;  ;Ref. Calc. Purchase %;Boolean      ;CaptionML=[DEU=Vgl. Sp% WE (Limit);
+                                                              ENU=Ref. Calc. Purchase %];
+                                                   Description=Vergleichswerte }
+    { 13550;  ;Ref. Calc. Init. Inv. %;Boolean    ;CaptionML=[DEU=Vgl. Sp% Anfangsbestand;
+                                                              ENU=Ref. Calc. Init. Inv. %];
+                                                   Description=Vergleichswerte }
+    { 13560;  ;Ref. Calc. Closing Inv. %;Boolean  ;CaptionML=[DEU=Vgl. Sp% Endbestand;
+                                                              ENU=Ref. Calc. Closing Inv. %];
+                                                   Description=Vergleichswerte }
+    { 13900;  ;Actual Sales Amount ;Boolean       ;CaptionML=[DEU=Ist VK Umsatz;
+                                                              ENU=Actual Sales Amount];
+                                                   Description=Istwerte }
+    { 13901;  ;Actual Sales Discount;Boolean      ;CaptionML=[DEU=Ist VK Rabatt;
+                                                              ENU=Actual Sales Discount];
+                                                   Description=Istwerte }
+    { 13902;  ;Actual Sales Init. Inv.;Boolean    ;CaptionML=[DEU=Ist VK Anfangsbestand;
+                                                              ENU=Actual Sales Init. Inv.];
+                                                   Description=Istwerte }
+    { 13903;  ;Actual Sales Closing Inv.;Boolean  ;CaptionML=[DEU=Ist VK Endbestand;
+                                                              ENU=Actual Sales Closing Inv.];
+                                                   Description=Istwerte }
+    { 13904;  ;Actual Gross Sales Pr. Red.;Boolean;CaptionML=[DEU=Ist VK Abschrift;
+                                                              ENU=Actual Gross Sales Pr. Red.];
+                                                   Description=Istwerte }
+    { 13905;  ;Actual Sales Am. Purchase;Boolean  ;CaptionML=[DEU=Ist VK WE (Limit);
+                                                              ENU=Actual Sales Am. Purchase];
+                                                   Description=Istwerte }
+    { 13906;  ;Actual Qty. Sale    ;Boolean       ;CaptionML=[DEU=Ist Menge Umsatz;
+                                                              ENU=Actual Qty. Sale];
+                                                   Description=Istwerte }
+    { 13907;  ;Actual Qty. Init. Inv.;Boolean     ;CaptionML=[DEU=Ist Menge Anfangsbestand;
+                                                              ENU=Actual Qty. Init. Inv.];
+                                                   Description=Istwerte }
+    { 13908;  ;Actual Qty. Closing Inv.;Boolean   ;CaptionML=[DEU=Ist EK Endbestand;
+                                                              ENU=Actual Qty. Closing Inv.];
+                                                   Description=Istwerte }
+    { 13909;  ;Actual Qty. Purchase;Boolean       ;CaptionML=[DEU=Ist EK WE (Limit);
+                                                              ENU=Actual Qty. Purchase];
+                                                   Description=Istwerte }
+    { 13910;  ;Actual Cost of Sales;Boolean       ;CaptionML=[DEU=Ist EK Umsatz;
+                                                              ENU=Actual Cost of Sales];
+                                                   Description=Istwerte }
+    { 13911;  ;Actual Cost Init. Inv.;Boolean     ;CaptionML=[DEU=Ist EK Anfangsbestand;
+                                                              ENU=Actual Cost Init. Inv.];
+                                                   Description=Istwerte }
+    { 13912;  ;Actual Cost Closing Inv.;Boolean   ;CaptionML=[DEU=Ist EK Endbestand;
+                                                              ENU=Actual Cost Closing Inv.];
+                                                   Description=Istwerte }
+    { 13913;  ;Actual Cost Am. Purchase;Boolean   ;CaptionML=[DEU=Ist EK WE (Limit);
+                                                              ENU=Actual Cost Am. Purchase];
+                                                   Description=Istwerte }
+    { 13914;  ;Actual Sales Amount Net.;Boolean   ;CaptionML=[DEU=Ist VK Umsatz netto;
+                                                              ENU=Actual Sales Amount];
+                                                   Description=Istwerte }
+    { 13999;  ;Free Sales Limit    ;Boolean       ;CaptionML=[DEU=Freies Limit VK;
+                                                              ENU=Free Sales Limit];
+                                                   Description=freies Limit }
+    { 14000;  ;Free Purchase Limit ;Boolean       ;CaptionML=[DEU=Freies Limit EK;
+                                                              ENU=Free Purchase Limit];
+                                                   Description=freies Limit }
+    { 14001;  ;Purch. Order Outst. Qty.;Boolean   ;CaptionML=[DEU=Ist Restordermenge;
+                                                              ENU=Purch. Order Outst. Qty.];
+                                                   Description=offene Bestellungen }
+    { 14002;  ;Purch. Order Outst. Amt.;Boolean   ;CaptionML=[DEU=Ist Restorderbetrag VK brutto;
+                                                              ENU=Purch. Order Outst. Amt.];
+                                                   Description=offene Bestellungen }
+    { 14003;  ;Purch. Order Outst. Amt. Net.;Boolean;
+                                                   CaptionML=[DEU=Ist Restorderbetrag EK netto;
+                                                              ENU=Purch. Order Outst. Amt. Net.];
+                                                   Description=offene Bestellungen }
+    { 14200;  ;Plan Target Sales Amount;Boolean   ;CaptionML=[DEU=Vorgabe VK Umsatz;
+                                                              ENU=Plan Target Sales Amount];
+                                                   Description=Planvorgabe }
+    { 14201;  ;Plan Target Sales Discount;Boolean ;CaptionML=[DEU=Vorgabe VK Rabatt;
+                                                              ENU=Plan Target Sales Discount];
+                                                   Description=Planvorgabe }
+    { 14202;  ;Plan Target Sales Init. Inv.;Boolean;
+                                                   CaptionML=[DEU=Vorgabe VK Anfangsbestand;
+                                                              ENU=Plan Target Sales Init. Inv.];
+                                                   Description=Planvorgabe }
+    { 14203;  ;Plan Target Sales Closing Inv.;Boolean;
+                                                   CaptionML=[DEU=Vorgabe VK Endbestand;
+                                                              ENU=Plan Target Sales Inv.];
+                                                   Description=Planvorgabe }
+    { 14204;  ;Plan Target G.S.P. Reduction;Boolean;
+                                                   CaptionML=[DEU=Vorgabe Abschrift;
+                                                              ENU=Plan Target G.S.P. Reduction];
+                                                   Description=Planvorgabe }
+    { 14205;  ;Plan Target Sal. Am. Purch.;Boolean;CaptionML=[DEU=Vorgabe VK WE (Limit);
+                                                              ENU=Plan Target Sal. Am. Purch.];
+                                                   Description=Planvorgabe }
+    { 14210;  ;Plan Target Qty. Sale;Boolean      ;CaptionML=[DEU=Vorgabe Menge Umsatz;
+                                                              ENU=Plan Target Qty. Turnover];
+                                                   Description=Planvorgabe }
+    { 14211;  ;Plan Target Qty. Init. Inv.;Boolean;CaptionML=[DEU=Vorgabe Menge Anfangsbestand;
+                                                              ENU=Plan Target Qty. Init. Inv.];
+                                                   Description=Planvorgabe }
+    { 14212;  ;Plan Target Qty. Closing Inv.;Boolean;
+                                                   CaptionML=[DEU=Vorgabe Menge Endbestand;
+                                                              ENU=Plan Target Qty. Closing Inv.];
+                                                   Description=Planvorgabe }
+    { 14213;  ;Plan Target Qty. Purchase;Boolean  ;CaptionML=[DEU=Vorgabe Menge WE (Limit);
+                                                              ENU=Plan Target Qty. Purchase];
+                                                   Description=Planvorgabe }
+    { 14220;  ;Plan Target Cost of Sales;Boolean  ;CaptionML=[DEU=Vorgabe EK Umsatz;
+                                                              ENU=Plan Target Cost of Sales];
+                                                   Description=Planvorgabe }
+    { 14221;  ;Plan Target Cost Init. Inv.;Boolean;CaptionML=[DEU=Vorgabe EK Anfangsbestand;
+                                                              ENU=Plan Target Cost Init. Inv.];
+                                                   Description=Planvorgabe }
+    { 14222;  ;Plan Target Cost Closing Inv.;Boolean;
+                                                   CaptionML=[DEU=Vorgabe EK Endbestand;
+                                                              ENU=Plan Target Cost Inv.];
+                                                   Description=Planvorgabe }
+    { 14223;  ;Plan Target Cost Am. Purch.;Boolean;CaptionML=[DEU=Vorgabe EK WE (Limit);
+                                                              ENU=Plan Target Cost Val. Purch.];
+                                                   Description=Planvorgabe }
+    { 14224;  ;Plan Target Sales Am. Net.;Boolean ;CaptionML=[DEU=Vorgabe VK Umsatz netto;
+                                                              ENU=Plan Target Sales Am. Net.];
+                                                   Description=Planvorgabe }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

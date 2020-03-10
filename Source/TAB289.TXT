@@ -4,7 +4,7 @@
   {
     Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00;
+    Version List=NAVW114.00,OPP365.14.00,FN11.01,SAL,WHS;
   }
   PROPERTIES
   {
@@ -25,7 +25,13 @@
 
     OnDelete=VAR
                PaymentMethodTranslation@1000 : Record 466;
+               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
+               RecRefToCheck_LTR@5079200 : RecordRef;
              BEGIN
+               // Fashion BEDAV THK 10.02.16...
+               RecRefToCheck_LTR.GETTABLE(Rec);
+               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+               // ...Fashion BEDAV THK 10.02.16
                PaymentMethodTranslation.SETRANGE("Payment Method Code",Code);
                PaymentMethodTranslation.DELETEALL;
              END;
@@ -125,8 +131,25 @@
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 5079200;;Is COD              ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT "Is COD" THEN
+                                                                  "COD Bank Account" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachnahme;
+                                                              ENU=COD];
+                                                   Description=FN WHS }
+    { 5079201;;COD Bank Account    ;Code20        ;TableRelation="Bank Account".No.;
+                                                   OnValidate=BEGIN
+                                                                IF "COD Bank Account" <> '' THEN
+                                                                  "Is COD" := TRUE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachnahme Bank;
+                                                              ENU=COD Bank Account];
+                                                   Description=FN SAL, beterna USC 13.03.2018 Code10 => Code20 }
     { 5157892;;OPP Default Payment Type Code;Code10;
-                                                   TableRelation=Table5157893 WHERE (Field41=CONST(No));
+                                                   TableRelation="OPP Payment Type Code" WHERE (Inactive=CONST(No));
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Vorgabe Zahlungsartencode;
                                                               ENU=Default Payment Type Code];
@@ -186,8 +209,8 @@
                                                    CaptionML=[DEU=Avis ab Posten;
                                                               ENU=Min. Pos. Payment Note];
                                                    Description=PMT }
-    { 5157905;;OPP Default Instruction Code;Code10;TableRelation=Table5157902.Field2 WHERE (Field1=CONST(1),
-                                                                                            Field6=FIELD(OPP Default Payment Type Code));
+    { 5157905;;OPP Default Instruction Code;Code10;TableRelation="OPP Payment Supp. Code".Code WHERE (Type=CONST(Instruction),
+                                                                                                      Payment Type Code=FIELD(OPP Default Payment Type Code));
                                                    CaptionML=[DEU=Vorgabe Weisungsschlüssel;
                                                               ENU=Default Instruction Code];
                                                    Description=PMT }
@@ -247,6 +270,12 @@
       PMT  01.11.08   OPplus Payment
                       - New Fields added
       -----------------------------------------------------
+
+      Fashion SAL,WHS
+
+      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
+      BEDAV FL 01.04.16 - Feld 5079201 "COD Bank Account"   --> Verwendung im Modul SAL --> Druck Paketetlabel mit Nachnahme
+      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
     }
     END.
   }

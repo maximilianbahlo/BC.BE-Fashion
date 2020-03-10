@@ -1,0 +1,35 @@
+﻿OBJECT Page 5053709 Backoffice Activity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5053746;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 72300;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 72301;1  ;Group     ;
+                Name=Allgemein;
+                GroupType=CueGroup }
+
+    { 72302;2  ;Field     ;
+                SourceExpr="Receipt Closing Backoffice";
+                DrillDownPageID=Receipt Closing Backoffice }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

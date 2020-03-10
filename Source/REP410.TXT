@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.00,NAVDACH14.00,FN7.00;
   }
   PROPERTIES
   {
@@ -52,7 +52,7 @@
 
                                   IF NOT IsReportInPreviewMode THEN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction);
+                                      ArchiveManagement.StorePurchDocument("Purchase Header",LogInteraction,FALSE);  // Fashion: last FALSE added
                                 END;
 
                ReqFilterFields=No.,Buy-from Vendor No.,No. Printed }

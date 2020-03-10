@@ -136,7 +136,7 @@
     { 1212;   ;Bank Clearing Standard;Text50      ;TableRelation="Bank Clearing Standard";
                                                    CaptionML=[DEU=Bank-Clearing-Standard;
                                                               ENU=Bank Clearing Standard] }
-    { 5157892;;OPP Payment Type Code;Code10       ;TableRelation=Table5157893;
+    { 5157892;;OPP Payment Type Code;Code10       ;TableRelation="OPP Payment Type Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zahlungsartencode;
                                                               ENU=Payment Type Code];
@@ -145,9 +145,9 @@
                                                    CaptionML=[DEU=Abw. Kontoinhaber;
                                                               ENU=Alt. Account Owner];
                                                    Description=PMT }
-    { 5157894;;OPP Mandate ID      ;Code35        ;TableRelation=Table5157913 WHERE (Field1=CONST(0),
-                                                                                     Field2=FIELD(Customer No.),
-                                                                                     Field4=FIELD(Code));
+    { 5157894;;OPP Mandate ID      ;Code35        ;TableRelation="OPP Bank Account Mandate" WHERE (Account Type=CONST(Customer),
+                                                                                                   Account No.=FIELD(Customer No.),
+                                                                                                   Code=FIELD(Code));
                                                    ValidateTableRelation=No;
                                                    DataClassification=CustomerContent;
                                                    CaptionML=[DEU=Mandatsreferenz;

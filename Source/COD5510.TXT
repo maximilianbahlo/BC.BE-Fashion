@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN6.02;
   }
   PROPERTIES
   {
@@ -214,7 +214,8 @@
         IF "Bin Code" <> '' THEN
           ItemJnlLine."Bin Code" := "Bin Code";
 
-        ItemJnlLine."Variant Code" := "Variant Code";
+        // ItemJnlLine."Variant Code" := "Variant Code";        Fashion PDM
+        ItemJnlLine.VALIDATE("Variant Code","Variant Code");  // Fashion PDM
         ItemJnlLine.VALIDATE("Order Line No.","Prod. Order Line No.");
         ItemJnlLine.VALIDATE("Prod. Order Comp. Line No.","Line No.");
 
@@ -503,6 +504,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

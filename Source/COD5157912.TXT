@@ -388,7 +388,7 @@
 
     PROCEDURE OpenAdviceSendingSetup@5157974(ListEmptyNotification@5157803 : Notification);
     BEGIN
-      PAGE.RUN(PAGE::Page5157892);
+      PAGE.RUN(PAGE::"OPP Payment Export Setup");
     END;
 
     LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157802();

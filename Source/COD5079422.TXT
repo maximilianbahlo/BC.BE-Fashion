@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5079422 Sales Invoice Header Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.02.19;
+    Time=18:38:32;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnBeforeModifySalesInvoiceHeader@5079201(VAR SalesInvoiceHeader_PT@5079200 : Record 112);
+    BEGIN
+      // Fashion BEDAV SF 29.03.16...
+      IF SalesInvoiceHeader_PT."To Print" THEN
+        SalesInvoiceHeader_PT.Printed := TRUE;
+      // ...Fashion BEDAV SF 29.03.16
+    END;
+
+    BEGIN
+    {
+      beterna CLI 27.02.19 Objekte erstellt, Code-ISolierung: FN-Code aus COD315 ausgelagert
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,58 @@
+﻿OBJECT Page 5079326 Commission Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Provisionszeilen;
+               ENU=Commission Lines];
+    SourceTable=Table5079325;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Commission Code";
+                Editable=FALSE }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Minimum Amount (Document)" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Maximum Line Discount %" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Commission %" }
+
+    { 5079208; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079207;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079206;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

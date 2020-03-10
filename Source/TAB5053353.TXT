@@ -1,0 +1,98 @@
+﻿OBJECT Table 5053353 POS Temp Lookup Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.04.18;
+    Time=10:25:40;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Ser. No." := GetNextSerNo();
+             END;
+
+  }
+  FIELDS
+  {
+    { 1   ;   ;Ser. No.            ;Integer        }
+    { 2   ;   ;Code 1              ;Code50         }
+    { 3   ;   ;Code 2              ;Code50         }
+    { 4   ;   ;Code 3              ;Code50         }
+    { 5   ;   ;Code 4              ;Code50         }
+    { 6   ;   ;Code 5              ;Code50         }
+    { 7   ;   ;Text 1              ;Text250        }
+    { 8   ;   ;Text 2              ;Text250        }
+    { 9   ;   ;Text 3              ;Text250        }
+    { 10  ;   ;Text 4              ;Text250        }
+    { 11  ;   ;Text 5              ;Text250        }
+    { 12  ;   ;Integer 1           ;Integer        }
+    { 13  ;   ;Integer 2           ;Integer        }
+    { 14  ;   ;Integer 3           ;Integer        }
+    { 15  ;   ;Integer 4           ;Integer        }
+    { 16  ;   ;Integer 5           ;Integer        }
+    { 17  ;   ;Decimal 1           ;Decimal        }
+    { 18  ;   ;Decimal 2           ;Decimal        }
+    { 19  ;   ;Decimal 3           ;Decimal        }
+    { 20  ;   ;Decimal 4           ;Decimal        }
+    { 21  ;   ;Decimal 5           ;Decimal        }
+    { 22  ;   ;Boolean 1           ;Boolean        }
+    { 23  ;   ;Boolean 2           ;Boolean        }
+    { 24  ;   ;Boolean 3           ;Boolean        }
+    { 25  ;   ;Boolean 4           ;Boolean        }
+    { 26  ;   ;Boolean 5           ;Boolean        }
+    { 27  ;   ;Date 1              ;Date           }
+    { 28  ;   ;Date 2              ;Date           }
+    { 29  ;   ;Date 3              ;Date           }
+    { 30  ;   ;Date 4              ;Date           }
+    { 31  ;   ;Date 5              ;Date           }
+    { 32  ;   ;Time 1              ;Time           }
+    { 33  ;   ;Time 2              ;Time           }
+    { 34  ;   ;Time 3              ;Time           }
+    { 35  ;   ;Time 4              ;Time           }
+    { 36  ;   ;Time 5              ;Time           }
+    { 37  ;   ;Blob 1              ;BLOB           }
+    { 38  ;   ;Blob 2              ;BLOB           }
+    { 39  ;   ;Blob 3              ;BLOB           }
+    { 40  ;   ;Blob 4              ;BLOB           }
+    { 41  ;   ;Blob 5              ;BLOB           }
+  }
+  KEYS
+  {
+    {    ;Ser. No.                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetNextSerNo@50001() NextSerNo_R : Integer;
+    VAR
+      TempLookupData_LT@50000 : Record 5053353;
+    BEGIN
+      NextSerNo_R := 1;
+      IF ISTEMPORARY THEN BEGIN
+        TempLookupData_LT := Rec;
+        TempLookupData_LT.COPYFILTERS(Rec);
+
+        RESET();
+        IF FINDLAST() THEN
+          NextSerNo_R := "Ser. No." + 1;
+
+        Rec := TempLookupData_LT;
+        Rec.COPYFILTERS(TempLookupData_LT);
+      END ELSE BEGIN
+        IF TempLookupData_LT.FINDLAST() THEN
+          NextSerNo_R := TempLookupData_LT."Ser. No." + 1;
+      END;
+    END;
+
+    BEGIN
+    {
+      TC100212
+    }
+    END.
+  }
+}
+

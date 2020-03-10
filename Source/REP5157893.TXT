@@ -294,7 +294,7 @@
                                   IF "OPP Payment Proposal Head"."Mandate ID" <> '' THEN BEGIN
                                     BankAccountMandate.GET("OPP Payment Proposal Head"."Mandate ID");
                                     RecRef.GETTABLE(BankAccountMandate);
-                                    URL_Mandate := OPPTriggerMgt.GenerateHyperlink(FORMAT(RecRef.RECORDID,0,10),PAGE::Page5157982);
+                                    URL_Mandate := OPPTriggerMgt.GenerateHyperlink(FORMAT(RecRef.RECORDID,0,10),PAGE::"OPP Bank Account Mandate");
                                   END;
                                 END;
                                  }

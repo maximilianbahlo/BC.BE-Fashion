@@ -1,0 +1,101 @@
+﻿OBJECT Page 5053560 Transfer Files List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=16:31:10;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Add-In Dateien Übersicht;
+               ENU=Add In Files List;
+               ESP=Complemento de archivos Descripción general;
+               FRA=Ajouter dans Fichiers Vue d'ensemble;
+               ITA=Add-in file Panoramica;
+               DES=Add-In Dateien Übersicht;
+               DEA=Add-In Dateien Übersicht];
+    InsertAllowed=No;
+    SourceTable=Table5053560;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1117300006;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300008;1 ;ActionGroup;
+                      Visible=FALSE }
+      { 1117300007;2 ;Action    ;
+                      Name=Update Add-in Files;
+                      CaptionML=[DEU=Add-In Dateien aktualisieren;
+                                 ENU=Update Add-in Files;
+                                 ESP=Complemento de archivos de actualización;
+                                 FRA=Add-in à jour des fichiers;
+                                 ITA=Add-in file di aggiornamento;
+                                 DES=Add-In Dateien aktualisieren;
+                                 DEA=Add-In Dateien aktualisieren];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=RefreshText;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSSetup_LC@1117300001 : Record 5053260;
+                                 TransferFilesManagement_LC@1117300000 : Codeunit 5053560;
+                                 Text001_L@5079200 : TextConst 'DEU=Aktualisierung abgeschlossen.;ENU=Update finished.;ESP=Actualización se ha completado.;FRA=Mise à jour terminée.;ITA=Aggiornamento è completo.;DES=Aktualisierung abgeschlossen.;DEA=Aktualisierung abgeschlossen.';
+                               BEGIN
+
+                                 POSSetup_LC.GET;
+                                 POSSetup_LC.TESTFIELD("Transfer Files Directory Path");
+                                 TransferFilesManagement_LC.SaveAddInDirectory(POSSetup_LC."Transfer Files Directory Path");
+                                 MESSAGE(Text001_L);
+                               END;
+                                }
+      { 50000   ;2   ;Action    ;
+                      Name=CopyToCompany;
+                      CaptionML=[DEU=In Mandanten kopieren;
+                                 ENU=Copy to company;
+                                 DES=In Mandanten kopieren;
+                                 DEA=In Mandanten kopieren];
+                      RunObject=Page 5053561;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Filename;
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Target Subfolder";
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Modification Date";
+                Editable=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="File Size";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      TC100279
+    }
+    END.
+  }
+}
+

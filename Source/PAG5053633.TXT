@@ -1,0 +1,159 @@
+﻿OBJECT Page 5053633 POS Lookup Cust. Ledg. Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.10.17;
+    Time=11:21:09;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitorenosten Auswahl;
+               ENU=Cust. Ledg. Entry Selection;
+               DES=Debitorenosten Auswahl;
+               DEA=Debitorenosten Auswahl];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table21;
+    PageType=List;
+    ShowFilter=No;
+    OnAfterGetRecord=BEGIN
+
+                       UpdateRemainingAmount();
+                       SetColor();
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 50002;1  ;Group     ;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 50001;2  ;Field     ;
+                Name=DocumentNoFilter;
+                CaptionML=[DEU=Belegnr.;
+                           ENU=Document No.;
+                           DES=Belegnr.;
+                           DEA=Belegnr.];
+                SourceExpr=DocumentNo_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 50000;2  ;Field     ;
+                Name=PostingDateFilter;
+                CaptionML=[DEU=Buchungsdatum;
+                           ENU=Posting Date;
+                           DES=Buchungsdatum;
+                           DEA=Buchungsdatum];
+                SourceExpr=PostingDate_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 50006;2  ;Field     ;
+                Name=DueDateFilter;
+                CaptionML=[DEU=Fälligkeitsdatum;
+                           ENU=Due Date;
+                           DES=Fälligkeitsdatum;
+                           DEA=Fälligkeitsdatum];
+                SourceExpr=DueDate_G;
+                OnValidate=BEGIN
+
+                             PerformFilter;
+                           END;
+                            }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Document No." }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Posting Date";
+                StyleExpr=StyleExpression_G }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Due Date";
+                StyleExpr=StyleExpression_G }
+
+    { 50005;2  ;Field     ;
+                CaptionML=[DEU=Restbetrag;
+                           ENU=Remaining Amount;
+                           DES=Restbetrag;
+                           DEA=Restbetrag];
+                SourceExpr=RemainingAmount_G }
+
+  }
+  CODE
+  {
+    VAR
+      DocumentNo_G@50000 : Code[20];
+      StyleExpression_G@50004 : Text;
+      PostingDate_G@50001 : Date;
+      DueDate_G@50003 : Date;
+      RemainingAmount_G@50002 : Decimal;
+
+    LOCAL PROCEDURE PerformFilter@1117300002();
+    BEGIN
+
+      SETRANGE("Document No.");
+      SETRANGE("Posting Date");
+      SETRANGE("Due Date");
+
+      IF DocumentNo_G <> '' THEN
+        SETFILTER("Document No.", '%1', STRSUBSTNO('@*%1*', DocumentNo_G));
+
+      IF PostingDate_G <> 0D THEN
+        SETRANGE("Posting Date", PostingDate_G);
+
+      IF DueDate_G <> 0D THEN
+        SETRANGE("Due Date", DueDate_G);
+
+      IF FINDSET THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE UpdateRemainingAmount@50000();
+    VAR
+      DetailedCustLedgEntry_LT@50000 : Record 379;
+    BEGIN
+
+      CLEAR(RemainingAmount_G);
+      DetailedCustLedgEntry_LT.SETRANGE("Cust. Ledger Entry No.", "Entry No.");
+      IF DetailedCustLedgEntry_LT.FINDSET() THEN BEGIN
+        REPEAT
+          RemainingAmount_G += DetailedCustLedgEntry_LT.Amount;
+        UNTIL DetailedCustLedgEntry_LT.NEXT() = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetColor@50001();
+    BEGIN
+
+      IF "Due Date" < TODAY THEN
+        StyleExpression_G := 'Unfavorable'
+      ELSE
+        CLEAR(StyleExpression_G);
+    END;
+
+    BEGIN
+    {
+
+      TC100086
+    }
+    END.
+  }
+}
+

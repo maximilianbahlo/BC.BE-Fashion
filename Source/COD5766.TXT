@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
-    Time=12:00:00;
-    Version List=NAVW19.00;
+    Date=21.05.19;
+    Time=10:00:23;
+    Version List=NAVW19.00,FN13.01;
   }
   PROPERTIES
   {
@@ -20,12 +20,20 @@
     VAR
       PostedWhseRcptHeader@1002 : Record 7318;
       WhseReceiptLine@1001 : Record 7317;
-      Text001@1003 : TextConst 'DEU=Anzahl der gebuchten Wareneingänge, die gedruckt wurden: 1.;ENU=Number of posted whse. receipts printed: 1.';
+      Text001@1003 : TextConst 'ENU=Number of posted whse. receipts printed: 1.';
 
     LOCAL PROCEDURE Code@1();
     VAR
       WhsePostReceipt@1000 : Codeunit 5760;
+      IsPosted@5079200 : Boolean;
     BEGIN
+      // beterna SKe 21.05.2019 FN Event ...
+      IsPosted := FALSE;
+      OnBeforeCode(WhseReceiptLine,IsPosted);
+      IF IsPosted THEN
+        EXIT;
+      // ... beterna SKe 21.05.2019
+
       WITH WhseReceiptLine DO BEGIN
         WhsePostReceipt.RUN(WhseReceiptLine);
         WhsePostReceipt.GetResultMessage;
@@ -39,6 +47,12 @@
 
         CLEAR(WhsePostReceipt);
       END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCode@5079200(VAR WhseReceiptLine@5079200 : Record 7317;VAR IsPosted_P@5079201 : Boolean);
+    BEGIN
+      // beterna SKe 21.05.2019 FN Event
     END;
 
     BEGIN

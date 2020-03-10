@@ -803,19 +803,19 @@
         IF "Account Type" = "Account Type"::Customer THEN BEGIN
           CustLedgEntry.GET("ID Applied-Entry");
           CustLedgEntry.SETRANGE("Entry No.","ID Applied-Entry");
-          PAGE.RUNMODAL(PAGE::Page5157865,CustLedgEntry);
+          PAGE.RUNMODAL(PAGE::"OPP Customer Entry Card",CustLedgEntry);
           CustLedgEntry.CALCFIELDS("OPP Entry Comment");
           "Entry Comment" := CustLedgEntry."OPP Entry Comment";
         END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
           VendLedgEntry.GET("ID Applied-Entry");
           VendLedgEntry.SETRANGE("Entry No.","ID Applied-Entry");
-          PAGE.RUNMODAL(PAGE::Page5157869,VendLedgEntry);
+          PAGE.RUNMODAL(PAGE::"OPP Vendor Entry Card",VendLedgEntry);
           VendLedgEntry.CALCFIELDS("OPP Entry Comment");
           "Entry Comment" := VendLedgEntry."OPP Entry Comment";
         END ELSE IF "Account Type" = "Account Type"::"G/L Account" THEN BEGIN
           GLEntry.GET("ID Applied-Entry");
           GLEntry.SETRANGE("Entry No.","ID Applied-Entry");
-          PAGE.RUNMODAL(PAGE::Page5157871,GLEntry);
+          PAGE.RUNMODAL(PAGE::"OPP G/L Entry Card",GLEntry);
           GLEntry.CALCFIELDS("OPP Entry Comment");
           "Entry Comment" := GLEntry."OPP Entry Comment";
         END;
@@ -875,7 +875,7 @@
 
     PROCEDURE OpenViewsandListsSetup@5157838(ListEmptyNotification@5157802 : Notification);
     BEGIN
-      PAGE.RUN(PAGE::Page5157880);
+      PAGE.RUN(PAGE::"OPP Views and Lists Setup");
     END;
 
     BEGIN

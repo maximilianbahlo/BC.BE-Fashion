@@ -84,8 +84,8 @@
                                  ENU=Mandate History];
                       ApplicationArea=#All;
                       RunObject=Page 5157983;
-                      RunPageView=SORTING(Field1,Field2);
-                      RunPageLink=Field1=FIELD(Mandate ID);
+                      RunPageView=SORTING(Mandate ID,Version No.);
+                      RunPageLink=Mandate ID=FIELD(Mandate ID);
                       Image=History }
       { 5157830 ;1   ;Action    ;
                       CaptionML=[DEU=Mandatsbenutzung;

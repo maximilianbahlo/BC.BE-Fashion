@@ -1,0 +1,110 @@
+﻿OBJECT Page 5053644 POS Supervisor Authentication
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.17;
+    Time=12:59:52;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Authentifizierung;
+               ENU=Authentication;
+               DES=Authentifizierung;
+               DEA=Authentifizierung];
+    PageType=Document;
+    ShowFilter=No;
+    ActionList=ACTIONS
+    {
+      { 50004   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50005   ;1   ;Action    ;
+                      Name=AcceptAuthentication;
+                      CaptionML=[DEU=Authentifizierung bestätigen;
+                                 ENU=Accept authentication;
+                                 DES=Authentifizierung bestätigen;
+                                 DEA=Authentifizierung bestätigen];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 Authenticated_G := TRUE;
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;   ;Container ;
+                ContainerType=ContentArea }
+
+    { 50003;1  ;Group     ;
+                GroupType=Group }
+
+    { 50001;2  ;Field     ;
+                Name=Supervisor;
+                CaptionML=[DEU=Supervisor;
+                           ENU=Supervisor;
+                           DES=Supervisor;
+                           DEA=Supervisor];
+                SourceExpr=Supervisor_G;
+                TableRelation="Salesperson/Cashier POS".Code }
+
+    { 50002;2  ;Field     ;
+                Name=Password;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Kennwort;
+                           ENU=Password;
+                           DES=Kennwort;
+                           DEA=Kennwort];
+                SourceExpr=Password_G }
+
+  }
+  CODE
+  {
+    VAR
+      Supervisor_G@50000 : Text;
+      Password_G@50001 : Text;
+      Authenticated_G@50002 : Boolean;
+
+    PROCEDURE SetSupervisor@50000(Value_P@50000 : Text);
+    BEGIN
+
+      Supervisor_G := Value_P;
+    END;
+
+    PROCEDURE GetSupervisor@50001() : Text;
+    BEGIN
+
+      EXIT(Supervisor_G);
+    END;
+
+    PROCEDURE SetPassword@50002(Value_P@50000 : Text);
+    BEGIN
+
+      Password_G := Value_P;
+    END;
+
+    PROCEDURE GetPassword@50003() : Text;
+    BEGIN
+
+      EXIT(Password_G);
+    END;
+
+    PROCEDURE IsAuthenticated@50005() : Boolean;
+    BEGIN
+
+      EXIT(Authenticated_G);
+    END;
+
+    BEGIN
+    {
+
+      TC100103
+    }
+    END.
+  }
+}
+

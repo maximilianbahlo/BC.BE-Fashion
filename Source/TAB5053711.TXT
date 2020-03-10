@@ -1,0 +1,103 @@
+﻿OBJECT Table 5053711 POS Publication Monitor
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=Yes;
+    CaptionML=[DEU=Veröffentlichungsmonitor;
+               ENU=Publication Monitor;
+               ESP=monitor de liberación;
+               FRA=moniteur de sortie;
+               ITA=Monitor di uscita;
+               DES=Veröffentlichungsmonitor;
+               DEA=Veröffentlichungsmonitor];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Connection          ;Text100       ;CaptionML=[DEU=Verbindung;
+                                                              ENU=Connection;
+                                                              ESP=conexión;
+                                                              FRA=lien;
+                                                              ITA=collegamento;
+                                                              DES=Verbindung;
+                                                              DEA=Verbindung] }
+    { 2   ;   ;Publication         ;Text100       ;TableRelation="POS Publication".Publication;
+                                                   CaptionML=[DEU=Veröffentlichung;
+                                                              ENU=Publication;
+                                                              ESP=liberación;
+                                                              FRA=libération;
+                                                              ITA=rilascio;
+                                                              DES=Veröffentlichung;
+                                                              DEA=Veröffentlichung] }
+    { 3   ;   ;Subscription        ;Text100       ;CaptionML=[DEU=Abonnement;
+                                                              ENU=Subscription;
+                                                              ESP=suscripción;
+                                                              FRA=abonnement;
+                                                              ITA=abbonamento;
+                                                              DES=Abonnement;
+                                                              DEA=Abonnement] }
+    { 4   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status;
+                                                              ESP=Estado;
+                                                              FRA=État;
+                                                              ITA=Stato;
+                                                              DES=Status;
+                                                              DEA=Status];
+                                                   OptionCaptionML=[DEU=Unbekannt,Fehler,Leistung kritisch,Läuft demnächst ab oder ist abgelaufen,Abonnement nicht initialisiert,Fehlgeschlagener Befehl,Wird nicht ausgeführt,Wird ausgeführt;
+                                                                    ENU=Unknown,Error,Performance critical,Expiring soon or expired,Subscription uninitialized,Failed command,Not running,Running;
+                                                                    ESP=Desconocido, error, rendimiento ejecuta críticos a punto de expirar o ha expirado, no se ha iniciado la suscripción Error comando no se ejecuta, En curso;
+                                                                    FRA=Unknown, erreur, performances Runs critiques sur le point d'expirer ou a expiré, pas initialisé Échec de la commande abonnement est pas exécutée, En cours;
+                                                                    ITA=Unknown, Error, prestazioni Corre critiche che stanno per scadere o è scaduto, non inizializzato abbonamento comando Impossibile non viene eseguito, in corso;
+                                                                    DES=Unbekannt,Fehler,Leistung kritisch,Läuft demnächst ab oder ist abgelaufen,Abonnement nicht initialisiert,Fehlgeschlagener Befehl,Wird nicht ausgeführt,Wird ausgeführt;
+                                                                    DEA=Unbekannt,Fehler,Leistung kritisch,Läuft demnächst ab oder ist abgelaufen,Abonnement nicht initialisiert,Fehlgeschlagener Befehl,Wird nicht ausgeführt,Wird ausgeführt];
+                                                   OptionString=0,1,2,3,4,5,6,7 }
+    { 5   ;   ;Information         ;Text250       ;CaptionML=[DEU=Informationen;
+                                                              ENU=Informations;
+                                                              ESP=información;
+                                                              FRA=information;
+                                                              ITA=informazioni;
+                                                              DES=Informationen;
+                                                              DEA=Informationen] }
+    { 6   ;   ;Error Description   ;BLOB          ;CaptionML=[DEU=Fehlerbeschreibung;
+                                                              ENU=Error Description;
+                                                              ESP=error Descripción;
+                                                              FRA=description de l'erreur;
+                                                              ITA=error Descrizione;
+                                                              DES=Fehlerbeschreibung;
+                                                              DEA=Fehlerbeschreibung] }
+  }
+  KEYS
+  {
+    {    ;Connection,Publication,Subscription     ;Clustered=Yes }
+    {    ;Status                                   }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetSubscriptionStatus@1117300007(Status_P@1117300000 : Integer) : Integer;
+    BEGIN
+
+      CASE Status_P OF
+        60: EXIT(1);
+        56: EXIT(2);
+        52: EXIT(3);
+        50: EXIT(4);
+        40: EXIT(5);
+        30: EXIT(6);
+        20: EXIT(7);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,54 @@
+﻿OBJECT Codeunit 5407850 T_83_ItemJournalLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.05.19;
+    Time=09:53:01;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,83,OnAfterCopyItemJnlLineFromSalesLine)]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromSalesLine@5079201(VAR ItemJnlLine@5079200 : Record 83;SalesLine@5079201 : Record 37);
+    VAR
+      ItemJournalLineFunctions_LC@5079202 : Codeunit 5079407;
+    BEGIN
+      // FN-Felder füllen in CopyFromSalesLine().
+      ItemJournalLineFunctions_LC.CopyFromSalesLineToItemJrnlLine_FN(ItemJnlLine,SalesLine);
+    END;
+
+    [EventSubscriber(Table,83,OnAfterCopyItemJnlLineFromPurchLine)]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromPurchLine@5079202(VAR ItemJnlLine@5079201 : Record 83;PurchLine@5079202 : Record 39);
+    VAR
+      ItemJournalLineFunctions_LC@5079200 : Codeunit 5079407;
+    BEGIN
+      // FN-Felder füllen in CopyFromPurchLine().
+      ItemJournalLineFunctions_LC.CopyFromPurchLineToItemJrnlLine_FN(ItemJnlLine,PurchLine);
+    END;
+
+    [EventSubscriber(Table,83,OnAfterCopyItemJnlLineFromSalesHeader)]
+    PROCEDURE OnAfterCopyItemJnlLineFromSalesHeader_FN@5079200(VAR ItemJnlLine@5079200 : Record 83;SalesHeader@5079201 : Record 36);
+    VAR
+      ItemJournalLineFunctions_LC@5079202 : Codeunit 5079407;
+    BEGIN
+      // beterna SKe 24.04.2019
+      // FN-Felder füllen in CopyFromSalesHeader().
+      ItemJournalLineFunctions_LC.CopyItemJnlLineFromSalesHeader_FN(ItemJnlLine, SalesHeader);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 12.10.2018 - Objekt angelegt.
+      beterna SKe 24.04.2019 - OnAfterCopyItemJnlLineFromSalesHeader_FN.
+    }
+    END.
+  }
+}
+

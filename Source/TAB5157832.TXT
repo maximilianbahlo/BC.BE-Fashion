@@ -61,12 +61,12 @@
                                                                     ENU=" ,Transit Trade,Service,Capital Trade"];
                                                    OptionString=[ ,Transit,Service,Capital];
                                                    Description=AZV }
-    { 9   ;   ;Service No.         ;Code10        ;TableRelation=Table5157905;
+    { 9   ;   ;Service No.         ;Code10        ;TableRelation="OPP Bundesbank Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Leistungsnummer;
                                                               ENU=Service No.];
                                                    Description=AZV }
-    { 10  ;   ;Default Instruction Code;Code10    ;TableRelation=Table5157902.Field2 WHERE (Field1=CONST(1));
+    { 10  ;   ;Default Instruction Code;Code10    ;TableRelation="OPP Payment Supp. Code".Code WHERE (Type=CONST(Instruction));
                                                    OnLookup=VAR
                                                               OPPPmtExpTools@5157810 : Codeunit 5157892;
                                                               Customer@5157802 : Record 18;

@@ -1,0 +1,66 @@
+﻿OBJECT Page 5079370 Order Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.03.19;
+    Time=10:58:02;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Auftragsarten;
+               ENU=Order Types];
+    SourceTable=Table5079204;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Type }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Description }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Check Availability" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Check Season Colours" }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectionFilter_FN@3() : Text;
+    VAR
+      OrderType_LT@1001 : Record 5079204;
+      SelectionFilterManagement@1002 : Codeunit 5079425;
+    BEGIN
+      //BEDAV CLI 23.02.16 ..
+      CurrPage.SETSELECTIONFILTER(OrderType_LT);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForOrderType_FN(OrderType_LT));
+      //.. BEDAV CLI 23.02.16
+    END;
+
+    BEGIN
+    {
+      BEDAV CLI 23.02.16 Fkt. GetSelectionFilter_FN eingefügt
+      beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter_FN" geändert (COD46 -> COD5079425)
+    }
+    END.
+  }
+}
+

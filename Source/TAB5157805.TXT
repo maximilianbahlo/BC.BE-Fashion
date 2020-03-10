@@ -197,7 +197,7 @@
                                                               ENU=Delete <CR><LF> within Delimiter in File] }
     { 138 ;   ;BankImport          ;Boolean       ;OnValidate=BEGIN
                                                                 IF BankImport THEN BEGIN
-                                                                  VALIDATE("Table No.",DATABASE::Table5157809);
+                                                                  VALIDATE("Table No.",DATABASE::"OPP Pmt. Import Line");
                                                                   Direction := Direction::Import;
                                                                 END;
                                                               END;
@@ -328,7 +328,7 @@
       IF LookUp THEN BEGIN
         Objects.SETRANGE("Object Type",Objects."Object Type"::Table);
         Objects.SETFILTER("Object ID",'<%1',DATABASE::"Permission Set");
-        IF PAGE.RUNMODAL(PAGE::Page5157815,Objects) <> ACTION::LookupOK THEN
+        IF PAGE.RUNMODAL(PAGE::"OPP CSV Port Table Selection",Objects) <> ACTION::LookupOK THEN
           EXIT;
       END ELSE BEGIN
         Objects.RESET;

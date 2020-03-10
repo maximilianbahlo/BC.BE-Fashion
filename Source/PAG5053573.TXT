@@ -1,0 +1,255 @@
+﻿OBJECT Page 5053573 Enterprise Advertising Text
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.09.17;
+    Time=15:34:20;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Enterprise Bon Werbetext;
+               ENU=Enterprise Receipt Advertising Text;
+               ESP=tribu empresa recibo texto publicidad;
+               FRA=tribu Enterprise bon texte campagnenel;
+               ITA=tribù Enterprise scontrino testo pubblicitario;
+               DES=Enterprise Bon Werbetext;
+               DEA=Enterprise Bon Werbetext];
+    SourceTable=Table5053266;
+    PageType=Card;
+    SourceTableTemporary=Yes;
+    ActionList=ACTIONS
+    {
+      { 1117300002;  ;ActionContainer;
+                      CaptionML=[DEU=Enterpise Store Manager;
+                                 ESP=Enterpise Gerente de Tienda;
+                                 FRA=Enterpise Store Manager;
+                                 ITA=Enterpise Store Manager;
+                                 DES=Enterpise Store Manager;
+                                 DEA=Enterpise Store Manager];
+                      ActionContainerType=NewDocumentItems }
+      { 5079200 ;1   ;Action    ;
+                      Name=<Transfer Template>;
+                      CaptionML=[DEU=Standard Kassenstammvorl. holen;
+                                 ENU=Get Standard Cash Register Template;
+                                 ESP=Kassenstammvorl estándar.;
+                                 FRA=Norme Kassenstammvorl.;
+                                 ITA=Kassenstammvorl standard.;
+                                 DES=Standard Kassenstammvorl. holen;
+                                 DEA=Standard Kassenstammvorl. holen];
+                      Promoted=Yes;
+                      Image=Return;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 IF PAGE.RUNMODAL(5053266,ReceiptAdvertisingTemplate_GT) = ACTION::LookupOK THEN BEGIN
+                                   Rec := ReceiptAdvertisingTemplate_GT;
+                                   INSERT;
+                                 END;
+                               END;
+                                }
+      { 1117300025;1 ;Action    ;
+                      Name=<Transfer to all Cash Register>;
+                      CaptionML=[DEU=Auf Kassenstämme übertragen;
+                                 ENU=Transfer to all Cash Register;
+                                 ESP=transferidos a las tribus en efectivo;
+                                 FRA=transférées aux tribus en espèces;
+                                 ITA=trasferito alla tribù di cassa;
+                                 DES=Auf Kassenstämme übertragen;
+                                 DEA=Auf Kassenstämme übertragen];
+                      Promoted=Yes;
+                      Image=Track;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EnterpriseStoreManager_LC@1117300007 : Codeunit 5053570;
+                                 ReceiptAdvertisingText_LT@1117300006 : Record 5053266;
+                                 RecordRef_Target_L@1117300003 : RecordRef;
+                                 RecRef_Enter_L@1117300002 : RecordRef;
+                                 RecRef_Template_L@1117300000 : RecordRef;
+                                 Text001_L@71502 : TextConst 'DEU=Möchten Sie die Einstellugen auf alle Kassenstämme übertragen? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.);ENU=Do you want transfer this setups to all Cash Register? (Note: Image files can not be reversed in the archive. This must be in the Enterprise Store Manager be changed again.);ESP=¿Quieres transferir la Einstellugen en todas las tribus de efectivo?;FRA=Voulez-vous transférer la Einstellugen sur toutes les tribus en espèces?;ITA=Vuoi trasferire l''Einstellugen su tutte le tribù di cassa?;DES=Möchten Sie die Einstellugen auf alle Kassenstämme übertragen? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.);DEA=Möchten Sie die Einstellugen auf alle Kassenstämme übertragen? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.)';
+                                 Text002_L@71501 : TextConst 'DEU=Fertig!;ENU=Finished!;ESP=Hecho!;FRA=Fait!;ITA=Fatto!;DES=Fertig!;DEA=Fertig!';
+                                 Text003_L@71500 : TextConst
+                                   'DEU=Möchten Sie die Einstellungen auf alle Kassenstämme übertragen, die zu Lagerort %1 gehören? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.)',
+                                   'ENU=Do you want transfer this setups to all Cash Register, which have Location %1? (Note: Image files can not be reversed in the archive. This must be in the Enterprise Store Manager be changed again.)',
+                                   'ESP=¿Le gustaría transferir los ajustes a todas las cepas de efectivo pertenecientes a la ubicación de almacenamiento %1?',
+                                   'FRA=Voulez-vous transférer les paramètres à toutes les souches de fonds appartenant à l''emplacement de stockage %1?',
+                                   'ITA=Vuoi per trasferire le impostazioni per tutti i ceppi di cassa appartenenti al percorso di archiviazione %1?',
+                                   'DES=Möchten Sie die Einstellungen auf alle Kassenstämme übertragen, die zu Lagerort %1 gehören? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.)',
+                                   'DEA=Möchten Sie die Einstellungen auf alle Kassenstämme übertragen, die zu Lagerort %1 gehören? (Hinweis: Bilddateien können nicht im Archiv rückgängig gemacht werden. Dies muss im Enterprise Store Manager ggf. wieder geändert werden.)';
+                                 Test@5079200 : Page 5053578;
+                                 Test_L@5079201 : Date;
+                               BEGIN
+
+                                 IF LocationFilter_G <> '' THEN
+                                   ReceiptAdvertisingText_LT.SETFILTER(Location,LocationFilter_G);
+
+                                 IF StartDateFilter_G <> '' THEN
+                                   ReceiptAdvertisingText_LT.SETFILTER("Starting Date",StartDateFilter_G);
+
+                                 IF EndDateFilter_G <> '' THEN
+                                   ReceiptAdvertisingText_LT.SETFILTER("Ending Date",EndDateFilter_G);
+
+                                 IF NOT CONFIRM(Text001_L,FALSE) THEN
+                                   EXIT;
+
+                                 RecordRef_Target_L.GETTABLE(ReceiptAdvertisingText_LT);
+                                 RecRef_Enter_L.GETTABLE(Rec);
+                                 RecRef_Template_L.GETTABLE(ReceiptAdvertisingTemplate_GT);
+
+                                 EnterpriseStoreManager_LC.FillCashReg(5053266,RecordRef_Target_L,RecRef_Template_L,RecRef_Enter_L);
+                               END;
+                                }
+      { 5079202 ;1   ;Action    ;
+                      Name=<CreateReceiptAdvertisingTexts>;
+                      CaptionML=[DEU=Neulange Werbetexte;
+                                 ENU=Create Advertising Texts];
+                      Promoted=Yes;
+                      Image=NewDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CashRegisterSetup_LT@5079202 : Record 5053250;
+                                 ReceiptAdvertisingText_LT@5079203 : Record 5053266;
+                                 Test_DK_LP@5079200 : Page 5053578;
+                                 Date_L@5079201 : Date;
+                                 Text001_L@5079204 : TextConst 'DEU=Möchten Sie die Einstellugen als neue Werbetexte anlegen?;ENU=Do you want transfer this setups to new Advertising texts?;DES=Möchten Sie die Einstellugen als neue Werbetexte anlegen?;DEA=Möchten Sie die Einstellugen als neue Werbetexte anlegen?';
+                               BEGIN
+                                 CLEAR(Date_L);
+                                 IF Test_DK_LP.RUNMODAL() = ACTION::OK THEN BEGIN
+                                   Date_L := Test_DK_LP.GetDate();
+                                 END;
+
+                                 IF NOT CONFIRM(Text001_L,FALSE) THEN
+                                   EXIT;
+
+                                 CashRegisterSetup_LT.RESET;
+
+                                 IF LocationFilter_G <> '' THEN
+                                   CashRegisterSetup_LT.SETFILTER(Location,LocationFilter_G);
+
+                                 IF CashRegisterSetup_LT.FINDSET THEN BEGIN
+                                   REPEAT
+                                     ReceiptAdvertisingText_LT.RESET;
+                                     ReceiptAdvertisingText_LT := Rec;
+                                     ReceiptAdvertisingText_LT.Location := CashRegisterSetup_LT.Location;
+                                     ReceiptAdvertisingText_LT.POS := CashRegisterSetup_LT.POS;
+                                     ReceiptAdvertisingText_LT."Starting Date" := Date_L;
+                                     ReceiptAdvertisingText_LT.INSERT;
+                                   UNTIL CashRegisterSetup_LT.NEXT = 0;
+                                 END;
+                               END;
+                                }
+      { 1117300003;1 ;Action    ;
+                      CaptionML=[DEU=Archiv;
+                                 ENU=Archiv;
+                                 ESP=archivo;
+                                 FRA=archives;
+                                 ITA=archivio;
+                                 DES=Archiv;
+                                 DEA=Archiv];
+                      RunObject=Page 5053579;
+                      RunPageLink=Table ID=FILTER(5053266);
+                      Image=Archive }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300055;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300054;1;Group  ;
+                Name=Filter;
+                CaptionML=[DEU=Filter;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=Allgemein;
+                           DEA=Allgemein];
+                GroupType=Group }
+
+    { 1117300053;2;Field  ;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Location];
+                SourceExpr=LocationFilter_G }
+
+    { 1117300012;2;Field  ;
+                CaptionML=[DEU=Startdatum;
+                           ENU=Start Date];
+                SourceExpr=StartDateFilter_G;
+                OnValidate=BEGIN
+                             POSTextManagement_GC.MakeDateFilter(StartDateFilter_G);
+                           END;
+                            }
+
+    { 1117300013;2;Field  ;
+                CaptionML=[DEU=Enddatum;
+                           ENU=End Date];
+                SourceExpr=EndDateFilter_G;
+                OnValidate=BEGIN
+                             POSTextManagement_GC.MakeDateFilter(EndDateFilter_G);
+                           END;
+                            }
+
+    { 1117300048;1;Group  ;
+                CaptionML=[DEU=Werbetext;
+                           ENU=Advertising Text;
+                           ESP=Texto publicidad;
+                           FRA=Texte campagnenel;
+                           ITA=Testo pubblicitario;
+                           DES=Werbetext;
+                           DEA=Werbetext];
+                GroupType=Group }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Ending Date" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Advertising Text 1" }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Advertising Text 2" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Advertising Text 3" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Advertising Text 4" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Advertising Text 5" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Advertising Text 6" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Advertising Text 7" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Advertising Text 8" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Advertising Text 9" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Advertising Text 10" }
+
+  }
+  CODE
+  {
+    VAR
+      ReceiptAdvertisingTemplate_GT@5079202 : Record 5053266;
+      POSTextManagement_GC@5079203 : Codeunit 5053333;
+      LocationFilter_G@1117300000 : Text;
+      StartDateFilter_G@5079200 : Text;
+      EndDateFilter_G@5079201 : Text;
+
+    BEGIN
+    {
+      TC100051
+      TC100063
+      TC100069
+    }
+    END.
+  }
+}
+

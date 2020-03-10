@@ -1,0 +1,652 @@
+﻿OBJECT Codeunit 5079444 Purch-Post Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.19;
+    Time=15:12:48;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE FilterEmptyPurchaseLines@5079201(VAR PurchaseLine_PT@5079202 : Record 39;PurchaseHeader_PT@5079201 : Record 38);
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+    BEGIN
+      // beterna SKe 06.05.2019
+      // ausgelagert aus COD90
+      //TODO DAN: Macht die Abfrage tatsächlich Sinn oder lässt sich das an anderer Stelle besser lösen?
+      //          Sobald eine Textzeile da ist, wird der Filter ohnehin nicht beachtet
+      FashionSetup_LT.GET;
+      IF (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order)
+        AND PurchaseHeader_PT.Receive AND (NOT PurchaseHeader_PT.Ship) AND (NOT PurchaseHeader_PT.Invoice)
+        AND FashionSetup_LT."Filter empty lines (Purchase)"
+        AND (NOT TextLinesExisting_FN(PurchaseHeader_PT))
+      THEN
+        PurchaseLine_PT.SETFILTER("Qty. to Receive",'<>%1',0);
+    END;
+
+    PROCEDURE TextLinesExisting_FN@5079202(PurchaseHeader_PT@5079200 : Record 38) : Boolean;
+    VAR
+      PurchaseLine_LT@5079201 : Record 39;
+    BEGIN
+      // beterna SKe 06.05.2019
+      // ausgelagert aus COD90
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::" ");
+      EXIT(NOT PurchaseLine_LT.ISEMPTY);
+    END;
+
+    PROCEDURE CheckPurchaseType@5079200(PurchaseHeader_PT@5079200 : Record 38);
+    BEGIN
+      // beterna SKe 06.05.2019
+      // Prüfung Einkaufsart
+      IF PurchaseHeader_PT.Invoice THEN BEGIN
+        IF PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order THEN
+          PurchaseHeader_PT.TESTFIELD("Purchase Type",PurchaseHeader_PT."Purchase Type"::Default);
+      END;
+    END;
+
+    PROCEDURE ArchivePurchaseDocumentOnDelete@5079203(PurchaseHeader_PT@5079201 : Record 38;VAR SkipDelete_P@5079200 : Boolean);
+    VAR
+      ArchiveManagement_LC@5079204 : Codeunit 5063;
+      ININVOICHeader_LT@5079203 : Record 5079475;
+      SalesOrderLine_LT@5079202 : Record 37;
+      PurchSetup_LT@5079205 : Record 312;
+    BEGIN
+      // beterna SKe 06.05.2019
+      WITH PurchaseHeader_PT DO BEGIN
+        PurchSetup_LT.GET;
+        IF PurchSetup_LT."Arch. Orders and Ret. Orders" AND
+          ("Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"])  // BEDAV THK 26.03.14
+        THEN
+           ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_PT,FALSE,TRUE);
+
+        IF ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) AND
+          ("Source Type" IN [DATABASE::"IN INVOIC Header"]) AND
+          ("Source No." <> '')
+        THEN BEGIN
+          ININVOICHeader_LT.LOCKTABLE;
+          IF ININVOICHeader_LT.GET("Source No.") THEN BEGIN
+            ININVOICHeader_LT."Posted Document No." := "Last Posting No.";
+            ININVOICHeader_LT.MODIFY;
+
+            ININVOICHeader_LT.DELETE(TRUE);   // BEDAV CZ 09.03.16
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateAndPostCrMemo_FN@5079204(PurchInvHeaderNo_P@5079200 : Code[20]);
+    VAR
+      PurchInvHeader_LT@5079201 : Record 122;
+      PurchaseHeader_LT@5079204 : Record 38;
+      PurchaseLine_LT@5079203 : Record 39;
+      PurchInvLine_LT@5079205 : Record 123;
+      GLAccount_LT@5079207 : Record 15;
+      PurchPost_LC@5079202 : Codeunit 90;
+      NextLineNo_L@5079206 : Integer;
+    BEGIN
+      // beterna SKe 07.05.2019
+      // Einkaufsgutschrift bei Buchung einer Einkaufsrechnung errichten, falls "Errichte Gutschrift" am Sachkonto definiert ist
+      IF PurchInvHeaderNo_P <> '' THEN
+        PurchInvHeader_LT.GET(PurchInvHeaderNo_P)
+      ELSE
+        EXIT;
+
+      NextLineNo_L := 10000;
+
+      PurchInvLine_LT.RESET;
+      PurchInvLine_LT.SETRANGE("Document No.", PurchInvHeader_LT."No.");
+      PurchInvLine_LT.SETRANGE(Type, PurchInvLine_LT.Type::"G/L Account");
+      PurchInvLine_LT.SETFILTER(Quantity,'>%1',0);
+      IF PurchInvLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          GLAccount_LT.GET(PurchInvLine_LT."No.");
+          IF GLAccount_LT."Create Cr. Memo" THEN BEGIN
+            // Einkaufsgutschrift Kopf
+            IF PurchaseHeader_LT."No." = ''THEN BEGIN
+              PurchaseHeader_LT.INIT;
+              PurchaseHeader_LT."Document Type" := PurchaseHeader_LT."Document Type"::"Credit Memo";
+              PurchaseHeader_LT."No." := '';
+              PurchaseHeader_LT.INSERT(TRUE);
+
+              PurchaseHeader_LT.VALIDATE("Buy-from Vendor No.",PurchInvHeader_LT."Buy-from Vendor No.");
+              PurchaseHeader_LT."Vendor Cr. Memo No." := 'K-' + PurchInvHeader_LT."Vendor Invoice No.";
+              PurchaseHeader_LT."Source Type" := DATABASE::"Purch. Inv. Header";
+              PurchaseHeader_LT."Source Subtype" := 0;
+              PurchaseHeader_LT."Source No." := PurchInvHeader_LT."No.";
+              PurchaseHeader_LT.MODIFY;
+            END;
+
+            // Einkaufsgutschrift Zeilen
+            PurchaseLine_LT.INIT;
+            PurchaseLine_LT."Document Type" := PurchaseHeader_LT."Document Type";
+            PurchaseLine_LT."Document No." := PurchaseHeader_LT."No.";
+            PurchaseLine_LT."Line No." := NextLineNo_L;
+            NextLineNo_L := NextLineNo_L + 10000;
+
+            PurchaseLine_LT.VALIDATE(Type,PurchInvLine_LT.Type);
+            PurchaseLine_LT.VALIDATE("No.",PurchInvLine_LT."No.");
+            PurchaseLine_LT.VALIDATE(Quantity,PurchInvLine_LT.Quantity);
+            PurchaseLine_LT.VALIDATE("Direct Unit Cost",PurchInvLine_LT."Direct Unit Cost");
+            PurchaseLine_LT."Source Type" := DATABASE::"Purch. Inv. Line";
+            PurchaseLine_LT."Source Subtype" := 0;
+            PurchaseLine_LT."Source No." := PurchInvLine_LT."Document No.";
+            PurchaseLine_LT."Source Line No." := PurchInvLine_LT."Line No.";
+            PurchaseLine_LT.INSERT(TRUE);
+          END;
+        UNTIL PurchInvLine_LT.NEXT = 0;
+      END;
+
+      // PurchPost_LC.SetSuppressCommit(TRUE);
+      // PurchPostPrint_LC.RUN(PurchaseHeader_LT);
+    END;
+
+    PROCEDURE UpdateReceivedNotInvoicedOnPurchRcptHeader@5079205(PurchRcptLine_PT@5079200 : Record 121);
+    VAR
+      PurchRcptHeader_LT@5079201 : Record 120;
+    BEGIN
+      // beterna SKe 07.05.2019
+      // Setzt "Received Not Invoiced" bei Insert/Faktura der Einkaufslieferzeile
+      // Ersetzt das Konzept über temp. Tabelle "PurchRcptHeaderTemp_GTT" Fkt. ModifyPurchRcptHeaders_FN() in CU 90
+      IF PurchRcptLine_PT."Qty. Rcd. Not Invoiced" > 0 THEN BEGIN // Zeile nicht vollständig geliefert & fakturiert
+        PurchRcptHeader_LT.GET(PurchRcptLine_PT."Document No.");
+        IF NOT PurchRcptHeader_LT."Received Not Invoiced" THEN BEGIN
+          PurchRcptHeader_LT."Received Not Invoiced" := TRUE;
+          PurchRcptHeader_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertReceiptHeader@5079206(VAR PurchRcptHeader_PT@5079201 : Record 120;PurchaseHeader_PT@5079200 : Record 38);
+    BEGIN
+      // beterna SKe 07.05.2019
+      // FN-Felder füllen in InsertReceiptHeader().
+      PurchRcptHeader_PT."Vendor Invoice No." := PurchaseHeader_PT."Vendor Invoice No.";
+      PurchRcptHeader_PT."Received Not Invoiced" := TRUE;
+    END;
+
+    PROCEDURE SetReceivedtNotInvoicedOnPurchRcptHeader@5079207(PurchInvHeaderNo_P@5079200 : Code[20]);
+    VAR
+      PurchInvHeader_LT@5079201 : Record 122;
+      PurchInvLine_LT@5079202 : Record 123;
+      PurchRcptHeaderBuffer_LTT@5079203 : TEMPORARY Record 120;
+    BEGIN
+      // beterna SKe 07.05.2019
+      // "Received Not Invoiced" auf Einkaufslieferung setzen
+      IF PurchInvHeaderNo_P <> '' THEN
+        PurchInvHeader_LT.GET(PurchInvHeaderNo_P)
+      ELSE
+        EXIT;
+
+      PurchInvLine_LT.RESET;
+      PurchInvLine_LT.SETRANGE("Document No.",PurchInvHeader_LT."No.");
+      PurchInvLine_LT.SETFILTER("Receipt No. (FN)",'<>%1','');
+      IF PurchInvLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT PurchRcptHeaderBuffer_LTT.GET(PurchInvLine_LT."Receipt No. (FN)") THEN BEGIN
+            PurchRcptHeaderBuffer_LTT.INIT;
+            PurchRcptHeaderBuffer_LTT."No." := PurchInvLine_LT."Receipt No. (FN)";
+            PurchRcptHeaderBuffer_LTT.INSERT;
+          END;
+        UNTIL PurchInvLine_LT.NEXT = 0;
+        ModifyPurchRcptHeaders_FN(PurchRcptHeaderBuffer_LTT);
+      END;
+    END;
+
+    LOCAL PROCEDURE ModifyPurchRcptHeaders_FN@5079212(VAR PurchRcptHeader_PTT@5079200 : TEMPORARY Record 120);
+    VAR
+      PurchRcptLine_LT@5079202 : Record 121;
+      PurchRcptHeader_LT@5079201 : Record 120;
+    BEGIN
+      // beterna SKe 07.05.2019
+      // "Received Not Invoiced" auf Einkaufslieferung setzen
+      PurchRcptHeader_PTT.RESET;
+      IF PurchRcptHeader_PTT.FINDSET THEN BEGIN
+        REPEAT
+          PurchRcptLine_LT.RESET;
+          PurchRcptLine_LT.SETRANGE("Document No.",PurchRcptHeader_PTT."No.");
+          PurchRcptLine_LT.SETFILTER("Qty. Rcd. Not Invoiced",'<>%1',0);
+
+          IF PurchRcptLine_LT.ISEMPTY THEN BEGIN
+            PurchRcptHeader_LT.GET(PurchRcptHeader_PTT."No.");
+            IF PurchRcptHeader_LT."Received Not Invoiced" THEN BEGIN
+              PurchRcptHeader_LT.LOCKTABLE;
+              PurchRcptHeader_LT."Received Not Invoiced" := FALSE;
+              PurchRcptHeader_LT.MODIFY;
+            END;
+          END;
+        UNTIL PurchRcptHeader_PTT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE FillFNPurchInvLineFieldsInPostPurchLine@5079208(VAR PurchInvLine_PT@5079201 : Record 123;VAR PurchaseLine_PT@5079200 : Record 39);
+    VAR
+      PurchRcptLine_LT@5079202 : Record 121;
+    BEGIN
+      // beterna SKe 08.05.2019
+      // FN Felder füllen in Purchase Inv Line
+      WITH PurchaseLine_PT DO BEGIN
+        IF "Document Type" = "Document Type"::Order THEN BEGIN
+          PurchRcptLine_LT.RESET;
+          PurchRcptLine_LT.SETCURRENTKEY("Order No.","Order Line No.","Posting Date");
+          PurchRcptLine_LT.SETRANGE("Order No.","Document No.");
+          PurchRcptLine_LT.SETRANGE("Order Line No.", "Line No.");
+          IF PurchRcptLine_LT.FINDLAST THEN BEGIN
+            PurchInvLine_PT."Receipt No. (FN)" := PurchRcptLine_LT."Document No.";
+            PurchInvLine_PT."Receipt Line No. (FN)" := PurchRcptLine_LT."Line No.";
+          END;
+        END ELSE BEGIN
+          IF PurchRcptLine_LT.GET("Receipt No.","Receipt Line No.") THEN BEGIN
+            PurchInvLine_PT."Receipt No. (FN)" := PurchRcptLine_LT."Document No.";
+            PurchInvLine_PT."Receipt Line No. (FN)" := PurchRcptLine_LT."Line No.";
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillFNPurchCrMemoLineFieldsInPostPurchLine@5079226(VAR PurchCrMemoLine_PT@5079201 : Record 125;VAR PurchaseLine_PT@5079200 : Record 39);
+    VAR
+      ReturnShptLine_LT@5079202 : Record 6651;
+    BEGIN
+      // beterna SKe 08.05.2019
+      // FN Felder füllen in Purchase Cr. Memo Line
+      WITH PurchaseLine_PT DO BEGIN
+        IF "Document Type" = "Document Type"::"Return Order" THEN BEGIN
+          ReturnShptLine_LT.RESET;
+          ReturnShptLine_LT.SETCURRENTKEY("Return Order No.","Return Order Line No.");
+          ReturnShptLine_LT.SETRANGE("Return Order No.", PurchaseLine_PT."Document No.");
+          ReturnShptLine_LT.SETRANGE("Return Order Line No.", PurchaseLine_PT."Line No.");
+          IF ReturnShptLine_LT.FINDLAST THEN BEGIN
+            PurchCrMemoLine_PT."Return Shipment No. (FN)" := ReturnShptLine_LT."Document No.";
+            PurchCrMemoLine_PT."Return Shipment Line No. (FN)" := ReturnShptLine_LT."Line No.";
+          END;
+        END ELSE BEGIN
+          IF ReturnShptLine_LT.GET("Return Shipment No.","Return Shipment Line No.") THEN BEGIN
+            PurchCrMemoLine_PT."Return Shipment No. (FN)" := ReturnShptLine_LT."Document No.";
+            PurchCrMemoLine_PT."Return Shipment Line No. (FN)" := ReturnShptLine_LT."Line No.";
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateEDIExportEntryForInvoice@5079209(VAR PurchInvLine_PT@5079200 : Record 123);
+    VAR
+      ConsignmentMgt_LC@5079201 : Codeunit 5407705;
+      EDIExportEntry_LT@5079202 : Record 5407709;
+    BEGIN
+      // beterna SKe 08.05.2019
+      // EDI Exportposten aktualisieren bei Buchung der Einkaufsrechnung
+      IF PurchInvLine_PT."Source Type" = DATABASE::"EDI Export Entry" THEN BEGIN
+        EDIExportEntry_LT.LOCKTABLE;
+        IF EDIExportEntry_LT.GET(PurchInvLine_PT."Source Entry No.") THEN BEGIN
+          EDIExportEntry_LT.Invoiced := TRUE;
+          EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchInvLine_PT."Line Amount";
+          ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
+          EDIExportEntry_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateEDIExportEntryForCrMemo@5079210(VAR PurchCrMemoLine_PT@5079200 : Record 125);
+    VAR
+      ConsignmentMgt_LC@5079202 : Codeunit 5407705;
+      EDIExportEntry_LT@5079201 : Record 5407709;
+    BEGIN
+      // beterna SKe 08.05.2019
+      // EDI Exportposten aktualisieren bei Buchung der Einkaufsgutschrift
+      IF PurchCrMemoLine_PT."Source Type" = DATABASE::"EDI Export Entry" THEN BEGIN
+        EDIExportEntry_LT.LOCKTABLE;
+        IF EDIExportEntry_LT.GET(PurchCrMemoLine_PT."Source Entry No.") THEN BEGIN
+          EDIExportEntry_LT.Invoiced := TRUE;
+          EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchCrMemoLine_PT."Line Amount";
+          ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
+          EDIExportEntry_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInitAssocItemJnlLine@5079211(VAR ItemJournalLine_PT@5079203 : Record 83;SalesHeader_PT@5079202 : Record 36;SalesLine_PT@5079201 : Record 37;PurchaseHeader_PT@5079200 : Record 38);
+    BEGIN
+      // beterna SKe 08.05.2019
+      // FN Felder füllen in Assoc. Item Jnl Line (Direktlieferung/Drop Shipment)
+      //"Product Group Code" := SalesOrderLine."Product Group Code";  // beterna CLI 09.12.2018
+      WITH ItemJournalLine_PT DO BEGIN
+        "Salespers./Purch. Code" := SalesHeader_PT."Salesperson Code";
+        "Item No. 2" := SalesLine_PT."No. 2";  // WHS PSB
+        // BEDAV USC 03.02.14: Direktlieferung Umlagerungsauftrag...
+        IF SalesHeader_PT."Transfer Customer" THEN BEGIN
+          SalesHeader_PT.TESTFIELD("Transfer Cust. Location Code");
+          "Order Type" := ItemJournalLine_PT."Order Type"::Transfer;
+          "Order No." := SalesHeader_PT."No.";
+          "Entry Type" := ItemJournalLine_PT."Entry Type"::Transfer;
+          "New Location Code" := SalesHeader_PT."Transfer Cust. Location Code";
+          "Invoiced Quantity" := ItemJournalLine_PT.Quantity;
+          "Invoiced Qty. (Base)" := ItemJournalLine_PT."Quantity (Base)";
+          "Unit Cost" := 0;
+          "Unit Amount" := 0;
+          Amount := 0;
+          "Discount Amount" := 0;
+          "New Shortcut Dimension 1 Code" := ItemJournalLine_PT."Shortcut Dimension 1 Code";
+          "New Shortcut Dimension 2 Code" := ItemJournalLine_PT."Shortcut Dimension 2 Code";
+          "New Dimension Set ID" := ItemJournalLine_PT."Dimension Set ID";
+        END;
+      END;
+    END;
+
+    PROCEDURE SetQtyInvoicedOnTransferCustomerSalesOrder@5079220(VAR SalesOrderLine_PT@5079201 : Record 37;VAR TempDropShptPostBuffer_PT@5079200 : TEMPORARY Record 223);
+    VAR
+      SalesOrderHeader_LT@5079202 : Record 36;
+    BEGIN
+      // beterna SKe 08.05.2019
+      // Drop Shipment/Direktlieferung für Umlagerungsdebitor
+      SalesOrderHeader_LT.GET(SalesOrderLine_PT."Document Type", SalesOrderLine_PT."Document No.");
+      IF SalesOrderHeader_LT."Transfer Customer" THEN BEGIN
+        SalesOrderLine_PT."Quantity Invoiced" := SalesOrderLine_PT."Quantity Invoiced" + TempDropShptPostBuffer_PT.Quantity;
+        SalesOrderLine_PT."Qty. Invoiced (Base)" := SalesOrderLine_PT."Qty. Invoiced (Base)" + TempDropShptPostBuffer_PT."Quantity (Base)";
+      END;
+    END;
+
+    PROCEDURE DeleteDropShipmentLinksOnAssocSalesLine@5079213(VAR PurchaseLine_PT@5079200 : Record 39);
+    VAR
+      SalesOrderLine_LT@5079201 : Record 37;
+      PurchaseLine_LT@5079202 : Record 39;
+    BEGIN
+      // beterna SKe 09.05.2019
+      // Löschen der (Drop Shipment) Verknüpfung zur Sales Line
+      PurchaseLine_LT.COPYFILTERS(PurchaseLine_PT);
+      IF PurchaseLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF PurchaseLine_LT."Document Type" = PurchaseLine_LT."Document Type"::Order THEN BEGIN
+            IF PurchaseLine_LT."Sales Order Line No." <> 0 THEN BEGIN // Drop Shipment
+              SalesOrderLine_LT.LOCKTABLE;
+              SalesOrderLine_LT.GET(SalesOrderLine_LT."Document Type"::Order,
+                                  PurchaseLine_LT."Sales Order No.",
+                                  PurchaseLine_LT."Sales Order Line No.");
+              SalesOrderLine_LT."Purchase Order No." := '';
+              SalesOrderLine_LT."Purch. Order Line No." := 0;
+              SalesOrderLine_LT."Drop Shipment" := FALSE;
+              SalesOrderLine_LT.MODIFY;
+            END ELSE BEGIN
+              IF PurchaseLine_LT."Special Order Sales Line No." <> 0 THEN BEGIN
+                SalesOrderLine_LT.LOCKTABLE;
+                SalesOrderLine_LT.GET(SalesOrderLine_LT."Document Type"::Order,
+                                   PurchaseLine_LT."Special Order Sales No.",
+                                   PurchaseLine_LT."Special Order Sales Line No.");
+                SalesOrderLine_LT."Special Order Purchase No." := '';
+                SalesOrderLine_LT."Special Order Purch. Line No." := 0;
+                SalesOrderLine_LT."Special Order" := FALSE;
+                SalesOrderLine_LT.MODIFY;
+              END;
+            END;
+          END;
+        UNTIL PurchaseLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertReceiptLine@5079214(VAR PurchRcptLine_PT@5079202 : Record 121;VAR PurchRcptHeader@5079201 : Record 120;VAR PurchLine_PT@5079200 : Record 39;PostedWhseRcptLine@5079203 : Record 7319);
+    VAR
+      PurchaseLine_LT@5079204 : Record 39;
+    BEGIN
+      // beterna SKe 09.05.2019
+      // FN Felder füllen in Purchase Receipt Line (InsertReceiptLine)
+      PurchRcptLine_PT."Whse. Receipt No." := PostedWhseRcptLine."Whse. Receipt No.";
+      PurchRcptLine_PT."Currency Code Normal" := PurchRcptHeader."Currency Code";
+      PurchRcptLine_PT."Qty. overshipped" := PurchLine_PT."Qty. to overship";
+      PurchRcptLine_PT."Qty. to overship" := 0;
+      PurchRcptLine_PT."Vendor Shipment No." := PurchRcptHeader."Vendor Shipment No.";
+      PurchRcptLine_PT."Posted Whs. Receipt No." := PostedWhseRcptLine."No.";
+      PurchRcptLine_PT."Posted Whs. Receipt Line No." := PostedWhseRcptLine."Line No.";
+
+      // FN IC
+      PurchRcptLine_PT."Shipment No." := PostedWhseRcptLine."Shipment No.";
+      PurchRcptLine_PT."Shipment Line No." := PostedWhseRcptLine."Shipment Line No.";
+
+      PurchRcptLine_PT."Amount (LCY)" := CalcAmountLCYPurchReceiptLine_FN(PurchLine_PT,PurchRcptLine_PT);
+
+      // Da in CU 90 der Amount angepasst wird, wird die ursprüngliche Purchase Line verwendet. Ersetzt ehemalige PurchaseLine_GTT-Programmierung.
+      PurchaseLine_LT.GET(PurchLine_PT."Document Type", PurchLine_PT."Document No.", PurchLine_PT."Line No.");
+      PurchRcptLine_PT.Amount := CalcAmountPurchReceiptLine_FN(PurchaseLine_LT,PurchRcptLine_PT);
+    END;
+
+    PROCEDURE CalcAmountLCYPurchReceiptLine_FN@63001(PurchaseLine_PT@5079201 : Record 39;PurchRcptLine_PT@5079200 : Record 121) : Decimal;
+    VAR
+      UnitPriceLCY_L@5079202 : Decimal;
+    BEGIN
+      // Fashion BEDAV SF 22.02.16...
+      UnitPriceLCY_L := 0;
+      IF PurchaseLine_PT.Quantity <> 0 THEN
+        UnitPriceLCY_L := PurchaseLine_PT."Amount (LCY)" / PurchaseLine_PT.Quantity;
+
+      EXIT(ROUND(UnitPriceLCY_L * PurchRcptLine_PT.Quantity));
+      // ...Fashion
+    END;
+
+    PROCEDURE CalcAmountPurchReceiptLine_FN@5079216(PurchaseLine_PT@5079201 : Record 39;PurchRcptLine_PT@5079200 : Record 121) : Decimal;
+    VAR
+      UnitPriceLCY_L@5079202 : Decimal;
+    BEGIN
+      // Fashion BEDAV SF 22.02.16...
+      UnitPriceLCY_L := 0;
+      IF PurchaseLine_PT.Quantity <> 0 THEN
+        UnitPriceLCY_L := PurchaseLine_PT.Amount / PurchaseLine_PT.Quantity;
+
+      EXIT(ROUND(UnitPriceLCY_L * PurchRcptLine_PT.Quantity));
+      // ... Fashion
+    END;
+
+    PROCEDURE FillFNFieldsInInsertSalesShptHeader@5079215(VAR SalesShptHeader_PT@5079201 : Record 110;SalesOrderHeader_PT@5079200 : Record 36);
+    BEGIN
+      // beterna SKe 09.05.2019
+      // FN Felder füllen in Sales Shipment Header InsertSalesShptHeader()
+      WITH SalesShptHeader_PT DO BEGIN
+        "Invoice Discount Calculation" := SalesOrderHeader_PT."Invoice Discount Calculation";
+        "Invoice Discount Value" := SalesOrderHeader_PT."Invoice Discount Value";
+        "Shipped Not Invoiced" := TRUE;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInsertSalesShptLine@5079217(VAR SalesShptLine_PT@5079203 : Record 111;SalesShptHeader_PT@5079202 : Record 110;SalesLine_PT@5079200 : Record 37);
+    VAR
+      SalesPostFunctions_LC@5079201 : Codeunit 5079437;
+    BEGIN
+      // beterna SKe 09.05.2019
+      // FN Felder füllen in Sales Shipment Line InsertSalesShptLine()
+      WITH SalesShptLine_PT DO BEGIN
+        IF Quantity <> 0 THEN BEGIN
+          "Item Charge Base Amount" :=
+            ROUND(SalesLine_PT."Line Amount" / SalesLine_PT.Quantity * Quantity);
+        END;
+        "Currency Code Normal" := SalesShptHeader_PT."Currency Code";
+        CLEAR(SalesPostFunctions_LC);
+        "Amount (LCY)" := SalesPostFunctions_LC.CalcAmountLCYSalesShptLine_FN(SalesLine_PT,SalesShptLine_PT);
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInPostUpdateOrderLine@5079218(VAR TempPurchaseLine_PTT@5079202 : TEMPORARY Record 39;WhseShip_P@5079201 : Boolean;WhseReceive_P@5079200 : Boolean;PurchHeader_PT@5079203 : Record 38);
+    BEGIN
+      // betera SKe 09.05.2019
+      // FN Felder füllen in Purchase Line Update bei Buchung
+      WITH TempPurchaseLine_PTT DO BEGIN
+        IF PurchHeader_PT.Receive THEN BEGIN
+          "Qty. overshipped" += "Qty. to overship";
+          "Qty. to overship" := 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE OvershipQtyCorrection_FN@5079219(VAR PurchaseHeader_PT@5079200 : Record 38);
+    VAR
+      PurchaseLine_LT@5079205 : Record 39;
+      ReleasePurchaseDocument_LC@5079206 : Codeunit 415;
+      QtyToCorrect_L@5079204 : Decimal;
+      QtyToReceive_L@5079203 : Decimal;
+      SourceQty_L@5079202 : Decimal;
+      AtLeastOneLineCorrected_L@5079201 : Boolean;
+    BEGIN
+      // beterna SKe 10.05.2019 - aus COD90
+      // Überlieferte Menge aktualisieren
+      IF (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) THEN BEGIN
+        PurchaseLine_LT.RESET;
+        PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+        PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+        PurchaseLine_LT.SETFILTER("Outstanding Quantity",'<>%1',0);
+        PurchaseLine_LT.SETFILTER("Qty. to overship",'<>%1',0);
+        PurchaseLine_LT.SETFILTER("Qty. to Receive",'<>%1',0);
+        IF PurchaseLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            CLEAR(ReleasePurchaseDocument_LC);
+            QtyToCorrect_L := PurchaseLine_LT."Outstanding Quantity" - PurchaseLine_LT."Qty. to Receive";
+            IF QtyToCorrect_L <> 0 THEN BEGIN
+              IF PurchaseHeader_PT.Status = PurchaseHeader_PT.Status::Released THEN
+                ReleasePurchaseDocument_LC.Reopen(PurchaseHeader_PT);
+
+              SourceQty_L := PurchaseLine_LT.Quantity - PurchaseLine_LT."Qty. to overship";
+              QtyToReceive_L := PurchaseLine_LT."Qty. to Receive";
+
+              PurchaseLine_LT.WareHouseAllowChangeQty_FN(TRUE);
+              IF ABS(PurchaseLine_LT.Quantity) - ABS(QtyToCorrect_L) <= ABS(SourceQty_L) THEN
+                PurchaseLine_LT.VALIDATE(Quantity,SourceQty_L)
+              ELSE
+                PurchaseLine_LT.VALIDATE(Quantity,PurchaseLine_LT.Quantity - QtyToCorrect_L);
+
+              PurchaseLine_LT.VALIDATE("Qty. to Receive",QtyToReceive_L);
+              PurchaseLine_LT."Qty. to overship" := PurchaseLine_LT.Quantity - SourceQty_L;
+              PurchaseLine_LT.MODIFY;
+
+              AtLeastOneLineCorrected_L := TRUE;
+            END;
+          UNTIL PurchaseLine_LT.NEXT = 0;
+          IF AtLeastOneLineCorrected_L THEN;
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckReturnReason_FN@5079221(PurchHeader_PT@5079200 : Record 38);
+    VAR
+      PurchLine_LT@5079201 : Record 39;
+      Text001_L@5079202 : TextConst 'DEU=Es existieren noch Artikelzeilen ohne Reklamationsgrund.;ENU=Item lines existing without return reason code.';
+    BEGIN
+      // beterna SKe 10.05.2019 - aus COD90
+      // Pflichtfeldprüfung Reklamationsgrund für Einkaufsreklamation, Einkaufsgutschrift
+      IF NOT (PurchHeader_PT."Document Type" IN [PurchHeader_PT."Document Type"::"Return Order",
+                                                 PurchHeader_PT."Document Type"::"Credit Memo"])
+      THEN
+        EXIT;
+
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETFILTER("No.",'<>%1','');
+      PurchLine_LT.SETFILTER("Return Reason Code",'=%1','');
+      IF NOT PurchLine_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE EDIExportReturnShipment_FN@5079222(PurchaseHeader_PT@5079201 : Record 38;RetShptHdrNo_P@5079200 : Code[20]);
+    VAR
+      EDIExportHandler_LT@5079203 : Record 5407710;
+      EDIExportMgt_LC@5079202 : Codeunit 5407707;
+    BEGIN
+      // beterna SKe 10.05.2019 - aus COD90 BEDAV CZ 21.04.16
+      // EDI Export OUT DESADV
+      IF (RetShptHdrNo_P <> '') AND
+         NOT PurchaseHeader_PT.Invoice
+      THEN BEGIN
+        EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Return Shipment Header",0,RetShptHdrNo_P,EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,0);
+      END;
+    END;
+
+    PROCEDURE CreateICReturnShipmentForReturnOrder@5079223(VAR PurchHeader@5079201 : Record 38;VAR ReturnShptHeader@5079200 : Record 6650);
+    VAR
+      ICPostingMgt_LC@5079202 : Codeunit 5232605;
+    BEGIN
+      // beterna SKe 10.05.2019
+      // IC Rücksendung für Einkaufsreklamation erstellen
+      IF (PurchHeader."Document Type" = PurchHeader."Document Type"::"Return Order") THEN BEGIN
+        IF PurchHeader.Ship THEN
+          ICPostingMgt_LC.CreateReturnShpmtTrans(ReturnShptHeader);
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertReturnShipmentHeader@5079224(VAR ReturnShptHeader_PT@5079200 : Record 6650;PurchHeader_PT@5079201 : Record 38);
+    BEGIN
+      // beterna CLI 15.10.2018 - aus C90
+      ReturnShptHeader_PT."Buy-from IC Partner Code" := PurchHeader_PT."Buy-from IC Partner Code";  // Fashion
+      ReturnShptHeader_PT."Vendor Shipment No." := PurchHeader_PT."Vendor Shipment No.";
+      ReturnShptHeader_PT."Vendor Invoice No." := PurchHeader_PT."Vendor Invoice No.";
+    END;
+
+    PROCEDURE CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN@5079225(PurchaseHeader_PT@5079200 : Record 38);
+    VAR
+      PurchaseLine_LT@5079202 : Record 39;
+      Location_LT@5079201 : Record 14;
+      Text001_L@5079203 : TextConst 'DEU=Beleg mit Artikeln ohne Lieferzeile sind nicht zulässig (Beleg %1, Zeile %2) für Lagerort %3.;ENU=Document with items without a shipment is not allowed (Document %1, line %2) for location %3.';
+      Item_LT@5079204 : Record 27;
+    BEGIN
+      // beterna CLI 17.10.2018...
+      // Fashin BEDAV FL 23.02.16...
+      // Rechnungen / Gutschriften dürfen nur Artikelzeilen haben bei denen eine Lieferung wurde
+      IF NOT (PurchaseHeader_PT."Document Type" IN [PurchaseHeader_PT."Document Type"::Invoice,PurchaseHeader_PT."Document Type"::"Credit Memo"]) THEN
+        EXIT;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No." ,PurchaseHeader_PT."No.");
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+      PurchaseLine_LT.SETFILTER("No.",'<>%1','');
+      PurchaseLine_LT.SETFILTER("Variant Code",'<>%1','');
+      PurchaseLine_LT.SETRANGE("Is Innercompany Posting",FALSE);  //Fashion BEDAV TJ 13.02.17 wenn Innercompanybuchung Prüfung nicht notewendig, da Rechnung und Gutschrift ohne Lieferung erzeugt werden
+      CASE TRUE OF
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice:
+          PurchaseLine_LT.SETRANGE("Receipt No." ,'');
+        PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo":
+          PurchaseLine_LT.SETRANGE("Return Shipment No.",'');
+      END;
+      IF NOT PurchaseLine_LT.ISEMPTY THEN BEGIN
+        PurchaseLine_LT.FINDSET;
+        REPEAT
+          // Fashion BEDAV DAN 17.10.16 Beachten Service Artikel
+          Item_LT.GET(PurchaseLine_LT."No.");
+          IF Item_LT.Type = Item_LT.Type::Inventory THEN BEGIN
+          // ..Fashion BEDAV DAN 17.10.16
+            Location_LT.GET(PurchaseLine_LT."Location Code");
+            // Fashion BEDAV DAN 17.10.16 Korrektur passende Felder
+        //    IF ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) AND (NOT Location_LT."Allow Sales Inv. with ItemShip")) OR
+        //     ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") AND (NOT Location_LT."Allow Sales CrM. with ItemShip"))
+            IF ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) AND (NOT Location_LT."Allow Purch Inv. with ItemShip")) OR
+             ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") AND (NOT Location_LT."Allow Purch CrM. with ItemShip"))
+            THEN
+              ERROR(Text001_L,PurchaseLine_LT."Document No.",PurchaseLine_LT."Line No.",PurchaseLine_LT."Location Code");
+          END;                   // Fashion BEDAV DAN 17.10.16
+        UNTIL PurchaseLine_LT.NEXT = 0;
+      END;
+      // ...Fashion BEDAV FL 23.02.16
+      // ...beterna CLI 17.10.2018
+    END;
+
+    PROCEDURE FillFNFieldsInInsertReturnShipmentLine@5079227(VAR ReturnShptLine_PT@5079201 : Record 6651;ReturnShptHeader_PT@5079200 : Record 6650);
+    BEGIN
+      ReturnShptLine_PT."Currency Code Normal" := ReturnShptHeader_PT."Currency Code";  // beterna USC 02.02.2018
+    END;
+
+    BEGIN
+    {
+      beterna SKe 06.05.2019 - erstellt.
+    }
+    END.
+  }
+}
+

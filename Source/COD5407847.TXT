@@ -1,0 +1,36 @@
+﻿OBJECT Codeunit 5407847 T_121_PurchRcptLine
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,121,OnAfterInsertInvLineFromRcptLine)]
+    LOCAL PROCEDURE OnAfterInsertInvLineFromRcptLine_FN@5079200(VAR PurchLine@5079200 : Record 39);
+    VAR
+      ProductionMgt_LC@5079202 : Codeunit 5407730;
+    BEGIN
+      // beterna MTH 25.07.18...
+      CLEAR(ProductionMgt_LC);
+      ProductionMgt_LC.UpdatePurchLineComponentCost(PurchLine);
+      // ...beterna MTH 25.07.18
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 KBS
+    }
+    END.
+  }
+}
+

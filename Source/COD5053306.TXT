@@ -1,0 +1,388 @@
+﻿OBJECT Codeunit 5053306 POS Cashier Drawer Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.08.18;
+    Time=09:22:15;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE RegisterCashierStart@1117300037(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      POSProcess_LT@1117300002 : Record 5053253;
+      POSWebserviceControl_LT@1117300005 : Record 5053509;
+      Cashier_LT@1117300006 : Record 5053305;
+      POSFormFunction_LC@1117300001 : Codeunit 5053281;
+      POSWSMgmt_LC@1117300004 : Codeunit 5053304;
+      SalesDataXml_LC@72300 : Codeunit 5053550;
+    BEGIN
+      // @RegisterCashierStart()
+
+      IF NOT CashRegisterSetup_PT."Drawers Management" THEN
+        EXIT;
+
+      POSFormFunction_LC.GetProcess(CashRegisterSetup_PT,POSFormTextInfo_LT,POSProcess_LT);
+
+      Cashier_LT.RESET();
+      IF (POSProcess_LT."Cashier Code" <> '') AND Cashier_LT.GET(POSProcess_LT."Cashier Code") AND
+         NOT Cashier_LT.Blocked
+      THEN BEGIN
+
+        POSWebserviceControl_LT.RESET();
+        POSWebserviceControl_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+
+        POSWebserviceControl_LT."Webservice Type" := 6;       // RegisterCashierStart
+        POSWebserviceControl_LT."Cashier Code" := POSProcess_LT."Cashier Code";
+        POSWebserviceControl_LT."Check after Input" := FALSE;
+        POSWebserviceControl_LT.MODIFY();
+
+        SalesDataXml_LC.WriteCashierDrawerStart;
+      END;
+    END;
+
+    PROCEDURE RegisterCashierEnd@1117300038(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      POSProcess_LT@1117300004 : Record 5053253;
+      POSWebserviceControl_LT@1117300005 : Record 5053509;
+      POSFormFunction_LC@1117300001 : Codeunit 5053281;
+      SalesDataXml_LC@72300 : Codeunit 5053550;
+    BEGIN
+      // @RegisterCashierEnd()
+
+      IF NOT CashRegisterSetup_PT."Drawers Management" THEN
+        EXIT;
+
+      POSFormFunction_LC.GetProcess(CashRegisterSetup_PT,POSFormTextInfo_LT,POSProcess_LT);
+
+      POSWebserviceControl_LT.RESET();
+      POSWebserviceControl_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+
+      POSWebserviceControl_LT."Webservice Type" := 7;       // RegisterCashierEnd
+      POSWebserviceControl_LT."Cashier Code" := POSProcess_LT."Cashier Code";
+      POSWebserviceControl_LT."Check after Input" := FALSE;
+      POSWebserviceControl_LT.MODIFY();
+
+      SalesDataXml_LC.WriteCashierDrawerEnd;
+    END;
+
+    PROCEDURE CheckCashierChange@1117300032(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300004 : Record 5053500;
+      POSProcess_LT@1117300003 : Record 5053253;
+      POSWebserviceControl_LT@1117300002 : Record 5053509;
+      Cashier_LT@1117300005 : Record 5053305;
+      POSFormFunction_LC@1117300001 : Codeunit 5053281;
+    BEGIN
+      // @CheckCashierChange()
+
+      IF NOT CashRegisterSetup_PT."Drawers Management" THEN
+        EXIT;
+
+      POSFormFunction_LC.GetProcess(CashRegisterSetup_PT,POSFormTextInfo_LT,POSProcess_LT);
+
+      POSWebserviceControl_LT.RESET();
+      POSWebserviceControl_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+
+      POSWebserviceControl_LT."Webservice Type" := 8;       // CheckCashierChange
+      POSWebserviceControl_LT."Check after Input" := TRUE;
+      POSWebserviceControl_LT.MODIFY();
+    END;
+
+    PROCEDURE CheckCashierPOSStart@1117300036(CashRegisterSetup_PT@1117300000 : Record 5053250) : Boolean;
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      POSProcess_LT@1117300004 : Record 5053253;
+      POSProcess2_LT@1117300009 : Record 5053253;
+      POSCashierInformation_LT@1117300002 : Record 5053362;
+      POSFormFunction_LC@1117300001 : Codeunit 5053281;
+      Text001_L@1117300005 : TextConst 'DEU="Anfangsbestand konnte nicht ermittelt werden!\ Bitte Anfangsbestand erfassen! ";ENU=Register Change necessary!;ESP=saldo inicial no se pudo determinar! \ Captura favor ponga sus iniciales robots;FRA=Solde d''ouverture n''a pas pu être déterminée! \ capture initiale S''il vous plaît stock!;ITA=bilancio di apertura non poteva essere determinata! \ Capture Si prega di stock iniziale!;DES="Anfangsbestand konnte nicht ermittelt werden!\ Bitte Anfangsbestand erfassen! ";DEA="Anfangsbestand konnte nicht ermittelt werden!\ Bitte Anfangsbestand erfassen! "';
+      Text002_L@1117300006 : TextConst 'DEU="Kassierer hat noch einen offenen Kassenvorgang!\ %1 kann nicht angemeldet werden. ";ENU=Cashier %1 can not be registered. A process is still open.;ESP=Cajero tiene un proceso de pago abierto! \ %1 no puede estar conectado.;FRA=Caissière a un processus de commande ouvert! \ %1 ne peut pas être connecté.;ITA=Cassiera ha un processo di checkout aperta! \ %1 non può essere registrato.;DES="Kassierer hat noch einen offenen Kassenvorgang!\ %1 kann nicht angemeldet werden. ";DEA="Kassierer hat noch einen offenen Kassenvorgang!\ %1 kann nicht angemeldet werden. "';
+      Text003_L@1117300007 : TextConst 'DEU=Kassiereranmeldung bitte wiederholen!;ENU=Plaese repeat cashier login!;ESP=Por favor revise el registro de cajero!;FRA=S''il vous plaît examiner l''enregistrement de caisse!;ITA=Si prega di rivedere la registrazione cassiere!;DES=Kassiereranmeldung bitte wiederholen!;DEA=Kassiereranmeldung bitte wiederholen!';
+      Text004_L@1117300008 : TextConst 'DEU=Ist das heute Ihre 1. Kassenanmeldung?;ENU=Is this your first login?;ESP=Es hoy su primera caja registradora?;FRA=Est-ce aujourd''hui votre premier caisse enregistreuse?;ITA=Oggi è il vostro primo registratore di cassa?;DES=Ist das heute Ihre 1. Kassenanmeldung?;DEA=Ist das heute Ihre 1. Kassenanmeldung?';
+      Text005_L@1117300010 : TextConst 'DEU="Anmeldung nicht korrekt. ";ENU=Login is not correct.;ESP=Identificación no son correctos.;FRA=Login incorrect.;ITA=Accesso non corretto.;DES="Anmeldung nicht korrekt. ";DEA="Anmeldung nicht korrekt. "';
+    BEGIN
+      // @CheckCashierPOSStart()
+
+      //SELECTLATESTVERSION(); // CLEANUP_MSC
+
+      IF NOT CashRegisterSetup_PT."Drawers Management" THEN
+        EXIT(TRUE);
+
+      POSFormFunction_LC.GetProcess(CashRegisterSetup_PT,POSFormTextInfo_LT,POSProcess_LT);
+
+      POSCashierInformation_LT.RESET();
+      POSCashierInformation_LT.LOCKTABLE; // CLEANUP_MSC
+      IF POSCashierInformation_LT.GET(POSProcess_LT.Location,POSProcess_LT.POS,POSProcess_LT."POS Process No.") THEN BEGIN
+        IF POSProcess_LT."Cashier Code" <> '' THEN BEGIN
+          IF POSCashierInformation_LT."POS Start" THEN BEGIN
+            POSFormTextInfo_LT."Cashier POS Start" := POSCashierInformation_LT."POS Start";
+            IF POSCashierInformation_LT.Change = 0 THEN
+              POSFormTextInfo_LT."Cashier POS Start Change" := CashRegisterSetup_PT."Change Inventory"
+            ELSE
+              POSFormTextInfo_LT."Cashier POS Start Change" := POSCashierInformation_LT.Change;
+            POSFormTextInfo_LT."Register Change manuel" := FALSE;
+            POSFormTextInfo_LT.MODIFY();
+            POSCashierInformation_LT."Cashier Code" := POSProcess_LT."Cashier Code";    // Bei Korrektureingabe - und Web-Service nicht geht
+            EXIT(TRUE);
+          END ELSE BEGIN
+            MESSAGE(Text002_L,POSProcess_LT."Cashier Code");
+            POSProcess_LT."Cashier Code" := '';
+            POSProcess_LT."Cashier Name" := '';
+            POSProcess_LT."Cash Money at Start" := 0;
+            POSProcess_LT.MODIFY();
+            EXIT(FALSE);
+          END;
+        END ELSE BEGIN
+          MESSAGE(Text005_L);
+          POSProcess_LT."Cashier Code" := '';
+          POSProcess_LT."Cashier Name" := '';
+          POSProcess_LT."Cash Money at Start" := 0;
+          POSProcess_LT.MODIFY();
+          EXIT(FALSE);
+        END;
+      END ELSE BEGIN
+        POSCashierInformation_LT.RESET();
+        POSCashierInformation_LT.INIT();
+        POSCashierInformation_LT.Location := POSProcess_LT.Location;
+        POSCashierInformation_LT.POS := POSProcess_LT.POS;
+        POSCashierInformation_LT."POS Process No." := POSProcess_LT."POS Process No.";
+        POSCashierInformation_LT."Cashier Code" := POSProcess_LT."Cashier Code";
+        POSCashierInformation_LT."POS Start" := TRUE;
+        POSCashierInformation_LT.INSERT();
+        POSProcess2_LT.RESET();
+        POSProcess2_LT.SETCURRENTKEY(Date);
+        POSProcess2_LT.SETRANGE(Date,POSProcess_LT.Date);
+        POSProcess2_LT.SETRANGE(Location,POSFormTextInfo_LT.Location);
+        POSProcess2_LT.SETRANGE(POS,POSProcess_LT.POS);
+        POSProcess2_LT.SETFILTER("POS Process No.",'<>%1',POSProcess_LT."POS Process No.");
+        IF POSProcess2_LT.ISEMPTY() THEN BEGIN
+          IF CONFIRM(Text004_L,FALSE) AND (CashRegisterSetup_PT."Change Inventory" <> 0) THEN BEGIN
+            POSFormTextInfo_LT."Cashier POS Start Change" := CashRegisterSetup_PT."Change Inventory";
+            POSFormTextInfo_LT."Register Change manuel" := FALSE;
+            POSFormTextInfo_LT.MODIFY();
+            EXIT(TRUE);
+          END;
+        END;
+        MESSAGE(Text001_L);
+        POSFormTextInfo_LT."Register Change manuel" := TRUE;
+        POSFormTextInfo_LT."Cashier POS Start Change" := 0;
+        POSProcess_LT."Cash Money at Start" := 0;
+        POSFormTextInfo_LT.MODIFY();
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE InsertCashierDrawerStart@1119402002(Text_P@1119402000 : Text[250]);
+    VAR
+      POSCashierBill_LT@1119402001 : Record 5053361;
+      POSCashierBill_LTT@1119402002 : TEMPORARY Record 5053361;
+      Cashier_LT@1117300003 : Record 5053305;
+      POSVoucherMgmt_LC@1117300001 : Codeunit 5053264;
+      Integer_L@1119402006 : Integer;
+      EntryNo_L@1117300000 : Integer;
+      Decimal_L@1119402003 : Decimal;
+      Date_L@1119402004 : Date;
+      Time_L@1117300002 : Time;
+      Text_L@1119402007 : Text[30];
+    BEGIN
+      // @InsertCashierDrawerStart()
+
+      IF STRLEN(Text_P) < 4 THEN
+        EXIT;
+
+      POSCashierBill_LTT.RESET();
+      POSCashierBill_LTT.DELETEALL();
+      POSCashierBill_LTT.INIT();
+
+      IF STRLEN(Text_P) > 3 THEN
+        POSCashierBill_LTT.Location := POSVoucherMgmt_LC.ConvertTextString(Text_P,10,3);
+
+      IF STRLEN(Text_P) > 10 THEN
+        POSCashierBill_LTT.POS := POSVoucherMgmt_LC.ConvertTextString(Text_P,10,10);
+
+      CLEAR(Integer_L);
+      CLEAR(Text_L);
+      IF STRLEN(Text_P) > 10 THEN BEGIN
+        Text_L := DELCHR(POSVoucherMgmt_LC.ConvertTextString(Text_P,10,10),'=',' ');
+        IF EVALUATE(Integer_L,Text_L) THEN
+          POSCashierBill_LTT."POS Process No." := Integer_L
+      END;
+
+      IF STRLEN(Text_P) > 10 THEN
+        POSCashierBill_LTT."Cashier Code" := POSVoucherMgmt_LC.ConvertTextString(Text_P,10,10);
+
+      CLEAR(Date_L);
+      IF STRLEN(Text_P) > 10 THEN BEGIN
+        IF EVALUATE(Date_L,POSVoucherMgmt_LC.ConvertTextString(Text_P,8,10)) THEN
+          POSCashierBill_LTT.Date := Date_L
+        ELSE
+          POSVoucherMgmt_LC.ConvertTextString(Text_P,8,10);
+      END;
+
+      CLEAR(Time_L);
+      IF STRLEN(Text_P) > 8 THEN BEGIN
+        IF EVALUATE(Time_L,POSVoucherMgmt_LC.ConvertTextString(Text_P,4,8)) THEN
+          POSCashierBill_LTT.Time := Time_L
+        ELSE
+          POSVoucherMgmt_LC.ConvertTextString(Text_P,4,8);
+      END;
+
+      CLEAR(Decimal_L);
+      CLEAR(Text_L);
+      IF STRLEN(Text_P) > 4 THEN BEGIN
+        Text_L := DELCHR(POSVoucherMgmt_LC.ConvertTextString(Text_P,10,4),'=',' ');
+        IF EVALUATE(Decimal_L,Text_L) THEN
+          POSCashierBill_LTT."Cash Money at Start" := Decimal_L / 100
+      END;
+
+      POSCashierBill_LTT.INSERT();
+
+      CLEAR(EntryNo_L);
+      EntryNo_L := 1;
+      POSCashierBill_LT.RESET();
+      POSCashierBill_LT.SETRANGE("Cashier Code",POSCashierBill_LTT."Cashier Code");
+      IF POSCashierBill_LT.FINDLAST() THEN
+        EntryNo_L := EntryNo_L + POSCashierBill_LT."Entry No.";
+
+      POSCashierBill_LT.RESET();
+      POSCashierBill_LT.SETCURRENTKEY("POS Process No.",Location,POS);
+      POSCashierBill_LT.SETRANGE("POS Process No.",POSCashierBill_LTT."POS Process No.");
+      POSCashierBill_LT.SETRANGE(Location,POSCashierBill_LTT.Location);
+      POSCashierBill_LT.SETRANGE(POS,POSCashierBill_LTT.POS);
+      IF NOT POSCashierBill_LT.FINDFIRST() THEN BEGIN
+        POSCashierBill_LT.INIT();
+        POSCashierBill_LT."Cashier Code" := POSCashierBill_LTT."Cashier Code";
+        POSCashierBill_LT."Entry No." := EntryNo_L;
+        POSCashierBill_LT.Location := POSCashierBill_LTT.Location;
+        POSCashierBill_LT.POS := POSCashierBill_LTT.POS;
+        POSCashierBill_LT."POS Process No." := POSCashierBill_LTT."POS Process No.";
+        POSCashierBill_LT.INSERT();
+      END;
+
+      POSCashierBill_LT."Cash Money at Start" := POSCashierBill_LTT."Cash Money at Start";
+      POSCashierBill_LT."POS Mode" := POSCashierBill_LT."POS Mode"::"Sales Mode";
+      POSCashierBill_LT.Date := POSCashierBill_LTT.Date;
+      POSCashierBill_LT.Time := POSCashierBill_LTT.Time;
+      POSCashierBill_LT.Finished := FALSE;
+      Cashier_LT.RESET();
+      IF Cashier_LT.GET(POSCashierBill_LTT."Cashier Code") THEN
+        POSCashierBill_LT."Cashier Name" := Cashier_LT.Name;
+      POSCashierBill_LT.MODIFY();
+    END;
+
+    PROCEDURE InsertCashierDrawerEnd@1117300004(Text_P@1119402000 : Text[250]);
+    VAR
+      POSCashierBill_LT@1119402001 : Record 5053361;
+      POSCashierBill_LTT@1119402002 : TEMPORARY Record 5053361;
+      Cashier_LT@1117300003 : Record 5053305;
+      POSVoucherMgmt_LC@1117300001 : Codeunit 5053264;
+      Integer_L@1119402006 : Integer;
+      EntryNo_L@1117300000 : Integer;
+      Decimal_L@1119402003 : Decimal;
+      Date_L@1119402004 : Date;
+      Time_L@1117300002 : Time;
+      Text_L@1119402007 : Text[30];
+    BEGIN
+      // @InsertCashierDrawerEnd()
+
+      IF STRLEN(Text_P) < 4 THEN
+        EXIT;
+
+      POSCashierBill_LTT.RESET();
+      POSCashierBill_LTT.DELETEALL();
+      POSCashierBill_LTT.INIT();
+
+      IF STRLEN(Text_P) > 3 THEN
+        POSCashierBill_LTT.Location := POSVoucherMgmt_LC.ConvertTextString(Text_P,10,3);
+
+      IF STRLEN(Text_P) > 10 THEN
+        POSCashierBill_LTT.POS := POSVoucherMgmt_LC.ConvertTextString(Text_P,10,10);
+
+      CLEAR(Integer_L);
+      CLEAR(Text_L);
+      IF STRLEN(Text_P) > 10 THEN BEGIN
+        Text_L := DELCHR(POSVoucherMgmt_LC.ConvertTextString(Text_P,10,10),'=',' ');
+        IF EVALUATE(Integer_L,Text_L) THEN
+          POSCashierBill_LTT."POS Process No." := Integer_L
+      END;
+
+      IF STRLEN(Text_P) > 10 THEN
+        POSCashierBill_LTT."Cashier Code" := POSVoucherMgmt_LC.ConvertTextString(Text_P,10,10);
+
+      CLEAR(Date_L);
+      IF STRLEN(Text_P) > 10 THEN BEGIN
+        IF EVALUATE(Date_L,POSVoucherMgmt_LC.ConvertTextString(Text_P,8,10)) THEN
+          POSCashierBill_LTT."Closing Date" := Date_L
+        ELSE
+          POSVoucherMgmt_LC.ConvertTextString(Text_P,8,10);
+      END;
+
+      CLEAR(Time_L);
+      IF STRLEN(Text_P) > 8 THEN BEGIN
+        IF EVALUATE(Time_L,POSVoucherMgmt_LC.ConvertTextString(Text_P,4,8)) THEN
+          POSCashierBill_LTT."Closing Time" := Time_L
+        ELSE
+          POSVoucherMgmt_LC.ConvertTextString(Text_P,4,8);
+      END;
+
+      CLEAR(Decimal_L);
+      CLEAR(Text_L);
+      IF STRLEN(Text_P) > 4 THEN BEGIN
+        Text_L := DELCHR(POSVoucherMgmt_LC.ConvertTextString(Text_P,10,4),'=',' ');
+        IF EVALUATE(Decimal_L,Text_L) THEN
+          POSCashierBill_LTT."Cash Money Closing Balance" := Decimal_L / 100
+      END;
+
+      POSCashierBill_LTT.INSERT();
+
+      POSCashierBill_LT.RESET();
+      POSCashierBill_LT.SETCURRENTKEY("POS Process No.",Location,POS);
+      POSCashierBill_LT.SETCURRENTKEY("POS Process No.",Location,POS);
+      POSCashierBill_LT.SETRANGE("POS Process No.",POSCashierBill_LTT."POS Process No.");
+      POSCashierBill_LT.SETRANGE(Location,POSCashierBill_LTT.Location);
+      POSCashierBill_LT.SETRANGE(POS,POSCashierBill_LTT.POS);
+      IF NOT POSCashierBill_LT.FINDFIRST() THEN BEGIN
+        CLEAR(EntryNo_L);
+        EntryNo_L := 1;
+        POSCashierBill_LT.RESET();
+        POSCashierBill_LT.SETRANGE("Cashier Code",POSCashierBill_LTT."Cashier Code");
+        IF POSCashierBill_LT.FINDLAST() THEN
+          EntryNo_L := EntryNo_L + POSCashierBill_LT."Entry No.";
+        POSCashierBill_LT.INIT();
+        POSCashierBill_LT."Cashier Code" := POSCashierBill_LTT."Cashier Code";
+        POSCashierBill_LT."Entry No." := EntryNo_L;
+        POSCashierBill_LT.Location := POSCashierBill_LTT.Location;
+        POSCashierBill_LT.POS := POSCashierBill_LTT.POS;
+        POSCashierBill_LT."POS Process No." := POSCashierBill_LTT."POS Process No.";
+        Cashier_LT.RESET();
+        IF Cashier_LT.GET(POSCashierBill_LTT."Cashier Code") THEN
+          POSCashierBill_LT."Cashier Name" := Cashier_LT.Name;
+        POSCashierBill_LT.INSERT();
+      END;
+
+      POSCashierBill_LT."POS Mode" := POSCashierBill_LT."POS Mode"::Finished;
+      POSCashierBill_LT."Closing Date" := POSCashierBill_LTT."Closing Date";
+      POSCashierBill_LT."Closing Time" := POSCashierBill_LTT."Closing Time";
+      POSCashierBill_LT.Finished := TRUE;
+      POSCashierBill_LT."Cash Money Closing Balance" := POSCashierBill_LTT."Cash Money Closing Balance";
+      POSCashierBill_LT.MODIFY();
+    END;
+
+    BEGIN
+    {
+      CLEANUP_MSC
+    }
+    END.
+  }
+}
+

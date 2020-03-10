@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407785 T_7316_WhseReceiptHeader_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.05.19;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,7316,OnBeforeErrorIfUserIsNotWhseEmployee)]
+    LOCAL PROCEDURE OnBeforeErrorIfUserIsNotWhseEmployee@5079200(LocationCode@5079200 : Code[10];VAR IsHandled@5079201 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 21.03.19 Objekt erstellt, FN-Code aus TAB7316 in COD5079433 ausgelagert
+      beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
+    }
+    END.
+  }
+}
+

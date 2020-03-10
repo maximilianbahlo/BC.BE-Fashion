@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=26.04.19;
+    Time=09:41:26;
+    Version List=NAVW114.00,FN11.02;
   }
   PROPERTIES
   {
@@ -2605,6 +2605,8 @@
             TransferFromMovWkshLine(WhseWkshLine);
         END;
 
+        OnCreateTempActivityLine_FN(TempWhseActivLine);  // beterna USC 07.09.2017 (#978)
+
         IF (WhseSource = WhseSource::Shipment) AND WhseShptLine."Assemble to Order" THEN
           WhseSource2 := WhseSource::Assembly
         ELSE
@@ -3525,7 +3527,19 @@
     BEGIN
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnCreateTempActivityLine_FN@5079201(VAR TempWarehouseActivityLine@5079200 : TEMPORARY Record 5767);
     BEGIN
+    END;
+
+    BEGIN
+    {
+      BE.Fashion
+      beterna USC 07.09.2017 (#978) Zone und FN-Attribute in Lageraktivität ergänzt
+      beterna MTH 31.05.18 Setzen Variable in Fkt. OnCreateTempActivityLine_FN auf VAR
+      beterna CLI 25.04.19 Code-Isolierung: Fkt. OnCreateTempActivityLine_FN als Publisher-Funktion angelegt, Code in COD5079413 ausgelagert
+      beterna CLI 26.04.19 VAR-Parameter TempWarehouseActivityLine in Fkt. OnCreateTempActivityLine_FN auf temporär gesetzt
+    }
     END.
   }
 }

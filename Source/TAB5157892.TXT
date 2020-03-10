@@ -357,17 +357,17 @@
                                                                     ENU=Transit Trade,Service,Capital Trade];
                                                    OptionString=Transit,Service,Capital;
                                                    Description=DTAZV }
-    { 332 ;   ;Default Service No. Vendor;Code10  ;TableRelation=Table5157905;
+    { 332 ;   ;Default Service No. Vendor;Code10  ;TableRelation="OPP Bundesbank Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Standard-Leistungsnummer Kreditor;
                                                               ENU=Default Service No. Vendor];
                                                    Description=DTAZV }
     { 333 ;   ;Default Payment Type Customer;Code10;
-                                                   TableRelation=Table5157893;
+                                                   TableRelation="OPP Payment Type Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Vorgabezahlungsart Debitor;
                                                               ENU=Default Payment Type Customer] }
-    { 334 ;   ;Default Payment Type Vendor;Code10 ;TableRelation=Table5157893;
+    { 334 ;   ;Default Payment Type Vendor;Code10 ;TableRelation="OPP Payment Type Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Vorgabezahlungsart Kreditor;
                                                               ENU=Default Payment Type Vendor] }
@@ -418,7 +418,7 @@
                                                                     ENU=Transit Trade,Service,Capital Trade];
                                                    OptionString=Transit,Service,Capital;
                                                    Description=DTAZV }
-    { 347 ;   ;Default Service No. Customer;Code10;TableRelation=Table5157905;
+    { 347 ;   ;Default Service No. Customer;Code10;TableRelation="OPP Bundesbank Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Standard-Leistungsnummer Debitor;
                                                               ENU=Default Service No. Customer];
@@ -481,7 +481,7 @@
                                                    CaptionML=[DEU=Codeunit Webservice;
                                                               ENU=Codeunit Webservice] }
     { 362 ;   ;Default Payment Type G/L Acc.;Code10;
-                                                   TableRelation=Table5157893;
+                                                   TableRelation="OPP Payment Type Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Vorgabezahlungsart Sachkonto;
                                                               ENU=Default Payment Type G/L Account] }
@@ -527,7 +527,7 @@
                                                    CaptionML=[DEU=Nummernserie Daueraufträge;
                                                               ENU=Standing Order No. Series] }
     { 373 ;   ;Default Payment Type Employee;Code10;
-                                                   TableRelation=Table5157893;
+                                                   TableRelation="OPP Payment Type Code";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Vorgabezahlungsart Mitarbeiter;
                                                               ENU=Default Payment Type Employee] }

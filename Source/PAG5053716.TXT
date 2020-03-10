@@ -1,0 +1,413 @@
+﻿OBJECT Page 5053716 POS Replication Setup List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.18;
+    Time=13:07:35;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BE-POS Replikation Einrichtung;
+               ENU=BE-POS Replication Setup;
+               DES=BE-POS Replikation Einrichtung;
+               DEA=BE-POS Replikation Einrichtung];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5053718;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,SQL Server,Dynamics NAV;
+                                ENU=New,Process,Report,SQL Server,Dynamics NAV;
+                                DES=Neu,Vorgang,Berichte,SQL Server,Dynamics NAV;
+                                DEA=Neu,Vorgang,Berichte,SQL Server,Dynamics NAV];
+    OnOpenPage=BEGIN
+                 ResetPageData();
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       UpdateErrorMessage();
+                       SetColor();
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       ResetPageData();
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 50009   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50013   ;1   ;ActionGroup;
+                      Visible=FALSE }
+      { 50017   ;2   ;Action    ;
+                      Name=Initialize;
+                      CaptionML=[DEU=Initialisieren;
+                                 ENU=Initialize;
+                                 DES=Initialisieren;
+                                 DEA=Initialisieren];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Archive;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSReplicationSetup_LT@50000 : Record 5053718;
+                               BEGIN
+                                 IF NOT IsReplicationAllowed() THEN
+                                   EXIT;
+
+                                 IF NOT ISEMPTY() THEN BEGIN
+                                   IF NOT CONFIRM(Text004_G, FALSE) THEN
+                                     EXIT;
+                                 END;
+                                 InitReplication_GC.Initialize(1, FALSE); // TC100257
+                                 InitReplication_GC.ClearSourceTableFilter();
+                                 InitReplication_GC.RUN();
+                               END;
+                                }
+      { 50016   ;2   ;Action    ;
+                      Name=CountRecords;
+                      CaptionML=[DEU=Prüfe Anzahl Zeilen;
+                                 ENU=Check Line Count;
+                                 DES=Prüfe Anzahl Zeilen;
+                                 DEA=Prüfe Anzahl Zeilen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AllLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RefSourceTable_L@50000 : RecordRef;
+                                 RefDestinationTable_L@50001 : RecordRef;
+                               BEGIN
+                                 // TC100250
+                                 CountRecords(FALSE);
+                               END;
+                                }
+      { 50015   ;2   ;Action    ;
+                      Name=SqlSendData;
+                      CaptionML=[DEU=Sende Daten;
+                                 ENU=Send Data;
+                                 DES=Sende Daten;
+                                 DEA=Sende Daten];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewInvoice;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 // TC100250
+                                 SendData(TRUE);
+                               END;
+                                }
+      { 50011   ;2   ;Action    ;
+                      Name=SqlCompareRecords;
+                      CaptionML=[DEU=Vergleiche Datensätze;
+                                 ENU=Compare Records;
+                                 DES=Vergleiche Datensätze;
+                                 DEA=Vergleiche Datensätze];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CompareCost;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 // TC100250
+                                 CompareRecords(TRUE);
+                               END;
+                                }
+      { 50012   ;2   ;Action    ;
+                      Name=NavSendData;
+                      CaptionML=[DEU=Sende Daten;
+                                 ENU=Send Data;
+                                 DES=Sende Daten;
+                                 DEA=Sende Daten];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Invoice;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 // TC100250
+                                 SendData(FALSE);
+                               END;
+                                }
+      { 50010   ;2   ;Action    ;
+                      Name=NavCompareRecords;
+                      CaptionML=[DEU=Vergleiche Datensätze;
+                                 ENU=Compare Records;
+                                 DES=Vergleiche Datensätze;
+                                 DEA=Vergleiche Datensätze];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CompareCOA;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 // TC100250
+                                 CompareRecords(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Active }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Source Table ID";
+                Editable=FALSE;
+                StyleExpr=StyleText_G }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Source Table Name";
+                Editable=FALSE;
+                StyleExpr=StyleText_G }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Destination Table ID";
+                Editable=FALSE;
+                StyleExpr=StyleText_G }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Destination Table Name";
+                Editable=FALSE;
+                StyleExpr=StyleText_G }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Source Table Line Count";
+                Editable=FALSE;
+                StyleExpr=StyleText_G }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Destination Table Line Count";
+                Editable=FALSE;
+                StyleExpr=StyleText_G }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Has Different Records";
+                Editable=FALSE }
+
+    { 50018;2  ;Field     ;
+                CaptionML=[DEU=Fehlermeldung;
+                           ENU=Error Message;
+                           DES=Fehlermeldung;
+                           DEA=Fehlermeldung];
+                SourceExpr=ErrorMessage_G;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               ShowErrorMessagePage(ErrorMessage_G);
+                             END;
+                              }
+
+  }
+  CODE
+  {
+    VAR
+      InitReplication_GC@50000 : Codeunit 5053745;
+      StyleText_G@50001 : Text;
+      Text001_G@50002 : TextConst 'DEU=Nur für Tabelle ''%1'' Daten senden?;ENU=Only send date for record ''%1''?;DES=Nur für Tabelle ''%1'' Daten senden?;DEA=Nur für Tabelle ''%1'' Daten senden?';
+      Text002_G@50003 : TextConst 'DEU=Für alle aktiven Tabellen Daten senden?;ENU=Send data for all active records?;DES=Für alle aktiven Tabellen Daten senden?;DEA=Für alle aktiven Tabellen Daten senden?';
+      Text003_G@50004 : TextConst 'DEU=Für %1 Tabellen Daten senden?;ENU=Send data for %1 records?;DES=Für %1 Tabellen Daten senden?;DEA=Für %1 Tabellen Daten senden?';
+      Text004_G@50005 : TextConst 'DEU=Alle Änderungen werden verworfen und die Daten erneut initialisiert. Fortfahren?;ENU=All changes are discarded and the data is reinitialized. Continue?;DES=Alle Änderungen werden verworfen und die Daten erneut initialisiert. Fortfahren?;DEA=Alle Änderungen werden verworfen und die Daten erneut initialisiert. Fortfahren?';
+      Text005_G@50006 : TextConst 'DEU=Es sind keine aktiven Datensätze ausgewählt oder gefiltert.;ENU=There are no active records selected or filtered.;DES=Es sind keine aktiven Datensätze ausgewählt oder gefiltert.;DEA=Es sind keine aktiven Datensätze ausgewählt oder gefiltert.';
+      Text006_G@50007 : TextConst 'DEU=Die Replikationsverwaltung ist auf Kassendatenbanken nicht möglich.;ENU=Replication management is not possible on pos databases.;DES=Die Replikationsverwaltung ist auf Kassendatenbanken nicht möglich.;DEA=Die Replikationsverwaltung ist auf Kassendatenbanken nicht möglich.';
+      Text007_G@50008 : TextConst 'DEU=Es existiert kein Kassenstamm der Replikation verwendet.;ENU=There is no cash register setup that uses replication.;DES=Es existiert kein Kassenstamm der Replikation verwendet.;DEA=Es existiert kein Kassenstamm der Replikation verwendet.';
+      Text008_G@50009 : TextConst 'DEU=Es werden alle Daten der aktiven Datensätze überprüft. Dieser Vorgang kann einige Minuten dauern. Fortfahren?;ENU=All data of the active data records are checked. This process can take several minutes. Continue?;DES=Es werden alle Daten der aktiven Datensätze überprüft. Dieser Vorgang kann einige Minuten dauern. Fortfahren?;DEA=Es werden alle Daten der aktiven Datensätze überprüft. Dieser Vorgang kann einige Minuten dauern. Fortfahren?';
+      Text009_G@50012 : TextConst 'DEU=Nur die Datensätze der Tabelle ''%1'' überprüfen?;ENU=Only check data for record ''%1''?;DES=Nur die Datensätze der Tabelle ''%1'' überprüfen?;DEA=Nur die Datensätze der Tabelle ''%1'' überprüfen?';
+      Text010_G@50011 : TextConst 'DEU=Die Datensätze aller aktiven Tabellen überprüfen?;ENU=Check data for all active records?;DES=Die Datensätze aller aktiven Tabellen überprüfen?;DEA=Die Datensätze aller aktiven Tabellen überprüfen?';
+      Text011_G@50010 : TextConst 'DEU=Für %1 Tabellen die Datensätze überprüfen?;ENU=Check data for %1 records?;DES=Für %1 Tabellen die Datensätze überprüfen?;DEA=Für %1 Tabellen die Datensätze überprüfen?';
+      ErrorMessage_G@50013 : Text;
+
+    LOCAL PROCEDURE CreateSourceTableFilter@50004(VAR SourceTableFilter_PT@50006 : Record 5053718;MessageSingleTable_P@50005 : Text;MessageAllTables_P@50004 : Text;MessageTableCount_P@50003 : Text) : Boolean;
+    VAR
+      CurrentFilterGroup_L@50002 : Integer;
+      PageFiltersAreSet_L@50001 : Boolean;
+    BEGIN
+      // TC100250
+      SourceTableFilter_PT.RESET();
+      CurrPage.SETSELECTIONFILTER(SourceTableFilter_PT);
+      IF Rec.GETFILTERS() <> '' THEN BEGIN
+        SourceTableFilter_PT.COPYFILTERS(Rec);
+        PageFiltersAreSet_L := TRUE;
+      END;
+      // Immer nur die aktiven Datensätze brücksichtigen, unabhängig von allen Page-Filtern
+      CurrentFilterGroup_L := SourceTableFilter_PT.FILTERGROUP();
+      SourceTableFilter_PT.FILTERGROUP(12);
+      SourceTableFilter_PT.SETRANGE(Active, TRUE);
+      SourceTableFilter_PT.FILTERGROUP(CurrentFilterGroup_L);
+      IF SourceTableFilter_PT.COUNT < 1 THEN BEGIN
+        MESSAGE(Text005_G);
+        EXIT;
+      END;
+
+      IF SourceTableFilter_PT.COUNT = 1 THEN BEGIN
+        SourceTableFilter_PT.FINDFIRST();
+        SourceTableFilter_PT.CALCFIELDS("Source Table Name");
+        IF NOT CONFIRM(MessageSingleTable_P, FALSE, SourceTableFilter_PT."Source Table Name") THEN BEGIN
+          IF PageFiltersAreSet_L THEN
+            EXIT;
+
+          SourceTableFilter_PT.RESET();
+          SourceTableFilter_PT.SETRANGE(Active, TRUE);
+          IF SourceTableFilter_PT.COUNT <= 1 THEN
+            EXIT;
+
+          IF NOT CONFIRM(MessageAllTables_P, FALSE) THEN
+            EXIT;
+        END;
+      END ELSE BEGIN
+        IF NOT CONFIRM(MessageTableCount_P, FALSE, SourceTableFilter_PT.COUNT) THEN
+          EXIT;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE ResetPageData@50000();
+    VAR
+      SourceTableFilter_LT@50000 : Record 5053718;
+    BEGIN
+      // TC100218 (Fkt. "ClearLineCount" umbenannt)
+      // TC100250
+      MODIFYALL("Source Table Line Count", 0);
+      MODIFYALL("Destination Table Line Count", 0);
+      MODIFYALL("Has Different Records", FALSE);
+      ClearErrorMessages(SourceTableFilter_LT); // leerer Filter
+    END;
+
+    LOCAL PROCEDURE ClearErrorMessages@50003(VAR SourceTableFilter_PT@50001 : Record 5053718);
+    VAR
+      POSReplicationSetup_LT@50000 : Record 5053718;
+    BEGIN
+      IF SourceTableFilter_PT.FINDSET() THEN BEGIN
+        REPEAT
+          POSReplicationSetup_LT.GET(SourceTableFilter_PT."Source Table ID");
+          CLEAR(POSReplicationSetup_LT."Error Message");
+          POSReplicationSetup_LT.MODIFY();
+        UNTIL SourceTableFilter_PT.NEXT() = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetColor@50001();
+    BEGIN
+      // TC100250 +++
+      // TC100218 +++
+      //IF "Source Table Line Count" <> "Destination Table Line Count" THEN BEGIN
+      //IF ("Source Table Line Count" <> "Destination Table Line Count") OR "Has Different Records" THEN BEGIN
+      // TC100218 ---
+      CALCFIELDS("Error Message");
+      IF ("Source Table Line Count" <> "Destination Table Line Count") OR "Has Different Records" OR ("Error Message".HASVALUE) THEN BEGIN
+      // TC100250 +++
+        StyleText_G := 'Unfavorable';
+      END ELSE BEGIN
+        CLEAR(StyleText_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateErrorMessage@50009();
+    VAR
+      BigText_L@50000 : BigText;
+      InStream_L@50001 : InStream;
+    BEGIN
+      CLEAR(ErrorMessage_G);
+      CALCFIELDS("Error Message");
+      "Error Message".CREATEINSTREAM(InStream_L);
+      BigText_L.READ(InStream_L);
+      BigText_L.GETSUBTEXT(ErrorMessage_G, 1);
+    END;
+
+    LOCAL PROCEDURE IsReplicationAllowed@50002() : Boolean;
+    VAR
+      Setup_LT@50000 : Record 5053260;
+      CashRegisterSetup_LT@50001 : Record 5053250;
+    BEGIN
+      Setup_LT.GET();
+      IF Setup_LT."Is POS Database" THEN
+        ERROR(Text006_G);
+
+      // TC100218 +++
+      CashRegisterSetup_LT.SETRANGE("POS Mode",CashRegisterSetup_LT."POS Mode"::Replication);
+      IF CashRegisterSetup_LT.ISEMPTY() THEN
+        ERROR(Text007_G);
+      // TC100218 ---
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE SendData@1117300001(UseSql_P@1117300001 : Boolean);
+    VAR
+      SourceTableFilter_LT@50000 : Record 5053718;
+    BEGIN
+      // TC100250
+      IF NOT IsReplicationAllowed() THEN
+        EXIT;
+
+      IF CreateSourceTableFilter(SourceTableFilter_LT, Text001_G, Text002_G, Text003_G) THEN BEGIN
+        MODIFYALL("Has Different Records", FALSE); // TC100262
+        ClearErrorMessages(SourceTableFilter_LT);
+        COMMIT;
+
+        InitReplication_GC.Initialize(2, UseSql_P); // TC100257
+        InitReplication_GC.SetSourceTableFilter(SourceTableFilter_LT);
+        InitReplication_GC.RUN();
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CountRecords@1117300002(UseSql_P@1117300001 : Boolean);
+    BEGIN
+      // TC100250
+      IF NOT IsReplicationAllowed() THEN
+        EXIT;
+
+      InitReplication_GC.CountReplSetupLines(UseSql_P);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE CompareRecords@1117300003(UseSql_P@1117300000 : Boolean);
+    VAR
+      SourceTableFilter_LT@50000 : Record 5053718;
+    BEGIN
+      // TC100250
+      IF NOT IsReplicationAllowed() THEN
+        EXIT;
+
+      IF CreateSourceTableFilter(SourceTableFilter_LT, Text009_G, Text010_G, Text011_G) THEN BEGIN
+        MODIFYALL("Has Different Records", FALSE);
+        ClearErrorMessages(SourceTableFilter_LT);
+        COMMIT;
+
+        InitReplication_GC.Initialize(3, UseSql_P); // TC100257
+        InitReplication_GC.SetSourceTableFilter(SourceTableFilter_LT);
+        InitReplication_GC.RUN();
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ShowErrorMessagePage@50005(ErrorMessage_P@50000 : Text);
+    VAR
+      MultilineText_LP@50001 : Page 5053397;
+    BEGIN
+      // TC100250
+      IF ErrorMessage_P = '' THEN
+        EXIT;
+
+      MultilineText_LP.Initialize2(ErrorMessage_P, FALSE);
+      MultilineText_LP.RUNMODAL();
+    END;
+
+    BEGIN
+    {
+      TC100218
+      TC100250
+      TC100257
+      TC100262
+      TC100310
+    }
+    END.
+  }
+}
+

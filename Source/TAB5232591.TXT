@@ -1,0 +1,104 @@
+﻿OBJECT Table 5232591 Translation Language Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF Code <> '' THEN
+                 IF "Language Two Letter Code" = '' THEN
+                   "Language Two Letter Code" :=
+                     COPYSTR(WsTextTranslation.GetSupportedLanguageFromCode(Code),1,MAXSTRLEN("Language Two Letter Code"));
+             END;
+
+    OnRename=BEGIN
+               IF Code <> '' THEN
+                 "Language Two Letter Code" :=
+                   COPYSTR(WsTextTranslation.GetSupportedLanguageFromCode(Code),1,MAXSTRLEN("Language Two Letter Code"));
+             END;
+
+    CaptionML=[DEU=Übersetzung - Sprachauswahl;
+               ENU=Translation Language Selection];
+    LookupPageID=Page5232593;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;TableRelation=Language.Code;
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Language.Name WHERE (Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 3   ;   ;Windows Language ID ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Language."Windows Language ID" WHERE (Code=FIELD(Code)));
+                                                   TableRelation="Windows Language";
+                                                   CaptionML=[DEU=Windows-Sprach-ID;
+                                                              ENU=Windows Language ID];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 4   ;   ;Language Two Letter Code;Text2     ;CaptionML=[DEU=Sprachcode (zweibuchst.);
+                                                              ENU=Language Two Letter Code];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      WsTextTranslation@1117300000 : Codeunit 5232536;
+
+    PROCEDURE GetUserLanguage@1() : Code[10];
+    BEGIN
+      CLEAR(Rec);
+      SETRANGE("Windows Language ID",GLOBALLANGUAGE);
+      IF FINDFIRST THEN;
+      SETRANGE("Windows Language ID");
+      EXIT(Code);
+    END;
+
+    PROCEDURE GetLanguageID@2(LanguageCode@1000 : Code[10]) : Integer;
+    BEGIN
+      CLEAR(Rec);
+      IF LanguageCode <> '' THEN
+        IF GET(LanguageCode) THEN
+          EXIT("Windows Language ID");
+      IF LanguageCode = '' THEN
+        "Windows Language ID" := GLOBALLANGUAGE;
+      EXIT("Windows Language ID");
+    END;
+
+    PROCEDURE InsertAllLanguages@1117300000();
+    VAR
+      Language@1117300000 : Record 8;
+      TranslationLanguageSelection@1117300001 : Record 5232591;
+    BEGIN
+      IF Language.FINDSET THEN BEGIN
+        WsTextTranslation.SetHideMessages;
+        REPEAT
+          TranslationLanguageSelection.INIT;
+          TranslationLanguageSelection.Code := Language.Code;
+          TranslationLanguageSelection."Language Two Letter Code" :=
+            COPYSTR(WsTextTranslation.GetSupportedLanguageFromCode(Language.Code),1,MAXSTRLEN("Language Two Letter Code"));
+          IF TranslationLanguageSelection."Language Two Letter Code" <> '' THEN
+            TranslationLanguageSelection.INSERT(TRUE);
+        UNTIL Language.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

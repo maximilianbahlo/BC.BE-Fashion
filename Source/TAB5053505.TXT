@@ -1,0 +1,65 @@
+﻿OBJECT Table 5053505 POS Form Picture Info
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL,UPDATE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Form Picture Info;
+               ENU=POS Form Picture Info;
+               ESP=POS Form Picture Info;
+               FRA=POS Form Picture Info;
+               ITA=POS Form Picture Info;
+               DES=POS Form Picture Info;
+               DEA=POS Form Picture Info];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Picture File Name   ;Text50        ;CaptionML=[DEU=Dateiname Bild;
+                                                              ENU=Picture File Name;
+                                                              ESP=Nombre archivo imagen;
+                                                              FRA=Nom fichier image;
+                                                              ITA=Nome file immagine;
+                                                              DES=Dateiname Bild;
+                                                              DEA=Dateiname Bild] }
+    { 4   ;   ;Picture Path        ;Text250       ;CaptionML=[DEU=Bilder Pfad;
+                                                              ENU=Picture Path;
+                                                              ESP=Ruta imagen;
+                                                              FRA=Chemin image;
+                                                              ITA=Percorso immagine;
+                                                              DES=Bilder Pfad;
+                                                              DEA=Bilder Pfad] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

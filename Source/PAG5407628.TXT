@@ -1,0 +1,418 @@
+﻿OBJECT Page 5407628 Master Data Dependency Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5407626;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=No;
+    OnInit=BEGIN
+             MasterDataToolkit_GC.TestCompany();
+           END;
+
+    OnAfterGetRecord=VAR
+                       Object_LT@5407620 : Record 2000000001;
+                       Field_LT@5407621 : Record 2000000041;
+                     BEGIN
+                       TableCaption_G := '';
+
+                       IF Object_LT.GET(Object_LT.Type::Table,'',"Dependent Table No.") THEN BEGIN
+                         Object_LT.CALCFIELDS(Object_LT.Caption);
+                         TableCaption_G := Object_LT.Caption;
+                       END;
+
+                       FieldCaption_G := '';
+                       DependentFieldCaption_G := '';
+
+                       IF Field_LT.GET("Table No.","Field No.") THEN BEGIN
+                         FieldCaption_G := Field_LT."Field Caption";
+                       END;
+
+                       IF Field_LT.GET("Dependent Table No.","Dependent Field No.") THEN BEGIN
+                         DependentFieldCaption_G := Field_LT."Field Caption";
+                       END;
+
+                       //BEDAV-GH 21.08.15..
+                       ConditionText_G := '';
+                       AffiliationOption_G := AffiliationOption_G::" ";
+                       CASE TRUE OF
+                         ("Field No." = 0) AND ("Table No." <> 0) AND (Affiliation <> 0):
+                           AffiliationOption_G := AffiliationOption_G::"Is Condition";
+                         ("Field No." <> 0) AND ("Table No." <> 0) AND (Affiliation <> 0):
+                           AffiliationOption_G := FindCorrespondingConditions;
+                         ELSE
+                           AffiliationOption_G := AffiliationOption_G::" ";
+                       END;
+                       IsCondition_G := (AffiliationOption_G = AffiliationOption_G::"Is Condition");
+                       TableRelationFailure_G := FALSE;
+                       IF NOT IsCondition_G THEN
+                         TableRelationFailure_G := NOT CheckTableRelation(TRUE);
+                       IF TableRelationFailure_G AND (ConditionText_G = '') THEN
+                         ConditionText_G := Text001_G;
+                       //..BEDAV-GH 21.08.15
+                     END;
+
+    OnNewRecord=BEGIN
+                  TableCaption_G := '';
+                  FieldCaption_G := '';
+                  DependentFieldCaption_G := '';
+
+                  //BEDAV-GH 24.08.15..
+                  IsCondition_G := TRUE;
+                  ConditionText_G := '';
+                  //..BEDAV-GH 24.08.15
+                END;
+
+    OnInsertRecord=VAR
+                     Object_LT@5407622 : Record 2000000001;
+                     Field_LT@5407620 : Record 2000000041;
+                   BEGIN
+                     IF Object_LT.GET(Object_LT.Type::Table,'',"Dependent Table No.") THEN BEGIN
+                        Object_LT.CALCFIELDS(Object_LT.Caption);
+                        TableCaption_G := Object_LT.Caption;
+                     END;
+
+                     IF Field_LT.GET("Table No.","Field No.") THEN BEGIN
+                        FieldCaption_G := Field_LT."Field Caption";
+                     END;
+
+                     IF Field_LT.GET("Dependent Table No.","Dependent Field No.") THEN BEGIN
+                        DependentFieldCaption_G := Field_LT."Field Caption";
+                     END;
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           //BEDAV-GH 24.08.15..
+                           MasterDataDependency_GT := Rec;
+                           //..BEDAV-GH 24.08.15
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5407632;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407631;1;Group     ;
+                GroupType=Repeater }
+
+    { 5407630;2;Field     ;
+                Lookup=Yes;
+                SourceExpr="Field No.";
+                LookupPageID=Extended Field List;
+                Style=Subordinate;
+                StyleExpr=IsCondition_G;
+                OnValidate=BEGIN
+                             //BEDAV-GH 24.08.15..
+                             IsCondition_G := "Field No." = 0;
+                             ConditionText_G := '';
+                             //..BEDAV-GH 24.08.15
+                           END;
+
+                OnLookup=VAR
+                           Field_LT@1117300000 : Record 2000000041;
+                         BEGIN
+                           //BEDAV-GH 12.08.15..
+                           Field_LT.RESET;
+                           Field_LT.FILTERGROUP(9);
+                           Field_LT.SETRANGE(Enabled,TRUE);
+                           Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+                           Field_LT.SETRANGE(TableNo,"Table No.");
+                           Field_LT.FILTERGROUP(0);
+                           Field_LT.TableNo := "Table No.";
+                           IF (Text = '') OR NOT EVALUATE(Field_LT."No.",Text) THEN
+                             Field_LT."No." := "Field No.";
+                           IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_LT) = ACTION::LookupOK THEN BEGIN
+                             Text := FORMAT(Field_LT."No.");
+                             EXIT(TRUE);
+                           END;
+                           //..BEDAV-GH 12.08.15
+                         END;
+                          }
+
+    { 5407629;2;Field     ;
+                SourceExpr="Field Name";
+                Visible=FALSE;
+                Editable=FALSE;
+                QuickEntry=FALSE }
+
+    { 5407628;2;Field     ;
+                CaptionML=[DEU=Feldbezeichnung;
+                           ENU=Field Caption];
+                SourceExpr=FieldCaption_G;
+                Editable=FALSE;
+                HideValue=FALSE;
+                QuickEntry=FALSE }
+
+    { 5407627;2;Field     ;
+                CaptionML=[DEU=Zugehörigkeitsnr.;
+                           ENU=Affiliation];
+                SourceExpr=Affiliation }
+
+    { 1117300000;2;Field  ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                CaptionML=[DEU=Zugehörigkeit;
+                           ENU=Affiliation Option];
+                OptionCaptionML=[DEU=" ,Ist Bedingung,Hat Bedingung";
+                                 ENU=" ,Is Condition,Has Condition"];
+                SourceExpr=AffiliationOption_G;
+                Enabled=FALSE;
+                Editable=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE }
+
+    { 5407626;2;Field     ;
+                Lookup=Yes;
+                SourceExpr="Dependent Table No.";
+                LookupPageID=Objects }
+
+    { 5407625;2;Field     ;
+                SourceExpr="Dependent Table Name";
+                Visible=FALSE;
+                Editable=FALSE;
+                QuickEntry=FALSE }
+
+    { 5407624;2;Field     ;
+                Name=Dependent Table Caption;
+                CaptionML=[DEU=Abhängige Tabellenbezeichnung;
+                           ENU=Dependent Table Caption];
+                SourceExpr=TableCaption_G;
+                Editable=FALSE;
+                QuickEntry=FALSE }
+
+    { 5407623;2;Field     ;
+                Lookup=Yes;
+                SourceExpr="Dependent Field No.";
+                LookupPageID=Extended Field List;
+                Style=Unfavorable;
+                StyleExpr=TableRelationFailure_G;
+                OnValidate=BEGIN
+                             //BEDAV-GH 24.08.15..
+                             CurrPage.UPDATE;
+                             //..BEDAV-GH 24.08.15
+                           END;
+
+                OnLookup=VAR
+                           Field_LT@1117300000 : Record 2000000041;
+                         BEGIN
+                           //BEDAV-GH 21.08.15..
+                           Field_LT.RESET;
+                           Field_LT.FILTERGROUP(9);
+                           Field_LT.SETRANGE(Enabled,TRUE);
+                           Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+                           Field_LT.SETRANGE(TableNo,"Dependent Table No.");
+                           Field_LT.FILTERGROUP(0);
+                           Field_LT.TableNo := "Dependent Table No.";
+                           IF (Text = '') OR NOT EVALUATE(Field_LT."No.",Text) THEN
+                             Field_LT."No." := "Field No.";
+                           IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_LT) = ACTION::LookupOK THEN BEGIN
+                             Text := FORMAT(Field_LT."No.");
+                             EXIT(TRUE);
+                           END;
+                           //..BEDAV-GH 21.08.15
+                         END;
+                          }
+
+    { 5407622;2;Field     ;
+                SourceExpr="Dependent Field Name";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=AttentionAccent;
+                StyleExpr=IsCondition_G;
+                QuickEntry=FALSE }
+
+    { 5407621;2;Field     ;
+                CaptionML=[DEU=Abhängiges Feldbezeichnung;
+                           ENU=Field Caption];
+                SourceExpr=DependentFieldCaption_G;
+                Editable=FALSE;
+                Style=AttentionAccent;
+                StyleExpr=IsCondition_G;
+                QuickEntry=FALSE }
+
+    { 5407620;2;Field     ;
+                SourceExpr=Constant;
+                Editable=IsCondition_G;
+                OnValidate=BEGIN
+                             //BEDAV-GH 24.08.15..
+                             CurrPage.UPDATE;
+                             //..BEDAV-GH 24.08.15
+                           END;
+                            }
+
+    { 1117300001;1;Field  ;
+                CaptionML=[DEU=Bedingung:;
+                           ENU=Condition:];
+                SourceExpr=ConditionText_G;
+                Enabled=FALSE;
+                Editable=FALSE;
+                Style=Unfavorable;
+                StyleExpr=TableRelationFailure_G }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataDependency_GT@1117300005 : Record 5407626;
+      MasterDataToolkit_GC@5407623 : Codeunit 5407620;
+      TableCaption_G@5407622 : Text[80] INDATASET;
+      FieldCaption_G@5407621 : Text[80] INDATASET;
+      DependentFieldCaption_G@5407620 : Text[80] INDATASET;
+      AffiliationOption_G@1117300000 : ' ,Is Condition,Has Condition';
+      ConditionText_G@1117300001 : Text;
+      IsCondition_G@1117300002 : Boolean;
+      TableRelationFailure_G@1117300003 : Boolean;
+      Text001_G@1117300004 : TextConst 'DEU=Fehlende Bedingung!;ENU=Missing Kondition!';
+
+    LOCAL PROCEDURE FindCorrespondingConditions@1117300000() : Integer;
+    VAR
+      MasterDataDependency_LT@1117300000 : Record 5407626;
+      Field_LT@1117300003 : Record 2000000041;
+      RecordRef_L@1117300001 : RecordRef;
+      FieldRef_L@1117300002 : FieldRef;
+    BEGIN
+      //BEDAV-GH 21.08.15..
+      IF ("Field No." = 0) OR ("Table No." = 0) OR (Affiliation = 0) THEN
+        EXIT;
+
+      IF Field_LT.GET("Dependent Table No.","Dependent Field No.") THEN
+        IF Field_LT.RelationTableNo <> 0 THEN
+          EXIT;
+
+      ConditionText_G := '';
+      MasterDataDependency_LT.RESET;
+      MasterDataDependency_LT.SETCURRENTKEY("Table No.",Affiliation);
+      MasterDataDependency_LT.SETRANGE("Table No.","Table No.");
+      MasterDataDependency_LT.SETRANGE(Affiliation,Affiliation);
+      MasterDataDependency_LT.SETRANGE("Dependent Table No.","Dependent Table No.");
+      MasterDataDependency_LT.SETRANGE("Field No.",0);
+      IF NOT MasterDataDependency_LT.ISEMPTY THEN BEGIN
+        MasterDataDependency_LT.FINDSET;
+        MasterDataDependency_LT.SETRECFILTER; //Derzeit kann MDM mit jeweils nur einer Bedingung umgehen
+        REPEAT
+          RecordRef_L.OPEN(MasterDataDependency_LT."Dependent Table No.");
+          FieldRef_L := RecordRef_L.FIELD(MasterDataDependency_LT."Dependent Field No.");
+          FieldRef_L.SETFILTER(MasterDataDependency_LT.Constant);
+          IF (ConditionText_G <> '') AND (FieldRef_L.GETFILTER <> '') THEN
+            ConditionText_G += ', ';
+          ConditionText_G += FieldRef_L.CAPTION + '=' + FieldRef_L.GETFILTER;
+        UNTIL MasterDataDependency_LT.NEXT = 0;
+        EXIT(AffiliationOption_G::"Has Condition");
+      END;
+      //..BEDAV-GH 21.08.15
+    END;
+
+    PROCEDURE UpdatePage@1117300001();
+    BEGIN
+      //BEDAV-GH 24.08.15..
+      CurrPage.UPDATE;
+      //..BEDAV-GH 24.08.15
+    END;
+
+    PROCEDURE SuggestConditionRec@1117300002();
+    VAR
+      MasterDataDependencyHead_LT@1117300006 : Record 5407627;
+      MasterDataDependency_LT@1117300000 : Record 5407626;
+      Object_LT@1117300001 : Record 2000000001;
+      Field_LT@1117300002 : Record 2000000041;
+      Field_LTT@1117300007 : TEMPORARY Record 2000000041;
+      NameValueBuffer_LTT@1117300003 : TEMPORARY Record 823;
+      NameValueBuffer_LP@1117300005 : Page 823;
+      OptionString_L@1117300004 : Text;
+    BEGIN
+      //BEDAV-GH 24.08.15..
+      CurrPage.SAVERECORD;
+
+      MasterDataDependency_LT.RESET;
+      MasterDataDependency_LT.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(MasterDataDependency_LT);
+      IF MasterDataDependency_LT.FIND('=<>') AND
+        (MasterDataDependency_LT.GETPOSITION <> GETPOSITION) OR (MasterDataDependency_LT.GETPOSITION <> MasterDataDependency_GT.GETPOSITION)
+      THEN
+        CurrPage.UPDATE(FALSE);
+
+      IF ("Field No." = 0) OR ("Table No." = 0) OR ("Dependent Table No." = 0) OR ("Dependent Field No." = 0) THEN
+        EXIT;
+      IF NOT Object_LT.GET(Object_LT.Type::Table,'',"Dependent Table No.") OR NOT Field_LT.GET("Dependent Table No.","Dependent Field No.") THEN
+        EXIT;
+      IF CheckTableRelation(TRUE) THEN
+        EXIT;
+      MasterDataDependency_LT.RESET;
+      MasterDataDependency_LT.SETCURRENTKEY("Table No.",Affiliation);
+      MasterDataDependency_LT.SETRANGE("Table No.","Table No.");
+      MasterDataDependency_LT.SETRANGE(Affiliation,Affiliation);
+      MasterDataDependency_LT.SETRANGE("Dependent Table No.","Dependent Table No.");
+      MasterDataDependency_LT.SETRANGE("Field No.",0);
+      IF NOT MasterDataDependency_LT.ISEMPTY THEN
+        EXIT;
+
+      //BEDAV-GH 30.10.15..
+      MasterDataDependencyHead_LT.GET("Table No.");
+      Field_LTT.RESET;
+      IF (MasterDataDependencyHead_LT.EnumTableRelations("Dependent Table No.","Table No.",Field_LTT) > 0) AND
+        Field_LTT.GET("Dependent Table No.","Dependent Field No.") AND (Field_LTT.FieldName <> '') AND (Field_LTT.OptionString <> '')
+      THEN BEGIN
+        MasterDataDependency_LT.INIT;
+        MasterDataDependency_LT.VALIDATE("Table No.","Table No.");
+        MasterDataDependency_LT.VALIDATE("Field No.",0);
+        MasterDataDependency_LT.VALIDATE("Dependent Table No.","Dependent Table No.");
+        IF EVALUATE(MasterDataDependency_LT."Dependent Field No.",Field_LTT.FieldName) THEN BEGIN
+          MasterDataDependency_LT.VALIDATE("Dependent Field No.");
+          MasterDataDependency_LT.Constant := Field_LTT.OptionString;
+          IF MasterDataDependency_LT.INSERT(TRUE) THEN
+            EXIT;
+        END;
+      END;
+      //..BEDAV-GH 30.10.15
+
+      Field_LT.RESET;
+      Field_LT.SETRANGE(TableNo,"Dependent Table No.");
+      Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+      Field_LT.SETRANGE(Enabled,TRUE);
+      Field_LT.SETRANGE(Type,Field_LT.Type::Option);
+      Field_LT.SETFILTER(OptionString,'*' + "Table Name" + '*');
+      IF Field_LT.FINDFIRST THEN BEGIN
+        NameValueBuffer_LTT.INIT;
+        NameValueBuffer_LTT.ID := Field_LT."No.";
+        NameValueBuffer_LTT.Name := Field_LT."Field Caption";
+        IF STRPOS(Field_LT.OptionString,"Table Name") > 1 THEN BEGIN
+          OptionString_L := COPYSTR(Field_LT.OptionString,1,STRPOS(Field_LT.OptionString,"Table Name")-1);
+          IF STRPOS(OptionString_L,',') > 1 THEN
+            NameValueBuffer_LTT.Value := FORMAT(STRLEN(OptionString_L) - STRLEN(DELCHR(OptionString_L,'=',',')));
+        END;
+
+        NameValueBuffer_LP.LOOKUPMODE(TRUE);
+        NameValueBuffer_LP.AddItem(NameValueBuffer_LTT.Name,NameValueBuffer_LTT.Value);
+        IF (NameValueBuffer_LP.RUNMODAL = ACTION::LookupOK) THEN BEGIN
+          NameValueBuffer_LP.GETRECORD(NameValueBuffer_LTT);
+          IF NameValueBuffer_LTT.Name = Field_LT."Field Caption" THEN BEGIN
+            MasterDataDependency_LT.RESET;
+            MasterDataDependency_LT.INIT;
+            MasterDataDependency_LT.VALIDATE("Table No.","Table No.");
+            MasterDataDependency_LT."Field No." := 0;
+            MasterDataDependency_LT.VALIDATE("Dependent Table No.","Dependent Table No.");
+            MasterDataDependency_LT.VALIDATE("Dependent Field No.",Field_LT."No.");
+            MasterDataDependency_LT.Constant := NameValueBuffer_LTT.Value;
+            MasterDataDependency_LT.INSERT(TRUE);
+          END;
+        END;
+      END;
+      CurrPage.UPDATE;
+      //..BEDAV-GH 24.08.15
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -167,7 +167,7 @@
         EXIT;
       FAReclassJournalLine."FA No." := Rec."No.";
       FAReclassJournalLine.INSERT;
-      PAGE.RUNMODAL(PAGE::Page5483226,FAReclassJournalLine);
+      PAGE.RUNMODAL(PAGE::"OPP Post FA Partial Retirement",FAReclassJournalLine);
     END;
 
     [EventSubscriber(Codeunit,5158000,OnAfterCreateRoles,"",Skip,Skip)]

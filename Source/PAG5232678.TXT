@@ -1,0 +1,57 @@
+﻿OBJECT Page 5232678 Quality Check Overview Factbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,QS;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Qualitätskontrollübersicht Fb;
+               ENU=Quality Check Overview Factbox];
+    SourceTable=Table5407590;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 5079202 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079201 ;1   ;Action    ;
+                      CaptionML=[DEU=Beleg öffnen;
+                                 ENU=Open Document];
+                      RunObject=Page 5232671;
+                      RunPageLink=No.=FIELD(No.);
+                      Image=CheckList }
+    }
+  }
+  CONTROLS
+  {
+    { 5079207;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079206;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079205;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Creation Date" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Tech. Status Comment" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

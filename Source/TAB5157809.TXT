@@ -32,7 +32,7 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Importjournalnr.;
                                                               ENU=Import Register No.] }
-    { 3   ;   ;Pmt. Import Interface Code;Code20  ;TableRelation=Table5157810;
+    { 3   ;   ;Pmt. Import Interface Code;Code20  ;TableRelation="OPP Pmt. Import Interface";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zlg. Import Schnittstellencode;
                                                               ENU=Pmt. Import Interface Code] }
@@ -274,7 +274,7 @@
                                                    OptionString=,BC Code,Accounting Rule,Bank Account,Account No.,Document No.,Sales Order,Purch. Order,Ext. Document No.,Pmt. Transaction,EREF,Reminder,Sales Shipment,Imported C/V Bankaccount;
                                                    BlankZero=Yes;
                                                    Editable=No }
-    { 67  ;   ;Accounting Rule No. ;Integer       ;TableRelation=Table5157811;
+    { 67  ;   ;Accounting Rule No. ;Integer       ;TableRelation="OPP Accounting Rule";
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kontierungsregel Lfd. Nr.;
                                                               ENU=Accounting Rule No.];
@@ -360,7 +360,7 @@
                                                               ENU=Sepa Error Code];
                                                    Editable=No }
     { 89  ;   ;Sepa Return Reason  ;Text80        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Table5157821.Field5 WHERE (Field1=FIELD(Sepa Error Code)));
+                                                   CalcFormula=Lookup("OPP SEPA Error Code".Description WHERE (Code=FIELD(Sepa Error Code)));
                                                    CaptionML=[DEU=SEPA Rückgabegrund;
                                                               ENU=Sepa Return Reason];
                                                    Editable=No }
@@ -661,14 +661,14 @@
             GenJnlLine2."OPP Applied Account Type"::Customer:
               BEGIN
                 ImportCVBankAcc.SETRANGE("Account No.",GenJnlLine2."OPP Applied Account No.");
-                ImportCVBankAcc.SETRANGE("Account Type",ImportCVBankAcc."Account Type"::"1");
+                ImportCVBankAcc.SETRANGE("Account Type",ImportCVBankAcc."Account Type"::Customer);
                 ImportCVBankAcc.SETRANGE(Code,"Accounting Token");
                 PAGE.RUNMODAL(5157952,ImportCVBankAcc);
               END;
             GenJnlLine2."OPP Applied Account Type"::Vendor:
               BEGIN
                 ImportCVBankAcc.SETRANGE("Account No.",GenJnlLine2."OPP Applied Account No.");
-                ImportCVBankAcc.SETRANGE("Account Type",ImportCVBankAcc."Account Type"::"2");
+                ImportCVBankAcc.SETRANGE("Account Type",ImportCVBankAcc."Account Type"::Vendor);
                 ImportCVBankAcc.SETRANGE(Code,"Accounting Token");
                 PAGE.RUNMODAL(5157952,ImportCVBankAcc);
               END;

@@ -1,0 +1,248 @@
+﻿OBJECT Table 5053324 POS-WS Customer Sale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.18;
+    Time=12:45:15;
+    Version List=BE.POS 10.00 SIL,WS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS-WS Kundenkäufe;
+               ENU=POS-WS Customer Sale;
+               ESP=compras del cliente POS-WS;
+               FRA=achats des clients POS-WS;
+               ITA=POS-WS client acquisti;
+               DES=POS-WS Kundenkäufe;
+               DEA=POS-WS Kundenkäufe];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Laufende Nummer;
+                                                              ENU=Entry No.;
+                                                              ESP=número de serie;
+                                                              FRA=numéro de série;
+                                                              ITA=numero di serie;
+                                                              DES=laufende Nummer;
+                                                              DEA=laufende Nummer] }
+    { 2   ;   ;Location            ;Code10        ;TableRelation=Location.Code;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=ubicación de almacenamiento;
+                                                              FRA=emplacement de stockage;
+                                                              ITA=posizione di memorizzazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 3   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=caja;
+                                                              FRA=caisse;
+                                                              ITA=cassa;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 4   ;   ;POS Process No.     ;Integer       ;TableRelation="POS Process"."POS Process No.";
+                                                   CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Kassenvorgangsnr.;
+                                                              FRA=Kassenvorgangsnr.;
+                                                              ITA=Kassenvorgangsnr.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 5   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=número de recibo;
+                                                              FRA=numéro de réception;
+                                                              ITA=numero di ricevuta;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 6   ;   ;Ser. No.            ;Integer       ;CaptionML=[DEU=Lfd.-Nr.;
+                                                              ENU=Ser. No.;
+                                                              ESP=Lfd.-Nr.;
+                                                              FRA=Lfd.-Nr.;
+                                                              ITA=Lfd.-Nr.;
+                                                              DES=Lfd.-Nr.;
+                                                              DEA=Lfd.-Nr.] }
+    { 7   ;   ;Salesperson Code    ;Code10        ;CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code;
+                                                              ESP=clave del comerciante;
+                                                              FRA=Merchant Key;
+                                                              ITA=chiave commerciante;
+                                                              DES=Verkäufercode;
+                                                              DEA=Verkäufercode] }
+    { 8   ;   ;Item No.            ;Code20        ;TableRelation=Item.No.;
+                                                   CaptionML=[DEU=Artikelnummer;
+                                                              ENU=Item No.;
+                                                              ESP=número de artículo;
+                                                              FRA=numéro d'article;
+                                                              ITA=codice articolo;
+                                                              DES=Artikelnummer;
+                                                              DEA=Artikelnummer] }
+    { 9   ;   ;Item Variant        ;Code10        ;TableRelation="Item Variant".Code;
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Item Variant;
+                                                              ESP=código de variante;
+                                                              FRA=Code de version;
+                                                              ITA=codice versione;
+                                                              DES=Variantencode;
+                                                              DEA=Variantencode] }
+    { 10  ;   ;Colour              ;Code10        ;CaptionML=[DEU=Farbe;
+                                                              ENU=Colour;
+                                                              ESP=color;
+                                                              FRA=couleur;
+                                                              ITA=colore;
+                                                              DES=Farbe;
+                                                              DEA=Farbe] }
+    { 11  ;   ;Size                ;Code10        ;CaptionML=[DEU=Größe;
+                                                              ENU=Size;
+                                                              ESP=tamaño;
+                                                              FRA=taille;
+                                                              ITA=dimensione;
+                                                              DES=Größe;
+                                                              DEA=Größe] }
+    { 15  ;   ;Discount Reason     ;Code10        ;CaptionML=[DEU=Rabattgrund;
+                                                              ENU=Discount Reason;
+                                                              ESP=razón de descuento;
+                                                              FRA=raison rabais;
+                                                              ITA=motivo di sconto;
+                                                              DES=Rabattgrund;
+                                                              DEA=Rabattgrund] }
+    { 16  ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Kundennr.;
+                                                              ENU=Customer No.;
+                                                              ESP=número de cliente.;
+                                                              FRA=Numéro de client.;
+                                                              ITA=Numero cliente.;
+                                                              DES=Kundennr.;
+                                                              DEA=Kundennr.] }
+    { 20  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity;
+                                                              ESP=mucho;
+                                                              FRA=lot;
+                                                              ITA=lotto;
+                                                              DES=Menge;
+                                                              DEA=Menge];
+                                                   DecimalPlaces=0:3 }
+    { 21  ;   ;Return Quantity     ;Decimal       ;CaptionML=[DEU=Retoure Menge;
+                                                              ENU=Return Quantity;
+                                                              ESP=devuelve cantidad;
+                                                              FRA=retourne montant;
+                                                              ITA=restituisce importo;
+                                                              DES=Retoure Menge;
+                                                              DEA=Retoure Menge];
+                                                   DecimalPlaces=0:3 }
+    { 22  ;   ;Realised Cross Sales Amount;Decimal;CaptionML=[DEU=Erzielter Preis (MW);
+                                                              ENU=Realised Cross Sales Amount;
+                                                              ESP=precio realizado (MW);
+                                                              FRA=Prix réalisé (MW);
+                                                              ITA=prezzo realizzato (MW);
+                                                              DES=Erzielter Preis (MW);
+                                                              DEA=Erzielter Preis (MW)];
+                                                   DecimalPlaces=2:10;
+                                                   BlankZero=Yes }
+    { 23  ;   ;Realised Cross Sales Amount 2;Decimal;
+                                                   CaptionML=[DEU=Erzielter Preis (MW);
+                                                              ENU=Realised Cross Sales Amount;
+                                                              ESP=precio realizado (MW);
+                                                              FRA=Prix réalisé (MW);
+                                                              ITA=prezzo realizzato (MW);
+                                                              DES=Erzielter Preis (MW);
+                                                              DEA=Erzielter Preis (MW)];
+                                                   DecimalPlaces=2:10;
+                                                   BlankZero=Yes }
+    { 30  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              ESP=descripción;
+                                                              FRA=description;
+                                                              ITA=descrizione;
+                                                              DES=Beschreibung;
+                                                              DEA=Beschreibung] }
+    { 31  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2;
+                                                              ESP=Descripción 2;
+                                                              FRA=Description 2;
+                                                              ITA=Descrizione 2;
+                                                              DES=Beschreibung 2;
+                                                              DEA=Beschreibung 2] }
+    { 32  ;   ;Vendor Item No.     ;Code20        ;CaptionML=[DEU=Lief. Artikelnr.;
+                                                              ENU=Vendor Item No.;
+                                                              ESP=Ran. Artículo no.;
+                                                              FRA=RAN. Article.;
+                                                              ITA=Ran. N. di articolo.;
+                                                              DES=Lief. Artikelnr.;
+                                                              DEA=Lief. Artikelnr.] }
+    { 35  ;   ;Ident No.           ;Code20        ;CaptionML=[DEU=Identnummer;
+                                                              ENU=Ident No.;
+                                                              ESP=Nº identificación;
+                                                              FRA=Nº identification;
+                                                              ITA=Num. Ident.;
+                                                              DES=Identnummer;
+                                                              DEA=Identnummer];
+                                                   Description=TC100166 }
+    { 36  ;   ;EAN                 ;Code20        ;CaptionML=[DEU=EAN;
+                                                              ENU=EAN;
+                                                              ESP=EAN;
+                                                              FRA=EAN;
+                                                              ITA=EAN;
+                                                              DES=EAN;
+                                                              DEA=EAN];
+                                                   Description=TC100166 }
+    { 100 ;   ;Client Location     ;Code10        ;TableRelation=Location.Code;
+                                                   CaptionML=[DEU=Client Lagerort;
+                                                              ENU=Client Location;
+                                                              ESP=almacenamiento del cliente;
+                                                              FRA=stockage client;
+                                                              ITA=memoria del client;
+                                                              DES=Client Lagerort;
+                                                              DEA=Client Lagerort] }
+    { 101 ;   ;Client POS          ;Code10        ;CaptionML=[DEU=Client Kasse;
+                                                              ENU=Client POS;
+                                                              ESP=Pedido de cliente;
+                                                              FRA=client Commander;
+                                                              ITA=cliente Checkout;
+                                                              DES=Client Kasse;
+                                                              DEA=Client Kasse] }
+    { 110 ;   ;Employee Discount Amount (LCY);Decimal;
+                                                   CaptionML=[DEU=Mitarbeiterrabattbetrag (MW);
+                                                              ENU=Employee Discount Amount (LCY);
+                                                              ESP=cantidad de descuentos para empleados (MW);
+                                                              FRA=montant de la remise des employés (MW);
+                                                              ITA=importo dello sconto dipendenti (MW);
+                                                              DES=Mitarbeiterrabattbetrag (MW);
+                                                              DEA=Mitarbeiterrabattbetrag (MW)];
+                                                   DecimalPlaces=2:2 }
+    { 111 ;   ;Brand               ;Code10        ;CaptionML=[DEU=Marke;
+                                                              ENU=Brand;
+                                                              ESP=marca;
+                                                              FRA=marque;
+                                                              ITA=marchio;
+                                                              DES=Marke;
+                                                              DEA=Marke] }
+    { 112 ;   ;Receipt Date        ;Date          ;CaptionML=[DEU=Bondatum;
+                                                              ENU=Receipt Date;
+                                                              ESP=Bondatum;
+                                                              FRA=Bondatum;
+                                                              ITA=Bondatum;
+                                                              DES=Bondatum;
+                                                              DEA=Bondatum] }
+  }
+  KEYS
+  {
+    {    ;Entry No.,Client Location,Client POS,Location,POS,POS Process No.,Receipt No.,Ser. No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      TC100150
+      TC100166
+      TC100217
+    }
+    END.
+  }
+}
+

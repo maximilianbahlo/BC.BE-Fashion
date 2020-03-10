@@ -1,0 +1,34 @@
+﻿OBJECT Codeunit 5407755 T_7312_CreatePick_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.04.19;
+    Time=09:42:44;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,7312,OnCreateTempActivityLine_FN)]
+    LOCAL PROCEDURE OnCreateTempActivityLine_FN@5079200(VAR TempWarehouseActivityLine@5079200 : TEMPORARY Record 5767);
+    VAR
+      WhseActivLineFunctions_LC@5079201 : Codeunit 5079413;
+    BEGIN
+      WhseActivLineFunctions_LC.OnCreateTempActivityLine_FN(TempWarehouseActivityLine);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 25.04.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD7312 ausgelagert
+      beterna CLI 26.04.19 VAR-Parameter TempWarehouseActivityLine in Fkt. OnCreateTempActivityLine_FN auf temporär gesetzt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,151 @@
+﻿OBJECT Codeunit 5053308 POS Checker
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.05.18;
+    Time=15:51:14;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@50000 : TextConst 'DEU=Nicht erlaubt, da zu diesem Bon eine Verkaufsrechnung/-Gutschrift existiert.;ENU=Not allowed, because a sales invoice / credit memo exists for this receipt.;DES=Nicht erlaubt, da zu diesem Bon eine Verkaufsrechnung/-Gutschrift existiert.;DEA=Nicht erlaubt, da zu diesem Bon eine Verkaufsrechnung/-Gutschrift existiert.';
+      Text002_G@50001 : TextConst 'DEU=Nicht erlaubt, da eine laufende Verkaufsrechnung/-Gutschrift zur ext. Belegnr. ''%1'' existiert.;ENU=Not allowed, because an ongoing sales invoice / credit memo exists for ext. document no. ''%1''.;DES=Nicht erlaubt, da eine laufende Verkaufsrechnung/-Gutschrift zur ext. Belegnr. ''%1'' existiert.;DEA=Nicht erlaubt, da eine laufende Verkaufsrechnung/-Gutschrift zur ext. Belegnr. ''%1'' existiert.';
+      Text003_G@50003 : TextConst 'DEU=Nicht erlaubt, da eine gebuchte Verkaufsrechnung zur ext. Belegnr. ''%1'' existiert.;ENU=Not allowed, because a posted invoice exists for ext. document no. ''%1''.;DES=Nicht erlaubt, da eine gebuchte Verkaufsrechnung zur ext. Belegnr. ''%1'' existiert.;DEA=Nicht erlaubt, da eine gebuchte Verkaufsrechnung zur ext. Belegnr. ''%1'' existiert.';
+      Text004_G@50004 : TextConst 'DEU=Nicht erlaubt, da eine gebuchte Verkaufsgutschrift zur ext. Belegnr. ''%1'' existiert.;ENU=Not allowed, because a posted credit memo exists for ext. document no. ''%1''.;DES=Nicht erlaubt, da eine gebuchte Verkaufsgutschrift zur ext. Belegnr. ''%1'' existiert.;DEA=Nicht erlaubt, da eine gebuchte Verkaufsgutschrift zur ext. Belegnr. ''%1'' existiert.';
+      Text005_G@50002 : TextConst 'DEU="Nicht erlaubt, da für Kassenstamm %1 - %2 bei ''%3'' = ''%4'' konfiguriert wurde.";ENU="Not allowed, because cash register %1 - %2 has configuration ''%3'' = ''%4''.";DES="Nicht erlaubt, da für Kassenstamm %1 - %2 bei ''%3'' = ''%4'' konfiguriert wurde.";DEA="Nicht erlaubt, da für Kassenstamm %1 - %2 bei ''%3'' = ''%4'' konfiguriert wurde."';
+      Text006_G@50005 : TextConst 'DEU=Diese Zahlart ist für OP-Ausgleich nicht vorgesehen.;ENU=This tender is not permitted for open item balance compensation.;DES=Diese Zahlart ist für OP-Ausgleich nicht vorgesehen.;DEA=Diese Zahlart ist für OP-Ausgleich nicht vorgesehen.';
+      Text007_G@50006 : TextConst 'DEU=Diese Zahlart ist nicht für Stücklistenartikel vorgesehen.;ENU=This tender is not permitted for bom component items.;DES=Diese Zahlart ist nicht für Stücklistenartikel vorgesehen.;DEA=Diese Zahlart ist nicht für Stücklistenartikel vorgesehen.';
+
+    PROCEDURE CheckPOSInvoice@1117300020(Receipt_PT@1117300000 : Record 5053252) : Boolean;
+    VAR
+      ReceiptLine_LT@1117300001 : Record 5053251;
+    BEGIN
+      // @CheckPOSInvoice()
+
+      ReceiptLine_LT.RESET();
+      ReceiptLine_LT.SETRANGE(Location,Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS,Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE("Action Type",ReceiptLine_LT."Action Type"::Payment);
+      ReceiptLine_LT.SETRANGE("Line Type",ReceiptLine_LT."Line Type"::Invoice);
+      ReceiptLine_LT.SETRANGE(Reversal,FALSE);
+      EXIT(NOT ReceiptLine_LT.ISEMPTY());
+    END;
+
+    PROCEDURE CheckInvoiceAllowed@5079200(Receipt_PT@5079200 : Record 5053252;VAR Message_P@50003 : Text) : Boolean;
+    VAR
+      ReceiptLine_LT@5079201 : Record 5053251;
+      HasOpentItemBalance_L@50000 : Boolean;
+      HasBOMComponent_L@50001 : Boolean;
+      HasParentItem_L@50002 : Boolean;
+    BEGIN
+      // @CheckInvoiceAllowed()
+
+      CLEAR(Message_P); // TC100268
+
+      ReceiptLine_LT.RESET();
+      ReceiptLine_LT.SETRANGE(Location,Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS,Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE("Action Type",ReceiptLine_LT."Action Type"::"Open Item Balance");
+      ReceiptLine_LT.SETRANGE("Line Type",ReceiptLine_LT."Line Type"::Amount);
+      ReceiptLine_LT.SETRANGE(Reversal,FALSE);
+      // TC100268 +++
+      //EXIT(NOT ReceiptLine_LT.ISEMPTY());
+      HasOpentItemBalance_L := NOT ReceiptLine_LT.ISEMPTY;
+      IF HasOpentItemBalance_L THEN
+        Message_P += Text006_G;
+
+      ReceiptLine_LT.SETRANGE("Action Type",ReceiptLine_LT."Action Type"::Sale);
+      ReceiptLine_LT.SETRANGE("Line Type");
+      ReceiptLine_LT.SETRANGE("BOM Component",TRUE);
+      HasBOMComponent_L := NOT ReceiptLine_LT.ISEMPTY;
+
+      ReceiptLine_LT.SETRANGE("BOM Component");
+      ReceiptLine_LT.SETRANGE("Parent Item",TRUE);
+      HasParentItem_L := NOT ReceiptLine_LT.ISEMPTY;
+      IF HasBOMComponent_L OR HasParentItem_L THEN BEGIN
+        IF Message_P <> '' THEN
+          Message_P += '\';
+        Message_P += Text007_G;
+      END;
+
+      EXIT(NOT HasOpentItemBalance_L AND NOT HasBOMComponent_L AND NOT HasParentItem_L);
+      // TC100268 ---
+    END;
+
+    PROCEDURE IsSalesInvoice@50000(Location_P@50000 : Code[10];POS_P@50001 : Code[10];ProcessNo_P@50002 : Integer;ReceiptNo_P@50003 : Integer;VAR Message_P@50010 : Text) : Boolean;
+    VAR
+      Receipt_LT@50004 : Record 5053252;
+      ReceiptLine_LT@50005 : Record 5053251;
+      CashRegisterSetup_LT@50011 : Record 5053250;
+      SalesHeader_LT@50006 : Record 36;
+      SalesInvoiceHeader_LT@50007 : Record 112;
+      SalesCrMemoHeader_LT@50008 : Record 114;
+      ExtDocumentNo_L@50009 : Text;
+    BEGIN
+      // TC100268
+      CLEAR(Message_P);
+
+      IF Receipt_LT.GET(Location_P, POS_P, ProcessNo_P, ReceiptNo_P) THEN BEGIN
+        IF NOT CheckPOSInvoice(Receipt_LT) THEN
+          EXIT;
+        ExtDocumentNo_L := Receipt_LT."External Document No.";
+      END;
+
+      ReceiptLine_LT.SETRANGE(Location, Location_P);
+      ReceiptLine_LT.SETRANGE(POS, POS_P);
+      ReceiptLine_LT.SETRANGE("POS Process No.", ProcessNo_P);
+      ReceiptLine_LT.SETRANGE("Receipt No.", ReceiptNo_P);
+      ReceiptLine_LT.SETRANGE("Invoice Mark", TRUE);
+      IF NOT ReceiptLine_LT.ISEMPTY() THEN BEGIN
+        Message_P := Text001_G;
+        EXIT(TRUE);
+      END;
+
+      IF ExtDocumentNo_L <> '' THEN BEGIN
+        SalesHeader_LT.SETRANGE("External Document No.", ExtDocumentNo_L);
+        SalesHeader_LT.SETFILTER("Document Type", '%1|%2', SalesHeader_LT."Document Type"::Invoice, SalesHeader_LT."Document Type"::"Credit Memo");
+        IF NOT SalesHeader_LT.ISEMPTY() THEN BEGIN
+          Message_P := STRSUBSTNO(Text002_G, ExtDocumentNo_L);
+          EXIT(TRUE);
+        END;
+
+        SalesInvoiceHeader_LT.SETRANGE("External Document No.", ExtDocumentNo_L);
+        IF NOT SalesInvoiceHeader_LT.ISEMPTY() THEN BEGIN
+          Message_P := STRSUBSTNO(Text003_G, ExtDocumentNo_L);
+          EXIT(TRUE);
+        END;
+
+        SalesCrMemoHeader_LT.SETRANGE("External Document No.", ExtDocumentNo_L);
+        IF NOT SalesCrMemoHeader_LT.ISEMPTY() THEN BEGIN
+          Message_P := STRSUBSTNO(Text004_G, ExtDocumentNo_L);
+          EXIT(TRUE);
+        END;
+      END;
+
+      IF CashRegisterSetup_LT.GET(Location_P, POS_P) THEN BEGIN
+        IF CashRegisterSetup_LT."Purchase on invoice" = CashRegisterSetup_LT."Purchase on invoice"::"Sales Invoice" THEN BEGIN
+          Message_P := STRSUBSTNO(Text005_G, Location_P, POS_P, CashRegisterSetup_LT.FIELDCAPTION("Purchase on invoice"), FORMAT(CashRegisterSetup_LT."Purchase on invoice"));
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      TCMSC
+    }
+    END.
+  }
+}
+

@@ -292,9 +292,9 @@
                                                                 END;
                                                                 IF BankAccMandate.GET("Mandate ID") THEN
                                                                   IF (("Account Type" = "Account Type"::Customer) AND
-                                                                      (BankAccMandate."Account Type" <> BankAccMandate."Account Type"::"0")) OR
+                                                                      (BankAccMandate."Account Type" <> BankAccMandate."Account Type"::Customer)) OR
                                                                      (("Account Type" = "Account Type"::Vendor) AND
-                                                                      (BankAccMandate."Account Type" <> BankAccMandate."Account Type"::"1")) OR
+                                                                      (BankAccMandate."Account Type" <> BankAccMandate."Account Type"::Vendor)) OR
                                                                      ("Account No." <> BankAccMandate."Account No.") OR
                                                                      (("Bank BIC Code" <> BankAccMandate."SWIFT Code") OR
                                                                      ("Bank IBAN Code" <> BankAccMandate.IBAN)) THEN

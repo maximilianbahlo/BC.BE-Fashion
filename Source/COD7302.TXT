@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=15.05.19;
     Time=12:00:00;
     Version List=NAVW114.00;
   }
@@ -353,7 +353,15 @@
       WhseItemJnl@1002 : Page 7324;
       WhsePhysInvJnl@1003 : Page 7326;
       BinIsEligible@1007 : Boolean;
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 14.05.19...
+      IsHandled := FALSE;
+      OnBeforeCheckItemJnlLineFieldChange(ItemJnlLine,xItemJnlLine,CurrFieldCaption,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      // ...beterna CLI 14.05.19
+
       WITH ItemJnlLine DO BEGIN
         IF ("Order Type" = "Order Type"::Production) AND ("Entry Type" = "Entry Type"::Output) THEN
           IF ProdOrderLine.GET(ProdOrderLine.Status::Released,"Order No.","Order Line No.") THEN
@@ -413,7 +421,15 @@
     VAR
       WhseItemJnl@1005 : Page 7324;
       TransferOrder@1003 : Page 5740;
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 14.05.19... aus zukünftigem Release
+      IsHandled := FALSE;
+      OnBeforeCheckItemJnlLineLocation(ItemJnlLine,xItemJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      // ...beterna CLI 14.05.19
+
       WITH ItemJnlLine DO BEGIN
         IF "Entry Type" IN
            ["Entry Type"::"Negative Adjmt.","Entry Type"::"Positive Adjmt.","Entry Type"::Sale,"Entry Type"::Purchase]
@@ -559,7 +575,15 @@
     PROCEDURE CheckUserIsWhseEmployee@67();
     VAR
       WhseEmployee@1000 : Record 7301;
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 14.05.19... aus zukünftigem Release
+      IsHandled := FALSE;
+      OnBeforeCheckUserIsWhseEmployee(Location,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      // ...beterna CLI 14.05.19
+
       IF USERID <> '' THEN BEGIN
         WhseEmployee.SETRANGE("User ID",USERID);
         IF WhseEmployee.ISEMPTY THEN
@@ -584,7 +608,16 @@
     PROCEDURE GetDefaultLocation@16() : Code[10];
     VAR
       WhseEmployee@1000 : Record 7301;
+      LocationCode@5079201 : Code[10];
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 14.05.19... aus zukünftigem Release
+      IsHandled := FALSE;
+      OnBeforeGetDefaultLocation(LocationCode,IsHandled);
+      IF IsHandled THEN
+        EXIT(LocationCode);
+      // ...beterna CLI 14.05.19
+
       IF USERID <> '' THEN BEGIN
         WhseEmployee.SETCURRENTKEY(Default);
         WhseEmployee.SETRANGE(Default,TRUE);
@@ -766,6 +799,7 @@
         "Registering Date" := ItemJnlLine."Posting Date";
         "User ID" := USERID;
         "Variant Code" := ItemJnlLine."Variant Code";
+
         IF ItemJnlLine."Qty. per Unit of Measure" = 0 THEN
           ItemJnlLine."Qty. per Unit of Measure" := 1;
         IF Location."Directed Put-away and Pick" THEN BEGIN
@@ -833,7 +867,15 @@
     PROCEDURE GetAllowedLocation@65(LocationCode@1000 : Code[10]) : Code[10];
     VAR
       WhseEmployee@1001 : Record 7301;
+      IsHandled@5079200 : Boolean;
     BEGIN
+      // beterna CLI 14.05.19... aus zukünftigem Release
+      IsHandled := FALSE;
+      OnBeforeGetAllowedLocation(LocationCode,IsHandled);
+      IF IsHandled THEN
+        EXIT(LocationCode);
+      // ...beterna CLI 14.05.19
+
       CheckUserIsWhseEmployee;
       IF WhseEmployee.GET(USERID,LocationCode) THEN
         EXIT(LocationCode);
@@ -1848,6 +1890,31 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCheckItemJnlLineLocation@1000(VAR ItemJournalLine@1000 : Record 83;VAR xItemJournalLine@1001 : Record 83;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckItemJnlLineFieldChange@1001(VAR ItemJournalLine@1000 : Record 83;VAR xItemJournalLine@1001 : Record 83;CurrentFieldCaption@1002 : Text[30];VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckUserIsWhseEmployee@83(Location@1000 : Record 14;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetAllowedLocation@84(VAR LocationCode@1000 : Code[10];VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetDefaultLocation@82(VAR LocationCode@1000 : Code[10];VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeLocationIsAllowed@78(LocationCode@1000 : Code[10];VAR LocationAllowed@1001 : Boolean);
     BEGIN
     END;
@@ -1863,6 +1930,26 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS
+
+      BEDAV CLI 06.04.16 Ticket 519: Prüfung Lagermitarbeiter schaltbar gemacht
+                         - Fkt. "CheckWhseEmployee" hinzugefügt
+                         - Fkt. "CheckUserIsWhseEmployee" angepasst
+                         - Fkt. "GetDefaultLocation" angepasst
+                         - Fkt. "GetAllowedLocation" angepasst
+                         - Fkt. "LocationIsAllowed" angepasst
+      beterna CLI 21.03.19 Code-Isolierung: - Event OnBeforeCheckItemJnlLineFieldChange eingefügt, FN-Code in COD5079433 ausgelagert
+                                            - Event OnBeforeCheckItemJnlLineLocation eingefügt, FN-Code in COD5079433 ausgelagert
+                                            - Event OnBeforeCheckUserIsWhseEmployee eingefügt, FN-Code in COD5079433 ausgelagert
+                                            - Event OnBeforeGetDefaultLocation eingefügt, FN-Code in COD5079433 ausgelagert
+                                            - Event OnBeforeGetAllowedLocation eingefügt, FN-Code in COD5079433 ausgelagert
+                                            - Event OnBeforeLocationIsAllowed eingefügt, FN-Code in COD5079433 ausgelagert
+                                            - FN-Code aus Fkt. InitWhseJnlLine in COD5079412 ausgelagert
+                                            - FN-Fkt. CheckWhseEmployee_FN in COD 5079433 ausgelagert
+      beterna CLI 15.05.19 - Kommentare ergänzt
+                           - FN-Auskommentierungen in Fkt. "SetZoneAndBins", "SetZoneAndBinsForOutput" und "SetZoneAndBinsForConsumption" rückgängig gemacht
+    }
     END.
   }
 }

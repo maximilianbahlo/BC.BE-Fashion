@@ -1,0 +1,55 @@
+﻿OBJECT Codeunit 5407567 DotNet_ContextType_FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.04.19;
+    Time=17:38:41;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DotNetContextType@5079200 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.ContextType";
+
+    PROCEDURE GetContextType@5079202(VAR DotNetContextType2@5079200 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.ContextType");
+    BEGIN
+      DotNetContextType2 := DotNetContextType;
+    END;
+
+    PROCEDURE SetContextType@5079203(DotNetContextType2@5079200 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.ContextType");
+    BEGIN
+      DotNetContextType := DotNetContextType2;
+    END;
+
+    [External]
+    PROCEDURE ApplicationDirectory@5079200();
+    BEGIN
+      DotNetContextType := DotNetContextType.ApplicationDirectory;
+    END;
+
+    [External]
+    PROCEDURE Domain@5079201();
+    BEGIN
+      DotNetContextType := DotNetContextType.Domain;
+    END;
+
+    [External]
+    PROCEDURE Machine@5079204();
+    BEGIN
+      DotNetContextType := DotNetContextType.Machine;
+    END;
+
+    BEGIN
+    {
+      beterna KWE 03.04.19 - angelegt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,62 @@
+﻿OBJECT Page 5079322 Printjob Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Druckauftragsartikel;
+               ENU=Printjob Item];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079321;
+    DataCaptionFields=Document No.,Item No.;
+    PageType=ListPart;
+    RefreshOnActivate=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Vendor Item No.";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="No. of Labels";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Yet To Print";
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr=Done;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

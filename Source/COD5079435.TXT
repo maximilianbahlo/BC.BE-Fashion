@@ -1,0 +1,98 @@
+﻿OBJECT Codeunit 5079435 Item Jnl.-Check Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.04.19;
+    Time=10:38:08;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CallFashionCheckMgt@5079200(VAR ItemJnlLine_PT@5079200 : Record 83);
+    BEGIN
+      // beterna SKe 03.04.19 #11588 #11587
+      // Fashion Prüfungen ausführen
+      WITH ItemJnlLine_PT DO BEGIN
+        IF NOT EmptyLine THEN BEGIN
+          IF ("Value Entry Type" <> "Value Entry Type"::Revaluation) THEN  // Revaluation = Neubewertung (des EK)
+            CODEUNIT.RUN(CODEUNIT::"Fashion Check Mgt.",ItemJnlLine_PT);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckDimensions_FN@5(ItemJnlLine@1000 : Record 83;CalledFromAdjustment@5079200 : Boolean;VAR CheckDone_P@5079204 : Boolean);
+    VAR
+      DimMgt@5079201 : Codeunit 408;
+      TableID@1002 : ARRAY [10] OF Integer;
+      No@1001 : ARRAY [10] OF Code[20];
+      DimCombBlockedErr@5079203 : TextConst '@@@="%1 = Journal Template Name; %2 = Journal Batch Name; %3 = Line No.";DEU=Die Kombination der in Artikel Buch.-Blattzeile %1, %2, %3 verwendeten Dimensionen ist gesperrt. %4.;ENU=The combination of dimensions used in item journal line %1, %2, %3 is blocked. %4.';
+      DimCausedErr@5079202 : TextConst '@@@="%1 = Journal Template Name; %2 = Journal Batch Name; %3 = Line No.";DEU=Eine in %1, %2, %3 verwendete Artikel Buch.-Blattzeile hat einen Fehler hervorgerufen. %4.;ENU=A dimension used in item journal line %1, %2, %3 has caused an error. %4.';
+    BEGIN
+      // beterna SKe 15.04.2019
+      // Ersetzt CheckDimensions() in CU 22.
+      // Handled
+      CheckDone_P := TRUE;
+
+      WITH ItemJnlLine DO
+        IF NOT IsValueEntryForDeletedItem AND NOT Correction AND NOT CalledFromAdjustment THEN BEGIN
+          IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
+            ERROR(DimCombBlockedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimCombErr);
+          IF "Item Charge No." = '' THEN BEGIN
+            TableID[1] := DATABASE::Item;
+            No[1] := "Item No.";
+          END ELSE BEGIN
+            TableID[1] := DATABASE::"Item Charge";
+            No[1] := "Item Charge No.";
+          END;
+          TableID[2] := DATABASE::"Salesperson/Purchaser";
+          No[2] := "Salespers./Purch. Code";
+          TableID[3] := DATABASE::"Work Center";
+          No[3] := "Work Center No.";
+          TableID[4] := DATABASE::Location;
+          No[4] := "Location Code";
+          IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN BEGIN
+            IF "Line No." <> 0 THEN
+              ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
+            ERROR(DimMgt.GetDimValuePostingErr);
+          END;
+          IF ("Entry Type" = "Entry Type"::Transfer) AND ("Value Entry Type" <> "Value Entry Type"::Revaluation) THEN BEGIN
+            IF NOT DimMgt.CheckDimIDComb("New Dimension Set ID") THEN BEGIN
+              IF "Line No." <> 0 THEN
+                ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
+              ERROR(DimMgt.GetDimValuePostingErr);
+            END;
+            CLEAR(TableID);
+            CLEAR(No);
+            TableID[1] := DATABASE::Item;
+            No[1] := "Item No.";
+            TableID[2] := DATABASE::"Salesperson/Purchaser";
+            No[2] := "Salespers./Purch. Code";
+            TableID[3] := DATABASE::"Work Center";
+            No[3] := "Work Center No.";
+            TableID[4] := DATABASE::Location;
+            No[4] := "New Location Code";
+            IF NOT DimMgt.CheckDimValuePosting(TableID,No,"New Dimension Set ID") THEN BEGIN
+              IF "Line No." <> 0 THEN
+                ERROR(DimCausedErr,"Journal Template Name","Journal Batch Name","Line No.",DimMgt.GetDimValuePostingErr);
+              ERROR(DimMgt.GetDimValuePostingErr);
+            END;
+          END;
+        END;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 03.04.2019 #11588 #11587 Objekt angelegt.
+      beterna SKe 15.04.2019 CheckDimensions_FN().
+    }
+    END.
+  }
+}
+

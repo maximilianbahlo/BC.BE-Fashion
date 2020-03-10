@@ -344,8 +344,8 @@
                                  ENU=Show &Pmt. Import Line];
                       ApplicationArea=#All;
                       RunObject=Page 5157820;
-                      RunPageView=SORTING(Field1);
-                      RunPageLink=Field1=FIELD(OPP Pmt. Import Entry No.);
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Entry No.=FIELD(OPP Pmt. Import Entry No.);
                       Promoted=Yes;
                       Image=BankAccountStatement;
                       PromotedCategory=Process }
@@ -1304,8 +1304,8 @@
 
     { 5157812;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1);
-                SubPageLink=Field1=FIELD(OPP Pmt. Import Entry No.);
+                SubPageView=SORTING(Entry No.);
+                SubPageLink=Entry No.=FIELD(OPP Pmt. Import Entry No.);
                 PagePartID=Page5157834;
                 PartType=Page }
 

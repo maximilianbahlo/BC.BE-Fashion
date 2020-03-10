@@ -1,0 +1,72 @@
+﻿OBJECT Codeunit 5407841 C_442_SalesPostPrepayments_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.05.19;
+    Time=08:16:24;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,442,OnBeforeSalesInvLineInsert)]
+    LOCAL PROCEDURE OnBeforeSalesInvLineInsert_FN@5079200(VAR SalesInvLine@5079200 : Record 113;SalesInvHeader@5079201 : Record 112;PrepmtInvLineBuffer@5079202 : Record 461);
+    VAR
+      SalesLineFunctions_LC@5079203 : Codeunit 5079401;
+    BEGIN
+      SalesLineFunctions_LC.BeforeInsertInvLineFromPrepayment_FN(SalesInvLine,PrepmtInvLineBuffer);  // beterna USC 02.02.2018
+    END;
+
+    [EventSubscriber(Codeunit,442,OnBeforeSalesCrMemoLineInsert)]
+    LOCAL PROCEDURE OnBeforeSalesCrMemoLineInsert_FN@5079202(VAR SalesCrMemoLine@5079200 : Record 115;SalesCrMemoHeader@5079201 : Record 114;PrepmtInvLineBuffer@5079202 : Record 461);
+    VAR
+      SalesLineFunctions_LC@5079203 : Codeunit 5079401;
+    BEGIN
+      SalesLineFunctions_LC.BeforeInsertCrMemoLineFromPrepayment_FN(SalesCrMemoLine,PrepmtInvLineBuffer);  // beterna USC 02.02.2018
+    END;
+
+    [EventSubscriber(Codeunit,442,OnFillInvLineBuffer_FN)]
+    LOCAL PROCEDURE OnFillInvLineBuffer_FN@5079201(VAR PrepmtInvLineBuf@5079200 : Record 461;SalesHeader@5079201 : Record 36;SalesLine@5079202 : Record 37);
+    VAR
+      SalesPostPrepaymentFunctions_LC@5079203 : Codeunit 5079453;
+    BEGIN
+      // beterna CLI 16.05.19
+      SalesPostPrepaymentFunctions_LC.OnFillInvLineBuffer_FN(PrepmtInvLineBuf,SalesHeader,SalesLine);
+    END;
+
+    [EventSubscriber(Codeunit,442,OnBeforeInvoice)]
+    LOCAL PROCEDURE OnBeforeInvoice_FN@5079207(VAR SalesHeader@5079200 : Record 36;VAR Handled@5079201 : Boolean);
+    VAR
+      SalesPostPrepaymentFunctions_LC@5079202 : Codeunit 5079453;
+    BEGIN
+      // beterna CLI 24.05.19
+      SalesPostPrepaymentFunctions_LC.OnBeforeInvoice_FN(SalesHeader,Handled);
+    END;
+
+    [EventSubscriber(Codeunit,442,OnBeforeCreditMemo)]
+    LOCAL PROCEDURE OnBeforeCreditMemo_FN@5079208(VAR SalesHeader@5079200 : Record 36;VAR Handled@5079201 : Boolean);
+    VAR
+      SalesPostPrepaymentFunctions_LC@5079202 : Codeunit 5079453;
+    BEGIN
+      // beterna CLI 24.05.19
+      SalesPostPrepaymentFunctions_LC.OnBeforeCreditMemo_FN(SalesHeader,Handled);
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      betera USC 02.02.2018 - Objekt angelegt
+      beterna CLI 16.05.19 Code-Isolierung: FN-Code aus COD442 ausgelagert
+      beterna CLI 17.05.19 Code-Isolierung: FN-Code aus COD442 ausgelagert
+      beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,91 @@
+﻿OBJECT Codeunit 5053698 BEPOS Bugfix Notes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.18;
+    Time=10:25:14;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      DATUM       |BENUTZER         |KUNDE      |TRACKING-CODE        |Objekt                   |BESCHREIBUNG
+      -----------------------------------------------------------------------------------------------------------
+      18.09.2017  |SSW              |STANDARD   |BGF00001             |C 5053284                |Anzeige Nachlassbuttons bei Nachlass statt VK-Neu Gründe
+      -----------------------------------------------------------------------------------------------------------
+      21.09.2017  |EE               |STANDARD   |BGF00002             |C 5053550                |Da "Location Code" "New Location Code" mit "Location Code" validiert,
+                                                                                                |muss "New Location Code" nach der Validierung von "Location Code" neu gesetzt werden
+      -----------------------------------------------------------------------------------------------------------
+      06.10.2017  |EE               |STANDARD   |BGF00003             |T 5053737                |"OnInsert" & "OnModify" -> Korrektur TRANSFERFIELDS
+      -----------------------------------------------------------------------------------------------------------
+      12.10.2017  |EE               |STANDARD   |BGF00004             |T 5053607                |"Button No. - OnValidate" -> Aufruf von "CheckPosition", um doppelte Tastenbelegung zu verhindern!
+      -----------------------------------------------------------------------------------------------------------
+      13.10.2017  |BE-POS-TEAM      |STANDARD   |BGF00005             |C 5053281                |Fehler bei NextStep -> Tabelle wurde geändert, in anderer Funktion ein 2. Mal modifiziert, dann die alte Tabelle modifiziert
+      -----------------------------------------------------------------------------------------------------------
+      18.12.2017  |SSW              |STANDARD   |BGF00006             |C 5053281                |Fehler bei Offline Kreditkarte und Bonabbruch, Zeile wurde nicht storniert!
+      -----------------------------------------------------------------------------------------------------------
+      03.01.2018  |LL               |STANDARD   |BGF00007             |C 5053550                |Korrektur für Zahlungsmittelkomprimierung
+      -----------------------------------------------------------------------------------------------------------
+      07.02.2018  |os               |STANDARD   |BGF00008             |C 5053264                |Webserviceaufruf RedeemVoucher
+      -----------------------------------------------------------------------------------------------------------
+      12.02.2018  |LL               |STANDARD   |BGF00009             |T 5053273                |Feldlänge Spalte <NAME> korrigiert Text 40 -> Text 50
+                                                                      |T 5053370                |Feldlänge Spalte <NAME> korrigiert Text 40 -> Text 50
+                                                                      |T 5053510                |Feldlänge Spalte <NAME> korrigiert Text 40 -> Text 50
+      -----------------------------------------------------------------------------------------------------------
+      13.02.2018  |LL               |STANDARD   |BGF00010             |C 5053272                |Kamagne <m für n> mit <Neupreis> - Ermittlung letzte Bonrolle falsch
+                                                                                                |neue Funktion <@FindLastBonRollLine()>
+      -----------------------------------------------------------------------------------------------------------
+      14.02.2018  |MSC              |STANDARD   |BGF00011             |C 5053254                |Fkt. "CreateReceiptSlip": Schreibe Report ins Journal nach erstelltem Bonbeleg
+                                                                      |                         |Fkt. "SaveReceiptSlip":
+                                                                      |                         | - Rückgabewert hinzugefügt
+                                                                      |                         | - Prüfen, ob Bonbeleg bereits vorhanden
+                                                                      |                         | - COMMIT nach erstelltem Bonbeleg
+                                                                      |                         |Fkt. "ProcessWcf": COMMIT nach DELETEALL
+                                                                      |C 5053259                |Fkt. "ECSchreibeBon": GET für Optionale Belege im Fehlerfall abfangen
+                                                                      |C 5053281                |Fkt. "ReadTender": Zahlungsmittel-Code zurücksetzen, wenn kein Zahlungsmittel gefunden wurde
+                                                                      |                         |Fkt. "CloseReceipt": Zahlungsmittel-Code zurücksetzen
+                                                                      |C 5053530                |Fkt. "ProcessEfsta": Prüfen, ob für den Bon bereits eine EFSTA Transaktion existiert
+                                                                      |                         |Neue Fkt. "TransactionAlreadyExists"
+                                                                      |C 5053540                |Fkt. "CleanUpWcfCommandQueue": COMMIT nach DELETEALL
+                                                                      |P 5053610                |Fkt. "ProcessWcf": COMMIT nach DELETEALL
+      -----------------------------------------------------------------------------------------------------------
+      15.02.2018  |NL               |STANDARD   |BGF00012             |C 5053281                |Bei Preisänderungen nur Rabattgrund Neupreis zulassen
+      -----------------------------------------------------------------------------------------------------------
+      13.03.2018  |MSC DK           |STANDARD   |BGF00013             |                         |Keine Übertragung in die Transfertabellen bei Online-Kassen
+                                                                      |T 5053292                |
+                                                                      |T 5053530                |
+                                                                      |T 5053737                |
+      -----------------------------------------------------------------------------------------------------------
+      03.04.2018  |EE os            |STANDARD   |BGF00014             |C 5053281                |Fkt. ReadServiceAmount --> Fehlermeldung als Error, da sonst Bonzeilen mit Menge 0 geschrieben werden
+      -----------------------------------------------------------------------------------------------------------
+      22.05.2018  |NL                           |BGF00015             |C 5053264                |Kein Restgutschein. Summen-Berechnung über falsches Summen-Feld
+                                                                      |C 5053281                |Restgutscheinprüfung vorgeschoben
+      -----------------------------------------------------------------------------------------------------------
+      20.06.2018  |SSW                          |BGF00016             |C 5053281                |Korrektur Bonstorno mit Kartenzahlung
+                                                                                                |ReversalReceiptLine, CreateCardExpense + Text001_L geändert
+                                                                      |C 5053254                |AddBookAccountEntry Anpassung für Andruck der Texte
+      -----------------------------------------------------------------------------------------------------------
+      06.07.2018  |LL                           |BGF00017             |C 5053281                |Korrektur ResetVoucher bei Stornierung Gutscheinverkauf - Filter falsch
+                                                                      |C 5053264                |Funktion <@ResetVoucher()> Bedingung falsch
+      -----------------------------------------------------------------------------------------------------------
+      16.07.2018  |os                           |BGF00018             |C 5053264                |Fkt. VoucherReceiptEnd - Kassenstamm am Anfang der Funktion holen
+                                                                                                |Fkt. ResetVoucher - Webservice nur von Kasse aufrufen
+                                                                                                |Fkt. VoucherReceiptEnd - ResetVoucher ohne Bedingung aufrufen
+      -----------------------------------------------------------------------------------------------------------
+      18.07.2018  |NL EE                        |BGF00019             |C 5053281                |Zurücksetzen der Retoure-Markierung bei Umlagerungen
+      -----------------------------------------------------------------------------------------------------------
+      19.07.2018  |NL                           |BGF00020             |C 5053281                |Korrektur Berechnung MwSt. bei Serviceleistungen - Amount (LCY) statt Price (LCY)
+    }
+    END.
+  }
+}
+

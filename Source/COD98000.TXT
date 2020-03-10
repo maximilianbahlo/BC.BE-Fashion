@@ -1,0 +1,63 @@
+﻿OBJECT Codeunit 98000 Test DAN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.17;
+    Time=17:17:06;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            UpdateVendorColour;
+            MESSAGE('Fertig');
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE TestFNDoc@5079200();
+    VAR
+      FashionDocument@5079200 : Record 5232722;
+    BEGIN
+      // FashionDocument.GET(100);
+      // CLEAR(FashionDocument."Preview Picture");
+      // FashionDocument.MODIFY;
+
+      FashionDocument.GET(98);
+      MESSAGE(FORMAT(FashionDocument."Preview Picture".HASVALUE));
+      FashionDocument.GET(99);
+      MESSAGE(FORMAT(FashionDocument."Preview Picture".HASVALUE));
+      FashionDocument.GET(100);
+      MESSAGE(FORMAT(FashionDocument."Preview Picture".HASVALUE));
+    END;
+
+    LOCAL PROCEDURE UpdateVendorColour@5079202();
+    VAR
+      Vendor_LT@5079201 : Record 23;
+      VendorColour_LT@5079200 : Record 5079214;
+      Colour_LT@5079202 : Record 5079215;
+    BEGIN
+      Vendor_LT.SETRANGE("Use Vendor Colours",TRUE);
+      IF Vendor_LT.FINDSET THEN BEGIN
+        REPEAT
+          VendorColour_LT.RESET;
+          VendorColour_LT.SETRANGE("Vendor No.",Vendor_LT."No.");
+          IF VendorColour_LT.FINDSET THEN BEGIN
+            REPEAT
+              IF Colour_LT.GET(VendorColour_LT."Colour Code") THEN BEGIN
+                VendorColour_LT."Edit Statistic Colour Code" := Colour_LT."Statistic Colour Code";
+                VendorColour_LT.MODIFY;
+              END;
+            UNTIL VendorColour_LT.NEXT = 0;
+          END;
+        UNTIL Vendor_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

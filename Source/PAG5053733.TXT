@@ -1,0 +1,163 @@
+﻿OBJECT Page 5053733 Tax Free Setup Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.08.18;
+    Time=12:24:08;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tax Free Einrichtungs Karte;
+               ENU=Tax Free Setup Card];
+    SourceTable=Table5053735;
+    PageType=Card;
+    OnOpenPage=BEGIN
+
+                 SetVisibility;
+               END;
+
+    OnAfterGetRecord=BEGIN
+
+                       SetVisibility;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 50015   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50016   ;1   ;Action    ;
+                      Name=ConfigBtn;
+                      CaptionML=[DEU=Konfiguration;
+                                 ENU=Configuration];
+                      Promoted=Yes;
+                      Visible=Visible_GlobalBlue_G;
+                      PromotedIsBig=Yes;
+                      Image=Tools;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 CASE Provider OF
+                                   Provider::"Global Blue": TaxFreeMgt_GC.ProcessConfigTransaction(Rec);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300022;2;Field  ;
+                SourceExpr=Provider;
+                OnValidate=BEGIN
+
+                             SetVisibility;
+                           END;
+                            }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Allowed }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Send Retries" }
+
+    { 1117300017;1;Group  ;
+                Name=PremierTaxFree;
+                CaptionML=[DEU=Premier Tax Free;
+                           ENU=Premier Tax Free];
+                Visible=Visible_PremierCard_G;
+                GroupType=Group }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Premier URL" }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Premier Merchant ID" }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Premier Merchant VAT Number" }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Premier Merchant Country Code" }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Premier Merchant Currency Code" }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Premier Response Country Code" }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Premier Treshold Value" }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Premier TOPOS Allowed" }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Premier Record Customer Data" }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Premier Training Mode" }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Premier Logo" }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Premier Terminal-ID" }
+
+    { 50002;1  ;Group     ;
+                CaptionML=[DEU=Finanzbuchhaltung;
+                           ENU=General Ledger];
+                Description=TC100083;
+                GroupType=Group }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="VAT Bus. Posting Group" }
+
+  }
+  CODE
+  {
+    VAR
+      TaxFreeMgt_GC@50002 : Codeunit 5053732;
+      Visible_PremierCard_G@50000 : Boolean;
+      Visible_GlobalBlue_G@50001 : Boolean;
+
+    LOCAL PROCEDURE SetVisibility@50001();
+    BEGIN
+
+      Visible_PremierCard_G := FALSE;
+      Visible_GlobalBlue_G := FALSE;
+
+      CASE Provider OF
+        Provider::"Premier Tax-Free": Visible_PremierCard_G := TRUE;
+        Provider::"Global Blue": Visible_GlobalBlue_G := TRUE;
+      END;
+    END;
+
+    BEGIN
+    {
+
+      TC100022
+      TC100174
+      TC100309
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,129 @@
+﻿OBJECT Page 5053471 Selection List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Offene Auswahlen;
+               ENU=Open Selection;
+               ESP=selecciones abiertas;
+               FRA=sélections ouvertes;
+               ITA=Selezioni aperte;
+               DES=offene Auswahlen;
+               DEA=offene Auswahlen];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053252;
+    DelayedInsert=No;
+    SourceTableView=SORTING(Location,POS,POS Process No.,Receipt No.)
+                    ORDER(Ascending)
+                    WHERE(Receipt Type=CONST(Selection Slip),
+                          Reversal=CONST(No),
+                          Settle Receipt Done=CONST(No));
+    PageType=List;
+    CardPageID=POS Receipt Card;
+    OnOpenPage=VAR
+                 POSSelectionToInvoice_LC@1117300000 : Codeunit 5053286;
+               BEGIN
+                 POS_Setup_GT.GET;
+                 POSSelectionToInvoice_LC.CheckSelectionSlip();
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CLEAR(Invalid_G);
+                       CLEAR(DateText_L);
+                       CLEAR(Amount_G);
+                       DateText_L := FORMAT(POS_Setup_GT."Selection Period");
+                       Invalid_G := CALCDATE(DateText_L,Date);
+
+                       POSReceiptLine_GT.SETRANGE(Location,Location);
+                       POSReceiptLine_GT.SETRANGE(POS,POS);
+                       POSReceiptLine_GT.SETRANGE("POS Process No.","POS Process No.");
+                       POSReceiptLine_GT.SETRANGE("Receipt No.","Receipt No.");
+                       POSReceiptLine_GT.SETRANGE("Line Type", POSReceiptLine_GT."Line Type"::Idno);
+                       POSReceiptLine_GT.SETRANGE(Reversal,FALSE);
+                       IF POSReceiptLine_GT.FIND('-') THEN BEGIN
+                         REPEAT
+                           Amount_G += POSReceiptLine_GT."Realised Cross Sales Amount";
+                         UNTIL POSReceiptLine_GT.NEXT = 0;
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Customer No." }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Customer Name" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="POS Process No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300011;2;Field  ;
+                SourceExpr=Date }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Salesperson Code" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Customer Discount Code" }
+
+    { 1117300005;2;Field  ;
+                CaptionML=[DEU=Fälligkeit;
+                           ENU=Invalid;
+                           ESP=madurez;
+                           FRA=maturité;
+                           ITA=maturità;
+                           DES=Fälligkeit;
+                           DEA=Fälligkeit];
+                SourceExpr=Invalid_G }
+
+    { 1117300012;2;Field  ;
+                CaptionML=[DEU=Wert;
+                           ENU=Amount;
+                           ESP=Valor;
+                           FRA=Valeur;
+                           ITA=Valore;
+                           DES=Wert;
+                           DEA=Wert];
+                SourceExpr=Amount_G }
+
+  }
+  CODE
+  {
+    VAR
+      Invalid_G@1117300000 : Date;
+      POS_Setup_GT@1117300001 : Record 5053260;
+      DateText_L@1117300002 : Text[30];
+      Amount_G@1117300003 : Decimal;
+      POSReceiptLine_GT@1117300004 : Record 5053251;
+
+    BEGIN
+    END.
+  }
+}
+

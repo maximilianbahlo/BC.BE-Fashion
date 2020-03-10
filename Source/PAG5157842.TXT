@@ -15,7 +15,7 @@
     SourceTable=Table5157814;
     PageType=List;
     UsageCategory=Lists;
-    CardPageID=Page5157843;
+    CardPageID=OPP Association Card;
     ActionList=ACTIONS
     {
       { 5157803 ;0   ;ActionContainer;
@@ -53,8 +53,8 @@
                                  ENU=Statistics];
                       ApplicationArea=#All;
                       RunObject=Page 5157848;
-                      RunPageLink=Field1=FIELD(Type),
-                                  Field2=FIELD(No.);
+                      RunPageLink=Type=FIELD(Type),
+                                  No.=FIELD(No.);
                       Promoted=Yes;
                       Image=Statistics;
                       PromotedCategory=Process }

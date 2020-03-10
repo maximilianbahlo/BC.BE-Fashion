@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=20.05.19;
+    Time=10:44:21;
+    Version List=NAVW114.00,FN;
   }
   PROPERTIES
   {
@@ -42,6 +42,24 @@
       XCashCycleChartNameTxt@1011 : TextConst 'DEU=Bargeldumlauf;ENU=Cash Cycle';
       NoEnabledChartsFoundErr@1014 : TextConst 'DEU=Keine aktivierten Diagramme. Wählen Sie "Diagramm auswählen" aus, um eine Liste der anzeigbaren Diagramme anzuzeigen.;ENU=There are no enabled charts. Choose Select Chart to see a list of charts that you can display.';
       ChartDefinitionMissingErr@1019 : TextConst 'DEU=Es sind keine Diagramme definiert.;ENU=There are no charts defined.';
+      "####Fashion####"@1117300003 : TextConst;
+      TopFiveItemsChartDescriptionTxt_G@1117300001 : TextConst 'DEU=In diesem Kuchendiagramm sind die fünf Artikel mit dem höchsten Gesamtverkaufswert abgebildet.;ENU=This Pie chart shows the five items with the highest total sales value.';
+      TopFiveItemsChartNameTxt_G@1117300002 : TextConst 'DEU=Top fünf Artikel nach Verkaufswert;ENU=Top Five Items by Sales Value';
+      TopTenItemsChartDescriptionTxt_G@73102 : TextConst 'DEU=In diesem Diagramm sind die zehn Artikel mit dem höchsten Gesamtverkaufswert abgebildet.;ENU=This chart shows the ten  items with the highest total sales value.';
+      TopTenItemsChartNameTxt_G@73101 : TextConst 'DEU=Top zehn Artikel nach Verkaufswert;ENU=Top ten Items by Sales Value';
+      SalesByBrandNameTxt_G@73104 : TextConst 'DEU=Verkaufstrend nach Marken;ENU=Sales Trends by Brands';
+      SalesByBrandDescriptionTxt_G@73103 : TextConst 'DEU=Dieses Diagramm zeigt Verkaufstrends nach Marken im ausgewählten Zeitraum.;ENU=This chart shows sales trends by brands in the selected period.';
+      "###Fashion###"@5079203 : Integer;
+      UserChartPeriodSetup_GT@5079204 : Record 5407512;
+      TopFiveItemsChartMgt_GC@5079202 : Codeunit 5407510;
+      TopTenItemsChartMgt_GC@5079201 : Codeunit 5407511;
+      SalesByBrandChartMgt_GC@5079200 : Codeunit 5407512;
+      BoxesByTransportMethodNameTxt_G@5079206 : TextConst 'DEU=Paketanzahl nach Transportart;ENU=No. of boxes by transport method';
+      BoxesByTransportMethodDescriptionTxt_G@5079205 : TextConst 'DEU=Dieses Diagramm zeigt erwartete Paketmengen nach Transportart im ausgewählten Zeitraum.;ENU=This chart shows expected no. of boxes by transport method in the selected period.';
+      CubageByTransportMethodNameTxt_G@5079208 : TextConst 'DEU=Volumen nach Transportart;ENU=Cubage by transport method';
+      CubageByTransportMethodDescriptionTxt_G@5079207 : TextConst 'DEU=Dieses Diagramm zeigt das erwartete Volumen nach Transportart im ausgewählten Zeitraum.;ENU=This chart shows the expected cubage by transport method in the selected period.';
+      AdvicedBoxesChartMgt_GC@5079209 : Codeunit 5407513;
+      AdvicedVolumeChartMgt_GC@5079210 : Codeunit 5407514;
 
     [External]
     PROCEDURE AddinReady@6000(VAR ChartDefinition@6000 : Record 1310;VAR BusinessChartBuffer@6001 : Record 485);
@@ -68,7 +86,17 @@
 
     [External]
     PROCEDURE ChartDescription@1(ChartDefinition@1000 : Record 1310) : Text;
+    VAR
+      ChartDescription_L@5079200 : Text;
+      IsHandled_L@5079201 : Boolean;
     BEGIN
+      // beterna CLI 20.05.19...
+      IsHandled_L := FALSE;
+      OnBeforeChartDescription_FN(ChartDefinition,ChartDescription_L,IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT(ChartDescription_L);
+      // ...beterna CLI 20.05.19
+
       CASE ChartDefinition."Code Unit ID" OF
         CODEUNIT::"Acc. Sched. Chart Management":
           EXIT(AccountSchedulesChartSetup.Description);
@@ -107,7 +135,16 @@
 
     [External]
     PROCEDURE DataPointClicked@6001(VAR BusinessChartBuffer@6000 : Record 485;VAR ChartDefinition@6001 : Record 1310);
+    VAR
+      IsHandled_L@5079200 : Boolean;
     BEGIN
+      // beterna CLI 20.05.19...
+      IsHandled_L := FALSE;
+      OnBeforeDataPointClicked_FN(BusinessChartBuffer,ChartDefinition,IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT;
+      // ...beterna CLI 20.05.19
+
       CASE ChartDefinition."Code Unit ID" OF
         CODEUNIT::"Acc. Sched. Chart Management":
           AccSchedChartManagement.DrillDown(BusinessChartBuffer,AccountSchedulesChartSetup);
@@ -137,6 +174,8 @@
       InsertChartDefinition(CODEUNIT::"Acc. Sched. Chart Management",XCashFlowChartNameTxt);
       InsertChartDefinition(CODEUNIT::"Acc. Sched. Chart Management",XIncomeAndExpenseChartNameTxt);
       InsertChartDefinition(CODEUNIT::"Acc. Sched. Chart Management",XCashCycleChartNameTxt);
+
+      OnAfterPopulateChartDefinitionTable_FN();// beterna CLI 20.05.19
     END;
 
     [External]
@@ -189,7 +228,15 @@
     PROCEDURE SetPeriodLength@7001(ChartDefinition@1000 : Record 1310;VAR BusChartBuf@4047 : Record 485;PeriodLength@4048 : Option;IsInitState@1002 : Boolean);
     VAR
       NewStartDate@1001 : Date;
+      IsHandled_L@5079200 : Boolean;
     BEGIN
+      // beterna CLI 20.05.19...
+      IsHandled_L := FALSE;
+      OnBeforeSetPeriodLength_FN(ChartDefinition,PeriodLength,IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT;
+      // ...beterna CLI 20.05.19
+
       CASE ChartDefinition."Code Unit ID" OF
         CODEUNIT::"Acc. Sched. Chart Management":
           BEGIN
@@ -218,7 +265,16 @@
 
     [External]
     PROCEDURE UpdateChart@6012(VAR ChartDefinition@6001 : Record 1310;VAR BusinessChartBuffer@6000 : Record 485;Period@6002 : Option);
+    VAR
+      IsHandled_L@5079200 : Boolean;
     BEGIN
+      // beterna CLI 20.05.19...
+      IsHandled_L := FALSE;
+      OnBeforeUpdateChart_FN(ChartDefinition,BusinessChartBuffer,Period,IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT;
+      // ...beterna CLI 20.05.19
+
       CASE ChartDefinition."Code Unit ID" OF
         CODEUNIT::"Acc. Sched. Chart Management":
           BEGIN
@@ -254,10 +310,21 @@
 
     [External]
     PROCEDURE UpdateNextPrevious@6002(VAR ChartDefinition@6001 : Record 1310) : Boolean;
+    VAR
+      UpdateNextPrevious_L@5079201 : Boolean;
+      IsHandled_L@5079200 : Boolean;
     BEGIN
+      // beterna CLI 20.05.19...
+      IsHandled_L := FALSE;
+      OnBeforeUpdateNextPrevious_FN(ChartDefinition,UpdateNextPrevious_L,IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT(UpdateNextPrevious_L);
+      // ...beterna CLI 20.05.19
+
       EXIT(ChartDefinition."Code Unit ID" IN
         [CODEUNIT::"Acc. Sched. Chart Management",
-         CODEUNIT::"Sales by Cust. Grp. Chart Mgt."]);
+         CODEUNIT::"Sales by Cust. Grp. Chart Mgt."
+         ]);
     END;
 
     [External]
@@ -265,7 +332,15 @@
     VAR
       StartDate@1001 : Date;
       EndDate@1002 : Date;
+      IsHandled_L@5079200 : Boolean;
     BEGIN
+      // beterna CLI 20.05.19...
+      IsHandled_L := FALSE;
+      OnBeforeUpdateStatusText_FN(ChartDefinition,BusinessChartBuffer,StatusText,IsHandled_L);
+      IF IsHandled_L THEN
+        EXIT;
+      // ...beterna CLI 20.05.19
+
       StartDate := BusinessChartBuffer."Period Filter Start Date";
       EndDate := BusinessChartBuffer."Period Filter End Date";
       CASE ChartDefinition."Code Unit ID" OF
@@ -367,6 +442,41 @@
       EXIT(AgedAccPayableNameTxt)
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeChartDescription_FN@5079212(ChartDefinition@5079200 : Record 1310;VAR ChartDescription@5079202 : Text;VAR IsHandled@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeDataPointClicked_FN@5079215(VAR BusinessChartBuffer@5079201 : Record 485;VAR ChartDefinition@5079200 : Record 1310;VAR IsHandled@5079202 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPopulateChartDefinitionTable_FN@5079202();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSetPeriodLength_FN@5079203(ChartDefinition@5079202 : Record 1310;PeriodLength@5079200 : Option;VAR IsHandled@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateChart_FN@5079204(VAR ChartDefinition@5079202 : Record 1310;VAR BusinessChartBuffer@5079201 : Record 485;Period@5079200 : Option;VAR IsHandled@5079203 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateNextPrevious_FN@5079205(ChartDefinition@5079200 : Record 1310;VAR UpdateNextPrevious@5079202 : Boolean;VAR IsHandled@5079201 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateStatusText_FN@5079209(ChartDefinition@5079202 : Record 1310;BusinessChartBuffer@5079201 : Record 485;VAR StatusText@5079200 : Text;VAR IsHandled@5079203 : Boolean);
+    BEGIN
+    END;
+
     PROCEDURE ScheduleTopCustomerListRefreshTask@11();
     VAR
       LastCustomerLedgerEntryNo@1000 : Integer;
@@ -398,6 +508,24 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV FD 16.03.16  - Top Five Items (Pie-Chart)
+                         - Top Ten Items (Bar-Chart)
+                         - Item Sales by Brand (Bar-Line-Chart)
+      BEDAV FD 17.03.16  - Adviced No. of Boxes by Transport Method (Bar-Line-Chart)
+                         - Adviced Volume by Transport Method (Bar-Line-Chart)
+      BEDAV FD 18.03.16  - Volume = Cubage
+      beterna CLI 20.05.19 Code-Isolierung: - FN-Code in COD5138660 ausgelagert
+                                            - FN-Events angelegt:
+                                                    - OnBeforeChartDescription_FN,
+                                                    - OnBeforeDataPointClicked_FN,
+                                                    - OnAfterPopulateChartDefinitionTable_FN,
+                                                    - OnBeforeSetPeriodLength_FN,
+                                                    - OnBeforeUpdateChart_FN,
+                                                    - OnBeforeUpdateNextPrevious_FN,
+                                                    - OnBeforeUpdateStatusText_FN
+    }
     END.
   }
 }

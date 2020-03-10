@@ -4,7 +4,7 @@
   {
     Date=19.09.18;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,FN7.00;
   }
   PROPERTIES
   {
@@ -17,9 +17,22 @@
     DataCaptionFields=Document Type,No.;
     PageType=List;
     AutoSplitKey=Yes;
+    OnInit=BEGIN
+             ControlVisible_G := TRUE;  // Fashion
+           END;
+
     OnNewRecord=BEGIN
                   SetUpNewLine;
                 END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // Fashion...
+                           IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"] THEN
+                             ControlVisible_G := TRUE
+                           ELSE
+                             ControlVisible_G := FALSE;
+                           // ...Fashion
+                         END;
 
   }
   CONTROLS
@@ -42,6 +55,29 @@
                 ApplicationArea=#Comments;
                 SourceExpr=Comment }
 
+    { 5079208;2;Field     ;
+                SourceExpr="Source Document Type";
+                Visible=ControlVisible_G }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Source No.";
+                Visible=ControlVisible_G }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Order Confirmation" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Picking Document" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Delivery Note" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Invoice }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Credit Memo" }
+
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt einen Code für die Bemerkung an.;
                            ENU=Specifies a code for the comment.];
@@ -52,6 +88,8 @@
   }
   CODE
   {
+    VAR
+      ControlVisible_G@5079200 : Boolean INDATASET;
 
     BEGIN
     END.

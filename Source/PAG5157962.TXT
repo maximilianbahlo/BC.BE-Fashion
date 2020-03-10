@@ -24,8 +24,8 @@
                                  ENU=Protocol];
                       ApplicationArea=#All;
                       RunObject=Page 5157965;
-                      RunPageView=SORTING(Field2);
-                      RunPageLink=Field2=FIELD(Code);
+                      RunPageView=SORTING(Payment Provider Code);
+                      RunPageLink=Payment Provider Code=FIELD(Code);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Log;

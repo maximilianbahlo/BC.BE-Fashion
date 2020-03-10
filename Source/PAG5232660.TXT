@@ -1,0 +1,120 @@
+﻿OBJECT Page 5232660 Whse. Journal Batches Inv.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.14;
+    Time=12:00:00;
+    Version List=FN7.03,WHS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Logistik Buch.-Blätter Inventur;
+               ENU=Whse. Journal Batches Inventory];
+    SourceTable=Table7310;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnOpenPage=VAR
+                 WarehouseJournalTemplate_LT@5232650 : Record 7309;
+                 TemplateFilter_L@5232651 : Code[20];
+               BEGIN
+                 // Fashion WHS...
+                 WarehouseJournalTemplate_LT.RESET;
+                 WarehouseJournalTemplate_LT.SETRANGE(Type,WarehouseJournalTemplate_LT.Type::"Physical Inventory");
+                 IF WarehouseJournalTemplate_LT.FINDSET(FALSE,FALSE) THEN
+                   REPEAT
+                     TemplateFilter_L := TemplateFilter_L + WarehouseJournalTemplate_LT.Name + '|';
+
+                   UNTIL WarehouseJournalTemplate_LT.NEXT = 0;
+                 IF STRLEN(TemplateFilter_L) > 0 THEN
+                   TemplateFilter_L := COPYSTR(TemplateFilter_L,1,STRLEN(TemplateFilter_L)-1);
+
+                 SETFILTER("Journal Template Name",STRSUBSTNO('=%1',TemplateFilter_L));
+                 // ...Fashion WHS
+               END;
+
+    OnNewRecord=BEGIN
+                  //!!SetupNewBatch;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5232651 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5232650 ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Buch.-Blatt bearbeiten;
+                                 ENU=Edit Journal];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 "---FN WHS---"@5232651 : Integer;
+                                 WHSPostMgt_LC@5232652 : Codeunit 5232651;
+                                 "-----FN WHS-----"@5232650 : Integer;
+                               BEGIN
+                                 // Fashion WHS...
+                                 WHSPostMgt_LC.WhseTemplateSelectionFromBatch(Rec);
+                                 // ...Fashion WHS
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Journal Template Name" }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Reason Code" }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="No. Series" }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="Registering No. Series" }
+
+    { 11  ;2   ;Field     ;
+                SourceExpr="Assigned User ID";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion WHS
+    }
+    END.
+  }
+}
+

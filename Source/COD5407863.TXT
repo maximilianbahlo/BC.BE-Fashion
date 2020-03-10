@@ -1,0 +1,32 @@
+﻿OBJECT Codeunit 5407863 C_5765_PrintWhsePShipPrint_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.05.19;
+    Time=10:11:24;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5765,OnBeforeCode)]
+    LOCAL PROCEDURE OnBeforeCode@5079200(VAR WhseShptLine@5079200 : Record 7321;VAR HideDialog@5079201 : Boolean;VAR Invoice@5079202 : Boolean;VAR IsPosted@5079203 : Boolean);
+    VAR
+      WhsePostShipPrintFunc_LC@5079204 : Codeunit 5138661;
+    BEGIN
+      // beterna SKe 17.05.2019
+      // Warenausgang buchen und drucken. Ersetzt COD5765 Whse.-Post Shipment + Print
+      WhsePostShipPrintFunc_LC.WhsePostShipmentPrint_FN(WhseShptLine, HideDialog, Invoice, IsPosted);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

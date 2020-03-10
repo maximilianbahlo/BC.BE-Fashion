@@ -1,0 +1,372 @@
+﻿OBJECT Page 5079454 OUT PRICAT Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079455;
+    SourceTableView=SORTING(Document No.,Line No.);
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Catalog Document No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Message Function Code" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Document Date" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="GLN Vendor" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Additional Partner ID Vendor";
+                Visible=False }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="GLN Customer" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Additional Partner ID Customer" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Product Group Type Code";
+                Visible=False }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Product Group Code";
+                Visible=False }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Product Group Text" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Position No." }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Action Request Code" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Availability Advice Code";
+                Visible=False }
+
+    { 1117300028;2;Field  ;
+                SourceExpr=EAN }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Vendor Item No." }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Customer Item No." }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Size 1" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Size 2" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Form-/Model Code";
+                Visible=False }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Tariff No." }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Serial No.";
+                Visible=False }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Vendor Item Description" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Origin Country Code" }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Starting Date Availability" }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="Finish Date Availability" }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Catalog Price Purchase" }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Currency Code (Purch.)" }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Suggested Retail Price" }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="Currency Code (Sales)" }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="Label Price (LCY)";
+                Visible=False }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="Currency Code (Label)" }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Minimum Order Quantity" }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Maximum Order Quantity";
+                Visible=False }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Measuring Unit of Order Qty." }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="No. of Consumer Units" }
+
+    { 1117300074;2;Field  ;
+                SourceExpr="Packing Type";
+                Visible=False }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="EAN of Substitutes";
+                Visible=False }
+
+    { 1117300078;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300080;2;Field  ;
+                SourceExpr="Form-/Model Description";
+                Visible=False }
+
+    { 1117300082;2;Field  ;
+                SourceExpr="Product Group Code Vendor" }
+
+    { 1117300084;2;Field  ;
+                SourceExpr="Product Group Code Customer" }
+
+    { 1117300086;2;Field  ;
+                SourceExpr="Product Group Code DTB";
+                Visible=False }
+
+    { 1117300088;2;Field  ;
+                SourceExpr="Purchasing Dept. Code" }
+
+    { 1117300090;2;Field  ;
+                SourceExpr="PLU Text";
+                Visible=False }
+
+    { 1117300092;2;Field  ;
+                SourceExpr="First Possible Order Date" }
+
+    { 1117300094;2;Field  ;
+                SourceExpr="Last Possible Order Date" }
+
+    { 1117300096;2;Field  ;
+                SourceExpr="Earliest Delivery Date" }
+
+    { 1117300098;2;Field  ;
+                SourceExpr="Latest Delivery Date" }
+
+    { 1117300100;2;Field  ;
+                SourceExpr="Sales Campaign Code";
+                Visible=False }
+
+    { 1117300102;2;Field  ;
+                SourceExpr="Sales Campaign Price";
+                Visible=False }
+
+    { 1117300104;2;Field  ;
+                SourceExpr="First Validity Date (Cmp. Pr.)";
+                Visible=False }
+
+    { 1117300106;2;Field  ;
+                SourceExpr="Last Validity Date (Cmp. Pr.)";
+                Visible=False }
+
+    { 1117300108;2;Field  ;
+                SourceExpr=Season }
+
+    { 1117300110;2;Field  ;
+                SourceExpr="Collection Code" }
+
+    { 1117300112;2;Field  ;
+                SourceExpr="Brand/Division" }
+
+    { 1117300114;2;Field  ;
+                SourceExpr=Gender;
+                Visible=False }
+
+    { 1117300116;2;Field  ;
+                SourceExpr="Special Item";
+                Visible=False }
+
+    { 1117300118;2;Field  ;
+                SourceExpr="Area Item" }
+
+    { 1117300120;2;Field  ;
+                SourceExpr=NOS }
+
+    { 1117300122;2;Field  ;
+                SourceExpr=Consignment }
+
+    { 1117300124;2;Field  ;
+                SourceExpr="Private Brand" }
+
+    { 1117300126;2;Field  ;
+                SourceExpr=Present;
+                Visible=False }
+
+    { 1117300128;2;Field  ;
+                SourceExpr=Length;
+                Visible=False }
+
+    { 1117300130;2;Field  ;
+                SourceExpr=Width;
+                Visible=False }
+
+    { 1117300132;2;Field  ;
+                SourceExpr=Height;
+                Visible=False }
+
+    { 1117300134;2;Field  ;
+                SourceExpr="Measuring Unit of Dimensions";
+                Visible=False }
+
+    { 1117300136;2;Field  ;
+                SourceExpr="Gross Weight" }
+
+    { 1117300138;2;Field  ;
+                SourceExpr="Net Weight" }
+
+    { 1117300140;2;Field  ;
+                SourceExpr="Measuring Unit of Weights" }
+
+    { 1117300142;2;Field  ;
+                SourceExpr="Handling Instruction Code";
+                Visible=False }
+
+    { 1117300144;2;Field  ;
+                SourceExpr="Handling Instruction Descr.";
+                Visible=False }
+
+    { 1117300146;2;Field  ;
+                SourceExpr="Image No.";
+                Visible=False }
+
+    { 1117300148;2;Field  ;
+                SourceExpr=Material;
+                Visible=False }
+
+    { 1117300150;2;Field  ;
+                SourceExpr="Function";
+                Visible=False }
+
+    { 1117300152;2;Field  ;
+                SourceExpr="Care Instruction Code";
+                Visible=False }
+
+    { 1117300154;2;Field  ;
+                SourceExpr=Design;
+                Visible=False }
+
+    { 1117300156;2;Field  ;
+                SourceExpr="Product Group Code BTE";
+                Visible=False }
+
+    { 1117300158;2;Field  ;
+                SourceExpr="GLN Manufacturer";
+                Visible=False }
+
+    { 1117300160;2;Field  ;
+                SourceExpr="Manufacturer Item No.";
+                Visible=False }
+
+    { 1117300162;2;Field  ;
+                SourceExpr="Manufacturer Colour";
+                Visible=False }
+
+    { 1117300164;2;Field  ;
+                SourceExpr="Manufacturer Size";
+                Visible=False }
+
+    { 1117300166;2;Field  ;
+                SourceExpr="Manufacturer Purch. Price";
+                Visible=False }
+
+    { 1117300168;2;Field  ;
+                SourceExpr="Base Price Group";
+                Visible=False }
+
+    { 1117300170;2;Field  ;
+                SourceExpr="Base Price Group, Descr.";
+                Visible=False }
+
+    { 1117300172;2;Field  ;
+                SourceExpr="Rounding rule";
+                Visible=False }
+
+    { 1117300174;2;Field  ;
+                SourceExpr=Area }
+
+    { 1117300176;2;Field  ;
+                SourceExpr=Responsibility;
+                Visible=False }
+
+    { 1119402000;2;Field  ;
+                SourceExpr=VAT;
+                Visible=False }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Product Group Fedas";
+                Visible=False }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Image No. 2";
+                Visible=False }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Image No. 3";
+                Visible=False }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Image No. 4";
+                Visible=False }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Season Code BTE";
+                Visible=False }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 11.03.2016 Layout
+    }
+    END.
+  }
+}
+

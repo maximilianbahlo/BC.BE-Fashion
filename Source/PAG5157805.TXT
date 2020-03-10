@@ -611,7 +611,7 @@
       VendEntry.RESET;
       VendEntry.GET("Entry No.");
       VendEntry.SETRECFILTER;
-      PAGE.RUNMODAL(PAGE::Page5157869,VendEntry);
+      PAGE.RUNMODAL(PAGE::"OPP Vendor Entry Card",VendEntry);
       CurrPage.UPDATE(FALSE);
       // gbedv VAL --------------------------------------------------- END
     END;

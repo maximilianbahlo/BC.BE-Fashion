@@ -1,0 +1,113 @@
+﻿OBJECT Page 5407685 Bin Contents ShowSKU MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Lagerplatzinh. MDE;
+               ENU=Bin Contents MDE];
+    SourceTable=Table7302;
+    DataCaptionExpr=DataCaptionExpr_G;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text003_G;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcValues;
+
+                       CALCFIELDS("Colour Description");
+                       SKUTextInfo_G := Text002_G + "Colour Description" + ' ' + Size;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Item Description" }
+
+    { 5079213;2;Field     ;
+                CaptionML=[DEU=phys. Bestand;
+                           ENU=physically Inventory];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=Text001_G + FORMAT(PhysicalInventory_G);
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079207;2;Field     ;
+                SourceExpr=SKUTextInfo_G }
+
+    { 5079212;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079211;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079210;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      PhysicalInventory_G@5079200 : Decimal;
+      Text001_G@5079202 : TextConst 'DEU="Bestand: ";ENU="Inventory: "';
+      SKUTextInfo_G@5079201 : Text;
+      Text002_G@5079203 : TextConst 'DEU="Farbe/Größe: ";ENU="Colour/Size: "';
+      Text003_G@5079204 : TextConst 'DEU=Lagerplatzinhalt;ENU=Bin Content';
+      DataCaptionExpr_G@5079205 : Text;
+
+    PROCEDURE "----WHS----"@5232652();
+    BEGIN
+    END;
+
+    PROCEDURE CalcValues@1117300003();
+    VAR
+      CalcWHSKeydataMgt_LC@1117300000 : Codeunit 5232652;
+    BEGIN
+      // Fashion WHS...
+      PhysicalInventory_G := CalcWHSKeydataMgt_LC.CalcPhysicalInventory("Item No.",
+                                                                        "Variant Code",
+                                                                        "Location Code",
+                                                                        "Zone Code",
+                                                                        "Bin Code",
+                                                                        FALSE);
+      // ...Fashion WHS
+    END;
+
+    PROCEDURE "----WHS-----"@5232653();
+    BEGIN
+    END;
+
+    PROCEDURE SetBin@1119402000(Location_P@5079204 : Code[10];Bin_P@5079203 : Code[20]);
+    VAR
+      GeneralMDE_LC@5079202 : Codeunit 5407672;
+    BEGIN
+      SETRANGE("Location Code",Location_P);
+      SETRANGE("Bin Code",Bin_P);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

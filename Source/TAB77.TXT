@@ -321,7 +321,7 @@
           PaymentProposalHead.COPYFILTERS(RecordVariant);
           PaymentProposalHead.SETRANGE("Gen. Journal Template",GenJnlTemplate);
           PaymentProposalHead.SETRANGE("Gen. Journal Batch",GenJnlBatch);
-          PaymentProposalHead.SETRANGE("Advice Shipping Type",PaymentProposalHead."Advice Shipping Type"::"1");
+          PaymentProposalHead.SETRANGE("Advice Shipping Type",PaymentProposalHead."Advice Shipping Type"::Fax);
           CLEAR(PaymentAdvice);
           PaymentAdvice.SetFaxOutput(TRUE);
           PaymentAdvice.SETTABLEVIEW(PaymentProposalHead);

@@ -480,9 +480,9 @@
                                                    CaptionML=[DEU=Positive Pay-Exportcode;
                                                               ENU=Positive Pay Export Code] }
     { 5157892;;OPP Total Payment Amount;Decimal   ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157896.Field65 WHERE (Field28=FIELD(OPP Journal Template Filter),
-                                                                                               Field30=FIELD(OPP Journal Batch Filter),
-                                                                                               Field50=FIELD(No.)));
+                                                   CalcFormula=Sum("OPP Payment Proposal Head"."Total Amount" WHERE (Gen. Journal Template=FIELD(OPP Journal Template Filter),
+                                                                                                                     Gen. Journal Batch=FIELD(OPP Journal Batch Filter),
+                                                                                                                     Bal. Account No.=FIELD(No.)));
                                                    CaptionML=[DEU=Zahlungssumme;
                                                               ENU=Total Payment Amount];
                                                    Description=PMT;
@@ -525,16 +525,16 @@
                                                               ENU=SEPA: create CCT format];
                                                    Description=PMT }
     { 5157902;;OPP PIP Amount      ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157914.Field25 WHERE (Field9=FIELD(No.),
-                                                                                               Field17=CONST(Yes)));
+                                                   CalcFormula=Sum("OPP PIP Entry"."Bank Amount" WHERE (Bank Account No.=FIELD(No.),
+                                                                                                        Open=CONST(Yes)));
                                                    CaptionML=[DEU=Zahlbetrag im Transit;
                                                               ENU=Payment in Process Amount];
                                                    Description=PMT;
                                                    Editable=No;
                                                    AutoFormatExpr="Currency Code" }
     { 5157903;;OPP PIP Amount (LCY);Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157914.Field14 WHERE (Field9=FIELD(No.),
-                                                                                               Field17=CONST(Yes)));
+                                                   CalcFormula=Sum("OPP PIP Entry"."Amount (LCY)" WHERE (Bank Account No.=FIELD(No.),
+                                                                                                         Open=CONST(Yes)));
                                                    CaptionML=[DEU=Zahlbetrag (MW) im Transit;
                                                               ENU=Payment in Process Amount (LCY)];
                                                    Description=PMT;
@@ -566,7 +566,7 @@
                                                    CaptionML=[DEU=Zusätzliche Filialnr.;
                                                               ENU=Supplemental Branch Code];
                                                    Description=PMT }
-    { 5157911;;OPP Provider Code Export;Code20    ;TableRelation=Table5157827 WHERE (Field7=FILTER(3));
+    { 5157911;;OPP Provider Code Export;Code20    ;TableRelation="OPP Payment Provider" WHERE (Type=FILTER(SEPA));
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zahlungsprovider Code Export;
                                                               ENU=Payment Provider Code Export];

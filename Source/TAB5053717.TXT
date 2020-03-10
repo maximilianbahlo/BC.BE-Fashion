@@ -1,0 +1,82 @@
+﻿OBJECT Table 5053717 POS Job Monitor
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=Yes;
+    CaptionML=[DEU=Jobüberwachung;
+               ENU=Job Monitor;
+               ESP=monitoreo de trabajos;
+               FRA=suivi de l'emploi;
+               ITA=monitoraggio lavoro;
+               DES=Jobüberwachung;
+               DEA=Jobüberwachung];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Server              ;Text100       ;CaptionML=[DEU=Server;
+                                                              ENU=Server;
+                                                              ESP=Server;
+                                                              FRA=Server;
+                                                              ITA=Server;
+                                                              DES=Server;
+                                                              DEA=Server] }
+    { 2   ;   ;Job                 ;Text100       ;TableRelation="POS Job".Job;
+                                                   CaptionML=[DEU=Job;
+                                                              ENU=Job;
+                                                              ESP=Job;
+                                                              FRA=Job;
+                                                              ITA=Job;
+                                                              DES=Job;
+                                                              DEA=Job] }
+    { 3   ;   ;Step                ;Text100       ;CaptionML=[DEU=Schritt;
+                                                              ENU=Step;
+                                                              ESP=paso;
+                                                              FRA=étape;
+                                                              ITA=passo;
+                                                              DES=Schritt;
+                                                              DEA=Schritt] }
+    { 4   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status;
+                                                              ESP=Estado;
+                                                              FRA=État;
+                                                              ITA=Stato;
+                                                              DES=Status;
+                                                              DEA=Status];
+                                                   OptionCaptionML=[DEU=Fehler,Erfolg,Wiederholen,Abgebrochen,Unbekannt;
+                                                                    ENU=Error,Success,Retry,Cancelled,Unknown;
+                                                                    ESP=Error, Éxito, Repetir, Cancelado, Desconocido;
+                                                                    FRA=Erreur, Succès, Répétition, Annulée, Unknown;
+                                                                    ITA=Errore, Successo, Ripeti, Annullato, Unknown;
+                                                                    DES=Fehler,Erfolg,Wiederholen,Abgebrochen,Unbekannt;
+                                                                    DEA=Fehler,Erfolg,Wiederholen,Abgebrochen,Unbekannt];
+                                                   OptionString=0,1,2,3,4 }
+    { 5   ;   ;Information         ;BLOB          ;CaptionML=[DEU=Informationen;
+                                                              ENU=Informations;
+                                                              ESP=información;
+                                                              FRA=information;
+                                                              ITA=informazioni;
+                                                              DES=Informationen;
+                                                              DEA=Informationen] }
+  }
+  KEYS
+  {
+    {    ;Server,Job,Step                         ;Clustered=Yes }
+    {    ;Status                                   }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

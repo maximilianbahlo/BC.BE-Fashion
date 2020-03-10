@@ -375,7 +375,7 @@
       GLEntry.RESET;
       GLEntry.GET("Entry No.");
       GLEntry.SETRECFILTER;
-      PAGE.RUNMODAL(PAGE::Page5157871,GLEntry);
+      PAGE.RUNMODAL(PAGE::"OPP G/L Entry Card",GLEntry);
       CurrPage.UPDATE(FALSE);
       // gbedv VAL --------------------------------------------------- END
     END;
@@ -390,7 +390,7 @@
       GLEntry.RESET;
       GLEntry.GET("Entry No.");
       GLEntry.SETRECFILTER;
-      PAGE.RUNMODAL(PAGE::Page5157854,GLEntry);
+      PAGE.RUNMODAL(PAGE::"OPP Applied G/L Entries",GLEntry);
       CurrPage.UPDATE(FALSE);
       // gbedv GLOE -------------------------------------------------- END
     END;

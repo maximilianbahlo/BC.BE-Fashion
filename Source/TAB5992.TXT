@@ -533,8 +533,8 @@
                                                    CaptionML=[DEU=Bankkonto Zahlung;
                                                               ENU=Payment Bank Code];
                                                    Description=PMT }
-    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation=Table5157913.Field5 WHERE (Field1=CONST(0),
-                                                                                            Field2=FIELD(Bill-to Customer No.));
+    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation="OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
+                                                                                                                Account No.=FIELD(Bill-to Customer No.));
                                                    OnValidate=VAR
                                                                 OPPPmtExpTools@5157802 : Codeunit 5157892;
                                                               BEGIN

@@ -1,0 +1,34 @@
+﻿OBJECT Codeunit 5407795 C_12_GenJnlLinePostLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.03.19;
+    Time=11:57:27;
+    Version List=FN10.00,IC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,12,OnAfterInsertDtldCustLedgEntry)]
+    LOCAL PROCEDURE OnAfterInsertDtldCustLedgEntry@5079200(VAR DtldCustLedgEntry@5079200 : Record 379;GenJournalLine@5079201 : Record 81;DtldCVLedgEntryBuffer@5079202 : Record 383;Offset@5079203 : Integer);
+    VAR
+      WhseShpmtHeaderFunctions_LC@5079204 : Codeunit 5079426;
+    BEGIN
+      // beterna CLI 05.03.19
+      WhseShpmtHeaderFunctions_LC.FindAndSetWhsShipFromCustLedgerEntry(DtldCustLedgEntry);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 05.03.19 Objekt erstellt, Code-Isolierung: FN-Code ausgelagert (COD12 -> COD5079426)
+    }
+    END.
+  }
+}
+

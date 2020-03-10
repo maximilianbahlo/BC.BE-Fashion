@@ -1,0 +1,59 @@
+﻿OBJECT Page 5053469 Service Assigned SubP Arch
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.06.18;
+    Time=10:40:26;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zugeordnete Artikel;
+               ENU=Item Assigned SubPage;
+               ESP=Elemento asignado;
+               FRA=Article attribué;
+               ITA=Articolo assegnato;
+               DES=Zugeordnete Artikel;
+               DEA=Zugeordnete Artikel];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053391;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 //SELECTLATESTVERSION(); // CLEANUP_os
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Service Code" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Campaign;
+                Visible=false }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Service Description" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      CLEANUP_os
+    }
+    END.
+  }
+}
+

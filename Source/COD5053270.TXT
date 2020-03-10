@@ -1,0 +1,1416 @@
+﻿OBJECT Codeunit 5053270 POS Voucher Card Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.08.18;
+    Time=11:06:52;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Voucher_LT@1117300000 : Record 5053259;
+          BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1140000 : TextConst 'DEU=Gutscheinkartenverkauf;ENU=Voucher Card Sale;ESP=Tarjeta de regalo de Venta;FRA=Carte cadeau Vente;ITA=Vendita Gift Card;DES=Gutscheinkartenverkauf;DEA=Gutscheinkartenverkauf';
+      Text002@1140001 : TextConst 'DEU=Kartennummer nicht bekannt!;ENU=Can not find card no.!;ESP=número de tarjeta no conoce!;FRA=numéro de carte ne sait pas!;ITA=Numero di carta non è noto!;DES=Kartennummer nicht bekannt!;DEA=Kartennummer nicht bekannt!';
+      Text003@1140002 : TextConst 'DEU=Karte bereits verkauft!;ENU=Voucher card already sold.;ESP=La tarjeta ya está vendido!;FRA=Carte déjà épuisé!;ITA=Carta già venduto!;DES=Karte bereits verkauft!;DEA=Karte bereits verkauft!';
+      Text004@1140003 : TextConst 'DEU=Kartennummer nicht mehr gültig!;ENU=Voucher card not valid!;ESP=número de la tarjeta ya no es válida!;FRA=Le numéro de carte n''est plus valide!;ITA=Numero di carta non è più valido!;DES=Kartennummer nicht mehr gültig!;DEA=Kartennummer nicht mehr gültig!';
+      Text005@1140004 : TextConst 'DEU=Gutscheinkarte schon im Bon vorhanden!;ENU="Voucher card exist already in this receipt! ";ESP=Tarjeta de regalo ya existe en Bon!;FRA=Carte-cadeau existe déjà dans Bon!;ITA=Gift Card esiste già in Bon!;DES=Gutscheinkarte schon im Bon vorhanden!;DEA=Gutscheinkarte schon im Bon vorhanden!';
+      Text006@1140005 : TextConst 'DEU=Gutscheinkartenbetrag;ENU=Voucher card amount;ESP=cantidad de tarjetas de regalo;FRA=Montant de la carte-cadeau;ITA=importo Gift Card;DES=Gutscheinkartenbetrag;DEA=Gutscheinkartenbetrag';
+      Text007@1140006 : TextConst 'DEU=Betrag konnte nicht gelesen werden!;ENU=Could not read amount!;ESP=Cantidad no se puede leer!;FRA=Le montant ne peut être lu!;ITA=Importo Impossibile leggere!;DES=Betrag konnte nicht gelesen werden!;DEA=Betrag konnte nicht gelesen werden!';
+      Text008@1140008 : TextConst 'DEU=Betrag darf nicht negativ sein!;ENU=Amount must be positiv;ESP=Importe no podrá ser negativo!;FRA=Montant ne peut pas être négatif!;ITA=Importo non può essere negativo!;DES=Betrag darf nicht negativ sein!;DEA=Betrag darf nicht negativ sein!';
+      Text009@1140007 : TextConst 'DEU=Betrag darf nicht 0 sein!;ENU=Amount must be then greater the 0!;ESP=Cantidad puede no ser 0!;FRA=Montant ne peut pas être 0!;ITA=Importo non può essere 0!;DES=Betrag darf nicht 0 sein!;DEA=Betrag darf nicht 0 sein!';
+      Text010@1140009 : TextConst 'DEU=Gutscheinkarte;ENU=Voucher card;ESP=tarjeta de regalo;FRA=Carte cadeau;ITA=carta regalo;DES=Gutscheinkarte;DEA=Gutscheinkarte';
+      Text011@1140010 : TextConst 'DEU=Gutscheinkarte bereits eingelöst!;ENU=Voucher card already redeemed!;ESP=Tarjeta de regalo ya redimido!;FRA=Carte-cadeau déjà racheté!;ITA=Gift Card già riscattato!;DES=Gutscheinkarte bereits eingelöst!;DEA=Gutscheinkarte bereits eingelöst!';
+      Text012@1140011 : TextConst 'DEU=Gutscheinkarte noch nicht als verkauft markiert!\Trotzdem zurücknehmen?;ENU=Voucher card  is not marked as saled!\ Whould you return it?;ESP=El cupón no marcada! Se vende como \ recuperar de todos modos?;FRA=Coupon pas marqué! Vendu comme \ reprendre de toute façon?;ITA=Coupon non ha segnato! Venduto come \ riprendere comunque?;DES=Gutscheinkarte noch nicht als verkauft markiert!\Trotzdem zurücknehmen?;DEA=Gutscheinkarte noch nicht als verkauft markiert!\Trotzdem zurücknehmen?';
+      Text015@1140022 : TextConst 'DEU=Eingabe ungültig!;ENU=Invalid Input!;ESP=Entrada no válida!;FRA=Entrée invalide!;ITA=Ingresso valido!;DES=Eingabe ungültig!;DEA=Eingabe ungültig!';
+      Text021@1140014 : TextConst 'DEU=Gutscheinkarte nicht eingelösbar!;ENU=Card is not valid!;ESP=El cupón no solucionable!;FRA=Coupon non résolvable!;ITA=Coupon non risolvibile!;DES=Gutscheinkarte nicht eingelösbar!;DEA=Gutscheinkarte nicht eingelösbar!';
+      Text022@1140015 : TextConst 'DEU=Wollen Sie die Gutscheinkarte %1 manuell ausgleichen?;ESP=¿Quieres compensar la tarjeta de regalo %1 manualmente?;FRA=Voulez-vous pour compenser la carte-cadeau %1 manuellement?;ITA=Vuoi per compensare la carta regalo %1 manualmente?;DES=Wollen Sie die Gutscheinkarte %1 manuell ausgleichen?;DEA=Wollen Sie die Gutscheinkarte %1 manuell ausgleichen?';
+      Text023@1140018 : TextConst 'DEU=Gutscheinkarte %1 wurde nicht ausgeglichen!;ESP=Cupón %1 no fue equilibrada!;FRA=Coupon %1 n''a pas été équilibré!;ITA=Cedola %1 non è stata equilibrata!;DES=Gutscheinkarte %1 wurde nicht ausgeglichen!;DEA=Gutscheinkarte %1 wurde nicht ausgeglichen!';
+      Text024@1140016 : TextConst 'DEU=Gutscheinkarte %1 wurde ausgeglichen!;ESP=Cupón %1 se compensó!;FRA=Coupon %1 a été compensée!;ITA=Coupon %1 è stato compensato!;DES=Gutscheinkarte %1 wurde ausgeglichen!;DEA=Gutscheinkarte %1 wurde ausgeglichen!';
+      Text025@1140013 : TextConst 'DEU=An Kasse kein manueller Ausgleich!;ESP=En la taquilla, sin equilibrado manual!;FRA=Au box-office, sans équilibrage manuel!;ITA=Al box-office, senza bilanciamento manuale!;DES=An Kasse kein manueller Ausgleich!;DEA=An Kasse kein manueller Ausgleich!';
+      Text030@1140017 : TextConst 'DEU=An Kasse kein manueller Verkauf!;ESP=En la taquilla, no hay venta manual!;FRA=Au box-office, pas de vente manuel!;ITA=Al box-office, nessuna vendita manuale!;DES=An Kasse kein manueller Verkauf!;DEA=An Kasse kein manueller Verkauf!';
+      Text031@1140019 : TextConst 'DEU=Ungültiger Betrag für Gutscheinkarte!;ESP=cantidad no válida para la tarjeta de regalo!;FRA=Montant non valide pour carte-cadeau!;ITA=importo non valido per carta regalo!;DES=Ungültiger Betrag für Gutscheinkarte!;DEA=Ungültiger Betrag für Gutscheinkarte!';
+      Text032@1140020 : TextConst 'DEU=Kundennummer %1 nicht gefunden!;ESP=ID %1 no encontrado!;FRA=ID %1 non trouvé!;ITA=ID %1 non trovato!;DES=Kundennummer %1 nicht gefunden!;DEA=Kundennummer %1 nicht gefunden!';
+      Text033@1140021 : TextConst 'DEU=Gutscheinkartenverkauf %1 wurde mit dem Betrag %2 registriert.;ESP=la venta de entradas promocionales %1 ha sido registrado con la cantidad %2.;FRA=%1 a été enregistré avec le montant %2.;ITA=vendita dei biglietti promozionali %1 è stato registrato con l''importo %2.;DES=Gutscheinkartenverkauf %1 wurde mit dem Betrag %2 registriert.;DEA=Gutscheinkartenverkauf %1 wurde mit dem Betrag %2 registriert.';
+      Text034@1140012 : TextConst 'DEU=Gutscheinkarte noch nicht als verkauft markiert!;ESP=Tarjeta de Regalo no está marcado como vendido!;FRA=Carte-cadeau est pas marqué comme vendu!;ITA=Gift Card non è contrassegnato come venduto!;DES=Gutscheinkarte noch nicht als verkauft markiert!;DEA=Gutscheinkarte noch nicht als verkauft markiert!';
+      Text037@1000000000 : TextConst 'DEU=Gutscheinkarte ist abgelaufen!;ENU=Voucher card not valid!;ESP=tarjeta de regalo ha expirado!;FRA=Carte cadeau a expiré!;ITA=carta regalo è scaduto!;DES=Gutscheinkarte ist abgelaufen!;DEA=Gutscheinkarte ist abgelaufen!';
+      Text038_G@1117300000 : TextConst 'DEU=Kommunikation mit Web Dienst ...;ENU=Communication with web service ...;DES=Kommunikation mit Web Dienst ...;DEA=Kommunikation mit Web Dienst ...';
+      StatusMgt_GC@50000 : Codeunit 5053275;
+
+    PROCEDURE "+++++++++++++++++Verkauf+++++++++++++++++"@1117300018();
+    BEGIN
+    END;
+
+    PROCEDURE ReceiptCheckVoucherCardSale@1117300006(Receipt_PT@1140000 : Record 5053252) : Boolean;
+    VAR
+      Receipt_LT@1117300000 : Record 5053252;
+      POSProcess_LT@1117300001 : Record 5053253;
+    BEGIN
+      // @ReceiptCheckVoucherCardSale()
+
+      POSProcess_LT.RESET();
+      POSProcess_LT.GET(Receipt_PT.Location,Receipt_PT.POS,Receipt_PT."POS Process No.");
+      IF Receipt_LT.GET(Receipt_PT.Location,Receipt_PT.POS,Receipt_PT."POS Process No.",Receipt_PT."Receipt No.") THEN BEGIN
+        IF (Receipt_LT."Receipt Type" = Receipt_LT."Receipt Type"::"Standard Receipt") AND
+           (Receipt_LT."Receipt Mode" = Receipt_LT."Receipt Mode"::Sale) AND
+           (POSProcess_LT."POS Mode" = POSProcess_LT."POS Mode"::"Sales Mode")
+        THEN
+          EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE StartVoucherCardSale@1117300034(CashRegisterSetup_PT@1117300002 : Record 5053250;Mode_P@50000 : 'Activate,Refund');
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Funktion hier nicht möglich!;ENU=Function not allowed!;ESP=La función no es posible!;FRA=Fonction non possible!;ITA=Funzione non è possibile!;DES=Funktion hier nicht möglich!;DEA=Funktion hier nicht möglich!';
+      Receipt_LT@1117300003 : Record 5053252;
+      POSFormTextInfo_LT@1117300004 : Record 5053500;
+      POSFormFunction_LC@1117300005 : Codeunit 5053281;
+    BEGIN
+      // StartVoucherCardSale()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      IF NOT POSFormFunction_LC.CheckSalesPerson(CashRegisterSetup_PT) THEN BEGIN
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+      IF ReceiptCheckVoucherCardSale(Receipt_LT) THEN BEGIN
+
+        IF NOT POSFormFunction_LC.CheckSalesPerson(CashRegisterSetup_PT) THEN BEGIN
+          POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+          EXIT;
+        END;
+
+        // TC100295 +++
+        CASE Mode_P OF
+          Mode_P::Activate: StatusMgt_GC.SetStatus_Sale_ActivateVoucher_CardNo(CashRegisterSetup_PT);
+          Mode_P::Refund: StatusMgt_GC.SetStatus_Sale_RefundVoucher_CardNo(CashRegisterSetup_PT);
+        END;
+        //Receipt_LT."Action Type" := Receipt_LT."Action Type"::Sale;
+        //Receipt_LT."Line Type" := Receipt_LT."Line Type"::"Card No.";
+        //Receipt_LT.MODIFY();
+        // TC100295 ---
+
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+      END ELSE BEGIN
+        MESSAGE(Text001_L);
+        ExitVoucherCardSale(CashRegisterSetup_PT);
+      END;
+    END;
+
+    PROCEDURE CheckVoucherCardNo@1117300010(Receipt_PT@1117300000 : Record 5053252;VoucherCardNo_P@1117300001 : Code[50]) : Boolean;
+    VAR
+      ReceiptLine_LT@1117300002 : Record 5053251;
+      Text001_L@1117300003 : TextConst 'DEU=Kartennummer %1 schon im Bon vorhanden;ESP=Número de tarjeta %1 ya existe en Bon;FRA=Numéro de la carte %1 existe déjà dans Bon;ITA=Numero di carta %1 esiste già in Bon;DES=Kartennummer %1 schon im Bon vorhanden;DEA=Kartennummer %1 schon im Bon vorhanden';
+    BEGIN
+      // @CheckVoucherCardNo
+
+      ReceiptLine_LT.RESET();
+      ReceiptLine_LT.SETRANGE(Location,Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS,Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.",Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.",Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE(Reversal,FALSE);
+      ReceiptLine_LT.SETRANGE("Line Type",ReceiptLine_LT."Line Type"::"V-Card");
+      ReceiptLine_LT.SETRANGE("Voucher Card No.",VoucherCardNo_P);
+      IF ReceiptLine_LT.ISEMPTY() THEN
+        EXIT(TRUE)
+      ELSE BEGIN
+        MESSAGE(Text001_L,VoucherCardNo_P);
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE RegisterVoucherCardNoSale@1117300032(CashRegisterSetup_PT@1117300001 : Record 5053250;Mode_P@50000 : 'Activate,Refund');
+    VAR
+      Receipt_LT@1117300004 : Record 5053252;
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      ReceiptLineNew_LT@1117300002 : Record 5053501;
+      POSFormFunction_LC@1117300000 : Codeunit 5053281;
+      Text001_L@1117300005 : TextConst 'DEU=Gutscheinkarte;ENU=Voucher card';
+    BEGIN
+      // @RegisterVoucherCardNoSale()
+
+      POSFormFunction_LC.CreateNewReceiptLine(CashRegisterSetup_PT);
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      ReceiptLineNew_LT.RESET();
+      ReceiptLineNew_LT.GET(Receipt_LT.Location,Receipt_LT.POS,Receipt_LT."POS Process No.",
+                            Receipt_LT."Receipt No.",POSFormTextInfo_LT."Receipt Line No. Temp");
+
+      IF POSFormTextInfo_LT.Scanfield <> '' THEN BEGIN
+        IF NOT CheckVoucherCardNo(Receipt_LT,POSFormTextInfo_LT.Scanfield) THEN BEGIN
+          IF Receipt_LT."Receipt Mode" = Receipt_LT."Receipt Mode"::Sale THEN
+            ExitVoucherCardSale(CashRegisterSetup_PT)
+          ELSE
+            ExitVoucherCardPayment(CashRegisterSetup_PT);
+          EXIT;
+        END;
+
+        // TC100299 +++
+        //POSFormTextInfo_LT.Scanfield := COPYSTR(POSFormTextInfo_LT.Scanfield,1,20);
+        // TC100299 ---
+        ReceiptLineNew_LT."Identification No." := POSFormTextInfo_LT.Scanfield;
+        ReceiptLineNew_LT."Identification No. Type" := ReceiptLineNew_LT."Identification No. Type"::"V-Card";
+        ReceiptLineNew_LT.Name := Text001_L;
+        ReceiptLineNew_LT."Voucher Card No." := POSFormTextInfo_LT.Scanfield;
+        ReceiptLineNew_LT."External Document No." := ReceiptLineNew_LT."Voucher Card No.";
+        ReceiptLineNew_LT."Action Type" := ReceiptLineNew_LT."Action Type"::Sale;
+        ReceiptLineNew_LT."Line Type" := ReceiptLineNew_LT."Line Type"::"V-Card";
+        ReceiptLineNew_LT.MODIFY();
+
+        // TC100295 +++
+        //Receipt_LT."Action Type" := Receipt_LT."Action Type"::Sale;
+        //Receipt_LT."Line Type" := Receipt_LT."Line Type"::"V-Card";
+        //Receipt_LT.MODIFY();
+        CASE Mode_P OF
+          Mode_P::Activate: StatusMgt_GC.SetStatus_Sale_ActivateVoucher_CardAmount(CashRegisterSetup_PT);
+          Mode_P::Refund: StatusMgt_GC.SetStatus_Sale_RefundVoucher_CardAmount(CashRegisterSetup_PT);
+        END;
+        // TC100295 ---
+
+        POSFormTextInfo_LT.Scanfield := '';
+        POSFormTextInfo_LT."Default Quantity" := 1;
+        POSFormTextInfo_LT.MODIFY();
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT)
+      END ELSE
+        ExitVoucherCardSale(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE CheckVoucherCardAmount@1117300005(CashRegisterSetup_PT@1117300000 : Record 5053250) : Boolean;
+    VAR
+      POSFormTextInfo_LT@1117300007 : Record 5053500;
+      Receipt_LT@1117300005 : Record 5053252;
+      POSFormFunction_LC@1117300001 : Codeunit 5053281;
+      Amount_L@1117300003 : Decimal;
+      Text001_L@1117300004 : TextConst 'DEU=Betrag konnte nicht gelesen werden!;ENU=Nonreadable Amount!;ESP=Cantidad no se puede leer!;FRA=Le montant ne peut être lu!;ITA=Importo Impossibile leggere!;DES=Betrag konnte nicht gelesen werden!;DEA=Betrag konnte nicht gelesen werden!';
+      Text002_L@1117300006 : TextConst 'DEU=Maximaler Gutscheinbetrag sind %1 %2!;ENU=Only %1 %2 possible!;ESP=Cantidad máxima bono es %1 %2!;FRA=Montant du coupon maximal est %1 %2!;ITA=Importo massimo del voucher è %1 %2!;DES=Maximaler Gutscheinbetrag sind %1 %2!;DEA=Maximaler Gutscheinbetrag sind %1 %2!';
+      Text003_L@1117300008 : TextConst 'DEU=Ist der Gutscheinbetrag %1 %2 korrekt?;ENU=Is the voucher amount  %1 %2 correct?;ESP=Si la cantidad de vales %1 %2 correcto?;FRA=Si le montant du coupon %1 %2 correcte?;ITA=Se l''importo del voucher %1 %2 corretta?;DES=Ist der Gutscheinbetrag %1 %2 korrekt?;DEA=Ist der Gutscheinbetrag %1 %2 korrekt?';
+      Text004_L@1117300009 : TextConst 'DEU=<precision,2:2><sign><integer><decimals>;ENU=<precision,2:2><sign><integer><decimals>;ESP=<precision,2:2><sign><integer><decimals>;FRA=<precision,2:2><sign><integer><decimals>;ITA=<precision,2:2><sign><integer><decimals>;DES=<precision,2:2><sign><integer><decimals>;DEA=<precision,2:2><sign><integer><decimals>';
+    BEGIN
+      // @CheckVoucherCardSaleAmount()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+
+      CLEAR(Amount_L);
+      IF NOT EVALUATE(Amount_L,POSFormTextInfo_LT.Scanfield) THEN BEGIN
+        MESSAGE(Text001_L);
+        EXIT(FALSE);
+      END;
+
+      IF (CashRegisterSetup_PT."Voucher Max. Amount" <> 0) AND (Amount_L > CashRegisterSetup_PT."Voucher Max. Amount") THEN BEGIN
+        MESSAGE(Text002_L,FORMAT(CashRegisterSetup_PT."Voucher Max. Amount",8,Text004_L),POSFormTextInfo_LT."POS Curreny Code");
+        EXIT(FALSE);
+      END;
+
+      IF (CashRegisterSetup_PT."Voucher Verify Amount" <> 0) AND (Amount_L > CashRegisterSetup_PT."Voucher Verify Amount") THEN BEGIN
+        IF CONFIRM(Text003_L,FALSE,FORMAT(Amount_L,8,Text004_L),POSFormTextInfo_LT."POS Curreny Code") THEN
+          EXIT(TRUE)
+        ELSE
+          EXIT(FALSE);
+      END ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE ReadVoucherCardAmount@1117300137(CashRegisterSetup_PT@1117300000 : Record 5053250;Mode_P@50000 : 'Activate,Refund');
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      Receipt_LT@1117300001 : Record 5053252;
+      ReceiptLineNew_LT@1117300004 : Record 5053501;
+      CurrencyExchangeRate_LT@1117300005 : Record 330;
+      VoucherCardTransaction_LT@1117300002 : Record 5053527;
+      POSFunctions_LC@1117300006 : Codeunit 5053261;
+      Text000_L@1117300013 : TextConst 'DEU=<Day,2><Month,2><Year4>;ENU=<Day,2><Month,2><Year4>;ESP=<Day,2><Month,2><Year4>;FRA=<Day,2><Month,2><Year4>;ITA=<Day,2><Month,2><Year4>;DES=<Day,2><Month,2><Year4>;DEA=<Day,2><Month,2><Year4>';
+      Text001_L@1117300007 : TextConst 'DEU=Betrag konnte nicht gelesen werden!;ENU=Nonreadable Amount!;ESP=Cantidad no se puede leer!;FRA=Le montant ne peut être lu!;ITA=Importo Impossibile leggere!;DES=Betrag konnte nicht gelesen werden!;DEA=Betrag konnte nicht gelesen werden!';
+      POSFormFunction_LC@1117300008 : Codeunit 5053281;
+      Amount_L@1117300010 : Decimal;
+      RequestText_L@1117300011 : Text;
+      ErrorText_L@1117300012 : Text;
+      Success_L@1117300014 : Boolean;
+      Window_L@1117300015 : Dialog;
+    BEGIN
+      // @ReadVoucherCardAmount()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      IF NOT CheckVoucherCardAmount(CashRegisterSetup_PT) THEN BEGIN
+        ExitVoucherCardSale(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      CLEAR(Amount_L);
+      EVALUATE(Amount_L,POSFormTextInfo_LT.Scanfield);
+      ReceiptLineNew_LT.RESET();
+      ReceiptLineNew_LT.GET(Receipt_LT.Location,Receipt_LT.POS,Receipt_LT."POS Process No.",
+                            Receipt_LT."Receipt No.",POSFormTextInfo_LT."Receipt Line No. Temp");
+
+      ReceiptLineNew_LT."Price (LCY)" := Amount_L;
+      ReceiptLineNew_LT.MODIFY();
+
+      // Gutscheinkarte aufladen
+      Success_L := FALSE;
+      VoucherCardTransaction_LT.INIT();
+
+      // TC100295 +++
+      //IF CreateVoucherCardTransaction3(CashRegisterSetup_PT, ReceiptLineNew_LT, VoucherCardTransaction_LT."Transaction Type"::Credit, VoucherCardTransaction_LT, ErrorText_L) THEN BEGIN
+      CASE Mode_P OF
+        Mode_P::Activate: Success_L := CreateVoucherCardTransaction3(CashRegisterSetup_PT, ReceiptLineNew_LT, VoucherCardTransaction_LT."Transaction Type"::Activate, VoucherCardTransaction_LT, ErrorText_L);
+        Mode_P::Refund: Success_L := CreateVoucherCardTransaction3(CashRegisterSetup_PT, ReceiptLineNew_LT, VoucherCardTransaction_LT."Transaction Type"::Credit, VoucherCardTransaction_LT, ErrorText_L);
+      END;
+      IF Success_L THEN BEGIN
+      // TC100295 ---
+        // TC100294 +++
+        //Success_L := ProcessVoucherCardTransaction(VoucherCardTransaction_LT, ErrorText_L);
+        Success_L := ProcessVoucherCardTransaction(CashRegisterSetup_PT, VoucherCardTransaction_LT, ErrorText_L);
+        // TC100294 ---
+      END;
+
+      IF Success_L THEN BEGIN
+        IF EVALUATE(Amount_L, VoucherCardTransaction_LT."Transaction Amount", 9) THEN BEGIN
+          ReceiptLineNew_LT."Price (LCY)" := Amount_L;
+          ReceiptLineNew_LT."Currency Code" := VoucherCardTransaction_LT."Currency Code";
+          ReceiptLineNew_LT.MODIFY();
+          WriteVoucherCardReceiptLineSale(CashRegisterSetup_PT);
+          EXIT;
+        END;
+      END;
+
+      // TC100294 +++
+      //IF ErrorText_L = '' THEN
+      //  ErrorText_L := VoucherCardTransaction_LT."Transaction Status Message";
+      // TC100294 ---
+
+      IF ErrorText_L <> '' THEN
+        MESSAGE(ErrorText_L);
+
+      IF Receipt_LT."Receipt Mode" = Receipt_LT."Receipt Mode"::Sale THEN
+        ExitVoucherCardSale(CashRegisterSetup_PT)
+      ELSE
+        ExitVoucherCardPayment(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE WriteVoucherCardReceiptLineSale@1117300002(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      Receipt_LT@1117300001 : Record 5053252;
+      ReceiptLineNew_LT@1117300004 : Record 5053501;
+      CurrencyExchangeRate_LT@1117300005 : Record 330;
+      POSFunctions_LC@1117300006 : Codeunit 5053261;
+      Text001_L@1117300007 : TextConst 'DEU=Betrag konnte nicht gelesen werden!;ENU=Nonreadable Amount!;ESP=Cantidad no se puede leer!;FRA=Le montant ne peut être lu!;ITA=Importo Impossibile leggere!;DES=Betrag konnte nicht gelesen werden!;DEA=Betrag konnte nicht gelesen werden!';
+      POSFormFunction_LC@1117300008 : Codeunit 5053281;
+    BEGIN
+      // @WriteVoucherCardReceiptLineSale()
+
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      CurrencyExchangeRate_LT.INIT();
+
+      ReceiptLineNew_LT.RESET();
+      ReceiptLineNew_LT.GET(Receipt_LT.Location,Receipt_LT.POS,Receipt_LT."POS Process No.",
+                            Receipt_LT."Receipt No.",POSFormTextInfo_LT."Receipt Line No. Temp");
+
+      ReceiptLineNew_LT."Price (LCY)" := ABS(ReceiptLineNew_LT."Price (LCY)");
+      ReceiptLineNew_LT."Entry No." := POSFormTextInfo_LT."Next Entry No.";
+      POSFormTextInfo_LT."Next Entry No." := POSFormTextInfo_LT."Next Entry No." + 1;
+      IF POSFormTextInfo_LT."Default Quantity" <> 0 THEN
+        ReceiptLineNew_LT.VALIDATE(Quantity,POSFormTextInfo_LT."Default Quantity")
+      ELSE
+        ReceiptLineNew_LT.VALIDATE(Quantity,1);
+
+      IF CashRegisterSetup_PT.Currency <> '' THEN BEGIN
+        ReceiptLineNew_LT."Currency Factor" := CurrencyExchangeRate_LT.ExchangeRate(Receipt_LT.Date,CashRegisterSetup_PT.Currency);
+        ReceiptLineNew_LT.Rate := ReceiptLineNew_LT."Currency Factor";
+      END;
+      ReceiptLineNew_LT."PLU-Price" := ReceiptLineNew_LT."Price (LCY)";
+      ReceiptLineNew_LT."Amount (LCY)" := ROUND(ReceiptLineNew_LT."Price (LCY)") * ReceiptLineNew_LT.Quantity;
+      ReceiptLineNew_LT."VAT Amount (LCY)" := POSFunctions_LC.VATFromGrossAmount(ReceiptLineNew_LT."VAT %",
+                                                                                 ReceiptLineNew_LT."Price (LCY)");
+      ReceiptLineNew_LT.VALIDATE("Realised Cross Sales Amount",ReceiptLineNew_LT."Amount (LCY)");
+      IF ReceiptLineNew_LT.Quantity <> 0 THEN BEGIN
+        ReceiptLineNew_LT."Net Price (LCY)" := ABS(ReceiptLineNew_LT."Amount (LCY)" - ROUND(ReceiptLineNew_LT."VAT Amount (LCY)" /
+                                                   ReceiptLineNew_LT.Quantity));
+        ReceiptLineNew_LT."Net Amount (LCY)" := ROUND(ReceiptLineNew_LT."Net Price (LCY)" * ReceiptLineNew_LT.Quantity,0.01);
+      END;
+      IF ReceiptLineNew_LT.Quantity < 0 THEN
+        ReceiptLineNew_LT.Return := TRUE ;
+
+      ReceiptLineNew_LT."Current Price" := ReceiptLineNew_LT."Price (LCY)";
+      ReceiptLineNew_LT.MODIFY();
+      POSFormFunction_LC.SetPictureReceiptLine(ReceiptLineNew_LT);
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSFormTextInfo_LT."Default Quantity" := 0;
+      POSFormTextInfo_LT.Return := FALSE;
+      POSFormTextInfo_LT.MODIFY();
+
+      POSFormFunction_LC.WriteReceiptLine(ReceiptLineNew_LT,TRUE,0);
+
+      // TC100274 +++
+      POSFormFunction_LC.CalulateChange(Receipt_LT);
+      Receipt_LT.MODIFY();
+      // TC100274 ---
+
+      IF Receipt_LT."Receipt Mode" = Receipt_LT."Receipt Mode"::Sale THEN
+        ExitVoucherCardSale(CashRegisterSetup_PT)
+      ELSE
+        ExitVoucherCardPayment(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE ExitVoucherCardSale@1117300027(CashRegisterSetup_PT@1117300002 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300007 : Record 5053500;
+      Receipt_LT@1117300005 : Record 5053252;
+      POSFormTextInfo2_LT@1117300001 : Record 5053513;
+      POSFormFunction_LC@1117300000 : Codeunit 5053281;
+    BEGIN
+      // @ExitVoucherCardSale()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSFormTextInfo_LT."Default Quantity" := 0;
+      POSFormTextInfo_LT.Scanfield := '';
+      POSFormTextInfo_LT.Return := FALSE;
+      POSFormTextInfo_LT."POS News" := POSFormTextInfo_LT."Practice Mode Text" + '';
+      POSFormTextInfo_LT.MODIFY();
+
+      POSFormTextInfo2_LT.RESET();
+      POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+      POSFormTextInfo2_LT."Voucher Card Amount" := 0;
+      POSFormTextInfo2_LT."Voucher Card Currency" := '';
+      POSFormTextInfo2_LT."Amount Remaining Voucher Card" := 0;
+      POSFormTextInfo2_LT.MODIFY();
+
+
+      Receipt_LT."Action Type" := Receipt_LT."Action Type"::Sale;
+      Receipt_LT."Line Type" := Receipt_LT."Line Type"::Idno;
+      Receipt_LT.MODIFY;
+
+      POSFormFunction_LC.SetAddInSearchList(CashRegisterSetup_PT,FALSE,0,'',FALSE);
+      POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE CancelVoucherCardSale@1117300008(CashRegisterSetup_PT@1117300003 : Record 5053250;ReceiptLine_PT@1117300000 : Record 5053251) Success_R : Boolean;
+    VAR
+      VoucherCardTransaction_LT@1117300002 : Record 5053527;
+      ErrorText_L@1117300004 : Text;
+    BEGIN
+      // @CancelVoucherCardSale()
+
+      // Stornierung Verkauf
+      VoucherCardTransaction_LT.INIT();
+      IF CreateVoucherCardTransaction2(CashRegisterSetup_PT, ReceiptLine_PT, VoucherCardTransaction_LT."Transaction Type"::Reversal, VoucherCardTransaction_LT, ErrorText_L) THEN BEGIN
+        // TC100294 +++
+        //Success_R := ProcessVoucherCardTransaction(VoucherCardTransaction_LT, ErrorText_L);
+        Success_R := ProcessVoucherCardTransaction(CashRegisterSetup_PT, VoucherCardTransaction_LT, ErrorText_L);
+        // TC100294 ---
+      END;
+
+      IF ErrorText_L <> '' THEN
+        MESSAGE(ErrorText_L);
+    END;
+
+    PROCEDURE "+++++++++++++++++ZAHLUNG+++++++++++++++++"@1117300004();
+    BEGIN
+    END;
+
+    PROCEDURE StartVoucherCardPayment@1117300189(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      Receipt_LT@1117300001 : Record 5053252;
+      Text001_L@1117300006 : TextConst 'DEU=Kein Gutscheinkarten-Standardzahlungsmittel definiert.;ENU=No voucher card tender defined.;ESP=No estándar de tarjeta de bono define en efectivo.;FRA=Aucune norme de carte bon définit l''encaisse.;ITA=Nessuno standard carta di buono definisce contanti.;DES=Kein Gutscheinkarten-Standardzahlungsmittel definiert.;DEA=Kein Gutscheinkarten-Standardzahlungsmittel definiert.';
+      Text002_L@1117300005 : TextConst 'DEU=Kartennummer;ENU=Voucher Card No.;ESP=número de tarjeta;FRA=numéro de carte;ITA=numero di carta;DES=Kartennummer;DEA=Kartennummer';
+      Tender_LT@1117300008 : Record 5053256;
+      POSFormFunction_LC@1117300004 : Codeunit 5053281;
+    BEGIN
+      // @StartVoucherCardPayment()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      IF ReceiptCheckReturnVoucherCardSale(Receipt_LT) THEN BEGIN
+        StartReturnVoucherCardSale(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+      POSFormTextInfo_LT."POS News" := POSFormTextInfo_LT."Practice Mode Text" + Text002_L;
+      POSFormTextInfo_LT.MODIFY();
+      Receipt_LT."Action Type" := Receipt_LT."Action Type"::Payment;
+      Receipt_LT."Line Type" := Receipt_LT."Line Type"::"V-Card";
+      Receipt_LT.MODIFY();
+
+      Tender_LT.RESET();
+      Tender_LT.SETRANGE(Branch,CashRegisterSetup_PT.Location);
+      Tender_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      Tender_LT.SETRANGE(Allowed,TRUE);
+      Tender_LT.SETRANGE("Tender Group",Tender_LT."Tender Group"::"Voucher Card");
+      Tender_LT.SETRANGE("Default Tender Group",TRUE);
+      IF NOT Tender_LT.FINDFIRST() THEN BEGIN
+        CLEAR(POSFormTextInfo_LT.Tender);
+        POSFormTextInfo_LT.MODIFY();
+        MESSAGE(Text001_L);
+        Receipt_LT."Action Type" := Receipt_LT."Action Type"::Payment;
+        Receipt_LT."Line Type" := Receipt_LT."Line Type"::Tender;
+        Receipt_LT.MODIFY();
+      END ELSE BEGIN
+        POSFormTextInfo_LT.Tender := Tender_LT.Tender;
+        POSFormTextInfo_LT.MODIFY();
+      END;
+
+      POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE ReadVoucherCardPaymentNo@1117300190(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      POSFormTextInfo2_LT@1117300011 : Record 5053513;
+      Receipt_LT@1117300001 : Record 5053252;
+      Text001_L@1117300005 : TextConst 'DEU=Kartenbetrag: %1 %2;ENU=Voucher Amount: %1 %2;ESP=Importe vale: %1 %2;FRA=Montant bon: %1 %2;ITA=Importo voucher: %1 %2;DES=Kartenbetrag: %1 %2;DEA=Kartenbetrag: %1 %2';
+      ReceiptLineNew_LT@1117300006 : Record 5053501;
+      Tender_LT@1117300004 : Record 5053256;
+      VoucherCardTransaction_LT@1117300009 : Record 5053527;
+      POSFormFunction_LC@1117300002 : Codeunit 5053281;
+      Text002_L@1117300010 : TextConst 'DEU=<precision,2:2><sign><integer><decimals>;ENU=<precision,2:2><sign><integer><decimals>';
+      Errortext_L@1117300008 : Text;
+      CardAmount_L@1117300012 : Decimal;
+      Success_L@1117300013 : Boolean;
+      Window_L@1117300014 : Dialog;
+    BEGIN
+      // @ReadVoucherCardPaymentNo()
+
+      POSFormFunction_LC.CreateNewReceiptLine(CashRegisterSetup_PT);
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      Tender_LT.RESET();
+      IF NOT Tender_LT.GET(POSFormTextInfo_LT.Tender,CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS) THEN BEGIN
+        Tender_LT.RESET();
+        Tender_LT.SETRANGE(Branch,CashRegisterSetup_PT.Location);
+        Tender_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+        Tender_LT.SETRANGE(Allowed,TRUE);
+        Tender_LT.SETRANGE("Tender Group",Tender_LT."Tender Group"::"Voucher Card");
+        Tender_LT.SETRANGE("Default Tender Group",TRUE);
+        Tender_LT.FINDFIRST();
+        POSFormTextInfo_LT.Tender := Tender_LT.Tender;
+        POSFormTextInfo_LT.MODIFY();
+      END;
+
+      ReceiptLineNew_LT.RESET();
+      ReceiptLineNew_LT.GET(Receipt_LT.Location,Receipt_LT.POS,Receipt_LT."POS Process No.",
+                            Receipt_LT."Receipt No.",POSFormTextInfo_LT."Receipt Line No. Temp");
+
+      IF POSFormTextInfo_LT.Scanfield <> '' THEN BEGIN
+        IF NOT CheckVoucherCardNo(Receipt_LT,POSFormTextInfo_LT.Scanfield) THEN BEGIN
+          ExitVoucherCardPayment(CashRegisterSetup_PT);
+          EXIT;
+        END;
+
+        ReceiptLineNew_LT."Identification No." := FORMAT(Tender_LT.Tender);
+        ReceiptLineNew_LT.Name := Tender_LT.Description;
+        ReceiptLineNew_LT."Currency Code" := Tender_LT."Currency Code";
+        ReceiptLineNew_LT."G/L Account" := Tender_LT."G/L Account";
+        ReceiptLineNew_LT."G/L Account Tender" := Tender_LT."G/L Account";
+        ReceiptLineNew_LT."Default Tender Group" := Tender_LT."Default Tender Group";
+        ReceiptLineNew_LT."Identification No. Type" := ReceiptLineNew_LT."Identification No. Type"::"V-Card";
+        ReceiptLineNew_LT."Line Type" := ReceiptLineNew_LT."Line Type"::"V-Card";
+        ReceiptLineNew_LT."Voucher Card No." := COPYSTR(POSFormTextInfo_LT.Scanfield,1,20);
+        ReceiptLineNew_LT."External Document No." := ReceiptLineNew_LT."Voucher Card No.";
+        ReceiptLineNew_LT."Action Type" := ReceiptLineNew_LT."Action Type"::Payment;
+        ReceiptLineNew_LT."Line Type" := ReceiptLineNew_LT."Line Type"::"V-Card";
+        ReceiptLineNew_LT.MODIFY();
+
+        // Guthaben abfragen
+        Success_L := FALSE;
+        VoucherCardTransaction_LT.INIT();
+        IF CreateVoucherCardTransaction3(CashRegisterSetup_PT, ReceiptLineNew_LT, VoucherCardTransaction_LT."Transaction Type"::Balance, VoucherCardTransaction_LT, Errortext_L) THEN BEGIN
+          // TC100294 +++
+          //Success_L := ProcessVoucherCardTransaction(VoucherCardTransaction_LT, Errortext_L);
+          Success_L := ProcessVoucherCardTransaction(CashRegisterSetup_PT, VoucherCardTransaction_LT, Errortext_L);
+          // TC100294 ---
+        END;
+
+        IF NOT Success_L THEN BEGIN
+          POSFormTextInfo_LT.RESET();
+          POSFormTextInfo_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+          CLEAR(POSFormTextInfo_LT.Tender);
+          POSFormTextInfo_LT.MODIFY();
+          ExitVoucherCardPayment(CashRegisterSetup_PT);
+          EXIT;
+        END;
+
+        IF EVALUATE(CardAmount_L, VoucherCardTransaction_LT."Remaining Amount", 9) THEN BEGIN
+          IF CardAmount_L <> 0 THEN BEGIN
+            POSFormTextInfo_LT.RESET();
+            POSFormTextInfo_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+            IF VoucherCardTransaction_LT."Currency Code" = CashRegisterSetup_PT.Currency THEN
+              POSFormTextInfo_LT."POS News" := STRSUBSTNO(Text001_L,FORMAT(CardAmount_L, 8, Text002_L), POSFormTextInfo_LT."POS Curreny Code")
+            ELSE
+              POSFormTextInfo_LT."POS News" := STRSUBSTNO(Text001_L,FORMAT(CardAmount_L, 8, Text002_L), VoucherCardTransaction_LT."Currency Code");
+            POSFormTextInfo_LT.MODIFY();
+            POSFormTextInfo2_LT.RESET();
+            POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+            POSFormTextInfo2_LT."Voucher Card Amount" := CardAmount_L;
+            IF VoucherCardTransaction_LT."Currency Code" <> CashRegisterSetup_PT.Currency THEN
+              POSFormTextInfo2_LT."Voucher Card Currency" := VoucherCardTransaction_LT."Currency Code";
+            POSFormTextInfo2_LT.MODIFY();
+            Receipt_LT."Action Type" := Receipt_LT."Action Type"::Payment;
+            Receipt_LT."Line Type" := Receipt_LT."Line Type"::Amount;
+            Receipt_LT.MODIFY();
+            POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+            EXIT;
+          END;
+        END;
+      END;
+
+      IF Errortext_L <> '' THEN
+        MESSAGE(Errortext_L);
+      ExitVoucherCardPayment(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE CheckPaymentVoucherCardAmount@1117300022(CashRegisterSetup_PT@1117300001 : Record 5053250) : Boolean;
+    VAR
+      Receipt_LT@1117300004 : Record 5053252;
+      POSFormTextInfo_LT@1117300005 : Record 5053500;
+      POSFormTextInfo2_LT@1117300002 : Record 5053513;
+      Tender_LT@1117300007 : Record 5053256;
+      Currency_LT@1117300009 : Record 4;
+      CurrencyExchangeRate_LT@1117300008 : Record 330;
+      POSFormFunction_LC@1117300006 : Codeunit 5053281;
+      Amount_L@1117300000 : Decimal;
+      Text001_L@1117300003 : TextConst 'DEU=Betrag darf nicht größer %1 sein!;ENU=Amount must not be greater than %1!;ESP=Importe no podrá superar el %1!;FRA=Montant ne peut dépasser %1!;ITA=Importo non può superare l''%1!;DES=Betrag darf nicht größer %1 sein!;DEA=Betrag darf nicht größer %1 sein!';
+      AmountACY_L@1117300010 : Decimal;
+      Text002_L@1117300011 : TextConst 'DEU=Währung %1 nicht gefunden!;ENU=Currency %1 not found!;ESP=Moneda %1 no encontrado!;FRA=Devise %1 non trouvé!;ITA=Valuta %1 non trovato!;DES=Währung %1 nicht gefunden!;DEA=Währung %1 nicht gefunden!';
+      CurrencyFactor_L@1117300012 : Decimal;
+    BEGIN
+      // @CheckPaymentVoucherCardAmount()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      IF NOT EVALUATE(Amount_L,POSFormTextInfo_LT.Scanfield) THEN BEGIN
+        MESSAGE(Text007);
+        EXIT(FALSE);
+      END;
+
+      IF Amount_L < 0 THEN BEGIN
+        MESSAGE(Text008);
+        EXIT(FALSE);
+      END;
+
+      IF Amount_L = 0 THEN BEGIN
+        MESSAGE(Text009);
+        EXIT(FALSE);
+      END;
+
+      POSFormTextInfo2_LT.RESET();
+      POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+
+      IF POSFormTextInfo2_LT."Voucher Card Amount" <> 0 THEN BEGIN
+        IF Amount_L > POSFormTextInfo2_LT."Voucher Card Amount" THEN BEGIN
+          MESSAGE(Text001_L,POSFormTextInfo2_LT."Voucher Card Amount");
+          EXIT(FALSE);
+        END;
+        Receipt_LT.CALCFIELDS("Balance (LCY)#");
+
+        Tender_LT.RESET();
+        Tender_LT.GET(POSFormTextInfo_LT.Tender,CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+
+        IF (CashRegisterSetup_PT.Currency = Tender_LT."Currency Code") THEN BEGIN
+          IF Receipt_LT."Balance (LCY)#" >= Amount_L THEN
+            EXIT(TRUE);
+
+          // Rückerstattung
+          Receipt_LT.CALCFIELDS("Number of Receipt Lines#");
+          IF (Receipt_LT."Number of Receipt Lines#" = 0) AND Receipt_LT."Voucher Return" THEN
+            EXIT(TRUE);
+
+          IF (CashRegisterSetup_PT."Amount at Rest Voucher" <> 0) AND
+             ((Receipt_LT."Balance (LCY)#" + CashRegisterSetup_PT."Amount at Rest Voucher") >= Amount_L)
+          THEN
+            EXIT(TRUE);
+
+          MESSAGE(Text001_L,Receipt_LT."Balance (LCY)#");
+          EXIT(FALSE);
+        END;
+
+        CurrencyExchangeRate_LT.INIT();
+        IF (Tender_LT."Currency Code" <> '') AND (Tender_LT."Currency Code" <> CashRegisterSetup_PT.Currency) THEN BEGIN
+          CLEAR(AmountACY_L);
+          CLEAR(CurrencyFactor_L);
+          AmountACY_L := Amount_L;
+          Currency_LT.RESET();
+          IF NOT Currency_LT.GET(Tender_LT."Currency Code") THEN BEGIN
+            MESSAGE(Text002_L,Tender_LT."Currency Code");
+            EXIT(FALSE);
+          END;
+          IF CashRegisterSetup_PT.Currency = '' THEN BEGIN
+            CurrencyFactor_L := CurrencyExchangeRate_LT.ExchangeRate(Receipt_LT.Date,Tender_LT."Currency Code");
+            Amount_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(Receipt_LT.Date,Tender_LT."Currency Code",
+                                                                    Amount_L,CurrencyFactor_L);
+          END ELSE BEGIN
+            CurrencyFactor_L := CurrencyExchangeRate_LT.ExchangeRate(Receipt_LT.Date,Tender_LT."Currency Code");
+            Amount_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToFCY(Receipt_LT.Date,Tender_LT."Currency Code",
+                                                                    CashRegisterSetup_PT.Currency,Amount_L);
+          END;
+        END;
+        IF (Tender_LT."Currency Code" = '') AND (CashRegisterSetup_PT.Currency <> '') THEN BEGIN
+          CurrencyFactor_L := CurrencyExchangeRate_LT.ExchangeRate(Receipt_LT.Date,CashRegisterSetup_PT.Currency);
+          Amount_L := CurrencyExchangeRate_LT.ExchangeAmtLCYToFCY(Receipt_LT.Date,CashRegisterSetup_PT.Currency,
+                                                                  Amount_L,CurrencyFactor_L);
+        END;
+
+        IF Receipt_LT."Balance (LCY)#" >= Amount_L THEN
+          EXIT(TRUE);
+
+        IF (CashRegisterSetup_PT."Amount at Rest Voucher" <> 0) AND
+           ((Receipt_LT."Balance (LCY)#" + CashRegisterSetup_PT."Amount at Rest Voucher") <= Amount_L)
+        THEN
+          EXIT(TRUE);
+
+        MESSAGE(Text001_L,Receipt_LT."Balance (LCY)#");
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ReadVoucherCardPaymentAmount@1117300191(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      Receipt_LT@1117300001 : Record 5053252;
+      ReceiptLineNew_LT@1117300006 : Record 5053501;
+      ReceiptLine_LT@1117300010 : Record 5053251;
+      Tender_LT@1117300004 : Record 5053256;
+      VoucherCardTransaction_LT@1117300011 : Record 5053527;
+      POSFormFunction_LC@1117300002 : Codeunit 5053281;
+      Amount_L@1117300005 : Decimal;
+      ErrorText_L@1117300008 : Text;
+      Text000_L@1117300009 : TextConst 'DEU=<Day,2><Month,2><Year4>;ENU=<Day,2><Month,2><Year4>;ESP=<Day,2><Month,2><Year4>;FRA=<Day,2><Month,2><Year4>;ITA=<Day,2><Month,2><Year4>;DES=<Day,2><Month,2><Year4>;DEA=<Day,2><Month,2><Year4>';
+      Success_L@1117300012 : Boolean;
+      Window_L@1117300013 : Dialog;
+    BEGIN
+      // @ReadVoucherCardPaymentAmount()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+
+      IF NOT CheckPaymentVoucherCardAmount(CashRegisterSetup_PT) THEN BEGIN
+        ExitVoucherCardPayment(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+
+      CLEAR(Amount_L);
+      EVALUATE(Amount_L,POSFormTextInfo_LT.Scanfield);
+      ReceiptLineNew_LT.RESET();
+      ReceiptLineNew_LT.GET(Receipt_LT.Location,Receipt_LT.POS,Receipt_LT."POS Process No.",
+                            Receipt_LT."Receipt No.",POSFormTextInfo_LT."Receipt Line No. Temp");
+
+      ReceiptLineNew_LT."Price (LCY)" := Amount_L;
+
+      Tender_LT.RESET();
+      // TC100242 +++
+      //IF Tender_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS,POSFormTextInfo_LT.Tender) THEN
+      IF Tender_LT.GET(POSFormTextInfo_LT.Tender,CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS) THEN
+      // TC100242 ---
+        ReceiptLineNew_LT."Currency Code" :=  Tender_LT."Currency Code";
+      ReceiptLineNew_LT.MODIFY();
+
+      // Gutscheinkarte entladen / Lastschrift
+      Success_L := FALSE;
+      VoucherCardTransaction_LT.INIT();
+      IF CreateVoucherCardTransaction3(CashRegisterSetup_PT, ReceiptLineNew_LT, VoucherCardTransaction_LT."Transaction Type"::Debit, VoucherCardTransaction_LT, ErrorText_L) THEN BEGIN
+        // TC100294 +++
+        //Success_L := ProcessVoucherCardTransaction(VoucherCardTransaction_LT, ErrorText_L);
+        Success_L := ProcessVoucherCardTransaction(CashRegisterSetup_PT, VoucherCardTransaction_LT, ErrorText_L);
+        // TC100294 ---
+      END;
+
+      IF Success_L THEN BEGIN
+        IF EVALUATE(Amount_L, VoucherCardTransaction_LT."Transaction Amount", 9) THEN BEGIN
+          ReceiptLineNew_LT."Price (LCY)" := Amount_L;
+          ReceiptLineNew_LT."Currency Code" := VoucherCardTransaction_LT."Currency Code";
+          CreateVoucherCardPayment(CashRegisterSetup_PT);
+          EXIT;
+        END;
+      END;
+
+      // TC100294 +++
+      //IF ErrorText_L = '' THEN
+      //  ErrorText_L := VoucherCardTransaction_LT."Transaction Status Message";
+      // TC100294 ---
+
+      IF ErrorText_L <> '' THEN
+        MESSAGE(ErrorText_L);
+
+      ExitVoucherCardPayment(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE CreateVoucherCardPayment@1117300192(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      POSFormTextInfo2_LT@1117300002 : Record 5053513;
+      Receipt_LT@1117300001 : Record 5053252;
+      ReceiptLineNew_LT@1117300004 : Record 5053501;
+      Tender_LT@1117300007 : Record 5053256;
+      Currency_LT@1117300008 : Record 4;
+      CurrencyExchangeRate_LT@1117300006 : Record 330;
+      POSFormFunction_LC@1117300005 : Codeunit 5053281;
+      Text001_L@1117300014 : TextConst 'DEU=Die Eingabe muss numerisch sein!;ENU=Enter in figures!;ESP=La entrada debe ser numérico!;FRA=L''entrée doit être numérique!;ITA=La voce deve essere numerico!;DES=Die Eingabe muss numerisch sein!;DEA=Die Eingabe muss numerisch sein!';
+      Text002_L@1117300013 : TextConst 'DEU=Währung %1 ist nicht angelegt.;ENU=Currency %1 does not exists.;ESP=No se utiliza la moneda %1.;FRA=Devise %1 ne sont pas utilisés.;ITA=Valuta %1 non vengono utilizzati.;DES=Währung %1 ist nicht angelegt.;DEA=Währung %1 ist nicht angelegt.';
+      Text003_L@1117300012 : TextConst 'DEU=Überzahlung ist nicht erlaubt Restbetrag %1 gegeben %2.;ENU=Overpayment is not allowed amount left %1 tendered %2.;ESP=Sobre el pago no se permite cantidad residual %1 donde %2.;FRA=Au sujet du paiement n''est pas autorisé montant résiduel %1 %2 où.;ITA=Circa il pagamento non è consentito importo residuo %1 dove %2.;DES=Überzahlung ist nicht erlaubt Restbetrag %1 gegeben %2.;DEA=Überzahlung ist nicht erlaubt Restbetrag %1 gegeben %2.';
+      Text005_L@1117300010 : TextConst 'DEU=Ist der Betrag von;ENU=Is the amount of;ESP=Si la cantidad de;FRA=Si le montant de;ITA=Se la quantità di;DES=Ist der Betrag von;DEA=Ist der Betrag von';
+      Text006_L@1117300009 : TextConst 'DEU=korrekt?;ENU=correct?;ESP=corregir?;FRA=corriger?;ITA=correggere?;DES=korrekt?;DEA=korrekt?';
+      Text_L@1117300011 : Text;
+      WriteReceiptLine_L@1117300015 : Boolean;
+    BEGIN
+      // @CreateVoucherCardPayment()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSFormFunction_LC.CalculateReceiptFlowFields(Receipt_LT,TRUE);
+
+      CurrencyExchangeRate_LT.INIT();
+
+      ReceiptLineNew_LT.RESET();
+      ReceiptLineNew_LT.GET(Receipt_LT.Location,Receipt_LT.POS,Receipt_LT."POS Process No.",
+                             Receipt_LT."Receipt No.",POSFormTextInfo_LT."Receipt Line No. Temp");
+
+      ReceiptLineNew_LT."External Document No." := ReceiptLineNew_LT."Voucher Card No.";
+      ReceiptLineNew_LT."Entry No." := POSFormTextInfo_LT."Next Entry No.";
+
+      POSFormTextInfo_LT."Memory Entry No." := ReceiptLineNew_LT."Entry No.";
+      POSFormTextInfo_LT."Next Entry No." := POSFormTextInfo_LT."Next Entry No." + 1;
+      POSFormTextInfo_LT.MODIFY();
+
+
+      IF (ReceiptLineNew_LT."Currency Code" <> '') AND (ReceiptLineNew_LT."Currency Code" <> CashRegisterSetup_PT.Currency) THEN BEGIN
+        ReceiptLineNew_LT."Price (ACY)" := ReceiptLineNew_LT."Price (LCY)";
+
+        IF NOT Currency_LT.GET(ReceiptLineNew_LT."Currency Code") THEN BEGIN
+          CLEAR(Text_L);
+          Text_L := STRSUBSTNO(Text002_L,ReceiptLineNew_LT."Currency Code");
+          MESSAGE(Text_L);
+        END ELSE BEGIN
+          IF CashRegisterSetup_PT.Currency = '' THEN BEGIN
+            ReceiptLineNew_LT.Rate := ReceiptLineNew_LT."Currency Factor";
+            ReceiptLineNew_LT."Currency Factor" := CurrencyExchangeRate_LT.ExchangeRate(Receipt_LT.Date,
+                                                                                         ReceiptLineNew_LT."Currency Code");
+            ReceiptLineNew_LT.VALIDATE(ReceiptLineNew_LT."Price (LCY)",
+                                        CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(Receipt_LT.Date,ReceiptLineNew_LT."Currency Code",
+                                                                                    ReceiptLineNew_LT."Price (LCY)",
+                                                                                    ReceiptLineNew_LT."Currency Factor"));
+          END ELSE BEGIN
+            ReceiptLineNew_LT."Currency Factor" := CurrencyExchangeRate_LT.ExchangeRate(Receipt_LT.Date,
+                                                                                         ReceiptLineNew_LT."Currency Code");
+            ReceiptLineNew_LT.Rate := ReceiptLineNew_LT."Currency Factor";
+            ReceiptLineNew_LT.VALIDATE(ReceiptLineNew_LT."Price (LCY)",
+                                        CurrencyExchangeRate_LT.ExchangeAmtFCYToFCY(Receipt_LT.Date,
+                                                                                    ReceiptLineNew_LT."Currency Code",
+                                                                                    CashRegisterSetup_PT.Currency,
+                                                                                    ReceiptLineNew_LT."Price (LCY)"));
+          END;
+        END;
+      END;
+      IF (ReceiptLineNew_LT."Currency Code" = '') AND (CashRegisterSetup_PT.Currency <> '') THEN BEGIN
+        ReceiptLineNew_LT.Rate := ReceiptLineNew_LT."Currency Factor";
+        ReceiptLineNew_LT."Currency Factor" := CurrencyExchangeRate_LT.ExchangeRate(Receipt_LT.Date,CashRegisterSetup_PT.Currency);
+        ReceiptLineNew_LT.VALIDATE(ReceiptLineNew_LT."Price (LCY)",
+                                    CurrencyExchangeRate_LT.ExchangeAmtLCYToFCY(Receipt_LT.Date,
+                                                                                CashRegisterSetup_PT.Currency,
+                                                                                ReceiptLineNew_LT."Price (LCY)",
+                                                                                ReceiptLineNew_LT."Currency Factor"));
+      END;
+      ReceiptLineNew_LT.VALIDATE(Quantity,-1);
+      ReceiptLineNew_LT."Amount (LCY)" := ROUND(ReceiptLineNew_LT."Price (LCY)" * ReceiptLineNew_LT.Quantity);
+      ReceiptLineNew_LT."Debit/Credit"  := ReceiptLineNew_LT."Debit/Credit"::Debit;
+      ReceiptLineNew_LT."Amount (ACY)" := ReceiptLineNew_LT."Price (ACY)" * ReceiptLineNew_LT.Quantity;
+      ReceiptLineNew_LT."Clock Time" := TIME;
+      ReceiptLineNew_LT.MODIFY();
+
+      IF (Receipt_LT."Balance (LCY)#" < 0) AND (ReceiptLineNew_LT."Amount (LCY)" < 0) AND
+         (ABS(ReceiptLineNew_LT."Amount (LCY)") <= ABS(Receipt_LT."Balance (LCY)#")) AND
+         Tender_LT."Post Return"
+      THEN BEGIN
+        ReceiptLineNew_LT.Quantity := ReceiptLineNew_LT.Quantity * -1;
+        ReceiptLineNew_LT."Amount (LCY)" := ROUND(ReceiptLineNew_LT."Price (LCY)" * ReceiptLineNew_LT.Quantity);
+        ReceiptLineNew_LT."Amount (ACY)" := ReceiptLineNew_LT."Price (ACY)" * ReceiptLineNew_LT.Quantity;
+        ReceiptLineNew_LT.MODIFY();
+      END;
+
+      Receipt_LT."Action Type" := Receipt_LT."Action Type"::Payment;
+      Receipt_LT."Line Type" := Receipt_LT."Line Type"::"V-Card";
+      Receipt_LT.MODIFY();
+
+      POSFormFunction_LC.WriteReceiptLine(ReceiptLineNew_LT,TRUE,0);
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+      POSFormTextInfo_LT.Scanfield := '';
+      POSFormTextInfo_LT.MODIFY();
+
+      POSFormFunction_LC.CalulateChange(Receipt_LT);
+      Receipt_LT.MODIFY();
+
+      IF CashRegisterSetup_PT."Close Receipt Automatic" THEN BEGIN
+        POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+        Receipt_LT.CALCFIELDS("Balance (LCY)#");
+        IF Receipt_LT."Balance (LCY)#" <= 0 THEN BEGIN
+          POSFormFunction_LC.CloseReceipt(CashRegisterSetup_PT);
+          EXIT;
+        END;
+      END;
+
+      POSFormFunction_LC.ControlDisplay(CashRegisterSetup_PT);
+      ExitVoucherCardPayment(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE ExitVoucherCardPayment@1117300019(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300004 : Record 5053500;
+      POSFormTextInfo2_LT@1117300002 : Record 5053513;
+      Receipt_LT@1117300003 : Record 5053252;
+      POSFormFunction_LC@1117300001 : Codeunit 5053281;
+      Text001_L@1117300005 : TextConst 'DEU=Zahlung;ENU=Payment';
+    BEGIN
+      // @ExitVoucherCardPayment()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSFormTextInfo_LT."Default Quantity" := 0;
+      POSFormTextInfo_LT.Scanfield := '';
+      POSFormTextInfo_LT.Return := FALSE;
+      POSFormTextInfo_LT."POS News" := POSFormTextInfo_LT."Practice Mode Text" + Text001_L;
+      CLEAR(POSFormTextInfo_LT.Tender);
+      POSFormTextInfo_LT.MODIFY();
+
+      POSFormTextInfo2_LT.RESET();
+      POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+      POSFormTextInfo2_LT."Voucher Card Amount" := 0;
+      POSFormTextInfo2_LT."Voucher Card Currency" := '';
+      POSFormTextInfo2_LT."Amount Remaining Voucher Card" := 0;
+      POSFormTextInfo2_LT.MODIFY();
+
+      Receipt_LT."Action Type" := Receipt_LT."Action Type"::Payment;
+      Receipt_LT."Line Type" := Receipt_LT."Line Type"::Tender;
+      Receipt_LT.MODIFY;
+
+      POSFormFunction_LC.SetAddInSearchList(CashRegisterSetup_PT,FALSE,0,'',FALSE);
+      POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE CancelVoucherCardPayment@1117300020(CashRegisterSetup_PT@1117300001 : Record 5053250;ReceiptLine_PT@1117300000 : Record 5053251) Success_R : Boolean;
+    VAR
+      VoucherCardTransaction_LT@1117300002 : Record 5053527;
+      ErrorText_L@1117300003 : Text;
+    BEGIN
+      // @CancelVoucherCardPayment()
+
+      // Stornierung Zahlung
+      VoucherCardTransaction_LT.INIT();
+      IF CreateVoucherCardTransaction2(CashRegisterSetup_PT, ReceiptLine_PT, VoucherCardTransaction_LT."Transaction Type"::Reversal, VoucherCardTransaction_LT, ErrorText_L) THEN BEGIN
+        // TC100294 +++
+        //Success_R := ProcessVoucherCardTransaction(VoucherCardTransaction_LT, ErrorText_L);
+        Success_R := ProcessVoucherCardTransaction(CashRegisterSetup_PT, VoucherCardTransaction_LT, ErrorText_L);
+        // TC100294 ---
+      END;
+
+      IF ErrorText_L <> '' THEN
+        MESSAGE(ErrorText_L);
+    END;
+
+    PROCEDURE "+++++++++++++++++ABFRAGE+++++++++++++++++"@1117300003();
+    BEGIN
+    END;
+
+    PROCEDURE StartGetVoucherCardAmount@1117300009(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300007 : Record 5053500;
+      Receipt_LT@1117300006 : Record 5053252;
+      POSFormFunction_LC@1117300005 : Codeunit 5053281;
+      Text001_L@1117300001 : TextConst 'DEU=Gutscheinkartenabfrage;ENU=Gift cards query';
+    BEGIN
+      // @StartGetVoucherCardAmount()
+
+      IF NOT CheckReceiptVoucherCard(CashRegisterSetup_PT) THEN BEGIN
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSFormTextInfo_LT."Action Type Save" := Receipt_LT."Action Type";
+      POSFormTextInfo_LT."Line Type Save" := Receipt_LT."Line Type";
+      POSFormTextInfo_LT."POS News" := Text001_L;
+      POSFormTextInfo_LT.MODIFY();
+
+      Receipt_LT."Action Type" := Receipt_LT."Action Type"::Info;
+      Receipt_LT."Line Type" := Receipt_LT."Line Type"::"V-Card";
+      Receipt_LT.MODIFY();
+
+      POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE ReadGetVoucherCardAmount@1117300013(CashRegisterSetup_PT@1117300009 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300008 : Record 5053500;
+      POSFormTextInfo2_LT@1117300011 : Record 5053513;
+      Receipt_LT@1117300006 : Record 5053252;
+      VoucherCardTransaction_LT@1117300000 : Record 5053527;
+      POSFormFunction_LC@1117300004 : Codeunit 5053281;
+      ErrorText_L@1117300002 : Text;
+      Text001_L@1117300010 : TextConst 'DEU=Kartenbetrag: %1 %2;ENU=Voucher Amount: %1 %2;ESP=Importe vale: %1 %2;FRA=Montant bon: %1 %2;ITA=Importo voucher: %1 %2;DES=Kartenbetrag: %1 %2;DEA=Kartenbetrag: %1 %2';
+      Text002_L@1117300007 : TextConst 'DEU=<precision,2:2><sign><integer><decimals>;ENU=<precision,2:2><sign><integer><decimals>;ESP=<precision,2:2><sign><integer><decimals>;FRA=<precision,2:2><sign><integer><decimals>;ITA=<precision,2:2><sign><integer><decimals>;DES=<precision,2:2><sign><integer><decimals>;DEA=<precision,2:2><sign><integer><decimals>';
+      Text003_L@1117300005 : TextConst 'DEU=Betrag konnte nicht ermittelt werden!;ENU=Amount could not be determined!;ESP=La cantidad no pudo ser determinada!;FRA=Montant n''a pas pu être déterminé!;ITA=Importo non è stato possibile determinare!;DES=Betrag konnte nicht ermittelt werden!;DEA=Betrag konnte nicht ermittelt werden!';
+      CardNumber_L@1117300012 : Text;
+      CardAmount_L@1117300001 : Decimal;
+      Success_L@1117300013 : Boolean;
+      Window_L@1117300014 : Dialog;
+    BEGIN
+      // @ReadGetVoucherCardAmount()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT, POSFormTextInfo_LT, Receipt_LT);
+      CardNumber_L := COPYSTR(POSFormTextInfo_LT.Scanfield, 1, 20);
+      IF CardNumber_L <> '' THEN BEGIN
+        // Guthaben abfragen
+        Success_L := FALSE;
+        VoucherCardTransaction_LT.INIT();
+        VoucherCardTransaction_LT."Receipt Location" := Receipt_LT.Location;
+        VoucherCardTransaction_LT."Receipt POS" := Receipt_LT.POS;
+        VoucherCardTransaction_LT."Process No." := Receipt_LT."POS Process No.";
+        VoucherCardTransaction_LT."Receipt No." := Receipt_LT."Receipt No.";
+        IF CreateVoucherCardTransaction(CashRegisterSetup_PT, VoucherCardTransaction_LT."Transaction Type"::Balance, 0.0, '', CardNumber_L, '', VoucherCardTransaction_LT, ErrorText_L)
+        THEN BEGIN
+          // TC100294 +++
+          //Success_L := ProcessVoucherCardTransaction(VoucherCardTransaction_LT, ErrorText_L);
+          Success_L := ProcessVoucherCardTransaction(CashRegisterSetup_PT, VoucherCardTransaction_LT, ErrorText_L);
+          // TC100294 ---
+        END;
+
+        IF Success_L THEN BEGIN
+          IF EVALUATE(CardAmount_L, VoucherCardTransaction_LT."Remaining Amount", 9) THEN BEGIN
+            IF CardAmount_L <> 0 THEN BEGIN
+              IF VoucherCardTransaction_LT."Currency Code" = CashRegisterSetup_PT.Currency THEN
+                POSFormTextInfo_LT."POS News" := STRSUBSTNO(Text001_L, FORMAT(CardAmount_L, 8, Text002_L), POSFormTextInfo_LT."POS Curreny Code")
+              ELSE
+                POSFormTextInfo_LT."POS News" := STRSUBSTNO(Text001_L, FORMAT(CardAmount_L, 8, Text002_L), VoucherCardTransaction_LT."Currency Code");
+
+              POSFormTextInfo_LT.MODIFY();
+              POSFormTextInfo2_LT.RESET();
+              POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+              POSFormTextInfo2_LT."Get Voucher Card Amount" := TRUE;
+              POSFormTextInfo2_LT.MODIFY();
+
+              MESSAGE(POSFormTextInfo_LT."POS News");
+            END ELSE BEGIN
+              MESSAGE(Text003_L);
+            END;
+          END ELSE BEGIN
+            MESSAGE(Text003_L);
+          END;
+        END ELSE BEGIN
+          // TC100294 +++
+          //IF ErrorText_L = '' THEN
+          //  ErrorText_L := VoucherCardTransaction_LT."Transaction Status Message";
+          // TC100294 ---
+
+          IF ErrorText_L <> '' THEN
+            MESSAGE(ErrorText_L)
+        END;
+      END;
+
+      Receipt_LT."Action Type" := POSFormTextInfo_LT."Action Type Save";
+      Receipt_LT."Line Type" := POSFormTextInfo_LT."Line Type Save";
+      Receipt_LT.MODIFY();
+      POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE CheckReceiptVoucherCard@1117300014(CashRegisterSetup_PT@1117300000 : Record 5053250) : Boolean;
+    VAR
+      POSFormTextInfo_LT@1117300001 : Record 5053500;
+      POSProcess_LT@1117300012 : Record 5053253;
+      Receipt_LT@1117300009 : Record 5053252;
+      POSFormFunction_LC@1117300005 : Codeunit 5053281;
+      Text001_L@1117300008 : TextConst 'DEU=Bitte  Bon abschliessen!;ENU=Please close receipt!;ESP=Por favor, termina Bon!;FRA=S''il vous plaît terminer Bon!;ITA=Si prega di completare Bon!;DES=Bitte  Bon abschliessen!;DEA=Bitte  Bon abschliessen!';
+      Text002_L@1117300006 : TextConst 'DEU=Bon nicht im Verkaufsmodus!;ENU=Receipt isn''t in sale mode!;ESP=Bon no en el modo de ventas!;FRA=Bon pas en mode de vente!;ITA=Bon non in modalità di vendita!;DES=Bon nicht im Verkaufsmodus!;DEA=Bon nicht im Verkaufsmodus!';
+    BEGIN
+      // @CheckReceiptVoucherCard()
+
+      POSFormFunction_LC.GetProcessAndReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,POSProcess_LT,Receipt_LT);
+
+      IF POSProcess_LT."POS Mode" <> POSProcess_LT."POS Mode"::"Sales Mode" THEN BEGIN
+        MESSAGE(Text002_L);
+        EXIT(FALSE);
+      END;
+
+      Receipt_LT.CALCFIELDS("Number of all Receipt Lines#");
+      IF Receipt_LT."Number of all Receipt Lines#" <> 0 THEN BEGIN
+        MESSAGE(Text001_L);
+        EXIT(FALSE);
+      END;
+
+      IF Receipt_LT."Receipt Type" <> Receipt_LT."Receipt Type"::"Standard Receipt" THEN BEGIN
+        MESSAGE(Text002_L);
+        EXIT(FALSE);
+
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE "++++++++++++++++Storno+++++++++++++++++++"@1117300000();
+    BEGIN
+    END;
+
+    PROCEDURE ReversalReceiptLineVoucherCard@1117300133(CashRegisterSetup_PT@1117300000 : Record 5053250;ReceiptLine_PT@1117300003 : Record 5053251) : Boolean;
+    VAR
+      Text001_L@1117300007 : TextConst 'DEU=Bon %1 enthält keine stornierbare Position %2.;ENU=Receipt %1 includes nor cancellable position %2.;ESP=Bon %1 no contiene ninguna posición cancellable %2.;FRA=Bon %1 contient pas de position annulable %2.;ITA=Bon %1 contiene alcuna posizione cancellabile %2.;DES=Bon %1 enthält keine stornierbare Position %2.;DEA=Bon %1 enthält keine stornierbare Position %2.';
+      Text002_L@1117300012 : TextConst 'DEU=Wollen Sie das Set komplett stornieren?;ENU=Do you want to cancel the complete set?;ESP=¿Quieres cancelar el juego completo?;FRA=Voulez-vous annuler l''ensemble complet?;ITA=Vuoi annullare il set completo?;DES=Wollen Sie das Set komplett stornieren?;DEA=Wollen Sie das Set komplett stornieren?';
+    BEGIN
+      // @ReversalReceiptLineVoucherCard();
+
+      // Storno nur, wenn Webservice Gutscheinkarte möglich
+
+      CASE ReceiptLine_PT."Action Type" OF
+        ReceiptLine_PT."Action Type"::Sale:
+          EXIT(CancelVoucherCardSale(CashRegisterSetup_PT, ReceiptLine_PT));
+        ReceiptLine_PT."Action Type"::Payment:
+          EXIT(CancelVoucherCardPayment(CashRegisterSetup_PT, ReceiptLine_PT));
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateVoucherCardTransaction@1117300030(CashRegisterSetup_PT@1117300001 : Record 5053250;TransactionType_P@1117300000 : Integer;Amount_P@1117300010 : Decimal;CurrencyCode_P@1117300011 : Code[10];CardNo_P@1117300012 : Text;ReversalReferenceNo_P@1117300013 : Text;VAR VoucherCardTransaction_PT@1117300003 : Record 5053527;VAR ErrorMessage_P@1117300004 : Text) : Boolean;
+    VAR
+      VoucherCardSetup_LT@1117300014 : Record 5053536;
+      VoucherCardTransactionMgt_LC@1117300005 : Codeunit 5053520;
+    BEGIN
+      // TC100232
+      CLEAR(ErrorMessage_P);
+      VoucherCardSetup_LT.GET(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS);
+
+      CASE TransactionType_P OF
+        VoucherCardTransaction_PT."Transaction Type"::Balance:
+          EXIT(VoucherCardTransactionMgt_LC.CreateBalanceCheckTransaction(CashRegisterSetup_PT, CurrencyCode_P, CardNo_P, VoucherCardTransaction_PT, ErrorMessage_P));
+        VoucherCardTransaction_PT."Transaction Type"::Credit:
+          EXIT(VoucherCardTransactionMgt_LC.CreateCreditTransaction(CashRegisterSetup_PT, Amount_P, CurrencyCode_P, CardNo_P, VoucherCardTransaction_PT, ErrorMessage_P));
+        VoucherCardTransaction_PT."Transaction Type"::Debit:
+          EXIT(VoucherCardTransactionMgt_LC.CreateDebitTransaction(CashRegisterSetup_PT, Amount_P, CurrencyCode_P, CardNo_P, VoucherCardTransaction_PT, ErrorMessage_P));
+        VoucherCardTransaction_PT."Transaction Type"::Reversal:
+          EXIT(VoucherCardTransactionMgt_LC.CreateReversalTransaction(CashRegisterSetup_PT, Amount_P, CurrencyCode_P, CardNo_P, ReversalReferenceNo_P, VoucherCardTransaction_PT, ErrorMessage_P));
+        // TC100295 +++
+        VoucherCardTransaction_PT."Transaction Type"::Activate:
+          EXIT(VoucherCardTransactionMgt_LC.CreateActivationTransaction(CashRegisterSetup_PT, Amount_P, CurrencyCode_P, CardNo_P, VoucherCardTransaction_PT, ErrorMessage_P));
+        // TC100295 ---
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateVoucherCardTransaction2@1117300001(CashRegisterSetup_PT@1117300001 : Record 5053250;ReceiptLine_PT@1117300002 : Record 5053251;TransactionType_P@1117300000 : Integer;VAR VoucherCardTransaction_PT@1117300003 : Record 5053527;VAR ErrorMessage_P@1117300004 : Text) : Boolean;
+    VAR
+      VoucherCardTransactionMgt_LC@1117300005 : Codeunit 5053520;
+    BEGIN
+
+      VoucherCardTransaction_PT."Receipt Location" := ReceiptLine_PT.Location;
+      VoucherCardTransaction_PT."Receipt POS" := ReceiptLine_PT.POS;
+      VoucherCardTransaction_PT."Process No." := ReceiptLine_PT."POS Process No.";
+      VoucherCardTransaction_PT."Receipt No." := ReceiptLine_PT."Receipt No.";
+      VoucherCardTransaction_PT."Receipt Line No." := ReceiptLine_PT."Ser. No.";
+
+      EXIT(CreateVoucherCardTransaction(CashRegisterSetup_PT, TransactionType_P, ReceiptLine_PT."Price (LCY)", ReceiptLine_PT."Currency Code",
+                                        ReceiptLine_PT."Voucher Card No.", '', VoucherCardTransaction_PT, ErrorMessage_P));
+    END;
+
+    LOCAL PROCEDURE CreateVoucherCardTransaction3@1117300023(CashRegisterSetup_PT@1117300001 : Record 5053250;ReceiptLineNew_PT@1117300002 : Record 5053501;TransactionType_P@1117300000 : Integer;VAR VoucherCardTransaction_PT@1117300003 : Record 5053527;VAR ErrorMessage_P@1117300004 : Text) : Boolean;
+    VAR
+      VoucherCardTransactionMgt_LC@1117300005 : Codeunit 5053520;
+    BEGIN
+
+      VoucherCardTransaction_PT."Receipt Location" := ReceiptLineNew_PT.Location;
+      VoucherCardTransaction_PT."Receipt POS" := ReceiptLineNew_PT.POS;
+      VoucherCardTransaction_PT."Process No." := ReceiptLineNew_PT."POS Process No.";
+      VoucherCardTransaction_PT."Receipt No." := ReceiptLineNew_PT."Receipt No.";
+      VoucherCardTransaction_PT."Receipt Line No." := ReceiptLineNew_PT."Ser. No.";
+
+      EXIT(CreateVoucherCardTransaction(CashRegisterSetup_PT, TransactionType_P, ReceiptLineNew_PT."Price (LCY)", ReceiptLineNew_PT."Currency Code",
+                                        ReceiptLineNew_PT."Voucher Card No.", '', VoucherCardTransaction_PT, ErrorMessage_P));
+    END;
+
+    LOCAL PROCEDURE ProcessVoucherCardTransaction@1117300025(CashRegisterSetup_PT@50000 : Record 5053250;VAR VoucherCardTransaction_PT@1117300002 : Record 5053527;VAR ErrorMessage_P@1117300003 : Text) Success_R : Boolean;
+    VAR
+      LocalVoucherCardTransaction_LT@50001 : Record 5053527;
+      VoucherCardTransactionMgt_LC@1117300001 : Codeunit 5053520;
+      LocalErrorMessage_L@50002 : Text;
+      Window_L@1117300000 : Dialog;
+      BigText_L@50003 : BigText;
+    BEGIN
+      CLEAR(ErrorMessage_P);
+      Window_L.OPEN(Text038_G);
+
+      IF VoucherCardTransactionMgt_LC.SendTransaction(VoucherCardTransaction_PT) THEN BEGIN
+        IF VoucherCardTransactionMgt_LC.ProcessResponseData(VoucherCardTransaction_PT) THEN BEGIN
+          Success_R := VoucherCardTransactionMgt_LC.IsResponseSuccessfull(VoucherCardTransaction_PT, ErrorMessage_P);
+        END;
+      END;
+      // TC100294 +++
+      IF ErrorMessage_P = '' THEN
+        // TC100299 +++
+        BEGIN
+        //ErrorMessage_P := VoucherCardTransaction_PT."Transaction Status Message";
+        VoucherCardTransaction_PT.GetStatusMessage(BigText_L);
+        ErrorMessage_P := FORMAT(BigText_L);
+        END;
+        // TC100299 ---
+
+      LocalVoucherCardTransaction_LT."Receipt Location" := VoucherCardTransaction_PT."Receipt Location";
+      LocalVoucherCardTransaction_LT."Receipt POS" := VoucherCardTransaction_PT."Receipt POS";
+      LocalVoucherCardTransaction_LT."Process No." := VoucherCardTransaction_PT."Process No.";
+      LocalVoucherCardTransaction_LT."Receipt No." := VoucherCardTransaction_PT."Receipt No.";
+      LocalVoucherCardTransaction_LT."Receipt Line No." := VoucherCardTransaction_PT."Receipt Line No.";
+
+      IF VoucherCardTransactionMgt_LC.CreateAdditionalTransaction(CashRegisterSetup_PT, VoucherCardTransaction_PT, LocalVoucherCardTransaction_LT, LocalErrorMessage_L) THEN BEGIN
+        IF VoucherCardTransactionMgt_LC.SendTransaction(LocalVoucherCardTransaction_LT) THEN BEGIN
+          IF VoucherCardTransactionMgt_LC.ProcessResponseData(LocalVoucherCardTransaction_LT) THEN BEGIN
+            Success_R := VoucherCardTransactionMgt_LC.IsResponseSuccessfull(LocalVoucherCardTransaction_LT, LocalErrorMessage_L);
+          END;
+        END;
+      END;
+
+      IF LocalErrorMessage_L = '' THEN
+        // TC100299 +++
+        //LocalErrorMessage_L := LocalVoucherCardTransaction_LT."Transaction Status Message";
+        CLEAR(BigText_L);
+        LocalVoucherCardTransaction_LT.GetStatusMessage(BigText_L);
+        LocalErrorMessage_L := FORMAT(BigText_L);
+        // TC100299 ---
+
+      IF LocalErrorMessage_L <> '' THEN BEGIN
+        IF ErrorMessage_P <> '' THEN
+          ErrorMessage_P += '\' + LocalErrorMessage_L
+        ELSE
+          ErrorMessage_P := LocalErrorMessage_L;
+      END;
+      // TC100294 ---
+      Window_L.CLOSE();
+    END;
+
+    LOCAL PROCEDURE "++++++++++++Rückerstattung+++++++++++++++++"@1117300007();
+    BEGIN
+    END;
+
+    PROCEDURE StartReturnVoucherCardPayment@1117300200(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300006 : Record 5053500;
+      POSProcess_LT@1117300005 : Record 5053253;
+      Receipt_LT@1117300004 : Record 5053252;
+      Tender_LT@1117300003 : Record 5053256;
+      ReceiptLineNew_LT@1117300002 : Record 5053501;
+      Text001_L@1117300007 : TextConst 'DEU=Funktion hier nicht möglich!;ENU=This function is not possible at this position!;ESP=La función no es posible!;FRA=Fonction non possible!;ITA=Funzione non è possibile!;DES=Funktion hier nicht möglich!;DEA=Funktion hier nicht möglich!';
+      Text002_L@1117300008 : TextConst 'DEU=ReturnVoucher;ENU=ReturnVoucher;ESP=ReturnVoucher;FRA=ReturnVoucher;ITA=ReturnVoucher;DES=ReturnVoucher;DEA=ReturnVoucher';
+      Text003_L@1117300009 : TextConst 'DEU=Es ist kein Gutscheinkartenzahlungsmittel als Gruppenstandard definiert!;ENU=No Voucher-tender defined as group standart.;ESP=No hay dinero cupón se define como un estándar grupo!;FRA=Il n''y a pas d''argent de coupon défini comme une norme de groupe!;ITA=Non v''è alcun contanti coupon definito come standard di gruppo!;DES=Es ist kein Gutscheinzahlungsmittel als Gruppenstandard definiert!;DEA=Es ist kein Gutscheinzahlungsmittel als Gruppenstandard definiert!';
+      POSFormFunction_LC@1117300001 : Codeunit 5053281;
+    BEGIN
+      // @StartReturnVoucherCardPayment()
+      // @GutscheinkartenRücknahmeStarten()
+
+      POSFormFunction_LC.GetProcessAndReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,POSProcess_LT,Receipt_LT);
+
+      IF Receipt_LT."Receipt Type" <> Receipt_LT."Receipt Type"::"Standard Receipt" THEN BEGIN
+        MESSAGE(Text001_L);
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+      IF POSProcess_LT."POS Mode" <> POSProcess_LT."POS Mode"::"Sales Mode" THEN BEGIN
+        MESSAGE(Text001_L);
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+      IF NOT POSFormFunction_LC.CheckFunctionAllowed(CashRegisterSetup_PT,Text002_L) THEN BEGIN
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+      Receipt_LT.CALCFIELDS("Number of all Receipt Lines#");
+      IF Receipt_LT."Number of all Receipt Lines#" = 0 THEN BEGIN
+        Tender_LT.RESET();
+        Tender_LT.SETRANGE(Branch,CashRegisterSetup_PT.Location);
+        Tender_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+        Tender_LT.SETRANGE(Allowed,TRUE);
+        Tender_LT.SETRANGE("Tender Group",Tender_LT."Tender Group"::"Voucher Card");
+        Tender_LT.SETRANGE("Default Tender Group",TRUE);
+        IF NOT Tender_LT.FINDFIRST() THEN BEGIN
+          MESSAGE(Text003_L);
+          POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+          EXIT;
+        END ELSE BEGIN
+          Receipt_LT.RESET();
+          Receipt_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS,
+                         POSProcess_LT."POS Process No.",POSFormTextInfo_LT."Receipt No.");
+
+          Receipt_LT."Action Type" := Receipt_LT."Action Type"::Payment;
+          Receipt_LT."Line Type" := Receipt_LT."Line Type"::Tender;
+          Receipt_LT."Receipt Mode" := Receipt_LT."Receipt Mode"::Payment;
+          Receipt_LT."Voucher Return" := TRUE;
+          Receipt_LT.MODIFY();
+          POSFormTextInfo_LT.Scanfield := FORMAT(Tender_LT.Tender);
+          POSFormTextInfo_LT.Tender := Tender_LT.Tender;
+          POSFormTextInfo_LT.MODIFY();
+          POSFormFunction_LC.CheckScanfield(CashRegisterSetup_PT);
+        END;
+      END ELSE BEGIN
+        MESSAGE(Text001_L);
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE "+++++++++++Rückzahlung (bei Retouren) ++++++++++"@1117300015();
+    BEGIN
+    END;
+
+    PROCEDURE ReceiptCheckReturnVoucherCardSale@1117300017(Receipt_PT@1140000 : Record 5053252) : Boolean;
+    VAR
+      Receipt_LT@1117300000 : Record 5053252;
+      POSProcess_LT@1117300001 : Record 5053253;
+    BEGIN
+      // @ReceiptCheckReturnVoucherCardSale()
+
+      POSProcess_LT.RESET();
+      POSProcess_LT.GET(Receipt_PT.Location,Receipt_PT.POS,Receipt_PT."POS Process No.");
+      IF Receipt_LT.GET(Receipt_PT.Location,Receipt_PT.POS,Receipt_PT."POS Process No.",Receipt_PT."Receipt No.") THEN BEGIN
+        IF (Receipt_LT."Receipt Type" = Receipt_LT."Receipt Type"::"Standard Receipt") AND
+           (Receipt_LT."Receipt Mode" = Receipt_LT."Receipt Mode"::Payment) AND
+           (POSProcess_LT."POS Mode" = POSProcess_LT."POS Mode"::"Sales Mode")
+        THEN BEGIN
+          Receipt_LT.CALCFIELDS("Balance (LCY)#","Return Receipt#");
+          IF Receipt_LT."Return Receipt#" AND (Receipt_LT."Balance (LCY)#" < 0) THEN
+            EXIT(TRUE);
+        END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckReturnVoucherCardPayment@1117300021(CashRegisterSetup_PT@1117300000 : Record 5053250) : Boolean;
+    VAR
+      Tender_LT@1117300001 : Record 5053256;
+    BEGIN
+      // CheckReturnVoucherCardPayment()
+
+      Tender_LT.RESET();
+      Tender_LT.SETRANGE(Branch,CashRegisterSetup_PT.Location);
+      Tender_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      Tender_LT.SETRANGE(Allowed,TRUE);
+      Tender_LT.SETRANGE("Tender Group",Tender_LT."Tender Group"::"Voucher Card");
+      Tender_LT.SETRANGE("Default Tender Group",TRUE);
+      Tender_LT.SETRANGE("Post Return",TRUE);
+
+      EXIT(Tender_LT.ISEMPTY());
+    END;
+
+    PROCEDURE StartReturnVoucherCardSale@1117300016(CashRegisterSetup_PT@1117300002 : Record 5053250);
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Funktion hier nicht möglich!;ENU=Function not allowed!;ESP=La función no es posible!;FRA=Fonction non possible!;ITA=Funzione non è possibile!;DES=Funktion hier nicht möglich!;DEA=Funktion hier nicht möglich!';
+      Receipt_LT@1117300003 : Record 5053252;
+      POSFormTextInfo_LT@1117300004 : Record 5053500;
+      POSFormFunction_LC@1117300005 : Codeunit 5053281;
+      Text002_L@1117300001 : TextConst 'DEU=Rückzahlung nicht erlaubt.;ENU=Function not allowed.';
+    BEGIN
+      // StartReturnVoucherCardSale()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      IF CheckReturnVoucherCardPayment(CashRegisterSetup_PT) THEN BEGIN
+        MESSAGE(Text002_L);
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+
+      IF ReceiptCheckReturnVoucherCardSale(Receipt_LT) THEN BEGIN
+        Receipt_LT."Action Type" := Receipt_LT."Action Type"::Sale;
+        Receipt_LT."Line Type" := Receipt_LT."Line Type"::"Card No.";
+        Receipt_LT.MODIFY();
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+      END ELSE BEGIN
+        MESSAGE(Text001_L);
+        ExitVoucherCardPayment(CashRegisterSetup_PT);
+      END;
+    END;
+
+    LOCAL PROCEDURE "++++++++++Restbetrag+++++++++++++++++++++"@1117300011();
+    BEGIN
+    END;
+
+    PROCEDURE GetRemainingAmount@1117300012(ReceiptLine_PT@1117300000 : Record 5053251;VAR RemainingAmount_P@1117300002 : Decimal) : Boolean;
+    VAR
+      VoucherCardTransaction_LT@1117300001 : Record 5053527;
+    BEGIN
+      // GetRemainingAmount()
+
+      CLEAR(RemainingAmount_P);
+
+      VoucherCardTransaction_LT.RESET();
+      VoucherCardTransaction_LT.SETRANGE("Receipt No.",ReceiptLine_PT."Receipt No.");
+      VoucherCardTransaction_LT.SETRANGE(Location,ReceiptLine_PT.Location);
+      VoucherCardTransaction_LT.SETRANGE(POS,ReceiptLine_PT.POS);
+      VoucherCardTransaction_LT.SETRANGE("Process No.",ReceiptLine_PT."POS Process No.");
+      VoucherCardTransaction_LT.SETRANGE("Receipt Line No.",ReceiptLine_PT."Ser. No.");
+      VoucherCardTransaction_LT.SETRANGE("Card No.",ReceiptLine_PT."Voucher Card No.");
+      VoucherCardTransaction_LT.SETRANGE(Reversal,FALSE);
+      IF VoucherCardTransaction_LT.FINDLAST() THEN BEGIN
+        IF EVALUATE(RemainingAmount_P,VoucherCardTransaction_LT."Remaining Amount",9) THEN
+          EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE GetMaskedCardNumber@50084(CardNumber_P@50000 : Text;VisibleCharacters_P@50004 : Integer) : Text;
+    VAR
+      Utility_LC@50002 : Codeunit 5053330;
+      Length_L@50001 : Integer;
+    BEGIN
+      // TC100311
+      IF CardNumber_P = '' THEN
+        EXIT;
+
+      Length_L := STRLEN(CardNumber_P);
+      IF Length_L <= VisibleCharacters_P THEN
+        EXIT(CardNumber_P);
+      IF VisibleCharacters_P < 1 THEN
+        EXIT(PADSTR('', Length_L, 'X'));
+
+      EXIT(Utility_LC.PADSTR2(COPYSTR(CardNumber_P, Length_L - VisibleCharacters_P + 1), Length_L, 'X', '<'));
+    END;
+
+    PROCEDURE VisibleCardNumberCharacters@50000() : Integer;
+    BEGIN
+      // TC100311
+      EXIT(4);
+    END;
+
+    BEGIN
+    {
+
+      TC100203
+      TC100232
+      TC100242
+      TC100274
+      TC100294
+      TC100295
+      TC100299
+      TC100311
+    }
+    END.
+  }
+}
+

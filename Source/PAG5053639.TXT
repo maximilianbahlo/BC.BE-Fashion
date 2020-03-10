@@ -1,0 +1,98 @@
+﻿OBJECT Page 5053639 POS Tender Denomination
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.17;
+    Time=10:26:19;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsmittel Stückelung;
+               ENU=Tender denomination;
+               DES=Zahlungsmittel Stückelung;
+               DEA=Zahlungsmittel Stückelung];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5053279;
+    PageType=List;
+    ShowFilter=No;
+    ActionList=ACTIONS
+    {
+      { 50008   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50007   ;1   ;Action    ;
+                      Name=AcceptDenomination;
+                      CaptionML=[DEU=Zählung bestätigen;
+                                 ENU=Accept denomination;
+                                 ESP=confirmar el conteo;
+                                 FRA=confirmer comptage;
+                                 ITA=confermare il conteggio;
+                                 DES=Zählung bestätigen;
+                                 DEA=Zählung bestätigen];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CashRegisterSetup_LT@50000 : Record 5053250;
+                                 FormFunction_LC@65600 : Codeunit 5053281;
+                                 TableInstanceMgt_LC@65602 : Codeunit 5053348;
+                               BEGIN
+
+                                 CurrPage.CLOSE;
+
+                                 TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+                                 FormFunction_LC.CheckOnTenderCounting(CashRegisterSetup_LT, TRUE);
+                               END;
+                                }
+      { 50006   ;1   ;Action    ;
+                      Name=ResetDenomination;
+                      CaptionML=[DEU=Neue Zählung;
+                                 ENU=Reset denomination;
+                                 ESP=nuevo recuento;
+                                 FRA=nouveau décompte;
+                                 ITA=nuovo conteggio;
+                                 DES=Neue Zählung;
+                                 DEA=Neue Zählung];
+                      Promoted=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 MODIFYALL("Actual Amount", 0);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Description }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Amount Expected" }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Actual Amount" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100098
+    }
+    END.
+  }
+}
+

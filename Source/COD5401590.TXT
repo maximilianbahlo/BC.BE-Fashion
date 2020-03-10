@@ -1,0 +1,62 @@
+﻿OBJECT Codeunit 5401590 BEM Phys. Inventory Interface
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.16;
+    Time=11:34:02;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      BEMGeneralMgt_GC@72300 : Codeunit 5401508;
+
+    PROCEDURE Release@72300(BEMGenericInput_PX@72300 : XMLport 5401507) : Text;
+    VAR
+      BEMPhysInventoryMgt_LC@72302 : Codeunit 5401591;
+    BEGIN
+      EXIT(BEMPhysInventoryMgt_LC.Release(BEMGenericInput_PX));
+    END;
+
+    PROCEDURE GetOrderList@72301(BEMGenericInput_PX@72302 : XMLport 5401507;VAR BEMPhysInvtExport_PX@72301 : XMLport 5401550);
+    VAR
+      BEMPhysInventoryMgt_LC@72300 : Codeunit 5401591;
+    BEGIN
+      BEMPhysInventoryMgt_LC.Select(BEMGenericInput_PX, BEMPhysInvtExport_PX);
+    END;
+
+    PROCEDURE GetRecordingsOfZone@72304(BEMGenericInput_PX@72301 : XMLport 5401507;VAR BEMPhysInvtRecExport_PX@72300 : XMLport 5401551);
+    VAR
+      BEMPhysInventoryMgt_LC@72302 : Codeunit 5401591;
+    BEGIN
+      BEMPhysInventoryMgt_LC.GetRecordingsOfZone(BEMGenericInput_PX, BEMPhysInvtRecExport_PX)
+    END;
+
+    PROCEDURE Update@72302(BEMGenericInput_PX@72302 : XMLport 5401507;VAR ExportPhysInvtRecLines_PX@72301 : XMLport 5401550) : Text;
+    VAR
+      BEMPhysInventoryMgt_LC@72300 : Codeunit 5401591;
+    BEGIN
+      EXIT(BEMPhysInventoryMgt_LC.Update(BEMGenericInput_PX, ExportPhysInvtRecLines_PX));
+    END;
+
+    PROCEDURE CancelRecording@72303(BEMGenericInput_PX@72302 : XMLport 5401507) : Text;
+    VAR
+      BEMPhysInventoryMgt_LC@72300 : Codeunit 5401591;
+    BEGIN
+      EXIT(BEMPhysInventoryMgt_LC.Cancel(BEMGenericInput_PX));
+    END;
+
+    BEGIN
+    {
+      BEDAV RB 28.01.2016 Erstellung
+    }
+    END.
+  }
+}
+

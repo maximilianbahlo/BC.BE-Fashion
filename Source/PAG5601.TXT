@@ -466,8 +466,8 @@
 
     { 5483222;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2);
-                SubPageLink=Field1=FIELD(No.);
+                SubPageView=SORTING(FA No.,Depreciation Book Code);
+                SubPageLink=FA No.=FIELD(No.);
                 PagePartID=Page5483227;
                 Visible=OPPFAEnabled;
                 Enabled=OPPFAEnabled;

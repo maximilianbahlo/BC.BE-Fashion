@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5138690 Block Code-Isolierung Fct. 75
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.05.19;
+    Time=15:42:13;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

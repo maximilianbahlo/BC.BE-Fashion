@@ -69,8 +69,8 @@
                                  ENU=Ledger Entry Comment];
                       ApplicationArea=#All;
                       RunObject=Page 5157871;
-                      RunPageView=SORTING(Field1);
-                      RunPageLink=Field1=FIELD(Entry No.);
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Entry No.=FIELD(Entry No.);
                       Visible=VALEnabled;
                       Enabled=VALEnabled;
                       Image=Notes }
@@ -365,7 +365,7 @@
       GLEntry.RESET;
       GLEntry.GET("Entry No.");
       GLEntry.SETRECFILTER;
-      PAGE.RUNMODAL(PAGE::Page5157871,GLEntry);
+      PAGE.RUNMODAL(PAGE::"OPP G/L Entry Card",GLEntry);
       CurrPage.UPDATE(FALSE);
     END;
 

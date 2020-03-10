@@ -1,0 +1,74 @@
+﻿OBJECT Table 99003 Version List Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.01.19;
+    Time=08:04:10;
+    Version List=FN,VL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Versionsliste Einrichtung;
+               ENU=Version List Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Key                 ;Code10        ;CaptionML=[DEU=Schlüssel;
+                                                              ENU=Key] }
+    { 10  ;   ;Path                ;Text250       ;CaptionML=[DEU=Pfad;
+                                                              ENU=Path] }
+    { 20  ;   ;Date Time Priority Conflicts;Option;OnValidate=BEGIN
+                                                                IF ("Date Time Priority Conflicts" = "Date Time Priority Conflicts"::"Fix Date") AND
+                                                                   ("Fix Date" = 0D) THEN
+                                                                  "Fix Date" := DWY2DATE(7,DATE2DWY(WORKDATE,2),DATE2DMY(WORKDATE,3));
+                                                              END;
+
+                                                   CaptionML=[DEU=Priorität Datum/Zeit - Konflikte;
+                                                              ENU=Date Time Priority];
+                                                   OptionCaptionML=[DEU=Neuestes Datum,Arbeitsdatum,Wie TARGET,Fixes Datum;
+                                                                    ENU=Latest Date,Work Date,From TARGET,Fix Date];
+                                                   OptionString=Latest Date,Work Date,From TARGET,Fix Date }
+    { 30  ;   ;Date Time Priority New;Option      ;CaptionML=[DEU=Priorität Datum/Zeit - neue Objekte;
+                                                              ENU=Date Time Priority];
+                                                   OptionCaptionML=[DEU=ORIGINAL Datum,Arbeitsdatum;
+                                                                    ENU=ORIGINAL Date,Work Date];
+                                                   OptionString=ORIGINAL Date,Work Date }
+    { 40  ;   ;Use ACTUAL Date/Time if newer;Boolean;
+                                                   CaptionML=[DEU=Datum Zeit von aktuellem Objekt wenn neuer;
+                                                              ENU=Use ACTUAL Date/Time if newer] }
+    { 50  ;   ;Fix Date            ;Date          ;CaptionML=[DEU=Fixes Datum;
+                                                              ENU=Fix Date] }
+    { 60  ;   ;Cut Module only changed Obj.;Boolean;
+                                                   CaptionML=[DEU=Modul schneiden nur geänderte Objekte;
+                                                              ENU=Cut Module only changed Obj.] }
+    { 70  ;   ;Path Import/Export ORIGINAL;Text250;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Pfad Import/Export ORIGINAL;
+                                                              ENU=Path Import/Export ORIGINAL] }
+    { 80  ;   ;Path Import/Export MODIFIED;Text250;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Pfad Import/Export MODIFIED;
+                                                              ENU=Path Import/Export MODIFIED] }
+    { 90  ;   ;Path Import/Export TARGET;Text250  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Pfad Import/Export TARGET;
+                                                              ENU=Path Import/Export TARGET] }
+  }
+  KEYS
+  {
+    {    ;Key                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna CLI 22.01.19 - Captions angepasst, Neue Felder:
+                              - 70 "Path Import/Export ORIGINAL"
+                              - 80 "Path Import/Export MODIFIED"
+                              - 90 "Path Import/Export TARGET"
+    }
+    END.
+  }
+}
+

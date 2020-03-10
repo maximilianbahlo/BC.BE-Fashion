@@ -121,11 +121,11 @@
                                  ENU=Installment];
                       ApplicationArea=#All;
                       RunObject=Page 5483211;
-                      RunPageView=SORTING(Field14,Field1,Field2,Field15,Field3)
-                                  WHERE(Field14=CONST(21));
-                      RunPageLink=Field1=FIELD(Document Type),
-                                  Field2=FIELD(Document No.),
-                                  Field15=FIELD(Entry No.);
+                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
+                                  WHERE(Source Table=CONST(21));
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(Document No.),
+                                  Entry Entry No.=FIELD(Entry No.);
                       Visible=OPPInsEnabled;
                       Enabled=OPPInsEnabled;
                       Image=Allocate }
@@ -838,24 +838,24 @@
 
     { 5157813;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field9,Field3)
-                            WHERE(Field1=CONST(0));
-                SubPageLink=Field2=FIELD(Customer No.),
-                            Field9=FIELD(Entry No.);
+                SubPageView=SORTING(Table Name,No.,Entry No.,Line No.)
+                            WHERE(Table Name=CONST(Customer));
+                SubPageLink=No.=FIELD(Customer No.),
+                            Entry No.=FIELD(Entry No.);
                 PagePartID=Page5157881;
                 PartType=Page }
 
     { 5157827;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field30,Field31,Field32,Field5,Field6);
-                SubPageLink=Field2=FIELD(Entry No.);
+                SubPageView=SORTING(Account Type,Entry No.,Journal Template Name,Journal Batch Name,Line No.,Document Type,Document No.);
+                SubPageLink=Entry No.=FIELD(Entry No.);
                 PagePartID=Page5157985;
                 PartType=Page }
 
     { 5157898;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field7,Field8,Field9,Field5,Field6);
-                SubPageLink=Field2=FIELD(Entry No.);
+                SubPageView=SORTING(Account Type,Entry No.,Journal Template Name,Journal Batch Name,Line No.,Document Type,Document No.);
+                SubPageLink=Entry No.=FIELD(Entry No.);
                 PagePartID=Page5483219;
                 Visible=OPPMPEnabled;
                 Enabled=OPPMPEnabled;

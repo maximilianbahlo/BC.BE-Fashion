@@ -1472,7 +1472,7 @@
       IF OPPPmtImportSetupInfo.IsOptionRateFCYFCY > 0 THEN BEGIN
         IF GenJnlLineFirst."OPP Pmt. Import Entry No." <> 0 THEN BEGIN
           IF PmtImportLine.GET(GenJnlLineFirst."OPP Pmt. Import Entry No.") THEN
-            IF PmtImportLine."Import in Acc. Type" = PmtImportLine."Import in Acc. Type"::"3" THEN
+            IF PmtImportLine."Import in Acc. Type" = PmtImportLine."Import in Acc. Type"::"Bank Account" THEN
               IF NOT BankAcc.GET(PmtImportLine."Import in Acc. No.") THEN
                 CLEAR(BankAcc);
         END;
@@ -1509,7 +1509,7 @@
           CustLedgEntry2.RESET;
           CustLedgEntry2.GET("ID Applied-Entry");
           CustLedgEntry2.SETRANGE("Entry No.","ID Applied-Entry");
-          PAGE.RUNMODAL(PAGE::Page5157865,CustLedgEntry2);
+          PAGE.RUNMODAL(PAGE::"OPP Customer Entry Card",CustLedgEntry2);
           CustLedgEntry2.CALCFIELDS("OPP Entry Comment");
           "Entry Comment" := CustLedgEntry2."OPP Entry Comment";
           MODIFY;
@@ -1518,7 +1518,7 @@
           VendLedgEntry2.RESET;
           VendLedgEntry2.GET("ID Applied-Entry");
           VendLedgEntry2.SETRANGE("Entry No.","ID Applied-Entry");
-          PAGE.RUNMODAL(PAGE::Page5157869,VendLedgEntry2);
+          PAGE.RUNMODAL(PAGE::"OPP Vendor Entry Card",VendLedgEntry2);
           VendLedgEntry2.CALCFIELDS("OPP Entry Comment");
           "Entry Comment" := VendLedgEntry2."OPP Entry Comment";
           MODIFY;
@@ -1527,7 +1527,7 @@
           GLEntry2.RESET;
           GLEntry2.GET("ID Applied-Entry");
           GLEntry2.SETRANGE("Entry No.","ID Applied-Entry");
-          PAGE.RUNMODAL(PAGE::Page5157871,GLEntry2);
+          PAGE.RUNMODAL(PAGE::"OPP G/L Entry Card",GLEntry2);
           GLEntry2.CALCFIELDS("OPP Entry Comment");
           "Entry Comment" := GLEntry2."OPP Entry Comment";
           MODIFY;

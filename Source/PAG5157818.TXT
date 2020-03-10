@@ -290,7 +290,7 @@
                                  ENU=Payment Provider];
                       ApplicationArea=#All;
                       RunObject=Page 5157962;
-                      RunPageView=SORTING(Field1);
+                      RunPageView=SORTING(Code);
                       PromotedIsBig=Yes;
                       Image=XMLFile;
                       PromotedCategory=Category5 }

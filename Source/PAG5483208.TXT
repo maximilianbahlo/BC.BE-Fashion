@@ -23,8 +23,8 @@
                                  ENU=Installment Template Lines];
                       ApplicationArea=#All;
                       RunObject=Page 5483209;
-                      RunPageLink=Field1=FIELD(Code),
-                                  Field8=FIELD(Type);
+                      RunPageLink=Installment Template=FIELD(Code),
+                                  Installment Template Type=FIELD(Type);
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=Template;

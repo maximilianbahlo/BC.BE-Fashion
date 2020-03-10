@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5138669 Block Code-Isolierung Fct. 54
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.05.19;
+    Time=12:00:51;
+    Version List=Reserviert SKe;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

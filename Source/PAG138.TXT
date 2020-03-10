@@ -4,7 +4,7 @@
   {
     Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00,INS;
+    Version List=NAVW114.00,OPP365.14.00,INS,FN10.04;
   }
   PROPERTIES
   {
@@ -111,9 +111,9 @@
                                  ENU=Installment Plan];
                       ApplicationArea=#All;
                       RunObject=Page 5483211;
-                      RunPageView=SORTING(Field14,Field1,Field2,Field15,Field3)
-                                  WHERE(Field14=CONST(25));
-                      RunPageLink=Field2=FIELD(No.);
+                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
+                                  WHERE(Source Table=CONST(25));
+                      RunPageLink=Document No.=FIELD(No.);
                       Enabled=OPPInsEnabled;
                       Image=Allocate }
       { 1900000004;0 ;ActionContainer;

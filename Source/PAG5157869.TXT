@@ -230,10 +230,10 @@
 
     { 5157828;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field9,Field3);
-                SubPageLink=Field1=CONST(1),
-                            Field2=FIELD(Vendor No.),
-                            Field9=FIELD(Entry No.);
+                SubPageView=SORTING(Table Name,No.,Entry No.,Line No.);
+                SubPageLink=Table Name=CONST(Vendor),
+                            No.=FIELD(Vendor No.),
+                            Entry No.=FIELD(Entry No.);
                 PagePartID=Page5157870;
                 PartType=Page }
 

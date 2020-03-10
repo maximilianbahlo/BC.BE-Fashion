@@ -1,0 +1,116 @@
+﻿OBJECT XMLport 5053250 Importe POS License Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Direction=Import;
+    OnInitXMLport=VAR
+                    POSLicenseLine_LT@1117300000 : Record 5053297;
+                  BEGIN
+                    POSLicenseLine_LT.DELETEALL;
+                  END;
+
+    OnPreXMLport=VAR
+                   FileManagement_LC@1117300000 : Codeunit 419;
+                 BEGIN
+                   POSLicenseCode_G := FileManagement_LC.GetFileName(currXMLport.FILENAME);
+                   POSLicenseCode_G := DELSTR(POSLicenseCode_G,STRPOS(POSLicenseCode_G,'.'));
+                 END;
+
+    Format=Xml;
+    FileName=*.xml;
+  }
+  ELEMENTS
+  {
+    { [{6B07E4F7-844F-4AD4-944A-23D94E4A46A4}];  ;Data                ;Element ;Text    ;
+                                                  VariableName=<Data> }
+
+    { [{B5F5777C-C18A-4DAF-865C-322D2205282C}];1 ;Licenses            ;Element ;Text    ;
+                                                  MinOccurs=Zero }
+
+    { [{0AECAAFE-2C50-4DE4-A82D-7C84B50B03D3}];2 ;License             ;Element ;Table   ;
+                                                  SourceTable=Table5053297;
+                                                  SourceTableView=SORTING(Field1)
+                                                                  ORDER(Ascending);
+                                                  DataType=Integer;
+                                                  MinOccurs=Zero;
+                                                  Import::OnBeforeInsertRecord=BEGIN
+                                                                                 "POS License Line"."POS License Code" :=  POSLicenseCode_G;
+                                                                               END;
+                                                                                }
+
+    { [{A054706E-FEF2-43B3-9803-90CE4ABD6E05}];3 ;Active              ;Attribute;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=POS License Line::Active }
+
+    { [{BF00C3EB-9221-4451-905E-BFA5C4AD6640}];3 ;Creation            ;Attribute;Text   ;
+                                                  DataType=Date;
+                                                  Import::OnAfterAssignVariable=VAR
+                                                                                  DateTime_L@1117300000 : DateTime;
+                                                                                BEGIN
+
+                                                                                  IF EVALUATE(DateTime_L, Creation, 9) THEN BEGIN // 9 = XML-Format
+                                                                                    "POS License Line".Creation := DT2DATE(DateTime_L);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{01447A44-A4E6-46CE-8C3C-A44CAEFCB4DB}];3 ;Key                 ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=POS License Line::Key }
+
+    { [{D327D8B6-3C44-477E-A04E-F3DD51DA4885}];3 ;Company             ;Attribute;Field  ;
+                                                  DataType=Text;
+                                                  SourceField=POS License Line::Company }
+
+    { [{B8DBA0A4-A5BB-4D37-8FB4-A6A689323FD8}];3 ;Pos                 ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=POS License Line::POS }
+
+    { [{15661B68-A0B2-4621-A8B9-E637B93CF24D}];3 ;Location            ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=POS License Line::Location }
+
+    { [{C0C163CB-83E0-4281-A9B9-976C32CB55CE}];3 ;Mode                ;Attribute;Field  ;
+                                                  DataType=Option;
+                                                  SourceField=POS License Line::Mode }
+
+    { [{F5E7AC92-D7DA-4027-B539-527E699738F8}];3 ;Expiration          ;Attribute;Text   ;
+                                                  Occurrence=Optional;
+                                                  Import::OnAfterAssignVariable=VAR
+                                                                                  DateTime_L@1117300000 : DateTime;
+                                                                                BEGIN
+                                                                                  IF EVALUATE(DateTime_L, Expiration, 9) THEN BEGIN // 9 = XML-Format
+                                                                                    "POS License Line".Expiration := DT2DATE(DateTime_L);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      POSLicenseCode_G@1117300000 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

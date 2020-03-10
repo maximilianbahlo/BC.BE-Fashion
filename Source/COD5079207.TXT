@@ -1,0 +1,754 @@
+﻿OBJECT Codeunit 5079207 E - Mail Document Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.03.19;
+    Time=09:37:42;
+    Version List=FN11.02,EMail,NAS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            SendEMailDocumentEntryNAS;
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE "###Posten schreiben###"@5079206();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,112,OnAfterInsertEvent)]
+    LOCAL PROCEDURE InsertEMailDocumentFromSalesInvHeader@5079214(VAR Rec@5079200 : Record 112;RunTrigger@5079201 : Boolean);
+    BEGIN
+      //Trigger
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CreateEMailDocumentEntry(DATABASE::"Sales Invoice Header",0,Rec."No.",FALSE);
+    END;
+
+    [EventSubscriber(Table,114,OnAfterInsertEvent)]
+    LOCAL PROCEDURE InsertEMailDocumentFromSalesCrMemoHeader@5079217(VAR Rec@5079200 : Record 114;RunTrigger@5079201 : Boolean);
+    BEGIN
+      //Trigger
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CreateEMailDocumentEntry(DATABASE::"Sales Cr.Memo Header",0,Rec."No.",FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateEMailDocumentEntry@5079209(SourceType_P@5079201 : Integer;SourceSubType_P@5079202 : Option;SourceNo_P@5079203 : Code[20];Manual_P@5079204 : Boolean) : Integer;
+    VAR
+      EMailDocumentEntry_LT@5079200 : Record 5079422;
+    BEGIN
+      //direkter Aufruf C 80 mit manual = false
+      IF SourceType_P = 0 THEN
+        EXIT;
+
+      IF SourceNo_P = '' THEN
+        EXIT;
+
+      //Prüfung ob E-Mail Versand notwendig
+      IF NOT Manual_P THEN BEGIN
+        IF NOT CheckSendEMailNecessary(SourceType_P,SourceSubType_P,SourceNo_P) THEN
+          EXIT;
+      END;
+
+      EMailDocumentEntry_LT.INIT;
+      EMailDocumentEntry_LT."Entry No." := 0;
+      EMailDocumentEntry_LT.INSERT(TRUE);
+
+      EMailDocumentEntry_LT."Source Type" := SourceType_P;
+      EMailDocumentEntry_LT."Source Subtype" := SourceSubType_P;
+      EMailDocumentEntry_LT."Source No." := SourceNo_P;
+      EMailDocumentEntry_LT."Created Entry Manual" := Manual_P;
+      EMailDocumentEntry_LT.MODIFY;
+
+      EXIT(EMailDocumentEntry_LT."Entry No.");
+    END;
+
+    PROCEDURE CreateAndSendEMailDocumentEntryFromDocument@5079227(SourceType_P@5079202 : Integer;SourceSubType_P@5079201 : Option;SourceNo_P@5079200 : Code[20]);
+    VAR
+      SalesInvoiceHeader_LT@5079203 : Record 112;
+      SalesCrMemoHeader_LT@5079204 : Record 114;
+      Text001_L@5079205 : TextConst 'DEU=Typ %1 nicht definiert.;ENU=Type %1 are not defined.';
+      Text002_L@5079207 : TextConst 'DEU=Für %1 %2 existiert bereits ein E-Mail Posten.\Dennoch Fortfahren?;ENU=For %1 %2 exists an E-Mail Entry.\Still Continue?';
+      Text003_L@5079206 : TextConst 'DEU=Abbruch durch Benutzer!;ENU=Canceled by User!';
+      EMailDocumentEntry_LT@5079209 : Record 5079422;
+      TableCaption_L@5079208 : Text;
+      EntryNo_L@5079210 : Integer;
+      Text004_L@5079211 : TextConst 'DEU=Wollen Sie für den Beleg %1 %2 eine E-Mail versenden?.\Fortfahren?;ENU=Do you want send E-Mail for Document  %1 %2?\Continue?';
+      Text005_L@5079212 : TextConst 'DEU=E - Mail wurde gesendet.;ENU=E - Mail was sent.';
+    BEGIN
+      //Aufruf aus Beleg (geb. Gutschrift / geb. Rechnung)
+      //Posten Erzeugen
+      //Posten vorhanden
+      //Posten sofort senden
+      CASE SourceType_P OF
+        DATABASE::"Sales Invoice Header":
+          BEGIN
+            SalesInvoiceHeader_LT.GET(SourceNo_P);
+            TableCaption_L := SalesInvoiceHeader_LT.TABLECAPTION;
+          END;
+
+        DATABASE::"Sales Cr.Memo Header":
+          BEGIN
+            SalesCrMemoHeader_LT.GET(SourceNo_P);
+            TableCaption_L := SalesCrMemoHeader_LT.TABLECAPTION;
+          END;
+        ELSE
+          ERROR(Text001_L,SourceType_P);
+      END;
+
+      IF NOT CONFIRM(Text004_L,TRUE,TableCaption_L,SourceNo_P) THEN
+        ERROR(Text003_L);
+
+      IF ExistsEMailDocumentEntry(SourceType_P,SourceSubType_P,SourceNo_P,EntryNo_L) THEN
+        IF NOT CONFIRM(Text002_L,TRUE,TableCaption_L,SourceNo_P)THEN
+          ERROR(Text003_L);
+
+      IF EntryNo_L = 0 THEN
+        EntryNo_L := CreateEMailDocumentEntry(SourceType_P,SourceSubType_P,SourceNo_P,TRUE);
+
+      //E - Mail sofort senden
+      EMailDocumentEntry_LT.GET(EntryNo_L);
+      SendEMailDocumentEntry(EMailDocumentEntry_LT,FALSE);
+
+      MESSAGE(Text005_L);
+    END;
+
+    LOCAL PROCEDURE ExistsEMailDocumentEntry@5079222(SourceType_P@5079202 : Integer;SourceSubType_P@5079201 : Option;SourceNo_P@5079200 : Code[20];VAR EntryNo_P@5079204 : Integer) : Boolean;
+    VAR
+      EMailDocumentEntry_LT@5079203 : Record 5079422;
+    BEGIN
+      //bei manuellen erzeugen des Posten (vom Beleg aus)
+      EMailDocumentEntry_LT.RESET;
+      EMailDocumentEntry_LT.SETCURRENTKEY("Source No.","Source Type","Source Subtype");
+      EMailDocumentEntry_LT.SETRANGE("Source Type",SourceType_P);
+      EMailDocumentEntry_LT.SETRANGE("Source Subtype",SourceSubType_P);
+      EMailDocumentEntry_LT.SETRANGE("Source No.",SourceNo_P);
+      EMailDocumentEntry_LT.SETRANGE("E-Mail Sent",FALSE);
+      EMailDocumentEntry_LT.SETRANGE("Reset E-Mail Send",FALSE);
+      IF EMailDocumentEntry_LT.FINDFIRST THEN BEGIN
+        EntryNo_P := EMailDocumentEntry_LT."Entry No.";
+        EXIT(TRUE);
+      END;
+
+      EntryNo_P := 0;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE "###Posten zurücksetzen####"@5079204();
+    BEGIN
+    END;
+
+    PROCEDURE ResetEMailDocumentEntryBatch@5079201(VAR EMailDocumentEntry_PT@5079201 : Record 5079422;AskConfirm_P@5079200 : Boolean);
+    VAR
+      Text001_L@5079202 : TextConst 'DEU=Filter muss mit gegeben werden.';
+      Text002_L@5079203 : TextConst 'DEU=Wollen Sie den Status zurücksetzen (Anzahl Datensätze:%1).\Fortfahren?;ENU=Do you want to Reset the Status (No. of Records: %1).\Continue?';
+      Text003_L@5079204 : TextConst 'DEU=Abbruch durch Benutzer!;ENU=Canceled by User!';
+    BEGIN
+      IF EMailDocumentEntry_PT.GETFILTERS = '' THEN
+        ERROR(Text001_L);
+
+      IF AskConfirm_P THEN BEGIN
+        IF NOT CONFIRM(Text002_L,TRUE,EMailDocumentEntry_PT.COUNT) THEN
+          ERROR(Text003_L);
+      END;
+
+      EMailDocumentEntry_PT.FINDSET(TRUE,FALSE);
+      REPEAT
+        EMailDocumentEntry_PT.TESTFIELD("E-Mail Sent",FALSE);
+        ResetEMailDocumentEntry(EMailDocumentEntry_PT);
+      UNTIL EMailDocumentEntry_PT.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE ResetEMailDocumentEntry@5079200(VAR EMailDocumentEntry_PT@5079200 : Record 5079422);
+    BEGIN
+      EMailDocumentEntry_PT.TESTFIELD("Entry No.");
+      EMailDocumentEntry_PT.VALIDATE("Reset E-Mail Send",NOT EMailDocumentEntry_PT."Reset E-Mail Send");
+      EMailDocumentEntry_PT.MODIFY;
+    END;
+
+    PROCEDURE "###Posten Senden####"@5079212();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SendEMailDocumentEntryNAS@5079210();
+    VAR
+      EMailDocumentEntry_LT@5079200 : Record 5079422;
+      EMailDocumentEntryMOD_LT@5079201 : Record 5079422;
+    BEGIN
+      EMailDocumentEntry_LT.RESET;
+      EMailDocumentEntry_LT.SETCURRENTKEY("E-Mail Sent","Reset E-Mail Send","Error E-Mail Send");
+      EMailDocumentEntry_LT.SETRANGE("E-Mail Sent",FALSE);
+      EMailDocumentEntry_LT.SETRANGE("Reset E-Mail Send",FALSE);
+      EMailDocumentEntry_LT.SETRANGE("Error E-Mail Send",FALSE);
+      IF EMailDocumentEntry_LT.ISEMPTY THEN
+        EXIT;
+
+      EMailDocumentEntry_LT.FINDSET(TRUE,TRUE);
+      REPEAT
+        EMailDocumentEntryMOD_LT.GET(EMailDocumentEntry_LT."Entry No.");// Fashion beterna SFI 06.07.18 EMailDocumentEntryMOD_LT statt EMailDocumentEntry_LT darauffolgend
+        SendEMailDocumentEntry(EMailDocumentEntryMOD_LT,TRUE);
+      UNTIL EMailDocumentEntry_LT.NEXT = 0;
+    END;
+
+    PROCEDURE SendEMailDocumentEntryBatch@5079215(VAR EMailDocumentEntry_PT@5079200 : Record 5079422;AskConfirm_P@5079202 : Boolean);
+    VAR
+      Text001_L@5079201 : TextConst 'DEU=Funktion wurde falsch aufgerufen.';
+      Text002_L@5079204 : TextConst 'DEU=Wollen Sie die Mails versenden (Anzahl Datensätze:%1)?\Fortfahren?;ENU=Do you want the E-Mails (No. of Records: %1)?\Continue?';
+      Text003_L@5079203 : TextConst 'DEU=Abbruch durch Benutzer!;ENU=Canceled by User!';
+    BEGIN
+      //Gefiltert von Page
+      IF EMailDocumentEntry_PT.GETFILTERS = '' THEN
+        ERROR(Text001_L);
+
+      IF AskConfirm_P THEN BEGIN
+        IF NOT CONFIRM(Text002_L,TRUE,EMailDocumentEntry_PT.COUNT) THEN
+          ERROR(Text003_L);
+      END;
+
+      EMailDocumentEntry_PT.FINDSET(TRUE,TRUE);
+      REPEAT
+        SendEMailDocumentEntry(EMailDocumentEntry_PT,TRUE);
+      UNTIL EMailDocumentEntry_PT.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SendEMailDocumentEntry@5079213(VAR EMailDocumentEntry_PT@5079201 : Record 5079422;CallFromNAS_P@5079200 : Boolean);
+    VAR
+      ExtendedTextLine_LT@5079203 : Record 280;
+      DocumentMailing_LC@5079202 : Codeunit 5079424;
+      DocTypeCaption_L@5079208 : Text;
+      SendToAddress_L@5079207 : Text;
+      SendToName_L@5079206 : Text;
+      ServerAttachmentFilePath_L@5079205 : Text;
+    BEGIN
+      EMailDocumentEntry_PT.TESTFIELD("E-Mail Sent",FALSE);
+      EMailDocumentEntry_PT.TESTFIELD("Reset E-Mail Send",FALSE);
+
+      IF CheckBeforSendEMailDocumentEntry(EMailDocumentEntry_PT,CallFromNAS_P,
+                                          DocTypeCaption_L,
+                                          SendToAddress_L,
+                                          SendToName_L,
+                                          ServerAttachmentFilePath_L,
+                                          ExtendedTextLine_LT
+                                          )
+      THEN BEGIN
+        CLEAR(DocumentMailing_LC);
+        DocumentMailing_LC.SendAttachmentWithBodyWithExtendedText_FN(EMailDocumentEntry_PT."Source No.",
+                                                                     DocTypeCaption_L,
+                                                                     SendToAddress_L,
+                                                                     SendToName_L,
+                                                                     ServerAttachmentFilePath_L,
+                                                                     ExtendedTextLine_LT
+                                                                     );
+        EMailDocumentEntry_PT.VALIDATE("Error E-Mail Send",FALSE);
+        EMailDocumentEntry_PT.VALIDATE("E-Mail Sent",TRUE);
+        EMailDocumentEntry_PT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE "###Posten prüfen###"@5079208();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckBeforSendEMailDocumentEntry@5079243(VAR EMailDocumentEntry_PT@5079200 : Record 5079422;CallFromNAS_P@5079201 : Boolean;VAR DocTypeCaption_P@5079212 : Text;VAR SendToAddress_P@5079213 : Text;VAR SendToName_P@5079214 : Text;VAR ServerAttachmentFilePath_P@5079215 : Text;VAR ExtendedTextLine_PT@5079209 : Record 280) : Boolean;
+    VAR
+      Check_L@5079202 : Boolean;
+      Text001_L@5079203 : TextConst 'DEU=Typ %1 nicht definiert.';
+    BEGIN
+      CASE EMailDocumentEntry_PT."Source Type" OF
+        //Geb. Rechnung
+        DATABASE :: "Sales Invoice Header": Check_L := CheckSetupPostedInvoice(EMailDocumentEntry_PT,CallFromNAS_P,
+                                                                               DocTypeCaption_P,
+                                                                               SendToAddress_P,
+                                                                               SendToName_P,
+                                                                               ServerAttachmentFilePath_P,
+                                                                               ExtendedTextLine_PT
+                                                                               );
+
+        //Geb. Gutschrift
+        DATABASE :: "Sales Cr.Memo Header": Check_L := CheckSetupPostedCreditMemo(EMailDocumentEntry_PT,CallFromNAS_P,
+                                                                                  DocTypeCaption_P,
+                                                                                  SendToAddress_P,
+                                                                                  SendToName_P,
+                                                                                  ServerAttachmentFilePath_P,
+                                                                                  ExtendedTextLine_PT
+                                                                                  );
+
+       ELSE
+        ERROR(Text001_L,EMailDocumentEntry_PT."Source Type");
+      END;
+      EXIT(Check_L);
+    END;
+
+    LOCAL PROCEDURE CheckSetupPostedInvoice@5079230(VAR EMailDocumentEntry_PT@5079200 : Record 5079422;CallFromNAS_P@5079201 : Boolean;VAR DocTypeCaption_P@5079212 : Text;VAR SendToAddress_P@5079213 : Text;VAR SendToName_P@5079214 : Text;VAR ServerAttachmentFilePath_P@5079215 : Text;VAR ExtendedTextLine_PT@5079209 : Record 280) : Boolean;
+    VAR
+      SalesInvoiceHeader_LT@5079204 : Record 112;
+      FashionSetup_LT@5079208 : Record 5079200;
+      Text001_L@5079207 : TextConst 'DEU=E-Mail Adresse nicht vorhanden.;ENU=E-Mail Address is empty.';
+      Text002_L@5079206 : TextConst 'DEU=E-Mail Adresse ist nicht valide.;ENU=E-Mail Address is not valid.';
+      Text003_L@5079205 : TextConst 'DEU=Kein Dateipfad gefunden.;ENU=Did not found an File Path.';
+      ReportID_L@5079210 : Integer;
+      StandardTextCode_L@5079211 : Code[20];
+      Language_L@5079202 : Code[10];
+      Text004_L@5079203 : TextConst 'DEU="Rechnung: ";ENU="Invoice: "';
+    BEGIN
+      CLEAR(SendToAddress_P);
+      CLEAR(ServerAttachmentFilePath_P);
+      CLEAR(ExtendedTextLine_PT);
+      CLEAR(DocTypeCaption_P);
+      CLEAR(SendToName_P);
+
+      FashionSetup_LT.GET;
+
+      SalesInvoiceHeader_LT.GET(EMailDocumentEntry_PT."Source No.");
+      SalesInvoiceHeader_LT.SETRECFILTER;
+
+      SendToAddress_P     := GetToAddress(18,SalesInvoiceHeader_LT."Bill-to Customer No.");
+      DocTypeCaption_P    := Text004_L;
+      SendToName_P        := SalesInvoiceHeader_LT."Bill-to Name";
+      ReportID_L          := REPORT :: "Sales - Invoice FN";
+      StandardTextCode_L  := FashionSetup_LT."Standard Text E-Mail SalesInv.";
+      Language_L          := SalesInvoiceHeader_LT."Language Code";
+
+      //E-Mail vorhanden
+      IF SendToAddress_P = '' THEN BEGIN
+        EMailDocumentEntry_PT."Error E-Mail Send" := TRUE;
+        EMailDocumentEntry_PT.MODIFY;
+        IF NOT CallFromNAS_P THEN
+          ERROR(Text001_L);
+        EXIT(FALSE);
+      END;
+
+      //E-Mail Valide
+      IF NOT CheckValidEmailAddresses(SendToAddress_P) THEN BEGIN
+        EMailDocumentEntry_PT."Error E-Mail Send" := TRUE;
+        EMailDocumentEntry_PT.MODIFY;
+        IF NOT CallFromNAS_P THEN
+          ERROR(Text002_L);
+        EXIT(FALSE);
+      END;
+
+      //Pfad holen (aus Einrichtung oder TMP)
+      ServerAttachmentFilePath_P :=  GetFilePath(ReportID_L,SalesInvoiceHeader_LT."No.");
+      IF ServerAttachmentFilePath_P = '' THEN BEGIN
+        EMailDocumentEntry_PT."Error E-Mail Send" := TRUE;
+        EMailDocumentEntry_PT.MODIFY;
+        IF NOT CallFromNAS_P THEN
+          ERROR(Text003_L);
+        EXIT(FALSE);
+      END;
+
+      IF NOT REPORT.SAVEASPDF(ReportID_L,ServerAttachmentFilePath_P,SalesInvoiceHeader_LT) THEN BEGIN
+        IF NOT CallFromNAS_P THEN
+          ERROR(ServerAttachmentFilePath_P);
+        EXIT(FALSE);
+      END;
+
+      //Textkonserve filtern
+      IF StandardTextCode_L <> '' THEN
+        SetFilterExtendedTextLines(ExtendedTextLine_PT,StandardTextCode_L,Language_L);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckSetupPostedCreditMemo@5079235(VAR EMailDocumentEntry_PT@5079200 : Record 5079422;CallFromNAS_P@5079201 : Boolean;VAR DocTypeCaption_P@5079212 : Text;VAR SendToAddress_P@5079213 : Text;VAR SendToName_P@5079214 : Text;VAR ServerAttachmentFilePath_P@5079215 : Text;VAR ExtendedTextLine_PT@5079209 : Record 280) : Boolean;
+    VAR
+      SalesCrMemoHeader_LT@5079204 : Record 114;
+      FashionSetup_LT@5079208 : Record 5079200;
+      Text001_L@5079207 : TextConst 'DEU=E-Mail Adresse nicht vorhanden.;ENU=E-Mail Address is empty.';
+      Text002_L@5079206 : TextConst 'DEU=E-Mail Adresse ist nicht valide.;ENU=E-Mail Address is not valid.';
+      Text003_L@5079205 : TextConst 'DEU=Kein Dateipfad gefunden.;ENU=Did not found an File Path.';
+      ReportID_L@5079210 : Integer;
+      StandardTextCode_L@5079211 : Code[20];
+      Language_L@5079202 : Code[10];
+      Text004_L@5079203 : TextConst 'DEU="Gutschrift: ";ENU="Cr.Memo: "';
+    BEGIN
+      CLEAR(SendToAddress_P);
+      CLEAR(ServerAttachmentFilePath_P);
+      CLEAR(ExtendedTextLine_PT);
+      CLEAR(DocTypeCaption_P);
+      CLEAR(SendToName_P);
+
+      FashionSetup_LT.GET;
+
+      SalesCrMemoHeader_LT.GET(EMailDocumentEntry_PT."Source No.");
+      SalesCrMemoHeader_LT.SETRECFILTER;
+
+      SendToAddress_P     := GetToAddress(18,SalesCrMemoHeader_LT."Bill-to Customer No.");
+      DocTypeCaption_P    := Text004_L;
+      SendToName_P        := SalesCrMemoHeader_LT."Bill-to Name";
+      ReportID_L          := REPORT :: "Sales - Credit Memo FN";
+      StandardTextCode_L  := FashionSetup_LT."Standard Text E-Mail SalesCrMe";
+      Language_L          := SalesCrMemoHeader_LT."Language Code";
+
+      //E-Mail vorhanden
+      IF SendToAddress_P = '' THEN BEGIN
+        EMailDocumentEntry_PT."Error E-Mail Send" := TRUE;
+        EMailDocumentEntry_PT.MODIFY;
+        IF NOT CallFromNAS_P THEN
+          ERROR(Text001_L);
+        EXIT(FALSE);
+      END;
+
+      //E-Mail Valide
+      IF NOT CheckValidEmailAddresses(SendToAddress_P) THEN BEGIN
+        EMailDocumentEntry_PT."Error E-Mail Send" := TRUE;
+        EMailDocumentEntry_PT.MODIFY;
+        IF NOT CallFromNAS_P THEN
+          ERROR(Text002_L);
+        EXIT(FALSE);
+      END;
+
+      //Pfad holen (aus Einrichtung oder TMP)
+      ServerAttachmentFilePath_P :=  GetFilePath(ReportID_L,SalesCrMemoHeader_LT."No.");
+      IF ServerAttachmentFilePath_P = '' THEN BEGIN
+        EMailDocumentEntry_PT."Error E-Mail Send" := TRUE;
+        EMailDocumentEntry_PT.MODIFY;
+        IF NOT CallFromNAS_P THEN
+          ERROR(Text003_L);
+        EXIT(FALSE);
+      END;
+
+      IF NOT REPORT.SAVEASPDF(ReportID_L,ServerAttachmentFilePath_P,SalesCrMemoHeader_LT) THEN BEGIN
+        IF NOT CallFromNAS_P THEN
+          ERROR(ServerAttachmentFilePath_P);
+        EXIT(FALSE);
+      END;
+
+      //Textkonserve filtern
+      IF StandardTextCode_L <> '' THEN
+        SetFilterExtendedTextLines(ExtendedTextLine_PT,StandardTextCode_L,Language_L);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckSendEMailNecessary@5079207(SourceType_P@5079202 : Integer;SourceSubType_P@5079201 : Option;SourceNo_P@5079200 : Code[20]) : Boolean;
+    VAR
+      SalesInvoiceHeader_LT@5079203 : Record 112;
+      SalesCrMemoHeader_LT@5079204 : Record 114;
+      Customer_LT@5079205 : Record 18;
+    BEGIN
+      //Prüfung ob e-Mail versand notwendig -->Stammdatentabelle am Kunden muss noch hinterlegt werden
+      //Aktuell nur Customer
+      CASE SourceType_P OF
+        DATABASE::"Sales Invoice Header":
+          BEGIN
+            SalesInvoiceHeader_LT.GET(SourceNo_P);
+            Customer_LT.GET(SalesInvoiceHeader_LT."Bill-to Customer No.");
+            IF NOT SendEMailToCustomer(Customer_LT,0) THEN
+              EXIT(FALSE);
+            EXIT(TRUE);
+          END;
+
+        DATABASE::"Sales Cr.Memo Header":
+          BEGIN
+            SalesCrMemoHeader_LT.GET(SourceNo_P);
+            Customer_LT.GET(SalesCrMemoHeader_LT."Bill-to Customer No.");
+            IF NOT SendEMailToCustomer(Customer_LT,1) THEN
+              EXIT(FALSE);
+            EXIT(TRUE);
+          END;
+        ELSE
+          EXIT(FALSE);
+      END;
+
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE SendEMailToCustomer@5079205(Customer_PT@5079200 : Record 18;Type_P@5079202 : 'Invoice,Cr.Memo') : Boolean;
+    VAR
+      TypeofSendDocument_LT@5079201 : Record 5079430;
+    BEGIN
+      CASE Type_P OF
+        Type_P :: Invoice:
+          BEGIN
+            IF Customer_PT."Type of Send Invoice" = '' THEN
+              EXIT(FALSE);
+
+            IF NOT TypeofSendDocument_LT.GET(Customer_PT."Type of Send Invoice") THEN
+              EXIT(FALSE);
+
+          END;
+
+        Type_P :: "Cr.Memo":
+          BEGIN
+            IF Customer_PT."Type of Send Cr.Memo" = '' THEN
+              EXIT(FALSE);
+
+            IF NOT TypeofSendDocument_LT.GET(Customer_PT."Type of Send Cr.Memo") THEN
+              EXIT(FALSE);
+          END;
+      END;
+
+      IF NOT TypeofSendDocument_LT."E-Mail" THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE "###diverses###"@5079202();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetToAddress@5079203(SourceType_P@5079200 : Integer;SourceNo_P@5079201 : Code[20]) : Text;
+    VAR
+      FashionSetup_LT@5079202 : Record 5079200;
+      Customer_LT@5079203 : Record 18;
+    BEGIN
+      FashionSetup_LT.GET;
+      IF FashionSetup_LT."Test Database" THEN BEGIN
+        EXIT(FashionSetup_LT."Test E-Mail Address");
+      END;
+
+      CASE SourceType_P OF
+        DATABASE::Customer:
+          BEGIN
+            Customer_LT.GET(SourceNo_P);
+            EXIT(Customer_LT."E-Mail");
+          END;
+      END;
+
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE CheckValidEmailAddresses@8(Recipients@1000 : Text) : Boolean;
+    VAR
+      TmpRecipients@1002 : Text;
+    BEGIN
+      TmpRecipients := Recipients;
+      WHILE STRPOS(TmpRecipients,';') > 1 DO BEGIN
+        IF NOT CheckValidEmailAddress(COPYSTR(TmpRecipients,1,STRPOS(TmpRecipients,';') - 1)) THEN
+          EXIT(FALSE);
+        TmpRecipients := COPYSTR(TmpRecipients,STRPOS(TmpRecipients,';') + 1);
+      END;
+      IF NOT CheckValidEmailAddress(TmpRecipients) THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckValidEmailAddress@12(EmailAddress@1000 : Text) : Boolean;
+    VAR
+      i@1001 : Integer;
+      NoOfAtSigns@1002 : Integer;
+    BEGIN
+      IF (EmailAddress[1] = '@') OR (EmailAddress[STRLEN(EmailAddress)] = '@') THEN
+        EXIT(FALSE);
+
+      FOR i := 1 TO STRLEN(EmailAddress) DO BEGIN
+        IF EmailAddress[i] = '@' THEN
+          NoOfAtSigns := NoOfAtSigns + 1
+        ELSE
+          IF EmailAddress[i] = ' ' THEN
+            EXIT(FALSE);
+      END;
+
+      IF NoOfAtSigns <> 1 THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetFilePath@5079229(ReportID_P@5079200 : Integer;DocumentNo_P@5079205 : Code[20]) : Text;
+    VAR
+      ReportPDFPathStorage_LT@5079203 : Record 5079421;
+      FileManagement_LC@5079202 : Codeunit 419;
+      ServerAttachmentFilePath_L@5079201 : Text;
+      FileName_L@5079204 : Text;
+      Text001_L@5079206 : TextConst 'DEU=%1.pdf';
+    BEGIN
+      CLEAR(ServerAttachmentFilePath_L);
+      IF ReportPDFPathStorage_LT.GET(ReportID_P) AND (ReportPDFPathStorage_LT."Storage Mask" <> '')
+      THEN BEGIN
+        CreateSourcePath(ReportPDFPathStorage_LT."Storage Mask");
+
+        IF ReportPDFPathStorage_LT."Filename Mask" <> '' THEN BEGIN
+          FileName_L := STRSUBSTNO(ReportPDFPathStorage_LT."Filename Mask",DocumentNo_P);
+        END;
+
+        IF FileName_L = '' THEN BEGIN
+          FileName_L := STRSUBSTNO(Text001_L,DocumentNo_P);
+        END;
+
+        ServerAttachmentFilePath_L := ReportPDFPathStorage_LT."Storage Mask" + FileName_L;
+      END;
+
+      //Wenn keine Eirichtung vorhanden, dannn tmp erstellen
+      IF ServerAttachmentFilePath_L = '' THEN
+        ServerAttachmentFilePath_L := FileManagement_LC.ServerTempFileName('pdf');
+      EXIT(ServerAttachmentFilePath_L);
+    END;
+
+    LOCAL PROCEDURE CreateSourcePath@1119402005(Path_P@1119402000 : Text);
+    VAR
+      DotNetFunctions_LC@1117300000 : Codeunit 5232533;
+      StoragePointer_L@5079201 : Text;
+    BEGIN
+      //Errichte gewünschten Pfad
+      IF COPYSTR(Path_P,STRLEN(Path_P),1) = '\' THEN
+        Path_P := COPYSTR(Path_P,1,STRLEN(Path_P) - 1);
+      IF NOT DotNetFunctions_LC.DirectoryExistsServer(Path_P) THEN
+        DotNetFunctions_LC.CreateDirectoryServer(Path_P);
+    END;
+
+    PROCEDURE SetFilterExtendedTextLines@72312(VAR ExtendedTextLine_PT@72300 : Record 280;ExtTextNo_P@72302 : Code[20];LanguageCode_P@72301 : Code[20]);
+    BEGIN
+      ExtendedTextLine_PT.RESET;
+      ExtendedTextLine_PT.SETRANGE("Table Name",ExtendedTextLine_PT."Table Name"::"Standard Text");
+      ExtendedTextLine_PT.SETRANGE("No.",ExtTextNo_P);
+      ExtendedTextLine_PT.SETRANGE("Language Code",GetLanguageForTextCodes(LanguageCode_P));
+      IF ExtendedTextLine_PT.ISEMPTY THEN BEGIN
+        ExtendedTextLine_PT.SETRANGE("Language Code",'');
+      END;
+    END;
+
+    PROCEDURE GetLanguageForTextCodes@66010(Language_P@66000 : Code[10]) : Code[10];
+    BEGIN
+      IF Language_P = '' THEN
+        EXIT('DEU');
+
+      EXIT(Language_P);
+    END;
+
+    LOCAL PROCEDURE "###Trigger Drucken RG/GS####"@5079216();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,112,OnAfterInsertEvent)]
+    LOCAL PROCEDURE SetToPrintOnSalesInvoiceHeader@5079211(VAR Rec@5079200 : Record 112;RunTrigger@5079201 : Boolean);
+    VAR
+      Customer@5079202 : Record 18;
+    BEGIN
+      //Trigger
+      Rec."To Print" := CheckToPrintDocument(Rec."Bill-to Customer No.",0);
+      Rec.MODIFY;
+    END;
+
+    [EventSubscriber(Table,114,OnAfterInsertEvent)]
+    LOCAL PROCEDURE SetToPrintOnSalesCrMemoHeader@5079232(VAR Rec@5079200 : Record 114;RunTrigger@5079201 : Boolean);
+    VAR
+      Customer@5079202 : Record 18;
+    BEGIN
+      //Trigger
+      Rec."To Print" := CheckToPrintDocument(Rec."Bill-to Customer No.",1);
+      Rec.MODIFY;
+    END;
+
+    PROCEDURE CheckToPrintDocument@5079218(CustomerNo_P@5079200 : Code[20];Type_P@5079203 : 'Invoice,Cr.Memo') : Boolean;
+    VAR
+      TypeofSendDocument_LT@5079201 : Record 5079430;
+      Customer_LT@5079202 : Record 18;
+    BEGIN
+      IF NOT Customer_LT.GET(CustomerNo_P) THEN
+        EXIT(FALSE);
+
+      CASE Type_P OF
+        Type_P :: Invoice:
+          BEGIN
+            IF Customer_LT."Type of Send Invoice" = '' THEN
+              EXIT(TRUE); //wenn nichts drin steht, dann immer Drucken!!!s
+
+            IF NOT TypeofSendDocument_LT.GET(Customer_LT."Type of Send Invoice") THEN
+              EXIT(FALSE);
+          END;
+
+        Type_P :: "Cr.Memo":
+          BEGIN
+            IF Customer_LT."Type of Send Cr.Memo" = '' THEN
+              EXIT(TRUE); //wenn nichts drin steht, dann immer Drucken!!!s
+
+            IF NOT TypeofSendDocument_LT.GET(Customer_LT."Type of Send Cr.Memo") THEN
+              EXIT(FALSE);
+          END;
+      END;
+
+      IF NOT TypeofSendDocument_LT.Letter THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckDocumentInPackage@5079219(CustomerNo_P@5079200 : Code[20];Type_P@5079203 : 'Invoice,Cr.Memo') : Boolean;
+    VAR
+      TypeofSendDocument_LT@5079201 : Record 5079430;
+      Customer_LT@5079202 : Record 18;
+    BEGIN
+      IF NOT Customer_LT.GET(CustomerNo_P) THEN
+        EXIT(FALSE);
+
+      CASE Type_P OF
+        Type_P :: Invoice:
+          BEGIN
+            IF Customer_LT."Type of Send Invoice" = '' THEN
+              EXIT(FALSE);
+
+            IF NOT TypeofSendDocument_LT.GET(Customer_LT."Type of Send Invoice") THEN
+              EXIT(FALSE);
+          END;
+
+        Type_P :: "Cr.Memo":
+          BEGIN
+            IF Customer_LT."Type of Send Cr.Memo" = '' THEN
+              EXIT(FALSE);
+
+            IF NOT TypeofSendDocument_LT.GET(Customer_LT."Type of Send Cr.Memo") THEN
+              EXIT(FALSE);
+          END;
+      END;
+
+      IF NOT TypeofSendDocument_LT."In Package" THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CheckDocumentWithEDI@5079221(CustomerNo_P@5079200 : Code[20];Type_P@5079203 : 'Invoice,Cr.Memo') : Boolean;
+    VAR
+      TypeofSendDocument_LT@5079201 : Record 5079430;
+      Customer_LT@5079202 : Record 18;
+    BEGIN
+      IF NOT Customer_LT.GET(CustomerNo_P) THEN
+        EXIT(FALSE);
+
+      CASE Type_P OF
+        Type_P :: Invoice:
+          BEGIN
+            IF Customer_LT."Type of Send Invoice" = '' THEN
+              EXIT(FALSE); //wenn nichts drin steht, dann immer Drucken!!!s
+
+            IF NOT TypeofSendDocument_LT.GET(Customer_LT."Type of Send Invoice") THEN
+              EXIT(FALSE);
+          END;
+
+        Type_P :: "Cr.Memo":
+          BEGIN
+            IF Customer_LT."Type of Send Cr.Memo" = '' THEN
+              EXIT(FALSE);
+
+            IF NOT TypeofSendDocument_LT.GET(Customer_LT."Type of Send Cr.Memo") THEN
+              EXIT(FALSE);
+          END;
+      END;
+
+      IF NOT TypeofSendDocument_LT.EDI THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      beterna SFI 06.07.18 Sortierung NAS, neue Variable MODIFY
+      beterna CLI 05.03.19 Code-Isolierung: Variable DocumentMailing_LC in Fkt. "SendEMailDocumentEntry" angepasst (COD260 -> COD5079424)
+    }
+    END.
+  }
+}
+

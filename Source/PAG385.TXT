@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN8.02;
   }
   PROPERTIES
   {
@@ -13,7 +13,7 @@
     ApplicationArea=#Basic,#Suite;
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=Worksheet;
+    PageType=List;
     UsageCategory=Tasks;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
@@ -105,6 +105,9 @@
     END;
 
     BEGIN
+    {
+      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
+    }
     END.
   }
 }

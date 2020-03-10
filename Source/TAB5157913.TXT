@@ -150,7 +150,7 @@
                  END;
                END;
 
-               PaymentCommentLine.SETRANGE("Table Name",PaymentCommentLine."Table Name"::"0");
+               PaymentCommentLine.SETRANGE("Table Name",PaymentCommentLine."Table Name"::"Bank Account Mandat");
                PaymentCommentLine.SETRANGE("No.","Mandate ID");
                PaymentCommentLine.DELETEALL;
 
@@ -342,8 +342,8 @@
                                                               ENU=Single Payment];
                                                    Description=SP }
     { 26  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist(Table5157918 WHERE (Field1=CONST(0),
-                                                                                         Field2=FIELD(Mandate ID)));
+                                                   CalcFormula=Exist("OPP Payment Comment Line" WHERE (Table Name=CONST(Bank Account Mandat),
+                                                                                                       No.=FIELD(Mandate ID)));
                                                    CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment];
                                                    Editable=No }

@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5407753 T_5772_RegisteredWhseActHdr_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.04.19;
+    Time=12:02:15;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5772,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE OnBeforeInsertEvent_FN@5079200(VAR Rec@5079200 : Record 5772;RunTrigger@5079201 : Boolean);
+    VAR
+      RegWhseActHdrFunctions_LC@5079202 : Codeunit 5079441;
+    BEGIN
+      RegWhseActHdrFunctions_LC.OnBeforeInsertEvent_FN(Rec);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 26.04.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7307 ausgelagert
+    }
+    END.
+  }
+}
+

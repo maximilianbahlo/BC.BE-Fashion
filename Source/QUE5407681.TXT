@@ -1,0 +1,113 @@
+﻿OBJECT Query 5407681 AdviceHeader with Outst. Qty.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,MDE;
+  }
+  PROPERTIES
+  {
+    OrderBy=Location_Code=Ascending,
+            Expected_Receipt_Date=Ascending,
+            Buy_from_Vendor_No=Ascending;
+  }
+  ELEMENTS
+  {
+    { 5079200; ;DataItem;                    ;
+               DataItemTable=Table5079407;
+               DataItemTableFilter=Outstanding Quantity=FILTER(>0) }
+
+    { 5079228;1;Filter  ;Target_Location_Code_Filter;
+               DataSource=Target Location Code }
+
+    { 5079213;1;Filter  ;Expected_Receipt_Date_Filter;
+               DataSource=Expected Receipt Date }
+
+    { 5079205;1;Column  ;                    ;
+               DataSource=Document No. }
+
+    { 5079206;1;Column  ;                    ;
+               DataSource=Expected Receipt Date }
+
+    { 5079204;1;Column  ;                    ;
+               DataSource=Location Code }
+
+    { 5079227;1;Column  ;                    ;
+               DataSource=Target Location Code }
+
+    { 5079207;1;Column  ;                    ;
+               DataSource=Outstanding Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079208;1;DataItem;                    ;
+               DataItemTable=Table5079418;
+               DataItemLink=No.=Advice_Line."Document No." }
+
+    { 5079212;2;Filter  ;Buy_from_Vendor_No_Filter;
+               DataSource=Buy-from Vendor No. }
+
+    { 5079216;2;Column  ;                    ;
+               DataSource=Buy-from Vendor No. }
+
+    { 5079226;2;Column  ;                    ;
+               DataSource=Buy-from Vendor Name }
+
+    { 5079215;2;Column  ;                    ;
+               DataSource=Purchaser Code }
+
+    { 5079210;2;Column  ;                    ;
+               DataSource=Transport Method }
+
+    { 5079211;2;Column  ;                    ;
+               DataSource=Order Type (variable) }
+
+    { 5079203;2;Column  ;                    ;
+               DataSource=Transport Reference }
+
+    { 5079201;2;Column  ;                    ;
+               DataSource=Est. Time of Departure ETD }
+
+    { 5079209;2;Column  ;                    ;
+               DataSource=Port of Departure }
+
+    { 5079214;2;Column  ;                    ;
+               DataSource=Port of Arrival }
+
+    { 5079217;2;Column  ;                    ;
+               DataSource=Estimated Time of Arrival ETA }
+
+    { 5079218;2;Column  ;                    ;
+               DataSource=Bill of Lading No. }
+
+    { 5079219;2;Column  ;                    ;
+               DataSource=Container No. }
+
+    { 5079220;2;Column  ;                    ;
+               DataSource=No. of Boxes }
+
+    { 5079221;2;Column  ;                    ;
+               DataSource=Type of shipment }
+
+    { 5079222;2;Column  ;                    ;
+               DataSource=Unit Volume }
+
+    { 5079223;2;Column  ;                    ;
+               DataSource=Weight }
+
+    { 5079224;2;Column  ;                    ;
+               DataSource=Customs Registration No. }
+
+    { 5079225;2;Column  ;                    ;
+               DataSource=Container Type }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

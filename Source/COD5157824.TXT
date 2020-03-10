@@ -1805,7 +1805,7 @@
       GenJnlTemplate.GET(GenJnlBatch."Journal Template Name");
       IF GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Extended THEN BEGIN
         Handled := TRUE;
-        IF PAGE.RUNMODAL(PAGE::Page5157824,GenJnlBatch) = ACTION::LookupOK THEN BEGIN
+        IF PAGE.RUNMODAL(PAGE::"OPP Ext. Gen. Journal Batches",GenJnlBatch) = ACTION::LookupOK THEN BEGIN
           CurrentJnlBatchName := GenJnlBatch.Name;
           GenJnlMgt.SetName(CurrentJnlBatchName,GenJnlLine);
         END;

@@ -1,0 +1,60 @@
+﻿OBJECT Table 5079204 Order Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Auftragsart;
+               ENU=Order Type];
+    LookupPageID=Page5079370;
+    DrillDownPageID=Page5079370;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf;
+                                                                    ENU=Purchase,Sale];
+                                                   OptionString=Purchase,Sale }
+    { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Check Availability  ;Boolean       ;CaptionML=[DEU=Prüfe Verfügbarkeit;
+                                                              ENU=Check Availability] }
+    { 5   ;   ;Check Season Colours;Boolean       ;OnValidate=VAR
+                                                                FashionSetup_LT@5079200 : Record 5079200;
+                                                              BEGIN
+                                                                FashionSetup_LT.GET;
+                                                                IF "Check Season Colours" THEN
+                                                                  FashionSetup_LT.TESTFIELD("Use Colour Seasons");
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Prüfe Saisonfarben;
+                                                              ENU=Check Season Colours];
+                                                   Description=Fashion beterna SFI 09.07.18 }
+  }
+  KEYS
+  {
+    {    ;Type,Code                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna SFI 09.07.18 Feld 5 "Check Season Colours" hinzugefügt
+    }
+    END.
+  }
+}
+

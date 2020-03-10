@@ -1,0 +1,667 @@
+﻿OBJECT Codeunit 5079443 Item Jnl.-Post Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.05.19;
+    Time=10:54:42;
+    Version List=FN12.00,EDI,KONSI;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SalesBonus_LT@5079201 : Record 5079347;
+      LastNo_L@5079200 : Integer;
+
+    PROCEDURE FillFNFieldsInInsertCapValueEntry@5079200(VAR ValueEntry_PT@5079201 : Record 5802;ItemJnlLine_PT@5079200 : Record 83);
+    BEGIN
+      // beterna SKe 30.04.2019
+      // FN-Felder füllen in InsertCapValueEntry().
+      WITH ItemJnlLine_PT DO BEGIN
+        ValueEntry_PT."Location Code" := "Location Code";
+        IF "Entry Type" = "Entry Type"::Sale THEN BEGIN
+          ValueEntry_PT."Sale Time" := "Sale Time";
+          ValueEntry_PT."Cash Register No." := "Cash Register No.";
+        END;
+        IF ("Entry Type" = "Entry Type"::Transfer) THEN
+          IF (ValueEntry_PT."Location Code" <> "New Location Code") THEN
+            ValueEntry_PT."Equation Location Code" := "New Location Code"
+          ELSE
+            ValueEntry_PT."Equation Location Code" := "Location Code";
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInApplyItemLedgEntry@5079201(VAR ItemLedgerEntry_PT@5079201 : Record 32;VAR OldItemLedgerEntry_PT@5079200 : Record 32);
+    BEGIN
+      // beterna SKe 02.05.2019
+      // FN-Felder füllen in FillFNFieldsOnApplyItemLedgEntry().
+      IF NOT ItemLedgerEntry_PT.Positive THEN BEGIN
+        ItemLedgerEntry_PT."Source Purchaser Code" := OldItemLedgerEntry_PT."Source Purchaser Code";
+        ItemLedgerEntry_PT."Source Purchase Date" := OldItemLedgerEntry_PT."Source Purchase Date";
+        ItemLedgerEntry_PT."Vendor Item No." := OldItemLedgerEntry_PT."Vendor Item No.";
+        ItemLedgerEntry_PT.Season := OldItemLedgerEntry_PT.Season;
+        ItemLedgerEntry_PT."Campaign Code" := OldItemLedgerEntry_PT."Campaign Code";
+      END ELSE BEGIN
+        IF (ItemLedgerEntry_PT."Ident Numbers Type" <> ItemLedgerEntry_PT."Ident Numbers Type"::"Single Ident") AND
+          (ItemLedgerEntry_PT."Ident Numbers Type" <> ItemLedgerEntry_PT."Ident Numbers Type"::"Group Ident")
+        THEN BEGIN
+          OldItemLedgerEntry_PT."Source Purchaser Code" := ItemLedgerEntry_PT."Source Purchaser Code";
+          OldItemLedgerEntry_PT."Source Purchase Date" := ItemLedgerEntry_PT."Source Purchase Date";
+          OldItemLedgerEntry_PT."Vendor Item No." := ItemLedgerEntry_PT."Vendor Item No.";
+          OldItemLedgerEntry_PT.Season := ItemLedgerEntry_PT.Season;
+          OldItemLedgerEntry_PT."Campaign Code" := ItemLedgerEntry_PT."Campaign Code";
+         END;
+      END;
+    END;
+
+    PROCEDURE CheckIfNegativInventoryallowed@5079202(VAR ItemLedgerEntry_PT@5079204 : Record 32;ItemJournalLine_PT@5079203 : Record 83);
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
+      Text001_L@5079201 : TextConst 'DEU=Artikelverfolgung für Seriennr. %1, Chargennr. %2 für Artikelnr. %3, Variantencode %4 kann nicht vollständig ausgeglichen werden.;ENU=Item Tracking Serial No. %1 Lot No. %2 for Item No. %3 Variant %4 cannot be fully applied.';
+      Item_LT@5079202 : Record 27;
+      ItemTrackingCode_LT@5079205 : Record 6502;
+    BEGIN
+      // beterna SKe 02.05.2019
+      // Negative Bestandsprüfung für Artikel mit Item Tracking Code
+      WITH ItemJournalLine_PT DO BEGIN
+        IF ItemLedgerEntry_PT.Open THEN BEGIN
+          IF NOT (("Document Type" IN ["Document Type"::"Purchase Return Shipment","Document Type"::"Purchase Receipt"]) AND
+                  ("Job No." <> ''))
+          THEN BEGIN
+            FashionSetup_LT.GET;
+            Item_LT.GET(ItemLedgerEntry_PT."Item No.");
+            IF Item_LT."Item Tracking Code" <> '' THEN
+             ItemTrackingCode_LT.GET(Item_LT."Item Tracking Code")
+            ELSE
+              ItemTrackingCode_LT.INIT;
+            IF (ItemLedgerEntry_PT.Quantity < 0) AND
+               (NOT FashionSetup_LT."Negativ Inventory allowed") AND   // Fashion
+               (ItemTrackingCode_LT."SN Specific Tracking" OR ItemTrackingCode_LT."Lot Specific Tracking")
+            THEN
+              ERROR(Text001_L,"Serial No.","Lot No.","Item No.","Variant Code");
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertPhysInventoryEntry@5079203(VAR PhysInvtLedgEntry_PT@5079200 : Record 281;ItemJournalLine_PT@5079201 : Record 83);
+    BEGIN
+      // beterna SKe 03.05.2019
+      // FN-Felder füllen in InsertPhysInventoryEntry().
+      WITH ItemJournalLine_PT DO BEGIN
+
+        // EDI / KONSI
+        PhysInvtLedgEntry_PT."Retail Consigment Type" := ItemJournalLine_PT."Retail Consigment Type";  // KONSI BEDAV CZ 12.02.16
+        // BEDAV CZ 11.03.16 ...
+        IF ItemJournalLine_PT."Phys. Inventory Doc. No." <> '' THEN
+          PhysInvtLedgEntry_PT."Document No." := ItemJournalLine_PT."Phys. Inventory Doc. No.";
+        // ... BEDAV CZ 11.03.16
+
+        // FN Datenmodell
+        PhysInvtLedgEntry_PT.Colour := Colour;
+        PhysInvtLedgEntry_PT."Size Run" := "Size Run";
+        PhysInvtLedgEntry_PT.Size := Size;
+        PhysInvtLedgEntry_PT.Season := Season;
+        PhysInvtLedgEntry_PT.Brand := Brand;
+        PhysInvtLedgEntry_PT.Division := Division;
+        PhysInvtLedgEntry_PT."Main Waregroup" := "Main Waregroup";
+        PhysInvtLedgEntry_PT."Vendor No." := "Vendor No.";
+        PhysInvtLedgEntry_PT."Vendor Item No." :="Vendor Item No.";
+        PhysInvtLedgEntry_PT."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
+        PhysInvtLedgEntry_PT."EAN-Code" := "EAN-Code";
+        PhysInvtLedgEntry_PT."Inventory Posting Group" := "Inventory Posting Group";
+        PhysInvtLedgEntry_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+        PhysInvtLedgEntry_PT."Ident Numbers Type" := "Ident Numbers Type";
+        PhysInvtLedgEntry_PT."Item Category Code" :=  "Item Category Code";
+        //PhysInvtLedgEntry_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+        PhysInvtLedgEntry_PT."Salespers./Purch. Code" :=  "Salespers./Purch. Code";
+
+        // FN Dimensionen
+        PhysInvtLedgEntry_PT.FDim1 := FDim1;
+        PhysInvtLedgEntry_PT.FDim2 := FDim2;
+        PhysInvtLedgEntry_PT.FDim3 := FDim3;
+        PhysInvtLedgEntry_PT.FDim4 := FDim4;
+        PhysInvtLedgEntry_PT.FDim5 := FDim5;
+        PhysInvtLedgEntry_PT.FDim6 := FDim6;
+        PhysInvtLedgEntry_PT.FDim7 := FDim7;
+        PhysInvtLedgEntry_PT.FDim8 := FDim8;
+        PhysInvtLedgEntry_PT.FDim9 := FDim9;
+        PhysInvtLedgEntry_PT.FDim10 := FDim10;
+
+        PhysInvtLedgEntry_PT."Journal Template Name" := "Journal Template Name";
+        PhysInvtLedgEntry_PT."Journal Line No." := "Line No.";
+        PhysInvtLedgEntry_PT.Workdate := WORKDATE;
+        PhysInvtLedgEntry_PT.Worktime:=TIME;
+        PhysInvtLedgEntry_PT."User ID":=USERID;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertApplEntry@5079204(VAR ItemApplnEntry_PT@5079202 : Record 339;ItemLedgEntry_PT@5079201 : Record 32;OldItemLedgEntry_PT@5079200 : Record 32);
+    BEGIN
+      // beterna SKe 03.05.2019
+      // FN-Felder füllen in InsertApplEntry().
+      // BruttoLagerwert bei Umlagerung
+      IF (ItemLedgEntry_PT."Entry Type" = ItemLedgEntry_PT."Entry Type"::Transfer) AND
+        (ItemApplnEntry_PT.Quantity > 0) THEN
+      ItemApplnEntry_PT."FN Old Entry No." := OldItemLedgEntry_PT."Entry No.";
+    END;
+
+    PROCEDURE FillFNFieldsInInitValueEntry@5079205(VAR ValueEntry_PT@5079201 : Record 5802;ItemJournalLine_PT@5079200 : Record 83);
+    BEGIN
+      // beterna SKe 03.05.2019
+      // FN-Felder füllen in InitValueEntry().
+      ValueEntry_PT."Contact No." := ValueEntry_PT."Contact No.";  // Fashion beterna USC 10.11.17 #1012
+    END;
+
+    PROCEDURE CheckItemTrackingInfo_FN@5079209(VAR ItemJnlLine_PT@5079203 : Record 83;VAR TrackingSpecification_PT@5079202 : Record 336;SNInfoRequired_P@5079201 : Boolean;LotInfoRequired_P@5079200 : Boolean);
+    BEGIN
+      // beterna SKe 03.05.2019
+      // zusätzliche FN-Prüfungen in CheckItemTrackingInfo().
+      IF SNInfoRequired_P THEN BEGIN
+        CheckInsertSNLotInfo_FN(ItemJnlLine_PT."Item No.",ItemJnlLine_PT."Variant Code",TrackingSpecification_PT."Serial No.",'',ItemJnlLine_PT.Description);
+        IF TrackingSpecification_PT."New Serial No." <> '' THEN BEGIN
+          CheckInsertSNLotInfo_FN(ItemJnlLine_PT."Item No.",ItemJnlLine_PT."Variant Code",TrackingSpecification_PT."New Serial No.",'',ItemJnlLine_PT.Description);
+        END;
+      END;
+      IF LotInfoRequired_P THEN BEGIN
+        CheckInsertSNLotInfo_FN(ItemJnlLine_PT."Item No.",ItemJnlLine_PT."Variant Code",'',TrackingSpecification_PT."Lot No.",ItemJnlLine_PT.Description);
+        IF TrackingSpecification_PT."New Lot No." <> '' THEN BEGIN
+          CheckInsertSNLotInfo_FN(ItemJnlLine_PT."Item No.",ItemJnlLine_PT."Variant Code",'',TrackingSpecification_PT."New Lot No.",ItemJnlLine_PT.Description);
+        END;
+      END
+    END;
+
+    LOCAL PROCEDURE CheckInsertSNLotInfo_FN@5079206(ItemNo_P@5079201 : Code[20];VariantCode_P@5079202 : Code[10];SerialNo_P@5079203 : Code[20];LotNo_P@5079204 : Code[20];Description_P@5079206 : Text[50]);
+    VAR
+      SerialNoInformation_LT@5079200 : Record 6504;
+      LotNoInformation_LT@5079207 : Record 6505;
+      FashionSetup_LT@5079205 : Record 5079200;
+    BEGIN
+      // beterna SKe 03.05.2019
+      // ausgelagert aus COD22.
+      // Seriennr.-Information anlegen
+      FashionSetup_LT.GET;
+      IF (SerialNo_P <> '') AND FashionSetup_LT."Save Serial-No.-Info-Record" THEN BEGIN
+        IF NOT SerialNoInformation_LT.GET(ItemNo_P,VariantCode_P,SerialNo_P) THEN BEGIN
+          SerialNoInformation_LT.INIT;
+          SerialNoInformation_LT."Item No." := ItemNo_P;
+          SerialNoInformation_LT."Variant Code" := VariantCode_P;
+          SerialNoInformation_LT."Serial No." := SerialNo_P;
+          SerialNoInformation_LT.Description := Description_P;
+          SerialNoInformation_LT.INSERT;
+        END;
+      END;
+
+      IF (LotNo_P <> '') AND FashionSetup_LT."Save Lot-No.-Info-Record" THEN BEGIN
+        IF NOT LotNoInformation_LT.GET(ItemNo_P,VariantCode_P,LotNo_P) THEN BEGIN
+          LotNoInformation_LT.INIT;
+          LotNoInformation_LT."Item No." := ItemNo_P;
+          LotNoInformation_LT."Variant Code" := VariantCode_P;
+          LotNoInformation_LT."Lot No." := LotNo_P;  //beterna TSC 13.09.2017
+          //beterna TSC 13.09.2017 LotNoInformation_LT."Lot No." := SerialNo_P;
+          LotNoInformation_LT.Description := Description_P;
+          LotNoInformation_LT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertValueEntry@5079232(VAR ValueEntry_PT@5079205 : Record 5802;ItemJournalLine_PT@5079204 : Record 83;VAR ItemLedgerEntry_PT@5079206 : Record 32);
+    VAR
+      Location_LT@5079201 : Record 14;
+    BEGIN
+      // beterna SKe 03.05.2019
+      // FN-Felder füllen in FillFNFieldsOnInsertValueEntry().
+      WITH ItemJournalLine_PT DO BEGIN
+        ValueEntry_PT.Colour := ItemLedgerEntry_PT.Colour;
+        ValueEntry_PT."Size Run" := ItemLedgerEntry_PT."Size Run";
+        ValueEntry_PT.Size := ItemLedgerEntry_PT.Size;
+        ValueEntry_PT.Season := ItemLedgerEntry_PT.Season;
+        ValueEntry_PT."Order Season" := "Order Season";
+        ValueEntry_PT.Brand := ItemLedgerEntry_PT.Brand;
+        ValueEntry_PT.Division := ItemLedgerEntry_PT.Division;
+        ValueEntry_PT."Main Waregroup" := ItemLedgerEntry_PT."Main Waregroup";
+        ValueEntry_PT."Agent No." := ItemLedgerEntry_PT."Agent No.";
+
+        ValueEntry_PT."Season Type" :=  ItemLedgerEntry_PT."Season Type";
+        ValueEntry_PT."Vendor No." := ItemLedgerEntry_PT."Vendor No.";
+        ValueEntry_PT."Statistic Colour Code" := ItemLedgerEntry_PT."Statistic Colour Code";  // BEDAV USC 16.10.15
+        ValueEntry_PT."Vendor Item No." := ItemLedgerEntry_PT."Vendor Item No.";
+
+        ValueEntry_PT."Campaign No." := ItemLedgerEntry_PT."Campaign Code";
+        ValueEntry_PT."EAN-Code" :=  ItemLedgerEntry_PT."EAN-Code";
+        ValueEntry_PT."Inventory Posting Group"  := ItemLedgerEntry_PT."Inventory Posting Group";
+        ValueEntry_PT."Gen. Prod. Posting Group"  := ItemLedgerEntry_PT."Gen. Prod. Posting Group";
+
+        ValueEntry_PT."Gross Sales Price (LCY)" := ItemLedgerEntry_PT."Gross Sales Price (LCY)";
+        ValueEntry_PT."Label Price (LCY)" := ItemLedgerEntry_PT."Label Price (LCY)";
+
+        ValueEntry_PT."Ident Numbers Type" := ItemLedgerEntry_PT."Ident Numbers Type";
+        ValueEntry_PT."Order Type (fix)" := ItemLedgerEntry_PT."Order Type (fix)";
+        ValueEntry_PT."Order Type (variable)" := ItemLedgerEntry_PT."Order Type (variable)";
+
+        ValueEntry_PT."Purchase Type" := ItemLedgerEntry_PT."Purchase Type";
+        ValueEntry_PT."Sales Zone" := ItemLedgerEntry_PT."Sales Zone";
+
+        ValueEntry_PT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
+        //ValueEntry_PT."Product Group Code" := ItemLedgerEntry_PT."Product Group Code";  // beterna CLI 09.12.2018
+        ValueEntry_PT."Salespers./Purch. Code" := ItemLedgerEntry_PT."Salespers./Purch. Code";
+
+        // FN Dimensionen
+        ValueEntry_PT.FDim1 := ItemLedgerEntry_PT.FDim1;
+        ValueEntry_PT.FDim2 := ItemLedgerEntry_PT.FDim2;
+        ValueEntry_PT.FDim3 := ItemLedgerEntry_PT.FDim3;
+        ValueEntry_PT.FDim4 := ItemLedgerEntry_PT.FDim4;
+        ValueEntry_PT.FDim5 := ItemLedgerEntry_PT.FDim5;
+        ValueEntry_PT.FDim6 := ItemLedgerEntry_PT.FDim6;
+        ValueEntry_PT.FDim7 := ItemLedgerEntry_PT.FDim7;
+        ValueEntry_PT.FDim8 := ItemLedgerEntry_PT.FDim8;
+        ValueEntry_PT.FDim9 := ItemLedgerEntry_PT.FDim9;
+        ValueEntry_PT.FDim10 := ItemLedgerEntry_PT.FDim10;
+
+        // EDI / KONSI
+        ValueEntry_PT."Retail Consigment Type" := "Retail Consigment Type";  // KONSI BEDAV CZ 12.02.16
+        // KONSI BEDAV CZ 26.05.16 ...
+        IF ValueEntry_PT."Retail Consigment Type" IN [ValueEntry_PT."Retail Consigment Type"::"Consignment (Inventory)",ValueEntry_PT."Retail Consigment Type"::"Consignment (No Inventory)"] THEN BEGIN
+          ValueEntry_PT."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Gr. (Price)";
+          ValueEntry_PT."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
+        END;
+        // ... KONSI BEDAV CZ 26.05.16
+
+        IF "Realized Gross Sales Price (L." <> 0 THEN
+          ValueEntry_PT."Realized Gross Sales Price (L." := "Realized Gross Sales Price (L."
+        ELSE
+          ValueEntry_PT."Realized Gross Sales Price (L." := "Gross Sales Price (LCY)";
+        IF "Entry Type" = "Entry Type"::Sale THEN BEGIN                                       //analog ILE
+          ValueEntry_PT."Sale Time" := ItemLedgerEntry_PT."Sale Time";
+          ValueEntry_PT."Cash Register No." := ItemLedgerEntry_PT."Cash Register No.";
+        END;                                                                                            //analog ILE
+        ValueEntry_PT."Serial No." := ItemLedgerEntry_PT."Serial No.";
+        ValueEntry_PT."Lot No." := ItemLedgerEntry_PT."Lot No.";
+        IF ("Entry Type" = "Entry Type"::Transfer) THEN
+          IF (ValueEntry_PT."Location Code" <> "New Location Code") THEN
+            ValueEntry_PT."Equation Location Code" := "New Location Code"
+          ELSE
+            ValueEntry_PT."Equation Location Code" := "Location Code";
+
+        ValueEntry_PT."Valuation Price" := "Valuation Price";
+        ValueEntry_PT."Contact No." := ItemLedgerEntry_PT."Contact No.";
+        ValueEntry_PT."Is IC Sale" := "Is IC Sale";
+        ValueEntry_PT."Is Innercompany Posting" := "Is Innercompany Posting"; // FN BEDAV 08.02.17
+
+        IF ValueEntry_PT."Item Ledger Entry Type" = ValueEntry_PT."Item Ledger Entry Type" :: Sale THEN
+          ValueEntry_PT."Discount Amount Gross (LCY)" := -"Discount Amount Gross (LCY)"
+        ELSE
+          ValueEntry_PT."Discount Amount Gross (LCY)" := 0;
+        IF ("Value Entry Type" = "Value Entry Type" :: Revaluation) OR
+          ("Value Entry Type" = "Value Entry Type" :: "Indirect Cost")
+        THEN
+          ValueEntry_PT."Gross Sales Price (LCY)" := 0;
+
+        IF ValueEntry_PT."Entry Type" <> ValueEntry_PT."Entry Type"::Rounding THEN BEGIN
+          IF (((Quantity <> 0) AND NOT ValueEntry_PT.Adjustment) OR
+             ("Shipment Posted" AND ValueEntry_PT.Adjustment))
+          THEN
+            ValueEntry_PT."Shipment Posted" := TRUE;
+        END ELSE BEGIN
+          ValueEntry_PT."Shipment Posted" := "Shipment Posted";
+        END;
+
+        ValueEntry_PT."Realized Gross Sales Amount" :=
+          ValueEntry_PT."Realized Gross Sales Price (L." * ValueEntry_PT."Item Ledger Entry Quantity";
+
+        CASE ValueEntry_PT."Document Type" OF
+          ValueEntry_PT."Document Type"::"Sales Invoice",ValueEntry_PT."Document Type"::"Sales Credit Memo",ValueEntry_PT."Document Type"::" ":
+            ValueEntry_PT."Realized Gross Sales Amount" := ValueEntry_PT."Realized Gross Sales Price (L." * ValueEntry_PT."Invoiced Quantity";
+          ValueEntry_PT."Document Type"::"Sales Return Receipt",ValueEntry_PT."Document Type"::"Sales Shipment":
+            ValueEntry_PT."Realized Gross Sales Amount" := 0;
+        END;
+
+        // Netto-Verkaufswert
+        IF "Entry Type" IN ["Entry Type"::Purchase,"Entry Type"::"Positive Adjmt."] THEN
+          ValueEntry_PT."To Real. Net Sales Am. (LCY)" :=
+            CalcSalesAmountOfPurchase_FN(ItemJournalLine_PT,ValueEntry_PT."Realized Gross Sales Amount");
+
+        ValueEntry_PT."Fashion Quantity" := 0;
+
+        IF ValueEntry_PT."Entry Type" = ValueEntry_PT."Entry Type"::"Direct Cost" THEN BEGIN
+          ValueEntry_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+          ValueEntry_PT."Gross Sales Amount (LCY)" := ValueEntry_PT."Gross Sales Price (LCY)" *
+                                                   ValueEntry_PT."Item Ledger Entry Quantity";
+          ValueEntry_PT."Discount Amount Gross (LCY)" := - "Discount Amount Gross (LCY)";
+          ValueEntry_PT."Realized Gross Sales Price (L." := "Realized Gross Sales Price (L.";
+          ValueEntry_PT."Realized Gross Sales Amount" := ValueEntry_PT."Realized Gross Sales Price (L." *
+                                                      ValueEntry_PT."Item Ledger Entry Quantity";
+
+          CASE ValueEntry_PT."Document Type" OF
+            ValueEntry_PT."Document Type"::"Sales Invoice",ValueEntry_PT."Document Type"::"Sales Credit Memo",ValueEntry_PT."Document Type"::" ":
+              ValueEntry_PT."Realized Gross Sales Amount" := ValueEntry_PT."Realized Gross Sales Price (L." * ValueEntry_PT."Invoiced Quantity";
+            ValueEntry_PT."Document Type"::"Sales Return Receipt",ValueEntry_PT."Document Type"::"Sales Shipment":
+              ValueEntry_PT."Realized Gross Sales Amount" := 0;
+          END;
+        END;
+
+        ValueEntry_PT."Cost Amount (LCY)" := ValueEntry_PT."Cost Amount (Expected)" + ValueEntry_PT."Cost Amount (Actual)";
+        ValueEntry_PT."Phys. Inventory" := ItemLedgerEntry_PT."Phys. Inventory";
+
+        // POS
+        ValueEntry_PT."POS Process No." := ItemLedgerEntry_PT."POS Process No.";
+        ValueEntry_PT."Receipt No." := ItemLedgerEntry_PT."Receipt No.";
+        ValueEntry_PT."Receipt Line No." := ItemLedgerEntry_PT."Receipt Line No.";
+
+        // BEDAV FL 20.04.16...
+        // Prüfung dass es zu jedem Zugang einen Einstandspreis gibt. ToDo: Prüfen ob andere Stelle besser für Test
+        Location_LT.CheckValueEntryWithoutCostAmount(ValueEntry_PT);
+        // ..BEDAV FL 20.04.16
+
+        // Verkaufsprämienposten buchen
+        InsertStockValueEntry(ValueEntry_PT,ItemJournalLine_PT,ItemLedgerEntry_PT);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertStockValueEntry@5079214(VAR ValueEntry_PT@5079202 : Record 5802;ItemJournalLine_PT@5079201 : Record 83;VAR ItemLedgerEntry_PT@5079200 : Record 32);
+    VAR
+      SalesBonusEntry_LT@5079204 : Record 5079349;
+      NextEntryNo_L@5079203 : Integer;
+    BEGIN
+      // beterna SKe 03.05.2019
+      // Verkaufsprämienposten buchen
+      WITH ItemJournalLine_PT DO BEGIN
+        IF ("Entry Type" = "Entry Type"::Sale) AND ("Sales Bonus" <> '') AND (Quantity <> 0) THEN BEGIN
+          SalesBonusEntry_LT.RESET;
+          SalesBonusEntry_LT.LOCKTABLE;
+          IF SalesBonusEntry_LT.FINDLAST THEN
+            NextEntryNo_L := SalesBonusEntry_LT."Line No" + 1
+          ELSE
+            NextEntryNo_L := 1;
+
+          SalesBonusEntry_LT.INIT;
+          SalesBonusEntry_LT."Line No" := NextEntryNo_L;
+          SalesBonusEntry_LT."Item No." := "Item No.";
+          SalesBonusEntry_LT."Posting Date" := "Posting Date";
+          SalesBonusEntry_LT."Document No." := "Document No.";
+          SalesBonusEntry_LT."Location Code" := "Location Code";
+          SalesBonusEntry_LT."Salespers./Purch. Code" := "Salespers./Purch. Code";
+          SalesBonusEntry_LT."User ID" := USERID;
+          SalesBonusEntry_LT."External Document No." := "External Document No.";
+          SalesBonusEntry_LT."Serial No." := ValueEntry_PT."Serial No.";             // beterna DAN 06.04.16 vom Wertposten
+          SalesBonusEntry_LT."Lot No." :=  ValueEntry_PT."Lot No.";                  // beterna DAN 06.04.16 vom Wertposten
+          SalesBonusEntry_LT."Bonus Code" := "Sales Bonus";
+          SalesBonusEntry_LT.Quantity := Quantity;
+          IF SalesBonus_LT.GET(SalesBonusEntry_LT."Bonus Code") THEN BEGIN
+            SalesBonusEntry_LT.Description := SalesBonus_LT.Description;
+            IF SalesBonus_LT.Type = SalesBonus_LT.Type::Amount THEN         // Abs.Amount
+              SalesBonusEntry_LT.Amount := Quantity * SalesBonus_LT.Amount
+            ELSE                                                      // Percent
+              SalesBonusEntry_LT.Amount := ValueEntry_PT."Realized Gross Sales Amount" * SalesBonus_LT.Amount /100
+          END;
+          SalesBonusEntry_LT."Item Ledger Entry No." := ValueEntry_PT."Item Ledger Entry No.";
+          SalesBonusEntry_LT."Value Entry No." := ValueEntry_PT."Entry No.";
+          SalesBonusEntry_LT."Realized Gross Sales Amount" := ValueEntry_PT."Realized Gross Sales Amount";
+          SalesBonusEntry_LT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE CalcSalesAmountOfPurchase_FN@5079207(ItemJournalLine_PT@5079203 : Record 83;GrossAmount_P@5079200 : Decimal) ExpSalesAmountNet : Decimal;
+    VAR
+      Item_LT@5079202 : Record 27;
+      VATPostingSetup_LT@5079201 : Record 325;
+    BEGIN
+      // beterna SKe 03.05.2019
+      // Für die Berechnung des Einkaufs-DB wird Netto-Verkaufswert benötigt
+      ExpSalesAmountNet := 0;
+      IF Item_LT.GET(ItemJournalLine_PT."Item No.") THEN BEGIN
+        VATPostingSetup_LT.GET(Item_LT."VAT Bus. Posting Gr. (Price)",Item_LT."VAT Prod. Posting Group");
+        IF VATPostingSetup_LT."VAT Calculation Type" = VATPostingSetup_LT."VAT Calculation Type"::"Normal VAT" THEN
+          ExpSalesAmountNet := ROUND(GrossAmount_P / (1 + VATPostingSetup_LT."VAT %" / 100),0.00001);
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInsertCorrValueEntry@5079234(VAR NewValueEntry_PT@5079203 : Record 5802;OldValueEntry_PT@5079202 : Record 5802);
+    VAR
+      Sign_L@5079200 : Integer;
+    BEGIN
+      // beterna SKe 02.05.2019
+      // FN-Felder füllen in InsertCorrValueEntry().
+      // BEDAV DAN 10.10.16
+      // Ermittlung von Sign, da Wert nicht übergeben wird..
+      CASE TRUE OF
+        OldValueEntry_PT."Valued Quantity" <> 0:
+          Sign_L := NewValueEntry_PT."Valued Quantity" / OldValueEntry_PT."Valued Quantity";
+        (OldValueEntry_PT."Cost Amount (Actual)" + OldValueEntry_PT."Cost Amount (Expected)") <> 0:
+          Sign_L := (NewValueEntry_PT."Cost Amount (Actual)" + NewValueEntry_PT."Cost Amount (Expected)") / (OldValueEntry_PT."Cost Amount (Actual)" + OldValueEntry_PT."Cost Amount (Expected)")
+      END;
+      // ..BEDAV DAN 10.10.16
+
+      NewValueEntry_PT."Cost Amount (LCY)" := 0;
+      NewValueEntry_PT."Fashion Quantity" := 0;
+
+      IF NOT NewValueEntry_PT."Expected Cost" THEN BEGIN
+        NewValueEntry_PT."Realized Gross Sales Amount" := Sign_L * OldValueEntry_PT."Realized Gross Sales Amount";
+        NewValueEntry_PT."To Real. Net Sales Am. (LCY)" := Sign_L * OldValueEntry_PT."To Real. Net Sales Am. (LCY)";
+        NewValueEntry_PT."Gross Sales Amount (LCY)" := Sign_L * OldValueEntry_PT."Gross Sales Amount (LCY)";
+      END ELSE BEGIN
+        NewValueEntry_PT."Cost Amount (LCY)" := Sign_L * OldValueEntry_PT."Cost Amount (LCY)";
+        NewValueEntry_PT."Fashion Quantity" := Sign_L * OldValueEntry_PT."Fashion Quantity";
+        NewValueEntry_PT."Realized Gross Sales Amount" := Sign_L * OldValueEntry_PT."Realized Gross Sales Amount";
+        NewValueEntry_PT."To Real. Net Sales Am. (LCY)" := Sign_L * OldValueEntry_PT."To Real. Net Sales Am. (LCY)";
+        NewValueEntry_PT."Gross Sales Amount (LCY)" := Sign_L * OldValueEntry_PT."Gross Sales Amount (LCY)";
+      END;
+    END;
+
+    PROCEDURE FillFNFieldsInInitItemLedgEntry@5079208(VAR NewItemLedgEntry_PT@5079201 : Record 32;ItemJournalLine_PT@5079200 : Record 83);
+    BEGIN
+      // beterna SKe 02.05.2019
+      // FN-Felder füllen in InitItemLedgEntry().
+      WITH ItemJournalLine_PT DO BEGIN
+        IF ("Entry Type" = "Entry Type"::Transfer) THEN BEGIN
+          IF (NewItemLedgEntry_PT."Location Code" <> "New Location Code") THEN
+            NewItemLedgEntry_PT."Equation Location Code" := "New Location Code"
+          ELSE
+            NewItemLedgEntry_PT."Equation Location Code" := "Location Code";
+        END;
+
+        NewItemLedgEntry_PT.Colour := Colour;
+        NewItemLedgEntry_PT."Size Run" := "Size Run";
+        NewItemLedgEntry_PT.Size := Size;
+        NewItemLedgEntry_PT.Season := Season;
+        NewItemLedgEntry_PT."Order Season" := "Order Season";
+        NewItemLedgEntry_PT.Brand := Brand;
+        NewItemLedgEntry_PT.Division := Division;
+        NewItemLedgEntry_PT."Main Waregroup" := "Main Waregroup";
+        NewItemLedgEntry_PT."Agent No." := "Agent No.";
+        NewItemLedgEntry_PT."Season Type" :=  "Season Type";
+        NewItemLedgEntry_PT."Vendor No." := "Vendor No.";
+        NewItemLedgEntry_PT."Vendor Item No." := "Vendor Item No.";
+        NewItemLedgEntry_PT."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
+        NewItemLedgEntry_PT."Campaign Code" := "Campaign No.";
+        NewItemLedgEntry_PT."EAN-Code" := "EAN-Code";
+
+        TESTFIELD("Inventory Posting Group");
+        NewItemLedgEntry_PT."Inventory Posting Group" := "Inventory Posting Group";
+        NewItemLedgEntry_PT."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
+
+        NewItemLedgEntry_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+        NewItemLedgEntry_PT."Label Price (LCY)" := "Label Price (LCY)";
+        NewItemLedgEntry_PT."Ident Numbers Type" := "Ident Numbers Type";
+        NewItemLedgEntry_PT."Order Type (fix)" := "Order Type (fix)";
+        NewItemLedgEntry_PT."Order Type (variable)" := "Order Type (variable)";
+
+        NewItemLedgEntry_PT."Purchase Type" := "Purchase Type";
+        NewItemLedgEntry_PT."Sales Zone" := "Sales Zone";
+
+        NewItemLedgEntry_PT."Item Category Code" := "Item Category Code";
+        //NewItemLedgEntry_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+
+        NewItemLedgEntry_PT."Salespers./Purch. Code" := "Salespers./Purch. Code";
+
+        NewItemLedgEntry_PT."Source Supplier Code" := "Vendor No.";
+        NewItemLedgEntry_PT."Source Document No." := "Source Document No.";
+        NewItemLedgEntry_PT."Source Purchaser Code" := "Source Purchaser Code";
+        NewItemLedgEntry_PT."Source Purchase Date" := "Posting Date";
+
+        NewItemLedgEntry_PT."Realized Gross Sales Price (L." := "Realized Gross Sales Price (L.";
+        IF NewItemLedgEntry_PT."Entry Type" = NewItemLedgEntry_PT."Entry Type"::Sale THEN BEGIN
+          NewItemLedgEntry_PT."Cash Register No." := "Cash Register No.";
+          NewItemLedgEntry_PT."Sale Time" := "Sale Time";
+        END;
+        NewItemLedgEntry_PT.FDim1 := FDim1;
+        NewItemLedgEntry_PT.FDim2 := FDim2;
+        NewItemLedgEntry_PT.FDim3 := FDim3;
+        NewItemLedgEntry_PT.FDim4 := FDim4;
+        NewItemLedgEntry_PT.FDim5 := FDim5;
+        NewItemLedgEntry_PT.FDim6 := FDim6;
+        NewItemLedgEntry_PT.FDim7 := FDim7;
+        NewItemLedgEntry_PT.FDim8 := FDim8;
+        NewItemLedgEntry_PT.FDim9 := FDim9;
+        NewItemLedgEntry_PT.FDim10 := FDim10;
+
+        NewItemLedgEntry_PT."Retail Consigment Type" := "Retail Consigment Type";  // KONSI BEDAV CZ 12.02.16
+        // KONSI BEDAV CZ 26.05.16 ...
+        IF NewItemLedgEntry_PT."Retail Consigment Type" IN [NewItemLedgEntry_PT."Retail Consigment Type"::"Consignment (Inventory)",NewItemLedgEntry_PT."Retail Consigment Type"::"Consignment (No Inventory)"] THEN BEGIN
+          NewItemLedgEntry_PT."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Gr. (Price)";
+          NewItemLedgEntry_PT."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
+        END;
+        // ... KONSI BEDAV CZ 26.05.16
+
+        // BEDAV SF 10.03.16 ... LDIFF Lieferdifferenzen
+        NewItemLedgEntry_PT."Receipt Correction" := "Receipt Correction";
+        NewItemLedgEntry_PT."Origin Purch. Order No." := "Origin Purch. Order No.";
+        // ... BEDAV SF 10.03.16
+
+        NewItemLedgEntry_PT."Valuation Price" := "Valuation Price";
+        NewItemLedgEntry_PT."Contact No." := "Contact No.";
+        NewItemLedgEntry_PT."Phys. Inventory" := "Phys. Inventory";
+        NewItemLedgEntry_PT."Is IC Sale" := "Is IC Sale";
+        NewItemLedgEntry_PT."Is Innercompany Posting" := "Is Innercompany Posting"; //FN BEDAV 08.02.17
+
+        // POS
+        NewItemLedgEntry_PT."POS Process No." := ItemJournalLine_PT."POS Process No.";
+        NewItemLedgEntry_PT."Receipt No." := ItemJournalLine_PT."Receipt No.";
+        NewItemLedgEntry_PT."Receipt Line No." := ItemJournalLine_PT."Receipt Line No.";
+      END;
+    END;
+
+    PROCEDURE CheckBeforePostItemJnlLine_FN@5079210(ItemJournalLine_PT@5079201 : Record 83);
+    VAR
+      Location_LT@5079200 : Record 14;
+    BEGIN
+      // beterna SKe 03.05.2019
+      // FN-Prüfungen vor Buchung einer Item Journal Line
+      WITH ItemJournalLine_PT DO BEGIN
+        Location_LT.CheckPostingNotAllowed("Location Code");
+        Location_LT.CheckPostingNotAllowed("New Location Code");
+
+        // Prüfen, ob Lagerort zum Mandanten gehört
+        Location_LT.CheckCompanyLocation("Location Code");
+        IF "New Location Code" <> '' THEN
+          Location_LT.CheckCompanyLocation("New Location Code");
+      END;
+    END;
+
+    PROCEDURE CreateEDIExportEntriesFromItemLedgerEntry@5079219(VAR ItemLedgerEntry_PT@5079203 : Record 32;VAR ItemJournalLine_PT@5079202 : Record 83);
+    VAR
+      OUTSLSRPTMgt_LC@5079201 : Codeunit 5079469;
+      OUTINVRPTMgt_LC@5079200 : Codeunit 5079470;
+    BEGIN
+      // beterna SKe 03.05.2019
+      // Errichten von EDI Export Entries bei Buchung eines Artikelpostens
+      // BEDAV CZ 08.03.16 ...
+      CLEAR(OUTSLSRPTMgt_LC);
+      OUTSLSRPTMgt_LC.CreateOutSlsrptEntryFromItemLedgerEntry(ItemLedgerEntry_PT,ItemJournalLine_PT);
+
+      CLEAR(OUTINVRPTMgt_LC);
+      OUTINVRPTMgt_LC.CreateOutInvrptEntryTransferFromItemLedgerEntry(ItemLedgerEntry_PT);
+      // ... BEDAV CZ 08.03.16
+
+      //beterna TSC 21.08.2017...
+      CLEAR(OUTINVRPTMgt_LC);
+      OUTINVRPTMgt_LC.CreateOutInvrptEntryAdjustmentFromItemLedgerEntry(ItemLedgerEntry_PT);
+      //...beterna TSC 21.08.2017
+    END;
+
+    PROCEDURE FillFNFieldsInInsertTransferEntry@5079211(VAR NewItemLedgerEntry_PT@5079202 : Record 32;OldItemLedgerEntry_PT@5079201 : Record 32;ItemJournalLine_PT@5079200 : Record 83);
+    BEGIN
+      // beterna SKe 03.05.2019
+      //TODO: Auskommentierte Zeilen sind doppelte Zuweisungen (Bereits in FillFNFieldsOnInitItemLedgEntry() enthalten)
+      WITH ItemJournalLine_PT DO BEGIN
+      //  NewItemLedgerEntry_PT.Colour := Colour;
+      //  NewItemLedgerEntry_PT."Size Run" := "Size Run";
+      //  NewItemLedgerEntry_PT.Size := Size;
+      //  NewItemLedgerEntry_PT.Season := Season;
+      //  NewItemLedgerEntry_PT."Order Season" := "Order Season";
+      //  NewItemLedgerEntry_PT.Brand := Brand;
+      //  NewItemLedgerEntry_PT.Division := Division;
+      //  NewItemLedgerEntry_PT."Main Waregroup" := "Main Waregroup";
+      //  NewItemLedgerEntry_PT."Agent No." := "Agent No.";
+      //  NewItemLedgerEntry_PT."Season Type" :=  "Season Type";
+        NewItemLedgerEntry_PT."Vendor No." := OldItemLedgerEntry_PT."Vendor No.";
+        NewItemLedgerEntry_PT."Vendor Item No." := OldItemLedgerEntry_PT."Vendor Item No.";
+        NewItemLedgerEntry_PT."Statistic Colour Code" := OldItemLedgerEntry_PT."Statistic Colour Code";  // BEDAV USC 16.10.15
+        NewItemLedgerEntry_PT."Campaign Code" := OldItemLedgerEntry_PT."Campaign Code";
+      //  NewItemLedgerEntry_PT."EAN-Code" := "EAN-Code";
+
+      //  TESTFIELD("Inventory Posting Group");
+      //  NewItemLedgerEntry_PT."Inventory Posting Group" := "Inventory Posting Group";
+      //  NewItemLedgerEntry_PT."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
+      //  NewItemLedgerEntry_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+        IF NewItemLedgerEntry_PT."Gross Sales Price (LCY)" = 0 THEN
+          NewItemLedgerEntry_PT."Gross Sales Price (LCY)" := OldItemLedgerEntry_PT."Gross Sales Price (LCY)";
+      //  NewItemLedgerEntry_PT."Label Price (LCY)" := "Label Price (LCY)";
+
+      //  NewItemLedgerEntry_PT."Ident Numbers Type" := "Ident Numbers Type";
+      //  NewItemLedgerEntry_PT."Order Type (fix)" := "Order Type (fix)";
+      //  NewItemLedgerEntry_PT."Order Type (variable)" := "Order Type (variable)";
+      //  NewItemLedgerEntry_PT."Purchase Type" := "Purchase Type";
+      //  NewItemLedgerEntry_PT."Item Category Code" :=  "Item Category Code";
+      //  NewItemLedgerEntry_PT."Product Group Code" := "Product Group Code";
+      //  NewItemLedgerEntry_PT."Salespers./Purch. Code" := "Salespers./Purch. Code";
+        NewItemLedgerEntry_PT."Source Supplier Code"  := OldItemLedgerEntry_PT."Source Supplier Code";
+        NewItemLedgerEntry_PT."Source Document No." := OldItemLedgerEntry_PT."Source Document No.";
+        NewItemLedgerEntry_PT."Source Purchaser Code" := OldItemLedgerEntry_PT."Source Purchaser Code";
+        NewItemLedgerEntry_PT."Source Purchase Date" := OldItemLedgerEntry_PT."Source Purchase Date";
+        NewItemLedgerEntry_PT."Sales Zone" := OldItemLedgerEntry_PT."Sales Zone";
+
+      //  NewItemLedgerEntry_PT.FDim1 := FDim1;
+      //  NewItemLedgerEntry_PT.FDim2 := FDim2;
+      //  NewItemLedgerEntry_PT.FDim3 := FDim3;
+      //  NewItemLedgerEntry_PT.FDim4 := FDim4;
+      //  NewItemLedgerEntry_PT.FDim5 := FDim5;
+      //  NewItemLedgerEntry_PT.FDim6 := FDim6;
+      //  NewItemLedgerEntry_PT.FDim7 := FDim7;
+      //  NewItemLedgerEntry_PT.FDim8 := FDim8;
+      //  NewItemLedgerEntry_PT.FDim9 := FDim9;
+      //  NewItemLedgerEntry_PT.FDim10 := FDim10;
+
+      //  NewItemLedgerEntry_PT."Retail Consigment Type" := "Retail Consigment Type";  // KONSI BEDAV CZ 12.02.16
+      //  // KONSI BEDAV CZ 26.05.16 ...
+      //  IF NewItemLedgerEntry_PT."Retail Consigment Type" IN [NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (Inventory)",NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (No Inventory)"] THEN BEGIN
+      //    NewItemLedgerEntry_PT."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Gr. (Price)";
+      //    NewItemLedgerEntry_PT."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
+      //  END;
+      //  // ... KONSI BEDAV CZ 26.05.16
+
+        //TODO: kann ggf. wegfallen, da in OnAfterInitItemLedgEntry_FN bereits behandelt
+        IF ("Entry Type" = "Entry Type"::Transfer) THEN
+          NewItemLedgerEntry_PT."Equation Location Code" := "Location Code";
+
+      //  NewItemLedgerEntry_PT."Is IC Sale" := "Is IC Sale";
+
+        NewItemLedgerEntry_PT."Gross Sales Price (LCY)" := "New Gross Sales Price (LCY)";
+        NewItemLedgerEntry_PT."Valuation Price" := "New Valuation Price";
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 30.04.2019 - erstellt.
+    }
+    END.
+  }
+}
+

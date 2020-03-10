@@ -1,0 +1,635 @@
+﻿OBJECT Codeunit 5053271 POS Receipt Return Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.05.18;
+    Time=14:13:41;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE StartReceiptReturn@1117300295(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      Text001_L@1117300003 : TextConst 'DEU=Funktion hier nicht möglich!;ENU=This function is not possible at this position!;ESP=La función no es posible!;FRA=Fonction non possible!;ITA=Funzione non è possibile!;DES=Funktion hier nicht möglich!;DEA=Funktion hier nicht möglich!';
+      POSFormTextInfo_LT@1117300004 : Record 5053500;
+      POSFormTextInfo2_LT@1117300002 : Record 5053513;
+      POSProcess_LT@1117300005 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+      Text002_L@1117300006 : TextConst 'DEU=Return;ENU=Return;ESP=Return;FRA=Return;ITA=Return;DES=Return;DEA=Return';
+      Text003_L@1117300007 : TextConst 'DEU=RÜCKNAHME!;ENU=RETURN;ESP=Redención!;FRA=RACHAT!;ITA=RISCATTO!;DES=RÜCKNAHME!;DEA=RÜCKNAHME!';
+      POSFormFunction_LC@1117300008 : Codeunit 5053281;
+      Bool_L@1117300009 : Boolean;
+      Management_LC@50000 : Codeunit 5053250;
+    BEGIN
+      // @StartReceiptReturn()
+
+      POSFormFunction_LC.GetProcessAndReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,POSProcess_LT,Receipt_LT);
+      Bool_L := TRUE;
+
+      IF (POSProcess_LT."POS Mode" <> POSProcess_LT."POS Mode"::"Sales Mode") OR
+         (Receipt_LT."Receipt Type" <> Receipt_LT."Receipt Type"::"Standard Receipt") OR
+         (Receipt_LT."Receipt Mode" <> Receipt_LT."Receipt Mode"::Sale)
+       THEN
+        Bool_L := FALSE;
+
+      IF (Receipt_LT."Action Type" <> Receipt_LT."Action Type"::Sale) AND
+         (Receipt_LT."Line Type" <> Receipt_LT."Line Type"::Idno) THEN
+        Bool_L := FALSE;
+
+      IF NOT Bool_L THEN BEGIN
+        MESSAGE(Text001_L);
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+      IF NOT POSFormFunction_LC.CheckFunctionAllowed(CashRegisterSetup_PT,Text002_L) THEN BEGIN
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT;
+      END;
+
+      POSFormFunction_LC.SetAddInSearchList(CashRegisterSetup_PT,TRUE,28,'',FALSE);
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSFormTextInfo_LT."POS News" := POSFormTextInfo_LT."Practice Mode Text" + ' ' + Text003_L;
+      POSFormTextInfo_LT."Action Type Save" := Receipt_LT."Action Type";
+      POSFormTextInfo_LT."Line Type Save" := Receipt_LT."Line Type";
+      POSFormTextInfo_LT.MODIFY();
+      Receipt_LT."Action Type" := Receipt_LT."Action Type"::Return;
+      Receipt_LT."Line Type" := Receipt_LT."Line Type"::Receipt;
+      Receipt_LT.MODIFY();
+      POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+
+      // TC100059 +++
+      IF Management_LC.IsWebClient THEN BEGIN
+        COMMIT;
+        PAGE.RUNMODAL(5053641);
+        ReadReceiptReturn(CashRegisterSetup_PT);
+      END;
+      // TC100059 ---
+    END;
+
+    PROCEDURE ReadReceiptReturn@1117300298(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300004 : Record 5053500;
+      POSFormTextInfo2_LT@1117300003 : Record 5053513;
+      POSProcess_LT@1117300002 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+      ReceiptRetoure_LT@1117300005 : Record 5053321;
+      ReceiptLine_LT@1117300007 : Record 5053251;
+      Customer_LT@1117300011 : Record 18;
+      Contact_LT@1117300013 : Record 5050;
+      TaxFreeSetup_LT@50002 : Record 5053735;
+      Item_LT@50001 : Record 27;
+      VATPostingSetup_LT@50003 : Record 325;
+      POSFormFunction_LC@1117300006 : Codeunit 5053281;
+      POSBOMMgmt_LC@1117300014 : Codeunit 5053303;
+      RetoureAmount_L@1117300008 : Decimal;
+      DiffAmount_L@1117300009 : Decimal;
+      Text001_L@1117300010 : TextConst 'DEU=Verkauf;ENU=Sale;ESP=venta;FRA=vente;ITA=vendita;DES=Verkauf;DEA=Verkauf';
+      Code_L@1117300012 : Code[20];
+      POSManagement_LC@50000 : Codeunit 5053250;
+    BEGIN
+      // @ReadReceiptReturn()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+      POSFormTextInfo2_LT.RESET();
+      POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+      CLEAR(RetoureAmount_L);
+
+      IF POSFormTextInfo2_LT."Return Entry No." <> 0 THEN BEGIN
+        ReceiptRetoure_LT.RESET();
+        ReceiptRetoure_LT.SETRANGE("Entry No.",POSFormTextInfo2_LT."Return Entry No.");
+        ReceiptRetoure_LT.SETRANGE("Client Location",CashRegisterSetup_PT.Location);
+        ReceiptRetoure_LT.SETRANGE("Client POS",CashRegisterSetup_PT.POS);
+        IF ReceiptRetoure_LT.FIND('-') THEN BEGIN
+          POSFormTextInfo2_LT."Receipt Return" := TRUE;
+          POSFormTextInfo2_LT."Retoure Amount" := 0;
+          POSFormTextInfo2_LT.MODIFY();
+          CLEAR(RetoureAmount_L);
+          REPEAT
+            IF (ReceiptRetoure_LT."Return Quantity" <> 0) AND CheckReturnItemReceiptLine(CashRegisterSetup_PT,ReceiptRetoure_LT) THEN BEGIN
+              POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+              POSFormTextInfo2_LT.RESET();
+              POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+              POSFormTextInfo2_LT."Retoure Receipt POS Process ID" := ReceiptRetoure_LT."POS Process No.";
+              POSFormTextInfo2_LT."Retoure Receipt No." := ReceiptRetoure_LT."Receipt No.";
+              POSFormTextInfo2_LT."Retoure Receipt Line No." := ReceiptRetoure_LT."Ser. No.";
+              POSFormTextInfo2_LT."Retoure Receipt Location" := ReceiptRetoure_LT.Location;
+              POSFormTextInfo2_LT."Retoure Receipt POS" := ReceiptRetoure_LT.POS;
+              POSFormTextInfo2_LT."Retoure Amount" += ROUND(ReceiptRetoure_LT."Realised Cross Sales Amount" * ReceiptRetoure_LT."Return Quantity");
+              POSFormTextInfo2_LT."Employee Discount Amount (LCY)" := ReceiptRetoure_LT."Employee Discount Amount (LCY)";
+              IF ReceiptRetoure_LT."Item Variant" <> '' THEN BEGIN
+                POSFormTextInfo2_LT."Variant Code" := ReceiptRetoure_LT."Item Variant";
+                POSFormTextInfo2_LT."Variant Process No." := Receipt_LT."POS Process No.";
+                POSFormTextInfo2_LT."Variant Receipt No." := Receipt_LT."Receipt No.";
+                POSFormTextInfo2_LT."Variant Receipt Line No." := POSFormFunction_LC.GetNewLineNo(Receipt_LT);
+              END;
+              POSFormTextInfo2_LT."Return Reason" := ReceiptRetoure_LT."Return Reason";
+              CLEAR(Code_L);
+              IF GetEAN(ReceiptRetoure_LT."Item No.",ReceiptRetoure_LT."Item Variant",Code_L) THEN
+                POSFormTextInfo_LT.Scanfield := Code_L
+              ELSE
+                POSFormTextInfo_LT.Scanfield := ReceiptRetoure_LT."Item No.";
+
+
+              // TC100093 +++
+              IF POSManagement_LC.IsWebClient THEN BEGIN
+                IF ReceiptLine_LT.GET(ReceiptRetoure_LT.Location,ReceiptRetoure_LT.POS,ReceiptRetoure_LT."POS Process No.",ReceiptRetoure_LT."Receipt No.",ReceiptRetoure_LT."Ser. No.") THEN
+                  IF ReceiptLine_LT."Ident No." <> '' THEN
+                    POSFormTextInfo_LT.Scanfield := ReceiptLine_LT."Ident No.";
+              END;
+              // TC100093 ---
+
+              POSFormTextInfo_LT."Default Quantity" := ABS(ReceiptRetoure_LT."Return Quantity") * -1;
+              POSFormTextInfo_LT.Return := TRUE;
+
+              // TC100108 +++
+              //Receipt_LT."Action Type" := Receipt_LT."Action Type"::Sale;
+              //Receipt_LT."Line Type" := Receipt_LT."Line Type"::Idno;
+              Receipt_LT."Action Type" := ReceiptRetoure_LT."Action Type";
+              Receipt_LT."Line Type" := ReceiptRetoure_LT."Line Type";
+              // TC100108 ---
+              Receipt_LT."Salesperson Code" := ReceiptRetoure_LT."Salesperson Code";
+              IF ReceiptRetoure_LT."Customer No." <> '' THEN BEGIN
+                CASE CashRegisterSetup_PT."Customer Type" OF
+                  CashRegisterSetup_PT."Customer Type"::Contact : BEGIN
+                    Contact_LT.RESET();
+                    IF Contact_LT.GET(ReceiptRetoure_LT."Customer No.") THEN BEGIN
+                      Receipt_LT."Customer No." := ReceiptRetoure_LT."Customer No.";
+                      Receipt_LT."Customer Name" := COPYSTR(Contact_LT.Name,1,50);
+                    END;
+                  END;
+                  CashRegisterSetup_PT."Customer Type"::Customer : BEGIN
+                    Customer_LT.RESET();
+                    IF Customer_LT.GET(ReceiptRetoure_LT."Customer No.") THEN BEGIN
+                      Receipt_LT."Customer No." := ReceiptRetoure_LT."Customer No.";
+                      Receipt_LT."Customer Name" := COPYSTR(Customer_LT.Name,1,50);
+                    END;
+                  END;
+                END;
+              END;
+              Receipt_LT.MODIFY();
+              POSFormTextInfo_LT.MODIFY();
+              POSFormTextInfo2_LT.MODIFY();
+
+              FillReturnItemReceiptLine(CashRegisterSetup_PT);
+              // Erzielten Preis verarbeiten
+              POSFormFunction_LC.GetCurrentReceiptLine(CashRegisterSetup_PT,ReceiptLine_LT);
+              IF ReceiptLine_LT."Price (LCY)" <> ReceiptRetoure_LT."Realised Cross Sales Amount" THEN BEGIN
+                POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+                CashRegisterSetup_PT."Use Reduce by New Price" := FALSE;
+                Receipt_LT."Action Type" := Receipt_LT."Action Type"::Changing;
+                Receipt_LT."Line Type" := Receipt_LT."Line Type"::Price;
+                Receipt_LT.MODIFY();
+                POSFormTextInfo_LT.Scanfield := FORMAT(ReceiptRetoure_LT."Realised Cross Sales Amount");
+                POSFormTextInfo_LT.MODIFY();
+                POSFormFunction_LC.ReadChangePrice(ReceiptLine_LT);
+                POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+                POSFormFunction_LC.GetCurrentReceiptLine(CashRegisterSetup_PT,ReceiptLine_LT);
+                ReceiptLine_LT."Discount Reason" := ReceiptRetoure_LT."Discount Reason";
+                ReceiptLine_LT."Allow Invoice Disc." := FALSE;
+                ReceiptLine_LT.MODIFY;
+              END;
+              POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+              ReceiptLine_LT.RESET();
+              POSFormFunction_LC.GetCurrentSaleReceiptLine(Receipt_LT,ReceiptLine_LT,FALSE,FALSE);
+              RetoureAmount_L += ReceiptLine_LT."Realised Cross Sales Amount";
+
+              // TC100174 +++
+              Item_LT.RESET();
+              IF ReceiptRetoure_LT."TAX Free" AND Item_LT.GET(ReceiptLine_LT."Item No.") THEN BEGIN
+                TaxFreeSetup_LT.RESET();
+                IF TaxFreeSetup_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS) AND
+                   (TaxFreeSetup_LT."VAT Bus. Posting Group" <> '') AND (TaxFreeSetup_LT."Gen. Bus. Posting Group" <> '')
+                THEN BEGIN
+                   VATPostingSetup_LT.RESET();
+                  IF VATPostingSetup_LT.GET(TaxFreeSetup_LT."VAT Bus. Posting Group",Item_LT."VAT Prod. Posting Group") THEN BEGIN
+                    ReceiptLine_LT."Gen. Bus. Posting Group" := TaxFreeSetup_LT."Gen. Bus. Posting Group";
+                    ReceiptLine_LT."VAT Bus. Posting Group" := TaxFreeSetup_LT."VAT Bus. Posting Group";
+                    ReceiptLine_LT."VAT %" := VATPostingSetup_LT."VAT %";
+                    IF VATPostingSetup_LT."VAT %" = 0 THEN BEGIN
+                      ReceiptLine_LT."VAT Amount (LCY)" := 0;
+                      ReceiptLine_LT."Net Price (LCY)" := ReceiptLine_LT."Price (LCY)";
+                      ReceiptLine_LT."Net Amount (LCY)" := ReceiptLine_LT."Price (LCY)" * ReceiptLine_LT.Quantity;
+                    END ELSE BEGIN
+                      ReceiptLine_LT."Net Price (LCY)" := ReceiptLine_LT."Price (LCY)" / ( 1 + (ReceiptLine_LT."VAT %" / 100));
+                      ReceiptLine_LT."Net Amount (LCY)" := ReceiptLine_LT."Net Price (LCY)" * ReceiptLine_LT.Quantity;
+                      ReceiptLine_LT."VAT Amount (LCY)" := ReceiptLine_LT."Realised Cross Sales Amount" - ReceiptLine_LT."Net Amount (LCY)";
+                    END;
+                    ReceiptLine_LT.MODIFY();
+                  END;
+                END;
+              END ELSE BEGIN
+                IF (ReceiptRetoure_LT."Gen. Bus. Posting Group" <> CashRegisterSetup_PT."POS Business Posting Group") OR
+                  (ReceiptRetoure_LT."VAT Bus. Posting Group" <> CashRegisterSetup_PT."POS VAT Business Posting Group")
+                THEN BEGIN
+                  ReceiptLine_LT."Gen. Bus. Posting Group" := ReceiptRetoure_LT."Gen. Bus. Posting Group";
+                  ReceiptLine_LT."VAT Bus. Posting Group" := ReceiptRetoure_LT."VAT Bus. Posting Group";
+                END ELSE BEGIN
+                  ReceiptLine_LT."Gen. Bus. Posting Group" := CashRegisterSetup_PT."POS Business Posting Group";
+                  ReceiptLine_LT."VAT Bus. Posting Group" := CashRegisterSetup_PT."POS VAT Business Posting Group";
+                END;
+                VATPostingSetup_LT.RESET();
+                IF VATPostingSetup_LT.GET(ReceiptLine_LT."VAT Bus. Posting Group",Item_LT."VAT Prod. Posting Group") THEN BEGIN
+                  ReceiptLine_LT."VAT %" := VATPostingSetup_LT."VAT %";
+                  ReceiptLine_LT."Net Price (LCY)" := ReceiptLine_LT."Price (LCY)" / ( 1 + (ReceiptLine_LT."VAT %" / 100));
+                  ReceiptLine_LT."Net Amount (LCY)" := ReceiptLine_LT."Net Price (LCY)" * ReceiptLine_LT.Quantity;
+                  ReceiptLine_LT."VAT Amount (LCY)" := ReceiptLine_LT."Realised Cross Sales Amount" - ReceiptLine_LT."Net Amount (LCY)";
+                END;
+                ReceiptLine_LT.MODIFY();
+              END;
+              // TC100174 ---
+            END;
+
+            IF POSBOMMgmt_LC.CheckBOMComponent(Receipt_LT) THEN
+              POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+          UNTIL ReceiptRetoure_LT.NEXT = 0;
+        // END;      // TC100054 Bugfix
+
+          // Rundungscent prüfen
+          POSFormTextInfo2_LT.RESET();
+          POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+          IF RetoureAmount_L <> POSFormTextInfo2_LT."Retoure Amount" THEN BEGIN
+            POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+            ReceiptLine_LT.RESET();
+            POSFormFunction_LC.GetCurrentSaleReceiptLine(Receipt_LT,ReceiptLine_LT,FALSE,FALSE);
+            CLEAR(DiffAmount_L);
+            IF NOT ReceiptLine_LT."Parent Item" THEN BEGIN
+              DiffAmount_L := ABS(POSFormTextInfo2_LT."Retoure Amount") - ABS(RetoureAmount_L);
+              ReceiptLine_LT."Amount (LCY)" := ReceiptLine_LT."Amount (LCY)" - DiffAmount_L;
+              ReceiptLine_LT."Realised Cross Sales Amount" := ReceiptLine_LT."Realised Cross Sales Amount" - DiffAmount_L;
+              ReceiptLine_LT."Net Amount (LCY)" := ReceiptLine_LT."Net Amount (LCY)" - DiffAmount_L;
+            END;
+            ReceiptLine_LT.MODIFY();
+          END;          // TC100054 Bugfix
+        END;
+      END;
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSFormTextInfo2_LT.RESET();
+      POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+      POSFormTextInfo2_LT."Receipt Return" := FALSE;
+      POSFormTextInfo2_LT."Return Entry No." := 0;
+      POSFormTextInfo2_LT."Retoure Receipt POS Process ID" := 0;
+      POSFormTextInfo2_LT."Retoure Receipt No." := 0;
+      POSFormTextInfo2_LT."Retoure Receipt Line No." := 0;
+      POSFormTextInfo2_LT."Retoure Receipt Location" := '';
+      POSFormTextInfo2_LT."Retoure Receipt POS" := '';
+      POSFormTextInfo2_LT."Return Reason" := '';
+      POSFormTextInfo2_LT."Retoure Amount" := 0;
+      POSFormTextInfo2_LT.MODIFY();
+
+      ReceiptRetoure_LT.RESET();
+      ReceiptRetoure_LT.SETRANGE("Client Location",CashRegisterSetup_PT.Location);
+      ReceiptRetoure_LT.SETRANGE("Client POS",CashRegisterSetup_PT.POS);
+      ReceiptRetoure_LT.DELETEALL(TRUE);
+
+      Receipt_LT."Action Type" := POSFormTextInfo_LT."Action Type Save";
+      Receipt_LT."Line Type" := POSFormTextInfo_LT."Line Type Save";
+      Receipt_LT.MODIFY();
+
+      POSFormTextInfo_LT."POS News" := Text001_L;
+      POSFormTextInfo_LT.MODIFY();
+
+      POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+    END;
+
+    PROCEDURE CheckReturnItemReceiptLine@1117300002(CashRegisterSetup_PT@1117300003 : Record 5053250;ReceiptRetoure_PT@1117300000 : Record 5053321) : Boolean;
+    VAR
+      POSFormTextInfo_LT@1117300005 : Record 5053500;
+      Receipt_LT@1117300002 : Record 5053252;
+      ReceiptLine_LT@1117300001 : Record 5053251;
+      POSFormFunction_LC@1117300004 : Codeunit 5053281;
+    BEGIN
+      // @CheckReturnItemReceiptLine()
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      ReceiptLine_LT.RESET();
+      ReceiptLine_LT.SETRANGE("Receipt No.",Receipt_LT."Receipt No.");
+      ReceiptLine_LT.SETRANGE(Location,Receipt_LT.Location);
+      ReceiptLine_LT.SETRANGE(POS,Receipt_LT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.",Receipt_LT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Retoure Receipt Location",ReceiptRetoure_PT.Location);
+      ReceiptLine_LT.SETRANGE("Retoure Receipt POS",ReceiptRetoure_PT.POS);
+      ReceiptLine_LT.SETRANGE("Retoure Receipt POS Process ID",ReceiptRetoure_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Retoure Receipt No.",ReceiptRetoure_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE("Retoure Receipt Line No.",ReceiptRetoure_PT."Ser. No.");
+      ReceiptLine_LT.SETRANGE(Reversal,FALSE);
+      IF ReceiptLine_LT.ISEMPTY() THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE FillReturnItemReceiptLine@1117300001(CashRegisterSetup_PT@1117300001 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300006 : Record 5053500;
+      POSFormTextInfo2_LT@1117300007 : Record 5053513;
+      Receipt_LT@1117300004 : Record 5053252;
+      POSReceiptLine_LT@1117300003 : Record 5053251;
+      POSReceiptLineNew_LT@1117300009 : Record 5053501;
+      Item_LT@50001 : Record 27;
+      POSService_LT@50002 : Record 5053267;
+      POSFormFunction_LC@50003 : Codeunit 5053281;
+      POSFunctions_LC@1117300005 : Codeunit 5053261;
+      NumberOK_L@1117300008 : Boolean;
+      Service_L@50000 : Boolean;
+    BEGIN
+      // @FillReturnItemReceiptLine()
+
+      POSFormFunction_LC.CreateNewReceiptLine(CashRegisterSetup_PT);
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSReceiptLineNew_LT.RESET();
+      POSReceiptLineNew_LT.GET(POSFormTextInfo_LT.Location,POSFormTextInfo_LT.POS,POSFormTextInfo_LT."Process No.",
+                               POSFormTextInfo_LT."Receipt No.",POSFormTextInfo_LT."Receipt Line No. Temp");
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSFormTextInfo2_LT.RESET();
+      POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+
+      NumberOK_L := FALSE;
+      // TC100104 +++
+      Service_L := FALSE;
+      // TC100108 +++
+      //IF NOT Item_LT.GET(POSFormTextInfo_LT.Scanfield) THEN BEGIN
+      IF Receipt_LT."Line Type" = Receipt_LT."Line Type"::Service THEN BEGIN
+        Service_L := TRUE;
+        //Receipt_LT."Line Type" := Receipt_LT."Line Type"::Service;
+        //Receipt_LT.MODIFY();
+      // TC100108 ---
+        IF POSService_LT.GET(POSFormTextInfo_LT.Scanfield) THEN BEGIN
+          POSFormFunction_LC.ReadServiceCode(CashRegisterSetup_PT,FALSE,FALSE);
+          POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+          POSReceiptLineNew_LT.GET(POSFormTextInfo_LT.Location,POSFormTextInfo_LT.POS,POSFormTextInfo_LT."Process No.",
+                                   POSFormTextInfo_LT."Receipt No.",POSFormTextInfo_LT."Receipt Line No. Temp");
+          POSReceiptLineNew_LT.VALIDATE(Quantity,POSFormTextInfo_LT."Default Quantity");
+          POSReceiptLineNew_LT.Return := TRUE;
+        END;
+      END ELSE
+      // TC100104 ---
+        POSFunctions_LC.ItemProceed(NumberOK_L,CashRegisterSetup_PT,POSReceiptLineNew_LT,Receipt_LT,
+                                  POSFormTextInfo_LT.Scanfield,POSFormTextInfo_LT."Default Quantity");
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      POSFormTextInfo2_LT.RESET();
+      POSFormTextInfo2_LT.GET(CashRegisterSetup_PT.Location,CashRegisterSetup_PT.POS);
+
+      POSReceiptLineNew_LT."Salesperson Code" := Receipt_LT."Salesperson Code";
+      POSReceiptLineNew_LT."Retoure Receipt Location" := POSFormTextInfo2_LT."Retoure Receipt Location";
+      POSReceiptLineNew_LT."Retoure Receipt POS"  := POSFormTextInfo2_LT."Retoure Receipt POS";
+      POSReceiptLineNew_LT."Retoure Receipt POS Process ID" := POSFormTextInfo2_LT."Retoure Receipt POS Process ID";
+      POSReceiptLineNew_LT."Retoure Receipt No." := POSFormTextInfo2_LT."Retoure Receipt No.";
+      // TC100015+++
+      // Bei Rechnungsretoure keine Bonnummer und Vorgangsnummer, da aber u.U. diese Felder als Kennzeichen für <Bonretoure> gelten (<> 0)
+      IF POSReceiptLineNew_LT."Retoure Receipt POS Process ID" = 0 THEN
+        POSReceiptLineNew_LT."Retoure Receipt POS Process ID" := -1;
+      IF POSReceiptLineNew_LT."Retoure Receipt No." = 0 THEN
+        POSReceiptLineNew_LT."Retoure Receipt No." := -1;
+      // TC100015---
+      POSReceiptLineNew_LT."Retoure Receipt Line No." := POSFormTextInfo2_LT."Retoure Receipt Line No.";
+      POSReceiptLineNew_LT."Employee Discount Amount (LCY)" := POSFormTextInfo2_LT."Employee Discount Amount (LCY)";
+      IF NOT Service_L THEN   // TC100108
+        POSReceiptLineNew_LT."POS Reclamation Code" := POSFormTextInfo2_LT."Return Reason";
+      POSReceiptLineNew_LT."Allow Invoice Disc." := FALSE;
+      POSReceiptLineNew_LT."Allow Line Disc." := FALSE;
+      POSReceiptLineNew_LT.MODIFY();
+
+      IF POSReceiptLineNew_LT.Quantity <> 0 THEN BEGIN
+        POSReceiptLineNew_LT."Entry No." := POSFormTextInfo_LT."Next Entry No.";
+        POSFormTextInfo_LT."Next Entry No." := POSFormTextInfo_LT."Next Entry No." + 1;
+        POSFormTextInfo_LT.Scanfield := '';
+        POSFormTextInfo_LT."Default Quantity" := 0;
+        POSFormTextInfo_LT.Return := FALSE;
+        POSFormTextInfo_LT.MODIFY();
+        POSFormFunction_LC.SetAddInSearchList(CashRegisterSetup_PT,FALSE,0,'',FALSE);
+        POSReceiptLineNew_LT."Gross Sales Price/Change Price" := POSReceiptLineNew_LT."Price (LCY)";
+        POSFormFunction_LC.WriteReceiptLine(POSReceiptLineNew_LT,FALSE,0);
+      END;
+    END;
+
+    PROCEDURE ClearWSTable@1117300000(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      POSFormTextInfo_LT@1117300003 : Record 5053500;
+      Receipt_LT@1117300001 : Record 5053252;
+      ReceiptRetoure_LT@1117300002 : Record 5053321;
+      POSFormFunction_LT@1117300004 : Codeunit 5053281;
+    BEGIN
+      // @ClearWSTable()
+
+      POSFormFunction_LT.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      ReceiptRetoure_LT.RESET();
+      ReceiptRetoure_LT.SETRANGE(Location,Receipt_LT.Location);
+      ReceiptRetoure_LT.SETRANGE(POS,Receipt_LT.POS);
+      ReceiptRetoure_LT.SETRANGE("POS Process No.",Receipt_LT."POS Process No.");
+      IF NOT ReceiptRetoure_LT.ISEMPTY() THEN
+        ReceiptRetoure_LT.DELETEALL();
+    END;
+
+    PROCEDURE RegisterReturnReceipt@1117300005(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    VAR
+      ReturnReceiptArchive_LT@1117300002 : Record 5053277;
+    BEGIN
+      // @RegisterReturnReceipt()
+
+      ReturnReceiptArchive_LT.RESET();
+      ReturnReceiptArchive_LT.SETRANGE(Location,CashRegisterSetup_PT.Location);
+      ReturnReceiptArchive_LT.SETRANGE(POS,CashRegisterSetup_PT.POS);
+      ReturnReceiptArchive_LT.SETRANGE("Register Return",FALSE);
+      IF ReturnReceiptArchive_LT.FIND('-') THEN BEGIN
+        REPEAT
+          PostReturnReceipt(ReturnReceiptArchive_LT);
+        UNTIL ReturnReceiptArchive_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE PostReturnReceipt@1117300003(ReturnReceiptArchive_PT@1117300000 : Record 5053277);
+    VAR
+      ReturnReceiptArchive_LT@1117300001 : Record 5053277;
+      ReceiptLine_LT@1117300002 : Record 5053251;
+    BEGIN
+      // PostReturnReceipt()
+
+      ReceiptLine_LT.RESET();
+      IF ReceiptLine_LT.GET(ReturnReceiptArchive_PT."Retoure Location",ReturnReceiptArchive_PT."Retoure POS",
+                            ReturnReceiptArchive_PT."Retoure POS Process No.",
+                            ReturnReceiptArchive_PT."Retoure Receipt No.",ReturnReceiptArchive_PT."Retoure Line No.")
+      THEN BEGIN
+         ReceiptLine_LT."Posted Return Quantity" := ABS(ReceiptLine_LT."Posted Return Quantity" + ABS(ReturnReceiptArchive_PT.Quantity));
+         ReceiptLine_LT.MODIFY();
+         ReturnReceiptArchive_LT.RESET();
+         ReturnReceiptArchive_LT := ReturnReceiptArchive_PT;
+         ReturnReceiptArchive_LT."Register Return" := TRUE;
+         ReturnReceiptArchive_LT."Registered at" := TODAY;
+         ReturnReceiptArchive_LT."Registered Time" := TIME;
+         ReturnReceiptArchive_LT.MODIFY();
+      END;
+    END;
+
+    PROCEDURE CheckStartReceiptReturn@1117300006(CashRegisterSetup_PT@1117300000 : Record 5053250;Location_P@1117300010 : Text[250];POS_P@1117300011 : Text[250];ReceiptNo_P@1117300012 : Integer) : Boolean;
+    VAR
+      Text001_L@1117300003 : TextConst 'DEU=Funktion hier nicht möglich!;ENU=This function is not possible at this position!;ESP=La función no es posible!;FRA=Fonction non possible!;ITA=Funzione non è possibile!;DES=Funktion hier nicht möglich!;DEA=Funktion hier nicht möglich!';
+      CashRegisterSetup_LT@1117300016 : Record 5053250;
+      POSFormTextInfo_LT@1117300004 : Record 5053500;
+      POSFormTextInfo2_LT@1117300002 : Record 5053513;
+      POSProcess_LT@1117300005 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+      Text002_L@1117300006 : TextConst 'DEU=Return;ENU=Return;ESP=Return;FRA=Return;ITA=Return;DES=Return;DEA=Return';
+      Text003_L@1117300007 : TextConst 'DEU=RÜCKNAHME!;ENU=RETURN;ESP=Redención!;FRA=RACHAT!;ITA=RISCATTO!;DES=RÜCKNAHME!;DEA=RÜCKNAHME!';
+      POSFormFunction_LC@1117300008 : Codeunit 5053281;
+      Bool_L@1117300009 : Boolean;
+      ReceiptID_L@1117300013 : Code[20];
+      Code_L@1117300014 : Code[20];
+      CheckID_L@1117300015 : Code[10];
+    BEGIN
+      // @StartReceiptReturn()
+
+      POSFormFunction_LC.GetProcessAndReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,POSProcess_LT,Receipt_LT);
+      Bool_L := TRUE;
+
+      IF (POSProcess_LT."POS Mode" <> POSProcess_LT."POS Mode"::"Sales Mode") OR
+         (Receipt_LT."Receipt Type" <> Receipt_LT."Receipt Type"::"Standard Receipt") OR
+         (Receipt_LT."Receipt Mode" <> Receipt_LT."Receipt Mode"::Sale)
+      THEN
+        Bool_L := FALSE;
+
+      IF NOT (((Receipt_LT."Action Type" = Receipt_LT."Action Type"::Login) AND (Receipt_LT."Line Type" = Receipt_LT."Line Type"::Customer)) OR
+        ((Receipt_LT."Action Type" = Receipt_LT."Action Type"::Sale) AND (Receipt_LT."Line Type" = Receipt_LT."Line Type"::Idno)))
+      THEN
+        Bool_L := FALSE;
+
+      IF NOT Bool_L THEN BEGIN
+        MESSAGE(Text001_L);
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT(FALSE);
+      END;
+
+      IF NOT POSFormFunction_LC.CheckFunctionAllowed(CashRegisterSetup_PT,Text002_L) THEN BEGIN
+        POSFormFunction_LC.POSActivate(CashRegisterSetup_PT);
+        EXIT(FALSE);
+      END;
+
+      IF (Receipt_LT."Action Type" = Receipt_LT."Action Type"::Login) AND
+         (Receipt_LT."Line Type" = Receipt_LT."Line Type"::Customer)
+      THEN BEGIN
+         Receipt_LT."Action Type" := Receipt_LT."Action Type"::Sale;
+         Receipt_LT."Line Type" := Receipt_LT."Line Type"::Idno;
+         Receipt_LT.MODIFY();
+      END;
+
+      POSFormFunction_LC.GetReceipt(CashRegisterSetup_PT,POSFormTextInfo_LT,Receipt_LT);
+
+      // ReceiptID ermittel
+      CLEAR(ReceiptID_L);
+      CLEAR(Code_L);
+      CLEAR(CheckID_L);
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.GET(Location_P,POS_P);
+
+      IF CashRegisterSetup_LT."Cash Register ID" <> '' THEN BEGIN
+        Code_L := COPYSTR(CashRegisterSetup_LT."Cash Register ID",1,4);
+        WHILE STRLEN(Code_L) < 4 DO
+          Code_L := '0' + Code_L;
+        ReceiptID_L := '1' + Code_L;
+        CLEAR(Code_L);
+        Code_L := FORMAT(ReceiptNo_P);
+        WHILE STRLEN(Code_L) < 7 DO
+          Code_L := '0' + Code_L;
+        ReceiptID_L := ReceiptID_L + Code_L;
+        CheckID_L := FORMAT(STRCHECKSUM(COPYSTR(ReceiptID_L,1,12),'131313131313'));
+        ReceiptID_L := ReceiptID_L + CheckID_L;
+      END;
+
+      IF ReceiptID_L = '' THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      POSFormTextInfo_LT."POS News" := '';
+      POSFormTextInfo_LT."Action Type Save" := Receipt_LT."Action Type";
+      POSFormTextInfo_LT."Line Type Save" := Receipt_LT."Line Type";
+      POSFormTextInfo_LT.MODIFY();
+      Receipt_LT."Action Type" := Receipt_LT."Action Type"::Return;
+      Receipt_LT."Line Type" := Receipt_LT."Line Type"::Receipt;
+      Receipt_LT.MODIFY();
+      POSFormFunction_LC.SetAddInSearchList(CashRegisterSetup_PT,TRUE,28,ReceiptID_L,FALSE);
+      EXIT(TRUE)
+    END;
+
+    PROCEDURE GetEAN@1117300004(ItemNo_P@1117300000 : Code[20];VariantCode_P@1117300001 : Code[10];VAR Barcode_P@1117300004 : Code[20]) : Boolean;
+    VAR
+      ItemCrossReference_LT@1117300002 : Record 5717;
+      Setup_LT@1117300003 : Record 5053260;
+      FashionMgt_LC@1117300006 : Codeunit 5053553;
+    BEGIN
+      // @GetEAN()
+
+      ItemCrossReference_LT.RESET();
+      ItemCrossReference_LT.SETRANGE("Item No.",ItemNo_P);
+      ItemCrossReference_LT.SETRANGE("Variant Code",VariantCode_P);
+      ItemCrossReference_LT.SETRANGE("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type" :: "Bar Code");
+      IF ItemCrossReference_LT.FINDFIRST() AND (ItemCrossReference_LT.NEXT = 0) THEN BEGIN
+        Barcode_P := ItemCrossReference_LT."Cross-Reference No.";
+        EXIT(TRUE);
+      END;
+
+      Setup_LT.GET;
+      IF Setup_LT."POS Module" = Setup_LT."POS Module"::Fashion THEN BEGIN
+        CLEAR(Barcode_P);
+        IF FashionMgt_LC.SearchEAN(ItemNo_P, VariantCode_P, Barcode_P) THEN
+          EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE UpdateOfflineReturnLines@50000(Receipt_PT@50000 : Record 5053252);
+    VAR
+      ReceiptLine_LT@50001 : Record 5053251;
+      OriginalReceiptLine_LT@50002 : Record 5053251;
+    BEGIN
+      // TC100251
+
+      WITH ReceiptLine_LT DO BEGIN
+        SETRANGE(Location, Receipt_PT.Location);
+        SETRANGE(POS, Receipt_PT.POS);
+        SETRANGE("POS Process No.", Receipt_PT."POS Process No.");
+        SETRANGE("Receipt No.", Receipt_PT."Receipt No.");
+        SETRANGE("Action Type", "Action Type"::Sale);
+        SETFILTER("Line Type", '%1|%2', "Line Type"::Idno, "Line Type"::Service);
+        SETRANGE(Reversal, FALSE);
+        SETRANGE(Return, TRUE);
+        IF FINDSET(TRUE, FALSE) THEN REPEAT
+          IF OriginalReceiptLine_LT.GET("Retoure Receipt Location", "Retoure Receipt POS", "Retoure Receipt POS Process ID", "Retoure Receipt No.", "Retoure Receipt Line No.") THEN BEGIN
+            OriginalReceiptLine_LT."Posted Return Quantity" += ABS(Quantity);
+            OriginalReceiptLine_LT.MODIFY;
+          END;
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      TC100015
+      TC100054
+      TC100059
+      TC100093
+      TC100104
+      TC100108
+      TC100174
+      TC100251
+    }
+    END.
+  }
+}
+

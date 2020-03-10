@@ -87,11 +87,11 @@
                                  ENU=Installment Plan];
                       ApplicationArea=#All;
                       RunObject=Page 5483211;
-                      RunPageView=SORTING(Field14,Field1,Field2,Field15,Field3)
-                                  WHERE(Field14=CONST(36),
-                                        Field15=CONST(0));
-                      RunPageLink=Field1=FIELD(Document Type),
-                                  Field2=FIELD(No.);
+                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
+                                  WHERE(Source Table=CONST(36),
+                                        Entry Entry No.=CONST(0));
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(No.);
                       Promoted=Yes;
                       Visible=OPPInsEnabled;
                       Enabled=OPPInsEnabled;
@@ -220,11 +220,11 @@
 
     { 5157826;1;Part      ;
                 ApplicationArea=#All;
-                SubPageView=SORTING(Field1,Field2,Field7,Field8,Field9,Field5,Field6);
-                SubPageLink=Field1=CONST(1),
-                            Field3=FIELD(Bill-to Customer No.),
-                            Field6=FIELD(No.),
-                            Field5=FIELD(Document Type);
+                SubPageView=SORTING(Account Type,Entry No.,Journal Template Name,Journal Batch Name,Line No.,Document Type,Document No.);
+                SubPageLink=Account Type=CONST(Customer),
+                            Account No.=FIELD(Bill-to Customer No.),
+                            Document No.=FIELD(No.),
+                            Document Type=FIELD(Document Type);
                 PagePartID=Page5483219;
                 Visible=OPPMPEnabled;
                 Enabled=OPPMPEnabled;

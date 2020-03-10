@@ -1,0 +1,240 @@
+﻿OBJECT Codeunit 5053591 POS Dynamic Data Call
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.18;
+    Time=15:39:46;
+    Version List=BE.POS 10.00 SIL,DYN;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+
+            CreateSalespersonView;;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DynamicDataMgt_GC@1117300000 : Codeunit 5053590;
+      Type_G@1117300001 : ' ,BLOB,BigInteger,Binary,Boolean,Code,Date,DateFormula,DateTime,Decimal,Duration,GUID,Integer,MediaSet,Option,RecordID,TableFilter,Text,Time';
+      View_G@50000 : 'ListView,BrickView';
+      Task_G@50001 : 'Lookup,View,Edit,Select,Edit_Lookup';
+      ViewMode_G@50002 : 'Normal,Maximized';
+
+    PROCEDURE CreateShortcutView@1117300002();
+    VAR
+      CashRegisterSetup_LT@1117300004 : Record 5053250;
+      Button_LT@1117300000 : Record 5053606;
+      ButtonTranslation_LT@1117300001 : Record 5053291;
+      TableInstanceMgt_LC@1117300005 : Codeunit 5053348;
+      ButtonMgt_LC@1117300003 : Codeunit 5053284;
+      Row_L@1117300002 : Integer;
+      Line1_L@1117300006 : Text;
+      Line2_L@1117300007 : Text;
+    BEGIN
+
+      TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      DynamicDataMgt_GC.Initialize;
+
+      WITH Button_LT DO BEGIN
+        DynamicDataMgt_GC.InsertProperty(88, '', TABLECAPTION, FALSE, FALSE, FALSE, TRUE, 0, View_G::BrickView, Task_G::View, ViewMode_G::Normal, 0, FALSE); // TC100264 // TC100283 // TC100286
+      END;
+
+      WITH ButtonTranslation_LT DO BEGIN
+        DynamicDataMgt_GC.InsertColumn4(1, FIELDNAME("Button No."), FIELDCAPTION("Button No."), Type_G::Integer, 100, 0, TRUE, FALSE, TRUE, TRUE);
+        DynamicDataMgt_GC.InsertColumn4(2, FIELDNAME("Button Line 1"), FIELDCAPTION("Button Line 1"), Type_G::Text, 200, MAXSTRLEN("Button Line 1"), FALSE, FALSE, TRUE, TRUE);
+        DynamicDataMgt_GC.InsertColumn4(3, FIELDNAME("Button Line 2"), FIELDCAPTION("Button Line 2"), Type_G::Text, 200, MAXSTRLEN("Button Line 2"), FALSE, FALSE, TRUE, TRUE);
+      END;
+
+      WITH Button_LT DO BEGIN
+        DynamicDataMgt_GC.InsertColumn4(4, FIELDNAME(Shortcut), FIELDCAPTION(Shortcut), Type_G::Code, 0, MAXSTRLEN(Shortcut), FALSE, FALSE, TRUE, FALSE);
+      END;
+
+      IF Button_LT.FINDSET(TRUE, FALSE) THEN REPEAT
+        Row_L += 1;
+        ButtonMgt_LC.GetButtonTranslation(CashRegisterSetup_LT."Template Code", Button_LT."No.", CashRegisterSetup_LT."Language Code", Line1_L, Line2_L);
+        DynamicDataMgt_GC.InsertRow(Row_L, 1, Button_LT."No.");
+        DynamicDataMgt_GC.InsertRow(Row_L, 2, Line1_L);
+        DynamicDataMgt_GC.InsertRow(Row_L, 3, Line2_L);
+        DynamicDataMgt_GC.InsertRow(Row_L, 4, Button_LT.Shortcut);
+      UNTIL Button_LT.NEXT = 0;
+    END;
+
+    PROCEDURE CreateSalespersonView@1117300005();
+    VAR
+      Salesperson_LT@1117300000 : Record 5053305;
+    BEGIN
+
+      DynamicDataMgt_GC.Initialize;
+
+      WITH Salesperson_LT DO BEGIN
+        DynamicDataMgt_GC.InsertProperty(RECORDID.TABLENO, TABLENAME, TABLECAPTION, FALSE, FALSE, FALSE, TRUE, 100, View_G::ListView, Task_G::View, ViewMode_G::Normal, 0, FALSE); // TC100264 // TC100283 // TC100286
+
+        DynamicDataMgt_GC.InsertColumn4(1, FIELDNAME(Code), FIELDCAPTION(Code), Type_G::Code, 100, MAXSTRLEN(Code), TRUE, TRUE, TRUE, TRUE);
+        DynamicDataMgt_GC.InsertColumn4(2, FIELDNAME(Name), FIELDCAPTION(Name), Type_G::Text, 200, MAXSTRLEN(Name), FALSE, FALSE, TRUE, TRUE);
+
+        DynamicDataMgt_GC.InsertColumn4(3, FIELDNAME("Discount allowed"), FIELDCAPTION("Discount allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(4, FIELDNAME("Receipt/Costs allowed"), FIELDCAPTION("Receipt/Costs allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(5, FIELDNAME("Reduction allowed"), FIELDCAPTION("Reduction allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(6, FIELDNAME("Return allowed"), FIELDCAPTION("Return allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(7, FIELDNAME("Change Item Text allowed"), FIELDCAPTION("Change Item Text allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(8, FIELDNAME("Item choice allowed"), FIELDCAPTION("Item choice allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(9, FIELDNAME("Cancel allowed"), FIELDCAPTION("Cancel allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(10, FIELDNAME("Re-store allowed"), FIELDCAPTION("Re-store allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(11, FIELDNAME("Set allowed"), FIELDCAPTION("Set allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(12, FIELDNAME("Employee Sale allowed"), FIELDCAPTION("Employee Sale allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(13, FIELDNAME("Daily Closing allowed"), FIELDCAPTION("Daily Closing allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(14, FIELDNAME("Open Cash Drawer allowed"), FIELDCAPTION("Open Cash Drawer allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(15, FIELDNAME("Voucher Return allowed"), FIELDCAPTION("Voucher Return allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(16, FIELDNAME(Supervisor), FIELDCAPTION(Supervisor), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(17, FIELDNAME("Cash Check Allowed"), FIELDCAPTION("Cash Check Allowed"), Type_G::Boolean, 50, 0, FALSE, TRUE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(18, FIELDNAME("Warehouse Receipt Allowed"), FIELDCAPTION("Warehouse Receipt Allowed"), Type_G::Boolean, 50, 0, FALSE, FALSE, TRUE, FALSE);
+        DynamicDataMgt_GC.InsertColumn4(19, FIELDNAME("Click and reserve allowed"), FIELDCAPTION("Click and reserve allowed"), Type_G::Boolean, 50, 0, FALSE, FALSE, TRUE, FALSE);
+      END;
+    END;
+
+    PROCEDURE CreateDynamicTest@50000();
+    VAR
+      Field_LT@50001 : Record 2000000041;
+      ID_L@50002 : Integer;
+      InitValue_L@50003 : Variant;
+    BEGIN
+      // TC100264
+      // TC100275
+      //POSANPASSUNG!!!
+      {
+      DynamicDataMgt_GC.Initialize;
+
+      WITH Test_LT DO BEGIN
+        DynamicDataMgt_GC.InsertProperty(RECORDID.TABLENO, TABLENAME, TABLECAPTION, TRUE, TRUE, TRUE, TRUE, 100, View_G::ListView, Task_G::Edit_Lookup, ViewMode_G::Normal, 88, FALSE); // TC100283 // TC100286
+
+        Field_LT.SETRANGE(TableName, TABLENAME);
+        IF Field_LT.FINDSET THEN REPEAT
+          CLEAR(InitValue_L);
+          CASE Field_LT.Type OF
+            Field_LT.Type::Code: InitValue_L := 'sturm 18';
+            Field_LT.Type::Text: InitValue_L := 'Text';
+            Field_LT.Type::Integer: InitValue_L := 14;
+            Field_LT.Type::BigInteger: InitValue_L := 14182888;
+            Field_LT.Type::Decimal: InitValue_L := 14.88;
+            Field_LT.Type::Boolean: InitValue_L := TRUE;
+            Field_LT.Type::Option: InitValue_L := 1;
+            Field_LT.Type::Date: InitValue_L := TODAY;
+            Field_LT.Type::Time: InitValue_L := TIME;
+          END;
+
+          DynamicDataMgt_GC.InsertColumn(Field_LT."No.", Field_LT.FieldName, Field_LT."Field Caption", GetType(Field_LT), 0, GetLength(Field_LT),
+                                         IsPrimary(Field_LT), TRUE, TRUE, TRUE, '', 0, 0, '', GetOptionCaption(Field_LT), InitValue_L);
+        UNTIL Field_LT.NEXT = 0;
+      END;
+      }
+    END;
+
+    LOCAL PROCEDURE "###################"@50001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetType@50002(Field_PT@50000 : Record 2000000041) : Integer;
+    BEGIN
+      // TC100264
+
+      CASE Field_PT.Type OF
+        Field_PT.Type::Code: EXIT(Type_G::Code);
+        Field_PT.Type::Text: EXIT(Type_G::Text);
+        Field_PT.Type::Integer: EXIT(Type_G::Integer);
+        Field_PT.Type::BigInteger: EXIT(Type_G::BigInteger);
+        Field_PT.Type::Decimal: EXIT(Type_G::Decimal);
+        Field_PT.Type::Boolean: EXIT(Type_G::Boolean);
+        Field_PT.Type::Option: EXIT(Type_G::Option);
+        Field_PT.Type::Date: EXIT(Type_G::Date);
+        Field_PT.Type::Time: EXIT(Type_G::Time);
+        Field_PT.Type::BLOB: EXIT(Type_G::BLOB);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetLength@50003(Field_PT@50000 : Record 2000000041) : Integer;
+    BEGIN
+      // TC100264
+
+      CASE Field_PT.Type OF
+        Field_PT.Type::Code,
+        Field_PT.Type::Text: EXIT(Field_PT.Len);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetOptionCaption@50004(Field_PT@50000 : Record 2000000041) : Text;
+    VAR
+      RecRef_LT@50001 : RecordRef;
+      FieldRef_LT@50002 : FieldRef;
+    BEGIN
+      // TC100264
+
+      IF Field_PT.Type = Field_PT.Type::Option THEN BEGIN
+        RecRef_LT.OPEN(Field_PT.TableNo);
+        FieldRef_LT := RecRef_LT.FIELD(Field_PT."No.");
+        EXIT(FieldRef_LT.OPTIONCAPTION);
+      END;
+    END;
+
+    LOCAL PROCEDURE IsPrimary@50005(Field_PT@50001 : Record 2000000041) : Boolean;
+    VAR
+      KeyRef_LT@50004 : KeyRef;
+      SourceRef_LT@50005 : RecordRef;
+      SourceFieldRef_LT@50002 : FieldRef;
+      DestinationFieldRef_LT@50000 : FieldRef;
+      FieldIndex_L@50003 : Integer;
+    BEGIN
+      // TC100264
+
+      SourceRef_LT.OPEN(Field_PT.TableNo);
+      KeyRef_LT := SourceRef_LT.KEYINDEX(1);
+      FOR FieldIndex_L := 1 TO KeyRef_LT.FIELDCOUNT DO BEGIN
+        SourceFieldRef_LT := KeyRef_LT.FIELDINDEX(FieldIndex_L);
+        IF SourceFieldRef_LT.NAME = Field_PT.FieldName THEN EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CreateItemUnitofMeasureView@50006();
+    VAR
+      ItemUnitofMeasure_LT@50003 : Record 5404;
+      ReceiptLine_LT@50002 : Record 5053251;
+      CashRegisterSetup_LT@50000 : Record 5053250;
+      TableInstanceMgt_LC@50001 : Codeunit 5053348;
+      POSFunctions_LC@50004 : Codeunit 5053261;
+      POSFormFunction_LC@50005 : Codeunit 5053281;
+    BEGIN
+      // @CreateItemUnitofMeasureView
+      // TC100284
+
+      DynamicDataMgt_GC.Initialize;
+
+      WITH ItemUnitofMeasure_LT DO BEGIN
+        DynamicDataMgt_GC.InsertProperty(RECORDID.TABLENO, TABLENAME, TABLECAPTION, FALSE, FALSE, FALSE, TRUE, 100, View_G::BrickView, Task_G::Lookup, ViewMode_G::Normal , 0, FALSE); // TC100283 // TC100286
+
+        DynamicDataMgt_GC.InsertColumn6(FIELDNO(Code), FIELDNAME(Code), FIELDCAPTION(Code), Type_G::Code, 0, TRUE, TRUE, '', 0, 1, '');
+        DynamicDataMgt_GC.InsertColumn6(FIELDNO("Qty. per Unit of Measure"), FIELDNAME("Qty. per Unit of Measure"), FIELDCAPTION("Qty. per Unit of Measure"), Type_G::Decimal, 0, TRUE, TRUE, '', 0, 2, '');
+
+        TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+        POSFunctions_LC.GetCurrentReceiptLineNo(CashRegisterSetup_LT);
+        POSFormFunction_LC.GetSelectReceiptLine(CashRegisterSetup_LT,ReceiptLine_LT);
+        DynamicDataMgt_GC.InsertColumn6(FIELDNO("Item No."), FIELDNAME("Item No."), '', Type_G::Code, 100, FALSE, FALSE, '', 0, 0, ReceiptLine_LT."Item No.");
+      END;
+    END;
+
+    BEGIN
+    {
+
+      TC100038
+      TC100264
+      TC100275
+      TC100283
+      TC100284
+      TC100286
+    }
+    END.
+  }
+}
+

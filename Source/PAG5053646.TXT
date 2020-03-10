@@ -1,0 +1,76 @@
+﻿OBJECT Page 5053646 Cash Counting Webclient
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.12.17;
+    Time=15:51:33;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zählung Kassenabschluss;
+               ENU=Denomination;
+               DES=Zählung Kassenabschluss;
+               DEA=Zählung Kassenabschluss];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5053253;
+    PageType=Document;
+    ShowFilter=No;
+    ActionList=ACTIONS
+    {
+      { 50004   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50005   ;1   ;Action    ;
+                      Name=Zählung bestätigen;
+                      CaptionML=[DEU=Zählung bestätigen;
+                                 ENU=Accept authentication;
+                                 DES=Authentifizierung bestätigen;
+                                 DEA=Authentifizierung bestätigen];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;   ;Container ;
+                ContainerType=ContentArea }
+
+    { 50003;1  ;Group     ;
+                GroupType=Group }
+
+    { 50001;2  ;Field     ;
+                Name=BAR-Endbestand;
+                CaptionML=[DEU=BAR-Endbestand;
+                           ENU=Supervisor;
+                           DES=Supervisor;
+                           DEA=Supervisor];
+                SourceExpr="Cash Money Closing Balance" }
+
+    { 50002;2  ;Field     ;
+                Name=Abschöpfungsbetrag;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Abschöpfungsbetrag;
+                           ENU=Password;
+                           DES=Kennwort;
+                           DEA=Kennwort];
+                SourceExpr="Cash to Bank" }
+
+  }
+  CODE
+  {
+    VAR
+      Supervisor_G@50000 : Text;
+      Password_G@50001 : Text;
+      Authenticated_G@50002 : Boolean;
+
+    BEGIN
+    {
+      TC100131
+    }
+    END.
+  }
+}
+

@@ -50,10 +50,10 @@
                                  ENU=SEPA Mandates];
                       ApplicationArea=#All;
                       RunObject=Page 5157981;
-                      RunPageView=SORTING(Field1,Field2,Field4)
-                                  WHERE(Field1=CONST(0));
-                      RunPageLink=Field2=FIELD(Customer No.),
-                                  Field4=FIELD(Code);
+                      RunPageView=SORTING(Account Type,Account No.,Code)
+                                  WHERE(Account Type=CONST(Customer));
+                      RunPageLink=Account No.=FIELD(Customer No.),
+                                  Code=FIELD(Code);
                       Promoted=Yes;
                       Image=Add;
                       PromotedCategory=Process }

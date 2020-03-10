@@ -8,10 +8,11 @@
   }
   PROPERTIES
   {
-    ObsoleteState=Removed;
+    ObsoleteState=Pending;
     ObsoleteReason=Product Groups became first level children of Item Categories.;
     CaptionML=[DEU=Produktgruppe;
                ENU=Product Group];
+    Description=beterna CLI 09.12.2018;
   }
   FIELDS
   {
@@ -41,6 +42,9 @@
   {
 
     BEGIN
+    {
+      beterna CLI 09.12.2018 - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung unterdrücken
+    }
     END.
   }
 }

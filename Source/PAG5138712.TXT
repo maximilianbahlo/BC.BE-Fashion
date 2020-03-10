@@ -1,0 +1,63 @@
+﻿OBJECT Page 5138712 Material List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Material Übersicht;
+               ENU=Material List];
+    SourceTable=Table5138681;
+    PageType=List;
+    CardPageID=Material Card;
+  }
+  CONTROLS
+  {
+    { 5079209;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079207;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079205;2;Field     ;
+                DrillDown=No;
+                SourceExpr="Nos. Description Lines" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Class of Material" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Ingredient Content" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

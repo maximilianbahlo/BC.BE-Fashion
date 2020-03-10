@@ -1,0 +1,181 @@
+﻿OBJECT Table 5138641 Planning Level
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    OnDelete=BEGIN
+               CheckUsed(Rec);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Planungsebene;
+               ENU=Planning Level];
+    LookupPageID=Page5138657;
+    DrillDownPageID=Page5138657;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Index Code          ;Code20        ;OnValidate=BEGIN
+                                                                IF xRec."Index Code" <> Rec."Index Code" THEN
+                                                                  IF CheckUsed(xRec) THEN
+                                                                    ERROR(Text001_G);
+                                                              END;
+
+                                                   CaptionML=[DEU=Index Code;
+                                                              ENU=Index Code] }
+    { 2   ;   ;Index Description   ;Text30        ;CaptionML=[DEU=Index Beschreibung;
+                                                              ENU=Index Description] }
+    { 3   ;   ;Index Table No.     ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   OnValidate=VAR
+                                                                Object_LT@1117300000 : Record 2000000001;
+                                                              BEGIN
+                                                                IF xRec."Index Table No." <> Rec."Index Table No." THEN
+                                                                  IF CheckUsed(xRec) THEN
+                                                                    ERROR(Text002_G);
+                                                                IF NOT Object_LT.GET(Object_LT.Type::Table, '', "Index Table No.") THEN
+                                                                  ERROR(Text003_G);
+                                                                Object_LT.CALCFIELDS(Caption);
+                                                                "Index Description" := Object_LT.Caption;
+                                                              END;
+
+                                                   CaptionML=[DEU=Index Tabellennr.;
+                                                              ENU=Index Table No.] }
+    { 4   ;   ;Assigned to Index   ;Code20        ;TableRelation="Planning Level"."Index Code";
+                                                   OnValidate=BEGIN
+                                                                IF xRec."Assigned to Index" <> Rec."Assigned to Index" THEN
+                                                                  IF CheckUsed(xRec) THEN
+                                                                    ERROR(Text002_G);
+                                                                IF "Assigned to Index" = "Index Code" THEN
+                                                                  "Assigned to Index" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Zugeordnet zu Index;
+                                                              ENU=Assigned to Index] }
+    { 7   ;   ;Primary Key Field No.;Integer      ;TableRelation=Field.No. WHERE (TableNo=FIELD(Index Table No.));
+                                                   OnLookup=VAR
+                                                              Field_LT@5079200 : Record 2000000041;
+                                                            BEGIN
+                                                              Field_LT.RESET;
+                                                              Field_LT.FILTERGROUP := 2;
+                                                              Field_LT.SETRANGE(TableNo, "Index Table No.");
+                                                              Field_LT.FILTERGROUP := 0;
+                                                              IF PAGE.RUNMODAL(6521, Field_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Primary Key Field No.", Field_LT."No.");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Primärschlüssel Feldnr.;
+                                                              ENU=Primary Key Field No.] }
+    { 8   ;   ;Description Field No.;Integer      ;TableRelation=Field.No. WHERE (TableNo=FIELD(Index Table No.));
+                                                   OnLookup=VAR
+                                                              Field_LT@5079200 : Record 2000000041;
+                                                            BEGIN
+                                                              Field_LT.RESET;
+                                                              Field_LT.FILTERGROUP := 2;
+                                                              Field_LT.SETRANGE(TableNo, "Index Table No.");
+                                                              Field_LT.FILTERGROUP := 0;
+                                                              IF PAGE.RUNMODAL(6521, Field_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Description Field No.", Field_LT."No.");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Beschreibung Feldnr.;
+                                                              ENU=Description Field No.] }
+    { 20  ;   ;Planning Statistic Field;Integer   ;TableRelation=Field.No. WHERE (TableNo=CONST(5138652));
+                                                   OnLookup=VAR
+                                                              Field_LT@5079200 : Record 2000000041;
+                                                            BEGIN
+                                                              Field_LT.RESET;
+                                                              Field_LT.FILTERGROUP := 2;
+                                                              Field_LT.SETRANGE(TableNo, DATABASE::"Planning Statistic");
+                                                              Field_LT.FILTERGROUP := 0;
+                                                              IF PAGE.RUNMODAL(6521, Field_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Planning Statistic Field", Field_LT."No.");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Planung Statistik Feldnr.;
+                                                              ENU=Planning Statistic Field] }
+    { 21  ;   ;Activated           ;Boolean       ;CaptionML=[DEU=Aktiviert;
+                                                              ENU=Activated] }
+    { 31  ;   ;Export Field No.    ;Integer       ;TableRelation=Field.No. WHERE (TableNo=CONST(5138634));
+                                                   OnLookup=VAR
+                                                              Field_LT@5079200 : Record 2000000041;
+                                                            BEGIN
+                                                              Field_LT.RESET;
+                                                              Field_LT.FILTERGROUP := 2;
+                                                              Field_LT.SETRANGE(TableNo, DATABASE::"Planning Entry (DWH)");
+                                                              Field_LT.FILTERGROUP := 0;
+                                                              IF PAGE.RUNMODAL(6521, Field_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Export Field No.", Field_LT."No.");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Export Feldnr.;
+                                                              ENU=Export Field No.] }
+    { 32  ;   ;Fash. Stat. Entry Field;Integer    ;TableRelation=Field.No. WHERE (TableNo=CONST(5138632));
+                                                   OnLookup=VAR
+                                                              Field_LT@5079200 : Record 2000000041;
+                                                            BEGIN
+                                                              Field_LT.RESET;
+                                                              Field_LT.FILTERGROUP := 2;
+                                                              Field_LT.SETRANGE(TableNo, DATABASE::"Fashion Statistic Entry");
+                                                              Field_LT.FILTERGROUP := 0;
+                                                              IF PAGE.RUNMODAL(6521, Field_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("Fash. Stat. Entry Field", Field_LT."No.");
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU="FSE Feldnr. ";
+                                                              ENU=Fash. Stat. Entry Field] }
+    { 40  ;   ;Assigned to Index Field No.;Integer;CaptionML=[DEU=Feldnummer zug. Ebene;
+                                                              ENU=Assigned to Index Field No.];
+                                                   Description=Feldnummer der zugeordneten Ebene (z.B. HWG-Feld in WG-Tabelle) }
+    { 41  ;   ;Description in Document;Option     ;CaptionML=[DEU=Beschreibung im Beleg;
+                                                              ENU=Description in Document];
+                                                   OptionCaptionML=[DEU=Code,Beschreibung,Code + Beschreibung;
+                                                                    ENU=Code,Description,Both];
+                                                   OptionString=Code,Description,Both;
+                                                   Description=optional im Beleg anzeigen: Code oder Beschreibung oder beides }
+  }
+  KEYS
+  {
+    {    ;Index Code                              ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300002 : TextConst 'DEU=Umbenennen nicht möglich. Bitte löschen und neu anlegen.;ENU=Rename not possible. Please delete and create new.';
+      Text002_G@5079200 : TextConst 'DEU=Index wird bereits benutzt.;ENU=Index allready in use.';
+      Text003_G@1119402000 : TextConst 'DEU=Tabelle nicht gefunden.;ENU=Index table not found.';
+
+    PROCEDURE CheckUsed@1117300000(PlanLevel_P@1117300000 : Record 5138641) : Boolean;
+    VAR
+      PlanDocLevel_LT@1117300001 : Record 5138643;
+    BEGIN
+      EXIT(FALSE);    //### BEDAV LINK 120523 : Prüfung deaktiviert
+
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETRANGE("Index Code", PlanLevel_P."Index Code");
+      IF PlanDocLevel_LT.FIND('-') THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

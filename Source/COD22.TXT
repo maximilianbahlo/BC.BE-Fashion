@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=03.05.19;
+    Time=14:08:17;
+    Version List=NAVW114.00,FN12.00;
   }
   PROPERTIES
   {
@@ -1708,6 +1708,9 @@
               OldItemLedgEntry."Applied Entry to Adjust" := TRUE;
           END;
 
+          // beterna SKe 02.05.2019...  BC Insider Event
+          OnApplyItemLedgEntryOnBeforeOldItemLedgEntryModify(ItemLedgEntry,OldItemLedgEntry);
+          // ... beterna SKe 02.05.2019
           OldItemLedgEntry.MODIFY;
           AutoTrack(OldItemLedgEntry,TRUE);
 
@@ -2291,6 +2294,10 @@
 
         ItemApplnEntry."Creation Date" := CURRENTDATETIME;
         ItemApplnEntry."Created By User" := USERID;
+
+        // beterna SKe 03.05.2019 ... FN Event
+        OnBeforeInsertItemApplnEntry(ItemApplnEntry,GlobalItemLedgEntry,OldItemLedgEntry);
+        // ... beterna SKe 03.05.2019
         ItemApplnEntry.INSERT(TRUE);
       END;
     END;
@@ -5599,6 +5606,22 @@
       END;
 
       EXIT(0);
+    END;
+
+    PROCEDURE "###Fashion###"@5079204();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertItemApplnEntry@5079205(VAR ItemApplnEntry@5079200 : Record 339;ItemLedgEntry@5079201 : Record 32;OldItemLedgEntry@5079202 : Record 32);
+    BEGIN
+      // beterna SKe 03.05.2019 FN Event
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnApplyItemLedgEntryOnBeforeOldItemLedgEntryModify@193(VAR ItemLedgerEntry@1000 : Record 32;VAR OldItemLedgerEntry@1001 : Record 32);
+    BEGIN
+      // beterna SKe 02.05.2019 BC Insider Event
     END;
 
     BEGIN

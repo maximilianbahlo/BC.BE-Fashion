@@ -15,7 +15,7 @@
     SourceTable=Table5157815;
     PageType=List;
     UsageCategory=Lists;
-    CardPageID=Page5157845;
+    CardPageID=OPP Customer/Vendor Link Card;
     ActionList=ACTIONS
     {
       { 5157803 ;0   ;ActionContainer;
@@ -29,9 +29,9 @@
                                  ENU=Customer / Vendor Card];
                       ApplicationArea=#All;
                       RunObject=Page 5157845;
-                      RunPageView=SORTING(Field1,Field4);
-                      RunPageLink=Field1=FIELD(Customer No.),
-                                  Field4=FIELD(Vendor No.);
+                      RunPageView=SORTING(Customer No.,Vendor No.);
+                      RunPageLink=Customer No.=FIELD(Customer No.),
+                                  Vendor No.=FIELD(Vendor No.);
                       Image=Card }
     }
   }

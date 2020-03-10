@@ -1,0 +1,225 @@
+﻿OBJECT Page 5079422 OUT INVOIC Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079480;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Position No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Flag Main-/Sub Item" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=EAN }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Vendor Item No." }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Customer Item No." }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=Size }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Item Description" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Tariff No." }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Product Group Code" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Invoiced Quantity" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Unit of Measure" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Not Invoiced Quantity" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Net Weight" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Origin Country Code" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Tariff Regulation Type" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Discount Code" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Net Price" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Gross Price" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Line Amount excl. Charge" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Line Amount incl. Charge" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Delivery Receipt No." }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Customer Order No." }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Charge Sign 1" }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="Calculation Sequence Index 1" }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Charge % 1" }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Charge Amount 1" }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Charge Sign 2" }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="Calculation Sequence Index 2" }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="Charge % 2" }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="Charge Amount 2" }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Charge Sign 3" }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Calculation Sequence Index 3" }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Charge % 3" }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="Charge Amount 3" }
+
+    { 1117300074;2;Field  ;
+                SourceExpr="Order Response No." }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="Vendor Order No." }
+
+    { 1117300078;2;Field  ;
+                SourceExpr="VAT %" }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Performance Date" }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Salesreport No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Order Date" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Answer Date" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Shipment Date" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="RECADV No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="RECADV Date" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="INVRPT No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="INVRPT Date" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="DESADV No." }
+
+    { 5079209;2;Field     ;
+                SourceExpr="DESADV Date" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Serial No." }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Assortment Classification" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Charge No." }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Campaign Item" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Invoice Unit of Measure" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Consumption Unit of Measure" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Size Description" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Quantity Shipped" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Recommended Sales Price" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Free Text" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Order Position No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

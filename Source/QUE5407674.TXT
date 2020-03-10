@@ -1,0 +1,135 @@
+﻿OBJECT Query 5407674 Whse. Replenishment Zones
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Logistik Nachsortierung Zonen;
+               ENU=Whse. Replenishment Zones];
+  }
+  ELEMENTS
+  {
+    { 5079200; ;DataItem;                    ;
+               DataItemTable=Table14 }
+
+    { 5079201;1;Filter  ;LocationCode_Filter ;
+               DataSource=Code }
+
+    { 5079202;1;Column  ;Location_Code       ;
+               DataSource=Code }
+
+    { 5079203;1;DataItem;                    ;
+               DataItemTable=Table7300;
+               DataItemTableFilter=Replenish=CONST(Yes),
+                                   Replenish from Location=FILTER(<>''),
+                                   Replenish from Zone=FILTER(<>'');
+               DataItemLink=Location Code=Location.Code;
+               DataItemLinkType=Exclude Row If No Match }
+
+    { 5079204;2;Filter  ;ZoneCode_FIlter     ;
+               DataSource=Code }
+
+    { 5079205;2;Column  ;Zone_Code           ;
+               DataSource=Code }
+
+    { 5079206;2;Column  ;                    ;
+               DataSource=Description }
+
+    { 5079207;2;Column  ;                    ;
+               DataSource=Replenish }
+
+    { 5079208;2;Column  ;                    ;
+               DataSource=Replenish from Location }
+
+    { 5079209;2;Column  ;                    ;
+               DataSource=Replenish from Zone }
+
+    { 5079210;2;DataItem;                    ;
+               DataItemTable=Table7302;
+               DataItemTableFilter=Block Movement=FILTER(<>Outbound&<>All);
+               DataItemLink=Location Code=Zone."Location Code",
+                            Zone Code=Zone.Code;
+               DataItemLinkType=Exclude Row If No Match }
+
+    { 5079231;3;Filter  ;Bin_Code_Filter     ;
+               DataSource=Bin Code }
+
+    { 5079211;3;Filter  ;Item_No_Filter      ;
+               DataSource=Item No. }
+
+    { 5079212;3;Filter  ;Variant_Code_Filter ;
+               DataSource=Variant Code }
+
+    { 5079230;3;Column  ;                    ;
+               DataSource=Bin Code }
+
+    { 5079213;3;Column  ;                    ;
+               DataSource=Item No. }
+
+    { 5079219;3;Column  ;                    ;
+               DataSource=Item No. 2 }
+
+    { 5079225;3;Column  ;                    ;
+               DataSource=Item Description }
+
+    { 5079214;3;Column  ;                    ;
+               DataSource=Variant Code }
+
+    { 5079215;3;Column  ;                    ;
+               DataSource=Colour }
+
+    { 5079216;3;Column  ;                    ;
+               DataSource=Colour Description }
+
+    { 5079217;3;Column  ;                    ;
+               DataSource=Size Run }
+
+    { 5079218;3;Column  ;                    ;
+               DataSource=Size }
+
+    { 5079226;3;Column  ;                    ;
+               DataSource=Default }
+
+    { 5079220;3;Column  ;                    ;
+               DataSource=Fixed }
+
+    { 5079221;3;Column  ;                    ;
+               DataSource=Bin Ranking }
+
+    { 5079223;3;Column  ;                    ;
+               DataSource=Min. Qty. }
+
+    { 5079224;3;Column  ;                    ;
+               DataSource=Max. Qty. }
+
+    { 5079222;3;Column  ;                    ;
+               DataSource=Quantity }
+
+    { 5079227;3;Column  ;                    ;
+               DataSource=Pick Qty. }
+
+    { 5079228;3;Column  ;                    ;
+               DataSource=Neg. Adjmt. Qty. }
+
+    { 5079229;3;Column  ;                    ;
+               DataSource=ATO Components Pick Qty. }
+
+    { 5079232;3;Column  ;                    ;
+               DataSource=Put-away Qty. }
+
+    { 5079233;3;Column  ;                    ;
+               DataSource=Pos. Adjmt. Qty. }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

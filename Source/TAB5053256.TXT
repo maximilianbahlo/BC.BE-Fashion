@@ -1,0 +1,730 @@
+﻿OBJECT Table 5053256 Tender
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.05.18;
+    Time=11:09:32;
+    Version List=BE.POS 10.00 SIL,TAX,REPL;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Tender,Description;
+    OnInsert=BEGIN
+               IF "Currency Code" <> '' THEN
+                 SetCurrencyButtonActiv(Rec);
+             END;
+
+    OnModify=BEGIN
+               IF "Currency Code" <> '' THEN
+                 SetCurrencyButtonActiv(Rec);
+             END;
+
+    CaptionML=[DEU=Zahlungsmittel;
+               ENU=Tender;
+               ESP=Medio pago;
+               FRA=Moyens de paiement;
+               ITA=Mezzo di pagamento;
+               DES=Zahlungsmittel;
+               DEA=Zahlungsmittel];
+    LookupPageID=Page5053256;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Tender              ;Integer       ;CaptionML=[DEU=Zahlungsmittel;
+                                                              ENU=Tender;
+                                                              ESP=Medio pago;
+                                                              FRA=Moyens de paiement;
+                                                              ITA=Mezzo di pagamento;
+                                                              DES=Zahlungsmittel;
+                                                              DEA=Zahlungsmittel] }
+    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Bezeichnung;
+                                                              ENU=Description;
+                                                              ESP=Descripción;
+                                                              FRA=Description;
+                                                              ITA=Descrizione;
+                                                              DES=Bezeichnung;
+                                                              DEA=Bezeichnung] }
+    { 3   ;   ;Allowed             ;Boolean       ;CaptionML=[DEU=Erlaubt;
+                                                              ENU=Allowed;
+                                                              ESP=Permitido;
+                                                              FRA=Autorisé;
+                                                              ITA=Consentito;
+                                                              DES=Erlaubt;
+                                                              DEA=Erlaubt] }
+    { 4   ;   ;Tender Group        ;Option        ;CaptionML=[DEU=Zahlungsmittelgruppe;
+                                                              ENU=Tender Group;
+                                                              ESP=Grupo Medio pago;
+                                                              FRA=Groupe moyens de paiement;
+                                                              ITA=Gruppo mezzi di pagamento;
+                                                              DES=Zahlungsmittelgruppe;
+                                                              DEA=Zahlungsmittelgruppe];
+                                                   OptionCaptionML=[DEU=" ,Bar,Scheck,Karte,Gutschein,Restbetrag,Kredit,Inzahlungnahme,Rückgutschein,Gutscheinkarte,TOPOS";
+                                                                    ENU=" ,Cash,Check,Card,Voucher,Amount Left,Credit,TradeIn,Rest Voucher,Voucher Card,TOPOS";
+                                                                    ESP=" ,Efectivo,Cheque,Tarjeta,Vale,Importe restante,Crédito,Comercio,Vale reposo,Tarjeta vale,TOPOS";
+                                                                    FRA=" ,liquide,chèque,carte,bon,montant restant,crédit,reprise,bon reste,carte bons,TOPOS";
+                                                                    ITA=" ,contante,assegno,carta,voucher,importo residuo,credito,permuta,voucher resto,carta voucher,TOPOS";
+                                                                    DES=" ,Bar,Scheck,Karte,Gutschein,Restbetrag,Kredit,Inzahlungnahme,Rückgutschein,Gutscheinkarte,TOPOS";
+                                                                    DEA=" ,Bar,Scheck,Karte,Gutschein,Restbetrag,Kredit,Inzahlungnahme,Rückgutschein,Gutscheinkarte,TOPOS"];
+                                                   OptionString=[ ,Cash,Check,Card,Voucher,Amount Left,Credit,TradeIn,Rest Voucher,Voucher Card,TOPOS];
+                                                   Description=TC100022 }
+    { 6   ;   ;Branch              ;Code20        ;TableRelation=Location;
+                                                   OnValidate=BEGIN
+                                                                ValidateUniqueECCashCardType;
+                                                              END;
+
+                                                   CaptionML=[DEU=Filiale;
+                                                              ENU=Branch;
+                                                              ESP=Filial;
+                                                              FRA=Succursale;
+                                                              ITA=Filiale;
+                                                              DES=Filiale;
+                                                              DEA=Filiale] }
+    { 7   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   OnValidate=BEGIN
+                                                                IF "Currency Code" <> '' THEN
+                                                                  SetCurrencyButtonActiv(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              ESP=Código divisa;
+                                                              FRA=Code devise;
+                                                              ITA=Codice valuta;
+                                                              DES=Währungscode;
+                                                              DEA=Währungscode] }
+    { 8   ;   ;Default Tender Group;Boolean       ;OnValidate=BEGIN
+                                                                LokalZamiTab.RESET;
+                                                                LokalZamiTab.SETRANGE("Tender Group","Tender Group");
+                                                                LokalZamiTab.SETRANGE(Branch,Branch);
+                                                                LokalZamiTab.SETRANGE(LokalZamiTab."Default Tender Group",TRUE);
+                                                                LokalZamiTab.SETFILTER(LokalZamiTab.Tender,'<>%1',Tender);
+                                                                IF LokalZamiTab.FIND('-') THEN
+                                                                  ERROR(Text001,LokalZamiTab."Tender Group",LokalZamiTab.Tender,
+                                                                  LokalZamiTab.Description);
+
+                                                                // TC100002 +++
+                                                                //IF ("Tender - Denomination") AND ("Tender Group"="Tender Group":: Cash) AND  ("Default Tender Group") THEN
+                                                                //  ERROR(Text002);
+                                                                // TC100002 ---
+                                                              END;
+
+                                                   CaptionML=[DEU=Gruppenstandard-ZAMI;
+                                                              ENU=Default Tender Group;
+                                                              ESP=Grupo medio pago predeterminado;
+                                                              FRA=Groupe moyens de paiement par déf.;
+                                                              ITA=Gruppo mezzi di pagamento di default;
+                                                              DES=Gruppenstandard-ZAMI;
+                                                              DEA=Gruppenstandard-ZAMI] }
+    { 9   ;   ;Committed To POS    ;Boolean       ;CaptionML=[DEU=frei;
+                                                              ENU=Committed To POS;
+                                                              ESP=Guardados en TPV;
+                                                              FRA=remis à caisse;
+                                                              ITA=Assegnato a POS;
+                                                              DES=an Kasse übergeben;
+                                                              DEA=an Kasse übergeben];
+                                                   Editable=Yes }
+    { 10  ;   ;Option              ;Option        ;CaptionML=[DEU=Option;
+                                                              ENU=Option;
+                                                              ESP=Option;
+                                                              FRA=Option;
+                                                              ITA=Option;
+                                                              DES=Option;
+                                                              DEA=Option];
+                                                   OptionCaptionML=[DEU=" ,Differenz";
+                                                                    ENU=" ,Difference";
+                                                                    ESP=" ,Diferencia";
+                                                                    FRA=" ,différence";
+                                                                    ITA=" ,Differenza";
+                                                                    DES=" ,Differenz";
+                                                                    DEA=" ,Differenz"];
+                                                   OptionString=[ ,Difference] }
+    { 12  ;   ;G/L Account         ;Code20        ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Sachkonto;
+                                                              ENU=G/L Account;
+                                                              ESP=Cuenta libro mayor;
+                                                              FRA=Compte général;
+                                                              ITA=Conto Co.ge;
+                                                              DES=Sachkonto;
+                                                              DEA=Sachkonto] }
+    { 13  ;   ;Withdrawal G/L Account;Code20      ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Abschöpfungssachkonto;
+                                                              ENU=Withdrawal G/L Account;
+                                                              ESP=Retiro cuenta libro mayor;
+                                                              FRA=retrait compte général;
+                                                              ITA=Prelievo conto Co.ge;
+                                                              DES=Abschöpfungssachkonto;
+                                                              DEA=Abschöpfungssachkonto] }
+    { 14  ;   ;Unknown Voucher     ;Boolean       ;OnValidate=BEGIN
+                                                                TESTFIELD("Tender Group","Tender Group"::Voucher);
+                                                                TESTFIELD("Default Tender Group",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Fremdgutschein;
+                                                              ENU=Unknown Voucher;
+                                                              ESP=Vale desconocido;
+                                                              FRA=Bon inconnu;
+                                                              ITA=Voucher sconosciuto;
+                                                              DES=Fremdgutschein;
+                                                              DEA=Fremdgutschein] }
+    { 19  ;   ;Post Return         ;Boolean       ;CaptionML=[DEU=Retoure buchen;
+                                                              ENU=Post Return;
+                                                              ESP=Publicar devolución;
+                                                              FRA=comptabiliser retour;
+                                                              ITA=Registrare reso;
+                                                              DES=Retoure buchen;
+                                                              DEA=Retoure buchen] }
+    { 21  ;   ;Tender - Denomination;Boolean      ;OnValidate=BEGIN
+                                                                IF ("Tender Group"="Tender Group":: Cash) AND  "Default Tender Group" THEN
+                                                                  ERROR(Text002);
+                                                              END;
+
+                                                   CaptionML=[DEU=ZAMI - Stückelung;
+                                                              ENU=Tender - Denomination;
+                                                              ESP=Medio pago - Denominación;
+                                                              FRA=moyens paiement - valeur unitaire;
+                                                              ITA=Mezzo di pagamento- Denominazione;
+                                                              DES=ZAMI - Stückelung;
+                                                              DEA=ZAMI - Stückelung] }
+    { 22  ;   ;Tender-Card-Button  ;Option        ;OnValidate=VAR
+                                                                ZAMI_LT@1117300000 : Record 5053256;
+                                                              BEGIN
+                                                                IF "Tender-Card-Button" <> 0 THEN BEGIN
+                                                                  TESTFIELD("Tender Group","Tender Group"::Card);
+                                                                  TESTFIELD("Default Tender Group",FALSE);
+                                                                  ZAMI_LT.RESET;
+                                                                  ZAMI_LT.SETRANGE(Branch,Branch);
+                                                                  ZAMI_LT.SETFILTER(Tender,'<> %1',Tender);
+                                                                  ZAMI_LT.SETRANGE("Tender Group",ZAMI_LT."Tender Group"::Card);
+                                                                  ZAMI_LT.SETRANGE("Tender-Card-Button","Tender-Card-Button");
+                                                                  IF ZAMI_LT.FIND('-') THEN
+                                                                    ERROR(Text004,ZAMI_LT."Tender-Card-Button",ZAMI_LT.Description,ZAMI_LT.Branch);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=ZAMI-Karten-Button;
+                                                              ENU=Tender-Card-Button;
+                                                              ESP=Medio pago-Tarjeta-Botón;
+                                                              FRA=Touche cartes moyens paiement;
+                                                              ITA=Mezzo di pagamento -Carta-Pulsante;
+                                                              DES=ZAMI-Karten-Button;
+                                                              DEA=ZAMI-Karten-Button];
+                                                   OptionCaptionML=[DEU=" ,Visa,Amex,Diners,Masters";
+                                                                    ENU=" ,Visa,Amex,Diners,Masters";
+                                                                    ESP=" ,Visa,Amex,Diners,Masters";
+                                                                    FRA=" ,Visa,Amex,Diners,Masters";
+                                                                    ITA=" ,Visa,Amex,Diners,Masters";
+                                                                    DES=" ,Visa,Amex,Diners,Masters";
+                                                                    DEA=" ,Visa,Amex,Diners,Masters"];
+                                                   OptionString=[ ,Visa,Amex,Diners,Masters] }
+    { 30  ;   ;POS                 ;Code10        ;TableRelation="Cash Register Setup".POS WHERE (Location=FIELD(Branch));
+                                                   OnValidate=BEGIN
+                                                                ValidateUniqueECCashCardType;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 40  ;   ;Minimum Amount      ;Decimal       ;CaptionML=[DEU=Mindestbetrag;
+                                                              ENU=Minimum Amount;
+                                                              ESP=Importe mínimo;
+                                                              FRA=Montant minimum;
+                                                              ITA=Importo minimo;
+                                                              DES=Mindestbetrag;
+                                                              DEA=Mindestbetrag];
+                                                   DecimalPlaces=2:2 }
+    { 41  ;   ;Maximum Amount      ;Decimal       ;CaptionML=[DEU=Maximalbetrag;
+                                                              ENU=Maximum Amount;
+                                                              ESP=Importe máximo;
+                                                              FRA=Montant maximum;
+                                                              ITA=Importo massimo;
+                                                              DES=Maximalbetrag;
+                                                              DEA=Maximalbetrag];
+                                                   DecimalPlaces=2:2 }
+    { 42  ;   ;Open Drawer         ;Boolean       ;CaptionML=[DEU=Schubladenöffnung;
+                                                              ENU=Open Drawer;
+                                                              ESP=Abrir cajón;
+                                                              FRA=Ouverture tiroir;
+                                                              ITA=Aprire il cassetto;
+                                                              DES=Schubladenöffnung;
+                                                              DEA=Schubladenöffnung] }
+    { 43  ;   ;Overpay allowed     ;Boolean       ;CaptionML=[DEU=Überzahlung zulässig;
+                                                              ENU=Overpay allowed;
+                                                              ESP=Sobrepago permitido;
+                                                              FRA=Trop-perçu autorisé;
+                                                              ITA=Pagamento in eccesso consentito;
+                                                              DES=Überzahlung zulässig;
+                                                              DEA=Überzahlung zulässig] }
+    { 60  ;   ;Turnover POS Process;Decimal       ;CaptionML=[DEU=Umsatz Kassenvorgang;
+                                                              ENU=Turnover POS Process;
+                                                              ESP=Proceso TPV facturación;
+                                                              FRA=Processus caisse chiff. d'aff.;
+                                                              ITA=Fatturato processo POS;
+                                                              DES=Umsatz Kassenvorgang;
+                                                              DEA=Umsatz Kassenvorgang] }
+    { 61  ;   ;Turnover (Day)      ;Decimal       ;CaptionML=[DEU=Umsatz Tag;
+                                                              ENU=Turnover (Day);
+                                                              ESP=Facturación (día);
+                                                              FRA=Chiffre d'affaires (jour);
+                                                              ITA=Fatturato (giorno);
+                                                              DES=Umsatz Tag;
+                                                              DEA=Umsatz Tag] }
+    { 62  ;   ;Quantity POS Period ;Integer       ;CaptionML=[DEU=Menge Kassenvorgang;
+                                                              ENU=Quantity POS Period;
+                                                              ESP=Periodo TPV cantidad;
+                                                              FRA=Quantité période caisse;
+                                                              ITA=Quantità POS periodo;
+                                                              DES=Menge Kassenvorgang;
+                                                              DEA=Menge Kassenvorgang] }
+    { 63  ;   ;Quantity Day        ;Integer       ;CaptionML=[DEU=Menge Tag;
+                                                              ENU=Quantity Day;
+                                                              ESP=Cantidad día;
+                                                              FRA=Quantité jour;
+                                                              ITA=Quantità giorno;
+                                                              DES=Menge Tag;
+                                                              DEA=Menge Tag] }
+    { 70  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount;
+                                                              ESP=Importe;
+                                                              FRA=Montant;
+                                                              ITA=Importo;
+                                                              DES=Betrag;
+                                                              DEA=Betrag];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 71  ;   ;Giftcard Tender     ;Boolean       ;CaptionML=[DEU=Geschenkkarte;
+                                                              ESP=tarjeta de regalo;
+                                                              FRA=carte-cadeau;
+                                                              ITA=carta regalo;
+                                                              DES=Geschenkkarte;
+                                                              DEA=Geschenkkarte] }
+    { 72  ;   ;Giftcard Tender amount;Decimal     ;CaptionML=[DEU=Geschenkkarte Betrag;
+                                                              ESP=cantidad de la tarjeta de regalo;
+                                                              FRA=Montant de la carte-cadeau;
+                                                              ITA=importo della carta regalo;
+                                                              DES=Geschenkkarte Betrag;
+                                                              DEA=Geschenkkarte Betrag] }
+    { 73  ;   ;Compress Financial Data;Boolean    ;InitValue=Yes;
+                                                   CaptionML=[DEU=Fibudaten komprimieren;
+                                                              ENU=Compress Financial Data;
+                                                              ESP=Comprimir los datos financieros;
+                                                              FRA=Compresser les données financières;
+                                                              HUN=Tömöríteni pénzügyi adatok;
+                                                              ITA=Comprimere i dati finanziari;
+                                                              NLD=Comprimeren financiële gegevens;
+                                                              DES=Fibudaten komprimieren;
+                                                              DEA=Fibudaten komprimieren] }
+    { 100 ;   ;Date-Filter         ;Date          ;FieldClass=FlowFilter }
+    { 102 ;   ;Tender-Filter       ;Code20        ;FieldClass=FlowFilter }
+    { 104 ;   ;Tender-Turnover (Day);Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("POS Receipt Line"."Amount (LCY)" WHERE (Location=FIELD(Branch),
+                                                                                                            POS=FIELD(POS),
+                                                                                                            Receipt Date=FIELD(Date-Filter),
+                                                                                                            Identification No.=FIELD(Tender-Filter),
+                                                                                                            Action Type=FILTER(Payment),
+                                                                                                            Reversal=CONST(No),
+                                                                                                            Cash to Bank=CONST(No)));
+                                                   Editable=No }
+    { 105 ;   ;Qty Tender-Turnover (Day);Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("POS Receipt Line" WHERE (Location=FIELD(Branch),
+                                                                                               POS=FIELD(POS),
+                                                                                               Receipt Date=FIELD(Date-Filter),
+                                                                                               Identification No.=FIELD(Tender-Filter),
+                                                                                               Action Type=FILTER(Payment),
+                                                                                               Reversal=CONST(No),
+                                                                                               Cash to Bank=CONST(No)));
+                                                   Editable=No }
+    { 7000;   ;EC-Cash Card Type   ;Code30        ;TableRelation="Cash Card Mapping"."EC-Cash Card Type ID";
+                                                   OnValidate=BEGIN
+                                                                ValidateUniqueECCashCardType;
+                                                              END;
+
+                                                   CaptionML=[DEU=EC-Cash Kartentyp;
+                                                              ENU=EC-Cash Card Type;
+                                                              ESP=EC-Cash tipo tarjeta;
+                                                              FRA=Type carte EC-Cash;
+                                                              ITA=Tipo carta EC-Cash;
+                                                              DES=EC-Cash Kartentyp;
+                                                              DEA=EC-Cash Kartentyp];
+                                                   Description=EC-Cash }
+    { 7001;   ;EC-Cash Universal Card;Boolean     ;CaptionML=[DEU=EC-Cash Universal Karte;
+                                                              ENU=EC-Cash Universal Card;
+                                                              ESP=EC-Cash Tarjeta universal;
+                                                              FRA=EC-Cash carte Universal;
+                                                              ITA=Carta universale EC-Cash;
+                                                              DES=EC-Cash Universal Karte;
+                                                              DEA=EC-Cash Universal Karte];
+                                                   Description=EC-Cash }
+    { 7002;   ;EC-Cash Card Type online;Option    ;CaptionML=[DEU=EC-Cash Kartenart online;
+                                                              ENU=EC-Cash Card Type online;
+                                                              ESP=EC-Cash Tarjeta tipo en línea;
+                                                              FRA=EC-Cash type carte en ligne;
+                                                              ITA=Tipo carta online EC-Cash;
+                                                              DES=EC-Cash Kartenart online;
+                                                              DEA=EC-Cash Kartenart online];
+                                                   OptionCaptionML=[DEU=NONE,ELV,GELDKARTE,ONLINEOPIN,ONLINEWPIN,BZTLIMIT;
+                                                                    ENU=NONE,ELV,MoneyCard,ONLINEWITHOUTPIN,ONLINEWITHPIN,TerminalLimit;
+                                                                    ESP=NINGUNA,ELV,TarjetaMonedero,ENLINEASINPIN,ENLINEACONPIN,LímiteTerminal;
+                                                                    FRA=NONE,ELV,MoneyCard,ONLINEWITHOUTPIN,ONLINEWITHPIN,TerminalLimit;
+                                                                    ITA=NESSUNO,ELV,MoneyCard,ONLINESENZAPIN,ONLINECONPIN,LimiteTerminale;
+                                                                    DES=NONE,ELV,GELDKARTE,ONLINEOPIN,ONLINEWPIN,BZTLIMIT;
+                                                                    DEA=NONE,ELV,GELDKARTE,ONLINEOPIN,ONLINEWPIN,BZTLIMIT];
+                                                   OptionString=NONE,ELV,MoneyCard,ONLINEWITHOUTPIN,ONLINEWITHPIN,TerminalLimit;
+                                                   Description=EC-Cash }
+    { 7003;   ;EC-Cash Card Type offline;Option   ;CaptionML=[DEU=EC-Cash Kartenart offline;
+                                                              ENU=EC-Cash Card Type offline;
+                                                              ESP=EC-Cash Tipo tarjeta offline;
+                                                              FRA=EC-Cash type carte hors ligne;
+                                                              ITA=Tipo carta offline EC-Cash;
+                                                              DES=EC-Cash Kartenart offline;
+                                                              DEA=EC-Cash Kartenart offline];
+                                                   OptionCaptionML=[DEU=NONE,ELV,GELDKARTE,ONLINEOPIN,ONLINEWPIN,BZTLIMIT;
+                                                                    ENU=NONE,ELV,MoneyCard,ONLINEWITHOUTPIN,ONLINEWITHPIN,TerminalLimit;
+                                                                    ESP=NINGUNA,ELV,TarjetaMonedero,ENLINEASINPIN,ENLINEACONPIN,LímiteTerminal;
+                                                                    FRA=NONE,ELV,MoneyCard,ONLINEWITHOUTPIN,ONLINEWITHPIN,TerminalLimit;
+                                                                    ITA=NESSUNO,ELV,MoneyCard,ONLINESENZAPIN,ONLINECONPIN,LimiteTerminale;
+                                                                    DES=NONE,ELV,GELDKARTE,ONLINEOPIN,ONLINEWPIN,BZTLIMIT;
+                                                                    DEA=NONE,ELV,GELDKARTE,ONLINEOPIN,ONLINEWPIN,BZTLIMIT];
+                                                   OptionString=NONE,ELV,MoneyCard,ONLINEWITHOUTPIN,ONLINEWITHPIN,TerminalLimit;
+                                                   Description=EC-Cash }
+    { 5053251;;Card Input with MSR ;Boolean       ;CaptionML=[DEU=Kreditkarte offline;
+                                                              ENU=Credit Card offline;
+                                                              ESP=Tarjeta crédito offline;
+                                                              FRA=Carte de crédit hors ligne;
+                                                              ITA=Carta di credito offline;
+                                                              DES=Kreditkarte offline;
+                                                              DEA=Kreditkarte offline];
+                                                   Description=LL 140423 BR - keine Übergabe an das Terminal }
+    { 5053300;;Repl Reserve Text1  ;Text50        ;CaptionML=[DEU=Repl Reserve Text1;
+                                                              ENU=Repl Reserve Text1;
+                                                              ESP=Repl Reserve Text1;
+                                                              FRA=Repl Reserve Text1;
+                                                              ITA=Repl Reserve Text1;
+                                                              DES=Repl Reserve Text1;
+                                                              DEA=Repl Reserve Text1] }
+    { 5053301;;Repl Reserve Text2  ;Text50        ;CaptionML=[DEU=Repl Reserve Text2;
+                                                              ENU=Repl Reserve Text2;
+                                                              ESP=Repl Reserve Text2;
+                                                              FRA=Repl Reserve Text2;
+                                                              ITA=Repl Reserve Text2;
+                                                              DES=Repl Reserve Text2;
+                                                              DEA=Repl Reserve Text2] }
+    { 5053302;;Repl Reserve Text3  ;Text50        ;CaptionML=[DEU=Repl Reserve Text3;
+                                                              ENU=Repl Reserve Text3;
+                                                              ESP=Repl Reserve Text3;
+                                                              FRA=Repl Reserve Text3;
+                                                              ITA=Repl Reserve Text3;
+                                                              DES=Repl Reserve Text3;
+                                                              DEA=Repl Reserve Text3] }
+    { 5053303;;Repl Reserve Text4  ;Text50        ;CaptionML=[DEU=Repl Reserve Text4;
+                                                              ENU=Repl Reserve Text4;
+                                                              ESP=Repl Reserve Text4;
+                                                              FRA=Repl Reserve Text4;
+                                                              ITA=Repl Reserve Text4;
+                                                              DES=Repl Reserve Text4;
+                                                              DEA=Repl Reserve Text4] }
+    { 5053304;;Repl Reserve Text5  ;Text50        ;CaptionML=[DEU=Repl Reserve Text5;
+                                                              ENU=Repl Reserve Text5;
+                                                              ESP=Repl Reserve Text5;
+                                                              FRA=Repl Reserve Text5;
+                                                              ITA=Repl Reserve Text5;
+                                                              DES=Repl Reserve Text5;
+                                                              DEA=Repl Reserve Text5] }
+    { 5053305;;Repl Reserve Boolean1;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean1;
+                                                              ENU=Repl Reserve Boolean1;
+                                                              ESP=Repl Reserve Boolean1;
+                                                              FRA=Repl Reserve Boolean1;
+                                                              ITA=Repl Reserve Boolean1;
+                                                              DES=Repl Reserve Boolean1;
+                                                              DEA=Repl Reserve Boolean1] }
+    { 5053306;;Repl Reserve Boolean2;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean2;
+                                                              ENU=Repl Reserve Boolean2;
+                                                              ESP=Repl Reserve Boolean2;
+                                                              FRA=Repl Reserve Boolean2;
+                                                              ITA=Repl Reserve Boolean2;
+                                                              DES=Repl Reserve Boolean2;
+                                                              DEA=Repl Reserve Boolean2] }
+    { 5053307;;Repl Reserve Boolean3;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean3;
+                                                              ENU=Repl Reserve Boolean3;
+                                                              ESP=Repl Reserve Boolean3;
+                                                              FRA=Repl Reserve Boolean3;
+                                                              ITA=Repl Reserve Boolean3;
+                                                              DES=Repl Reserve Boolean3;
+                                                              DEA=Repl Reserve Boolean3] }
+    { 5053308;;Repl Reserve Boolean4;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean4;
+                                                              ENU=Repl Reserve Boolean4;
+                                                              ESP=Repl Reserve Boolean4;
+                                                              FRA=Repl Reserve Boolean4;
+                                                              ITA=Repl Reserve Boolean4;
+                                                              DES=Repl Reserve Boolean4;
+                                                              DEA=Repl Reserve Boolean4] }
+    { 5053309;;Repl Reserve Boolean5;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean5;
+                                                              ENU=Repl Reserve Boolean5;
+                                                              ESP=Repl Reserve Boolean5;
+                                                              FRA=Repl Reserve Boolean5;
+                                                              ITA=Repl Reserve Boolean5;
+                                                              DES=Repl Reserve Boolean5;
+                                                              DEA=Repl Reserve Boolean5] }
+    { 5053310;;Repl Reserve Option1;Option        ;CaptionML=[DEU=Repl Reserve Option1;
+                                                              ENU=Repl Reserve Option1;
+                                                              ESP=Repl Reserve Option1;
+                                                              FRA=Repl Reserve Option1;
+                                                              ITA=Repl Reserve Option1;
+                                                              DES=Repl Reserve Option1;
+                                                              DEA=Repl Reserve Option1];
+                                                   OptionString=0,1 }
+    { 5053311;;Repl Reserve Option2;Option        ;CaptionML=[DEU=Repl Reserve Option2;
+                                                              ENU=Repl Reserve Option2;
+                                                              ESP=Repl Reserve Option2;
+                                                              FRA=Repl Reserve Option2;
+                                                              ITA=Repl Reserve Option2;
+                                                              DES=Repl Reserve Option2;
+                                                              DEA=Repl Reserve Option2];
+                                                   OptionString=0,1 }
+    { 5053312;;Repl Reserve Option3;Option        ;CaptionML=[DEU=Repl Reserve Option3;
+                                                              ENU=Repl Reserve Option3;
+                                                              ESP=Repl Reserve Option3;
+                                                              FRA=Repl Reserve Option3;
+                                                              ITA=Repl Reserve Option3;
+                                                              DES=Repl Reserve Option3;
+                                                              DEA=Repl Reserve Option3];
+                                                   OptionString=0,1 }
+    { 5053313;;Repl Reserve Option4;Option        ;CaptionML=[DEU=Repl Reserve Option4;
+                                                              ENU=Repl Reserve Option4;
+                                                              ESP=Repl Reserve Option4;
+                                                              FRA=Repl Reserve Option4;
+                                                              ITA=Repl Reserve Option4;
+                                                              DES=Repl Reserve Option4;
+                                                              DEA=Repl Reserve Option4];
+                                                   OptionString=0,1 }
+    { 5053314;;Repl Reserve Option5;Option        ;CaptionML=[DEU=Repl Reserve Option5;
+                                                              ENU=Repl Reserve Option5;
+                                                              ESP=Repl Reserve Option5;
+                                                              FRA=Repl Reserve Option5;
+                                                              ITA=Repl Reserve Option5;
+                                                              DES=Repl Reserve Option5;
+                                                              DEA=Repl Reserve Option5];
+                                                   OptionString=0,1 }
+    { 5053315;;Repl Reserve Integer1;Integer      ;CaptionML=[DEU=Repl Reserve Integer1;
+                                                              ENU=Repl Reserve Integer1;
+                                                              ESP=Repl Reserve Integer1;
+                                                              FRA=Repl Reserve Integer1;
+                                                              ITA=Repl Reserve Integer1;
+                                                              DES=Repl Reserve Integer1;
+                                                              DEA=Repl Reserve Integer1] }
+    { 5053316;;Repl Reserve Integer2;Integer      ;CaptionML=[DEU=Repl Reserve Integer2;
+                                                              ENU=Repl Reserve Integer2;
+                                                              ESP=Repl Reserve Integer2;
+                                                              FRA=Repl Reserve Integer2;
+                                                              ITA=Repl Reserve Integer2;
+                                                              DES=Repl Reserve Integer2;
+                                                              DEA=Repl Reserve Integer2] }
+    { 5053317;;Repl Reserve Integer3;Integer      ;CaptionML=[DEU=Repl Reserve Integer3;
+                                                              ENU=Repl Reserve Integer3;
+                                                              ESP=Repl Reserve Integer3;
+                                                              FRA=Repl Reserve Integer3;
+                                                              ITA=Repl Reserve Integer3;
+                                                              DES=Repl Reserve Integer3;
+                                                              DEA=Repl Reserve Integer3] }
+    { 5053318;;Repl Reserve Integer4;Integer      ;CaptionML=[DEU=Repl Reserve Integer4;
+                                                              ENU=Repl Reserve Integer4;
+                                                              ESP=Repl Reserve Integer4;
+                                                              FRA=Repl Reserve Integer4;
+                                                              ITA=Repl Reserve Integer4;
+                                                              DES=Repl Reserve Integer4;
+                                                              DEA=Repl Reserve Integer4] }
+    { 5053319;;Repl Reserve Integer5;Integer      ;CaptionML=[DEU=Repl Reserve Integer5;
+                                                              ENU=Repl Reserve Integer5;
+                                                              ESP=Repl Reserve Integer5;
+                                                              FRA=Repl Reserve Integer5;
+                                                              ITA=Repl Reserve Integer5;
+                                                              DES=Repl Reserve Integer5;
+                                                              DEA=Repl Reserve Integer5] }
+    { 5053320;;Repl Reserve Code1  ;Code20        ;CaptionML=[DEU=Repl Reserve Code1;
+                                                              ENU=Repl Reserve Code1;
+                                                              ESP=Repl Reserve Code1;
+                                                              FRA=Repl Reserve Code1;
+                                                              ITA=Repl Reserve Code1;
+                                                              DES=Repl Reserve Code1;
+                                                              DEA=Repl Reserve Code1] }
+    { 5053321;;Repl Reserve Code2  ;Code20        ;CaptionML=[DEU=Repl Reserve Code2;
+                                                              ENU=Repl Reserve Code2;
+                                                              ESP=Repl Reserve Code2;
+                                                              FRA=Repl Reserve Code2;
+                                                              ITA=Repl Reserve Code2;
+                                                              DES=Repl Reserve Code2;
+                                                              DEA=Repl Reserve Code2] }
+    { 5053322;;Repl Reserve Code3  ;Code20        ;CaptionML=[DEU=Repl Reserve Code3;
+                                                              ENU=Repl Reserve Code3;
+                                                              ESP=Repl Reserve Code3;
+                                                              FRA=Repl Reserve Code3;
+                                                              ITA=Repl Reserve Code3;
+                                                              DES=Repl Reserve Code3;
+                                                              DEA=Repl Reserve Code3] }
+    { 5053323;;Repl Reserve Code4  ;Code20        ;CaptionML=[DEU=Repl Reserve Code4;
+                                                              ENU=Repl Reserve Code4;
+                                                              ESP=Repl Reserve Code4;
+                                                              FRA=Repl Reserve Code4;
+                                                              ITA=Repl Reserve Code4;
+                                                              DES=Repl Reserve Code4;
+                                                              DEA=Repl Reserve Code4] }
+    { 5053324;;Repl Reserve Code5  ;Code20        ;CaptionML=[DEU="Repl Reserve Code5 ";
+                                                              ENU=Repl Reserve Code5;
+                                                              ESP=Repl Código reserva 5;
+                                                              FRA=Repl Reserve Code5;
+                                                              ITA=Repl Reserve Code5;
+                                                              DES="Repl Reserve Code5 ";
+                                                              DEA="Repl Reserve Code5 "] }
+    { 5053325;;Repl Reserve Decimal1;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal1;
+                                                              ENU=Repl Reserve Decimal1;
+                                                              ESP=Repl Reserve Decimal1;
+                                                              FRA=Repl Reserve Decimal1;
+                                                              ITA=Repl Reserve Decimal1;
+                                                              DES=Repl Reserve Decimal1;
+                                                              DEA=Repl Reserve Decimal1] }
+    { 5053326;;Repl Reserve Decimal2;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal2;
+                                                              ENU=Repl Reserve Decimal2;
+                                                              ESP=Repl Reserve Decimal2;
+                                                              FRA=Repl Reserve Decimal2;
+                                                              ITA=Repl Reserve Decimal2;
+                                                              DES=Repl Reserve Decimal2;
+                                                              DEA=Repl Reserve Decimal2] }
+    { 5053327;;Repl Reserve Decimal3;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal3;
+                                                              ENU=Repl Reserve Decimal3;
+                                                              ESP=Repl Reserve Decimal3;
+                                                              FRA=Repl Reserve Decimal3;
+                                                              ITA=Repl Reserve Decimal3;
+                                                              DES=Repl Reserve Decimal3;
+                                                              DEA=Repl Reserve Decimal3] }
+    { 5053328;;Repl Reserve Decimal4;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal4;
+                                                              ENU=Repl Reserve Decimal4;
+                                                              ESP=Repl Reserve Decimal4;
+                                                              FRA=Repl Reserve Decimal4;
+                                                              ITA=Repl Reserve Decimal4;
+                                                              DES=Repl Reserve Decimal4;
+                                                              DEA=Repl Reserve Decimal4] }
+    { 5053329;;Repl Reserve Decimal5;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal5;
+                                                              ENU=Repl Reserve Decimal5;
+                                                              ESP=Repl Reserve Decimal5;
+                                                              FRA=Repl Reserve Decimal5;
+                                                              ITA=Repl Reserve Decimal5;
+                                                              DES=Repl Reserve Decimal5;
+                                                              DEA=Repl Reserve Decimal5] }
+    { 5053330;;Repl Reserve Time1  ;Time          ;CaptionML=[DEU=Repl Reserve Time1;
+                                                              ENU=Repl Reserve Time1;
+                                                              ESP=Repl Reserve Time1;
+                                                              FRA=Repl Reserve Time1;
+                                                              ITA=Repl Reserve Time1;
+                                                              DES=Repl Reserve Time1;
+                                                              DEA=Repl Reserve Time1] }
+    { 5053331;;Repl Reserve Time2  ;Time          ;CaptionML=[DEU=Repl Reserve Time2;
+                                                              ENU=Repl Reserve Time2;
+                                                              ESP=Repl Reserve Time2;
+                                                              FRA=Repl Reserve Time2;
+                                                              ITA=Repl Reserve Time2;
+                                                              DES=Repl Reserve Time2;
+                                                              DEA=Repl Reserve Time2] }
+    { 5053332;;Repl Reserve Date1  ;Date          ;CaptionML=[DEU=Repl Reserve Date1;
+                                                              ENU=Repl Reserve Date1;
+                                                              ESP=Repl Reserve Date1;
+                                                              FRA=Repl Reserve Date1;
+                                                              ITA=Repl Reserve Date1;
+                                                              DES=Repl Reserve Date1;
+                                                              DEA=Repl Reserve Date1] }
+    { 5053333;;Repl Reserve Date2  ;Date          ;CaptionML=[DEU=Repl Reserve Date2;
+                                                              ENU=Repl Reserve Date2;
+                                                              ESP=Repl Reserve Date2;
+                                                              FRA=Repl Reserve Date2;
+                                                              ITA=Repl Reserve Date2;
+                                                              DES=Repl Reserve Date2;
+                                                              DEA=Repl Reserve Date2] }
+    { 5053334;;Repl Reserve DateTime1;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime1;
+                                                              ENU=Repl Reserve DateTime1] }
+    { 5053335;;Repl Reserve DateTime2;DateTime    ;CaptionML=[DEU=Repl Reserve DateTime2;
+                                                              ENU=Repl Reserve DateTime2] }
+    { 5053336;;Repl Reserve Blob1  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob1;
+                                                              ENU=Repl Reserve Blob1] }
+    { 5053337;;Repl Reserve Blob2  ;BLOB          ;CaptionML=[DEU=Repl Reserve Blob2;
+                                                              ENU=Repl Reserve Blob2] }
+  }
+  KEYS
+  {
+    {    ;Tender,Branch,POS                       ;Clustered=Yes }
+    {    ;Branch,POS                               }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      LokalZamiTab@1000 : Record 5053256;
+      Text001@1001 : TextConst 'DEU=Standardzahlungsmittel der Gruppe %1 ist %2 %3;ENU=Standard means of payment of the group %1 is %2 %3;ESP=Medio de pago estándar de grupo %1 es %2 %3;FRA=Moyens paiement standard du groupe %1 est %2 %3;ITA=Mezzi standard di pagamento del gruppo %1 è %2 %3;DES=Standardzahlungsmittel der Gruppe %1 ist %2 %3;DEA=Standardzahlungsmittel der Gruppe %1 ist %2 %3';
+      Text004@1117300000 : TextConst 'DEU="Es wurde schon ein Zahlungsmittelbutton %1 für Zahlungsmittel %2 - Filiale %3 definiert! ";ENU=Button already for means of payment %1 for means of payment %2 - Store %3 defined!;ESP=Botón ya definido para medio de pago %1 para medio de pago %2 - Tienda %3;FRA=Touche moyens paiement %1 déjà définie pour moyens paiement %2 - succursale %3 !;ITA=╘ stato già definito un pulsante %1 per i mezzi di pagamento %2 - punto vendita %3!;DES="Es wurde schon ein Zahlungsmittelbutton %1 für Zahlungsmittel %2 - Filiale %3 definiert! ";DEA="Es wurde schon ein Zahlungsmittelbutton %1 für Zahlungsmittel %2 - Filiale %3 definiert! "';
+      Text002@1117300001 : TextConst 'DEU=Für Barzahlungsmittel wird die Stückelung im Kassenstamm I hinterlegt.;ENU=For cash tenders select denomination in Cash Register Setup I.;ESP=Para los pagos en efectivo las denominaciones en la cepa de efectivo que se depositará.;FRA=Pour les paiements en espèces les Coupures dans la souche de l''argent que je vais déposer.;ITA=Per i pagamenti in contanti le denominazioni di cui il ceppo di cassa che saranno depositate.;DES=Für Barzahlungsmittel wird die Stückelung im Kassenstamm I hinterlegt.;DEA=Für Barzahlungsmittel wird die Stückelung im Kassenstamm I hinterlegt.';
+
+    PROCEDURE SetCurrencyButtonActiv@1117300006(Tender_PT@1117300002 : Record 5053256);
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      ButtonStatus_LT@1117300001 : Record 5053607;
+    BEGIN
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.SETRANGE(Location,Tender_PT.Branch);
+      IF CashRegisterSetup_LT.FIND('-') THEN BEGIN
+        REPEAT
+          CASE Tender_PT."Currency Code" OF
+            'EUR' : BEGIN
+               ButtonStatus_LT.RESET();
+               ButtonStatus_LT.SETRANGE("POS Template",CashRegisterSetup_LT."Template Code");
+               ButtonStatus_LT.SETRANGE("Button No.",56);
+               ButtonStatus_LT.MODIFYALL(Active,TRUE);
+            END;
+            'USD' : BEGIN
+               ButtonStatus_LT.RESET();
+               ButtonStatus_LT.SETRANGE("POS Template",CashRegisterSetup_LT."Template Code");
+               ButtonStatus_LT.SETRANGE("Button No.",54);
+               ButtonStatus_LT.MODIFYALL(Active,TRUE);
+            END;
+            'CHF' : BEGIN
+               ButtonStatus_LT.RESET();
+               ButtonStatus_LT.SETRANGE("POS Template",CashRegisterSetup_LT."Template Code");
+               ButtonStatus_LT.SETRANGE("Button No.",55);
+               ButtonStatus_LT.MODIFYALL(Active,TRUE);
+            END;
+          END;
+        UNTIL CashRegisterSetup_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ValidateUniqueECCashCardType@1117300000();
+    VAR
+      Tender_LT@1117300000 : Record 5053256;
+      Text001_L@1117300001 : TextConst 'DEU=%1 muss für jeden Kassenstamm eindeutig sein.;ENU=%1 has to be unique for each cash register.;ESP=1% debe ser único para cada tribu efectivo.;FRA=%1 doit être unique pour chaque tribu en espèces.;ITA=%1 deve essere univoco per ogni tribù contanti.;DES=%1 muss für jeden Kassenstamm eindeutig sein.;DEA=%1 muss für jeden Kassenstamm eindeutig sein.';
+    BEGIN
+      // @ValidateUniqueECCashCardType
+
+      IF "EC-Cash Card Type" <> '' THEN BEGIN
+        Tender_LT.INIT;
+        Tender_LT.SETRANGE(Branch,Branch);
+        Tender_LT.SETRANGE(POS,POS);
+        Tender_LT.SETRANGE("EC-Cash Card Type","EC-Cash Card Type");
+        IF Tender_LT.COUNT > 0 THEN
+          ERROR(Text001_L,Tender_LT.FIELDCAPTION("EC-Cash Card Type"));
+      END;
+    END;
+
+    BEGIN
+    {
+
+      TC100002
+      TC100022
+      TC100211
+      TC100252
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,246 @@
+﻿OBJECT Table 5079476 IN INVOIC Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               RecRef_LTR@1117300000 : RecordRef;
+               EDIMgt_LC@1117300001 : Codeunit 5079459;
+             BEGIN
+               RecRef_LTR.GETTABLE(Rec);
+               EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
+             END;
+
+    CaptionML=[DEU=IN INVOIC Zeile;
+               ENU=IN INVOIC Line];
+    DrillDownPageID=Page5079492;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="IN INVOIC Header".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 4   ;   ;Error Text          ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("EDI Error Codes Assigned"."Error Description" WHERE (Source Type=CONST(5079476),
+                                                                                                                            Source No.=FIELD(Document No.),
+                                                                                                                            Source Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text];
+                                                   Description=80 -> 250;
+                                                   Editable=No }
+    { 5   ;   ;Quantity Difference ;Decimal       ;CaptionML=[DEU=Mengendifferenz;
+                                                              ENU=Quantity Difference];
+                                                   DecimalPlaces=0:5 }
+    { 6   ;   ;Amount Difference   ;Decimal       ;CaptionML=[DEU=Wertdifferenz;
+                                                              ENU=Amount Difference] }
+    { 7   ;   ;Has Quantity Difference;Boolean    ;CaptionML=[DEU=Mengendifferenz vorhanden;
+                                                              ENU=Has Quantity Difference] }
+    { 8   ;   ;Has Amount Difference;Boolean      ;CaptionML=[DEU=Wertdifferenz vorhanden;
+                                                              ENU=Has Amount Difference] }
+    { 101 ;   ;Invoiced Quantity (internal);Decimal;
+                                                   CaptionML=[DEU=Berechnete Menge (intern);
+                                                              ENU=Invoiced Quantity (internal)];
+                                                   DecimalPlaces=0:5 }
+    { 102 ;   ;Net Price (internal);Decimal       ;CaptionML=[DEU=Nettopreis (intern);
+                                                              ENU=Net Price (internal)] }
+    { 103 ;   ;EAN (internal)      ;Code20        ;CaptionML=[DEU=EAN (intern);
+                                                              ENU=EAN (internal)] }
+    { 104 ;   ;Gross Price (internal);Decimal     ;CaptionML=[DEU=Bruttopreis (intern);
+                                                              ENU=Gross Price (internal)] }
+    { 105 ;   ;Charge % 1 (internal);Decimal      ;CaptionML=[DEU=Zu-/Abschlag in % 1 (intern);
+                                                              ENU=Charge % 1 (internal)] }
+    { 106 ;   ;Charge Amount 1 (internal);Decimal ;CaptionML=[DEU=Zu-/Abschlagsbetrag 1 (intern);
+                                                              ENU=Charge Amount 1 (internal)] }
+    { 107 ;   ;Charge % 2 (internal);Decimal      ;CaptionML=[DEU=Zu-/Abschlag in % 2 (intern);
+                                                              ENU=Charge % 2 (internal)] }
+    { 108 ;   ;Charge Amount 2 (internal);Decimal ;CaptionML=[DEU=Zu-/Abschlagsbetrag 2 (intern);
+                                                              ENU=Charge Amount 2 (internal)] }
+    { 109 ;   ;Charge % 3 (internal);Decimal      ;CaptionML=[DEU=Zu-/Abschlag in % 3 (intern);
+                                                              ENU=Charge % 3 (internal)] }
+    { 110 ;   ;Charge Amount 3 (internal);Decimal ;CaptionML=[DEU=Zu-/Abschlagsbetrag 3 (intern);
+                                                              ENU=Charge Amount 3 (internal)] }
+    { 111 ;   ;Sum Line Discount % ;Decimal       ;CaptionML=[DEU=Summe Zeilenrabatt %;
+                                                              ENU=Sum Line Discount %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#INVPOS }
+    { 1002;   ;Position No.        ;Text6         ;CaptionML=[DEU=Positionsnummer;
+                                                              ENU=Position No.] }
+    { 1003;   ;Flag Main-/Sub Item ;Text3         ;CaptionML=[DEU=Kennzeichen Haupt-/Unterposition;
+                                                              ENU=Flag Main-/Sub Item] }
+    { 1004;   ;EAN                 ;Text13        ;CaptionML=[DEU=EAN;
+                                                              ENU=EAN] }
+    { 1005;   ;Vendor Item No.     ;Text35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
+    { 1006;   ;Customer Item No.   ;Text35        ;CaptionML=[DEU=Käufer-Artikelnummer;
+                                                              ENU=Customer Item No.] }
+    { 1007;   ;Size                ;Text35        ;CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 1008;   ;Colour              ;Text35        ;CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code] }
+    { 1009;   ;Colour Description  ;Text35        ;CaptionML=[DEU=Farbbezeichnung;
+                                                              ENU=Colour Description] }
+    { 1010;   ;Item Description    ;Text70        ;CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description] }
+    { 1011;   ;Tariff No.          ;Text35        ;CaptionML=[DEU=Zolltarifnummer;
+                                                              ENU=Tariff No.] }
+    { 1012;   ;Product Group Code  ;Text35        ;CaptionML=[DEU=Warengruppencode;
+                                                              ENU=Product Group Code] }
+    { 1013;   ;Invoiced Quantity   ;Text15        ;CaptionML=[DEU=Berechnete Menge;
+                                                              ENU=Invoiced Quantity] }
+    { 1014;   ;Unit of Measure     ;Text3         ;CaptionML=[DEU=Masseinheit;
+                                                              ENU=Unit of Measure] }
+    { 1015;   ;Not Invoiced Quantity;Text15       ;CaptionML=[DEU=Menge ohne Berechnung;
+                                                              ENU=Not Invoiced Quantity] }
+    { 1016;   ;Net Weight          ;Text21        ;CaptionML=[DEU=Nettogewicht;
+                                                              ENU=Net Weight] }
+    { 1017;   ;Origin Country Code ;Text3         ;CaptionML=[DEU=Ursprungsland, codiert;
+                                                              ENU=Origin Country Code] }
+    { 1018;   ;Tariff Regulation Type;Text3       ;CaptionML=[DEU=Art der Zollregelung;
+                                                              ENU=Tariff Regulation Type] }
+    { 1019;   ;Discount Code       ;Text3         ;CaptionML=[DEU=Skontokennzeichen;
+                                                              ENU=Discount Code] }
+    { 1020;   ;Net Price           ;Text17        ;CaptionML=[DEU=Nettopreis;
+                                                              ENU=Net Price] }
+    { 1021;   ;Gross Price         ;Text17        ;CaptionML=[DEU=Bruttopreis;
+                                                              ENU=Gross Price] }
+    { 1022;   ;Line Amount excl. Charge;Text20    ;CaptionML=[DEU=Positionsbetrag (ohne Zu-/Abschläge);
+                                                              ENU=Line Amount excl. Charge] }
+    { 1023;   ;Line Amount incl. Charge;Text20    ;CaptionML=[DEU=Positionsbetrag (inkl Zu-/Abschläge);
+                                                              ENU=Line Amount incl. Charge] }
+    { 1024;   ;Delivery Receipt No.;Text35        ;CaptionML=[DEU=Lieferscheinnummer;
+                                                              ENU=Delivery Receipt No.] }
+    { 1025;   ;Customer Order No.  ;Text35        ;CaptionML=[DEU=Käufer-Auftragsnr.;
+                                                              ENU=Customer Order No.] }
+    { 1026;   ;Charge Sign 1       ;Text3         ;CaptionML=[DEU=Zu-/Abschlagskennzeichen 1;
+                                                              ENU=Charge Sign 1] }
+    { 1027;   ;Calculation Sequence Index 1;Text3 ;CaptionML=[DEU=Kalkulationfolgeanzeiger 1;
+                                                              ENU=Calculation Sequence Index 1] }
+    { 1028;   ;Charge % 1          ;Text9         ;CaptionML=[DEU=Zu-/Abschlag in % 1;
+                                                              ENU=Charge % 1] }
+    { 1029;   ;Charge Amount 1     ;Text20        ;CaptionML=[DEU=Zu-/Abschlagsbetrag 1;
+                                                              ENU=Charge Amount 1] }
+    { 1030;   ;Charge Sign 2       ;Text3         ;CaptionML=[DEU=Zu-/Abschlagskennzeichen 2;
+                                                              ENU=Charge Sign 2] }
+    { 1031;   ;Calculation Sequence Index 2;Text3 ;CaptionML=[DEU=Kalkulationfolgeanzeiger 2;
+                                                              ENU=Calculation Sequence Index 2] }
+    { 1032;   ;Charge % 2          ;Text9         ;CaptionML=[DEU=Zu-/Abschlag in % 2;
+                                                              ENU=Charge % 2] }
+    { 1033;   ;Charge Amount 2     ;Text20        ;CaptionML=[DEU=Zu-/Abschlagsbetrag 2;
+                                                              ENU=Charge Amount 2] }
+    { 1034;   ;Charge Sign 3       ;Text3         ;CaptionML=[DEU=Zu-/Abschlagskennzeichen 3;
+                                                              ENU=Charge Sign 3] }
+    { 1035;   ;Calculation Sequence Index 3;Text3 ;CaptionML=[DEU=Kalkulationfolgeanzeiger 3;
+                                                              ENU=Calculation Sequence Index 3] }
+    { 1036;   ;Charge % 3          ;Text9         ;CaptionML=[DEU=Zu-/Abschlag in % 3;
+                                                              ENU=Charge % 3] }
+    { 1037;   ;Charge Amount 3     ;Text20        ;CaptionML=[DEU=Zu-/Abschlagsbetrag 3;
+                                                              ENU=Charge Amount 3] }
+    { 1038;   ;Order Response No.  ;Text35        ;CaptionML=[DEU=Nummer der Bestellbestätigung;
+                                                              ENU=Order Response No.] }
+    { 1039;   ;Vendor Order No.    ;Text35        ;CaptionML=[DEU=Kreditoren-Auftragsnr.;
+                                                              ENU=Vendor Order No.] }
+    { 1040;   ;VAT %               ;Text7         ;CaptionML=[DEU=Steuersatz;
+                                                              ENU=VAT %] }
+    { 1041;   ;Performance Date    ;Text8         ;CaptionML=[DEU=Leistungsdatum;
+                                                              ENU=Performance Date];
+                                                   Description=JJJJMMTT }
+    { 1042;   ;Salesreport No.     ;Text35        ;CaptionML=[DEU=Nummer des Verkaufsdatenbericht;
+                                                              ENU=Salesreport No.] }
+    { 1043;   ;Order Date          ;Text8         ;CaptionML=[DEU=Bestelldatum;
+                                                              ENU=Order Date] }
+    { 1044;   ;Purchase Order Date ;Text8         ;CaptionML=[DEU=Auftragsdatum;
+                                                              ENU=Purchase Order Date] }
+    { 1045;   ;Order Response Date ;Text8         ;CaptionML=[DEU=Bestellantwortdatum;
+                                                              ENU=Order Response Date] }
+    { 1046;   ;Delivery Receipt Date;Text8        ;CaptionML=[DEU=Lieferscheindatum;
+                                                              ENU=Delivery Receipt Date] }
+    { 1047;   ;Warehouse Receipt Report No.;Text35;CaptionML=[DEU=Wareneingangsmeldung-Nummer;
+                                                              ENU=Warehouse Receipt Report No.] }
+    { 1048;   ;Warehouse Receipt Report Date;Text8;CaptionML=[DEU=Wareneingangsmeldungsdatum;
+                                                              ENU=Warehouse Receipt Report Date] }
+    { 1049;   ;Inventory Report No.;Text35        ;CaptionML=[DEU=Lagerbestandsdatenberichts-Nummer;
+                                                              ENU=Inventory Report No.] }
+    { 1050;   ;Inventory Report Date;Text8        ;CaptionML=[DEU=Lagerbestandsdatenberichtsdatum;
+                                                              ENU=Inventory Report Date] }
+    { 1051;   ;Delivery Report No. ;Text35        ;CaptionML=[DEU=Liefermeldungsnummer;
+                                                              ENU=Delivery Report No.] }
+    { 1052;   ;Delivery Report Date;Text8         ;CaptionML=[DEU=Liefermeldungsdatum;
+                                                              ENU=Delivery Report Date] }
+    { 1053;   ;Serial No.          ;Text35        ;CaptionML=[DEU=Seriennummer;
+                                                              ENU=Serial No.] }
+    { 1054;   ;Assortment Classification;Text35   ;CaptionML=[DEU=Sortimentsklassifikation;
+                                                              ENU=Assortment Classification] }
+    { 1055;   ;Lot No.             ;Text35        ;CaptionML=[DEU=Chargen Nummer;
+                                                              ENU=Lot No.] }
+    { 1056;   ;Promotion Item      ;Text35        ;CaptionML=[DEU=Aktionsartikel;
+                                                              ENU=Promotion Item] }
+    { 1057;   ;Sign Invoicing Unit ;Text3         ;CaptionML=[DEU=Kennzeichen Fakturiereinheit;
+                                                              ENU=Sign Invoicing Unit] }
+    { 1058;   ;Sign Invoiced Consumer Unit;Text3  ;CaptionML=[DEU=Kennzeichen Verbrauchereinheit, fakturiert;
+                                                              ENU=Sign Invoiced Consumer Unit] }
+    { 1059;   ;Size Description    ;Text35        ;CaptionML=[DEU=Größe, Bezeichnung;
+                                                              ENU=Size Description] }
+    { 1060;   ;Delivered Amount    ;Text15        ;CaptionML=[DEU=Gelieferte Menge;
+                                                              ENU=Delivered Amount] }
+    { 1061;   ;Recommended Retail Price;Text17    ;CaptionML=[DEU=Empfohlener Einzelhandelspreis;
+                                                              ENU=Recommended Retail Price] }
+    { 1062;   ;Free Text           ;Text250       ;CaptionML=[DEU=Freier Text;
+                                                              ENU=Free Text];
+                                                   Description=eigentlich 350 }
+    { 5407700;;Manual Archived     ;Boolean       ;CaptionML=[DEU=Manuell Archiviert;
+                                                              ENU=Manual Archived] }
+    { 5407701;;Item No. (internal) ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr. (intern);
+                                                              ENU=Item No. (internal)] }
+    { 5407702;;Variant Code (internal);Code10     ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD("Item No. (internal)"));
+                                                   CaptionML=[DEU=Varianten Code (intern);
+                                                              ENU=Variant Code (internal)] }
+    { 5407703;;Delivery Receipt No. (int.);Code35 ;CaptionML=[DEU=Lieferscheinnummer (intern);
+                                                              ENU=Delivery Receipt No. (int.)] }
+    { 5407704;;Purch. Rcpt. No. (int.);Code20     ;TableRelation="Purch. Rcpt. Line"."Document No.";
+                                                   CaptionML=[DEU=Einkaufslieferungsnr. (intern);
+                                                              ENU=Purch. Rcpt. No. (int.)] }
+    { 5407705;;Purch. Rcpt. Line No. (int.);Integer;
+                                                   CaptionML=DEU=Einkaufslieferungszeilennr. (intern) }
+    { 5407707;;Purchase Amount (int.);Decimal     ;CaptionML=[DEU=Zeilenbetrag (intern);
+                                                              ENU=Purchase Amount (int.)] }
+    { 5407708;;Origin EAN          ;Text13        ;CaptionML=[DEU=Ursprüngliche EAN;
+                                                              ENU=Origin EAN];
+                                                   Description=BEDAV CZ 02.05.16 }
+    { 5407709;;Ignore Line         ;Boolean       ;CaptionML=[DEU=Zeile Ignorieren;
+                                                              ENU=Ignore Line];
+                                                   Description=BEDAV CZ 02.05.16 }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Has Amount Difference,Has Quantity Difference;
+                                                   SumIndexFields=Amount Difference,Quantity Difference }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV SK 26.03.12 BTE V.15: Neu Felder 1043..1062
+    }
+    END.
+  }
+}
+

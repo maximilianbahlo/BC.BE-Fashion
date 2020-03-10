@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5407750 C_410_UpdateAnalysisView_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.05.19;
+    Time=12:26:34;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,410,OnBeforeUpdateAll_FN)]
+    LOCAL PROCEDURE OnBeforeUpdateAll_FN@5079200(VAR IsHandled@5079200 : Boolean);
+    VAR
+      UpdateAnalysisViewFunctions_LC@5079201 : Codeunit 5079446;
+    BEGIN
+      UpdateAnalysisViewFunctions_LC.OnBeforeUpdateAll_FN(IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 09.05.19 Objekt angelegt, FN-Code aus COD410 ausgelagert
+    }
+    END.
+  }
+}
+

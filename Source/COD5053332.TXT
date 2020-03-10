@@ -1,0 +1,47 @@
+﻿OBJECT Codeunit 5053332 POS Resources
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetCurrencyCode@1117300000(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10]) CurrencyText_R : Text;
+    VAR
+      CashRegisterSetup_LT@1117300002 : Record 5053250;
+      GeneralLedgerSetup_LT@1117300003 : Record 98;
+    BEGIN
+
+      IF CashRegisterSetup_LT.GET(Location_P, POS_P) THEN BEGIN
+        IF CashRegisterSetup_LT.Currency <> '' THEN
+          CurrencyText_R := FORMAT(CashRegisterSetup_LT.Currency, 4)
+      END ELSE BEGIN
+        GeneralLedgerSetup_LT.GET();
+        CurrencyText_R := FORMAT(GeneralLedgerSetup_LT."LCY Code", 4);
+      END;
+    END;
+
+    PROCEDURE InsertAddIn@1117300001();
+    VAR
+      ClientAddIn_LT@1117300000 : Record 2000000069;
+    BEGIN
+      ClientAddIn_LT.INIT;
+      ClientAddIn_LT."Add-in Name" := 'Bedav.Pos.Surface';
+      ClientAddIn_LT."Public Key Token" := 'b0e20e1e09c641c4';
+      IF NOT ClientAddIn_LT.INSERT(TRUE) THEN ;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

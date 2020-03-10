@@ -1,0 +1,122 @@
+﻿OBJECT Page 5407837 Component Providing Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Komponente Bereitstellungszeilen;
+               ENU=Component Providing Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407833;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079223 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079225 ;1   ;Action    ;
+                      Name=Card;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 5407834;
+                      RunPageLink=No.=FIELD(Document No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Line No.";
+                Visible=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Description 2";
+                Visible=false }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Component Base Unit of Measure" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Ident Numbers Type";
+                Visible=false }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=false }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079212;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079213;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Quantity Reqiured (Base)" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Inv. Qty. Comp. Loc. (Base)" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Inv.Qty. Vend. Location (Base)" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Qty. in Transf (Vendor) (Base)" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Avail. Qty. (Vendor) (Base)" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Quantity to Provide (Base)" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Quantity to Transfer (Base)" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Quantity Provided (Base)" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Providing Registered" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

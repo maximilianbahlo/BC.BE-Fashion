@@ -39,7 +39,7 @@
                                                    CaptionML=[DEU=Zlg. Importposten Lfd. Nr.;
                                                               ENU=Pmt. Import Entry No.];
                                                    Editable=No }
-    { 6   ;   ;Mandate ID          ;Code54        ;TableRelation=Table5157913;
+    { 6   ;   ;Mandate ID          ;Code54        ;TableRelation="OPP Bank Account Mandate";
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    DataClassification=CustomerContent;

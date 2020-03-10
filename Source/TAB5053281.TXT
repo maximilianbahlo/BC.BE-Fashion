@@ -1,0 +1,76 @@
+﻿OBJECT Table 5053281 POS Form Button
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datensätze in Importtabelle;
+               ENU=Entries in Importtable;
+               ESP=Entradas en importables;
+               FRA=Écritures dans table importation;
+               ITA=Voci nella tabella importazione;
+               DES=Datensätze in Importtabelle;
+               DEA=Datensätze in Importtabelle];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10         }
+    { 2   ;   ;Entries in Importtable;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count(DataTransferXML_Trans);
+                                                   CaptionML=[DEU=Offen Importtabelle;
+                                                              ENU=Open Import Entries;
+                                                              ESP=Abrir entradas importadas;
+                                                              FRA=Ouvrir écritures importation;
+                                                              ITA=Aprire voci importazione;
+                                                              DES=Offen Importtabelle;
+                                                              DEA=Offen Importtabelle];
+                                                   Editable=No }
+    { 3   ;   ;Quantity in Item Journal;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Item Journal Line" WHERE (Journal Template Name=FILTER(POS)));
+                                                   CaptionML=[DEU=Offen Artikelbuchblatt;
+                                                              ENU=Quantity in Item Journal Line;
+                                                              ESP=Cantidad en línea diario elemento;
+                                                              FRA=Quantité dans ligne feuille article;
+                                                              ITA=Quantità in riga registro articoli;
+                                                              DES=Offen Artikelbuchblatt;
+                                                              DEA=Offen Artikelbuchblatt];
+                                                   Editable=No }
+    { 4   ;   ;Quantity in General Journal;Integer;FieldClass=FlowField;
+                                                   CalcFormula=Count("Gen. Journal Line" WHERE (Journal Template Name=FILTER(POS)));
+                                                   CaptionML=[DEU=Offen Finanzbuchhaltung;
+                                                              ENU=Entries General Journal Line;
+                                                              ESP=Entradas en línea diario general;
+                                                              FRA=Écriture ligne feuille compta.;
+                                                              ITA=Voci riga registro generale;
+                                                              DES=Offen Finanzbuchhaltung;
+                                                              DEA=Offen Finanzbuchhaltung];
+                                                   Editable=No }
+    { 5   ;   ;Quantity in Res. Journal;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Res. Journal Line" WHERE (Journal Template Name=FILTER(POS)));
+                                                   CaptionML=[DEU=Offen Ressourcenbuchblatt;
+                                                              ENU=Quantity in Res. Journal;
+                                                              ESP=Cantidad en diario res.;
+                                                              FRA=Quantité dans feuille ressource;
+                                                              ITA=Quantità in registro risorse;
+                                                              DES=Offen Ressourcenbuchblatt;
+                                                              DEA=Offen Ressourcenbuchblatt] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

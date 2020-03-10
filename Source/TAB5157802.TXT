@@ -193,7 +193,7 @@
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Kreditor Bankverbindung analysieren;
                                                               ENU=Analyze Vendor Bank Acc. No.] }
-    { 41  ;   ;Bank Import Interface;Code20       ;TableRelation=Table5157805 WHERE (Field138=CONST(Yes));
+    { 41  ;   ;Bank Import Interface;Code20       ;TableRelation="OPP CSV Port" WHERE (BankImport=CONST(Yes));
                                                    DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Standardschnittstelle;
                                                               ENU=Default Interface] }

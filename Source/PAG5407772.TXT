@@ -1,0 +1,133 @@
+﻿OBJECT Page 5407772 OUT INVRPT Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=OUT INVRPT Posten;
+               ENU=OUT INVRPT Entries];
+    SourceTable=Table5407709;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 FILTERGROUP(2);
+                 SETRANGE("EDI Export Entry Type","EDI Export Entry Type"::"OUT INVRPT");
+                 FILTERGROUP(0);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 71500;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71501;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 72324;2  ;Field     ;
+                SourceExpr="OUT Document No." }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Transfer-from Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Transfer-to Code" }
+
+    { 71503;2  ;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 72315;2  ;Field     ;
+                SourceExpr="Vendor Item No." }
+
+    { 72318;2  ;Field     ;
+                SourceExpr="Size Run" }
+
+    { 72317;2  ;Field     ;
+                SourceExpr=Size }
+
+    { 72316;2  ;Field     ;
+                SourceExpr=Colour }
+
+    { 72310;2  ;Field     ;
+                SourceExpr=EAN }
+
+    { 72319;2  ;Field     ;
+                SourceExpr=Quantity }
+
+    { 72325;2  ;Field     ;
+                SourceExpr="Item No." }
+
+    { 72301;2  ;Field     ;
+                SourceExpr="Variant Code" }
+
+    { 72309;2  ;Field     ;
+                SourceExpr="Retail Consigment Type" }
+
+    { 71530;2  ;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 71531;2  ;Field     ;
+                SourceExpr="EDI Partner Code" }
+
+    { 71519;2  ;Field     ;
+                SourceExpr="Source Type" }
+
+    { 71520;2  ;Field     ;
+                SourceExpr=Division }
+
+    { 71521;2  ;Field     ;
+                SourceExpr="Main Waregroup" }
+
+    { 71522;2  ;Field     ;
+                SourceExpr="Item Category Code" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="EDI Export Document Created" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="EDI Export Document No." }
+
+    { 72300;2  ;Field     ;
+                SourceExpr="OUT Document Created" }
+
+    { 72302;2  ;Field     ;
+                SourceExpr="OUT Document Creation Date" }
+
+    { 71529;2  ;Field     ;
+                SourceExpr="OUT Document Exported" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="OUT INVRPT Type" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="OUT INVRPT Document Type" }
+
+    { 72321;2  ;Field     ;
+                SourceExpr="Entry No." }
+
+    { 72323;2  ;Field     ;
+                SourceExpr="Item Ledger Entry No." }
+
+    { 72322;2  ;Field     ;
+                SourceExpr="Value Entry No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

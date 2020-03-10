@@ -1,0 +1,73 @@
+﻿OBJECT Page 5079325 Commission List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Provisionsliste;
+               ENU=Commission List];
+    SourceTable=Table5079326;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079206 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079210 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Provision;
+                                 ENU=Commission] }
+      { 5079207 ;2   ;Action    ;
+                      Name=Lines;
+                      CaptionML=[DEU=Zeilen;
+                                 ENU=Lines];
+                      RunObject=Page 5079326;
+                      RunPageLink=Commission Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewDocumentLine;
+                      PromotedCategory=Process;
+                      RunPageMode=View }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Type }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079209;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079208;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

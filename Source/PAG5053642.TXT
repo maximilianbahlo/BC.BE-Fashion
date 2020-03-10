@@ -1,0 +1,71 @@
+﻿OBJECT Page 5053642 POS Ereceipt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.10.17;
+    Time=11:21:25;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eingabe E-Receipt;
+               ENU=Input E-Receipt;
+               DES=Eingabe E-Receipt;
+               DEA=Eingabe E-Receipt];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 CLEAR(Recipient_G);
+               END;
+
+    OnClosePage=VAR
+                  EreceiptMgt_LC@50000 : Codeunit 5053331;
+                BEGIN
+
+                  IF Recipient_G <> '' THEN BEGIN
+                    EreceiptMgt_LC.LogLastReceipt(Recipient_G);
+                  END;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                Name=Recipient;
+                CaptionML=[DEU=Empfänger;
+                           ENU=Recipient;
+                           DES=Empfänger;
+                           DEA=Empfänger];
+                SourceExpr=Recipient_G;
+                OnValidate=VAR
+                             Functions_LC@50000 : Codeunit 5053261;
+                           BEGIN
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      Recipient_G@50000 : Text;
+
+    BEGIN
+    {
+
+      TC100082
+      TC100086
+    }
+    END.
+  }
+}
+

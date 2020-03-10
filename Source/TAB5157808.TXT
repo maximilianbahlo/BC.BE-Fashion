@@ -69,12 +69,12 @@
                                                    CaptionML=[DEU=Dateiname;
                                                               ENU=Filename] }
     { 4   ;   ;No. of Entries      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5157809 WHERE (Field2=FIELD(No.)));
+                                                   CalcFormula=Count("OPP Pmt. Import Line" WHERE (Import Register No.=FIELD(No.)));
                                                    CaptionML=[DEU=Zeilen importiert;
                                                               ENU=No. of Lines imported];
                                                    Editable=No }
     { 5   ;   ;Amount              ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum(Table5157809.Field12 WHERE (Field2=FIELD(No.)));
+                                                   CalcFormula=Sum("OPP Pmt. Import Line".Amount WHERE (Import Register No.=FIELD(No.)));
                                                    CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    Editable=No }
@@ -119,22 +119,22 @@
                                                    CaptionML=[DEU=Umsatzzeilen in Datei;
                                                               ENU=Total No. of Entries] }
     { 15  ;   ;Import in Acc. No.  ;Code20        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Table5157809.Field61 WHERE (Field2=FIELD(No.)));
+                                                   CalcFormula=Lookup("OPP Pmt. Import Line"."Import in Acc. No." WHERE (Import Register No.=FIELD(No.)));
                                                    CaptionML=[DEU=Import in Kontonr.;
                                                               ENU=Import in Acc. No.];
                                                    Editable=No }
     { 16  ;   ;No. of posted Entries;Integer      ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5157809 WHERE (Field2=FIELD(No.),
-                                                                                         Field54=CONST(Yes)));
+                                                   CalcFormula=Count("OPP Pmt. Import Line" WHERE (Import Register No.=FIELD(No.),
+                                                                                                   Posted=CONST(Yes)));
                                                    CaptionML=[DEU=Zeilen gebucht;
                                                               ENU=No. of posted lines];
                                                    Editable=No }
     { 17  ;   ;Statement No.       ;Code20        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Table5157809.Field4 WHERE (Field2=FIELD(No.)));
+                                                   CalcFormula=Lookup("OPP Pmt. Import Line"."Statement No." WHERE (Import Register No.=FIELD(No.)));
                                                    CaptionML=[DEU=Auszugsnr.;
                                                               ENU=Statement No.];
                                                    Editable=No }
-    { 18  ;   ;Pmt. Import Interface;Code20       ;TableRelation=Table5157810;
+    { 18  ;   ;Pmt. Import Interface;Code20       ;TableRelation="OPP Pmt. Import Interface";
                                                    OnLookup=VAR
                                                               PmtImportInterface@5157803 : Record 5157810;
                                                               PmtImportInterfaces@5157804 : Page 5157823;
@@ -158,8 +158,8 @@
                                                               ENU=In Progress];
                                                    Editable=No }
     { 20  ;   ;No. of not posted Entries;Integer  ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Table5157809 WHERE (Field2=FIELD(No.),
-                                                                                         Field54=CONST(No)));
+                                                   CalcFormula=Count("OPP Pmt. Import Line" WHERE (Import Register No.=FIELD(No.),
+                                                                                                   Posted=CONST(No)));
                                                    CaptionML=[DEU=Zeilen nicht gebucht;
                                                               ENU=No. of not posted Lines];
                                                    Editable=No }
