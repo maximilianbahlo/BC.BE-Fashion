@@ -1,0 +1,263 @@
+﻿OBJECT Page 5157975 OPP Sales Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,INS,MP;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Verkaufsinformationen;
+               ENU=OPP Sales Information];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table36;
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 PmtEnabled := OPPLicInfo.IsPmt;
+                 SinglePmtEnabled := OPPLicInfo.IsPmt;
+                 OPPSetValues(Rec);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157818 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157817 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Auf&trag;
+                                 ENU=O&rder];
+                      Image=Order }
+      { 5157802 ;2   ;Action    ;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=SinglePmtEnabled;
+                      Enabled=SinglePmtEnabled;
+                      PromotedIsBig=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPSinglePmtTools@5157802 : Codeunit 5157911;
+                               BEGIN
+                                 // gbedv PMT -------------------------------------------------- BEGIN
+                                 OPPSinglePmtTools.GetSinglePmtFromSalesHeader(Rec);
+                                 // gbedv PMT -------------------------------------------------- END
+                               END;
+                                }
+      { 5157811 ;2   ;Action    ;
+                      Name=MPDiscEntry;
+                      CaptionML=[DEU=Mehrstufiges Skonto;
+                                 ENU=Multiple Pmt. Discount];
+                      ApplicationArea=#All;
+                      Enabled=OPPMPEnabled;
+                      Image=Discount;
+                      OnAction=VAR
+                                 OPPMPDiscTools@5157803 : Codeunit 5483209;
+                               BEGIN
+                                 // gbedv MP --------------------------------------------------- BEGIN
+                                 OPPMPDiscTools.GetMPDiscEntryFromSalesHeader(Rec);
+                                 // gbedv MP --------------------------------------------------- END
+                               END;
+                                }
+      { 5157812 ;2   ;Action    ;
+                      Name=PrecalcInstallmentPlan;
+                      CaptionML=[DEU=Vorläufiger Ratenzahlungsplan;
+                                 ENU=Precalc. Installment Plan];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OPPInsEnabled;
+                      Enabled=OPPInsEnabled;
+                      PromotedIsBig=Yes;
+                      Image=PrepaymentInvoice;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPInstallmentTools@5157802 : Codeunit 5483207;
+                               BEGIN
+                                 // gbedv INS --------------------------------------------------- BEGIN
+                                 OPPInstallmentTools.CalculateTemplateSalesTemp(Rec);
+                                 // gbedv INS --------------------------------------------------- END
+                               END;
+                                }
+      { 5157825 ;2   ;Action    ;
+                      Name=InstallmentPlan;
+                      CaptionML=[DEU=Ratenzahlungsplan;
+                                 ENU=Installment Plan];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483211;
+                      RunPageView=SORTING(Source Table,Document Type,Document No.,Entry Entry No.,Due Date)
+                                  WHERE(Source Table=CONST(36),
+                                        Entry Entry No.=CONST(0));
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(No.);
+                      Promoted=Yes;
+                      Visible=OPPInsEnabled;
+                      Enabled=OPPInsEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Allocate;
+                      PromotedCategory=Process }
+      { 5157814 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPLicInfo.GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157813;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157820;1;Group     ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing] }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157824;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bill-to Customer No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157823;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bill-to Name";
+                Editable=FALSE }
+
+    { 5157822;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bill-to Address";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bill-to City";
+                Editable=FALSE }
+
+    { 5157819;1;Group     ;
+                CaptionML=[DEU=Zlg. Export;
+                           ENU=Payment Export];
+                GroupType=Group }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Discount %" }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Discount Date" }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=DEU=Hier können Sie ein Bankkonto des Debitoren auswählen. Dieses wird dann im Zahlungsvorschlag herangezogen.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Payment Bank Code";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
+    { 5157816;2;Field     ;
+                ToolTipML=DEU=Hier können Sie ein Mandat des Debitoren auswählen. Dieses wird dann im Zahlungsvorschlag herangezogen.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Mandate ID";
+                Visible=PmtEnabled;
+                Enabled=PmtEnabled }
+
+    { 5157815;1;Group     ;
+                Name=OPPInsEnabled;
+                CaptionML=[DEU=Ratenzahlungen;
+                           ENU=Installments];
+                Visible=OPPInsEnabled;
+                GroupType=Group }
+
+    { 5157804;2;Field     ;
+                ToolTipML=DEU=Hier wird die Ratenzahlungsvorlagenart angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Installment Template Type";
+                Editable=FALSE;
+                OnLookup=VAR
+                           InstallmentTemplateOverview@5157804 : Page 5483208;
+                           InstallmentTemplate@5157803 : Record 5483208;
+                         BEGIN
+                           // gbedv INS -------------------------------------------------- BEGIN
+                           InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Customer);
+                           CLEAR(InstallmentTemplateOverview);
+                           InstallmentTemplateOverview.LOOKUPMODE(TRUE);
+                           InstallmentTemplateOverview.SETTABLEVIEW(InstallmentTemplate);
+                           IF InstallmentTemplateOverview.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             InstallmentTemplateOverview.GETRECORD(InstallmentTemplate);
+                             "OPP Installment Template Type" := InstallmentTemplate.Type;
+                             VALIDATE("OPP Installment Template",InstallmentTemplate.Code);
+                           END;
+                           // gbedv INS -------------------------------------------------- END
+                         END;
+                          }
+
+    { 5157803;2;Field     ;
+                ToolTipML=DEU=Hier wird die Ratenzahlungsvorlage angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Installment Template" }
+
+    { 5157809; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157826;1;Part      ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Account Type,Entry No.,Journal Template Name,Journal Batch Name,Line No.,Document Type,Document No.);
+                SubPageLink=Account Type=CONST(Customer),
+                            Account No.=FIELD(Bill-to Customer No.),
+                            Document No.=FIELD(No.),
+                            Document Type=FIELD(Document Type);
+                PagePartID=Page5483219;
+                Visible=OPPMPEnabled;
+                Enabled=OPPMPEnabled;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157806 : Codeunit 5158000;
+      PmtEnabled@5157804 : Boolean INDATASET;
+      OPPInsEnabled@5157807 : Boolean INDATASET;
+      SinglePmtEnabled@5157809 : Boolean INDATASET;
+      OPPMPEnabled@5157803 : Boolean INDATASET;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OPPSetValues@5157803(VAR SalesHeader@5157802 : Record 36);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   OPplus Modules
+      INS  24.11.16   OPplus Installments
+      MP   24.11.16   Multiple Payment Discount
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

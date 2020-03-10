@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -131,6 +131,18 @@
                 SourceExpr="Applies-To Document No.";
                 Visible=FALSE }
 
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Entry Type" }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Account No." }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Our Account No." }
+
   }
   CODE
   {
@@ -158,6 +170,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  28.05.15   Extended Application (Extension)
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,177 @@
+﻿OBJECT Page 5157814 OPP CSV Port Field Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=CSV Port Feldauswahl;
+               ENU=CSV Port Field Selection];
+    SourceTable=Table2000000041;
+    PageType=Worksheet;
+    OnInit=BEGIN
+             CurrPage.LOOKUPMODE := TRUE;
+             EnabledVisible := TRUE;
+             ClassVisible := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       IF Port <> '' THEN BEGIN
+                         PortLine.SETRANGE(Code,Port);
+                         PortLine.SETRANGE("Field No.","No.");
+                         FieldFound := PortLine.FINDFIRST;
+                       END;
+                       TableNoText := FORMAT(TableNo);
+                       NoOnFormat;
+                       FieldNameOnFormat;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5157820;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157819;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157818;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 5157817;2;Field     ;
+                CaptionML=[DEU=Feldname;
+                           ENU=Field Name];
+                ApplicationArea=#All;
+                SourceExpr=FieldName }
+
+    { 5157816;2;Field     ;
+                CaptionML=[DEU=Feldbeschriftung;
+                           ENU=Field Caption];
+                ApplicationArea=#All;
+                SourceExpr="Field Caption" }
+
+    { 5157815;2;Field     ;
+                CaptionML=[DEU=Typ;
+                           ENU=Type];
+                ApplicationArea=#All;
+                SourceExpr=Type }
+
+    { 5157814;2;Field     ;
+                CaptionML=[DEU=Länge;
+                           ENU=Length];
+                ApplicationArea=#All;
+                SourceExpr=Len }
+
+    { 5157813;2;Field     ;
+                CaptionML=[DEU=Klasse;
+                           ENU=Class];
+                ApplicationArea=#All;
+                SourceExpr=Class;
+                Visible=ClassVisible }
+
+    { 5157812;2;Field     ;
+                CaptionML=[DEU=Aktiv;
+                           ENU=Enabled];
+                ApplicationArea=#All;
+                SourceExpr=Enabled;
+                Visible=EnabledVisible }
+
+    { 5157811;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Type Name";
+                Visible=TypeNameVisible }
+
+    { 5157810;1;Group      }
+
+    { 5157809;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157808;3;Group     ;
+                CaptionML=[DEU=Tabelle;
+                           ENU=Table] }
+
+    { 5157807;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=TableNoText;
+                Editable=FALSE }
+
+    { 5157806;3;Group     ;
+                CaptionML=[DEU=Tabellenname;
+                           ENU=Tablename] }
+
+    { 5157805;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=TableName;
+                Editable=FALSE }
+
+    { 5157804;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157803;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157802;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PortLine@5157802 : Record 5157806;
+      Port@5157803 : Code[20];
+      FieldFound@5157804 : Boolean;
+      TableNoText@5157805 : Text[30];
+      NoEmphasize@5157810 : Boolean INDATASET;
+      FieldNameEmphasize@5157809 : Boolean INDATASET;
+      ClassVisible@5157806 : Boolean INDATASET;
+      EnabledVisible@5157807 : Boolean INDATASET;
+      TypeNameVisible@5157808 : Boolean INDATASET;
+
+    PROCEDURE SetMinimalView@5157803();
+    BEGIN
+      ClassVisible := FALSE;
+      EnabledVisible := FALSE;
+      TypeNameVisible := FALSE;
+    END;
+
+    PROCEDURE SetPortView@5157802(PortCode@5157802 : Code[20]);
+    BEGIN
+      Port := PortCode;
+    END;
+
+    LOCAL PROCEDURE NoOnFormat@5157806();
+    BEGIN
+      NoEmphasize := FieldFound;
+    END;
+
+    LOCAL PROCEDURE FieldNameOnFormat@5157805();
+    BEGIN
+      FieldNameEmphasize := FieldFound;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

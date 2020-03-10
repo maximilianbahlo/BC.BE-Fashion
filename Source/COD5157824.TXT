@@ -1,0 +1,2423 @@
+﻿OBJECT Codeunit 5157824 OPP Ext. Application Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      GlobalPmtImpSetup@5157805 : Record 5157802;
+      GLSetup@5157806 : Record 98;
+      PmtImpSetupRead@5157807 : Boolean;
+      OPPPmtImportSetupInfo@5157803 : Codeunit 5157832;
+
+    PROCEDURE UpdateGLEntry2@5157836(VAR GLEntry@5157802 : Record 17);
+    VAR
+      SourceCodeSetup@5157805 : Record 242;
+      BankAccountPostingGroup@5157804 : Record 277;
+      BankAccount@5157806 : Record 270;
+      GenJnlLine@5157803 : Record 81;
+    BEGIN
+      GET_PmtImpSetup;
+      OPPLicInfo.GetGlobalGenJnlLine(GenJnlLine);
+
+      IF NOT GLEntry.Reversed THEN BEGIN
+        GLEntry."OPP Orig. Currency Code" := GenJnlLine."Currency Code";
+        IF GenJnlLine."Currency Code" <> '' THEN
+          IF GenJnlLine."Currency Code" = GLSetup."Additional Reporting Currency" THEN
+            GLEntry."OPP Original Amount (FCY)" := GLEntry."Additional-Currency Amount"
+          ELSE IF (GLEntry.Amount = 0) AND (GenJnlLine."Amount (LCY)" = 0) THEN BEGIN
+            IF GenJnlLine."Account Type" = GenJnlLine."Account Type"::"Bank Account" THEN
+              IF BankAccount.GET(GenJnlLine."Account No.") THEN
+                IF BankAccountPostingGroup.GET(BankAccount."Bank Acc. Posting Group") THEN BEGIN
+                  GenJnlLine."Account No." := BankAccountPostingGroup."G/L Bank Account No.";
+                  GenJnlLine."Account Type" := GenJnlLine."Account Type"::"G/L Account";
+                END;
+            IF GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::"Bank Account" THEN
+              IF BankAccount.GET(GenJnlLine."Bal. Account No.") THEN
+                IF BankAccountPostingGroup.GET(BankAccount."Bank Acc. Posting Group") THEN BEGIN
+                  GenJnlLine."Bal. Account No." := BankAccountPostingGroup."G/L Bank Account No.";
+                  GenJnlLine."Bal. Account Type" := GenJnlLine."Account Type"::"G/L Account";
+                END;
+            IF (GLEntry."G/L Account No." = GenJnlLine."Account No.") AND (GenJnlLine."Account Type" = GenJnlLine."Account Type"::"G/L Account") THEN
+              GLEntry."OPP Original Amount (FCY)" := GenJnlLine.Amount
+            ELSE IF (GLEntry."G/L Account No." = GenJnlLine."Bal. Account No.") AND (GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::"G/L Account") THEN
+              GLEntry."OPP Original Amount (FCY)" := -GenJnlLine.Amount
+            ELSE IF GenJnlLine."Bal. Account No." = '' THEN
+              GLEntry."OPP Original Amount (FCY)" := GenJnlLine.Amount;
+          END
+          ELSE IF GLEntry.Amount = GenJnlLine."Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := GenJnlLine.Amount
+          ELSE IF GLEntry.Amount = GenJnlLine."VAT Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := GenJnlLine."VAT Amount"
+          ELSE IF GLEntry.Amount = GenJnlLine."VAT Base Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := GenJnlLine."VAT Base Amount"
+          ELSE IF GLEntry.Amount = GenJnlLine."Bal. VAT Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := GenJnlLine."Bal. VAT Amount"
+          ELSE IF GLEntry.Amount = GenJnlLine."Bal. VAT Base Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := GenJnlLine."Bal. VAT Base Amount"
+
+          ELSE IF GLEntry.Amount = -GenJnlLine."Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := -GenJnlLine.Amount
+          ELSE IF GLEntry.Amount = -GenJnlLine."VAT Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := -GenJnlLine."VAT Amount"
+          ELSE IF GLEntry.Amount = -GenJnlLine."VAT Base Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := -GenJnlLine."VAT Base Amount"
+          ELSE IF GLEntry.Amount = -GenJnlLine."Bal. VAT Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := -GenJnlLine."Bal. VAT Amount"
+          ELSE IF GLEntry.Amount = -GenJnlLine."Bal. VAT Base Amount (LCY)" THEN
+            GLEntry."OPP Original Amount (FCY)" := -GenJnlLine."Bal. VAT Base Amount"
+          ELSE
+            GLEntry."OPP Original Amount (FCY)" := ROUND(GLEntry.Amount * GenJnlLine."Currency Factor");
+        // gbedv PMT CC ---------------------------------------------- BEGIN
+        SourceCodeSetup.GET;
+        IF (GenJnlLine."Source Code" <> SourceCodeSetup."VAT Settlement") AND
+           (GenJnlLine."Source Code" <> SourceCodeSetup."Close Income Statement") AND
+           (GenJnlLine."Source Code" <> SourceCodeSetup."Exchange Rate Adjmt.")
+        THEN
+          IF (GenJnlLine."Currency Code" = '') AND (GenJnlLine."Source Currency Code" <> '') THEN BEGIN
+            GLEntry."OPP Orig. Currency Code" := GenJnlLine."Source Currency Code";
+            IF GenJnlLine."Source Currency Code" = GLSetup."Additional Reporting Currency" THEN
+              GLEntry."OPP Original Amount (FCY)" := GLEntry."Additional-Currency Amount"
+            ELSE IF GLEntry.Amount = GenJnlLine."Amount (LCY)" THEN
+              GLEntry."OPP Original Amount (FCY)" := GenJnlLine."Source Currency Amount"
+            ELSE IF GLEntry.Amount = GenJnlLine."VAT Amount (LCY)" THEN
+              GLEntry."OPP Original Amount (FCY)" := GenJnlLine."Source Curr. VAT Amount"
+            ELSE IF GLEntry.Amount = GenJnlLine."VAT Base Amount (LCY)" THEN
+              GLEntry."OPP Original Amount (FCY)" := GenJnlLine."Source Curr. VAT Base Amount"
+            ELSE IF GLEntry.Amount = -GenJnlLine."Amount (LCY)" THEN
+              GLEntry."OPP Original Amount (FCY)" := -GenJnlLine."Source Currency Amount"
+            ELSE IF GLEntry.Amount = -GenJnlLine."VAT Amount (LCY)" THEN
+              GLEntry."OPP Original Amount (FCY)" := -GenJnlLine."Source Curr. VAT Amount"
+            ELSE IF GLEntry.Amount = -GenJnlLine."VAT Base Amount (LCY)" THEN
+              GLEntry."OPP Original Amount (FCY)" := -GenJnlLine."Source Curr. VAT Base Amount"
+            ELSE
+              GLEntry."OPP Original Amount (FCY)" := ROUND(GLEntry.Amount * GenJnlLine."Currency Factor");
+          END;
+        // gbedv PMT CC ---------------------------------------------- END
+      END ELSE
+        GLEntry."OPP Original Amount (FCY)" := -GLEntry."OPP Original Amount (FCY)";
+    END;
+
+    PROCEDURE GET_PmtImpSetup@5157815();
+    BEGIN
+      IF PmtImpSetupRead THEN
+        EXIT;
+      IF NOT PmtImpSetupRead THEN BEGIN
+        IF GlobalPmtImpSetup.GET THEN;
+        GLSetup.GET;
+      END;
+      PmtImpSetupRead := TRUE;
+    END;
+
+    PROCEDURE ApplicationSum@5157829(AccType@5157802 : Integer;EntryNo@5157803 : Integer;VAR Amt@5157804 : Decimal;VAR PmtDisc@5157805 : Decimal);
+    VAR
+      GenJnlLine2@5157806 : Record 81;
+      CurrExchRate@5157807 : Record 330;
+    BEGIN
+      GenJnlLine2.SETCURRENTKEY("OPP ID Applied-Entry");
+      GenJnlLine2.SETRANGE("OPP ID Applied-Entry",EntryNo);
+      IF AccType IN [GenJnlLine2."OPP Applied Account Type"::Customer,GenJnlLine2."OPP Applied Account Type"::Vendor] THEN
+        GenJnlLine2.SETRANGE("OPP Applied Account Type",AccType)
+      ELSE
+        GenJnlLine2.SETFILTER("OPP Applied Account Type",'%1|%2',
+          GenJnlLine2."OPP Applied Account Type"::"G/L Account",GenJnlLine2."OPP Applied Account Type"::"Bank Account");
+      GenJnlLine2.SETRANGE("OPP ID Applied-Entry",EntryNo);
+
+      IF GenJnlLine2.FINDSET(FALSE) THEN
+        REPEAT
+          IF GenJnlLine2."Currency Code" = '' THEN BEGIN
+            Amt := Amt + GenJnlLine2.Amount;
+            PmtDisc := PmtDisc + GenJnlLine2."OPP Posting Pmt.  Disc. Amt.";
+          END ELSE BEGIN
+            Amt := Amt + CurrExchRate.ExchangeAmtFCYToLCY(GenJnlLine2."Posting Date",GenJnlLine2."Currency Code",
+              GenJnlLine2.Amount,GenJnlLine2."Currency Factor");
+            PmtDisc := PmtDisc + CurrExchRate.ExchangeAmtFCYToLCY(
+              GenJnlLine2."Posting Date",
+              GenJnlLine2."Currency Code",
+              GenJnlLine2."OPP Posting Pmt.  Disc. Amt.",
+              GenJnlLine2."Currency Factor");
+          END;
+        UNTIL GenJnlLine2.NEXT = 0;
+    END;
+
+    PROCEDURE GetApplicationMethod@5157840(GenJnlLine@5157806 : Record 81) IsExtended : Boolean;
+    VAR
+      GenJnlTemplate@5157802 : Record 80;
+      OPPAccountSetting@5157807 : Record 5157832;
+    BEGIN
+      IsExtended := FALSE;
+      IF GenJnlTemplate.GET(GenJnlLine."Journal Template Name") THEN
+        IF GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Extended THEN
+          IsExtended := TRUE;
+      CASE GenJnlLine."OPP Applied Account Type" OF
+        GenJnlLine."OPP Applied Account Type"::Customer :
+          BEGIN
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Customer,GenJnlLine."OPP Applied Account No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+        GenJnlLine."OPP Applied Account Type"::Vendor :
+          BEGIN
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,GenJnlLine."OPP Applied Account No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+        GenJnlLine."OPP Applied Account Type"::"G/L Account",GenJnlLine."OPP Applied Account Type"::"Bank Account":
+          BEGIN
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::"G/L Account",GenJnlLine."OPP Applied Account No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+      END;
+      IF OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::Standard THEN
+        IsExtended := FALSE
+      ELSE
+        IF OPPAccountSetting."Alt. Application Method" IN [OPPAccountSetting."Alt. Application Method"::Extended,OPPAccountSetting."Alt. Application Method"::"Extended on Entries"] THEN
+          IsExtended := TRUE;
+      EXIT(IsExtended);
+    END;
+
+    PROCEDURE CalcPmtDiscGiven@5157858(DetailedCustLedgEntry@5157803 : Record 379;UnApplySpecificPayment@5157805 : Boolean) PmtDiscGivenLCY : Decimal;
+    VAR
+      DtldCustLedgEntry@5157802 : Record 379;
+    BEGIN
+      PmtDiscGivenLCY := 0;
+
+      DtldCustLedgEntry.RESET;
+      DtldCustLedgEntry.SETCURRENTKEY("Transaction No.","Customer No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Transaction No.",DetailedCustLedgEntry."Transaction No.");
+      DtldCustLedgEntry.SETRANGE("Customer No.",DetailedCustLedgEntry."Customer No.");
+      DtldCustLedgEntry.SETFILTER("Entry Type",'>%1',DetailedCustLedgEntry."Entry Type"::"Initial Entry");
+      DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",DetailedCustLedgEntry."Applied Cust. Ledger Entry No.");
+      IF UnApplySpecificPayment THEN
+        DtldCustLedgEntry.SETRANGE("OPP Unapply this Block",TRUE);
+      DtldCustLedgEntry.FINDSET;
+      REPEAT
+        IF DtldCustLedgEntry."Entry Type" IN
+          [DtldCustLedgEntry."Entry Type"::"Payment Discount (VAT Excl.)",
+            DtldCustLedgEntry."Entry Type"::"Payment Discount (VAT Adjustment)"]
+        THEN
+          PmtDiscGivenLCY := PmtDiscGivenLCY + DtldCustLedgEntry."Amount (LCY)";
+      UNTIL DtldCustLedgEntry.NEXT = 0;
+
+      EXIT(PmtDiscGivenLCY);
+    END;
+
+    PROCEDURE CalcPmtDiscRcd@5157869(DetailedVendLedgEntry@5157803 : Record 380) PmtDiscRcdLCY : Decimal;
+    VAR
+      DtldVendLedgEntry@5157802 : Record 380;
+    BEGIN
+      PmtDiscRcdLCY := 0;
+
+      DtldVendLedgEntry.RESET;
+      DtldVendLedgEntry.SETCURRENTKEY("Transaction No.","Vendor No.","Entry Type");
+      DtldVendLedgEntry.SETRANGE("Transaction No.",DetailedVendLedgEntry."Transaction No.");
+      DtldVendLedgEntry.SETRANGE("Vendor No.",DetailedVendLedgEntry."Vendor No.");
+      DtldVendLedgEntry.SETFILTER("Entry Type",'>%1',DetailedVendLedgEntry."Entry Type"::"Initial Entry");
+      DtldVendLedgEntry.SETRANGE("Vendor Ledger Entry No.",DetailedVendLedgEntry."Applied Vend. Ledger Entry No.");
+      DtldVendLedgEntry.FINDSET;
+      REPEAT
+        IF DtldVendLedgEntry."Entry Type" IN
+          [DtldVendLedgEntry."Entry Type"::"Payment Discount (VAT Excl.)",
+            DtldVendLedgEntry."Entry Type"::"Payment Discount (VAT Adjustment)"]
+        THEN
+          PmtDiscRcdLCY := PmtDiscRcdLCY + DtldVendLedgEntry."Amount (LCY)";
+      UNTIL DtldVendLedgEntry.NEXT = 0;
+
+      EXIT(PmtDiscRcdLCY);
+    END;
+
+    PROCEDURE SplittGenJnlLine@5157860(GenJnlLine@5157802 : Record 81);
+    VAR
+      GenJnlLine2@5157809 : Record 81;
+      GenJnlAllocation@5157808 : Record 221;
+      Currency@5157807 : Record 4;
+      Allocations@5157805 : Page 284;
+      LineNo@5157804 : Integer;
+      ImportedAsAccount@5157803 : Boolean;
+      TotalAmountFCY@5157810 : Decimal;
+      OPPPmtImpTools@5157806 : Codeunit 5157802;
+    BEGIN
+      IF GenJnlLine."OPP Pmt. Import Entry No." <> 0 THEN
+        ImportedAsAccount := OPPPmtImpTools.IsImportedAsAccount(GenJnlLine."OPP Pmt. Import Entry No.")
+      ELSE
+        ImportedAsAccount := FALSE;
+      IF NOT ImportedAsAccount THEN BEGIN
+        GenJnlLine.TESTFIELD("Account Type",GenJnlLine."Account Type"::"G/L Account");
+        GenJnlLine.TESTFIELD("Account No.",'');
+      END ELSE BEGIN
+        GenJnlLine.TESTFIELD("Bal. Account Type",GenJnlLine."Bal. Account Type"::"G/L Account");
+        GenJnlLine.TESTFIELD("Bal. Account No.",'');
+      END;
+
+      LineNo := GenJnlLine."Line No.";
+      GenJnlAllocation.RESET;
+      GenJnlAllocation.FILTERGROUP(2);
+      GenJnlAllocation.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      GenJnlAllocation.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      GenJnlAllocation.SETRANGE("Journal Line No.",GenJnlLine."Line No.");
+      GenJnlAllocation.FILTERGROUP(0);
+      Allocations.LOOKUPMODE(TRUE);
+      Allocations.SETTABLEVIEW(GenJnlAllocation);
+      IF NOT ImportedAsAccount THEN
+        Allocations.SetTotalAmount(GenJnlLine."Amount (LCY)")
+      ELSE
+        Allocations.SetTotalAmount(- GenJnlLine."Amount (LCY)");
+      IF Allocations.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        IF GenJnlAllocation.FINDFIRST THEN BEGIN
+          GenJnlAllocation.CALCSUMS(Amount);
+          IF NOT ImportedAsAccount THEN BEGIN
+            GenJnlAllocation.TESTFIELD(Amount,GenJnlLine."Amount (LCY)");
+            TotalAmountFCY := GenJnlLine.Amount;
+          END ELSE BEGIN
+            GenJnlAllocation.TESTFIELD(Amount,-GenJnlLine."Amount (LCY)");
+            TotalAmountFCY := -GenJnlLine.Amount;
+          END;
+          GenJnlAllocation.FINDSET(TRUE);
+          REPEAT
+            GenJnlLine2 := GenJnlLine;
+            LineNo := LineNo + 10;
+            GenJnlLine2."Line No." := LineNo;
+            IF NOT ImportedAsAccount THEN BEGIN
+              GenJnlLine2.VALIDATE("Account No.",GenJnlAllocation."Account No.");
+              GenJnlLine2.VALIDATE("Gen. Posting Type",GenJnlAllocation."Gen. Posting Type");
+              GenJnlLine2.VALIDATE("Gen. Bus. Posting Group",GenJnlAllocation."Gen. Bus. Posting Group");
+              GenJnlLine2.VALIDATE("Gen. Prod. Posting Group",GenJnlAllocation."Gen. Prod. Posting Group");
+              GenJnlLine2.VALIDATE("VAT Bus. Posting Group",GenJnlAllocation."VAT Bus. Posting Group");
+              GenJnlLine2.VALIDATE("VAT Prod. Posting Group",GenJnlAllocation."VAT Prod. Posting Group");
+              GenJnlLine2.VALIDATE("Amount (LCY)",GenJnlAllocation.Amount);
+            END ELSE BEGIN
+              GenJnlLine2.VALIDATE("Bal. Account No.",GenJnlAllocation."Account No.");
+              GenJnlLine2.VALIDATE("Bal. Gen. Posting Type",GenJnlAllocation."Gen. Posting Type");
+              GenJnlLine2.VALIDATE("Bal. Gen. Bus. Posting Group",GenJnlAllocation."Gen. Bus. Posting Group");
+              GenJnlLine2.VALIDATE("Bal. Gen. Prod. Posting Group",GenJnlAllocation."Gen. Prod. Posting Group");
+              GenJnlLine2.VALIDATE("Bal. VAT Bus. Posting Group",GenJnlAllocation."VAT Bus. Posting Group");
+              GenJnlLine2.VALIDATE("Bal. VAT Prod. Posting Group",GenJnlAllocation."VAT Prod. Posting Group");
+              GenJnlLine2.VALIDATE("Amount (LCY)",-GenJnlAllocation.Amount);
+            END;
+            IF GenJnlLine2."Currency Code" <> '' THEN BEGIN
+              Currency.GET(GenJnlLine2."Currency Code");
+              GenJnlLine2.Amount := (GenJnlLine2."Amount (LCY)" * GenJnlLine."Currency Factor");
+              GenJnlLine2.Amount := ROUND(GenJnlLine2.Amount,Currency."Amount Rounding Precision");
+              GenJnlLine2.VALIDATE(Amount);
+              GenJnlLine2."Currency Factor" := GenJnlLine."Currency Factor";
+              IF NOT ImportedAsAccount THEN
+                GenJnlLine2.VALIDATE("Amount (LCY)",GenJnlAllocation.Amount)
+              ELSE
+                GenJnlLine2.VALIDATE("Amount (LCY)",-GenJnlAllocation.Amount);
+            END;
+            TotalAmountFCY := TotalAmountFCY - GenJnlLine2.Amount;
+            GenJnlLine2.VALIDATE("Shortcut Dimension 1 Code",GenJnlAllocation."Shortcut Dimension 1 Code");
+            GenJnlLine2.VALIDATE("Shortcut Dimension 2 Code",GenJnlAllocation."Shortcut Dimension 2 Code");
+            GenJnlLine2.VALIDATE("Dimension Set ID",GenJnlAllocation."Dimension Set ID");
+            GenJnlLine2.INSERT;
+            GenJnlAllocation.DELETE;
+          UNTIL GenJnlAllocation.NEXT = 0;
+          IF GenJnlLine2."Currency Code" <> '' THEN
+            IF TotalAmountFCY <> 0 THEN BEGIN
+              GenJnlLine2.Amount := GenJnlLine2.Amount + TotalAmountFCY;
+              GenJnlLine2.MODIFY;
+            END;
+          GenJnlLine.GET(GenJnlLine."Journal Template Name",GenJnlLine."Journal Batch Name",GenJnlLine."Line No.");
+          GenJnlLine.DELETE;
+        END;
+      END;
+      CLEAR(Allocations);
+    END;
+
+    PROCEDURE CheckGLAccountTaxKey@5157863(GenJournalLine@5157803 : Record 81;IsAccount@5157808 : Boolean);
+    VAR
+      TaxKeyError@5157805 : TextConst 'DEU=%1 muss %2, %3 muss %4, %5 muss %6, %7 muss %8 und %9 muss %10 sein in %11 %12, %13, %14.;ENU=%1 must be %2, %3 must be %4, %5 must be %6, %7 must be %8 and %9 must be %10 in %11 %12, %13, %14.';
+      GLAccount@5157802 : Record 15;
+      SourceCodeSetup@5157804 : Record 242;
+      ExchAccGLJnlLine@5157806 : Codeunit 366;
+    BEGIN
+      SourceCodeSetup.GET;
+      IF GenJournalLine."Source Code" = SourceCodeSetup."Close Income Statement" THEN
+        EXIT;
+      IF NOT IsAccount THEN
+        ExchAccGLJnlLine.RUN(GenJournalLine);
+      IF NOT GLAccount.GET(GenJournalLine."Account No.") THEN
+        CLEAR(GLAccount);
+      IF NOT GLAccount."OPP Check Tax Key" THEN
+        EXIT;
+      WITH GenJournalLine DO BEGIN
+        IF ("Gen. Posting Type" <> GLAccount."Gen. Posting Type") OR
+           ("Gen. Bus. Posting Group" <> GLAccount."Gen. Bus. Posting Group") OR
+           ("Gen. Prod. Posting Group" <> GLAccount."Gen. Prod. Posting Group") OR
+           ("VAT Bus. Posting Group" <> GLAccount."VAT Bus. Posting Group") OR
+           ("VAT Prod. Posting Group" <> GLAccount."VAT Prod. Posting Group")
+        THEN
+          ERROR(STRSUBSTNO(
+            TaxKeyError,
+              FIELDCAPTION("Gen. Posting Type"),GLAccount."Gen. Posting Type",
+              FIELDCAPTION("Gen. Bus. Posting Group"),GLAccount."Gen. Bus. Posting Group",
+              FIELDCAPTION("Gen. Prod. Posting Group"),GLAccount."Gen. Prod. Posting Group",
+              FIELDCAPTION("VAT Bus. Posting Group"),GLAccount."VAT Bus. Posting Group",
+              FIELDCAPTION("VAT Prod. Posting Group"),GLAccount."VAT Prod. Posting Group",
+              TABLECAPTION,"Journal Template Name",
+              "Journal Batch Name","Line No."));
+      END;
+    END;
+
+    PROCEDURE ValidOPP_PmtDisc@5157872(GenJnlLine@5157804 : Record 81;ID@5157803 : Integer) : Boolean;
+    VAR
+      AppLineDetail@5157805 : Record 5157804;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasicsOrPmt THEN
+        EXIT(FALSE);
+      IF GenJnlLine."OPP ID Applied-Entry" <> 0 THEN
+        EXIT(GenJnlLine."OPP Posting Pmt.  Disc. Amt." <> 0);
+      IF (GenJnlLine."Applies-to ID" = OPPPmtImportSetupInfo.GetExtendedText) AND
+         (GenJnlLine."Applies-to ID" <> '') AND
+         (NOT OPPPmtImportSetupInfo.IsExtPostingMethod OR GenJnlLine."OPP Payment in Process")
+      THEN
+        IF AppLineDetail.GET(GenJnlLine."Journal Template Name",
+          GenJnlLine."Journal Batch Name",GenJnlLine."Line No.",ID)
+        THEN
+          EXIT(AppLineDetail."Posting Payment Discount" <> 0);
+    END;
+
+    PROCEDURE ValidOPP_Application@5157867(ID@5157804 : Integer) : Boolean;
+    VAR
+      GenJnlLine@5157802 : Record 81;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasicsOrPmt THEN
+        EXIT(FALSE);
+      OPPLicInfo.GetGlobalGenJnlLine(GenJnlLine);
+      IF GenJnlLine."OPP ID Applied-Entry" <> 0 THEN
+        EXIT(TRUE);
+      IF (GenJnlLine."Applies-to ID" = OPPPmtImportSetupInfo.GetExtendedText) AND
+         (GenJnlLine."Applies-to ID" <> '') AND
+         (NOT OPPPmtImportSetupInfo.IsExtPostingMethod OR GenJnlLine."OPP Payment in Process")
+      THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE ValidOPP_PmtDiscAmt@5157871(ID@5157803 : Integer) : Decimal;
+    VAR
+      AppLineDetail@5157805 : Record 5157804;
+      GenJnlLine@5157802 : Record 81;
+    BEGIN
+      OPPLicInfo.GetGlobalGenJnlLine(GenJnlLine);
+      IF GenJnlLine."OPP ID Applied-Entry" <> 0 THEN
+        EXIT(GenJnlLine."OPP Posting Pmt.  Disc. Amt.");
+      IF (GenJnlLine."Applies-to ID" = OPPPmtImportSetupInfo.GetExtendedText) AND
+         (GenJnlLine."Applies-to ID" <> '') AND
+         (NOT OPPPmtImportSetupInfo.IsExtPostingMethod OR GenJnlLine."OPP Payment in Process")
+      THEN
+        AppLineDetail.GET(GenJnlLine."Journal Template Name",
+          GenJnlLine."Journal Batch Name",GenJnlLine."Line No.",ID);
+      EXIT(AppLineDetail."Posting Payment Discount");
+    END;
+
+    PROCEDURE ValidOPP_AppAmt@5157874(VAR NewCVLedgEntryBuf@5157804 : Record 382;VAR OldCVLedgEntryBuf2@5157802 : Record 382) AppliedAmount : Decimal;
+    VAR
+      AppLineDetail@5157806 : Record 5157804;
+      GenJnlLine@5157803 : Record 81;
+    BEGIN
+      OPPLicInfo.GetGlobalGenJnlLine(GenJnlLine);
+      IF GenJnlLine."OPP ID Applied-Entry" <> 0 THEN BEGIN
+        IF ABS(NewCVLedgEntryBuf."Remaining Amount") < ABS(OldCVLedgEntryBuf2."Remaining Amount") THEN
+          AppliedAmount := NewCVLedgEntryBuf."Remaining Amount"
+        ELSE
+          AppliedAmount := -OldCVLedgEntryBuf2."Remaining Amount";
+      END ELSE
+        IF (GenJnlLine."Applies-to ID" = OPPPmtImportSetupInfo.GetExtendedText) AND
+           (GenJnlLine."Applies-to ID" <> '') AND
+           (NOT OPPPmtImportSetupInfo.IsExtPostingMethod OR GenJnlLine."OPP Payment in Process")
+        THEN BEGIN
+          AppLineDetail.GET(GenJnlLine."Journal Template Name",
+            GenJnlLine."Journal Batch Name",
+            GenJnlLine."Line No.",
+            OldCVLedgEntryBuf2."Entry No.");
+          AppliedAmount := AppLineDetail.Amount + AppLineDetail."Posting Payment Discount";
+        END;
+      EXIT(AppliedAmount);
+    END;
+
+    PROCEDURE IsPaymentAllowed@5157837(GenJnlLine@5157802 : Record 81) : Boolean;
+    VAR
+      GenJnlTemplate@5157803 : Record 80;
+    BEGIN
+      IF (OPPLicInfo.IsPmt OR OPPLicInfo.IsBasics) THEN
+        IF GenJnlTemplate.GET(GenJnlLine."Journal Template Name") THEN
+          IF GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Extended THEN
+            EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CLRecalculateAmounts@5157843(VAR CustLedgerEntry@5157806 : Record 21;FromCurrencyCode@5157805 : Code[10];ToCurrencyCode@5157804 : Code[10];PostingDate@5157803 : Date;GenJnlLine@5157802 : Record 81);
+    BEGIN
+      IF ToCurrencyCode = FromCurrencyCode THEN
+        EXIT;
+      WITH CustLedgerEntry DO BEGIN
+        "Remaining Amount" :=
+          ExchAmount("Remaining Amount",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+        "Remaining Pmt. Disc. Possible" :=
+          ExchAmount("Remaining Pmt. Disc. Possible",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+        "Accepted Payment Tolerance" :=
+          ExchAmount("Accepted Payment Tolerance",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+        "Amount to Apply" :=
+          ExchAmount("Amount to Apply",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+      END;
+    END;
+
+    PROCEDURE VLRecalculateAmounts@5157842(VAR VendLedgerEntry@5157806 : Record 25;FromCurrencyCode@5157805 : Code[10];ToCurrencyCode@5157804 : Code[10];PostingDate@5157803 : Date;GenJnlLine@5157802 : Record 81);
+    BEGIN
+      IF ToCurrencyCode = FromCurrencyCode THEN
+        EXIT;
+      WITH VendLedgerEntry DO BEGIN
+        "Remaining Amount" :=
+          ExchAmount("Remaining Amount",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+        "Remaining Pmt. Disc. Possible" :=
+          ExchAmount("Remaining Pmt. Disc. Possible",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+        "Accepted Payment Tolerance" :=
+          ExchAmount("Accepted Payment Tolerance",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+        "Amount to Apply" :=
+          ExchAmount("Amount to Apply",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+      END;
+    END;
+
+    PROCEDURE CVBufferRecalculateAmounts@5157838(VAR CVBuffer@5157806 : Record 382;FromCurrencyCode@5157805 : Code[10];ToCurrencyCode@5157804 : Code[10];PostingDate@5157803 : Date;GenJnlLine@5157802 : Record 81);
+    BEGIN
+      IF ToCurrencyCode = FromCurrencyCode THEN
+        EXIT;
+      WITH CVBuffer DO BEGIN
+        "Remaining Amount" :=
+          ExchAmount("Remaining Amount",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+        "Remaining Pmt. Disc. Possible" :=
+          ExchAmount("Remaining Pmt. Disc. Possible",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+        "Amount to Apply" :=
+          ExchAmount("Amount to Apply",FromCurrencyCode,ToCurrencyCode,PostingDate,GenJnlLine);
+      END;
+    END;
+
+    PROCEDURE ExchAmount@5157845(Amount@5157807 : Decimal;FromCurrencyCode@5157806 : Code[10];ToCurrencyCode@5157805 : Code[10];UsePostingDate@5157804 : Date;GenJnlLine@5157803 : Record 81) : Decimal;
+    VAR
+      CurrExchRate@5157808 : Record 330;
+      ToCurrency@5157802 : Record 4;
+    BEGIN
+      // gbedv CC -
+      IF (FromCurrencyCode = ToCurrencyCode) OR (Amount = 0) THEN
+        EXIT(Amount);
+
+      IF (FromCurrencyCode = GenJnlLine."Currency Code") AND (ToCurrencyCode = '') AND
+         (GenJnlLine."Currency Code" <> '')
+      THEN
+        Amount := Amount / GenJnlLine."Currency Factor"
+      ELSE IF (ToCurrencyCode = GenJnlLine."Currency Code") AND (FromCurrencyCode = '') AND
+         (GenJnlLine."Currency Code" <> '')
+      THEN
+        Amount := Amount * GenJnlLine."Currency Factor"
+      ELSE IF (ToCurrencyCode = '') AND (GenJnlLine."OPP Original Currency Factor" <> 0) THEN
+        Amount := Amount / GenJnlLine."OPP Original Currency Factor"
+      ELSE IF (FromCurrencyCode = '') AND (GenJnlLine."OPP Original Currency Factor" <> 0) THEN
+        Amount := Amount * GenJnlLine."OPP Original Currency Factor"
+      ELSE
+        Amount :=
+          CurrExchRate.ExchangeAmtFCYToFCY(
+            UsePostingDate,FromCurrencyCode,ToCurrencyCode,Amount);
+
+      IF ToCurrencyCode <> '' THEN BEGIN
+        ToCurrency.GET(ToCurrencyCode);
+        Amount := ROUND(Amount,ToCurrency."Amount Rounding Precision");
+      END ELSE
+        Amount := ROUND(Amount);
+
+      EXIT(Amount);
+      // gbedv CC +
+    END;
+
+    PROCEDURE CheckGenJnlLine@5157844(GenJnlLine@5157802 : Record 81);
+    VAR
+      PmtImpSetup@5157803 : Record 5157802;
+      AmountsMustBeEqual@5157805 : TextConst 'DEU=%1 bei %2 %3 in %4 %5 muss mit %6 identisch sein.;ENU=%1 in %2 %3 in %4 %5 must be identical with %6.';
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      WITH GenJnlLine DO BEGIN
+        IF "OPP Payback" THEN
+          TESTFIELD("OPP Payback Processed",TRUE);
+        IF "Applies-to ID" = PmtImpSetup.GetExtendedText THEN BEGIN
+          CALCFIELDS("OPP Alloc. Application Amount","OPP Alloc. Appln. Amount (LCY)");  // PMT CC
+          IF OPPPmtImportSetupInfo.IsStandardExitAction THEN
+            IF "OPP Applied Account Type" IN ["OPP Applied Account Type"::"G/L Account","OPP Applied Account Type"::"Bank Account"]
+            THEN BEGIN
+              IF ABS("Amount (LCY)") <> ABS("OPP Alloc. Appln. Amount (LCY)") THEN // PMT CC
+                ERROR(
+                  AmountsMustBeEqual,
+                  FIELDCAPTION(Amount),
+                  FIELDCAPTION("Document No."),"Document No.",
+                  FIELDCAPTION("Line No."),"Line No.",
+                  FIELDCAPTION("OPP Alloc. Application Amount"));
+            END ELSE BEGIN
+              IF ABS(Amount) <> ABS("OPP Alloc. Application Amount") THEN
+                ERROR(
+                  AmountsMustBeEqual,
+                  FIELDCAPTION(Amount),
+                  FIELDCAPTION("Document No."),"Document No.",
+                  FIELDCAPTION("Line No."),"Line No.",
+                  FIELDCAPTION("OPP Alloc. Application Amount"));
+            END;
+        END;
+
+      END;
+    END;
+
+    PROCEDURE GetPmtDiscGiven@5157849(DetailedCustLedgEntry@5157803 : Record 379;UnApplySpecificPayment@5157804 : Boolean) PmtDiscGivenLCY : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT(0);
+      EXIT(CalcPmtDiscGiven(DetailedCustLedgEntry,UnApplySpecificPayment));
+    END;
+
+    PROCEDURE GetPmtDiscRcd@5157847(DetailedVendLedgEntry@5157803 : Record 380) PmtDiscRcdLCY : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT(0);
+      EXIT(CalcPmtDiscRcd(DetailedVendLedgEntry));
+    END;
+
+    PROCEDURE CheckApply@5157850(ApplGenJnlLine@5157802 : Record 81);
+    VAR
+      GenJnlLine2@5157804 : Record 81;
+      AppLineDetail2@5157803 : Record 5157804;
+      Text020@5157807 : TextConst 'DEU=Ausgleich ist bereits erfasst in Buch.-Blatt Vorlage %1 Buch.-Blatt Name %2 Zeile %3 Beleg %4 %5.;ENU=Application is already registered in Journal Template %1 Journal Batch %2 Line %3 Document %4 %5.';
+      Text021@5157806 : TextConst 'DEU=Ausgleich ist bereits erfasst in Buch.-Blatt Vorlage %1 Buch.-Blatt Name %2 Zeile %3.;ENU=Application is already registered in Journal Template %1 Journal Batch %2 Line %3.';
+      PmtImpSetup@5157808 : Record 5157802;
+    BEGIN
+      PmtImpSetup.GET;
+      IF PmtImpSetup."Allow Multiple Payment" THEN
+        EXIT;
+
+      // apply through OPplus
+      IF ApplGenJnlLine."OPP ID Applied-Entry" <> 0 THEN BEGIN
+        GenJnlLine2.RESET;
+        GenJnlLine2.SETCURRENTKEY("OPP ID Applied-Entry");
+        GenJnlLine2.SETRANGE("OPP ID Applied-Entry",ApplGenJnlLine."OPP ID Applied-Entry");
+        GenJnlLine2.SETRANGE("OPP Applied Account Type",ApplGenJnlLine."Account Type");
+        IF GenJnlLine2.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF (GenJnlLine2."Journal Template Name" <> ApplGenJnlLine."Journal Template Name") OR
+                (GenJnlLine2."Journal Batch Name" <> ApplGenJnlLine."Journal Batch Name") OR
+                (GenJnlLine2."Line No." <> ApplGenJnlLine."Line No.")
+            THEN
+              ERROR(
+                Text020,
+                GenJnlLine2."Journal Template Name",
+                GenJnlLine2."Journal Batch Name",
+                GenJnlLine2."Line No.",
+                GenJnlLine2."Document Type",
+                GenJnlLine2."Document No.");
+          UNTIL GenJnlLine2.NEXT = 0;
+
+        AppLineDetail2.SETCURRENTKEY("ID Applied-Entry");
+        AppLineDetail2.SETRANGE("ID Applied-Entry",ApplGenJnlLine."OPP ID Applied-Entry");
+        AppLineDetail2.SETRANGE("Account Type",ApplGenJnlLine."Account Type");
+        IF AppLineDetail2.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF (AppLineDetail2."Journal Template Name" <> ApplGenJnlLine."Journal Template Name") OR
+                (AppLineDetail2."Journal Batch Name" <> ApplGenJnlLine."Journal Batch Name") OR
+                (AppLineDetail2."Line No." <> ApplGenJnlLine."Line No.")
+            THEN BEGIN
+              GenJnlLine2.RESET;
+              IF GenJnlLine2.GET(
+                  AppLineDetail2."Journal Template Name",
+                  AppLineDetail2."Journal Batch Name",
+                  AppLineDetail2."Line No.")
+              THEN
+                ERROR(
+                  Text020,
+                  GenJnlLine2."Journal Template Name",
+                  GenJnlLine2."Journal Batch Name",
+                  GenJnlLine2."Line No.",
+                  GenJnlLine2."Document Type",
+                  GenJnlLine2."Document No.")
+              ELSE
+                ERROR(
+                  Text021,
+                  AppLineDetail2."Journal Template Name",
+                  AppLineDetail2."Journal Batch Name",
+                  AppLineDetail2."Line No.");
+
+            END;
+          UNTIL AppLineDetail2.NEXT = 0;
+      END;
+      // Apply through NAV Standard
+      GenJnlLine2.RESET;
+      GenJnlLine2.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+      GenJnlLine2.SETRANGE("Account Type",ApplGenJnlLine."Account Type");
+      GenJnlLine2.SETRANGE("Account No.",ApplGenJnlLine."Account No.");
+      GenJnlLine2.SETRANGE("Applies-to Doc. Type",ApplGenJnlLine."Document Type");
+      GenJnlLine2.SETRANGE("Applies-to Doc. No.",ApplGenJnlLine."Document No.");
+      GenJnlLine2.SETRANGE("OPP ID Applied-Entry",0);
+      IF GenJnlLine2.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          IF (GenJnlLine2."Journal Template Name" <> ApplGenJnlLine."Journal Template Name") OR
+             (GenJnlLine2."Journal Batch Name" <> ApplGenJnlLine."Journal Batch Name") OR
+             (GenJnlLine2."Line No." <> ApplGenJnlLine."Line No.")
+          THEN
+            ERROR(
+              Text020,
+              GenJnlLine2."Journal Template Name",
+              GenJnlLine2."Journal Batch Name",
+              GenJnlLine2."Line No.",
+              GenJnlLine2."Document Type",
+              GenJnlLine2."Document No.");
+        UNTIL GenJnlLine2.NEXT = 0;
+    END;
+
+    PROCEDURE ErrorCheckGenJnlLine@5157851(VAR GenJnlLine@5157802 : Record 81;VAR ErrorCounter@5157805 : Integer;VAR ErrorText@5157804 : ARRAY [50] OF Text[250]);
+    VAR
+      TextMustbeSame@5157807 : TextConst 'DEU=%1 bei %2 %3 in %4 %5 muss mit %6 identisch sein.;ENU=%1 in %2 %3 in %4 %5 must be identical with %6.';
+      OPPTriggerMgt@5157810 : Codeunit 5158001;
+    BEGIN
+      WITH GenJnlLine DO BEGIN
+        IF OPPLicInfo.IsBasics THEN BEGIN
+          OnBeforeErrorCheckGenJnlLine(GenJnlLine,ErrorCounter,ErrorText);
+          IF "Applies-to ID" = OPPPmtImportSetupInfo.GetExtendedText THEN BEGIN
+            IF OPPPmtImportSetupInfo.IsStandardExitAction THEN
+              IF ABS(Amount) <> ABS("OPP Alloc. Application Amount") THEN
+                OPPTriggerMgt.AddError(
+                  STRSUBSTNO(
+                    TextMustbeSame,
+                    FIELDCAPTION(Amount),
+                    FIELDCAPTION("Document No."),"Document No.",
+                    FIELDCAPTION("Line No."),"Line No.",
+                    FIELDCAPTION("OPP Alloc. Application Amount")),
+                  ErrorCounter,ErrorText);
+          END;
+          // If it is an application with pmt. disc. amount, an amount of zero is allowed
+          IF ("OPP ID Applied-Entry" > 0) AND ("OPP Posting Pmt.  Disc. Amt." <> 0) THEN
+            "Allow Zero-Amount Posting" := TRUE
+          ELSE IF "Applies-to ID" = OPPPmtImportSetupInfo.GetExtendedText THEN BEGIN
+            CALCFIELDS("OPP Alloc. Pmt. Disc. Amount");
+            IF "OPP Alloc. Pmt. Disc. Amount" <> 0 THEN
+              "Allow Zero-Amount Posting" := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE FillReOpenID@5157866(VAR GenJnlLine6@5157803 : Record 81;PmtImpSetup@5157817 : Record 5157802;PmtImportLine@5157818 : Record 5157809;TotalText@5157821 : Text;Log@5157809 : Boolean;VAR LogStream@5157816 : OutStream);
+    VAR
+      CLEntry@5157815 : Record 21;
+      DetCLEntry@5157814 : Record 379;
+      CLTmp@5157813 : TEMPORARY Record 382;
+      PmtExpSetup@5157819 : Record 5157892;
+      PaymentProposalHead@5157808 : Record 5157896;
+      PaymentProposalLine@5157807 : Record 5157897;
+      PmtImport@5157822 : Report 5157803;
+      OPPCustEntrySetReopenID@5157820 : Codeunit 5157819;
+      OPPPmtExpTools@5157810 : Codeunit 5157892;
+      TestAmt@5157812 : Decimal;
+      PaymDate@5157811 : Date;
+      ProposalBatch@5157806 : Text[30];
+      ProposalLine@5157805 : Integer;
+      EREFText@5157804 : Text[54];
+      TextPmtExt@5157802 : TextConst 'DEU=ZA-ERW;ENU=ZA-ERW';
+    BEGIN
+      // first try from OPplus direct debit
+      IF Log THEN BEGIN
+        MyWrite(LogStream,'');
+        MyWrite(LogStream,'try to reopen customer payments');
+        MyWrite(LogStream,'-------------------------------');
+      END;
+
+      IF PmtImpSetup."On Hold Returned Direct Debit" <> '' THEN
+        GenJnlLine6."On Hold" := PmtImpSetup."On Hold Returned Direct Debit";
+      IF (OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD <> '') THEN
+        GenJnlLine6."Payment Method Code" := OPPPmtImportSetupInfo.GetPmtMethodCodeReturnedDD;
+      IF OPPLicInfo.IsPmt THEN BEGIN
+        IF PmtImportLine."EndtoEndID (EREF)" <> '' THEN BEGIN
+          EREFText := PmtImportLine."EndtoEndID (EREF)";
+          IF COPYSTR(PmtExpSetup.EndToEndTagSDD,1,1) <> '0' THEN
+            EREFText := DELCHR(EREFText,'<','0');
+          IF (PmtExpSetup.EndToEndTagSDD <> '') AND (STRPOS(EREFText,PmtExpSetup.EndToEndTagSDD) <> 0) THEN
+            EREFText := COPYSTR(EREFText,STRLEN(PmtExpSetup.EndToEndTagSDD) + 2);
+          IF PaymentProposalHead.FINDLAST THEN
+            IF STRLEN(EREFText) < 10 + STRLEN(PaymentProposalHead."Gen. Journal Batch") THEN
+              EREFText := OPPPmtExpTools.FillZeroBeforeText(EREFText,10 + STRLEN(PaymentProposalHead."Gen. Journal Batch"));
+          ProposalLine := 0;
+          ProposalBatch := '';
+          IF EVALUATE(ProposalLine,COPYSTR(EREFText,1,10)) THEN;
+          ProposalBatch := COPYSTR(EREFText,11);
+          IF STRLEN(ProposalBatch) <= 10 THEN BEGIN
+            // get referenced Pmt. Proposal Head
+            IF PaymentProposalHead.GET(TextPmtExt,ProposalBatch,ProposalLine) THEN BEGIN
+              IF Log THEN BEGIN
+                MyWrite(LogStream,'');
+                MyWrite(LogStream,PADSTR('Pmt. Proposal Head:',30) + PaymentProposalHead."Gen. Journal Batch" + '/' +
+                  FORMAT(PaymentProposalHead."Gen. Journal Line"));
+                MyWrite(LogStream,'Applied Entries:');
+              END;
+              PaymentProposalHead.CALCFIELDS("Pmt. Amount (LCY)");
+              IF GenJnlLine6."OPP Applied by" = GenJnlLine6."OPP Applied by"::Account THEN
+                TestAmt := GenJnlLine6."Amount (LCY)"
+              ELSE
+                TestAmt := -GenJnlLine6."Amount (LCY)";
+              IF (PaymentProposalHead."Pmt. Amount (LCY)" - TestAmt = 0) AND (TestAmt > 0)
+              THEN BEGIN
+                // get referenced Pmt. Proposal Lines
+                PaymentProposalLine.SETRANGE("Journal Template Name",PaymentProposalHead."Gen. Journal Template");
+                PaymentProposalLine.SETRANGE("Journal Batch Name",PaymentProposalHead."Gen. Journal Batch");
+                PaymentProposalLine.SETRANGE("Journal Line No.",PaymentProposalHead."Gen. Journal Line");
+                PaymentProposalLine.SETFILTER("ID Applied-Entry",'>0');
+                CLEntry.SETCURRENTKEY("Customer No.","Document No.");
+                CLEntry.SETRANGE("Customer No.",PaymentProposalHead."Account No.");
+                CLEntry.SETRANGE("Document No.",PaymentProposalHead."Document No.");
+                CLEntry.SETRANGE("Document Type",CLEntry."Document Type"::Payment);
+                DetCLEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Posting Date");
+
+                IF PaymentProposalLine.FINDSET THEN
+                  REPEAT
+                    // find payment for each proposal line
+                    DetCLEntry.SETRANGE("Cust. Ledger Entry No.",PaymentProposalLine."ID Applied-Entry");
+                    DetCLEntry.SETRANGE("Entry Type",DetCLEntry."Entry Type"::Application);
+                    DetCLEntry.SETRANGE("Document No.",PaymentProposalHead."Document No.");
+                    DetCLEntry.SETRANGE("Posting Date",PaymentProposalHead."Posting Date");
+                    DetCLEntry.SETRANGE("Document Type",DetCLEntry."Document Type"::Payment);
+                    DetCLEntry.SETRANGE(Unapplied,FALSE);
+                    DetCLEntry.SETRANGE(Amount,- PaymentProposalLine."Posting Applied Amount" -
+                      PaymentProposalLine."Posting Payment Discount");
+                    IF DetCLEntry.FINDFIRST THEN BEGIN
+                      // get payment entry
+                      IF CLEntry.GET(DetCLEntry."Applied Cust. Ledger Entry No.") AND NOT CLEntry.Open
+                      THEN BEGIN
+                        CLEntry.CALCFIELDS("Original Amt. (LCY)");
+                        CopyfromCLE(CLTmp,CLEntry);
+                        IF CLTmp.INSERT THEN BEGIN
+                          TestAmt := TestAmt + CLEntry."Original Amt. (LCY)";
+                          IF Log THEN
+                            MyWrite(LogStream,PADSTR('Entry No.: ' + FORMAT(CLEntry."Entry No."),30) +
+                              FORMAT(CLEntry."Original Amt. (LCY)"));
+                        END;
+                      END;
+                    END;
+                  UNTIL PaymentProposalLine.NEXT = 0;
+                IF Log THEN
+                  MyWrite(LogStream,PADSTR('Gen. Jnl. Line: ',30) + FORMAT(GenJnlLine6."Amount (LCY)"));
+                IF TestAmt = 0 THEN BEGIN
+                  GenJnlLine6."OPP Reopen-to ID" := GenJnlLine6."Document No.";
+                  GenJnlLine6."OPP Application Status" := GenJnlLine6."OPP Application Status"::System;
+                  GenJnlLine6.MODIFY;
+                  CLTmp.FINDSET(FALSE);
+                  REPEAT
+                    CLEntry.GET(CLTmp."Entry No.");
+                    CLEntry.SETRANGE("Entry No.",CLTmp."Entry No.");
+                    OPPCustEntrySetReopenID.SetReopenID(CLEntry,GenJnlLine6."Document No.");
+                  UNTIL CLTmp.NEXT = 0;
+                  IF Log THEN
+                    MyWrite(LogStream,'');
+                  EXIT;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+
+      // second try from closed payments
+      CLEntry.RESET;
+      CLEntry.SETCURRENTKEY("Customer No.",Open,"Document Date");
+      CLEntry.ASCENDING(FALSE);
+      CLEntry.SETRANGE("Customer No.",GenJnlLine6."OPP Applied Account No.");
+      CLEntry.SETRANGE(Open,FALSE);
+      CLEntry.SETFILTER("OPP Reopen-to ID",'=%1','');
+      CLEntry.SETFILTER("Document Type",'%1|%2',
+        CLEntry."Document Type"::Payment,
+        CLEntry."Document Type"::Refund);
+      PaymDate := PmtImport.GetPayBackDate();
+      IF PaymDate = 0D THEN
+        PaymDate := GenJnlLine6."Posting Date";
+      IF PaymDate <> 0D THEN
+        CLEntry.SETRANGE("Posting Date",CALCDATE('<-14D>',PaymDate),PaymDate);
+
+      IF GenJnlLine6."OPP Applied by" = GenJnlLine6."OPP Applied by"::Account THEN
+        TestAmt := GenJnlLine6."Amount (LCY)"
+      ELSE
+        TestAmt := -GenJnlLine6."Amount (LCY)";
+      IF TestAmt <= 0 THEN
+        EXIT;
+
+      IF Log THEN BEGIN
+        MyWrite(LogStream,'');
+        MyWrite(LogStream,'Find last closed payments');
+        MyWrite(LogStream,'');
+      END;
+
+      IF CLEntry.FINDSET(FALSE) THEN BEGIN
+        REPEAT
+          CopyfromCLE(CLTmp,CLEntry);
+          IF CLTmp.INSERT THEN BEGIN
+            CLEntry.CALCFIELDS("Original Amt. (LCY)");
+            TestAmt := TestAmt + CLEntry."Original Amt. (LCY)";
+            IF Log THEN
+              MyWrite(LogStream,PADSTR('Entry No.: ' + FORMAT(CLEntry."Entry No."),30) +
+                FORMAT(CLEntry."Original Amt. (LCY)"));
+          END;
+        UNTIL (CLEntry.NEXT = 0) OR (TestAmt <= 0);
+        IF Log THEN
+          MyWrite(LogStream,PADSTR('Gen. Jnl. Line: ',30) + FORMAT(GenJnlLine6."Amount (LCY)"));
+
+        IF TestAmt = 0 THEN BEGIN
+          GenJnlLine6."OPP Reopen-to ID" := GenJnlLine6."Document No.";
+          GenJnlLine6."OPP Application Status" := GenJnlLine6."OPP Application Status"::System;
+          GenJnlLine6.MODIFY;
+          CLTmp.FINDSET(FALSE);
+          REPEAT
+            CLEntry.GET(CLTmp."Entry No.");
+            CLEntry.SETRANGE("Entry No.",CLTmp."Entry No.");
+            OPPCustEntrySetReopenID.SetReopenID(CLEntry,GenJnlLine6."Document No.");
+          UNTIL CLTmp.NEXT = 0;
+        END;
+        IF Log THEN
+          MyWrite(LogStream,'');
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyfromCLE@5157873(VAR CLEntryBuffer@5157804 : TEMPORARY Record 382;CLEntry@5157803 : Record 21);
+    BEGIN
+      CLEntryBuffer.TRANSFERFIELDS(CLEntry);
+      CLEntryBuffer."Remaining Amount" := CLEntry."Remaining Amount";
+      CLEntryBuffer."Remaining Amt. (LCY)" := CLEntry."Remaining Amt. (LCY)";
+      CLEntryBuffer.Amount := CLEntry.Amount;
+      CLEntryBuffer."Amount (LCY)" := CLEntry."Amount (LCY)";
+      CLEntryBuffer."Original Amt. (LCY)" := CLEntry."Original Amt. (LCY)";
+    END;
+
+    LOCAL PROCEDURE SearchAccFromPmtTransaction@5157885(VAR GenJnlLine6@5157804 : Record 81;VAR CVExtDocTokenTemp@5157806 : TEMPORARY Record 5157826;VAR PmtImpSetup@5157807 : Record 5157802;VAR PmtImportLine@5157811 : Record 5157809;VAR IsFound@5157805 : Boolean;VAR LogStream@5157809 : OutStream;VAR LogStep@5157810 : Integer;Log@5157808 : Boolean);
+    VAR
+      PmtTransaction@5157802 : Record 5157819;
+      Cust@5157803 : Record 18;
+    BEGIN
+      CVExtDocTokenTemp.RESET;
+
+      IF NOT PmtImpSetup."Analyze Pmt. Transactions" THEN
+        EXIT;
+
+      IF Log THEN BEGIN
+        LogStep += 1;
+        MyWrite(LogStream,'');
+        MyWrite(LogStream,'-- Step ' + FORMAT(LogStep) + '-- Search for Pmt. Transaction --');
+        MyWrite(LogStream,'');
+      END;
+
+      PmtTransaction.RESET;
+      PmtTransaction.SETFILTER("Customer No.",'<>%1','');
+
+      PmtTransaction.SETCURRENTKEY("Pmt. Transaction No.");
+      IF CVExtDocTokenTemp.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          IF STRLEN(CVExtDocTokenTemp."No.") > 3 THEN BEGIN
+            IF Log THEN
+              MyWrite(LogStream,PADSTR('Search Pmt. Transaction:',30) + CVExtDocTokenTemp."No.");
+            IF PmtImpSetup."Filter Customer No." <> '' THEN
+              PmtTransaction.SETFILTER("Customer No.",PmtImpSetup."Filter Customer No.");
+            PmtTransaction.SETRANGE("Pmt. Transaction No.",CVExtDocTokenTemp."No.");
+            IF PmtTransaction.FINDFIRST THEN BEGIN
+              IsFound := TRUE;
+              GenJnlLine6."Account Type" := GenJnlLine6."Account Type"::Customer;
+              GenJnlLine6."Account No." := PmtTransaction."Customer No.";
+              PmtImportLine."Accounted by" := PmtImportLine."Accounted by"::"Pmt. Transaction";
+              PmtImportLine."Accounting Token" := CVExtDocTokenTemp."No.";
+              PmtImportLine.MODIFY;
+            END;
+          END;
+        UNTIL IsFound OR (CVExtDocTokenTemp.NEXT = 0);
+
+      PmtTransaction.SETRANGE("Pmt. Transaction No.");
+      IF NOT IsFound THEN BEGIN
+        PmtTransaction.SETCURRENTKEY("Order No.");
+        IF CVExtDocTokenTemp.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF STRLEN(CVExtDocTokenTemp."No.") > 3 THEN BEGIN
+              IF Log THEN
+                MyWrite(LogStream,PADSTR('Search Pmt. Transaction:',30) + CVExtDocTokenTemp."No.");
+              IF PmtImpSetup."Filter Customer No." <> '' THEN
+                PmtTransaction.SETFILTER("Customer No.",PmtImpSetup."Filter Customer No.");
+              PmtTransaction.SETRANGE("Order No.",CVExtDocTokenTemp."No.");
+              IF PmtTransaction.FINDFIRST THEN BEGIN
+                IsFound := TRUE;
+                GenJnlLine6."Account Type" := GenJnlLine6."Account Type"::Customer;
+                GenJnlLine6."Account No." := PmtTransaction."Customer No.";
+                PmtImportLine."Accounted by" := PmtImportLine."Accounted by"::"Pmt. Transaction";
+                PmtImportLine."Accounting Token" := CVExtDocTokenTemp."No.";
+                PmtImportLine.MODIFY;
+              END;
+            END;
+          UNTIL IsFound OR (CVExtDocTokenTemp.NEXT = 0);
+      END;
+
+      PmtTransaction.SETRANGE("Order No.");
+      IF NOT IsFound THEN BEGIN
+        PmtTransaction.SETCURRENTKEY("External Document No.");
+        IF CVExtDocTokenTemp.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF STRLEN(CVExtDocTokenTemp."No.") > 3 THEN BEGIN
+              IF Log THEN
+                MyWrite(LogStream,PADSTR('Search Pmt. Transaction:',30) + CVExtDocTokenTemp."No.");
+              IF PmtImpSetup."Filter Customer No." <> '' THEN
+                PmtTransaction.SETFILTER("Customer No.",PmtImpSetup."Filter Customer No.");
+              PmtTransaction.SETRANGE("External Document No.",CVExtDocTokenTemp."No.");
+              IF PmtTransaction.FINDFIRST THEN BEGIN
+                IsFound := TRUE;
+                GenJnlLine6."Account Type" := GenJnlLine6."Account Type"::Customer;
+                GenJnlLine6."Account No." := PmtTransaction."Customer No.";
+                PmtImportLine."Accounted by" := PmtImportLine."Accounted by"::"Pmt. Transaction";
+                PmtImportLine."Accounting Token" := CVExtDocTokenTemp."No.";
+                PmtImportLine.MODIFY;
+              END;
+            END;
+          UNTIL IsFound OR (CVExtDocTokenTemp.NEXT = 0);
+      END;
+
+      PmtTransaction.SETRANGE("External Document No.");
+      IF NOT IsFound THEN BEGIN
+        PmtTransaction.SETCURRENTKEY("External Document No. 2");
+        IF CVExtDocTokenTemp.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF STRLEN(CVExtDocTokenTemp."No.") > 3 THEN BEGIN
+              IF Log THEN
+                MyWrite(LogStream,PADSTR('Search Pmt. Transaction:',30) + CVExtDocTokenTemp."No.");
+              IF PmtImpSetup."Filter Customer No." <> '' THEN
+                PmtTransaction.SETFILTER("Customer No.",PmtImpSetup."Filter Customer No.");
+              PmtTransaction.SETRANGE("External Document No. 2",CVExtDocTokenTemp."No.");
+              IF PmtTransaction.FINDFIRST THEN BEGIN
+                IsFound := TRUE;
+                GenJnlLine6."Account Type" := GenJnlLine6."Account Type"::Customer;
+                GenJnlLine6."Account No." := PmtTransaction."Customer No.";
+                PmtImportLine."Accounted by" := PmtImportLine."Accounted by"::"Pmt. Transaction";
+                PmtImportLine."Accounting Token" := CVExtDocTokenTemp."No.";
+                PmtImportLine.MODIFY;
+              END;
+            END;
+          UNTIL IsFound OR (CVExtDocTokenTemp.NEXT = 0);
+      END;
+
+      PmtTransaction.SETRANGE("External Document No. 2");
+      IF NOT IsFound THEN BEGIN
+        PmtTransaction.SETCURRENTKEY("External Document No. 3");
+        IF CVExtDocTokenTemp.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF STRLEN(CVExtDocTokenTemp."No.") > 3 THEN BEGIN
+              IF Log THEN
+                MyWrite(LogStream,PADSTR('Search Pmt. Transaction:',30) + CVExtDocTokenTemp."No.");
+              IF PmtImpSetup."Filter Customer No." <> '' THEN
+                PmtTransaction.SETFILTER("Customer No.",PmtImpSetup."Filter Customer No.");
+              PmtTransaction.SETRANGE("External Document No. 3",CVExtDocTokenTemp."No.");
+              IF PmtTransaction.FINDFIRST THEN BEGIN
+                IsFound := TRUE;
+                GenJnlLine6."Account Type" := GenJnlLine6."Account Type"::Customer;
+                GenJnlLine6."Account No." := PmtTransaction."Customer No.";
+                PmtImportLine."Accounted by" := PmtImportLine."Accounted by"::"Pmt. Transaction";
+                PmtImportLine."Accounting Token" := CVExtDocTokenTemp."No.";
+                PmtImportLine.MODIFY;
+              END;
+            END;
+          UNTIL IsFound OR (CVExtDocTokenTemp.NEXT = 0);
+      END;
+
+      IF IsFound THEN BEGIN
+        Cust.GET(GenJnlLine6."Account No.");
+        Cust.CALCFIELDS("Outstanding Orders (LCY)");
+        IF Cust."Outstanding Orders (LCY)" <> 0 THEN
+          IF Cust."Outstanding Orders (LCY)" + GenJnlLine6."Amount (LCY)" = 0 THEN
+            GenJnlLine6."OPP Application Status" := GenJnlLine6."OPP Application Status"::System;
+        EXIT;
+      END;
+
+      LogSuccess(GenJnlLine6,PmtImportLine,FALSE,LogStream);
+    END;
+
+    LOCAL PROCEDURE MyWrite@5157870(VAR LogStream@5157803 : OutStream;Line@5157802 : Text[1024]);
+    BEGIN
+      LogStream.WRITETEXT(Line);
+      LogStream.WRITETEXT;
+    END;
+
+    LOCAL PROCEDURE LogSuccess@5157886(GenJnlLine6@5157802 : Record 81;PmtImportLine@5157805 : Record 5157809;WithRule@5157803 : Boolean;VAR LogStream@5157804 : OutStream);
+    BEGIN
+      MyWrite(LogStream,'');
+      IF GenJnlLine6."Account No." = '' THEN
+        MyWrite(LogStream,'No success')
+      ELSE BEGIN
+        MyWrite(LogStream,'Success');
+        MyWrite(LogStream,PADSTR('Account :',30) + GenJnlLine6."Account No.");
+        IF WithRule THEN
+          MyWrite(LogStream,PADSTR('Rule No. :',30) + FORMAT(PmtImportLine."Accounting Rule No."));
+        MyWrite(LogStream,PADSTR('Token :',30) + PmtImportLine."Accounting Token");
+        MyWrite(LogStream,'');
+      END;
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157802();
+    BEGIN
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitCustLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInitCustLedgEntry@5157884(VAR CustLedgerEntry@5157802 : Record 21;GenJournalLine@5157803 : Record 81);
+    VAR
+      CurrExchRate@5157804 : Record 330;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      CustLedgerEntry."OPP Pmt. Import Entry No." := GenJournalLine."OPP Pmt. Import Entry No.";
+      CustLedgerEntry."OPP Original Pmt. Discount %" := GenJournalLine."Payment Discount %";
+      IF CustLedgerEntry."Currency Code" = '' THEN
+        CustLedgerEntry."OPP Orig. Pmt. Disc.Poss.(LCY)" := CustLedgerEntry."Original Pmt. Disc. Possible"
+      ELSE
+        CustLedgerEntry."OPP Orig. Pmt. Disc.Poss.(LCY)" :=
+          ROUND(
+            CurrExchRate.ExchangeAmtFCYToLCY(
+              CustLedgerEntry."Posting Date",CustLedgerEntry."Currency Code",CustLedgerEntry."Original Pmt. Disc. Possible",
+              CurrExchRate.ExchangeRate(CustLedgerEntry."Posting Date",CustLedgerEntry."Currency Code")));
+      CustLedgerEntry."OPP Payback" := GenJournalLine."OPP Payback";
+      CustLedgerEntry."OPP Posted on" := TODAY;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitVendLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInitVendLedgEntry@5157878(VAR VendorLedgerEntry@5157802 : Record 25;GenJournalLine@5157803 : Record 81);
+    VAR
+      CurrExchRate@5157804 : Record 330;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      VendorLedgerEntry."OPP Pmt. Import Entry No." := GenJournalLine."OPP Pmt. Import Entry No.";
+      VendorLedgerEntry."OPP Original Pmt. Discount %" := GenJournalLine."Payment Discount %";
+      IF VendorLedgerEntry."Currency Code" = '' THEN
+        VendorLedgerEntry."OPP Orig. Pmt. Disc.Poss.(LCY)" := VendorLedgerEntry."Original Pmt. Disc. Possible"
+      ELSE
+        VendorLedgerEntry."OPP Orig. Pmt. Disc.Poss.(LCY)" :=
+          ROUND(
+            CurrExchRate.ExchangeAmtFCYToLCY(
+              VendorLedgerEntry."Posting Date",VendorLedgerEntry."Currency Code",VendorLedgerEntry."Original Pmt. Disc. Possible",
+              CurrExchRate.ExchangeRate(VendorLedgerEntry."Posting Date",VendorLedgerEntry."Currency Code")));
+      VendorLedgerEntry."OPP Posted on" := TODAY;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInitBankAccLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterInitBankAccLedgEntry@5157841(VAR BankAccountLedgerEntry@5157802 : Record 271;GenJournalLine@5157803 : Record 81);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      BankAccountLedgerEntry."OPP Pmt. Import Entry No." := GenJournalLine."OPP Pmt. Import Entry No.";
+    END;
+
+    [EventSubscriber(Codeunit,5157802,OnCreateNewPmtImportSetUp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCreateNewPmtImportSetUp@5157811(VAR PmtImportSetup@5157802 : Record 5157802;NewRec@5157803 : Boolean);
+    BEGIN
+      IF PmtImportSetup.ISTEMPORARY THEN
+        EXIT;
+      IF NOT NewRec THEN
+        EXIT;
+      PmtImportSetup."Color Appl. Status Open" := 255;
+      PmtImportSetup."Color Appl. Status Accounted" := 57855;
+      PmtImportSetup."Color Appl. Status Finished" := 32768;
+      PmtImportSetup."Color Appl. Status System" := 32768;
+      PmtImportSetup."Post Pmt. Sum" := TRUE;
+      PmtImportSetup."Close Ext. Apply with Enter" := TRUE;
+      PmtImportSetup."Limit Apply Pmt. Discount" := 10;
+      PmtImportSetup."Pmt. Discount Tolerance Amount" := 5;
+      PmtImportSetup."Start EA editable" := TRUE;
+      PmtImportSetup."Action if Balance in Appl." := PmtImportSetup."Action if Balance in Appl."::Options;
+      PmtImportSetup."Pmt. Discount Tolerance Amount" := 0;
+      PmtImportSetup."Pmt. Disc. Tol. Multiple App." := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,5157802,OnAfterCleanLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCleanLine@5157803(VAR GenJnlLine@5157802 : Record 81);
+    BEGIN
+      GenJnlLine."OPP ID Applied-Entry" := 0;
+    END;
+
+    [EventSubscriber(Codeunit,5157802,OnCheckIsFinished,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCheckIsFinished@5157804(GenJnlLine@5157802 : Record 81;VAR IsFinished@5157803 : Boolean);
+    BEGIN
+      IF GenJnlLine."OPP ID Applied-Entry" <> 0 THEN
+        IsFinished := TRUE;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLinePmtTermsCode@5157807(VAR Rec@5157803 : Record 81;VAR xRec@5157804 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      PaymentTerms@5157802 : Record 3;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
+          PaymentTerms.GET("Payment Terms Code");
+          IF ("Document Type" = "Document Type"::"Credit Memo") AND
+             (PaymentTerms."OPP Imm. Annuity Credit Disc.")
+          THEN
+            VALIDATE("Due Date","Document Date");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"OPP Posting Pmt.  Disc. Amt.",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLinePostingPmtDiscAmt@5157816(VAR Rec@5157803 : Record 81;VAR xRec@5157804 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      GenJnlTemplate@5157802 : Record 80;
+      CustLedgerEntry@5157806 : Record 21;
+      VendLedgerEntry@5157807 : Record 25;
+      OPPPmtImpTools@5157808 : Codeunit 5157802;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF ISTEMPORARY THEN
+          EXIT;
+        IF CurrFieldNo <> FIELDNO("OPP Posting Pmt.  Disc. Amt.") THEN
+          EXIT;
+        IF GenJnlTemplate.GET("Journal Template Name") THEN BEGIN
+          GenJnlTemplate.TESTFIELD("OPP Application Method",GenJnlTemplate."OPP Application Method"::Extended);
+          CALCFIELDS("OPP Alloc. Application Amount");
+          TESTFIELD("OPP Alloc. Application Amount",0);
+          IF "OPP Pmt. Import Entry No." = 0 THEN BEGIN
+            IF "OPP Posting Pmt.  Disc. Amt." <> 0 THEN
+              IF "OPP Applied Account Type" = "OPP Applied Account Type"::Customer THEN BEGIN
+                IF CustLedgerEntry.GET("OPP ID Applied-Entry") THEN
+                  OPPPmtImpTools.CheckApplicationDate("Posting Date",CustLedgerEntry."Posting Date","OPP Posting Pmt.  Disc. Amt.",
+                                               "Currency Code",CustLedgerEntry."Currency Code",TRUE);
+              END ELSE IF "OPP Applied Account Type" = "OPP Applied Account Type"::Vendor THEN BEGIN
+                IF VendLedgerEntry.GET("OPP ID Applied-Entry") THEN
+                  OPPPmtImpTools.CheckApplicationDate("Posting Date",VendLedgerEntry."Posting Date","OPP Posting Pmt.  Disc. Amt.",
+                                               "Currency Code",VendLedgerEntry."Currency Code",TRUE);
+              END;
+            Amount := Amount - "OPP Posting Pmt.  Disc. Amt." + xRec."OPP Posting Pmt.  Disc. Amt.";
+            VALIDATE(Amount);
+            "OPP Posting Pmt. Disc. %" := 0;
+            IF "OPP Posting Pmt.  Disc. Amt." + Amount <> 0 THEN
+              "OPP Posting Pmt. Disc. %" := ROUND(ABS("OPP Posting Pmt.  Disc. Amt." * 100 / ("OPP Posting Pmt.  Disc. Amt." + Amount)));
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"OPP Posting Pmt. Disc. %",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLinePostingPmtDiscPerc@5157806(VAR Rec@5157803 : Record 81;VAR xRec@5157804 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      GenJnlTemplate@5157802 : Record 80;
+      CustLedgerEntry@5157807 : Record 21;
+      VendLedgerEntry@5157806 : Record 25;
+      OPPPmtImpTools@5157808 : Codeunit 5157802;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      WITH Rec DO BEGIN
+        IF ISTEMPORARY THEN
+          EXIT;
+        IF CurrFieldNo <> FIELDNO("OPP Posting Pmt. Disc. %") THEN
+          EXIT;
+        IF GenJnlTemplate.GET("Journal Template Name") THEN BEGIN
+          GenJnlTemplate.TESTFIELD("OPP Application Method",GenJnlTemplate."OPP Application Method"::Extended);
+          CALCFIELDS("OPP Alloc. Application Amount");
+          TESTFIELD("OPP Alloc. Application Amount",0);
+          IF "OPP Pmt. Import Entry No." = 0 THEN BEGIN
+            "OPP Posting Pmt.  Disc. Amt." := ROUND(("OPP Posting Pmt.  Disc. Amt." + Amount) * "OPP Posting Pmt. Disc. %" / 100);
+            IF "OPP Posting Pmt.  Disc. Amt." <> 0 THEN
+              IF "OPP Applied Account Type" = "OPP Applied Account Type"::Customer THEN BEGIN
+                IF CustLedgerEntry.GET("OPP ID Applied-Entry") THEN
+                  OPPPmtImpTools.CheckApplicationDate("Posting Date",CustLedgerEntry."Posting Date","OPP Posting Pmt.  Disc. Amt.",
+                                               "Currency Code",CustLedgerEntry."Currency Code",TRUE);
+              END ELSE IF "OPP Applied Account Type" = "OPP Applied Account Type"::Vendor THEN BEGIN
+                IF VendLedgerEntry.GET("OPP ID Applied-Entry") THEN
+                  OPPPmtImpTools.CheckApplicationDate("Posting Date",VendLedgerEntry."Posting Date","OPP Posting Pmt.  Disc. Amt.",
+                                               "Currency Code",VendLedgerEntry."Currency Code",TRUE);
+              END;
+            Amount := Amount - "OPP Posting Pmt.  Disc. Amt." + xRec."OPP Posting Pmt.  Disc. Amt.";
+            VALIDATE(Amount);
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateSalesHeaderPmtTermsCode@5157839(VAR Rec@5157804 : Record 36;VAR xRec@5157805 : Record 36;CurrFieldNo@5157806 : Integer);
+    VAR
+      PaymentTerms@5157802 : Record 3;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
+          PaymentTerms.GET("Payment Terms Code");
+          IF (("Document Type" = "Document Type"::"Credit Memo") OR ("Document Type" = "Document Type"::"Return Order")) AND
+             (PaymentTerms."OPP Imm. Annuity Credit Disc.")
+          THEN
+            VALIDATE("Due Date","Document Date");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidatePurchHeaderPmtTermsCode@5157846(VAR Rec@5157803 : Record 38;VAR xRec@5157804 : Record 38;CurrFieldNo@5157805 : Integer);
+    VAR
+      PaymentTerms@5157802 : Record 3;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
+          PaymentTerms.GET("Payment Terms Code");
+          IF (("Document Type" = "Document Type"::"Credit Memo") OR ("Document Type" = "Document Type"::"Return Order")) AND
+             (PaymentTerms."OPP Imm. Annuity Credit Disc.")
+          THEN
+            VALIDATE("Due Date","Document Date");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5900,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateServiceHeaderPmtTermsCode@5157882(VAR Rec@5157803 : Record 5900;VAR xRec@5157804 : Record 5900;CurrFieldNo@5157805 : Integer);
+    VAR
+      PaymentTerms@5157802 : Record 3;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
+          PaymentTerms.GET("Payment Terms Code");
+          IF ("Document Type" = "Document Type"::"Credit Memo") AND
+             (PaymentTerms."OPP Imm. Annuity Credit Disc.")
+          THEN
+            VALIDATE("Due Date","Document Date");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,80,OnAfterValidateEvent,"OPP Application Method",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateBatchAppMethod@5157812(VAR Rec@5157802 : Record 80;VAR xRec@5157803 : Record 80;CurrFieldNo@5157804 : Integer);
+    VAR
+      PmtImpSetup@5157805 : Record 5157802;
+      TextStartSetup@5157806 : TextConst 'DEU=Bitte zunächst die OPplus Einrichtung starten.;ENU=Please start the OPplus Setup first.';
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT  PmtImpSetup.GET THEN
+        ERROR(TextStartSetup);
+    END;
+
+    [EventSubscriber(Page,25,OnAfterActionEvent,"OPP ShowBankDoc",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionShowBankDocCustLedgEntry@5157814(VAR Rec@5157802 : Record 21);
+    VAR
+      OPPPmtImpTools@5157803 : Codeunit 5157802;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      OPPPmtImpTools.ShowPmtImportLine(Rec."OPP Pmt. Import Entry No.");
+    END;
+
+    [EventSubscriber(Page,29,OnAfterActionEvent,"OPP ShowBankDoc",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionShowBankDocVendLedgEntry@5157813(VAR Rec@5157802 : Record 25);
+    VAR
+      OPPPmtImpTools@5157803 : Codeunit 5157802;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      OPPPmtImpTools.ShowPmtImportLine(Rec."OPP Pmt. Import Entry No.");
+    END;
+
+    [EventSubscriber(Codeunit,11,OnAfterCheckGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCheckGenJnlLine@5157817(VAR GenJournalLine@5157802 : Record 81);
+    VAR
+      PmtImpSetup@5157803 : Record 5157802;
+      AmountsMustBeEqual@5157805 : TextConst 'DEU=%1 bei %2 %3 in %4 %5 muss mit %6 identisch sein.;ENU=%1 in %2 %3 in %4 %5 must be identical with %6.';
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+
+      WITH GenJournalLine DO BEGIN
+        IF "OPP Payback" THEN
+          TESTFIELD("OPP Payback Processed",TRUE);
+        IF "Applies-to ID" = PmtImpSetup.GetExtendedText THEN BEGIN
+          CALCFIELDS("OPP Alloc. Application Amount","OPP Alloc. Appln. Amount (LCY)");  // PMT CC
+          IF OPPPmtImportSetupInfo.IsStandardExitAction THEN
+            IF "OPP Applied Account Type" IN ["OPP Applied Account Type"::"G/L Account","OPP Applied Account Type"::"Bank Account"]
+            THEN BEGIN
+              IF ABS("Amount (LCY)") <> ABS("OPP Alloc. Appln. Amount (LCY)") THEN // PMT CC
+                ERROR(
+                  AmountsMustBeEqual,
+                  FIELDCAPTION(Amount),
+                  FIELDCAPTION("Document No."),"Document No.",
+                  FIELDCAPTION("Line No."),"Line No.",
+                  FIELDCAPTION("OPP Alloc. Application Amount"));
+            END ELSE BEGIN
+              IF ABS(Amount) <> ABS("OPP Alloc. Application Amount") THEN
+                ERROR(
+                  AmountsMustBeEqual,
+                  FIELDCAPTION(Amount),
+                  FIELDCAPTION("Document No."),"Document No.",
+                  FIELDCAPTION("Line No."),"Line No.",
+                  FIELDCAPTION("OPP Alloc. Application Amount"));
+            END;
+        END;
+        IF ("Account No." <> '') AND ("Account Type" = "Account Type"::"G/L Account") THEN
+          CheckGLAccountTaxKey(GenJournalLine,TRUE);
+        IF ("Bal. Account No." <> '') AND ("Bal. Account Type" = "Bal. Account Type"::"G/L Account") THEN
+          CheckGLAccountTaxKey(GenJournalLine,FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5157810,OnInBetweenValidateAppDoc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInBetweenAppDoc@5157821(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    VAR
+      GenJnlTemplate@5157807 : Record 80;
+      CustLedgEntry@5157806 : Record 21;
+      VendLedgEntry@5157805 : Record 25;
+      EarlierPostingDateErr@5157808 : TextConst 'DEU=Sie können keinen Posten mit einem anderen Posten mit früherem Buchungsdatum ausgleichen und buchen.\\Buchen Sie stattdessen den Beleg vom Typ %1 mit der Nummer %2, und gleichen Sie ihn dann mit dem Beleg vom Typ %3 mit der Nummer %4 aus.;ENU=You cannot apply and post an entry to an entry with an earlier posting date.\\Instead, post the document of type %1 with the number %2 and then apply it to the document of type %3 with the number %4.';
+    BEGIN
+      IF CurrFieldNo = Rec.FIELDNO("Applies-to Doc. No.") THEN BEGIN
+        IF GenJnlTemplate.GET(Rec."Journal Template Name") THEN BEGIN
+          IF GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Extended THEN BEGIN
+            IF Rec."OPP ID Applied-Entry" = 0 THEN BEGIN
+              IF (Rec."OPP Applied Account Type" = Rec."OPP Applied Account Type"::Customer) AND (Rec."OPP Applied Account No." <> '') THEN BEGIN
+                CustLedgEntry.SETCURRENTKEY("Document No.");
+                CustLedgEntry.SETRANGE("Document No.",Rec."Applies-to Doc. No.");
+                IF NOT (Rec."Applies-to Doc. Type" = Rec."Document Type"::" ") THEN
+                  CustLedgEntry.SETRANGE("Document Type",Rec."Applies-to Doc. Type");
+                CustLedgEntry.SETRANGE("Customer No.",Rec."OPP Applied Account No.");
+                CustLedgEntry.SETRANGE(Open,TRUE);
+                IF CustLedgEntry.FINDFIRST THEN
+                  IF CustLedgEntry."Posting Date" > Rec."Posting Date" THEN
+                    ERROR(EarlierPostingDateErr,Rec."Document Type",Rec."Document No.",
+                                                CustLedgEntry."Document Type",CustLedgEntry."Document No.");
+
+              END ELSE IF (Rec."OPP Applied Account Type" = Rec."OPP Applied Account Type"::Vendor) AND (Rec."OPP Applied Account No." <> '') THEN BEGIN
+                VendLedgEntry.SETCURRENTKEY("Document No.");
+                VendLedgEntry.SETRANGE("Document No.",Rec."Applies-to Doc. No.");
+                IF NOT (Rec."Applies-to Doc. Type" = Rec."Document Type"::" ") THEN
+                  VendLedgEntry.SETRANGE("Document Type",Rec."Applies-to Doc. Type");
+                VendLedgEntry.SETRANGE("Vendor No.",Rec."OPP Applied Account No.");
+                VendLedgEntry.SETRANGE(Open,TRUE);
+                IF VendLedgEntry.FINDFIRST THEN
+                  IF VendLedgEntry."Posting Date" > Rec."Posting Date" THEN
+                    ERROR(EarlierPostingDateErr,Rec."Document Type",Rec."Document No.",
+                                                VendLedgEntry."Document Type",VendLedgEntry."Document No.");
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnInsertNewPmtTemplate,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInsertNewPmtTemplate@5157825(VAR GenJnlTemplate@5157802 : Record 80);
+    BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        GenJnlTemplate."OPP Application Method" := GenJnlTemplate."OPP Application Method"::Extended
+      ELSE
+        GenJnlTemplate."OPP Application Method" := GenJnlTemplate."OPP Application Method"::Standard;
+      IF OPPLicInfo.IsBasics THEN
+        GenJnlTemplate."Test Report ID" := REPORT::"OPP Ext. Gen. Journal - Test"
+      ELSE
+        GenJnlTemplate."Test Report ID" := REPORT::"General Journal - Test";
+      GenJnlTemplate."Increment Batch Name" := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnCalcCLOrigPmtDiscPercent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCalcCLOrigPmtDiscPercentPmt@5157826(CLEntry@5157802 : Record 21;VAR OrigPmtDiscPercent@5157803 : Decimal);
+    BEGIN
+      OrigPmtDiscPercent := CLEntry."OPP Original Pmt. Discount %";
+    END;
+
+    [EventSubscriber(Codeunit,5157892,OnCalcVLOrigPmtDiscPercent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCalcVLOrigPmtDiscPercentPmt@5157830(VLEntry@5157802 : Record 25;VAR OrigPmtDiscPercent@5157803 : Decimal);
+    BEGIN
+      OrigPmtDiscPercent := VLEntry."OPP Original Pmt. Discount %";
+    END;
+
+    [EventSubscriber(Table,17,OnAfterCopyGLEntryFromGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyGLEntryFromGenJnl@5157833(VAR GLEntry@5157802 : Record 17;VAR GenJournalLine@5157803 : Record 81);
+    VAR
+      Text001@5157805 : TextConst 'DEU=liegt nicht innerhalb des zugelassenen Belegzeitraums.;ENU=is not within your range of allowed document dates.';
+      GenJnlLine@5157806 : Record 81;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      OPPLicInfo.GetGlobalGenJnlLine(GenJnlLine);
+      IF GenJnlLine."Posting Date" = 0D THEN
+        EXIT;
+      GLEntry."OPP Pmt. Import Entry No." := GenJournalLine."OPP Pmt. Import Entry No.";
+      IF GLEntry."Posting Date" <> GenJnlLine."Posting Date" THEN
+        GLEntry."Posting Date" := GenJnlLine."Posting Date";
+      GET_PmtImpSetup;
+      GLEntry."OPP Posted at" := TODAY;
+      IF (GlobalPmtImpSetup."Allow Document Date From" <> 0D) THEN
+        IF (GLEntry."Document Date" <> 0D) THEN
+          IF GLEntry."Document Date" < GlobalPmtImpSetup."Allow Document Date From" THEN
+            GLEntry.FIELDERROR("Document Date",Text001);
+      IF (GlobalPmtImpSetup."Allow Document Date To" <> 0D) THEN
+        IF (GLEntry."Document Date" <> 0D) THEN
+          IF GLEntry."Document Date" > GlobalPmtImpSetup."Allow Document Date To" THEN
+            GLEntry.FIELDERROR("Document Date",Text001);
+    END;
+
+    [EventSubscriber(Codeunit,5157893,OnFillGenJnlLineApplInfo_NotSummarized,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFillGenJnlLineApplInfo_NotSummarized@5157831(VAR GenJnlLine@5157802 : Record 81;PmtLine@5157803 : Record 5157897;VAR HandledwithExtApp@5157804 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      HandledwithExtApp := TRUE;
+      GenJnlLine."Applies-to Doc. Type" := PmtLine."Applies-to Doc. Type";
+      GenJnlLine."Applies-to Doc. No." := PmtLine."Applies-to Doc. No.";
+      GenJnlLine."OPP ID Applied-Entry" := PmtLine."ID Applied-Entry";
+      GenJnlLine."OPP Posting Pmt.  Disc. Amt." := -PmtLine."Posting Payment Discount";
+      GenJnlLine."Applies-to ID" := '';
+    END;
+
+    [EventSubscriber(Codeunit,5157893,OnFillGenJnlLineApplInfo_Summarized,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFillGenJnlLineApplInfo_Summarized@5157834(VAR GenJnlLine@5157802 : Record 81;PmtLine@5157803 : Record 5157897;VAR HandledwithExtApp@5157804 : Boolean;OnAccountPostings@5157807 : Boolean);
+    VAR
+      AppLineDetails@5157805 : Record 5157804;
+      AppLineDetails2@5157806 : Record 5157804;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      HandledwithExtApp := TRUE;
+      IF (PmtLine."ID Applied-Entry" > 0) THEN BEGIN
+        AppLineDetails.GET(PmtLine."Journal Template Name",PmtLine."Journal Batch Name",PmtLine."Journal Line No.",PmtLine."ID Applied-Entry");
+        AppLineDetails2 := AppLineDetails;
+        AppLineDetails2."Line No." := GenJnlLine."Line No.";
+        AppLineDetails.DELETE;
+        AppLineDetails2.INSERT;
+      END;
+      IF OnAccountPostings THEN
+        PmtLine.CheckSummarizePerPmtHead(TRUE,OnAccountPostings);
+    END;
+
+    [EventSubscriber(Codeunit,5157893,OnSetAppliesToID,"",Skip,Skip)]
+    LOCAL PROCEDURE OnSetAppliesToID@5157835(VAR GenJnlLine@5157802 : Record 81;VAR HandledWithExtApp@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      HandledWithExtApp := TRUE;
+      GenJnlLine."Applies-to ID" := GlobalPmtImpSetup.GetExtendedText();
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnCheckValidateAllowed,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCheckValidateAllowed@5157852(GenJnlLine@5157802 : Record 81;VAR HandledwithExtApp@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      GenJnlLine.TESTFIELD("OPP ID Applied-Entry",0);
+      HandledwithExtApp := TRUE;
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterGetApplicationMethod_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetApplicationMethod_InPmtImp@5157854(GenJnlLine6@5157802 : Record 81;GenJnlTemplate@5157803 : Record 80;VAR IsStandardApp@5157804 : Boolean);
+    VAR
+      OPPAccountSetting@5157805 : Record 5157832;
+    BEGIN
+      CASE GenJnlLine6."OPP Applied Account Type" OF
+        GenJnlLine6."OPP Applied Account Type"::Customer:
+          BEGIN
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Customer,GenJnlLine6."OPP Applied Account No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+        GenJnlLine6."OPP Applied Account Type"::Vendor:
+          BEGIN
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::Vendor,GenJnlLine6."OPP Applied Account No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+        GenJnlLine6."OPP Applied Account Type"::"G/L Account":
+          BEGIN
+            IF NOT OPPAccountSetting.GET(OPPAccountSetting."Account Type"::"G/L Account",GenJnlLine6."OPP Applied Account No.") THEN
+              CLEAR(OPPAccountSetting);
+          END;
+      END;
+
+      IsStandardApp := (OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::Standard) OR
+        ((GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Standard) AND NOT
+         (OPPAccountSetting."Alt. Application Method" = OPPAccountSetting."Alt. Application Method"::Extended));
+    END;
+
+    [EventSubscriber(Report,5157803,OnCalcExtPmtDiscTolAmount,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCalcExtPmtDiscTolAmount@5157856(PmtImpSetup@5157802 : Record 5157802;InvoiceAmt@5157803 : Decimal;VAR PmtDiscToleranceAmt@5157804 : Decimal);
+    VAR
+      PmtDiscTolAmount@5157805 : Decimal;
+      IsHandled@5157806 : Boolean;
+    BEGIN
+      OnBeforeCalcPaymentDiscTolAmt(InvoiceAmt,PmtDiscToleranceAmt,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+      IF PmtImpSetup."Pmt. Discount Tolerance %" = 0 THEN
+        PmtDiscToleranceAmt := PmtImpSetup."Pmt. Discount Tolerance Amount"
+      ELSE BEGIN
+        IF InvoiceAmt <> 0 THEN
+          PmtDiscTolAmount := ABS(InvoiceAmt) / 100 * PmtImpSetup."Pmt. Discount Tolerance %";
+        IF PmtDiscTolAmount > PmtImpSetup."Pmt. Discount Tolerance Amount" THEN
+          PmtDiscTolAmount := PmtImpSetup."Pmt. Discount Tolerance Amount";
+        PmtDiscToleranceAmt := PmtDiscTolAmount;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessRemADV,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessREMADV@5157859(GenJnlLine2@5157802 : Record 81;BCCode@5157803 : Record 5157811;VAR PmtImportLine@5157805 : Record 5157809;VAR Skip@5157806 : Boolean;VAR PmtTotal@5157807 : Decimal);
+    VAR
+      GenJnlLine5@5157804 : Record 81;
+    BEGIN
+      IF NOT BCCode."Process as Discount in REMADV" THEN
+        EXIT;
+
+      WITH GenJnlLine2 DO BEGIN
+        // maybe add payment discount from REMADV
+        GenJnlLine5.RESET;
+        GenJnlLine5.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+        GenJnlLine5.SETRANGE("Journal Template Name","Journal Template Name");
+        GenJnlLine5.SETRANGE("Journal Batch Name","Journal Batch Name");
+        GenJnlLine5.SETRANGE("Posting Date","Posting Date");
+        GenJnlLine5.SETRANGE("Document No.","Document No.");
+        GenJnlLine5.SETFILTER("Line No.",'<%1',"Line No.");
+        GenJnlLine5.SETFILTER("OPP ID Applied-Entry",'<>0');
+        IF GenJnlLine5.FINDSET(TRUE) THEN BEGIN
+          PmtImportLine.Posted := TRUE;
+          PmtImportLine.MODIFY;
+          IF GenJnlLine5.Amount * Amount < 0 THEN BEGIN
+            GenJnlLine5.VALIDATE(Amount,GenJnlLine5.Amount + Amount);
+            GenJnlLine5."OPP Posting Pmt.  Disc. Amt." := -Amount;
+          END ELSE BEGIN
+            GenJnlLine5.VALIDATE(Amount,GenJnlLine5.Amount - Amount);
+            GenJnlLine5."OPP Posting Pmt.  Disc. Amt." := Amount;
+          END;
+          PmtTotal -= GenJnlLine5."OPP Posting Pmt.  Disc. Amt.";
+          GenJnlLine5.MODIFY;
+          Skip := TRUE;
+        END ELSE
+          Amount := -Amount;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterInsertFirstGenJnlLine_InPmtImp)]
+    LOCAL PROCEDURE OnAfterInsertFirstGenJnlLine_InPmtImp@5157861(VAR GenJnlLine@5157802 : Record 81);
+    BEGIN
+      GenJnlLine."OPP ID Applied-Entry" := 0;
+      GenJnlLine."OPP Posting Pmt.  Disc. Amt." := 0;
+      GenJnlLine."OPP Posting Pmt. Disc. %" := 0;
+      GenJnlLine."OPP Reopen-to ID" := '';
+      GenJnlLine."OPP Payback" := FALSE;
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessFillReOpenID,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessFillReOpenID@5157901(VAR GenJnlLine2@5157802 : Record 81;PmtImpSetup@5157803 : Record 5157802;PmtImportLine@5157804 : Record 5157809;TotalText@5157805 : Text;Log@5157806 : Boolean;VAR LogStream@5157807 : OutStream);
+    BEGIN
+      FillReOpenID(GenJnlLine2,PmtImpSetup,PmtImportLine,TotalText,Log,LogStream);
+    END;
+
+    [EventSubscriber(Report,5157803,OnGetDiscPercent_FromCLEntriesTemp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetDiscPercent_FromCLEntriesTemp@5157865(CLEntriesTemp@5157802 : Record 382;VAR OrigDiscPercent@5157803 : Decimal);
+    BEGIN
+      OrigDiscPercent := CLEntriesTemp."OPP Original Pmt. Discount %";
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessExtApp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessExtApp@5157875(VAR GenJnlLine6@5157802 : Record 81;AppLineDetails@5157803 : Record 5157804);
+    BEGIN
+      GenJnlLine6."OPP ID Applied-Entry" := AppLineDetails."ID Applied-Entry";
+      GenJnlLine6."Applies-to Doc. Type" := AppLineDetails."Applies-to Doc. Type";
+      GenJnlLine6."Applies-to Doc. No." := AppLineDetails."Applies-to Doc. No.";
+      GenJnlLine6."OPP Posting Pmt.  Disc. Amt." := AppLineDetails."Posting Payment Discount";
+      GenJnlLine6."OPP Posting Pmt. Disc. %" := AppLineDetails."Pmt. Discount %";
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessPmtDiscDeclared,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessPmtDiscDeclared@5157876(VAR GenJnlLine2@5157802 : Record 81;PmtImpLine@5157803 : Record 5157809);
+    BEGIN
+      GenJnlLine2."OPP Posting Pmt.  Disc. Amt." := PmtImpLine."Pmt. Discount Declared";
+      GenJnlLine2."OPP Posting Pmt. Disc. %" :=
+        ROUND(ABS(GenJnlLine2."OPP Posting Pmt.  Disc. Amt." * 100 /
+        (GenJnlLine2."OPP Posting Pmt.  Disc. Amt." + GenJnlLine2.Amount)));
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessTestExtApplication,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessTestExtApplication@5157877(EntryNo@5157802 : Integer;AppliedAccType@5157803 : Integer;VAR ExitState@5157804 : Boolean);
+    VAR
+      GenJnlLine3@5157805 : Record 81;
+    BEGIN
+      GenJnlLine3.RESET;
+      GenJnlLine3.SETCURRENTKEY("OPP ID Applied-Entry");
+      GenJnlLine3.SETRANGE("OPP ID Applied-Entry",EntryNo);
+      GenJnlLine3.SETRANGE("OPP Applied Account Type",AppliedAccType);
+      ExitState := FALSE;
+      IF NOT GenJnlLine3.ISEMPTY THEN
+        ExitState := TRUE;
+    END;
+
+    [EventSubscriber(Report,5157803,OnGetUseDaysFromBatch,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetUseDaysFromBatch@5157908(GenJnlBatch@5157802 : Record 232;VAR UseDays@5157803 : Boolean);
+    BEGIN
+      UseDays := GenJnlBatch."OPP Test Pmt. Discount Date";
+    END;
+
+    [EventSubscriber(Report,5157803,OnClearExtAppInfoGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnClearExtAppInfoGenJnlLine@5157810(VAR GenJnlLine@5157802 : Record 81);
+    BEGIN
+      GenJnlLine."OPP ID Applied-Entry" := 0;
+      GenJnlLine."OPP Posting Pmt.  Disc. Amt." := 0;
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessConsiderPmtDate_inCustomer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessConsiderPmtDate_inCustomer@5157823(PmtImpSetup@5157802 : Record 5157802;VAR Customer@5157803 : Record 18;GenJnlLine@5157804 : Record 81);
+    BEGIN
+      IF PmtImpSetup."Consider Payment Date" THEN
+        Customer.SETRANGE("Date Filter",0D,GenJnlLine."Posting Date");
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessConsiderPmtDate_inCustEntries,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessConsiderPmtDate_inCustEntries@5157824(PmtImpSetup@5157802 : Record 5157802;VAR CustLedgEntries@5157803 : Record 21;GenJnlLine@5157804 : Record 81);
+    BEGIN
+      IF PmtImpSetup."Consider Payment Date" THEN
+        CustLedgEntries.SETRANGE("Posting Date",0D,GenJnlLine."Posting Date");
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessConsiderPmtDate_inVendor,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessConsiderPmtDate_inVendor@5157832(PmtImpSetup@5157802 : Record 5157802;VAR Vendor@5157803 : Record 23;GenJnlLine@5157804 : Record 81);
+    BEGIN
+      IF PmtImpSetup."Consider Payment Date" THEN
+        Vendor.SETRANGE("Date Filter",0D,GenJnlLine."Posting Date");
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessConsiderPmtDate_inVendEntries,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessConsiderPmtDate_inVendEntries@5157827(PmtImpSetup@5157802 : Record 5157802;VAR VendLedgEntries@5157803 : Record 25;GenJnlLine@5157804 : Record 81);
+    BEGIN
+      IF PmtImpSetup."Consider Payment Date" THEN
+        VendLedgEntries.SETRANGE("Posting Date",0D,GenJnlLine."Posting Date");
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterCopyfromCLE_inPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyfromCLE_inPmtImp@5157879(VAR EntryBufferTemp@5157802 : TEMPORARY Record 382;CustLedgEntry@5157803 : Record 21);
+    BEGIN
+      EntryBufferTemp."OPP Original Pmt. Discount %" := CustLedgEntry."OPP Original Pmt. Discount %";
+    END;
+
+    [EventSubscriber(Report,5157803,OnAfterCopyfromVLE_inPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCopyfromVLE_inPmtImp@5157881(VAR EntryBufferTemp@5157802 : TEMPORARY Record 382;VendLedgEntry@5157803 : Record 25);
+    BEGIN
+      EntryBufferTemp."OPP Original Pmt. Discount %" := VendLedgEntry."OPP Original Pmt. Discount %";
+    END;
+
+    [EventSubscriber(Report,5157803,OnFillAppLineFromBuffer,"",Skip,Skip)]
+    LOCAL PROCEDURE OnFillAppLineFromBuffer@5157880(VAR AppLineDetails@5157802 : Record 5157804;EntryBufferTemp@5157803 : TEMPORARY Record 382);
+    BEGIN
+      AppLineDetails."Pmt. Discount %" := EntryBufferTemp."OPP Original Pmt. Discount %";
+    END;
+
+    [EventSubscriber(Report,5157803,OnSetDiffandMaxAmt_InPmtImp,"",Skip,Skip)]
+    LOCAL PROCEDURE OnSetDiffandMaxAmt_InPmtImp@5157883(PmtImpSetup@5157802 : Record 5157802;VAR DiffAmount@5157803 : Decimal;VAR MaxAmt@5157804 : Decimal;VAR MaxNo@5157805 : Integer);
+    BEGIN
+      IF ((DiffAmount < 0) AND NOT PmtImpSetup."Pmt. Discount if overpaid") OR
+          (NOT PmtImpSetup."Pmt. Disc. Tol. Multiple App.")
+      THEN BEGIN
+        DiffAmount := 0;
+        MaxAmt := 0;
+        MaxNo := 0;
+      END;
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessPmtTransaction_BeforePurpose,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessPmtTransaction_BeforePurpose@5157887(VAR GenJnlLine6@5157802 : Record 81;VAR CVExtDocTokenTemp@5157803 : TEMPORARY Record 5157826;VAR PmtImpSetup@5157804 : Record 5157802;VAR PmtImportLine@5157805 : Record 5157809;VAR IsFound@5157806 : Boolean;VAR LogStream@5157807 : OutStream;VAR LogStep@5157808 : Integer;Log@5157809 : Boolean);
+    BEGIN
+      IF PmtImpSetup."Priority Search Pmt. Transact." = PmtImpSetup."Priority Search Pmt. Transact."::"Before Purpose Texts" THEN
+        SearchAccFromPmtTransaction(GenJnlLine6,CVExtDocTokenTemp,PmtImpSetup,PmtImportLine,IsFound,LogStream,LogStep,Log);
+    END;
+
+    [EventSubscriber(Report,5157803,OnProcessPmtTransaction_AfterPurpose,"",Skip,Skip)]
+    LOCAL PROCEDURE OnProcessPmtTransaction_AfterPurpose@5157888(VAR GenJnlLine6@5157802 : Record 81;VAR CVExtDocTokenTemp@5157803 : TEMPORARY Record 5157826;VAR PmtImpSetup@5157804 : Record 5157802;VAR PmtImportLine@5157805 : Record 5157809;VAR IsFound@5157806 : Boolean;VAR LogStream@5157807 : OutStream;VAR LogStep@5157808 : Integer;Log@5157809 : Boolean);
+    BEGIN
+      IF PmtImpSetup."Priority Search Pmt. Transact." = PmtImpSetup."Priority Search Pmt. Transact."::"After Purpose Texts" THEN
+        SearchAccFromPmtTransaction(GenJnlLine6,CVExtDocTokenTemp,PmtImpSetup,PmtImportLine,IsFound,LogStream,LogStep,Log);
+    END;
+
+    [EventSubscriber(Report,5157868,OnGetOrigPmtDiscPercentFromCustEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetOrigPmtDiscPercentFromCustEntry@5157889(VAR OrigPmtDiscPercent@5157802 : Decimal;CustLedgEntry@5157803 : Record 21);
+    BEGIN
+      OrigPmtDiscPercent := CustLedgEntry."OPP Original Pmt. Discount %";
+    END;
+
+    [EventSubscriber(Report,5157869,OnGetOrigPmtDiscPercentFromVendEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetOrigPmtDiscPercentFromVendEntry@5157890(VAR OrigPmtDiscPercent@5157802 : Decimal;VendLedgEntry@5157803 : Record 25);
+    BEGIN
+      OrigPmtDiscPercent := VendLedgEntry."OPP Original Pmt. Discount %";
+    END;
+
+    [EventSubscriber(Report,5157872,OnGetOrigPmtDiscPossibleLCY_FromCustEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnGetOrigPmtDiscPossibleLCY_FromCustEntry@5157891(VAR EntryOriDiscPossible@5157802 : Decimal;CustLedgEntry@5157803 : Record 21);
+    BEGIN
+      EntryOriDiscPossible := CustLedgEntry."OPP Orig. Pmt. Disc.Poss.(LCY)";
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeModifyGenJnlLine@5157894(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;RunTrigger@5157804 : Boolean);
+    VAR
+      IsOPplus@5157805 : Boolean;
+      ExtText@5157806 : Text;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IsOPplus := FALSE;
+      ExtText := OPPPmtImportSetupInfo.GetExtendedText;
+      IF (Rec."OPP ID Applied-Entry" <> 0) THEN
+        IsOPplus := TRUE;
+      IF OPPLicInfo.IsBasics THEN
+        IF (Rec."OPP ID Applied-Entry" <> 0) OR
+           (COPYSTR(Rec."Applies-to ID",1,STRLEN(ExtText)) = ExtText)
+        THEN
+          IsOPplus := TRUE;
+      IF IsOPplus THEN
+        Rec."Financial Void" := TRUE;
+      IF Rec."Allow Zero-Amount Posting" THEN
+        EXIT;
+      WITH Rec DO
+        IF (("OPP ID Applied-Entry" > 0) AND (Amount = 0) AND ("OPP Posting Pmt.  Disc. Amt." <> 0)) OR
+           ("Applies-to ID" = ExtText)
+        THEN
+          "Allow Zero-Amount Posting" := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,366,OnAfterOnRun,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterExchGenJnlLine@5157895(VAR GenJournalLine@5157802 : Record 81;GenJournalLine2@5157803 : Record 81);
+    BEGIN
+      GenJournalLine."OPP Posting Pmt.  Disc. Amt." := -GenJournalLine."OPP Posting Pmt.  Disc. Amt.";
+    END;
+
+    [EventSubscriber(Codeunit,5157802,OnBeforeLookupName,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeLookupName@5157896(VAR GenJnlBatch@5157802 : Record 232;VAR GenJnlLine@5157803 : Record 81;VAR Handled@5157806 : Boolean;VAR CurrentJnlBatchName@5157807 : Code[10]);
+    VAR
+      GenJnlTemplate@5157804 : Record 80;
+      GenJnlMgt@5157805 : Codeunit 230;
+    BEGIN
+      GenJnlTemplate.GET(GenJnlBatch."Journal Template Name");
+      IF GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Extended THEN BEGIN
+        Handled := TRUE;
+        IF PAGE.RUNMODAL(PAGE::"OPP Ext. Gen. Journal Batches",GenJnlBatch) = ACTION::LookupOK THEN BEGIN
+          CurrentJnlBatchName := GenJnlBatch.Name;
+          GenJnlMgt.SetName(CurrentJnlBatchName,GenJnlLine);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforeCalcPmtTolerance,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCalcPmtTolerance@5157892(VAR NewCVLedgEntryBuf@5157802 : Record 382;VAR OldCVLedgEntryBuf@5157803 : Record 382;VAR OldCVLedgEntryBuf2@5157804 : Record 382;VAR DtldCVLedgEntryBuf@5157805 : Record 383;VAR GenJnlLine@5157806 : Record 81;VAR PmtTolAmtToBeApplied@5157807 : Decimal);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT ValidOPP_Application(OldCVLedgEntryBuf."Entry No.") THEN
+        EXIT;
+      OldCVLedgEntryBuf2."Accepted Payment Tolerance" := 0;
+      OldCVLedgEntryBuf2."Max. Payment Tolerance" := 0;
+      OldCVLedgEntryBuf2."Accepted Pmt. Disc. Tolerance" := FALSE;
+      PmtTolAmtToBeApplied := 0;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterCalcPmtDiscTolerance,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcPmtDiscTolerance@5157893(VAR NewCVLedgEntryBuf@5157802 : Record 382;VAR OldCVLedgEntryBuf@5157803 : Record 382;VAR OldCVLedgEntryBuf2@5157804 : Record 382;VAR DtldCVLedgEntryBuf@5157805 : Record 383;VAR GenJnlLine@5157806 : Record 81;VAR PmtDiscTol@5157807 : Decimal;VAR PmtDiscTolLCY@5157808 : Decimal;VAR PmtDiscTolAddCurr@5157809 : Decimal);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT ValidOPP_Application(OldCVLedgEntryBuf."Entry No.") THEN
+        EXIT;
+      PmtDiscTol := 0;
+      PmtDiscTolLCY := 0;
+      PmtDiscTolAddCurr := 0;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforePostApply,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePostApply@5157897(GenJnlLine@5157802 : Record 81;VAR DtldCVLedgEntryBuf@5157803 : Record 383;VAR OldCVLedgEntryBuf@5157804 : Record 382;VAR NewCVLedgEntryBuf@5157805 : Record 382;VAR NewCVLedgEntryBuf2@5157806 : Record 382);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT ValidOPP_Application(OldCVLedgEntryBuf."Entry No.") THEN
+        EXIT;
+      OldCVLedgEntryBuf."Accepted Payment Tolerance" := 0;
+      OldCVLedgEntryBuf."Max. Payment Tolerance" := 0;
+      OldCVLedgEntryBuf."Accepted Pmt. Disc. Tolerance" := FALSE;
+      OldCVLedgEntryBuf."OPP Orig. Rem. Pmt. Disc." := OldCVLedgEntryBuf."Remaining Pmt. Disc. Possible";
+      OldCVLedgEntryBuf."Remaining Pmt. Disc. Possible" := -ValidOPP_PmtDiscAmt(OldCVLedgEntryBuf."Entry No.");
+      OldCVLedgEntryBuf."OPP Payment Discount Amt." := ValidOPP_PmtDiscAmt(OldCVLedgEntryBuf."Entry No.");
+      OldCVLedgEntryBuf."OPP Pmt. Disc. Given (LCY)" := OldCVLedgEntryBuf."Pmt. Disc. Given (LCY)";
+      OldCVLedgEntryBuf."OPP Application" := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnCalcPmtDiscOnAfterAssignPmtDisc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnCalcPmtDiscOnAfterAssignPmtDisc@5157898(VAR PmtDisc@5157802 : Decimal;VAR PmtDiscLCY@5157803 : Decimal;VAR OldCVLedgEntryBuf@5157804 : Record 382;VAR OldCVLedgEntryBuf2@5157805 : Record 382);
+    BEGIN
+      IF NOT OldCVLedgEntryBuf."OPP Application" THEN
+        EXIT;
+      OldCVLedgEntryBuf."Remaining Pmt. Disc. Possible" := OldCVLedgEntryBuf."OPP Orig. Rem. Pmt. Disc.";
+      OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible" := OldCVLedgEntryBuf2."OPP Orig. Rem. Pmt. Disc.";
+    END;
+
+    [EventSubscriber(Codeunit,426,OnBeforeCalcRemainingPmtDisc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCalcRemainingPmtDisc@5157899(VAR NewCVLedgEntryBuf@5157802 : Record 382;VAR OldCVLedgEntryBuf@5157803 : Record 382;VAR OldCVLedgEntryBuf2@5157804 : Record 382;GLSetup@5157805 : Record 98;VAR Handled@5157806 : Boolean);
+    BEGIN
+      IF NOT OldCVLedgEntryBuf."OPP Application" THEN
+        EXIT;
+      Handled := TRUE;
+      OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible" += OldCVLedgEntryBuf2."OPP Payment Discount Amt.";
+      IF OldCVLedgEntryBuf2."Remaining Amount" * OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible" < 0 THEN
+        OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible" := 0;
+      IF (NewCVLedgEntryBuf."Remaining Amount" = 0) OR
+          (NewCVLedgEntryBuf."Original Amount" = 0) OR
+          (NewCVLedgEntryBuf."Remaining Amount" - OldCVLedgEntryBuf2."Remaining Amount" + OldCVLedgEntryBuf."Remaining Amount" = 0)
+      THEN
+        NewCVLedgEntryBuf."Remaining Pmt. Disc. Possible" := 0
+      ELSE
+        NewCVLedgEntryBuf."Remaining Pmt. Disc. Possible" :=
+          ROUND(NewCVLedgEntryBuf."Remaining Pmt. Disc. Possible" +
+            (NewCVLedgEntryBuf."Remaining Pmt. Disc. Possible" *
+             (OldCVLedgEntryBuf2."Remaining Amount" - OldCVLedgEntryBuf."Remaining Amount") /
+             (NewCVLedgEntryBuf."Remaining Amount" -
+              OldCVLedgEntryBuf2."Remaining Amount" + OldCVLedgEntryBuf."Remaining Amount")),
+            GLSetup."Amount Rounding Precision");
+
+      IF NewCVLedgEntryBuf."Currency Code" = OldCVLedgEntryBuf2."Currency Code" THEN
+        OldCVLedgEntryBuf."Remaining Pmt. Disc. Possible" := OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible"
+      ELSE
+        OldCVLedgEntryBuf."Remaining Pmt. Disc. Possible" := OldCVLedgEntryBuf2."Remaining Pmt. Disc. Possible";
+
+      IF OldCVLedgEntryBuf."Document Type" IN [OldCVLedgEntryBuf."Document Type"::Invoice,
+                                               OldCVLedgEntryBuf."Document Type"::"Credit Memo"]
+      THEN
+        IF ABS(OldCVLedgEntryBuf."Remaining Amount") < ABS(OldCVLedgEntryBuf."Max. Payment Tolerance") THEN
+          OldCVLedgEntryBuf."Max. Payment Tolerance" := OldCVLedgEntryBuf."Remaining Amount";
+
+      IF NOT NewCVLedgEntryBuf.Open THEN BEGIN
+        NewCVLedgEntryBuf."Remaining Pmt. Disc. Possible" := 0;
+        NewCVLedgEntryBuf."Max. Payment Tolerance" := 0;
+      END;
+
+      IF NOT OldCVLedgEntryBuf.Open THEN BEGIN
+        OldCVLedgEntryBuf."Remaining Pmt. Disc. Possible" := 0;
+        OldCVLedgEntryBuf."Max. Payment Tolerance" := 0;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterCalcPmtDiscount,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCalcPmtDiscount@5157900(VAR NewCVLedgEntryBuf@5157802 : Record 382;VAR OldCVLedgEntryBuf@5157803 : Record 382;VAR OldCVLedgEntryBuf2@5157804 : Record 382;VAR DtldCVLedgEntryBuf@5157805 : Record 383;VAR GenJnlLine@5157806 : Record 81;VAR PmtTolAmtToBeApplied@5157807 : Decimal;VAR PmtDisc@5157808 : Decimal;VAR PmtDiscLCY@5157809 : Decimal;VAR PmtDiscAddCurr@5157810 : Decimal);
+    BEGIN
+      IF NOT OldCVLedgEntryBuf."OPP Application" THEN
+        EXIT;
+      OldCVLedgEntryBuf."Pmt. Disc. Given (LCY)" := OldCVLedgEntryBuf."OPP Pmt. Disc. Given (LCY)" - PmtDiscLCY;
+    END;
+
+    [EventSubscriber(Codeunit,426,OnBeforeCheckCalcPmtDisc,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCheckCalcPmtDisc@5157902(NewCVLedgEntryBuf@5157802 : Record 382;OldCVLedgEntryBuf2@5157803 : Record 382;ApplnRoundingPrecision@5157804 : Decimal;CheckFilter@5157805 : Boolean;CheckAmount@5157806 : Boolean;VAR Handled@5157807 : Boolean;VAR Result@5157808 : Boolean);
+    BEGIN
+      IF NOT OldCVLedgEntryBuf2."OPP Application" THEN
+        EXIT;
+
+      Handled := TRUE;
+      Result := OldCVLedgEntryBuf2."OPP Payment Discount Amt." <> 0;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforeCustLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCustLedgEntryModify_GenJnlPostLine@5157805(VAR CustLedgerEntry@5157802 : Record 21;DetailedCustLedgEntry@5157803 : Record 379);
+    VAR
+      PmtDiscGivenLCY@5157804 : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+
+      IF (CustLedgerEntry."Pmt. Disc. Given (LCY)" <> 0) THEN BEGIN
+        PmtDiscGivenLCY := GetPmtDiscGiven(DetailedCustLedgEntry,FALSE);
+        IF PmtDiscGivenLCY <> 0 THEN
+          CustLedgerEntry."Pmt. Disc. Given (LCY)" := CustLedgerEntry."Pmt. Disc. Given (LCY)" + PmtDiscGivenLCY;
+      END;
+      IF NOT CustLedgerEntry.Open THEN BEGIN
+        IF CustLedgerEntry."Pmt. Disc. Given (LCY)" <> 0 THEN BEGIN
+          CustLedgerEntry.CALCFIELDS("Original Amt. (LCY)","Remaining Amt. (LCY)");
+          IF (CustLedgerEntry."Pmt. Disc. Given (LCY)" * CustLedgerEntry."Original Amt. (LCY)" < 0) OR
+              (CustLedgerEntry."Original Amt. (LCY)" = CustLedgerEntry."Remaining Amt. (LCY)")
+          THEN
+            CustLedgerEntry."Pmt. Disc. Given (LCY)" := 0;
+        END;
+      END;
+      CustLedgerEntry.CALCFIELDS("Amount (LCY)","Remaining Amt. (LCY)");
+      IF (CustLedgerEntry."Amount (LCY)" = 0) AND (CustLedgerEntry."Remaining Amt. (LCY)" = 0) THEN
+        CustLedgerEntry.Open := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforeVendLedgEntryModify,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeVendLedgEntryModify_GenJnlPostLine@5157808(VAR VendorLedgerEntry@5157802 : Record 25;DetailedVendorLedgEntry@5157803 : Record 380);
+    VAR
+      PmtDiscRcdLCY@5157805 : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+
+      IF (VendorLedgerEntry."Pmt. Disc. Rcd.(LCY)" <> 0) THEN BEGIN
+        PmtDiscRcdLCY := GetPmtDiscRcd(DetailedVendorLedgEntry);
+        IF PmtDiscRcdLCY <> 0 THEN
+          VendorLedgerEntry."Pmt. Disc. Rcd.(LCY)" := VendorLedgerEntry."Pmt. Disc. Rcd.(LCY)" + PmtDiscRcdLCY;
+      END;
+
+      IF NOT VendorLedgerEntry.Open THEN BEGIN
+        IF VendorLedgerEntry."Pmt. Disc. Rcd.(LCY)" <> 0 THEN BEGIN
+          VendorLedgerEntry.CALCFIELDS("Original Amt. (LCY)","Remaining Amt. (LCY)");
+          IF (VendorLedgerEntry."Pmt. Disc. Rcd.(LCY)" * VendorLedgerEntry."Original Amt. (LCY)" < 0) OR
+              (VendorLedgerEntry."Original Amt. (LCY)" = VendorLedgerEntry."Remaining Amt. (LCY)")
+          THEN
+            VendorLedgerEntry."Pmt. Disc. Rcd.(LCY)" := 0;
+        END;
+      END;
+      VendorLedgerEntry.CALCFIELDS("Amount (LCY)","Remaining Amt. (LCY)");
+      IF (VendorLedgerEntry."Amount (LCY)" = 0) AND (VendorLedgerEntry."Remaining Amt. (LCY)" = 0) THEN
+        VendorLedgerEntry.Open := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforeCode,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeCode_GenJnlPostLine@5157809(VAR GenJnlLine@5157802 : Record 81;CheckLine@5157803 : Boolean;VAR IsPosted@5157804 : Boolean;VAR GLReg@5157805 : Record 45);
+    BEGIN
+      {
+      IsPosted := FALSE;
+
+      ApplyLineDetails.SETRANGE("Journal Template Name",GenJnlLine."Journal Template Name");
+      ApplyLineDetails.SETRANGE("Journal Batch Name",GenJnlLine."Journal Batch Name");
+      ApplyLineDetails.SETRANGE("Line No.",GenJnlLine."Line No.");
+      IF ApplyLineDetails.FINDFIRST AND OPPPmtImportSetupInfo.CheckAppliestoID(GenJnlLine."Applies-to ID") THEN BEGIN
+        IF GenJnlLine."OPP Payment in Process" THEN
+          EXIT
+        ELSE
+          IF OPPLicInfo.IsExtPostingMethod THEN BEGIN
+            IsPosted := TRUE;
+            GenJnlLine."Applies-to ID" := '';
+            GenJnlPostLine.PostExtApplication(GenJnlLine);
+          END ELSE
+            EXIT;
+      END ELSE
+        EXIT;
+      }
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforePostGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePost_GenJnlPostLine@5157864(VAR GenJournalLine@5157802 : Record 81;Balancing@5157803 : Boolean);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      OPPLicInfo.SetGlobalGenJnlLine(GenJournalLine);
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforePrepareTempCustledgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePrepareTempCustLedgEntry@5157819(VAR GenJnlLine@5157802 : Record 81;VAR CVLedgerEntryBuffer@5157803 : Record 382);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF GenJnlLine."OPP ID Applied-Entry" <> 0 THEN
+       GenJnlLine."Applies-to Doc. No." := '';
+    END;
+
+    [EventSubscriber(Codeunit,12,OnPrepareTempCustLedgEntryOnBeforeExit,"",Skip,Skip)]
+    LOCAL PROCEDURE PrepareTempCustLedgEntry@5157818(VAR GenJournalLine@5157802 : Record 81;VAR CVLedgerEntryBuffer@5157803 : Record 382;VAR TempOldCustLedgEntry@5157804 : TEMPORARY Record 21);
+    VAR
+      GenJnlTemplate@5157805 : Record 80;
+      OldCustLedgEntry@5157812 : Record 21;
+      SalesSetup@5157811 : Record 311;
+      ApplyLineDetails@5157808 : Record 5157804;
+      Cust@5157813 : Record 18;
+      GenJnlApply@5157810 : Codeunit 225;
+      PaymentToleranceMgt@5157814 : Codeunit 426;
+      RemainingAmount@5157809 : Decimal;
+      IsExtendedApplication@5157807 : Boolean;
+      ApplyingDate@5157806 : Date;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT GenJnlTemplate.GET(GenJournalLine."Journal Template Name") THEN
+        GenJnlTemplate.INIT;
+      IsExtendedApplication := GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Extended;
+      IF NOT
+        ((GenJournalLine."OPP ID Applied-Entry" <> 0) OR
+         OPPPmtImportSetupInfo.CheckAppliestoID(GenJournalLine."Applies-to ID") OR
+         OPPPmtImportSetupInfo.IsExtendedApplication(IsExtendedApplication,GenJournalLine."Applies-to ID"))
+      THEN
+        EXIT;
+      TempOldCustLedgEntry.RESET;
+      TempOldCustLedgEntry.DELETEALL;
+
+      ApplyingDate := GenJournalLine."Posting Date";
+      IF NOT Cust.GET(GenJournalLine."OPP Applied Account No.") THEN
+        Cust.INIT;
+      IF GenJournalLine."OPP ID Applied-Entry" <> 0 THEN BEGIN
+        // Find the entry to be applied to
+        OldCustLedgEntry.RESET;
+        OldCustLedgEntry.GET(GenJournalLine."OPP ID Applied-Entry");
+        GenJournalLine."Applies-to Doc. No." := OldCustLedgEntry."Document No.";
+        OldCustLedgEntry.TESTFIELD(Open,TRUE);
+        IF OldCustLedgEntry."Posting Date" > ApplyingDate THEN
+          ApplyingDate := OldCustLedgEntry."Posting Date";
+        GenJnlApply.CheckAgainstApplnCurrency(
+          CVLedgerEntryBuffer."Currency Code",OldCustLedgEntry."Currency Code",GenJournalLine."Account Type"::Customer,TRUE);
+        TempOldCustLedgEntry := OldCustLedgEntry;
+        TempOldCustLedgEntry.INSERT;
+      END ELSE IF OPPPmtImportSetupInfo.CheckAppliestoID(GenJournalLine."Applies-to ID") THEN BEGIN
+        // Find the first old entry (Invoice) which the new entry (Payment) should apply to
+        ApplyLineDetails.SETRANGE("Journal Template Name",GenJournalLine."Journal Template Name");
+        ApplyLineDetails.SETRANGE("Journal Batch Name",GenJournalLine."Journal Batch Name");
+        ApplyLineDetails.SETRANGE("Line No.",GenJournalLine."Line No.");
+        IF ApplyLineDetails.FINDSET THEN BEGIN
+          OldCustLedgEntry.RESET;
+          REPEAT
+            OldCustLedgEntry.GET(ApplyLineDetails."ID Applied-Entry");
+            OldCustLedgEntry.TESTFIELD("Customer No.",CVLedgerEntryBuffer."CV No.");
+            OldCustLedgEntry.TESTFIELD(Open,TRUE);
+            // Check Cust Ledger Entry and add to Temp.
+            SalesSetup.GET;
+            IF SalesSetup."Appln. between Currencies" = SalesSetup."Appln. between Currencies"::None THEN
+              OldCustLedgEntry.TESTFIELD("Currency Code",CVLedgerEntryBuffer."Currency Code");
+            IF (OldCustLedgEntry."Posting Date" > ApplyingDate) THEN
+              ApplyingDate := OldCustLedgEntry."Posting Date";
+            TempOldCustLedgEntry := OldCustLedgEntry;
+            TempOldCustLedgEntry.INSERT;
+          UNTIL ApplyLineDetails.NEXT = 0;
+          IF NOT TempOldCustLedgEntry.FIND('-') THEN
+            EXIT;
+        END;
+      END ELSE BEGIN
+        // Find the first old entry (Invoice) which the new entry (Payment) should apply to
+        OldCustLedgEntry.RESET;
+        OldCustLedgEntry.SETCURRENTKEY("Customer No.","Applies-to ID",Open,Positive,"Due Date");
+        TempOldCustLedgEntry.SETCURRENTKEY("Customer No.","Applies-to ID",Open,Positive,"Due Date");
+        OldCustLedgEntry.SETRANGE("Customer No.",CVLedgerEntryBuffer."CV No.");
+        OldCustLedgEntry.SETRANGE("Applies-to ID",GenJournalLine."Applies-to ID");
+        OldCustLedgEntry.SETRANGE(Open,TRUE);
+        OldCustLedgEntry.SETFILTER("Entry No.",'<>%1',CVLedgerEntryBuffer."Entry No.");
+        IF NOT OPPPmtImportSetupInfo.IsExtendedApplication(IsExtendedApplication,GenJournalLine."Applies-to ID") THEN
+          IF NOT (Cust."Application Method" = Cust."Application Method"::"Apply to Oldest") THEN
+            OldCustLedgEntry.SETFILTER("Amount to Apply",'<>%1',0);
+
+        IF Cust."Application Method" = Cust."Application Method"::"Apply to Oldest" THEN
+          OldCustLedgEntry.SETFILTER("Posting Date",'..%1',GenJournalLine."Posting Date");
+
+        // Check Cust Ledger Entry and add to Temp.
+        SalesSetup.GET;
+        IF SalesSetup."Appln. between Currencies" = SalesSetup."Appln. between Currencies"::None THEN
+          OldCustLedgEntry.SETRANGE("Currency Code",CVLedgerEntryBuffer."Currency Code");
+        IF OldCustLedgEntry.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF GenJnlApply.CheckAgainstApplnCurrency(
+                 CVLedgerEntryBuffer."Currency Code",OldCustLedgEntry."Currency Code",GenJournalLine."Account Type"::Customer,FALSE)
+            THEN BEGIN
+              IF (OldCustLedgEntry."Posting Date" > ApplyingDate) AND (OldCustLedgEntry."Applies-to ID" <> '') THEN
+                ApplyingDate := OldCustLedgEntry."Posting Date";
+              TempOldCustLedgEntry := OldCustLedgEntry;
+              TempOldCustLedgEntry.INSERT;
+            END;
+          UNTIL OldCustLedgEntry.NEXT = 0;
+
+        TempOldCustLedgEntry.SETRANGE(Positive,CVLedgerEntryBuffer."Remaining Amount" > 0);
+
+        IF TempOldCustLedgEntry.FIND('-') THEN BEGIN
+          RemainingAmount := CVLedgerEntryBuffer."Remaining Amount";
+          TempOldCustLedgEntry.SETRANGE(Positive);
+          TempOldCustLedgEntry.FIND('-');
+          REPEAT
+            TempOldCustLedgEntry.CALCFIELDS("Remaining Amount");
+            IF OPPPmtImportSetupInfo.IsOptionRateLCYFCY > 0 THEN
+              CLRecalculateAmounts(TempOldCustLedgEntry,
+                TempOldCustLedgEntry."Currency Code",CVLedgerEntryBuffer."Currency Code",CVLedgerEntryBuffer."Posting Date",GenJournalLine)
+            ELSE
+            TempOldCustLedgEntry.RecalculateAmounts(
+              TempOldCustLedgEntry."Currency Code",CVLedgerEntryBuffer."Currency Code",CVLedgerEntryBuffer."Posting Date");
+            IF PaymentToleranceMgt.CheckCalcPmtDiscCVCust(CVLedgerEntryBuffer,TempOldCustLedgEntry,0,FALSE,FALSE) THEN
+              TempOldCustLedgEntry."Remaining Amount" -= TempOldCustLedgEntry."Remaining Pmt. Disc. Possible";
+            RemainingAmount += TempOldCustLedgEntry."Remaining Amount";
+          UNTIL TempOldCustLedgEntry.NEXT = 0;
+          TempOldCustLedgEntry.SETRANGE(Positive,RemainingAmount < 0);
+        END ELSE
+          TempOldCustLedgEntry.SETRANGE(Positive);
+      END;
+      IF GenJournalLine."Posting Date" <> ApplyingDate THEN
+        GenJournalLine."Posting Date" := ApplyingDate;
+    END;
+
+    [EventSubscriber(Codeunit,12,OnBeforePrepareTempVendLedgEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePrepareTempVendLedgEntry@5157820(VAR GenJnlLine@5157802 : Record 81;VAR CVLedgerEntryBuffer@5157803 : Record 382);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF GenJnlLine."OPP ID Applied-Entry" <> 0 THEN
+       GenJnlLine."Applies-to Doc. No." := '';
+    END;
+
+    [EventSubscriber(Codeunit,12,OnPrepareTempVendLedgEntryOnBeforeExit,"",Skip,Skip)]
+    LOCAL PROCEDURE PrepareTempVendLedgEntry@5157862(VAR GenJournalLine@5157802 : Record 81;VAR CVLedgerEntryBuffer@5157803 : Record 382;VAR TempOldVendLedgEntry@5157804 : TEMPORARY Record 25);
+    VAR
+      GenJnlTemplate@5157805 : Record 80;
+      OldVendLedgEntry@5157812 : Record 25;
+      PurchSetup@5157810 : Record 312;
+      ApplyLineDetails@5157814 : Record 5157804;
+      Vend@5157809 : Record 23;
+      IsExtendedApplication@5157806 : Boolean;
+      ApplyingDate@5157811 : Date;
+      GenJnlApply@5157808 : Codeunit 225;
+      PaymentToleranceMgt@5157813 : Codeunit 426;
+      RemainingAmount@5157807 : Decimal;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT GenJnlTemplate.GET(GenJournalLine."Journal Template Name") THEN
+        GenJnlTemplate.INIT;
+      IsExtendedApplication := GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Extended;
+      IF NOT
+        ((GenJournalLine."OPP ID Applied-Entry" <> 0) OR
+         OPPPmtImportSetupInfo.CheckAppliestoID(GenJournalLine."Applies-to ID") OR
+         OPPPmtImportSetupInfo.IsExtendedApplication(IsExtendedApplication,GenJournalLine."Applies-to ID"))
+      THEN
+        EXIT;
+      TempOldVendLedgEntry.RESET;
+      TempOldVendLedgEntry.DELETEALL;
+      ApplyingDate := GenJournalLine."Posting Date";
+      IF NOT Vend.GET(GenJournalLine."OPP Applied Account No.") THEN
+        Vend.INIT;
+
+      IF GenJournalLine."OPP ID Applied-Entry" <> 0 THEN BEGIN
+        // Find the entry to be applied to
+        OldVendLedgEntry.RESET;
+        OldVendLedgEntry.GET(GenJournalLine."OPP ID Applied-Entry");
+        GenJournalLine."Applies-to Doc. No." := OldVendLedgEntry."Document No.";
+        OldVendLedgEntry.TESTFIELD(Open,TRUE);
+        IF OldVendLedgEntry."Posting Date" > ApplyingDate THEN
+          ApplyingDate := OldVendLedgEntry."Posting Date";
+        GenJnlApply.CheckAgainstApplnCurrency(
+          CVLedgerEntryBuffer."Currency Code",OldVendLedgEntry."Currency Code",GenJournalLine."Account Type"::Vendor,TRUE);
+        TempOldVendLedgEntry := OldVendLedgEntry;
+        TempOldVendLedgEntry.INSERT;
+      END ELSE IF OPPPmtImportSetupInfo.CheckAppliestoID(GenJournalLine."Applies-to ID") THEN BEGIN
+        // Find the first old entry (Invoice) which the new entry (Payment) should apply to
+        ApplyLineDetails.SETRANGE("Journal Template Name",GenJournalLine."Journal Template Name");
+        ApplyLineDetails.SETRANGE("Journal Batch Name",GenJournalLine."Journal Batch Name");
+        ApplyLineDetails.SETRANGE("Line No.",GenJournalLine."Line No.");
+        IF ApplyLineDetails.FINDSET THEN BEGIN
+          OldVendLedgEntry.RESET;
+          REPEAT
+            OldVendLedgEntry.GET(ApplyLineDetails."ID Applied-Entry");
+            OldVendLedgEntry.TESTFIELD("Vendor No.",CVLedgerEntryBuffer."CV No.");
+            OldVendLedgEntry.TESTFIELD(Open,TRUE);
+            // Check Vendor Ledger Entry and add to Temp
+            PurchSetup.GET;
+            IF PurchSetup."Appln. between Currencies" = PurchSetup."Appln. between Currencies"::None THEN
+              OldVendLedgEntry.TESTFIELD("Currency Code",CVLedgerEntryBuffer."Currency Code");
+            IF (OldVendLedgEntry."Posting Date" > ApplyingDate) THEN
+              ApplyingDate := OldVendLedgEntry."Posting Date";
+            TempOldVendLedgEntry := OldVendLedgEntry;
+            TempOldVendLedgEntry.INSERT;
+          UNTIL ApplyLineDetails.NEXT = 0;
+          IF NOT TempOldVendLedgEntry.FIND('-') THEN
+            EXIT;
+        END;
+      END ELSE BEGIN
+        // Find the first old entry (Invoice) which the new entry (Payment) should apply to
+        OldVendLedgEntry.RESET;
+        OldVendLedgEntry.SETCURRENTKEY("Vendor No.","Applies-to ID",Open,Positive,"Due Date");
+        TempOldVendLedgEntry.SETCURRENTKEY("Vendor No.","Applies-to ID",Open,Positive,"Due Date");
+        OldVendLedgEntry.SETRANGE("Vendor No.",CVLedgerEntryBuffer."CV No.");
+        OldVendLedgEntry.SETRANGE("Applies-to ID",GenJournalLine."Applies-to ID");
+        OldVendLedgEntry.SETRANGE(Open,TRUE);
+        OldVendLedgEntry.SETFILTER("Entry No.",'<>%1',CVLedgerEntryBuffer."Entry No.");
+        IF NOT OPPPmtImportSetupInfo.IsExtendedApplication(IsExtendedApplication,GenJournalLine."Applies-to ID") THEN
+          IF NOT (Vend."Application Method" = Vend."Application Method"::"Apply to Oldest") THEN
+            OldVendLedgEntry.SETFILTER("Amount to Apply",'<>%1',0);
+
+        IF Vend."Application Method" = Vend."Application Method"::"Apply to Oldest" THEN
+          OldVendLedgEntry.SETFILTER("Posting Date",'..%1',GenJournalLine."Posting Date");
+
+        // Check and Move Ledger Entries to Temp
+        PurchSetup.GET;
+        IF PurchSetup."Appln. between Currencies" = PurchSetup."Appln. between Currencies"::None THEN
+          OldVendLedgEntry.SETRANGE("Currency Code",CVLedgerEntryBuffer."Currency Code");
+        IF OldVendLedgEntry.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            IF GenJnlApply.CheckAgainstApplnCurrency(
+                 CVLedgerEntryBuffer."Currency Code",OldVendLedgEntry."Currency Code",GenJournalLine."Account Type"::Vendor,FALSE)
+            THEN BEGIN
+              IF (OldVendLedgEntry."Posting Date" > ApplyingDate) AND (OldVendLedgEntry."Applies-to ID" <> '') THEN
+                ApplyingDate := OldVendLedgEntry."Posting Date";
+              TempOldVendLedgEntry := OldVendLedgEntry;
+              TempOldVendLedgEntry.INSERT;
+            END;
+          UNTIL OldVendLedgEntry.NEXT = 0;
+
+        TempOldVendLedgEntry.SETRANGE(Positive,CVLedgerEntryBuffer."Remaining Amount" > 0);
+
+        IF TempOldVendLedgEntry.FIND('-') THEN BEGIN
+          RemainingAmount := CVLedgerEntryBuffer."Remaining Amount";
+          TempOldVendLedgEntry.SETRANGE(Positive);
+          TempOldVendLedgEntry.FIND('-');
+          REPEAT
+            TempOldVendLedgEntry.CALCFIELDS("Remaining Amount");
+            IF OPPPmtImportSetupInfo.IsOptionRateLCYFCY > 0 THEN
+              VLRecalculateAmounts(TempOldVendLedgEntry,
+                TempOldVendLedgEntry."Currency Code",CVLedgerEntryBuffer."Currency Code",CVLedgerEntryBuffer."Posting Date",GenJournalLine)
+            ELSE
+              TempOldVendLedgEntry.RecalculateAmounts(
+                TempOldVendLedgEntry."Currency Code",CVLedgerEntryBuffer."Currency Code",CVLedgerEntryBuffer."Posting Date");
+            IF PaymentToleranceMgt.CheckCalcPmtDiscCVVend(CVLedgerEntryBuffer,TempOldVendLedgEntry,0,FALSE,FALSE) THEN
+              TempOldVendLedgEntry."Remaining Amount" -= TempOldVendLedgEntry."Remaining Pmt. Disc. Possible";
+            RemainingAmount += TempOldVendLedgEntry."Remaining Amount";
+          UNTIL TempOldVendLedgEntry.NEXT = 0;
+          TempOldVendLedgEntry.SETRANGE(Positive,RemainingAmount < 0);
+        END ELSE
+          TempOldVendLedgEntry.SETRANGE(Positive);
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Applies-to Doc. No.",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforeValidateAppliestoDoc@5157822(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF Rec."Applies-to Doc. No." <> xRec."Applies-to Doc. No." THEN BEGIN
+        Rec."OPP Posting Pmt.  Disc. Amt." := 0;
+        Rec."OPP Posting Pmt. Disc. %" := 0;
+        Rec."OPP ID Applied-Entry" := 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Applies-to Doc. No.",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateAppliestoDoc@5157848(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    VAR
+      GenJnlTemplate@5157805 : Record 80;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT GenJnlTemplate.GET(Rec."Journal Template Name") THEN
+        EXIT;
+      IF GenJnlTemplate."OPP Application Method" <> GenJnlTemplate."OPP Application Method"::Extended THEN
+        EXIT;
+      IF (Rec."Applies-to Doc. No." <> xRec."Applies-to Doc. No.") AND (Rec."Applies-to Doc. No." <> '') THEN
+        CheckApply(Rec);
+    END;
+
+    [EventSubscriber(Table,81,OnLookUpAppliesToDocCustOnAfterUpdateDocumentTypeAndAppliesTo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnLookUpAppliesToDocCustOnAfterUpdateDocumentTypeAndAppliesTo@5157904(VAR GenJournalLine@5157802 : Record 81;CustLedgerEntry@5157803 : Record 21);
+    VAR
+      GenJnlTemplate@5157806 : Record 80;
+      PaymentToleranceMgt@5157805 : Codeunit 426;
+      OPPPmtImpTools@5157804 : Codeunit 5157802;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT GenJnlTemplate.GET(GenJournalLine."Journal Template Name") THEN
+        EXIT;
+      IF GenJnlTemplate."OPP Application Method" <> GenJnlTemplate."OPP Application Method"::Extended THEN
+        EXIT;
+      GenJournalLine."OPP ID Applied-Entry" := CustLedgerEntry."Entry No.";
+      IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlCust(GenJournalLine,CustLedgerEntry,0,FALSE) THEN
+        GenJournalLine."OPP Posting Pmt.  Disc. Amt." := -CustLedgerEntry."Remaining Pmt. Disc. Possible";
+      // turn the discount amount if necessary
+      IF GenJournalLine."OPP Applied Account Type" = GenJournalLine."Bal. Account Type" THEN
+        GenJournalLine."OPP Posting Pmt.  Disc. Amt." := -GenJournalLine."OPP Posting Pmt.  Disc. Amt.";
+      OPPPmtImpTools.SetApplicationStatus(GenJournalLine);
+      OPPPmtImpTools.DeleteAppLineDetails(GenJournalLine);
+    END;
+
+    [EventSubscriber(Table,81,OnLookUpAppliesToDocVendOnAfterUpdateDocumentTypeAndAppliesTo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnLookUpAppliesToDocVendOnAfterUpdateDocumentTypeAndAppliesTo@5157907(VAR GenJournalLine@5157802 : Record 81;VendorLedgerEntry@5157803 : Record 25);
+    VAR
+      GenJnlTemplate@5157806 : Record 80;
+      PaymentToleranceMgt@5157805 : Codeunit 426;
+      OPPPmtImpTools@5157804 : Codeunit 5157802;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT GenJnlTemplate.GET(GenJournalLine."Journal Template Name") THEN
+        EXIT;
+      IF GenJnlTemplate."OPP Application Method" <> GenJnlTemplate."OPP Application Method"::Extended THEN
+        EXIT;
+      GenJournalLine."OPP ID Applied-Entry" := VendorLedgerEntry."Entry No.";
+      IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlVend(GenJournalLine,VendorLedgerEntry,0,FALSE) THEN
+        GenJournalLine."OPP Posting Pmt.  Disc. Amt." := -VendorLedgerEntry."Remaining Pmt. Disc. Possible";
+      // turn the discount amount if necessary
+      IF GenJournalLine."OPP Applied Account Type" = GenJournalLine."Bal. Account Type" THEN
+        GenJournalLine."OPP Posting Pmt.  Disc. Amt." := -GenJournalLine."OPP Posting Pmt.  Disc. Amt.";
+      OPPPmtImpTools.SetApplicationStatus(GenJournalLine);
+      OPPPmtImpTools.DeleteAppLineDetails(GenJournalLine);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterGetCustLedgerEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetCustLedgerEntry@5157828(VAR GenJournalLine@5157802 : Record 81;CustLedgerEntry@5157803 : Record 21);
+    VAR
+      GenJnlTemplate@5157805 : Record 80;
+      PaymentToleranceMgt@5157804 : Codeunit 426;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT GenJnlTemplate.GET(GenJournalLine."Journal Template Name") THEN
+        EXIT;
+      IF GenJnlTemplate."OPP Application Method" <> GenJnlTemplate."OPP Application Method"::Extended THEN
+        EXIT;
+      GenJournalLine."OPP ID Applied-Entry" := CustLedgerEntry."Entry No.";
+      IF GenJournalLine."Posting Date" >= CustLedgerEntry."Posting Date" THEN BEGIN
+        IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlCust(GenJournalLine,CustLedgerEntry,0,FALSE) THEN
+          GenJournalLine."OPP Posting Pmt.  Disc. Amt." := -CustLedgerEntry."Remaining Pmt. Disc. Possible";
+        // turn the discount amount if necessary
+        IF GenJournalLine."OPP Applied Account Type" = GenJournalLine."Bal. Account Type" THEN
+          GenJournalLine."OPP Posting Pmt.  Disc. Amt." := -GenJournalLine."OPP Posting Pmt.  Disc. Amt.";
+      END ELSE
+        GenJournalLine.VALIDATE(GenJournalLine.Amount,-CustLedgerEntry."Remaining Amount");
+    END;
+
+    [EventSubscriber(Table,81,OnAfterGetVendLedgerEntry,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetVendLedgerEntry@5157853(VAR GenJournalLine@5157802 : Record 81;VendorLedgerEntry@5157803 : Record 25);
+    VAR
+      GenJnlTemplate@5157805 : Record 80;
+      PaymentToleranceMgt@5157804 : Codeunit 426;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT GenJnlTemplate.GET(GenJournalLine."Journal Template Name") THEN
+        EXIT;
+      IF GenJnlTemplate."OPP Application Method" <> GenJnlTemplate."OPP Application Method"::Extended THEN
+        EXIT;
+      GenJournalLine."OPP ID Applied-Entry" := VendorLedgerEntry."Entry No.";
+      IF GenJournalLine."Posting Date" >= VendorLedgerEntry."Posting Date" THEN BEGIN
+        IF PaymentToleranceMgt.CheckCalcPmtDiscGenJnlVend(GenJournalLine,VendorLedgerEntry,0,FALSE) THEN
+          GenJournalLine."OPP Posting Pmt.  Disc. Amt." := -VendorLedgerEntry."Remaining Pmt. Disc. Possible";
+        // turn the discount amount if necessary
+        IF GenJournalLine."OPP Applied Account Type" = GenJournalLine."Bal. Account Type" THEN
+          GenJournalLine."OPP Posting Pmt.  Disc. Amt." := -GenJournalLine."OPP Posting Pmt.  Disc. Amt.";
+      END ELSE
+        GenJournalLine.VALIDATE(GenJournalLine.Amount,-VendorLedgerEntry."Remaining Amount");
+    END;
+
+    [Integration]
+    PROCEDURE OnBeforeCalcPaymentDiscTolAmt@5157903(InvoiceAmt@5157802 : Decimal;VAR PmtDiscTolAmt@5157804 : Decimal;VAR IsHandled@5157803 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeErrorCheckGenJnlLine@5157868(VAR GenJnlLine@5157804 : Record 81;VAR ErrorCounter@5157803 : Integer;VAR ErrorText@5157802 : ARRAY [50] OF Text[250]);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.18   OPplus Payment Export
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,62 @@
+﻿OBJECT Page 5483210 OPP Installment Template Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,INS;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Ratenzahlungsplan Vorlagenzeilen;
+               ENU=Installment Template Lines];
+    SourceTable=Table5483209;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5157809;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157808;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157807;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Installment Template";
+                Editable=FALSE }
+
+    { 5157806;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Entry No.";
+                Editable=FALSE }
+
+    { 5157805;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Rate of Amount" }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Installment Description" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

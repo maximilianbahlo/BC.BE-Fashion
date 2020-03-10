@@ -4,7 +4,7 @@
   {
     Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.05,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -436,8 +436,8 @@
                            ENU=Specifies the code for the location where the items on the line will be located.];
                 ApplicationArea=#Location;
                 SourceExpr="Location Code";
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -456,8 +456,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr=Quantity;
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -489,8 +489,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Direct Unit Cost";
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -524,8 +524,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount %";
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -537,8 +537,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Amount";
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -550,8 +550,8 @@
                 ApplicationArea=#Basic,#Suite;
                 BlankZero=Yes;
                 SourceExpr="Line Discount Amount";
-                Enabled=NOT IsBlankNumber;
-                Editable=NOT IsBlankNumber;
+                Enabled=NOT (IsCommentLine OR IsBlankNumber);
+                Editable=NOT (IsCommentLine OR IsBlankNumber);
                 OnValidate=BEGIN
                              DeltaUpdateTotals;
                            END;
@@ -747,6 +747,11 @@
                            ENU=Specifies if, when this line was posted, the additional acquisition cost posted on the line was depreciated in proportion to the amount by which the fixed asset had already been depreciated.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Depr. Acquisition Cost";
+                Visible=FALSE }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP FA Error Entry No.";
                 Visible=FALSE }
 
     { 66  ;2   ;Field     ;
@@ -1167,7 +1172,7 @@
 
       IsCommentLine := Type = Type::" ";
       CurrPageIsEditable := CurrPage.EDITABLE;
-      IsBlankNumber := ("No." = '') OR IsCommentLine;
+      IsBlankNumber := "No." = '';
       InvDiscAmountEditable := CurrPageIsEditable AND NOT PurchasesPayablesSetup."Calc. Inv. Discount";
     END;
 
@@ -1224,6 +1229,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   24.11.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

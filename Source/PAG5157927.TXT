@@ -1,0 +1,206 @@
+﻿OBJECT Page 5157927 OPP Role Center General
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Allgemein;
+               ENU=General];
+    SourceTable=Table5157925;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    ShowFilter=No;
+    OnOpenPage=VAR
+                 RoleCenterNotificationMgt@1001 : Codeunit 1430;
+               BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                   COMMIT;
+                 END;
+
+                 RoleCenterNotificationMgt.ShowNotifications;
+
+                 CalcLicensedModules;
+                 SETFILTER("Due Date Filter",'<=%1',WORKDATE);
+                 SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                         BEGIN
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 6       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Lizenzinformationen;
+                                 ENU=License Infos];
+                      ApplicationArea=#All;
+                      RunObject=Page 5158000;
+                      Image=Permission }
+    }
+  }
+  CONTROLS
+  {
+    { 5157828;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=CueGroup }
+
+    { 5157802;2;Field     ;
+                CaptionML=[DEU=Lizenzierte Module;
+                           ENU=Licensed Modules];
+                ToolTipML=[DEU=Gibt die Anzahl der lizenzierten OPplus Module an.;
+                           ENU=Specifies the number of licensed OPplus modules.];
+                ApplicationArea=#All;
+                SourceExpr=LicensedModules;
+                OnDrillDown=VAR
+                              OPPLicInfo@1000000000 : Page 5158000;
+                            BEGIN
+                              CLEAR(OPPLicInfo);
+                              OPPLicInfo.RUN;
+                            END;
+
+                Image=Key }
+
+    { 5157826;1;Group     ;
+                CaptionML=[DEU=Zahlungsimport;
+                           ENU=Payment Import];
+                GroupType=CueGroup }
+
+    { 1000000002;2;Field  ;
+                ToolTipML=[DEU=Gibt die Anzahl der nicht bearbeiteten Nachverfolgungen an.;
+                           ENU=Specifies the number of not processed Follow Ups.];
+                ApplicationArea=#All;
+                SourceExpr="Open Follow UP";
+                DrillDownPageID=OPP Direct Debit Follow Ups;
+                Image=Message }
+
+    { 5157825;1;Group     ;
+                CaptionML=[DEU=Zahlungsexport;
+                           ENU=Payment Export];
+                GroupType=CueGroup }
+
+    { 1000000003;2;Field  ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einkaufsrechnungen mit überfälliger Zahlung durch Sie an.;
+                           ENU=Specifies the number of purchase invoices where you are late with payment.];
+                ApplicationArea=#All;
+                SourceExpr="Purchase Documents Due Today" }
+
+    { 1000000004;2;Field  ;
+                ToolTipML=[DEU=Gibt die Anzahl der Verkaufsrechnungen mit überfälliger Zahlung durch Sie an.;
+                           ENU=Specifies the number of sales invoices where you are late with payment.];
+                ApplicationArea=#All;
+                SourceExpr="Sales Documents Due Today" }
+
+    { 1000000006;2;Field  ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einkaufsrechnungen mit überfälliger Zahlung durch Sie an.;
+                           ENU=Specifies the number of purchase invoices where your payment is late.];
+                ApplicationArea=#All;
+                SourceExpr="Overdue Purchase Documents";
+                DrillDownPageID=Vendor Ledger Entries }
+
+    { 1000000008;2;Field  ;
+                ToolTipML=[DEU=Gibt die Anzahl der Verkaufsrechnungen mit überfälliger Zahlung durch Sie an.;
+                           ENU=Specifies the number of sales invoices where your payment is late.];
+                ApplicationArea=#All;
+                SourceExpr="Overdue Sales Documents";
+                DrillDownPageID=Vendor Ledger Entries }
+
+    { 5157824;1;Group     ;
+                CaptionML=[DEU=Informationen;
+                           ENU=Information];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5157823 ;    ;Action    ;
+                                  Name=Videos Online;
+                                  CaptionML=[DEU=Produktvideos online;
+                                             ENU=Product Videos online];
+                                  ToolTipML=[DEU=Öffnet den Browser mit dem offiziellen OPplus Youtube Channel.;
+                                             ENU=Open a browser with the official OPplus Youtube Channel.];
+                                  ApplicationArea=#All;
+                                  Image=TileVideo;
+                                  OnAction=BEGIN
+                                             HYPERLINK('https://www.youtube.com/channel/UCHgL_tL9D2qCeI4YjeZi9mA');
+                                           END;
+                                            }
+                  { 5157804 ;    ;Action    ;
+                                  Name=Learn More;
+                                  CaptionML=[DEU=Weitere Informationen;
+                                             ENU=Learn More];
+                                  ToolTipML=[DEU=Erfahren Sie mehr über OPplus und die Funktionalitäten auf der OPplus Homepage.;
+                                             ENU=Learn more about OPplus and the functionalities on the OPplus Homepage.];
+                                  ApplicationArea=#All;
+                                  Image=TileInfo;
+                                  RunPageMode=View;
+                                  OnAction=VAR
+                                             IntelligentCloudManagement@1000 : Codeunit 4009;
+                                           BEGIN
+                                             HYPERLINK('www.OPplus.de');
+                                           END;
+                                            }
+                }
+                 }
+
+  }
+  CODE
+  {
+    VAR
+      LicensedModules@5157804 : Integer;
+
+    LOCAL PROCEDURE CalcLicensedModules@5157802();
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+    BEGIN
+      LicensedModules := 1;
+      IF OPPLicInfo.IsBasicsLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsExtendedLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsGLOELicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsVaLLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsAnalysisLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsPmtLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsPmtATLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsPmtCHLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsPmtFRLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsPmtNLLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsPmtUKLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsDTAZVLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsEnterpriseLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsStandardLicensed THEN
+        LicensedModules := LicensedModules + 1;
+      IF OPPLicInfo.IsSBELicensed THEN
+        LicensedModules := LicensedModules + 1;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

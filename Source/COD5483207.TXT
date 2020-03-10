@@ -1,0 +1,2518 @@
+﻿OBJECT Codeunit 5483207 OPP Installment Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,INS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text10000@5157806 : TextConst 'DEU=Die Einrichtungsdaten wurden erstellt.;ENU=The setup data has been created.';
+      Text50001@5157802 : TextConst 'DEU="Der Betrag des Ratenplans stimmt nicht mit dem Rechnungsbetrag überein.\Summe Raten: %1\Summe Zeilen: %2 ";ENU=The amount of the payment plan is not according to the invoice amount.\Sum Installment Lines: %1\Sum Lines: %2';
+      Text50002@5157803 : TextConst 'DEU=Der Beleg %1 ist bereits freigegen.;ENU=The Document %1 is already released.';
+      InstallmentOnlyforPostedErr@5157810 : TextConst 'DEU=Ratenzahlungsposten können nur für gebuchte Posten gebildet werden!;ENU=Installment entries could only be created for posted entries.';
+      OPPLicInfo@5157811 : Codeunit 5158000;
+      INSSetupRead@5157805 : Boolean;
+      Silent@5157807 : Boolean;
+      InstallmentOnlyforCustVend@5157819 : TextConst 'DEU=Ratenzahlungsposten können nur für gebuchte Debitoren- oder Kreditorenposten gebildet werden!;ENU=Installment entries could only be created for posted customer- or vendor ledger entries!';
+      CreateInstallmentQst@5157818 : TextConst 'DEU=Sollen die Ratenzahlungsposten gebildet werden?;ENU=Do you want to create Installment entries?';
+      UserErr@5157817 : TextConst 'DEU=Abbruch durch Benutzer;ENU=User Abort';
+      SplitNotAllowedErr@5157816 : TextConst 'DEU=Sie können eine automatische Aufteilung nur durchführen, wenn noch keine Zeilen erfasst sind.;ENU=You can''t use the automatic split if you have set up lines manually.';
+      NoNumberOfSplitsErr@5157815 : TextConst 'DEU=Sie haben keine Anzahl an Aufteilungen angegeben.;ENU=You have not entered a number of splits.';
+      RemAmtErr@5157814 : TextConst 'DEU=Die Beträge passen nicht zusammen.;ENU=The amounts don''t match.';
+      ReverseINSQst@5157813 : TextConst 'DEU=Möchten Sie die Ratenzahlung wirklich stornieren?;ENU=Do you want to reverse the Installment?';
+      INSReversedMsg@5157812 : TextConst 'DEU=Die Ratenzahlung wurde storniert.;ENU=The Installment is reversed.';
+      UnapplyINSEntryErr@5157809 : TextConst 'DEU=Sie können keinen Ausgleich auf einen Ratenzahlungsposten aufheben. Bitte nutzen Sie die Storno-Funktion.;ENU=You can''t unapply an Installment entry. Please use the reverse function.';
+      FillPrefixSuffixErr@5157808 : TextConst 'DEU=Wenn Sie die Belegart in den Ratenzahlungsposten verwenden möchten, müssen Sie einen Präfix oder Suffix angeben.;ENU=If you want to fill the document type in the Installment entries, you have to enter a prefix or suffix.';
+      InstallmentSetup@5157804 : Record 5483207;
+      AlreadyReleasedQst@5157820 : TextConst 'DEU=Es existiert bereits ein Ratenzahlungsplan für diesen freigebenen Beleg. Möchten Sie diesen löschen und gem. Vorlage neu generieren?;ENU=There is already an Installment plan for this released document. Do you want to delete and regenerate it from the template?';
+      AlreadyAppliedErr@5157821 : TextConst 'DEU=Der Posten ist bereits zum Ausgleich markiert. Sie können keinen Ratenzahlungsplan buchen!;ENU=The entry is already applied. You can''t post an Installment plan!';
+      PaymentMethod@5157823 : Record 289;
+      BalAccOnInstError@5157824 : TextConst 'DEU=An der Zahlungsform %1 darf kein Gegenkonto eingetragen sein, wenn Ratenzahlung genutzt werden soll.;ENU=Bal. Account No. must be blank in Payment Method %1 if Installment should be used.';
+      BalAccOnHeadError@5157825 : TextConst 'DEU=Im %1 darf kein Gegenkonto eingetragen sein.;ENU=Bal. Account No. must be blank in %1.';
+
+    PROCEDURE SetupInstallment@5157810();
+    BEGIN
+      IF NOT InstallmentSetup.GET THEN BEGIN
+        InstallmentSetup.INIT;
+        InstallmentSetup."Only Show Installment Entries" := TRUE;
+        InstallmentSetup.INSERT(TRUE);
+      END;
+
+      IF NOT Silent AND GUIALLOWED THEN
+        MESSAGE(Text10000);
+      Silent := FALSE;
+    END;
+
+    PROCEDURE PostInstallment@5157816(VAR Rec@5157802 : Record 5483210;PostingDate@5157804 : Date);
+    VAR
+      CustLedgEntry@5157817 : Record 21;
+      VendLedgEntry@5157816 : Record 25;
+      GenJnlLine@5157815 : Record 81;
+      GenJnlLine2@5157814 : Record 81;
+      InstallmentPlan@5157813 : Record 5483210;
+      CustPstGrp@5157812 : Record 92;
+      VendPstGrp@5157811 : Record 93;
+      GenJnlPostLine@5157809 : Codeunit 12;
+      PaymentPlanAmount@5157808 : Decimal;
+      PaymentPlanAmountLCY@5157807 : Decimal;
+      Suffix@5157805 : Code[10];
+      Prefix@5157803 : Code[10];
+      MaxRateNumbers@5157810 : Integer;
+      RateNumber@5157818 : Integer;
+      CustLedgEntry_Check@5157819 : Record 21;
+      VendLedgEntry_Check@5157826 : Record 25;
+      AdjSuffix@5157821 : Code[10];
+      OldDocNo@5157823 : Code[20];
+      Usable@5157828 : Boolean;
+      LastSuffix@5157820 : Code[10];
+      Pos@5157824 : Integer;
+      SinglePmtBankAccount@5157822 : Record 5157900;
+      SinglePmtBankAccount2@5157825 : Record 5157900;
+      CustLedgEntry2@5157827 : Record 21;
+      VendLedgEntry2@5157829 : Record 25;
+      OldExtDocNo@5157830 : Code[35];
+      PurchSetup@5157831 : Record 312;
+      SalesSetup@5157832 : Record 311;
+    BEGIN
+      Get_INSSetup;
+      Prefix := InstallmentSetup."Document No. Prefix";
+      Suffix := InstallmentSetup."Document No. Suffix";
+      AdjSuffix := InstallmentSetup."Adjustment Document No. Suffix";
+      IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+        IF (Prefix = '') AND (Suffix = '') THEN
+          ERROR(FillPrefixSuffixErr);
+
+      IF Rec."Entry Entry No." = 0 THEN BEGIN
+        MESSAGE(InstallmentOnlyforPostedErr);
+        EXIT;
+      END;
+      IF NOT (Rec."Source Table" IN [21,25]) THEN BEGIN
+        MESSAGE(InstallmentOnlyforCustVend);
+        EXIT;
+      END;
+
+      IF NOT CONFIRM(CreateInstallmentQst,TRUE) THEN
+        EXIT;
+
+      SalesSetup.GET;
+      PurchSetup.GET;
+      IF Rec."Source Table" = 21 THEN BEGIN
+        // Check Applied
+        CustLedgEntry.GET(Rec."Entry Entry No.");
+        IF CheckEntryApplied(CustLedgEntry."Entry No.",CustLedgEntry."Customer No.",CustLedgEntry."Document Type",CustLedgEntry."Document No.",2) THEN
+          ERROR(AlreadyAppliedErr);
+
+        CustLedgEntry."Applies-to ID" := FORMAT(CustLedgEntry."Entry No.");
+        CustLedgEntry.CALCFIELDS("Remaining Amount");
+        CustLedgEntry."Amount to Apply" := CustLedgEntry."Remaining Amount";
+        CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgEntry);
+
+        CustPstGrp.GET(CustLedgEntry."Customer Posting Group");
+        CustPstGrp.TESTFIELD("OPP Installment Account");
+        WITH CustLedgEntry DO BEGIN
+          TESTFIELD(Open,TRUE);
+          IF CustLedgEntry."Document Type" IN [CustLedgEntry."Document Type"::"Credit Memo",CustLedgEntry."Document Type"::Refund] THEN
+            TESTFIELD(Positive,FALSE)
+          ELSE
+            TESTFIELD(Positive,TRUE);
+          CALCFIELDS("Remaining Amount");
+
+          InstallmentPlan.SETRANGE("Document Type","Document Type");
+          InstallmentPlan.SETRANGE("Document No.","Document No.");
+          InstallmentPlan.SETRANGE("Source Table",Rec."Source Table");
+          InstallmentPlan.SETRANGE("Entry Entry No.","Entry No.");
+          InstallmentPlan.SETRANGE(Posted,FALSE);
+          MaxRateNumbers := InstallmentPlan.COUNT;
+          IF InstallmentPlan.FINDFIRST THEN BEGIN
+            InstallmentPlan.CALCSUMS(Amount);
+            IF ABS(InstallmentPlan.Amount) <> ABS("Remaining Amount") THEN
+              ERROR(Text50001,InstallmentPlan.Amount,"Remaining Amount");
+            CustLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
+            GenJnlLine.INIT;
+            GenJnlLine."Posting Date" := PostingDate;
+            GenJnlLine."Document Date" := "Document Date";
+            GenJnlLine."Account Type" := GenJnlLine."Account Type"::Customer;
+            GenJnlLine.VALIDATE("Account No.","Customer No.");
+            IF "Salesperson Code" <> GenJnlLine."Salespers./Purch. Code" THEN
+              GenJnlLine.VALIDATE("Salespers./Purch. Code","Salesperson Code");
+            GenJnlLine."Due Date" := "Due Date";
+            GenJnlLine.Description := Description;
+            GenJnlLine."Shortcut Dimension 1 Code" := "Global Dimension 1 Code";
+            GenJnlLine."Shortcut Dimension 2 Code" := "Global Dimension 2 Code";
+            GenJnlLine."Reason Code" := "Reason Code";
+            IF InstallmentSetup."Fill Doc. Type in Entries" THEN BEGIN
+              IF "Document Type" = "Document Type"::Invoice THEN
+                GenJnlLine."Document Type" := GenJnlLine."Document Type"::"Credit Memo"
+              ELSE IF "Document Type" = "Document Type"::"Credit Memo" THEN
+                GenJnlLine."Document Type" := GenJnlLine."Document Type"::Invoice;
+            END ELSE
+              GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+            OldDocNo := "Document No.";
+            OldExtDocNo := "External Document No.";
+            IF AdjSuffix <> '' THEN BEGIN
+              CustLedgEntry_Check.RESET;
+              CustLedgEntry_Check.SETRANGE(Open,FALSE);
+              CustLedgEntry_Check.SETFILTER("Document No.",STRSUBSTNO('*%1*',OldDocNo));
+              CustLedgEntry_Check.SETRANGE("Customer No.",GenJnlLine."Account No.");
+              IF NOT CustLedgEntry_Check.ISEMPTY THEN BEGIN
+                REPEAT
+                  CustLedgEntry_Check.SETRANGE("Document No.");
+                  IF OldDocNo <> '' THEN
+                    CheckLengthDocNo(0,OldDocNo,TRUE,FALSE,FALSE);
+                  "Document No." := OldDocNo + AdjSuffix;
+                  IF (SalesSetup."Ext. Doc. No. Mandatory" OR ("External Document No." <> '')) THEN BEGIN
+                    CheckLengthDocNo(1,OldExtDocNo,TRUE,FALSE,FALSE);
+                    "External Document No." := OldExtDocNo + AdjSuffix;
+                  END;
+                  CustLedgEntry_Check.SETRANGE("Document No.","Document No.");
+                  IF CustLedgEntry_Check.FINDSET THEN BEGIN
+                    CustLedgEntry_Check.SETRANGE("Document No.");
+                    AdjSuffix := INCSTR(AdjSuffix);
+                  END ELSE BEGIN
+                    Usable := TRUE;
+                    AdjSuffix := INCSTR(AdjSuffix);
+                  END;
+                UNTIL (CustLedgEntry_Check.NEXT = 0) OR Usable
+              END;
+            END;
+            IF NOT Usable THEN BEGIN
+              CheckLengthDocNo(0,"Document No.",TRUE,FALSE,FALSE);
+              "Document No." := "Document No." + AdjSuffix;
+              IF (SalesSetup."Ext. Doc. No. Mandatory" OR ("External Document No." <> '')) THEN BEGIN
+                CheckLengthDocNo(1,"External Document No.",TRUE,FALSE,FALSE);
+                "External Document No." := "External Document No." + AdjSuffix;
+              END;
+              AdjSuffix := INCSTR(AdjSuffix);
+            END;
+            GenJnlLine."Document No." := "Document No.";
+            GenJnlLine."External Document No." := "External Document No.";
+            GenJnlLine."Currency Code" := "Currency Code";
+            GenJnlLine.Correction := TRUE;
+            IF "Currency Code" = '' THEN
+              GenJnlLine."Currency Factor" := 1
+            ELSE
+              GenJnlLine."Currency Factor" := "Original Currency Factor";
+            GenJnlLine.VALIDATE(Amount,-"Remaining Amount");
+            GenJnlLine."Source Currency Code" := "Currency Code";
+            GenJnlLine."Source Currency Amount" := GenJnlLine.Amount;
+            GenJnlLine.VALIDATE("Amount (LCY)",-"Remaining Amt. (LCY)");
+            GenJnlLine."Applies-to ID" := CustLedgEntry."Applies-to ID";
+            GenJnlLine."Dimension Set ID" := "Dimension Set ID";
+            GenJnlLine."Bal. Account No." := CustPstGrp."OPP Installment Account";
+            GenJnlLine."Source Type" := GenJnlLine."Source Type"::Customer;
+            GenJnlLine."Source No." := "Customer No.";
+            GenJnlLine."Source Code" := "Source Code";
+            GenJnlLine."IC Partner Code" := "IC Partner Code";
+            GenJnlLine."Recipient Bank Account" := "Recipient Bank Account";
+            GenJnlLine."Payment Method Code" := "Payment Method Code";
+            GenJnlLine."OPP Mandate ID" := "OPP Mandate ID";
+            GenJnlLine."System-Created Entry" := TRUE;
+            GenJnlLine.Prepayment := FALSE;
+            GenJnlLine."OPP Installment Entry" := FALSE;
+            GenJnlLine."OPP Installment Show Control" := TRUE;
+
+            PaymentPlanAmount := GenJnlLine.Amount;
+            PaymentPlanAmountLCY := GenJnlLine."Amount (LCY)";
+            GenJnlLine2 := GenJnlLine;
+            GenJnlPostLine.RunWithCheck(GenJnlLine2);
+
+            GenJnlLine.Correction := FALSE;
+            GenJnlLine."Applies-to Doc. Type" := 0;
+            GenJnlLine."Applies-to Doc. No." := '';
+            GenJnlLine."Applies-to ID" := '';
+            InstallmentPlan.FINDSET;
+            REPEAT
+              RateNumber += 1;
+              InstallmentPlan.TESTFIELD(Posted,FALSE);
+              CustLedgEntry_Check.RESET;
+              LastSuffix := '';
+              CustLedgEntry_Check.SETRANGE("Customer No.",GenJnlLine."Account No.");
+              CustLedgEntry_Check.SETFILTER("Document No.",STRSUBSTNO('*%1*',OldDocNo));
+              CustLedgEntry_Check.SETRANGE("OPP Installment Entry",TRUE);
+              IF CustLedgEntry_Check.FINDLAST THEN BEGIN
+                Pos := STRLEN(CustLedgEntry_Check."Document No.") - STRLEN(InstallmentSetup."Document No. Suffix") + 1;
+                LastSuffix := COPYSTR(CustLedgEntry_Check."Document No.",Pos);
+                IF LastSuffix <> '' THEN
+                  Suffix := INCSTR(LastSuffix);
+              END;
+              "Document No." := OldDocNo;
+              IF OldDocNo <> '' THEN
+                CheckLengthDocNo(0,OldDocNo,FALSE,TRUE,TRUE);
+              GenJnlLine."Document No." := Prefix + "Document No." + Suffix;
+              "External Document No." := OldExtDocNo;
+              IF (SalesSetup."Ext. Doc. No. Mandatory" OR ("External Document No." <> '')) THEN BEGIN
+                CheckLengthDocNo(1,OldExtDocNo,FALSE,TRUE,FALSE);
+                GenJnlLine."External Document No." := "External Document No." + Suffix;
+              END;
+              Suffix := INCSTR(Suffix);
+              Prefix := INCSTR(Prefix);
+              GenJnlLine."Due Date" := InstallmentPlan."Due Date";
+              IF "Currency Code" = '' THEN
+                GenJnlLine."Currency Factor" := 1
+              ELSE
+                GenJnlLine."Currency Factor" := "Original Currency Factor";
+              GenJnlLine.VALIDATE(Amount,InstallmentPlan.Amount);
+              IF "Currency Code" = '' THEN
+                GenJnlLine.VALIDATE("Amount (LCY)",InstallmentPlan.Amount)
+              ELSE
+                GenJnlLine.VALIDATE("Amount (LCY)",ROUND(InstallmentPlan.Amount /
+                  "Original Currency Factor"));
+
+              PaymentPlanAmount := PaymentPlanAmount + GenJnlLine.Amount;
+              PaymentPlanAmountLCY := PaymentPlanAmountLCY + GenJnlLine."Amount (LCY)";
+
+              GenJnlLine."Pmt. Discount Date" := InstallmentPlan."Pmt. Discount Date";
+              GenJnlLine."Payment Discount %" := InstallmentPlan."Payment Discount %";
+              IF InstallmentPlan.Description <> '' THEN
+                GenJnlLine.Description := COPYSTR(STRSUBSTNO(InstallmentPlan.Description,
+                                         FORMAT(RateNumber), // %1
+                                         FORMAT(MaxRateNumbers), // %2
+                                         InstallmentPlan."Document No.", // %3
+                                         CustLedgEntry.Description) // %4
+                                         ,1,MAXSTRLEN(GenJnlLine.Description));
+              IF RateNumber = MaxRateNumbers THEN BEGIN
+                GenJnlLine.VALIDATE(Amount,GenJnlLine.Amount + PaymentPlanAmount);
+                GenJnlLine.VALIDATE("Amount (LCY)",GenJnlLine."Amount (LCY)" + PaymentPlanAmountLCY);
+              END;
+              IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+                GenJnlLine."Document Type" := "Document Type"
+              ELSE
+                GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+              GenJnlLine."OPP Installment Entry" := TRUE;
+              GenJnlLine."OPP Installment Show Control" := FALSE;
+              GenJnlLine."Payment Method Code" := InstallmentPlan."Payment Method Code";
+              GenJnlLine2 := GenJnlLine;
+              GenJnlPostLine.RunWithCheck(GenJnlLine2);
+              IF OPPLicInfo.IsPmt THEN
+                IF SinglePmtBankAccount.GET(SinglePmtBankAccount."Account Type"::Customer,
+                                            CustLedgEntry."Entry No.",'','',0,
+                                            CustLedgEntry."Document Type",CustLedgEntry."Document No.") THEN BEGIN
+                CustLedgEntry2.SETRANGE("Document Type",GenJnlLine2."Document Type");
+                CustLedgEntry2.SETRANGE("Document No.",GenJnlLine2."Document No.");
+                CustLedgEntry2.FINDLAST;
+                SinglePmtBankAccount2 := SinglePmtBankAccount;
+                SinglePmtBankAccount2."Entry No." := CustLedgEntry2."Entry No.";
+                SinglePmtBankAccount2."Document No." := CustLedgEntry2."Document No.";
+                SinglePmtBankAccount2.INSERT;
+              END;
+              InstallmentPlan.Posted := TRUE;
+              InstallmentPlan.MODIFY;
+
+            UNTIL InstallmentPlan.NEXT = 0;
+          END;
+        END;
+        CustLedgEntry.GET(Rec."Entry Entry No.");
+        CustLedgEntry."OPP Installment Show Control" := TRUE;
+        CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",CustLedgEntry);
+      END ELSE BEGIN
+        // Check Applied
+        VendLedgEntry.GET(Rec."Entry Entry No.");
+        IF CheckEntryApplied(VendLedgEntry."Entry No.",VendLedgEntry."Vendor No.",VendLedgEntry."Document Type",VendLedgEntry."Document No.",1) THEN
+          ERROR(AlreadyAppliedErr);
+        VendLedgEntry."Applies-to ID" := FORMAT(VendLedgEntry."Entry No.");
+        VendLedgEntry.CALCFIELDS("Remaining Amount");
+        VendLedgEntry."Amount to Apply" := VendLedgEntry."Remaining Amount";
+        CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
+
+        VendPstGrp.GET(VendLedgEntry."Vendor Posting Group");
+        VendPstGrp.TESTFIELD("OPP Installment Account");
+        WITH VendLedgEntry DO BEGIN
+          TESTFIELD(Open,TRUE);
+          IF VendLedgEntry."Document Type" IN [VendLedgEntry."Document Type"::"Credit Memo",VendLedgEntry."Document Type"::Refund] THEN
+            TESTFIELD(Positive,TRUE)
+          ELSE
+            TESTFIELD(Positive,FALSE);
+          CALCFIELDS("Remaining Amount");
+
+          InstallmentPlan.SETRANGE("Document Type","Document Type");
+          InstallmentPlan.SETRANGE("Document No.","Document No.");
+          InstallmentPlan.SETRANGE("Source Table",Rec."Source Table");
+          InstallmentPlan.SETRANGE("Entry Entry No.","Entry No.");
+          InstallmentPlan.SETRANGE(Posted,FALSE);
+          MaxRateNumbers := InstallmentPlan.COUNT;
+          IF InstallmentPlan.FINDFIRST THEN BEGIN
+            InstallmentPlan.CALCSUMS(Amount);
+            IF ABS(InstallmentPlan.Amount) <> ABS("Remaining Amount") THEN
+              ERROR(Text50001,InstallmentPlan.Amount,"Remaining Amount");
+            VendLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
+            GenJnlLine.INIT;
+            GenJnlLine."Posting Date" := PostingDate;
+            GenJnlLine."Document Date" := "Document Date";
+            GenJnlLine."Account Type" := GenJnlLine."Account Type"::Vendor;
+            GenJnlLine.VALIDATE("Account No.","Vendor No.");
+            IF "Purchaser Code" <> GenJnlLine."Salespers./Purch. Code" THEN
+              GenJnlLine.VALIDATE("Salespers./Purch. Code","Purchaser Code");
+            GenJnlLine."Due Date" := "Due Date";
+            GenJnlLine.Description := Description;
+            GenJnlLine."Shortcut Dimension 1 Code" := "Global Dimension 1 Code";
+            GenJnlLine."Shortcut Dimension 2 Code" := "Global Dimension 2 Code";
+            GenJnlLine."Reason Code" := "Reason Code";
+            IF InstallmentSetup."Fill Doc. Type in Entries" THEN BEGIN
+              IF "Document Type" = "Document Type"::Invoice THEN
+                GenJnlLine."Document Type" := GenJnlLine."Document Type"::"Credit Memo"
+              ELSE IF "Document Type" = "Document Type"::"Credit Memo" THEN
+                GenJnlLine."Document Type" := GenJnlLine."Document Type"::Invoice;
+            END ELSE
+              GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+            OldDocNo := "Document No.";
+            OldExtDocNo := "External Document No.";
+            IF AdjSuffix <> '' THEN BEGIN
+              VendLedgEntry_Check.RESET;
+              VendLedgEntry_Check.SETRANGE(Open,FALSE);
+              VendLedgEntry_Check.SETFILTER("Document No.",STRSUBSTNO('*%1*',OldDocNo));
+              VendLedgEntry_Check.SETRANGE("Vendor No.",GenJnlLine."Account No.");
+              IF NOT VendLedgEntry_Check.ISEMPTY THEN BEGIN
+                REPEAT
+                  VendLedgEntry_Check.SETRANGE("Document No.");
+                  IF OldDocNo <> '' THEN
+                    CheckLengthDocNo(0,OldDocNo,TRUE,FALSE,FALSE);
+                  "Document No." := OldDocNo + AdjSuffix;
+                  IF (PurchSetup."Ext. Doc. No. Mandatory" OR ("External Document No." <> '')) THEN BEGIN
+                    CheckLengthDocNo(1,OldExtDocNo,TRUE,FALSE,FALSE);
+                    "External Document No." := OldExtDocNo + AdjSuffix;
+                  END;
+                  VendLedgEntry_Check.SETRANGE("Document No.","Document No.");
+                  IF VendLedgEntry_Check.FINDSET THEN BEGIN
+                    VendLedgEntry_Check.SETRANGE("Document No.");
+                    AdjSuffix := INCSTR(AdjSuffix);
+                  END ELSE BEGIN
+                    Usable := TRUE;
+                    AdjSuffix := INCSTR(AdjSuffix);
+                  END;
+                UNTIL (VendLedgEntry_Check.NEXT = 0) OR Usable
+              END;
+            END;
+            IF NOT Usable THEN BEGIN
+              CheckLengthDocNo(0,"Document No.",TRUE,FALSE,FALSE);
+              "Document No." := "Document No." + AdjSuffix;
+              IF (PurchSetup."Ext. Doc. No. Mandatory" OR ("External Document No." <> '')) THEN BEGIN
+                CheckLengthDocNo(1,"External Document No.",TRUE,FALSE,FALSE);
+                "External Document No." := "External Document No." + AdjSuffix;
+              END;
+              AdjSuffix := INCSTR(AdjSuffix);
+            END;
+            GenJnlLine."Document No." := "Document No.";
+            GenJnlLine."External Document No." := "External Document No.";
+            GenJnlLine."Currency Code" := "Currency Code";
+            GenJnlLine.Correction := TRUE;
+            IF "Currency Code" = '' THEN
+              GenJnlLine."Currency Factor" := 1
+            ELSE
+              GenJnlLine."Currency Factor" := "Original Currency Factor";
+            GenJnlLine.VALIDATE(Amount,-"Remaining Amount");
+            GenJnlLine."Source Currency Code" := "Currency Code";
+            GenJnlLine."Source Currency Amount" := GenJnlLine.Amount;
+            GenJnlLine.VALIDATE("Amount (LCY)",-"Remaining Amt. (LCY)");
+            GenJnlLine."Applies-to ID" := VendLedgEntry."Applies-to ID";
+            GenJnlLine."Dimension Set ID" := "Dimension Set ID";
+            GenJnlLine."Bal. Account No." := VendPstGrp."OPP Installment Account";
+            GenJnlLine."Source Type" := GenJnlLine."Source Type"::Vendor;
+            GenJnlLine."Source No." := "Vendor No.";
+            GenJnlLine."Source Code" := "Source Code";
+            GenJnlLine."IC Partner Code" := "IC Partner Code";
+            GenJnlLine."Recipient Bank Account" := "Recipient Bank Account";
+            GenJnlLine."Payment Method Code" := "Payment Method Code";
+            GenJnlLine."OPP Mandate ID" := "OPP Mandate ID";
+            GenJnlLine."System-Created Entry" := TRUE;
+            GenJnlLine.Prepayment := FALSE;
+            GenJnlLine."OPP Installment Entry" := FALSE;
+            GenJnlLine."OPP Installment Show Control" := TRUE;
+            PaymentPlanAmount := GenJnlLine.Amount;
+            PaymentPlanAmountLCY := GenJnlLine."Amount (LCY)";
+            GenJnlLine2 := GenJnlLine;
+            GenJnlPostLine.RunWithCheck(GenJnlLine2);
+
+            GenJnlLine.Correction := FALSE;
+            GenJnlLine."Applies-to Doc. Type" := 0;
+            GenJnlLine."Applies-to Doc. No." := '';
+            GenJnlLine."Applies-to ID" := '';
+            InstallmentPlan.FINDSET;
+            REPEAT
+              RateNumber += 1;
+              InstallmentPlan.TESTFIELD(Posted,FALSE);
+              IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+                GenJnlLine."Document Type" := "Document Type"
+              ELSE
+                GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+              VendLedgEntry_Check.RESET;
+              LastSuffix := '';
+              VendLedgEntry_Check.SETRANGE("Vendor No.",GenJnlLine."Account No.");
+              VendLedgEntry_Check.SETFILTER("Document No.",STRSUBSTNO('*%1*',OldDocNo));
+              VendLedgEntry_Check.SETRANGE("OPP Installment Entry",TRUE);
+              IF VendLedgEntry_Check.FINDLAST THEN BEGIN
+                Pos := STRLEN(VendLedgEntry_Check."Document No.") - STRLEN(InstallmentSetup."Document No. Suffix") + 1;
+                LastSuffix := COPYSTR(VendLedgEntry_Check."Document No.",Pos);
+                IF LastSuffix <> '' THEN
+                  Suffix := INCSTR(LastSuffix);
+              END;
+              "Document No." := OldDocNo;
+              IF OldDocNo <> '' THEN
+                CheckLengthDocNo(0,OldDocNo,FALSE,TRUE,TRUE);
+              GenJnlLine."Document No." := Prefix + "Document No." + Suffix;
+              "External Document No." := OldExtDocNo;
+              IF (PurchSetup."Ext. Doc. No. Mandatory" OR ("External Document No." <> '')) THEN BEGIN
+                CheckLengthDocNo(1,OldExtDocNo,FALSE,TRUE,FALSE);
+                GenJnlLine."External Document No." := "External Document No." + Suffix;
+              END;
+              Suffix := INCSTR(Suffix);
+              Prefix := INCSTR(Prefix);
+              GenJnlLine."Due Date" := InstallmentPlan."Due Date";
+              IF "Currency Code" = '' THEN
+                GenJnlLine."Currency Factor" := 1
+              ELSE
+                GenJnlLine."Currency Factor" := "Original Currency Factor";
+              GenJnlLine.VALIDATE(Amount,InstallmentPlan.Amount);
+              IF "Currency Code" = '' THEN
+                GenJnlLine.VALIDATE("Amount (LCY)",InstallmentPlan.Amount)
+              ELSE
+                GenJnlLine.VALIDATE("Amount (LCY)",ROUND(InstallmentPlan.Amount /
+                  "Original Currency Factor"));
+
+              PaymentPlanAmount := PaymentPlanAmount + GenJnlLine.Amount;
+              PaymentPlanAmountLCY := PaymentPlanAmountLCY + GenJnlLine."Amount (LCY)";
+
+              GenJnlLine."Pmt. Discount Date" := InstallmentPlan."Pmt. Discount Date";
+              GenJnlLine."Payment Discount %" := InstallmentPlan."Payment Discount %";
+              IF InstallmentPlan.Description <> '' THEN
+                GenJnlLine.Description := COPYSTR(STRSUBSTNO(InstallmentPlan.Description,
+                                         FORMAT(RateNumber), // %1
+                                         FORMAT(MaxRateNumbers), // %2
+                                         InstallmentPlan."Document No.", // %3
+                                         VendLedgEntry.Description) // %4
+                                         ,1,MAXSTRLEN(GenJnlLine.Description));
+              IF RateNumber = MaxRateNumbers  THEN BEGIN
+                GenJnlLine.VALIDATE(Amount,GenJnlLine.Amount + PaymentPlanAmount);
+                GenJnlLine.VALIDATE("Amount (LCY)",GenJnlLine."Amount (LCY)" + PaymentPlanAmountLCY);
+              END;
+              IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+                GenJnlLine."Document Type" := "Document Type"
+              ELSE
+                GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+              GenJnlLine."OPP Installment Entry" := TRUE;
+              GenJnlLine."OPP Installment Show Control" := FALSE;
+
+              GenJnlLine."Payment Method Code" := InstallmentPlan."Payment Method Code";
+              GenJnlLine2 := GenJnlLine;
+              GenJnlPostLine.RunWithCheck(GenJnlLine2);
+              IF OPPLicInfo.IsPmt THEN
+                IF SinglePmtBankAccount.GET(SinglePmtBankAccount."Account Type"::Vendor,
+                                            VendLedgEntry."Entry No.",'','',0,
+                                            VendLedgEntry."Document Type",VendLedgEntry."Document No.") THEN BEGIN
+                  VendLedgEntry2.SETRANGE("Document Type",GenJnlLine2."Document Type");
+                  VendLedgEntry2.SETRANGE("Document No.",GenJnlLine2."Document No.");
+                  VendLedgEntry2.FINDLAST;
+                  SinglePmtBankAccount2 := SinglePmtBankAccount;
+                  SinglePmtBankAccount2."Entry No." := VendLedgEntry2."Entry No.";
+                  SinglePmtBankAccount2."Document No." := VendLedgEntry2."Document No.";
+                  SinglePmtBankAccount2.INSERT;
+                END;
+              InstallmentPlan.Posted := TRUE;
+              InstallmentPlan.MODIFY;
+            UNTIL InstallmentPlan.NEXT = 0;
+          END;
+        END;
+        VendLedgEntry.GET(Rec."Entry Entry No.");
+        VendLedgEntry."OPP Installment Show Control" := TRUE;
+        CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",VendLedgEntry);
+      END;
+    END;
+
+    PROCEDURE GetTemplateSales@5157802(VAR SalesHeader@5157802 : Record 36);
+    VAR
+      Cust@5157808 : Record 18;
+      InstallmentPlan@5157807 : Record 5483210;
+      InstallmentTemplateLines@5157806 : Record 5483209;
+      RateNumber@5157804 : Integer;
+      MaxRateNumbers@5157803 : Integer;
+      PaymentMethod2@5157805 : Record 289;
+      TotalAmount@5157809 : Decimal;
+      CalcedAmount@5157810 : Decimal;
+      NewAmount@5157811 : Decimal;
+    BEGIN
+      InstallmentSetup.GET;
+      IF Cust.GET(SalesHeader."Sell-to Customer No.") THEN BEGIN
+        IF SalesHeader."OPP Installment Template" = '' THEN
+          EXIT;
+        IF SalesHeader."Payment Method Code" <> '' THEN BEGIN
+          PaymentMethod2.GET(SalesHeader."Payment Method Code");
+          IF PaymentMethod2."Bal. Account No." <> '' THEN
+            ERROR(BalAccOnInstError,SalesHeader."Payment Method Code");
+        END;
+        IF SalesHeader."Bal. Account No." <> '' THEN
+          ERROR(BalAccOnHeadError,SalesHeader.TABLECAPTION);
+        InstallmentPlan.RESET;
+        InstallmentPlan.SETRANGE("Source Table",36);
+        CASE SalesHeader."Document Type" OF
+          SalesHeader."Document Type"::Quote: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Quote);
+          SalesHeader."Document Type"::Order: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Order);
+          SalesHeader."Document Type"::Invoice: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Invoice);
+          SalesHeader."Document Type"::"Credit Memo": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Credit Memo");
+          SalesHeader."Document Type"::"Blanket Order": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Blanket Order");
+          SalesHeader."Document Type"::"Return Order": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Return Order");
+        END;
+        InstallmentPlan.SETRANGE("Document No.",SalesHeader."No.");
+        InstallmentPlan.SETRANGE("Entry Entry No.",0);
+        IF InstallmentPlan.FINDSET THEN BEGIN
+          IF CONFIRM(AlreadyReleasedQst) THEN
+            InstallmentPlan.DELETEALL
+          ELSE
+            EXIT;
+        END;
+        InstallmentPlan.RESET;
+
+        SalesHeader.CALCFIELDS("Amount Including VAT");
+        IF SalesHeader."Document Type" IN [SalesHeader."Document Type"::"Credit Memo",SalesHeader."Document Type"::"Return Order"] THEN
+          TotalAmount := -SalesHeader."Amount Including VAT"
+        ELSE
+          TotalAmount := SalesHeader."Amount Including VAT";
+
+        InstallmentTemplateLines.SETRANGE("Installment Template",SalesHeader."OPP Installment Template");
+        InstallmentTemplateLines.SETRANGE("Installment Template Type",SalesHeader."OPP Installment Template Type");
+        IF InstallmentTemplateLines.FINDSET THEN BEGIN
+          MaxRateNumbers := InstallmentTemplateLines.COUNT;
+          RateNumber := 1;
+          REPEAT
+            InstallmentPlan.INIT;
+            InstallmentPlan."Source Table" := 36;
+            CASE SalesHeader."Document Type" OF
+              SalesHeader."Document Type"::Quote: InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::Quote;
+              SalesHeader."Document Type"::Order: InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::Order;
+              SalesHeader."Document Type"::Invoice: InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::Invoice;
+              SalesHeader."Document Type"::"Credit Memo": InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::"Credit Memo";
+              SalesHeader."Document Type"::"Blanket Order": InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::"Blanket Order";
+              SalesHeader."Document Type"::"Return Order": InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::"Return Order";
+            END;
+            InstallmentPlan."Document No." := SalesHeader."No.";
+            InstallmentPlan."Entry Entry No." := 0;
+
+            IF InstallmentTemplateLines."Payment Method Code" <> '' THEN
+              InstallmentPlan.VALIDATE("Payment Method Code",InstallmentTemplateLines."Payment Method Code")
+            ELSE
+              InstallmentPlan.VALIDATE("Payment Method Code",SalesHeader."Payment Method Code");
+            IF SalesHeader."Due Date" <> 0D THEN
+              InstallmentPlan.VALIDATE("Due Date",CALCDATE(InstallmentTemplateLines."Due Date Formula",SalesHeader."Due Date"));
+            InstallmentPlan.VALIDATE("Rate of Amount",InstallmentTemplateLines."Rate of Amount");
+            IF InstallmentTemplateLines."Installment Description" <> '' THEN BEGIN
+              InstallmentPlan.Description := COPYSTR(STRSUBSTNO(InstallmentTemplateLines."Installment Description",
+                                         FORMAT(RateNumber), // %1
+                                         FORMAT(MaxRateNumbers), // %2
+                                         InstallmentPlan."Document No.", // %3
+                                         SalesHeader."Posting Description") // %4
+                                         ,1,MAXSTRLEN(InstallmentPlan.Description));
+            END ELSE
+              InstallmentPlan.Description := SalesHeader."Posting Description";
+            InstallmentPlan.INSERT(TRUE);
+            RateNumber := RateNumber + 1;
+            CalcedAmount := CalcedAmount + InstallmentPlan.Amount;
+          UNTIL InstallmentTemplateLines.NEXT = 0;
+          IF CalcedAmount <> TotalAmount THEN BEGIN
+            IF InstallmentSetup."Automatic Split at Rest" THEN BEGIN
+              IF InstallmentSetup."Automatic Split Position" = InstallmentSetup."Automatic Split Position"::Last THEN BEGIN
+                NewAmount := InstallmentPlan.Amount + (TotalAmount - CalcedAmount);
+                InstallmentPlan.VALIDATE(Amount,NewAmount);
+                InstallmentPlan.MODIFY;
+              END ELSE BEGIN
+                InstallmentPlan.SETRANGE("Source Table",36);
+                InstallmentPlan.SETRANGE("Document No.",SalesHeader."No.");
+                InstallmentPlan.SETRANGE("Entry Entry No.",0);
+                CASE SalesHeader."Document Type" OF
+                  SalesHeader."Document Type"::Quote: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Quote);
+                  SalesHeader."Document Type"::Order: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Order);
+                  SalesHeader."Document Type"::Invoice: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Invoice);
+                  SalesHeader."Document Type"::"Credit Memo": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Credit Memo");
+                  SalesHeader."Document Type"::"Blanket Order": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Blanket Order");
+                  SalesHeader."Document Type"::"Return Order": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Return Order");
+                END;
+                InstallmentPlan.FINDFIRST;
+                NewAmount := InstallmentPlan.Amount + (TotalAmount - CalcedAmount);
+                InstallmentPlan.VALIDATE(Amount,NewAmount);
+                InstallmentPlan.MODIFY;
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetTemplatePurch@5157804(VAR PurchHeader@5157802 : Record 38);
+    VAR
+      Vend@5157808 : Record 23;
+      InstallmentPlan@5157807 : Record 5483210;
+      InstallmentTemplateLines@5157806 : Record 5483209;
+      RateNumber@5157804 : Integer;
+      MaxRateNumbers@5157803 : Integer;
+      PaymentMethod2@5157805 : Record 289;
+      TotalAmount@5157809 : Decimal;
+      CalcedAmount@5157810 : Decimal;
+      NewAmount@5157811 : Decimal;
+    BEGIN
+      InstallmentSetup.GET;
+      IF Vend.GET(PurchHeader."Pay-to Vendor No.") THEN BEGIN
+        IF PurchHeader."OPP Installment Template" = '' THEN
+          EXIT;
+        IF PurchHeader."Payment Method Code" <> '' THEN BEGIN
+          PaymentMethod2.GET(PurchHeader."Payment Method Code");
+          IF PaymentMethod2."Bal. Account No." <> '' THEN
+            ERROR(BalAccOnInstError,PurchHeader."Payment Method Code");
+        END;
+        IF PurchHeader."Bal. Account No." <> '' THEN
+          ERROR(BalAccOnHeadError,PurchHeader.TABLECAPTION);
+        InstallmentPlan.RESET;
+        InstallmentPlan.SETRANGE("Source Table",38);
+        CASE PurchHeader."Document Type" OF
+          PurchHeader."Document Type"::Quote: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Quote);
+          PurchHeader."Document Type"::Order: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Order);
+          PurchHeader."Document Type"::Invoice: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Invoice);
+          PurchHeader."Document Type"::"Credit Memo": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Credit Memo");
+          PurchHeader."Document Type"::"Blanket Order": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Blanket Order");
+          PurchHeader."Document Type"::"Return Order": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Return Order");
+        END;
+        InstallmentPlan.SETRANGE("Document No.",PurchHeader."No.");
+        InstallmentPlan.SETRANGE("Entry Entry No.",0);
+        IF InstallmentPlan.FINDSET THEN BEGIN
+          IF CONFIRM(AlreadyReleasedQst) THEN
+            InstallmentPlan.DELETEALL
+          ELSE
+            EXIT;
+        END;
+        InstallmentPlan.RESET;
+        PurchHeader.CALCFIELDS("Amount Including VAT");
+        IF PurchHeader."Document Type" IN [PurchHeader."Document Type"::"Credit Memo",PurchHeader."Document Type"::"Return Order"] THEN
+          TotalAmount := -PurchHeader."Amount Including VAT"
+        ELSE
+          TotalAmount := PurchHeader."Amount Including VAT";
+
+        InstallmentTemplateLines.SETRANGE("Installment Template",PurchHeader."OPP Installment Template");
+        InstallmentTemplateLines.SETRANGE("Installment Template Type",PurchHeader."OPP Installment Template Type");
+        IF InstallmentTemplateLines.FINDSET THEN BEGIN
+          MaxRateNumbers := InstallmentTemplateLines.COUNT;
+          RateNumber := 1;
+          REPEAT
+            InstallmentPlan.INIT;
+            InstallmentPlan."Source Table" := 38;
+            CASE PurchHeader."Document Type" OF
+              PurchHeader."Document Type"::Quote: InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::Quote;
+              PurchHeader."Document Type"::Order: InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::Order;
+              PurchHeader."Document Type"::Invoice: InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::Invoice;
+              PurchHeader."Document Type"::"Credit Memo": InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::"Credit Memo";
+              PurchHeader."Document Type"::"Blanket Order": InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::"Blanket Order";
+              PurchHeader."Document Type"::"Return Order": InstallmentPlan."Document Type" := InstallmentPlan."Document Type"::"Return Order";
+            END;
+            InstallmentPlan."Document No." := PurchHeader."No.";
+            InstallmentPlan."Entry Entry No." := 0;
+
+            IF InstallmentTemplateLines."Payment Method Code" <> '' THEN
+              InstallmentPlan.VALIDATE("Payment Method Code",InstallmentTemplateLines."Payment Method Code")
+            ELSE
+              InstallmentPlan.VALIDATE("Payment Method Code",PurchHeader."Payment Method Code");
+            IF PurchHeader."Due Date" <> 0D THEN
+              InstallmentPlan.VALIDATE("Due Date",CALCDATE(InstallmentTemplateLines."Due Date Formula",PurchHeader."Due Date"));
+            InstallmentPlan.VALIDATE("Rate of Amount",InstallmentTemplateLines."Rate of Amount");
+            IF InstallmentTemplateLines."Installment Description" <> '' THEN BEGIN
+              InstallmentPlan.Description := COPYSTR(STRSUBSTNO(InstallmentTemplateLines."Installment Description",
+                                         FORMAT(RateNumber), // %1
+                                         FORMAT(MaxRateNumbers), // %2
+                                         InstallmentPlan."Document No.", // %3
+                                         PurchHeader."Posting Description") // %4
+                                         ,1,MAXSTRLEN(InstallmentPlan.Description));
+            END ELSE
+              InstallmentPlan.Description := PurchHeader."Posting Description";
+            InstallmentPlan.INSERT(TRUE);
+            RateNumber := RateNumber + 1;
+            CalcedAmount := CalcedAmount + InstallmentPlan.Amount;
+          UNTIL InstallmentTemplateLines.NEXT = 0;
+          IF CalcedAmount <> TotalAmount THEN BEGIN
+            IF InstallmentSetup."Automatic Split Position" = InstallmentSetup."Automatic Split Position"::Last THEN BEGIN
+              NewAmount := InstallmentPlan.Amount + (TotalAmount - CalcedAmount);
+              InstallmentPlan.VALIDATE(Amount,NewAmount);
+              InstallmentPlan.MODIFY;
+            END ELSE BEGIN
+              InstallmentPlan.SETRANGE("Source Table",38);
+              InstallmentPlan.SETRANGE("Document No.",PurchHeader."No.");
+              InstallmentPlan.SETRANGE("Entry Entry No.",0);
+              CASE PurchHeader."Document Type" OF
+                PurchHeader."Document Type"::Quote: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Quote);
+                PurchHeader."Document Type"::Order: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Order);
+                PurchHeader."Document Type"::Invoice: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Invoice);
+                PurchHeader."Document Type"::"Credit Memo": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Credit Memo");
+                PurchHeader."Document Type"::"Blanket Order": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Blanket Order");
+                PurchHeader."Document Type"::"Return Order": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Return Order");
+              END;
+              InstallmentPlan.FINDFIRST;
+              NewAmount := InstallmentPlan.Amount + (TotalAmount - CalcedAmount);
+              InstallmentPlan.VALIDATE(Amount,NewAmount);
+              InstallmentPlan.MODIFY;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DeleteTemplateSales@5157803(VAR SalesHeader@5157802 : Record 36);
+    VAR
+      Cust@5157803 : Record 18;
+      InstallmentPlan@5157804 : Record 5483210;
+    BEGIN
+      InstallmentPlan.RESET;
+      IF Cust.GET(SalesHeader."Sell-to Customer No.") THEN BEGIN
+        InstallmentPlan.SETRANGE("Source Table",36);
+        CASE SalesHeader."Document Type" OF
+          SalesHeader."Document Type"::Quote: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Quote);
+          SalesHeader."Document Type"::Order: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Order);
+          SalesHeader."Document Type"::Invoice: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Invoice);
+          SalesHeader."Document Type"::"Credit Memo": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Credit Memo");
+          SalesHeader."Document Type"::"Blanket Order":
+            InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Blanket Order");
+          SalesHeader."Document Type"::"Return Order":
+            InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Return Order");
+        END;
+        InstallmentPlan.SETRANGE("Document No.",SalesHeader."No.");
+        InstallmentPlan.SETRANGE("Entry Entry No.",0);
+        InstallmentPlan.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE DeleteTemplatePurch@5157805(VAR PurchHeader@5157802 : Record 38);
+    VAR
+      Vend@5157803 : Record 23;
+      InstallmentPlan@5157804 : Record 5483210;
+    BEGIN
+      InstallmentPlan.RESET;
+      IF Vend.GET(PurchHeader."Pay-to Vendor No.") THEN BEGIN
+        InstallmentPlan.SETRANGE("Source Table",38);
+        CASE PurchHeader."Document Type" OF
+          PurchHeader."Document Type"::Quote: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Quote);
+          PurchHeader."Document Type"::Order: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Order);
+          PurchHeader."Document Type"::Invoice: InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::Invoice);
+          PurchHeader."Document Type"::"Credit Memo": InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Credit Memo");
+          PurchHeader."Document Type"::"Blanket Order":
+            InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Blanket Order");
+          PurchHeader."Document Type"::"Return Order":
+            InstallmentPlan.SETRANGE("Document Type",InstallmentPlan."Document Type"::"Return Order");
+        END;
+        InstallmentPlan.SETRANGE("Document No.",PurchHeader."No.");
+        InstallmentPlan.SETRANGE("Entry Entry No.",0);
+        InstallmentPlan.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE CalculateTemplateSalesTemp@5157806(SalesHeader@5157802 : Record 36);
+    VAR
+      Cust@5157803 : Record 18;
+      InstallmentTemplateLines@5157805 : Record 5483209;
+      PrecalcInstallmentPlan@5157804 : Record 5483211;
+      PrecalcInstallmentPlanPage@5157806 : Page 5483212;
+      RateNumber@5157808 : Integer;
+      MaxRateNumbers@5157807 : Integer;
+    BEGIN
+      IF SalesHeader."Payment Method Code" <> '' THEN
+        PaymentMethod.GET(SalesHeader."Payment Method Code");
+      IF (SalesHeader."OPP Installment Template" <> '') AND (PaymentMethod."Bal. Account No." <> '') THEN
+        ERROR(BalAccOnInstError,SalesHeader."Payment Method Code");
+
+      PrecalcInstallmentPlan.RESET;
+      PrecalcInstallmentPlan.SETRANGE("Source Table",36);
+      PrecalcInstallmentPlan.SETRANGE("Document Type",SalesHeader."Document Type");
+      PrecalcInstallmentPlan.SETRANGE("Document No.",SalesHeader."No.");
+      PrecalcInstallmentPlan.DELETEALL;
+
+      IF Cust.GET(SalesHeader."Bill-to Customer No.") THEN BEGIN
+        IF SalesHeader."OPP Installment Template" = '' THEN
+          EXIT;
+
+        InstallmentTemplateLines.SETRANGE("Installment Template",SalesHeader."OPP Installment Template");
+        InstallmentTemplateLines.SETRANGE("Installment Template Type",SalesHeader."OPP Installment Template Type");
+        IF InstallmentTemplateLines.FINDSET THEN BEGIN
+          MaxRateNumbers := InstallmentTemplateLines.COUNT;
+          RateNumber := 1;
+          REPEAT
+            PrecalcInstallmentPlan.INIT;
+            PrecalcInstallmentPlan."Source Table" := 36;
+            CASE SalesHeader."Document Type" OF
+              SalesHeader."Document Type"::Quote: PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::Quote;
+              SalesHeader."Document Type"::Order: PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::Order;
+              SalesHeader."Document Type"::Invoice: PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::Invoice;
+              SalesHeader."Document Type"::"Credit Memo": PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::"Credit Memo";
+              SalesHeader."Document Type"::"Blanket Order":
+                PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::"Blanket Order";
+              SalesHeader."Document Type"::"Return Order":
+                PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::"Return Order";
+            END;
+            PrecalcInstallmentPlan."Document No." := SalesHeader."No.";
+            PrecalcInstallmentPlan."Entry No." := InstallmentTemplateLines."Entry No.";
+
+            IF InstallmentTemplateLines."Payment Method Code" <> '' THEN
+              PrecalcInstallmentPlan.VALIDATE("Payment Method Code",InstallmentTemplateLines."Payment Method Code")
+            ELSE
+             PrecalcInstallmentPlan.VALIDATE("Payment Method Code",SalesHeader."Payment Method Code");
+            IF SalesHeader."Due Date" <> 0D THEN
+              PrecalcInstallmentPlan.VALIDATE("Due Date",CALCDATE(InstallmentTemplateLines."Due Date Formula",SalesHeader."Due Date"));
+            PrecalcInstallmentPlan.VALIDATE("Rate of Amount",InstallmentTemplateLines."Rate of Amount");
+            IF InstallmentTemplateLines."Installment Description" <> '' THEN BEGIN
+              PrecalcInstallmentPlan.Description := COPYSTR(STRSUBSTNO(InstallmentTemplateLines."Installment Description",
+                                         FORMAT(RateNumber), // %1
+                                         FORMAT(MaxRateNumbers), // %2
+                                         PrecalcInstallmentPlan."Document No.", // %3
+                                         SalesHeader."Posting Description") // %4
+                                         ,1,MAXSTRLEN(PrecalcInstallmentPlan.Description));
+            END ELSE
+              PrecalcInstallmentPlan.Description := SalesHeader."Posting Description";
+            PrecalcInstallmentPlan.INSERT(TRUE);
+            RateNumber := RateNumber + 1;
+          UNTIL InstallmentTemplateLines.NEXT = 0;
+        END;
+      END;
+
+      PrecalcInstallmentPlan.RESET;
+      PrecalcInstallmentPlan.SETRANGE("Source Table",36);
+      PrecalcInstallmentPlan.SETRANGE("Document Type",SalesHeader."Document Type");
+      PrecalcInstallmentPlan.SETRANGE("Document No.",SalesHeader."No.");
+      COMMIT;
+      PrecalcInstallmentPlanPage.SETTABLEVIEW(PrecalcInstallmentPlan);
+      PrecalcInstallmentPlanPage.SETRECORD(PrecalcInstallmentPlan);
+      PrecalcInstallmentPlanPage.RUNMODAL;
+      CLEAR(PrecalcInstallmentPlanPage);
+      PrecalcInstallmentPlan.DELETEALL;
+    END;
+
+    PROCEDURE CalculateTemplatePurchTemp@5157807(PurchHeader@5157802 : Record 38);
+    VAR
+      Vend@5157803 : Record 23;
+      InstallmentTemplateLines@5157805 : Record 5483209;
+      PrecalcInstallmentPlan@5157804 : Record 5483211;
+      PrecalcInstallmentPlanPage@5157806 : Page 5483212;
+      RateNumber@5157808 : Integer;
+      MaxRateNumbers@5157807 : Integer;
+    BEGIN
+      IF PurchHeader."Payment Method Code" <> '' THEN
+        PaymentMethod.GET(PurchHeader."Payment Method Code");
+      IF (PurchHeader."OPP Installment Template" <> '') AND (PaymentMethod."Bal. Account No." <> '') THEN
+        ERROR(BalAccOnInstError,PurchHeader."Payment Method Code");
+      IF PurchHeader.Status = PurchHeader.Status::Released THEN
+        ERROR(Text50002,PurchHeader."No.");
+
+      PrecalcInstallmentPlan.RESET;
+      PrecalcInstallmentPlan.SETRANGE("Source Table",38);
+      PrecalcInstallmentPlan.SETRANGE("Document Type",PurchHeader."Document Type");
+      PrecalcInstallmentPlan.SETRANGE("Document No.",PurchHeader."No.");
+      PrecalcInstallmentPlan.DELETEALL;
+
+      IF Vend.GET(PurchHeader."Pay-to Vendor No.") THEN BEGIN
+        IF PurchHeader."OPP Installment Template" = '' THEN
+          EXIT;
+
+        InstallmentTemplateLines.SETRANGE("Installment Template",PurchHeader."OPP Installment Template");
+        InstallmentTemplateLines.SETRANGE("Installment Template Type",PurchHeader."OPP Installment Template Type");
+        IF InstallmentTemplateLines.FINDSET THEN BEGIN
+          MaxRateNumbers := InstallmentTemplateLines.COUNT;
+          RateNumber := 1;
+          REPEAT
+            PrecalcInstallmentPlan.INIT;
+            PrecalcInstallmentPlan."Source Table" := 38;
+            CASE PurchHeader."Document Type" OF
+              PurchHeader."Document Type"::Quote: PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::Quote;
+              PurchHeader."Document Type"::Order: PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::Order;
+              PurchHeader."Document Type"::Invoice: PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::Invoice;
+              PurchHeader."Document Type"::"Credit Memo": PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::"Credit Memo";
+              PurchHeader."Document Type"::"Blanket Order":
+                PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::"Blanket Order";
+              PurchHeader."Document Type"::"Return Order":
+                PrecalcInstallmentPlan."Document Type" := PrecalcInstallmentPlan."Document Type"::"Return Order";
+            END;
+            PrecalcInstallmentPlan."Document No." := PurchHeader."No.";
+            PrecalcInstallmentPlan."Entry No." := InstallmentTemplateLines."Entry No.";
+            IF InstallmentTemplateLines."Payment Method Code" <> '' THEN
+              PrecalcInstallmentPlan.VALIDATE("Payment Method Code",InstallmentTemplateLines."Payment Method Code")
+            ELSE
+              PrecalcInstallmentPlan.VALIDATE("Payment Method Code",PurchHeader."Payment Method Code");
+            IF PurchHeader."Due Date" <> 0D THEN
+              PrecalcInstallmentPlan.VALIDATE("Due Date",CALCDATE(InstallmentTemplateLines."Due Date Formula",PurchHeader."Due Date"));
+            PrecalcInstallmentPlan.VALIDATE("Rate of Amount",InstallmentTemplateLines."Rate of Amount");
+            IF InstallmentTemplateLines."Installment Description" <> '' THEN BEGIN
+              PrecalcInstallmentPlan.Description := COPYSTR(STRSUBSTNO(InstallmentTemplateLines."Installment Description",
+                                         FORMAT(RateNumber), // %1
+                                         FORMAT(MaxRateNumbers), // %2
+                                         PrecalcInstallmentPlan."Document No.", // %3
+                                         PurchHeader."Posting Description")  // %4
+                                         ,1,MAXSTRLEN(PrecalcInstallmentPlan.Description));
+            END ELSE
+              PrecalcInstallmentPlan.Description := PurchHeader."Posting Description";
+            PrecalcInstallmentPlan.INSERT(TRUE);
+            RateNumber := RateNumber + 1;
+          UNTIL InstallmentTemplateLines.NEXT = 0;
+        END;
+      END;
+
+      PrecalcInstallmentPlan.RESET;
+      PrecalcInstallmentPlan.SETRANGE("Source Table",38);
+      PrecalcInstallmentPlan.SETRANGE("Document Type",PurchHeader."Document Type");
+      PrecalcInstallmentPlan.SETRANGE("Document No.",PurchHeader."No.");
+      COMMIT;
+      PrecalcInstallmentPlanPage.SETTABLEVIEW(PrecalcInstallmentPlan);
+      PrecalcInstallmentPlanPage.SETRECORD(PrecalcInstallmentPlan);
+      PrecalcInstallmentPlanPage.RUNMODAL;
+      CLEAR(PrecalcInstallmentPlanPage);
+
+      PrecalcInstallmentPlan.DELETEALL;
+    END;
+
+    PROCEDURE CheckUnapplyCustomer@5157821(CustLedgerEntry@5157802 : Record 21);
+    VAR
+      DtldCustLedgEntry@5157807 : Record 379;
+      DtldCustLedgEntry2@5157806 : Record 379;
+      DtldCVLedgEntryTemp@5157803 : TEMPORARY Record 383;
+      DocNo@5157805 : Code[20];
+      PostingDate@5157804 : Date;
+      ApplicationEntryNo@5157811 : Integer;
+      Text006@5157815 : TextConst 'DEU=%1 Nr. %2 verfügt über keinen Ausgleichsposten.;ENU=%1 No. %2 does not have an application entry.';
+      Text010@5157808 : TextConst 'DEU=Es kann kein Ausgleich aufgehoben werden.;ENU=There is nothing to unapply.';
+      CustEntryEdit@5157809 : Codeunit 103;
+    BEGIN
+      IF NOT CONFIRM(ReverseINSQst) THEN
+        EXIT;
+
+      // check entry before call of page
+      CustLedgerEntry.TESTFIELD(Reversed,FALSE);
+
+      ApplicationEntryNo := FindLastCustApplEntry(CustLedgerEntry."Entry No.");
+
+      IF ApplicationEntryNo = 0 THEN
+        ERROR(Text006,CustLedgerEntry.TABLECAPTION,CustLedgerEntry."Entry No.");
+
+      DtldCustLedgEntry.GET(ApplicationEntryNo);
+      DtldCustLedgEntry.TESTFIELD("Entry Type",DtldCustLedgEntry."Entry Type"::Application);
+      DtldCustLedgEntry.TESTFIELD(Unapplied,FALSE);
+
+      DtldCustLedgEntry2.GET(DtldCustLedgEntry."Entry No.");
+      PostingDate := DtldCustLedgEntry2."Posting Date";
+      DocNo := DtldCustLedgEntry2."Document No.";
+
+      DtldCustLedgEntry.SETCURRENTKEY("Transaction No.","Customer No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Transaction No.",DtldCustLedgEntry2."Transaction No.");
+      DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
+      DtldCVLedgEntryTemp.DELETEALL;
+      IF DtldCustLedgEntry.FINDSET THEN
+        REPEAT
+          IF (DtldCustLedgEntry."Entry Type" <> DtldCustLedgEntry."Entry Type"::"Initial Entry") AND
+             NOT DtldCustLedgEntry.Unapplied
+          THEN BEGIN
+            DtldCVLedgEntryTemp."Entry No." := DtldCustLedgEntry."Entry No.";
+            DtldCVLedgEntryTemp.TRANSFERFIELDS(DtldCustLedgEntry);
+            DtldCVLedgEntryTemp.INSERT;
+          END;
+        UNTIL DtldCustLedgEntry.NEXT = 0;
+      IF NOT DtldCVLedgEntryTemp.FINDFIRST THEN
+        ERROR(Text010);
+      // unapply entry
+      UnapplyCustEntry(DtldCustLedgEntry2,DocNo,PostingDate);
+
+      CustLedgerEntry."OPP Installment Show Control" := FALSE;
+      CustEntryEdit.RUN(CustLedgerEntry);
+
+      MESSAGE(INSReversedMsg);
+    END;
+
+    PROCEDURE CheckUnapplyVendor@5157817(VendLedgerEntry@5157802 : Record 25);
+    VAR
+      Text006@5157815 : TextConst 'DEU=%1 Nr. %2 verfügt über keinen Ausgleichsposten.;ENU=%1 No. %2 does not have an application entry.';
+      DtldVendLedgEntry@5157803 : Record 380;
+      DtldVendLedgEntry2@5157809 : Record 380;
+      DtldCVLedgEntryTemp@5157804 : TEMPORARY Record 383;
+      DocNo@5157808 : Code[20];
+      PostingDate@5157807 : Date;
+      ApplicationEntryNo@5157805 : Integer;
+      Text010@5157806 : TextConst 'DEU=Es kann kein Ausgleich aufgehoben werden.;ENU=There is nothing to unapply.';
+      VendEntryEdit@5157810 : Codeunit 113;
+    BEGIN
+      IF NOT CONFIRM(ReverseINSQst) THEN
+        EXIT;
+
+      // Check Entry first
+      VendLedgerEntry.TESTFIELD(Reversed,FALSE);
+
+      ApplicationEntryNo := FindLastVendApplEntry(VendLedgerEntry."Entry No.");
+
+      IF ApplicationEntryNo = 0 THEN
+        ERROR(Text006,VendLedgerEntry.TABLECAPTION,VendLedgerEntry."Entry No.");
+
+      DtldVendLedgEntry.GET(ApplicationEntryNo);
+      DtldVendLedgEntry.TESTFIELD("Entry Type",DtldVendLedgEntry."Entry Type"::Application);
+      DtldVendLedgEntry.TESTFIELD(Unapplied,FALSE);
+
+      DtldVendLedgEntry2.GET(DtldVendLedgEntry."Entry No.");
+      PostingDate := DtldVendLedgEntry2."Posting Date";
+      DocNo := DtldVendLedgEntry2."Document No.";
+
+      DtldVendLedgEntry.SETCURRENTKEY("Transaction No.","Vendor No.","Entry Type");
+      DtldVendLedgEntry.SETRANGE("Transaction No.",DtldVendLedgEntry2."Transaction No.");
+      DtldVendLedgEntry.SETRANGE("Vendor No.",DtldVendLedgEntry2."Vendor No.");
+      DtldCVLedgEntryTemp.DELETEALL;
+      IF DtldVendLedgEntry.FINDSET THEN
+      REPEAT
+        IF (DtldVendLedgEntry."Entry Type" <> DtldVendLedgEntry."Entry Type"::"Initial Entry") AND
+            NOT DtldVendLedgEntry.Unapplied
+        THEN BEGIN
+          DtldCVLedgEntryTemp."Entry No." := DtldVendLedgEntry."Entry No.";
+          DtldCVLedgEntryTemp.TRANSFERFIELDS(DtldVendLedgEntry);
+
+          DtldCVLedgEntryTemp.INSERT;
+        END;
+      UNTIL DtldVendLedgEntry.NEXT = 0;
+      IF NOT DtldCVLedgEntryTemp.FINDFIRST THEN
+        ERROR(Text010);
+
+      // unapply entry
+      UnapplyVendEntry(DtldVendLedgEntry2,DocNo,PostingDate);
+
+      VendLedgerEntry."OPP Installment Show Control" := FALSE;
+      VendEntryEdit.RUN(VendLedgerEntry);
+
+      MESSAGE(INSReversedMsg);
+    END;
+
+    PROCEDURE UnapplyCustEntry@5157808(DtldCustLedgEntry2@5157804 : Record 379;VAR DocNo@5157803 : Code[20];VAR PostingDate@5157802 : Date);
+    VAR
+      GLEntry@5157816 : Record 17;
+      CustLedgEntry@5157815 : Record 21;
+      CustLedgEntry2@5157808 : Record 21;
+      NewApplicatonEntry@5157806 : Record 21;
+      SourceCodeSetup@5157814 : Record 242;
+      DtldCustLedgEntry@5157809 : Record 379;
+      GenJnlLine@5157813 : Record 81;
+      DateComprReg@5157810 : Record 87;
+      Text003@5157817 : TextConst 'DEU=Das eingegebene %1 darf nicht vor dem %2 im %3 liegen.;ENU=The %1 entered must not be before the %2 on the %3.';
+      Text012@5157819 : TextConst 'DEU=Bevor Sie den Ausgleich für diesen Posten aufheben können, müssen Sie den Ausgleich für alle Ausgleichsposten in %1 Nr. %2 aufheben, die nach diesem Posten gebucht wurden.;ENU=Before you can unapply this entry, you must first unapply all application entries in %1 No. %2 that were posted after this entry.';
+      Text015@5157820 : TextConst 'DEU=Das aktuellste %3 muss ein Ausgleich in %1 Nr. %2 sein.;ENU=The latest %3 must be an application in %1 No. %2.';
+      InstallmentPlan@5157821 : Record 5483210;
+      GenJnlPostLine@5157807 : Codeunit 12;
+      LastTransactionNo@5157805 : Integer;
+      MaxPostingDate@5157811 : Date;
+    BEGIN
+      MaxPostingDate := 0D;
+      GLEntry.LOCKTABLE;
+      DtldCustLedgEntry.LOCKTABLE;
+      CustLedgEntry.LOCKTABLE;
+      CustLedgEntry.GET(DtldCustLedgEntry2."Cust. Ledger Entry No.");
+      CheckPostingDate(PostingDate,MaxPostingDate);
+
+      // correct Installment plan
+      InstallmentPlan.RESET;
+      InstallmentPlan.SETRANGE("Source Table",21);
+      InstallmentPlan.SETRANGE("Document Type",CustLedgEntry."Document Type");
+      InstallmentPlan.SETFILTER("Document No.",STRSUBSTNO('*%1*',CustLedgEntry."Document No."));
+      InstallmentPlan.SETRANGE("Entry Entry No.",CustLedgEntry."Entry No.");
+      InstallmentPlan.SETRANGE(Posted,TRUE);
+      InstallmentPlan.MODIFYALL(Reversed,TRUE);
+
+      // checks in page
+      IF PostingDate < DtldCustLedgEntry2."Posting Date" THEN
+        ERROR(Text003,
+          DtldCustLedgEntry2.FIELDCAPTION("Posting Date"),
+          DtldCustLedgEntry2.FIELDCAPTION("Posting Date"),
+          DtldCustLedgEntry2.TABLECAPTION);
+      DtldCustLedgEntry.SETCURRENTKEY("Transaction No.","Customer No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Transaction No.",DtldCustLedgEntry2."Transaction No.");
+      DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
+      IF DtldCustLedgEntry.FINDSET THEN
+        REPEAT
+          IF (DtldCustLedgEntry."Entry Type" <> DtldCustLedgEntry."Entry Type"::"Initial Entry") AND
+             NOT DtldCustLedgEntry.Unapplied
+          THEN BEGIN
+            CustLedgEntry2.GET(DtldCustLedgEntry."Cust. Ledger Entry No.");
+            CustLedgEntry2.TESTFIELD(Reversed,FALSE);
+            IF DtldCustLedgEntry."Entry Type" = DtldCustLedgEntry."Entry Type"::Application THEN BEGIN
+              LastTransactionNo :=
+                FindLastCustApplTransactionEntry(DtldCustLedgEntry."Cust. Ledger Entry No.");
+              IF (LastTransactionNo <> 0) AND (LastTransactionNo <> DtldCustLedgEntry."Transaction No.") THEN
+                ERROR(Text012,CustLedgEntry.TABLECAPTION,DtldCustLedgEntry."Cust. Ledger Entry No.");
+            END;
+            LastTransactionNo := FindLastCustTransactionNo(DtldCustLedgEntry."Cust. Ledger Entry No.");
+            IF (LastTransactionNo <> 0) AND (LastTransactionNo <> DtldCustLedgEntry."Transaction No.") THEN
+              ERROR(
+                Text015,
+                CustLedgEntry.TABLECAPTION,
+                DtldCustLedgEntry."Cust. Ledger Entry No.",
+                CustLedgEntry.FIELDCAPTION("Transaction No."));
+          END;
+        UNTIL DtldCustLedgEntry.NEXT = 0;
+
+      DateComprReg.CheckMaxDateCompressed(MaxPostingDate,0);
+
+      // this transaction has to be closed
+      NewApplicatonEntry.GET(CustLedgEntry."Closed by Entry No.");
+
+      // posting
+      WITH DtldCustLedgEntry2 DO BEGIN
+        SourceCodeSetup.GET;
+        CustLedgEntry.GET("Cust. Ledger Entry No.");
+        GenJnlLine."Document No." := DocNo;
+        GenJnlLine."Posting Date" := PostingDate;
+        GenJnlLine."Account Type" := GenJnlLine."Account Type"::Customer;
+        GenJnlLine."Account No." := "Customer No.";
+        GenJnlLine.Correction := TRUE;
+        GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+        GenJnlLine.Description := CustLedgEntry.Description;
+        GenJnlLine."Dimension Set ID" := CustLedgEntry."Dimension Set ID";
+        GenJnlLine."Shortcut Dimension 1 Code" := CustLedgEntry."Global Dimension 1 Code";
+        GenJnlLine."Shortcut Dimension 2 Code" := CustLedgEntry."Global Dimension 2 Code";
+        GenJnlLine."Posting Group" := CustLedgEntry."Customer Posting Group";
+        GenJnlLine."Source Type" := GenJnlLine."Source Type"::Customer;
+        GenJnlLine."Source No." := "Customer No.";
+        GenJnlLine."Source Code" := SourceCodeSetup."Unapplied Sales Entry Appln.";
+        GenJnlLine."Source Currency Code" := "Currency Code";
+        GenJnlLine."System-Created Entry" := TRUE;
+        GenJnlPostLine.UnapplyCustLedgEntry(GenJnlLine,DtldCustLedgEntry2);
+        DocNo := '';
+        PostingDate := 0D;
+      END;
+
+      ApplyInstallmentEntryCustomer(CustLedgEntry,NewApplicatonEntry);
+    END;
+
+    PROCEDURE UnapplyVendEntry@5157819(DtldVendLedgEntry2@5157804 : Record 380;VAR DocNo@5157803 : Code[20];VAR PostingDate@5157802 : Date);
+    VAR
+      GLEntry@5157816 : Record 17;
+      VendLedgEntry@5157815 : Record 25;
+      VendLedgEntry2@5157808 : Record 25;
+      NewApplicatonEntry@5157805 : Record 25;
+      SourceCodeSetup@5157814 : Record 242;
+      DtldVendLedgEntry@5157806 : Record 380;
+      GenJnlLine@5157813 : Record 81;
+      DateComprReg@5157810 : Record 87;
+      InstallmentPlan@5157812 : Record 5483210;
+      GenJnlPostLine@5157811 : Codeunit 12;
+      LastTransactionNo@5157807 : Integer;
+      Text003@5157817 : TextConst 'DEU=Das eingegebene %1 darf nicht vor dem %2 im %3 liegen.;ENU=The %1 entered must not be before the %2 on the %3.';
+      Text012@5157819 : TextConst 'DEU=Bevor Sie den Ausgleich für diesen Posten aufheben können, müssen Sie den Ausgleich für alle Ausgleichsposten in %1 Nr. %2 aufheben, die nach diesem Posten gebucht wurden.;ENU=Before you can unapply this entry, you must first unapply all application entries in %1 No. %2 that were posted after this entry.';
+      Text015@5157820 : TextConst 'DEU=Das aktuellste %3 muss ein Ausgleich in %1 Nr. %2 sein.;ENU=The latest %3 must be an application in %1 No. %2.';
+      MaxPostingDate@5157809 : Date;
+    BEGIN
+      // confirmation in page
+      MaxPostingDate := 0D;
+      GLEntry.LOCKTABLE;
+      DtldVendLedgEntry.LOCKTABLE;
+      VendLedgEntry.LOCKTABLE;
+      VendLedgEntry.GET(DtldVendLedgEntry2."Vendor Ledger Entry No.");
+      CheckPostingDate(PostingDate,MaxPostingDate);
+
+      // correct Installment plan
+      InstallmentPlan.RESET;
+      InstallmentPlan.SETRANGE("Source Table",25);
+      InstallmentPlan.SETRANGE("Document Type",VendLedgEntry."Document Type");
+      InstallmentPlan.SETFILTER("Document No.",STRSUBSTNO('*%1*',VendLedgEntry."Document No."));
+      InstallmentPlan.SETRANGE("Entry Entry No.",VendLedgEntry."Entry No.");
+      InstallmentPlan.SETRANGE(Posted,TRUE);
+      InstallmentPlan.MODIFYALL(Reversed,TRUE);
+
+      // check in page
+      IF PostingDate < DtldVendLedgEntry2."Posting Date" THEN
+        ERROR(Text003,
+          DtldVendLedgEntry2.FIELDCAPTION("Posting Date"),
+          DtldVendLedgEntry2.FIELDCAPTION("Posting Date"),
+          DtldVendLedgEntry2.TABLECAPTION);
+      DtldVendLedgEntry.SETCURRENTKEY("Transaction No.","Vendor No.","Entry Type");
+      DtldVendLedgEntry.SETRANGE("Transaction No.",DtldVendLedgEntry2."Transaction No.");
+      DtldVendLedgEntry.SETRANGE("Vendor No.",DtldVendLedgEntry2."Vendor No.");
+      IF DtldVendLedgEntry.FINDSET THEN
+        REPEAT
+          IF (DtldVendLedgEntry."Entry Type" <> DtldVendLedgEntry."Entry Type"::"Initial Entry") AND
+             NOT DtldVendLedgEntry.Unapplied
+          THEN BEGIN
+            VendLedgEntry2.GET(DtldVendLedgEntry."Vendor Ledger Entry No.");
+            VendLedgEntry2.TESTFIELD(Reversed,FALSE);
+            IF DtldVendLedgEntry."Entry Type" = DtldVendLedgEntry."Entry Type"::Application THEN BEGIN
+              LastTransactionNo :=
+                FindLastVendApplTransactionEntry(DtldVendLedgEntry."Vendor Ledger Entry No.");
+              IF (LastTransactionNo <> 0) AND (LastTransactionNo <> DtldVendLedgEntry."Transaction No.") THEN
+                ERROR(Text012,VendLedgEntry.TABLECAPTION,DtldVendLedgEntry."Vendor Ledger Entry No.");
+            END;
+            LastTransactionNo := FindLastVendTransactionNo(DtldVendLedgEntry."Vendor Ledger Entry No.");
+            IF (LastTransactionNo <> 0) AND (LastTransactionNo <> DtldVendLedgEntry."Transaction No.") THEN
+              ERROR(
+                Text015,
+                VendLedgEntry.TABLECAPTION,
+                DtldVendLedgEntry."Vendor Ledger Entry No.",
+                VendLedgEntry.FIELDCAPTION("Transaction No."));
+          END;
+        UNTIL DtldVendLedgEntry.NEXT = 0;
+
+      DateComprReg.CheckMaxDateCompressed(MaxPostingDate,0);
+
+      // this transaction has to be closed
+      NewApplicatonEntry.GET(VendLedgEntry."Closed by Entry No.");
+
+      // posting
+      WITH DtldVendLedgEntry2 DO BEGIN
+        SourceCodeSetup.GET;
+        VendLedgEntry.GET("Vendor Ledger Entry No.");
+        GenJnlLine."Document No." := DocNo;
+        GenJnlLine."Posting Date" := PostingDate;
+        GenJnlLine."Account Type" := GenJnlLine."Account Type"::Vendor;
+        GenJnlLine."Account No." := "Vendor No.";
+        GenJnlLine.Correction := TRUE;
+        GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+        GenJnlLine.Description := VendLedgEntry.Description;
+        GenJnlLine."Dimension Set ID" := VendLedgEntry."Dimension Set ID";
+        GenJnlLine."Shortcut Dimension 1 Code" := VendLedgEntry."Global Dimension 1 Code";
+        GenJnlLine."Shortcut Dimension 2 Code" := VendLedgEntry."Global Dimension 2 Code";
+        GenJnlLine."Posting Group" := VendLedgEntry."Vendor Posting Group";
+        GenJnlLine."Source Type" := GenJnlLine."Source Type"::Vendor;
+        GenJnlLine."Source No." := "Vendor No.";
+        GenJnlLine."Source Code" := SourceCodeSetup."Unapplied Sales Entry Appln.";
+        GenJnlLine."Source Currency Code" := "Currency Code";
+        GenJnlLine."System-Created Entry" := TRUE;
+        GenJnlPostLine.UnapplyVendLedgEntry(GenJnlLine,DtldVendLedgEntry2);
+        DocNo := '';
+        PostingDate := 0D;
+      END;
+
+      ApplyInstallmentEntryVendor(VendLedgEntry,NewApplicatonEntry);
+    END;
+
+    PROCEDURE ApplyInstallmentEntryCustomer@5157809(CustLedgEntry@5157809 : Record 21;NewApplicatonEntry@5157806 : Record 21);
+    VAR
+      GenJnlPostLine@5157818 : Codeunit 12;
+      ApplyEntries@5157803 : Record 21;
+      CustEntryEdit@5157805 : Codeunit 103;
+      GenJnlLine@5157807 : Record 81;
+      SourceCodeSetup@5157802 : Record 242;
+      GLRegister@5157804 : Record 45;
+    BEGIN
+      SourceCodeSetup.GET;
+      Get_INSSetup;
+
+        GLRegister.SETFILTER("From Entry No.",'<=%1',NewApplicatonEntry."Entry No.");
+        IF GLRegister.FINDLAST THEN BEGIN
+          ApplyEntries.SETCURRENTKEY("Entry No.");
+          ApplyEntries.FILTERGROUP(2);
+          ApplyEntries.SETRANGE("Entry No.",GLRegister."From Entry No.",GLRegister."To Entry No.");
+          ApplyEntries.FILTERGROUP(0);
+        END;
+      ApplyEntries.SETRANGE("Customer No.",NewApplicatonEntry."Customer No.");
+      ApplyEntries.SETRANGE("Posting Date",NewApplicatonEntry."Posting Date");
+
+      ApplyEntries.SETFILTER("Entry No.",STRSUBSTNO('<>%1',CustLedgEntry."Entry No."));
+      ApplyEntries.SETFILTER("Document No.",STRSUBSTNO('*%1*',CustLedgEntry."Document No."));
+      // mark entries for application
+      IF ApplyEntries.FINDSET THEN BEGIN
+        REPEAT
+          ApplyEntries.CALCFIELDS(Amount,ApplyEntries."Remaining Amount");
+          IF ApplyEntries.Amount <> ApplyEntries."Remaining Amount" THEN
+            ERROR(RemAmtErr);
+          ApplyEntries."Applies-to ID" := NewApplicatonEntry."Document No.";
+          ApplyEntries."Amount to Apply" := ApplyEntries."Remaining Amount";
+          ApplyEntries."OPP Installment Show Control" := FALSE;
+          ApplyEntries."OPP Installment Reversal" := TRUE;
+          CustEntryEdit.RUN(ApplyEntries);
+        UNTIL ApplyEntries.NEXT = 0;
+
+        ApplyEntries.FINDFIRST;
+        GenJnlLine."Posting Date" := NewApplicatonEntry."Posting Date";
+        GenJnlLine."Document Date" := GenJnlLine."Posting Date";
+        GenJnlLine."Account Type" := GenJnlLine."Account Type"::Customer;
+        GenJnlLine."Account No." := NewApplicatonEntry."Customer No.";
+        GenJnlLine."Document No." := NewApplicatonEntry."Document No.";
+        GenJnlLine."Document Type" := NewApplicatonEntry."Document Type";
+        GenJnlLine.Description := NewApplicatonEntry.Description;
+        GenJnlLine."Dimension Set ID" := NewApplicatonEntry."Dimension Set ID";
+        GenJnlLine."Shortcut Dimension 1 Code" := NewApplicatonEntry."Global Dimension 1 Code";
+        GenJnlLine."Shortcut Dimension 2 Code" := NewApplicatonEntry."Global Dimension 2 Code";
+        GenJnlLine."Posting Group" := NewApplicatonEntry."Customer Posting Group";
+        GenJnlLine."Source Type" := GenJnlLine."Source Type"::Customer;
+        GenJnlLine."Source No." := NewApplicatonEntry."Customer No.";
+        GenJnlLine."Source Code" := SourceCodeSetup."Sales Entry Application";
+        GenJnlLine."System-Created Entry" := TRUE;
+        GenJnlLine."Applies-to ID" := NewApplicatonEntry."Document No.";
+        // Post new Application
+        GenJnlPostLine.CustPostApplyCustLedgEntry(GenJnlLine,ApplyEntries);
+      END;
+    END;
+
+    PROCEDURE ApplyInstallmentEntryVendor@5157820(VendLedgerEntry@5157809 : Record 25;NewApplicatonEntry@5157806 : Record 25);
+    VAR
+      GenJnlPostLine@5157818 : Codeunit 12;
+      ApplyEntries@5157803 : Record 25;
+      VendEntryEdit@5157805 : Codeunit 113;
+      GenJnlLine@5157807 : Record 81;
+      GLRegister@5157804 : Record 45;
+      SourceCodeSetup@5157802 : Record 242;
+    BEGIN
+      SourceCodeSetup.GET;
+      Get_INSSetup;
+        GLRegister.SETFILTER("From Entry No.",'<=%1',NewApplicatonEntry."Entry No.");
+        IF GLRegister.FINDLAST THEN BEGIN
+          ApplyEntries.FILTERGROUP(2);
+          ApplyEntries.SETRANGE("Entry No.",GLRegister."From Entry No.",GLRegister."To Entry No.");
+          ApplyEntries.FILTERGROUP(0);
+        END;
+      ApplyEntries.SETRANGE("Posting Date",NewApplicatonEntry."Posting Date");
+      ApplyEntries.SETFILTER("Entry No.",STRSUBSTNO('<>%1',VendLedgerEntry."Entry No."));
+      ApplyEntries.SETFILTER("Document No.",STRSUBSTNO('*%1*',VendLedgerEntry."Document No."));
+      // mark entry for application
+      IF ApplyEntries.FINDSET THEN BEGIN
+        REPEAT
+          ApplyEntries.CALCFIELDS(Amount,ApplyEntries."Remaining Amount");
+          IF ApplyEntries.Amount <> ApplyEntries."Remaining Amount" THEN
+            ERROR(RemAmtErr);
+          ApplyEntries."Applies-to ID" := NewApplicatonEntry."Document No.";
+          ApplyEntries."Amount to Apply" := ApplyEntries."Remaining Amount";
+          ApplyEntries."OPP Installment Show Control" := FALSE;
+          ApplyEntries."OPP Installment Reversal" := TRUE;
+          VendEntryEdit.RUN(ApplyEntries);
+        UNTIL ApplyEntries.NEXT = 0;
+
+        ApplyEntries.FINDFIRST;
+        GenJnlLine."Posting Date" := NewApplicatonEntry."Posting Date";
+        GenJnlLine."Document Date" := GenJnlLine."Posting Date";
+        GenJnlLine."Account Type" := GenJnlLine."Account Type"::Vendor;
+        GenJnlLine."Account No." := NewApplicatonEntry."Vendor No.";
+        GenJnlLine."Document No." := NewApplicatonEntry."Document No.";
+        GenJnlLine."Document Type" := NewApplicatonEntry."Document Type";
+        GenJnlLine.Description := NewApplicatonEntry.Description;
+        GenJnlLine."Dimension Set ID" := NewApplicatonEntry."Dimension Set ID";
+        GenJnlLine."Shortcut Dimension 1 Code" := NewApplicatonEntry."Global Dimension 1 Code";
+        GenJnlLine."Shortcut Dimension 2 Code" := NewApplicatonEntry."Global Dimension 2 Code";
+        GenJnlLine."Posting Group" := NewApplicatonEntry."Vendor Posting Group";
+        GenJnlLine."Source Type" := GenJnlLine."Source Type"::Vendor;
+        GenJnlLine."Source No." := NewApplicatonEntry."Vendor No.";
+        GenJnlLine."Source Code" := SourceCodeSetup."Purchase Entry Application";
+        GenJnlLine."System-Created Entry" := TRUE;
+        GenJnlLine."Applies-to ID" := NewApplicatonEntry."Document No.";
+        // Post new Application
+        GenJnlPostLine.VendPostApplyVendLedgEntry(GenJnlLine,ApplyEntries);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindLastCustTransactionNo@5157822(CustLedgEntryNo@5157802 : Integer) : Integer;
+    VAR
+      DtldCustLedgEntry@5157804 : Record 379;
+      LastTransactionNo@5157803 : Integer;
+    BEGIN
+      DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo);
+      LastTransactionNo := 0;
+      IF DtldCustLedgEntry.FINDSET THEN
+        REPEAT
+          IF (DtldCustLedgEntry."Transaction No." > LastTransactionNo) AND NOT DtldCustLedgEntry.Unapplied THEN
+            LastTransactionNo := DtldCustLedgEntry."Transaction No.";
+        UNTIL DtldCustLedgEntry.NEXT = 0;
+      EXIT(LastTransactionNo);
+    END;
+
+    LOCAL PROCEDURE FindLastVendTransactionNo@5157824(VendLedgEntryNo@5157802 : Integer) : Integer;
+    VAR
+      DtldVendLedgEntry@5157804 : Record 380;
+      LastTransactionNo@5157803 : Integer;
+    BEGIN
+      DtldVendLedgEntry.SETCURRENTKEY("Vendor Ledger Entry No.","Entry Type");
+      DtldVendLedgEntry.SETRANGE("Vendor Ledger Entry No.",VendLedgEntryNo);
+      LastTransactionNo := 0;
+      IF DtldVendLedgEntry.FINDSET THEN
+        REPEAT
+          IF (DtldVendLedgEntry."Transaction No." > LastTransactionNo) AND NOT DtldVendLedgEntry.Unapplied THEN
+            LastTransactionNo := DtldVendLedgEntry."Transaction No.";
+        UNTIL DtldVendLedgEntry.NEXT = 0;
+      EXIT(LastTransactionNo);
+    END;
+
+    LOCAL PROCEDURE FindLastCustApplEntry@5157825(CustLedgEntryNo@5157802 : Integer) : Integer;
+    VAR
+      DtldCustLedgEntry@5157804 : Record 379;
+      ApplicationEntryNo@5157803 : Integer;
+    BEGIN
+      DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo);
+      DtldCustLedgEntry.SETRANGE("Entry Type",DtldCustLedgEntry."Entry Type"::Application);
+      ApplicationEntryNo := 0;
+      IF DtldCustLedgEntry.FINDSET THEN
+        REPEAT
+          IF (DtldCustLedgEntry."Entry No." > ApplicationEntryNo) AND NOT DtldCustLedgEntry.Unapplied THEN
+            ApplicationEntryNo := DtldCustLedgEntry."Entry No.";
+        UNTIL DtldCustLedgEntry.NEXT = 0;
+      EXIT(ApplicationEntryNo);
+    END;
+
+    LOCAL PROCEDURE FindLastVendApplEntry@5157826(VendLedgEntryNo@5157802 : Integer) : Integer;
+    VAR
+      DtldVendLedgEntry@5157804 : Record 380;
+      ApplicationEntryNo@5157803 : Integer;
+    BEGIN
+      DtldVendLedgEntry.SETCURRENTKEY("Vendor Ledger Entry No.","Entry Type");
+      DtldVendLedgEntry.SETRANGE("Vendor Ledger Entry No.",VendLedgEntryNo);
+      DtldVendLedgEntry.SETRANGE("Entry Type",DtldVendLedgEntry."Entry Type"::Application);
+      ApplicationEntryNo := 0;
+      IF DtldVendLedgEntry.FINDSET THEN
+        REPEAT
+          IF (DtldVendLedgEntry."Entry No." > ApplicationEntryNo) AND NOT DtldVendLedgEntry.Unapplied THEN
+            ApplicationEntryNo := DtldVendLedgEntry."Entry No.";
+        UNTIL DtldVendLedgEntry.NEXT = 0;
+      EXIT(ApplicationEntryNo);
+    END;
+
+    PROCEDURE UseTemplate@5157828(InstallmentPlanRec@5157802 : Record 5483210);
+    VAR
+      InstallmentTemplates@5157812 : Page 5483208;
+      InstallmentTemplate@5157811 : Record 5483208;
+      InstallmentTemplateLines@5157810 : Record 5483209;
+      InstallmentPlanInsert@5157809 : Record 5483210;
+      CustLedgerEntry@5157808 : Record 21;
+      Customer@5157807 : Record 18;
+      VendorLedgerEntry@5157806 : Record 25;
+      Vendor@5157805 : Record 23;
+      RateNumber@5157804 : Integer;
+      MaxRateNumbers@5157803 : Integer;
+      SalesHeader@5157813 : Record 36;
+      PurchHeader@5157814 : Record 38;
+      CalcedAmount@5157815 : Decimal;
+      TotalAmount@5157816 : Decimal;
+      NewAmount@5157817 : Decimal;
+    BEGIN
+      Get_INSSetup;
+      IF InstallmentPlanRec."Source Table" = 21 THEN BEGIN
+        InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Customer);
+        CustLedgerEntry.GET(InstallmentPlanRec."Entry Entry No.");
+        CustLedgerEntry.CALCFIELDS("Remaining Amount");
+        Customer.GET(CustLedgerEntry."Customer No.");
+        IF CustLedgerEntry."Document Type" IN [CustLedgerEntry."Document Type"::"Credit Memo",CustLedgerEntry."Document Type"::Refund]THEN
+          TotalAmount := -CustLedgerEntry."Remaining Amount"
+        ELSE
+          TotalAmount := CustLedgerEntry."Remaining Amount";
+      END ELSE IF InstallmentPlanRec."Source Table" = 25 THEN BEGIN
+        InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Vendor);
+        VendorLedgerEntry.GET(InstallmentPlanRec."Entry Entry No.");
+        VendorLedgerEntry.CALCFIELDS("Remaining Amount");
+        Vendor.GET(VendorLedgerEntry."Vendor No.");
+        IF VendorLedgerEntry."Document Type" IN [VendorLedgerEntry."Document Type"::"Credit Memo",VendorLedgerEntry."Document Type"::Refund]THEN
+          TotalAmount := -VendorLedgerEntry."Remaining Amount"
+        ELSE
+          TotalAmount := VendorLedgerEntry."Remaining Amount";
+      END ELSE IF InstallmentPlanRec."Source Table" = 36 THEN BEGIN
+        InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Customer);
+        SalesHeader.GET(InstallmentPlanRec."Document Type",InstallmentPlanRec."Document No.");
+        SalesHeader.CALCFIELDS("Amount Including VAT");
+        Customer.GET(SalesHeader."Bill-to Customer No.");
+        IF SalesHeader."Document Type" IN [SalesHeader."Document Type"::"Credit Memo",SalesHeader."Document Type"::"Return Order"] THEN
+          TotalAmount := -SalesHeader."Amount Including VAT"
+        ELSE
+          TotalAmount := SalesHeader."Amount Including VAT";
+      END ELSE IF InstallmentPlanRec."Source Table" = 38 THEN BEGIN
+        InstallmentTemplate.SETFILTER(Type,'%1|%2',InstallmentTemplate.Type::General,InstallmentTemplate.Type::Vendor);
+        PurchHeader.GET(InstallmentPlanRec."Document Type",InstallmentPlanRec."Document No.");
+        PurchHeader.CALCFIELDS("Amount Including VAT");
+        Vendor.GET(PurchHeader."Pay-to Vendor No.");
+        IF PurchHeader."Document Type" IN [PurchHeader."Document Type"::"Credit Memo",PurchHeader."Document Type"::"Return Order"] THEN
+          TotalAmount := -PurchHeader."Amount Including VAT"
+        ELSE
+          TotalAmount := PurchHeader."Amount Including VAT";
+      END;
+      CLEAR(InstallmentTemplates);
+      InstallmentTemplates.LOOKUPMODE(TRUE);
+      InstallmentTemplates.SETTABLEVIEW(InstallmentTemplate);
+      IF InstallmentTemplates.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        InstallmentTemplates.GETRECORD(InstallmentTemplate);
+      END ELSE
+        ERROR(UserErr);
+      InstallmentTemplateLines.SETRANGE("Installment Template",InstallmentTemplate.Code);
+      InstallmentTemplateLines.SETRANGE("Installment Template Type",InstallmentTemplate.Type);
+      IF InstallmentTemplateLines.FINDSET THEN BEGIN
+        CheckTemplateLines(InstallmentTemplate,Customer,CustLedgerEntry,Vendor,VendorLedgerEntry,SalesHeader,PurchHeader);
+        MaxRateNumbers := InstallmentTemplateLines.COUNT;
+        RateNumber := 1;
+        REPEAT
+          CLEAR(InstallmentPlanInsert);
+          InstallmentPlanInsert."Source Table" := InstallmentPlanRec."Source Table";
+          InstallmentPlanInsert."Document Type" := InstallmentPlanRec."Document Type";
+          InstallmentPlanInsert."Document No." := InstallmentPlanRec."Document No.";
+          InstallmentPlanInsert."Entry Entry No." := InstallmentPlanRec."Entry Entry No.";
+          IF InstallmentPlanRec."Source Table" = 21 THEN BEGIN
+            IF InstallmentTemplateLines."Payment Method Code" <> '' THEN
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",InstallmentTemplateLines."Payment Method Code")
+            ELSE IF CustLedgerEntry."Payment Method Code" <> '' THEN
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",CustLedgerEntry."Payment Method Code")
+            ELSE
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",Customer."Payment Method Code");
+            IF CustLedgerEntry."Due Date" <> 0D THEN
+              InstallmentPlanInsert.VALIDATE("Due Date",CALCDATE(InstallmentTemplateLines."Due Date Formula",CustLedgerEntry."Due Date"));
+            InstallmentPlanInsert.VALIDATE("Rate of Amount",InstallmentTemplateLines."Rate of Amount");
+            IF InstallmentTemplateLines."Installment Description" <> '' THEN BEGIN
+              InstallmentPlanInsert.Description := COPYSTR(STRSUBSTNO(InstallmentTemplateLines."Installment Description",
+                                                   FORMAT(RateNumber), // %1
+                                                   FORMAT(MaxRateNumbers), // %2
+                                                   FORMAT(CustLedgerEntry."Document No."), // %3
+                                                   CustLedgerEntry.Description),  // %4
+                                                   1,MAXSTRLEN(InstallmentPlanInsert.Description));
+            END ELSE
+              InstallmentPlanInsert.Description := CustLedgerEntry.Description;
+          END ELSE IF InstallmentPlanRec."Source Table" = 25 THEN BEGIN
+            IF InstallmentTemplateLines."Payment Method Code" <> '' THEN
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",InstallmentTemplateLines."Payment Method Code")
+            ELSE IF VendorLedgerEntry."Payment Method Code" <> '' THEN
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",VendorLedgerEntry."Payment Method Code")
+            ELSE
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",Vendor."Payment Method Code");
+            IF VendorLedgerEntry."Due Date" <> 0D THEN
+              InstallmentPlanInsert.VALIDATE("Due Date",CALCDATE(InstallmentTemplateLines."Due Date Formula",VendorLedgerEntry."Due Date"));
+            InstallmentPlanInsert.VALIDATE("Rate of Amount",InstallmentTemplateLines."Rate of Amount");
+            IF InstallmentTemplateLines."Installment Description" <> '' THEN BEGIN
+              InstallmentPlanInsert.Description := COPYSTR(STRSUBSTNO(InstallmentTemplateLines."Installment Description",
+                                                   FORMAT(RateNumber), // %1
+                                                   FORMAT(MaxRateNumbers), // %2
+                                                   FORMAT(VendorLedgerEntry."Document No."), // %3
+                                                   VendorLedgerEntry.Description),  // %4
+                                                   1,MAXSTRLEN(InstallmentPlanInsert.Description)); // %2
+            END ELSE
+              InstallmentPlanInsert.Description := VendorLedgerEntry.Description;
+          END ELSE IF InstallmentPlanRec."Source Table" = 36 THEN BEGIN
+            IF InstallmentTemplateLines."Payment Method Code" <> '' THEN
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",InstallmentTemplateLines."Payment Method Code")
+            ELSE
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",SalesHeader."Payment Method Code");
+            IF SalesHeader."Due Date" <> 0D THEN
+              InstallmentPlanInsert.VALIDATE("Due Date",CALCDATE(InstallmentTemplateLines."Due Date Formula",SalesHeader."Due Date"));
+            InstallmentPlanInsert.VALIDATE("Rate of Amount",InstallmentTemplateLines."Rate of Amount");
+            IF InstallmentTemplateLines."Installment Description" <> '' THEN
+              InstallmentPlanInsert.Description := COPYSTR(STRSUBSTNO(InstallmentTemplateLines."Installment Description",
+                                                   FORMAT(RateNumber), // %1
+                                                   FORMAT(MaxRateNumbers), // %2
+                                                   FORMAT(InstallmentPlanInsert."Document No."), // %3)
+                                                   SalesHeader."Posting Description"),  // %4
+                                                   1,MAXSTRLEN(InstallmentPlanInsert.Description))
+            ELSE
+              InstallmentPlanInsert.Description := SalesHeader."Posting Description";
+          END ELSE IF InstallmentPlanRec."Source Table" = 38 THEN BEGIN
+            IF InstallmentTemplateLines."Payment Method Code" <> '' THEN
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",InstallmentTemplateLines."Payment Method Code")
+            ELSE
+              InstallmentPlanInsert.VALIDATE("Payment Method Code",PurchHeader."Payment Method Code");
+            IF PurchHeader."Due Date" <> 0D THEN
+              InstallmentPlanInsert.VALIDATE("Due Date",CALCDATE(InstallmentTemplateLines."Due Date Formula",PurchHeader."Due Date"));
+            InstallmentPlanInsert.VALIDATE("Rate of Amount",InstallmentTemplateLines."Rate of Amount");
+            IF InstallmentTemplateLines."Installment Description" <> '' THEN
+              InstallmentPlanInsert.Description := COPYSTR(STRSUBSTNO(InstallmentTemplateLines."Installment Description",
+                                         FORMAT(RateNumber), // %1
+                                         FORMAT(MaxRateNumbers), // %2
+                                         InstallmentPlanInsert."Document No.", // %3
+                                         PurchHeader."Posting Description") // %4
+                                         ,1,MAXSTRLEN(InstallmentPlanInsert.Description))
+            ELSE
+              InstallmentPlanInsert.Description := PurchHeader."Posting Description";
+          END;
+          IF PaymentMethod.GET(InstallmentPlanInsert."Payment Method Code") THEN
+            IF (PaymentMethod."Bal. Account No." <> '') THEN
+              ERROR(BalAccOnInstError,PaymentMethod.Code);
+          InstallmentPlanInsert.INSERT(TRUE);
+          RateNumber := RateNumber + 1;
+          CalcedAmount := CalcedAmount + InstallmentPlanInsert.Amount;
+        UNTIL InstallmentTemplateLines.NEXT = 0;
+        IF ABS(CalcedAmount) <> ABS(TotalAmount) THEN BEGIN
+          IF InstallmentSetup."Automatic Split Position" = InstallmentSetup."Automatic Split Position"::Last THEN BEGIN
+            NewAmount := InstallmentPlanInsert.Amount + (TotalAmount - CalcedAmount);
+            InstallmentPlanInsert.VALIDATE(Amount,NewAmount);
+            InstallmentPlanInsert.MODIFY;
+          END ELSE BEGIN
+            InstallmentPlanInsert.SETRANGE("Source Table",InstallmentPlanRec."Source Table");
+            InstallmentPlanInsert.SETRANGE("Document Type",InstallmentPlanRec."Document Type");
+            InstallmentPlanInsert.SETRANGE("Document No.",InstallmentPlanRec."Document No.");
+            InstallmentPlanInsert.SETRANGE("Entry Entry No.",InstallmentPlanRec."Entry Entry No.");
+            InstallmentPlanInsert.FINDFIRST;
+            NewAmount := InstallmentPlanInsert.Amount + (TotalAmount - CalcedAmount);
+            InstallmentPlanInsert.VALIDATE(Amount,NewAmount);
+            InstallmentPlanInsert.MODIFY;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SetGenJnlLineValuesSales@5157830(VAR SalesHeader@5157803 : Record 36;VAR GenJnlLine@5157802 : Record 81);
+    VAR
+      InstallmentPlan@5157804 : Record 5483210;
+    BEGIN
+      InstallmentPlan.SETRANGE("Document Type",SalesHeader."Document Type");
+      InstallmentPlan.SETRANGE("Document No.",SalesHeader."No.");
+      IF InstallmentPlan.FINDFIRST THEN BEGIN
+        GenJnlLine."OPP Installment Show Control" := TRUE;
+        GenJnlLine."OPP Installment Entry" := FALSE;
+      END;
+    END;
+
+    PROCEDURE PostSalesPaymentPlan@5157831(SalesHeader@5157808 : Record 36;TotalSalesLine@5157806 : Record 37;GenJnlLineDocNo@5157805 : Code[20];GenJnlLineExtDocNo@5157804 : Code[35];SrcCode@5157803 : Code[10];GenJnlPostLine@5157811 : Codeunit 12);
+    VAR
+      CustLedgEntry@5157807 : Record 21;
+      GenJnlLine@5157809 : Record 81;
+      GenJnlLine2@5157815 : Record 81;
+      PaymentPlanAmount@5157817 : Decimal;
+      PaymentPlanAmountLCY@5157816 : Decimal;
+      InstallmentPlan@5157813 : Record 5483210;
+      NewInstallmentPlan@5157812 : Record 5483210;
+      Suffix@5157810 : Code[10];
+      Prefix@5157802 : Code[10];
+      MaxRateNumbers@5157814 : Integer;
+      RateNumber@5157818 : Integer;
+      AdjSuffix@5157819 : Code[10];
+      SinglePmtBankAccount@5157820 : Record 5157900;
+      SinglePmtBankAccount2@5157821 : Record 5157900;
+      SinglePmtBankAccount3@5157825 : Record 5157900;
+      CustLedgEntry2@5157822 : Record 21;
+      SalesSetup@5157823 : Record 311;
+      CustPstGrp@5157824 : Record 92;
+    BEGIN
+      Get_INSSetup;
+      Prefix := InstallmentSetup."Document No. Prefix";
+      Suffix := InstallmentSetup."Document No. Suffix";
+      AdjSuffix := InstallmentSetup."Adjustment Document No. Suffix";
+      SalesSetup.GET;
+      IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+        IF (Prefix = '') AND (Suffix = '') THEN
+          ERROR(FillPrefixSuffixErr);
+      WITH SalesHeader DO BEGIN
+
+        InstallmentPlan.SETRANGE("Source Table",36);
+        InstallmentPlan.SETRANGE("Document Type","Document Type");
+        InstallmentPlan.SETRANGE("Document No.","No.");
+        MaxRateNumbers := InstallmentPlan.COUNT;
+        IF InstallmentPlan.FINDFIRST THEN BEGIN
+          TESTFIELD(Correction,FALSE);
+          InstallmentPlan.CALCSUMS(Amount);
+          IF ABS(InstallmentPlan.Amount) <> ABS(TotalSalesLine."Amount Including VAT") THEN
+            ERROR(Text50001,InstallmentPlan.Amount,-TotalSalesLine."Amount Including VAT" );
+          IF InstallmentPlan."Payment Method Code" <> '' THEN
+            PaymentMethod.GET(InstallmentPlan."Payment Method Code");
+          IF PaymentMethod."Bal. Account No." <> '' THEN
+            ERROR(BalAccOnInstError,PaymentMethod.Code);
+
+          CustLedgEntry.FINDLAST;
+          CustLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
+          GenJnlLine.INIT;
+          GenJnlLine."Posting Date" := "Posting Date";
+          GenJnlLine."Document Date" := "Document Date";
+          GenJnlLine."Due Date" := "Due Date";
+          GenJnlLine.Description := "Posting Description";
+          GenJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
+          GenJnlLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
+          GenJnlLine."Reason Code" := "Reason Code";
+          GenJnlLine."Account Type" := GenJnlLine."Account Type"::Customer;
+          GenJnlLine."Account No." := "Bill-to Customer No.";
+          IF "Salesperson Code" <> GenJnlLine."Salespers./Purch. Code" THEN
+            GenJnlLine.VALIDATE("Salespers./Purch. Code","Salesperson Code");
+          IF InstallmentSetup."Fill Doc. Type in Entries" THEN BEGIN
+            IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::Order] THEN
+              GenJnlLine."Document Type" := GenJnlLine."Document Type"::"Credit Memo"
+            ELSE IF "Document Type" = "Document Type"::"Credit Memo" THEN
+              GenJnlLine."Document Type" := GenJnlLine."Document Type"::Invoice;
+          END ELSE
+            GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+          IF AdjSuffix <> '' THEN BEGIN
+            IF GenJnlLineDocNo <> '' THEN
+              CheckLengthDocNo(0,GenJnlLineDocNo,TRUE,FALSE,FALSE);
+            GenJnlLine."Document No." := GenJnlLineDocNo + AdjSuffix;
+          END ELSE
+            GenJnlLine."Document No." := GenJnlLineDocNo;
+          IF (SalesSetup."Ext. Doc. No. Mandatory" OR (GenJnlLineExtDocNo <> '')) THEN BEGIN
+            CheckLengthDocNo(1,GenJnlLineExtDocNo,TRUE,FALSE,FALSE);
+            GenJnlLine."External Document No." := GenJnlLineExtDocNo + AdjSuffix
+          END ELSE
+            GenJnlLine."External Document No." := GenJnlLineExtDocNo;
+          GenJnlLine."Currency Code" := "Currency Code";
+          GenJnlLine.Amount := -CustLedgEntry."Remaining Amount";
+          GenJnlLine."Source Currency Code" := "Currency Code";
+          GenJnlLine."Source Currency Amount" := GenJnlLine.Amount;
+          GenJnlLine.Correction := TRUE;
+          GenJnlLine."Amount (LCY)" := -CustLedgEntry."Remaining Amt. (LCY)";
+
+          IF SalesHeader."Currency Code" = '' THEN
+            GenJnlLine."Currency Factor" := 1
+          ELSE
+            GenJnlLine."Currency Factor" :=  SalesHeader."Currency Factor";
+
+          GenJnlLine."Applies-to Doc. Type" := CustLedgEntry."Document Type";
+          GenJnlLine."Applies-to Doc. No." := CustLedgEntry."Document No.";
+          GenJnlLine."Source Type" := GenJnlLine."Source Type"::Customer;
+          GenJnlLine."Source No." := "Bill-to Customer No.";
+          GenJnlLine."Source Code" := SrcCode;
+          GenJnlLine."Posting No. Series" := "Posting No. Series";
+          GenJnlLine."IC Partner Code" := "Sell-to IC Partner Code";
+          GenJnlLine."Dimension Set ID" := "Dimension Set ID";
+          CustPstGrp.GET("Customer Posting Group");
+          GenJnlLine."Bal. Account No." := CustPstGrp."OPP Installment Account";
+          GenJnlLine."Recipient Bank Account" := "OPP Payment Bank Code";
+          GenJnlLine."Payment Method Code" := "Payment Method Code";
+          GenJnlLine."OPP Mandate ID" := "OPP Mandate ID";
+          GenJnlLine."System-Created Entry" := TRUE;
+          GenJnlLine.Prepayment := FALSE;
+          GenJnlLine."OPP Installment Show Control" := TRUE;
+          GenJnlLine."OPP Installment Entry" := FALSE;
+          GenJnlLine2.COPY(GenJnlLine);
+          GenJnlPostLine.RunWithCheck(GenJnlLine);
+          GenJnlLine.COPY(GenJnlLine2);
+          GenJnlLine.Correction := FALSE;
+          GenJnlLine."Applies-to Doc. Type" := 0;
+          GenJnlLine."Applies-to Doc. No." := '';
+          GenJnlLine."OPP Installment Show Control" := FALSE;
+          GenJnlLine."OPP Installment Entry" := TRUE;
+          InstallmentPlan.FINDSET;
+          PaymentPlanAmount := CustLedgEntry."Remaining Amount";
+          PaymentPlanAmountLCY := CustLedgEntry."Remaining Amt. (LCY)";
+          REPEAT
+            RateNumber += 1;
+            GenJnlLine."Due Date" := InstallmentPlan."Due Date";
+            GenJnlLine.Amount := InstallmentPlan.Amount;
+            IF SalesHeader."Currency Code" = '' THEN
+              GenJnlLine."Amount (LCY)" := InstallmentPlan.Amount
+            ELSE
+              GenJnlLine."Amount (LCY)" := ROUND(InstallmentPlan.Amount /
+                SalesHeader."Currency Factor");
+
+            PaymentPlanAmount := PaymentPlanAmount - GenJnlLine.Amount;
+            PaymentPlanAmountLCY := PaymentPlanAmountLCY - GenJnlLine."Amount (LCY)";
+
+            GenJnlLine."Pmt. Discount Date" := InstallmentPlan."Pmt. Discount Date";
+            GenJnlLine."Payment Discount %" := InstallmentPlan."Payment Discount %";
+            IF InstallmentPlan.Description <> '' THEN
+              InstallmentPlan.Description := COPYSTR(STRSUBSTNO(InstallmentPlan.Description,
+                                                    FORMAT(RateNumber), // %1
+                                                    FORMAT(MaxRateNumbers), // %2
+                                                    InstallmentPlan."Document No.", // %3
+                                                    SalesHeader."Posting Description")  // %4
+                                                    ,1,MAXSTRLEN(InstallmentPlan.Description));
+              GenJnlLine.Description := InstallmentPlan.Description;
+            IF RateNumber = MaxRateNumbers THEN BEGIN
+              GenJnlLine.Amount := GenJnlLine.Amount + PaymentPlanAmount;
+              GenJnlLine."Amount (LCY)" := GenJnlLine."Amount (LCY)" + PaymentPlanAmountLCY;
+            END;
+            IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+              IF InstallmentPlan."Document Type" IN [InstallmentPlan."Document Type"::Invoice,"Document Type"::Order] THEN
+                GenJnlLine."Document Type" := GenJnlLine."Document Type"::Invoice
+              ELSE
+                GenJnlLine."Document Type" := "Document Type"
+            ELSE
+              GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+            IF GenJnlLineDocNo <> '' THEN
+              CheckLengthDocNo(0,GenJnlLineDocNo,FALSE,TRUE,TRUE);
+            GenJnlLine."Document No." := Prefix + GenJnlLineDocNo + Suffix;
+            IF GenJnlLineExtDocNo <> '' THEN BEGIN
+              CheckLengthDocNo(1,GenJnlLineExtDocNo,FALSE,TRUE,FALSE);
+              GenJnlLine."External Document No." := GenJnlLineExtDocNo + Suffix;
+            END;
+            Suffix := INCSTR(Suffix);
+            Prefix := INCSTR(Prefix);
+            GenJnlLine.Prepayment := FALSE;
+            GenJnlLine."OPP Installment Show Control" := FALSE;
+            GenJnlLine."OPP Installment Entry" := TRUE;
+            GenJnlLine."Dimension Set ID" := "Dimension Set ID";
+            GenJnlLine."Payment Method Code" := InstallmentPlan."Payment Method Code";
+            GenJnlLine2.COPY(GenJnlLine);
+            GenJnlPostLine.RunWithCheck(GenJnlLine);
+            GenJnlLine.COPY(GenJnlLine2);
+
+            InstallmentPlan.Posted := TRUE;
+            NewInstallmentPlan:= InstallmentPlan;
+            NewInstallmentPlan."Source Table" := 21;
+            NewInstallmentPlan."Document No." := CustLedgEntry."Document No.";
+            NewInstallmentPlan."Entry Entry No." := CustLedgEntry."Entry No.";
+            NewInstallmentPlan.INSERT;
+            InstallmentPlan.DELETE;
+          UNTIL InstallmentPlan.NEXT = 0;
+        END;
+      END;
+      IF OPPLicInfo.IsPmt THEN
+        IF SinglePmtBankAccount.GET(SinglePmtBankAccount."Account Type"::Customer,
+                                    CustLedgEntry."Entry No.",'','',0,
+                                    CustLedgEntry."Document Type",
+                                    CustLedgEntry."Document No.")
+        THEN BEGIN
+          IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+            CustLedgEntry2.SETRANGE("Document Type",CustLedgEntry."Document Type");
+          CustLedgEntry2.SETFILTER("Document No.",STRSUBSTNO('*%1*',CustLedgEntry."Document No."));
+          CustLedgEntry2.SETRANGE("OPP Installment Entry",TRUE);
+          IF CustLedgEntry2.FINDSET THEN BEGIN
+            REPEAT
+              SinglePmtBankAccount2 := SinglePmtBankAccount;
+              SinglePmtBankAccount2."Entry No." := CustLedgEntry2."Entry No.";
+              IF NOT InstallmentSetup."Fill Doc. Type in Entries" THEN
+                SinglePmtBankAccount2."Document Type" := SinglePmtBankAccount2."Document Type"::" ";
+              SinglePmtBankAccount2."Document No." := CustLedgEntry2."Document No.";
+              IF NOT SinglePmtBankAccount3.GET(SinglePmtBankAccount2."Account Type"::Customer,
+                                    SinglePmtBankAccount2."Entry No.",
+                                    SinglePmtBankAccount2."Journal Template Name",
+                                    SinglePmtBankAccount2."Journal Batch Name",
+                                    SinglePmtBankAccount2."Line No.",
+                                    SinglePmtBankAccount2."Document Type",
+                                    SinglePmtBankAccount2."Document No.")
+              THEN
+                SinglePmtBankAccount2.INSERT;
+            UNTIL CustLedgEntry2.NEXT = 0;
+          END;
+        END;
+    END;
+
+    PROCEDURE SetGenJnlLineValuesPurch@5157832(VAR PurchHeader@5157803 : Record 38;VAR GenJnlLine@5157802 : Record 81);
+    VAR
+      InstallmentPlan@5157804 : Record 5483210;
+    BEGIN
+      InstallmentPlan.SETRANGE("Document Type",PurchHeader."Document Type");
+      InstallmentPlan.SETRANGE("Document No.",PurchHeader."No.");
+      IF InstallmentPlan.FINDFIRST THEN BEGIN
+        GenJnlLine."OPP Installment Show Control" := TRUE;
+        GenJnlLine."OPP Installment Entry" := FALSE;
+      END;
+    END;
+
+    PROCEDURE PostPurchPaymentPlan@5157833(PurchHeader@5157808 : Record 38;TotalPurchLine@5157806 : Record 39;GenJnlLineDocNo@5157805 : Code[20];GenJnlLineExtDocNo@5157804 : Code[35];SrcCode@5157803 : Code[10];GenJnlPostLine@5157811 : Codeunit 12);
+    VAR
+      VendLedgEntry@5157809 : Record 25;
+      GenJnlLine@5157807 : Record 81;
+      GenJnlLine2@5157826 : Record 81;
+      InstallmentPlan@5157817 : Record 5483210;
+      NewInstallmentPlan@5157816 : Record 5483210;
+      PaymentPlanAmount@5157815 : Decimal;
+      PaymentPlanAmountLCY@5157814 : Decimal;
+      Suffix@5157810 : Code[10];
+      Prefix@5157802 : Code[10];
+      MaxRateNumbers@5157812 : Integer;
+      RateNumber@5157818 : Integer;
+      AdjSuffix@5157819 : Code[10];
+      SinglePmtBankAccount@5157820 : Record 5157900;
+      SinglePmtBankAccount2@5157821 : Record 5157900;
+      SinglePmtBankAccount3@5157825 : Record 5157900;
+      VendLedgEntry2@5157822 : Record 25;
+      PurchSetup@5157823 : Record 312;
+      VendPstGrp@5157824 : Record 93;
+    BEGIN
+      Get_INSSetup;
+      Prefix := InstallmentSetup."Document No. Prefix";
+      Suffix := InstallmentSetup."Document No. Suffix";
+      AdjSuffix := InstallmentSetup."Adjustment Document No. Suffix";
+      PurchSetup.GET;
+      IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+        IF (Prefix = '') AND (Suffix = '') THEN
+          ERROR(FillPrefixSuffixErr);
+      WITH PurchHeader DO BEGIN
+        InstallmentPlan.SETRANGE("Source Table",38);
+        InstallmentPlan.SETRANGE("Document Type","Document Type");
+        InstallmentPlan.SETRANGE("Document No.","No.");
+        MaxRateNumbers := InstallmentPlan.COUNT;
+        IF InstallmentPlan.FINDFIRST THEN BEGIN
+          PurchHeader.TESTFIELD(Correction,FALSE);
+          InstallmentPlan.CALCSUMS(Amount);
+          IF ABS(InstallmentPlan.Amount) <> ABS(TotalPurchLine."Amount Including VAT") THEN
+            ERROR(Text50001,InstallmentPlan.Amount,-TotalPurchLine."Amount Including VAT" );
+          IF InstallmentPlan."Payment Method Code" <> '' THEN
+            PaymentMethod.GET(InstallmentPlan."Payment Method Code");
+          IF PaymentMethod."Bal. Account No." <> '' THEN
+            ERROR(BalAccOnInstError,PaymentMethod.Code);
+          VendLedgEntry.FINDLAST;
+          VendLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
+          GenJnlLine.INIT;
+          GenJnlLine."Posting Date" := "Posting Date";
+          GenJnlLine."Document Date" := "Document Date";
+          GenJnlLine."Due Date" := "Due Date";
+          GenJnlLine.Description := "Posting Description";
+          GenJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
+          GenJnlLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
+          GenJnlLine."Reason Code" := "Reason Code";
+          GenJnlLine."Account Type" := GenJnlLine."Account Type"::Vendor;
+          GenJnlLine."Account No." := "Pay-to Vendor No.";
+          IF "Purchaser Code" <> GenJnlLine."Salespers./Purch. Code" THEN
+            GenJnlLine.VALIDATE("Salespers./Purch. Code","Purchaser Code");
+          IF InstallmentSetup."Fill Doc. Type in Entries" THEN BEGIN
+            IF "Document Type" IN ["Document Type"::Invoice,"Document Type"::Order] THEN
+              GenJnlLine."Document Type" := GenJnlLine."Document Type"::"Credit Memo"
+            ELSE IF "Document Type" = "Document Type"::"Credit Memo" THEN
+              GenJnlLine."Document Type" := GenJnlLine."Document Type"::Invoice;
+          END ELSE
+            GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+          IF AdjSuffix <> '' THEN BEGIN
+            IF GenJnlLineDocNo <> '' THEN
+              CheckLengthDocNo(0,GenJnlLineDocNo,TRUE,FALSE,FALSE);
+            GenJnlLine."Document No." := GenJnlLineDocNo + AdjSuffix
+          END ELSE
+            GenJnlLine."Document No." := GenJnlLineDocNo;
+          IF (PurchSetup."Ext. Doc. No. Mandatory" OR (GenJnlLineExtDocNo <> '')) THEN BEGIN
+            CheckLengthDocNo(1,GenJnlLineExtDocNo,TRUE,FALSE,FALSE);
+            GenJnlLine."External Document No." := GenJnlLineExtDocNo + AdjSuffix
+          END ELSE
+            GenJnlLine."External Document No." := GenJnlLineExtDocNo;
+          GenJnlLine."Currency Code" := "Currency Code";
+          GenJnlLine."Dimension Set ID" := "Dimension Set ID";
+          VendPstGrp.GET("Vendor Posting Group");
+          GenJnlLine."Bal. Account No." := VendPstGrp."OPP Installment Account";
+          GenJnlLine.Amount := -VendLedgEntry."Remaining Amount";
+          GenJnlLine."Source Currency Code" := "Currency Code";
+          GenJnlLine."Source Currency Amount" := GenJnlLine.Amount;
+          GenJnlLine.Correction := TRUE;
+          GenJnlLine."Amount (LCY)" := -VendLedgEntry."Remaining Amt. (LCY)";
+          IF PurchHeader."Currency Code" = '' THEN
+            GenJnlLine."Currency Factor" := 1
+          ELSE
+            GenJnlLine."Currency Factor" :=  "Currency Factor";
+          GenJnlLine."Applies-to Doc. Type" := VendLedgEntry."Document Type";
+          GenJnlLine."Applies-to Doc. No." := VendLedgEntry."Document No.";
+          GenJnlLine."Source Type" := GenJnlLine."Source Type"::Vendor;
+          GenJnlLine."Source No." := "Pay-to Vendor No.";
+          GenJnlLine."Source Code" := SrcCode;
+          GenJnlLine."Posting No. Series" := "Posting No. Series";
+          GenJnlLine."IC Partner Code" := "Pay-to IC Partner Code";
+          GenJnlLine."Recipient Bank Account" := "OPP Payment Bank Code";
+          GenJnlLine."Payment Method Code" := "Payment Method Code";
+          GenJnlLine."OPP Mandate ID" := "OPP Mandate ID";
+          GenJnlLine."System-Created Entry" := TRUE;
+          GenJnlLine.Prepayment := FALSE;
+          GenJnlLine."OPP Installment Show Control" := TRUE;
+          GenJnlLine."OPP Installment Entry" := FALSE;
+          GenJnlLine2.COPY(GenJnlLine);
+          GenJnlPostLine.RunWithCheck(GenJnlLine);
+          GenJnlLine.COPY(GenJnlLine2);
+          GenJnlLine.Correction := FALSE;
+          GenJnlLine."Applies-to Doc. Type" := 0;
+          GenJnlLine."Applies-to Doc. No." := '';
+          InstallmentPlan.FINDSET;
+          PaymentPlanAmount := VendLedgEntry."Remaining Amount";
+          PaymentPlanAmountLCY := VendLedgEntry."Remaining Amt. (LCY)";
+          REPEAT
+            RateNumber += 1;
+            GenJnlLine."Due Date" := InstallmentPlan."Due Date";
+            GenJnlLine.Amount := -InstallmentPlan.Amount;
+            IF "Currency Code" = '' THEN
+              GenJnlLine."Amount (LCY)" := -InstallmentPlan.Amount
+            ELSE
+              GenJnlLine."Amount (LCY)" := ROUND(-InstallmentPlan.Amount /
+                "Currency Factor");
+            PaymentPlanAmount := PaymentPlanAmount - GenJnlLine.Amount;
+            PaymentPlanAmountLCY := PaymentPlanAmountLCY - GenJnlLine."Amount (LCY)";
+            GenJnlLine."Pmt. Discount Date" := InstallmentPlan."Pmt. Discount Date";
+            GenJnlLine."Payment Discount %" := InstallmentPlan."Payment Discount %";
+            IF InstallmentPlan.Description <> '' THEN
+              InstallmentPlan.Description := COPYSTR(STRSUBSTNO(InstallmentPlan.Description,
+                                                    FORMAT(RateNumber), // %1
+                                                    FORMAT(MaxRateNumbers), // %2
+                                                    InstallmentPlan."Document No.", // %3
+                                                    PurchHeader."Posting Description") // %4
+                                                    ,1,MAXSTRLEN(InstallmentPlan.Description));
+              GenJnlLine.Description := InstallmentPlan.Description;
+            IF RateNumber = MaxRateNumbers THEN BEGIN
+              GenJnlLine.Amount := GenJnlLine.Amount + PaymentPlanAmount;
+              GenJnlLine."Amount (LCY)" := GenJnlLine."Amount (LCY)" + PaymentPlanAmountLCY;
+            END;
+            IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+              IF InstallmentPlan."Document Type" IN [InstallmentPlan."Document Type"::Invoice,"Document Type"::Order] THEN
+                GenJnlLine."Document Type" := GenJnlLine."Document Type"::Invoice
+              ELSE
+                GenJnlLine."Document Type" := "Document Type"
+            ELSE
+              GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+            IF GenJnlLineDocNo <> '' THEN
+              CheckLengthDocNo(0,GenJnlLineDocNo,FALSE,TRUE,TRUE);
+            GenJnlLine."Document No." := Prefix + GenJnlLineDocNo + Suffix;
+            IF GenJnlLineExtDocNo <> '' THEN BEGIN
+              CheckLengthDocNo(1,GenJnlLineExtDocNo,FALSE,TRUE,FALSE);
+              GenJnlLine."External Document No." := GenJnlLineExtDocNo + Suffix;
+            END;
+            Suffix := INCSTR(Suffix);
+            Prefix := INCSTR(Prefix);
+            GenJnlLine.Prepayment := FALSE;
+            GenJnlLine."OPP Installment Show Control" := FALSE;
+            GenJnlLine."OPP Installment Entry" := TRUE;
+            GenJnlLine."Dimension Set ID" := "Dimension Set ID";
+            GenJnlLine."Payment Method Code" := InstallmentPlan."Payment Method Code";
+            GenJnlLine2.COPY(GenJnlLine);
+            GenJnlPostLine.RunWithCheck(GenJnlLine);
+            GenJnlLine.COPY(GenJnlLine2);
+            InstallmentPlan.Posted := TRUE;
+            NewInstallmentPlan:= InstallmentPlan;
+            NewInstallmentPlan."Source Table" := 25;
+            NewInstallmentPlan."Document No." := VendLedgEntry."Document No.";
+            NewInstallmentPlan."Entry Entry No." := VendLedgEntry."Entry No.";
+            NewInstallmentPlan.INSERT;
+            InstallmentPlan.DELETE;
+          UNTIL InstallmentPlan.NEXT = 0;
+        END;
+      END;
+      IF OPPLicInfo.IsPmt THEN
+        IF SinglePmtBankAccount.GET(SinglePmtBankAccount."Account Type"::Vendor,
+                                    VendLedgEntry."Entry No.",'','',0,
+                                    VendLedgEntry."Document Type",
+                                    VendLedgEntry."Document No.") THEN BEGIN
+          IF InstallmentSetup."Fill Doc. Type in Entries" THEN
+            VendLedgEntry2.SETRANGE("Document Type",VendLedgEntry."Document Type");
+          VendLedgEntry2.SETRANGE("OPP Installment Entry",TRUE);
+          VendLedgEntry2.SETFILTER("Document No.",STRSUBSTNO('*%1*',VendLedgEntry."Document No."));
+          IF VendLedgEntry2.FINDSET THEN BEGIN
+            REPEAT
+              SinglePmtBankAccount2 := SinglePmtBankAccount;
+              SinglePmtBankAccount2."Entry No." := VendLedgEntry2."Entry No.";
+              IF NOT InstallmentSetup."Fill Doc. Type in Entries" THEN
+                SinglePmtBankAccount2."Document Type" := SinglePmtBankAccount2."Document Type"::" ";
+              SinglePmtBankAccount2."Document No." := VendLedgEntry2."Document No.";
+              IF NOT SinglePmtBankAccount3.GET(SinglePmtBankAccount2."Account Type"::Customer,
+                                    SinglePmtBankAccount2."Entry No.",
+                                    SinglePmtBankAccount2."Journal Template Name",
+                                    SinglePmtBankAccount2."Journal Batch Name",
+                                    SinglePmtBankAccount2."Line No.",
+                                    SinglePmtBankAccount2."Document Type",
+                                    SinglePmtBankAccount2."Document No.")
+              THEN
+                SinglePmtBankAccount2.INSERT;
+            UNTIL VendLedgEntry2.NEXT = 0;
+          END;
+        END;
+    END;
+
+    PROCEDURE SplitLines@5157834(VAR InstallmentTemplateLines@5157807 : Record 5483209;Splits@5157806 : Integer;Desc@5157805 : Text[30];DueDateFormula@5157804 : Text[30];DiscountFormula@5157803 : Text[30];RateOpt@5157802 : 'First,Last');
+    VAR
+      NewInstallmentTemplateLines@5157825 : Record 5483209;
+      Rate@5157824 : Decimal;
+      i@5157823 : Integer;
+      DueDateForm@5157822 : Text;
+      DueDateNumbers@5157821 : Text;
+      DueDateInt@5157820 : Integer;
+      Chr@5157819 : Text[1];
+      StartDueString@5157818 : Text;
+      EndDueString@5157817 : Text;
+      CalcedDueValue@5157816 : Integer;
+      Started@5157815 : Boolean;
+      RateSum@5157808 : Decimal;
+    BEGIN
+      NewInstallmentTemplateLines.RESET;
+      NewInstallmentTemplateLines.SETRANGE("Installment Template",InstallmentTemplateLines."Installment Template");
+      NewInstallmentTemplateLines.SETRANGE("Installment Template Type",InstallmentTemplateLines."Installment Template Type");
+      IF NewInstallmentTemplateLines.FINDFIRST THEN
+        ERROR(SplitNotAllowedErr);
+      NewInstallmentTemplateLines.RESET;
+
+      IF Splits = 0 THEN
+        ERROR(NoNumberOfSplitsErr);
+
+      Rate := ROUND(100 / Splits);
+      // Calculate Due Date Formula
+      DueDateForm := DueDateFormula;
+      DueDateNumbers := '';
+      Started := TRUE;
+      FOR i := 1 TO STRLEN(DueDateForm) DO BEGIN
+        Chr := COPYSTR(DueDateForm,i,1);
+        IF STRPOS('0123456789',Chr) > 0 THEN BEGIN
+          DueDateNumbers += Chr;
+          Started := FALSE;
+        END ELSE BEGIN
+          IF Started THEN
+            StartDueString := StartDueString + Chr
+          ELSE
+            EndDueString := EndDueString + Chr;
+        END;
+      END;
+      DueDateInt := 0;
+      IF EVALUATE(DueDateInt,DueDateNumbers) THEN;
+      CalcedDueValue := DueDateInt;
+
+      RateSum := 0;
+      FOR i := 1 TO Splits DO BEGIN
+        NewInstallmentTemplateLines.INIT;
+        NewInstallmentTemplateLines."Installment Template" := InstallmentTemplateLines."Installment Template";
+        NewInstallmentTemplateLines."Installment Template Type" := InstallmentTemplateLines."Installment Template Type";
+        NewInstallmentTemplateLines."Entry No." := i;
+        NewInstallmentTemplateLines.INSERT(TRUE);
+
+        IF i > 1 THEN BEGIN
+          DueDateForm := StartDueString + FORMAT(CalcedDueValue) + EndDueString;
+          EVALUATE(NewInstallmentTemplateLines."Due Date Formula",DueDateForm);
+          CalcedDueValue := CalcedDueValue + DueDateInt;
+
+        END;
+        NewInstallmentTemplateLines."Rate of Amount" := Rate;
+        NewInstallmentTemplateLines."Installment Description" := Desc;
+        NewInstallmentTemplateLines.MODIFY;
+
+        RateSum := RateSum + Rate;
+      END;
+
+      IF RateSum <> 100 THEN BEGIN
+        Rate := 100 - RateSum;
+        NewInstallmentTemplateLines.RESET;
+        NewInstallmentTemplateLines.SETRANGE("Installment Template",InstallmentTemplateLines."Installment Template");
+        NewInstallmentTemplateLines.SETRANGE("Installment Template Type",InstallmentTemplateLines."Installment Template Type");
+        CASE RateOpt OF
+          RateOpt::First:
+            BEGIN
+              IF NewInstallmentTemplateLines.FINDFIRST THEN BEGIN
+                NewInstallmentTemplateLines."Rate of Amount" := NewInstallmentTemplateLines."Rate of Amount" + Rate;
+                NewInstallmentTemplateLines.MODIFY;
+              END;
+            END;
+          RateOpt::Last:
+            BEGIN
+              IF NewInstallmentTemplateLines.FINDLAST THEN BEGIN
+                NewInstallmentTemplateLines."Rate of Amount" := NewInstallmentTemplateLines."Rate of Amount" + Rate;
+                NewInstallmentTemplateLines.MODIFY;
+              END;
+            END;
+          END;
+      END;
+    END;
+
+    PROCEDURE TakeRestInLine@5157835(VAR InstallmentPlan@5157802 : Record 5483210);
+    BEGIN
+      InstallmentPlan.VALIDATE(Amount,InstallmentPlan."Remaining Amount");
+    END;
+
+    PROCEDURE AddRestToLine@5157818(VAR InstallmentPlan@5157802 : Record 5483210);
+    BEGIN
+      InstallmentPlan.VALIDATE(Amount,InstallmentPlan.Amount + InstallmentPlan."Remaining Amount");
+    END;
+
+    PROCEDURE UpdateCLEntry@5157814(VAR CLEntry@5157803 : Record 21;GenJnlLine@5157802 : Record 81);
+    BEGIN
+      CLEntry."OPP Installment Show Control" := GenJnlLine."OPP Installment Show Control";
+      CLEntry."OPP Installment Entry" := GenJnlLine."OPP Installment Entry";
+    END;
+
+    PROCEDURE UpdateVLEntry@5157815(VAR VLEntry@5157803 : Record 25;GenJnlLine@5157802 : Record 81);
+    BEGIN
+      VLEntry."OPP Installment Show Control" := GenJnlLine."OPP Installment Show Control";
+      VLEntry."OPP Installment Entry" := GenJnlLine."OPP Installment Entry";
+    END;
+
+    PROCEDURE Get_INSSetup@5157811();
+    BEGIN
+      IF INSSetupRead THEN
+        EXIT;
+      IF NOT INSSetupRead THEN
+        InstallmentSetup.GET;
+      INSSetupRead := TRUE;
+    END;
+
+    PROCEDURE SetSilent@5157889();
+    BEGIN
+      Silent := TRUE;
+    END;
+
+    PROCEDURE CheckUnapplyCustEntry@5157812(CustEntryNo@5157804 : Integer);
+    VAR
+      CustEntry@5157802 : Record 21;
+      InstallmentPlan@5157803 : Record 5483210;
+    BEGIN
+      CustEntry.GET(CustEntryNo);
+      IF CustEntry."OPP Installment Entry" THEN
+        ERROR(UnapplyINSEntryErr);
+      IF CustEntry."OPP Installment Show Control" THEN
+        ERROR(UnapplyINSEntryErr);
+      InstallmentPlan.SETFILTER("Source Table",'21|112|114');
+      InstallmentPlan.SETRANGE("Document No.",CustEntry."Document No.");
+      InstallmentPlan.SETRANGE(Posted,TRUE);
+      IF InstallmentPlan.FINDFIRST THEN
+        ERROR(UnapplyINSEntryErr);
+    END;
+
+    PROCEDURE CheckUnapplyVendEntry@5157813(VendEntryNo@5157802 : Integer);
+    VAR
+      VendEntry@5157804 : Record 25;
+      InstallmentPlan@5157803 : Record 5483210;
+    BEGIN
+      VendEntry.GET(VendEntryNo);
+      IF VendEntry."OPP Installment Entry" THEN
+        ERROR(UnapplyINSEntryErr);
+      IF VendEntry."OPP Installment Show Control" THEN
+        ERROR(UnapplyINSEntryErr);
+      InstallmentPlan.SETFILTER("Source Table",'25|122|124');
+      InstallmentPlan.SETRANGE("Document No.",VendEntry."Document No.");
+      InstallmentPlan.SETRANGE(Posted,TRUE);
+      IF InstallmentPlan.FINDFIRST THEN
+        ERROR(UnapplyINSEntryErr);
+    END;
+
+    LOCAL PROCEDURE FindLastCustApplTransactionEntry@5157837(CustLedgEntryNo@5157802 : Integer) : Integer;
+    VAR
+      DtldCustLedgEntry@5157804 : Record 379;
+      LastTransactionNo@5157803 : Integer;
+    BEGIN
+      DtldCustLedgEntry.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo);
+      DtldCustLedgEntry.SETRANGE("Entry Type",DtldCustLedgEntry."Entry Type"::Application);
+      LastTransactionNo := 0;
+      IF DtldCustLedgEntry.FINDSET THEN
+        REPEAT
+          IF (DtldCustLedgEntry."Transaction No." > LastTransactionNo) AND NOT DtldCustLedgEntry.Unapplied THEN
+            LastTransactionNo := DtldCustLedgEntry."Transaction No.";
+        UNTIL DtldCustLedgEntry.NEXT = 0;
+      EXIT(LastTransactionNo);
+    END;
+
+    LOCAL PROCEDURE FindLastVendApplTransactionEntry@5157823(VendLedgEntryNo@5157802 : Integer) : Integer;
+    VAR
+      DtldVendLedgEntry@5157804 : Record 380;
+      LastTransactionNo@5157803 : Integer;
+    BEGIN
+      DtldVendLedgEntry.SETCURRENTKEY("Vendor Ledger Entry No.","Entry Type");
+      DtldVendLedgEntry.SETRANGE("Vendor Ledger Entry No.",VendLedgEntryNo);
+      DtldVendLedgEntry.SETRANGE("Entry Type",DtldVendLedgEntry."Entry Type"::Application);
+      LastTransactionNo := 0;
+      IF DtldVendLedgEntry.FINDSET THEN
+        REPEAT
+          IF (DtldVendLedgEntry."Transaction No." > LastTransactionNo) AND NOT DtldVendLedgEntry.Unapplied THEN
+            LastTransactionNo := DtldVendLedgEntry."Transaction No.";
+        UNTIL DtldVendLedgEntry.NEXT = 0;
+      EXIT(LastTransactionNo);
+    END;
+
+    LOCAL PROCEDURE CheckPostingDate@5157836(PostingDate@5157804 : Date;VAR MaxPostingDate@5157803 : Date);
+    VAR
+      NotAllowedPostingDatesErr@5157802 : TextConst 'DEU=Buchungsdatum liegt nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=Posting date is not within the range of allowed posting dates.';
+      GenJnlCheckLine@5157805 : Codeunit 11;
+    BEGIN
+      IF GenJnlCheckLine.DateNotAllowed(PostingDate) THEN
+        ERROR(NotAllowedPostingDatesErr);
+
+      IF PostingDate > MaxPostingDate THEN
+        MaxPostingDate := PostingDate;
+    END;
+
+    PROCEDURE CheckEntryApplied@5157913(EntryNo@5157803 : Integer;AccountNo@5157808 : Code[20];DocType@5157809 : ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';DocNo@5157810 : Code[20];Type@5157804 : Integer) : Boolean;
+    VAR
+      PaymentLine2@5157802 : Record 5157897;
+      PaymentProposal2@5157805 : Record 5157895;
+      GenJnlLine@5157811 : Record 81;
+      AppLineDetail@5157807 : Record 5157804;
+      IsApplied@5157806 : Boolean;
+    BEGIN
+      //Type = 1 = Vendor
+      //Type = 2 = Customer
+
+      // OPplus Payment
+      IF OPPLicInfo.IsPmt THEN BEGIN
+        PaymentLine2.SETCURRENTKEY("ID Applied-Entry");
+        PaymentLine2.SETRANGE("ID Applied-Entry",EntryNo);
+
+        IF Type = 1 THEN
+          PaymentLine2.SETRANGE("Account Type",PaymentLine2."Account Type"::Vendor)
+        ELSE IF Type = 2 THEN
+          PaymentLine2.SETRANGE("Account Type",PaymentLine2."Account Type"::Customer);
+        IF PaymentLine2.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            PaymentProposal2.GET(PaymentLine2."Journal Template Name",PaymentLine2."Journal Batch Name");
+            IF PaymentProposal2.Status < PaymentProposal2.Status::Posted THEN
+              EXIT(TRUE);
+          UNTIL PaymentLine2.NEXT = 0;
+      END;
+
+      // Already applied in another gen. journal?
+      GenJnlLine.SETCURRENTKEY("Account Type","Account No.","Applies-to Doc. Type","Applies-to Doc. No.");
+      IsApplied := FALSE;
+      IF Type = 1 THEN
+        GenJnlLine.SETRANGE("Account Type",GenJnlLine."Account Type"::Vendor)
+      ELSE IF Type = 2 THEN
+        GenJnlLine.SETRANGE("Account Type",GenJnlLine."Account Type"::Customer);
+      GenJnlLine.SETRANGE("Account No.",AccountNo);
+      GenJnlLine.SETRANGE("Applies-to Doc. Type",DocType);
+      GenJnlLine.SETRANGE("Applies-to Doc. No.",DocNo);
+      IF NOT GenJnlLine.ISEMPTY THEN
+        IsApplied := TRUE;
+
+      // OPplus Basics
+      IF OPPLicInfo.IsBasics THEN BEGIN
+        AppLineDetail.SETCURRENTKEY("ID Applied-Entry");
+        IF NOT IsApplied THEN BEGIN
+          AppLineDetail.SETRANGE("ID Applied-Entry",EntryNo);
+          IF Type = 1 THEN
+            AppLineDetail.SETRANGE("Account Type",AppLineDetail."Account Type"::Vendor)
+          ELSE IF Type = 2 THEN
+            AppLineDetail.SETRANGE("Account Type",AppLineDetail."Account Type"::Customer);
+          IF NOT AppLineDetail.ISEMPTY THEN
+            IsApplied := TRUE;
+        END;
+      END;
+      EXIT(IsApplied);
+    END;
+
+    PROCEDURE ReverseDPCustEntry@5157986(VAR CustLedgerEntry@5157802 : Record 21);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      CheckUnapplyCustomer(CustLedgerEntry);
+    END;
+
+    PROCEDURE ReverseDPVendEntry@5157987(VAR VendLedgerEntry@5157802 : Record 25);
+    BEGIN
+      IF NOT OPPLicInfo.IsINS THEN
+        EXIT;
+      CheckUnapplyVendor(VendLedgerEntry);
+    END;
+
+    PROCEDURE CreateRoleINS@5157881();
+    VAR
+      Text001@5157802 : TextConst 'DEU=OPP-INS;ENU=OPP-INS';
+      Text002@5157803 : TextConst 'DEU=OPP-INS, SETUP;ENU=OPP-INS, SETUP';
+      Text003@5157804 : TextConst 'DEU=OPP-INS, USE;ENU=OPP-INS, USE';
+      Text004@5157807 : TextConst 'DEU=OPplus INS lesen;ENU=OPplus INS read';
+      Text005@5157806 : TextConst 'DEU=OPplus INS einrichten;ENU=OPplus INS setup';
+      Text006@5157805 : TextConst 'DEU=OPplus INS bearbeiten;ENU=OPplus INS use';
+      UserRole@5157808 : Record 2000000004;
+      Text1001@5157810 : TextConst 'DEU=OPP-ALL;ENU=OPP-ALL';
+      Text1002@5157809 : TextConst 'DEU=OPplus Alle;ENU=OPplus all';
+    BEGIN
+      IF NOT UserRole.GET(Text001) THEN BEGIN
+        UserRole."Role ID" := Text001;
+        UserRole.Name := Text004;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text001,0,5483207,5483211,1,0,0,0);
+      OPPLicInfo.CreatePermission(Text001,2,5483207,5483216,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,3,5483207,5483208,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,5,5483207,5483208,1,1,1,1);
+      OPPLicInfo.CreatePermission(Text001,8,5483207,5483216,1,1,1,1);
+
+      IF NOT UserRole.GET(Text002) THEN BEGIN
+        UserRole."Role ID" := Text002;
+        UserRole.Name := Text005;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text002,0,5483207,5483207,1,1,1,1);
+
+      IF NOT UserRole.GET(Text003) THEN BEGIN
+        UserRole."Role ID" := Text003;
+        UserRole.Name := Text006;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text003,0,5483207,5483211,1,0,0,0);
+
+      IF NOT UserRole.GET(Text1001) THEN BEGIN
+        UserRole."Role ID" := Text1001;
+        UserRole.Name := Text1002;
+        UserRole.INSERT;
+      END;
+      OPPLicInfo.CreatePermission(Text1001,0,5483207,5483207,1,0,0,0);
+    END;
+
+    PROCEDURE CheckBalAccOnValidate_Sales@5157827(VAR SalesHeader@5157802 : Record 36);
+    VAR
+      PmtMethod@5157803 : Record 289;
+    BEGIN
+      IF SalesHeader."Payment Method Code" <> '' THEN
+          PmtMethod.GET(SalesHeader."Payment Method Code");
+      IF (SalesHeader."OPP Installment Template" <> '') AND (PmtMethod."Bal. Account No." <> '') THEN
+        ERROR(BalAccOnInstError,PmtMethod.Code);
+    END;
+
+    PROCEDURE CheckBalAccOnValidate_Purch@5157829(VAR PurchHeader@5157802 : Record 38);
+    VAR
+      PmtMethod@5157803 : Record 289;
+    BEGIN
+      IF PurchHeader."Payment Method Code" <> '' THEN
+          PmtMethod.GET(PurchHeader."Payment Method Code");
+      IF (PurchHeader."OPP Installment Template" <> '') AND (PmtMethod."Bal. Account No." <> '') THEN
+        ERROR(BalAccOnInstError,PmtMethod.Code);
+    END;
+
+    LOCAL PROCEDURE CheckTemplateLines@5157839(InstTemplate@5157802 : Record 5483208;Cust@5157805 : Record 18;CustEntry@5157806 : Record 21;Vend@5157807 : Record 23;VendEntry@5157808 : Record 25;SalesHead@5157809 : Record 36;PurchHead@5157810 : Record 38);
+    VAR
+      PmtMethod@5157803 : Record 289;
+      InstTemplateLines@5157804 : Record 5483209;
+      IsError@5157811 : Boolean;
+    BEGIN
+      IsError := FALSE;
+      InstTemplateLines.SETRANGE("Installment Template",InstTemplate.Code);
+      InstTemplateLines.SETRANGE("Installment Template Type",InstTemplate.Type);
+      IF InstTemplateLines.FINDSET THEN BEGIN
+        REPEAT
+          IF InstTemplateLines."Payment Method Code" <> '' THEN BEGIN
+            PmtMethod.GET(InstTemplateLines."Payment Method Code");
+            IF PmtMethod."Bal. Account No." <> '' THEN
+              IsError := TRUE;
+          END ELSE IF CustEntry."Payment Method Code" <> '' THEN BEGIN
+            PmtMethod.GET(CustEntry."Payment Method Code");
+            IF PmtMethod."Bal. Account No." <> '' THEN
+              IsError := TRUE;
+          END ELSE IF SalesHead."Payment Method Code" <> '' THEN BEGIN
+            PmtMethod.GET(SalesHead."Payment Method Code");
+            IF PmtMethod."Bal. Account No." <> '' THEN
+              IsError := TRUE;
+          END ELSE IF Cust."Payment Method Code" <> '' THEN BEGIN
+            PmtMethod.GET(Cust."Payment Method Code");
+            IF PmtMethod."Bal. Account No." <> '' THEN
+              IsError := TRUE;
+          END ELSE IF VendEntry."Payment Method Code" <> '' THEN BEGIN
+            PmtMethod.GET(VendEntry."Payment Method Code");
+            IF PmtMethod."Bal. Account No." <> '' THEN
+              IsError := TRUE;
+          END ELSE IF PurchHead."Payment Method Code" <> '' THEN BEGIN
+            PmtMethod.GET(PurchHead."Payment Method Code");
+            IF PmtMethod."Bal. Account No." <> '' THEN
+              IsError := TRUE;
+          END ELSE IF Vend."Payment Method Code" <> '' THEN BEGIN
+            PmtMethod.GET(Vend."Payment Method Code");
+            IF PmtMethod."Bal. Account No." <> '' THEN
+              IsError := TRUE;
+          END;
+        UNTIL InstTemplateLines.NEXT = 0;
+      END;
+      IF IsError THEN
+        ERROR(BalAccOnInstError,PmtMethod.Code);
+    END;
+
+    PROCEDURE CheckLengthDocNo@5157838(Type@5157802 : 'DocNo,ExtDocNo';No@5157803 : Code[35];Application@5157807 : Boolean;UsePrefix@5157810 : Boolean;UseSuffix@5157811 : Boolean);
+    VAR
+      GenJnlLine_Check@5157805 : Record 81;
+      MaxLen@5157806 : Integer;
+      CheckedNoTooLong@5157808 : TextConst 'DEU=Die Anzahl der Zeichen wird die zulässige Gesamtlänge für die Belegnummer überschreiten.;ENU=The Maximum of Signs has been reached for Document No.';
+      CheckedExtNoTooLong@5157809 : TextConst 'DEU=Die Anzahl der Zeichen wird die zulässige Gesamtlänge für die Externe Belegnummer überschreiten.;ENU=The Maximum of Signs has been reached for Ext. Document No.';
+      LengthSuffix@5157812 : Integer;
+      LengthPrefix@5157813 : Integer;
+      LengthAdj@5157814 : Integer;
+    BEGIN
+      IF NOT INSSetupRead THEN
+        InstallmentSetup.GET;
+      IF UsePrefix THEN
+        LengthPrefix := STRLEN(InstallmentSetup."Document No. Prefix");
+      IF UseSuffix THEN
+        LengthSuffix := STRLEN(InstallmentSetup."Document No. Suffix");
+      LengthAdj := STRLEN(InstallmentSetup."Adjustment Document No. Suffix");
+      IF Type = Type::DocNo THEN
+        MaxLen := MAXSTRLEN(GenJnlLine_Check."Document No.")
+      ELSE IF Type = Type::ExtDocNo THEN
+        MaxLen := MAXSTRLEN(GenJnlLine_Check."External Document No.");
+
+      IF Application THEN BEGIN
+        IF (STRLEN(No) + LengthAdj) > MaxLen THEN
+          IF Type = Type::DocNo THEN
+            ERROR(CheckedNoTooLong)
+          ELSE IF Type = Type::ExtDocNo THEN
+            ERROR(CheckedExtNoTooLong)
+      END ELSE BEGIN
+        IF (STRLEN(No) + LengthPrefix + LengthSuffix) > MaxLen THEN
+          IF Type = Type::DocNo THEN
+            ERROR(CheckedNoTooLong)
+          ELSE IF Type = Type::ExtDocNo THEN
+            ERROR(CheckedExtNoTooLong);
+      END;
+    END;
+
+    PROCEDURE OpenSetupDataWizardINS@5157882(ListEmptyNotification@1000 : Notification);
+    VAR
+      SetupCreated@5157802 : TextConst 'DEU=Die Einrichtung wurde erfolgreich durchgeführt.;ENU=The Setup is created successfully.';
+    BEGIN
+      SetSilent;
+      SetupInstallment;
+      MESSAGE(SetupCreated);
+    END;
+
+    BEGIN
+    {
+
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

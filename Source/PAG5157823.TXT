@@ -1,0 +1,387 @@
+﻿OBJECT Page 5157823 OPP Pmt. Import Interfaces
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,TRE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Importschnittstellen;
+               ENU=Pmt. Import Interfaces];
+    ApplicationArea=#All;
+    SourceTable=Table5157810;
+    PageType=List;
+    UsageCategory=Administration;
+    ActionList=ACTIONS
+    {
+      { 5157810 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157827 ;1   ;Action    ;
+                      Name=Edit;
+                      ShortCutKey=Shift+Ctrl+E;
+                      CaptionML=[DEU=Bearbeiten;
+                                 ENU=Edit];
+                      ToolTipML=[DEU=Ausgewählte Zeile im Bearbeitungsmodus öffnen.;
+                                 ENU=Open the selected row in edit mode.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157957;
+                      RunPageOnRec=Yes;
+                      RunPageView=SORTING(Code);
+                      RunPageLink=Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 5157829 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157806 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Schnittstelle;
+                                 ENU=&Interface] }
+      { 5157807 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Import Zeilen;
+                                 ENU=Import Lines];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Entries;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PmtImportLine@5157802 : Record 5157809;
+                                 PageLine@5157803 : Page 5157819;
+                               BEGIN
+                                 CLEAR(PageLine);
+                                 PmtImportLine.RESET;
+                                 PmtImportLine.SETCURRENTKEY("Pmt. Import Interface Code");
+                                 PmtImportLine.SETRANGE("Pmt. Import Interface Code",Code);
+                                 IF PmtImportLine.FINDFIRST THEN;
+                                 PageLine.SETTABLEVIEW(PmtImportLine);
+                                 PageLine.RUNMODAL;
+                               END;
+                                }
+      { 5157823 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F5;
+                      CaptionML=[DEU=Abw. OPplus Setup;
+                                 ENU=Alt. OPplus Setup];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PmtImpSetup@5157802 : Record 5157802;
+                                 PmtImpSetup2@5157803 : Record 5157802;
+                                 TextNewSetup@5157804 : TextConst 'DEU=Wollen Sie für %1 %2 eine abweichende OPplus Einrichtung erstellen?;ENU=Do you want to create an alternative OPplus setup for %1 %2?';
+                                 PmtImpSetupPerInterface@5157805 : Page 5157997;
+                               BEGIN
+                                 IF NOT PmtImpSetup2.GET(Code) THEN BEGIN
+                                   IF NOT CONFIRM(TextNewSetup,FALSE,TABLECAPTION,Code) THEN
+                                     EXIT;
+                                   PmtImpSetup.GET;
+                                   PmtImpSetup2 := PmtImpSetup;
+                                   PmtImpSetup2."Primary Key" := Code;
+                                   PmtImpSetup2.INSERT;
+                                   COMMIT;
+                                 END;
+                                 PmtImpSetupPerInterface.SETRECORD(PmtImpSetup2);
+                                 PmtImpSetupPerInterface.RUNMODAL;
+                                 CLEAR(PmtImpSetupPerInterface);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157832;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157831;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Interface Account No. }
+
+    { 5157830;2;Field     ;
+                ToolTipML=[DEU="Ein eindeutiges Kürzel zur Bezeichnung der Schnittstelle; es muss vor dem Ausfüllen weiterer Felder vergeben werden. Das System legt beim Import für jede neue Bankverbindung in der Importdatei automatisch eine neue Zlg. Import Schnittstelle an. Das Feld Code wird dabei vom System anhand der hinterlegten Nummernserie für die Zlg. Import Schnittstellennummern gefüllt. Der Code kann auch manuell eingegeben oder geändert werden, solange die Eindeutigkeit gewahrt bleibt.";
+                           ENU=An unique acronym for the interface to be specified before filling in further fields. The system automatically creates a new Pmt. Import Interface in the import file for each new bank account. The Code field is populated by the system based on the number series specified for the Pmt. Import Interface Nos. The code can be entered or changed manually provided that the numbers used are still unique.];
+                ApplicationArea=#All;
+                SourceExpr=Code;
+                OnAssistEdit=VAR
+                               PmtImpSetup@5157803 : Record 5157802;
+                               NoSeriesMgmt@5157802 : Codeunit 396;
+                             BEGIN
+                               IF Code <> '' THEN
+                                 EXIT;
+                               PmtImpSetup.GET;
+                               PmtImpSetup.TESTFIELD("Pmt. Import Interface Nos.");
+                               IF NoSeriesMgmt.SelectSeries(PmtImpSetup."Pmt. Import Interface Nos.",PmtImpSetup."Pmt. Import Interface Nos.",
+                                                           PmtImpSetup."Pmt. Import Interface Nos.") THEN
+                                 NoSeriesMgmt.SetSeries(Code);
+                             END;
+                              }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=Dies ist eine Markierung für eine Schnittstelle, die noch nicht freigegeben ist. Wird über den Import eine neue Schnittstelle angelegt, so wird diese als ∙Neu∙ gekennzeichnet. Dieser Haken kann manuell oder durch Einrichtung eines Mandanten geändert werden.;
+                           ENU=This field is an indicator for an interface which is not released yet. If a new interface is created via the import, this field will automatically contain a check mark. You can change this setting manually or when specifying the company settings.];
+                ApplicationArea=#All;
+                SourceExpr=New }
+
+    { 5157837;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld tragen Sie den Mandanten ein, bei dem eingelesene Zahlungsinformationen eingetragen werden sollen. In diesem Feld können Sie nur Werte aus der Tabelle "Mandant" eingeben. Um sich die zur Verfügung stehenden Werte anzeigen zu lassen, klicken Sie bitte auf den Lookup-Button rechts im Feld. Bleibt dieses Feld leer, wird das gewählte Konto beim Import überlesen.;
+                           ENU=In this field, enter the company you want to use for the imported payment data. Here you can only enter a company which is specified in the "Company" table. To see the available values, click the lookup button to the right of the field. If you leave this field empty, the selected account will be skipped during the import.];
+                ApplicationArea=#All;
+                SourceExpr="Import to Company" }
+
+    { 5157836;2;Field     ;
+                ToolTipML=[DEU="Durch dieses Feld wird eine Bank identifiziert: Bei der Schnittstelle spielt es keine Rolle, ob dies durch Angabe einer regulären Bankleitzahl, BIC oder dergleichen geschieht. Das Feld kann auch leer bleiben. Für die Identifizierung eines Kontos in einer externen Zahlungsinformations-Datei (Auszug, Avis) wird eine eindeutige Kombination aus Konto, Bank und Währung benötigt; wenigstens erforderlich ist dabei die Angabe eines Kontos. Wichtig: Eingelesen werden nur Konten, denen im Feld ∙Import in Mandant∙ ein Wert zugewiesen ist.";
+                           ENU=This field is used to identify a bank. For interfaces, it is not important if this is done by specifying a regular bank ID, a BIC or similar. Alternatively, you can leave this field empty. For the identification of an account in an external payment information file (statement, payment advice), you need an unique combination of account, bank, and currency. It is required that at least the information on the account is specified. Important: The system will only import accounts which have a specified value in the ùImport to Companyù field.];
+                ApplicationArea=#All;
+                SourceExpr="Interface Bank-ID" }
+
+    { 5157835;2;Field     ;
+                ToolTipML=[DEU="Das Währungskürzel für das gewählte Importkonto. Für die Identifizierung eines Kontos in einer externen Zahlungsinformations-Datei (Auszug, Avis) wird eine eindeutige Kombination aus Konto, Bank und Währung benötigt; wenigstens erforderlich ist dabei die Angabe eines Kontos. Wichtig: Eingelesen werden nur Konten, denen im Feld ∙Import in Mandant∙ ein Wert zugewiesen ist.";
+                           ENU=The currency ID of the selected import account. For the identification of an account in an external payment information file (statement, payment advice), you need an unique combination of account, bank, and currency. It is required that at least the information on the account is specified. Important: The system will only import accounts which have a specified value in the ùImport to Companyù field.];
+                ApplicationArea=#All;
+                SourceExpr="Interface Currency-ID" }
+
+    { 5157834;2;Field     ;
+                ToolTipML=[DEU="Dieses Feld identifiziert ein Konto in der externen Datei. Für die Identifizierung eines Kontos in einer externen Zahlungsinformations-Datei (Auszug, Avis) wird eine eindeutige Kombination aus Konto, Bank und Währung benötigt; wenigstens erforderlich ist dabei die Angabe eines Kontos. Wichtig: Eingelesen werden nur Konten, denen im Feld ∙Import in Mandant∙ ein Wert zugewiesen ist.";
+                           ENU=This field is used to identify an account in the external file. For the identification of an account in an external payment information file (statement, payment advice), you need an unique combination of account, bank, and currency. It is required that at least the information on the account is specified. Important: The system will only import accounts which have a specified value in the ùImport to Companyù field.];
+                ApplicationArea=#All;
+                SourceExpr="Interface Account No." }
+
+    { 5157833;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wählen Sie die Kontoart, auf die die Zahlungsinformationen der gewählten Importschnittstelle beim Einlesen in ein Fibu Buch.-Blatt vorkontiert werden sollen. Es stehen die folgenden Optionen zur Verfügung: "Sachkonto", "Debitor", "Kreditor" und "Bankkonto". Ob das Feld beim Importieren in das Buchungsblatt in das Feld "Kontoart" oder "Gegenkontoart" übertragen wird, wird in der Zlg. Importschnittstelle über das Feld "Import als" gesteuert.;
+                           ENU=In this field, you can select the account type you want to use to perform pre-accounting on the payment data of the selected import interface during the import into a Gen. Journal. The following options are available: "G/L Account", "Customer", "Vendor", and "Bank Account". Depending on the value specified in the "Imported As" field of the Pmt. Import Interface, it is copied into the "Account Type" or "Bal. Account Type" field during the import into the journal.];
+                ApplicationArea=#All;
+                SourceExpr="Import to Account Type" }
+
+    { 5157838;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld müssen Sie die Kontonummer eingeben, auf die die Zahlungsinformationen der gewählten Importschnittstelle beim Einlesen in ein Fibu Buch.-Blatt vorkontiert werden sollen. Die angezeigte Übersicht hängt von der im Feld Kontoart gewählten Kontoart ab: "Sachkonto", "Debitor", "Kreditor" oder "Bankkonto". Der Lookup vom Feld" Import in Kontonr." wird jeweils in dem Mandanten ausgeführt, der in "Import in Mandant" angegeben ist. Wenn der Eintrag im Feld ∙Import in Mandant∙ geändert wird, wird der Inhalt des Feldes ∙Import in Kontonr.∙ entfernt. Ob das Feld beim "Importieren in das Buchungsblatt" in das Feld "Kontonummer" oder "Gegenkontonummer" übertragen wird, wird in der Zlg. Importschnittstelle über das Feld "Import als" gesteuert.;
+                           ENU=In this field, you need to specify the account number you want to use to perform pre-accounting on the payment data of the selected import interface during the import into a Gen. Journal. The available options listed here depend on the account type you have selected in the Account Type field: "G/L Account", "Customer", "Vendor", and "Bank Account". The lookup from the "Import in Acc. No." field is done in the company specified in the "Import to Company" field. If you change the value of the "Import to Company" field, the content of the "Import in Account No." field will be removed. Depending on the value specified in the "Imported As" field of the Pmt. Import Interface, it is copied into the "Account Type" or "Bal. Account Type" field during the import into the journal.];
+                ApplicationArea=#All;
+                SourceExpr="Import to Account No." }
+
+    { 5157849;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Transitaccount }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wählen Sie aus ob das Konto, definiert als "Import in Kontonr." in der Importschnittstelle, als Konto oder Gegenkonto in die Fibu Buch.-Blattzeilen eingetragen werden soll. Bitte berücksichtigen Sie, dass die Auswahl sich darauf auswirkt, ob die Beträge positiv oder negativ dargestellt werden. Wird das "Import in Konto" in das Feld "Kontonr." geschrieben, und z.B. das Personenkonto (Debitor/Kreditor) somit in das Feld "Gegenkonto", wird damit auch der Effekt unterdrückt, dass der Buchungstext bei Änderung des Gegenkontos geändert wird. Wird das "Import in Konto" im Feld "Gegenkonto" importiert, und die Kontierung des Feldes "Kontonr." geändert, so wird der vorhandene Buchungstext von der Anwendung NICHT wie im Standard durch die jeweilige Kontobezeichnung überschrieben.;
+                           ENU=In this field, you can specify if you want to import the account, which is defined as "Import in Acc. No." in the import interface, as account or bal. account into the Gen. Journal Lines. Please note that the selected option has an impact if the amounts are shown in positive or negative values. If the "Import to Account" is imported into the "Account No." field, and e. g. the person account (customer/vendor) into the "Bal. Account" field, the effect that the posting text is changed when changing the balancing account is suppressed. If the "Import to Account" is imported into the "Bal. Account" field, and the accounting of the "Account No." field changes, the existing posting text is NOT overwritten by the respective account name.];
+                ApplicationArea=#All;
+                SourceExpr="Imported as" }
+
+    { 5157825;2;Field     ;
+                ToolTipML=[DEU=Tragen Sie hier ein, über welchen Zahlungsprovider der Import stattfinden soll.;
+                           ENU=Here you can enter the payment provider to be used for the import.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Provider Code Input" }
+
+    { 5157826;2;Field     ;
+                ToolTipML=[DEU=Hier wird die jeweilige Bank-ID eingetragen. Diese dient zu eindeutigen Zuordnung beim Abholen.;
+                           ENU=Here you can enter the respective bank ID. It is used for unique assignment during retrieval.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Provider Bank-ID" }
+
+    { 5157839;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie einen Präfix eintragen, aus dem beim Import der Bankbelege in die Buchungszeile eine Belegnummer nach folgendem Schema generiert wird: Belegnummernpräfix + Kontoauszugsnummer (+ Kontoauszugszeilennummer). Sie haben die Möglichkeit, 2 Platzhalter zu definieren: Jahr (bezogen auf das Arbeitsdatum) Jahr (bezogen auf das Tagesdatum) Diese Platzhalter werden dann zur Laufzeit entsprechend umgewandelt. Dies ist besonders beim Jahreswechsel interessant, wenn das Präfix sich bspw. von 2015 auf 2016 ändert.;
+                           ENU=In this field, you can enter a prefix which is used during the import of bank documents into the journal line to generate a document number according to the following pattern: Year (based on the work date) Year (based on the current date) These placeholders are converted correspondingly during runtime. This is particularly useful at the end of the year if the prefix changes e. g. from 2015 to 2016.];
+                ApplicationArea=#All;
+                SourceExpr="Prefix Document No.";
+                OnAssistEdit=BEGIN
+                               OPPPmtImpTools.ShowPrefixPercentCodes;
+                             END;
+                              }
+
+    { 5157840;2;Field     ;
+                ToolTipML=[DEU=Hier legen Sie fest, welche Buchungsblattvorlage für die Weiterverarbeitung der gewählten Schnittstelle verwendet werden soll. Eine Eingabe in diesem Feld ist notwendig, wenn Sie die importierten Zlg. Journale direkt aus dem Menü oder aus der Übersicht der Zlg. Importjournal in ein Buchblatt übertragen. Der Eintrag in diesem Feld wird ignoriert, wenn Sie den Import in ein Buchungsblatt aus dem Erw. Zlg. Eingangsbuchungblatt direkt durchführen.;
+                           ENU=This field is used to specify the journal template to be used for further processing of the selected interface. It is required to specify this field if you transfer the imported payment registers directly from the menu or from the list of payment import registers into a journal. The contents of this field will be ignored if you perform the import directly from the Ext. Cash Receipt Journal.];
+                ApplicationArea=#All;
+                SourceExpr="Import to Template" }
+
+    { 5157841;2;Field     ;
+                ToolTipML=[DEU=Hier legen Sie fest, welches Buchungsblatt für die Weiterverarbeitung der gewählten Schnittstelle verwendet werden soll. Die angezeigte Übersicht hängt von der im Feld "Import in Buch.-Blattvorlagenname" gewählten Buch.- Blattvorlage ab. Eine Eingabe in diesem Feld ist notwendig, wenn Sie die importierten Zlg. Journale direkt aus dem Menü oder aus der Übersicht der Zlg. Importjournal in ein Buchblatt übertragen. Der Eintrag in diesem Feld wird ignoriert, wenn Sie den Import in ein Buchungsblatt aus dem Erw. Zlg.Eingangsbuchungblatt direkt durchführen.;
+                           ENU=This field is used to specify the journal template to be used for further processing of the selected interface. The available options listed here depend on the journal template you have selected in the "Import to Journal Template Name" field. It is required to specify this field if you transfer the imported payment registers directly from the menu or from the list of payment import registers into a journal. The contents of this field will be ignored if you perform the import directly from the Ext. Cash Receipt Journal.];
+                ApplicationArea=#All;
+                SourceExpr="Import to Batch" }
+
+    { 5157851;2;Field     ;
+                ToolTipML=[DEU=Für den zweistufigen Import ist es notwendig, hier eintragen, in welche Schnittstelle die Bankauszugsdaten kopiert werden sollen.;
+                           ENU=For the two-step import it is required to specify the interface to copy the bank statement data to.];
+                ApplicationArea=#All;
+                SourceExpr="Copy to Interface Code";
+                Visible=FALSE }
+
+    { 5157802;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wählen Sie aus, mit welcher Information der Zlg. Importzeile das Feld "Beschreibung in der Fibu Buch.-Blattzeile" gefüllt werden soll. Es stehen die folgenden Optionen zur Verfügung: "Leer" (die Beschreibung wird wie im Standard mit der Bezeichnung der eingetragenen Kontonummer gefüllt), "Auftraggeber", "Buchungstext" oder "Verwendungszweck".;
+                           ENU="In this field, you can select the payment import line information to be used to fill in the ""Description in Gen. Journal Line"" field. The following options are available: ""Blank"" (description will be filled with the description of the specified account number = default), ""Orderer"", ""Posting Description"", or ""Purpose""."];
+                ApplicationArea=#All;
+                SourceExpr="Fill Description as" }
+
+    { 5157803;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld bedeutet, dass beim Zahlungsimport das Gegenkonto nicht in jeder Zeile eingefügt wird, sondern als Gegenbuchung auf der letzten Zeile. Ziel ist, dass beim Import eines Zahlungsavises der Avisbetrag in einer Summe übertragen werden soll. Ist dieses Feld aktiviert, so werden die Belegnummern fortlaufend nach dem Muster Belegnummernpräfix + Kontoauszugsnummer + Kontoauszugszeilennummer gebildet. Die Summenzeile des Avises erhält dann die Belegnummer Belegnummernpräfix + Kontoauszugsnummer gefolgt von einem * (Sternchen). Dies hat den Effekt, dass Sie beim Navigate auf den Avisbetrag alle Posten sehen, die mit dem gesamten Avis zusammmenhängen, da das Sternchen als Platzhalter im Navigate interpretiert wird.;
+                           ENU=This field indicates that the bal. account will be inserted as offsetting posting in the last line during the payment import and not in each line. This is done in order to get the payment advice amount transferred in one amount during the import of a payment advice. If this field is activated, the document numbers will be created successively according to the following pattern: document no. prefix + statement no. + statement line no. Consequently, the total line of the payment advice has the following document no.: document no. prefix + statement no. + asterisk (*). This has the effect that all entries which are related to the entire payment advice will be shown when clicking the Navigate funtion on the payment advice amount as the astrisk is interpreted as placeholder.];
+                ApplicationArea=#All;
+                SourceExpr="One Bal. Account per Register" }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=Die Option ∙Ausgleich unterdrücken∙ verwenden Sie, wenn Sie Posten importieren wollen, die ohne Ausgleichsroutinen aus den Zlg-Importposten übernommen werden sollen.;
+                           ENU=This field is used if you want the system to import entries from the Pmt. Import Entries which have no application routine.];
+                ApplicationArea=#All;
+                SourceExpr="Disable Application" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, so werden beim automatischen Ausgleich nur Posten berücksichtigt, die das entgegengesetzte Vorzeichen des importierten Betrages haben. Dies führt dazu, dass bei einem Zahlungsposten nur Rechnungen und bei einem Erstattungsposten nur Gutschriften für den Ausgleich berücksichtigt werden. Dies ist besonders dann zu empfehlen, wenn, wie z. B. beim Import von Avisen, jeder Zeile genau ein Ausgleichsposten zugeordnet werden soll.;
+                           ENU=It this field is activated, the system will only consider entries during the automatic application which have the opposite sign of the imported amount. This leads to the fact that during application only invoices will be considered for payment entries and only credit memos for refund entries. This setting is particularly recommended if e. g. you want to assign exactly one application entry to each line during the import of payment advices.];
+                ApplicationArea=#All;
+                SourceExpr="Check Payment Sign" }
+
+    { 5157842;2;Field     ;
+                ToolTipML=[DEU=Wurden mit dieser Schnittstelle MT940 Kontoauszüge eingelesen, setzt das System hier einen Haken.;
+                           ENU=The system will place a check mark here if you have imported MT940 statements via this interface.];
+                ApplicationArea=#All;
+                SourceExpr="Import via MT940" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Es wird keine Skontoprüfung durchgeführt, wenn dieser Haken gesetzt ist. Die Werte für die Felder "Betrag" und "zu buchender Skontobetrag" werden 1:1 aus der Importzeile aus den Feldern ∙Zahlung ausgewiesen∙ und ∙Skonto ausgewiesen∙ übernommen.;
+                           ENU=If you place a check mark in this field, the system will not perform a payment discount check. In this case, the "Amount" and "Posting Payment Discount" fields are filled by copying the values from the "Payment Declared" and "Pmt. Discount Declared" fields of the import line.];
+                ApplicationArea=#All;
+                SourceExpr="Use Declared Amounts" }
+
+    { 515782;2 ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Delete Entries after Posting" }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Das Feld ∙Als Auszug verwalten∙ führt dazu, dass die importierten Zahlungen durch die Buchung als Bankkontoauszüge im Sinne der Standardanwendung verwaltet werden. D.h. es wird die Navision Standard Bankkontenabstimmung hierdurch simuliert.;
+                           ENU=If you activate this field, the imported payments will be treated as bank statements after posting within the meaning of the standard application. This means that the NAV standard bank account reconciliation is simulated.];
+                ApplicationArea=#All;
+                SourceExpr="Treat as Bank Statement" }
+
+    { 5157848;2;Field     ;
+                ToolTipML=[DEU=Wählen Sie hier die Option Hinweis oder Fehler. Wenn der Saldo des Bankauszugs geprüft werden soll, erscheint also entweder ein Hinweis oder Fehlermeldung bei einer Abweichung.;
+                           ENU=If you want the system to check the balance of the statement, a warning or an error message will appear depending on the option selected in this field (Warning or Error).];
+                ApplicationArea=#All;
+                SourceExpr="Check Bankbalance" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Wenn das Feld ∙MT942 als Auszug kennzeichnen∙ auf "Ja" gesetzt ist, können Sie Vormerkdateien einlesen.;
+                           ENU=Specify this field with "Yes" if you want to enable the import of interim files.];
+                ApplicationArea=#All;
+                SourceExpr="Mark MT942 as Statement" }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Das Feld ∙Vormerkposten importieren∙ steuert, ob Sie diese Vormerkposten als echte Zahlungsposten weiterverarbeiten wollen. Im anderen Falle werden Zlg. Importposten, die als Vormerkposten gekennzeichnet sind, nicht in das Buchblatt übertragen, stehen aber dennoch für interne Zwecke z. B. der Auftragsfreigabe zur Verfügung.;
+                           ENU=This field is used to specify to further process the interim entries as real payment entries or not. Otherwise, the payment import entries which are marked as interim entries will not be transferred into the journal. However, they are still available for internal purposes, e. g. for order release.];
+                ApplicationArea=#All;
+                SourceExpr="Import Interim Entries" }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=Das Feld ∙MT940b /Camt 54 verarbeiten∙ steuert, ob das System beim Einlesen einer Bankauszugsdatei eine zugehörige MT94B- oder Camt 54-Datei einlesen soll. In Österreich ist es üblich, in der MT940B/CAMT54 Datei detaillierte Zahlungsinformationen zu einer MT940/CAMT53 Datei zu liefern.;
+                           ENU=This field is used to indicate if you want the system to import an associated MT94B or CAMT 54 file during the import of a bank statement file. In Austria, it is common to provide detailed information on a MT940/CAMT53 file in the MT940B/CAMT54 file.];
+                ApplicationArea=#All;
+                SourceExpr="Process MBS" }
+
+    { 5157843;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld gilt nur für Auszüge im Format MT940: Zwar gelingt es der Anwendung in der Regel, anhand der Importdatei selbständig zu entscheiden, ob die Verwendungszweckzeilen strukturiert oder unstrukturiert vorliegen, mitunter aber bleibt das Ergebnis unbefriedigend. Versuchen Sie in diesem Fall, die Auswertung durch Aktivieren des Felds ∙Unstrukturierte Verwendungszwecke∙ zu verbessern.;
+                           ENU=This field is only applicable for statements in the MT940 format: Even though the system generally succeeds in deciding independently on the basis of the import file if the purpose lines are structured or unstructured, in some cases the result is unsatisfactory. In this case, it is recommended to activate the "Unstructured Purposes" field.];
+                ApplicationArea=#All;
+                SourceExpr="Unstructured Purposes";
+                Visible=FALSE }
+
+    { 5157844;2;Field     ;
+                ToolTipML=[DEU=Hier legen Sie fest, ob die externe Datei aus dem Windows-Zeichenformat (ANSI) in das der Anwendung (ASCII) konvertiert werden soll.;
+                           ENU=Here you can specify if you want the system to convert the external file from the Windows character format (ANSI) into the format of the application (ASCII).];
+                ApplicationArea=#All;
+                SourceExpr="Convert ANSI To ASCII" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Durch diese Einrichtung wird der Bankimport nicht mehr in einer Zeile mit Konto / Gegenkonto gefüllt, sondern wird in einer Splitbuchung über 2 Zeilen dargestellt.;
+                           ENU=If you activate this field, the bank import will be shown in two lines and not in one line incl. account/bal. account.];
+                ApplicationArea=#All;
+                SourceExpr="Import in two Lines" }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Ist dieser Haken gesetzt, werden der originale Währungscode sowie der entsprechende Fremdwährungsbetrag ins Buchblatt übertragen. Der Betrag (MW) und somit der Währungsfaktor ergeben sich dann aus den im Import übermittelten Werten für Betrag und Betrag (FW). Diese Funktion ist ausschließlich auf einem Bankkonto in Mandantenwährung zulässig. Voraussetzung ist selbstverständlich, dass die Bank diese Felder im elektronischen Kontoauszug zur Verfügung stellt.;
+                           ENU=If you place a check mark in this field, the original currency code and the corresponding foreign currency amount will be copied into the journal. The Amount (LCY) and the currency factor result from the values for Amount and Amount (LCY) which are transferred during the import. This feature is only allowed for a bank account in local curreny. It is a prerequisite that these fields are submitted by the bank in the electronic bank statement.];
+                ApplicationArea=#All;
+                SourceExpr="Use Orig. Curr. Code" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Aktivieren Sie dieses Feld, wenn die entsprechende Bank keine normgerechte Darstellung der SEPA Verwendungszwecke unterstützt, und daher die Umwandlung der speziellen SEPA Informationen nicht funktioniert.;
+                           ENU=Activate this field if the corresponding bank does not support the standard compliant display of the SEPA purposes so that the conversion of the specific SEPA data does not work.];
+                ApplicationArea=#All;
+                SourceExpr="SVWZ-Tag not Provided";
+                Visible=False }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Wenn man mehrmals täglich die Kontoauszüge bei der Bank abholt und einliest, kommt es gelegentlich vor, dass die Grundeinstellung im Import für die Vorbelegung bei einer leeren Auszugsnummer zu Unstimmigkeiten führt. Die Vorbelegung ist ein automatischer Zähler.;
+                           ENU=If you retrieve the statements from the bank several times a day, it can happen that the basic settings in the import do not work if you leave the statement number empty. For this, you can use this field to specify an automatic counter as default.];
+                ApplicationArea=#All;
+                SourceExpr="Preallocation Statement No." }
+
+    { 5157824;2;Field     ;
+                ToolTipML=[DEU=Hiermit gibt man vor, mit welchem Segment die Auszugsnummer gefüllt werden soll.;
+                           ENU=Here you can specify the segment to be used to fill in the statement number.];
+                ApplicationArea=#All;
+                SourceExpr="Find Statement No. first" }
+
+    { 5157822;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Abw. OPplus Setup vorhanden;
+                           ENU=Alt. OPplus Setup exists];
+                ApplicationArea=#All;
+                SourceExpr=AltPmtImpSetupExists }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Dieses Datum zeigt an, wann die Schnittstelle angelegt wurde.;
+                           ENU=This field shows the date on which the interface has been created.];
+                ApplicationArea=#All;
+                SourceExpr="Created At";
+                Editable=FALSE }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU=Hier wird angezeigt, welcher Nutzer die Schnittstelle angelegt hat.;
+                           ENU=This field shows the user who has created the interface.];
+                ApplicationArea=#All;
+                SourceExpr="Created From";
+                Editable=FALSE }
+
+    { 5157847;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157846;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157845;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPPmtImpTools@5157802 : Codeunit 5157802;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,191 @@
+﻿OBJECT Page 5157932 OPP Pmt. Transaction Schemas
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsschemata Transaktionen;
+               ENU=Payment Transaction Schemas];
+    ApplicationArea=#All;
+    SourceTable=Table5157917;
+    PageType=ListPlus;
+    UsageCategory=Administration;
+    CardPageID=OPP Pmt. Trans. Sch. Card;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater;
+                FreezeColumnID=Country/Region Code Ord. Bank }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird intern genutzt.;
+                           ENU=This field is used internally.];
+                ApplicationArea=#All;
+                SourceExpr="Payment Type Code" }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Mit einer Eingabe in diesem Feld erreichen Sie, dass das entsprechende Schema nur angewandt wird, wenn der Ländercode der begünstigten Bank mit diesem Ländercode übereinstimmt.;
+                           ENU=If you enter a value in this field, the corresponding scheme only applies if the country code of the beneficiary bank corresponds to the country code specified in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code Ben. Bank" }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Mit einer Eingabe in diesem Feld erreichen Sie, dass das entsprechende Schema nur angewandt wird, wenn der BIC Code der begünstigten Bank mit diesem Code übereinstimmt.;
+                           ENU=If you enter a value in this field, the corresponding scheme only applies if the BIC code of the beneficiary bank corresponds to the BIC code specified in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Ben. BIC/SWIFT Code/Branch No." }
+
+    { 5157829;2;Field     ;
+                ToolTipML=[DEU=Mit einer Eingabe in diesem Feld erreichen Sie, dass das entsprechende Schema nur angewandt wird, wenn der Ländercode der beauftragenden Bank mit diesem Ländercode übereinstimmt.;
+                           ENU=If you enter a value in this field, the corresponding scheme only applies if the country code of the ordering bank corresponds to the country code specified in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code Ord. Bank" }
+
+    { 5157807;2;Field     ;
+                ToolTipML=DEU=Wenn am Konto vorhanden, sollte dies immer auf "Ja" eingerichtet werden. Bei "Nein" ist die vollständige Adresse der begünstigten Bank erforderlich.;
+                ApplicationArea=#All;
+                SourceExpr="Ben. Bank Code required" }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU="Hier haben Sie 3 Optionen zur Auswahl: ""BLZ"": Es wird die Bankleitzahl exportiert ""SWIFT/BIC Code"": Es wird der BIC Code exportiert ""SWIFT/BIC Code wenn nicht leer"": Wenn gefüllt, wird der BIC Code exportiert; ansonsten die BLZ"];
+                ApplicationArea=#All;
+                SourceExpr="Content Ben. Bank Code" }
+
+    { 5157830;2;Field     ;
+                ToolTipML=[DEU=Mit diesem Feld können Sie die BIC für alle Konten der begünstigten Banken zum Pflichtfeld machen, sie muss dann durchgängig dort vorhanden sein. Grundsätzlich wird die BIC bei ISO 20022 immer exportiert, sobald diese am Konto eingepflegt ist, da hierfür in der Zahldatei ein eigener Bereich (XML-Tag) vorgesehen ist. BLZ, Routing- oder Transit-Nr. werden je nach Einstellung im Schema dabei ggf. zusätzlich exportiert.;
+                           ENU=Activate this field if you want the BIC field to be mandatory for all banks of the beneficiary bank. It is required that it is consistently filled in all cases. Basically, the BIC is always exported by ISO 20022 once it is specified for the account since there is a separate area (xml tag) available for this in the payment file. In addition, the bank codes, routing or transit numbers are exported (if applicable), depending on the settings specified in the scheme.];
+                ApplicationArea=#All;
+                SourceExpr="Ben. BIC mandatory" }
+
+    { 5157809;2;Field     ;
+                ToolTipML=DEU=Wenn eine Kontonummer vorhanden ist, sollte dieser Wert immer auf "Ja" eingerichtet sein. Bei "Nein" ist die vollständige Adresse der begünstigten Bank erforderlich.;
+                ApplicationArea=#All;
+                SourceExpr="Ben. Bank Account required" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=DEU=Hier haben Sie 3 Optionen zur Auswahl: "Bankkontonr. (BBAN)": Bei der Einstellung "Bankkontonr. (BBAN)" werden die XML-Tags <Othr> und <Id> exportiert und entsprechend gefüllt. "IBAN" oder "IBAN wenn nicht leer": Bei der Einstellung "IBAN" bzw. "IBAN wenn nicht leer" werden die XML-Tags <Id> und <IBAN> exportiert und entsprechend gefüllt.;
+                ApplicationArea=#All;
+                SourceExpr="Content Ben. Account No." }
+
+    { 5157814;2;Field     ;
+                ToolTipML=DEU=Wenn am Konto vorhanden, sollte dies immer auf "Ja" eingerichtet werden. Bei "Nein" ist die vollständige Adresse der beauftragenden Bank erforderlich.;
+                ApplicationArea=#All;
+                SourceExpr="Ord. Bank Code required" }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU="Hier haben Sie 3 Optionen zur Auswahl: ""BLZ"": Es wird die Bankleitzahl exportiert ""SWIFT/BIC Code"": Es wird der BIC Code exportiert ""SWIFT/BIC Code wenn nicht leer"": Wenn gefüllt, wird der BIC Code exportiert; ansonsten die BLZ"];
+                ApplicationArea=#All;
+                SourceExpr="Content Ord. Bank Code" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=DEU=Wenn eine Kontonummer vorhanden ist, sollte dieser Wert immer auf "Ja" eingerichtet sein. Bei "Nein" ist die vollständige Adresse der beauftragten Bank erforderlich.;
+                ApplicationArea=#All;
+                SourceExpr="Ord. Bank Account required" }
+
+    { 5157817;2;Field     ;
+                ToolTipML=DEU=Hier haben Sie 3 Optionen zur Auswahl: "Bankkontonr. (BBAN)": Bei der Einstellung "Bankkontonr. (BBAN)" werden die XML-Tags <Othr> und <Id> exportiert und entsprechend gefüllt. "IBAN" oder "IBAN wenn nicht leer": Bei der Einstellung "IBAN" bzw. "IBAN wenn nicht leer" werden die XML-Tags <Id> und <IBAN> exportiert und entsprechend gefüllt.;
+                ApplicationArea=#All;
+                SourceExpr="Content Ord. Account No." }
+
+    { 5157818;2;Field     ;
+                ToolTipML=DEU=Bei "Ja" muss eine Routing- oder Transitnr. für alle Bankkonten im Zahlungslauf vorhanden sein. Bei "Nein" erhält eine ggf. vorhandene BLZ Priorität vor Routing- bzw. Transitnr. und wird dann als <MmbId> für das Clearing verwendet.;
+                ApplicationArea=#All;
+                SourceExpr="Ben. Routing No. required" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=DEU=Je nach Einstellung muss eines der Felder am Bankkonto versorgt sein, wenn Feld "Routing Nr. begünst. Bank notw." auf "Ja" steht. Diese haben Priorität vor dem Bankcode/BLZ, da es nur eine mögliche Exportposition in der Datei als <ClrSysMbmId> gibt.;
+                ApplicationArea=#All;
+                SourceExpr="Content Ben. Routing No." }
+
+    { 5157820;2;Field     ;
+                ToolTipML=DEU="Ist hier ""Ja"" eingerichtet, so werden die ersten 5 Stellen (= der ISO 20022 Code des Clearingsystems (CashClearingSystemMember)) der Routing- oder Transitnr. gegen die Einrichtungstabelle 5157894 Zahlungs Info Code verifiziert (z.B. USABA123456789, USABA -> Fedwire in US).";
+                ApplicationArea=#All;
+                SourceExpr="Verify Clearing System Code" }
+
+    { 5157821;2;Field     ;
+                ToolTipML=DEU=Es gibt 2 Optionen für den Export: "Nur <MmbId>" und "<ClrSsyId> + <MmbId>". In diesem Fall wird der Wert für <ClrSysId> aus den ersten 5 Stellen der Routing- bzw. Transitnr. extrahiert, ab Pos. 6 beginnt die <MmbId>.;
+                ApplicationArea=#All;
+                SourceExpr="Clearing System Member Schema" }
+
+    { 5157822;2;Field     ;
+                ToolTipML=DEU=Richten Sie hier "Ja" ein, wenn die Bank das Service Level <SvcLvl> auf Transaktionsebene benötigt (z.B. bei der Bank of America). Beim Zahlungslauf wird dann anhand der Vorgabe der entsprechende Wert in die Zahlungsköpfe eingetragen.;
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Transact. SvcLvl required" }
+
+    { 5157831;2;Field     ;
+                ToolTipML=DEU=Bei "Ja" wird bei Konten ohne BIC der Ländercode im Tag <PstlAdr> mit exportiert (z.B. erforderlich bei Bank of America);
+                ApplicationArea=#All;
+                SourceExpr="Ben. Cntry. req. if BIC is N/A" }
+
+    { 5157823;2;Field     ;
+                ToolTipML=DEU=Bei "Ja" muss die komplette Adresse der begünstigten Bank vorhanden sein. Die PLZ ist dabei optional, da eine PLZ nicht in allen Ländern eingeführt wurde.;
+                ApplicationArea=#All;
+                SourceExpr="Full address of Ben. Bank req." }
+
+    { 5157824;2;Field     ;
+                ToolTipML=DEU=Bei der Einrichtung "Ja" wird das Feld "Betragsdezimalstellen" in der Währungstabelle (z.B. 0:0 für JPY) bei der Formatierung ausgewertet. Dies ist bspw. bei Banken in Japan erforderlich, da Dateien mit Nachkommastellen bei Beträgen in japanischen Yen zurückgewiesen werden.;
+                ApplicationArea=#All;
+                SourceExpr="Eval. Curr. Amt. Dec. Places" }
+
+    { 5157825;2;Field     ;
+                ToolTipML=DEU=Im Gegensatz zu SEPA Zahlungen sind ISO Payment-Transaktionen nicht gebührenfrei. Bei der Erstellung der Zahldatei muss deswegen berücksichtigt werden, wer diese Gebühren übernimmt (Entgeltregelung). Sie können die Vorgabewerte der Entgeltregelung am Kreditor bzw. Debitor einstellen. Diese werden in die Zahlungsköpfe entsprechend übernommen. Um festzulegen, wie sich diese in der Zahldatei auswirken, stehen die Optionen "Dateikopf" (Vorgabewert, analog zu Platzierung bei SEPA) und "Individuelle Transaktion" zur Verfügung. Bei "Dateikopf" bestimmt die Einstellung des ersten Zahlungsempfängers den Wert für alle Zahlungsempfänger, bei "Individuelle Transaktion" werden die Zahlungsköpfe getrennt ausgewertet und die Datei entsprechend exportiert.;
+                ApplicationArea=#All;
+                SourceExpr="Positioning of Charge Bearer" }
+
+    { 5157826;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="InstrId required" }
+
+    { 5157827;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No Addr. f. Ben. Bank w. BIC" }
+
+    { 5157828;2;Field     ;
+                ToolTipML=[DEU=Wenn dieses Feld aktiviert ist, wird die Postanschrift mit in der Zahlungsdatei übertragen.;
+                           ENU=If this field is activated, the address will be considered in the payment file.];
+                ApplicationArea=#All;
+                SourceExpr="Transfer Postal Address" }
+
+    { 5157812;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157811;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157810;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  19.12.14   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+
