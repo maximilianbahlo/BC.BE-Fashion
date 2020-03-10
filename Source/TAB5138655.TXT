@@ -1,0 +1,103 @@
+﻿OBJECT Table 5138655 Dependency Matrix Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5,PL6-obsolet;
+  }
+  PROPERTIES
+  {
+    OnModify=VAR
+               PlanDoc_LT@1117300000 : Record 5138642;
+             BEGIN
+               PlanDoc_LT.RESET;
+               PlanDoc_LT.SETRANGE("Default Dependency Template", Code);
+               IF PlanDoc_LT.FIND('-') THEN REPEAT
+                 PlanDoc_LT.VALIDATE("Default Dependency Template", Code);
+                 PlanDoc_LT.MODIFY;
+               UNTIL PlanDoc_LT.NEXT = 0;
+             END;
+
+    CaptionML=[DEU=Abhängigkeitsmatrix Vorlage;
+               ENU=Dependency Matrix Template];
+    PasteIsValid=Yes;
+    LookupPageID=Page5138662;
+    DrillDownPageID=Page5138662;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 100 ;   ;Sales Value         ;Option        ;CaptionML=[DEU=VK-Wert;
+                                                              ENU=Sales Value];
+                                                   OptionCaptionML=[DEU=Menge,VK-Preis;
+                                                                    ENU=Quantity,Sales Price];
+                                                   OptionString=Quantity,Sales Price }
+    { 101 ;   ;Cost Value          ;Option        ;CaptionML=[DEU=EK-Wert;
+                                                              ENU=Cost Value];
+                                                   OptionCaptionML=[DEU=Menge,EK-Preis;
+                                                                    ENU=Quantity,Unit Price];
+                                                   OptionString=Quantity,Unit Price }
+    { 102 ;   ;Quantity            ;Option        ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   OptionCaptionML=[DEU=Preise,Werte;
+                                                                    ENU=Prices,Values];
+                                                   OptionString=Prices,Values }
+    { 103 ;   ;Sales Price         ;Option        ;CaptionML=[DEU=VK-Preis;
+                                                              ENU=Sales Price];
+                                                   OptionCaptionML=[DEU=VK-Wert,Menge;
+                                                                    ENU=Sales Value,Quantity];
+                                                   OptionString=Sales Value,Quantity }
+    { 104 ;   ;Unit Price          ;Option        ;CaptionML=[DEU=EK-Preis;
+                                                              ENU=Unit Price];
+                                                   OptionCaptionML=[DEU=EK-Wert,Menge;
+                                                                    ENU=Cost Value,Quantity];
+                                                   OptionString=Cost Value,Quantity }
+    { 105 ;   ;Margin              ;Option        ;CaptionML=[DEU=Spanne/Kalk.;
+                                                              ENU=Margin];
+                                                   OptionCaptionML=[DEU=VK-Wert,EK-Wert;
+                                                                    ENU=Sales Value,Cost Value];
+                                                   OptionString=Sales Value,Cost Value }
+    { 200 ;   ;CiP Sales Value     ;Option        ;CaptionML=[DEU=VK-Wert;
+                                                              ENU=Sales Value];
+                                                   OptionCaptionML=[DEU=Preisänderung,Umsatz inkl. Preisänderung;
+                                                                    ENU=Change in Prices,Sales Value incl. CiP];
+                                                   OptionString=Change in Prices,Sales Value incl. CiP }
+    { 201 ;   ;CiP Change in Prices;Option        ;CaptionML=[DEU=Preisänderung;
+                                                              ENU=CiP Change in Prices Value];
+                                                   OptionCaptionML=[DEU=Umsatz,Umsatz inkl. Preisänderung;
+                                                                    ENU=Sales Value,Sales Value incl. CiP];
+                                                   OptionString=Sales Value,Sales Value incl. CiP }
+    { 202 ;   ;CiP Sales Value incl. CiP;Option   ;CaptionML=[DEU=VK-Wert incl. Preisänderung;
+                                                              ENU=Sales Value incl. CiP];
+                                                   OptionCaptionML=[DEU=Umsatz,Preisänderung;
+                                                                    ENU=Sales Value,Change in Prices];
+                                                   OptionString=Sales Value,Change in Prices }
+    { 300 ;   ;Sales Value (Margin);Option        ;CaptionML=[DEU=VK-Wert (Kalk.);
+                                                              ENU=Sales Value (Margin)];
+                                                   OptionCaptionML=[DEU=EK-Wert,Spanne/Kalk.;
+                                                                    ENU=Cost Value,Margin];
+                                                   OptionString=Cost Value,Margin }
+    { 301 ;   ;Cost Value (Margin) ;Option        ;CaptionML=[DEU=EK-Wert (Kalk.);
+                                                              ENU=Cost Value (Margin)];
+                                                   OptionCaptionML=[DEU=VK-Wert,Spanne/Kalk.;
+                                                                    ENU=Sales Value,Margin];
+                                                   OptionString=Sales Value,Margin }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,15 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=23.08.19;
     Time=12:00:00;
     Version List=NAVW111.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=CAL Test Objects To Select;
-               ENU=CAL Test Objects To Select];
     SourceTable=Table2000000001;
     SourceTableView=WHERE(Type=FILTER(>TableData));
     PageType=List;
@@ -33,21 +31,18 @@
                 SourceExpr=Type }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the ID that applies.;
-                           ENU=Specifies the ID that applies.];
+                ToolTipML=ENU=Specifies the ID that applies.;
                 ApplicationArea=#All;
                 SourceExpr=ID }
 
     { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the name of the test objects selected.;
-                           ENU=Specifies the name of the test objects selected.];
+                ToolTipML=ENU=Specifies the name of the test objects selected.;
                 ApplicationArea=#All;
                 SourceExpr=Name }
 
     { 8   ;2   ;Field     ;
                 Name=HitBy;
-                CaptionML=[DEU=Hit By Test Codeunits;
-                           ENU=Hit By Test Codeunits];
+                CaptionML=ENU=Hit By Test Codeunits;
                 ApplicationArea=#All;
                 SourceExpr=CountTestCodeunits;
                 OnDrillDown=BEGIN

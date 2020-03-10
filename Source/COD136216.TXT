@@ -1,0 +1,164 @@
+﻿OBJECT Codeunit 136216 Marketing Cues
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Marketing] [Role Center] [Contacts]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1003 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryRandom@1002 : Codeunit 130440;
+      LibraryUtility@1001 : Codeunit 131000;
+      IsInitialized@1000 : Boolean;
+      ContactsNumberErr@1004 : TextConst 'ENU=Wrong number of contacts.';
+
+    [Test]
+    PROCEDURE ContactsCompany@12();
+    VAR
+      RelationshipMgmtCue@1001 : Record 9063;
+      I@1000 : Integer;
+    BEGIN
+      // [SCENARIO 180152] User can easily review "company" contacts in the Sales & Relationship Manager role center
+      Initialize;
+
+      // [GIVEN] Number of Contacts "Company" type
+      FOR I := 1 TO LibraryRandom.RandInt(5) DO
+        MockContactCompany;
+      // [WHEN] Calculate "Contacts - Companies" flow field for the "Relationship Mgmt. Cue"
+      RelationshipMgmtCue.CALCFIELDS("Contacts - Companies");
+      // [THEN] "Relationship Mgmt. Cue"."Contacts - Companies" shows number of created contacts
+      Assert.AreEqual(I,RelationshipMgmtCue."Contacts - Companies",ContactsNumberErr);
+    END;
+
+    [Test]
+    PROCEDURE ContactsPerson@13();
+    VAR
+      RelationshipMgmtCue@1001 : Record 9063;
+      I@1000 : Integer;
+    BEGIN
+      // [SCENARIO 180152] User can easily review "person" contacts in the Sales & Relationship Manager role center
+      Initialize;
+
+      // [GIVEN] Number of Contacts "Person" type
+      FOR I := 1 TO LibraryRandom.RandInt(5) DO
+        MockContactPerson;
+      // [WHEN] Calculate "Contacts - Persons" flow field for the "Relationship Mgmt. Cue"
+      RelationshipMgmtCue.CALCFIELDS("Contacts - Persons");
+      // [THEN] "Relationship Mgmt. Cue"."Contacts - Persons" shows number of created contacts
+      Assert.AreEqual(I,RelationshipMgmtCue."Contacts - Persons",ContactsNumberErr);
+    END;
+
+    [Test]
+    PROCEDURE ContactsDuplicate@48();
+    VAR
+      RelationshipMgmtCue@1001 : Record 9063;
+      I@1000 : Integer;
+    BEGIN
+      // [SCENARIO 180152] User can easily review contacts duplicates in the Sales & Relationship Manager role center
+      Initialize;
+
+      // [GIVEN] Number of contacts that are duplicates
+      CreateDuplicateSearchStringSetup;
+      FOR I := 1 TO LibraryRandom.RandInt(5) DO
+        MockContactDuplicate;
+      // [WHEN] Calculate "Contacts - Duplicates" flow field for the "Relationship Mgmt. Cue"
+      REPORT.RUN(REPORT::"Generate Dupl. Search String",FALSE);
+      RelationshipMgmtCue.CALCFIELDS("Contacts - Duplicates");
+      // [THEN] "Relationship Mgmt. Cue"."Contacts - Duplicates" shows number of duplicate contacts
+      Assert.AreEqual(I,RelationshipMgmtCue."Contacts - Duplicates",ContactsNumberErr);
+    END;
+
+    LOCAL PROCEDURE Initialize@3();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Marketing Cues");
+      ClearRecords;
+
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Marketing Cues");
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Marketing Cues");
+    END;
+
+    LOCAL PROCEDURE ClearRecords@6();
+    VAR
+      Contact@1000 : Record 5050;
+      ContactDuplicate@1001 : Record 5085;
+      DuplicateSearchStringSetup@1002 : Record 5095;
+    BEGIN
+      Contact.DELETEALL;
+      ContactDuplicate.DELETEALL;
+      DuplicateSearchStringSetup.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE CreateDuplicateSearchStringSetup@79();
+    VAR
+      DuplicateSearchStringSetup@1000 : Record 5095;
+      Contact@1001 : Record 5050;
+    BEGIN
+      DuplicateSearchStringSetup.INIT;
+      DuplicateSearchStringSetup."Field No." := Contact.FIELDNO(Name);
+      DuplicateSearchStringSetup."Part of Field" := DuplicateSearchStringSetup."Part of Field"::First;
+      DuplicateSearchStringSetup.INSERT;
+    END;
+
+    LOCAL PROCEDURE MockContact@58(VAR Contact@1000 : Record 5050);
+    BEGIN
+      Contact.INIT;
+      Contact."No." := LibraryUtility.GenerateRandomCode(Contact.FIELDNO("No."),DATABASE::Contact);
+      Contact.Name := COPYSTR(LibraryUtility.GenerateRandomText(MAXSTRLEN(Contact.Name)),1,MAXSTRLEN(Contact.Name));
+      Contact.INSERT;
+    END;
+
+    LOCAL PROCEDURE MockContactCompany@16();
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      MockContact(Contact);
+      Contact.Type := Contact.Type::Company;
+      Contact.MODIFY;
+    END;
+
+    LOCAL PROCEDURE MockContactPerson@18();
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      MockContact(Contact);
+      Contact.Type := Contact.Type::Person;
+      Contact.MODIFY;
+    END;
+
+    LOCAL PROCEDURE MockContactDuplicate@53();
+    VAR
+      Contact@1000 : Record 5050;
+      DuplicateContact@1001 : Record 5050;
+    BEGIN
+      MockContactCompany;
+      Contact.FINDLAST;
+
+      MockContact(DuplicateContact);
+      DuplicateContact.Name := Contact.Name;
+      DuplicateContact.Type := DuplicateContact.Type::Company;
+      DuplicateContact.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

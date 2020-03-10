@@ -1,0 +1,107 @@
+﻿OBJECT Codeunit 138032 O365 Welcome Instructions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Getting Started] [SMB]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1009 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      GettingStartedMgt@1000 : Codeunit 1321;
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      GettingStartedRefreshThePageTxt@1003 : TextConst 'ENU=Refresh the page to see the change.';
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      UserPreference@1000 : Record 1306;
+      LibraryApplicationArea@1001 : Codeunit 131102;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Welcome Instructions");
+      UserPreference.DELETEALL;
+      LibraryVariableStorage.Clear;
+      LibraryApplicationArea.EnableFoundationSetup;
+    END;
+
+    [Test]
+    PROCEDURE TestGettingStartedIsVisible@7();
+    BEGIN
+      Initialize;
+      Assert.IsTrue(GettingStartedMgt.IsGettingStartedVisible,'Getting started should be visible by default');
+    END;
+
+    [Test]
+    PROCEDURE TestShouldPlayVideoIsTrue@8();
+    BEGIN
+      Initialize;
+      Assert.IsTrue(GettingStartedMgt.ShouldWelcomeVideoBePlayed,'Video should be played first time by default');
+    END;
+
+    [Test]
+    PROCEDURE TestVideoIsPlayedOnce@2();
+    VAR
+      WelcomeIntroduction@1001 : TestPage 1395;
+    BEGIN
+      Initialize;
+
+      WelcomeIntroduction.TRAP;
+      GettingStartedMgt.PlayWelcomeVideoOnFirstLogin;
+      WelcomeIntroduction.CLOSE;
+
+      Assert.IsFalse(GettingStartedMgt.ShouldWelcomeVideoBePlayed,'Video should be shown only once');
+
+      // No pages should be shown
+      GettingStartedMgt.PlayWelcomeVideoOnFirstLogin;
+
+      // Running the action again should show the video
+      WelcomeIntroduction.TRAP;
+      GettingStartedMgt.PlayWelcomeVideoForWebClient;
+      WelcomeIntroduction.CLOSE;
+    END;
+
+    [Test]
+    PROCEDURE TestSettingUpYourCompanyVideo@15();
+    VAR
+      WelcomeIntroduction@1001 : TestPage 1395;
+    BEGIN
+      Initialize;
+
+      WelcomeIntroduction.TRAP;
+      GettingStartedMgt.PlaySettingUpYourSystemVideoForWebClient;
+      WelcomeIntroduction.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(CloseMessageHandler)]
+    PROCEDURE TestTogglingWelcomeInstructions@9();
+    BEGIN
+      GettingStartedMgt.RUN;
+      Assert.IsFalse(GettingStartedMgt.IsGettingStartedVisible,'IsGettingStartedVisible should be set to not visible');
+
+      GettingStartedMgt.RUN;
+      Assert.IsTrue(GettingStartedMgt.IsGettingStartedVisible,'IsGettingStartedVisible should be set to visible');
+    END;
+
+    [MessageHandler]
+    PROCEDURE CloseMessageHandler@1(Message@1000 : Text);
+    BEGIN
+      Assert.ExpectedMessage(GettingStartedRefreshThePageTxt,Message);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,41 @@
+﻿OBJECT Codeunit 5138706 Purch. Comment Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.19;
+    Time=11:04:59;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE ShowPurchComment_FN@5079201(DocType_P@5079200 : Integer;No_P@5079201 : Code[20];LineNo_P@5079202 : Integer);
+    VAR
+      PurchCommentLine_LT@5079205 : Record 43;
+    BEGIN
+      // beterna KWE 05.08.2019
+      // Übernommen aus TAB43
+
+      // Fashion..
+      PurchCommentLine_LT.RESET;
+      PurchCommentLine_LT.SETRANGE("Document Type",DocType_P);
+      PurchCommentLine_LT.SETRANGE("No.",No_P);
+      PurchCommentLine_LT.SETRANGE("Document Line No.",LineNo_P);
+      PAGE.RUN(PAGE::"Purch. Comment Sheet",PurchCommentLine_LT);
+      // ..Fashion
+    END;
+
+    BEGIN
+    {
+      beterna KWE 05.08.2019 - angelegt
+    }
+    END.
+  }
+}
+

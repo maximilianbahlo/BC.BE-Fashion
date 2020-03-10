@@ -1,0 +1,181 @@
+﻿OBJECT Page 5079377 NOS Proposal Line List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=NOS Vorschlagszeilen Liste;
+               ENU=NOS Proposal Line List];
+    SourceTable=Table5079375;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Document No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Line No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Size Run" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Pos." }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Line Type" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Lot Code" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Price Group" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Description 2" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Item Category Code" }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Field 1" }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Field 2" }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Field 3" }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Field 4" }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Field 5" }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Field 6" }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Field 7" }
+
+    { 1117300041;2;Field  ;
+                SourceExpr="Field 8" }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Field 9" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Field 10" }
+
+    { 1117300047;2;Field  ;
+                SourceExpr="Field 11" }
+
+    { 1117300049;2;Field  ;
+                SourceExpr="Field 12" }
+
+    { 1117300051;2;Field  ;
+                SourceExpr="Field 13" }
+
+    { 1117300053;2;Field  ;
+                SourceExpr="Field 14" }
+
+    { 1117300055;2;Field  ;
+                SourceExpr="Field 15" }
+
+    { 1117300057;2;Field  ;
+                SourceExpr="Field 16" }
+
+    { 1117300059;2;Field  ;
+                SourceExpr="Field 17" }
+
+    { 1117300061;2;Field  ;
+                SourceExpr="Field 18" }
+
+    { 1117300063;2;Field  ;
+                SourceExpr="Field 19" }
+
+    { 1117300065;2;Field  ;
+                SourceExpr="Field 20" }
+
+    { 1117300067;2;Field  ;
+                SourceExpr="Total Quantity" }
+
+    { 1117300069;2;Field  ;
+                SourceExpr="Unit Cost" }
+
+    { 1117300071;2;Field  ;
+                SourceExpr="Unit Price" }
+
+    { 1117300073;2;Field  ;
+                SourceExpr="Gross Sales Price" }
+
+    { 1117300075;2;Field  ;
+                SourceExpr="Unit Cost Amount" }
+
+    { 1117300077;2;Field  ;
+                SourceExpr="Whole Sales Amount" }
+
+    { 1117300079;2;Field  ;
+                SourceExpr="Gross Sales Amount" }
+
+    { 1117300081;2;Field  ;
+                SourceExpr=Season }
+
+    { 1117300083;2;Field  ;
+                SourceExpr="Start Date" }
+
+    { 1117300085;2;Field  ;
+                SourceExpr="Lead Time" }
+
+    { 1117300087;2;Field  ;
+                SourceExpr="Vendor No." }
+
+    { 1117300089;2;Field  ;
+                SourceExpr="Vendor Name" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,324 @@
+﻿OBJECT Codeunit 138029 O365 Trial Balance
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Trial Balance] [SMB]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryFiscalYear@1001 : Codeunit 131302;
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      Assert@1009 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      ExpectedAmount@1003 : Decimal;
+      PeriodType@1006 : 'Day,Week,Month,Quarter,Year,Accounting Period';
+      isInitialized@1000 : Boolean;
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      LibraryApplicationArea@1000 : Codeunit 131102;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Trial Balance");
+      LibraryVariableStorage.Clear;
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Trial Balance");
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Trial Balance");
+    END;
+
+    [Test]
+    PROCEDURE TestTrialBalanceIsCachedWhenTrialBalancePageIsOpened@2();
+    VAR
+      TrialBalanceCacheInfo@1002 : Record 1317;
+      TrialBalanceCache@1003 : Record 1318;
+      TrialBalanceMgt@1000 : Codeunit 1318;
+      TrialBalance@1001 : TestPage 1393;
+      Descriptions@1008 : ARRAY [9] OF Text[80];
+      Values@1007 : ARRAY [9,2] OF Decimal;
+      PeriodCaptionTxt@1006 : ARRAY [2] OF Text;
+      I@1005 : Integer;
+    BEGIN
+      // [SCENARIO] Trial Balance handles lack of accounting periods gracefully.
+      Initialize;
+
+      // [GIVEN] No Accounting periods
+      TrialBalanceCacheInfo.DELETEALL;
+      TrialBalanceCache.DELETEALL;
+
+      // [WHEN] Opening the Trial Balance page
+      TrialBalance.OPENEDIT;
+
+      // [THEN] the Trial Balance opens with no errors and shows a single column
+      Assert.IsFalse(TrialBalanceCacheInfo.ISEMPTY,'Trial Balance Info record is not added.');
+      Assert.IsFalse(TrialBalanceCache.ISEMPTY,'Trial Balance Info record is not added.');
+      TrialBalanceMgt.LoadData(Descriptions,Values,PeriodCaptionTxt,2);
+      TrialBalanceCache.FINDSET;
+      I := 1;
+      REPEAT
+        Assert.AreEqual(Descriptions[I],TrialBalanceCache.Description,'Description is not set correctly.');
+        Assert.AreEqual(Values[I,1],TrialBalanceCache."Period 1 Amount",'Period 1 amount is not set correctly.');
+        Assert.AreEqual(Values[I,2],TrialBalanceCache."Period 2 Amount",'Period 2 amount is not set correctly.');
+        IF I = 1 THEN BEGIN
+          Assert.AreEqual(PeriodCaptionTxt[1],TrialBalanceCache."Period 1 Caption",'Period 1 caption is not set correctly.');
+          Assert.AreEqual(PeriodCaptionTxt[2],TrialBalanceCache."Period 2 Caption",'Period 2 caption is not set correctly.');
+        END;
+        I := I + 1;
+      UNTIL TrialBalanceCache.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE TestTrialBalanceMatchesAccSchedOverview@3();
+    VAR
+      TrialBalanceMgt@1000 : Codeunit 1318;
+      AccScheduleOverview@1001 : TestPage 490;
+      Descriptions@1006 : ARRAY [9] OF Text[80];
+      Values@1005 : ARRAY [9,2] OF Decimal;
+      PeriodCaptionTxt@1002 : ARRAY [2] OF Text;
+    BEGIN
+      Initialize;
+      OpenAccSchedOverviewPage(AccScheduleOverview);
+
+      TrialBalanceMgt.LoadData(Descriptions,Values,PeriodCaptionTxt,2);
+      CompareResults(AccScheduleOverview,Values);
+    END;
+
+    [Test]
+    PROCEDURE TestPreviousNext@5();
+    VAR
+      TrialBalanceMgt@1007 : Codeunit 1318;
+      AccScheduleOverview@1005 : TestPage 490;
+      Descriptions@1003 : ARRAY [9] OF Text[80];
+      Values@1002 : ARRAY [9,2] OF Decimal;
+      PeriodCaptionTxt@1008 : ARRAY [2] OF Text;
+      I@1000 : Integer;
+      NoOfColumns@1001 : Integer;
+    BEGIN
+      Initialize;
+      OpenAccSchedOverviewPage(AccScheduleOverview);
+      TrialBalanceMgt.LoadData(Descriptions,Values,PeriodCaptionTxt,2);
+
+      NoOfColumns := 2;
+      FOR I := 1 TO 2 DO BEGIN
+        AccScheduleOverview.PreviousPeriod.INVOKE;
+        TrialBalanceMgt.PreviousPeriod(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
+        CompareResults(AccScheduleOverview,Values);
+      END;
+
+      FOR I := 1 TO 2 DO BEGIN
+        AccScheduleOverview.NextPeriod.INVOKE;
+        TrialBalanceMgt.NextPeriod(Descriptions,Values,PeriodCaptionTxt,NoOfColumns);
+        CompareResults(AccScheduleOverview,Values);
+      END;
+    END;
+
+    [Test]
+    [HandlerFunctions(CheckAmountOnGLAccountHandler)]
+    PROCEDURE TestDrillDownOnGLAccounts@7();
+    VAR
+      TrialBalance@1000 : TestPage 1393;
+    BEGIN
+      Initialize;
+      TrialBalance.OPENEDIT;
+
+      // Test drill down on GL Accounts
+      // Row 1
+      ExpectedAmount := -TrialBalance.CurrentPeriodValues1.ASDECIMAL;
+      TrialBalance.CurrentPeriodValues1.DRILLDOWN;
+
+      ExpectedAmount := -TrialBalance.CurrentPeriodMinusOneValues1.ASDECIMAL;
+      TrialBalance.CurrentPeriodMinusOneValues1.DRILLDOWN;
+
+      // Row 2
+      ExpectedAmount := -TrialBalance.CurrentPeriodValues2.ASDECIMAL;
+      TrialBalance.CurrentPeriodValues2.DRILLDOWN;
+
+      ExpectedAmount := -TrialBalance.CurrentPeriodMinusOneValues2.ASDECIMAL;
+      TrialBalance.CurrentPeriodMinusOneValues2.DRILLDOWN;
+
+      // Row 5
+      ExpectedAmount := TrialBalance.CurrentPeriodValues5.ASDECIMAL;
+      TrialBalance.CurrentPeriodValues5.DRILLDOWN;
+
+      ExpectedAmount := TrialBalance.CurrentPeriodMinusOneValues5.ASDECIMAL;
+      TrialBalance.CurrentPeriodMinusOneValues5.DRILLDOWN;
+
+      // Row 8
+      ExpectedAmount := TrialBalance.CurrentPeriodValues8.ASDECIMAL;
+      TrialBalance.CurrentPeriodValues8.DRILLDOWN;
+
+      ExpectedAmount := TrialBalance.CurrentPeriodMinusOneValues8.ASDECIMAL;
+      TrialBalance.CurrentPeriodMinusOneValues8.DRILLDOWN;
+
+      // Row 9
+      ExpectedAmount := -TrialBalance.CurrentPeriodValues9.ASDECIMAL;
+      TrialBalance.CurrentPeriodValues9.DRILLDOWN;
+
+      ExpectedAmount := -TrialBalance.CurrentPeriodMinusOneValues9.ASDECIMAL;
+      TrialBalance.CurrentPeriodMinusOneValues9.DRILLDOWN;
+    END;
+
+    [Test]
+    [HandlerFunctions(AccScheduleOverviewHandler)]
+    PROCEDURE TestDrillDownOnFormulas@9();
+    VAR
+      TrialBalance@1000 : TestPage 1393;
+    BEGIN
+      Initialize;
+      TrialBalance.OPENEDIT;
+
+      // Test drill down on Formulas
+      LibraryVariableStorage.Enqueue(30);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodValues3.ASDECIMAL);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodMinusOneValues3.ASDECIMAL);
+      TrialBalance.CurrentPeriodValues3.DRILLDOWN;
+      LibraryVariableStorage.Enqueue(30);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodValues3.ASDECIMAL);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodMinusOneValues3.ASDECIMAL);
+      TrialBalance.CurrentPeriodMinusOneValues3.DRILLDOWN;
+
+      LibraryVariableStorage.Enqueue(40);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodValues4.ASDECIMAL);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodMinusOneValues4.ASDECIMAL);
+      TrialBalance.CurrentPeriodValues4.DRILLDOWN;
+      LibraryVariableStorage.Enqueue(40);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodValues4.ASDECIMAL);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodMinusOneValues4.ASDECIMAL);
+      TrialBalance.CurrentPeriodMinusOneValues4.DRILLDOWN;
+
+      LibraryVariableStorage.Enqueue(60);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodValues6.ASDECIMAL);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodMinusOneValues6.ASDECIMAL);
+      TrialBalance.CurrentPeriodValues6.DRILLDOWN;
+      LibraryVariableStorage.Enqueue(60);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodValues6.ASDECIMAL);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodMinusOneValues6.ASDECIMAL);
+      TrialBalance.CurrentPeriodMinusOneValues6.DRILLDOWN;
+
+      LibraryVariableStorage.Enqueue(70);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodValues7.ASDECIMAL);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodMinusOneValues7.ASDECIMAL);
+      TrialBalance.CurrentPeriodValues7.DRILLDOWN;
+      LibraryVariableStorage.Enqueue(70);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodValues7.ASDECIMAL);
+      LibraryVariableStorage.Enqueue(TrialBalance.CurrentPeriodMinusOneValues7.ASDECIMAL);
+      TrialBalance.CurrentPeriodMinusOneValues7.DRILLDOWN;
+    END;
+
+    [Test]
+    PROCEDURE TestNoErrorsOnEmptyAccountingPeriod@31();
+    VAR
+      AccountingPeriod@1000 : Record 50;
+      TrialBalance@1001 : TestPage 1393;
+    BEGIN
+      // [SCENARIO] Trial Balance handles lack of accounting periods gracefully.
+      Initialize;
+
+      // [GIVEN] No Accounting periods
+      AccountingPeriod.DELETEALL;
+
+      // [WHEN] Opening the Trial Balance page
+      TrialBalance.OPENEDIT;
+
+      // [THEN] the Trial Balance opens with no errors and shows a single column
+      Assert.IsTrue(TrialBalance.CurrentPeriodValues1.VISIBLE,'Current period should be visible');
+      Assert.IsFalse(TrialBalance.CurrentPeriodMinusOneValues1.VISIBLE,'Current period minus one should not be visible');
+    END;
+
+    LOCAL PROCEDURE OpenAccSchedOverviewPage@19(VAR AccScheduleOverview@1002 : TestPage 490);
+    VAR
+      TrialBalanceSetup@1003 : Record 1312;
+      AccountScheduleNames@1005 : TestPage 103;
+      TrialAccSchedName@1000 : Code[10];
+    BEGIN
+      TrialBalanceSetup.GET;
+      TrialAccSchedName := TrialBalanceSetup."Account Schedule Name";
+
+      AccountScheduleNames.OPENEDIT;
+      AccountScheduleNames.FILTER.SETFILTER(Name,TrialAccSchedName);
+      AccScheduleOverview.TRAP;
+
+      AccountScheduleNames.Overview.INVOKE;
+      AccScheduleOverview.PeriodType.SETVALUE(PeriodType::"Accounting Period");
+    END;
+
+    LOCAL PROCEDURE CompareResults@1(AccScheduleOverview@1000 : TestPage 490;Values@1001 : ARRAY [9,2] OF Decimal);
+    VAR
+      I@1005 : Integer;
+    BEGIN
+      I := 1;
+      AccScheduleOverview.FIRST;
+      REPEAT
+        Assert.AreEqual(AccScheduleOverview.ColumnValues1.ASDECIMAL,ROUND(Values[I,2]),'Data in column 1 does not match');
+        Assert.AreEqual(AccScheduleOverview.ColumnValues2.ASDECIMAL,ROUND(Values[I,1]),'Data in column 2 does not match');
+        I := I + 1;
+      UNTIL NOT AccScheduleOverview.NEXT;
+    END;
+
+    [PageHandler]
+    [HandlerFunctions(CheckAmountOnGLAccountHandler)]
+    PROCEDURE CheckAmountOnGLAccountHandler@17(VAR ChartofAccountsGL@1000 : TestPage 570);
+    VAR
+      ActualAmount@1002 : Decimal;
+    BEGIN
+      ActualAmount := 0;
+      ChartofAccountsGL.FIRST;
+      REPEAT
+        ActualAmount := ActualAmount + ChartofAccountsGL."Net Change".ASDECIMAL;
+      UNTIL NOT ChartofAccountsGL.NEXT;
+
+      Assert.AreEqual(ExpectedAmount,ActualAmount,'Wrong amount on GL page');
+      ChartofAccountsGL.CLOSE;
+    END;
+
+    [PageHandler]
+    PROCEDURE AccScheduleOverviewHandler@30(VAR AccScheduleOverview@1000 : TestPage 490);
+    VAR
+      RowNo@1002 : Variant;
+      Amount1@1001 : Variant;
+      Amount2@1003 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(RowNo);
+      LibraryVariableStorage.Dequeue(Amount2);
+      LibraryVariableStorage.Dequeue(Amount1);
+      Assert.AreEqual(
+        RowNo,
+        AccScheduleOverview."Row No.".ASINTEGER,
+        'Unexpected account schedule line selected in the overview page.');
+      Assert.AreEqual(
+        ROUND(Amount1),
+        AccScheduleOverview.ColumnValues1.ASDECIMAL,
+        'Unexpected amount shown in account schedule overview page.');
+      Assert.AreEqual(
+        ROUND(Amount2),
+        AccScheduleOverview.ColumnValues2.ASDECIMAL,
+        'Unexpected amount shown in account schedule overview page.');
+
+      AccScheduleOverview.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

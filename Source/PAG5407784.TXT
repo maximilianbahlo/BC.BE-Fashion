@@ -1,0 +1,330 @@
+﻿OBJECT Page 5407784 IN ORDERS Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN ORDERS Archive;
+               ENU=IN ORDERS Archive];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407722;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300003;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079218;2;Group     ;
+                GroupType=Group }
+
+    { 1117300000;3;Field  ;
+                SourceExpr="No." }
+
+    { 1117300006;3;Field  ;
+                SourceExpr=Description }
+
+    { 1117300010;3;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Error Text" }
+
+    { 5079221;2;Group     ;
+                GroupType=Group }
+
+    { 5079208;3;Field     ;
+                SourceExpr="Manual Archived" }
+
+    { 5079207;3;Field     ;
+                SourceExpr="Time Archived" }
+
+    { 5079206;3;Field     ;
+                SourceExpr="Date Archived" }
+
+    { 5079205;3;Field     ;
+                SourceExpr="Archived By" }
+
+    { 5079219;2;Group     ;
+                GroupType=Group }
+
+    { 1117300022;3;Field  ;
+                SourceExpr="Document created" }
+
+    { 1117300028;3;Field  ;
+                SourceExpr="Document Creation Date" }
+
+    { 1117300016;3;Field  ;
+                SourceExpr="Document Creation Time" }
+
+    { 1117300024;3;Field  ;
+                SourceExpr="Document Type" }
+
+    { 1117300026;3;Field  ;
+                SourceExpr="Document No." }
+
+    { 5079220;2;Group     ;
+                GroupType=Group }
+
+    { 5079212;3;Field     ;
+                SourceExpr="Record Key";
+                Editable=False }
+
+    { 5079211;3;Field     ;
+                SourceExpr="Message Name";
+                Editable=False }
+
+    { 5079210;3;Field     ;
+                SourceExpr="Message Version";
+                Visible=FALSE;
+                Editable=False }
+
+    { 5079209;3;Field     ;
+                SourceExpr="Message Release";
+                Visible=FALSE;
+                Editable=False }
+
+    { 1117300052;3;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 1117300054;3;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 59  ;1   ;Part      ;
+                SubPageView=SORTING(Document No.,Line No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5407785 }
+
+    { 1906228201;1;Group  ;
+                CaptionML=[DEU=Kopfdaten;
+                           ENU=Header Data] }
+
+    { 1117300126;2;Field  ;
+                SourceExpr="Record Key 2" }
+
+    { 1117300128;2;Field  ;
+                SourceExpr="Order Type Code" }
+
+    { 1117300130;2;Field  ;
+                SourceExpr="Order No." }
+
+    { 1117300132;2;Field  ;
+                SourceExpr="Blanket Order No.";
+                Visible=FALSE }
+
+    { 1117300134;2;Field  ;
+                SourceExpr="Message Function Code";
+                Visible=FALSE }
+
+    { 1117300136;2;Field  ;
+                SourceExpr="Order Date" }
+
+    { 1117300138;2;Field  ;
+                SourceExpr="First Delivery Date" }
+
+    { 1117300140;2;Field  ;
+                SourceExpr="Last Delivery Date";
+                Visible=FALSE }
+
+    { 1117300142;2;Field  ;
+                SourceExpr="GLN Vendor";
+                Visible=FALSE }
+
+    { 1117300144;2;Field  ;
+                SourceExpr="GLN Invoicing Party";
+                Visible=FALSE }
+
+    { 1117300146;2;Field  ;
+                SourceExpr="GLN Customer" }
+
+    { 1117300148;2;Field  ;
+                SourceExpr="GLN Invoice Recipient" }
+
+    { 1117300150;2;Field  ;
+                SourceExpr="GLN Consignee" }
+
+    { 1117300152;2;Field  ;
+                SourceExpr="Sales Campaign Code";
+                Visible=FALSE }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Price Catalog Code";
+                Visible=FALSE }
+
+    { 1117300172;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300174;2;Field  ;
+                SourceExpr="GLN Distributive Channel";
+                Visible=FALSE }
+
+    { 1117300176;2;Field  ;
+                SourceExpr="Purchasing Dept. Code";
+                Visible=FALSE }
+
+    { 1117300178;2;Field  ;
+                SourceExpr="Contact Customer";
+                Visible=FALSE }
+
+    { 1117300180;2;Field  ;
+                SourceExpr="Vendor Account No.";
+                Visible=FALSE }
+
+    { 1117300182;2;Field  ;
+                SourceExpr="Valuta Date";
+                Visible=FALSE }
+
+    { 1117300184;2;Field  ;
+                SourceExpr="Type Of Shipping";
+                Visible=FALSE }
+
+    { 1117300186;2;Field  ;
+                SourceExpr="Carrier Name";
+                Visible=FALSE }
+
+    { 1117300188;2;Field  ;
+                SourceExpr="Consignee Name" }
+
+    { 1117300190;2;Field  ;
+                SourceExpr="Consignee Address" }
+
+    { 1117300192;2;Field  ;
+                SourceExpr="Consignee City" }
+
+    { 1117300194;2;Field  ;
+                SourceExpr="Consignee Post Code" }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Remain Correction Indicator";
+                Visible=FALSE }
+
+    { 5079223;1;Group     ;
+                CaptionML=[DEU=Summe;
+                           ENU=Sum] }
+
+    { 1117300196;2;Field  ;
+                SourceExpr="Record Key 3";
+                Visible=FALSE }
+
+    { 1117300198;2;Field  ;
+                SourceExpr="Number of Lines";
+                Visible=FALSE }
+
+    { 1117300200;2;Field  ;
+                SourceExpr="Total Order Quantity";
+                Visible=FALSE }
+
+    { 1901195401;1;Group  ;
+                CaptionML=[DEU=Interne Felder;
+                           ENU=Internal Fields] }
+
+    { 5079200;2;Field     ;
+                SourceExpr="EDI Partner Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="EDI Partner Description" }
+
+    { 1117300202;2;Field  ;
+                SourceExpr="Order Date (internal)" }
+
+    { 1117300204;2;Field  ;
+                SourceExpr="First Delivery Date (internal)" }
+
+    { 1117300206;2;Field  ;
+                SourceExpr="Last Delivery Date (internal)" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Order Type (variable)" }
+
+    { 1117300208;2;Field  ;
+                SourceExpr="Sell-to Customer No." }
+
+    { 1117300210;2;Field  ;
+                SourceExpr="Bill-to Customer No." }
+
+    { 1117300212;2;Field  ;
+                SourceExpr="Ship-to Code" }
+
+    { 1117300214;2;Field  ;
+                SourceExpr="Currency Code (internal)" }
+
+    { 5079222;1;Group     ;
+                CaptionML=[DEU=Verarbeitung;
+                           ENU=Processing];
+                GroupType=Group }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Transfer Customer" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="No Sales Order Relase" }
+
+    { 5079217;1;Group     ;
+                CaptionML=[DEU=Datei Informationen;
+                           ENU=File Information];
+                Editable=False;
+                GroupType=Group }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Import Date";
+                Editable=False }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Import Time";
+                Editable=False }
+
+    { 5079214;2;Field     ;
+                SourceExpr="File Name";
+                Editable=False }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Event No.";
+                Editable=False }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 05.04.2016 : interne Felder eingefügt (EDI Partner, Umlagerungsdeb., Keine Freigabe nach Auftragserstellung)
+      BEDAV BL 07.05.2016 : Auftragsart (variabel) eingefügt
+      BEDAV BL 01.02.2017 : Page Layout vereinheitlichen
+      beterna BL 30.07.2018 : Layout
+    }
+    END.
+  }
+}
+

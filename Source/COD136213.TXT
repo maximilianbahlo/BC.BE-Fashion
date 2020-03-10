@@ -1,0 +1,682 @@
+﻿OBJECT Codeunit 136213 Marketing Segment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Segment] [Marketing]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryMarketing@1003 : Codeunit 131900;
+      LibraryERM@1001 : Codeunit 131300;
+      LibraryRandom@1002 : Codeunit 130440;
+      LibraryReportDataset@1000 : Codeunit 131007;
+      LibraryVariableStorage@1010 : Codeunit 131004;
+      Assert@1004 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      NoOfCriteriaActions@1005 : TextConst 'ENU=No Of Criteria Actions Must be %1 in Segment %2.';
+      SalesPersonCode2@1006 : Code[20];
+      SegmentLineNotExist@1007 : TextConst 'ENU=Segment Line with Sales Person Code %1 must not exist.';
+      SegmentLineExist@1008 : TextConst 'ENU=Segment Line with Sales Person Code %1 must exist.';
+      ContactNo3@1009 : Code[20];
+
+    [Test]
+    [HandlerFunctions(AddContactHandler)]
+    PROCEDURE SegmentAddContactWithReport@1();
+    VAR
+      Segment@1003 : TestPage 5091;
+    BEGIN
+      // Create Segment by Page and add Segment Line through Add Contact Report.
+
+      // Setup: Create Contact.
+      Initialize;
+      ContactNo3 := CreateContact;  // Global Variable used for Request Page Handler
+
+      // Exercise : Create Segment and add Contact through Report.
+      Segment.OPENNEW;  // Open New Segment.
+      Segment.Description.ACTIVATE;  // Used to generate the Segment No.
+      COMMIT;  // Commit required to run the report.
+      Segment.AddContacts.INVOKE;
+
+      // Verify : Verify Segment Line.
+      VerifySegmentLine(Segment."No.".VALUE,ContactNo3);
+    END;
+
+    [Test]
+    PROCEDURE SegmentAddContactManual@6();
+    VAR
+      Segment@1001 : TestPage 5091;
+      ContactNo@1000 : Code[20];
+    BEGIN
+      // Create Segment by Page and add Segment Line manually.
+
+      // Setup: Create Contact.
+      Initialize;
+      ContactNo := CreateContact;
+
+      // Exercise: Create Segment Line and add Contact Manually.
+      Segment.OPENNEW;  // Open New Segment.
+      CreateSegmentLineByPage(Segment,ContactNo);
+
+      // Verify: Verify Segment Line.
+      VerifySegmentLine(Segment."No.".VALUE,ContactNo);
+    END;
+
+    [Test]
+    PROCEDURE SegmentLineNoOfCriteriaActions@22();
+    VAR
+      Segment@1003 : TestPage 5091;
+      ContactNo@1000 : Code[20];
+      NoOfCriteriaActionsAfterReduce@1005 : Integer;
+    BEGIN
+      // Validate No. of Criteria Action on segment updates on adding segment line.
+
+      // Setup: Create Contact and update Contact with Sales Person Code.
+      Initialize;
+      ContactNo := CreateContact;
+      UpdateContactWithSalesPersonCode(ContactNo);
+
+      // Exercise: Create Segment Line.
+      Segment.OPENNEW;  // Open New Segment.
+      CreateSegmentLineByPage(Segment,ContactNo);
+      NoOfCriteriaActionsAfterReduce := GetNoOfCriteriaActions(Segment."No.".VALUE);
+
+      // Verify: Verify No. of Criteria Action on Segment is updated.
+      Assert.AreEqual(1,NoOfCriteriaActionsAfterReduce,STRSUBSTNO(NoOfCriteriaActions,1,Segment."No."));  // Test for one Transaction.
+    END;
+
+    [Test]
+    [HandlerFunctions(ReduceContactHandler,ConfirmHandlerTrue)]
+    PROCEDURE ReduceSegmentLineWithConfirmation@11();
+    VAR
+      Segment@1003 : TestPage 5091;
+      SalesPersonCode@1002 : Code[20];
+      NoOfCriteriaActionsAfterReduce@1005 : Integer;
+    BEGIN
+      // Reduce Contact on Segment Line with confirmation to Delete No. of Criteria Action Reduced to Zero.
+
+      // Setup:  Create Contact and update Contact with Sales Person Code, Create Segment with line.
+      Initialize;
+      SalesPersonCode := CreateSegmentWithContact(Segment);
+
+      // Exercise: Run Reduce Contact Report from page.
+      Segment.ReduceContacts.INVOKE;
+      NoOfCriteriaActionsAfterReduce := GetNoOfCriteriaActions(Segment."No.".VALUE);
+
+      // Verify: Verify Contact is reduced from the Segment and Verify No. of Criteria Action Reduced to Zero.
+      Assert.IsFalse(
+        FindSegmentLineSalesPersonCode(Segment."No.".VALUE,SalesPersonCode),STRSUBSTNO(SegmentLineNotExist,SalesPersonCode));
+      Assert.AreEqual(0,NoOfCriteriaActionsAfterReduce,STRSUBSTNO(NoOfCriteriaActions,0,Segment."No."));
+    END;
+
+    [Test]
+    [HandlerFunctions(ReduceContactHandler,ConfirmHandlerFalse)]
+    PROCEDURE ReduceSegmentLineWithWithOutConfirmation@17();
+    VAR
+      Segment@1003 : TestPage 5091;
+      SalesPersonCode@1002 : Code[20];
+      NoOfCriteriaActionsBeforeReduce@1004 : Integer;
+      NoOfCriteriaActionsAfterReduce@1005 : Integer;
+    BEGIN
+      // Reduce Contact on Segment Line without confirmation to Delete No. of Criteria Action.
+
+      // Setup:  Create Contact and update Contact with Sales Person Code, Create Segment with line.
+      Initialize;
+      SalesPersonCode := CreateSegmentWithContact(Segment);
+      NoOfCriteriaActionsBeforeReduce := GetNoOfCriteriaActions(Segment."No.".VALUE);
+
+      // Exercise: Create Segment Line and add Contact Manually.
+      Segment.ReduceContacts.INVOKE;
+      NoOfCriteriaActionsAfterReduce := GetNoOfCriteriaActions(Segment."No.".VALUE);
+
+      // Verify: Verify Contact is reduced from the Segment and Verify No. of Criteria Action is not Reduced.
+      Assert.IsFalse(
+        FindSegmentLineSalesPersonCode(Segment."No.".VALUE,SalesPersonCode),STRSUBSTNO(SegmentLineNotExist,SalesPersonCode));
+      Assert.AreEqual(
+        NoOfCriteriaActionsAfterReduce,NoOfCriteriaActionsBeforeReduce + 1,
+        STRSUBSTNO(NoOfCriteriaActions,NoOfCriteriaActionsAfterReduce,Segment."No."));
+    END;
+
+    [Test]
+    [HandlerFunctions(RefineContactHandler)]
+    PROCEDURE RefineSegmentLine@23();
+    VAR
+      Segment@1003 : TestPage 5091;
+      SalesPersonCode@1007 : Code[20];
+    BEGIN
+      // Refine Contact on Segment Line.
+
+      // Setup:  Create Contact and update Contact with Sales Person Code, Create Segment with line.
+      Initialize;
+      SalesPersonCode := CreateSegmentWithContacts(Segment);
+
+      // Exercise: Invoke Refine Contact Report.
+      Segment.RefineContacts.INVOKE;
+
+      // Verify: Verify Segment Line is Refined.
+      Assert.IsFalse(
+        FindSegmentLineSalesPersonCode(Segment."No.".VALUE,SalesPersonCode),STRSUBSTNO(SegmentLineNotExist,SalesPersonCode));
+    END;
+
+    [Test]
+    [HandlerFunctions(RefineContactHandler)]
+    PROCEDURE ReRefineSegmentLine@25();
+    VAR
+      Segment@1001 : TestPage 5091;
+      SalesPersonCode@1000 : Code[20];
+      NoOfCriteriaActionsAfterRefine@1004 : Integer;
+      NoOfCriteriaActionsAfterReRefine@1002 : Integer;
+    BEGIN
+      // Re Refine Contact on Segment Line and verify No. of Criteria Action increases on Re Refine.
+
+      // Setup:  Create Contact and update contact with Sales Person Code, Create Segment with line and Refine it.
+      Initialize;
+      SalesPersonCode := CreateSegmentWithContacts(Segment);
+      Segment.RefineContacts.INVOKE;
+      NoOfCriteriaActionsAfterRefine := GetNoOfCriteriaActions(Segment."No.".VALUE);
+
+      // Exercise: Re Refine Contact on Segment Line.
+      Segment.RefineContacts.INVOKE;
+      NoOfCriteriaActionsAfterReRefine := GetNoOfCriteriaActions(Segment."No.".VALUE);
+
+      // Verify: Verify Segment Line is Refined and No. of Criteria Action increases on Re Refine.
+      Assert.IsFalse(
+        FindSegmentLineSalesPersonCode(Segment."No.".VALUE,SalesPersonCode),STRSUBSTNO(SegmentLineNotExist,SalesPersonCode));
+      Assert.AreEqual(
+        NoOfCriteriaActionsAfterReRefine,NoOfCriteriaActionsAfterRefine + 1,
+        STRSUBSTNO(NoOfCriteriaActions,NoOfCriteriaActionsAfterReRefine,Segment."No."));
+    END;
+
+    [Test]
+    [HandlerFunctions(SaveSegmentCriteriaHandler)]
+    PROCEDURE SaveSegmentCriteria@27();
+    VAR
+      SavedSegmentCriteria@1002 : Record 5098;
+      Segment@1001 : TestPage 5091;
+    BEGIN
+      // Create Contact and Save Criteria.
+
+      // Setup:  Create Contact and update Contact with Sales Person Code, Create Segment with line.
+      Initialize;
+      CreateSegmentWithContacts(Segment);
+
+      // Exercise: Save Segment Criteria.
+      Segment.SaveCriteria.INVOKE;
+
+      // Verify: Verify Segment Criteria is saved.
+      SavedSegmentCriteria.SETRANGE(Code,SalesPersonCode2);
+      SavedSegmentCriteria.FINDFIRST;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReuseCriteriaSegmentHandler,SaveSegmentCriteriaHandler,ConfirmHandlerTrue)]
+    PROCEDURE ReuseSegmentCriteria@24();
+    VAR
+      Segment@1003 : TestPage 5091;
+    BEGIN
+      // Delete Last Row in Segment, Reuse segment criteria and Validate the Segment.
+
+      // Setup:  Create Contact and update Contact with Sales Person Code, Create Segment with line, Save Segment Criteria.
+      Initialize;
+      CreateSegmentWithContacts(Segment);
+      Segment.SaveCriteria.INVOKE;
+
+      // Exercise: Delete Last Row in Segment, Reuse Segment Criteria and Validate the Segment.
+      DeleteLastRecordSegmentLine(Segment."No.".VALUE);
+      Segment.ReuseCriteria.INVOKE;
+
+      // Verify: Verify Segment Line.
+      Assert.IsTrue(
+        FindSegmentLineSalesPersonCode(Segment."No.".VALUE,SalesPersonCode2),STRSUBSTNO(SegmentLineExist,SalesPersonCode2));
+    END;
+
+    [Test]
+    [HandlerFunctions(ContactCoverSheetReportRequestPageHandler)]
+    PROCEDURE SegmentMultiLineCoverSheet@16();
+    VAR
+      SegmentHeader@1000 : Record 5076;
+      Contact1@1002 : Record 5050;
+      Contact2@1003 : Record 5050;
+      InteractionTemplateSetup@1005 : Record 5122;
+      InteractionLogEntry@1006 : Record 5065;
+      Segment@1004 : TestPage 5091;
+    BEGIN
+      // [FEATURE] [Cover Sheet]
+      // [SCENARIO 199759] Print Cover Sheet report for Segment with 2 Contacts and Log Interaction
+      Initialize;
+
+      // [GIVEN] Contacts "C1" and "C2" with addresses
+      CreateContactWithAddress(Contact1);
+      CreateContactWithAddress(Contact2);
+
+      // [GIVEN] Segment "S" with Contacts "C1" and "C2"
+      LibraryMarketing.CreateSegmentHeader(SegmentHeader);
+      CreateSegmentLineForContact(SegmentHeader."No.",Contact1."No.");
+      CreateSegmentLineForContact(SegmentHeader."No.",Contact2."No.");
+      Segment.OPENEDIT;
+      Segment.GOTORECORD(SegmentHeader);
+      LibraryVariableStorage.Enqueue(TRUE);
+      COMMIT;
+
+      // [WHEN] Cover Sheet report printed for Segment "S" with Log Interaction = TRUE
+      Segment.CoverSheet.INVOKE;
+
+      // [THEN] Company Information is printed and Contact Information is printed on separate page per Contact
+      LibraryReportDataset.LoadDataSetFile;
+      VerifyContactCoverSheetCompanyInfoReport;
+      VerifyContactCoverSheetContactInfoReport(Contact1);
+      VerifyContactCoverSheetContactInfoReport(Contact2);
+
+      // [THEN] Interaction Log Entry created for Contacts "C1" and "C2"
+      InteractionTemplateSetup.GET;
+      InteractionLogEntry.SETFILTER("Contact No.",'%1|%2',Contact1."No.",Contact2."No.");
+      InteractionLogEntry.SETRANGE("Interaction Template Code",InteractionTemplateSetup."Cover Sheets");
+      Assert.RecordCount(InteractionLogEntry,2);
+    END;
+
+    [Test]
+    [HandlerFunctions(ContactCoverSheetReportRequestPageHandler)]
+    PROCEDURE SegmentCoverSheetNoLog@30();
+    VAR
+      SegmentHeader@1000 : Record 5076;
+      Contact@1002 : Record 5050;
+      InteractionTemplateSetup@1005 : Record 5122;
+      InteractionLogEntry@1006 : Record 5065;
+      Segment@1004 : TestPage 5091;
+    BEGIN
+      // [FEATURE] [Cover Sheet]
+      // [SCENARIO 199759] Print Cover Sheet report for Segment with 1 Contact without Log Interaction
+      Initialize;
+
+      // [GIVEN] Contact "C"
+      CreateContactWithAddress(Contact);
+
+      // [GIVEN] Segment "S" with Contact "C"
+      LibraryMarketing.CreateSegmentHeader(SegmentHeader);
+      CreateSegmentLineForContact(SegmentHeader."No.",Contact."No.");
+      Segment.OPENEDIT;
+      Segment.GOTORECORD(SegmentHeader);
+      LibraryVariableStorage.Enqueue(FALSE);
+      COMMIT;
+
+      // [WHEN] Cover Sheet report printed for Segment "S" with Log Interaction = FALSE
+      Segment.CoverSheet.INVOKE;
+
+      LibraryReportDataset.LoadDataSetFile;
+      // [THEN] Report is printed with Contact "C" Information
+      VerifyContactCoverSheetContactInfoReport(Contact);
+
+      // [THEN] No Interaction Log Entries created
+      InteractionTemplateSetup.GET;
+      InteractionLogEntry.SETFILTER("Contact No.",Contact."No.");
+      InteractionLogEntry.SETRANGE("Interaction Template Code",InteractionTemplateSetup."Cover Sheets");
+      Assert.RecordIsEmpty(InteractionLogEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(ODataFieldsExportMPH)]
+    PROCEDURE SegmentPageExportContactsSaaS@36();
+    VAR
+      PermissionManager@1000 : Codeunit 9002;
+      Segment@1001 : TestPage 5091;
+      ContactNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Contact]
+      // [SCENARIO 280990] Export Segment contacts calls OData Fields Export in SaaS client
+
+      Initialize;
+      PermissionManager.SetTestabilitySoftwareAsAService(TRUE);
+      ContactNo := CreateContact;
+
+      Segment.OPENNEW; // Open New Segment.
+      CreateSegmentLineByPage(Segment,ContactNo);
+
+      Segment.ExportContacts.INVOKE;
+
+      PermissionManager.SetTestabilitySoftwareAsAService(FALSE);
+    END;
+
+    [Test]
+    PROCEDURE SegmentPageExportContactsOnPrem@37();
+    VAR
+      PermissionManager@1000 : Codeunit 9002;
+      Segment@1001 : TestPage 5091;
+      ContactNo@1002 : Code[20];
+    BEGIN
+      // [FEATURE] [UI] [Contact]
+      // [SCENARIO 280990] Export Segment contacts calls XMLPORT in non-SaaS client
+
+      Initialize;
+      PermissionManager.SetTestabilitySoftwareAsAService(FALSE);
+      ContactNo := CreateContact;
+
+      Segment.OPENNEW; // Open New Segment.
+      CreateSegmentLineByPage(Segment,ContactNo);
+
+      Segment.ExportContacts.INVOKE;
+    END;
+
+    [Test]
+    PROCEDURE InteractionTemplateCodeValidateHdrWhenConfirmUpdateSegLines@7();
+    VAR
+      SegmentHeader@1001 : Record 5076;
+      LanguageCode1@1000 : Code[10];
+      LanguageCode2@1007 : Code[10];
+      InteractionTemplateCode@1004 : ARRAY [3] OF Code[10];
+      UniqueAttachmentNo@1006 : Integer;
+      Line1No@1003 : Integer;
+      Line2No@1005 : Integer;
+    BEGIN
+      // [FEATURE] [Attachment]
+      // [SCENARIO 295002] When validate Interaction Template Code in Segment Header then Segment Line inherits header Attachment
+      // [SCENARIO 295002] if Attachment has not been set in the line
+      Initialize;
+      LanguageCode1 := LibraryERM.CreateLanguage;
+      LanguageCode2 := LibraryERM.CreateLanguage;
+
+      // [GIVEN] Interaction Template Code 'ABSTRACT' with Language Code (Default) = 'ENU' and Attachment
+      // [GIVEN] Interaction Template Code 'BUS' with other Language Code (Default) and other Attachment
+      // [GIVEN] Interaction Template Code 'COVERSH' with <blank> Language Code and no Attachment
+      InteractionTemplateCode[1] :=
+        CreateInteractionTemplateWithLanguageAndAttachment(LanguageCode1,LibraryRandom.RandInt(10));
+      InteractionTemplateCode[2] :=
+        CreateInteractionTemplateWithLanguageAndAttachment(LanguageCode2,LibraryRandom.RandInt(10));
+      InteractionTemplateCode[3] :=
+        CreateInteractionTemplateWithLanguageAndAttachment('',0);
+
+      // [GIVEN] Segment with two Segment Lines:
+      // [GIVEN] Line "L1" with Interaction Template Code = 'BUS'
+      // [GIVEN] Line "L2" with Interaction Template Code = 'COVERSH'
+      LibraryMarketing.CreateSegmentHeader(SegmentHeader);
+      Line1No := CreateSegmentLineWithInteractionTemplate(SegmentHeader."No.",InteractionTemplateCode[2],CreateContact);
+      Line2No := CreateSegmentLineWithInteractionTemplate(SegmentHeader."No.",InteractionTemplateCode[3],CreateContact);
+      UniqueAttachmentNo := GetAttachmentNoFromSegmentLine(SegmentHeader."No.",Line1No);
+
+      // [WHEN] Validate Interaction Template Code = 'ABSTRACT' in Segment Header
+      SegmentHeader.VALIDATE("Interaction Template Code",InteractionTemplateCode[1]);
+
+      // [THEN] Segment Header has Language Code (Default) = 'ENU' and Attachment
+      SegmentHeader.TESTFIELD("Language Code (Default)",LanguageCode1);
+      SegmentHeader.TESTFIELD("Attachment No.");
+
+      // [THEN] Both Segment Lines have Interaction Template Code = 'ABSTRACT'
+      // [THEN] Segment Line "L1" Attachment and Language Code are not changed
+      // [THEN] Segment Line "L2" has same Attachment and Language Code as Segment Header
+      VerifySegmentLineWithAttachment(SegmentHeader."No.",Line1No,InteractionTemplateCode[1],LanguageCode2,UniqueAttachmentNo);
+      VerifySegmentLineWithAttachment(
+        SegmentHeader."No.",Line2No,InteractionTemplateCode[1],LanguageCode1,SegmentHeader."Attachment No.");
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Marketing Segment");
+      LibraryVariableStorage.Clear;
+
+      CLEAR(ContactNo3);  // Clear Global Variable for Add Contact Handler.
+      CLEAR(SalesPersonCode2);  // Clear Global Variable for Handlers.
+    END;
+
+    LOCAL PROCEDURE CreateInteractionTemplateWithLanguageAndAttachment@61(LanguageCode@1002 : Code[10];AttachmentNo@1003 : Integer) : Code[10];
+    VAR
+      InteractionTemplate@1001 : Record 5064;
+      InteractionTmplLanguage@1000 : Record 5103;
+    BEGIN
+      LibraryMarketing.CreateInteractionTemplate(InteractionTemplate);
+
+      InteractionTmplLanguage.INIT;
+      InteractionTmplLanguage.VALIDATE("Interaction Template Code",InteractionTemplate.Code);
+      InteractionTmplLanguage.VALIDATE("Language Code",LanguageCode);
+      InteractionTmplLanguage.VALIDATE("Attachment No.",AttachmentNo);
+      InteractionTmplLanguage.INSERT(TRUE);
+
+      InteractionTemplate.VALIDATE("Language Code (Default)",InteractionTmplLanguage."Language Code");
+      InteractionTemplate.MODIFY(TRUE);
+
+      EXIT(InteractionTemplate.Code);
+    END;
+
+    LOCAL PROCEDURE CreateSegmentLineWithInteractionTemplate@65(SegmentHeaderNo@1000 : Code[20];InteractionTemplateCode@1001 : Code[10];ContactNo@1002 : Code[20]) : Integer;
+    VAR
+      SegmentLine@1003 : Record 5077;
+    BEGIN
+      LibraryMarketing.CreateSegmentLine(SegmentLine,SegmentHeaderNo);
+      SegmentLine.VALIDATE("Contact No.",ContactNo);
+      SegmentLine.VALIDATE("Interaction Template Code",InteractionTemplateCode);
+      SegmentLine.MODIFY(TRUE);
+      EXIT(SegmentLine."Line No.");
+    END;
+
+    LOCAL PROCEDURE CreateContact@2() : Code[20];
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      LibraryMarketing.CreateCompanyContact(Contact);
+      EXIT(Contact."No.");
+    END;
+
+    LOCAL PROCEDURE CreateContactWithAddress@141(VAR Contact@1000 : Record 5050);
+    BEGIN
+      LibraryMarketing.CreateCompanyContact(Contact);
+      LibraryMarketing.UpdateContactAddress(Contact);
+    END;
+
+    LOCAL PROCEDURE CreateSegmentLineByPage@10(VAR Segment@1000 : TestPage 5091;ContactNo@1003 : Code[20]);
+    BEGIN
+      Segment.SegLines."Contact No.".SETVALUE(ContactNo);
+      COMMIT;  // Commit required to run the reports.
+    END;
+
+    LOCAL PROCEDURE CreateSegmentLines@28(Segment@1000 : TestPage 5091;ContactNo@1001 : Code[20];ContactNo2@1002 : Code[20]);
+    BEGIN
+      CreateSegmentLineByPage(Segment,ContactNo);
+      Segment.SegLines.NEXT;
+      CreateSegmentLineByPage(Segment,ContactNo2);
+    END;
+
+    LOCAL PROCEDURE CreateSegmentWithContact@5(VAR Segment@1000 : TestPage 5091) SalesPersonCode : Code[20];
+    VAR
+      ContactNo@1001 : Code[20];
+    BEGIN
+      ContactNo := CreateContact;
+      SalesPersonCode := UpdateContactWithSalesPersonCode(ContactNo);
+      Segment.OPENNEW;  // Open New Segment.
+      CreateSegmentLineByPage(Segment,ContactNo);
+    END;
+
+    LOCAL PROCEDURE CreateSegmentLineForContact@39(SegmentHeaderNo@1001 : Code[20];ContactNo@1002 : Code[20]);
+    VAR
+      SegmentLine@1000 : Record 5077;
+    BEGIN
+      LibraryMarketing.CreateSegmentLine(SegmentLine,SegmentHeaderNo);
+      SegmentLine.VALIDATE("Contact No.",ContactNo);
+      SegmentLine.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateSegmentWithContacts@3(VAR Segment@1000 : TestPage 5091) SalesPersonCode : Code[20];
+    VAR
+      ContactNo@1003 : Code[20];
+      ContactNo2@1002 : Code[20];
+    BEGIN
+      ContactNo := CreateContact;
+      SalesPersonCode := UpdateContactWithSalesPersonCode(ContactNo);
+      ContactNo2 := CreateContact;
+      SalesPersonCode2 := UpdateContactWithSalesPersonCode(ContactNo2);  // Global Variable used for Request Page Handler.
+
+      Segment.OPENNEW;  // Open New Segment.
+      CreateSegmentLines(Segment,ContactNo,ContactNo2);
+    END;
+
+    LOCAL PROCEDURE DeleteLastRecordSegmentLine@26(SegmentNo@1000 : Code[20]);
+    VAR
+      SegmentLine@1001 : Record 5077;
+    BEGIN
+      SegmentLine.SETRANGE("Segment No.",SegmentNo);
+      SegmentLine.FINDLAST;
+      SegmentLine.DELETE(TRUE);
+    END;
+
+    LOCAL PROCEDURE FindSegmentLineSalesPersonCode@21(SegmentNo@1000 : Code[20];SalesPersonCode@1002 : Code[20]) : Boolean;
+    VAR
+      SegmentLine@1001 : Record 5077;
+    BEGIN
+      SegmentLine.SETRANGE("Segment No.",SegmentNo);
+      SegmentLine.SETRANGE("Salesperson Code",SalesPersonCode);
+      EXIT(SegmentLine.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE GetAttachmentNoFromSegmentLine@66(SegmentHeaderNo@1000 : Code[20];SegmentLineNo@1001 : Integer) : Integer;
+    VAR
+      SegmentLine@1002 : Record 5077;
+    BEGIN
+      SegmentLine.GET(SegmentHeaderNo,SegmentLineNo);
+      EXIT(SegmentLine."Attachment No.");
+    END;
+
+    LOCAL PROCEDURE GetNoOfCriteriaActions@13(SegmentNo@1000 : Code[20]) : Integer;
+    VAR
+      SegmentHeader@1001 : Record 5076;
+    BEGIN
+      SegmentHeader.GET(SegmentNo);
+      SegmentHeader.CALCFIELDS("No. of Criteria Actions");
+      EXIT(SegmentHeader."No. of Criteria Actions");
+    END;
+
+    LOCAL PROCEDURE UpdateContactWithSalesPersonCode@12(ContactNo@1002 : Code[20]) : Code[20];
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+      Contact@1003 : Record 5050;
+      LibrarySales@1000 : Codeunit 130509;
+    BEGIN
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      Contact.GET(ContactNo);
+      Contact.VALIDATE("Salesperson Code",SalespersonPurchaser.Code);
+      Contact.MODIFY(TRUE);
+      EXIT(SalespersonPurchaser.Code)
+    END;
+
+    LOCAL PROCEDURE VerifySegmentLineWithAttachment@68(SegmentHeaderNo@1000 : Code[20];SegmentLineNo@1001 : Integer;InteractionTemplateCode@1002 : Code[10];LanguageCode@1003 : Code[10];AttachmentNo@1004 : Integer);
+    VAR
+      SegmentLine@1005 : Record 5077;
+    BEGIN
+      SegmentLine.GET(SegmentHeaderNo,SegmentLineNo);
+      SegmentLine.TESTFIELD("Interaction Template Code",InteractionTemplateCode);
+      SegmentLine.TESTFIELD("Language Code",LanguageCode);
+      SegmentLine.TESTFIELD("Attachment No.",AttachmentNo);
+    END;
+
+    LOCAL PROCEDURE VerifySegmentLine@9(SegmentHeaderNo@1000 : Code[20];ContactNo@1002 : Code[20]);
+    VAR
+      SegmentLine@1001 : Record 5077;
+    BEGIN
+      SegmentLine.SETRANGE("Segment No.",SegmentHeaderNo);
+      SegmentLine.FINDFIRST;
+      SegmentLine.TESTFIELD("Contact No.",ContactNo);
+    END;
+
+    LOCAL PROCEDURE VerifyContactCoverSheetCompanyInfoReport@142();
+    VAR
+      CompanyInformation@1000 : Record 79;
+    BEGIN
+      CompanyInformation.GET;
+      LibraryReportDataset.AssertElementWithValueExists('CompanyAddress1',CompanyInformation.Name);
+      LibraryReportDataset.AssertElementWithValueExists('CompanyAddress2',CompanyInformation.Address);
+      LibraryReportDataset.AssertElementWithValueExists('CompanyInformationPhoneNo',CompanyInformation."Phone No.");
+      LibraryReportDataset.AssertElementWithValueExists('CompanyInformationGiroNo',CompanyInformation."Giro No.");
+      LibraryReportDataset.AssertElementWithValueExists('CompanyInformationVATRegNo',CompanyInformation."VAT Registration No.");
+      LibraryReportDataset.AssertElementWithValueExists('CompanyInformationBankName',CompanyInformation."Bank Name");
+      LibraryReportDataset.AssertElementWithValueExists('CompanyInformationBankAccountNo',CompanyInformation."Bank Account No.");
+      LibraryReportDataset.AssertElementWithValueExists('Document_Date',FORMAT(WORKDATE,0,4));
+    END;
+
+    LOCAL PROCEDURE VerifyContactCoverSheetContactInfoReport@148(Contact@1001 : Record 5050);
+    VAR
+      CountryRegion@1002 : Record 9;
+    BEGIN
+      CountryRegion.GET(Contact."Country/Region Code");
+      LibraryReportDataset.AssertElementWithValueExists('ContactAddress1',Contact.Name);
+      LibraryReportDataset.AssertElementWithValueExists('ContactAddress2',Contact.Address);
+      LibraryReportDataset.AssertElementWithValueExists('ContactAddress3',Contact."Address 2");
+      LibraryReportDataset.AssertElementWithValueExists('ContactAddress4',Contact.City + ', ' + Contact."Post Code");
+      LibraryReportDataset.AssertElementWithValueExists('ContactAddress5',Contact.County);
+      LibraryReportDataset.AssertElementWithValueExists('ContactAddress6',CountryRegion.Name);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AddContactHandler@4(VAR AddContacts@1000 : TestRequestPage 5198);
+    BEGIN
+      AddContacts.Contact.SETFILTER("No.",ContactNo3);
+      AddContacts.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ContactCoverSheetReportRequestPageHandler@143(VAR CoverSheet@1000 : TestRequestPage 5085);
+    BEGIN
+      CoverSheet.LogInteraction.SETVALUE(LibraryVariableStorage.DequeueBoolean);
+      CoverSheet.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ReduceContactHandler@15(VAR RemoveContactsReduce@1000 : TestRequestPage 5197);
+    BEGIN
+      RemoveContactsReduce.Contact.SETFILTER("Salesperson Code",SalesPersonCode2);
+      RemoveContactsReduce.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE RefineContactHandler@20(VAR RemoveContactsRefine@1000 : TestRequestPage 5196);
+    BEGIN
+      RemoveContactsRefine.Contact.SETFILTER("Salesperson Code",SalesPersonCode2);
+      RemoveContactsRefine.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReuseCriteriaSegmentHandler@31(VAR SavedSegmentCriteriaList@1000 : TestPage 5141);
+    BEGIN
+      SavedSegmentCriteriaList.FILTER.SETFILTER(Code,SalesPersonCode2);  // SalesPersonCode is saved as code.
+      SavedSegmentCriteriaList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE SaveSegmentCriteriaHandler@29(VAR SaveSegmentCriteria@1000 : TestPage 5142);
+    BEGIN
+      SaveSegmentCriteria.Code.SETVALUE(SalesPersonCode2);
+      SaveSegmentCriteria.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ODataFieldsExportMPH@38(VAR ODataFieldsExport@1000 : TestPage 6713);
+    BEGIN
+      ODataFieldsExport.CANCEL.INVOKE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerTrue@14(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerFalse@19(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := FALSE;
+    END;
+
+    BEGIN
+    {
+      // [FEATURE] [Segment] [Marketing]
+    }
+    END.
+  }
+}
+

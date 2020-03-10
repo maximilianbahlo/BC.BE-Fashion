@@ -1,0 +1,61 @@
+﻿OBJECT Codeunit 5079408 Res. Journal Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.07.19;
+    Time=11:40:51;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetCommit_FN@5079203();
+    BEGIN
+      // beterna KWE 19.07.2019
+      // Commit nach Buchung setzen
+      // Ursprünglich aus COD272 "Res. Jnl.-Post+Print" Code()
+      // Ursprünglich aus COD274 "Res. Jnl.-B.Post+Print" Code()
+      COMMIT; //BEDAV TK 16.10.2016 Ticket 559
+    END;
+
+    LOCAL PROCEDURE "###RessourceLedgerEntry###"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE CopyFromResJnlLineToResLedgEntry_FN@5079201(VAR ResLedgerEntry_PT@5079201 : Record 203;ResJournalLine_PT@5079200 : Record 207);
+    BEGIN
+      // beterna USC 02.02.2018 aus C212 ...
+      ResLedgerEntry_PT."Location Code" := ResJournalLine_PT."Location Code";
+      ResLedgerEntry_PT."Total Price Gross" := ResJournalLine_PT."Total Price Gross";
+      ResLedgerEntry_PT."Salespers./Purch. Code" := ResJournalLine_PT."Salespers./Purch. Code";
+      ResLedgerEntry_PT."Sale Time" := ResJournalLine_PT."Sale Time";
+      ResLedgerEntry_PT."Cash Register No." := ResJournalLine_PT."Cash Register No.";
+      // ...beterna USC 02.02.2018
+    END;
+
+    PROCEDURE CopyFromResLedgerEntryToResLedgerEntry_FN@5079200(VAR ResLedgEntry_PT@5079201 : Record 203);
+    BEGIN
+      // beterna CLI 18.03.2019
+      IF ResLedgEntry_PT."Entry Type" = ResLedgEntry_PT."Entry Type"::Sale THEN BEGIN
+          ResLedgEntry_PT."Total Price Gross" := -ResLedgEntry_PT."Total Price Gross";
+      END;
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 02.02.2018 - Objekt angelegt
+                             - Quellcode aus C212 ausgelagert in Fkt. CopyFromResJnlLineToResLedgerEntry_PT_FN
+      beterna CLI 18.03.2019 - Code-Isolierung: Code aus COD212 ausgelagert
+      beterna KWE 19.07.2019 - Fkt. "SetCommit_FN" angelegt
+    }
+    END.
+  }
+}
+

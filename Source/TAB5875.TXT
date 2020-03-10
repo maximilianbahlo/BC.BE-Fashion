@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03;
+    Date=21.08.19;
+    Time=12:52:05;
+    Version List=NAVW114.03,FN10.00;
   }
   PROPERTIES
   {
@@ -215,7 +215,41 @@
                                                             END;
 
                                                    CaptionML=[DEU=Dimensionssatz-ID;
-                                                              ENU=Dimension Set ID];
+                                                              ENU=Dimension Set ID] }
+    { 5079200;;Created by Phys. Inv. Mgt.;Boolean ;CaptionML=[DEU=Erstellt aus Inventurterminverwaltung;
+                                                              ENU=Created by Phys. Inv. Mgt.];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079201;No;Blocked for pst. Doc 5079201;Decimal;
+                                                   CaptionML=[DEU=Differenzbetrag;
+                                                              ENU=Difference Amount];
+                                                   Description=FN }
+    { 5079202;No;Blocked for pst. Doc 5079202;Integer;
+                                                   FieldClass=FlowField;
+                                                   CaptionML=[DEU=Anzahl Rechnungen;
+                                                              ENU=No. of Invoices];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079203;No;Blocked for pst. Doc 5079203;Integer;
+                                                   FieldClass=FlowField;
+                                                   CaptionML=[DEU=Anzahl geb. Rechnungen;
+                                                              ENU=No. of Pst. Invoices];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079204;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079205;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079206;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Description=FN;
                                                    Editable=No }
   }
   KEYS
@@ -396,6 +430,21 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe holen
+      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
+      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
+                                            - FN-Code in COD5079433 ausgelagert
+      beterna CLI 15.05.19 keine Änderungen
+      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (TAB5005350) ⁿbernommen
+      beterna CLI 01.08.19 Code-Isolierung: - FN-Funktionen in COD5138724 "Phys. Invt. Order Header Func." ausgelagert, Funktionsaufrufe angepasst:
+                                                    - FindFirstAllowedRec_FN
+                                                    - FindNextAllowedRec_FN
+                                                    - ErrorIfUserIsNotWhseEmployee_FN
+                                            - Fkt. "OnBeforeErrorIfUserIsNotWhseEmployee_FN" aufgrund Nichtverwendung gelöscht
+    }
     END.
   }
 }

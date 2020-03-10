@@ -1,0 +1,393 @@
+﻿OBJECT Table 5407623 Master Data Relation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               Insert2MasterDataRelationHead(Rec);
+
+               "Created from" := USERID;
+               "Created at (Date)" := TODAY;
+               "Created at (Time)" := TIME;
+
+               "Modified from" := USERID;
+               "Modified at (Date)" := TODAY;
+               "Modified at (Time)" := TIME;
+
+               //BEDAV-GH 13.01.16..
+               IF (STRPOS("Field Name",'Adjusted') > 0) OR
+                  (STRPOS("Field Name",'Sent to') > 0) OR
+                  (STRPOS("Field Name",'Last ') = 1)
+               THEN
+                 "Needs Checking" := TRUE;
+               IF "Field Name" = 'Currency Code' THEN BEGIN
+                 "Currency Field" := TRUE;
+                 "Needs Checking" := TRUE;
+               END;
+               //..BEDAV-GH 13.01.16
+             END;
+
+    OnModify=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               Modify2MasterDataRelationHead(Rec,xRec);
+
+               "Modified from" := USERID;
+               "Modified at (Date)" := TODAY;
+               "Modified at (Time)" := TIME;
+             END;
+
+    OnDelete=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               DeleteFittingSubstitutions(Rec);
+               DeleteFittingFilters(Rec);
+               // RK 15.06.2012
+             END;
+
+    OnRename=VAR
+               Text001_L@5407620 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+             BEGIN
+               ERROR(Text001_L);  // RK 13.04.2012
+             END;
+
+    CaptionML=[DEU=Stammdatenrelation;
+               ENU=Master Data Relation];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company             ;Text30        ;TableRelation="Master Data Company".Name WHERE (Database=FIELD(Database),
+                                                                                                   Master Data Company=CONST(No));
+                                                   CaptionML=[DEU=Zielmandant;
+                                                              ENU=Destination Company];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 2   ;   ;Table No.           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table),
+                                                                                  Company Name=CONST());
+                                                   OnValidate=VAR
+                                                                Object_LT@5407620 : Record 2000000001;
+                                                              BEGIN
+                                                                IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                                                                  "Table Name" := Object_LT.Name;
+                                                                END;
+                                                              END;
+
+                                                   ValidateTableRelation=Yes;
+                                                   TestTableRelation=Yes;
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.];
+                                                   NotBlank=Yes;
+                                                   BlankZero=No;
+                                                   Description=PK }
+    { 3   ;   ;Table Name          ;Text30        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   Editable=No }
+    { 4   ;   ;Field No.           ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   OnValidate=VAR
+                                                                MasterDataRelationHead_LT@1117300000 : Record 5407625;
+                                                                Field_LT@5407620 : Record 2000000041;
+                                                                TypeMatch_L@1117300001 : Boolean;
+                                                              BEGIN
+                                                                IF Field_LT.GET("Table No.","Field No.") THEN BEGIN
+                                                                  "Field Name" := Field_LT.FieldName;
+                                                                  "Field Data Type" := FORMAT(Field_LT.Type);
+                                                                //BEDAV-GH 27.08.15..
+                                                                //Prüfung ob Zielfeld ebenfalls existiert (=abweichende DB)
+                                                                  IF CurrFieldNo > 0 THEN
+                                                                    IF MasterDataRelationHead_LT.GET(Company,"Table No.",Database) AND
+                                                                      MasterDataRelationHead_LT."Check Field Existence"
+                                                                    THEN
+                                                                      IF NOT MasterDataToolkit_GC.FieldExists("Linked Server",Database,"Table No.","Field No.",TypeMatch_L) THEN
+                                                                        MESSAGE(Text001_G,"Field Name");
+                                                                //..BEDAV-GH 27.08.15
+
+                                                                //BEDAV-GH 22.01.16..
+                                                                  IF CurrFieldNo <> 0 THEN
+                                                                    IF MasterDataToolkit_GC.FieldGetTableRelation("Table No.","Field No.","Table Relation Table No.","Table Relation Field No.") THEN
+                                                                      VALIDATE("Table Relation Field No.");
+                                                                //..BEDAV-GH 22.01.16
+                                                                END;
+                                                              END;
+
+                                                   ValidateTableRelation=Yes;
+                                                   TestTableRelation=Yes;
+                                                   CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field No.];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 5   ;   ;Field Name          ;Text30        ;CaptionML=[DEU=Feldname;
+                                                              ENU=Field Name];
+                                                   Editable=No }
+    { 6   ;   ;Substitution        ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Master Data Substitution" WHERE (Table No.=FIELD(Table No.),
+                                                                                                       Destination Company=FIELD(Company),
+                                                                                                       Database=FIELD(Database),
+                                                                                                       Source Field No.=FIELD(Field No.)));
+                                                   CaptionML=[DEU=Ersetzung;
+                                                              ENU=Substitution];
+                                                   Editable=No }
+    { 7   ;   ;Substitution Destination;Boolean   ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Master Data Substitution" WHERE (Table No.=FIELD(Table No.),
+                                                                                                       Destination Company=FIELD(Company),
+                                                                                                       Database=FIELD(Database),
+                                                                                                       Destination Field No.=FIELD(Field No.)));
+                                                   CaptionML=[DEU=Ersetzungsziel;
+                                                              ENU=Substitution Destination];
+                                                   Editable=No }
+    { 9   ;   ;Editing Ident Field ;Boolean       ;OnValidate=BEGIN
+                                                                Check_EditingIdentField(Rec)
+                                                              END;
+
+                                                   CaptionML=[DEU=Bearbeitung-Erkennungsfeld;
+                                                              ENU=Editing Ident Field] }
+    { 10  ;   ;Source Company      ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Master Data Relation Head"."Source Company" WHERE (Company=FIELD(Company),
+                                                                                                                          Table No.=FIELD(Table No.),
+                                                                                                                          Database=FIELD(Database)));
+                                                   CaptionML=[DEU=Quellmandant;
+                                                              ENU=Source Company];
+                                                   Editable=No }
+    { 14  ;   ;Initial Field       ;Boolean       ;CaptionML=[DEU=Initialfeld;
+                                                              ENU=Initial Field] }
+    { 15  ;   ;Adopt DestinationInserts;Boolean   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Master Data Relation Head"."Adopt DestinationInserts" WHERE (Company=FIELD(Company),
+                                                                                                                                    Table No.=FIELD(Table No.)));
+                                                   CaptionML=[DEU=Dezentrale Daten;
+                                                              ENU=Decentralized Data];
+                                                   Editable=No }
+    { 16  ;   ;Execute Changes     ;Boolean       ;FieldClass=FlowField;
+                                                   InitValue=Yes;
+                                                   CalcFormula=Lookup("Master Data Relation Head"."Execute Changes" WHERE (Company=FIELD(Company),
+                                                                                                                           Table No.=FIELD(Table No.)));
+                                                   CaptionML=[DEU=Änderungen ausführen;
+                                                              ENU=Execute Changes];
+                                                   Editable=No }
+    { 17  ;   ;Avoid DataConsistencyCheck;Boolean ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Master Data Relation Head"."avoid DataConsistencyCheck" WHERE (Company=FIELD(Company),
+                                                                                                                                      Table No.=FIELD(Table No.)));
+                                                   CaptionML=[DEU=Skip Datenkonsistenzprüfung;
+                                                              ENU=Skip Check Dataconsistency];
+                                                   Editable=No }
+    { 18  ;   ;Database            ;Text50        ;TableRelation="Master Data Database".Name;
+                                                   CaptionML=[DEU=Datenbank;
+                                                              ENU=Database];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 19  ;   ;Linked Server       ;Text50        ;CaptionML=[DEU=Verbindungsserver;
+                                                              ENU=Linked Server];
+                                                   Description=PK }
+    { 20  ;   ;Field Data Type     ;Text50        ;CaptionML=[DEU=Felddatentyp;
+                                                              ENU=Field Data Type];
+                                                   Editable=No }
+    { 21  ;   ;Decentralized Field ;Boolean       ;CaptionML=[DEU=Dezentrales Feld;
+                                                              ENU=Decentralized Field] }
+    { 22  ;   ;Negate Boolean      ;Boolean       ;CaptionML=[DEU=Negiere Boolean;
+                                                              ENU=Negate Boolean] }
+    { 23  ;   ;Currency Field      ;Boolean       ;CaptionML=[DEU=Währungsfeld;
+                                                              ENU=Currency Field] }
+    { 24  ;   ;No Field Consistency Check;Boolean ;CaptionML=[DEU=Keine Feldkonsistenzprüfung;
+                                                              ENU=No Field Consistency Check] }
+    { 25  ;   ;Needs Checking      ;Boolean       ;CaptionML=[DEU=Prüfung erforderlich;
+                                                              ENU=Needs Checking];
+                                                   BlankZero=Yes }
+    { 26  ;   ;Table Relation Table No.;Integer   ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Tabellenbeziehung Tabellennr.;
+                                                              ENU=Table Relation Table No.];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 27  ;   ;Table Relation Field No.;Integer   ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table Relation Table No.),
+                                                                                  No.=FIELD(Table Relation Field No.));
+                                                   OnValidate=BEGIN
+                                                                //BEDAV-GH 21.01.16..
+                                                                IF ("Table Relation Table No." <> 0) AND ("Table Relation Field No." <> 0) AND
+                                                                   ("Table Relation Field No." <> xRec."Table Relation Field No.")
+                                                                THEN BEGIN
+                                                                  CALCFIELDS("Execute Changes");
+                                                                  IF NOT "Execute Changes" AND
+                                                                    ("Table Relation Table No." = 4) AND ("Table Relation Field No." = 1)
+                                                                  THEN BEGIN
+                                                                    "Currency Field" := TRUE;
+                                                                    "Needs Checking" := TRUE;
+                                                                  END;
+
+                                                                  CALCFIELDS("Relation Exists");
+                                                                  IF NOT "Relation Exists" THEN
+                                                                    "Needs Checking" := TRUE;
+                                                                END;
+                                                                //..BEDAV-GH 21.01.16
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Tabellenbeziehung Feldnr.;
+                                                              ENU=Table Relation Field No.];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 28  ;   ;Relation Exists     ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Master Data Relation" WHERE (Database=FIELD(Database),
+                                                                                                   Company=FIELD(Company),
+                                                                                                   Table No.=FIELD(Table Relation Table No.),
+                                                                                                   Field No.=FIELD(Table Relation Field No.)));
+                                                   CaptionML=[DEU=Relation vorhanden;
+                                                              ENU=Relation Exists];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 29  ;   ;Relation Missing    ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Master Data Relation" WHERE (Database=FIELD(Database),
+                                                                                                   Company=FIELD(Company),
+                                                                                                   Table No.=FIELD(Table No.),
+                                                                                                   Field No.=FIELD(Field No.),
+                                                                                                   Table Relation Table No.=FILTER(<>0),
+                                                                                                   Table Relation Field No.=FILTER(<>0),
+                                                                                                   Relation Exists=CONST(No),
+                                                                                                   Decentralized Field=CONST(No)));
+                                                   CaptionML=[DEU=Relation fehlt;
+                                                              ENU=Relation Missing];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 30  ;   ;Created from        ;Code30        ;CaptionML=[DEU=Angelegt von;
+                                                              ENU=Applied from];
+                                                   Editable=No }
+    { 31  ;   ;Created at (Date)   ;Date          ;CaptionML=[DEU=Angelegt am;
+                                                              ENU=Applied at (Date)];
+                                                   Editable=No }
+    { 32  ;   ;Created at (Time)   ;Time          ;CaptionML=[DEU=Angelegt um;
+                                                              ENU=Applied at (Time)];
+                                                   Editable=No }
+    { 33  ;   ;Modified from       ;Code30        ;CaptionML=[DEU=Geändert von;
+                                                              ENU=Modified from];
+                                                   Editable=No }
+    { 34  ;   ;Modified at (Date)  ;Date          ;CaptionML=[DEU=Geändert am;
+                                                              ENU=Modified at (Date)];
+                                                   Editable=No }
+    { 35  ;   ;Modified at (Time)  ;Time          ;CaptionML=[DEU=Geändert um;
+                                                              ENU=Modified at (Time)];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Company,Table No.,Field No.,Database,Linked Server;
+                                                   Clustered=Yes }
+    {    ;Table No.,Field No.,Table Name,Field Name }
+    {    ;Table No.                                }
+    {    ;Company,Table No.,Table Name             }
+    {    ;Modified at (Date),Modified at (Time)    }
+    {    ;Company,Database                         }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+      Text001_G@1117300000 : TextConst 'DEU=Kein übereinstimmendes Feld (%1) in der Zieltabelle gefunden.;ENU=No matching field (%1) found in destination table.';
+
+    PROCEDURE DeleteFittingSubstitutions@5407620(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      MasterDataSubstitution_LT@5407621 : Record 5407624;
+    BEGIN
+      // wenn vorhanden, dann korellierende Einträge in substitution-table löschen
+      MasterDataSubstitution_LT.SETRANGE(Database,MasterDataRelation_PT.Database);
+      MasterDataSubstitution_LT.SETRANGE("Destination Company",MasterDataRelation_PT.Company);
+      MasterDataSubstitution_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+      MasterDataSubstitution_LT.SETRANGE("Source Field No.",MasterDataRelation_PT."Field No.");
+      MasterDataSubstitution_LT.DELETEALL(FALSE);
+    END;
+
+    PROCEDURE DeleteFittingFilters@5407623(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      MasterDataFilter_LT@5407621 : Record 5407621;
+    BEGIN
+      // wenn vorhanden, dann korellierende Einträge in Filter-table löschen
+      MasterDataFilter_LT.SETRANGE(Database, MasterDataRelation_PT.Database);
+      MasterDataFilter_LT.SETRANGE(Company, MasterDataRelation_PT.Company);
+      MasterDataFilter_LT.SETRANGE("Table No.", MasterDataRelation_PT."Table No.");
+      MasterDataFilter_LT.SETRANGE("Filter Field No.", MasterDataRelation_PT."Field No.");
+      MasterDataFilter_LT.DELETEALL(TRUE);
+    END;
+
+    PROCEDURE Check_EditingIdentField@5407622(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      MasterDataRelation_LT@5407621 : Record 5407623;
+      MasterDataRelation_LRR@5407622 : RecordRef;
+      EditIdentField_LFR@5407623 : FieldRef;
+      Text001_L@5407624 : TextConst 'DEU=Das Erkennungsfeld muss vom Typ Boolean sein.;ENU=The Type of the Editing-Ident-Field must be Boolean.';
+    BEGIN
+      // Prüfung auf Auswahl einer tinyint/boolean spalte
+      MasterDataRelation_LRR.OPEN(MasterDataRelation_PT."Table No.");
+      EditIdentField_LFR := MasterDataRelation_LRR.FIELD(MasterDataRelation_PT."Field No.");
+      IF('Boolean' <> STRSUBSTNO('%1',EditIdentField_LFR.TYPE)) THEN
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE Insert2MasterDataRelationHead@5407624(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      MasterDataRelationHead_LT@5407621 : Record 5407625;
+    BEGIN
+      IF NOT MasterDataRelationHead_LT.GET(MasterDataRelation_PT.Company,MasterDataRelation_PT."Table No.",MasterDataRelation_PT.Database) THEN BEGIN
+        // wenn kein Kopf vorhanden, einfügen
+        MasterDataRelationHead_LT.Database := MasterDataRelation_PT.Database;
+        MasterDataRelationHead_LT."Source Company" := COMPANYNAME;
+        MasterDataRelationHead_LT.Company := MasterDataRelation_PT.Company;
+        MasterDataRelationHead_LT."Table No." := MasterDataRelation_PT."Table No.";
+        MasterDataRelationHead_LT."Table Name" := MasterDataRelation_PT."Table Name";
+        MasterDataRelationHead_LT.INSERT(TRUE);
+      END;
+    END;
+
+    PROCEDURE Modify2MasterDataRelationHead@5407626(VAR MasterDataRelation_PT@5407620 : Record 5407623;VAR XMasterDataRelation_PT@5407621 : Record 5407623);
+    VAR
+      MasterDataRelationHead_LT@5407622 : Record 5407625;
+    BEGIN
+      // wenn Company oder TableNo geändert: Delete + Insert aufrufen
+      IF ((MasterDataRelation_PT.Database <> XMasterDataRelation_PT.Database) OR
+          (MasterDataRelation_PT.Company <> XMasterDataRelation_PT.Company) OR
+          (MasterDataRelation_PT."Table No." <> XMasterDataRelation_PT."Table No.")) THEN BEGIN
+        Insert2MasterDataRelationHead(MasterDataRelation_PT);
+      END
+    END;
+
+    PROCEDURE DeleteNoRebuild@540762();
+    VAR
+      MasterDataRelationHead_LT@5407622 : Record 5407625;
+      ExecuteChanges_L@5407621 : Boolean;
+    BEGIN
+      // Löschen ohne Triggerrebuild
+      MasterDataToolkit_GC.CheckCreateTrigger(FALSE,FALSE);
+      MasterDataToolkit_GC.SwitchSQLTriggerOff();
+      IF FINDSET(TRUE,TRUE) THEN BEGIN
+        REPEAT
+          DeleteFittingSubstitutions(Rec);
+          DeleteFittingFilters(Rec);
+          DELETE;
+        UNTIL NEXT = 0;
+      END;
+      MasterDataToolkit_GC.CheckCreateTrigger(TRUE,FALSE);
+      MasterDataToolkit_GC.SwitchSQLTriggerOn();
+    END;
+
+    BEGIN
+    {
+      WIP SM ,Schulze Sven 2007
+      BEDAV RK 13.04.2012 : Renameverbot
+      BEDAV RK 15.06.2012 : Bugfix: Code entfernt
+      BEDAV RK 11.07.2012 : add function DeleteNoRebuild
+      BEDAV RK 18.07.2012 : Funktion Delete2MasterDataRelationHead entfernt
+      BEDAV RK 20.09.2012 : Codesyle verbessert
+      BEDAV RK 12.12.2012 : Dezentrale Felder hinzugefügt
+      BEDAV RK 08.01.2013 : DeleteNoRebuild-Konzept geändert
+      BEDAV RK 21.11.2013 : Negate Boolean hinzugefügt
+    }
+    END.
+  }
+}
+

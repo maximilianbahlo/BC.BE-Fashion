@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=23.08.19;
     Time=12:00:00;
     Version List=NAVW114.00;
   }
@@ -34,11 +34,11 @@
       MaxLineNo@1021 : Integer;
       MinLineNo@1022 : Integer;
       Filter@1001 : Text;
-      ExecutingTestsMsg@1003 : TextConst '@@@={Locked};DEU=Executing Tests...\;ENU=Executing Tests...\';
-      TestSuiteMsg@1004 : TextConst '@@@={Locked};DEU=Test Suite    #1###################\;ENU=Test Suite    #1###################\';
-      TestCodeunitMsg@1012 : TextConst '@@@={Locked};DEU=Test Codeunit #2################### @3@@@@@@@@@@@@@\;ENU=Test Codeunit #2################### @3@@@@@@@@@@@@@\';
-      TestFunctionMsg@1013 : TextConst '@@@={Locked};DEU=Test Function #4################### @5@@@@@@@@@@@@@\;ENU=Test Function #4################### @5@@@@@@@@@@@@@\';
-      NoOfResultsMsg@1005 : TextConst '@@@={Locked};DEU=No. of Results with:\;ENU=No. of Results with:\';
+      ExecutingTestsMsg@1003 : TextConst '@@@={Locked};ENU=Executing Tests...\';
+      TestSuiteMsg@1004 : TextConst '@@@={Locked};ENU=Test Suite    #1###################\';
+      TestCodeunitMsg@1012 : TextConst '@@@={Locked};ENU=Test Codeunit #2################### @3@@@@@@@@@@@@@\';
+      TestFunctionMsg@1013 : TextConst '@@@={Locked};ENU=Test Function #4################### @5@@@@@@@@@@@@@\';
+      NoOfResultsMsg@1005 : TextConst '@@@={Locked};ENU=No. of Results with:\';
       WindowUpdateDateTime@1007 : DateTime;
       WindowIsOpen@1006 : Boolean;
       WindowTestSuite@1014 : Code[10];
@@ -48,9 +48,9 @@
       WindowTestSuccess@1015 : Integer;
       WindowTestFailure@1016 : Integer;
       WindowTestSkip@1017 : Integer;
-      SuccessMsg@1018 : TextConst '@@@={Locked};DEU="    Success   #6######\";ENU="    Success   #6######\"';
-      FailureMsg@1019 : TextConst '@@@={Locked};DEU="    Failure   #7######\";ENU="    Failure   #7######\"';
-      SkipMsg@1020 : TextConst '@@@={Locked};DEU="    Skip      #8######\";ENU="    Skip      #8######\"';
+      SuccessMsg@1018 : TextConst '@@@={Locked};ENU="    Success   #6######\"';
+      FailureMsg@1019 : TextConst '@@@={Locked};ENU="    Failure   #7######\"';
+      SkipMsg@1020 : TextConst '@@@={Locked};ENU="    Skip      #8######\"';
       WindowNoOfTestCodeunitTotal@1011 : Integer;
       WindowNoOfFunctionTotal@1023 : Integer;
       WindowNoOfTestCodeunit@1025 : Integer;

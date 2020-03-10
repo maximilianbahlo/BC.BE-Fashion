@@ -1,0 +1,115 @@
+﻿OBJECT Page 5232621 Posted Price Management List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,PREV;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchte Preisverwaltung Übersicht;
+               ENU=Posted Price Management List];
+    SourceTable=Table5079256;
+    PageType=List;
+    CardPageID=Posted Price Management;
+    ActionList=ACTIONS
+    {
+      { 5079211 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079213 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Preisverwaltung;
+                                 ENU=Price Management] }
+      { 5079212 ;2   ;Action    ;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Entries];
+                      RunObject=Page 5232624;
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Document No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 5079210 ;2   ;Action    ;
+                      CaptionML=[DEU=Filalbenachrichtigungen;
+                                 ENU=Location Messages];
+                      RunObject=Page 5232628;
+                      RunPageLink=Document No.=FIELD(Source Document No.);
+                      Promoted=Yes;
+                      Image=ExportMessage;
+                      PromotedCategory=Process }
+      { 5079214 ;2   ;Action    ;
+                      CaptionML=[DEU=Druckauftrag errichten;
+                                 ENU=Create Printjob];
+                      Promoted=Yes;
+                      Image=PrintForm;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CreatePrintjob_LC@1117300001 : Codeunit 5079245;
+                                 Printjob_LT@1119402001 : Record 5079320;
+                                 PrintjobList_LP@1117300003 : Page 5079320;
+                               BEGIN
+                                 // Beterna PhK 16.03.18 #1099
+                                 CLEAR(CreatePrintjob_LC);
+                                 CreatePrintjob_LC.PrintjobFromPostedPriceManagement(Printjob_LT,Rec);
+                                 CurrPage.UPDATE;
+
+                                 COMMIT;
+                                 Printjob_LT.RESET;
+                                 Printjob_LT.SETRANGE("Document Type",Printjob_LT."Document Type"::"Price Management");
+                                 Printjob_LT.SETRANGE("Source Document No.","No.");
+                                 PrintjobList_LP.SETTABLEVIEW(Printjob_LT);
+                                 PrintjobList_LP.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079209;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079207;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Reduction Date" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Reduction Amount" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Inventory Sales Value" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV CZ Mai 2013 komplett überarbeitet
+      BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,360 @@
+﻿OBJECT Table 99501 Test Profile
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=11:39:57;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               AppBenchSetup.GET;
+               "Log Error Transactions Only" := AppBenchSetup."Log Error Transactions Only";
+               IF "No." = '' THEN BEGIN
+                 AppBenchSetup.TESTFIELD("Test Profile Nos.");
+                 NoSeriesMgt.InitSeries(AppBenchSetup."Test Profile Nos.",xRec."No. Series",0D,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=BEGIN
+               IF "No." = 'System' THEN
+                 ERROR(TEXT002);
+
+               IF NOT CONFIRM(TEXT000,FALSE,"No.") THEN
+                 ERROR('');
+
+               BenchCommLine.RESET;
+               BenchCommLine.SETRANGE("Table Name",1);
+               BenchCommLine.SETRANGE("No.","No.");
+               BenchCommLine.DELETEALL;
+
+               DeleteClientLogEntries;
+               DeleteErrorLogEntries;
+               DeleteTableInformation;
+             END;
+
+    LookupPageID=Page99502;
+    DrillDownPageID=Page99502;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  AppBenchSetup.GET;
+                                                                  NoSeriesMgt.TestManual(AppBenchSetup."Test Profile Nos.");
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=ENU=No. }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=ENU=Description }
+    { 3   ;   ;Status              ;Option        ;OnValidate=BEGIN
+                                                                IF Status = xRec.Status THEN
+                                                                  EXIT;
+
+                                                                IF NOT CONFIRM(TEXT001,FALSE,FIELDNAME(Status),Status) THEN
+                                                                  ERROR('');
+
+                                                                CASE Status OF
+                                                                  Status::Planning :
+                                                                    BEGIN
+                                                                      "First G/L Entry No." := 0;
+                                                                      "Last G/L Entry No." := 0;
+                                                                      "First Item Entry No." := 0;
+                                                                      "Last Item Entry No." := 0;
+                                                                    END;
+                                                                  Status::Running :
+                                                                    BEGIN
+                                                                      GetLastRegister;
+                                                                      "First G/L Entry No." := GLReg."To Entry No." + 1;
+                                                                      "Last G/L Entry No." := 999999999;
+                                                                      "First Item Entry No." := ItemReg."To Entry No." + 1;
+                                                                      "Last Item Entry No." := 999999999;
+                                                                    END;
+                                                                  Status::Completed :
+                                                                    BEGIN
+                                                                      GetLastRegister;
+                                                                      IF GLReg."To Entry No." < "First G/L Entry No." THEN BEGIN
+                                                                        "First G/L Entry No." := 0;
+                                                                        "Last G/L Entry No." := 0
+                                                                      END ELSE
+                                                                        "Last G/L Entry No." := GLReg."To Entry No.";
+                                                                      IF ItemReg."To Entry No." < "First Item Entry No." THEN BEGIN
+                                                                        "First Item Entry No." := 0;
+                                                                        "Last Item Entry No." := 0
+                                                                      END ELSE
+                                                                        "Last Item Entry No." := ItemReg."To Entry No.";
+                                                                      END;
+                                                                    END;
+                                                              END;
+
+                                                   CaptionML=ENU=Status;
+                                                   OptionCaptionML=ENU=Planning,Running,Completed;
+                                                   OptionString=Planning,Running,Completed }
+    { 4   ;   ;No. of Concurrent Loads;Integer    ;CaptionML=ENU=No. of Concurrent Loads }
+    { 5   ;   ;Elapsed Time (msec) ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Client Log Entry"."Elapsed Time (msec)" WHERE (Test Id=FIELD(No.)));
+                                                   CaptionML=ENU=Elapsed Time (msec);
+                                                   DecimalPlaces=0:0;
+                                                   Editable=No }
+    { 6   ;   ;Transaction Log Entries;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Transaction Log" WHERE (Test Profile No=FIELD(No.)));
+                                                   CaptionML=ENU=Transaction Log Entries;
+                                                   Editable=No }
+    { 7   ;   ;Transaction Error Log Entries;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Transaction Log" WHERE (Test Profile No=FIELD(No.),
+                                                                                              Transaction Status=CONST(Error)));
+                                                   CaptionML=ENU=Transaction Error Log Entries;
+                                                   Editable=No }
+    { 8   ;   ;Log Error Transactions Only;Boolean;CaptionML=ENU=Log Error Transactions Only }
+    { 9   ;   ;Duration (min)      ;Integer        }
+    { 10  ;   ;No. of Server CPUs  ;Integer       ;CaptionML=ENU=No of Server CPUs;
+                                                   MinValue=1;
+                                                   MaxValue=16;
+                                                   NotBlank=Yes }
+    { 11  ;   ;CPU Speed  (MHz)    ;Integer       ;CaptionML=ENU=CPU Speed  (MHz);
+                                                   MinValue=0 }
+    { 12  ;   ;CPU Type            ;Text30        ;CaptionML=ENU=CPU Type }
+    { 13  ;   ;Memory (MB)         ;Integer       ;CaptionML=ENU=Memory (MB);
+                                                   MinValue=64;
+                                                   NotBlank=Yes }
+    { 14  ;   ;Network Bandwidth (Mbit);Integer   ;CaptionML=ENU=Network Bandwidth (Mbit) }
+    { 15  ;   ;Server Platform     ;Text30        ;CaptionML=ENU=Server Platform }
+    { 20  ;   ;No of Database Files;Integer       ;CaptionML=ENU=No of Database Files;
+                                                   MinValue=1 }
+    { 21  ;   ;No of Database Disks;Integer       ;CaptionML=ENU=No of Database Disks;
+                                                   MinValue=1 }
+    { 22  ;   ;No of Log Files     ;Integer       ;CaptionML=ENU=No of Log Files }
+    { 23  ;   ;No of Log Disks     ;Integer       ;CaptionML=ENU=No of Log Disks }
+    { 24  ;   ;Initial Database size (MB);Decimal ;CaptionML=ENU=Initial Database size (MB);
+                                                   MinValue=0 }
+    { 25  ;   ;Final Database size (MB);Decimal   ;CaptionML=ENU=Final Database size (MB);
+                                                   MinValue=0 }
+    { 26  ;   ;Database Server     ;Option        ;CaptionML=ENU=Database Server;
+                                                   OptionCaptionML=ENU=" ,MS SQL Server,Navision Server";
+                                                   OptionString=[ ,MS SQL Server,Navision Server] }
+    { 27  ;   ;Server Description (DB);Text80     ;CaptionML=ENU=Server Description (DB) }
+    { 30  ;   ;First G/L Entry No. ;Integer       ;CaptionML=ENU=First G/L Entry No.;
+                                                   Editable=No }
+    { 31  ;   ;Last G/L Entry No.  ;Integer       ;CaptionML=ENU=Last G/L Entry No.;
+                                                   Editable=No }
+    { 32  ;   ;First Item Entry No.;Integer       ;CaptionML=ENU=First Item Entry No.;
+                                                   Editable=No }
+    { 33  ;   ;Last Item Entry No. ;Integer       ;CaptionML=ENU=Last Item Entry No.;
+                                                   Editable=No }
+    { 34  ;   ;Elapsed Time        ;Duration      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Client Log Entry"."Base Time" WHERE (Test Id=FIELD(No.))) }
+    { 40  ;   ;Table Information Available;Boolean;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Table Information Entries" WHERE (Test Profile No.=FIELD(No.)));
+                                                   Editable=No }
+    { 100 ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Benchmark Comment Line" WHERE (Table Name=CONST(Test Setup),
+                                                                                                     No.=FIELD(No.)));
+                                                   CaptionML=ENU=Comment }
+    { 101 ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=ENU=No. Series;
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      AppBenchSetup@1000 : Record 99500;
+      TestProfile@1001 : Record 99501;
+      BenchCommLine@1002 : Record 99508;
+      ClientLogEntry@1003 : Record 99510;
+      TransLogEntry@1004 : Record 99511;
+      GLReg@1005 : Record 45;
+      ItemReg@1006 : Record 46;
+      DBInfo@1017 : Record 99514;
+      TableInfo@1016 : Record 2000000028;
+      NoSeriesMgt@1007 : Codeunit 396;
+      TEXT000@1008 : TextConst 'ENU=Test Setup %1, Log Entries and Comments will be deleted. Do you want to continue?';
+      TEXT001@1009 : TextConst 'ENU=Do you want to change %1 to "%2"?';
+      TEXT002@1010 : TextConst 'ENU=The System Profile cannot be deleted!';
+      TEXT003@1012 : TextConst 'ENU=Do you want to update all Client Log Entries for profile %1?';
+      TEXT004@1011 : TextConst 'ENU=Client Log Entries for Test Profile %1 was successfully updated.';
+      Window@1013 : Dialog;
+      Counter@1014 : Integer;
+      TotalCount@1015 : Integer;
+      TEXT005@1018 : TextConst 'ENU=Table Information Entries for Test Profile %1 will be deleted. Do you want to continue?';
+
+    PROCEDURE AssistEdit@2(OldTestProfile@1000 : Record 99501) : Boolean;
+    BEGIN
+      WITH TestProfile DO BEGIN
+        TestProfile := Rec;
+        AppBenchSetup.GET;
+        AppBenchSetup.TESTFIELD("Test Profile Nos.");
+        IF NoSeriesMgt.SelectSeries(AppBenchSetup."Test Profile Nos.",OldTestProfile."No. Series","No. Series") THEN BEGIN
+          AppBenchSetup.GET;
+          AppBenchSetup.TESTFIELD("Test Profile Nos.");
+          NoSeriesMgt.SetSeries("No.");
+          Rec := TestProfile;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetLastRegister@9();
+    BEGIN
+      GLReg.FIND('+');
+      ItemReg.FIND('+');
+    END;
+
+    PROCEDURE DeleteClientLogEntries@1();
+    BEGIN
+      ClientLogEntry.RESET;
+      ClientLogEntry.LOCKTABLE;
+      ClientLogEntry.SETRANGE(ClientLogEntry."Test Id","No.");
+      ClientLogEntry.DELETEALL;
+    END;
+
+    PROCEDURE DeleteErrorLogEntries@3();
+    BEGIN
+      TransLogEntry.RESET;
+      TransLogEntry.LOCKTABLE;
+      TransLogEntry.SETCURRENTKEY("Test Profile No","Session Id");
+      TransLogEntry.SETRANGE(TransLogEntry."Test Profile No","No.");
+      TransLogEntry.DELETEALL;
+    END;
+
+    PROCEDURE DeleteTableInformation@7();
+    BEGIN
+      DBInfo.RESET;
+      DBInfo.LOCKTABLE;
+      DBInfo.SETRANGE(DBInfo."Test Profile No.","No.");
+      DBInfo.DELETEALL;
+    END;
+
+    PROCEDURE PostUpdateClientLogEntries@4();
+    VAR
+      StartBaseTime@1000 : Time;
+      NewBaseTime@1001 : Time;
+    BEGIN
+      TESTFIELD("No. of Concurrent Loads");
+      IF NOT CONFIRM(TEXT003,FALSE,"No.") THEN
+        EXIT;
+
+      //Calculate Base time
+      FindFirstEntry(StartBaseTime);
+
+
+      ClientLogEntry.RESET;
+      ClientLogEntry.LOCKTABLE;
+      ClientLogEntry.SETCURRENTKEY("Test Id");
+      ClientLogEntry.SETRANGE(ClientLogEntry."Test Id","No.");
+      Window.OPEN('Updating Client Log Entries\'+
+                  'Process        @1@@@@@@@@@@@@');
+
+      ClientLogEntry.FIND('-');
+      Counter := 0;
+      TotalCount := ClientLogEntry.COUNT;
+
+      REPEAT
+        Counter := Counter + 1;
+        Window.UPDATE(1,ROUND(Counter*10000/TotalCount,1));
+        EVALUATE(ClientLogEntry."Base Time",FORMAT(000000T + ROUND(ClientLogEntry."Start Time" - StartBaseTime,1000)));
+        ClientLogEntry."Base End Time" := ClientLogEntry."Base Time" + ClientLogEntry."Elapsed Time (msec)";
+        ClientLogEntry."No. of Concurrent Sessions" := "No. of Concurrent Loads";
+        ClientLogEntry."Server Platform" := "Server Platform";
+        ClientLogEntry."Database Server" := FORMAT("Database Server");
+        ClientLogEntry.MODIFY;
+      UNTIL ClientLogEntry.NEXT = 0;
+
+      Window.CLOSE;
+      MESSAGE(TEXT004,"No.");
+    END;
+
+    PROCEDURE GetDatabaseInformationMgt@5(action@1000 : 'GetPreData,GetPostData,DeleteDbInfo');
+    BEGIN
+      TableInfo.RESET;
+      DBInfo.RESET;
+
+      TotalCount := 0;
+      Counter := 0;
+
+      CASE action OF
+        action::GetPreData : BEGIN
+          Window.OPEN('Table information update\'+
+                      'Process @1@@@@@@@@@@@@@@@');
+
+          DBInfo.SETRANGE(DBInfo."Test Profile No.", "No.");
+          DBInfo.DELETEALL;
+          DBInfo.RESET;
+          TableInfo.SETRANGE(TableInfo."Company Name",COMPANYNAME);
+          TotalCount := TableInfo.COUNT;
+          TableInfo.FIND('-');
+          REPEAT
+            Counter := Counter + 1;
+            Window.UPDATE(1,ROUND(Counter*10000/TotalCount,1));
+            DBInfo.INIT;
+            DBInfo."Test Profile No." := "No.";
+            DBInfo."Table No." := TableInfo."Table No.";
+            DBInfo."No. of Records (pre-test)" := TableInfo."No. of Records";
+            DBInfo.INSERT;
+          UNTIL TableInfo.NEXT = 0;
+          Window.CLOSE;
+        END;
+
+        action::GetPostData : BEGIN
+          Window.OPEN('Table information update\'+
+                      'Process @1@@@@@@@@@@@@@@@');
+
+          DBInfo.SETRANGE(DBInfo."Test Profile No.","No.");
+          TotalCount := DBInfo.COUNT;
+          DBInfo.FIND('-');
+          REPEAT
+            Counter := Counter + 1;
+            Window.UPDATE(1,ROUND(Counter*10000/TotalCount,1));
+            IF TableInfo.GET(COMPANYNAME, DBInfo."Table No.") THEN BEGIN
+              DBInfo."No. of Records (post-test)" := TableInfo."No. of Records";
+              IF DBInfo."No. of Records (post-test)" > DBInfo."No. of Records (pre-test)" THEN
+                DBInfo.Changed := TRUE;
+                DBInfo.MODIFY;
+            END;
+          UNTIL DBInfo.NEXT = 0;
+          Window.CLOSE;
+        END;
+
+        action::DeleteDbInfo : BEGIN
+          IF CONFIRM(TEXT005,FALSE,"No.") THEN
+            DeleteTableInformation;
+        END;
+      END;
+    END;
+
+    PROCEDURE FindFirstEntry@6(VAR StartBaseTime@1003 : Time);
+    VAR
+      ClientLog@1000 : Record 99510;
+      BaseTime@1002 : Time;
+    BEGIN
+      ClientLog.RESET;
+      ClientLog.SETCURRENTKEY("Test Id");
+      ClientLog.SETRANGE("Test Id","No.");
+      IF NOT ClientLog.FIND('-') THEN
+        EXIT;
+      StartBaseTime := ClientLog."Start Time";
+      REPEAT
+        BaseTime := ClientLog."Start Time";
+        IF BaseTime < StartBaseTime THEN
+          StartBaseTime := BaseTime;
+      UNTIL ClientLog.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 101 No. Series
+    }
+    END.
+  }
+}
+

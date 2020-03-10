@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
-    Time=12:00:00;
-    Version List=NAVW114.03;
+    Date=07.08.19;
+    Time=15:47:54;
+    Version List=NAVW114.03,FN9.01;
   }
   PROPERTIES
   {
@@ -74,6 +74,9 @@
 
     [External]
     PROCEDURE FindItemJnlLinePrice@3(VAR ItemJnlLine@1000 : Record 83;CalledByFieldNo@1001 : Integer);
+    VAR
+      Vendor_LT@5079201 : Record 23;
+      Currency_L@5079200 : Code[10];
     BEGIN
       WITH ItemJnlLine DO BEGIN
         TESTFIELD("Qty. per Unit of Measure");
@@ -84,9 +87,16 @@
         Item.GET("Item No.");
         PriceInSKU := SKU.GET("Location Code","Item No.","Variant Code");
 
+        //BEDAV SF 27.07.16...
+        Currency_L := '';
+        IF Vendor_LT.GET(Item."Vendor No.") THEN
+          Currency_L := Vendor_LT."Currency Code";
+        //...BEDAV SF 27.07.16
+        // Fashion Item."Vendor No." statt ''
+        // BEDAV SF 27.07.16 Currency_L statt ''
         FindPurchPrice(
-          TempPurchPrice,'',"Item No.","Variant Code",
-          "Unit of Measure Code",'',"Posting Date",FALSE);
+          TempPurchPrice,Item."Vendor No.","Item No.","Variant Code",
+          "Unit of Measure Code",Currency_L,"Posting Date",FALSE);
 
         OnFindItemJnlLinePriceOnBeforeCalcBestDirectUnitCost(ItemJnlLine,TempPurchPrice);
         CalcBestDirectUnitCost(TempPurchPrice);
@@ -298,7 +308,7 @@
       PurchLineDisc := BestPurchLineDisc;
     END;
 
-    LOCAL PROCEDURE FindPurchPrice@16(VAR ToPurchPrice@1000 : Record 7012;VendorNo@1008 : Code[20];ItemNo@1007 : Code[20];VariantCode@1006 : Code[10];UOM@1005 : Code[10];CurrencyCode@1004 : Code[10];StartingDate@1003 : Date;ShowAll@1002 : Boolean);
+    PROCEDURE FindPurchPrice@16(VAR ToPurchPrice@1000 : Record 7012;VendorNo@1008 : Code[20];ItemNo@1007 : Code[20];VariantCode@1006 : Code[10];UOM@1005 : Code[10];CurrencyCode@1004 : Code[10];StartingDate@1003 : Date;ShowAll@1002 : Boolean);
     VAR
       FromPurchPrice@1001 : Record 7012;
     BEGIN
@@ -837,6 +847,14 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV SF 20.03.15 FindItemJnlLinePrice Kreditor übergeben
+      BEDAV USC 24.07.2015 in Fkt. GetPurchPrice_FN Ergänzung vorgenommen (Fehler ID 447)
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV CLI 23.11.15 Fkt. FindPurchPrice -> Property Local auf "No" gesetzt
+      BEDAV SF 27.07.16 #732 Preis Buchblattzeile Fremdwährung beachten
+    }
     END.
   }
 }

@@ -1,0 +1,117 @@
+﻿OBJECT Page 5232684 In-Season Loc. Cont. Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,TRACK;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=In-Season Controlling Filialen;
+               ENU=In-Season Controlling Branches];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407607;
+    SourceTableView=SORTING(Branch Sales Rate,Location Code)
+                    ORDER(Descending);
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 67800;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 67801;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 67822;2  ;Field     ;
+                SourceExpr="Location Name" }
+
+    { 67815;2  ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 67802;2  ;Field     ;
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 67803;2  ;Field     ;
+                SourceExpr="Colour Code";
+                Visible=FALSE }
+
+    { 67804;2  ;Field     ;
+                SourceExpr="Size Run Code";
+                Visible=FALSE }
+
+    { 67805;2  ;Field     ;
+                SourceExpr=Brand;
+                Visible=FALSE }
+
+    { 67806;2  ;Field     ;
+                SourceExpr=Description;
+                Visible=FALSE }
+
+    { 67807;2  ;Field     ;
+                SourceExpr="From Date";
+                Visible=FALSE }
+
+    { 67808;2  ;Field     ;
+                SourceExpr="To Date" }
+
+    { 67810;2  ;Field     ;
+                SourceExpr="Colour Text";
+                Visible=FALSE }
+
+    { 67814;2  ;Field     ;
+                SourceExpr="Branch Sales Rate" }
+
+    { 67816;2  ;Field     ;
+                SourceExpr="Branch Stock Turnover" }
+
+    { 67820;2  ;Field     ;
+                SourceExpr="Branch Sales Quantity" }
+
+    { 67812;2  ;Field     ;
+                SourceExpr="Branch Ending Inventory" }
+
+    { 67813;2  ;Field     ;
+                SourceExpr="Total Sales Rate";
+                Visible=FALSE }
+
+    { 67811;2  ;Field     ;
+                SourceExpr="Total Stock Turnover";
+                Visible=FALSE }
+
+    { 67821;2  ;Field     ;
+                SourceExpr="Total Sales Quantity";
+                Visible=FALSE }
+
+    { 67809;2  ;Field     ;
+                SourceExpr="Total Ending Inventory";
+                Visible=FALSE }
+
+    { 67817;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 67818;1  ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 67819;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna BB GVO 15.11.17 - Feld "Location Name" hinzugefügt
+    }
+    END.
+  }
+}
+

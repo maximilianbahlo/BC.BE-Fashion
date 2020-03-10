@@ -1,0 +1,67 @@
+﻿OBJECT Page 5232690 Type of Send Doucments
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Art der Dokumentenzustellung;
+               ENU=Type of Send Doucments];
+    SourceTable=Table5079430;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Type }
+
+    { 5079204;2;Field     ;
+                SourceExpr="In Package" }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Letter }
+
+    { 5079206;2;Field     ;
+                SourceExpr="E-Mail" }
+
+    { 5079210;2;Field     ;
+                SourceExpr=EDI }
+
+    { 5079209;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079208;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079207;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

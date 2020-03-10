@@ -1,0 +1,337 @@
+﻿OBJECT Page 5232549 SalesOrdersToShipStatiDetails
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aufträge zu Liefern Statistik Detail;
+               ENU=SalesOrdersToShipStatiDetail];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079414;
+    PageType=Worksheet;
+    OnOpenPage=VAR
+                 SalesHeader_LT@1117300000 : Record 36;
+               BEGIN
+                 IF SOToShipStatDet_GTTmp.FINDFIRST THEN BEGIN
+                   REPEAT
+                     OrderQty_G := OrderQty_G + SOToShipStatDet_GTTmp."Order Quantity Total";
+                     NotAllocatedOrderQty_G := NotAllocatedOrderQty_G + SOToShipStatDet_GTTmp."Order Quantity not allocated";
+                     QtyInWhsShipToPack_G := QtyInWhsShipToPack_G + SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. To Pack";
+                   UNTIL SOToShipStatDet_GTTmp.NEXT = 0;
+
+                   SalesHeader_LT.GET(SOToShipStatDet_GTTmp."Document Type",SOToShipStatDet_GTTmp."Document No.");
+                   OrderNo_G := SalesHeader_LT."No.";
+                   SellTo_G := SalesHeader_LT."Sell-to Customer No.";
+                   SellToName_G := SalesHeader_LT."Sell-to Customer Name";
+                 END;
+               END;
+
+    OnFindRecord=VAR
+                   Found_L@1117300000 : Boolean;
+                 BEGIN
+                   SOToShipStatDet_GTTmp.COPY(Rec);
+                   Found_L := SOToShipStatDet_GTTmp.FIND(Which);
+                   Rec := SOToShipStatDet_GTTmp;
+                   EXIT(Found_L);
+                 END;
+
+    OnNextRecord=VAR
+                   ResultSteps_L@1117300000 : Integer;
+                 BEGIN
+                   SOToShipStatDet_GTTmp.COPY(Rec);
+                   ResultSteps_L := SOToShipStatDet_GTTmp.NEXT(Steps);
+                   Rec := SOToShipStatDet_GTTmp;
+                   EXIT(ResultSteps_L);
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300044;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300046;2 ;Action    ;
+                      CaptionML=[DEU=Bestandsanzeige Matrix;
+                                 ENU=Inventory Matri&x];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ItemTrackingLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 InventoryMatrix_LP@1119402000 : Page 5079316;
+                               BEGIN
+                                 CLEAR(InventoryMatrix_LP);
+                                 InventoryMatrix_LP.SetItemNoFilter("Item No.");
+                                 InventoryMatrix_LP.SetColourFilter(Colour);
+                                 InventoryMatrix_LP.SetSizeRunFilter("Size Run");
+                                 InventoryMatrix_LP.RUNMODAL;
+                               END;
+                                }
+      { 1117300047;2 ;Action    ;
+                      CaptionML=[DEU=Verfügbarkeit;
+                                 ENU=&Availability];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ItemAvailabilityMatrix_LP@1119402000 : Page 5232545;
+                               BEGIN
+                                 CLEAR(ItemAvailabilityMatrix_LP);
+                                 ItemAvailabilityMatrix_LP.SetItemNoFilter("Item No.");
+                                 ItemAvailabilityMatrix_LP.SetColourFilter(Colour);
+                                 ItemAvailabilityMatrix_LP.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 50000;1  ;Group     ;
+                GroupType=Group }
+
+    { 1117300038;2;Field  ;
+                CaptionML=[DEU=Auftragsnr.;
+                           ENU=Order No.];
+                SourceExpr=OrderNo_G;
+                Editable=FALSE }
+
+    { 1117300040;2;Field  ;
+                CaptionML=[DEU=Verk. an. Debitornr.;
+                           ENU=Sell-to Customer No.];
+                SourceExpr=SellTo_G;
+                Editable=FALSE }
+
+    { 1117300042;2;Field  ;
+                CaptionML=[DEU=Verk. an. Name;
+                           ENU=Sell-to Customer Name];
+                SourceExpr=SellToName_G;
+                Editable=FALSE }
+
+    { 1117300000;1;Group  ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300026;2;Field  ;
+                Lookup=No;
+                DrillDown=No;
+                SourceExpr="Item Description" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Size Run";
+                Visible=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Size }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300024;2;Field  ;
+                Lookup=No;
+                DrillDown=No;
+                SourceExpr="Colour Description" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Shipment Date" }
+
+    { 1117300011;2;Field  ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Order Quantity Total" }
+
+    { 1117300036;2;Field  ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Order Quantity Outstanding" }
+
+    { 1117300019;2;Field  ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Order Quantity not allocated" }
+
+    { 1117300013;2;Field  ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Quantity in Whs.Shipm." }
+
+    { 1117300015;2;Field  ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Quantity in Whs.Shipm. Packed" }
+
+    { 1117300017;2;Field  ;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr="Quantity in Whs.Shipm. To Pack" }
+
+    { 50001;1  ;Group     ;
+                GroupType=Group }
+
+    { 1117300028;2;Field  ;
+                CaptionML=[DEU=Auftragsmenge Total;
+                           ENU=Order Qty.];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=OrderQty_G;
+                Editable=FALSE }
+
+    { 1117300030;2;Field  ;
+                CaptionML=[DEU=Nicht zugeteilte Auftragsmenge;
+                           ENU=Not allocated Qty.];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=NotAllocatedOrderQty_G;
+                Editable=FALSE }
+
+    { 1117300032;2;Field  ;
+                CaptionML=[DEU=Menge zu packen im Warenausgang;
+                           ENU=Qty. to pack in Whs. Shipment];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QtyInWhsShipToPack_G;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1908000107;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 1908000207;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      SOToShipStatDet_GTTmp@1117300003 : TEMPORARY Record 5079414;
+      i@1117300001 : Integer;
+      OrderQty_G@1117300004 : Decimal;
+      NotAllocatedOrderQty_G@1117300005 : Decimal;
+      QtyInWhsShipToPack_G@1117300006 : Decimal;
+      OrderNo_G@1117300008 : Code[20];
+      SellTo_G@1117300009 : Code[20];
+      SellToName_G@1117300010 : Text[30];
+      CallFromItemStatitsic_G@1117300011 : Boolean;
+      ItemFilter_G@1117300012 : Code[10];
+      ColourFilter_G@1117300013 : Code[35];
+
+    PROCEDURE CreateLines@1117300001(VAR SOToShipStat_PT@1117300000 : Record 5079413);
+    VAR
+      SalesLine_LT@1117300001 : Record 37;
+      WhsShipLine_LT@1117300002 : Record 7321;
+      PackageLine_LT@1119402000 : Record 5079416;
+    BEGIN
+      SalesLine_LT.RESET;
+
+      IF NOT CallFromItemStatitsic_G THEN BEGIN
+        SalesLine_LT.SETRANGE("Document Type",SOToShipStat_PT."Document Type");
+        SalesLine_LT.SETRANGE("Document No.",SOToShipStat_PT."Document No.");
+        SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+        SalesLine_LT.SETFILTER(Quantity,'<>%1',0);
+        SalesLine_LT.SETFILTER("No.",'<>%1','');
+      END ELSE BEGIN
+        SalesLine_LT.SETFILTER("Document Type",SOToShipStat_PT.GETFILTER("Document Type"));
+        SalesLine_LT.SETFILTER("Document No.",SOToShipStat_PT.GETFILTER("Document No."));
+        SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+        SalesLine_LT.SETRANGE("No.",ItemFilter_G);
+        SalesLine_LT.SETRANGE(Colour,ColourFilter_G);
+      END;
+      IF SalesLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          IF NOT SOToShipStatDet_GTTmp.GET(SalesLine_LT."Document Type",
+                                           SalesLine_LT."Document No.",
+                                           SalesLine_LT."No.",
+                                           SalesLine_LT."Size Run",
+                                           SalesLine_LT.Size,
+                                           SalesLine_LT.Colour,
+                                           SalesLine_LT."Shipment Date")
+          THEN BEGIN
+            SOToShipStatDet_GTTmp.INIT;
+            SOToShipStatDet_GTTmp."Document Type" := SalesLine_LT."Document Type";
+            SOToShipStatDet_GTTmp."Document No." := SalesLine_LT."Document No.";
+            SOToShipStatDet_GTTmp."Item No." := SalesLine_LT."No.";
+            SOToShipStatDet_GTTmp."Size Run" := SalesLine_LT."Size Run";
+            SOToShipStatDet_GTTmp.Size := SalesLine_LT.Size;
+            SOToShipStatDet_GTTmp.Colour := SalesLine_LT.Colour;
+            SOToShipStatDet_GTTmp."Shipment Date" := SalesLine_LT."Shipment Date";
+            SOToShipStatDet_GTTmp.INSERT;
+          END;
+
+          SOToShipStatDet_GTTmp."Order Quantity Total" := SOToShipStatDet_GTTmp."Order Quantity Total" + SalesLine_LT.Quantity;
+          SOToShipStatDet_GTTmp."Order Quantity Outstanding" := SOToShipStatDet_GTTmp."Order Quantity Outstanding" +
+                                                                SalesLine_LT."Outstanding Quantity";
+
+          WhsShipLine_LT.RESET;
+          WhsShipLine_LT.SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
+          WhsShipLine_LT.SETRANGE("Source Type",37);
+          WhsShipLine_LT.SETRANGE("Source Subtype",1);
+          WhsShipLine_LT.SETRANGE("Source No.",SalesLine_LT."Document No.");
+          WhsShipLine_LT.SETRANGE("Source Line No.",SalesLine_LT."Line No.");
+          WhsShipLine_LT.CALCSUMS("Qty. Outstanding");
+
+          SOToShipStatDet_GTTmp."Quantity in Whs.Shipm." := SOToShipStatDet_GTTmp."Quantity in Whs.Shipm." +
+                                                            WhsShipLine_LT."Qty. Outstanding";
+
+          PackageLine_LT.RESET;
+          PackageLine_LT.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
+          PackageLine_LT.SETRANGE("Source Type",37);
+          PackageLine_LT.SETRANGE("Source Subtype",1);
+          PackageLine_LT.SETRANGE("Source No.",SalesLine_LT."Document No.");
+          PackageLine_LT.SETRANGE("Source Line No.",SalesLine_LT."Line No.");
+          PackageLine_LT.CALCSUMS(Quantity);
+          SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. Packed" := SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. Packed" +
+                                                                    PackageLine_LT.Quantity;
+          SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. To Pack" := SOToShipStatDet_GTTmp."Quantity in Whs.Shipm." -
+                                                                    SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. Packed";
+
+          SOToShipStatDet_GTTmp."Order Quantity not allocated" := SOToShipStatDet_GTTmp."Order Quantity Outstanding" -
+                                                                SOToShipStatDet_GTTmp."Quantity in Whs.Shipm.";
+          SOToShipStatDet_GTTmp.MODIFY;
+        UNTIL SalesLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CallFromItemStatistic@1117300000(ItemFilter_P@1117300000 : Code[10];ColourFilter_P@1117300001 : Code[35]);
+    BEGIN
+      CallFromItemStatitsic_G := TRUE;
+      ItemFilter_G := ItemFilter_P;
+      ColourFilter_G := ColourFilter_P;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

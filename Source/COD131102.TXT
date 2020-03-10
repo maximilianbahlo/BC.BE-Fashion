@@ -1,0 +1,873 @@
+﻿OBJECT Codeunit 131102 Library - Application Area
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [External]
+    PROCEDURE EnableFoundationSetup@11();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableFoundationSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableFoundationSetupForCurrentCompany@8();
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+      ApplicationAreaMgmtFacade@1000 : Codeunit 9179;
+    BEGIN
+      CreateFoundationSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableFoundationSetupForCurrentProfile@7();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateFoundationSetupForCurrentProfile(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableFoundationSetupForCurrentUser@1();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateFoundationSetupForCurrentUser(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE CreateFoundationSetupForCurrentCompany@2(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateFoundationSetupForCurrentProfile@3(VAR ApplicationAreaSetup@1000 : Record 9178);
+    VAR
+      ConfPersonalizationMgt@1001 : Codeunit 9170;
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Profile ID",ConfPersonalizationMgt.GetCurrentProfileIDNoError);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateFoundationSetupForCurrentUser@4(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup."User ID" := USERID;
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE EnablAdvancedSetupForCurrentCompany@82();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateAdvancedSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableBasicSetup@10();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableBasicSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableBasicSetupForCurrentCompany@14();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateBasicSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableCommentsSetupForCurrentCompany@194();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateCommentsSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableEssentialSetup@89();
+    VAR
+      DummyExperienceTierSetup@1000 : Record 9176;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      DisableApplicationAreaSetup;
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(DummyExperienceTierSetup.FIELDCAPTION(Essential));
+    END;
+
+    [External]
+    PROCEDURE EnablePremiumSetup@92();
+    VAR
+      DummyExperienceTierSetup@1000 : Record 9176;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      DisableApplicationAreaSetup;
+      ApplicationAreaMgmtFacade.SaveExperienceTierCurrentCompany(DummyExperienceTierSetup.FIELDCAPTION(Premium));
+    END;
+
+    [External]
+    PROCEDURE EnableJobsSetup@12();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableJobsSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableJobsAndSuiteSetup@93();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableJobsAndSuiteSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableLocationsSetup@25();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableLocationsSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableItemChargeSetup@32();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableItemChargeSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableSalesAnalysisSetup@75();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableSalesAnalysisSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnablePurchaseAnalysisSetup@76();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnablePurchaseAnalysisSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableInventoryAnalysisSetup@69();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableInventoryAnalysisSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableCostAccountingSetup@54();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableCostAccountingSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableSalesBudgetSetup@58();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableSalesBudgetSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnablePurchaseBudgetSetup@60();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnablePurchaseBudgetSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableItemBudgetSetup@61();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableItemBudgetSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableInvoicingSetup@29();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableInvoicingSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableJobsSetupForCurrentCompany@15();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateJobsSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableJobsAndSuiteSetupForCurrentCompany@91();
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+      ApplicationAreaMgmtFacade@1000 : Codeunit 9179;
+    BEGIN
+      CreateJobsAndSuiteSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableFixedAssetsSetup@17();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableFixedAssetsSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableFixedAssetsSetupForCurrentCompany@16();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateFixedAssetsSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableLocationsSetupForCurrentCompany@26();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateLocationsSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableItemChargeSetupForCurrentCompany@33();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateItemChargeSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableSalesAnalysisSetupForCurrentCompany@74();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateSalesAnalysisSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnablePurchaseAnalysisSetupForCurrentCompany@73();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreatePurchaseAnalysisSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableInventoryAnalysisSetupForCurrentCompany@72();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateInventoryAnalysisSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableCostAccountingSetupForCurrentCompany@55();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateCostAccountingSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableSalesBudgetSetupForCurrentCompany@65();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateSalesBudgetSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnablePurchaseBudgetSetupForCurrentCompany@64();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreatePurchaseBudgetSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableItemBudgetSetupForCurrentCompany@63();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateItemBudgetSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableReservationSetupForCurrentCompany@81();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateReservationSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableReservationSetup@78();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableReservationSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableBasicHRSetup@24();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableBasicHRSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableBasicHRSetupForCurrentCompany@23();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateBasicHRSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableAssemblySetup@36();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableAssemblySetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableAssemblySetupForCurrentCompany@37();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateAssemblySetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableSalesReturnOrderSetup@46();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableSalesReturnOrderSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableSalesReturnOrderSetupForCurrentCompany@45();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateSalesReturnOrderSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnablePurchaseReturnOrderSetup@48();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnablePurchaseReturnOrderSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnablePurchaseReturnOrderSetupForCurrentCompany@47();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreatePurchaseReturnOrderSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableReturnOrderSetup@50();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableReturnOrderSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableReturnOrderSetupForCurrentCompany@49();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateReturnOrderSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableInvoicingSetupForCurrentCompany@31();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateInvoicingSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnablePrepaymentsSetup@53();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnablePrepaymentsSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnablePrepaymentsSetupForCurrentCompany@51();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreatePrepaymentsSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    PROCEDURE EnableServiceManagementSetup@90();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableServiceManagementSetupForCurrentCompany;
+    END;
+
+    PROCEDURE EnableServiceManagementSetupForCurrentCompany@95();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateServiceManagementSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE EnableItemTrackingSetup@87();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableItemTrackingSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableItemTrackingSetupForCurrentCompany@86();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateItemTrackingSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE CreateAdvancedSetupForCurrentCompany@83(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Advanced,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateBasicSetupForCurrentCompany@13(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Basic,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateCommentsSetupForCurrentCompany@195(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Comments,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateJobsSetupForCurrentCompany@18(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Jobs,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateJobsAndSuiteSetupForCurrentCompany@88(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Jobs,TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateFixedAssetsSetupForCurrentCompany@22(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Fixed Assets",TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateLocationsSetupForCurrentCompany@27(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Location,TRUE);
+      ApplicationAreaSetup.VALIDATE(Basic,TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemChargeSetupForCurrentCompany@34(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Item Charges",TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesAnalysisSetupForCurrentCompany@62(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Sales Analysis",TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreatePurchaseAnalysisSetupForCurrentCompany@70(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Purchase Analysis",TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateInventoryAnalysisSetupForCurrentCompany@71(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Inventory Analysis",TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateCostAccountingSetupForCurrentCompany@56(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Cost Accounting",TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesBudgetSetupForCurrentCompany@66(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Sales Budget",TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreatePurchaseBudgetSetupForCurrentCompany@68(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Purchase Budget",TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemBudgetSetupForCurrentCompany@67(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Item Budget",TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateBasicHRSetupForCurrentCompany@28(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(BasicHR,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateInvoicingSetupForCurrentCompany@30(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Invoicing,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateAssemblySetupForCurrentCompany@35(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Assembly,TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesReturnOrderSetupForCurrentCompany@39(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Sales Return Order",TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreatePurchaseReturnOrderSetupForCurrentCompany@52(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Purch Return Order",TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateReturnOrderSetupForCurrentCompany@43(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Sales Return Order",TRUE);
+      ApplicationAreaSetup.VALIDATE("Purch Return Order",TRUE);
+      ApplicationAreaSetup.VALIDATE("Item Charges",TRUE);
+      ApplicationAreaSetup.VALIDATE("Fixed Assets",TRUE);
+      ApplicationAreaSetup.VALIDATE(Jobs,TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreatePrepaymentsSetupForCurrentCompany@57(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Prepayments,TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateServiceManagementSetupForCurrentCompany@80(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Service,TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateReservationSetupForCurrentCompany@79(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE(Reservation,TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateItemTrackingSetupForCurrentCompany@84(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Item Tracking",TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE EnableRelationshipMgtSetup@19();
+    BEGIN
+      DisableApplicationAreaSetup;
+      EnableRelationshipMgtSetupForCurrentCompany;
+    END;
+
+    [External]
+    PROCEDURE EnableRelationshipMgtSetupForCurrentCompany@20();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      CreateRelationshipMgtSetupForCurrentCompany(ApplicationAreaSetup);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE CreateRelationshipMgtSetupForCurrentCompany@21(VAR ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.VALIDATE("Company Name",COMPANYNAME);
+      ApplicationAreaSetup.VALIDATE("Relationship Mgmt",TRUE);
+      ApplicationAreaSetup.VALIDATE(Basic,TRUE);
+      ApplicationAreaSetup.VALIDATE(Suite,TRUE);
+      ApplicationAreaSetup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE FoundationSetupExists@5() : Boolean;
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      ApplicationAreaSetup.SETRANGE(Suite,TRUE);
+      EXIT(NOT ApplicationAreaSetup.ISEMPTY);
+    END;
+
+    [External]
+    PROCEDURE DisableApplicationAreaSetup@9();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ApplicationAreaMgmtFacade@1001 : Codeunit 9179;
+    BEGIN
+      ApplicationAreaSetup.DELETEALL(TRUE);
+      ApplicationAreaMgmtFacade.SetupApplicationArea;
+    END;
+
+    [External]
+    PROCEDURE DeleteExistingFoundationSetup@6();
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+    BEGIN
+      ApplicationAreaSetup.SETRANGE(Suite,TRUE);
+      ApplicationAreaSetup.DELETEALL(TRUE);
+    END;
+
+    [External]
+    PROCEDURE VerifyApplicationAreaBasicExperience@38(ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.TESTFIELD(Invoicing,FALSE);
+      VerifyApplicationAreaBasicGroup(ApplicationAreaSetup,TRUE);
+      VerifyApplicationAreaEssentialGroup(ApplicationAreaSetup,FALSE);
+      VerifyApplicationAreaPremiumGroup(ApplicationAreaSetup,FALSE);
+      VerifyApplicationAreaAdvancedGroup(ApplicationAreaSetup,FALSE);
+    END;
+
+    [External]
+    PROCEDURE VerifyApplicationAreaFullExperience@40(ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.TESTFIELD(Invoicing,FALSE);
+      VerifyApplicationAreaBasicGroup(ApplicationAreaSetup,TRUE);
+      VerifyApplicationAreaEssentialGroup(ApplicationAreaSetup,TRUE);
+      VerifyApplicationAreaPremiumGroup(ApplicationAreaSetup,FALSE);
+      VerifyApplicationAreaAdvancedGroup(ApplicationAreaSetup,FALSE);
+    END;
+
+    PROCEDURE VerifyApplicationAreaPremiumExperience@85(ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.TESTFIELD(Invoicing,FALSE);
+      VerifyApplicationAreaBasicGroup(ApplicationAreaSetup,TRUE);
+      VerifyApplicationAreaEssentialGroup(ApplicationAreaSetup,TRUE);
+      VerifyApplicationAreaPremiumGroup(ApplicationAreaSetup,TRUE);
+      VerifyApplicationAreaAdvancedGroup(ApplicationAreaSetup,FALSE);
+    END;
+
+    [External]
+    PROCEDURE VerifyApplicationAreaEssentialExperience@59(ApplicationAreaSetup@1000 : Record 9178);
+    BEGIN
+      ApplicationAreaSetup.TESTFIELD(Invoicing,FALSE);
+      VerifyApplicationAreaBasicGroup(ApplicationAreaSetup,TRUE);
+      VerifyApplicationAreaEssentialGroup(ApplicationAreaSetup,TRUE);
+      VerifyApplicationAreaPremiumGroup(ApplicationAreaSetup,FALSE);
+      VerifyApplicationAreaAdvancedGroup(ApplicationAreaSetup,FALSE);
+    END;
+
+    LOCAL PROCEDURE VerifyApplicationAreaBasicGroup@42(ApplicationAreaSetup@1000 : Record 9178;Value@1001 : Boolean);
+    BEGIN
+      ApplicationAreaSetup.TESTFIELD(Basic,Value);
+      ApplicationAreaSetup.TESTFIELD("Relationship Mgmt",Value);
+      ApplicationAreaSetup.TESTFIELD("Record Links",Value);
+      ApplicationAreaSetup.TESTFIELD(Notes,Value);
+    END;
+
+    LOCAL PROCEDURE VerifyApplicationAreaEssentialGroup@41(ApplicationAreaSetup@1000 : Record 9178;Value@1001 : Boolean);
+    BEGIN
+      ApplicationAreaSetup.TESTFIELD(Suite,Value);
+      ApplicationAreaSetup.TESTFIELD(Jobs,Value);
+      ApplicationAreaSetup.TESTFIELD("Fixed Assets",Value);
+      ApplicationAreaSetup.TESTFIELD(Location,Value);
+      ApplicationAreaSetup.TESTFIELD(BasicHR,Value);
+      ApplicationAreaSetup.TESTFIELD(Assembly,Value);
+      ApplicationAreaSetup.TESTFIELD("Item Charges",Value);
+      ApplicationAreaSetup.TESTFIELD(Intercompany,Value);
+      ApplicationAreaSetup.TESTFIELD("Sales Return Order",Value);
+      ApplicationAreaSetup.TESTFIELD("Purch Return Order",Value);
+      ApplicationAreaSetup.TESTFIELD(Prepayments,Value);
+      ApplicationAreaSetup.TESTFIELD("Sales Analysis",Value);
+      ApplicationAreaSetup.TESTFIELD("Purchase Analysis",Value);
+      ApplicationAreaSetup.TESTFIELD("Inventory Analysis",Value);
+      ApplicationAreaSetup.TESTFIELD("Cost Accounting",Value);
+      ApplicationAreaSetup.TESTFIELD("Sales Budget",Value);
+      ApplicationAreaSetup.TESTFIELD("Purchase Budget",Value);
+      ApplicationAreaSetup.TESTFIELD("Item Budget",Value);
+      ApplicationAreaSetup.TESTFIELD("Item Tracking",Value);
+      ApplicationAreaSetup.TESTFIELD(Warehouse,Value);
+      ApplicationAreaSetup.TESTFIELD(Dimensions,Value);
+      ApplicationAreaSetup.TESTFIELD("Order Promising",Value);
+      ApplicationAreaSetup.TESTFIELD(Reservation,Value);
+      ApplicationAreaSetup.TESTFIELD(XBRL,Value);
+      ApplicationAreaSetup.TESTFIELD(ADCS,Value);
+      ApplicationAreaSetup.TESTFIELD(Planning,Value);
+      ApplicationAreaSetup.TESTFIELD(Comments,Value);
+    END;
+
+    LOCAL PROCEDURE VerifyApplicationAreaPremiumGroup@77(ApplicationAreaSetup@1000 : Record 9178;Value@1001 : Boolean);
+    BEGIN
+      ApplicationAreaSetup.TESTFIELD(Service,Value);
+      ApplicationAreaSetup.TESTFIELD(Manufacturing,Value);
+    END;
+
+    LOCAL PROCEDURE VerifyApplicationAreaAdvancedGroup@44(ApplicationAreaSetup@1000 : Record 9178;Value@1001 : Boolean);
+    BEGIN
+      ApplicationAreaSetup.TESTFIELD(Advanced,Value);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

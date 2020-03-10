@@ -1,0 +1,56 @@
+﻿OBJECT Codeunit 134164 Company Init Unit Test II
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Company-Initialize] [UT]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+
+    [Test]
+    PROCEDURE CompanyInit@2();
+    VAR
+      JobQueueEntry@1001 : Record 472;
+      LibraryJobQueue@1000 : Codeunit 132458;
+    BEGIN
+      // [FEATURE] [Job Queue Entry]
+      // [SCENARIO 212633] Job Queue Entry for codeunit "O365 Sync. Management" must be created zero times when "Company-Initialize" has been ran
+      // in the test gate.
+      BINDSUBSCRIPTION(LibraryJobQueue);
+
+      // [GIVEN] Job Queue Entry for codeunit "O365 Sync. Management" doesn't exist
+      JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
+      JobQueueEntry.SETRANGE("Object ID to Run",CODEUNIT::"O365 Sync. Management");
+      JobQueueEntry.DELETEALL;
+
+      // [GIVEN] Invoke "Company-Initialize" at the first time
+      CODEUNIT.RUN(CODEUNIT::"Company-Initialize");
+
+      Assert.RecordCount(JobQueueEntry,0);
+
+      // [WHEN] Invoke "Company-Initialize" at the second time
+      CODEUNIT.RUN(CODEUNIT::"Company-Initialize");
+
+      // [THEN] Job Queue Entry for codeunit "O365 Sync. Management" exists once
+      Assert.RecordCount(JobQueueEntry,0);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

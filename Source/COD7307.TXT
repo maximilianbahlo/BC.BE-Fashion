@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN14.00;
   }
   PROPERTIES
   {
@@ -67,6 +67,7 @@
       Text005@1028 : TextConst 'DEU=%1 %2 ist im Lagerbestand nicht verfügbar oder wurde bereits für einen anderen Beleg reserviert.;ENU=%1 %2 is not available on inventory or it has already been reserved for another document.';
       OrderToOrderBindingOnSalesLineQst@1038 : TextConst 'DEU=Die Registrierung der Kommissionierung ersetzt die vorhandene Eins-zu-Eins-Reservierung für den Verkaufsauftrag.\Möchten Sie fortfahren?;ENU=Registering the pick will remove the existing order-to-order reservation for the sales order.\Do you want to continue?';
       RegisterInterruptedErr@1039 : TextConst 'DEU=Die Aktion wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The action has been interrupted to respect the warning.';
+      SupressCommit_G@5079200 : Boolean;
 
     LOCAL PROCEDURE Code@3();
     VAR
@@ -201,7 +202,8 @@
         IF NOT HideDialog THEN
           Window.CLOSE;
         OnBeforeCommit(WhseActivHeader);
-        COMMIT;
+        IF NOT SupressCommit_G THEN  // beterna CLI 17.07.19
+          COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
 
@@ -2008,6 +2010,12 @@
     BEGIN
     END;
 
+    [External]
+    PROCEDURE SetSupressCommit_FN@5079202(SupressCommit_P@5079200 : Boolean);
+    BEGIN
+      SupressCommit_G := SupressCommit_P;  // beterna CLI 17.07.19
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateWhseSourceDocLine@71(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
@@ -2039,6 +2047,17 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS
+
+      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
+      beterna CLI 26.04.19 Code-Isolierung: FN-Code ausgelagert, OnAfterCreateRegActivHeader_FN eingefügt
+      beterna CLI 17.07.19 Code-Isolierung:
+                                - FN-Event vom 26.04.19 durch Standard-Event aus zukünftigem Release ersetzt
+                                - Commit in Fkt. "Code" wieder einkommentiert
+                                - Fkt. SetSupressCommit_FN eingefügt
+                                - Globale Variable SupressCommit_G eingefügt
+    }
     END.
   }
 }

@@ -1,0 +1,231 @@
+﻿OBJECT Page 5079388 Sales Zone
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufszonen;
+               ENU=Sales Zone];
+    SourceTable=Table5079388;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1000000007;1 ;ActionGroup;
+                      CaptionML=[DEU=&Verkaufszone;
+                                 ENU=&Sales Area] }
+      { 1000000008;2 ;Action    ;
+                      CaptionML=[DEU=Fläche;
+                                 ENU=Area];
+                      RunObject=Page 5079389;
+                      RunPageView=SORTING(Area Code,Location Code,Start Date,Type,Code);
+                      RunPageLink=Area Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=WorkCenter;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300002;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300003;2 ;ActionGroup;
+                      CaptionML=[DEU=Filialen &initialisieren;
+                                 ENU=Initialize Branches];
+                      Image=CreateDocument }
+      { 1117300004;3 ;Action    ;
+                      CaptionML=[DEU=Ebene &Verkaufszone initialisieren;
+                                 ENU=Initialize &Sales Area level];
+                      Promoted=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(Text5079200_G,FALSE,Code+' '+Description) THEN
+                                   EXIT;
+                                 Location_GT.RESET;
+                                 Location_GT.SETRANGE(Shop,TRUE);
+                                 Location_GT.SETRANGE(Active,TRUE);
+                                 IF Location_GT.FIND('-') THEN BEGIN
+                                   SalesArea_GT.SETFILTER("Area Code",'%1',Code);
+                                   SalesArea_GT.DELETEALL;
+                                   REPEAT
+                                     IF NOT SalesArea_GT.GET(Code,Location_GT.Code,WORKDATE,SalesArea_GT.Type::"Sales Zone",Code) THEN BEGIN
+                                       SalesArea_GT."Area Code" := Code;
+                                       SalesArea_GT."Location Code" := Location_GT.Code;
+                                       SalesArea_GT."Start Date" := WORKDATE;
+                                       SalesArea_GT.Type := SalesArea_GT.Type::"Sales Zone";
+                                       SalesArea_GT.Code := Code;
+                                       SalesArea_GT.Description := Description;
+                                       SalesArea_GT.INSERT;
+                                     END;
+                                   UNTIL Location_GT.NEXT = 0;
+                                 END;
+                               END;
+                                }
+      { 1117300005;3 ;Action    ;
+                      CaptionML=[DEU=Ebene &Abteilung initialisieren;
+                                 ENU=Initialize &Division level];
+                      Promoted=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(Text5079201_G,FALSE,Code+' '+Description) THEN
+                                   EXIT;
+                                 Division_GT.RESET;
+                                 Location_GT.RESET;
+                                 Location_GT.SETRANGE(Shop,TRUE);
+                                 Location_GT.SETRANGE(Active,TRUE);
+                                 IF Location_GT.FIND('-') THEN BEGIN
+                                   SalesArea_GT.SETFILTER("Area Code",'%1',Code);
+                                   SalesArea_GT.DELETEALL;
+                                   REPEAT
+                                     IF Division_GT.FIND('-') THEN REPEAT
+                                       IF NOT SalesArea_GT.GET(Code,Location_GT.Code,WORKDATE,SalesArea_GT.Type::Division,Division_GT.Code) THEN BEGIN
+                                         SalesArea_GT."Area Code" := Code;
+                                         SalesArea_GT."Location Code" := Location_GT.Code;
+                                         SalesArea_GT."Start Date" := WORKDATE;
+                                         SalesArea_GT.Type := SalesArea_GT.Type::Division;
+                                         SalesArea_GT.Code := Division_GT.Code;
+                                         SalesArea_GT.Description := Division_GT.Description;
+                                         SalesArea_GT.INSERT;
+                                       END
+                                     UNTIL Division_GT.NEXT = 0;
+                                   UNTIL Location_GT.NEXT = 0;
+                                 END;
+                               END;
+                                }
+      { 1117300006;3 ;Action    ;
+                      CaptionML=[DEU=Ebene &Hauptwarengruppe initialisieren;
+                                 ENU=Initialize &Main Waregroup level];
+                      Promoted=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(Text5079202_G,FALSE,Code+' '+Description) THEN
+                                   EXIT;
+                                 MWGroup_GT.RESET;
+                                 Location_GT.RESET;
+                                 Location_GT.SETRANGE(Shop,TRUE);
+                                 Location_GT.SETRANGE(Active,TRUE);
+                                 IF Location_GT.FIND('-') THEN BEGIN
+                                   SalesArea_GT.SETFILTER("Area Code",'%1',Code);
+                                   SalesArea_GT.DELETEALL;
+                                   REPEAT
+                                     IF MWGroup_GT.FIND('-') THEN REPEAT
+                                       IF NOT SalesArea_GT.GET(Code,Location_GT.Code,WORKDATE,SalesArea_GT.Type::"Main Waregroup",MWGroup_GT.Code) THEN BEGIN
+                                         SalesArea_GT."Area Code" := Code;
+                                         SalesArea_GT."Location Code" := Location_GT.Code;
+                                         SalesArea_GT."Start Date" := WORKDATE;
+                                         SalesArea_GT.Type := SalesArea_GT.Type::"Main Waregroup";
+                                         SalesArea_GT.Code := MWGroup_GT.Code;
+                                         SalesArea_GT.Description := MWGroup_GT.Description;
+                                         SalesArea_GT.INSERT;
+                                       END
+                                     UNTIL MWGroup_GT.NEXT = 0;
+                                   UNTIL Location_GT.NEXT = 0;
+                                 END;
+                               END;
+                                }
+      { 1117300007;3 ;Action    ;
+                      CaptionML=[DEU=Ebene &Warengruppe initialisieren;
+                                 ENU=Initialize &Item Category level];
+                      Promoted=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(Text5079203_G,FALSE,Code+' '+Description) THEN
+                                   EXIT;
+                                 ItemCat_GT.RESET;
+                                 Location_GT.RESET;
+                                 Location_GT.SETRANGE(Shop,TRUE);
+                                 Location_GT.SETRANGE(Active,TRUE);
+                                 IF Location_GT.FIND('-') THEN BEGIN
+                                   SalesArea_GT.SETFILTER("Area Code",'%1',Code);
+                                   SalesArea_GT.DELETEALL;
+                                   REPEAT
+                                     IF ItemCat_GT.FIND('-') THEN REPEAT
+                                       IF NOT SalesArea_GT.GET(Code,Location_GT.Code,WORKDATE,SalesArea_GT.Type::"Item Category",ItemCat_GT.Code) THEN BEGIN
+                                         SalesArea_GT."Area Code" := Code;
+                                         SalesArea_GT."Location Code" := Location_GT.Code;
+                                         SalesArea_GT."Start Date" := WORKDATE;
+                                         SalesArea_GT.Type := SalesArea_GT.Type::"Item Category";
+                                         SalesArea_GT.Code := ItemCat_GT.Code;
+                                         SalesArea_GT.Description := ItemCat_GT.Description;
+                                         SalesArea_GT.INSERT;
+                                       END
+                                     UNTIL ItemCat_GT.NEXT = 0;
+                                   UNTIL Location_GT.NEXT = 0;
+                                 END;
+                               END;
+                                }
+      { 1117300008;1 ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print] }
+      { 1117300009;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Umsatz nach Flächen;
+                                 ENU=Turnover by Sales Zones];
+                      RunObject=Report 5079388;
+                      Image=WorkCenter }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000001;2;Field  ;
+                SourceExpr=Code }
+
+    { 1000000003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1000000009;2;Field  ;
+                SourceExpr=Brand;
+                Visible=FALSE }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="Area Type" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Sales Area" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Location_GT@1117300000 : Record 14;
+      Text5079200_G@1117300001 : TextConst 'DEU=Initialisieren Ebene Verkaufszone für %1?;ENU=Initialize level sales zone for %1?';
+      SalesArea_GT@1117300002 : Record 5079389;
+      Division_GT@1117300003 : Record 5079224;
+      Text5079201_G@1117300004 : TextConst 'DEU=Initialisieren Ebene Abteilung für %1?;ENU=Initialize level division for %1?';
+      Text5079202_G@1117300005 : TextConst 'DEU=Initialisieren Ebene Hauptwarengruppe für %1?;ENU=Initialize level main waregroup for %1?';
+      Text5079203_G@1117300006 : TextConst 'DEU=Initialisieren Ebene Warengruppe für %1?;ENU=Initialize level waregroup for %1?';
+      MWGroup_GT@1117300007 : Record 5079281;
+      ItemCat_GT@1117300008 : Record 5722;
+
+    BEGIN
+    END.
+  }
+}
+

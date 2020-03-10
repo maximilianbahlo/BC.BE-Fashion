@@ -1,0 +1,37 @@
+﻿OBJECT Codeunit 130014 TestClientTypeMgtSubscriber
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TestClientType@1000 : ClientType;
+
+    [External]
+    PROCEDURE SetClientType@3(NewClientType@1000 : ClientType);
+    BEGIN
+      TestClientType := NewClientType;
+    END;
+
+    [EventSubscriber(Codeunit,4030,OnAfterGetCurrentClientType)]
+    LOCAL PROCEDURE SetClientOnAfterGetCurrClientType@4(VAR CurrClientType@1000 : ClientType);
+    BEGIN
+      CurrClientType := TestClientType;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

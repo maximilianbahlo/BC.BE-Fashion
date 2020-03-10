@@ -1,0 +1,238 @@
+﻿OBJECT Codeunit 131004 Library - Variable Storage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      Variables@1000 : ARRAY [25] OF Variant;
+      EndIndex@1001 : Integer;
+      StartIndex@1006 : Integer;
+      AssertEmptyErr@1005 : TextConst 'ENU=Queue is not empty.';
+      AssertFullErr@1007 : TextConst 'ENU=Queue is empty.';
+      TotalCount@1008 : Integer;
+      OverflowErr@1004 : TextConst 'ENU=Queue overflow.';
+      UnderflowErr@1003 : TextConst 'ENU=Queue underflow.';
+      OutOfBoundsErr@1009 : TextConst 'ENU=Index out of bounds.';
+
+    [External]
+    PROCEDURE AssertEmpty@12();
+    VAR
+      PreviousCount@1001 : Integer;
+    BEGIN
+      PreviousCount := TotalCount;
+      IF TotalCount <> 0 THEN BEGIN
+        ClearQueue;
+        Assert.AreEqual(0,PreviousCount,AssertEmptyErr);
+      END;
+    END;
+
+    [External]
+    PROCEDURE AssertFull@4();
+    BEGIN
+      Assert.AreEqual(MaxLength,TotalCount,AssertFullErr);
+    END;
+
+    [External]
+    PROCEDURE AssertNotOverflow@16();
+    BEGIN
+      Assert.IsFalse(TotalCount + 1 > MaxLength,OverflowErr);
+    END;
+
+    [External]
+    PROCEDURE AssertNotUnderflow@17();
+    BEGIN
+      Assert.IsTrue(TotalCount > 0,UnderflowErr);
+    END;
+
+    [External]
+    PROCEDURE AssertPeekAvailable@23(Index@1000 : Integer);
+    BEGIN
+      Assert.IsTrue(Index > 0,OutOfBoundsErr);
+      Assert.IsTrue(Index <= TotalCount,OutOfBoundsErr);
+    END;
+
+    [External]
+    PROCEDURE Clear@8();
+    BEGIN
+      // For internal calls we need ClearQueue because Clear is a reserved keyword for CAL.
+      ClearQueue;
+    END;
+
+    LOCAL PROCEDURE ClearQueue@20();
+    BEGIN
+      StartIndex := 0;
+      EndIndex := 0;
+      TotalCount := 0;
+    END;
+
+    [External]
+    PROCEDURE Dequeue@3(VAR Variable@1000 : Variant);
+    BEGIN
+      StartIndex := (StartIndex MOD MaxLength) + 1;
+      AssertNotUnderflow;
+      Variable := Variables[StartIndex];
+      TotalCount -= 1;
+    END;
+
+    [External]
+    PROCEDURE Peek@18(VAR Variable@1000 : Variant;Index@1001 : Integer);
+    BEGIN
+      AssertPeekAvailable(Index);
+      Variable := Variables[((StartIndex + (Index - 1)) MOD MaxLength) + 1];
+    END;
+
+    [External]
+    PROCEDURE Enqueue@2(Variable@1000 : Variant);
+    BEGIN
+      EndIndex := (EndIndex MOD MaxLength) + 1;
+      AssertNotOverflow;
+      Variables[EndIndex] := Variable;
+      TotalCount += 1;
+    END;
+
+    [External]
+    PROCEDURE Length@1() : Integer;
+    BEGIN
+      EXIT(TotalCount);
+    END;
+
+    [External]
+    PROCEDURE MaxLength@5() : Integer;
+    BEGIN
+      EXIT(ARRAYLEN(Variables));
+    END;
+
+    [External]
+    PROCEDURE DequeueText@21() : Text;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Dequeue(ExpectedValue);
+      EXIT(FORMAT(ExpectedValue));
+    END;
+
+    [External]
+    PROCEDURE DequeueDecimal@72() : Decimal;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Dequeue(ExpectedValue);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE DequeueInteger@6() : Integer;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Dequeue(ExpectedValue);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE DequeueDate@68() : Date;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Dequeue(ExpectedValue);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE DequeueDateTime@19() : DateTime;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Dequeue(ExpectedValue);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE DequeueTime@70() : Time;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Dequeue(ExpectedValue);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE DequeueBoolean@7() : Boolean;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Dequeue(ExpectedValue);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE PeekText@15(Index@1001 : Integer) : Text;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Peek(ExpectedValue,Index);
+      EXIT(FORMAT(ExpectedValue));
+    END;
+
+    [External]
+    PROCEDURE PeekDecimal@14(Index@1001 : Integer) : Decimal;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Peek(ExpectedValue,Index);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE PeekInteger@13(Index@1001 : Integer) : Integer;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Peek(ExpectedValue,Index);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE PeekDate@11(Index@1001 : Integer) : Date;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Peek(ExpectedValue,Index);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE PeekTime@10(Index@1001 : Integer) : Time;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Peek(ExpectedValue,Index);
+      EXIT(ExpectedValue);
+    END;
+
+    [External]
+    PROCEDURE PeekBoolean@9(Index@1001 : Integer) : Boolean;
+    VAR
+      ExpectedValue@1000 : Variant;
+    BEGIN
+      Peek(ExpectedValue,Index);
+      EXIT(ExpectedValue);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

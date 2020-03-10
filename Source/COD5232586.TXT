@@ -1,0 +1,75 @@
+﻿OBJECT Codeunit 5232586 Purch. Rcpt. Line Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.09.19;
+    Time=13:31:09;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE OnBeforeValidateVendorItemNo_FN@5079200(VAR PurchRcptLine_PT@5079200 : Record 121;VAR xPurchRcptLine_PT@5079201 : Record 121;CurrFieldNo_P@5079202 : Integer);
+    BEGIN
+      // beterna KWE 09.09.2019
+      // Übernommen aus TAB121 "Purch. Rcpt. Line" Vendor Item No. - OnValidate().
+      WITH PurchRcptLine_PT DO BEGIN
+        "Vendor Item No." := UPPERCASE("Vendor Item No.");
+      END;
+    END;
+
+    PROCEDURE PostedWhseRcptShown_FN@5079201(PostedWhseRcptLine_PT@5079201 : Record 7319;PurchaseLine_PT@5079200 : Record 39) : Boolean;
+    VAR
+      PostedWhseRcptLine_LT@5079204 : Record 7319;
+      PurchaseLine_LT@5079203 : Record 39;
+      LastDocNo_L@5079202 : Code[20];
+    BEGIN
+      // beterna KWE 09.09.2019
+      // Übernommen aus TAB121 "Purch. Rcpt. Line"
+
+      PostedWhseRcptLine_LT.RESET;
+      PostedWhseRcptLine_LT.SETRANGE("No.",PostedWhseRcptLine_PT."No.");
+      PostedWhseRcptLine_LT.SETRANGE("Posted Source Document",PostedWhseRcptLine_PT."Posted Source Document");
+      IF NOT PostedWhseRcptLine_LT.ISEMPTY THEN BEGIN
+        PostedWhseRcptLine_LT.SETFILTER("Posted Source No.",'<>%1',PostedWhseRcptLine_PT."Posted Source No.");
+        IF NOT PostedWhseRcptLine_LT.ISEMPTY THEN BEGIN
+          PostedWhseRcptLine_LT.SETRANGE("Posted Source No.");
+          PostedWhseRcptLine_LT.FINDFIRST;
+          PurchaseLine_LT.RESET;
+          PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_PT."Document Type");
+          PurchaseLine_LT.SETRANGE("Document No.",PurchaseLine_PT."Document No.");
+          PurchaseLine_LT.SETRANGE("Receipt No.",PostedWhseRcptLine_LT."Posted Source No.");
+          IF NOT PurchaseLine_LT.ISEMPTY THEN
+            EXIT(TRUE);
+        END ELSE BEGIN
+          PostedWhseRcptLine_LT.SETRANGE("Posted Source No.");
+          PostedWhseRcptLine_LT.FIND('-');
+          REPEAT
+            IF LastDocNo_L <> PostedWhseRcptLine_LT."Posted Source No." THEN BEGIN
+              PurchaseLine_LT.RESET;
+              PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_PT."Document Type");
+              PurchaseLine_LT.SETRANGE("Document No.",PurchaseLine_PT."Document No.");
+              PurchaseLine_LT.SETRANGE("Receipt No.",PostedWhseRcptLine_LT."Posted Source No.");
+              IF NOT PurchaseLine_LT.ISEMPTY THEN
+                EXIT(TRUE);
+              LastDocNo_L := PostedWhseRcptLine_LT."Posted Source No.";
+            END;
+          UNTIL PostedWhseRcptLine_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna KWE 09.09.2019 - angelegt
+    }
+    END.
+  }
+}
+

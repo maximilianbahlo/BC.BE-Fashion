@@ -1,0 +1,82 @@
+﻿OBJECT Page 5138649 Planning Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungstyp;
+               ENU=Planning Type];
+    SourceTable=Table5138648;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Write Planning Entries" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Layout Template" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Company Plan" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Purchase Plan" }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Level1 }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Level2 }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Level3 }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Level4 }
+
+    { 5079212;2;Field     ;
+                SourceExpr=Level5 }
+
+    { 5079213;2;Field     ;
+                SourceExpr=Level6 }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Use Date Level" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Starting Level" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Auto Filter On Level Changing" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

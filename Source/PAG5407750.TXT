@@ -1,0 +1,145 @@
+﻿OBJECT Page 5407750 EDI Partner List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=EDI Partner Übersicht;
+               ENU=EDI Partner List];
+    SourceTable=Table5407700;
+    PageType=List;
+    CardPageID=EDI Partner Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Verarbeitungsarten (ausgehend),Verarbeitungsarten (eingehend),Umschlüsselungen;
+                                ENU=New,Process,Report,Process Types (Export),Process Types (Import),Conversion];
+    ActionList=ACTIONS
+    {
+      { 5079237 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079206 ;1   ;ActionGroup;
+                      CaptionML=DEU=Verarbeitungsarten (ausgehend) }
+      { 5079203 ;2   ;Action    ;
+                      Name=Order Types;
+                      CaptionML=[DEU=Auftragsarten Einrichtung;
+                                 ENU=Order Types];
+                      RunObject=Page 5407759;
+                      RunPageLink=EDI Partner Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Category;
+                      PromotedCategory=Category4 }
+      { 5079216 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Umschlüsselungen;
+                                 ENU=Conversions] }
+      { 5079213 ;2   ;Action    ;
+                      CaptionML=[DEU=Artikelhierarchie (Warengruppe);
+                                 ENU=Item Hierarchy Conversion];
+                      RunObject=Page 5407773;
+                      RunPageLink=EDI Partner Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Category;
+                      PromotedCategory=Category6 }
+      { 5079209 ;2   ;Action    ;
+                      CaptionML=[DEU=Produktgruppe;
+                                 ENU=Product Group];
+                      RunObject=Page 5407775;
+                      RunPageLink=EDI Partner Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Category;
+                      PromotedCategory=Category6 }
+      { 5079208 ;2   ;Action    ;
+                      CaptionML=[DEU=Saison;
+                                 ENU=Season];
+                      RunObject=Page 5407774;
+                      RunPageLink=EDI Partner Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Category;
+                      PromotedCategory=Category6 }
+      { 5079222 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verarbeitungsarten (eingehend);
+                                 ENU=Process Types (in)] }
+      { 5079223 ;2   ;Action    ;
+                      CaptionML=DEU=Auftragsarten (IN ORDERS);
+                      RunObject=Page 5407783;
+                      RunPageLink=EDI Partner Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Category;
+                      PromotedCategory=Category5 }
+      { 5079220 ;2   ;Action    ;
+                      CaptionML=DEU=Dokumentenarten (IN INVRPT);
+                      RunObject=Page 5407790;
+                      RunPageLink=EDI Partner Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Category;
+                      PromotedCategory=Category5 }
+    }
+  }
+  CONTROLS
+  {
+    { 5079219;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079218;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079217;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079215;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079214;2;Field     ;
+                SourceExpr="No. of Vendors Assigned" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="No. of Customer Assigned" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Process Type IN PRICAT" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Process Type IN ORDRSP" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Process Type IN DESADV" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Process Type IN INVOIC" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Message Sender Type" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Message Sender" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 10.03.2016 : Aktionen für Umschlüsselungen
+      BEDAV BL 05.04.2016 : Aktion "Auftragsarten (IN ORDERS)"
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,217 @@
+﻿OBJECT Codeunit 134130 ERM Reverse And VAT Settlement
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [VAT Settlement]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryERM@1000 : Codeunit 131300;
+      LibraryRandom@1006 : Codeunit 130440;
+      Assert@1008 : Codeunit 130000;
+      isInitialized@1002 : Boolean;
+      ReversalError@1004 : TextConst '@@@="%1: Table Caption;%2: Field Value";ENU=You cannot reverse %1 No. %2 because the entry is closed.';
+      VATBaseError@1009 : TextConst 'ENU=%1 amount must be %2 in %3.';
+      ReverseDateCompressErr@1011 : TextConst '@@@=%1 - Table Name;ENU=The transaction cannot be reversed, because the %1 has been compressed.';
+      DocNo@1001 : TextConst 'ENU=Test1';
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE CalcVATSettlementAndVATEntry@4();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      VATAmount@1004 : Decimal;
+    BEGIN
+      // [SCENARIO] Check VAT Settlement VAT Entry after Run VAT Settlement Batch job for Posted General Journal Lines.
+
+      // Setup: First run VAT Settlement Report to Calculate VAT Entry for all records, then Create and Post General Journal Line and
+      // Run VAT Settlement Report for Posted Entry only.
+      Initialize;
+      CalcAndVATSettlement(LibraryERM.CreateGLAccountNo,DocNo);
+      CreatePostGeneralJournalLine(GenJournalLine,WORKDATE);
+      VATAmount :=
+        FindVATAmount(GenJournalLine."VAT Bus. Posting Group",GenJournalLine."VAT Prod. Posting Group",GenJournalLine.Amount);
+
+      // Exercise: Run VAT Settlement Batch Job.
+      CalcAndVATSettlement(GenJournalLine."Bal. Account No.",GenJournalLine."Document No.");
+
+      // Verify: Verify VAt Settlement VAt Entry has been created.
+      VerifyVATEntry(GenJournalLine."Document No.",-VATAmount);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE CalcVATSettlementAndReverse@12();
+    VAR
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      // [FEATURE] [Reverse]
+      // [SCENARIO] Check Reverse Transaction Error after Run VAT Settlement Batch job for Posted General Journal Lines.
+
+      // Setup: First run VAT Settlement Report to Calculate VAT Entry for all records, then Create and Post General Journal Line and
+      // VAT Settlement Report for Posted Entry only.
+      Initialize;
+      CalcAndVATSettlement(LibraryERM.CreateGLAccountNo,DocNo);
+      CreatePostGeneralJournalLine(GenJournalLine,WORKDATE);
+
+      // Exercise: Run VAT Settlement Batch Job.
+      CalcAndVATSettlement(GenJournalLine."Bal. Account No.",GenJournalLine."Document No.");
+
+      // Verify: Verify that Error raised during Reversal on GL Account after run VAT Settlement Batch job.
+      ReverseGLAccount(GenJournalLine."Account No.",GenJournalLine."Document No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE VATEntryDateCompress@22();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      ReversalEntry@1005 : Record 179;
+      GLEntry@1004 : Record 17;
+      DummyVATEntry@1002 : Record 254;
+      LibraryFiscalYear@1001 : Codeunit 131302;
+      TransactionNo@1003 : Integer;
+    BEGIN
+      // [FEATURE] [Date Compress] [Reverse]
+      // [SCENARIO] Check Reverse Transaction Error after Run Date Compression VAT Entry Batch job for Posted General Journal Lines.
+
+      // [GIVEN] Posted General Journal Line with Transaction No. = 200
+      Initialize;
+      CreatePostGeneralJournalLine(GenJournalLine,LibraryFiscalYear.GetFirstPostingDate(TRUE));
+      TransactionNo := GetGLEntryTransactionNo(GenJournalLine."Bal. Account No.",GenJournalLine."Document No.");
+
+      // [GIVEN] Run Date Compress Batch job for VAT Entries.
+      DateCompressVATEntry(GenJournalLine."Posting Date");
+      // [GIVEN] Last TransactionNo = 201 (TFS 380533)
+      GLEntry.FINDLAST;
+      GLEntry.TESTFIELD("Transaction No.",TransactionNo + 1);
+
+      // [WHEN] Reverse posted Journal line
+      ReversalEntry.SetHideDialog(TRUE);
+      ASSERTERROR ReversalEntry.ReverseTransaction(TransactionNo);
+
+      // [THEN] Error raised 'The transaction cannot be reversed, because the VAT Entry has been compressed'
+      Assert.ExpectedError(STRSUBSTNO(ReverseDateCompressErr,DummyVATEntry.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      IF isInitialized THEN
+        EXIT;
+      LibraryERMCountryData.CreateVATData;
+      isInitialized := TRUE;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreatePostGeneralJournalLine@17(VAR GenJournalLine@1002 : Record 81;PostingDate@1006 : Date);
+    VAR
+      GenJournalBatch@1000 : Record 232;
+    BEGIN
+      // Take Random Amount for General Journal Line.
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"G/L Account",LibraryERM.CreateGLAccountWithSalesSetup,LibraryRandom.RandInt(100));
+      GenJournalLine.VALIDATE("Posting Date",PostingDate);
+      GenJournalLine.VALIDATE("Bal. Account No.",LibraryERM.CreateGLAccountNo);
+      GenJournalLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CalcAndVATSettlement@18(AccountNo@1003 : Code[20];DocumentNo@1004 : Code[20]);
+    VAR
+      CalcandPostVATSettlement@1001 : Report 20;
+    BEGIN
+      CalcandPostVATSettlement.InitializeRequest(WORKDATE,WORKDATE,WORKDATE,DocumentNo,AccountNo,FALSE,TRUE);
+      CalcandPostVATSettlement.SetInitialized(FALSE);
+      CalcandPostVATSettlement.SAVEASEXCEL(DocumentNo);
+    END;
+
+    LOCAL PROCEDURE FindVATAmount@1(VATBusPostingGroup@1001 : Code[20];VATProdPostingGroup@1002 : Code[20];Amount@1003 : Decimal) : Decimal;
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      VATAmount@1004 : Decimal;
+    BEGIN
+      VATPostingSetup.GET(VATBusPostingGroup,VATProdPostingGroup);
+      VATAmount := ROUND((Amount * VATPostingSetup."VAT %") / (VATPostingSetup."VAT %" + 100));
+      EXIT(Amount - VATAmount);
+    END;
+
+    LOCAL PROCEDURE GetGLEntryTransactionNo@29(GLAccountNo@1000 : Code[20];DocumentNo@1001 : Code[20]) : Integer;
+    VAR
+      GLEntry@1002 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("Document Type",GLEntry."Document Type"::" ");
+      GLEntry.SETRANGE("G/L Account No.",GLAccountNo);
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.FINDFIRST;
+      EXIT(GLEntry."Transaction No.");
+    END;
+
+    LOCAL PROCEDURE DateCompressVATEntry@25(PostingDate@1002 : Date);
+    VAR
+      DateComprRegister@1000 : Record 87;
+      DateCompressVATEntries@1001 : Report 95;
+    BEGIN
+      // Run the Date Compress VAT Entry Report with a closed Accounting Period.
+      DateCompressVATEntries.InitializeRequest(
+        PostingDate,PostingDate,DateComprRegister."Period Length"::Day,TRUE,FALSE,FALSE,FALSE,FALSE);
+      DateCompressVATEntries.USEREQUESTPAGE(FALSE);
+      DateCompressVATEntries.RUN;
+    END;
+
+    LOCAL PROCEDURE ReverseGLAccount@6(GLAccountNo@1000 : Code[20];DocumentNo@1003 : Code[20]);
+    VAR
+      ReversalEntry@1004 : Record 179;
+      VATEntry@1005 : Record 254;
+      TransactionNo@1006 : Integer;
+    BEGIN
+      TransactionNo := GetGLEntryTransactionNo(GLAccountNo,DocumentNo);
+      VATEntry.SETRANGE("Document No.",DocumentNo);
+      VATEntry.FINDFIRST;
+      ReversalEntry.SetHideDialog(TRUE);
+      ASSERTERROR ReversalEntry.ReverseTransaction(TransactionNo);
+      Assert.ExpectedError(STRSUBSTNO(ReversalError,VATEntry.TABLECAPTION,VATEntry."Entry No."));
+    END;
+
+    LOCAL PROCEDURE VerifyVATEntry@28(DocumentNo@1001 : Code[20];Base@1003 : Decimal);
+    VAR
+      GeneralLedgerSetup@1004 : Record 98;
+      VATEntry@1000 : Record 254;
+      Assert@1002 : Codeunit 130000;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      VATEntry.SETRANGE("Document No.",DocumentNo);
+      VATEntry.SETRANGE(Type,VATEntry.Type::Settlement);
+      VATEntry.FINDFIRST;
+      Assert.AreNearlyEqual(Base,VATEntry.Base,GeneralLedgerSetup."Appln. Rounding Precision",
+        STRSUBSTNO(VATBaseError,Base,VATEntry.Base,VATEntry.TABLECAPTION));
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@15(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

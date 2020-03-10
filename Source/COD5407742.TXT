@@ -1,0 +1,89 @@
+﻿OBJECT Codeunit 5407742 C_1315_ChartManagement_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=10:42:41;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,1315,OnBeforeChartDescription_FN)]
+    LOCAL PROCEDURE OnBeforeChartDescription_FN@5079200(ChartDefinition@5079200 : Record 1310;VAR ChartDescription@5079201 : Text;VAR IsHandled@5079203 : Boolean);
+    VAR
+      ChartManagementFunctions_LC@5079202 : Codeunit 5138663;
+    BEGIN
+      // beterna CLI 20.05.19
+      ChartManagementFunctions_LC.ChartDescription_FN(ChartDefinition,ChartDescription,IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,1315,OnBeforeDataPointClicked_FN)]
+    LOCAL PROCEDURE OnBeforeDataPointClicked_FN@5079201(VAR BusinessChartBuffer@5079200 : Record 485;VAR ChartDefinition@5079201 : Record 1310;VAR IsHandled@5079203 : Boolean);
+    VAR
+      ChartManagementFunctions_LC@1117300000 : Codeunit 5138663;
+    BEGIN
+      // beterna CLI 20.05.19
+      ChartManagementFunctions_LC.DataPointClicked_FN(BusinessChartBuffer,ChartDefinition,IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,1315,OnAfterPopulateChartDefinitionTable_FN)]
+    LOCAL PROCEDURE OnAfterPopulateChartDefinitionTable_FN@5079202();
+    VAR
+      ChartManagementFunctions_LC@1117300000 : Codeunit 5138663;
+    BEGIN
+      // beterna CLI 20.05.19
+      ChartManagementFunctions_LC.PopulateChartDefinitionTable_FN();
+    END;
+
+    [EventSubscriber(Codeunit,1315,OnBeforeSetPeriodLength_FN)]
+    LOCAL PROCEDURE OnBeforeSetPeriodLength_FN@5079203(ChartDefinition@5079200 : Record 1310;PeriodLength@5079201 : Option;VAR IsHandled@5079202 : Boolean);
+    VAR
+      ChartManagementFunctions_LC@1117300000 : Codeunit 5138663;
+    BEGIN
+      // beterna CLI 20.05.19
+      ChartManagementFunctions_LC.SetPeriodLength_FN(ChartDefinition,PeriodLength,IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,1315,OnBeforeUpdateChart_FN)]
+    LOCAL PROCEDURE OnBeforeUpdateChart_FN@5079204(VAR ChartDefinition@5079200 : Record 1310;VAR BusinessChartBuffer@5079201 : Record 485;Period@5079202 : Option;VAR IsHandled@5079203 : Boolean);
+    VAR
+      ChartManagementFunctions_LC@1117300000 : Codeunit 5138663;
+    BEGIN
+      // beterna CLI 20.05.19
+      ChartManagementFunctions_LC.UpdateChart_FN(ChartDefinition,BusinessChartBuffer,Period,IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,1315,OnBeforeUpdateNextPrevious_FN)]
+    LOCAL PROCEDURE OnBeforeUpdateNextPrevious_FN@5079205(ChartDefinition@5079200 : Record 1310;VAR UpdateNextPrevious@5079201 : Boolean;VAR IsHandled@5079202 : Boolean);
+    VAR
+      ChartManagementFunctions_LC@1117300000 : Codeunit 5138663;
+    BEGIN
+      // beterna CLI 20.05.19
+      ChartManagementFunctions_LC.UpdateNextPrevious_FN(ChartDefinition,UpdateNextPrevious,IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,1315,OnBeforeUpdateStatusText_FN)]
+    LOCAL PROCEDURE OnBeforeUpdateStatusText_FN@5079206(ChartDefinition@5079200 : Record 1310;BusinessChartBuffer@5079201 : Record 485;VAR StatusText@5079202 : Text;VAR IsHandled@5079204 : Boolean);
+    VAR
+      ChartManagementFunctions_LC@1117300000 : Codeunit 5138663;
+    BEGIN
+      // beterna CLI 20.05.19
+      ChartManagementFunctions_LC.UpdateStatusText_FN(ChartDefinition,BusinessChartBuffer,StatusText,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 20.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD1315 ausgelagert
+      beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
+    }
+    END.
+  }
+}
+

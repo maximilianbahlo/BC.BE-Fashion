@@ -1,0 +1,45 @@
+﻿OBJECT Report 5079334 Free Report 3 FN From Freight
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN LL;
+  }
+  PROPERTIES
+  {
+    CaptionML=DEU=FREE REPORT 3;
+    ProcessingOnly=Yes;
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 9862;    ;DataItem;FreightDocHeader    ;
+               DataItemTable=Table5079332;
+               DataItemTableView=SORTING(No.)
+                                 ORDER(Ascending) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

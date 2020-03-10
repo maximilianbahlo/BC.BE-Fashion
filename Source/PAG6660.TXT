@@ -4,13 +4,14 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN8.02;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Gebuchte Rücksendung;
                ENU=Posted Return Receipt];
     InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table6660;
     PageType=Document;
     RefreshOnActivate=Yes;
@@ -603,6 +604,10 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
+    }
     END.
   }
 }

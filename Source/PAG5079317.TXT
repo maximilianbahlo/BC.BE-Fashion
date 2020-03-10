@@ -1,0 +1,65 @@
+﻿OBJECT Page 5079317 Shop Classes Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,DISTR;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Filialklassen zugeordnet;
+               ENU=Shop Classes Assigned];
+    SourceTable=Table5079314;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079202 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079203 ;1   ;Action    ;
+                      Name=CalcOverall;
+                      CaptionML=[DEU=Filialklassen neu berechnen;
+                                 ENU=Recalculate Shop Classes];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculateHierarchy;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CalcTurnoverDistribution(GETFILTER("Location Code"),GETFILTER("Item Category Code"));
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5407620;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407621;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5407622;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5407623;2;Field     ;
+                SourceExpr="Item Category Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Item Category Description" }
+
+    { 5407624;2;Field     ;
+                SourceExpr="Shop Class Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Location Active" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN11.00;
   }
   PROPERTIES
   {
@@ -81,6 +81,9 @@
                            ENU=Specifies that the archived document is linked to an interaction log entry.];
                 ApplicationArea=#Suite;
                 SourceExpr="Interaction Exist" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Deleted manually" }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Artikel geliefert hat.;
@@ -257,8 +260,15 @@
   }
   CODE
   {
+    VAR
+      PurchHeaderArchiveExtended_GT@5079200 : Record 5232549;
 
     BEGIN
+    {
+      Fashion
+
+      beterna USC 05.05.2017 PurchHeaderArchiveExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+    }
     END.
   }
 }

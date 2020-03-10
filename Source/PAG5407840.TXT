@@ -1,0 +1,253 @@
+﻿OBJECT Page 5407840 Collective Invoice List Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,RSL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rechnungssammellisten Karte;
+               ENU=Collective Invoice List Card];
+    SourceTable=Table5407837;
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 5079227 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079226 ;1   ;ActionGroup;
+                      Name=Funktion }
+      { 5079225 ;2   ;Action    ;
+                      Name=Calculate;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Berechne;
+                                 ENU=Calculate];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Calculate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //Testweise Header und uebergeben besorgen
+                                 CLEAR(InvoiceListMgt_GC);
+                                 InvoiceListMgt_GC.GetDocuments(Rec);
+                               END;
+                                }
+      { 5079224 ;2   ;Action    ;
+                      CaptionML=[DEU=Rechnungsliste stornieren;
+                                 ENU=Cancel Invoice List];
+                      Image=Cancel;
+                      OnAction=BEGIN
+                                 CLEAR(InvoiceListMgt_GC);
+                                 InvoiceListMgt_GC.CancelInvoicList(Rec,TRUE,TRUE);
+                               END;
+                                }
+      { 5079228 ;2   ;Action    ;
+                      CaptionML=[DEU=Storno für Rechnungsliste zurücksetzen;
+                                 ENU=Reset Cancel Invoice List];
+                      Image=ReopenCancelled;
+                      OnAction=BEGIN
+                                 CLEAR(InvoiceListMgt_GC);
+                                 InvoiceListMgt_GC.CancelInvoicList(Rec,FALSE,TRUE);
+                               END;
+                                }
+      { 5079223 ;2   ;Action    ;
+                      CaptionML=[DEU=Errichte EDI-Daten;
+                                 ENU=Create EDI Data];
+                      Image=CreateDocument;
+                      OnAction=BEGIN
+                                 CallCreateEDIINVOIC();
+                               END;
+                                }
+      { 5079232 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Freigeben;
+                                 ENU=Release];
+                      Image=ReleaseDoc }
+      { 5079231 ;2   ;Action    ;
+                      Name=Release;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=&Freigeben;
+                                 ENU=Re&lease];
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ReleaseSalesDoc@1000 : Codeunit 414;
+                               BEGIN
+                                 CLEAR(InvoiceListMgt_GC);
+                                 InvoiceListMgt_GC.ReleaseInvoiceList(Rec);
+                               END;
+                                }
+      { 5079229 ;2   ;Action    ;
+                      CaptionML=[DEU=Stat&us zurücksetzen;
+                                 ENU=Re&open];
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ReleaseSalesDoc@1001 : Codeunit 414;
+                               BEGIN
+                                 CLEAR(InvoiceListMgt_GC);
+                                 InvoiceListMgt_GC.ReOpenInvoiceList(Rec);
+                               END;
+                                }
+      { 5079209 ;0   ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5079205 ;1   ;ActionGroup;
+                      Name=Druck;
+                      CaptionML=[DEU=Druck;
+                                 ENU=Print] }
+      { 5079204 ;2   ;Action    ;
+                      Name=PrintInvoiceList;
+                      CaptionML=[DEU=Rechnungsliste drucken;
+                                 ENU=Print Invoice List];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //Invoice List Header an DruckFunktion uebergeben
+                                 CLEAR(InvoiceListMgt_GC);
+                                 InvoiceListMgt_GC.PrintInvoiceList(Rec);
+                               END;
+                                }
+      { 5079234 ;2   ;Action    ;
+                      Name=SendEmailPDF;
+                      CaptionML=[DEU=Rechnungsliste per E-Mail senden;
+                                 ENU=Send Invoice List E-Mail];
+                      PromotedIsBig=Yes;
+                      Image=SendEmailPDF;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(InvoiceListMgt_GC);
+                                 InvoiceListMgt_GC.SendInvoiceListEMail(Rec);
+                               END;
+                                }
+      { 5079203 ;2   ;Action    ;
+                      Name=PrintAllDocumentsInList;
+                      CaptionML=[DEU=Alle Dokumente in Rechn.-liste drucken;
+                                 ENU=Print all Documents in Invoice List];
+                      Image=Print;
+                      OnAction=BEGIN
+                                 //Invoice List Header an DruckFunktion uebergeben
+                                 CLEAR(InvoiceListMgt_GC);
+                                 InvoiceListMgt_GC.PrintAllDocuments(Rec); //Echtdruck
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      Name=PrintAllDocumentsInListAsPDF;
+                      CaptionML=[DEU=Alle Dokumente in Rechn.-liste als PDF drucken;
+                                 ENU=Print all Documents in Invoice List as PDF];
+                      Image=PrintDocument;
+                      OnAction=BEGIN
+                                 //Invoice List Header an DruckFunktion uebergeben
+                                 CLEAR(InvoiceListMgt_GC);
+                                 InvoiceListMgt_GC.PrintAllDocumentsAsPDF(Rec); //als PDF
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079221;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079220;1;Group     ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Editable=Status = Status::Open;
+                GroupType=Group }
+
+    { 5079219;2;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Document Date" }
+
+    { 5079217;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079230;2;Field     ;
+                SourceExpr=Status;
+                Editable=false }
+
+    { 5079215;2;Group     ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter];
+                GroupType=Group }
+
+    { 5079216;3;Field     ;
+                SourceExpr="Date Filter" }
+
+    { 5079212;3;Group     ;
+                GroupType=Group }
+
+    { 5079211;4;Field     ;
+                SourceExpr="Association No." }
+
+    { 5079210;4;Field     ;
+                SourceExpr="Bill-to Customer No.";
+                Importance=Promoted }
+
+    { 5079208;1;Part      ;
+                Name=Zeilen;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5407841;
+                Editable=Status = Status::Open;
+                PartType=Page }
+
+    { 5079201;1;Group     ;
+                CaptionML=[DEU=Storno;
+                           ENU=Cancel];
+                Editable=false;
+                GroupType=Group }
+
+    { 5079222;2;Field     ;
+                SourceExpr=Canceled }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Cancel DateTime" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Cancel User ID" }
+
+    { 5079207;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079206;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079202;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      InvoiceListMgt_GC@5079200 : Codeunit 5407735;
+
+    PROCEDURE CallCreateEDIINVOIC@5079200();
+    BEGIN
+      CLEAR(InvoiceListMgt_GC);
+      InvoiceListMgt_GC.CreateEDIINVOIC(Rec,TRUE);
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.10.2018 Objekt erstellt
+    }
+    END.
+  }
+}
+

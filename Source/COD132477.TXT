@@ -1,0 +1,179 @@
+﻿OBJECT Codeunit 132477 MIR - Helper Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryERM@1001 : Codeunit 131300;
+      LibrarySales@1000 : Codeunit 130509;
+      LibraryRandom@1002 : Codeunit 130440;
+
+    PROCEDURE CreateFinChrgInterestRates@1(FinanceChargeTerms@1003 : Record 5;StartDate@1002 : Date;InterestRate@1001 : Integer;InterestDays@1000 : Integer);
+    VAR
+      FinanceChargeInterestRate@1004 : Record 572;
+    BEGIN
+      // Create a new Finance Charge Term Interest Rate for the Finance Charge Term.
+      FinanceChargeInterestRate.INIT;
+      FinanceChargeInterestRate.VALIDATE("Fin. Charge Terms Code",FinanceChargeTerms.Code);
+      FinanceChargeInterestRate.VALIDATE("Start Date",StartDate);
+      FinanceChargeInterestRate.INSERT(TRUE);
+      FinanceChargeInterestRate.VALIDATE("Interest Rate",InterestRate);
+      FinanceChargeInterestRate.VALIDATE("Interest Period (Days)",InterestDays);
+      FinanceChargeInterestRate.MODIFY(TRUE);
+    END;
+
+    PROCEDURE UpdateFinChargeTermsOnCustomer@13(FinanceChargeTermsCode@1000 : Code[10]) : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      // Create a Customer and attach the Finance Charge Term to it.
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Fin. Charge Terms Code",FinanceChargeTermsCode);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    PROCEDURE CreateFinanceChargeMemo@11(VAR FinanceChargeMemoHeader@1002 : Record 302;CustomerNo@1001 : Code[20];DocumentDate@1000 : Date);
+    BEGIN
+      LibraryERM.CreateFinanceChargeMemoHeader(FinanceChargeMemoHeader,CustomerNo);
+      FinanceChargeMemoHeader.VALIDATE("Posting Date",CALCDATE('<1D>',DocumentDate));
+      FinanceChargeMemoHeader.VALIDATE("Document Date",DocumentDate);
+      FinanceChargeMemoHeader.MODIFY(TRUE);
+    END;
+
+    PROCEDURE SuggestFinChargeMemoLines@10(FinanceChargeMemoHeader@1000 : Record 302);
+    VAR
+      SuggestFinChargeMemoLinesRep@1001 : Report 192;
+    BEGIN
+      // Run Report Suggest Fin. Charge Memo Lines to suggest Finance Charge Memo Lines.
+      FinanceChargeMemoHeader.SETRANGE("No.",FinanceChargeMemoHeader."No.");
+      SuggestFinChargeMemoLinesRep.SETTABLEVIEW(FinanceChargeMemoHeader);
+      SuggestFinChargeMemoLinesRep.USEREQUESTPAGE(FALSE);
+      SuggestFinChargeMemoLinesRep.RUN;
+    END;
+
+    PROCEDURE VerifyIntAmtOnFinChargeMemo@9(FinanceChargeMemoHeader@1001 : Record 302;SalesHeader@1000 : Record 36);
+    VAR
+      GeneralLedgerSetup@1011 : Record 98;
+      FinanceChargeInterestRate@1010 : Record 572;
+      FinanceChargeMemoLine@1009 : Record 303;
+      SecondFinanceChargeMemoLine@1008 : Record 303;
+      SalesInvoiceHeader@1007 : Record 112;
+      SalesInvoiceLine@1006 : Record 113;
+      CustLedgerEntry@1012 : Record 21;
+      InterestAmount@1005 : Decimal;
+      TotalInterestAmountOnHeader@1004 : Decimal;
+      DaysOverdue@1003 : Integer;
+      DueDateOnFinChrgLines@1002 : Date;
+    BEGIN
+      // Verify the Finance Charge Interest Amount on Finance Charge Memo Lines.
+
+      // Use Invoice Rounding Precision from General Ledger Setup.
+      GeneralLedgerSetup.GET;
+      SalesInvoiceHeader.SETRANGE("Sell-to Customer No.",FinanceChargeMemoHeader."Customer No.");
+      SalesInvoiceHeader.SETRANGE("Pre-Assigned No.",SalesHeader."No.");
+      SalesInvoiceHeader.FINDFIRST;
+
+      SalesInvoiceLine.SETRANGE("Sell-to Customer No.",FinanceChargeMemoHeader."Customer No.");
+      SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
+      SalesInvoiceLine.FINDFIRST;
+
+      FinanceChargeInterestRate.SETRANGE("Fin. Charge Terms Code",FinanceChargeMemoHeader."Fin. Charge Terms Code");
+      FinanceChargeInterestRate.FINDSET;
+
+      // Create First instance of Finance Charge Memo Line to validate Remaining Amount, Posting Date and Due Dates.
+      FinanceChargeMemoLine.SETRANGE("Finance Charge Memo No.",FinanceChargeMemoHeader."No.");
+      FinanceChargeMemoLine.SETRANGE("Detailed Interest Rates Entry",TRUE);
+      FinanceChargeMemoLine.FINDSET;
+
+      // Creating another instance of Finance Charge Memo Line to store the values of first instance and then use them to calculate
+      // the differences between Due Dates.
+      SecondFinanceChargeMemoLine.SETRANGE("Finance Charge Memo No.",FinanceChargeMemoHeader."No.");
+      SecondFinanceChargeMemoLine.SETRANGE("Detailed Interest Rates Entry",TRUE);
+      SecondFinanceChargeMemoLine.FINDSET;
+
+      // Validate Remaining Amount, Posting Date and Due Date on Finance Charge Memo Lines.
+      REPEAT
+        DueDateOnFinChrgLines := CALCDATE('<1D>',SalesHeader."Due Date");
+        IF FinanceChargeInterestRate."Start Date" > DueDateOnFinChrgLines THEN
+          DueDateOnFinChrgLines := FinanceChargeInterestRate."Start Date";
+        FinanceChargeMemoLine.TESTFIELD("Due Date",DueDateOnFinChrgLines);
+        CustLedgerEntry.GET(FinanceChargeMemoLine."Entry No.");
+        CustLedgerEntry.CALCFIELDS("Remaining Amount");
+        FinanceChargeMemoLine.TESTFIELD("Remaining Amount",CustLedgerEntry."Remaining Amount");
+        FinanceChargeMemoLine.TESTFIELD("Posting Date",SalesHeader."Posting Date");
+        IF SecondFinanceChargeMemoLine.NEXT <> 0 THEN
+          DaysOverdue := SecondFinanceChargeMemoLine."Due Date" - FinanceChargeMemoLine."Due Date"
+        ELSE
+          DaysOverdue := (FinanceChargeMemoHeader."Document Date" - FinanceChargeMemoLine."Due Date") + 1;
+
+        // Formula to calculate the Interest Amounts on Lines.
+        InterestAmount := ROUND(
+            FinanceChargeMemoLine."Remaining Amount" * (DaysOverdue / FinanceChargeInterestRate."Interest Period (Days)") *
+            (FinanceChargeMemoLine."Interest Rate" / 100),GeneralLedgerSetup."Amount Rounding Precision");
+
+        // Validate Interest Amount and Posting Date on Finance Charge Memo Lines.
+        FinanceChargeMemoLine.TESTFIELD(Amount,InterestAmount);
+        FinanceChargeInterestRate.NEXT;
+        TotalInterestAmountOnHeader += InterestAmount;
+      UNTIL FinanceChargeMemoLine.NEXT = 0;
+
+      // Validate Total Interest Amount, Posting Date, Due Date and Remaining Amount on Finance Charge Memo Lines for Header Line.
+      FinanceChargeMemoLine.RESET;
+      FinanceChargeMemoLine.SETRANGE("Finance Charge Memo No.",FinanceChargeMemoHeader."No.");
+      FinanceChargeMemoLine.SETRANGE(Type,FinanceChargeMemoLine.Type::"Customer Ledger Entry");
+      FinanceChargeMemoLine.FINDFIRST;
+      CustLedgerEntry.GET(FinanceChargeMemoLine."Entry No.");
+      CustLedgerEntry.CALCFIELDS("Remaining Amount");
+
+      // Validate Total Interest Amount, Posting Date, Due Date and Remaining Amount.
+      FinanceChargeMemoLine.TESTFIELD(Amount,TotalInterestAmountOnHeader);
+      FinanceChargeMemoLine.TESTFIELD("Remaining Amount",CustLedgerEntry."Remaining Amount");
+      FinanceChargeMemoLine.TESTFIELD("Posting Date",SalesHeader."Posting Date");
+      FinanceChargeMemoLine.TESTFIELD("Due Date",SalesHeader."Due Date");
+    END;
+
+    PROCEDURE CreateFinanceChargeInterestRate@2(VAR FinanceChargeInterestRate@1002 : Record 572;FinChargeTermsCode@1001 : Code[10];StartDate@1000 : Date);
+    BEGIN
+      FinanceChargeInterestRate.INIT;
+      FinanceChargeInterestRate.VALIDATE("Fin. Charge Terms Code",FinChargeTermsCode);
+      FinanceChargeInterestRate.VALIDATE("Start Date",StartDate);
+      FinanceChargeInterestRate.INSERT(TRUE);
+    END;
+
+    PROCEDURE CreateAndPostSalesInvoiceBySalesJournal@15(CustomerNo@1000 : Code[20]);
+    VAR
+      GenJournalLine@1001 : Record 81;
+      GenJournalTemplate@1002 : Record 80;
+      GenJournalBatch@1003 : Record 232;
+      GLAccount@1004 : Record 15;
+    BEGIN
+      GenJournalTemplate.SETRANGE(Type,GenJournalTemplate.Type::Sales);
+      LibraryERM.FindGenJournalTemplate(GenJournalTemplate);
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+      LibraryERM.CreateGLAccount(GLAccount);
+
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalTemplate.Name,GenJournalBatch.Name,GenJournalLine."Document Type"::Invoice,
+        GenJournalLine."Account Type"::Customer,CustomerNo,50 * LibraryRandom.RandDec(100,2));  // Multiplying Amount by 50 to have more amount than minimum amount on Finance Charge Term.
+      GenJournalLine.VALIDATE("Bal. Account No.",GLAccount."No.");
+      GenJournalLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

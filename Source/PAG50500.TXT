@@ -1,0 +1,196 @@
+﻿OBJECT Page 50500 Permission Set Recordings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.04.13;
+    Time=14:37:54;
+    Version List=PSR.022;
+  }
+  PROPERTIES
+  {
+    InsertAllowed=No;
+    SourceTable=Table50501;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 UpdateSignalLight;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       UpdateSignalLight;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300005;  ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 1117300018;1 ;Action    ;
+                      Name=empty SQL Trace;
+                      Promoted=Yes;
+                      Enabled=SQLempty_G;
+                      PromotedIsBig=Yes;
+                      Image=Overdue;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MESSAGE(Text001);
+                               END;
+                                }
+      { 1117300019;1 ;Action    ;
+                      Name=filled SQL Trace;
+                      Promoted=Yes;
+                      Enabled=SQLfilled_G;
+                      PromotedIsBig=Yes;
+                      Image=Completed;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SQLTraceView_LT@1117300000 : Record 50500;
+                                 d_L@1117300001 : Decimal;
+                               BEGIN
+                                 d_L := SQLTraceView_LT.COUNT;
+                                 MESSAGE(Text002,FORMAT(d_L,0,0));
+                               END;
+                                }
+      { 1117300006;1 ;Action    ;
+                      Name=Import from SQL Trace;
+                      Promoted=Yes;
+                      Enabled=SQLfilled_G;
+                      PromotedIsBig=Yes;
+                      Image=ImportDatabase (KN icon);
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(50500);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300008;1 ;Action    ;
+                      Name=Working Users;
+                      RunObject=Page 50501;
+                      RunPageLink=Recording No.=FIELD(Recording No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Users;
+                      PromotedCategory=Process }
+      { 1117300009;1 ;Action    ;
+                      Name=User SPID;
+                      RunObject=Page 50502;
+                      RunPageLink=Recording No.=FIELD(Recording No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UserCertificate;
+                      PromotedCategory=Process }
+      { 1117300010;1 ;Action    ;
+                      Name=Statements;
+                      RunObject=Page 50503;
+                      RunPageView=SORTING(Recording No.,Row No.);
+                      RunPageLink=Recording No.=FIELD(Recording No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CodesList;
+                      PromotedCategory=Process }
+      { 1117300011;1 ;Action    ;
+                      Name=Used Objects;
+                      RunObject=Page 50504;
+                      RunPageLink=Recording No.=FIELD(Recording No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Troubleshoot;
+                      PromotedCategory=Process }
+      { 1117300012;1 ;Action    ;
+                      Name=Object Actions;
+                      RunObject=Page 50505;
+                      RunPageLink=Recording No.=FIELD(Recording No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Revenue;
+                      PromotedCategory=Process }
+      { 1117300021;1 ;Action    ;
+                      Name=Objects not found;
+                      RunObject=Page 50509;
+                      RunPageView=SORTING(Recording No.,Object Type,Object ID);
+                      RunPageLink=Recording No.=FIELD(Recording No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Questionaire;
+                      PromotedCategory=Process }
+      { 1117300016;1 ;Action    ;
+                      Name=Create Permission;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateRating;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PermissionSetRecording_L@1117300000 : Record 50501;
+                               BEGIN
+                                 PermissionSetRecording_L.SETRANGE("Recording No.","Recording No.");
+                                 REPORT.RUN(REPORT::"Perm. Set Rec. Create Permis.",TRUE,FALSE,PermissionSetRecording_L);
+                               END;
+                                }
+      { 1117300017;1 ;Action    ;
+                      Name=Permission Sets;
+                      RunObject=Page 50507;
+                      RunPageView=SORTING(Role ID);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EncryptionKeys;
+                      PromotedCategory=Process }
+      { 1117300020;1 ;Action    ;
+                      Name=Compare Permission Sets;
+                      RunObject=Page 50508;
+                      RunPageView=SORTING(Object Type,Object ID);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CompareCOA;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Recording No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Recording Date" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Recorded Rows" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="User Count" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Used Objects Count" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Object Actions Count" }
+
+  }
+  CODE
+  {
+    VAR
+      SQLempty_G@1117300000 : Boolean;
+      SQLfilled_G@1117300001 : Boolean;
+      Text001@1117300002 : TextConst 'DEU=The SQL Trace is empty!';
+      Text002@1117300003 : TextConst 'DEU=The SQL Trace is filled with %1 rows.';
+
+    PROCEDURE UpdateSignalLight@1117300000();
+    VAR
+      SQLTraceView_LT@1117300000 : Record 50500;
+    BEGIN
+      SQLempty_G := SQLTraceView_LT.ISEMPTY;
+      SQLfilled_G := NOT SQLempty_G;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

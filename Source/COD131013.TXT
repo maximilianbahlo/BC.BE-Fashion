@@ -1,0 +1,139 @@
+﻿OBJECT Codeunit 131013 Library - O365 Sync
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PasswordTxt@1001 : TextConst 'ENU=TFS72928!';
+      AuthenticationEmailTxt@1000 : TextConst 'ENU=navtest@M365B409112.onmicrosoft.com';
+      User@1002 : Record 2000000120;
+      LibraryUtility@1004 : Codeunit 131000;
+      FolderId@1003 : Text[30];
+      BookingsMailboxTxt@1006 : TextConst 'ENU=M365B409112bookings@M365B409112.onmicrosoft.com';
+      O365Email1emailcomNoSyncTxt@1005 : TextConst 'ENU=O365EmailNoSync1@email.com';
+
+    [External]
+    PROCEDURE SetupBookingsSync@1(VAR BookingSync@1000 : Record 6702);
+    BEGIN
+      BookingSync.DELETEALL;
+
+      BookingSync.VALIDATE("Booking Mailbox Address",BookingsMailboxTxt);
+      BookingSync.VALIDATE("User ID",USERID);
+      BookingSync.INSERT;
+    END;
+
+    [Normal]
+    [External]
+    PROCEDURE SetupExchangeSync@89(VAR ExchangeSync@1000 : Record 6700);
+    BEGIN
+      IF ExchangeSync.GET(USERID) THEN
+        ExchangeSync.DELETE;
+
+      // Create a random folder id, but keep it consistent for the entire run.
+      IF FolderId = '' THEN
+        FolderId := COPYSTR(LibraryUtility.GenerateRandomText(30),1,30);
+
+      ExchangeSync.INIT;
+      ExchangeSync."User ID" := USERID;
+      ExchangeSync.SetExchangeAccountPassword(PasswordTxt);
+      ExchangeSync."Folder ID" := FolderId;
+      SetExchangeIncrementedSyncTime(ExchangeSync);
+      ExchangeSync.Enabled := TRUE;
+      ExchangeSync.INSERT;
+    END;
+
+    [External]
+    PROCEDURE SetupExchangeTableConnection@73(VAR ExchangeSync@1000 : Record 6700;VAR LocalConnectionID@1001 : GUID);
+    VAR
+      O365SyncManagement@1003 : Codeunit 6700;
+      LocalConnectionString@1002 : Text;
+    BEGIN
+      LocalConnectionID := CREATEGUID;
+      LocalConnectionString := O365SyncManagement.BuildExchangeConnectionString(ExchangeSync);
+      REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::Exchange,LocalConnectionID,LocalConnectionString);
+      SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::Exchange,LocalConnectionID);
+    END;
+
+    [External]
+    PROCEDURE SetupBookingTableConnection@5(VAR BookingSync@1000 : Record 6702;VAR LocalConnectionID@1001 : GUID);
+    VAR
+      O365SyncManagement@1003 : Codeunit 6700;
+      LocalConnectionString@1002 : Text;
+    BEGIN
+      LocalConnectionID := CREATEGUID;
+      LocalConnectionString := O365SyncManagement.BuildBookingsConnectionString(BookingSync);
+      REGISTERTABLECONNECTION(TABLECONNECTIONTYPE::Exchange,LocalConnectionID,LocalConnectionString);
+      SETDEFAULTTABLECONNECTION(TABLECONNECTIONTYPE::Exchange,LocalConnectionID);
+    END;
+
+    [External]
+    PROCEDURE SetupNavUser@3();
+    BEGIN
+      // Sets up the user if it doesn't exist (e.g. we're using Windows Auth and have no users defined)
+      User.SETRANGE("User Name",USERID);
+      IF NOT User.FINDFIRST THEN BEGIN
+        User.INIT;
+        User."User Security ID" := CREATEGUID;
+        User."User Name" := USERID;
+        User."Full Name" := User."User Name";
+        User."Windows Security ID" := SID(User."User Name");
+        User.INSERT(TRUE);
+      END;
+
+      User."Authentication Email" := AuthenticationEmailTxt;
+      User.MODIFY(TRUE);
+    END;
+
+    [Normal]
+    [External]
+    PROCEDURE SetExchangeIncrementedSyncTime@77(VAR ExchangeSync@1000 : Record 6700);
+    VAR
+      ExchangeContact@1003 : Record 6701;
+      ConnectionGUID@1001 : GUID;
+      SyncTime@1002 : DateTime;
+      CurrentDateTime@1005 : DateTime;
+      IncrementTime@1004 : Duration;
+    BEGIN
+      // Gets the modified time of the 'no sync' contact and returns a date time that is more recent.
+      // Defaulting to current-1Day if that record does not exist.
+      // This allows us to use a consistent sync date that should always exclude this contact, while allowing
+      // all of the others to sync properly.
+
+      // Increment the sync time by one minute:
+      IncrementTime := 60 * 1000;
+
+      SetupExchangeTableConnection(ExchangeSync,ConnectionGUID);
+
+      IF ExchangeContact.GET(O365Email1emailcomNoSyncTxt) THEN BEGIN
+        SyncTime := ExchangeContact.LastModifiedTime;
+        SyncTime := CREATEDATETIME(DT2DATE(SyncTime),(DT2TIME(SyncTime) + IncrementTime));
+      END ELSE
+        SyncTime := CREATEDATETIME(CALCDATE('<CD-1D>',TODAY),TIME);
+
+      // If, for any reason, the sync time is in the future, wait until that time has passed
+      // This ensures that the 'no sync' record's modified time is older than the sync time.
+      CurrentDateTime := CREATEDATETIME(TODAY,TIME);
+      IF CurrentDateTime < SyncTime THEN
+        SLEEP(SyncTime - CurrentDateTime + (IncrementTime * 5));
+
+      ExchangeSync."Last Sync Date Time" := SyncTime;
+
+      UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::Exchange,ConnectionGUID);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

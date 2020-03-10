@@ -1,0 +1,143 @@
+﻿OBJECT XMLport 5407553 Location Branch Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerorte Filialen Export;
+               ENU=Location Branch Export];
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,6,XMLPORT::"Location Branch Export",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                    DialogMgt_GC.CloseDialog;
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{6AEE842E-773C-4A28-AD1A-C6DBFE65E920}];  ;locations           ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{E11EFC55-42E4-448C-A9A8-30F5F017005B}];1 ;location            ;Element ;Table   ;
+                                                  SourceTable=Table14;
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         WebshopEventJournal_GT.Filter := Location.GETFILTERS;
+                                                                       END;
+                                                                        }
+
+    { [{CD5CBFA3-0094-45FA-8FA0-F5D839A3F75F}];2 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Location::Code }
+
+    { [{5993B3FF-1C17-47E0-8041-08B235FF1059}];2 ;name                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::Name }
+
+    { [{FCFD1558-83B3-4582-B1CB-6C8D00353A18}];2 ;name2               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::Name 2 }
+
+    { [{B0DEBC5B-1F3A-4D92-A548-5F1C6B6B0BEC}];2 ;address             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::Address }
+
+    { [{8410D780-C312-462A-9FFF-E299C461E6C6}];2 ;address2            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::Address 2 }
+
+    { [{D96D8665-40DC-47A4-820C-DCC1E64314E2}];2 ;postCode            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Location::Post Code }
+
+    { [{EEC3EC70-9C9A-401D-A34D-93C74232BE89}];2 ;city                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::City }
+
+    { [{140865DD-E1D8-4AC9-A241-74244BF192AD}];2 ;county              ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::County }
+
+    { [{CB36ABB3-B203-4ED5-92C0-4AD8A1231AC9}];2 ;countryRegion       ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Location::Country/Region Code }
+
+    { [{E64AFFD0-C7C2-4E33-8FD3-DCE1AF060D6D}];2 ;phoneNo             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::Phone No. }
+
+    { [{3B2E4E93-2BE3-4F13-9A30-863984EDFBD5}];2 ;phoneNo2            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::Phone No. 2 }
+
+    { [{758B28CF-ACE2-431E-862A-0CE00633EDFA}];2 ;telexNo             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::Telex No. }
+
+    { [{014F4E6C-9DC3-49F4-A009-DE82156C9E8C}];2 ;faxNo               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::Fax No. }
+
+    { [{6D5CA6F8-3B13-4C42-86BC-67DCB2AE6E0D}];2 ;eMail               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::E-Mail }
+
+    { [{7986A286-2C8B-4BB8-AF3F-59F2998374CC}];2 ;homePage            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Location::Home Page }
+
+    { [{3F7ACC8D-B256-4ED9-A033-00C0DEAFBE67}];2 ;mainWarehouse       ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Location::Main Warehouse }
+
+    { [{E6389146-9F79-4CF5-BDAD-6652317E822B}];2 ;shop                ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Location::Shop }
+
+    { [{6E24F1BA-904B-4A98-B76A-5394A57F542E}];2 ;active              ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Location::Active }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079203 : Record 5407551;
+      DialogMgt_GC@5079202 : Codeunit 5232540;
+      WebshopMgt_GC@5079201 : Codeunit 5407541;
+      WebshopChannel_G@5079200 : Code[10];
+
+    PROCEDURE SetWebshopChannel@5079200(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+    }
+    END.
+  }
+}
+

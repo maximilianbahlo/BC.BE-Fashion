@@ -1,0 +1,127 @@
+﻿OBJECT Table 5079367 Fashion Dimensions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    OnDelete=BEGIN
+               FashionSetup_GT.GET;
+               CASE Code OF
+                 FashionSetup_GT.FDim1:
+                   ERROR(Text5079200_G,Code);
+                 FashionSetup_GT.FDim2:
+                   ERROR(Text5079200_G,Code);
+                 FashionSetup_GT.FDim3:
+                   ERROR(Text5079200_G,Code);
+                 FashionSetup_GT.FDim4:
+                   ERROR(Text5079200_G,Code);
+                 FashionSetup_GT.FDim5:
+                   ERROR(Text5079200_G,Code);
+                 FashionSetup_GT.FDim6:
+                   ERROR(Text5079200_G,Code);
+                 FashionSetup_GT.FDim7:
+                   ERROR(Text5079200_G,Code);
+                 FashionSetup_GT.FDim8:
+                   ERROR(Text5079200_G,Code);
+                 FashionSetup_GT.FDim9:
+                   ERROR(Text5079200_G,Code);
+                 FashionSetup_GT.FDim10:
+                   ERROR(Text5079200_G,Code);
+               END;
+             END;
+
+    CaptionML=[DEU=Fashion Dimensionen;
+               ENU=Fashion Dimensions];
+    LookupPageID=Page5079387;
+    DrillDownPageID=Page5079387;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;OnValidate=VAR
+                                                                GLAcc@1140003 : Record 15;
+                                                                BusUnit@1140002 : Record 220;
+                                                                Item@1140001 : Record 27;
+                                                                Location@1140000 : Record 14;
+                                                              BEGIN
+                                                                IF (UPPERCASE(Code) = UPPERCASE(GLAcc.TABLECAPTION)) OR
+                                                                  (UPPERCASE(Code) = UPPERCASE(BusUnit.TABLECAPTION)) OR
+                                                                  (UPPERCASE(Code) = UPPERCASE(Item.TABLECAPTION)) OR
+                                                                  (UPPERCASE(Code) = UPPERCASE(Location.TABLECAPTION)) OR
+                                                                  (UPPERCASE(Code) = UPPERCASE(Text5079201_G))
+                                                                THEN
+                                                                  ERROR(Text5079202_G,FIELDCAPTION(Code),GLAcc.TABLECAPTION,BusUnit.TABLECAPTION,Item.TABLECAPTION,Location.TABLECAPTION);
+
+                                                                UpdateText(Code,'',Name);
+                                                                UpdateText(Code,Text5079203_G,"Code Caption");
+                                                                UpdateText(Code,Text5079204_G,"Filter Caption");
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Name                ;Text30        ;CaptionML=[DEU=Name;
+                                                              ENU=Description] }
+    { 3   ;   ;Code Caption        ;Text30        ;CaptionML=[DEU=Code Überschrift;
+                                                              ENU=Code Caption] }
+    { 4   ;   ;Filter Caption      ;Text30        ;CaptionML=[DEU=Filter Überschrift;
+                                                              ENU=Filter Caption] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1117300005 : TextConst 'DEU=Code %1 ist in Fashion Einrichtung zugewiesen.;ENU=Code %1 is used in Fashion Setup.';
+      Text5079201_G@1117300003 : TextConst 'DEU=Periode;ENU=Period';
+      Text5079202_G@1117300002 : TextConst 'DEU=%1 kann weder %2, %3, %4, %5, noch Periode sein. Diese Namen werden vom Programm intern verwendet.;ENU=%1 can not be %2, %3, %4, %5 or Period. These names are used internally by the system.';
+      Text5079203_G@1117300001 : TextConst 'DEU=Code;ENU=Code';
+      Text5079204_G@1117300000 : TextConst 'DEU=Filter;ENU=Filter';
+      FashionSetup_GT@1117300004 : Record 5079200;
+
+    PROCEDURE UpdateText@1117300000(Code_P@1117300000 : Code[20];AddText_P@1117300001 : Text[30];VAR Text_P@1117300002 : Text[30]);
+    BEGIN
+      IF Text_P = '' THEN BEGIN
+        Text_P := LOWERCASE(Code_P);
+        Text_P[1] := Code_P[1];
+        IF AddText_P <> '' THEN
+          Text_P := STRSUBSTNO('%1 %2',Text_P,AddText_P);
+      END;
+    END;
+
+    PROCEDURE GetFashDimCaption@1117300005(DimNo_P@1117300001 : Integer) : Text;
+    VAR
+      FashionSetup_LT@1117300000 : Record 5079200;
+      FashionDimensions_LT@1117300003 : Record 5079367;
+      RecRefFNSetup_LRR@1117300002 : RecordRef;
+      Text001_L@1117300004 : TextConst 'DEU=Dimension;ENU=Dimension';
+    BEGIN
+      FashionSetup_LT.GET;
+      RecRefFNSetup_LRR.GETTABLE(FashionSetup_LT);
+
+      IF FORMAT(RecRefFNSetup_LRR.FIELD(FashionSetup_LT.FIELDNO(FDim1) + DimNo_P - 1)) <> '' THEN BEGIN
+        FashionDimensions_LT.GET(FORMAT(RecRefFNSetup_LRR.FIELD(FashionSetup_LT.FIELDNO(FDim1) + DimNo_P - 1)));
+        IF FashionDimensions_LT.Name <> '' THEN
+          EXIT(FashionDimensions_LT.Name)
+        ELSE
+          EXIT(FORMAT(RecRefFNSetup_LRR.FIELD(FashionSetup_LT.FIELDNO(FDim1) + DimNo_P - 1)));
+      END ELSE
+        EXIT(Text001_L + ' ' + FORMAT(DimNo_P));
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 24.06.14 Fkt. GetFashDimCaption
+    }
+    END.
+  }
+}
+

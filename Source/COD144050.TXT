@@ -1,0 +1,689 @@
+﻿OBJECT Codeunit 144050 ERM Finance Reports
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVDE14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      FilterValue@1140006 : TextConst 'ENU=No.: %1';
+      FormatString@1140021 : TextConst 'ENU=<Precision,2><Standard Format,1>';
+      PostingDateError@1140001 : TextConst 'ENU=Specify a filter for the %1 field in the %2 table.';
+      Assert@1140000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryERM@1140011 : Codeunit 131300;
+      LibraryInventory@1140008 : Codeunit 132201;
+      LibraryPurchase@1140007 : Codeunit 130512;
+      LibraryReportDataset@1140002 : Codeunit 131007;
+      RangeFilter@1140005 : TextConst 'ENU=%1|%2';
+      RemainingAmountCaption@1140004 : TextConst 'ENU=CurrTotalBuffer2TotAmt';
+      VendFilterCaption@1140003 : TextConst 'ENU=VendFilter';
+      LibrarySales@1140014 : Codeunit 130509;
+      LibraryVariableStorage@1140010 : Codeunit 131004;
+      LibraryRandom@1140009 : Codeunit 130440;
+      GLAccountNoCaption@1140013 : TextConst 'ENU=GLAccountNo';
+      PeriodDebitAmountCaption@1140012 : TextConst 'ENU=PeriodDebitAmount';
+      VendorNoCaption@1140015 : TextConst 'ENU=Vendor_Vendor__No__';
+      CustomerNoCaption@1140016 : TextConst 'ENU=No_Cust';
+      ValueNotMatch@1140017 : TextConst 'ENU=Value must match.';
+
+    [Test]
+    [HandlerFunctions(VATViesDeclarationTaxHandler)]
+    PROCEDURE VATViesDeclarationTaxReportPostDateError@1140000();
+    VAR
+      VATEntry@1140000 : Record 254;
+    BEGIN
+      // Verify error for blank Posting Date on VAT-Vies Declaration Tax - DE Report.
+
+      // Setup.
+      Initialize;
+      COMMIT;
+
+      // Exercise.
+      ASSERTERROR REPORT.RUN(REPORT::"VAT-Vies Declaration Tax - DE");
+
+      // Verify: Verify error for blank Posting Date.
+      Assert.ExpectedError(STRSUBSTNO(PostingDateError,VATEntry.FIELDCAPTION("Posting Date"),VATEntry.TABLECAPTION));
+    END;
+
+    [Test]
+    [HandlerFunctions(VendorDetailedAgingRequestPageHandler)]
+    PROCEDURE VendDtldAgingReportWithoutVendorFilter@1140016();
+    BEGIN
+      // Verify Vendor Detailed Aging Report without any Vendor No. filter.
+
+      // Setup.
+      Initialize;
+      COMMIT;
+
+      // Exercise and Verify.
+      RunVendorDetailedAgingReportAndVerify(WORKDATE,'','');  // Blank values for Vendor No.
+    END;
+
+    [Test]
+    [HandlerFunctions(VendorDetailedAgingRequestPageHandler)]
+    PROCEDURE VendDtldAgingReportWithVendorNoFilter@1140005();
+    VAR
+      PurchaseHeader@1140000 : Record 38;
+    BEGIN
+      // Verify Vendor Detailed Aging Report with one Vendor No. as filter.
+
+      // Setup: Create and post Purchase Invoice.
+      Initialize;
+      CreateAndPostPurchaseInvoice(PurchaseHeader);
+
+      // Exercise and Verify.
+      RunVendorDetailedAgingReportAndVerify(
+        PurchaseHeader."Due Date",PurchaseHeader."Buy-from Vendor No.",STRSUBSTNO(FilterValue,PurchaseHeader."Buy-from Vendor No."));
+    END;
+
+    [Test]
+    [HandlerFunctions(VendorDetailedAgingRequestPageHandler)]
+    PROCEDURE VendDtldAgingReportWithVendorNoRangeFilter@1140014();
+    VAR
+      PurchaseHeader@1140000 : Record 38;
+      PurchaseHeader2@1140002 : Record 38;
+    BEGIN
+      // Verify Vendor Detailed Aging Report with Vendor No. range as filter.
+
+      // Setup: Create and post Purchase Invoice for different Vendors.
+      Initialize;
+      CreateAndPostPurchaseInvoice(PurchaseHeader);
+      CreateAndPostPurchaseInvoice(PurchaseHeader2);
+
+      // Exercise and Verify.
+      RunVendorDetailedAgingReportAndVerify(
+        PurchaseHeader."Due Date",STRSUBSTNO(RangeFilter,PurchaseHeader."Buy-from Vendor No.",PurchaseHeader2."Buy-from Vendor No."),
+        STRSUBSTNO(FilterValue,STRSUBSTNO(RangeFilter,PurchaseHeader."Buy-from Vendor No.",PurchaseHeader2."Buy-from Vendor No.")));
+    END;
+
+    [Test]
+    [HandlerFunctions(GLTotalBalanceRequestPageHandler)]
+    PROCEDURE GLTotalBalanceReportDateFilterError@1140002();
+    VAR
+      GLAccount@1140000 : Record 15;
+    BEGIN
+      // Verify error for blank Date Filter on  G/L Total Balance Report.
+
+      // Setup: Enqueue values for GLTotalBalanceRequestPageHandler.
+      Initialize;
+      LibraryVariableStorage.Enqueue(0D);
+      LibraryVariableStorage.Enqueue('');
+      COMMIT;
+
+      // Exercise.
+      ASSERTERROR REPORT.RUN(REPORT::"G/L Total-Balance");
+
+      // Verify: Verify error for blank Posting Date.
+      Assert.ExpectedError(STRSUBSTNO(PostingDateError,GLAccount.FIELDCAPTION("Date Filter"),GLAccount.TABLECAPTION));
+    END;
+
+    [Test]
+    [HandlerFunctions(GLTotalBalanceRequestPageHandler)]
+    PROCEDURE GLTotalBalanceReport@1140018();
+    VAR
+      GLAccount@1140000 : Record 15;
+      GenJournalLine@1140001 : Record 81;
+    BEGIN
+      // Verify G/L Total Balance Report.
+
+      // Setup: Create and post Gen.Journal Line for G/L Account.
+      Initialize;
+      LibraryERM.CreateGLAccount(GLAccount);
+      CreateAndPostGenJournalLine(GenJournalLine,GenJournalLine."Account Type"::"G/L Account",GLAccount."No.");
+
+      // Exercise.
+      REPORT.RUN(REPORT::"G/L Total-Balance");
+
+      // Verify: Verify Amount on G/L Total-Balance Report.
+      LibraryReportDataset.LoadDataSetFile;
+      VerifyAmountOnReport(GenJournalLine."Account No.",GLAccountNoCaption,PeriodDebitAmountCaption,GenJournalLine.Amount);
+    END;
+
+    [Test]
+    [HandlerFunctions(CustomerTotalBalanceRequestPageHandler)]
+    PROCEDURE CustomerTotalBalanceReportDateFilterError@1140007();
+    VAR
+      Customer@1140000 : Record 18;
+    BEGIN
+      // Verify error for blank Date Filter on Customer Total Balance Report.
+
+      // Setup: Enqueue values for CustomerTotalBalanceRequestPageHandler.
+      Initialize;
+      LibraryVariableStorage.Enqueue(0D);
+      LibraryVariableStorage.Enqueue('');
+      COMMIT;
+
+      // Exercise.
+      ASSERTERROR REPORT.RUN(REPORT::"Customer Total-Balance");
+
+      // Verify: Verify error for blank Posting Date.
+      Assert.ExpectedError(STRSUBSTNO(PostingDateError,Customer.FIELDCAPTION("Date Filter"),Customer.TABLECAPTION));
+    END;
+
+    [Test]
+    [HandlerFunctions(CustomerTotalBalanceRequestPageHandler)]
+    PROCEDURE CustomerTotalBalanceReport@1140009();
+    VAR
+      Customer@1140000 : Record 18;
+      GenJournalLine@1140001 : Record 81;
+    BEGIN
+      // Verify Customer Total Balance Report.
+
+      // Setup: Create and post Gen.Journal Line for Customer.
+      Initialize;
+      LibrarySales.CreateCustomer(Customer);
+      CreateAndPostGenJournalLine(GenJournalLine,GenJournalLine."Account Type"::Customer,Customer."No.");
+
+      // Exercise.
+      REPORT.RUN(REPORT::"Customer Total-Balance");
+
+      // Verify: Verify Amount on Customer Total-Balance Report.
+      LibraryReportDataset.LoadDataSetFile;
+      VerifyAmountOnReport(GenJournalLine."Account No.",CustomerNoCaption,PeriodDebitAmountCaption,GenJournalLine.Amount);
+    END;
+
+    [Test]
+    [HandlerFunctions(VendorTotalBalanceRequestPageHandler)]
+    PROCEDURE VendorTotalBalanceReportDateFilterError@1140008();
+    VAR
+      Vendor@1140000 : Record 23;
+    BEGIN
+      // Verify error for blank Date Filter on Vendor Total Balance Report.
+
+      // Setup: Enqueue values for VendorTotalBalanceRequestPageHandler.
+      Initialize;
+      LibraryVariableStorage.Enqueue(0D);
+      LibraryVariableStorage.Enqueue('');
+      COMMIT;
+
+      // Exercise.
+      ASSERTERROR REPORT.RUN(REPORT::"Vendor Total-Balance");
+
+      // Verify: Verify error for blank Posting Date.
+      Assert.ExpectedError(STRSUBSTNO(PostingDateError,Vendor.FIELDCAPTION("Date Filter"),Vendor.TABLECAPTION));
+    END;
+
+    [Test]
+    [HandlerFunctions(VendorTotalBalanceRequestPageHandler)]
+    PROCEDURE VendorTotalBalanceReport@1140010();
+    VAR
+      Vendor@1140000 : Record 23;
+      GenJournalLine@1140001 : Record 81;
+    BEGIN
+      // Verify Vendor Total Balance Report.
+
+      // Setup: Create and post Gen.Journal Line for Vendor.
+      Initialize;
+      LibraryPurchase.CreateVendor(Vendor);
+      CreateAndPostGenJournalLine(GenJournalLine,GenJournalLine."Account Type"::Vendor,Vendor."No.");
+
+      // Exercise.
+      REPORT.RUN(REPORT::"Vendor Total-Balance");
+
+      // Verify: Verify Amount on Vendor Total-Balance Report.
+      LibraryReportDataset.LoadDataSetFile;
+      VerifyAmountOnReport(GenJournalLine."Account No.",VendorNoCaption,PeriodDebitAmountCaption,GenJournalLine.Amount);
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyCustomerEntriesHandler,VATAdvNotAccProofReqPageHandler)]
+    PROCEDURE GLVATReconciliationWithUnrealizedVATTrueAndPmtDisc@1140015();
+    VAR
+      VATPostingSetup@1140000 : Record 325;
+    BEGIN
+      // Verify G/L - VAT Reconciliation Report with Unrealized VAT TRUE when only one payment discount is posted to the account.
+      GLVATReconciliationWithPaymentDiscount(TRUE,VATPostingSetup."Unrealized VAT Type"::Percentage);
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyCustomerEntriesHandler,VATAdvNotAccProofReqPageHandler)]
+    PROCEDURE GLVATReconciliationWithUnrealizedVATFalseAndPmtDisc@1140043();
+    VAR
+      VATPostingSetup@1140000 : Record 325;
+    BEGIN
+      // Verify G/L - VAT Reconciliation Report with Unrealized VAT FALSE when only one payment discount is posted to the account.
+      GLVATReconciliationWithPaymentDiscount(FALSE,VATPostingSetup."Unrealized VAT Type"::" ");
+    END;
+
+    LOCAL PROCEDURE GLVATReconciliationWithPaymentDiscount@1140020(UnrealizedVAT@1140002 : Boolean;UnrealizedVATType@1140003 : Option);
+    VAR
+      VATPostingSetup@1140012 : Record 325;
+      GeneralLedgerSetup@1140011 : Record 98;
+      SalesLine@1140008 : Record 37;
+    BEGIN
+      // Setup: Create and post Sales Invoice, Apply the Payment over Invoice.
+      Initialize;
+      GeneralLedgerSetup.GET;
+      CreateAndUpdateDACHReportSelection;
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      SetupForGLVATReconciliation(SalesLine,VATPostingSetup,UnrealizedVAT,UnrealizedVATType);
+
+      // Exercise and Verification:
+      RunAndVerifyGLVATReconciliation(SalesLine);
+
+      // Tear Down:
+      RollbackGLAndVATSetup(GeneralLedgerSetup."Unrealized VAT",VATPostingSetup);
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyCustomerEntriesHandler,VATAdvNotAccProofReqPageHandler)]
+    PROCEDURE GLVATReconciliationWithUnrealizedVATTrueMultipleDisc@1140047();
+    VAR
+      VATPostingSetup@1140012 : Record 325;
+    BEGIN
+      // Verify G/L - VAT Reconciliation Report with Unrealized VAT TRUE when multiple payment discount is posted to the account.
+      GLVATReconciliationWithMultiplePmtDisc(TRUE,VATPostingSetup."Unrealized VAT Type"::Percentage);
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyCustomerEntriesHandler,VATAdvNotAccProofReqPageHandler)]
+    PROCEDURE GLVATReconciliationWithUnrealizedVATFalseMultipleDisc@1140022();
+    VAR
+      VATPostingSetup@1140012 : Record 325;
+    BEGIN
+      // Verify G/L - VAT Reconciliation Report with Unrealized VAT FALSE when multilple payment discount is posted to the account.
+      GLVATReconciliationWithMultiplePmtDisc(FALSE,VATPostingSetup."Unrealized VAT Type"::" ");
+    END;
+
+    LOCAL PROCEDURE GLVATReconciliationWithMultiplePmtDisc@1140056(UnrealizedVAT@1140003 : Boolean;UnrealizedVATType@1140002 : Option);
+    VAR
+      VATPostingSetup@1140012 : Record 325;
+      GeneralLedgerSetup@1140011 : Record 98;
+      SalesHeader@1140009 : Record 36;
+      SalesLine@1140008 : Record 37;
+    BEGIN
+      // Setup: Create and post Sales Invoice with multiple lines, Apply the Payment over Invoice.
+      Initialize;
+      GeneralLedgerSetup.GET;
+      CreateAndUpdateDACHReportSelection;
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      SetupForGLVATReconciliation(SalesLine,VATPostingSetup,UnrealizedVAT,UnrealizedVATType);
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      CreateSalesLine(SalesLine,SalesHeader,CreateGLAccountWithVAT(VATPostingSetup));
+
+      // Exercise and Verification:
+      RunAndVerifyGLVATReconciliation(SalesLine);
+
+      // Tear Down:
+      RollbackGLAndVATSetup(GeneralLedgerSetup."Unrealized VAT",VATPostingSetup);
+    END;
+
+    LOCAL PROCEDURE Initialize@1140003();
+    VAR
+      LibraryERMCountryData@1140000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Finance Reports");
+      LibraryVariableStorage.Clear;
+      CLEAR(LibraryReportDataset);
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+    END;
+
+    LOCAL PROCEDURE CalculateAmount@1140035(VAR GLEntry@1140001 : Record 17;GLAccountNo@1140000 : Code[20]);
+    BEGIN
+      GLEntry.SETCURRENTKEY("G/L Account No.","Posting Date");
+      GLEntry.SETRANGE("G/L Account No.",GLAccountNo);
+      GLEntry.SETRANGE("Posting Date",WORKDATE);
+      GLEntry.CALCSUMS(Amount,"VAT Amount");
+    END;
+
+    LOCAL PROCEDURE CalculateRemAmountAsOfDueDate@1140019(DueDate@1140001 : Date;VendorNoFilter@1140002 : Text) RemAmount : Decimal;
+    VAR
+      VendorLedgerEntry@1170000000 : Record 25;
+    BEGIN
+      VendorLedgerEntry.SETFILTER("Vendor No.",VendorNoFilter);
+      VendorLedgerEntry.SETFILTER("Due Date",'%1..%2',0D,DueDate);
+      VendorLedgerEntry.SETRANGE("Currency Code",'');
+      IF VendorLedgerEntry.FINDSET THEN
+        REPEAT
+          VendorLedgerEntry.CALCFIELDS("Remaining Amount");
+          RemAmount += VendorLedgerEntry."Remaining Amount";
+        UNTIL VendorLedgerEntry.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreateAndUpdateCustomer@1140031(VATBusPostingGroup@1140000 : Code[20]) : Code[20];
+    VAR
+      Customer@1140002 : Record 18;
+      PaymentTerms@1140001 : Record 3;
+    BEGIN
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+      Customer.VALIDATE("Payment Terms Code",PaymentTerms.Code);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndUpdateDACHReportSelection@1140038();
+    VAR
+      DACHReportSelections@1140000 : Record 26100;
+    BEGIN
+      DACHReportSelections.SETRANGE(Usage,DACHReportSelections.Usage::"Sales VAT Acc. Proof");
+      IF NOT DACHReportSelections.FINDFIRST THEN BEGIN
+        DACHReportSelections.INIT;
+        DACHReportSelections.VALIDATE(Usage,DACHReportSelections.Usage::"Sales VAT Acc. Proof");
+        DACHReportSelections.VALIDATE(Sequence,FORMAT(LibraryRandom.RandInt(10)));
+        DACHReportSelections.INSERT(TRUE);
+        DACHReportSelections.VALIDATE("Report ID",REPORT::"G/L - VAT Reconciliation");
+        DACHReportSelections.MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateAndPostGenJournalLine@1140021(VAR GenJournalLine@1140000 : Record 81;AccountType@1140001 : Option;AccountNo@1140002 : Code[20]);
+    BEGIN
+      CreateGenJournalLine(
+        GenJournalLine,AccountType,GenJournalLine."Document Type"::" ",AccountNo,LibraryRandom.RandDec(100,2));  // Use Random Amount.
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // Enqueue values for various RequestPageHandler.
+      LibraryVariableStorage.Enqueue(GenJournalLine."Posting Date");
+      LibraryVariableStorage.Enqueue(GenJournalLine."Account No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndPostGenGeneralLineAndApplyEntries@1140032(VAR GenJournalLine@1140001 : Record 81;AccountNo@1140000 : Code[20]);
+    VAR
+      GenJournalBatch@1140004 : Record 232;
+      GeneralJournal@1140003 : TestPage 39;
+    BEGIN
+      CreateGenJournalLine(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,GenJournalLine."Document Type"::Payment,AccountNo,0);  // Taken 0 for Amount as this is not important.
+      GenJournalBatch.GET(GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name");
+      COMMIT;
+      GeneralJournal.OPENEDIT;
+      GeneralJournal.CurrentJnlBatchName.SETVALUE(GenJournalBatch.Name);
+      GeneralJournal."Apply Entries".INVOKE;
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchaseInvoice@1140006(VAR PurchaseHeader@1140000 : Record 38);
+    VAR
+      Item@1140004 : Record 27;
+      PurchaseLine@1140003 : Record 39;
+      Vendor@1140001 : Record 23;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,Vendor."No.");
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,LibraryInventory.CreateItem(Item),LibraryRandom.RandDec(100,2));  // Random value for Quantity.
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(100,2));  // Random value for Direct Unit Cost.
+      PurchaseLine.MODIFY(TRUE);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateGenJournalLine@1140023(VAR GenJournalLine@1140002 : Record 81;AccountType@1140001 : Option;DocumentType@1140005 : Option;AccountNo@1140000 : Code[20];Amount@1140003 : Decimal);
+    VAR
+      GenJournalBatch@1140004 : Record 232;
+    BEGIN
+      SelectGenJournalBatch(GenJournalBatch);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,DocumentType,
+        AccountType,AccountNo,Amount);  // Use Random Amount.
+    END;
+
+    LOCAL PROCEDURE CreateGLAccountWithVAT@1140034(VATPostingSetup@1003 : Record 325) : Code[20];
+    VAR
+      GLAccount@1001 : Record 15;
+      GeneralPostingSetup@1140000 : Record 252;
+    BEGIN
+      LibraryERM.FindGeneralPostingSetup(GeneralPostingSetup);
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount.VALIDATE("Gen. Posting Type",GLAccount."Gen. Posting Type"::Sale);
+      GLAccount.VALIDATE("Gen. Prod. Posting Group",GeneralPostingSetup."Gen. Prod. Posting Group");
+      GLAccount.VALIDATE("Gen. Bus. Posting Group",GeneralPostingSetup."Gen. Bus. Posting Group");
+      GLAccount.VALIDATE("VAT Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+      GLAccount.VALIDATE("VAT Prod. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      GLAccount.MODIFY(TRUE);
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateSalesLine@1140052(VAR SalesLine@1140000 : Record 37;SalesHeader@1140001 : Record 36;No@1140002 : Code[20]);
+    BEGIN
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::"G/L Account",No,
+        LibraryRandom.RandInt(10));  // Using Random value for Quantity.
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandInt(10));  // Using Random value for Unit Price.
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesInvoice@1140033(VAR SalesLine@1140002 : Record 37;VATPostingSetup@1140001 : Record 325);
+    VAR
+      SalesHeader@1140000 : Record 36;
+    BEGIN
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::Invoice,CreateAndUpdateCustomer(VATPostingSetup."VAT Bus. Posting Group"));
+      CreateSalesLine(SalesLine,SalesHeader,CreateGLAccountWithVAT(VATPostingSetup));
+    END;
+
+    LOCAL PROCEDURE RollbackGLAndVATSetup@1140024(UnrealizedVAT@1140001 : Boolean;VATPostingSetup@1140000 : Record 325);
+    BEGIN
+      UpdateUnrealizedVATSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type",VATPostingSetup."Sales VAT Unreal. Account");
+      UpdateGeneralLedgerSetup(UnrealizedVAT);
+    END;
+
+    LOCAL PROCEDURE RunVendorDetailedAgingReportAndVerify@1140017(EndingDate@1140000 : Date;VendorNo@1140001 : Text[50];VendorFilterValue@1140002 : Text[50]);
+    VAR
+      RemAmount@1140003 : Decimal;
+    BEGIN
+      // Calculate Remaining Amount till Due Date.
+      RemAmount := CalculateRemAmountAsOfDueDate(EndingDate,VendorNo);
+
+      // Enqueue for VendorDetailedAgingRequestPageHandler.
+      LibraryVariableStorage.Enqueue(EndingDate);
+      LibraryVariableStorage.Enqueue(VendorNo);
+
+      // Exercise: Run Vendor Detailed Aging Report.
+      REPORT.RUN(REPORT::"Vendor Detailed Aging");
+
+      // Verify: Verify Vendor filter and Remaining Amount on the report.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists(VendFilterCaption,VendorFilterValue);
+      LibraryReportDataset.AssertElementWithValueExists(RemainingAmountCaption,RemAmount);
+    END;
+
+    LOCAL PROCEDURE RunAndVerifyGLVATReconciliation@1140036(SalesLine@1140011 : Record 37);
+    VAR
+      GeneralPostingSetup@1140008 : Record 252;
+      GenJournalLine@1140005 : Record 81;
+      GLEntry@1140004 : Record 17;
+      SalesHeader@1140003 : Record 36;
+      VATStatement@1140001 : TestPage 317;
+    BEGIN
+      // Post Sales Invoice.
+      GeneralPostingSetup.GET(SalesLine."Gen. Bus. Posting Group",SalesLine."Gen. Prod. Posting Group");
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Make Payment against Invoice and Apply the Payment over Invoice.
+      CreateAndPostGenGeneralLineAndApplyEntries(GenJournalLine,SalesHeader."Sell-to Customer No.");
+      CalculateAmount(GLEntry,GeneralPostingSetup."Sales Pmt. Disc. Debit Acc.");
+      COMMIT;  // Commit required to run the report.
+      VATStatement.OPENVIEW;
+
+      // Exercise: Run G/L - VAT Reconciliation report.
+      VATStatement.GLVATReconciliation.INVOKE;  // VAT Adv. Not. Acc. Proof.
+
+      // Verify: Verify Payment Discount amount and VAT amount on G/L - VAT Reconciliation report.
+      LibraryReportDataset.LoadDataSetFile;
+      // VerifyAmountOnReport(GeneralPostingSetup."Sales Pmt. Disc. Debit Acc.",GLAccountNo,AmountCaption,ROUND(GLEntry.Amount));
+      // VerifyAmountOnReport(GeneralPostingSetup."Sales Pmt. Disc. Debit Acc.",GLAccountNo,VATControlCaption,ROUND(GLEntry."VAT Amount"));
+    END;
+
+    LOCAL PROCEDURE SelectGenJournalBatch@1140025(VAR GenJournalBatch@1140000 : Record 232);
+    BEGIN
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch);
+    END;
+
+    LOCAL PROCEDURE SetupForGLVATReconciliation@1140059(VAR SalesLine@1140004 : Record 37;VATPostingSetup@1140001 : Record 325;UnrealizedVAT@1140008 : Boolean;UnrealizedVATType@1140005 : Option);
+    VAR
+      GLAccount@1140002 : Record 15;
+    BEGIN
+      LibraryERM.SetUnrealizedVAT(UnrealizedVAT);
+      LibraryERM.FindGLAccount(GLAccount);
+      UpdateUnrealizedVATSetup(VATPostingSetup,UnrealizedVATType,GLAccount."No.");
+      CreateSalesInvoice(SalesLine,VATPostingSetup);
+    END;
+
+    LOCAL PROCEDURE UpdateGeneralLedgerSetup@1140030(UnrealizedVAT@1001 : Boolean);
+    VAR
+      GeneralLedgerSetup@1140000 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Unrealized VAT",UnrealizedVAT);
+      GeneralLedgerSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateUnrealizedVATSetup@1140029(VATPostingSetup@1140002 : Record 325;UnrealizedVATType@1140001 : Option;SalesVATUnrealAccount@1140000 : Code[20]);
+    BEGIN
+      VATPostingSetup.GET(VATPostingSetup."VAT Bus. Posting Group",VATPostingSetup."VAT Prod. Posting Group");
+      VATPostingSetup.VALIDATE("Unrealized VAT Type",UnrealizedVATType);
+      VATPostingSetup.VALIDATE("Sales VAT Unreal. Account",SalesVATUnrealAccount);
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyAmountOnReport@1140028(AccountNo@1140000 : Code[20];AccountNoCaption@1140001 : Text[50];AmountCaption@1140003 : Text[50];Amount@1140002 : Decimal);
+    BEGIN
+      LibraryReportDataset.SetRange(AccountNoCaption,AccountNo);
+      LibraryReportDataset.GetNextRow;
+      LibraryReportDataset.AssertCurrentRowValueEquals(AmountCaption,Amount);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyCustomerEntriesHandler@1140026(VAR ApplyCustomerEntries@1140000 : TestPage 232);
+    BEGIN
+      ApplyCustomerEntries."Set Applies-to ID".INVOKE;  // Set Applies To ID.
+      ApplyCustomerEntries.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE VATViesDeclarationTaxHandler@1140001(VAR VATViesDeclarationTaxDE@1140000 : TestRequestPage 11007);
+    VAR
+      RepPeriod@1140001 : 'January,February,March,April,May,June,July,August,September,October,November,December,1. Quarter,2. Quarter,3. Quarter,4. Quarter,Jan/Feb,April/May,July/Aug,Oct/Nov,Calendar Year';
+    BEGIN
+      VATViesDeclarationTaxDE.Control1140000.SETVALUE(RepPeriod::January);  // Setting value for control 'Reporting Period'.
+      VATViesDeclarationTaxDE.Control1140002.SETVALUE(WORKDATE);  // Setting value for control 'Date of Signature'.
+      VATViesDeclarationTaxDE."VAT Entry".SETFILTER("Posting Date",FORMAT(0D));
+      VATViesDeclarationTaxDE.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE VendorDetailedAgingRequestPageHandler@1140004(VAR VendorDetailedAging@1140000 : TestRequestPage 11006);
+    VAR
+      EndingDate@1140001 : Variant;
+      No@1140002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(EndingDate);  // Dequeue variable.
+      LibraryVariableStorage.Dequeue(No);  // Dequeue variable.
+      VendorDetailedAging.EndingDate.SETVALUE(EndingDate);  // Control use for Ending Date.
+      VendorDetailedAging.Vendor.SETFILTER("No.",No);
+      VendorDetailedAging.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE GLTotalBalanceRequestPageHandler@1140011(VAR GLTotalBalance@1140000 : TestRequestPage 11002);
+    VAR
+      DateFilter@1140001 : Variant;
+      No@1140002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(DateFilter);  // Dequeue variable.
+      LibraryVariableStorage.Dequeue(No);  // Dequeue variable.
+      GLTotalBalance."G/L Account".SETFILTER("No.",No);
+      GLTotalBalance."G/L Account".SETFILTER("Date Filter",FORMAT(DateFilter));
+      GLTotalBalance.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE CustomerTotalBalanceRequestPageHandler@1140012(VAR CustomerTotalBalance@1140000 : TestRequestPage 11003);
+    VAR
+      DateFilter@1140002 : Variant;
+      No@1140001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(DateFilter);  // Dequeue variable.
+      LibraryVariableStorage.Dequeue(No);  // Dequeue variable.
+      CustomerTotalBalance.Customer.SETFILTER("No.",No);
+      CustomerTotalBalance.Customer.SETFILTER("Date Filter",FORMAT(DateFilter));
+      CustomerTotalBalance.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE VendorTotalBalanceRequestPageHandler@1140013(VAR VendorTotalBalance@1140000 : TestRequestPage 11004);
+    VAR
+      DateFilter@1140002 : Variant;
+      No@1140001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(DateFilter);  // Dequeue variable.
+      LibraryVariableStorage.Dequeue(No);  // Dequeue variable.
+      VendorTotalBalance.Vendor.SETFILTER("No.",No);
+      VendorTotalBalance.Vendor.SETFILTER("Date Filter",FORMAT(DateFilter));
+      VendorTotalBalance.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE VATAdvNotAccProofReqPageHandler@1140027(VAR GLVATReconciliation@1140000 : TestRequestPage 11);
+    VAR
+      PeriodSelection@1140001 : 'Before and Within Period,Within Period';
+    BEGIN
+      GLVATReconciliation.StartDate.SETVALUE(FORMAT(WORKDATE));  // Setting value for control Start Date.
+      GLVATReconciliation.EndDateReq.SETVALUE(FORMAT(WORKDATE));  // Setting value for control End Date.
+      GLVATReconciliation.PeriodSelection.SETVALUE(FORMAT(PeriodSelection::"Within Period"));  // Setting value for control Period Selection.
+      GLVATReconciliation.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    BEGIN
+    {
+       1. Verify error for blank Posting Date on VAT-Vies Declaration Tax - DE Report.
+       2. Verify Vendor Detailed Aging Report without any Vendor No. filter.
+       3. Verify Vendor Detailed Aging Report with one Vendor No. as filter.
+       4. Verify Vendor Detailed Aging Report with Vendor No. range as filter.
+       5. Verify error for blank Date Filter on  G/L Total Balance Report.
+       6. Verify G/L Total Balance Report.
+       7. Verify error for blank Date Filter on Customer Total Balance Report.
+       8. Verify Customer Total Balance Report.
+       9. Verify error for blank Date Filter on Vendor Total Balance Report.
+      10. Verify Vendor Total Balance Report.
+      11. Verify G/L - VAT Reconciliation Report with Unrealized VAT TRUE when only one payment discount is posted to the account.
+      12. Verify G/L - VAT Reconciliation Report with Unrealized VAT FALSE when only one payment discount is posted to the account.
+      13. Verify G/L - VAT Reconciliation Report with Unrealized VAT TRUE when multiple payment discount is posted to the account.
+      14. Verify G/L - VAT Reconciliation Report with Unrealized VAT FALSE when multilple payment discount is posted to the account.
+
+       TFS_TS_ID = 326560
+       Covers Test cases :
+       ----------------------------------------------------------------
+       Test Function Name                                       TFS ID
+       ----------------------------------------------------------------
+       VATViesDeclarationTaxReportPostDateError                 151263
+
+       Covers Test cases: for WI - 326561
+       ---------------------------------------------------------------------------------------------------------
+       Test Function Name                                                                                TFS ID
+       ---------------------------------------------------------------------------------------------------------
+       VendDtldAgingReportWithoutVendorFilter, VendDtldAgingReportWithVendorNoFilter,
+       VendDtldAgingReportWithVendorNoRangeFilter,
+       GLTotalBalanceReportDateFilterError, GLTotalBalanceReport,
+       CustomerTotalBalanceReportDateFilterError, CustomerTotalBalanceReport,
+       VendorTotalBalanceReportDateFilterError, VendorTotalBalanceReport                                 151818
+
+       Covers Test cases: for WI - 326536
+       ---------------------------------------------------------------------------------------------------------
+       Test Function Name                                                                                TFS ID
+       ---------------------------------------------------------------------------------------------------------
+      GLVATReconciliationWithUnrealizedVATTrueAndPmtDisc                                             157359
+      GLVATReconciliationWithUnrealizedVATFalseAndPmtDisc                                            157318
+      GLVATReconciliationWithUnrealizedVATTrueMultipleDisc                                           157361
+      GLVATReconciliationWithUnrealizedVATFalseMultipleDisc                                          157319
+    }
+    END.
+  }
+}
+

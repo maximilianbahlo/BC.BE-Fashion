@@ -1,0 +1,143 @@
+﻿OBJECT Table 5079254 Order Correction Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,KB;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Korrekturbeleg Infopuffer;
+               ENU=Order Correction Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6;
+                                                                    ENU=0,1,2,3,4,5,6];
+                                                   OptionString=0,1,2,3,4,5,6 }
+    { 2   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 3   ;   ;Source Type         ;Option        ;CaptionML=[DEU=Herkunftstyp;
+                                                              ENU=Source Type];
+                                                   OptionCaptionML=[DEU=Debitor,Lagerort;
+                                                                    ENU=Customer,Locaton];
+                                                   OptionString=Customer,Locaton }
+    { 4   ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Customer)) Customer.No.
+                                                                 ELSE IF (Source Type=CONST(Locaton)) Location.Code;
+                                                   CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 5   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 6   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 7   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 8   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 9   ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 10  ;   ;Substitute Item No. ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Ersatz Artikelnr.;
+                                                              ENU=Substitute Item No.] }
+    { 11  ;   ;Substitute Variant Code;Code10     ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Substitute Item No.));
+                                                   CaptionML=[DEU=Ersatz Variantencode;
+                                                              ENU=Substitute Variant Code] }
+    { 12  ;   ;Substitute Colour   ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Substitute Item No.));
+                                                   CaptionML=[DEU=Ersatz Farbcode;
+                                                              ENU=Substitute Colour];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 13  ;   ;Substitute Size Run ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Substitute Item No.));
+                                                   CaptionML=[DEU=Ersatz Größengang;
+                                                              ENU=Substitute Size Run] }
+    { 14  ;   ;Substitute Size     ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Substitute Size Run));
+                                                   CaptionML=[DEU=Ersatz Größe;
+                                                              ENU=Substitute Size] }
+    { 15  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 16  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 17  ;   ;Substitute Description;Text50      ;CaptionML=[DEU=Ersatz Artikel Beschreibung;
+                                                              ENU=Description] }
+    { 18  ;   ;Substitute Description 2;Text50    ;CaptionML=[DEU=Ersatz Artikel Beschreibung 2;
+                                                              ENU=Substitute Description 2] }
+    { 19  ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type];
+                                                   OptionCaptionML=[DEU=Herkunftsnr.,Herkunftsnr. - Artikelvariante;
+                                                                    ENU=Source No.,Source No - Item Variant];
+                                                   OptionString=Source No.,Source No - Item Variant }
+    { 20  ;   ;Source No. Address  ;Text50        ;CaptionML=[DEU=Herkunftsnr. Adresse;
+                                                              ENU=Source No. Address] }
+    { 21  ;   ;Source No. Address 2;Text50        ;CaptionML=[DEU=Herkunftsnr. Adresse 2;
+                                                              ENU=Source No. Address 2] }
+    { 22  ;   ;Source No. Address 3;Text50        ;CaptionML=[DEU=Herkunftsnr. Adresse 3;
+                                                              ENU=Source No. Address 3] }
+    { 23  ;   ;Source No. Address 4;Text50        ;CaptionML=[DEU=Herkunftsnr. Adresse 4;
+                                                              ENU=Source No.Address 4] }
+    { 24  ;   ;Source No. Address 5;Text50        ;CaptionML=[DEU=Herkunftsnr. Adresse 5;
+                                                              ENU=Source No.Address 5] }
+    { 25  ;   ;Source No. Address 6;Text50        ;CaptionML=[DEU=Herkunftsnr. Adresse 6;
+                                                              ENU=Source No.Address 6] }
+    { 26  ;   ;Source No. Address 7;Text50        ;CaptionML=[DEU=Herkunftsnr. Adresse 7;
+                                                              ENU=Source No.Address 7] }
+    { 27  ;   ;Source No. Address 8;Text50        ;CaptionML=[DEU=Herkunftsnr. Adresse 8;
+                                                              ENU=Source No.Address 8] }
+    { 30  ;   ;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 15.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 31  ;   ;Substitute Colour Description;Text50;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Substitute Item No.),
+                                                                                                                     Colour Code=FIELD(Substitute Colour)));
+                                                   CaptionML=[DEU=Ersatz Farbbeschreibung;
+                                                              ENU=Substitute Colour Description];
+                                                   Description=BEDAV USC 15.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 32  ;   ;New Shipment Date   ;Date          ;CaptionML=[DEU=Neues Warenausg.-Datum;
+                                                              ENU=New Shipment Date] }
+    { 65700;  ;Item No. 2          ;Code20        ;CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2] }
+    { 65701;  ;Document Table No.  ;Integer       ;CaptionML=[DEU=Beleg Tabellen Nr.;
+                                                              ENU=Document Table No.];
+                                                   BlankZero=Yes }
+    { 65702;  ;Affected Quantity   ;Decimal       ;CaptionML=[DEU=Betroffene Menge;
+                                                              ENU=Affected Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 65703;  ;Customer Name       ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Customer.Name WHERE (No.=FIELD(Source No.)));
+                                                   CaptionML=[DEU=Debitor Name;
+                                                              ENU=Customer Name] }
+  }
+  KEYS
+  {
+    {    ;Document Table No.,Document Type,Document No.,Source Type,Source No.,Item No.,Variant Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

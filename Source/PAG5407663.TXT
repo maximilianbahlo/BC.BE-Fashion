@@ -1,0 +1,67 @@
+﻿OBJECT Page 5407663 BI Test Tool List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BI Test Tool Übersicht;
+               ENU=BI Test Tool List];
+    SourceTable=Table5407643;
+    PageType=List;
+    CardPageID=BI Test Tool;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Request ID" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Start Date" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="End Date" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Show Errors Only" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Item Filter" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Location Filter" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Brand Filter" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Season Filter" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Item Category Filter" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Main Waregroup Filter" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Division Filter" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

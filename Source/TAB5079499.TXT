@@ -1,0 +1,54 @@
+﻿OBJECT Table 5079499 Country Size Translation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,SRT;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text000_G,TABLECAPTION);
+             END;
+
+    CaptionML=[DEU=Zugeordnete Ländergrößen;
+               ENU=Sizes (Country) Assigned];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Country Code        ;Code10        ;TableRelation=Country/Region.Code WHERE (Reference Size=CONST(Yes));
+                                                   CaptionML=[DEU=Ländercode;
+                                                              ENU=Country Code];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Reference Size      ;Code10        ;CaptionML=[DEU=Referenzgröße;
+                                                              ENU=Reference Size] }
+    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Size Run,Size,Country Code              ;Clustered=Yes }
+    {    ;Country Code                             }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000_G@5079200 : TextConst 'DEU=Sie können eine %1 nicht umbenennen.;ENU=You cannot rename a %1.';
+
+    BEGIN
+    END.
+  }
+}
+

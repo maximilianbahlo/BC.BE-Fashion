@@ -1,0 +1,1706 @@
+﻿OBJECT Codeunit 138015 O365 Correct Sales Invoice
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Cancelled Document] [Invoice] [Sales]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryCosting@1004 : Codeunit 132200;
+      LibraryDimension@1007 : Codeunit 131001;
+      LibraryERM@1009 : Codeunit 131300;
+      LibraryJob@1008 : Codeunit 131920;
+      LibrarySmallBusiness@1001 : Codeunit 132213;
+      LibraryUtility@1003 : Codeunit 131000;
+      LibraryResource@1005 : Codeunit 130511;
+      LibrarySales@1006 : Codeunit 130509;
+      LibraryFiscalYear@1010 : Codeunit 131302;
+      LibrarySetupStorage@1011 : Codeunit 131009;
+      LibraryVariableStorage@1013 : Codeunit 131004;
+      LibraryERMCountryData@1034 : Codeunit 131305;
+      LibraryApplicationArea@1033 : Codeunit 131102;
+      IsInitialized@1002 : Boolean;
+      EntriesSuccessfullyUnappliedMsg@1014 : TextConst 'ENU=The entries were successfully unapplied.';
+      CorrectActionVisibleErr@1015 : TextConst 'ENU=Correct acction must not be visible';
+      CancelActionVisibleErr@1016 : TextConst 'ENU=Cancel acction must not be visible';
+      ShippedQtyReturnedCorrectErr@1017 : TextConst '@@@="%1 = Item no. %2 = Item description.";ENU=You cannot correct this posted sales invoice because item %1 %2 has already been fully or partially returned.';
+      ShippedQtyReturnedCancelErr@1012 : TextConst '@@@="%1 = Item no. %2 = Item description.";ENU=You cannot cancel this posted sales invoice because item %1 %2 has already been fully or partially returned.';
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,SalesInvoicePageHandler)]
+    PROCEDURE TestPageActionCorrectInvoice@48();
+    VAR
+      Cust@1004 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1002 : Record 112;
+      GLEntry@1001 : Record 17;
+      PostedSalesInvoice@1005 : TestPage 132;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      // EXERCISE
+      PostedSalesInvoice.OPENEDIT;
+      PostedSalesInvoice.GOTORECORD(SalesInvoiceHeader);
+      PostedSalesInvoice.CorrectInvoice.INVOKE;
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,SalesCrMemoPageHandler)]
+    PROCEDURE TestPageActionCancelInvoice@51();
+    VAR
+      Cust@1004 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1002 : Record 112;
+      GLEntry@1001 : Record 17;
+      PostedSalesInvoice@1000 : TestPage 132;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      // EXERCISE
+      PostedSalesInvoice.OPENEDIT;
+      PostedSalesInvoice.GOTORECORD(SalesInvoiceHeader);
+      PostedSalesInvoice.CancelInvoice.INVOKE;
+
+      PostedSalesInvoice.OPENEDIT;
+      PostedSalesInvoice.GOTORECORD(SalesInvoiceHeader);
+      PostedSalesInvoice.Cancelled.ASSERTEQUALS(TRUE);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,SalesInvoicePageHandler)]
+    PROCEDURE TestListPageActionCorrectInvoice@12();
+    VAR
+      Cust@1004 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1002 : Record 112;
+      GLEntry@1001 : Record 17;
+      PostedSalesInvoices@1005 : TestPage 143;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      // EXERCISE
+      PostedSalesInvoices.OPENEDIT;
+      PostedSalesInvoices.GOTORECORD(SalesInvoiceHeader);
+      PostedSalesInvoices.CorrectInvoice.INVOKE;
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler,SalesCrMemoPageHandler)]
+    PROCEDURE TestListPageActionCancelInvoice@11();
+    VAR
+      Cust@1004 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1002 : Record 112;
+      GLEntry@1001 : Record 17;
+      PostedSalesInvoices@1000 : TestPage 143;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      // EXERCISE
+      PostedSalesInvoices.OPENEDIT;
+      PostedSalesInvoices.GOTORECORD(SalesInvoiceHeader);
+      PostedSalesInvoices.CancelInvoice.INVOKE;
+
+      PostedSalesInvoices.Cancelled.ASSERTEQUALS(TRUE);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInvoiceCostReversing@186();
+    VAR
+      Cust@1002 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1010 : Record 112;
+      GLEntry@1008 : Record 17;
+      SalesHeaderCorrection@1009 : Record 36;
+      LastItemLedgEntry@1007 : Record 32;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+
+      LastItemLedgEntry.FINDLAST;
+      Assert.AreEqual(-1,LastItemLedgEntry."Shipped Qty. Not Returned",'');
+
+      // EXERCISE
+      TurnOffExactCostReversing;
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY: The correction must use Exact Cost reversing
+      LastItemLedgEntry.FIND;
+      Assert.AreEqual(
+        0,LastItemLedgEntry."Shipped Qty. Not Returned",
+        'The quantity on the shipment item ledger should appear as returned');
+
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+
+      // VERIFY: Check exact reversing work even when new costs are introduced
+      CreateAndPostPurchInvForItem(Item,1,1);
+
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCancelInvoice@15();
+    VAR
+      Cust@1005 : Record 18;
+      Item@1004 : Record 27;
+      SalesInvoiceHeader@1003 : Record 112;
+      GLEntry@1002 : Record 17;
+      CorrectPostedSalesInvoice@1000 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCancelInvoiceJobWithResource@59();
+    VAR
+      Cust@1005 : Record 18;
+      Resource@1004 : Record 156;
+      SalesInvoiceHeader@1003 : Record 112;
+      GLEntry@1002 : Record 17;
+      ResLedgerEntry@1001 : Record 203;
+      CorrectPostedSalesInvoice@1000 : Codeunit 1303;
+      Quantity@1006 : Decimal;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+      Quantity := 2;
+      CreateAndPostSalesInvForNewJobResAndCust(Resource,Cust,1,Quantity,SalesInvoiceHeader);
+
+      ResLedgerEntry.FINDLAST;
+      Assert.AreEqual(ResLedgerEntry."Document No.",SalesInvoiceHeader."No.",
+        'Document No. on Res. Ledger Entry and Sales Inv Header are different');
+      Assert.AreEqual(-ResLedgerEntry.Quantity,Quantity,
+        'Quantity on Res. Ledger Entry and Sales Line do not match');
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckGLEntryIsReverted(Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInvoice@1();
+    VAR
+      Cust@1002 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1010 : Record 112;
+      GLEntry@1008 : Record 17;
+      SalesHeaderCorrection@1009 : Record 36;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInvoiceJobWithResource@94();
+    VAR
+      Cust@1002 : Record 18;
+      Resource@1003 : Record 156;
+      SalesInvoiceHeader@1010 : Record 112;
+      GLEntry@1008 : Record 17;
+      SalesHeaderCorrection@1009 : Record 36;
+      ResLedgerEntry@1001 : Record 203;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+      Quantity@1000 : Decimal;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+      Quantity := 2;
+      CreateAndPostSalesInvForNewJobResAndCust(Resource,Cust,1,Quantity,SalesInvoiceHeader);
+
+      ResLedgerEntry.FINDLAST;
+      Assert.AreEqual(ResLedgerEntry."Document No.",SalesInvoiceHeader."No.",
+        'Document No. on Res. Ledger Entry and Sales Inv Header are different');
+      Assert.AreEqual(-ResLedgerEntry.Quantity,Quantity,
+        'Quantity on Res. Ledger Entry and Sales Line do not match');
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckGLEntryIsReverted(Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCreateNewCreditMemoFromInvoice@44();
+    VAR
+      Cust@1005 : Record 18;
+      Item@1004 : Record 27;
+      SalesInvoiceHeader@1003 : Record 112;
+      GLEntry@1002 : Record 17;
+      SalesHeaderCorrection@1001 : Record 36;
+      SalesLine@1006 : Record 37;
+      CorrectPostedSalesInvoice@1000 : Codeunit 1303;
+      DescText@1007 : Text;
+      ExpectedAmount@1009 : Decimal;
+      StrPosition@1008 : Integer;
+    BEGIN
+      // [FEATURE] [Corrective Credit Memo]
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY: New Sales Credit Memo must match Posted Sales Invoice
+
+      // Created customer match Sales Header
+      Assert.AreEqual(Cust."No.",SalesHeaderCorrection."Sell-to Customer No.",'Wrong Customer for Credit Memo');
+
+      // 1. Sales Line expect to be a Document description
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::"Credit Memo");
+      SalesLine.SETRANGE("Document No.",SalesHeaderCorrection."No.");
+
+      SalesLine.FINDFIRST;
+      ExpectedAmount := 0;
+      StrPosition := STRPOS(SalesLine.Description,SalesInvoiceHeader."No.");
+
+      Assert.AreNotEqual(0,StrPosition,'Wrong invoice number in Description line');
+      Assert.AreEqual(ExpectedAmount,SalesLine.Amount,'Wrong amount for Credit Memo Sales Line');
+
+      // Last Sales Line expect to be the Item created.
+      SalesLine.FINDLAST;
+      ExpectedAmount := 1;
+      DescText := Item.Description;
+      Assert.AreEqual(DescText,SalesLine.Description,'Wrong description text for Credit Memo Sales Line');
+      Assert.AreEqual(ExpectedAmount,SalesLine.Amount,'Wrong amount for Credit Memo Sales Line');
+    END;
+
+    [Test]
+    PROCEDURE TestPageActionCreateNewCreditMemoFromInvoice@6();
+    VAR
+      Cust@1005 : Record 18;
+      Item@1004 : Record 27;
+      SalesInvoiceHeader@1003 : Record 112;
+      GLEntry@1002 : Record 17;
+      SalesHeaderCorrection@1001 : Record 36;
+      SalesLine@1006 : Record 37;
+      PostedSalesInvoice@1000 : TestPage 132;
+      SalesCreditMemo@1010 : TestPage 44;
+      DescText@1007 : Text;
+      ExpectedAmount@1009 : Decimal;
+      StrPosition@1008 : Integer;
+    BEGIN
+      // [FEATURE] [Corrective Credit Memo]
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      SalesCreditMemo.TRAP;
+
+      // EXERCISE
+      PostedSalesInvoice.OPENVIEW;
+      PostedSalesInvoice.GOTORECORD(SalesInvoiceHeader);
+      PostedSalesInvoice.CreateCreditMemo.INVOKE;
+
+      SalesCreditMemo.CLOSE;
+
+      // VERIFY: New Sales Credit Memo must match Posted Sales Invoice
+      SalesHeaderCorrection.SETRANGE("Applies-to Doc. No.",SalesInvoiceHeader."No.");
+      SalesHeaderCorrection.SETRANGE("Applies-to Doc. Type",SalesHeaderCorrection."Applies-to Doc. Type"::Invoice);
+      SalesHeaderCorrection.FINDFIRST;
+
+      // Created customer match Sales Header
+      Assert.AreEqual(Cust."No.",SalesHeaderCorrection."Sell-to Customer No.",'Wrong Customer for Credit Memo');
+
+      // 1. Sales Line expect to be a Document description
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::"Credit Memo");
+      SalesLine.SETRANGE("Document No.",SalesHeaderCorrection."No.");
+
+      SalesLine.FINDFIRST;
+      ExpectedAmount := 0;
+      StrPosition := STRPOS(SalesLine.Description,SalesInvoiceHeader."No.");
+
+      Assert.AreNotEqual(0,StrPosition,'Wrong invoice number in Description line');
+      Assert.AreEqual(ExpectedAmount,SalesLine.Amount,'Wrong amount for Credit Memo Sales Line');
+
+      // Last Sales Line expect to be the Item created.
+      SalesLine.FINDLAST;
+      ExpectedAmount := 1;
+      DescText := Item.Description;
+      Assert.AreEqual(DescText,SalesLine.Description,'Wrong description text for Credit Memo Sales Line');
+      Assert.AreEqual(ExpectedAmount,SalesLine.Amount,'Wrong amount for Credit Memo Sales Line');
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInvoiceTwice@95();
+    VAR
+      Cust@1002 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1010 : Record 112;
+      SalesHeaderCorrection@1009 : Record 36;
+      GLEntry@1008 : Record 17;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+      NoOfCancellationsOnSameInvoice@1006 : Integer;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      FOR NoOfCancellationsOnSameInvoice := 1 TO 2 DO
+        IF NoOfCancellationsOnSameInvoice = 1 THEN BEGIN
+          // EXERCISE
+          CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+          CheckEverythingIsReverted(Item,Cust,GLEntry);
+        END ELSE BEGIN
+          IF GLEntry.FINDLAST THEN;
+          SalesInvoiceHeader.FIND;
+
+          // VERIFY : It should not be possible to cancel a posted invoice twice
+          ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+          CheckNothingIsCreated(Cust."No.",GLEntry);
+
+          // VERIFY : It should not be possible to cancel a posted invoice twice
+          ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+          CheckNothingIsCreated(Cust."No.",GLEntry);
+        END;
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectRecreatedInvoice@36();
+    VAR
+      Cust@1002 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1010 : Record 112;
+      SalesHeaderCorrection@1009 : Record 36;
+      GLEntry@1008 : Record 17;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+      NoOfRecreatedInvoices@1006 : Integer;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+
+      FOR NoOfRecreatedInvoices := 1 TO 2 DO BEGIN
+        // EXERCISE
+        CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+        CheckEverythingIsReverted(Item,Cust,GLEntry);
+
+        // VERIFY: That invoices created from a correction and also be posted and cancelled
+        SalesInvoiceHeader.GET(LibrarySmallBusiness.PostSalesInvoice(SalesHeaderCorrection));
+        CheckSomethingIsPosted(Item,Cust);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE TestChangedCust@14();
+    VAR
+      SellToCust@1002 : Record 18;
+      BillToCust@1012 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1010 : Record 112;
+      GLEntry@1008 : Record 17;
+      SalesHeaderCorrection@1009 : Record 36;
+      CurrencyExchangeRate@1000 : Record 330;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateItemsWithPrice(Item,1);
+
+      CreateSellToWithDifferentBillToCust(SellToCust,BillToCust);
+
+      SellItem(SellToCust,Item,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,BillToCust);
+
+      BillToCust.FIND;
+      CurrencyExchangeRate.FINDFIRST;
+      BillToCust.VALIDATE("Currency Code",CurrencyExchangeRate."Currency Code");
+      BillToCust.MODIFY(TRUE);
+      COMMIT;
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,BillToCust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestSellToCustIsBlocked@3();
+    VAR
+      SellToCust@1001 : Record 18;
+      BillToCust@1000 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1007 : Record 112;
+      SalesHeaderTmp@1008 : Record 36;
+      GLEntry@1009 : Record 17;
+      CorrectPostedSalesInvoice@1006 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,0);
+      CreateSellToWithDifferentBillToCust(SellToCust,BillToCust);
+      SellItem(SellToCust,Item,1,SalesInvoiceHeader);
+
+      SellToCust.GET(SellToCust."No.");
+      SellToCust.VALIDATE(Blocked,SellToCust.Blocked::All);
+      SellToCust.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Sell-To Customer is marked as blocked
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Sell-To Customer is marked as blocked
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestBillToCustIsBlocked@45();
+    VAR
+      SellToCust@1002 : Record 18;
+      BillToCust@1010 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1007 : Record 112;
+      SalesHeaderTmp@1008 : Record 36;
+      GLEntry@1009 : Record 17;
+      CorrectPostedSalesInvoice@1006 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,0);
+      CreateSellToWithDifferentBillToCust(SellToCust,BillToCust);
+      SellItem(SellToCust,Item,1,SalesInvoiceHeader);
+
+      BillToCust.GET(BillToCust."No.");
+      BillToCust.VALIDATE(Blocked,BillToCust.Blocked::All);
+      BillToCust.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Bill-To Customer is marked as blocked
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Bill-To Customer is marked as blocked
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestSellToCustIsPrivacyBlocked@400();
+    VAR
+      SellToCust@1001 : Record 18;
+      BillToCust@1000 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1007 : Record 112;
+      SalesHeaderTmp@1008 : Record 36;
+      GLEntry@1009 : Record 17;
+      CorrectPostedSalesInvoice@1006 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,0);
+      CreateSellToWithDifferentBillToCust(SellToCust,BillToCust);
+      SellItem(SellToCust,Item,1,SalesInvoiceHeader);
+
+      SellToCust.GET(SellToCust."No.");
+      SellToCust.VALIDATE("Privacy Blocked",TRUE);
+      SellToCust.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Sell-To Customer is marked as blocked
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Sell-To Customer is marked as blocked
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestBillToCustIsPrivacyBlocked@401();
+    VAR
+      SellToCust@1002 : Record 18;
+      BillToCust@1010 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1007 : Record 112;
+      SalesHeaderTmp@1008 : Record 36;
+      GLEntry@1009 : Record 17;
+      CorrectPostedSalesInvoice@1006 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,0);
+      CreateSellToWithDifferentBillToCust(SellToCust,BillToCust);
+      SellItem(SellToCust,Item,1,SalesInvoiceHeader);
+
+      BillToCust.GET(BillToCust."No.");
+      BillToCust.VALIDATE("Privacy Blocked",TRUE);
+      BillToCust.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Bill-To Customer is marked as blocked
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY: It should not be possible to cancel a Posted Invoice when the Bill-To Customer is marked as blocked
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestItemBlocked@34();
+    VAR
+      Cust@1009 : Record 18;
+      Item@1014 : Record 27;
+      SalesInvoiceHeader@1007 : Record 112;
+      GLEntry@1002 : Record 17;
+      SalesHeaderCorrection@1006 : Record 36;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+
+      Item.FIND;
+      Item.VALIDATE(Blocked,TRUE);
+      Item.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestItemGLAccBlocked@62();
+    VAR
+      SellToCust@1009 : Record 18;
+      BillToCust@1008 : Record 18;
+      Item@1014 : Record 27;
+      SalesInvoiceHeader@1007 : Record 112;
+      GLAcc@1004 : Record 15;
+      InvtPostingSetup@1003 : Record 5813;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,1);
+
+      CreateSellToWithDifferentBillToCust(SellToCust,BillToCust);
+
+      SellItem(SellToCust,Item,1,SalesInvoiceHeader);
+
+      InvtPostingSetup.GET(SellToCust."Location Code",Item."Inventory Posting Group");
+      GLAcc.GET(InvtPostingSetup."Inventory Account");
+      BlockGLAcc(GLAcc);
+
+      CorrectAndCancelWithFailureAndVerificaltion(SalesInvoiceHeader);
+
+      UnblockGLAcc(GLAcc);
+    END;
+
+    [Test]
+    PROCEDURE TestCustGLAccBlocked@32();
+    VAR
+      SellToCust@1009 : Record 18;
+      BillToCust@1008 : Record 18;
+      Item@1014 : Record 27;
+      SalesInvoiceHeader@1007 : Record 112;
+      GLAcc@1004 : Record 15;
+      CustPostingGroup@1003 : Record 92;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,0);
+
+      CreateSellToWithDifferentBillToCust(SellToCust,BillToCust);
+
+      SellItem(SellToCust,Item,1,SalesInvoiceHeader);
+
+      CustPostingGroup.GET(BillToCust."Customer Posting Group");
+      GLAcc.GET(CustPostingGroup."Receivables Account");
+      BlockGLAcc(GLAcc);
+
+      CorrectAndCancelWithFailureAndVerificaltion(SalesInvoiceHeader);
+
+      UnblockGLAcc(GLAcc);
+    END;
+
+    [Test]
+    PROCEDURE TestVATGLAccBlocked@35();
+    VAR
+      SellToCust@1009 : Record 18;
+      BillToCust@1008 : Record 18;
+      Item@1014 : Record 27;
+      SalesInvoiceHeader@1007 : Record 112;
+      GLAcc@1004 : Record 15;
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,1);
+
+      CreateSellToWithDifferentBillToCust(SellToCust,BillToCust);
+
+      VATPostingSetup.GET(BillToCust."VAT Bus. Posting Group",Item."VAT Prod. Posting Group");
+      GLAcc.GET(VATPostingSetup."Sales VAT Account");
+
+      SellItem(SellToCust,Item,1,SalesInvoiceHeader);
+
+      // VERIFY: It should not be possible to correct a posted invoice when the VAT account is blocked
+      VerifyCorrectionFailsOnBlockedGLAcc(GLAcc,BillToCust,SalesInvoiceHeader);
+      VerifyCorrectionFailsOnMandatoryDimGLAcc(GLAcc,BillToCust,SalesInvoiceHeader);
+    END;
+
+    [Test]
+    PROCEDURE TestSalesGLAccBlocked@38();
+    VAR
+      SellToCust@1009 : Record 18;
+      BillToCust@1008 : Record 18;
+      Item@1014 : Record 27;
+      SalesInvoiceHeader@1007 : Record 112;
+      GLAcc@1004 : Record 15;
+      GenPostingSetup@1003 : Record 252;
+      TempGLAcc@1010 : TEMPORARY Record 15;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,1);
+      CreateSellToWithDifferentBillToCust(SellToCust,BillToCust);
+      SellItem(SellToCust,Item,1,SalesInvoiceHeader);
+
+      GenPostingSetup.GET(BillToCust."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group");
+      GLAcc.SETFILTER("No.",'%1|%2|%3|%4',
+        GenPostingSetup."Sales Credit Memo Account",
+        GenPostingSetup."COGS Account",
+        GenPostingSetup."Sales Line Disc. Account",
+        GenPostingSetup."Sales Account");
+      CopyGLAccToGLAcc(GLAcc,TempGLAcc);
+
+      // VERIFY: It should not be possible to correct a posted invoice when the sales income statements accounts are blocked
+      // or Dimensions are mandatory
+      TempGLAcc.FINDSET;
+      REPEAT
+        VerifyCorrectionFailsOnBlockedGLAcc(TempGLAcc,BillToCust,SalesInvoiceHeader);
+        VerifyCorrectionFailsOnMandatoryDimGLAcc(TempGLAcc,BillToCust,SalesInvoiceHeader);
+      UNTIL TempGLAcc.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE TestCommentLines@5();
+    VAR
+      SalesHeader@1011 : Record 36;
+      Cust@1010 : Record 18;
+      Item@1013 : Record 27;
+      SalesLine@1008 : Record 37;
+      SalesInvoiceHeader@1003 : Record 112;
+      SalesHeaderTmp@1002 : Record 36;
+      GLEntry@1007 : Record 17;
+      StandardText@1000 : Record 7;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateSalesInvForNewItemAndCust(Item,Cust,1,1,SalesHeader,SalesLine);
+
+      StandardText.FINDFIRST;
+
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,1);
+      SalesLine.VALIDATE(Type,SalesLine.Type::" ");
+      SalesLine.VALIDATE("No.",StandardText.Code);
+      SalesLine.MODIFY(TRUE);
+
+      SalesInvoiceHeader.GET(LibrarySmallBusiness.PostSalesInvoice(SalesHeader));
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInvoiceUsingGLAccount@57();
+    VAR
+      Item@1001 : Record 27;
+      Cust@1002 : Record 18;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1000 : Record 37;
+      SalesInvoiceHeader@1005 : Record 112;
+      GLEntry@1006 : Record 17;
+      SalesHeaderTmp@1008 : Record 36;
+      CorrectPostedSalesInvoice@1007 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateSalesInvForNewItemAndCust(Item,Cust,1,1,SalesHeader,SalesLine);
+
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,1);
+      SalesLine.VALIDATE(Type,SalesLine.Type::"G/L Account");
+      SalesLine.VALIDATE("No.",LibraryERM.CreateGLAccountWithSalesSetup);
+      SalesLine.VALIDATE("Unit Price",1);
+      SalesLine.MODIFY(TRUE);
+
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,1);
+      SalesLine.VALIDATE(Type,SalesLine.Type::" ");
+      SalesLine.VALIDATE(Description,LibraryUtility.GenerateRandomText(MAXSTRLEN(SalesLine.Description)));
+      SalesLine.MODIFY(TRUE);
+
+      SalesInvoiceHeader.GET(LibrarySmallBusiness.PostSalesInvoice(SalesHeader));
+
+      GLEntry.FINDLAST;
+
+      // // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCancelInvoiceUsingGLAccount@58();
+    VAR
+      Item@1001 : Record 27;
+      Cust@1002 : Record 18;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1000 : Record 37;
+      SalesInvoiceHeader@1005 : Record 112;
+      GLEntry@1006 : Record 17;
+      CorrectPostedSalesInvoice@1007 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateSalesInvForNewItemAndCust(Item,Cust,1,1,SalesHeader,SalesLine);
+
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,1);
+      SalesLine.VALIDATE(Type,SalesLine.Type::" ");
+      SalesLine.VALIDATE(Description,LibraryUtility.GenerateRandomText(MAXSTRLEN(SalesLine.Description)));
+      SalesLine.MODIFY(TRUE);
+
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,1);
+      SalesLine.VALIDATE(Type,SalesLine.Type::"G/L Account");
+      SalesLine.VALIDATE("No.",LibraryERM.CreateGLAccountWithSalesSetup);
+      SalesLine.VALIDATE("Unit Price",1);
+      SalesLine.MODIFY(TRUE);
+
+      SalesInvoiceHeader.GET(LibrarySmallBusiness.PostSalesInvoice(SalesHeader));
+
+      GLEntry.FINDLAST;
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestPostingDateBlocked@8();
+    VAR
+      Cust@1011 : Record 18;
+      Item@1010 : Record 27;
+      SalesInvoiceHeader@1003 : Record 112;
+      SalesHeaderTmp@1002 : Record 36;
+      GLSetup@1014 : Record 98;
+      GLEntry@1005 : Record 17;
+      CorrectPostedSalesInvoice@1004 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+
+      GLSetup.GET;
+      GLSetup."Allow Posting To" := CALCDATE('<-1D>',WORKDATE);
+      GLSetup.MODIFY(TRUE);
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+
+      GLSetup.GET;
+      GLSetup."Allow Posting To" := 0D;
+      GLSetup.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    [Test]
+    PROCEDURE TestPostingDateInvtBlocked@10();
+    VAR
+      Cust@1012 : Record 18;
+      Item@1011 : Record 27;
+      SalesInvoiceHeader@1005 : Record 112;
+      SalesHeaderTmp@1004 : Record 36;
+      InvtPeriod@1003 : Record 5814;
+      GLEntry@1009 : Record 17;
+      CorrectPostedSalesInvoice@1008 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,0);
+
+      CreateAndPostPurchInvForItem(Item,1,1);
+
+      LibrarySmallBusiness.CreateCustomer(Cust);
+      SellItem(Cust,Item,1,SalesInvoiceHeader);
+
+      LibraryCosting.AdjustCostItemEntries('','');
+
+      InvtPeriod.INIT;
+      InvtPeriod."Ending Date" := CALCDATE('<+1D>',WORKDATE);
+      InvtPeriod.Closed := TRUE;
+      InvtPeriod.INSERT;
+      COMMIT;
+
+      GLEntry.FINDLAST;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+
+      InvtPeriod.DELETE;
+      COMMIT;
+    END;
+
+    [Test]
+    PROCEDURE TestInvoiceLineLessThanZero@13();
+    VAR
+      Cust@1014 : Record 18;
+      Item@1012 : Record 27;
+      SalesInvoiceHeader@1005 : Record 112;
+    BEGIN
+      Initialize;
+
+      // EXERCISE
+      ASSERTERROR CreateAndPostSalesInvForNewItemAndCust(Item,Cust,10,-1,SalesInvoiceHeader);
+
+      // EXERCISE
+      ASSERTERROR CreateAndPostSalesInvForNewItemAndCust(Item,Cust,-10,1,SalesInvoiceHeader);
+    END;
+
+    [Test]
+    PROCEDURE TestExternalDoc@20();
+    VAR
+      SalesHeader@1017 : Record 36;
+      Cust@1015 : Record 18;
+      Item@1013 : Record 27;
+      SalesLine@1011 : Record 37;
+      SalesInvoiceHeader@1006 : Record 112;
+      OldSalesSetup@1007 : Record 311;
+      SalesSetup@1002 : Record 311;
+      GLEntry@1003 : Record 17;
+      SalesHeaderCorrection@1005 : Record 36;
+      CorrectPostedSalesInvoice@1004 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,0);
+      LibrarySmallBusiness.CreateCustomer(Cust);
+
+      IF GLEntry.FINDLAST THEN;
+
+      SalesSetup.GET;
+      SalesSetup.VALIDATE("Ext. Doc. No. Mandatory",FALSE);
+      SalesSetup.MODIFY(TRUE);
+
+      // Create the invoice and post it
+      LibrarySmallBusiness.CreateSalesInvoiceHeader(SalesHeader,Cust);
+      SalesHeader.VALIDATE("External Document No.",'');
+      SalesHeader.MODIFY(TRUE);
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,1);
+      SalesInvoiceHeader.GET(LibrarySmallBusiness.PostSalesInvoice(SalesHeader));
+
+      SalesSetup.GET;
+      OldSalesSetup := SalesSetup;
+      SalesSetup.VALIDATE("Ext. Doc. No. Mandatory",TRUE);
+      SalesSetup.MODIFY(TRUE);
+      COMMIT;
+
+      GLEntry.FINDLAST;
+
+      // CHECK: IT SHOULD NOT BE POSSIBLE TO UNDO WHEN EXTERNAL DOC IS MANDATORY
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+
+      // CHECK: IT SHOULD NOT BE POSSIBLE TO UNDO WHEN EXTERNAL DOC IS MANDATORY
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+
+      SalesSetup.GET;
+      SalesSetup.VALIDATE("Ext. Doc. No. Mandatory",OldSalesSetup."Ext. Doc. No. Mandatory");
+      SalesSetup.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    [Test]
+    PROCEDURE TestItemLedgEntryApplied@125();
+    VAR
+      SalesHeader@1010 : Record 36;
+      Cust@1009 : Record 18;
+      Item@1008 : Record 27;
+      SalesLine@1007 : Record 37;
+      SalesInvoiceHeader@1006 : Record 112;
+      GLEntry@1004 : Record 17;
+      SalesHeaderCorrection@1003 : Record 36;
+      LastItemLedgEntry@1005 : Record 32;
+      CorrectPostedSalesInvoice@1002 : Codeunit 1303;
+      LibrarySales@1000 : Codeunit 130509;
+    BEGIN
+      Initialize;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,0,1,SalesInvoiceHeader);
+
+      LastItemLedgEntry.FINDLAST;
+      Assert.AreEqual(-1,LastItemLedgEntry."Shipped Qty. Not Returned",'');
+
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Credit Memo",Cust."No.");
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item."No.",1);
+
+      SalesLine.VALIDATE("Appl.-from Item Entry",LastItemLedgEntry."Entry No.");
+      SalesLine.MODIFY(TRUE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      LastItemLedgEntry.FIND;
+      Assert.AreEqual(0,LastItemLedgEntry."Shipped Qty. Not Returned",'');
+
+      // Introduce new cost
+      CreateAndPostPurchInvForItem(Item,1000,1);
+
+      GLEntry.FINDLAST;
+
+      // CHECK: IT SHOULD NOT BE POSSIBLE TO UNDO WHEN EXTERNAL DOC IS MANDATORY
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+      Assert.ExpectedError(STRSUBSTNO(ShippedQtyReturnedCorrectErr,Item."No.",Item.Description));
+
+      // VERIFY
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+
+      // CHECK: IT SHOULD NOT BE POSSIBLE TO UNDO WHEN EXTERNAL DOC IS MANDATORY
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+      Assert.ExpectedError(STRSUBSTNO(ShippedQtyReturnedCancelErr,Item."No.",Item.Description));
+
+      // VERIFY
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestPaymentAlreadyMade@27();
+    VAR
+      Cust@1010 : Record 18;
+      Item@1009 : Record 27;
+      SalesInvoiceHeader@1003 : Record 112;
+      GLEntry@1005 : Record 17;
+      SalesHeaderCorrection@1004 : Record 36;
+      CorrectPostedSalesInvoice@1002 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateItemsWithPrice(Item,1);
+
+      LibrarySmallBusiness.CreateCustomer(Cust);
+      SetupCustToPayInCash(Cust);
+
+      SellItem(Cust,Item,1,SalesInvoiceHeader);
+
+      SalesInvoiceHeader.CALCFIELDS(Closed);
+      Assert.IsTrue(SalesInvoiceHeader.Closed,'Cash Payment should have closed the Posted Invoice');
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(Cust."No.",GLEntry);
+    END;
+
+    [Test]
+    [HandlerFunctions(UnapplyCustomerEntries,ConfirmHandler,MessageHandler)]
+    PROCEDURE TestCorrectInvoiceWithUnappliedPayment@29();
+    VAR
+      Cust@1010 : Record 18;
+      Item@1009 : Record 27;
+      SalesInvoiceHeader@1003 : Record 112;
+      GLEntry@1005 : Record 17;
+      SalesHeaderCorrection@1004 : Record 36;
+      CorrectPostedSalesInvoice@1002 : Codeunit 1303;
+      CustEntryApplyPostedEntries@1000 : Codeunit 226;
+    BEGIN
+      // [SCENARIO] Correcting a sales invoice paid in cash where the payment has been manually unapplied
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // [GIVEN] An item
+      CreateItemsWithPrice(Item,1);
+
+      // [GIVEN] A cash customer
+      LibrarySmallBusiness.CreateCustomer(Cust);
+      SetupCustToPayInCash(Cust);
+
+      // [GIVEN] A posted sales invoice
+      SellItem(Cust,Item,1,SalesInvoiceHeader);
+
+      // [WHEN] Unapplying the payment for the posted sales invoice
+      LibraryVariableStorage.Enqueue(EntriesSuccessfullyUnappliedMsg);
+      CustEntryApplyPostedEntries.UnApplyCustLedgEntry(SalesInvoiceHeader."Cust. Ledger Entry No.");
+
+      // [THEN] The sales invoice can be corrected
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // [THEN] Everything is reverted
+      CheckValueEntriesAreReverted(Item,Cust);
+      CheckGLEntryIsReverted(Cust,GLEntry);
+
+      // [THEN] The customer balance shows that the customer is owed his cash payment.
+      Cust.CALCFIELDS(Balance);
+      SalesInvoiceHeader.CALCFIELDS("Amount Including VAT");
+      Cust.TESTFIELD(Balance,-SalesInvoiceHeader."Amount Including VAT");
+    END;
+
+    [Test]
+    PROCEDURE TestCancelInvoiceBasedOnOrder@17();
+    VAR
+      Cust@1005 : Record 18;
+      Item@1004 : Record 27;
+      SalesInvoiceHeader@1003 : Record 112;
+      GLEntry@1002 : Record 17;
+      CorrectPostedSalesInvoice@1000 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesOrderForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInvoiceBasedOnOrder@16();
+    VAR
+      Cust@1002 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1010 : Record 112;
+      GLEntry@1008 : Record 17;
+      SalesHeaderCorrection@1009 : Record 36;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesOrderForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      // EXERCISE
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY: Sales Header must match before and after Correct Invoice
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE UI_DrillDownCancelledFieldOfPostedSalesInvoicePage@21();
+    VAR
+      SalesInvHeader@1006 : Record 112;
+      SalesCrMemoHeader@1003 : Record 114;
+      PostedSalesInvoice@1007 : TestPage 132;
+      PostedSalesCreditMemo@1008 : TestPage 134;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 168492] "Posted Sales Credit Memo" page is opened when drill down field "Cancelled" on "Posted Sales Invoice" page
+
+      Initialize;
+
+      // [GIVEN] Posted Credit Memo "B" cancelled Posted Invoice "A"
+      CancelInvoice(SalesInvHeader,SalesCrMemoHeader);
+
+      // [GIVEN] "Posted Sales Invoice" page is opened
+      PostedSalesInvoice.OPENEDIT;
+      PostedSalesInvoice.GOTORECORD(SalesInvHeader);
+      PostedSalesCreditMemo.TRAP;
+
+      // [WHEN] Press Drill down on field "Cancelled" of "Posted Sales Invoice" page
+      PostedSalesInvoice.Cancelled.DRILLDOWN;
+
+      // [THEN] "Posted Sales Credit Memo" page is opened and "No." = "B"
+      PostedSalesCreditMemo."No.".ASSERTEQUALS(SalesCrMemoHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE UI_DrillDownCancelledFieldOfPostedSalesInvoicesPage@28();
+    VAR
+      SalesInvHeader@1003 : Record 112;
+      SalesCrMemoHeader@1002 : Record 114;
+      PostedSalesInvoices@1001 : TestPage 143;
+      PostedSalesCreditMemo@1000 : TestPage 134;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 168492] "Posted Sales Credit Memo" page is opened when drill down field "Cancelled" on "Posted Sales Invoices" page
+
+      Initialize;
+
+      // [GIVEN] Posted Credit Memo "B" cancelled Posted Invoice "A"
+      CancelInvoice(SalesInvHeader,SalesCrMemoHeader);
+
+      // [GIVEN] "Posted Sales Invoice" page is opened
+      PostedSalesInvoices.OPENEDIT;
+      PostedSalesInvoices.GOTORECORD(SalesInvHeader);
+      PostedSalesCreditMemo.TRAP;
+
+      // [WHEN] Press Drill down on field "Cancelled" of "Posted Sales Invoice" page
+      PostedSalesInvoices.Cancelled.DRILLDOWN;
+
+      // [THEN] "Posted Sales Credit Memo" page is opened and "No." = "B"
+      PostedSalesCreditMemo."No.".ASSERTEQUALS(SalesCrMemoHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE PostedSalesInvoiceFoundationSetupDisabled@329();
+    VAR
+      PostedSalesInvoice@1000 : TestPage 132;
+    BEGIN
+      // [FEATURE] [UT] [UI] [Sales] [Invoice]
+      // [SCENARIO 227897] "Correct" and "Cancel" actions are not visible on "Posted Sales Invoice" page when foundation setup is disabled
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+
+      PostedSalesInvoice.OPENVIEW;
+      Assert.IsFalse(PostedSalesInvoice.CorrectInvoice.VISIBLE,CorrectActionVisibleErr);
+      Assert.IsFalse(PostedSalesInvoice.CancelInvoice.VISIBLE,CancelActionVisibleErr);
+    END;
+
+    LOCAL PROCEDURE Initialize@7();
+    VAR
+      SalesSetup@1001 : Record 311;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Correct Sales Invoice");
+      // Initialize setup.
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Correct Sales Invoice");
+
+      IsInitialized := TRUE;
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGenProdPostingGroup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      LibrarySmallBusiness.SetNoSeries;
+      SalesSetup.GET;
+      IF SalesSetup."Order Nos." = '' THEN
+        SalesSetup.VALIDATE("Order Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+
+      IF SalesSetup."Posted Shipment Nos." = '' THEN
+        SalesSetup.VALIDATE("Posted Shipment Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+
+      SalesSetup.MODIFY;
+
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Correct Sales Invoice");
+    END;
+
+    LOCAL PROCEDURE VerifyCorrectionFailsOnBlockedGLAcc@30(GLAcc@1000 : Record 15;BillToCust@1005 : Record 18;SalesInvoiceHeader@1003 : Record 112);
+    VAR
+      GLEntry@1001 : Record 17;
+      SalesHeaderCorrection@1004 : Record 36;
+      CorrectPostedSalesInvoice@1002 : Codeunit 1303;
+    BEGIN
+      BlockGLAcc(GLAcc);
+
+      GLEntry.FINDLAST;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+
+      UnblockGLAcc(GLAcc);
+    END;
+
+    LOCAL PROCEDURE VerifyCorrectionFailsOnMandatoryDimGLAcc@50(GLAcc@1000 : Record 15;BillToCust@1005 : Record 18;SalesInvoiceHeader@1003 : Record 112);
+    VAR
+      DefaultDim@1006 : Record 352;
+      GLEntry@1001 : Record 17;
+      SalesHeaderCorrection@1004 : Record 36;
+      CorrectPostedSalesInvoice@1002 : Codeunit 1303;
+    BEGIN
+      // Make Dimension Mandatory
+      LibraryDimension.CreateDefaultDimensionWithNewDimValue(
+        DefaultDim,DATABASE::"G/L Account",GLAcc."No.",DefaultDim."Value Posting"::"Code Mandatory");
+      COMMIT;
+
+      IF GLEntry.FINDLAST THEN;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+
+      // VERIFY
+      CheckNothingIsCreated(BillToCust."No.",GLEntry);
+
+      // Unblock the Dimension
+      DefaultDim.DELETE(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateItemsWithPrice@18(VAR Item@1000 : Record 27;UnitPrice@1002 : Decimal);
+    BEGIN
+      CreateServiceItemWithPrice(Item,UnitPrice);
+      CreateInventoryItemWithPrice(Item,UnitPrice);
+    END;
+
+    LOCAL PROCEDURE CreateResourceWithPrice@61(VAR Resource@1000 : Record 156;UnitPrice@1001 : Decimal);
+    BEGIN
+      LibraryResource.CreateResourceNew(Resource);
+      Resource.VALIDATE("Unit Price",UnitPrice);
+      Resource.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateInventoryItemWithPrice@63(VAR Item@1000 : Record 27;UnitPrice@1002 : Decimal);
+    BEGIN
+      LibrarySmallBusiness.CreateItem(Item);
+      Item."Unit Price" := UnitPrice;
+      Item.Type := Item.Type::Inventory;
+      Item.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateServiceItemWithPrice@56(VAR Item@1000 : Record 27;UnitPrice@1002 : Decimal);
+    BEGIN
+      LibrarySmallBusiness.CreateItem(Item);
+      Item."Unit Price" := UnitPrice;
+      Item.Type := Item.Type::Service;
+      Item.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SellItem@23(SellToCust@1003 : Record 18;Item@1000 : Record 27;Qty@1005 : Decimal;VAR SalesInvoiceHeader@1001 : Record 112);
+    VAR
+      SalesHeader@1004 : Record 36;
+      SalesLine@1006 : Record 37;
+    BEGIN
+      CreateSalesInvoiceForItem(SellToCust,Item,Qty,SalesHeader,SalesLine);
+      SalesInvoiceHeader.GET(LibrarySmallBusiness.PostSalesInvoice(SalesHeader));
+    END;
+
+    LOCAL PROCEDURE CopyGLAccToGLAcc@26(VAR FromGLAcc@1000 : Record 15;VAR ToGLAcc@1001 : Record 15);
+    BEGIN
+      FromGLAcc.FINDSET;
+      REPEAT
+        ToGLAcc := FromGLAcc;
+        IF ToGLAcc.INSERT THEN;
+      UNTIL FromGLAcc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE BlockGLAcc@37(VAR GLAcc@1000 : Record 15);
+    BEGIN
+      GLAcc.FIND;
+      GLAcc.VALIDATE(Blocked,TRUE);
+      GLAcc.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE UnblockGLAcc@41(VAR GLAcc@1000 : Record 15);
+    BEGIN
+      GLAcc.FIND;
+      GLAcc.VALIDATE(Blocked,FALSE);
+      GLAcc.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CreateSellToWithDifferentBillToCust@43(VAR SellToCust@1000 : Record 18;VAR BillToCust@1001 : Record 18);
+    BEGIN
+      LibrarySmallBusiness.CreateCustomer(SellToCust);
+      LibrarySmallBusiness.CreateCustomer(BillToCust);
+      SellToCust.VALIDATE("Bill-to Customer No.",BillToCust."No.");
+      SellToCust.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesInvForNewItemAndCust@24(VAR Item@1000 : Record 27;VAR Cust@1001 : Record 18;UnitPrice@1002 : Decimal;Qty@1003 : Decimal;VAR SalesInvoiceHeader@1004 : Record 112);
+    BEGIN
+      CreateItemsWithPrice(Item,UnitPrice);
+      Item.Description := 'Test Item';
+      Item.MODIFY;
+      LibrarySmallBusiness.CreateCustomer(Cust);
+      SellItem(Cust,Item,Qty,SalesInvoiceHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesInvForNewJobResAndCust@70(VAR Resource@1000 : Record 156;VAR Cust@1001 : Record 18;UnitPrice@1002 : Decimal;Qty@1003 : Decimal;VAR SalesInvoiceHeader@1004 : Record 112);
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesLine@1006 : Record 37;
+      Job@1007 : Record 167;
+    BEGIN
+      CreateResourceWithPrice(Resource,UnitPrice);
+      LibrarySales.CreateCustomer(Cust);
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,Cust."No.");
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Resource,Resource."No.",Qty);
+      LibraryJob.CreateJob(Job);
+      SalesLine.VALIDATE("Job No.",Job."No.");
+      SalesLine.MODIFY(TRUE);
+      SalesInvoiceHeader.GET(LibrarySmallBusiness.PostSalesInvoice(SalesHeader));
+    END;
+
+    LOCAL PROCEDURE CreateSalesInvForNewItemAndCust@42(VAR Item@1000 : Record 27;VAR Cust@1001 : Record 18;UnitPrice@1002 : Decimal;Qty@1003 : Decimal;VAR SalesHeader@1004 : Record 36;VAR SalesLine@1006 : Record 37);
+    BEGIN
+      CreateItemsWithPrice(Item,UnitPrice);
+      LibrarySmallBusiness.CreateCustomer(Cust);
+      CreateSalesInvoiceForItem(Cust,Item,Qty,SalesHeader,SalesLine);
+    END;
+
+    LOCAL PROCEDURE CreateSalesInvoiceForItem@19(Cust@1002 : Record 18;Item@1000 : Record 27;Qty@1005 : Decimal;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1006 : Record 37);
+    BEGIN
+      LibrarySmallBusiness.CreateSalesInvoiceHeader(SalesHeader,Cust);
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,Qty);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchInvForItem@25(Item@1003 : Record 27;Qty@1002 : Decimal;UnitCost@1005 : Decimal);
+    VAR
+      PurchSetup@1006 : Record 312;
+      PurchHeader@1001 : Record 38;
+      PurchLine@1000 : Record 39;
+      Vend@1004 : Record 23;
+    BEGIN
+      PurchSetup.GET;
+      PurchSetup.VALIDATE("Ext. Doc. No. Mandatory",FALSE);
+      PurchSetup.MODIFY(TRUE);
+
+      LibrarySmallBusiness.CreateVendor(Vend);
+
+      LibrarySmallBusiness.CreatePurchaseInvoiceHeader(PurchHeader,Vend);
+      LibrarySmallBusiness.CreatePurchaseLine(PurchLine,PurchHeader,Item,Qty);
+
+      PurchLine.VALIDATE("Unit Cost",UnitCost);
+      PurchLine.MODIFY(TRUE);
+      LibrarySmallBusiness.PostPurchaseInvoice(PurchHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesOrderForNewItemAndCust@22(VAR Item@1000 : Record 27;VAR Cust@1001 : Record 18;UnitPrice@1002 : Decimal;Qty@1003 : Decimal;VAR SalesInvoiceHeader@1004 : Record 112);
+    VAR
+      SalesHeader@1005 : Record 36;
+      SalesLine@1007 : Record 37;
+    BEGIN
+      CreateItemsWithPrice(Item,UnitPrice);
+      Item.Description := 'Test Item';
+      Item.MODIFY;
+      LibrarySmallBusiness.CreateCustomer(Cust);
+      LibrarySmallBusiness.CreateSalesOrderHeader(SalesHeader,Cust);
+      LibrarySmallBusiness.CreateSalesLine(SalesLine,SalesHeader,Item,Qty);
+      SalesInvoiceHeader.GET(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE CorrectAndCancelWithFailureAndVerificaltion@9(SalesInvoiceHeader@1000 : Record 112);
+    VAR
+      SalesHeaderCorrection@1001 : Record 36;
+      GLEntry@1002 : Record 17;
+      CorrectPostedSalesInvoice@1003 : Codeunit 1303;
+    BEGIN
+      IF GLEntry.FINDLAST THEN;
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+      CheckNothingIsCreated(SalesInvoiceHeader."Bill-to Customer No.",GLEntry);
+      IF GLEntry.FINDLAST THEN;
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvoiceHeader);
+      CheckNothingIsCreated(SalesInvoiceHeader."Bill-to Customer No.",GLEntry);
+    END;
+
+    LOCAL PROCEDURE CancelInvoice@54(VAR SalesInvHeader@1001 : Record 112;VAR SalesCrMemoHeader@1000 : Record 114);
+    VAR
+      Item@1003 : Record 27;
+      Cust@1002 : Record 18;
+      CorrectPostedSalesInvoice@1004 : Codeunit 1303;
+    BEGIN
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvHeader);
+      LibrarySmallBusiness.FindSalesCorrectiveCrMemo(SalesCrMemoHeader,SalesInvHeader);
+    END;
+
+    LOCAL PROCEDURE SetupCustToPayInCash@55(VAR Cust@1001 : Record 18);
+    VAR
+      PaymentMethod@1000 : Record 289;
+    BEGIN
+      // Get a Cash Payment method
+      PaymentMethod.SETRANGE("Bal. Account Type",PaymentMethod."Bal. Account Type"::"G/L Account");
+      PaymentMethod.SETFILTER("Bal. Account No.",'<>%1','');
+      IF NOT PaymentMethod.FINDFIRST THEN BEGIN
+        LibraryERM.CreatePaymentMethod(PaymentMethod);
+        PaymentMethod.VALIDATE("Bal. Account No.",LibraryERM.CreateGLAccountNo);
+        PaymentMethod.MODIFY(TRUE);
+      END;
+
+      // Setup the customer to alway pay in cash
+      Cust.VALIDATE("Application Method",Cust."Application Method"::"Apply to Oldest");
+      Cust.VALIDATE("Payment Method Code",PaymentMethod.Code);
+      Cust.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE TurnOffExactCostReversing@47();
+    VAR
+      SalesSetup@1000 : Record 311;
+    BEGIN
+      SalesSetup.GET;
+      SalesSetup.VALIDATE("Exact Cost Reversing Mandatory",FALSE);
+      SalesSetup.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE CheckSomethingIsPosted@2(Item@1001 : Record 27;Cust@1000 : Record 18);
+    BEGIN
+      // Inventory should go back to zero
+      Item.CALCFIELDS(Inventory);
+      Assert.IsTrue(Item.Inventory < 0,'');
+
+      // Customer balance should go back to zero
+      Cust.CALCFIELDS(Balance);
+      Assert.IsTrue(Cust.Balance > 0,'');
+    END;
+
+    LOCAL PROCEDURE CheckEverythingIsReverted@4(Item@1001 : Record 27;Cust@1000 : Record 18;LastGLEntry@1002 : Record 17);
+    BEGIN
+      CheckValueEntriesAreReverted(Item,Cust);
+      CheckCustomerBalanceIsZero(Cust);
+      CheckGLEntryIsReverted(Cust,LastGLEntry);
+    END;
+
+    LOCAL PROCEDURE CheckValueEntriesAreReverted@68(Item@1001 : Record 27;Cust@1000 : Record 18);
+    VAR
+      ValueEntry@1007 : Record 5802;
+      TotalCost@1008 : Decimal;
+      TotalQty@1010 : Decimal;
+    BEGIN
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      ValueEntry.SETRANGE("Source Type",ValueEntry."Source Type"::Customer);
+      ValueEntry.SETRANGE("Source No.",Cust."No.");
+      ValueEntry.FINDSET;
+      REPEAT
+        TotalQty += ValueEntry."Item Ledger Entry Quantity";
+        TotalCost += ValueEntry."Cost Amount (Actual)";
+      UNTIL ValueEntry.NEXT = 0;
+      Assert.AreEqual(0,TotalQty,'');
+      Assert.AreEqual(0,TotalCost,'');
+    END;
+
+    LOCAL PROCEDURE CheckGLEntryIsReverted@91(Cust@1000 : Record 18;LastGLEntry@1002 : Record 17);
+    VAR
+      CustPostingGroup@1003 : Record 92;
+      GLEntry@1004 : Record 17;
+      TotalDebit@1005 : Decimal;
+      TotalCredit@1006 : Decimal;
+    BEGIN
+      CustPostingGroup.GET(Cust."Customer Posting Group");
+      GLEntry.SETFILTER("Entry No.",'>%1',LastGLEntry."Entry No.");
+      GLEntry.FINDSET;
+      REPEAT
+        TotalDebit += GLEntry."Credit Amount";
+        TotalCredit += GLEntry."Debit Amount";
+      UNTIL GLEntry.NEXT = 0;
+
+      Assert.AreEqual(TotalDebit,TotalCredit,'');
+    END;
+
+    LOCAL PROCEDURE CheckCustomerBalanceIsZero@67(Cust@1000 : Record 18);
+    BEGIN
+      // Customer balance should go back to zero
+      Cust.CALCFIELDS(Balance);
+      Assert.AreEqual(0,Cust.Balance,'');
+    END;
+
+    LOCAL PROCEDURE CheckNothingIsCreated@39(CustNo@1001 : Code[20];LastGLEntry@1000 : Record 17);
+    VAR
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      Assert.IsTrue(LastGLEntry.NEXT = 0,'No new G/L entries are created');
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::"Credit Memo");
+      SalesHeader.SETRANGE("Bill-to Customer No.",CustNo);
+      Assert.IsTrue(SalesHeader.ISEMPTY,'The Credit Memo should not have been created');
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@65(Question@1000 : Text;VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@77(Message@1000 : Text[1024]);
+    BEGIN
+      Assert.ExpectedMessage(LibraryVariableStorage.DequeueText,Message);
+    END;
+
+    [PageHandler]
+    PROCEDURE SalesInvoicePageHandler@76(VAR SalesInvoice@1000 : TestPage 43);
+    BEGIN
+    END;
+
+    [PageHandler]
+    PROCEDURE SalesCrMemoPageHandler@80(VAR PostedSalesCreditMemo@1001 : TestPage 134);
+    BEGIN
+      PostedSalesCreditMemo.Corrective.ASSERTEQUALS(TRUE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE UnapplyCustomerEntries@66(VAR UnapplyCustomerEntries@1000 : TestPage 623);
+    BEGIN
+      UnapplyCustomerEntries.Unapply.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

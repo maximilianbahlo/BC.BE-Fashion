@@ -1,0 +1,1604 @@
+﻿OBJECT Codeunit 5138637 Reference Value Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,PL5;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CalcReferenceValueCube@1117300000(VAR PlanDoc_RT@1117300007 : Record 5138642);
+    VAR
+      PlanDocDateRef_LT@1117300012 : Record 5138647;
+      RefCube_LT@1117300000 : Record 5138651;
+      PlanStat_LT@1117300011 : Record 5138652;
+      PlanDocLevel_LT@1117300002 : Record 5138643;
+      PlanLevel_LT@1117300003 : Record 5138641;
+      Date_LT@1117300009 : Record 2000000007;
+      Season_LT@1117300026 : Record 5079230;
+      PlanSetup_LT@1117300027 : Record 5138637;
+      PlanDocLevelBuffer_LT@1117300028 : Record 5138645;
+      PlanDoc_LT@1117300031 : Record 5138642;
+      FashionStatEntry_LT@5079201 : Record 5138632;
+      PlanFunctions_LC@1117300035 : Codeunit 5138647;
+      CalcTopDown_LC@5079203 : Codeunit 5138639;
+      RecRef_L@1117300024 : RecordRef;
+      FieldRef_L@1117300023 : FieldRef;
+      Filtertext_L@1117300004 : Text[1024];
+      FiltertextTemp_L@1140000 : Text[1024];
+      Window_L@1117300005 : Dialog;
+      i_L@1117300006 : Integer;
+      total_L@1117300010 : Integer;
+      datetime_L@1117300008 : DateTime;
+      pos_L@1117300013 : Integer;
+      IndexFilterCode_L@1117300029 : Code[20];
+      DecVar_L@1117300034 : Decimal;
+      Text001_L@5079200 : TextConst 'DEU=Berechne Vorjahreswerte\@1@@@@@@@@@@@@@@@@@@@@@@;ENU=Calculate reference values\@1@@@@@@@@@@@@@@@@@@@@@@@';
+      CalcInitialTopDown_L@5079202 : Boolean;
+    BEGIN
+
+      //### Daten nicht aus Cache verwenden, sondern neu vom Server holen:
+      FashionStatEntry_LT.LOCKTABLE;
+      FashionStatEntry_LT.FINDSET;
+
+      PlanSetup_LT.GET();
+      PlanStat_LT.RESET;
+
+      RefCube_LT.RESET;
+      RefCube_LT.SETCURRENTKEY("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      RefCube_LT.SETRANGE("Planning Document No.", PlanDoc_RT."No.");
+      IF RefCube_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        RecRef_L.OPEN(DATABASE::"Planning Statistic");
+        Window_L.OPEN(Text001_L);
+
+        i_L := 1;
+        total_L := RefCube_LT.COUNT;
+        datetime_L := CREATEDATETIME(WORKDATE, TIME);
+
+        PlanDocLevel_LT.RESET;
+        PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc_RT."No.");
+
+        IF RefCube_LT."Index 1" = '' THEN
+          PlanDocLevel_LT.SETFILTER("Index Code 1", '=%1', '')
+        ELSE
+          PlanDocLevel_LT.SETFILTER("Index Code 1", '<>%1', '');
+        IF RefCube_LT."Index 2" = '' THEN
+          PlanDocLevel_LT.SETFILTER("Index Code 2", '=%1', '')
+        ELSE
+          PlanDocLevel_LT.SETFILTER("Index Code 2", '<>%1', '');
+        IF RefCube_LT."Index 3" = '' THEN
+          PlanDocLevel_LT.SETFILTER("Index Code 3", '=%1', '')
+        ELSE
+          PlanDocLevel_LT.SETFILTER("Index Code 3", '<>%1', '');
+        IF RefCube_LT."Index 4" = '' THEN
+          PlanDocLevel_LT.SETFILTER("Index Code 4", '=%1', '')
+        ELSE
+          PlanDocLevel_LT.SETFILTER("Index Code 4", '<>%1', '');
+        IF RefCube_LT."Index 5" = '' THEN
+          PlanDocLevel_LT.SETFILTER("Index Code 5", '=%1', '')
+        ELSE
+          PlanDocLevel_LT.SETFILTER("Index Code 5", '<>%1', '');
+        IF RefCube_LT."Index 6" = '' THEN
+          PlanDocLevel_LT.SETFILTER("Index Code 6", '=%1', '')
+        ELSE
+          PlanDocLevel_LT.SETFILTER("Index Code 6", '<>%1', '');
+
+        IF RefCube_LT.Date = 0D THEN
+          PlanDocLevel_LT.SETFILTER("Activate Date Level", '=%1', FALSE)
+        ELSE
+          PlanDocLevel_LT.SETFILTER("Activate Date Level", '=%1', TRUE);
+
+        //IF PlanDocLevel_LT.FINDfirst THEN BEGIN
+        PlanDocLevel_LT.FINDFIRST;
+
+        REPEAT
+          i_L += 1;
+          Window_L.UPDATE(1, ROUND(i_L / total_L * 9999, 1));
+
+          Filtertext_L := '';
+
+          //### für neue Stammdaten (z.B. neue Filialen) nach Vergleichsdaten suchen
+          PlanDocLevelBuffer_LT.RESET;
+          PlanDocLevelBuffer_LT.SETRANGE("Planning Document No.", RefCube_LT."Planning Document No.");
+
+
+          //### Index 1:
+          IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 1") THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+            IF RefCube_LT."Index 1" <> '' THEN BEGIN
+              IndexFilterCode_L := RefCube_LT."Index 1";
+              Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+            END;
+          END;
+
+          //### Index 2:
+          IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 2") THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+            IF RefCube_LT."Index 2" <> '' THEN BEGIN
+              IndexFilterCode_L := RefCube_LT."Index 2";
+              Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+            END;
+          END;
+
+          //### Index 3:
+          IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 3") THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+            IF RefCube_LT."Index 3" <> '' THEN BEGIN
+              IndexFilterCode_L := RefCube_LT."Index 3";
+              Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+            END;
+          END;
+
+          //### Index 4:
+          IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 4") THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+            IF RefCube_LT."Index 4" <> '' THEN BEGIN
+              IndexFilterCode_L := RefCube_LT."Index 4";
+              Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+            END;
+          END;
+
+          //### Index 5:
+          IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 5") THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+            IF RefCube_LT."Index 5" <> '' THEN BEGIN
+              IndexFilterCode_L := RefCube_LT."Index 5";
+              Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+            END;
+          END;
+
+          //### Index 6:
+          IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 6") THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+            IF RefCube_LT."Index 6" <> '' THEN BEGIN
+              IndexFilterCode_L := RefCube_LT."Index 6";
+              Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+            END;
+          END;
+
+
+
+      {
+          //### Saison
+          FieldRef_L := RecRef_L.FIELD(11);
+          IF PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::Planungsbeleg THEN
+            Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + PlanDoc_RT."Comparing Season" + '),'
+          ELSE
+            Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + PlanDoc_RT."Planning Season" + '),';
+      }
+
+
+          //###############################
+          //### Anfangsbestand Vorjahr: ###
+          //###############################
+          Date_LT.RESET;
+          Date_LT.SETRANGE("Period Type", PlanDoc_RT."Date Unit");
+          IF RefCube_LT.Date <> 0D THEN BEGIN     //### Datumsebene aktiv
+            Date_LT.SETFILTER("Period Start", '<%1', RefCube_LT.Date);     // EB d. vorherigen Periode
+          END ELSE BEGIN                          //### ohne Monate: EB Vorperiode verwenden
+            Date_LT.SETFILTER("Period Start", '<%1', PlanDoc_RT."Start Date Ref. Period");
+          END;
+
+          IF Date_LT.FINDLAST THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(2);    //### Datumsfilter
+            Filtertext_L := Filtertext_L + FieldRef_L.CAPTION +
+                         '=FILTER(' + FORMAT(Date_LT."Period Start") + '..'+ FORMAT(NORMALDATE(Date_LT."Period End")) + ')';
+          END;
+          Filtertext_L := DELCHR(Filtertext_L, '>', ',');
+
+          RecRef_L.SETVIEW('WHERE(' + Filtertext_L + ')' );
+
+          //### Anfangsbestände berechnen
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Quantity"));        // Menge AB - I Quantity
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Qty. Init. Inv." := FieldRef_L.VALUE;
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Value (Cost)"));      // EK AB - I Cost Amount
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Cost Init. Inv." := FieldRef_L.VALUE;
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Value"));        // VK AB - I Inventory Value Sales
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Sales Init. Inv." := FieldRef_L.VALUE;
+
+          //### Datumsfilter wieder entfernen:
+          FieldRef_L := RecRef_L.FIELD(2);
+          pos_L := STRPOS(Filtertext_L, FieldRef_L.CAPTION);
+          IF pos_L > 0 THEN
+            Filtertext_L := PADSTR(Filtertext_L, pos_L - 1);
+
+          //###########################
+          //### Endbestand Vorjahr: ###
+          //###########################
+          Date_LT.RESET;
+          Date_LT.SETRANGE("Period Type", PlanDoc_RT."Date Unit");
+          IF RefCube_LT.Date <> 0D THEN BEGIN     //### Datumsebene aktiv
+            Date_LT.SETRANGE("Period Start", RefCube_LT.Date);     // EB d. vorherigen Periode
+          END ELSE BEGIN                          //### ohne Monate: EB Vorperiode verwenden
+            Date_LT.SETRANGE("Period Start", CALCDATE('<-CM>', PlanDoc_RT."End Date Ref. Period"));
+          END;
+
+          IF Date_LT.FINDLAST THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(2);    //### Datumsfilter
+            Filtertext_L := Filtertext_L + FieldRef_L.CAPTION +
+                          '=FILTER(' + FORMAT(Date_LT."Period Start") + '..' + FORMAT(NORMALDATE(Date_LT."Period End")) + ')';
+          END;
+          Filtertext_L := DELCHR(Filtertext_L, '>', ',');
+          RecRef_L.SETVIEW('WHERE(' + Filtertext_L + ')' );
+
+          //### Endbestände berechnen
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Quantity"));
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Qty. Closing Inv." := FieldRef_L.VALUE;
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Value (Cost)"));
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Cost Closing Inv." := FieldRef_L.VALUE;
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Value"));
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Sales Closing Inv." := FieldRef_L.VALUE;
+
+          //### jetzt andere Werte berechnen
+          FieldRef_L := RecRef_L.FIELD(2);
+          pos_L := STRPOS(Filtertext_L, FieldRef_L.CAPTION);
+          IF pos_L > 0 THEN
+            Filtertext_L := PADSTR(Filtertext_L, pos_L - 1);
+
+          //### Datumsebene aktiv?
+          Date_LT.RESET;
+          Date_LT.SETRANGE("Period Type", PlanDoc_RT."Date Unit");
+          Date_LT.SETRANGE("Period Start", RefCube_LT.Date);
+          IF Date_LT.FINDFIRST THEN BEGIN
+            FieldRef_L := RecRef_L.FIELD(2);
+            //### wenn noch keine Vorjahreswerte existieren, dann VVJ-Werte nehmen
+            //### nicht bei Kontrollbeleg!!! (09.05.07)
+            IF PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::"Planning Document" THEN
+              GetPeriodWithValues(Date_LT, PlanDoc_RT);
+
+            Filtertext_L := Filtertext_L + FieldRef_L.CAPTION +
+                          '=FILTER(' + FORMAT(Date_LT."Period Start") + '..' + FORMAT(NORMALDATE(Date_LT."Period End")) + ')';
+
+            FiltertextTemp_L := DELCHR(Filtertext_L, '>', ',');
+            RecRef_L.SETVIEW('WHERE(' + FiltertextTemp_L + ')' );
+          END
+          ELSE BEGIN
+            PlanDocDateRef_LT.RESET;
+            PlanDocDateRef_LT.SETRANGE("Planning Document No.", PlanDoc_RT."No.");
+            PlanDocDateRef_LT.FINDFIRST;
+            FieldRef_L := RecRef_L.FIELD(2);
+            Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + FORMAT(PlanDocDateRef_LT."Reference Date") + '..';
+            PlanDocDateRef_LT.FINDLAST;
+            Date_LT.RESET;
+            Date_LT.SETRANGE("Period Type", PlanDoc_RT."Date Unit");
+            Date_LT.SETRANGE("Period Start", PlanDocDateRef_LT."Reference Date");
+            Date_LT.FIND('-');
+            Filtertext_L := Filtertext_L + FORMAT(NORMALDATE(Date_LT."Period End")) + ')';
+          END;
+
+          Filtertext_L := DELCHR(Filtertext_L, '>', ',');
+          RecRef_L.SETVIEW('WHERE(' + Filtertext_L + ')' );
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Sale Quantity"));       // Menge Umsatz - S Quantity
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Qty. Sale" := FieldRef_L.VALUE;
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Sale Value (Cost)"));     // EK Umsatz - S Cost Amount
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Cost of Sales" := FieldRef_L.VALUE;
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Sale Value"));          // VK Umsatz - S Realized Gross Sales Amount
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Sales Amount" := FieldRef_L.VALUE;
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Sale Value Net"));          // VK Umsatz - S Real. Net Sales Amount
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Sales Amount Net" := FieldRef_L.VALUE;
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Purchase Quantity"));     // Menge WE - P Quantity
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Qty. Purchase" := FieldRef_L.VALUE;
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Purchase Value (Cost)"));     // EK WE - P Cost Amount
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Cost Val. Purchase" := FieldRef_L.VALUE;
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Purchase Value"));       // VK WE - P Inventory Value Sales
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Sales Am. Purchase" := FieldRef_L.VALUE;
+
+      {
+      //### Zugänge mit zu WE rechnen:
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Adjmt. Quantity"));     // Menge WE - A Quantity
+          FieldRef_L.CALCFIELD;
+          if not EVALUATE(DecVar_L, FORMAT(FieldRef_L.VALUE)) then
+            DecVar_L := 0;
+          RefCube_LT."Vgl. Menge WE (Limit)" -= DecVar_L;
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Adjmt. Value (Cost)"));     // EK WE - A Cost Amount
+          FieldRef_L.CALCFIELD;
+          if not EVALUATE(DecVar_L, FORMAT(FieldRef_L.VALUE)) then
+            DecVar_L := 0;
+          RefCube_LT."Vgl. EK WE (Limit)" -= DecVar_L;
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Adjmt. Value"));       // VK WE - A Inventory Value Sales
+          FieldRef_L.CALCFIELD;
+          if not EVALUATE(DecVar_L, FORMAT(FieldRef_L.VALUE)) then
+            DecVar_L := 0;
+          RefCube_LT."Vgl. VK WE (Limit)" -= DecVar_L;
+      //###
+      }
+
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE G.S.P. Reduction"));       //### VK Abschrift
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Gross Sales Pr. Reduction" := FieldRef_L.VALUE;
+
+          //### Rabatte und Preisänderungen zusammenfassen:
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Gross Discount"));  //### VK Rabattbeträge
+          FieldRef_L.CALCFIELD;
+          RefCube_LT."Ref. Sal. Am. Discount" := FieldRef_L.VALUE;
+
+          FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Change in GS-Prices"));  //### VK Preisänderungen (PÄ)
+          FieldRef_L.CALCFIELD;
+          IF NOT EVALUATE(DecVar_L, FORMAT(FieldRef_L.VALUE)) THEN
+            DecVar_L := 0;
+          RefCube_LT."Ref. Sal. Am. Discount" := RefCube_LT."Ref. Sal. Am. Discount" + DecVar_L;
+
+
+          //### nur Kontrollbeleg:
+          IF PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::"Control Document" THEN BEGIN
+            //CalcOutstandingOrders(RefCube_LT, PlanDocLevel_LT, PlanDoc_RT);     //### Orderrückstand ermitteln
+            //### alle künftigen Monate haben keinen Ist-Bestand (0):
+            IF (RefCube_LT.Date <> 0D) AND (NOT PlanFunctions_LC.CheckActualLine(PlanDoc_RT, RefCube_LT.Date)) THEN BEGIN
+              RefCube_LT."Ref. Sales Init. Inv." := 0;
+              RefCube_LT."Ref. Qty. Init. Inv." := 0;
+              RefCube_LT."Ref. Cost Init. Inv." := 0;
+              RefCube_LT."Ref. Sales Closing Inv." := 0;
+              RefCube_LT."Ref. Qty. Closing Inv." := 0;
+              RefCube_LT."Ref. Cost Closing Inv." := 0;
+            END;
+
+            //### Bestände der Nicht-Datumszeilen ebenfalls 0, wenn erster d. akt. Monats vor Periodenstart liegt
+            IF (RefCube_LT.Date = 0D) AND (CALCDATE('<-CM>', WORKDATE) <= PlanDoc_RT."Start Date") THEN BEGIN
+              RefCube_LT."Ref. Sales Init. Inv." := 0;
+              RefCube_LT."Ref. Qty. Init. Inv." := 0;
+              RefCube_LT."Ref. Cost Init. Inv." := 0;
+              RefCube_LT."Ref. Sales Closing Inv." := 0;
+              RefCube_LT."Ref. Qty. Closing Inv." := 0;
+              RefCube_LT."Ref. Cost Closing Inv." := 0;
+            END;
+          END;
+
+          //### neg. VJ-Werte unterbinden
+          IF RefCube_LT."Ref. Sales Amount" < 0 THEN
+            RefCube_LT."Ref. Sales Amount" := 0;
+          IF RefCube_LT."Ref. Sal. Am. Discount" < 0 THEN
+            RefCube_LT."Ref. Sal. Am. Discount" := 0;
+          IF RefCube_LT."Ref. Gross Sales Pr. Reduction" < 0 THEN
+            RefCube_LT."Ref. Gross Sales Pr. Reduction" := 0;
+          IF RefCube_LT."Ref. Sales Init. Inv." < 0 THEN
+            RefCube_LT."Ref. Sales Init. Inv." := 0;
+          IF RefCube_LT."Ref. Sales Am. Purchase" < 0 THEN
+            RefCube_LT."Ref. Sales Am. Purchase" := 0;
+
+          IF RefCube_LT."Ref. Qty. Sale" < 0 THEN
+            RefCube_LT."Ref. Qty. Sale" := 0;
+          IF RefCube_LT."Ref. Qty. Init. Inv." <0 THEN
+            RefCube_LT."Ref. Qty. Init. Inv." := 0;
+          IF RefCube_LT."Ref. Qty. Purchase" < 0 THEN
+            RefCube_LT."Ref. Qty. Purchase" := 0;
+
+          IF RefCube_LT."Ref. Cost of Sales" < 0 THEN
+            RefCube_LT."Ref. Cost of Sales" := 0;
+          IF RefCube_LT."Ref. Cost Init. Inv." < 0 THEN
+            RefCube_LT."Ref. Cost Init. Inv." := 0;
+          IF RefCube_LT."Ref. Cost Val. Purchase" < 0 THEN
+            RefCube_LT."Ref. Cost Val. Purchase" := 0;
+
+          RefCube_LT."Time-Stamp" := datetime_L;
+          RefCube_LT.MODIFY;
+        UNTIL RefCube_LT.NEXT = 0;
+
+        CalcInitialTopDown_L := (PlanDoc_RT."Timestamp Reference Values" = 0DT);      //### BEDAV ASH 160307
+
+        //### noch Zeitstempel im Beleg ändern:
+        PlanDoc_RT.GET(RefCube_LT."Planning Document No.");
+        PlanDoc_RT."Timestamp Reference Values" := datetime_L;
+        PlanDoc_RT.MODIFY;
+
+        IF PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::"Planning Document" THEN
+          Window_L.CLOSE;
+      END;
+
+      //### jetzt noch die Vgl.-Werte in die View-Tabelle übernehmen
+      UpdateRefViewData(PlanDoc_RT);
+
+      //### BEDAV ASH 160307...
+      IF CalcInitialTopDown_L THEN BEGIN
+        CalcTopDown_LC.CalcInitialTopDown(PlanDoc_RT);
+      END;
+      //### ...BEDAV ASH 160307
+    END;
+
+    PROCEDURE GetPeriodWithValues@1117300007(VAR Date_RT@1117300000 : Record 2000000007;PlanDoc_PT@5079204 : Record 5138642);
+    VAR
+      Date_LT@1117300002 : Record 2000000007;
+      Day_L@5079200 : Integer;
+      Month_L@5079201 : Integer;
+      PlanYear_L@5079203 : Integer;
+      PrevYear_L@5079202 : Integer;
+      RefDate_L@5079206 : Date;
+      PlanDate_L@5079205 : Date;
+    BEGIN
+      //### bei fehlenden Vorjahreswerten: Vorvorjahr nehmen
+      //IF CALCDATE('<-CM>', WORKDATE) <= Date_RT."Period Start" THEN BEGIN
+      //  IF Date_LT.GET(Date_RT."Period Type", CALCDATE('<-1Y -CM>', Date_RT."Period Start")) THEN
+      //    Date_RT := Date_LT;
+      //END;
+
+      //### BEDAV ASH 150917... : neue Berechnung der VJ-Monate
+      Date_LT.RESET;
+      Date_LT.SETRANGE("Period Type", Date_RT."Period Type");
+      Date_LT.SETRANGE("Period No.", Date_RT."Period No.");
+
+      //### Vorjahresdatum berechnen:
+      Day_L := DATE2DMY(Date_RT."Period Start", 1);
+      Month_L := DATE2DMY(Date_RT."Period Start", 2);
+
+      //### Monat in Vorjahr und Planjahr festlegen:
+      EVALUATE(PlanYear_L, PlanDoc_PT."Financial Year");
+      PlanDate_L := DMY2DATE(Day_L, Month_L, PlanYear_L);
+      PrevYear_L := PlanYear_L - 1;
+      RefDate_L := DMY2DATE(Day_L, Month_L, PrevYear_L);
+
+
+      //### wenn innerhalb des Planungszeitraums UND betrachteter Monat schon vorbei, dann VJ verwenden
+      IF (WORKDATE >= PlanDoc_PT."Start Date") THEN BEGIN
+        Date_LT.SETRANGE("Period Start", RefDate_L);
+      END ELSE BEGIN
+        //### wenn Planperiode noch nicht begonnen hat, dann immer den letzten abgelaufenen Monat:
+        Date_LT.SETFILTER("Period Start", '<%1', CALCDATE('<-CM>', WORKDATE));
+      END;
+
+      Date_LT.FINDLAST;
+
+      Date_RT := Date_LT;
+      //### ...BEDAV ASH 150917
+    END;
+
+    PROCEDURE UpdateRefViewData@1117300006(PlanDoc_PT@1117300000 : Record 5138642);
+    VAR
+      PlanView_LT@1117300004 : Record 5138649;
+      total_L@1117300002 : Integer;
+      i_L@1117300003 : Integer;
+      Window_L@1117300001 : Dialog;
+      Text001_L@5079200 : TextConst 'DEU=Aktualisiere Planungsebenen\@1@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Update planning levels\@1@@@@@@@@@@@@@@@@@@@@@@@@';
+      TotalSalesAmount_L@5079201 : Decimal;
+    BEGIN
+      //### Aktualisierung der Viewzeilen bei Neuberechnung der VJ-Werte
+      PlanView_LT.RESET;
+      PlanView_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      PlanView_LT.SETRANGE("Planning Document No.", PlanDoc_PT."No.");
+      Window_L.OPEN(Text001_L);
+      total_L := PlanView_LT.COUNT;
+      i_L := 0;
+
+      IF PlanView_LT.FINDSET THEN BEGIN
+        REPEAT
+          i_L += 1;
+          Window_L.UPDATE(1, ROUND(i_L / total_L * 9999, 1));
+
+          //### BEDAV ASH 160107...
+          //CalcRefViewData(PlanView_LT);
+          TotalSalesAmount_L := CalcTotalRefSalesAmount(PlanView_LT);
+          CalcRefViewData(PlanView_LT, TotalSalesAmount_L);
+          //### ...BEDAV ASH 160107
+
+        UNTIL PlanView_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CalcRefViewData@1117300003(PlanView_PT@1117300000 : Record 5138649;TotalSalesAmount_P@5079200 : Decimal);
+    VAR
+      PlanDoc_LT@1117300005 : Record 5138642;
+      PlanDocLevel_LT@1117300011 : Record 5138643;
+      PlanView_LT@1117300009 : Record 5138649;
+      PlanView2_LT@1117300001 : Record 5138649;
+      PlanStat_LT@1117300002 : Record 5138652;
+      PlanSetup_LT@1117300003 : Record 5138637;
+      PlanDocDateRef_LT@1117300006 : Record 5138647;
+      Season_LT@1117300008 : Record 5079230;
+      CalcPlanValues_LC@1117300004 : Codeunit 5138636;
+      PlanDocMgmt_LC@1117300007 : Codeunit 5138633;
+      AB_VK_L@1119402000 : Decimal;
+      AB_EK_L@1119402001 : Decimal;
+      AB_Menge_L@1119402002 : Decimal;
+      EB_VK_L@1117300013 : Decimal;
+      EB_EK_L@1117300012 : Decimal;
+      EB_Menge_L@1117300010 : Decimal;
+    BEGIN
+      IF NOT PlanStat_LT.GET() THEN BEGIN
+        PlanStat_LT.INIT;
+        PlanStat_LT.INSERT;
+      END;
+
+      PlanDoc_LT.GET(PlanView_PT."Planning Document No.");
+
+      PlanStat_LT.RESET;
+      PlanStat_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+
+      //### Filter nur setzen, wenn auch Ebene vorhanden!
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level Index");
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+      IF PlanDocLevel_LT.FINDLAST THEN BEGIN
+
+        IF PlanDocLevel_LT."Planning Document Level Index" > 0 THEN BEGIN
+          IF PlanView_PT."Index 1" <> '' THEN
+            PlanStat_LT.SETRANGE("Index 1", PlanView_PT."Index 1")
+          ELSE
+            PlanStat_LT.SETRANGE("Index 1");
+        END;
+        IF PlanDocLevel_LT."Planning Document Level Index" > 1 THEN BEGIN
+          IF PlanView_PT."Index 2" <> '' THEN
+            PlanStat_LT.SETRANGE("Index 2", PlanView_PT."Index 2")
+          ELSE
+            PlanStat_LT.SETRANGE("Index 2");
+        END;
+        IF PlanDocLevel_LT."Planning Document Level Index" > 2 THEN BEGIN
+          IF PlanView_PT."Index 3" <> '' THEN
+            PlanStat_LT.SETRANGE("Index 3", PlanView_PT."Index 3")
+          ELSE
+            PlanStat_LT.SETRANGE("Index 3");
+        END;
+        IF PlanDocLevel_LT."Planning Document Level Index" > 3 THEN BEGIN
+          IF PlanView_PT."Index 4" <> '' THEN
+            PlanStat_LT.SETRANGE("Index 4", PlanView_PT."Index 4")
+          ELSE
+            PlanStat_LT.SETRANGE("Index 4");
+        END;
+        IF PlanDocLevel_LT."Planning Document Level Index" > 4 THEN BEGIN
+          IF PlanView_PT."Index 5" <> '' THEN
+            PlanStat_LT.SETRANGE("Index 5", PlanView_PT."Index 5")
+          ELSE
+            PlanStat_LT.SETRANGE("Index 5");
+        END;
+        IF PlanDocLevel_LT."Planning Document Level Index" > 5 THEN BEGIN
+          IF PlanView_PT."Index 6" <> '' THEN
+            PlanStat_LT.SETRANGE("Index 6", PlanView_PT."Index 6")
+          ELSE
+            PlanStat_LT.SETRANGE("Index 6");
+        END;
+      END;
+
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+      PlanDocLevel_LT.SETRANGE("Planning Document Level Index", PlanView_PT."Planning Document Level");
+      PlanDocLevel_LT.FINDFIRST;
+
+      IF (PlanDocDateRef_LT.GET(PlanView_PT."Planning Document No.", PlanView_PT.Date)) AND
+         (PlanDocDateRef_LT."Reference Date" <> 0D) THEN
+        PlanStat_LT.SETRANGE(DateFilter, PlanDocDateRef_LT."Reference Date")
+      ELSE
+      IF PlanDocLevel_LT."Activate Date Level" THEN
+        PlanStat_LT.SETFILTER(DateFilter, '<>%1', 0D)
+      ELSE
+        PlanStat_LT.SETRANGE(DateFilter);
+
+      PlanView2_LT.GET(PlanView_PT."View Entry No.");
+      PlanStat_LT.CALCFIELDS("Vgl. VK Umsatz"
+                            ,"Vgl. VK Rabatt"
+                            ,"Vgl. VK Anfangsbestand"
+                            ,"Vgl. VK Abschrift"
+                            ,"Vgl. VK WE (Limit)"
+                            ,"Vgl. Menge Umsatz"
+                            ,"Vgl. Menge Anfangsbestand"
+                            ,"Vgl. Menge WE (Limit)"
+                            ,"Vgl. EK Umsatz"
+                            ,"Vgl. EK Anfangsbestand"
+                            ,"Vgl. EK WE (Limit)"
+                            );
+
+      PlanView2_LT."Ref. Sales Amount" := PlanStat_LT."Vgl. VK Umsatz";
+      PlanView2_LT."Ref. Sales Discount" := PlanStat_LT."Vgl. VK Rabatt";
+      PlanView2_LT."Ref. Sal. Am. incl. Discount" := PlanView2_LT."Ref. Sales Amount" + PlanView2_LT."Ref. Sales Discount";
+      PlanView2_LT."Ref. Sales Init. Inv." := PlanStat_LT."Vgl. VK Anfangsbestand";
+      PlanView2_LT."Ref. Gross Sales Pr. Reduction" := PlanStat_LT."Vgl. VK Abschrift";
+      PlanView2_LT."Ref. Sales Am. Purchase" := PlanStat_LT."Vgl. VK WE (Limit)";
+
+      PlanView2_LT."Ref. Qty. Sale" := PlanStat_LT."Vgl. Menge Umsatz";
+      PlanView2_LT."Ref. Qty. Init. Inv." := PlanStat_LT."Vgl. Menge Anfangsbestand";
+      PlanView2_LT."Ref. Qty. Purchase" := PlanStat_LT."Vgl. Menge WE (Limit)";
+
+      PlanView2_LT."Ref. Cost of Sales" := PlanStat_LT."Vgl. EK Umsatz";
+      PlanView2_LT."Ref. Cost Init. Inv." := PlanStat_LT."Vgl. EK Anfangsbestand";
+      PlanView2_LT."Ref. Cost Am. Purchase" := PlanStat_LT."Vgl. EK WE (Limit)";
+
+      //### BEDAV ASH 160107...
+      IF TotalSalesAmount_P <> 0 THEN
+        PlanView2_LT."Ref. Sales Percentage" := PlanView2_LT."Ref. Sales Amount" / TotalSalesAmount_P * 100
+      ELSE
+        PlanView2_LT."Ref. Sales Percentage" := 0;
+
+      //### ...BEDAV ASH 160107
+
+      //### 090615
+      IF PlanView2_LT.Date <> 0D THEN BEGIN
+        PlanStat_LT.SETRANGE(DateFilter, PlanDocDateRef_LT."Reference Date");
+      END ELSE BEGIN              //### Zeile ohne Datum: Bestand des letzten Monats verwenden
+        PlanStat_LT.SETRANGE(DateFilter, CALCDATE('<-CM>', PlanDoc_LT."End Date Ref. Period"));    //### letzter Monat
+      END;
+
+      //### Sonderfall: keine Datumsebene vorhanden:
+      IF NOT PlanDocLevel_LT."Activate Date Level" THEN
+        PlanStat_LT.SETRANGE(DateFilter, 0D);
+
+
+      PlanStat_LT.CALCFIELDS("Vgl. VK Endbestand"
+                            ,"Vgl. EK Endbestand"
+                            ,"Vgl. Menge Endbestand"
+                            );
+      PlanView2_LT."Ref. Sales Closing Inv." := PlanStat_LT."Vgl. VK Endbestand";
+      PlanView2_LT."Ref. Cost Closing Inv." := PlanStat_LT."Vgl. EK Endbestand";
+      PlanView2_LT."Ref. Qty. Closing Inv." := PlanStat_LT."Vgl. Menge Endbestand";
+      //### ...090615
+
+
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+      PlanDocLevel_LT.SETFILTER("Planning Document Level Index",'>=%1', PlanView_PT."Planning Document Level");
+      PlanDocLevel_LT.SETRANGE("Activate Date Level", TRUE);
+      //### Anfangsbestände für Nichtdatumsebenen berechnen, wenn Datum im Cube aktiviert ist
+      IF (PlanView_PT.Date = 0D) AND (PlanDocLevel_LT.FINDFIRST) THEN BEGIN
+        PlanDocDateRef_LT.RESET;
+        PlanDocDateRef_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+        PlanDocDateRef_LT.FINDFIRST;
+        PlanStat_LT.SETRANGE(DateFilter, PlanDocDateRef_LT."Reference Date");
+        PlanStat_LT.CALCFIELDS("Vgl. VK Anfangsbestand",
+                               "Vgl. Menge Anfangsbestand",
+                               "Vgl. EK Anfangsbestand");
+        PlanView2_LT."Ref. Sales Init. Inv." := PlanStat_LT."Vgl. VK Anfangsbestand";
+        PlanView2_LT."Ref. Qty. Init. Inv." := PlanStat_LT."Vgl. Menge Anfangsbestand";
+        PlanView2_LT."Ref. Cost Init. Inv." := PlanStat_LT."Vgl. EK Anfangsbestand";
+
+      END;
+
+      //### Zeitstempel aktualisieren und Markierung entfernen
+      PlanView2_LT."Timestamp Reference Values" := PlanDoc_LT."Timestamp Reference Values";
+      PlanView2_LT."To Update (Ref)" := FALSE;
+
+
+      //### restliche Werte berechnen (Preise, Kalkulationen, etc.)
+      CalcPlanValues_LC.EnterFromViewTable(PlanView2_LT, 33333333, 0, PlanView2_LT);
+
+      //### Preise und Spannen vom Vorjahr übernehmen (nicht bei Kontrollbeleg!!)
+      IF PlanSetup_LT.FINDFIRST AND
+         PlanSetup_LT."Assume Reference Values" AND
+         (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document") THEN
+        GetRefPricesAndMargins(PlanView2_LT);
+
+      PlanView2_LT.MODIFY;
+    END;
+
+    PROCEDURE GetRefPricesAndMargins@1117300022(VAR PlanView_RT@1117300000 : Record 5138649);
+    BEGIN
+
+      //### Preise nicht vom Vorjahr übernehmen, da sonst bei Menge = 0 und Wert = 0
+      //### die Zahlen nicht stimmen
+
+      IF ROUND(PlanView_RT."Plan S.Price Sales", 0.01) = 0 THEN
+        PlanView_RT."Plan S.Price Sales" := PlanView_RT."Ref. S.Price Sales";
+      IF ROUND(PlanView_RT."Plan S.Price incl. Discount", 0.01) = 0 THEN
+        PlanView_RT."Plan S.Price incl. Discount" := PlanView_RT."Ref. S.Price incl. Discount";
+      IF ROUND(PlanView_RT."Plan S.Price Purchase", 0.01) = 0 THEN
+        PlanView_RT."Plan S.Price Purchase" := PlanView_RT."Ref. S.Price Purchase";
+      IF ROUND(PlanView_RT."Plan S.Price Init. Inv.", 0.01) = 0 THEN
+        PlanView_RT."Plan S.Price Init. Inv." := PlanView_RT."Ref. S.Price Init. Inv.";
+      IF ROUND(PlanView_RT."Plan S.Price Closing Inv.", 0.01) = 0 THEN
+        PlanView_RT."Plan S.Price Closing Inv." := PlanView_RT."Ref. S.Price Closing Inv.";
+      IF ROUND(PlanView_RT."Plan P.Price Sales", 0.01) = 0 THEN
+        PlanView_RT."Plan P.Price Sales" := PlanView_RT."Ref. P.Price Sales";
+      IF ROUND(PlanView_RT."Plan P.Price Purchase", 0.01) = 0 THEN
+        PlanView_RT."Plan P.Price Purchase" := PlanView_RT."Ref. P.Price Purchase";
+      IF ROUND(PlanView_RT."Plan P.Price Init. Inv.", 0.01) = 0 THEN
+        PlanView_RT."Plan P.Price Init. Inv." := PlanView_RT."Ref. P.Price Init. Inv.";
+      IF ROUND(PlanView_RT."Plan P.Price Closing Inv.", 0.01) = 0 THEN
+        PlanView_RT."Plan P.Price Closing Inv." := PlanView_RT."Ref. P.Price Closing Inv.";
+
+
+      //IF ROUND("Plan Sp% Umsatz", 0.01) = 0 THEN
+        PlanView_RT."Plan Calc. Sales %" := PlanView_RT."Ref. Calc. Sales %";
+      //IF ROUND("Plan Sp% Umsatz mit PÄ", 0.01) = 0 THEN
+        PlanView_RT."Plan Calc. Sales incl. Disc. %" := PlanView_RT."Ref. Calc. Sales incl. Disc. %";
+      //IF ROUND("Plan Sp% WE (Limit)", 0.01) = 0 THEN
+        PlanView_RT."Plan Calc. Purchase %" := PlanView_RT."Ref. Calc. Purchase %";
+      //IF ROUND("Plan Sp% Anfangsbestand", 0.01) = 0 THEN
+        PlanView_RT."Plan Calc. Init. Inv. %" := PlanView_RT."Ref. Calc. Init. Inv. %";
+      //IF ROUND("Plan Sp% Endbestand", 0.01) = 0 THEN
+        PlanView_RT."Plan Calc. Closing Inv. %" := PlanView_RT."Ref. Calc. Closing Inv. %";
+    END;
+
+    PROCEDURE CalcOutstandingOrders@1117300009(VAR RefCube_RT@1117300001 : Record 5138651;PlanDocLevel_PT@1117300000 : Record 5138643;PlanDoc_PT@1117300015 : Record 5138642);
+    VAR
+      PlanStat_LT@1117300014 : Record 5138652;
+      Season_LT@1117300013 : Record 5079230;
+      PurchLine_LT@1117300012 : Record 39;
+      PlanDoc_LT@1117300011 : Record 5138642;
+      PlanDocLevel_LT@1117300010 : Record 5138643;
+      Date_LT@1117300016 : Record 2000000007;
+      PL_Functions_LC@1117300018 : Codeunit 5138647;
+      docno_L@1117300009 : Code[20];
+      horiz_L@1117300008 : Integer;
+      vert_L@1117300007 : Integer;
+      RecRef_L@1117300006 : RecordRef;
+      FieldRef_L@1117300005 : FieldRef;
+      i_L@1117300004 : Integer;
+      date_var_L@1117300003 : Date;
+      Filter_L@1117300002 : Text[10];
+    BEGIN
+      PlanStat_LT.RESET;
+      RecRef_L.GETTABLE(PlanDocLevel_PT);
+       FOR i_L := 1 TO PL_Functions_LC.GetMaxNoOfLevels() DO BEGIN
+        CASE i_L OF
+          1 : Filter_L := RefCube_RT."Index 1";
+          2 : Filter_L := RefCube_RT."Index 2";
+          3 : Filter_L := RefCube_RT."Index 3";
+          4 : Filter_L := RefCube_RT."Index 4";
+          5 : Filter_L := RefCube_RT."Index 5";
+          6 : Filter_L := RefCube_RT."Index 6";
+        END;
+
+        FieldRef_L := RecRef_L.FIELD(1002 + (i_L * 10));     //### Tabellennummern statt Code verwenden
+        IF FORMAT(FieldRef_L.VALUE) <> '0' THEN BEGIN
+          CASE FORMAT(FieldRef_L.VALUE) OF
+                  '9' : PlanStat_LT.SETRANGE(CountryFilter, Filter_L);   //Land
+                 '13' : ;   //Verkäufer/Einkäufer
+                 '14' : PlanStat_LT.SETRANGE(LocFilter, Filter_L);   //Filiale
+                 '18' : PlanStat_LT.SETRANGE(CustomerFilter, Filter_L);   //Debitor/Kunde
+                 '23' : PlanStat_LT.SETRANGE(VendorFilter, Filter_L);   //Kreditor/Lieferant
+                 '27' : PlanStat_LT.SETRANGE(ItemFilter, Filter_L);   //Artikel
+               '5722' : PlanStat_LT.SETRANGE(ItemCatFilter, Filter_L);   //Warengruppe
+            '5079224' : PlanStat_LT.SETRANGE(DivisFilter, Filter_L);   //Abteilung
+            '5079226' : PlanStat_LT.SETRANGE(BrandFilter, Filter_L);   //Marke
+            '5079230' : PlanStat_LT.SETRANGE(SeasonFilter, Filter_L);  //Saison
+            '5079239' : PlanStat_LT.SETRANGE(AgentFilter, Filter_L);   //Vertreter
+            '5079241' : ;   //Preislage
+            '5079281' : PlanStat_LT.SETRANGE(MainWGFilter, Filter_L);   //Hauptwarengruppe
+          END;
+        END;
+      END;
+
+      //### nicht auf Planungssaison filtern:
+      //PlanStat_LT.SETRANGE(SeasonFilter, PlanDoc_PT."Planning Season");
+
+      //### Datum: wenn kein Datum angegeben, dann gesamten Planzeitraum betrachten, sonst nur Monat, etc.
+      IF RefCube_RT.Date = 0D THEN
+        PlanStat_LT.SETRANGE(DateFilter, PlanDoc_PT."Start Date", PlanDoc_PT."End Date")
+      ELSE BEGIN
+        Date_LT.RESET;
+        Date_LT.SETRANGE("Period Type", PlanDoc_PT."Date Unit");
+        Date_LT.SETRANGE("Period Start", RefCube_RT.Date);
+        IF Date_LT.FIND('-') THEN BEGIN
+          //### für ersten Monat: alle bis dahin offenen Orders mit in den ersten Monat nehmen
+          IF RefCube_RT.Date = PlanDoc_PT."Start Date" THEN    //### erster Monat
+            PlanStat_LT.SETFILTER(DateFilter, '<=%1', NORMALDATE(Date_LT."Period End"))
+          ELSE
+            PlanStat_LT.SETRANGE(DateFilter, RefCube_RT.Date, NORMALDATE(Date_LT."Period End"));
+        END;
+      END;
+
+      PlanStat_LT.CALCFIELDS("PSE Outstanding Amount", "PSE Outstanding Qty.", "PSE Outst. Gross Sal. Amt.");
+      RefCube_RT."Purch. Order Outst. Amt. Net." := PlanStat_LT."PSE Outstanding Amount";
+      RefCube_RT."Purch. Order Outst. Qty." := PlanStat_LT."PSE Outstanding Qty.";
+      RefCube_RT."Purch. Order Outst. Amt." := PlanStat_LT."PSE Outst. Gross Sal. Amt.";
+    END;
+
+    PROCEDURE GetStartInventory@1119402001(VAR PlanDoc_RT@1119402000 : Record 5138642);
+    VAR
+      PlanCube_LT@1119402002 : Record 5138650;
+      RefCube_LT@1119402003 : Record 5138651;
+      DateRef_LT@1119402001 : Record 5138647;
+      PlanStat_LT@1119402009 : Record 5138652;
+      PlanDocLevel_LT@1119402010 : Record 5138643;
+      LevelBuffer_LT@1119402012 : Record 5138645;
+      PlanLevel_LT@1119402013 : Record 5138641;
+      IndexFilterCode_L@1119402007 : Code[20];
+      RecRef_L@1119402008 : RecordRef;
+      FieldRef_L@1119402015 : FieldRef;
+      Window_L@1119402004 : Dialog;
+      total_L@1119402005 : Integer;
+      i_L@1119402006 : Integer;
+      datetime_L@1119402016 : DateTime;
+      Filtertext_L@1119402017 : Text[1024];
+      FilterWithoutDate_L@1119402018 : Text[1024];
+      ActualInventory_L@1119402019 : Decimal;
+      ActualInventoryCost_L@1119402020 : Decimal;
+      ActualInventoryQuantity_L@1119402021 : Decimal;
+      OpenOrders_L@1119402022 : Decimal;
+      OpenOrdersQuantity_L@1119402023 : Decimal;
+      OpenOrdersCost_L@1119402024 : Decimal;
+      Sales_L@1119402025 : Decimal;
+      SalesCost_L@1119402026 : Decimal;
+      SalesQuantity_L@1119402027 : Decimal;
+      Text001_L@5079200 : TextConst 'DEU=Berechne Anfangsbestände: \@1@@@@@@@@@@@@@@@@@@@@@@;ENU=Calculate initial inventory: \@1@@@@@@@@@@@@@@@@@@@@@';
+    BEGIN
+      //### 090612
+      //### Hochrechnung der Anfangsbestände: akt. Bestand - Umsatz (Vorjahreszeitraum)
+
+      DateRef_LT.RESET;
+      DateRef_LT.SETRANGE("Planning Document No.", PlanDoc_RT."No.");
+      DateRef_LT.FINDFIRST;  // erster Monat - wird für RefCube benötigt siehe: [1]
+
+      PlanCube_LT.RESET;
+      PlanCube_LT.SETCURRENTKEY("Planning Document No.", Date, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6");
+      PlanCube_LT.SETRANGE("Planning Document No.", PlanDoc_RT."No.");
+
+      {
+      //### Belege ohne Datumsebene mit berückstichtigen:
+      PlanDocLevel_LT.reset;
+      PlanDocLevel_LT.setrange("Planning Document No.", PlanDoc_RT."No.");
+      if PlanDocLevel_LT.findfirst and PlanDocLevel_LT."Activate Date Level" then begin
+        PlanCube_LT.SETRANGE("First Month", true);
+      end else begin
+        PlanCube_LT.SETRANGE(Date, DateRef_LT.Date);   //### nur Anfangsmonate
+      end;
+      }
+      PlanCube_LT.SETRANGE("First Month", TRUE);
+
+
+      Window_L.OPEN(Text001_L);
+
+      PlanStat_LT.RESET;
+      IF PlanCube_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        RecRef_L.OPEN(DATABASE::"Planning Statistic");
+        i_L := 1;
+        total_L := PlanCube_LT.COUNT;
+        datetime_L := CREATEDATETIME(WORKDATE, TIME);
+        REPEAT
+          PlanDocLevel_LT.RESET;
+          PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc_RT."No.");
+
+          IF PlanCube_LT."Index 1" = '' THEN
+            PlanDocLevel_LT.SETFILTER("Index Code 1", '=%1', '')
+          ELSE
+            PlanDocLevel_LT.SETFILTER("Index Code 1", '<>%1', '');
+          IF PlanCube_LT."Index 2" = '' THEN
+            PlanDocLevel_LT.SETFILTER("Index Code 2", '=%1', '')
+          ELSE
+            PlanDocLevel_LT.SETFILTER("Index Code 2", '<>%1', '');
+          IF PlanCube_LT."Index 3" = '' THEN
+            PlanDocLevel_LT.SETFILTER("Index Code 3", '=%1', '')
+          ELSE
+            PlanDocLevel_LT.SETFILTER("Index Code 3", '<>%1', '');
+          IF PlanCube_LT."Index 4" = '' THEN
+            PlanDocLevel_LT.SETFILTER("Index Code 4", '=%1', '')
+          ELSE
+            PlanDocLevel_LT.SETFILTER("Index Code 4", '<>%1', '');
+          IF PlanCube_LT."Index 5" = '' THEN
+            PlanDocLevel_LT.SETFILTER("Index Code 5", '=%1', '')
+          ELSE
+            PlanDocLevel_LT.SETFILTER("Index Code 5", '<>%1', '');
+          IF PlanCube_LT."Index 6" = '' THEN
+            PlanDocLevel_LT.SETFILTER("Index Code 6", '=%1', '')
+          ELSE
+            PlanDocLevel_LT.SETFILTER("Index Code 6", '<>%1', '');
+
+          IF PlanCube_LT.Date = 0D THEN
+            PlanDocLevel_LT.SETFILTER("Activate Date Level", '=%1', FALSE)
+          ELSE
+            PlanDocLevel_LT.SETFILTER("Activate Date Level", '=%1', TRUE);
+
+          IF PlanDocLevel_LT.FIND('-') THEN BEGIN
+            Filtertext_L := '';
+
+            //### für neue Stammdaten (z.B. neue Filialen) nach Vergleichsdaten suchen
+            LevelBuffer_LT.RESET;
+            LevelBuffer_LT.SETRANGE("Planning Document No.", PlanDoc_RT."No.");
+
+            //### Index 1:
+            IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 1") THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+              IF PlanCube_LT."Index 1" <> '' THEN BEGIN
+                IndexFilterCode_L := PlanCube_LT."Index 1";
+                Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+              END;
+            END;
+
+            //### Index 2:
+            IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 2") THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+              IF PlanCube_LT."Index 2" <> '' THEN BEGIN
+                IndexFilterCode_L := PlanCube_LT."Index 2";
+                Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+              END;
+            END;
+
+            //### Index 3:
+            IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 3") THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+              IF PlanCube_LT."Index 3" <> '' THEN BEGIN
+                IndexFilterCode_L := PlanCube_LT."Index 3";
+                Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+              END;
+            END;
+
+            //### Index 4:
+            IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 4") THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+              IF PlanCube_LT."Index 4" <> '' THEN BEGIN
+                IndexFilterCode_L := PlanCube_LT."Index 4";
+                Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+              END;
+            END;
+
+            //### Index 5:
+            IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 5") THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+              IF PlanCube_LT."Index 5" <> '' THEN BEGIN
+                IndexFilterCode_L := PlanCube_LT."Index 5";
+                Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FFILTER(' + IndexFilterCode_L + '),';
+              END;
+            END;
+
+            //### Index 6:
+            IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code 6") THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(PlanLevel_LT."Planning Statistic Field");
+              IF PlanCube_LT."Index 6" <> '' THEN BEGIN
+                IndexFilterCode_L := PlanCube_LT."Index 6";
+                Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + IndexFilterCode_L + '),';
+              END;
+            END;
+
+
+            //### wenn wir uns bereits in Planungperiode befinden, dann Bestand von Vortag des Startdatums:
+            IF WORKDATE >= PlanDoc_RT."Start Date" THEN BEGIN
+              FieldRef_L := RecRef_L.FIELD(2);
+              Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + FORMAT(CALCDATE('<-1D>', PlanDoc_RT."Start Date")) + ')';
+              RecRef_L.SETVIEW('WHERE(' + Filtertext_L + ')' );
+
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Value"));        // AB VK
+              FieldRef_L.CALCFIELD;
+              PlanCube_LT."Plan Sales Init. Inv." := FieldRef_L.VALUE;
+
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Value (Cost)"));  // AB EK
+              FieldRef_L.CALCFIELD;
+              PlanCube_LT."Plan Cost Init. Inv." := FieldRef_L.VALUE;
+
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Quantity"));    // AB Menge
+              FieldRef_L.CALCFIELD;
+              PlanCube_LT."Plan Qty. Init. Inv." := FieldRef_L.VALUE;
+
+            //### wenn noch vor der Planungsperiode, dann Bestände hochrechnen:
+            //### aktueller Bestand + Summe Orderrückstände bis Start Planungsperiode - Umsätze bis Start Planungsperiode (-1 Jahr)
+            END ELSE BEGIN
+              CLEAR(ActualInventory_L);
+              CLEAR(ActualInventoryCost_L);
+              CLEAR(ActualInventoryQuantity_L);
+              CLEAR(OpenOrders_L);
+              CLEAR(OpenOrdersCost_L);
+              CLEAR(OpenOrdersQuantity_L);
+              CLEAR(Sales_L);
+              CLEAR(SalesCost_L);
+              CLEAR(SalesQuantity_L);
+
+              //### aktueller Bestand:
+              FieldRef_L := RecRef_L.FIELD(2);
+              FilterWithoutDate_L := Filtertext_L;
+              Filtertext_L := Filtertext_L + FieldRef_L.CAPTION + '=FILTER(' + FORMAT(WORKDATE) + ')';
+              RecRef_L.SETVIEW('WHERE(' + Filtertext_L + ')' );
+
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Value"));         // AB VK
+              FieldRef_L.CALCFIELD;
+              ActualInventory_L := FieldRef_L.VALUE;
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Value (Cost)"));  // AB EK
+              FieldRef_L.CALCFIELD;
+              ActualInventoryCost_L := FieldRef_L.VALUE;
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Inventory Quantity"));      // AB Menge
+              FieldRef_L.CALCFIELD;
+              ActualInventoryQuantity_L := FieldRef_L.VALUE;
+
+
+              //### akt. Datum bis 1 Tag vor Start Planungsperiode:
+              FieldRef_L := RecRef_L.FIELD(2);
+              Filtertext_L := FilterWithoutDate_L + FieldRef_L.CAPTION + '=FILTER(' + FORMAT(CALCDATE('<-CM>', WORKDATE)) + '..' +
+                            FORMAT(CALCDATE('<-1D>', PlanDoc_RT."Start Date")) + ')';
+              RecRef_L.SETVIEW('WHERE(' + Filtertext_L + ')' );
+
+              //### Orderstatistik:
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("PSE Outst. Gross Sal. Amt."));
+              FieldRef_L.CALCFIELD;
+              OpenOrders_L := FieldRef_L.VALUE;
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("PSE Outstanding Qty."));
+              FieldRef_L.CALCFIELD;
+              OpenOrdersQuantity_L := FieldRef_L.VALUE;
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("PSE Outstanding Amount"));
+              FieldRef_L.CALCFIELD;
+              OpenOrdersCost_L := FieldRef_L.VALUE;
+
+
+              //### noch VJ-Umsätze für kommende Monate bis zum Start der Planungsperiode berechnen:
+              //### einfach für den gleichen Zeitraum wie die Orders die Vorjahresmonate verwenden...
+              //PlanStat_LT.SETRANGE(DateFilter, CALCDATE('<-CM -1Y>', WORKDATE), CALCDATE('<-1Y -1D>', PlanDoc_RT."Start Date"));
+              FieldRef_L := RecRef_L.FIELD(2);
+              IF PlanCube_LT.Date <> 0D THEN BEGIN
+                //### Datumsebene wird verwendet
+                Filtertext_L := FilterWithoutDate_L + FieldRef_L.CAPTION + '=FILTER(' + FORMAT(CALCDATE('<-CM -1Y>', WORKDATE)) + '..' +
+                              FORMAT(CALCDATE('<-1Y -1D>', PlanDoc_RT."Start Date")) + ')';
+              END ELSE BEGIN
+                //### Datumsebene wird nicht verwendet
+                Filtertext_L := FilterWithoutDate_L + FieldRef_L.CAPTION + '=FILTER(' + FORMAT(PlanDoc_RT."Start Date Ref. Period") + '..' +
+                              FORMAT(PlanDoc_RT."End Date Ref. Period") + ')';
+              END;
+              RecRef_L.SETVIEW('WHERE(' + Filtertext_L + ')' );
+
+              //### FSE:
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Sale Value"));
+              FieldRef_L.CALCFIELD;
+              Sales_L := FieldRef_L.VALUE;
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Sale Value (Cost)"));
+              FieldRef_L.CALCFIELD;
+              SalesCost_L := FieldRef_L.VALUE;
+              FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Sale Quantity"));
+              FieldRef_L.CALCFIELD;
+              SalesQuantity_L := FieldRef_L.VALUE;
+
+
+              PlanCube_LT."Plan Sales Init. Inv." := ActualInventory_L + OpenOrders_L - Sales_L;
+              PlanCube_LT."Plan Cost Init. Inv." := ActualInventoryCost_L + OpenOrdersCost_L - SalesCost_L;
+              PlanCube_LT."Plan Qty. Init. Inv." := ActualInventoryQuantity_L + OpenOrdersQuantity_L - SalesQuantity_L;
+
+              //### Wenn Menge = 0, dann auch Werte auf 0 setzen!
+              IF PlanCube_LT."Plan Qty. Init. Inv." = 0 THEN BEGIN
+                PlanCube_LT."Plan Sales Init. Inv." := 0;
+                PlanCube_LT."Plan Cost Init. Inv." := 0;
+              END;
+
+            END;
+
+            //### neg. AB auf 0 setzen:
+            IF PlanCube_LT."Plan Sales Init. Inv." < 0 THEN
+              PlanCube_LT."Plan Sales Init. Inv." := 0;
+            IF PlanCube_LT."Plan Cost Init. Inv." < 0 THEN
+              PlanCube_LT."Plan Cost Init. Inv." := 0;
+            IF PlanCube_LT."Plan Qty. Init. Inv." < 0 THEN
+              PlanCube_LT."Plan Qty. Init. Inv." := 0;
+          END;
+
+          PlanCube_LT."Time-Stamp" := datetime_L;
+          PlanCube_LT.MODIFY;
+          i_L += 1;
+          Window_L.UPDATE(1, ROUND(i_L / total_L * 9999, 1));
+        UNTIL PlanCube_LT.NEXT = 0;
+
+        //### Zeitstempel im Beleg aktualisieren
+        PlanDoc_RT."Timestamp Planning Values" := datetime_L;
+
+        //### Zeitstempel der Ebene aktualisieren
+        PlanDocLevel_LT.RESET;
+        PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc_RT."No.");
+        PlanDocLevel_LT.MODIFYALL("Timestamp Planning Values", datetime_L);
+      END;
+      //### ...090612
+    END;
+
+    PROCEDURE CalculateTotalView@5079200(PlanDoc_PT@5079210 : Record 5138642;VAR PlanView_RTT@5079200 : TEMPORARY Record 5138649;PlanView_PT@5079201 : Record 5138649;IndexFilter1_P@5079202 : Text;IndexFilter2_P@5079203 : Text;IndexFilter3_P@5079204 : Text;IndexFilter4_P@5079205 : Text;IndexFilter5_P@5079206 : Text;IndexFilter6_P@5079207 : Text;DateFilter_P@5079208 : Text;DateFilterActivated_P@5079212 : Boolean);
+    VAR
+      PlanStat_LT@5079214 : Record 5138652;
+      PlanView_LT@5079211 : Record 5138649;
+      PlanDocDateRef_LT@5079215 : Record 5138647;
+      LineNo_L@5079213 : Integer;
+      DateFilter_L@5079216 : Text;
+      Text001_L@5079217 : TextConst 'DEU=Vorjahr;ENU=Ref. Values';
+      Text002_L@5079218 : TextConst 'DEU=Plan (Ansicht);ENU=Plan values';
+      Text003_L@5079219 : TextConst 'DEU=Plan (gespeichert);ENU=Plan values (saved)';
+      Text004_L@5079209 : TextConst 'DEU=Ist;ENU=Actual';
+    BEGIN
+      //### Berechnung der Summenzeilen in Tabellenansicht (SubPage)
+
+      PlanView_RTT.RESET;
+      PlanView_RTT.DELETEALL;
+
+      //### für VJ-Werte noch den Datumsfilter ermitteln:
+      IF DateFilter_P <> '' THEN BEGIN
+        PlanDocDateRef_LT.RESET;
+        PlanDocDateRef_LT.SETRANGE("Planning Document No.", PlanDoc_PT."No.");
+        PlanDocDateRef_LT.SETFILTER(Date, DateFilter_P);
+        IF PlanDocDateRef_LT.FINDSET THEN BEGIN
+          DateFilter_L := '';
+          REPEAT
+            IF DateFilter_L <> '' THEN
+              DateFilter_L += '|';
+            DateFilter_L += FORMAT(PlanDocDateRef_LT."Reference Date");
+          UNTIL PlanDocDateRef_LT.NEXT = 0;
+        END;
+      END;
+
+      LineNo_L := 0;
+
+      //################################
+      //### 1. Zeile: Vorjahreswerte ###
+      //################################
+      PlanView_RTT.INIT;
+      PlanView_RTT."Planning Document No." := PlanDoc_PT."No.";
+      LineNo_L += 1;
+      PlanView_RTT."View Entry No." := LineNo_L;
+      PlanView_RTT."Description 1" := Text001_L;
+      PlanView_RTT.INSERT;
+
+      PlanStat_LT.RESET;
+      PlanStat_LT.SETRANGE("Planning Document No.", PlanDoc_PT."No.");
+
+      IF DateFilterActivated_P AND (DateFilter_P <> '') THEN
+        PlanStat_LT.SETFILTER(DateFilter, DateFilter_L)
+      ELSE
+        PlanStat_LT.SETRANGE(DateFilter);
+
+      PlanStat_LT.SETFILTER("Index 1", IndexFilter1_P);
+      PlanStat_LT.SETFILTER("Index 2", IndexFilter2_P);
+      PlanStat_LT.SETFILTER("Index 3", IndexFilter3_P);
+      PlanStat_LT.SETFILTER("Index 4", IndexFilter4_P);
+      PlanStat_LT.SETFILTER("Index 5", IndexFilter5_P);
+      PlanStat_LT.SETFILTER("Index 6", IndexFilter6_P);
+
+      PlanStat_LT.CALCFIELDS("Vgl. VK Umsatz"
+                            ,"Vgl. VK Rabatt"
+                            ,"Vgl. VK Abschrift"
+                            ,"Vgl. VK WE (Limit)"
+                            ,"Vgl. EK Umsatz"
+                            ,"Vgl. EK WE (Limit)"
+                            ,"Vgl. Menge Umsatz"
+                            ,"Vgl. Menge WE (Limit)"
+                            );
+
+      PlanView_RTT."Plan Sales Amount" := PlanStat_LT."Vgl. VK Umsatz";
+      PlanView_RTT."Plan Sales Discount" := PlanStat_LT."Vgl. VK Rabatt";
+      PlanView_RTT."Plan Sal. Am. incl. Discount" := PlanStat_LT."Vgl. VK Umsatz" + PlanStat_LT."Vgl. VK Rabatt";
+      PlanView_RTT."Plan Gross Sales Pr. Reduction" := PlanStat_LT."Vgl. VK Abschrift";
+      PlanView_RTT."Plan Sales Am. Purchase" := PlanStat_LT."Vgl. VK WE (Limit)";
+
+      PlanView_RTT."Plan Cost of Sales" := PlanStat_LT."Vgl. EK Umsatz";
+      PlanView_RTT."Plan Cost Am. Purchase" := PlanStat_LT."Vgl. EK WE (Limit)";
+
+      PlanView_RTT."Plan Qty. Sale" := PlanStat_LT."Vgl. Menge Umsatz";
+      PlanView_RTT."Plan Qty. Purchase" := PlanStat_LT."Vgl. Menge WE (Limit)";
+
+      //### BEDAV ASH 160107...
+      IF PlanStat_LT."Vgl. VK Umsatz" <> 0 THEN
+        PlanView_RTT."Plan Sales Percentage" := 100
+      ELSE
+        PlanView_RTT."Plan Sales Percentage" := 0;
+      //### ...BEDAV ASH 160107
+
+      //### hier bei Bedarf noch die anderen Werte berechnen:
+      //
+      // ...
+
+      PlanView_RTT.MODIFY;
+
+
+
+      //###########################
+      //### optional: Ist-Werte ###
+      //###########################
+      IF PlanDoc_PT."Document Type" = PlanDoc_PT."Document Type"::"Control Document" THEN BEGIN
+        PlanView_RTT.INIT;
+        PlanView_RTT."Planning Document No." := PlanDoc_PT."No.";
+        LineNo_L += 1;
+        PlanView_RTT."View Entry No." := LineNo_L;
+        PlanView_RTT."Description 1" := Text004_L;
+        PlanView_RTT.INSERT;
+
+        PlanStat_LT.RESET;
+        PlanStat_LT.SETRANGE("Planning Document No.", PlanDoc_PT."No.");
+
+        IF DateFilterActivated_P AND (DateFilter_P <> '') THEN
+          PlanStat_LT.SETFILTER(DateFilter, DateFilter_P)
+        ELSE
+          PlanStat_LT.SETRANGE(DateFilter);
+
+        PlanStat_LT.SETFILTER("Index 1", IndexFilter1_P);
+        PlanStat_LT.SETFILTER("Index 2", IndexFilter2_P);
+        PlanStat_LT.SETFILTER("Index 3", IndexFilter3_P);
+        PlanStat_LT.SETFILTER("Index 4", IndexFilter4_P);
+        PlanStat_LT.SETFILTER("Index 5", IndexFilter5_P);
+        PlanStat_LT.SETFILTER("Index 6", IndexFilter6_P);
+
+        PlanStat_LT.CALCFIELDS("Actual Sales Amount"
+                              ,"Actual Sal. Am. Discount"
+                              ,"Actual Gross Sales Pr. Red."
+                              ,"Actual Sales Am. Purchase"
+                              ,"Actual Cost of Sales"
+                              ,"Actual Cost Am. Purchase"
+                              ,"Actual Qty. Sale"
+                              ,"Actual Qty. Purchase"
+                              );
+
+        PlanView_RTT."Plan Sales Amount" := PlanStat_LT."Actual Sales Amount";
+        PlanView_RTT."Plan Sales Discount" := PlanStat_LT."Actual Sal. Am. Discount";
+        PlanView_RTT."Plan Sal. Am. incl. Discount" := PlanStat_LT."Actual Sales Amount" + PlanStat_LT."Actual Sal. Am. Discount";
+        PlanView_RTT."Plan Gross Sales Pr. Reduction" := PlanStat_LT."Actual Gross Sales Pr. Red.";
+        PlanView_RTT."Plan Sales Am. Purchase" := PlanStat_LT."Actual Sales Am. Purchase";
+
+        PlanView_RTT."Plan Cost of Sales" := PlanStat_LT."Actual Cost of Sales";
+        PlanView_RTT."Plan Cost Am. Purchase" := PlanStat_LT."Actual Cost Am. Purchase";
+
+        PlanView_RTT."Plan Qty. Sale" := PlanStat_LT."Actual Qty. Sale";
+        PlanView_RTT."Plan Qty. Purchase" := PlanStat_LT."Actual Qty. Purchase";
+
+
+        //### hier bei Bedarf noch die anderen Werte berechnen:
+        //
+        // ...
+
+        PlanView_RTT.MODIFY;
+      END;
+
+
+
+      //###########################
+      //### 2. Zeile: Planwerte ###
+      //###########################
+      PlanView_RTT.INIT;
+      PlanView_RTT."Planning Document No." := PlanDoc_PT."No.";
+      LineNo_L += 1;
+      PlanView_RTT."View Entry No." := LineNo_L;
+      PlanView_RTT."Description 1" := Text002_L;
+      PlanView_RTT.INSERT;
+
+      PlanView_LT.RESET;
+      PlanView_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+      PlanView_LT.SETRANGE("Planning Document Level", PlanView_PT."Planning Document Level");
+      PlanView_LT.SETFILTER("Index 1", IndexFilter1_P);
+      PlanView_LT.SETFILTER("Index 2", IndexFilter2_P);
+      PlanView_LT.SETFILTER("Index 3", IndexFilter3_P);
+      PlanView_LT.SETFILTER("Index 4", IndexFilter4_P);
+      PlanView_LT.SETFILTER("Index 5", IndexFilter5_P);
+      PlanView_LT.SETFILTER("Index 6", IndexFilter6_P);
+      IF DateFilterActivated_P THEN BEGIN
+        IF DateFilter_P <> '' THEN
+          PlanView_LT.SETFILTER(Date, DateFilter_P)
+        ELSE BEGIN
+          PlanView_LT.SETFILTER(Date, '<>%1', 0D)
+        END;
+      END ELSE
+        PlanView_LT.SETRANGE(Date, 0D);
+
+
+      PlanView_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      PlanView_LT.CALCSUMS("Plan Sales Amount"
+                          ,"Plan Sales Discount"
+                          ,"Plan Gross Sales Pr. Reduction"
+                          ,"Plan Sales Am. Purchase"
+                          ,"Plan Cost of Sales"
+                          ,"Plan Cost Am. Purchase"
+                          ,"Plan Qty. Sale"
+                          ,"Plan Qty. Purchase"
+                          ,"Plan Sales Percentage"      //### BEDAV ASH 160107
+                          );
+
+      PlanView_RTT."Plan Sales Amount" := PlanView_LT."Plan Sales Amount";
+      PlanView_RTT."Plan Sales Discount" := PlanView_LT."Plan Sales Discount";
+      PlanView_RTT."Plan Sal. Am. incl. Discount" := PlanView_LT."Plan Sales Amount" + PlanView_LT."Plan Sales Discount";
+      PlanView_RTT."Plan Gross Sales Pr. Reduction" := PlanView_LT."Plan Gross Sales Pr. Reduction";
+      PlanView_RTT."Plan Sales Am. Purchase" := PlanView_LT."Plan Sales Am. Purchase";
+
+      PlanView_RTT."Plan Cost of Sales" := PlanView_LT."Plan Cost of Sales";
+      PlanView_RTT."Plan Cost Am. Purchase" := PlanView_LT."Plan Cost Am. Purchase";
+
+      PlanView_RTT."Plan Qty. Sale" := PlanView_LT."Plan Qty. Sale";
+      PlanView_RTT."Plan Qty. Purchase" := PlanView_LT."Plan Qty. Purchase";
+
+      PlanView_RTT."Plan Sales Percentage" := PlanView_LT."Plan Sales Percentage";    //### BEDAV ASH 160107
+
+      //### hier bei Bedarf noch die anderen Werte berechnen:
+      //
+      // ...
+
+      PlanView_RTT.MODIFY;
+
+
+
+
+
+      //#################################################
+      //### 3. Zeile: Planwerte gespeichert (Vorgabe) ###
+      //#################################################
+      PlanView_RTT.INIT;
+      PlanView_RTT."Planning Document No." := PlanDoc_PT."No.";
+      LineNo_L += 1;
+      PlanView_RTT."View Entry No." := LineNo_L;
+      PlanView_RTT."Description 1" := Text003_L;
+      PlanView_RTT.INSERT;
+
+
+      //### Filter sind noch gesetzt, nur Datumsfilter anpassen:
+      IF DateFilterActivated_P AND (DateFilter_P <> '') THEN
+        PlanStat_LT.SETFILTER(DateFilter, DateFilter_P)
+      ELSE
+        PlanStat_LT.SETRANGE(DateFilter);
+
+
+      PlanStat_LT.CALCFIELDS("Plan VK Umsatz"
+                            ,"Plan VK Rabatt"
+                            ,"Plan VK Abschrift"
+                            ,"Plan VK WE (Limit)"
+                            ,"Plan EK Umsatz"
+                            ,"Plan EK WE (Limit)"
+                            ,"Plan Menge Umsatz"
+                            ,"Plan Menge WE (Limit)"
+                            );
+
+      PlanView_RTT."Plan Sales Amount" := PlanStat_LT."Plan VK Umsatz";
+      PlanView_RTT."Plan Sales Discount" := PlanStat_LT."Plan VK Rabatt";
+      PlanView_RTT."Plan Sal. Am. incl. Discount" := PlanStat_LT."Plan VK Umsatz" + PlanStat_LT."Plan VK Rabatt";
+      PlanView_RTT."Plan Gross Sales Pr. Reduction" := PlanStat_LT."Plan VK Abschrift";
+      PlanView_RTT."Plan Sales Am. Purchase" := PlanStat_LT."Plan VK WE (Limit)";
+
+      PlanView_RTT."Plan Cost of Sales" := PlanStat_LT."Plan EK Umsatz";
+      PlanView_RTT."Plan Cost Am. Purchase" := PlanStat_LT."Plan EK WE (Limit)";
+
+      PlanView_RTT."Plan Qty. Sale" := PlanStat_LT."Plan Menge Umsatz";
+      PlanView_RTT."Plan Qty. Purchase" := PlanStat_LT."Plan Menge WE (Limit)";
+
+
+      //### BEDAV ASH 160107...
+      IF PlanStat_LT."Plan VK Umsatz" <> 0 THEN
+        PlanView_RTT."Plan Sales Percentage" := 100
+      ELSE
+        PlanView_RTT."Plan Sales Percentage" := 0;
+      //### ...BEDAV ASH 160107
+
+      //### hier bei Bedarf noch die anderen Werte berechnen:
+      //
+      // ...
+
+      PlanView_RTT.MODIFY;
+
+
+
+
+      {
+      SumArray_G[1][1][2] := PlanView_LT."Plan Menge Umsatz"; //Umsatz Stück Plan
+      SumArray_G[1][2][2] := PlanView_LT."Plan VK Umsatz"; //Umsatz VK Plan
+      SumArray_G[1][4][2] := PlanView_LT."Plan EK Umsatz"; //Umsatz EK Plan
+      SumArray_G[2][1][2] := PlanView_LT."Plan Menge WE (Limit)"; //Wareneingang Stück Plan
+      SumArray_G[2][2][2] := PlanView_LT."Plan EK WE (Limit)"; //Wareneingang EK Plan
+      SumArray_G[2][4][2] := PlanView_LT."Plan VK WE (Limit)"; //Wareneingang VK Plan
+      SumArray_G[4][4][2] := PlanView_LT."Plan VK Rabatt"; //PÄ VK Plan
+      SumArray_G[4][2][2] := PlanView_LT."Plan VK Abschrift";
+      IF PlanView_LT.FINDLAST THEN BEGIN
+        PlanView_LT.SETRANGE(Date, PlanView_LT.Date);
+        PlanView_LT.CALCSUMS("Plan EK Endbestand",
+                             "Plan Menge Endbestand",
+                             "Plan VK Endbestand");
+        SumArray_G[3][1][2] := PlanView_LT."Plan Menge Endbestand"; //Bestand Stück Plan
+        SumArray_G[3][2][2] := PlanView_LT."Plan EK Endbestand"; //Bestand EK Plan
+        SumArray_G[3][4][2] := PlanView_LT."Plan VK Endbestand"; //Bestand VK Plan
+      END;
+
+      //### Vergleichszeile
+
+      PlanView_LT.SETCURRENTKEY("Planning Document Level vert.", "Planning Document No.",
+                                Version, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      IF DateFilterActivated_G THEN BEGIN
+        IF DateFilter_G <> '' THEN
+          PlanView_LT.SETFILTER(Date, DateFilter_G)
+        ELSE BEGIN
+          PlanView_LT.SETFILTER(Date,'<>%1',0D)
+        END;
+      END ELSE
+        PlanView_LT.SETRANGE(Date,0D);
+
+      PlanView_LT.CALCSUMS("Vgl. EK Umsatz"
+                          ,"Vgl. VK Umsatz"
+                          ,"Vgl. Menge Umsatz"
+                          ,"Vgl. VK Rabatt"
+                          ,"Vgl. EK WE (Limit)"
+                          ,"Vgl. Menge WE (Limit)"
+                          ,"Vgl. VK WE (Limit)"
+                          ,"Vgl. VK Abschrift"
+                          );
+      SumArray_G[1][1][1] := PlanView_LT."Vgl. Menge Umsatz"; //Umsatz Stück VJ
+      SumArray_G[1][2][1] := PlanView_LT."Vgl. VK Umsatz"; //Umsatz VK VJ
+      SumArray_G[1][4][1] := PlanView_LT."Vgl. EK Umsatz"; //Umsatz EK VJ
+      SumArray_G[2][1][1] := PlanView_LT."Vgl. Menge WE (Limit)"; //Wareneingang Stück VJ
+      SumArray_G[2][2][1] := PlanView_LT."Vgl. EK WE (Limit)"; //Wareneingang EK VJ
+      SumArray_G[2][4][1] := PlanView_LT."Vgl. VK WE (Limit)"; //Wareneingang VK VJ
+
+      PlanView_LT.SETCURRENTKEY("Planning Document Level vert.", "Planning Document No.",
+                                Version, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+
+
+      SumArray_G[4][4][1] := PlanView_LT."Vgl. VK Rabatt"; //PÄ VK VJ
+      SumArray_G[4][2][1] := PlanView_LT."Vgl. VK Abschrift";
+
+      //### Endbestand:
+      IF PlanView_LT.FINDLAST THEN BEGIN
+        PlanView_LT.SETRANGE(Date, PlanView_LT.Date);
+
+        PlanView_LT.CALCSUMS("Vgl. EK Endbestand",
+                             "Vgl. Menge Endbestand",
+                             "Vgl. VK Endbestand");
+        SumArray_G[3][1][1] := PlanView_LT."Vgl. Menge Endbestand"; //Bestand Stück VJ
+        SumArray_G[3][2][1] := PlanView_LT."Vgl. EK Endbestand"; //Bestand EK VJ
+        SumArray_G[3][4][1] := PlanView_LT."Vgl. VK Endbestand"; //Bestand VK VJ
+      END;
+
+
+
+      CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[1][3][1], SumArray_G[1][2][1], SumArray_G[1][4][1]);
+      CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[1][3][2], SumArray_G[1][2][2], SumArray_G[1][4][2]);
+      CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[2][3][1], SumArray_G[2][4][1], SumArray_G[2][2][1]);
+      CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[2][3][2], SumArray_G[2][4][2], SumArray_G[2][2][2]);
+      CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[3][3][1], SumArray_G[3][4][1], SumArray_G[3][2][1]);
+      CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[3][3][2], SumArray_G[3][4][2], SumArray_G[3][2][2]);
+
+      //IF ROUND(Summary[1][2][2], 0.01) <> 0 THEN
+      //  Summary[4][3][2] := Summary[4][4][2] / Summary[1][2][2] * 100;
+      IF ROUND((SumArray_G[4][4][2] + SumArray_G[1][2][2]), 0.01) <> 0 THEN
+        SumArray_G[4][3][2] := SumArray_G[4][4][2] / (SumArray_G[4][4][2] + SumArray_G[1][2][2]) * 100;
+
+      //PÄ % VJ
+      IF ROUND(SumArray_G[1][2][1], 0.01) <> 0 THEN
+        SumArray_G[4][3][1] := SumArray_G[4][4][1] / SumArray_G[1][2][1] * 100;
+
+      PlanView_LT.FILTERGROUP := 0;
+
+
+
+      //### 3. Summenzeile für ursprüngliche Planwerte:
+      FILTERGROUP := 2;
+      PlanStat_LT.RESET;
+      PlanStat_LT.SETRANGE("Planning Document No.", GETFILTER("Planning Document No."));
+
+      IF Date <> 0D THEN
+        PlanStat_LT.SETFILTER(DateFilter, GETFILTER(Date))
+      ELSE
+        PlanStat_LT.SETRANGE(DateFilter);
+
+      PlanStat_LT.SETFILTER("Index 1", GETFILTER("Index 1"));
+      PlanStat_LT.SETFILTER("Index 2", GETFILTER("Index 2"));
+      PlanStat_LT.SETFILTER("Index 3", GETFILTER("Index 3"));
+      PlanStat_LT.SETFILTER("Index 4", GETFILTER("Index 4"));
+      PlanStat_LT.SETFILTER("Index 5", GETFILTER("Index 5"));
+      PlanStat_LT.SETFILTER("Index 6", GETFILTER("Index 6"));
+
+      PlanStat_LT.CALCFIELDS("Plan VK Umsatz"
+                            ,"Plan VK Rabatt"
+                            ,"Plan VK Abschrift"
+                            ,"Plan VK WE (Limit)"
+                            ,"Plan EK Umsatz"
+                            ,"Plan Menge Umsatz"
+                            ,"Plan Menge WE (Limit)"
+                            ,"Plan EK WE (Limit)"
+                            );
+
+
+      CubeSumArray_G[1] := PlanStat_LT."Plan Menge Umsatz";     //### Menge Umsatz
+      CubeSumArray_G[2] := PlanStat_LT."Plan VK Umsatz";        //### VK Umsatz
+
+      CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[3], PlanStat_LT."Plan VK Umsatz", PlanStat_LT."Plan EK Umsatz");
+
+      IF ROUND((PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz"), 0.01) <> 0 THEN
+        CubeSumArray_G[4] := PlanStat_LT."Plan VK Rabatt" /
+                             (PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz") * 100
+      ELSE
+        CubeSumArray_G[4] := 0;
+
+      CubeSumArray_G[5] := PlanStat_LT."Plan VK Abschrift";           // ### BPA
+      CubeSumArray_G[6] := PlanStat_LT."Plan Menge WE (Limit)"; // ### Menge Limit
+      CubeSumArray_G[7] := PlanStat_LT."Plan EK WE (Limit)";    // ### EK Limit
+
+      IF ROUND(PlanStat_LT."Plan EK WE (Limit)", 0.01) <> 0 THEN
+        CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[8], PlanStat_LT."Plan VK WE (Limit)",
+                                               PlanStat_LT."Plan EK WE (Limit)")
+      ELSE
+        CubeSumArray_G[8] := 0;
+
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+      PlanDocLevel_LT.SETRANGE("Planning Document Level vert.", "Planning Document Level vert.");
+      IF NOT PlanDocLevel_LT.FINDFIRST THEN
+        ERROR(Text002_G);
+
+      IF (PlanDocLevel_LT."Activate Date Level") AND
+         PlanDoc_LT.GET("Planning Document No.")  THEN BEGIN
+        PlanDocDateRef_LT.RESET;
+        PlanDocDateRef_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+        IF Date <> 0D THEN
+          PlanDocDateRef_LT.SETFILTER(Date, GETFILTER(Date))
+        ELSE
+          PlanDocDateRef_LT.SETRANGE(Date);
+        DateFilter_L := FORMAT(PlanDoc_LT."Start Date");
+        IF PlanDocDateRef_LT.FINDLAST THEN
+          DateFilter_L := DateFilter_L + '..' + FORMAT(PlanDocDateRef_LT.Date);
+        PlanStat_LT.SETFILTER(DateFilter, DateFilter_L);
+      END;
+
+      PlanStat_LT.CALCFIELDS("Plan VK Umsatz"
+                            ,"Plan VK Rabatt"
+                            ,"Plan VK Abschrift"
+                            ,"Plan VK WE (Limit)"
+                            ,"Plan VK Anfangsbestand"
+                            ,"Plan Menge Umsatz"
+                            ,"Plan Menge WE (Limit)"
+                            ,"Plan Menge Anfangsbestand"
+                            ,"Plan EK Umsatz"
+                            ,"Plan EK WE (Limit)"
+                            ,"Plan EK Anfangsbestand"
+                            );
+
+      SumEB_EK := PlanStat_LT."Plan EK Anfangsbestand" + PlanStat_LT."Plan EK WE (Limit)"   // ### EK Endbestand
+                  - PlanStat_LT."Plan EK Umsatz";
+
+      CubeSumArray_G[9] := PlanStat_LT."Plan Menge Anfangsbestand" + PlanStat_LT."Plan Menge WE (Limit)"  // ### Menge Endbestand
+                           - PlanStat_LT."Plan Menge Umsatz";
+
+      CubeSumArray_G[10] := PlanStat_LT."Plan VK Anfangsbestand" + PlanStat_LT."Plan VK WE (Limit)"     // ### VK Endbestand
+                            - PlanStat_LT."Plan VK Umsatz" - PlanStat_LT."Plan VK Abschrift" - PlanStat_LT."Plan VK Rabatt";
+
+      CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[11], CubeSumArray_G[10], SumEB_EK);
+
+      FILTERGROUP := 0;
+      }
+    END;
+
+    PROCEDURE CalcTotalRefSalesAmount@5079201(PlanView_PT@5079200 : Record 5138649) : Decimal;
+    VAR
+      RefCube_LT@5079201 : Record 5138651;
+      i_L@5079202 : Integer;
+    BEGIN
+      //### BEDAV ASH 160107... : Berechnung des zugehörigen VJ-Gesamtumsatzes für eine Viewzeile
+      //### - Zeile mit Datum --> alle zugehörigen Cubezeilen )
+      //### - Ziele ohne Datum --> alle zugehörigen Cubezeilen ohne Filter auf akt. Ebenenindex
+
+      RefCube_LT.RESET;
+      RefCube_LT.SETCURRENTKEY("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      RefCube_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+
+      i_L := 0;
+
+      //### bei Datumsebene einen Ebenenindex zusätzlich filtern (Index der Viewzeile):
+      IF PlanView_PT.Date <> 0D THEN
+        i_L := 1;
+
+      IF PlanView_PT."Planning Document Level" > (1 - i_L) THEN
+        RefCube_LT.SETRANGE("Index 1", PlanView_PT."Index 1");
+      IF PlanView_PT."Planning Document Level" > (2 - i_L) THEN
+        RefCube_LT.SETRANGE("Index 2", PlanView_PT."Index 2");
+      IF PlanView_PT."Planning Document Level" > (3 - i_L) THEN
+        RefCube_LT.SETRANGE("Index 3", PlanView_PT."Index 3");
+      IF PlanView_PT."Planning Document Level" > (4 - i_L) THEN
+        RefCube_LT.SETRANGE("Index 4", PlanView_PT."Index 4");
+      IF PlanView_PT."Planning Document Level" > (5 - i_L) THEN
+        RefCube_LT.SETRANGE("Index 5", PlanView_PT."Index 5");
+
+      RefCube_LT.CALCSUMS("Ref. Sales Amount");
+
+      EXIT(RefCube_LT."Ref. Sales Amount");
+      //### ...BEDAV ASH 160107
+    END;
+
+    BEGIN
+    {
+      090612 : Hochrechnung der Anfangsbestände, wenn Plansaison noch nicht angefangen hat
+      090615 : EB ermitteln
+      090618 : beim Berechnen der Ist-Werte für den Kontrollbeleg darf der Vergleichs-Index nicht verwendet werden.
+                Hier wird wieder der 'echte' Index verwendet
+      090708 : Aktualisierung der ursprünglichen Planwerte
+
+      BEDAV LINK 110330 : Ist-Bestand in Kontrollbelegen für kommende Monate auf 0 setzen
+
+      BEDAV ASH 160107 : Umsatzanteiligkeiten VJ/Plan
+      BEDAV ASH 160307 : direkt nach dem ersten Berechnen der VJ-Werte wird eine Top-Down-Verteilung zur Berechnung der 'Mikrowert-Anteile' durchgeführt.
+                         Somit stehen auf allen Ebenen und für alle Elemente schonmal Basis-Planwerte für weitere Verteilungen zur Verfügung
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN14.00,KS;
   }
   PROPERTIES
   {
@@ -12,12 +12,13 @@
     CaptionML=[DEU=Verkaufsaufträge;
                ENU=Sales Orders];
     ApplicationArea=#Basic,#Suite,#Assembly;
+    Description=FN CardPageID changed;
     SourceTable=Table36;
     SourceTableView=WHERE(Document Type=CONST(Order));
     DataCaptionFields=Sell-to Customer No.;
     PageType=List;
     UsageCategory=Lists;
-    CardPageID=Sales Order;
+    CardPageID=Fashion Sales Order;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Genehmigung anfordern,Bestellung,Freigeben,Buchen,Drucken/Senden,Navigieren;
                                 ENU=New,Process,Report,Request Approval,Order,Release,Posting,Print/Send,Navigate];
@@ -73,6 +74,15 @@
 
                    EXIT(NewStepCount);
                  END;
+
+    OnAfterGetRecord=VAR
+                       SalesHeaderFunctions_LC@5079200 : Codeunit 5079400;
+                     BEGIN
+                       // Fashion...
+                       NoAttention_G := Status = Status::Open;
+                       ShipDateStyle_G := SalesHeaderFunctions_LC.SetShipDateStyle_FN(Rec);
+                       // ...Fashion
+                     END;
 
     OnAfterGetCurrRecord=BEGIN
                            SetControlVisibility;
@@ -174,12 +184,16 @@
                       ToolTipML=[DEU=Zeigt eine Liste laufender Verkaufsrechnungen für den Auftrag an.;
                                  ENU=View a list of ongoing sales invoices for the order.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 143;
-                      RunPageView=SORTING(Order No.);
-                      RunPageLink=Order No.=FIELD(No.);
                       Promoted=Yes;
                       Image=Invoice;
-                      PromotedCategory=Category9 }
+                      PromotedCategory=Category9;
+                      OnAction=VAR
+                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
+                               BEGIN
+                                 // Fashion BEDAV LT 17.04.15
+                                 AvailabilityCalcMgt_LC.ShowSalesInvoicesFromOrder("No.");
+                               END;
+                                }
       { 1102601011;2 ;Action    ;
                       Name=PostedSalesPrepmtInvoices;
                       CaptionML=[DEU=&Vorauszahlungsrechnungen;
@@ -201,6 +215,11 @@
                       RunPageView=SORTING(Prepayment Order No.);
                       RunPageLink=Prepayment Order No.=FIELD(No.);
                       Image=PrepaymentCreditMemo }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Debitorenstrukturliste;
+                                 ENU=Customer Structure List];
+                      RunObject=Page 5407529;
+                      Image=Hierarchy }
       { 10      ;1   ;ActionGroup;
                       CaptionML=[DEU=Lager;
                                  ENU=Warehouse];
@@ -627,7 +646,24 @@
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="No." }
+                SourceExpr="No.";
+                Style=Attention;
+                StyleExpr=NoAttention_G }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Prices Including VAT" }
+
+    { 5079247;2;Field     ;
+                SourceExpr="Substitute Order" }
+
+    { 1102601029;2;Field  ;
+                ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
+                           ENU=Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Attached to Block Order No." }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
@@ -640,6 +676,22 @@
                            ENU=Specifies the name of the customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer Name" }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Order Season" }
+
+    { 5079241;2;Field     ;
+                SourceExpr="Order Type (variable)" }
+
+    { 5079240;2;Field     ;
+                SourceExpr="Order Date" }
+
+    { 1102601031;2;Field  ;
+                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
+                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Date";
+                StyleExpr=ShipDateStyle_G }
 
     { 17  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Belegnummer an, die sich auf das vom Debitor bzw. Kreditor verwendete Nummerierungssystem bezieht.;
@@ -779,6 +831,9 @@
                 SourceExpr="Salesperson Code";
                 Visible=FALSE }
 
+    { 5079217;2;Field     ;
+                SourceExpr="Agent No." }
+
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
@@ -789,8 +844,63 @@
                 ToolTipML=[DEU=Gibt die Währung von Beträgen im Verkaufsbeleg an.;
                            ENU=Specifies the currency of amounts on the sales document.];
                 ApplicationArea=#Suite;
-                SourceExpr="Currency Code";
+                SourceExpr="Currency Code" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Order Quantity" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an.;
+                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge einschließlich MwSt. für alle Positionen des Belegs an.;
+                           ENU=Specifies the total of the amounts, including VAT, on all the lines on the document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount Including VAT" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Outstanding Order Quantity" }
+
+    { 5079209;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Net Outstanding Order Amount" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Block Order" }
+
+    { 1102601039;2;Field  ;
+                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Terms Code" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Payment Method Code" }
+
+    { 1102601054;2;Field  ;
+                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn der Debitor am oder bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt. Der Skontosatz wird im Feld "Zlg.-Bedingungscode" angegeben.;
+                           ENU=Specifies the payment discount percentage that is granted if the customer pays on or before the date entered in the Pmt. Discount Date field. The discount percentage is specified in the Payment Terms Code field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Discount %";
                 Visible=FALSE }
+
+    { 1102601035;2;Field  ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Method Code" }
+
+    { 1102601033;2;Field  ;
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
+                           ENU=Specifies the code for the shipping agent who is transporting the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shipping Agent Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Collective Delivery" }
 
     { 1102601025;2;Field  ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
@@ -812,45 +922,11 @@
                 SourceExpr="Campaign No.";
                 Visible=FALSE }
 
-    { 1102601029;2;Field  ;
-                ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
-                           ENU=Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Status }
-
-    { 1102601039;2;Field  ;
-                ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
-                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Terms Code";
-                Visible=FALSE }
-
     { 1102601041;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wann die Verkaufsrechnung bezahlt werden muss.;
                            ENU=Specifies when the sales invoice must be paid.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Due Date";
-                Visible=FALSE }
-
-    { 1102601054;2;Field  ;
-                ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn der Debitor am oder bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt. Der Skontosatz wird im Feld "Zlg.-Bedingungscode" angegeben.;
-                           ENU=Specifies the payment discount percentage that is granted if the customer pays on or before the date entered in the Pmt. Discount Date field. The discount percentage is specified in the Payment Terms Code field.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Payment Discount %";
-                Visible=FALSE }
-
-    { 1102601035;2;Field  ;
-                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
-                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Shipment Method Code";
-                Visible=FALSE }
-
-    { 1102601033;2;Field  ;
-                ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
-                           ENU=Specifies the code for the shipping agent who is transporting the items.];
-                ApplicationArea=#Suite;
-                SourceExpr="Shipping Agent Code";
                 Visible=FALSE }
 
     { 14  ;2   ;Field     ;
@@ -865,13 +941,6 @@
                            ENU=Specifies the shipping agent's package number.];
                 ApplicationArea=#Suite;
                 SourceExpr="Package Tracking No.";
-                Visible=FALSE }
-
-    { 1102601031;2;Field  ;
-                ToolTipML=[DEU=Gibt an, wann die Artikel auf dem Beleg geliefert werden oder geliefert wurden. Ein Lieferdatum wird normalerweise über das gewünschte Datum plus der Beschaffungszeit berechnet.;
-                           ENU=Specifies when items on the document are shipped or were shipped. A shipment date is usually calculated from a requested delivery date plus lead time.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Shipment Date";
                 Visible=FALSE }
 
     { 1102601037;2;Field  ;
@@ -905,18 +974,6 @@
                            ENU=Specifies the sum, in LCY, for items that have been shipped but not yet been invoiced. The amount is calculated as Amount Including VAT x Qty. Shipped Not Invoiced / Quantity.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Amt. Ship. Not Inv. (LCY)" }
-
-    { 28  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an.;
-                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount }
-
-    { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Beträge einschließlich MwSt. für alle Positionen des Belegs an.;
-                           ENU=Specifies the total of the amounts, including VAT, on all the lines on the document.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Amount Including VAT" }
 
     { 42  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt zusätzliche Buchungsinformationen für den Beleg an. Wenn Sie den Beleg buchen, kann die Beschreibung als Detail zu den Kreditoren- und Debitorenposten hinzugefügt werden.;
@@ -979,16 +1036,40 @@
       ReportPrint@1012 : Codeunit 228;
       UserMgt@1009 : Codeunit 5700;
       Usage@1008 : 'Order Confirmation,Work Order,Pick Instruction';
+      ShipDateStyle_G@5079201 : Text;
       JobQueueActive@1006 : Boolean INDATASET;
+      NoAttention_G@5079200 : Boolean INDATASET;
       OpenApprovalEntriesExist@1005 : Boolean;
       CRMIntegrationEnabled@1004 : Boolean;
       IsOfficeAddin@1003 : Boolean;
       CanCancelApprovalForRecord@1002 : Boolean;
       SkipLinesWithoutVAT@1001 : Boolean;
+      SalesHeaderExtended_GT@5079202 : Record 5232540;
       PowerBIVisible@1014 : Boolean;
       ReadyToPostQst@1000 : TextConst '@@@=%1 - selected count, %2 - total count;DEU=%1 von %2 ausgewählten Aufträgen sind für die Buchung bereit. \Möchten Sie fortfahren und diese buchen?;ENU=%1 out of %2 selected orders are ready for post. \Do you want to continue and post them?';
       CanRequestApprovalForFlow@1015 : Boolean;
       CanCancelApprovalForFlow@1016 : Boolean;
+
+    PROCEDURE "###FASHION###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE GetSelectionFilter_FN@5079203() : Text;
+    VAR
+      SalesHeader_LT@5079201 : Record 36;
+      SelectionFilterManagement_LC@5079200 : Codeunit 5079425;
+    BEGIN
+      // Fashion..
+      CurrPage.SETSELECTIONFILTER(SalesHeader_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForSalesHeader_FN(SalesHeader_LT));
+      // ..Fashion
+    END;
+
+    PROCEDURE SetSelection_FN@5079201(VAR SalesHeader_PT@5079200 : Record 36);
+    BEGIN
+      // Fashion
+      CurrPage.SETSELECTIONFILTER(SalesHeader_PT);
+    END;
 
     [External]
     PROCEDURE ShowPreview@1();
@@ -1039,6 +1120,17 @@
     END;
 
     BEGIN
+    {
+      Fashion KS
+
+      BEDAV USC 22.07.14 Fktn. GetSelectionFilter_FN, SetSelection_FN
+      BEDAV SF 20.03.15 Felder ein/aus
+      BEDAV LT 17.04.15 Aufruf Rechnung über FN-Funktion analog Auftragskarte
+      BEDAV SF 14.03.16 Aufruf Debitorenstruktur
+      beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+      beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter_FN" geändert (COD46 -> COD5079425)
+      beterna KWE 26.07.2019 - OnAfterGetRecord() SalesHeaderFunctions_LC verwendet
+    }
     END.
   }
 }

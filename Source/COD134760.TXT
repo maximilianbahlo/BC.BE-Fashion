@@ -1,0 +1,830 @@
+﻿OBJECT Codeunit 134760 Test Gen. Jnl. Post Preview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Post Preview]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GenJournalLine@1001 : Record 81;
+      LibraryJournals@1000 : Codeunit 131306;
+      LibraryERM@1002 : Codeunit 131300;
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryPurchase@1006 : Codeunit 130512;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      NothingToPostErr@1003 : TextConst 'ENU=There is nothing to post.';
+      LibraryRandom@1008 : Codeunit 130440;
+      UnexpectedMessageErr@1009 : TextConst '@@@="%1 = Error message";ENU=Unexpected message: %1.';
+      LibraryUtility@1013 : Codeunit 131000;
+      LibraryHumanResource@1012 : Codeunit 131901;
+      Assert@1004 : Codeunit 130000;
+      RecordRestrictedTxt@1010 : TextConst '@@@=You cannot use Customer 10000 for this action.;ENU=You cannot use %1 for this action.';
+      ExpectedEmptyErrorFromPreviewErr@1011 : TextConst 'ENU="Expected empty error from Preview. Actual error: "';
+      UnexpectedDeleteErr@1007 : TextConst 'ENU=Unexpected delete of "Gen. Journal Line" in preview mode.';
+      IsInitialized@1015 : Boolean;
+
+    LOCAL PROCEDURE Initialize@80();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Test Gen. Jnl. Post Preview");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Test Gen. Jnl. Post Preview");
+
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Test Gen. Jnl. Post Preview");
+    END;
+
+    [Test]
+    [HandlerFunctions(NothingToPostMessageHandler)]
+    PROCEDURE GenJnlPostPreviewErrorWhenNothingToPost@17();
+    VAR
+      GenJournalLine@1001 : Record 81;
+      GLAccount@1002 : Record 15;
+      GenJnlPost@1000 : Codeunit 231;
+    BEGIN
+      Initialize;
+      LibraryERM.CreateGLAccount(GLAccount);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"G/L Account",
+        GLAccount."No.",
+        0);
+
+      GenJournalLine.DELETE;
+      COMMIT;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+      VerifyEmptyPreviewError;
+    END;
+
+    [Test]
+    PROCEDURE TestPreviewGL@1();
+    VAR
+      GLAccount@1000 : Record 15;
+      GenJnlPost@1003 : Codeunit 231;
+      GLPostingPreview@1001 : TestPage 115;
+      Amount@1004 : Decimal;
+    BEGIN
+      // Initialize
+      Initialize;
+      Amount := LibraryRandom.RandDecInRange(10,10000,2);
+      LibraryERM.CreateGLAccount(GLAccount);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"G/L Account",
+        GLAccount."No.",
+        Amount);
+      COMMIT;
+
+      // Execute
+      GLPostingPreview.TRAP;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+      VerifyEmptyPreviewError;
+      VerifyGLEntries(Amount,GLPostingPreview);
+      GLPostingPreview.CLOSE;
+
+      // Verify
+
+      // Cleanup
+      IF GenJournalLine.FIND THEN
+        GenJournalLine.DELETE;
+      GLAccount.DELETE;
+    END;
+
+    [Test]
+    [TestPermissions(Disabled)]
+    PROCEDURE TestPreviewICGL@3();
+    VAR
+      ICGLAccount@1000 : Record 410;
+      GenJournalBatch@1001 : Record 232;
+      GLAccount@1002 : Record 15;
+      GenJournalTemplate@1003 : Record 80;
+      ICPartner@1004 : Record 413;
+      GenJnlPost@1006 : Codeunit 231;
+      GLPostingPreview@1008 : TestPage 115;
+      Amount@1007 : Decimal;
+    BEGIN
+      // Initialize
+      Initialize;
+      Amount := LibraryRandom.RandDecInRange(10,10000,2);
+      LibraryERM.CreateICGLAccount(ICGLAccount);
+      LibraryERM.CreateGLAccount(GLAccount);
+
+      ICPartner.INIT;
+      ICPartner.VALIDATE(
+        Code,
+        ICGLAccount."No.");
+      ICPartner."Receivables Account" := GLAccount."No.";
+      ICPartner.INSERT(TRUE);
+
+      LibraryJournals.CreateGenJournalBatch(GenJournalBatch);
+
+      GenJournalTemplate.GET(GenJournalBatch."Journal Template Name");
+      GenJournalTemplate.Type := GenJournalTemplate.Type::Intercompany;
+      GenJournalTemplate.MODIFY;
+
+      GenJournalBatch."Template Type" := GenJournalTemplate.Type::Intercompany;
+      GenJournalBatch.MODIFY;
+
+      COMMIT;
+
+      LibraryJournals.CreateGenJournalLine2(GenJournalLine,
+        GenJournalBatch."Journal Template Name",
+        GenJournalBatch.Name,
+        GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"IC Partner",
+        ICGLAccount."No.",
+        GenJournalLine."Account Type"::"G/L Account",
+        GLAccount."No.",Amount);
+
+      GenJournalLine."IC Partner G/L Acc. No." := ICGLAccount."No.";
+      GenJournalLine.Description := 'TEST';
+      GenJournalLine.MODIFY;
+
+      // Execute
+      COMMIT;
+      GLPostingPreview.TRAP;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+      VerifyEmptyPreviewError;
+      // Verify
+      VerifyGLEntries(Amount,GLPostingPreview);
+      GLPostingPreview.CLOSE;
+
+      // Cleanup
+      IF GenJournalTemplate.GET(GenJournalBatch."Journal Template Name") THEN
+        GenJournalTemplate.DELETE;
+
+      GenJournalBatch.DELETE;
+
+      IF GenJournalLine.FIND THEN
+        GenJournalLine.DELETE;
+      ICGLAccount.DELETE;
+      GLAccount.DELETE;
+    END;
+
+    [Test]
+    PROCEDURE TestPreviewCustomer@2();
+    VAR
+      Customer@1000 : Record 18;
+      GenJnlPost@1002 : Codeunit 231;
+      GLPostingPreview@1003 : TestPage 115;
+      Amount@1004 : Decimal;
+    BEGIN
+      // Initialize
+      Initialize;
+      Amount := LibraryRandom.RandDecInRange(10,10000,2);
+      LibrarySales.CreateCustomer(Customer);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::Customer,
+        Customer."No.",
+        Amount);
+      COMMIT;
+
+      // Execute
+      GLPostingPreview.TRAP;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+      VerifyEmptyPreviewError;
+      // Verify
+      VerifyCustomerEntries(Amount,GLPostingPreview);
+      GLPostingPreview.CLOSE;
+
+      // Cleanup
+      GenJournalLine.DELETE;
+      Customer.DELETE;
+    END;
+
+    [Test]
+    PROCEDURE TestPreviewForeignCustomer@35();
+    VAR
+      Customer@1000 : Record 18;
+      GenJnlPost@1002 : Codeunit 231;
+      GLPostingPreview@1003 : TestPage 115;
+      Amount1@1004 : Decimal;
+      Amount2@1005 : Decimal;
+    BEGIN
+      // Initialize
+      Initialize;
+      Amount1 := LibraryRandom.RandDecInRange(10,10000,2);
+      Amount2 := LibraryRandom.RandDecInRange(10,10000,2);
+      LibrarySales.CreateCustomer(Customer);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::Customer,
+        Customer."No.",
+        Amount1);
+      LibraryJournals.CreateGenJournalLine2(
+        GenJournalLine,
+        GenJournalLine."Journal Template Name",
+        GenJournalLine."Journal Batch Name",
+        GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::Customer,
+        Customer."No.",
+        GenJournalLine."Document Type"::" ",
+        GenJournalLine."Bal. Account No.",
+        Amount2);
+      COMMIT;
+
+      // Execute
+      GLPostingPreview.TRAP;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+      VerifyEmptyPreviewError;
+      // Verify
+      VerifyForeignCustomerEntries(Amount1,Amount2,GLPostingPreview);
+      GLPostingPreview.CLOSE;
+
+      // Cleanup
+      GenJournalLine.DELETE;
+      Customer.DELETE;
+    END;
+
+    [Test]
+    PROCEDURE TestPreviewVendor@10();
+    VAR
+      Vendor@1000 : Record 23;
+      GenJnlPost@1002 : Codeunit 231;
+      GLPostingPreview@1004 : TestPage 115;
+      Amount1@1003 : Decimal;
+      Amount2@1005 : Decimal;
+    BEGIN
+      // Initialize
+      Initialize;
+      Amount1 := LibraryRandom.RandDecInRange(10,10000,2);
+      Amount2 := LibraryRandom.RandDecInRange(10,10000,2);
+      LibraryPurchase.CreateVendor(Vendor);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::Vendor,
+        Vendor."No.",
+        Amount1);
+      LibraryJournals.CreateGenJournalLine2(
+        GenJournalLine,
+        GenJournalLine."Journal Template Name",
+        GenJournalLine."Journal Batch Name",
+        GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::Vendor,
+        Vendor."No.",
+        GenJournalLine."Document Type"::" ",
+        GenJournalLine."Bal. Account No.",
+        Amount2);
+
+      COMMIT;
+
+      // Execute
+      GLPostingPreview.TRAP;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+      VerifyEmptyPreviewError;
+      // Verify
+      VerifyVendorEntries(Amount1,Amount2,GLPostingPreview);
+      GLPostingPreview.CLOSE;
+
+      // Cleanup
+      GenJournalLine.DELETE;
+      Vendor.DELETE;
+      COMMIT;
+    END;
+
+    [Test]
+    PROCEDURE TestPreviewEmployee@13();
+    VAR
+      Employee@1000 : Record 5200;
+      GenJnlPost@1002 : Codeunit 231;
+      GLPostingPreview@1004 : TestPage 115;
+      Amount1@1003 : Decimal;
+      Amount2@1005 : Decimal;
+    BEGIN
+      // Initialize
+      Initialize;
+      Amount1 := LibraryRandom.RandDecInRange(10,10000,2);
+      Amount2 := LibraryRandom.RandDecInRange(10,10000,2);
+      CreateEmployee(Employee);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::Employee,
+        Employee."No.",
+        Amount1);
+      LibraryJournals.CreateGenJournalLine2(
+        GenJournalLine,
+        GenJournalLine."Journal Template Name",
+        GenJournalLine."Journal Batch Name",
+        GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::Employee,
+        Employee."No.",
+        GenJournalLine."Document Type"::" ",
+        GenJournalLine."Bal. Account No.",
+        Amount2);
+
+      COMMIT;
+
+      // Execute
+      GLPostingPreview.TRAP;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+      VerifyEmptyPreviewError;
+      // Verify
+      VerifyEmployeeEntries(Amount1,Amount2,GLPostingPreview);
+      GLPostingPreview.CLOSE;
+
+      // Cleanup
+      GenJournalLine.DELETE;
+      Employee.DELETE;
+      COMMIT;
+    END;
+
+    [Test]
+    PROCEDURE TestPreviewBankAcc@8();
+    VAR
+      BankAccount@1000 : Record 270;
+      GenJnlPost@1002 : Codeunit 231;
+      GLPostingPreview@1003 : TestPage 115;
+      Amount@1004 : Decimal;
+    BEGIN
+      // Initialize
+      Initialize;
+      Amount := LibraryRandom.RandDecInRange(10,10000,2);
+      LibraryERM.CreateBankAccount(BankAccount);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"Bank Account",
+        BankAccount."No.",
+        Amount);
+      COMMIT;
+
+      // Execute
+      GLPostingPreview.TRAP;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+      VerifyEmptyPreviewError;
+      // Verification done in BankAccountEntriesPreviewHandler
+      VerifyBankAccountEntries(Amount,GLPostingPreview);
+      GLPostingPreview.CLOSE;
+
+      // Cleanup
+      GenJournalLine.DELETE;
+      BankAccount.DELETE;
+      COMMIT;
+    END;
+
+    [Test]
+    PROCEDURE TestPreviewFixedAssetJnl@9();
+    VAR
+      Customer@1001 : Record 18;
+      GenJournalTemplate@1002 : Record 80;
+      FixedAssetGLJournal@1000 : TestPage 5628;
+      GLPostingPreview@1003 : TestPage 115;
+    BEGIN
+      Initialize;
+      LibrarySales.CreateCustomer(Customer);
+      CreateGeneralJournalLinePayment(
+        GenJournalLine,
+        GenJournalTemplate.Type::Assets,
+        GenJournalLine."Account Type"::Customer,
+        Customer."No.");
+
+      GenJournalLine.VALIDATE(Amount,-539);
+      GenJournalLine.MODIFY(TRUE);
+      COMMIT;
+
+      GLPostingPreview.TRAP;
+      FixedAssetGLJournal.TRAP;
+      PAGE.RUN(PAGE::"Fixed Asset G/L Journal");
+      FixedAssetGLJournal.CurrentJnlBatchName.SETVALUE(GenJournalLine."Journal Batch Name");
+      FixedAssetGLJournal.Preview.INVOKE;
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE TestPreviewGLBatchWorksWithApprovals@4();
+    VAR
+      GLAccount@1000 : Record 15;
+      RestrictedRecord@1006 : Record 1550;
+      GenJnlPost@1003 : Codeunit 231;
+      RecordRestrictionMgt@1005 : Codeunit 1550;
+      GLPostingPreview@1001 : TestPage 115;
+      Amount@1004 : Decimal;
+      ExpectedErrorMessage@1002 : Text;
+      ActualErrorMessage@1007 : Text;
+    BEGIN
+      // [SCENARIO] Preview action on General Journal should work even if batch is under Approval Workflow.
+      // Initialize
+      Initialize;
+      Amount := LibraryRandom.RandDecInRange(10,10000,2);
+
+      // [GIVEN] General Journal that is under an approval workflow.
+      LibraryERM.CreateGLAccount(GLAccount);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"G/L Account",
+        GLAccount."No.",
+        Amount);
+      COMMIT;
+
+      RecordRestrictionMgt.RestrictRecordUsage(GenJournalLine,'');
+      COMMIT;
+      RestrictedRecord.SETRANGE("Record ID",GenJournalLine.RECORDID);
+      Assert.IsTrue(RestrictedRecord.FINDFIRST,'Missing RestrictedRecord');
+
+      // [WHEN] Preview is executed.
+      GLPostingPreview.TRAP;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+      // [THEN] GETLASTERRORTEXT should be null
+      Assert.AreEqual('',GETLASTERRORTEXT,'Expected empty error from Preview. Actual error: ' + GETLASTERRORTEXT);
+      GLPostingPreview.CLOSE;
+
+      CLEARLASTERROR;
+      CLEAR(GenJnlPost);
+
+      ExpectedErrorMessage := STRSUBSTNO(RecordRestrictedTxt,
+          FORMAT(FORMAT(RestrictedRecord."Record ID",0,1)));
+
+      // [WHEN] Post is executed.
+      ASSERTERROR GenJnlPost.RUN(GenJournalLine);
+      // [THEN] GETLASTERRORTEXT should be non-null
+      ActualErrorMessage := COPYSTR(GETLASTERRORTEXT,1,STRLEN(ExpectedErrorMessage));
+      Assert.AreEqual(ExpectedErrorMessage,ActualErrorMessage,'Unexpected error message.');
+
+      // Cleanup
+      IF GenJournalLine.FIND THEN
+        GenJournalLine.DELETE;
+      GLAccount.DELETE;
+    END;
+
+    [Test]
+    PROCEDURE PostFixedGenJnlLineAfterFailOnPreview@44();
+    VAR
+      GenJnlPost@1000 : Codeunit 231;
+    BEGIN
+      // [SCENARIO 377725] General Journal Line which was fixed after fail on preview should be posted
+      Initialize;
+
+      // [GIVEN] General Journal Line with "Amount" = 0
+      CLEAR(GenJournalLine);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"G/L Account",
+        LibraryERM.CreateGLAccountNo,
+        0);
+      COMMIT;
+
+      // [GIVEN] Preview failed on "There is nothing to post error"
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+
+      // [GIVEN] Updated General Journal Line with "Amount" = "X"
+      GenJournalLine.VALIDATE(Amount,LibraryRandom.RandDec(100,2));
+      GenJournalLine.MODIFY(TRUE);
+
+      // [WHEN] Post General Journal Line
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // [THEN] G/L Entry created with G/L Register and Amount = "X"
+      VerifyGLEntryWithRegister(GenJournalLine."Account No.",GenJournalLine.Amount);
+
+      // [THEN] General journal line was removed after posting
+      GenJournalLine.SETRECFILTER;
+      GenJournalLine.SETRANGE("Account No.",GenJournalLine."Account No.");
+      Assert.RecordIsEmpty(GenJournalLine);
+
+      // Tear down
+    END;
+
+    [Test]
+    [HandlerFunctions(GLPostingPreviewPageHandler)]
+    PROCEDURE PreviewOnFixedGenJnlLineAfterFailedPreview@6();
+    VAR
+      GLEntry@1001 : Record 17;
+      GenJnlPost@1000 : Codeunit 231;
+      LastGLEntryNo@1002 : Integer;
+    BEGIN
+      // [SCENARIO 377725] No G/L entries should be created when calling preview on fixed general journal line after fail on preview
+      Initialize;
+
+      // [GIVEN] General Journal Line with "Amount" = 0
+      CLEAR(GenJournalLine);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"G/L Account",
+        LibraryERM.CreateGLAccountNo,
+        0);
+      COMMIT;
+      GLEntry.FINDLAST;
+      LastGLEntryNo := GLEntry."Entry No.";
+
+      // [GIVEN] Preview failed on "There is nothing to post error"
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+
+      // [GIVEN] Updated General Journal Line with "Amount" = "X"
+      GenJournalLine.VALIDATE(Amount,LibraryRandom.RandDec(100,2));
+      GenJournalLine.MODIFY(TRUE);
+
+      // [WHEN] Preview posting of General Journal Line
+      COMMIT;
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+
+      // [THEN] Preview successfully ran. No G/L Enries were created
+      VerifyEmptyPreviewError;
+      GLEntry.FINDLAST;
+      GLEntry.TESTFIELD("Entry No.",LastGLEntryNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(GLPostingPreviewPageHandler)]
+    PROCEDURE NoGLEntriesCreatedWhenPreviewTwice@5();
+    VAR
+      GLEntry@1001 : Record 17;
+      GenJnlPost@1002 : Codeunit 231;
+      LastGLEntryNo@1000 : Integer;
+    BEGIN
+      // [SCENARIO 377725] No G/L entries should be created when calling preview twice
+      Initialize;
+
+      // [GIVEN] Successfull posting preview of General Journal Line
+      CLEAR(GenJournalLine);
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"G/L Account",
+        LibraryERM.CreateGLAccountNo,LibraryRandom.RandInt(100));
+      COMMIT;
+      GLEntry.FINDLAST;
+      LastGLEntryNo := GLEntry."Entry No.";
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+
+      // [WHEN] Preview posting of General Journal Line
+      ASSERTERROR GenJnlPost.Preview(GenJournalLine);
+
+      // [THEN] Preview successfully ran. No G/L Enries were created
+      VerifyEmptyPreviewError;
+      GLEntry.FINDLAST;
+      GLEntry.TESTFIELD("Entry No.",LastGLEntryNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(GLPostingPreviewPageHandler)]
+    PROCEDURE PmtJournalPostingPreviewClearsPage@11();
+    VAR
+      GenJournalLine@1000 : Record 81;
+      TestGenJnlPostPreview@1006 : Codeunit 134760;
+      PaymentJournal@1001 : TestPage 256;
+    BEGIN
+      // [SCENARIO 169196] Posting preview does not remove Payment Lines from Payment Journal and does not change them.
+      Initialize;
+      BINDSUBSCRIPTION(TestGenJnlPostPreview);
+
+      // [GIVEN] Payment Line in Payment Journal.
+      DeletePaymentJournalTemplates;
+
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::Payment,GenJournalLine."Account Type"::Vendor,
+        LibraryPurchase.CreateVendorNo,LibraryRandom.RandDecInRange(10,10000,2));
+
+      SetPaymentTypeJournalTemplate(GenJournalLine);
+
+      COMMIT;
+
+      // [WHEN] Run Posting Preview from a Page.
+      PaymentJournal.OPENEDIT;
+      PaymentJournal.CurrentJnlBatchName.VALUE := GenJournalLine."Journal Batch Name";
+      PaymentJournal.GOTORECORD(GenJournalLine);
+      PaymentJournal.Preview.INVOKE;
+
+      // [THEN] Payment Journal has not been changed,
+      // [THEN] EventSubscriber OnDeletePmtJournalLine is not called.
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalTemplate@132(VAR GenJournalTemplate@1000 : Record 80;GenJournalTemplateType@1001 : Option);
+    BEGIN
+      LibraryERM.CreateGenJournalTemplate(GenJournalTemplate);
+      GenJournalTemplate.VALIDATE(Type,GenJournalTemplateType);
+      GenJournalTemplate.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalLinePayment@136(VAR GenJournalLine@1005 : Record 81;GenJournalTemplateType@1002 : Option;AccountType@1003 : Option;AccountNo@1004 : Code[20]);
+    VAR
+      GenJournalTemplate@1001 : Record 80;
+      GenJournalBatch@1000 : Record 232;
+    BEGIN
+      GenJournalTemplate.SETRANGE(Type,GenJournalTemplateType);
+      IF NOT GenJournalTemplate.FINDFIRST THEN
+        CreateGeneralJournalTemplate(GenJournalTemplate,GenJournalTemplateType);
+
+      LibraryERM.CreateGenJournalBatch(GenJournalBatch,GenJournalTemplate.Name);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch);
+
+      WITH GenJournalLine DO BEGIN
+        LibraryERM.CreateGeneralJnlLine(
+          GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,
+          "Document Type"::Payment,AccountType,AccountNo,0);
+        VALIDATE("Bal. Account Type","Bal. Account Type"::"G/L Account");
+        VALIDATE("Bal. Account No.",LibraryERM.CreateGLAccountNo);
+        VALIDATE("Applies-to Doc. Type","Applies-to Doc. Type"::Invoice);
+        MODIFY(TRUE);
+      END;
+
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE DeletePaymentJournalTemplates@54();
+    VAR
+      GenJournalTemplate@1000 : Record 80;
+    BEGIN
+      GenJournalTemplate.RESET;
+      GenJournalTemplate.SETRANGE("Page ID",PAGE::"Payment Journal");
+      GenJournalTemplate.SETRANGE(Type,GenJournalTemplate.Type::Payments);
+      GenJournalTemplate.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE SetPaymentTypeJournalTemplate@47(VAR GenJournalLine@1000 : Record 81);
+    VAR
+      GenJournalTemplate@1001 : Record 80;
+    BEGIN
+      GenJournalTemplate.GET(GenJournalLine."Journal Template Name");
+      GenJournalTemplate."Page ID" := PAGE::"Payment Journal";
+      GenJournalTemplate.Type := GenJournalTemplate.Type::Payments;
+      GenJournalTemplate.MODIFY;
+    END;
+
+    PROCEDURE VerifyGLEntries@93(Amount@1000 : Decimal;GLPostingPreview@1002 : TestPage 115);
+    VAR
+      GLEntriesPreview@1001 : TestPage 122;
+    BEGIN
+      GLEntriesPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"G/L Entry"));
+      GLPostingPreview.Show.INVOKE;
+
+      // Verify
+      GLEntriesPreview.FIRST;
+      GLEntriesPreview.Amount.ASSERTEQUALS(Amount);
+      GLEntriesPreview.NEXT;
+      GLEntriesPreview.Amount.ASSERTEQUALS(-Amount);
+      GLEntriesPreview.OK.INVOKE;
+    END;
+
+    PROCEDURE VerifyCustomerEntries@102(Amount@1000 : Decimal;GLPostingPreview@1002 : TestPage 115);
+    VAR
+      CustLedgEntriesPreview@1001 : TestPage 126;
+    BEGIN
+      CustLedgEntriesPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"Cust. Ledger Entry"));
+      GLPostingPreview.Show.INVOKE;
+
+      // Verify
+      CustLedgEntriesPreview.AmountFCY.ASSERTEQUALS(Amount);
+      CustLedgEntriesPreview.OriginalAmountFCY.ASSERTEQUALS(Amount);
+      CustLedgEntriesPreview.RemainingAmountFCY.ASSERTEQUALS(Amount);
+      CustLedgEntriesPreview.OK.INVOKE;
+    END;
+
+    PROCEDURE VerifyForeignCustomerEntries@106(Amount1@1000 : Decimal;Amount2@1002 : Decimal;GLPostingPreview@1003 : TestPage 115);
+    VAR
+      CustLedgEntriesPreview@1001 : TestPage 126;
+    BEGIN
+      CustLedgEntriesPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"Cust. Ledger Entry"));
+      GLPostingPreview.Show.INVOKE;
+
+      CustLedgEntriesPreview.FIRST;
+      CustLedgEntriesPreview.AmountFCY.ASSERTEQUALS(Amount1);
+      CustLedgEntriesPreview.OriginalAmountFCY.ASSERTEQUALS(Amount1);
+      CustLedgEntriesPreview.RemainingAmountFCY.ASSERTEQUALS(Amount1);
+
+      CustLedgEntriesPreview.NEXT;
+      CustLedgEntriesPreview.AmountFCY.ASSERTEQUALS(Amount2);
+      CustLedgEntriesPreview.OriginalAmountFCY.ASSERTEQUALS(Amount2);
+      CustLedgEntriesPreview.RemainingAmountFCY.ASSERTEQUALS(Amount2);
+
+      CustLedgEntriesPreview.OK.INVOKE;
+    END;
+
+    PROCEDURE VerifyVendorEntries@112(Amount1@1000 : Decimal;Amount2@1002 : Decimal;GLPostingPreview@1003 : TestPage 115);
+    VAR
+      VendLedgEntriesPreview@1001 : TestPage 128;
+    BEGIN
+      VendLedgEntriesPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"Vendor Ledger Entry"));
+      GLPostingPreview.Show.INVOKE;
+
+      VendLedgEntriesPreview.FIRST;
+      VendLedgEntriesPreview.AmountFCY.ASSERTEQUALS(Amount1);
+      VendLedgEntriesPreview.OriginalAmountFCY.ASSERTEQUALS(Amount1);
+      VendLedgEntriesPreview.RemainingAmountFCY.ASSERTEQUALS(Amount1);
+
+      VendLedgEntriesPreview.NEXT;
+      VendLedgEntriesPreview.AmountFCY.ASSERTEQUALS(Amount2);
+      VendLedgEntriesPreview.OriginalAmountFCY.ASSERTEQUALS(Amount2);
+      VendLedgEntriesPreview.RemainingAmountFCY.ASSERTEQUALS(Amount2);
+
+      VendLedgEntriesPreview.OK.INVOKE;
+    END;
+
+    PROCEDURE VerifyEmployeeEntries@16(Amount1@1000 : Decimal;Amount2@1002 : Decimal;GLPostingPreview@1003 : TestPage 115);
+    VAR
+      EmplLedgerEntriesPreview@1001 : TestPage 5239;
+    BEGIN
+      EmplLedgerEntriesPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"Employee Ledger Entry"));
+      GLPostingPreview.Show.INVOKE;
+
+      EmplLedgerEntriesPreview.FIRST;
+      EmplLedgerEntriesPreview.AmountFCY.ASSERTEQUALS(Amount1);
+      EmplLedgerEntriesPreview.OriginalAmountFCY.ASSERTEQUALS(Amount1);
+      EmplLedgerEntriesPreview.RemainingAmountFCY.ASSERTEQUALS(Amount1);
+
+      EmplLedgerEntriesPreview.NEXT;
+      EmplLedgerEntriesPreview.AmountFCY.ASSERTEQUALS(Amount2);
+      EmplLedgerEntriesPreview.OriginalAmountFCY.ASSERTEQUALS(Amount2);
+      EmplLedgerEntriesPreview.RemainingAmountFCY.ASSERTEQUALS(Amount2);
+
+      EmplLedgerEntriesPreview.OK.INVOKE;
+    END;
+
+    PROCEDURE VerifyBankAccountEntries@117(Amount@1000 : Decimal;GLPostingPreview@1002 : TestPage 115);
+    VAR
+      BankAccLedgEntrPreview@1001 : TestPage 165;
+    BEGIN
+      BankAccLedgEntrPreview.TRAP;
+      GLPostingPreview.FILTER.SETFILTER("Table ID",FORMAT(DATABASE::"Bank Account Ledger Entry"));
+      GLPostingPreview.Show.INVOKE;
+
+      BankAccLedgEntrPreview.Amount.ASSERTEQUALS(Amount);
+      BankAccLedgEntrPreview.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryWithRegister@15(AccNo@1000 : Code[20];ExpectedAmount@1001 : Decimal);
+    VAR
+      GLEntry@1002 : Record 17;
+      GLReg@1003 : Record 45;
+    BEGIN
+      GLEntry.SETRANGE("G/L Account No.",AccNo);
+      GLEntry.FINDFIRST;
+      GLEntry.TESTFIELD(Amount,ExpectedAmount);
+      GLReg.INIT;
+      GLReg.SETFILTER("From Entry No.",'..%1',GLEntry."Entry No.");
+      GLReg.SETFILTER("To Entry No.",'%1..',GLEntry."Entry No.");
+      Assert.RecordIsNotEmpty(GLReg);
+    END;
+
+    LOCAL PROCEDURE VerifyEmptyPreviewError@25();
+    BEGIN
+      Assert.AreEqual('',GETLASTERRORTEXT,ExpectedEmptyErrorFromPreviewErr + GETLASTERRORTEXT);
+    END;
+
+    [MessageHandler]
+    PROCEDURE NothingToPostMessageHandler@36(Message@1000 : Text[1024]);
+    BEGIN
+      IF Message <> NothingToPostErr THEN
+        ERROR(UnexpectedMessageErr,Message);
+    END;
+
+    [PageHandler]
+    PROCEDURE GLPostingPreviewPageHandler@7(VAR GLPostingPreview@1000 : TestPage 115);
+    BEGIN
+      GLPostingPreview.OK.INVOKE;
+    END;
+
+    PROCEDURE CheckError@20(ExpectedError@1000 : Text[1024]);
+    BEGIN
+      IF GETLASTERRORTEXT <> ExpectedError THEN
+        ERROR(GETLASTERRORTEXT);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@18(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [EventSubscriber(Table,81,OnBeforeDeleteEvent)]
+    PROCEDURE OnDeletePmtJournalLine@12(VAR Rec@1000 : Record 81;RunTrigger@1001 : Boolean);
+    BEGIN
+      ERROR(UnexpectedDeleteErr);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateEmployee@19(VAR Employee@1000 : Record 5200);
+    VAR
+      EmployeePostingGroup@1001 : Record 5221;
+    BEGIN
+      LibraryHumanResource.CreateEmployee(Employee);
+      EmployeePostingGroup.INIT;
+      EmployeePostingGroup.VALIDATE(Code,LibraryUtility.GenerateGUID);
+      EmployeePostingGroup.VALIDATE("Payables Account",LibraryERM.CreateGLAccountNoWithDirectPosting);
+      EmployeePostingGroup.INSERT(TRUE);
+      Employee.VALIDATE("Employee Posting Group",EmployeePostingGroup.Code);
+      Employee.MODIFY(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

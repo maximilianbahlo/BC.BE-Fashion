@@ -1,0 +1,344 @@
+﻿OBJECT Codeunit 142035 UT PAG INTRASTAT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,NAVDE14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUTUtility@114000 : Codeunit 131008;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE SetUsageFilterCheckListReportSelectionIntrastat@114000();
+    VAR
+      DACHReportSelections@114000 : Record 26100;
+      ReportUsage@114002 : 'Checklist,Form,Disk,Disklabel';
+    BEGIN
+      // Purpose of the test is to validate Function - SetUsageFilter of Page Report Selection - Intrastat.
+
+      // Setup: Create DACH Report Selections for Usage Intrastat Checklist.
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Checklist",11013,'Intrastat - Checklist DE');  // Report ID of - Intrastat - Checklist DE.
+
+      // Exercise & verify: Update Usage as Checklist Report on  Report Selection - Intrastat. Verify Report ID and Report Name - DACH Report Selections is updated on the Page.
+      OpenAndVerifyReportSelectionIntrastat(
+        ReportUsage::Checklist,DACHReportSelections.Sequence,
+        DACHReportSelections."Report ID",DACHReportSelections."Report Name");
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE SetUsageFilterFormReportSelectionIntrastat@114001();
+    VAR
+      DACHReportSelections@114000 : Record 26100;
+      ReportUsage@114002 : 'Checklist,Form,Disk,Disklabel';
+    BEGIN
+      // Purpose of the test is to validate Function - SetUsageFilter of Page Report Selection - Intrastat.
+
+      // Setup: Create DACH Report Selections for Usage Intrastat Form.
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Form",11012,'Intrastat - Form DE');  // Report ID of - Intrastat - Form DE.
+
+      // Exercise & verify: Update Usage as Form on  Report Selection - Intrastat. Verify Report ID and Report Name - DACH Report Selections is updated on the Page.
+      OpenAndVerifyReportSelectionIntrastat(
+        ReportUsage::Form,DACHReportSelections.Sequence,
+        DACHReportSelections."Report ID",DACHReportSelections."Report Name");
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE SetUsageFilterDiskLabelReportSelectionIntrastat@114002();
+    VAR
+      DACHReportSelections@114000 : Record 26100;
+      ReportUsage@114002 : 'Checklist,Form,Disk,Disklabel';
+    BEGIN
+      // Purpose of the test is to validate Function - SetUsageFilter of Page Report Selection - Intrastat.
+
+      // Setup: Create DACH Report Selections for Usage Intrastat Disklabel.
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Disklabel",593,'Intrastat - Make Disk Tax Auth');  // Report ID of - Intrastat - Make Disk Tax Auth.
+
+      // Exercise & verify: Update Usage as Disklabel on  Report Selection - Intrastat. Verify Report ID and Report Name - DACH Report Selections is updated on the Page.
+      OpenAndVerifyReportSelectionIntrastat(
+        ReportUsage::Disklabel,DACHReportSelections.Sequence,
+        DACHReportSelections."Report ID",DACHReportSelections."Report Name");
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE SetUsageFilterDiskReportSelectionIntrastat@114003();
+    VAR
+      DACHReportSelections@114000 : Record 26100;
+      ReportUsage@114002 : 'Checklist,Form,Disk,Disklabel';
+    BEGIN
+      // Purpose of the test is to validate Function - SetUsageFilter of Page Report Selection - Intrastat.
+
+      // Setup: Create DACH Report Selections for Usage Intrastat Disk.
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Disk",11014,'Intrastat - Disk Tax Auth DE');  // Report ID of - Intrastat - Disk Tax Auth DE.
+
+      // Exercise & verify: Update Usage as Disk on Report Selection - Intrastat. Verify Report ID and report Name - DACH Report Selections is updated on the Page.
+      OpenAndVerifyReportSelectionIntrastat(
+        ReportUsage::Disk,DACHReportSelections.Sequence,
+        DACHReportSelections."Report ID",DACHReportSelections."Report Name");
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatFormDEReportHandler)]
+    PROCEDURE OnActionFormIntrastatJournalPage@114004();
+    VAR
+      DACHReportSelections@114004 : Record 26100;
+      IntrastatJnlLine@114003 : Record 263;
+      IntrastatJnlTemplate@114001 : Record 261;
+      IntrastatJnlBatch@114000 : Record 262;
+      IntrastatJournal@114005 : TestPage 311;
+    BEGIN
+      // Purpose of the test is to validate Action - Form on Intrastat Journal Page.
+
+      // Setup: Create DACH Report Selections with Usage Intrastat Form.
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Form",11012,'Intrastat - Form DE');  // Report ID of Intrastat - Form DE.
+      CreateIntrastatJnlTemplateAndBatch(IntrastatJnlTemplate,IntrastatJnlBatch);
+      CreateIntrastatJournalLine(IntrastatJnlLine,IntrastatJnlTemplate.Name,IntrastatJnlBatch.Name);
+
+      // Exercise & verify: Invokes Action - Form on Intrastat Journal page. Added ReportHandler - IntrastatFormDEReportHandler.
+      COMMIT;  // Commit required for explicit commit used in function TemplateSelection of Codeunit 350, IntraJnlManagement called by OnOpenPage Trigger of Intrastat Journal Page.
+      IntrastatJournal.OPENEDIT;
+      IntrastatJournal.Form.INVOKE;  // Invokes IntrastatFormDEReportHandler.
+      IntrastatJournal.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatChecklistDEReportHandler)]
+    PROCEDURE OnActionCheckListIntrastatJournalPage@114011();
+    VAR
+      DACHReportSelections@114004 : Record 26100;
+      IntrastatJnlLine@114003 : Record 263;
+      IntrastatJnlTemplate@114001 : Record 261;
+      TempIntrastatJnlTemplate@1140000 : TEMPORARY Record 261;
+      IntrastatJnlBatch@114000 : Record 262;
+      IntrastatJournal@114005 : TestPage 311;
+    BEGIN
+      // Purpose of the test is to validate Action - Checklist on Intrastat Journal Page.
+      IF IntrastatJnlTemplate.FINDSET THEN
+        REPEAT
+          TempIntrastatJnlTemplate := IntrastatJnlTemplate;
+          TempIntrastatJnlTemplate.INSERT;
+        UNTIL IntrastatJnlTemplate.NEXT = 0;
+      IntrastatJnlTemplate.DELETEALL;
+
+      // Setup: Create DACH Report Selections for Usage Intrastat Checklist.
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Checklist",11013,'Intrastat - Checklist DE');  // Report ID of - Intrastat - Checklist DE.
+      CreateIntrastatJnlTemplateAndBatch(IntrastatJnlTemplate,IntrastatJnlBatch);
+      IntrastatJnlTemplate.VALIDATE("Page ID");
+      IntrastatJnlTemplate.MODIFY(TRUE);
+      CreateIntrastatJournalLine(IntrastatJnlLine,IntrastatJnlTemplate.Name,IntrastatJnlBatch.Name);
+
+      // Exercise & verify: Invokes Action - Checklist on Intrastat Journal page. Added ReportHandler - IntrastatChecklistReportPageHandler.
+      COMMIT;  // Commit required for explicit commit used  in function TemplateSelection of Codeunit 350, IntraJnlManagement called by OnOpenPage Trigger of Intrastat Journal Page.
+      IntrastatJournal.OPENEDIT;
+      IntrastatJournal.ChecklistReport.INVOKE;  // Invokes IntrastatChecklistReportPageHandler.
+      IntrastatJournal.CLOSE;
+
+      IntrastatJnlTemplate.DELETEALL;
+      IF TempIntrastatJnlTemplate.FINDSET THEN
+        REPEAT
+          IntrastatJnlTemplate := TempIntrastatJnlTemplate;
+          IntrastatJnlTemplate.INSERT;
+        UNTIL TempIntrastatJnlTemplate.NEXT = 0;
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatDiskTaxAuthDEReportHandler)]
+    PROCEDURE OnActionMakeDisketteIntrastatJournalPage@114008();
+    VAR
+      DACHReportSelections@114004 : Record 26100;
+      IntrastatJnlLine@114003 : Record 263;
+      IntrastatJnlTemplate@114001 : Record 261;
+      IntrastatJnlBatch@114000 : Record 262;
+      IntrastatJournal@114005 : TestPage 311;
+    BEGIN
+      // Purpose of the test is to validate Action - MakeDiskette on Intrastat Journal Page.
+
+      // Setup: Create DACH Report Selections for Usage Intrastat Disk.
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Disk",11014,'Intrastat - Disk Tax Auth DE');  // Report ID of - Intrastat - Disk Tax Auth DE.
+      CreateIntrastatJnlTemplateAndBatch(IntrastatJnlTemplate,IntrastatJnlBatch);
+      CreateIntrastatJournalLine(IntrastatJnlLine,IntrastatJnlTemplate.Name,IntrastatJnlBatch.Name);
+
+      // Exercise & verify: Invokes Action - MakeDiskette on Intrastat Journal page. Added ReportHandler - IntrastatDiskTaxAuthDEReportPageHandler.
+      COMMIT;  // Commit required for explicit commit used in function TemplateSelection of Codeunit 350, IntraJnlManagement called by OnOpenPage Trigger of Intrastat Journal Page.
+      IntrastatJournal.OPENEDIT;
+      IntrastatJournal.CreateFile.INVOKE;  // Invokes IntrastatDiskTaxAuthDEReportPageHandler.
+      IntrastatJournal.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatMakeDiskTaxAuthReportHandler)]
+    PROCEDURE OnActionDiskLabelsIntrastatJournalPage@114017();
+    VAR
+      DACHReportSelections@114004 : Record 26100;
+      IntrastatJnlLine@114003 : Record 263;
+      IntrastatJnlTemplate@114001 : Record 261;
+      IntrastatJnlBatch@114000 : Record 262;
+      IntrastatJournal@114005 : TestPage 311;
+    BEGIN
+      // Purpose of the test is to validate Action - Disklabels on Intrastat Journal Page.
+
+      // Setup: Create DACH Report Selections for Usage Intrastat Disklabel.
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Disklabel",593,'Intrastat - Make Disk Tax Auth');  // Report ID of - Intrastat - Make Disk Tax Auth.
+      CreateIntrastatJnlTemplateAndBatch(IntrastatJnlTemplate,IntrastatJnlBatch);
+      CreateIntrastatJournalLine(IntrastatJnlLine,IntrastatJnlTemplate.Name,IntrastatJnlBatch.Name);
+
+      // Exercise & verify: Invokes Action - Disklabels on Intrastat Journal page. Added ReportHandler - IntrastatMakeDiskTaxAuthReportPageHandler.
+      COMMIT;  // Commit required for explicit commit used in function TemplateSelection of Codeunit 350, IntraJnlManagement called by OnOpenPage Trigger of Intrastat Journal Page.
+      IntrastatJournal.OPENEDIT;
+      IntrastatJournal.DiskLabels.INVOKE;  // Invokes IntrastatMakeDiskTaxAuthReportPageHandler.
+      IntrastatJournal.CLOSE;
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatFormDERPH)]
+    PROCEDURE RunReportIntrastatFormDEFromIntrastatJournalPage@1140000();
+    VAR
+      DACHReportSelections@1140001 : Record 26100;
+      IntrastatJournal@1140000 : TestPage 311;
+    BEGIN
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Form",
+        REPORT::"Intrastat - Form DE",'Intrastat - Form DE');  // Report ID of Intrastat - Form DE.
+      COMMIT;
+      IntrastatJournal.OPENVIEW;
+      IntrastatJournal.Form.INVOKE; // no error occured when report exists
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatDiskLabelsRPH)]
+    PROCEDURE RunReportIntrastatDiskLabelsFromIntrastatJournalPage@1140001();
+    VAR
+      DACHReportSelections@1140001 : Record 26100;
+      IntrastatJournal@1140000 : TestPage 311;
+    BEGIN
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Disklabel",
+        REPORT::"Intrastat  Disk (Labels)",'Intrastat - Make Disk Tax Auth');  // Report ID of - Intrastat - Make Disk Tax Auth.
+      COMMIT;
+      IntrastatJournal.OPENVIEW;
+      IntrastatJournal.DiskLabels.INVOKE; // no error occured when report exists
+    END;
+
+    [Test]
+    [HandlerFunctions(IntrastatDiskTaxAuthDERPH)]
+    PROCEDURE RunReportIntrastatDiskTaxAuthDEFromIntrastatJournalPage@1140003();
+    VAR
+      DACHReportSelections@1140001 : Record 26100;
+      IntrastatJournal@1140000 : TestPage 311;
+    BEGIN
+      CreateDACHReportSelections(
+        DACHReportSelections,DACHReportSelections.Usage::"Intrastat Disk",
+        REPORT::"Intrastat - Disk Tax Auth DE",'Intrastat - Disk Tax Auth DE');  // Report ID of - Intrastat - Disk Tax Auth DE.
+      COMMIT;
+      IntrastatJournal.OPENVIEW;
+      IntrastatJournal.CreateFile.INVOKE; // no error occured when report exists
+    END;
+
+    LOCAL PROCEDURE CreateDACHReportSelections@114013(VAR DACHReportSelections@114000 : Record 26100;Usage@114003 : Option;ReportID@114002 : Integer;ReportName@114001 : Text[80]);
+    BEGIN
+      DACHReportSelections.DELETEALL;
+
+      DACHReportSelections.Usage := Usage;
+      DACHReportSelections.Sequence := LibraryUTUtility.GetNewCode10;
+      DACHReportSelections.INSERT;
+      DACHReportSelections."Report ID" := ReportID;
+      DACHReportSelections."Report Name" := ReportName;
+      DACHReportSelections.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateIntrastatJournalLine@114044(VAR IntrastatJnlLine@114007 : Record 263;JournalTemplateName@114005 : Code[10];JournalBatchName@114006 : Code[10]);
+    BEGIN
+      IntrastatJnlLine."Journal Template Name" := JournalTemplateName;
+      IntrastatJnlLine."Journal Batch Name" := JournalBatchName;
+      IntrastatJnlLine."Line No." := 1;
+      IntrastatJnlLine.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateIntrastatJnlTemplateAndBatch@114035(VAR IntrastatJnlTemplate@114003 : Record 261;VAR IntrastatJnlBatch@114002 : Record 262);
+    BEGIN
+      IntrastatJnlTemplate.DELETEALL;
+      IntrastatJnlTemplate.Name := LibraryUTUtility.GetNewCode10;
+      IntrastatJnlTemplate.INSERT;
+
+      IntrastatJnlBatch."Journal Template Name" := IntrastatJnlTemplate.Name;
+      IntrastatJnlBatch.Name := LibraryUTUtility.GetNewCode10;
+      IntrastatJnlBatch.INSERT;
+    END;
+
+    LOCAL PROCEDURE OpenAndVerifyReportSelectionIntrastat@114010(ReportUsage@114005 : Option;Sequence@114000 : Text[10];ReportID@114003 : Integer;ReportName@114004 : Text[80]);
+    VAR
+      ReportSelectionIntrastat@114001 : TestPage 26100;
+    BEGIN
+      ReportSelectionIntrastat.OPENEDIT;
+      ReportSelectionIntrastat.ReportUsage2.SETVALUE(ReportUsage);
+      ReportSelectionIntrastat.FILTER.SETFILTER(Sequence,Sequence);
+      ReportSelectionIntrastat."Report ID".ASSERTEQUALS(ReportID);
+      ReportSelectionIntrastat."Report Name".ASSERTEQUALS(ReportName);
+      ReportSelectionIntrastat.CLOSE;
+    END;
+
+    [ReportHandler]
+    PROCEDURE IntrastatFormDEReportHandler@114042(VAR IntrastatFormDE@114000 : Report 11012);
+    BEGIN
+    END;
+
+    [ReportHandler]
+    PROCEDURE IntrastatChecklistDEReportHandler@114005(VAR IntrastatChecklistDE@114002 : Report 11013);
+    BEGIN
+    END;
+
+    [ReportHandler]
+    PROCEDURE IntrastatDiskTaxAuthDEReportHandler@114103(VAR IntrastatDiskTaxAuthDE@114000 : Report 11014);
+    BEGIN
+    END;
+
+    [ReportHandler]
+    PROCEDURE IntrastatMakeDiskTaxAuthReportHandler@114087(VAR IntrastatMakeDiskTaxAuth@114000 : Report 593);
+    BEGIN
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE IntrastatFormDERPH@1140002(VAR IntrastatFormDE@1140000 : TestRequestPage 11012);
+    BEGIN
+      IntrastatFormDE.CANCEL.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE IntrastatDiskLabelsRPH@1140005(VAR IntrastatDiskLabels@1140000 : TestRequestPage 11000);
+    BEGIN
+      IntrastatDiskLabels.CANCEL.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE IntrastatDiskTaxAuthDERPH@1140004(VAR IntrastatDiskTaxAuthDE@1140000 : TestRequestPage 11014);
+    BEGIN
+      IntrastatDiskTaxAuthDE.CANCEL.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

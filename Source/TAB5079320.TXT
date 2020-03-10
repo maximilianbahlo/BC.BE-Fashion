@@ -1,0 +1,243 @@
+﻿OBJECT Table 5079320 Printjob
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.08.19;
+    Time=11:47:46;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 32=m,
+                TableData 337=m;
+    DataCaptionFields=No.;
+    OnInsert=BEGIN
+               FashionSetup_GT.GET;
+               "Only Store Place" := FashionSetup_GT."Central Warehouse Retail";
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_GT.TESTFIELD(Printjobs);
+                 NoSeriesMgmt_GC.InitSeries(FashionSetup_GT.Printjobs,xRec."No. Series",0D,"No.","No. Series");
+               END;
+
+               "Fashion Date" := WORKDATE;
+               "One Piece One Line" := FashionSetup_GT."Printjob One Piece One Line";
+
+               "Price Startdate" := WORKDATE;
+             END;
+
+    OnDelete=BEGIN
+               CALCFIELDS("Yet To Print");
+               IF "Yet To Print" <> 0 THEN
+                 IF NOT "Print Copy" THEN
+                   IF NOT CONFIRM(Text001_G,FALSE) THEN
+                     EXIT
+                   ELSE BEGIN
+                     PrintjobEntries_GT.SETRANGE("Document No.","No.");
+                     PrintjobEntries_GT.SETRANGE(Printed,0);
+                     IF PrintjobEntries_GT.FIND('-') THEN REPEAT
+                       IF ItemLedgerEntry_GT.GET(PrintjobEntries_GT."Source Document Line No.") THEN BEGIN
+                         ItemLedgerEntry_GT.Printed := ItemLedgerEntry_GT.Printed - PrintjobEntries_GT.Quantity;
+                         IF ItemLedgerEntry_GT.Printed < 0 THEN
+                           ItemLedgerEntry_GT.Printed := 0;
+                         ItemLedgerEntry_GT.MODIFY;
+                       END;
+                       IF ReservationEntry_GT.GET(PrintjobEntries_GT."Reservation Entry No.",TRUE) THEN BEGIN
+                         ReservationEntry_GT.Printed := ReservationEntry_GT.Printed - PrintjobEntries_GT.Quantity;
+                         IF ReservationEntry_GT.Printed < 0 THEN
+                           ReservationEntry_GT.Printed := 0;
+                         ReservationEntry_GT.MODIFY;
+                       END;
+                     UNTIL PrintjobEntries_GT.NEXT=0;
+                   END;
+
+               PrintjobItem_GT.SETRANGE("Document No.","No.");
+               PrintjobItem_GT.DELETEALL(TRUE);
+
+               PrintjobEntries_GT.SETRANGE("Document No.","No.");
+               PrintjobEntries_GT.SETRANGE(Printed);
+               PrintjobEntries_GT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Druckauftrag;
+               ENU=Printjob];
+    LookupPageID=Page5079320;
+    DrillDownPageID=Page5079320;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  FashionSetup_GT.GET;
+                                                                  NoSeriesMgmt_GC.TestManual(FashionSetup_GT.Printjobs);
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;From Item           ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                FashItem@1000 : Record 27;
+                                                              BEGIN
+                                                                IF "From Item" <> '' THEN
+                                                                  IF ("To Item" = '') OR ("To Item" < "From Item") THEN
+                                                                    "To Item" := "From Item";
+
+                                                                IF "Label Type" = '' THEN BEGIN
+                                                                  FashItem.GET("From Item");
+                                                                  "Label Type" := FashItem."Label Type";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Von Artikel;
+                                                              ENU=From Item] }
+    { 3   ;   ;To Item             ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Bis Artikel;
+                                                              ENU=To Item] }
+    { 4   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Vorbereitet,Beendet;
+                                                                    ENU=Open,Prepared,Finished];
+                                                   OptionString=Open,Prepared,Finished }
+    { 5   ;   ;Printers            ;Code20        ;CaptionML=[DEU=Drucker;
+                                                              ENU=Printers] }
+    { 6   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=beterna CLI 15.08.19 #1334 Code10 > Code20;
+                                                   Editable=No }
+    { 7   ;   ;No. of Labels       ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Printjob Entry".Quantity WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl Etiketten;
+                                                              ENU=No. of Labels];
+                                                   DecimalPlaces=0:3;
+                                                   Editable=No }
+    { 8   ;   ;Yet To Print        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Printjob Entry".Quantity WHERE (Document No.=FIELD(No.),
+                                                                                                    Printed=CONST(0)));
+                                                   CaptionML=[DEU=Noch zu drucken;
+                                                              ENU=Yet To Print];
+                                                   DecimalPlaces=0:3;
+                                                   Editable=No }
+    { 9   ;   ;Only Store Place    ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Nur Lagerort;
+                                                              ENU=Only Store Place] }
+    { 11  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date];
+                                                   Editable=No }
+    { 12  ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Bestellung,Wareneingang,Warenausgang,Preisverwaltung,Auftrag";
+                                                                    ENU=" ,Purchase Order,Whs. Receipt,Whs. Shipment,Price Management,Sales Order"];
+                                                   OptionString=[ ,Purchase Order,Whs. Receipt,Whs. Shipment,Price Management,Sales Order] }
+    { 13  ;   ;Source Document No. ;Code20        ;TableRelation=IF (Document Type=CONST(Purchase Order)) "Purchase Header".No. WHERE (Document Type=CONST(Order))
+                                                                 ELSE IF (Document Type=CONST(Whs. Receipt)) "Warehouse Receipt Header"
+                                                                 ELSE IF (Document Type=CONST(Whs. Shipment)) "Warehouse Shipment Header"
+                                                                 ELSE IF (Document Type=CONST(Price Management)) "Price Management".No.;
+                                                   CaptionML=[DEU=Urspr.-Belegnr.;
+                                                              ENU=Source Document No.];
+                                                   Description=USC 06.11.13 Option Preisverwaltung ergänzt }
+    { 16  ;   ;User ID             ;Code50        ;CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID];
+                                                   Editable=No }
+    { 17  ;   ;Label Type          ;Code10        ;TableRelation="Label Type";
+                                                   CaptionML=[DEU=Etikettentyp;
+                                                              ENU=Label Type] }
+    { 20  ;   ;Print Copy          ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Wiederholungsdruck;
+                                                              ENU=Print Copy] }
+    { 21  ;   ;Ident Numbers Filter;Code10        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=IDNR-Filter;
+                                                              ENU=Ident Numbers Filter] }
+    { 22  ;   ;No. of Items        ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Printjob Item" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl Artikel;
+                                                              ENU=No. of Items];
+                                                   Editable=No }
+    { 23  ;   ;One Piece One Line  ;Boolean       ;CaptionML=[DEU=Ein Stück eine Zeile;
+                                                              ENU=One Piece One Line] }
+    { 101 ;   ;Confirm printjob    ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Bestätigen Druckauftrag;
+                                                              ENU=Confirm printjob] }
+    { 102 ;   ;Fashion Date        ;Date          ;CaptionML=[DEU=Fashion Datum;
+                                                              ENU=Fashion Date] }
+    { 200 ;   ;Sales Code          ;Code20        ;TableRelation=IF (Sales Type=CONST(Customer Price Group)) "Customer Price Group"
+                                                                 ELSE IF (Sales Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Sales Type=CONST(Campaign)) Campaign;
+                                                   CaptionML=[DEU=Verkaufscode;
+                                                              ENU=Sales Code] }
+    { 201 ;   ;Sales Type          ;Option        ;CaptionML=[DEU=Verkaufsart;
+                                                              ENU=Sales Type];
+                                                   OptionCaptionML=[DEU=Debitor,Debitorenpreisgruppe,Alle Debitoren,Kampagne;
+                                                                    ENU=Customer,Customer Price Group,All Customers,Campaign;
+                                                                    FRA=Client,Groupe tarifs client,Tous les clients,Campagne];
+                                                   OptionString=Customer,Customer Price Group,All Customers,Campaign }
+    { 202 ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 203 ;   ;Price Startdate     ;Date          ;CaptionML=[DEU=Preis Startdatum;
+                                                              ENU=Price Startdate] }
+    { 210 ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location Code];
+                                                   Description=USC 06.11.13;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Document Type,Source Document No.        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ItemLedgerEntry_GT@1004 : Record 32;
+      FashionSetup_GT@1005 : Record 5079200;
+      PrintjobEntries_GT@1003 : Record 5079322;
+      Text001_G@1007 : TextConst 'DEU=Druckauftrag löschen?;ENU=Delete Printjob?';
+      PrintjobItem_GT@1117300001 : Record 5079321;
+      Printjob_GT@1117300000 : Record 5079320;
+      ReservationEntry_GT@1013 : Record 337;
+      NoSeriesMgmt_GC@1011 : Codeunit 396;
+
+    PROCEDURE AssistEdit@5079200(OldPrintjob_PT@1000 : Record 5079320) : Boolean;
+    BEGIN
+      WITH Printjob_GT DO BEGIN
+        Printjob_GT := Rec;
+        FashionSetup_GT.GET;
+        FashionSetup_GT.TESTFIELD(Printjobs);
+        IF NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Printjobs,OldPrintjob_PT."No. Series",
+           "No. Series")
+        THEN BEGIN
+          FashionSetup_GT.GET;
+          FashionSetup_GT.TESTFIELD(Printjobs);
+          NoSeriesMgmt_GC.SetSeries("No.");
+          Rec := Printjob_GT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE ResetStatus@1140000(VAR PrintJobHeader_PT@1140000 : Record 5079320);
+    VAR
+      PrintjobEntry_LT@1119402000 : Record 5079322;
+    BEGIN
+      PrintJobHeader_PT.Status := PrintJobHeader_PT.Status::Open;
+      PrintJobHeader_PT.MODIFY;
+      PrintjobEntry_LT.SETRANGE("Document No.",PrintJobHeader_PT."No.");
+      PrintjobEntry_LT.MODIFYALL(Printed,0);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 05.02.14: TableData Item Ledger Entry=m,TableData Reservation Entry=m
+      BEDAV SF 19.02.16 Document typ um Auftrag erweitert
+      beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 6 No. Series
+    }
+    END.
+  }
+}
+

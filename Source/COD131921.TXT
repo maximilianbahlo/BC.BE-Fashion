@@ -1,0 +1,205 @@
+﻿OBJECT Codeunit 131921 Library - CAMT File Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@1000 : Codeunit 131000;
+      BlobKey@1010 : Integer;
+      NamespaceTxt@1017 : TextConst 'ENU=urn:iso:std:iso:20022:tech:xsd:camt.053.001.02';
+
+    [External]
+    PROCEDURE WriteCAMTHeader@79(VAR OutStream@1000 : OutStream);
+    BEGIN
+      WriteLine(OutStream,'<?xml version="1.0" encoding="UTF-8"?>');
+      WriteLine(OutStream,
+        '<Document xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="' + NamespaceTxt + '">');
+      WriteLine(OutStream,'  <BkToCstmrStmt>');
+      WriteLine(OutStream,'    <GrpHdr>');
+      WriteLine(OutStream,'      <MsgId>FP-STAT001</MsgId>');
+      WriteLine(OutStream,'    </GrpHdr>');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtHeader@1(VAR OutStream@1000 : OutStream;CurrTxt@1002 : Text;BankAccNo@1003 : Text);
+    BEGIN
+      WriteLine(OutStream,'    <Stmt>');
+      WriteLine(OutStream,'      <Id>FP-STAT001</Id>');
+      WriteLine(OutStream,'      <CreDtTm>2017-05-05T17:00:00+01:00</CreDtTm>');
+      WriteCAMTStmtHeaderBankAccIBAN(OutStream,BankAccNo);
+      WriteCAMTStmtHeaderBal(OutStream,'OPBD',CurrTxt,'500000','2010-10-15');
+      WriteCAMTStmtHeaderBal(OutStream,'CLBD',CurrTxt,'435678.50','2017-05-05');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtHeaderWithBankID@6(VAR OutStream@1000 : OutStream;StmtID@1007 : Text;CreDtTm@1008 : Text;CurrTxt@1002 : Text;BankAccID@1003 : Text;OPBDAmount@1001 : Text;OPBDDate@1005 : Text;CLBDAmount@1004 : Text;CLBDDate@1006 : Text);
+    BEGIN
+      WriteLine(OutStream,'    <Stmt>');
+      WriteLine(OutStream,'      <Id>' + StmtID + '</Id>');
+      WriteLine(OutStream,'      <CreDtTm>' + CreDtTm + '</CreDtTm>');
+      WriteCAMTStmtHeaderBankAccID(OutStream,BankAccID);
+      WriteCAMTStmtHeaderBal(OutStream,'OPBD',CurrTxt,OPBDAmount,OPBDDate);
+      WriteCAMTStmtHeaderBal(OutStream,'CLBD',CurrTxt,CLBDAmount,CLBDDate);
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtHeaderBal@10(VAR OutStream@1000 : OutStream;CdTxt@1001 : Text;CurrTxt@1002 : Text;AmountTxt@1003 : Text;DateTxt@1004 : Text);
+    BEGIN
+      WriteLine(OutStream,'      <Bal>');
+      WriteCAMTStmtHeaderBalCdOrPrtry(OutStream,CdTxt);
+      WriteLine(OutStream,'      <Amt Ccy="' + CurrTxt + '">' + AmountTxt + '</Amt>');
+      WriteCAMTStmtHeaderBalCdtDbtDt(OutStream,DateTxt);
+      WriteLine(OutStream,'      </Bal>');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtHeaderBalCdOrPrtry@7(VAR OutStream@1001 : OutStream;CdTxt@1000 : Text);
+    BEGIN
+      WriteLine(OutStream,'        <Tp>');
+      WriteLine(OutStream,'          <CdOrPrtry>');
+      WriteLine(OutStream,'            <Cd>' + CdTxt + '</Cd>');
+      WriteLine(OutStream,'          </CdOrPrtry>');
+      WriteLine(OutStream,'        </Tp>');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtHeaderBalCdtDbtDt@8(VAR OutStream@1000 : OutStream;DateTxt@1001 : Text);
+    BEGIN
+      WriteLine(OutStream,'      <CdtDbtInd>CRDT</CdtDbtInd>');
+      WriteLine(OutStream,'      <Dt>');
+      WriteLine(OutStream,'        <Dt>' + DateTxt + '</Dt>');
+      WriteLine(OutStream,'      </Dt>');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtHeaderBankAccIBAN@4(VAR OutStream@1001 : OutStream;IBAN@1000 : Text);
+    BEGIN
+      WriteLine(OutStream,'      <Acct>');
+      WriteLine(OutStream,'        <Id>');
+      WriteLine(OutStream,'          <IBAN>' + IBAN + '</IBAN>');
+      WriteLine(OutStream,'        </Id>');
+      WriteLine(OutStream,'      </Acct>');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtHeaderBankAccID@5(VAR OutStream@1001 : OutStream;BankID@1000 : Text);
+    BEGIN
+      WriteLine(OutStream,'      <Acct>');
+      WriteLine(OutStream,'        <Id>');
+      WriteLine(OutStream,'          <Othr>');
+      WriteLine(OutStream,'            <Id>' + BankID + '</Id>');
+      WriteLine(OutStream,'          </Othr>');
+      WriteLine(OutStream,'        </Id>');
+      WriteLine(OutStream,'      </Acct>');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtLine@72(VAR OutStream@1004 : OutStream;StmtDate@1000 : Date;StmtText@1001 : Text;StmtAmt@1002 : Decimal;StmtCurr@1003 : Text;StmtRelatedParty@1006 : Text);
+    BEGIN
+      WriteCAMTStmtLineWithInstdAmt(OutStream,StmtDate,StmtText,StmtAmt,StmtCurr,StmtRelatedParty,0,'');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtLineWithInstdAmt@3(VAR OutStream@1005 : OutStream;StmtDate@1004 : Date;StmtText@1003 : Text;StmtAmt@1002 : Decimal;StmtCurr@1001 : Text;StmtRelatedParty@1000 : Text;InstdAmt@1006 : Decimal;InstdAmtCurr@1007 : Text);
+    VAR
+      StmtAmtTxt@1008 : Text;
+    BEGIN
+      StmtAmtTxt := FORMAT(StmtAmt,0,9);
+      WriteLine(OutStream,'      <Ntry>');
+      WriteLine(OutStream,'        <Amt Ccy="' + StmtCurr + '">' + StmtAmtTxt + '</Amt>');
+      IF StmtAmt > 0 THEN
+        WriteLine(OutStream,'        <CdtDbtInd>DRDT</CdtDbtInd>')
+      ELSE
+        WriteLine(OutStream,'        <CdtDbtInd>CRDT</CdtDbtInd>');
+      WriteLine(OutStream,'        <Sts>BOOK2</Sts>');
+      WriteLine(OutStream,'        <BookgDt>');
+      WriteLine(OutStream,'          <DtTm>' + FORMAT(StmtDate,0,9) + 'T13:15:00+01:00</DtTm>');
+      WriteLine(OutStream,'        </BookgDt>');
+      WriteLine(OutStream,'        <ValDt>');
+      WriteLine(OutStream,'          <Dt>' + FORMAT(StmtDate,0,9) + '</Dt>');
+      WriteLine(OutStream,'        </ValDt>');
+      WriteLine(OutStream,'        <AcctSvcrRef>FP-CN_3321d3/0/2</AcctSvcrRef>');
+      WriteLine(OutStream,'        <NtryDtls>');
+      WriteLine(OutStream,'          <TxDtls>');
+      WriteLine(OutStream,'            <Refs>');
+      WriteLine(OutStream,'              <EndToEndId>' + LibraryUtility.GenerateGUID + '</EndToEndId>');
+      WriteLine(OutStream,'            </Refs>');
+      IF InstdAmt > 0 THEN BEGIN
+        WriteLine(OutStream,'            <AmtDtls>');
+        WriteLine(OutStream,'              <InstdAmt>');
+        WriteLine(OutStream,'                <Amt Ccy="' + InstdAmtCurr + '">' + FORMAT(InstdAmt) + '</Amt>');
+        WriteLine(OutStream,'              </InstdAmt>');
+        WriteLine(OutStream,'            </AmtDtls>');
+      END;
+      WriteLine(OutStream,'            <RmtInf>');
+      WriteLine(OutStream,'              <Ustrd>Payment of Invoice:' + StmtText + '</Ustrd>');
+      WriteLine(OutStream,'            </RmtInf>');
+      IF StmtRelatedParty <> '' THEN BEGIN
+        WriteLine(OutStream,'            <RltdPties>');
+        WriteLine(OutStream,'              <Dbtr>');
+        WriteLine(OutStream,'                <Nm>' + StmtRelatedParty + '</Nm>');
+        WriteLine(OutStream,'              </Dbtr>');
+        WriteLine(OutStream,'            </RltdPties>');
+      END;
+      WriteLine(OutStream,'          </TxDtls>');
+      WriteLine(OutStream,'        </NtryDtls>');
+      WriteLine(OutStream,'      </Ntry>');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTStmtFooter@2(VAR OutStream@1000 : OutStream);
+    BEGIN
+      WriteLine(OutStream,'    </Stmt>');
+    END;
+
+    [External]
+    PROCEDURE WriteCAMTFooter@80(VAR OutStream@1000 : OutStream);
+    BEGIN
+      WriteLine(OutStream,'  </BkToCstmrStmt>');
+      WriteLine(OutStream,'</Document>');
+    END;
+
+    [External]
+    PROCEDURE SetupSourceMock@41(DataExchDefCode@1001 : Code[20];VAR TempBlob@1000 : Record 99008535);
+    VAR
+      DataExchDef@1002 : Record 1222;
+      DataExchLineDef@1003 : Record 1227;
+    BEGIN
+      TempBlob.DELETEALL;
+      IF TempBlob.FINDLAST THEN
+        BlobKey += 1;
+      TempBlob."Primary Key" := BlobKey;
+      TempBlob.INSERT;
+
+      DataExchDef.GET(DataExchDefCode);
+      DataExchDef."Ext. Data Handling Codeunit" := CODEUNIT::"ERM PE Source test moq";
+      DataExchDef.MODIFY;
+
+      DataExchLineDef.SETRANGE("Data Exch. Def Code",DataExchDefCode);
+      DataExchLineDef.FINDFIRST;
+      DataExchLineDef.Namespace := COPYSTR(NamespaceTxt,1,MAXSTRLEN(DataExchLineDef.Namespace));
+      DataExchLineDef.MODIFY;
+    END;
+
+    LOCAL PROCEDURE WriteLine@73(OutStream@1000 : OutStream;Text@1001 : Text);
+    BEGIN
+      OutStream.WRITETEXT(Text);
+      OutStream.WRITETEXT;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

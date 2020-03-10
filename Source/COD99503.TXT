@@ -1,0 +1,172 @@
+﻿OBJECT Codeunit 99503 Random Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.07.11;
+    Time=14:20:10;
+    Version List=BenchMark1.00,JF nicht kompiliert;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      RandomProfileLine@1000 : Record 99504;
+      TempGL@1001 : TEMPORARY Record 99507;
+      GLCount@1002 : Integer;
+      TempItem@1003 : TEMPORARY Record 99507;
+      ItemCount@1004 : Integer;
+      TempCust@1005 : TEMPORARY Record 99507;
+      CustCount@1006 : Integer;
+      TempVend@1007 : TEMPORARY Record 99507;
+      VendCount@1008 : Integer;
+      LineSpacing@1009 : Integer;
+      NextLineNo@1010 : Integer;
+      NextEntryNo@1011 : Integer;
+
+    PROCEDURE GLGetNo@3() : Code[20];
+    BEGIN
+      IF TempGL.NEXT = 0 THEN
+        TempGL.FIND('-');
+      EXIT(TempGL."Random No.");
+    END;
+
+    PROCEDURE GLInitialize@6(RandomProfile2@1000 : Code[20];UserProfile2@1001 : Code[20]);
+    BEGIN
+      NextEntryNo := 0;
+      RandomProfileLine.RESET;
+      RandomProfileLine.SETRANGE(RandomProfileLine."Random Profile No.",RandomProfile2);
+      RandomProfileLine.SETRANGE(RandomProfileLine."User Profile No.",UserProfile2);
+      RandomProfileLine.SETRANGE(RandomProfileLine.Type,RandomProfileLine.Type::"G/L");
+      IF RandomProfileLine.FIND('-') THEN
+        REPEAT
+          GLCount := GLCount + 1;
+          NextEntryNo := NextEntryNo + 1;
+          TempGL."Entry No." := NextEntryNo;
+          TempGL."Random No." := RandomProfileLine."No.";
+          IF TempGL.INSERT THEN;
+        UNTIL RandomProfileLine.NEXT = 0;
+    END;
+
+    PROCEDURE ItemGetNo@1() : Code[20];
+    BEGIN
+      IF TempItem.NEXT = 0 THEN
+        TempItem.FIND('-');
+      EXIT(TempItem."Random No.");
+    END;
+
+    PROCEDURE ItemInitialize@2(RandomProfile2@1000 : Code[20];UserProfile2@1001 : Code[20]);
+    BEGIN
+      NextEntryNo := 0;
+      RandomProfileLine.RESET;
+      RandomProfileLine.SETRANGE(RandomProfileLine."Random Profile No.",RandomProfile2);
+      RandomProfileLine.SETRANGE(RandomProfileLine."User Profile No.",UserProfile2);
+      RandomProfileLine.SETRANGE(RandomProfileLine.Type,RandomProfileLine.Type::Item);
+      IF RandomProfileLine.FIND('-') THEN
+        REPEAT
+          ItemCount := ItemCount + 1;
+          NextEntryNo := NextEntryNo + 1;
+          TempItem."Entry No." := NextEntryNo;
+          TempItem."Random No."  := RandomProfileLine."No.";
+          IF TempItem.INSERT THEN;
+        UNTIL RandomProfileLine.NEXT = 0;
+    END;
+
+    PROCEDURE CustGetNo@5() : Code[20];
+    BEGIN
+      IF TempCust.NEXT = 0 THEN
+        TempCust.FIND('-');
+      EXIT(TempCust."Random No.")
+    END;
+
+    PROCEDURE CustInitialize@4(RandomProfile2@1000 : Code[20];UserProfile2@1001 : Code[20]);
+    VAR
+      Cust@1002 : Record 18;
+    BEGIN
+      NextEntryNo := 0;
+      RandomProfileLine.RESET;
+      RandomProfileLine.SETRANGE(RandomProfileLine."Random Profile No.",RandomProfile2);
+      RandomProfileLine.SETRANGE(RandomProfileLine."User Profile No.",UserProfile2);
+      RandomProfileLine.SETRANGE(RandomProfileLine.Type,RandomProfileLine.Type::Customer);
+      IF RandomProfileLine.FIND('-') THEN
+        REPEAT
+          CustCount := CustCount + 1;
+          NextEntryNo := NextEntryNo + 1;
+          TempCust."Entry No." := NextEntryNo;
+          TempCust."Random No." := RandomProfileLine."No.";
+          IF TempCust.INSERT THEN;
+        UNTIL RandomProfileLine.NEXT = 0;
+    END;
+
+    PROCEDURE VendGetNo@7() : Code[20];
+    BEGIN
+      IF TempVend.NEXT = 0 THEN
+        TempVend.FIND('-');
+      EXIT(TempVend."Random No.");
+    END;
+
+    PROCEDURE VendInitialize@8(RandomProfile2@1000 : Code[20];UserProfile2@1001 : Code[20]);
+    VAR
+      Vend@1002 : Record 23;
+    BEGIN
+      NextEntryNo := 0;
+      RandomProfileLine.RESET;
+      RandomProfileLine.SETRANGE(RandomProfileLine."Random Profile No.",RandomProfile2);
+      RandomProfileLine.SETRANGE(RandomProfileLine."User Profile No.",UserProfile2);
+      RandomProfileLine.SETRANGE(RandomProfileLine.Type,RandomProfileLine.Type::Vendor);
+      IF RandomProfileLine.FIND('-') THEN
+        REPEAT
+          VendCount := VendCount + 1;
+          NextEntryNo := NextEntryNo + 1;
+          TempVend."Entry No." := NextEntryNo;
+          TempVend."Random No." := RandomProfileLine."No.";
+          IF TempVend.INSERT THEN;
+        UNTIL RandomProfileLine.NEXT = 0;
+    END;
+
+    PROCEDURE GetNextLineNo@14(VAR NextLineNo@1000 : Integer);
+    BEGIN
+      LineSpacing := 10000;
+      NextLineNo := NextLineNo + LineSpacing;
+    END;
+
+    PROCEDURE "*************************"@1117300001();
+    BEGIN
+    END;
+
+    PROCEDURE GetItemVariant@1117300000(ItemNo_Par@1117300000 : Code[20]) VariantenCode : Code[10];
+    VAR
+      ItemVariant_LT@1117300003 : Record 5401;
+      i_LV@1117300002 : Integer;
+      Random_L@1117300001 : Integer;
+      AnzVarianten@1117300004 : Integer;
+    BEGIN
+      //BEDAV TK 021006
+      //Immer die erste Variante 29.07.11
+      //ItemVariant_LT.SETRANGE("Item No.",ItemNo_Par);
+      //IF ItemVariant_LT.FINDFIRST THEN BEGIN
+      //  AnzVarianten := ItemVariant_LT.COUNT;
+      //  Random_L := RANDOM(AnzVarianten);
+      //  IF Random_L > 1 THEN
+      //    FOR i_LV := 2 TO Random_L - 1 DO BEGIN
+      //      ItemVariant_LT.NEXT
+      //    END;
+      //  EXIT(ItemVariant_LT.Code);
+      //END;
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETRANGE("Item No.",ItemNo_Par);
+      ItemVariant_LT.FINDFIRST;
+      EXIT(ItemVariant_LT.Code);
+
+      //Ende
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

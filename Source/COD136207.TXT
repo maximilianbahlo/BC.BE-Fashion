@@ -1,0 +1,592 @@
+﻿OBJECT Codeunit 136207 Marketing Batch Jobs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Marketing]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@1003 : Codeunit 131000;
+      LibraryMarketing@1002 : Codeunit 131900;
+      LibrarySales@1008 : Codeunit 130509;
+      LibrarySetupStorage@1010 : Codeunit 131009;
+      Assert@1001 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryJobQueue@1009 : Codeunit 132458;
+      LibraryService@1011 : Codeunit 131902;
+      IsInitialized@1000 : Boolean;
+      ExistError@1004 : TextConst 'ENU=%1 for %2 must not exist.';
+      Description@1005 : TextConst 'ENU=Follow-up on segment %1';
+      DescriptionForPage@1006 : Text[50];
+      SearchResultError@1007 : TextConst 'ENU=%1 must be empty.';
+
+    LOCAL PROCEDURE Initialize@4();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Marketing Batch Jobs");
+      // Clearing global variable.
+      DescriptionForPage := '';
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Marketing Batch Jobs");
+
+      BINDSUBSCRIPTION(LibraryJobQueue);
+      LibrarySales.SetCreditWarningsToNoWarnings;
+
+      LibrarySetupStorage.Save(DATABASE::"Marketing Setup");
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Marketing Batch Jobs");
+    END;
+
+    [Test]
+    PROCEDURE LogSegmentWithCampaignEntry@1();
+    VAR
+      SegmentHeader@1000 : Record 5076;
+      Campaign@1001 : Record 5071;
+      CampaignEntry@1005 : Record 5072;
+      InteractionTemplate@1002 : Record 5064;
+      LoggedSegment@1007 : Record 5075;
+      SegmentHeader2@1003 : Record 5076;
+    BEGIN
+      // Covers document number 129051,129055, CU7030 - refer to TFS ID 161415, 167035.
+      // Test Logged segment, Follow Up Segment and Campaign Entries.
+
+      // 1. Setup: Create Campaign, Interaction Template, Segment Header and Segment Line with Contact No.
+      Initialize;
+      LibraryMarketing.CreateCampaign(Campaign);
+      LibraryMarketing.CreateInteractionTemplate(InteractionTemplate);
+      CreateSegment(SegmentHeader,Campaign."No.",InteractionTemplate.Code);
+
+      // 2. Exercise: Run Log Segment Batch Job for Created Segment.
+      RunLogSegment(SegmentHeader."No.",TRUE);
+
+      // 3. Verify: Verify Campaign Entry, Logged Segment, Follow Up Segment created.
+      CampaignEntry.SETRANGE("Campaign No.",SegmentHeader."Campaign No.");
+      CampaignEntry.FINDFIRST;
+      CampaignEntry.TESTFIELD("Segment No.",SegmentHeader."No.");
+
+      LoggedSegment.SETRANGE("Segment No.",SegmentHeader."No.");
+      LoggedSegment.FINDFIRST;
+      LoggedSegment.CALCFIELDS("No. of Campaign Entries");
+      LoggedSegment.TESTFIELD("No. of Campaign Entries",1);
+
+      SegmentHeader2.SETRANGE("Campaign No.",Campaign."No.");
+      SegmentHeader2.FINDFIRST;
+      SegmentHeader2.TESTFIELD(Description,STRSUBSTNO(Description,SegmentHeader."No."));
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmMessageHandler)]
+    PROCEDURE CanceledCampaignEntry@18();
+    VAR
+      SegmentHeader@1000 : Record 5076;
+      CampaignEntry@1005 : Record 5072;
+      Campaign@1002 : Record 5071;
+      InteractionTemplate@1001 : Record 5064;
+      InteractionLogEntry@1003 : Record 5065;
+    BEGIN
+      // Covers document number 129055 - refer to TFS ID 161415.
+      // Test Campaign Entries successfully Canceled.
+
+      // 1. Setup: Create Campaign, Interaction Template, Segment Header and Segment Line with Contact No.
+      Initialize;
+      LibraryMarketing.CreateCampaign(Campaign);
+      LibraryMarketing.CreateInteractionTemplate(InteractionTemplate);
+      CreateSegment(SegmentHeader,Campaign."No.",InteractionTemplate.Code);
+
+      // 2. Exercise: Run Log Segment Batch Job for Created Segment and Canceled the Created Logged Segment.
+      RunLogSegment(SegmentHeader."No.",FALSE);
+      CancelCampaignEntry(SegmentHeader."Campaign No.");
+
+      // 3. Verify: Verify Campaign Entry and Interaction Log Entry successfully Canceled.
+      CampaignEntry.SETRANGE("Campaign No.",SegmentHeader."Campaign No.");
+      CampaignEntry.FINDFIRST;
+      CampaignEntry.TESTFIELD("Segment No.",SegmentHeader."No.");
+      CampaignEntry.TESTFIELD(Canceled,TRUE);
+
+      InteractionLogEntry.SETRANGE("Segment No.",SegmentHeader."No.");
+      InteractionLogEntry.FINDFIRST;
+      InteractionLogEntry.TESTFIELD(Canceled,TRUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmMessageHandler,MessageHandler)]
+    PROCEDURE DeleteCampaignEntry@2();
+    VAR
+      SegmentHeader@1000 : Record 5076;
+      CampaignEntry@1005 : Record 5072;
+      Campaign@1002 : Record 5071;
+      InteractionTemplate@1001 : Record 5064;
+      InteractionLogEntry@1004 : Record 5065;
+      DeleteCampaignEntries@1007 : Report 5189;
+    BEGIN
+      // Covers document number 129055 - refer to TFS ID 161415.
+      // Test Campaign Entries successfully Deleted.
+
+      // 1. Setup: Create Campaign, Interaction Template, Segment Header, Segment Line with Contact No., Run Log Segment Batch Job
+      // for Created Segment and Canceled the Created Logged Segment.
+      Initialize;
+      LibraryMarketing.CreateCampaign(Campaign);
+      LibraryMarketing.CreateInteractionTemplate(InteractionTemplate);
+
+      CreateSegment(SegmentHeader,Campaign."No.",InteractionTemplate.Code);
+      RunLogSegment(SegmentHeader."No.",FALSE);
+      CancelCampaignEntry(SegmentHeader."Campaign No.");
+
+      // 2. Exercise: Run Delete Campaign Entries Batch Job.
+      CampaignEntry.SETRANGE("Campaign No.",SegmentHeader."Campaign No.");
+      DeleteCampaignEntries.SETTABLEVIEW(CampaignEntry);
+      DeleteCampaignEntries.USEREQUESTPAGE(FALSE);
+      DeleteCampaignEntries.RUNMODAL;
+
+      // 3. Verify: Verify Campaign Entries and Interaction Log Entry are successfully Deleted.
+      Assert.IsFalse(CampaignEntry.FINDFIRST,STRSUBSTNO(ExistError,CampaignEntry.TABLECAPTION,SegmentHeader."Campaign No."));
+
+      InteractionLogEntry.SETRANGE("Campaign No.",SegmentHeader."Campaign No.");
+      Assert.IsFalse(
+        InteractionLogEntry.FINDFIRST,STRSUBSTNO(ExistError,InteractionLogEntry.TABLECAPTION,InteractionLogEntry."Campaign No."));
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmMessageHandler,MessageHandler)]
+    PROCEDURE DeleteLogSegment@3();
+    VAR
+      SegmentHeader@1000 : Record 5076;
+      LoggedSegment@1005 : Record 5075;
+      Campaign@1002 : Record 5071;
+      InteractionTemplate@1001 : Record 5064;
+      DeleteLoggedSegments@1006 : Report 5191;
+    BEGIN
+      // Covers document number 129057 - refer to TFS ID 161415.
+      // Test Logged segment successfully deleted.
+
+      // 1. Setup: Create Interaction Template Code, Segment Header, Segment Line with Contact, Run Logged Segment Batch Job for Created
+      // Segment and Canceled the Created Logged Segment.
+      Initialize;
+      LibraryMarketing.CreateCampaign(Campaign);
+      LibraryMarketing.CreateInteractionTemplate(InteractionTemplate);
+      CreateSegment(SegmentHeader,Campaign."No.",InteractionTemplate.Code);
+      RunLogSegment(SegmentHeader."No.",FALSE);
+      LoggedSegment.SETRANGE("Segment No.",SegmentHeader."No.");
+      LoggedSegment.FINDFIRST;
+      LoggedSegment.ToggleCanceledCheckmark;
+
+      // 2. Exercise: Run Delete Logged Segments Batch Report.
+      DeleteLoggedSegments.SETTABLEVIEW(LoggedSegment);
+      DeleteLoggedSegments.USEREQUESTPAGE(FALSE);
+      DeleteLoggedSegments.RUNMODAL;
+
+      // 3. Verify: Verify Logged Segment deleted.
+      Assert.IsFalse(LoggedSegment.FINDFIRST,STRSUBSTNO(ExistError,LoggedSegment.TABLECAPTION,SegmentHeader."No."));
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalFormHandlerOpportunity,ModalFormCloseOpportunity,MessageHandler)]
+    PROCEDURE CloseOpportunity@10();
+    VAR
+      Opportunity@1001 : Record 5092;
+      OpportunityEntry@1000 : Record 5093;
+      DefaultSalesCycleCode@1005 : Code[10];
+      ContactNo@1006 : Code[20];
+    BEGIN
+      // Covers document number 129048 - refer to TFS ID 161415.
+      // Test Opportunity successfully closed.
+
+      // 1. Setup: Update Sale Cycle Code on Marketing Setup, Create Contact and Create opportunity for Contact.
+      CreateOpportunityWithContact(DefaultSalesCycleCode,ContactNo);
+
+      // 2. Exercise: Close the Created Opportunity.
+      Opportunity.SETRANGE("Contact No.",ContactNo);
+      Opportunity.FINDFIRST;
+      Opportunity.CloseOpportunity;
+
+      // 3. Verify: Verify Opportunity successfully closed and Opportunity Entry created.
+      Opportunity.FINDFIRST;
+      Opportunity.TESTFIELD(Closed,TRUE);
+      Opportunity.TESTFIELD("Date Closed",WORKDATE);
+
+      OpportunityEntry.SETRANGE("Opportunity No.",Opportunity."No.");
+      OpportunityEntry.FINDFIRST;
+      OpportunityEntry.TESTFIELD("Contact No.",ContactNo);
+      OpportunityEntry.TESTFIELD("Date Closed",WORKDATE);
+
+      // 4. Teardown: Rollback Default Sale Cycle Code on Marketing Setup.
+      UpdateDefaultSalesCycleCode(DefaultSalesCycleCode);
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalFormHandlerOpportunity,ModalFormCloseOpportunity,MessageHandler)]
+    PROCEDURE DeleteOpportunity@6();
+    VAR
+      Opportunity@1001 : Record 5092;
+      OpportunityEntry@1000 : Record 5093;
+      DeleteOpportunities@1006 : Report 5182;
+      DefaultSalesCycleCode@1005 : Code[10];
+      ContactNo@1007 : Code[20];
+    BEGIN
+      // Covers document number 129048 - refer to TFS ID 161415.
+      // Test Opportunity successfully deleted.
+
+      // 1. Setup: Update Sale Cycle Code on Marketing Setup, Create Contact, Create opportunity for Contact and Close the Created
+      // Opportunity.
+      CreateOpportunityWithContact(DefaultSalesCycleCode,ContactNo);
+      Opportunity.SETRANGE("Contact No.",ContactNo);
+      Opportunity.FINDFIRST;
+      Opportunity.CloseOpportunity;
+
+      // 2. Exercise: Run Delete Opportunity Batch Job.
+      DeleteOpportunities.SETTABLEVIEW(Opportunity);
+      DeleteOpportunities.USEREQUESTPAGE(FALSE);
+      DeleteOpportunities.RUNMODAL;
+
+      // 3. Verify: Verify Opportunity and Opportunity Entry are deleted.
+      Assert.IsFalse(Opportunity.FINDFIRST,STRSUBSTNO(ExistError,Opportunity.TABLECAPTION,ContactNo));
+
+      OpportunityEntry.SETRANGE("Opportunity No.",Opportunity."No.");
+      Assert.IsFalse(OpportunityEntry.FINDFIRST,STRSUBSTNO(ExistError,OpportunityEntry.TABLECAPTION,Opportunity."No."));
+
+      // 4. Teardown: Rollback Default Sale Cycle Code on Marketing Setup.
+      UpdateDefaultSalesCycleCode(DefaultSalesCycleCode);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE ServiceEMailQueue@7();
+    VAR
+      Customer@1002 : Record 18;
+      ServiceHeader@1000 : Record 5900;
+      ServiceEmailQueue@1003 : Record 5935;
+    BEGIN
+      // Covers document number 129098 - refer to TFS ID 161415.
+      // [SCENARIO 275807] Processing Service Email Queue with Job Queue.
+      Initialize;
+
+      // [GIVEN] Customer with Service Order with Email.
+      LibrarySales.CreateCustomer(Customer);
+      Customer."E-Mail" := LibraryUtility.GenerateGUID + '@microsoft.com';
+      Customer.MODIFY(TRUE);
+      LibraryService.CreateServiceHeader(ServiceHeader,ServiceHeader."Document Type"::Order,Customer."No.");
+
+      // [WHEN] Service Order Status changed to Finished.
+      ServiceHeader.VALIDATE("Notify Customer",ServiceHeader."Notify Customer"::"By Email");
+      ServiceHeader.VALIDATE(Status,ServiceHeader.Status::Finished);
+      ServiceHeader.MODIFY(TRUE);
+
+      // [THEN] Service Email Queue created.
+      ServiceEmailQueue.SETRANGE("Document Type",ServiceEmailQueue."Document Type"::"Service Order");
+      ServiceEmailQueue.SETRANGE("Document No.",ServiceHeader."No.");
+      ServiceEmailQueue.FINDFIRST;
+      ServiceEmailQueue.TESTFIELD("To Address",Customer."E-Mail");
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE DeleteServiceEmailQueue@8();
+    VAR
+      Customer@1002 : Record 18;
+      ServiceHeader@1000 : Record 5900;
+      ServiceEmailQueue@1003 : Record 5935;
+      DeleteServiceEmailQueue@1004 : Report 6006;
+      LibraryService@1001 : Codeunit 131902;
+    BEGIN
+      // Covers document number 129098 - refer to TFS ID 161415.
+      // Test Service E-Mail Queue successfully deleted.
+
+      // 1. Setup: Create Service Header, Update Notify Customer to By E-Mail and Status to Finished on Service Header.
+      Initialize;
+      LibrarySales.CreateCustomer(Customer);
+      LibraryService.CreateServiceHeader(ServiceHeader,ServiceHeader."Document Type"::Order,Customer."No.");
+      ServiceHeader.VALIDATE("Notify Customer",ServiceHeader."Notify Customer"::"By Email");
+      ServiceHeader.VALIDATE(Status,ServiceHeader.Status::Finished);
+      ServiceHeader.MODIFY(TRUE);
+
+      // 2. Exercise: Run Delete Service E-Mail Queue Batch Job.
+      ServiceEmailQueue.SETRANGE("Document Type",ServiceEmailQueue."Document Type"::"Service Order");
+      ServiceEmailQueue.SETRANGE("Document No.",ServiceHeader."No.");
+      DeleteServiceEmailQueue.SETTABLEVIEW(ServiceEmailQueue);
+      DeleteServiceEmailQueue.USEREQUESTPAGE(FALSE);
+      DeleteServiceEmailQueue.RUNMODAL;
+
+      // 3. Verify: Verify Service E-Mail Queue deleted.
+      Assert.IsFalse(ServiceEmailQueue.FINDFIRST,STRSUBSTNO(ExistError,ServiceEmailQueue.TABLECAPTION,ServiceHeader."No."));
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalFormHandlerTask)]
+    PROCEDURE CanceledTeamTask@11();
+    VAR
+      Team@1000 : Record 5083;
+      Task@1005 : Record 5080;
+      TempTask@1004 : TEMPORARY Record 5080;
+    BEGIN
+      // Covers document number 129054 - refer to TFS ID 161415.
+      // Test To do successfully canceled with Type Team.
+
+      // 1. Setup: Create Team.
+      Initialize;
+      LibraryMarketing.CreateTeam(Team);
+      DescriptionForPage := Team.Code;  // Assigning value to Global Variable.
+
+      // 2. Exercise: Create To-Do for Team and Canceled the Created To-Do.
+      Task.SETRANGE("Team Code",Team.Code);
+      TempTask.CreateTaskFromTask(Task);
+
+      Task.FINDFIRST;
+      Task.VALIDATE(Canceled,TRUE);
+      Task.MODIFY(TRUE);
+
+      // 3. Verify: Verify To-Do Canceled.
+      Task.FINDFIRST;
+      Task.TESTFIELD(Canceled,TRUE);
+      Task.TESTFIELD(Status,Task.Status::Completed);
+      Task.TESTFIELD("Date Closed",TODAY);
+    END;
+
+    [Test]
+    [HandlerFunctions(ModalFormHandlerTask)]
+    PROCEDURE DeleteTask@12();
+    VAR
+      Team@1000 : Record 5083;
+      Task@1005 : Record 5080;
+      TempTask@1004 : TEMPORARY Record 5080;
+      DeleteTasks@1002 : Report 5188;
+    BEGIN
+      // Covers document number 129054 - refer to TFS ID 161415.
+      // Test To do successfully deleted.
+
+      // 1. Setup: Create Team, Create To-Do for Team and Canceled the Created To-Do.
+      Initialize;
+      LibraryMarketing.CreateTeam(Team);
+      DescriptionForPage := Team.Code;  // Assigning value to Global Variable.
+      Task.SETRANGE("Team Code",Team.Code);
+      TempTask.CreateTaskFromTask(Task);
+      Task.FINDFIRST;
+      Task.VALIDATE(Canceled,TRUE);
+      Task.MODIFY(TRUE);
+
+      // 2. Exercise: Run Delete To-Dos Batch Job.
+      DeleteTasks.SETTABLEVIEW(Task);
+      DeleteTasks.USEREQUESTPAGE(FALSE);
+      DeleteTasks.RUNMODAL;
+
+      // 3. Verify: Verify To-Do deleted.
+      Assert.IsFalse(Task.FINDFIRST,STRSUBSTNO(ExistError,Task.TABLECAPTION,Team.Code));
+    END;
+
+    [Test]
+    PROCEDURE DeleteDuplicateContactSearchStringData@30();
+    VAR
+      ContDuplicateSearchString@1000 : Record 5086;
+      MarketingSetup@1001 : Record 5079;
+    BEGIN
+      // Check that no data exists in Contact Duplicate Search String Table after deleting the data from it.
+
+      // 1. Setup: Update Marketing Setup.
+      Initialize;
+      MarketingSetup.GET;
+      UpdateMarketingSetup(FALSE,FALSE);
+
+      // 2. Exercise: Delete all the data from Contact Duplicate Search String Table.
+      ContDuplicateSearchString.DELETEALL;
+
+      // 3. Verify: Verify that no data exists in the table.
+      Assert.IsTrue(ContDuplicateSearchString.ISEMPTY,STRSUBSTNO(SearchResultError,ContDuplicateSearchString.TABLECAPTION));
+    END;
+
+    [Test]
+    [HandlerFunctions(GenerateDuplSearchStringRequestPageHandler)]
+    PROCEDURE GenerateDuplicateConactSearchString@51();
+    VAR
+      ContDuplicateSearchString@1000 : Record 5086;
+      MarketingSetup@1001 : Record 5079;
+    BEGIN
+      // Check that data generated automatically in Contact Duplicate Search String Table after running Generate Duplicate Search String Batch Job.
+
+      // 1. Setup: Update Marketing Setup and delete all the data from Contact Duplicate Search String Table.
+      Initialize;
+      MarketingSetup.GET;
+      UpdateMarketingSetup(FALSE,FALSE);
+      ContDuplicateSearchString.DELETEALL;
+
+      // 2. Exercise.
+      RunGenerateDuplSearchStringReport;
+
+      // 3. Verify: Verify that data exists in Contact Duplicate Search String Table.
+      Assert.IsFalse(
+        ContDuplicateSearchString.ISEMPTY,
+        STRSUBSTNO(ExistError,ContDuplicateSearchString.FIELDCAPTION("Contact Company No."),ContDuplicateSearchString.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE CancelCampaignEntry@14(CampaignNo@1000 : Code[20]);
+    VAR
+      CampaignEntry@1001 : Record 5072;
+    BEGIN
+      CampaignEntry.SETRANGE("Campaign No.",CampaignNo);
+      CampaignEntry.FINDFIRST;
+      CampaignEntry.ToggleCanceledCheckmark;
+    END;
+
+    LOCAL PROCEDURE CreateOpportunityWithContact@25(VAR DefaultSalesCycleCode@1000 : Code[10];VAR ContactNo@1001 : Code[20]);
+    VAR
+      Contact@1007 : Record 5050;
+      Opportunity@1006 : Record 5092;
+      TempOpportunity@1005 : TEMPORARY Record 5092;
+      SalesCycle@1004 : Record 5090;
+    BEGIN
+      // Update Sale Cycle Code on Marketing Setup, Create Contact and Create opportunity for Contact.
+      Initialize;
+      DescriptionForPage := LibraryUtility.GenerateGUID;  // Assigning value to Global Variable.
+      SalesCycle.FINDFIRST;
+      DefaultSalesCycleCode := UpdateDefaultSalesCycleCode(SalesCycle.Code);
+      LibraryMarketing.CreateCompanyContact(Contact);
+      COMMIT;
+
+      Opportunity.SETRANGE("Contact No.",Contact."No.");
+      TempOpportunity.CreateOppFromOpp(Opportunity);
+
+      ContactNo := Contact."No.";
+    END;
+
+    LOCAL PROCEDURE CreateSegment@32(VAR SegmentHeader@1007 : Record 5076;CampaignNo@1000 : Code[20];InteractionTemplateCode@1001 : Code[10]);
+    VAR
+      SegmentLine@1006 : Record 5077;
+      Contact@1005 : Record 5050;
+    BEGIN
+      // Create Campaign, Interaction Template, Segment Header and Segment Line with Contact No.
+      LibraryMarketing.CreateSegmentHeader(SegmentHeader);
+      SegmentHeader.VALIDATE("Interaction Template Code",InteractionTemplateCode);
+      SegmentHeader.VALIDATE("Campaign No.",CampaignNo);
+      SegmentHeader.MODIFY(TRUE);
+
+      LibraryMarketing.CreateSegmentLine(SegmentLine,SegmentHeader."No.");
+      Contact.SETFILTER("Salesperson Code",'<>''''');
+      Contact.FINDFIRST;
+      SegmentLine.VALIDATE("Contact No.",Contact."No.");
+      SegmentLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE RunGenerateDuplSearchStringReport@43();
+    VAR
+      GenerateDuplSearchString@1000 : Report 5187;
+    BEGIN
+      COMMIT;  // Required to run test case successfully.
+      CLEAR(GenerateDuplSearchString);
+      GenerateDuplSearchString.RUN;
+    END;
+
+    LOCAL PROCEDURE RunLogSegment@15(SegmentNo@1000 : Code[20];FollowUp@1002 : Boolean);
+    VAR
+      LogSegment@1001 : Report 5185;
+    BEGIN
+      LogSegment.SetSegmentNo(SegmentNo);
+      LogSegment.InitializeRequest(FALSE,FollowUp);
+      LogSegment.USEREQUESTPAGE(FALSE);
+      LogSegment.RUNMODAL;
+    END;
+
+    LOCAL PROCEDURE UpdateMarketingSetup@19(MaintainDuplSearchStrings@1002 : Boolean;AutosearchForDuplicates@1001 : Boolean);
+    VAR
+      MarketingSetup@1000 : Record 5079;
+    BEGIN
+      MarketingSetup.GET;
+      MarketingSetup.VALIDATE("Maintain Dupl. Search Strings",MaintainDuplSearchStrings);
+      MarketingSetup.VALIDATE("Autosearch for Duplicates",AutosearchForDuplicates);
+      MarketingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateDefaultSalesCycleCode@13(DefaultSalesCycleCode@1000 : Code[10]) SalesCycleCode : Code[10];
+    VAR
+      MarketingSetup@1001 : Record 5079;
+    BEGIN
+      MarketingSetup.GET;
+      SalesCycleCode := MarketingSetup."Default Sales Cycle Code";
+      MarketingSetup.VALIDATE("Default Sales Cycle Code",DefaultSalesCycleCode);
+      MarketingSetup.MODIFY(TRUE);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmMessageHandler@121(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@24(Question@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalFormCloseOpportunity@5(VAR CloseOpportunity@1000 : Page 5128;VAR Response@1001 : Action);
+    VAR
+      TempOpportunityEntry@1003 : TEMPORARY Record 5093;
+      CloseOpportunityCode@1004 : Record 5094;
+    BEGIN
+      TempOpportunityEntry.INIT;
+      CloseOpportunity.GETRECORD(TempOpportunityEntry);
+      TempOpportunityEntry.INSERT;
+      TempOpportunityEntry.VALIDATE("Action Taken",TempOpportunityEntry."Action Taken"::Won);
+
+      CloseOpportunityCode.SETRANGE(Type,CloseOpportunityCode.Type::Won);
+      CloseOpportunityCode.FINDFIRST;
+
+      TempOpportunityEntry.VALIDATE("Close Opportunity Code",CloseOpportunityCode.Code);
+      TempOpportunityEntry.VALIDATE("Calcd. Current Value (LCY)",RANDOM(10));  // Use Randon because value is not important.
+      TempOpportunityEntry.CheckStatus;
+      TempOpportunityEntry.FinishWizard;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalFormHandlerTask@9(VAR CreateTask@1000 : Page 5097;VAR Response@1001 : Action);
+    VAR
+      TempTask@1002 : TEMPORARY Record 5080;
+    BEGIN
+      TempTask.INIT;
+      CreateTask.GETRECORD(TempTask);
+      TempTask.INSERT;
+      TempTask.VALIDATE(Type,TempTask.Type::" ");
+      TempTask.VALIDATE(Description,DescriptionForPage);
+      TempTask.VALIDATE(Date,WORKDATE);
+
+      TempTask.CheckStatus;
+      TempTask.FinishWizard(FALSE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ModalFormHandlerOpportunity@22(VAR CreateOpportunity@1000 : Page 5126;VAR Response@1001 : Action);
+    VAR
+      TempOpportunity@1002 : TEMPORARY Record 5092;
+    BEGIN
+      TempOpportunity.INIT;
+      CreateOpportunity.GETRECORD(TempOpportunity);
+      TempOpportunity.INSERT;  // For inserting in Temporary Table.
+      TempOpportunity.VALIDATE(Description,DescriptionForPage);
+
+      TempOpportunity.CheckStatus;
+      TempOpportunity.FinishWizard;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE GenerateDuplSearchStringRequestPageHandler@39(VAR GenerateDuplSearchString@1000 : TestRequestPage 5187);
+    BEGIN
+      GenerateDuplSearchString.OK.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

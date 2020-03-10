@@ -1,0 +1,48 @@
+﻿OBJECT Codeunit 5407765 C_92_PurchPostPrint_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.19;
+    Time=09:28:21;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,92,OnBeforeConfirmPost)]
+    LOCAL PROCEDURE OnBeforeConfirmPost@5079200(VAR PurchaseHeader@5079200 : Record 38;VAR HideDialog@5079201 : Boolean;VAR IsHandled@5079202 : Boolean);
+    VAR
+      PurchPostPrintFunctions_LC@5079203 : Codeunit 5079449;
+    BEGIN
+      // beterna CLI 13.05.19
+      PurchPostPrintFunctions_LC.PurchPostPrint_FN(PurchaseHeader,HideDialog,IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,92,OnBeforeGetReport)]
+    LOCAL PROCEDURE OnBeforeGetReport@5079205(VAR PurchaseHeader@5079200 : Record 38;VAR IsHandled@5079201 : Boolean);
+    VAR
+      PurchPostPrintFunctions_LC@5079202 : Codeunit 5079449;
+    BEGIN
+      // beterna CLI 13.05.19
+      PurchPostPrintFunctions_LC.GetReport_FN(PurchaseHeader,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 11.04.19 Objekt angelegt
+      beterna CLI 10.05.19 Subscriber angelegt
+      beterna CLI 13.05.19 - Funktionsaufruf in Fkt. OnBeforeConfirmPost
+                           - Fkt. OnBeforeGetReport eingefügt
+                           - Fkt. "OnBeforePrintCrMemo_FN", "OnBeforePrintInvoice_FN", "OnBeforePrintReceive_FN", "OnBeforePrintShip_FN" gelöscht
+      beterna CLI 14.05.19 keine Änderung
+    }
+    END.
+  }
+}
+

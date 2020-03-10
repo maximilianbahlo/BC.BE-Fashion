@@ -1,0 +1,1402 @@
+﻿OBJECT Codeunit 134090 ERM Pmt Disc And VAT Cust/Vend
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Payment Discount] [General Ledger] [VAT]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1007 : Codeunit 130000;
+      LibraryJournals@1010 : Codeunit 131306;
+      LibraryERM@1000 : Codeunit 131300;
+      LibraryInventory@1004 : Codeunit 132201;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryPurchase@1005 : Codeunit 130512;
+      LibraryPmtDiscSetup@1008 : Codeunit 131303;
+      LibrarySetupStorage@1009 : Codeunit 131009;
+      LibraryRandom@1006 : Codeunit 130440;
+      isInitialized@1002 : Boolean;
+      AmountError@1003 : TextConst 'ENU=%1 should be %2 in %3.';
+
+    [Test]
+    PROCEDURE SalesInvoiceWithVAT@11();
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      // Check GL and VAT Entries for Posted Sales Invoice with Item and GL Account Sales Lines.
+      Initialize;
+      SalesDocumentWithVAT(SalesHeader."Document Type"::Invoice,-1);  // Passing -1 to make Verification Amounts Negative.
+    END;
+
+    [Test]
+    PROCEDURE SalesCreditMemoWithVAT@10();
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      // Check GL and VAT Entries for Posted Sales Credit Memo with Item and GL Account Sales Lines.
+      Initialize;
+      SalesDocumentWithVAT(SalesHeader."Document Type"::"Credit Memo",1);  // Passing 1 to make Verification Amounts Positive.
+    END;
+
+    LOCAL PROCEDURE SalesDocumentWithVAT@15(DocumentType@1004 : Option;SignFactor@1005 : Integer);
+    VAR
+      Customer@1009 : Record 18;
+      Item@1010 : Record 27;
+      SalesHeader@1003 : Record 36;
+      VATPostingSetup@1000 : Record 325;
+      LineAmount@1001 : Decimal;
+      VATAmount@1002 : Decimal;
+      DocumentNo@1007 : Code[20];
+    BEGIN
+      // Setup: Update Item, GL Account, Customer with VAT Posting Setup. Create and Post Sales Document for Item, GL Account.
+      FindVATPostingSetup(VATPostingSetup);
+      CreateCustomerAndItem(Customer,Item,VATPostingSetup);
+      LineAmount := CreateSalesDocument(SalesHeader,Customer."No.",Item."No.",DocumentType);
+      LineAmount := ROUND(SignFactor * LineAmount);
+      VATAmount := ROUND(LineAmount * VATPostingSetup."VAT %" / 100);
+
+      // Exercise.
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify: Verify GL Entry and VAT Entries for Posted Sales Document.
+      VerifyGLEntry(DocumentNo,Customer."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",LineAmount,VATAmount);
+      VerifyVATEntry(DocumentNo,LineAmount,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE SalesPmtDiscountWithVAT@40();
+    VAR
+      Customer@1008 : Record 18;
+      GenJournalLine@1007 : Record 81;
+      Item@1005 : Record 27;
+      VATPostingSetup@1004 : Record 325;
+      GLAccountNo@1006 : Code[20];
+      OldPmtDiscDebitAcc@1003 : Code[20];
+      DiscountAmountExclVAT@1001 : Decimal;
+      VATAmountForDiscount@1000 : Decimal;
+    BEGIN
+      // Check Payment Discount Amount and VAT Amount on GL and VAT Entry after posting a Payment for Sales Invoice.
+
+      // Update General Ledger, VAT Posting Setup. Post Sales Invoice and make Payment for it.
+      Initialize;
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+      GLAccountNo := LibraryERM.CreateGLAccountNo;
+      FindVATPostingSetup(VATPostingSetup);
+      CreateCustomerAndItem(Customer,Item,VATPostingSetup);
+      OldPmtDiscDebitAcc :=
+        UpdateGeneralPostingSetupSales(Customer."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",GLAccountNo);
+      DiscountAmountExclVAT := SalesPaymentDiscount(GenJournalLine,VATPostingSetup,Customer."No.",Item."No.");
+      VATAmountForDiscount := ROUND(DiscountAmountExclVAT * VATPostingSetup."VAT %" / 100);
+
+      // Verify: Verify VAT Amount and Amount for Payment Discount Entries in GL Entry and VAT Entry.
+      VerifyPmtDiscEntryInGLEntry(
+        GenJournalLine."Document No.",GLAccountNo,GenJournalLine."Document Type",DiscountAmountExclVAT,VATAmountForDiscount);
+      VerifyVATEntry(GenJournalLine."Document No.",DiscountAmountExclVAT,VATAmountForDiscount);
+
+      // Tear Down: Rollback modified setups.
+      UpdateGeneralPostingSetupSales(Customer."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",OldPmtDiscDebitAcc);
+      UpdateVATPostingSetup(
+        VATPostingSetup."VAT Bus. Posting Group",VATPostingSetup."VAT Prod. Posting Group",
+        VATPostingSetup."Adjust for Payment Discount");
+    END;
+
+    [Test]
+    PROCEDURE SalesPmtDiscountWithVATUnapply@39();
+    VAR
+      Customer@1008 : Record 18;
+      GenJournalLine@1006 : Record 81;
+      Item@1002 : Record 27;
+      VATPostingSetup@1001 : Record 325;
+      GLAccountNo@1003 : Code[20];
+      OldPmtDiscDebitAcc@1004 : Code[20];
+      DiscountAmountExclVAT@1005 : Decimal;
+      VATAmountForDiscount@1007 : Decimal;
+    BEGIN
+      // Check Payment Discount Amount and VAT Amount on GL and VAT Entry after Unapplying posted Payment for Sales Invoice.
+
+      // Setup: Update General Ledger, VAT Posting Setup. Post Sales Invoice and make Payment for it.
+      Initialize;
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+      GLAccountNo := LibraryERM.CreateGLAccountNo;
+      FindVATPostingSetup(VATPostingSetup);
+      CreateCustomerAndItem(Customer,Item,VATPostingSetup);
+      OldPmtDiscDebitAcc :=
+        UpdateGeneralPostingSetupSales(Customer."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",GLAccountNo);
+      DiscountAmountExclVAT := SalesPaymentDiscount(GenJournalLine,VATPostingSetup,Customer."No.",Item."No.");
+      VATAmountForDiscount := ROUND(DiscountAmountExclVAT * VATPostingSetup."VAT %" / 100);
+
+      // Exercise.
+      UnapplySalesDocument(GenJournalLine."Document No.");
+
+      // Verify: Verify Amount and VAT Amount for Payment Discount in GL Entry and VAT Entry after unapplying entries.
+      VerifyPmtDiscEntryInGLEntry(
+        GenJournalLine."Document No.",GLAccountNo,GenJournalLine."Document Type"::" ",-DiscountAmountExclVAT,
+        -VATAmountForDiscount);
+      VerifyVATEntry(GenJournalLine."Document No.",0,0);
+
+      // Tear Down: Rollback modified setups.
+      UpdateGeneralPostingSetupSales(Customer."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",OldPmtDiscDebitAcc);
+      UpdateVATPostingSetup(
+        VATPostingSetup."VAT Bus. Posting Group",VATPostingSetup."VAT Prod. Posting Group",
+        VATPostingSetup."Adjust for Payment Discount");
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceWithVAT@56();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      // Check GL and VAT Entries for Posted Purchase Invoice with Item and GL Account Purchase Lines.
+      Initialize;
+      PurchaseDocumentWithVAT(PurchaseHeader."Document Type"::Invoice,1);  // Passing 1 to make Verification Amounts Positive.
+    END;
+
+    [Test]
+    PROCEDURE PurchCreditMemoWithVAT@86();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      // Check GL and VAT Entries for Posted Purchase Credit Memo with Item and GL Account Purchase Lines.
+      Initialize;
+      PurchaseDocumentWithVAT(PurchaseHeader."Document Type"::"Credit Memo",-1);  // Passing -1 to make Verification Amounts Negative.
+    END;
+
+    LOCAL PROCEDURE PurchaseDocumentWithVAT@49(DocumentType@1004 : Option;SignFactor@1005 : Integer);
+    VAR
+      Item@1008 : Record 27;
+      PurchaseHeader@1003 : Record 38;
+      Vendor@1006 : Record 23;
+      VATPostingSetup@1000 : Record 325;
+      DocumentNo@1007 : Code[20];
+      LineAmount@1001 : Decimal;
+      VATAmount@1002 : Decimal;
+    BEGIN
+      // Setup: Update Item, GL Account, Vendor with VAT Posting Setup. Create and Post Purchase Document for Item, GL Account.
+      FindVATPostingSetup(VATPostingSetup);
+      CreateVendorAndItem(Vendor,Item,VATPostingSetup);
+      LineAmount := CreatePurchaseDocument(PurchaseHeader,Vendor."No.",Item."No.",DocumentType);
+      LineAmount := ROUND(SignFactor * LineAmount);
+      VATAmount := ROUND(LineAmount * VATPostingSetup."VAT %" / 100);
+
+      // Exercise.
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Verify: Verify GL Entry and VAT Entries for Posted Purchase Document.
+      VerifyGLEntry(DocumentNo,Vendor."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",LineAmount,VATAmount);
+      VerifyVATEntry(DocumentNo,LineAmount,VATAmount);
+    END;
+
+    [Test]
+    PROCEDURE PurchPmtDiscountWithVAT@136();
+    VAR
+      GenJournalLine@1006 : Record 81;
+      Item@1002 : Record 27;
+      Vendor@1008 : Record 23;
+      VATPostingSetup@1001 : Record 325;
+      GLAccountNo@1003 : Code[20];
+      OldPmtDiscCreditAcc@1004 : Code[20];
+      DiscountAmountExclVAT@1005 : Decimal;
+      VATAmountForDiscount@1007 : Decimal;
+    BEGIN
+      // Check Payment Discount Amount and VAT Amount on GL and VAT Entry after posting a Payment for Purchase Invoice.
+
+      // Update General Ledger Setup, VAT Posting Setup. Post Purchase Invoice and make Payment for it.
+      Initialize;
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+      GLAccountNo := LibraryERM.CreateGLAccountNo;
+      FindVATPostingSetup(VATPostingSetup);
+      CreateVendorAndItem(Vendor,Item,VATPostingSetup);
+      OldPmtDiscCreditAcc :=
+        UpdateGeneralPostingSetupPurch(Vendor."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",GLAccountNo);
+      DiscountAmountExclVAT := PurchasePaymentDiscount(GenJournalLine,VATPostingSetup,Vendor."No.",Item."No.");
+      VATAmountForDiscount := ROUND(DiscountAmountExclVAT * VATPostingSetup."VAT %" / 100);
+
+      // Verify: Verify Amount, VAT Amount for Posted Payment Discount in GL Entry and VAT Entry.
+      VerifyPmtDiscEntryInGLEntry(
+        GenJournalLine."Document No.",GLAccountNo,GenJournalLine."Document Type",-DiscountAmountExclVAT,-VATAmountForDiscount);
+      VerifyVATEntry(GenJournalLine."Document No.",-DiscountAmountExclVAT,-VATAmountForDiscount);
+
+      // Tear Down.
+      UpdateGeneralPostingSetupPurch(Vendor."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",OldPmtDiscCreditAcc);
+      UpdateVATPostingSetup(
+        VATPostingSetup."VAT Bus. Posting Group",VATPostingSetup."VAT Prod. Posting Group",
+        VATPostingSetup."Adjust for Payment Discount");
+    END;
+
+    [Test]
+    PROCEDURE PurchPmtDiscountWithVATUnapply@23();
+    VAR
+      GenJournalLine@1007 : Record 81;
+      Item@1005 : Record 27;
+      Vendor@1008 : Record 23;
+      VATPostingSetup@1004 : Record 325;
+      GLAccountNo@1006 : Code[20];
+      OldPmtDiscCreditAcc@1002 : Code[20];
+      DiscountAmountExclVAT@1001 : Decimal;
+      VATAmountForDiscount@1000 : Decimal;
+    BEGIN
+      // Check Payment Discount Amount and VAT Amount on GL and VAT Entry after Unapplying posted Payment for Purchase Invoice.
+
+      // Setup: Update General Ledger Setup, VAT Posting Setup. Post Purchase Invoice and make Payment for it.
+      Initialize;
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+      GLAccountNo := LibraryERM.CreateGLAccountNo;
+      FindVATPostingSetup(VATPostingSetup);
+      CreateVendorAndItem(Vendor,Item,VATPostingSetup);
+      OldPmtDiscCreditAcc :=
+        UpdateGeneralPostingSetupPurch(Vendor."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",GLAccountNo);
+      DiscountAmountExclVAT := PurchasePaymentDiscount(GenJournalLine,VATPostingSetup,Vendor."No.",Item."No.");
+      VATAmountForDiscount := ROUND(DiscountAmountExclVAT * VATPostingSetup."VAT %" / 100);
+
+      // Exercise.
+      UnapplyPurchaseDocument(GenJournalLine."Document No.");
+
+      // Verify: Verify Amount, VAT Amount in GL Entry, VAT Entry after unapplying Payment.
+      VerifyPmtDiscEntryInGLEntry(
+        GenJournalLine."Document No.",GLAccountNo,GenJournalLine."Document Type"::" ",DiscountAmountExclVAT,VATAmountForDiscount);
+      VerifyVATEntry(GenJournalLine."Document No.",0,0);
+
+      // Tear Down:
+      UpdateGeneralPostingSetupPurch(Vendor."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group",OldPmtDiscCreditAcc);
+      UpdateVATPostingSetup(
+        VATPostingSetup."VAT Bus. Posting Group",VATPostingSetup."VAT Prod. Posting Group",
+        VATPostingSetup."Adjust for Payment Discount");
+    END;
+
+    [Test]
+    PROCEDURE FULLVATVendorPmtToInvApplWithAdjustForPmtDisc@2();
+    VAR
+      VATPostingSetup@1002 : Record 325;
+      GenJournalLine@1006 : Record 81;
+      VendorNo@1001 : Code[20];
+      DiscountPct@1000 : Decimal;
+      Amounts@1010 : ARRAY [2] OF Decimal;
+      PmtAmount@1012 : Decimal;
+      i@1011 : Integer;
+    BEGIN
+      // [FEATURE] [FULL VAT] [Purchase]
+      // [SCENARIO 377970] Two VAT Entries are created from vendor Payment to two Invoices application with Full VAT setup in case of adjust for payment discount
+      Initialize;
+
+      // [GIVEN] GLSetup."Adjust for Payment Disc." = TRUE
+      // [GIVEN] G/L Account "Acc" with FULL VAT posting setup
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+      CreateFULLVATPostingSetup(VATPostingSetup);
+      // [GIVEN] Vendor "V" with payment terms with possible discount = 2%, "Application Method" = "Apply to Oldest"
+      VendorNo := CreateVendor(VATPostingSetup."VAT Bus. Posting Group",DiscountPct);
+      // [GIVEN] Posted four general journal lines (all "Document Type" = Invoice):
+      // [GIVEN] Line1: "Document No." = "Inv1", "Account Type" = Vendor, "Account No." = "V", "Amount" = -1250
+      // [GIVEN] Line2: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "Acc", "Amount" = 1250
+      // [GIVEN] Line3: "Document No." = "Inv2", "Account Type" = Vendor, "Account No." = "V", "Amount" = -2500
+      // [GIVEN] Line4: "Document No." = "Inv2", "Account Type" = G/L Account, "Account No." = "Acc", "Amount" = 2500
+      PrepareGenJnlLine(GenJournalLine);
+      FOR i := 1 TO ARRAYLEN(Amounts) DO BEGIN
+        Amounts[i] := LibraryRandom.RandDecInRange(1000,2000,2);
+        CreateVendorInvoiceGenJnlLine(GenJournalLine,VendorNo,-Amounts[i]);
+        CreateGLAccountInvoiceGenJnlLine(GenJournalLine,VATPostingSetup."Purchase VAT Account",Amounts[i]);
+        PmtAmount += Amounts[i];
+      END;
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // [WHEN] Post vendor payment with Amount = 3675 (3750 - 2% discount) which is automatically applies to posted invoices "Inv1", "Inv2"
+      CreatePostVendorPaymentGenJnlLine(GenJournalLine,VendorNo,ROUND(PmtAmount * (1 - DiscountPct / 100)));
+
+      // [THEN] Two VAT Entries are created (from adjust for payment discount with Amount = 75):
+      // [THEN] Base = 0, Amount = -25 (1250 * 2%)
+      // [THEN] Base = 0, Amount = -50 (2500 * 2%)
+      VerifyVATEntryCount(GenJournalLine."Document No.",ARRAYLEN(Amounts));
+      VerifyVATEntry(GenJournalLine."Document No.",0,-ROUND(PmtAmount * DiscountPct / 100));
+    END;
+
+    [Test]
+    PROCEDURE FULLVATCustomerPmtToInvApplWithAdjustForPmtDisc@7();
+    VAR
+      VATPostingSetup@1002 : Record 325;
+      GenJournalLine@1006 : Record 81;
+      CustomerNo@1001 : Code[20];
+      DiscountPct@1000 : Decimal;
+      Amounts@1010 : ARRAY [2] OF Decimal;
+      PmtAmount@1012 : Decimal;
+      i@1011 : Integer;
+    BEGIN
+      // [FEATURE] [FULL VAT] [Sale]
+      // [SCENARIO 377970] Four VAT Entries are created from customer Payment to two Invoices application with two VAT Setups (NOVAT and FULLVAT) in case of adjust for payment discount
+      Initialize;
+
+      // [GIVEN] GLSetup."Adjust for Payment Disc." = TRUE
+      // [GIVEN] G/L Account "Acc" with FULL VAT posting setup
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+      CreateFULLVATPostingSetup(VATPostingSetup);
+      // [GIVEN] Customer "C" with payment terms with possible discount = 2%, "Application Method" = "Apply to Oldest"
+      CustomerNo := CreateCustomer(VATPostingSetup."VAT Bus. Posting Group",DiscountPct);
+      // [GIVEN] Posted six general journal lines (all "Document Type" = Invoice):
+      // [GIVEN] Line1: "Document No." = "Inv1", "Account Type" = Customer, "Account No." = "C", "Amount" = -1250
+      // [GIVEN] Line2: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "Acc", "Amount" = 1250
+      // [GIVEN] Line3: "Document No." = "Inv2", "Account Type" = Customer, "Account No." = "C", "Amount" = -2500
+      // [GIVEN] Line4: "Document No." = "Inv2", "Account Type" = G/L Account, "Account No." = "Acc", "Amount" = 2500
+      PrepareGenJnlLine(GenJournalLine);
+      FOR i := 1 TO ARRAYLEN(Amounts) DO BEGIN
+        Amounts[i] := LibraryRandom.RandDecInRange(1000,2000,2);
+        CreateCustomerInvoiceGenJnlLine(GenJournalLine,CustomerNo,Amounts[i]);
+        CreateGLAccountInvoiceGenJnlLine(GenJournalLine,VATPostingSetup."Sales VAT Account",-Amounts[i]);
+        PmtAmount += Amounts[i];
+      END;
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // [WHEN] Post customer payment with Amount = 3675 (3750 - 2% discount) which is automatically applies to posted invoices "Inv1", "Inv2"
+      CreatePostCustomerPaymentGenJnlLine(GenJournalLine,CustomerNo,-ROUND(PmtAmount * (1 - DiscountPct / 100)));
+
+      // [THEN] Four VAT Entries are created (from adjust for payment discount with Amount = 75):
+      // [THEN] Base = 0, Amount = -25
+      // [THEN] Base = 0, Amount = -50
+      VerifyVATEntryCount(GenJournalLine."Document No.",ARRAYLEN(Amounts));
+      VerifyVATEntry(GenJournalLine."Document No.",0,ROUND(PmtAmount * DiscountPct / 100));
+    END;
+
+    [Test]
+    PROCEDURE FullVATCustomerInvoiceWithPmtApplWithAdjustForPmtDisc@18();
+    VAR
+      GLAccount@1003 : Record 15;
+      CustLedgerEntry@1016 : Record 21;
+      NormalVATPostingSetup@1007 : Record 325;
+      FullVATPostingSetup@1000 : Record 325;
+      GenJournalLine@1004 : Record 81;
+      GenJournalLinePmt@1011 : Record 81;
+      CustomerNo@1002 : Code[20];
+      DiscountPct@1001 : Decimal;
+      PmtAmount@1006 : Decimal;
+      Amount@1008 : Decimal;
+      AmountFullVAT@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [FULL VAT] [Sale]
+      // [SCENARIO 379704] VAT Entries are created from Customer Payment to one Invoice application with two VAT Setups (NormalVAT and FullVAT) in case of payment discount
+
+      Initialize;
+
+      // [GIVEN] GLSetup."Adjust for Payment Disc." = TRUE
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+
+      // [GIVEN] NormalVAT Posting Setup
+      // [GIVEN] G/L Account "Acc25" for Normal VAT
+      CreateNormalVATPostingSetupWithPmtDiscount(NormalVATPostingSetup);
+      GLAccount.GET(
+        LibraryERM.CreateGLAccountWithVATPostingSetup(NormalVATPostingSetup,GLAccount."Gen. Posting Type"::Sale));
+
+      // [GIVEN] FullVAT Posting Setup with G/L Account "AccFull"
+      CreateFULLVATPostingSetup(FullVATPostingSetup);
+
+      // [GIVEN] Customer "C" with Payment Terms with possible discount
+      CustomerNo := CreateCustomerWithoutVATBusPostGroup(DiscountPct);
+
+      // [GIVEN] Posted 5 Journal Lines (all "Document Type" = Invoice) where lines 1-2 are represented twice.
+      // [GIVEN] Line1: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "Acc25", "Amount" = -1000, NormalVAT
+      // [GIVEN] Line2: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "AccFull", "Amount" = -100, FullVAT
+      // [GIVEN] Line3: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "Acc25", "Amount" = -1000, NormalVAT
+      // [GIVEN] Line4: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "AccFull", "Amount" = -100, FullVAT
+      // [GIVEN] Line5: "Document No." = "Inv1", "Account Type" = Customer, "Account No." = "C", "Amount" = 2200
+      CreatePostGenJnlLinesInvoiceCustomer(
+        GenJournalLine,FullVATPostingSetup,GLAccount."No.",CustomerNo,PmtAmount,Amount,AmountFullVAT);
+
+      // [GIVEN] Posted customer payment of Inv1 total amount minus discount
+      CreatePostCustomerPaymentGenJnlLine(GenJournalLinePmt,CustomerNo,-ROUND(PmtAmount * (1 - DiscountPct / 100)));
+
+      // [WHEN] Apply payment to invoice "Inv1"
+      LibraryERM.ApplyCustomerLedgerEntries(
+        CustLedgerEntry."Document Type"::Payment,CustLedgerEntry."Document Type"::Invoice,
+        GenJournalLinePmt."Document No.",GenJournalLine."Document No.");
+
+      // [THEN] 4 VAT Entries created for payment discount applied to Invoice "Inv1" Lines
+      VerifyVATEntryCount(GenJournalLinePmt."Document No.",4);
+      VerifyVATEntry(
+        GenJournalLinePmt."Document No.",
+        2 * ROUND(ROUND(Amount / (1 + NormalVATPostingSetup."VAT %" / 100)) * DiscountPct / 100),
+        2 * (ROUND(ROUND(Amount - ROUND(Amount / (1 + NormalVATPostingSetup."VAT %" / 100))) * DiscountPct / 100) +
+             ROUND(AmountFullVAT * DiscountPct / 100)));
+    END;
+
+    [Test]
+    PROCEDURE FullVATVendorInvoiceWithPmtApplWithAdjustForPmtDisc@51();
+    VAR
+      GLAccount@1003 : Record 15;
+      VendorLedgerEntry@1016 : Record 25;
+      NormalVATPostingSetup@1007 : Record 325;
+      FullVATPostingSetup@1000 : Record 325;
+      GenJournalLine@1004 : Record 81;
+      GenJournalLinePmt@1011 : Record 81;
+      VendorNo@1002 : Code[20];
+      DiscountPct@1001 : Decimal;
+      PmtAmount@1006 : Decimal;
+      Amount@1008 : Decimal;
+      AmountFullVAT@1005 : Decimal;
+    BEGIN
+      // [FEATURE] [FULL VAT] [Purchase]
+      // [SCENARIO 379704] VAT Entries are created from Vendor Payment to one Invoice application with two VAT Setups (NormalVAT and FullVAT) in case of payment discount
+
+      Initialize;
+
+      // [GIVEN] GLSetup."Adjust for Payment Disc." = TRUE
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+
+      // [GIVEN] NormalVAT Posting Setup
+      // [GIVEN] G/L Account "Acc25" for NormalVAT
+      CreateNormalVATPostingSetupWithPmtDiscount(NormalVATPostingSetup);
+      GLAccount.GET(
+        LibraryERM.CreateGLAccountWithVATPostingSetup(NormalVATPostingSetup,GLAccount."Gen. Posting Type"::Purchase));
+
+      // [GIVEN] FullVAT Posting Setup with G/L Account "AccFull"
+      CreateFULLVATPostingSetup(FullVATPostingSetup);
+
+      // [GIVEN] Vendor "V" with Payment Terms with possible discount
+      VendorNo := CreateVendorWithoutVATBusPostGroup(NormalVATPostingSetup."VAT Bus. Posting Group",DiscountPct);
+
+      // [GIVEN] Posted 5 Journal Lines (all "Document Type" = Invoice) where lines 1-2 are represented twice.
+      // [GIVEN] Line1: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "Acc25", "Amount" = 1000, NormalVAT
+      // [GIVEN] Line2: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "AccFull", "Amount" = 100, FullVAT
+      // [GIVEN] Line3: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "Acc25", "Amount" = 1000, NormalVAT
+      // [GIVEN] Line4: "Document No." = "Inv1", "Account Type" = G/L Account, "Account No." = "AccFull", "Amount" = 100, FullVAT
+      // [GIVEN] Line5: "Document No." = "Inv1", "Account Type" = Vendor, "Account No." = "V", "Amount" = -2200
+      CreatePostGenJnlLinesInvoiceVendor(
+        GenJournalLine,FullVATPostingSetup,GLAccount."No.",VendorNo,PmtAmount,Amount,AmountFullVAT);
+
+      // [GIVEN] Posted vendor payment of Inv1 total amount minus discount
+      CreatePostVendorPaymentGenJnlLine(GenJournalLinePmt,VendorNo,ROUND(PmtAmount * (1 - DiscountPct / 100)));
+
+      // [WHEN] Apply payment to invoice "Inv1"
+      LibraryERM.ApplyVendorLedgerEntries(
+        VendorLedgerEntry."Document Type"::Payment,VendorLedgerEntry."Document Type"::Invoice,
+        GenJournalLinePmt."Document No.",GenJournalLine."Document No.");
+
+      // [THEN] 4 VAT Entries created for payment discount applied to Invoice "Inv1" Lines
+      VerifyVATEntryCount(GenJournalLinePmt."Document No.",4);
+      VerifyVATEntry(
+        GenJournalLinePmt."Document No.",
+        -2 * ROUND(ROUND(Amount / (1 + NormalVATPostingSetup."VAT %" / 100)) * DiscountPct / 100),
+        -2 * (ROUND(ROUND(Amount - ROUND(Amount / (1 + NormalVATPostingSetup."VAT %" / 100))) * DiscountPct / 100) +
+              ROUND(AmountFullVAT * DiscountPct / 100)));
+    END;
+
+    [Test]
+    [HandlerFunctions(PaymentToleranceWarning_MPH)]
+    PROCEDURE SalesVATPaymentToleranceWithVATDifferenceNegativeLinesAndRounding@14();
+    VAR
+      GenJournalLine@1002 : Record 81;
+      CustomerNo@1000 : Code[20];
+      GLAccountNo@1001 : Code[20];
+      InvoiceNo@1003 : ARRAY [3] OF Code[20];
+      i@1004 : Integer;
+    BEGIN
+      // [FEATURE] [Payment Tolerance] [Rounding] [VAT Difference] [Sales]
+      // [SCENARIO 227380] Post customer payment journal applied to several invoices
+      // [SCENARIO 227380] in case of Payment Tolerance, VAT Difference, negative invoice lines and rounding
+      Initialize;
+
+      // [GIVEN] "Payment Tolerance %" = 5, "Max. Paym. Tol. Amount" = 20, "Max. VAT Difference Allowed" = 0.01
+      SetupPmtTolAndVATDifference(5,20,0.01);
+
+      // [GIVEN] VAT Posting Setup with "VAT %" = 19
+      CreateCustomerAndGLAccount(CustomerNo,GLAccountNo,19);
+
+      // [GIVEN] Posted journal with 3 customer invoices (total Amount = 3924,21) each with several lines:
+      // [GIVEN] Invoice1: 2852.93 = 2231.96 + 620.97
+      // [GIVEN] Invoice2: 535.64 = 743.99 - 252.97 + 74.39 - 29.77 (where 74.39 has VAT Amount = 11.87, VAT Difference = 0.01)
+      // [GIVEN] Invoice3: 535.64 = 743.99 - 252.97 + 74.39 - 29.77 (where 74.39 has VAT Amount = 11.87, VAT Difference = 0.01)
+      CreatePostCustomerThreeInvoicesFromTheJournal_227380(GenJournalLine,InvoiceNo,CustomerNo,GLAccountNo);
+
+      // [GIVEN] Create customer payment with Amount = 3924.03
+      CreateCustomerPaymentGenJnlLine(GenJournalLine,CustomerNo,-3924.03);
+      // [GIVEN] Apply payment to 3 posted invoices
+      UpdateGenJnlLineAppliesToID(GenJournalLine);
+      FOR i := 1 TO ARRAYLEN(InvoiceNo) DO
+        SetApplyIDCustLedgEntry(InvoiceNo[i]);
+      // [GIVEN] Confirm process difference = 0.18 as Payment Tolerance
+      SetGenJnlLineProcessWithPmtTol(GenJournalLine);
+
+      // [WHEN] Post the payment
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // [THEN] There are several G/L Entries, including:
+      // [THEN] "G/L Account No." = <Receivables Account>, "Amount" = -3924.21, "VAT Amount" = 0
+      // [THEN] "G/L Account No." = <payment balance account>, "Amount" = 3924.03, "VAT Amount" = 0
+      // [THEN] "G/L Account No." = <Sales Pmt. Tol. Debit Acc.>, "Amount" = 0.16, "VAT Amount" = 0.02
+      // [THEN] several "G/L Account No." = <Sales VAT Account> with total "Amount" = 0.02, "VAT Amount" = 0
+      VerifyGLEntryCount(GenJournalLine."Document No.",13);
+      VerifyGLEntryForAccount(GenJournalLine."Document No.",GetReceivablesAccountNo(CustomerNo),-3924.21,0);
+      VerifyGLEntryForAccount(GenJournalLine."Document No.",GenJournalLine."Bal. Account No.",3924.03,0);
+      VerifyGLEntryForAccount(GenJournalLine."Document No.",GetSalesPmtTolDebitAcc(GLAccountNo),0.16,0.02);
+      VerifyGLEntryForAccount(GenJournalLine."Document No.",GetSalesVATAccountNo(GLAccountNo),0.02,0);
+
+      // [THEN] There are several VAT Enties with total "Base" = 0.16, "Amount" = 0.02
+      VerifyVATEntryCount(GenJournalLine."Document No.",8);
+      VerifyVATEntry(GenJournalLine."Document No.",0.16,0.02);
+    END;
+
+    [Test]
+    [HandlerFunctions(PaymentToleranceWarning_MPH)]
+    PROCEDURE PurchVATPaymentToleranceWithVATDifferenceNegativeLinesAndRounding@30();
+    VAR
+      GenJournalLine@1002 : Record 81;
+      VendorNo@1000 : Code[20];
+      GLAccountNo@1001 : Code[20];
+      InvoiceNo@1003 : ARRAY [3] OF Code[20];
+      i@1004 : Integer;
+    BEGIN
+      // [FEATURE] [Payment Tolerance] [Rounding] [VAT Difference] [Purchase]
+      // [SCENARIO 227380] Post vendor payment journal applied to several invoices
+      // [SCENARIO 227380] in case of Payment Tolerance, VAT Difference, negative invoice lines and rounding
+      Initialize;
+
+      // [GIVEN] "Payment Tolerance %" = 5, "Max. Paym. Tol. Amount" = 20, "Max. VAT Difference Allowed" = 0.01
+      SetupPmtTolAndVATDifference(5,20,0.01);
+
+      // [GIVEN] VAT Posting Setup with "VAT %" = 19
+      CreateVendorAndGLAccount(VendorNo,GLAccountNo,19);
+
+      // [GIVEN] Posted journal with 3 vendor invoices (total Amount = 3924,21) each with several lines:
+      // [GIVEN] Invoice1: 2852.93 = 2231.96 + 620.97
+      // [GIVEN] Invoice2: 535.64 = 743.99 - 252.97 + 74.39 - 29.77 (where 74.39 has VAT Amount = 11.87, VAT Difference = 0.01)
+      // [GIVEN] Invoice3: 535.64 = 743.99 - 252.97 + 74.39 - 29.77 (where 74.39 has VAT Amount = 11.87, VAT Difference = 0.01)
+      CreatePostVendorThreeInvoicesFromTheJournal_227380(GenJournalLine,InvoiceNo,VendorNo,GLAccountNo);
+
+      // [GIVEN] Create vendor payment with Amount = 3924.03
+      CreateVendorPaymentGenJnlLine(GenJournalLine,VendorNo,3924.03);
+      // [GIVEN] Apply payment to 3 posted invoices
+      UpdateGenJnlLineAppliesToID(GenJournalLine);
+      FOR i := 1 TO ARRAYLEN(InvoiceNo) DO
+        SetApplyIDVendLedgEntry(InvoiceNo[i]);
+      // [GIVEN] Confirm process difference = 0.18 as Payment Tolerance
+      SetGenJnlLineProcessWithPmtTol(GenJournalLine);
+
+      // [WHEN] Post the payment
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // [THEN] There are several G/L Entries, including:
+      // [THEN] "G/L Account No." = <Payables Account>, "Amount" = 3924.21, "VAT Amount" = 0
+      // [THEN] "G/L Account No." = <payment balance account>, "Amount" = -3924.03, "VAT Amount" = 0
+      // [THEN] "G/L Account No." = <Purch. Pmt. Tol. Credit Acc.>, "Amount" = -0.16, "VAT Amount" = -0.02
+      // [THEN] several "G/L Account No." = <Purchase VAT Account> with total "Amount" = -0.02, "VAT Amount" = 0
+      VerifyGLEntryCount(GenJournalLine."Document No.",13);
+      VerifyGLEntryForAccount(GenJournalLine."Document No.",GetPayablesAccountNo(VendorNo),3924.21,0);
+      VerifyGLEntryForAccount(GenJournalLine."Document No.",GenJournalLine."Bal. Account No.",-3924.03,0);
+      VerifyGLEntryForAccount(GenJournalLine."Document No.",GetPurchPmtTolCreditAcc(GLAccountNo),-0.16,-0.02);
+      VerifyGLEntryForAccount(GenJournalLine."Document No.",GetPurchaseVATAccountNo(GLAccountNo),-0.02,0);
+
+      // [THEN] There are several VAT Enties with total "Base" = 0.16, "Amount" = 0.02
+      VerifyVATEntryCount(GenJournalLine."Document No.",8);
+      VerifyVATEntry(GenJournalLine."Document No.",-0.16,-0.02);
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibrarySetupStorage.Restore;
+      IF isInitialized THEN
+        EXIT;
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryPmtDiscSetup.ClearAdjustPmtDiscInVATSetup;
+      UpdateDefaultVATSetupPct;
+      isInitialized := TRUE;
+      COMMIT;
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+    END;
+
+    LOCAL PROCEDURE SetupPmtTolAndVATDifference@103(PmtTolPct@1001 : Decimal;MaxPmtTolAmount@1000 : Decimal;MaxVATDifferenceAllowed@1002 : Decimal);
+    BEGIN
+      LibraryPmtDiscSetup.SetAdjustForPaymentDisc(TRUE);
+      LibraryPmtDiscSetup.SetPmtToleranceWarning(TRUE);
+      SetPmtTolPctAndAmount(PmtTolPct,MaxPmtTolAmount);
+      LibraryERM.SetMaxVATDifferenceAllowed(MaxVATDifferenceAllowed);
+      LibraryERM.SetVATRoundingType('=');
+    END;
+
+    LOCAL PROCEDURE PrepareGenJnlLine@88(VAR GenJournalLine@1000 : Record 81);
+    VAR
+      GenJournalBatch@1001 : Record 232;
+    BEGIN
+      LibraryJournals.CreateGenJournalBatch(GenJournalBatch);
+      GenJournalLine."Journal Template Name" := GenJournalBatch."Journal Template Name";
+      GenJournalLine."Journal Batch Name" := GenJournalBatch.Name;
+    END;
+
+    LOCAL PROCEDURE CreatePostCustomerThreeInvoicesFromTheJournal_227380@69(VAR GenJournalLine@1003 : Record 81;VAR InvoiceNo@1002 : ARRAY [3] OF Code[20];CustomerNo@1000 : Code[20];GLAccountNo@1001 : Code[20]);
+    BEGIN
+      PrepareGenJnlLine(GenJournalLine);
+      UpdateGenJnlTemplateAllowVATDifference(GenJournalLine."Journal Template Name",TRUE);
+
+      CreateCustomerInvoiceGenJnlLine(GenJournalLine,CustomerNo,2852.93);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-2231.96);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-620.97);
+      InvoiceNo[1] := GenJournalLine."Document No.";
+
+      CreateCustomerInvoiceGenJnlLine(GenJournalLine,CustomerNo,535.64);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-743.99);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,252.97);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-74.39);
+      UpdateGenJnlLineVATAmount(GenJournalLine,-11.87);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,29.77);
+      InvoiceNo[2] := GenJournalLine."Document No.";
+
+      CreateCustomerInvoiceGenJnlLine(GenJournalLine,CustomerNo,535.64);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-743.99);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,252.97);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-74.39);
+      UpdateGenJnlLineVATAmount(GenJournalLine,-11.87);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,29.77);
+      InvoiceNo[3] := GenJournalLine."Document No.";
+
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreatePostVendorThreeInvoicesFromTheJournal_227380@70(VAR GenJournalLine@1003 : Record 81;VAR InvoiceNo@1002 : ARRAY [3] OF Code[20];VendorNo@1000 : Code[20];GLAccountNo@1001 : Code[20]);
+    BEGIN
+      PrepareGenJnlLine(GenJournalLine);
+      UpdateGenJnlTemplateAllowVATDifference(GenJournalLine."Journal Template Name",TRUE);
+
+      CreateVendorInvoiceGenJnlLine(GenJournalLine,VendorNo,-2852.93);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,2231.96);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,620.97);
+      InvoiceNo[1] := GenJournalLine."Document No.";
+
+      CreateVendorInvoiceGenJnlLine(GenJournalLine,VendorNo,-535.64);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,743.99);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-252.97);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,74.39);
+      UpdateGenJnlLineVATAmount(GenJournalLine,11.87);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-29.77);
+      InvoiceNo[2] := GenJournalLine."Document No.";
+
+      CreateVendorInvoiceGenJnlLine(GenJournalLine,VendorNo,-535.64);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,743.99);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-252.97);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,74.39);
+      UpdateGenJnlLineVATAmount(GenJournalLine,11.87);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-29.77);
+      InvoiceNo[3] := GenJournalLine."Document No.";
+
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateFULLVATPostingSetup@16(VAR VATPostingSetup_FULLVAT@1001 : Record 325);
+    VAR
+      GLAccount@1003 : Record 15;
+    BEGIN
+      LibraryERM.CreateVATPostingSetupWithAccounts(
+        VATPostingSetup_FULLVAT,VATPostingSetup_FULLVAT."VAT Calculation Type"::"Full VAT",100);
+      WITH VATPostingSetup_FULLVAT DO BEGIN
+        VALIDATE("Sales VAT Account",
+          LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup_FULLVAT,GLAccount."Gen. Posting Type"::Sale));
+        VALIDATE("Purchase VAT Account",
+          LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup_FULLVAT,GLAccount."Gen. Posting Type"::Purchase));
+        VALIDATE("Adjust for Payment Discount",TRUE);
+        MODIFY(TRUE);
+      END;
+
+      WITH GLAccount DO BEGIN
+        GET(VATPostingSetup_FULLVAT."Purchase VAT Account");
+        UpdateGeneralPostingSetupPurch("Gen. Bus. Posting Group","Gen. Prod. Posting Group",LibraryERM.CreateGLAccountNo);
+        GET(VATPostingSetup_FULLVAT."Sales VAT Account");
+        UpdateGeneralPostingSetupSales("Gen. Bus. Posting Group","Gen. Prod. Posting Group",LibraryERM.CreateGLAccountNo);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateNormalVATPostingSetupWithAdjPmtDisc@24(VAR VATPostingSetup@1000 : Record 325;VATPct@1001 : Decimal);
+    BEGIN
+      LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT",VATPct);
+      VATPostingSetup.VALIDATE("Adjust for Payment Discount",TRUE);
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateGeneralPostingSetup@43(VAR GeneralPostingSetup@1003 : Record 252);
+    VAR
+      GenBusinessPostingGroup@1001 : Record 250;
+      GenProductPostingGroup@1000 : Record 251;
+    BEGIN
+      LibraryERM.CreateGenBusPostingGroup(GenBusinessPostingGroup);
+      LibraryERM.CreateGenProdPostingGroup(GenProductPostingGroup);
+      LibraryERM.CreateGeneralPostingSetup(GeneralPostingSetup,GenBusinessPostingGroup.Code,GenProductPostingGroup.Code);
+      GeneralPostingSetup."Sales Pmt. Tol. Debit Acc." := LibraryERM.CreateGLAccountNo;
+      GeneralPostingSetup."Purch. Pmt. Tol. Credit Acc." := LibraryERM.CreateGLAccountNo;
+      GeneralPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@13(VATBusPostingGroup@1001 : Code[20];VAR DiscountPct@1003 : Decimal) : Code[20];
+    VAR
+      Customer@1000 : Record 18;
+      PaymentTerms@1002 : Record 3;
+    BEGIN
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      DiscountPct := PaymentTerms."Discount %";
+      LibrarySales.CreateCustomer(Customer);
+      WITH Customer DO BEGIN
+        VALIDATE("Application Method","Application Method"::"Apply to Oldest");
+        VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+        VALIDATE("Payment Terms Code",PaymentTerms.Code);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCustomerAndItem@1(VAR Customer@1000 : Record 18;VAR Item@1001 : Record 27;VATPostingSetup@1002 : Record 325);
+    VAR
+      DiscountPct@1003 : Decimal;
+    BEGIN
+      Customer.GET(CreateCustomer(VATPostingSetup."VAT Bus. Posting Group",DiscountPct));
+      Item.GET(CreateItemWithVATProdPostGroup(VATPostingSetup."VAT Prod. Posting Group"));
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithoutVATBusPostGroup@59(VAR DiscountPct@1003 : Decimal) : Code[20];
+    VAR
+      Customer@1000 : Record 18;
+      PaymentTerms@1002 : Record 3;
+    BEGIN
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      DiscountPct := PaymentTerms."Discount %";
+      LibrarySales.CreateCustomer(Customer);
+      WITH Customer DO BEGIN
+        VALIDATE("Application Method","Application Method"::Manual);
+        VALIDATE("Payment Terms Code",PaymentTerms.Code);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCustomerAndGLAccount@38(VAR CustomerNo@1000 : Code[20];VAR GLAccountNo@1001 : Code[20];VATPct@1005 : Decimal);
+    VAR
+      VATPostingSetup@1002 : Record 325;
+      GeneralPostingSetup@1003 : Record 252;
+      GLAccount@1004 : Record 15;
+    BEGIN
+      CreateNormalVATPostingSetupWithAdjPmtDisc(VATPostingSetup,VATPct);
+      CreateGeneralPostingSetup(GeneralPostingSetup);
+
+      CustomerNo :=
+        LibrarySales.CreateCustomerWithBusPostingGroups(
+          GeneralPostingSetup."Gen. Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+      LibraryERM.CreateGLAccount(GLAccount);
+      LibraryERM.UpdateGLAccountWithPostingSetup(
+        GLAccount,GLAccount."Gen. Posting Type"::Sale,GeneralPostingSetup,VATPostingSetup);
+      GLAccountNo := GLAccount."No.";
+    END;
+
+    LOCAL PROCEDURE CreateGLAccount@98(GenProdPostingGroup@1002 : Code[20];VATProdPostingGroup@1003 : Code[20]) : Code[20];
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount.VALIDATE("Gen. Prod. Posting Group",GenProdPostingGroup);
+      GLAccount.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      GLAccount.MODIFY(TRUE);
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItemWithVATProdPostGroup@3(VATProdPostingGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePostGeneralJournalLine@17(VAR GenJournalLine@1001 : Record 81;AccountType@1002 : Option;AccountNo@1003 : Code[20];Amount@1006 : Decimal);
+    VAR
+      GenJournalBatch@1000 : Record 232;
+    BEGIN
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::Payment,
+        AccountType,AccountNo,Amount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateVendorInvoiceGenJnlLine@97(VAR GenJournalLine@1000 : Record 81;VendorNo@1003 : Code[20];LineAmount@1001 : Decimal);
+    BEGIN
+      WITH GenJournalLine DO
+        CreateGenJnlLine(GenJournalLine,'',"Document Type"::Invoice,"Account Type"::Vendor,VendorNo,LineAmount);
+    END;
+
+    LOCAL PROCEDURE CreateVendorInvoiceGenJnlLineWithDocumentNo@53(VAR GenJournalLine@1000 : Record 81;VendorNo@1003 : Code[20];LineAmount@1001 : Decimal);
+    BEGIN
+      WITH GenJournalLine DO
+        CreateGenJnlLine(GenJournalLine,"Document No.","Document Type"::Invoice,"Account Type"::Vendor,VendorNo,LineAmount);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerInvoiceGenJnlLine@27(VAR GenJournalLine@1000 : Record 81;CustomerNo@1003 : Code[20];LineAmount@1001 : Decimal);
+    BEGIN
+      WITH GenJournalLine DO
+        CreateGenJnlLine(GenJournalLine,'',"Document Type"::Invoice,"Account Type"::Customer,CustomerNo,LineAmount);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerInvoiceGenJnlLineWithDocumentNo@148(VAR GenJournalLine@1000 : Record 81;CustomerNo@1003 : Code[20];LineAmount@1001 : Decimal);
+    BEGIN
+      WITH GenJournalLine DO
+        CreateGenJnlLine(
+          GenJournalLine,"Document No.","Document Type"::Invoice,"Account Type"::Customer,CustomerNo,LineAmount);
+    END;
+
+    LOCAL PROCEDURE CreatePostVendorPaymentGenJnlLine@111(VAR GenJournalLine@1000 : Record 81;VendorNo@1003 : Code[20];LineAmount@1001 : Decimal);
+    BEGIN
+      CreateVendorPaymentGenJnlLine(GenJournalLine,VendorNo,LineAmount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateVendorPaymentGenJnlLine@75(VAR GenJournalLine@1000 : Record 81;VendorNo@1003 : Code[20];LineAmount@1001 : Decimal);
+    BEGIN
+      PrepareGenJnlLine(GenJournalLine);
+      WITH GenJournalLine DO
+        LibraryJournals.CreateGenJournalLine(
+          GenJournalLine,"Journal Template Name","Journal Batch Name",
+          "Document Type"::Payment,"Account Type"::Vendor,VendorNo,
+          "Bal. Account Type"::"G/L Account",LibraryERM.CreateGLAccountNo,LineAmount);
+    END;
+
+    LOCAL PROCEDURE CreatePostCustomerPaymentGenJnlLine@34(VAR GenJournalLine@1000 : Record 81;CustomerNo@1003 : Code[20];LineAmount@1001 : Decimal);
+    BEGIN
+      CreateCustomerPaymentGenJnlLine(GenJournalLine,CustomerNo,LineAmount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerPaymentGenJnlLine@93(VAR GenJournalLine@1000 : Record 81;CustomerNo@1003 : Code[20];LineAmount@1001 : Decimal);
+    BEGIN
+      PrepareGenJnlLine(GenJournalLine);
+      WITH GenJournalLine DO
+        LibraryJournals.CreateGenJournalLine(
+          GenJournalLine,"Journal Template Name","Journal Batch Name",
+          "Document Type"::Payment,"Account Type"::Customer,CustomerNo,
+          "Bal. Account Type"::"G/L Account",LibraryERM.CreateGLAccountNo,LineAmount);
+    END;
+
+    LOCAL PROCEDURE CreateGLAccountInvoiceGenJnlLine@105(VAR GenJournalLine@1000 : Record 81;GLAccountNo@1003 : Code[20];LineAmount@1001 : Decimal);
+    BEGIN
+      WITH GenJournalLine DO
+        CreateGenJnlLine(GenJournalLine,"Document No.","Document Type"::Invoice,
+          "Account Type"::"G/L Account",GLAccountNo,LineAmount);
+    END;
+
+    LOCAL PROCEDURE CreateGenJnlLine@54(VAR GenJournalLine@1000 : Record 81;UseDocumentNo@1005 : Code[20];DocumentType@1001 : Option;AccountType@1004 : Option;AccountNo@1003 : Code[20];GenJnlAmount@1002 : Decimal) : Code[20];
+    BEGIN
+      WITH GenJournalLine DO BEGIN
+        LibraryERM.CreateGeneralJnlLine(
+          GenJournalLine,"Journal Template Name","Journal Batch Name",
+          DocumentType,AccountType,AccountNo,GenJnlAmount);
+        IF UseDocumentNo <> '' THEN BEGIN
+          VALIDATE("Document No.",UseDocumentNo);
+          MODIFY(TRUE);
+        END;
+        EXIT("Document No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocument@22(VAR PurchaseHeader@1001 : Record 38;VendorNo@1005 : Code[20];ItemNo@1004 : Code[20];DocumentType@1000 : Option) LineAmount : Decimal;
+    VAR
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      CreatePurchaseHeader(PurchaseHeader,DocumentType,VendorNo);
+      CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,ItemNo);
+      LineAmount := PurchaseLine."Line Amount";
+      CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account",
+        CreateGLAccount(PurchaseLine."Gen. Prod. Posting Group",PurchaseLine."VAT Prod. Posting Group"));
+      LineAmount := LineAmount + PurchaseLine."Line Amount";
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseHeader@101(VAR PurchaseHeader@1003 : Record 38;DocumentType@1000 : Option;VendorNo@1001 : Code[20]);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,VendorNo);
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",PurchaseHeader."No.");
+      PurchaseHeader.VALIDATE("Vendor Cr. Memo No.",PurchaseHeader."No.");
+      PurchaseHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLine@90(VAR PurchaseLine@1003 : Record 39;PurchaseHeader@1000 : Record 38;Type@1001 : Option;No@1002 : Code[20]);
+    BEGIN
+      // Take Random Quantity and Direct Unit Cost.
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,Type,No,LibraryRandom.RandDecInRange(10,20,2));
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDecInRange(1000,2000,2));
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocument@63(VAR SalesHeader@1001 : Record 36;CustomerNo@1005 : Code[20];ItemNo@1004 : Code[20];DocumentType@1000 : Option) LineAmount : Decimal;
+    VAR
+      SalesLine@1002 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,CustomerNo);
+      CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo);
+      LineAmount := SalesLine."Line Amount";
+      CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::"G/L Account",
+        CreateGLAccount(SalesLine."Gen. Prod. Posting Group",SalesLine."VAT Prod. Posting Group"));
+      LineAmount := LineAmount + SalesLine."Line Amount";
+    END;
+
+    LOCAL PROCEDURE CreateSalesLine@21(VAR SalesLine@1003 : Record 37;SalesHeader@1000 : Record 36;Type@1001 : Option;No@1002 : Code[20]);
+    BEGIN
+      // Take Random Quantity and Unit Price.
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,Type,No,LibraryRandom.RandDecInRange(10,20,2));
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDecInRange(1000,2000,2));
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateVendor@29(UseVATBusPostingGroup@1000 : Code[20];VAR DiscountPct@1002 : Decimal) : Code[20];
+    VAR
+      PaymentTerms@1003 : Record 3;
+      Vendor@1001 : Record 23;
+      VATPostingSetup@1010 : Record 325;
+    BEGIN
+      VATPostingSetup.SETRANGE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      IF UseVATBusPostingGroup = '' THEN
+        UseVATBusPostingGroup := VATPostingSetup."VAT Bus. Posting Group";
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      DiscountPct := PaymentTerms."Discount %";
+      LibraryPurchase.CreateVendor(Vendor);
+      WITH Vendor DO BEGIN
+        VALIDATE("Application Method","Application Method"::"Apply to Oldest");
+        VALIDATE("VAT Bus. Posting Group",UseVATBusPostingGroup);
+        VALIDATE("Payment Terms Code",PaymentTerms.Code);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateVendorAndItem@62(VAR Vendor@1000 : Record 23;VAR Item@1001 : Record 27;VATPostingSetup@1002 : Record 325);
+    VAR
+      DiscountPct@1003 : Decimal;
+    BEGIN
+      Vendor.GET(CreateVendor('',DiscountPct));
+      Item.GET(CreateItemWithVATProdPostGroup(VATPostingSetup."VAT Prod. Posting Group"));
+    END;
+
+    LOCAL PROCEDURE CreateVendorWithoutVATBusPostGroup@65(UseVATBusPostingGroup@1001 : Code[20];VAR DiscountPct@1000 : Decimal) : Code[20];
+    VAR
+      PaymentTerms@1004 : Record 3;
+      Vendor@1003 : Record 23;
+      VATPostingSetup@1002 : Record 325;
+    BEGIN
+      VATPostingSetup.SETRANGE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      IF UseVATBusPostingGroup = '' THEN
+        UseVATBusPostingGroup := VATPostingSetup."VAT Bus. Posting Group";
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      DiscountPct := PaymentTerms."Discount %";
+      LibraryPurchase.CreateVendor(Vendor);
+      WITH Vendor DO BEGIN
+        VALIDATE("Application Method","Application Method"::Manual);
+        VALIDATE("Payment Terms Code",PaymentTerms.Code);
+        MODIFY(TRUE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateVendorAndGLAccount@61(VAR VendorNo@1000 : Code[20];VAR GLAccountNo@1001 : Code[20];VATPct@1005 : Decimal);
+    VAR
+      VATPostingSetup@1002 : Record 325;
+      GeneralPostingSetup@1003 : Record 252;
+      GLAccount@1004 : Record 15;
+    BEGIN
+      CreateNormalVATPostingSetupWithAdjPmtDisc(VATPostingSetup,VATPct);
+      CreateGeneralPostingSetup(GeneralPostingSetup);
+
+      VendorNo :=
+        LibraryPurchase.CreateVendorWithBusPostingGroups(
+          GeneralPostingSetup."Gen. Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+      LibraryERM.CreateGLAccount(GLAccount);
+      LibraryERM.UpdateGLAccountWithPostingSetup(
+        GLAccount,GLAccount."Gen. Posting Type"::Purchase,GeneralPostingSetup,VATPostingSetup);
+      GLAccountNo := GLAccount."No.";
+    END;
+
+    LOCAL PROCEDURE CreateNormalVATPostingSetupWithPmtDiscount@28(VAR NormalVATPostingSetup@1000 : Record 325);
+    VAR
+      GLAccount@1001 : Record 15;
+    BEGIN
+      LibraryERM.CreateVATPostingSetupWithAccounts(
+        NormalVATPostingSetup,NormalVATPostingSetup."VAT Calculation Type"::"Normal VAT",LibraryRandom.RandIntInRange(1,25));
+      WITH NormalVATPostingSetup DO BEGIN
+        VALIDATE("Sales VAT Account",
+          LibraryERM.CreateGLAccountWithVATPostingSetup(NormalVATPostingSetup,GLAccount."Gen. Posting Type"::Sale));
+        VALIDATE("Purchase VAT Account",
+          LibraryERM.CreateGLAccountWithVATPostingSetup(NormalVATPostingSetup,GLAccount."Gen. Posting Type"::Purchase));
+        VALIDATE("Adjust for Payment Discount",TRUE);
+        MODIFY(TRUE);
+      END;
+
+      WITH GLAccount DO BEGIN
+        GET(NormalVATPostingSetup."Purchase VAT Account");
+        UpdateGeneralPostingSetupPurch("Gen. Bus. Posting Group","Gen. Prod. Posting Group",LibraryERM.CreateGLAccountNo);
+        GET(NormalVATPostingSetup."Sales VAT Account");
+        UpdateGeneralPostingSetupSales("Gen. Bus. Posting Group","Gen. Prod. Posting Group",LibraryERM.CreateGLAccountNo);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePostGenJnlLinesInvoiceVendor@35(VAR GenJournalLine@1000 : Record 81;FullVATPostingSetup@1001 : Record 325;GLAccountNo@1002 : Code[20];VendorNo@1003 : Code[20];VAR PmtAmount@1007 : Decimal;VAR Amount@1005 : Decimal;VAR AmountFullVAT@1004 : Decimal);
+    BEGIN
+      Amount := LibraryRandom.RandDecInRange(1000,10000,2);
+      AmountFullVAT := LibraryRandom.RandDecInRange(100,500,2);
+      PmtAmount := 2 * (Amount + AmountFullVAT);
+
+      PrepareGenJnlLine(GenJournalLine);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,Amount);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,FullVATPostingSetup."Purchase VAT Account",AmountFullVAT);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,Amount);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,FullVATPostingSetup."Purchase VAT Account",AmountFullVAT);
+      CreateVendorInvoiceGenJnlLineWithDocumentNo(GenJournalLine,VendorNo,-PmtAmount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreatePostGenJnlLinesInvoiceCustomer@74(VAR GenJournalLine@1000 : Record 81;FullVATPostingSetup@1001 : Record 325;GLAccountNo@1002 : Code[20];CustomerNo@1003 : Code[20];VAR PmtAmount@1007 : Decimal;VAR Amount@1005 : Decimal;VAR AmountFullVAT@1004 : Decimal);
+    BEGIN
+      Amount := LibraryRandom.RandDecInRange(1000,10000,2);
+      AmountFullVAT := LibraryRandom.RandDecInRange(100,500,2);
+      PmtAmount := 2 * (Amount + AmountFullVAT);
+
+      PrepareGenJnlLine(GenJournalLine);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-Amount);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,FullVATPostingSetup."Sales VAT Account",-AmountFullVAT);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,GLAccountNo,-Amount);
+      CreateGLAccountInvoiceGenJnlLine(GenJournalLine,FullVATPostingSetup."Sales VAT Account",-AmountFullVAT);
+      CreateCustomerInvoiceGenJnlLineWithDocumentNo(GenJournalLine,CustomerNo,PmtAmount);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE GLEntriesVerification@19(VAR GLEntry@1000 : Record 17;ExpectedAmount@1005 : Decimal;ExpectedVATAmount@1007 : Decimal);
+    VAR
+      ActualAmount@1003 : Decimal;
+      ActualVATAmount@1006 : Decimal;
+    BEGIN
+      GLEntry.FINDSET;
+      GLEntry.CALCSUMS(Amount,"VAT Amount");
+      ActualAmount := GLEntry.Amount;
+      ActualVATAmount := GLEntry."VAT Amount";
+
+      Assert.AreNearlyEqual(
+        ExpectedAmount,ActualAmount,LibraryERM.GetInvoiceRoundingPrecisionLCY,
+        STRSUBSTNO(AmountError,GLEntry.FIELDCAPTION(Amount),ExpectedAmount,GLEntry.TABLECAPTION));
+
+      Assert.AreNearlyEqual(
+        ExpectedVATAmount,ActualVATAmount,LibraryERM.GetInvoiceRoundingPrecisionLCY,
+        STRSUBSTNO(AmountError,GLEntry.FIELDCAPTION("VAT Amount"),ExpectedVATAmount,GLEntry.TABLECAPTION));
+    END;
+
+    LOCAL PROCEDURE FindVATPostingSetup@91(VAR VATPostingSetup@1000 : Record 325);
+    BEGIN
+      VATPostingSetup.SETRANGE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+    END;
+
+    LOCAL PROCEDURE PurchasePaymentDiscount@44(VAR GenJournalLine@1006 : Record 81;VATPostingSetup@1005 : Record 325;VendorNo@1008 : Code[20];ItemNo@1004 : Code[20]) DiscountAmountExclVAT : Decimal;
+    VAR
+      PurchaseHeader@1000 : Record 38;
+      LineAmount@1002 : Decimal;
+      VATAmount@1003 : Decimal;
+      DiscountAmount@1007 : Decimal;
+    BEGIN
+      // Setup: Update VAT Posting Setup, Create and Post Purchase Invoice.
+      UpdateVATPostingSetup(VATPostingSetup."VAT Bus. Posting Group",VATPostingSetup."VAT Prod. Posting Group",TRUE);
+      LineAmount := CreatePurchaseDocument(PurchaseHeader,VendorNo,ItemNo,PurchaseHeader."Document Type"::Invoice);
+      VATAmount := LineAmount * VATPostingSetup."VAT %" / 100;
+      DiscountAmount := ROUND((LineAmount + VATAmount) * PurchaseHeader."Payment Discount %" / 100);
+      DiscountAmountExclVAT := ROUND(LineAmount * PurchaseHeader."Payment Discount %" / 100);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Exercise: Make Payment for the Posted Purchase Invoice.
+      CreatePostGeneralJournalLine(
+        GenJournalLine,GenJournalLine."Account Type"::Vendor,VendorNo,LineAmount + VATAmount - DiscountAmount);
+    END;
+
+    LOCAL PROCEDURE SalesPaymentDiscount@46(VAR GenJournalLine@1013 : Record 81;VATPostingSetup@1007 : Record 325;CustomerNo@1000 : Code[20];ItemNo@1006 : Code[20]) DiscountAmountExclVAT : Decimal;
+    VAR
+      SalesHeader@1009 : Record 36;
+      LineAmount@1003 : Decimal;
+      VATAmount@1002 : Decimal;
+      DiscountAmount@1015 : Decimal;
+    BEGIN
+      // Setup: Update VAT Posting Setup, Create and Post Sales Invoice.
+      UpdateVATPostingSetup(VATPostingSetup."VAT Bus. Posting Group",VATPostingSetup."VAT Prod. Posting Group",TRUE);
+      LineAmount := CreateSalesDocument(SalesHeader,CustomerNo,ItemNo,SalesHeader."Document Type"::Invoice);
+      VATAmount := LineAmount * VATPostingSetup."VAT %" / 100;
+      DiscountAmount := ROUND((LineAmount + VATAmount) * SalesHeader."Payment Discount %" / 100);
+      DiscountAmountExclVAT := ROUND(LineAmount * SalesHeader."Payment Discount %" / 100);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Exercise: Make Payment for the Posted Sales Invoice.
+      CreatePostGeneralJournalLine(
+        GenJournalLine,GenJournalLine."Account Type"::Customer,CustomerNo,-(LineAmount + VATAmount - DiscountAmount));
+    END;
+
+    LOCAL PROCEDURE SetApplyIDCustLedgEntry@83(InvoiceNo@1000 : Code[20]);
+    VAR
+      CustLedgerEntry@1001 : Record 21;
+    BEGIN
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Invoice,InvoiceNo);
+      LibraryERM.SetAppliestoIdCustomer(CustLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE SetApplyIDVendLedgEntry@82(InvoiceNo@1000 : Code[20]);
+    VAR
+      VendorLedgerEntry@1001 : Record 25;
+    BEGIN
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,VendorLedgerEntry."Document Type"::Invoice,InvoiceNo);
+      LibraryERM.SetAppliestoIdVendor(VendorLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE SetPmtTolPctAndAmount@26(PmtTolPct@1000 : Decimal;MaxPmtTolAmount@1001 : Decimal);
+    VAR
+      GeneralLedgerSetup@1002 : Record 98;
+    BEGIN
+      WITH GeneralLedgerSetup DO BEGIN
+        GET;
+        VALIDATE("Payment Tolerance %",PmtTolPct);
+        VALIDATE("Max. Payment Tolerance Amount",MaxPmtTolAmount);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE SetGenJnlLineProcessWithPmtTol@114(VAR GenJournalLine@1001 : Record 81);
+    VAR
+      PaymentToleranceMgt@1000 : Codeunit 426;
+    BEGIN
+      PaymentToleranceMgt.PmtTolGenJnl(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE GetReceivablesAccountNo@80(CustomerNo@1000 : Code[20]) : Code[20];
+    VAR
+      Customer@1001 : Record 18;
+      CustomerPostingGroup@1002 : Record 92;
+    BEGIN
+      Customer.GET(CustomerNo);
+      CustomerPostingGroup.GET(Customer."Customer Posting Group");
+      EXIT(CustomerPostingGroup.GetReceivablesAccount);
+    END;
+
+    LOCAL PROCEDURE GetPayablesAccountNo@41(VendorNo@1000 : Code[20]) : Code[20];
+    VAR
+      Vendor@1001 : Record 23;
+      VendorPostingGroup@1002 : Record 93;
+    BEGIN
+      Vendor.GET(VendorNo);
+      VendorPostingGroup.GET(Vendor."Vendor Posting Group");
+      EXIT(VendorPostingGroup.GetPayablesAccount);
+    END;
+
+    LOCAL PROCEDURE GetSalesVATAccountNo@87(GLAccountNo@1000 : Code[20]) : Code[20];
+    VAR
+      GLAccount@1002 : Record 15;
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      GLAccount.GET(GLAccountNo);
+      VATPostingSetup.GET(GLAccount."VAT Bus. Posting Group",GLAccount."VAT Prod. Posting Group");
+      EXIT(VATPostingSetup."Sales VAT Account");
+    END;
+
+    LOCAL PROCEDURE GetPurchaseVATAccountNo@50(GLAccountNo@1000 : Code[20]) : Code[20];
+    VAR
+      GLAccount@1002 : Record 15;
+      VATPostingSetup@1001 : Record 325;
+    BEGIN
+      GLAccount.GET(GLAccountNo);
+      VATPostingSetup.GET(GLAccount."VAT Bus. Posting Group",GLAccount."VAT Prod. Posting Group");
+      EXIT(VATPostingSetup."Purchase VAT Account");
+    END;
+
+    LOCAL PROCEDURE GetSalesPmtTolDebitAcc@104(GLAccountNo@1000 : Code[20]) : Code[20];
+    VAR
+      GLAccount@1001 : Record 15;
+      GeneralPostingSetup@1002 : Record 252;
+    BEGIN
+      GLAccount.GET(GLAccountNo);
+      GeneralPostingSetup.GET(GLAccount."Gen. Bus. Posting Group",GLAccount."Gen. Prod. Posting Group");
+      EXIT(GeneralPostingSetup."Sales Pmt. Tol. Debit Acc.");
+    END;
+
+    LOCAL PROCEDURE GetPurchPmtTolCreditAcc@55(GLAccountNo@1000 : Code[20]) : Code[20];
+    VAR
+      GLAccount@1001 : Record 15;
+      GeneralPostingSetup@1002 : Record 252;
+    BEGIN
+      GLAccount.GET(GLAccountNo);
+      GeneralPostingSetup.GET(GLAccount."Gen. Bus. Posting Group",GLAccount."Gen. Prod. Posting Group");
+      EXIT(GeneralPostingSetup."Purch. Pmt. Tol. Credit Acc.");
+    END;
+
+    LOCAL PROCEDURE UnapplyPurchaseDocument@48(DocumentNo@1002 : Code[20]);
+    VAR
+      VendorLedgerEntry@1000 : Record 25;
+    BEGIN
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,VendorLedgerEntry."Document Type"::Payment,DocumentNo);
+      LibraryERM.UnapplyVendorLedgerEntry(VendorLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE UnapplySalesDocument@6(DocumentNo@1002 : Code[20]);
+    VAR
+      CustLedgerEntry@1000 : Record 21;
+    BEGIN
+      LibraryERM.FindCustomerLedgerEntry(CustLedgerEntry,CustLedgerEntry."Document Type"::Payment,DocumentNo);
+      LibraryERM.UnapplyCustomerLedgerEntry(CustLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE UpdateGeneralPostingSetupPurch@4(GenBusPostingGroup@1000 : Code[20];GenProdPostingGroup@1001 : Code[20];PurchPmtDiscCreditAcc@1004 : Code[20]) OldPurchPmtDiscCreditAcc : Code[20];
+    VAR
+      GeneralPostingSetup@1003 : Record 252;
+    BEGIN
+      GeneralPostingSetup.GET(GenBusPostingGroup,GenProdPostingGroup);
+      OldPurchPmtDiscCreditAcc := GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc.";
+      GeneralPostingSetup."Purch. Pmt. Disc. Credit Acc." := PurchPmtDiscCreditAcc;  // Using assignment to avoid error in ES.
+      GeneralPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateGeneralPostingSetupSales@9(GenBusPostingGroup@1000 : Code[20];GenProdPostingGroup@1001 : Code[20];SalesPmtDiscDebitAcc@1004 : Code[20]) OldSalesPmtDiscDebitAcc : Code[20];
+    VAR
+      GeneralPostingSetup@1003 : Record 252;
+    BEGIN
+      GeneralPostingSetup.GET(GenBusPostingGroup,GenProdPostingGroup);
+      OldSalesPmtDiscDebitAcc := GeneralPostingSetup."Sales Pmt. Disc. Debit Acc.";
+      GeneralPostingSetup."Sales Pmt. Disc. Debit Acc." := SalesPmtDiscDebitAcc;  // Using assignment to avoid error in ES.
+      GeneralPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateVATPostingSetup@5(VATBusPostingGroup@1000 : Code[20];VATProdPostingGroup@1002 : Code[20];AdjustforPaymentDiscount@1001 : Boolean);
+    VAR
+      VATPostingSetup@1003 : Record 325;
+    BEGIN
+      VATPostingSetup.GET(VATBusPostingGroup,VATProdPostingGroup);
+      VATPostingSetup.VALIDATE("Adjust for Payment Discount",AdjustforPaymentDiscount);
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateDefaultVATSetupPct@12();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      VATPostingSetup.SETRANGE("Unrealized VAT Type",VATPostingSetup."Unrealized VAT Type"::" ");
+      LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+      VATPostingSetup.VALIDATE("VAT %",25);
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateGenJnlLineVATAmount@64(VAR GenJournalLine@1000 : Record 81;NewVATAmount@1001 : Decimal);
+    BEGIN
+      WITH GenJournalLine DO BEGIN
+        VALIDATE("VAT Amount",NewVATAmount);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateGenJnlLineAppliesToID@96(VAR GenJournalLine@1000 : Record 81);
+    BEGIN
+      WITH GenJournalLine DO BEGIN
+        VALIDATE("Applies-to ID",USERID);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateGenJnlTemplateAllowVATDifference@78(GenJournalTemplateName@1001 : Code[10];AllowVATDifference@1002 : Boolean);
+    VAR
+      GenJournalTemplate@1000 : Record 80;
+    BEGIN
+      WITH GenJournalTemplate DO BEGIN
+        GET(GenJournalTemplateName);
+        VALIDATE("Allow VAT Difference",AllowVATDifference);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntry@42(DocumentNo@1004 : Code[20];GenBusPostingGroup@1001 : Code[20];GenProdPostingGroup@1002 : Code[20];ExpectedAmount@1005 : Decimal;ExpectedVATAmount@1006 : Decimal);
+    VAR
+      GLEntry@1003 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.SETRANGE("Gen. Bus. Posting Group",GenBusPostingGroup);
+      GLEntry.SETRANGE("Gen. Prod. Posting Group",GenProdPostingGroup);
+      GLEntriesVerification(GLEntry,ExpectedAmount,ExpectedVATAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryForAccount@77(DocumentNo@1004 : Code[20];GLAccountNo@1000 : Code[20];ExpectedAmount@1005 : Decimal;ExpectedVATAmount@1006 : Decimal);
+    VAR
+      GLEntry@1003 : Record 17;
+    BEGIN
+      WITH GLEntry DO BEGIN
+        SETRANGE("Document No.",DocumentNo);
+        SETRANGE("G/L Account No.",GLAccountNo);
+        CALCSUMS(Amount,"VAT Amount");
+        TESTFIELD(Amount,ExpectedAmount);
+        TESTFIELD("VAT Amount",ExpectedVATAmount);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyPmtDiscEntryInGLEntry@45(DocumentNo@1002 : Code[20];GLAccountNo@1001 : Code[20];DocumentType@1008 : Option;ExpectedAmount@1005 : Decimal;ExpectedVATAmount@1007 : Decimal);
+    VAR
+      GLEntry@1000 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("Document No.",DocumentNo);
+      GLEntry.SETRANGE("Document Type",DocumentType);
+      GLEntry.SETRANGE("G/L Account No.",GLAccountNo);
+      GLEntriesVerification(GLEntry,ExpectedAmount,ExpectedVATAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyVATEntry@33(DocumentNo@1002 : Code[20];ExpectedBase@1005 : Decimal;ExpectedAmount@1007 : Decimal);
+    VAR
+      VATEntry@1000 : Record 254;
+    BEGIN
+      WITH VATEntry DO BEGIN
+        SETRANGE("Document No.",DocumentNo);
+        CALCSUMS(Base,Amount);
+        Assert.AreEqual(
+          ExpectedBase,Base,
+          STRSUBSTNO(AmountError,FIELDCAPTION(Base),ExpectedBase,TABLECAPTION));
+        Assert.AreEqual(
+          ExpectedAmount,Amount,
+          STRSUBSTNO(AmountError,FIELDCAPTION(Amount),ExpectedAmount,TABLECAPTION));
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyVATEntryCount@31(DocumentNo@1002 : Code[20];ExpectedCount@1005 : Integer);
+    VAR
+      DummyVATEntry@1000 : Record 254;
+    BEGIN
+      DummyVATEntry.SETRANGE("Document No.",DocumentNo);
+      Assert.RecordCount(DummyVATEntry,ExpectedCount);
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryCount@67(DocumentNo@1001 : Code[20];ExpectedCount@1000 : Integer);
+    VAR
+      DummyGLEntry@1002 : Record 17;
+    BEGIN
+      DummyGLEntry.SETRANGE("Document No.",DocumentNo);
+      Assert.RecordCount(DummyGLEntry,ExpectedCount);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PaymentToleranceWarning_MPH@37(VAR PaymentToleranceWarning@1000 : TestPage 591);
+    VAR
+      Posting@1001 : ' ,Payment Tolerance Accounts,Remaining Amount';
+    BEGIN
+      PaymentToleranceWarning.Posting.SETVALUE(Posting::"Payment Tolerance Accounts");
+      PaymentToleranceWarning.YES.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

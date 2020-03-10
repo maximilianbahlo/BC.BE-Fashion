@@ -1,0 +1,31 @@
+﻿OBJECT Codeunit 5138674 Purch.-Get Receipt Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.07.19;
+    Time=15:04:00;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetCompleteinInvoice@5079200(PurchRcptLine_PT@5079200 : Record 121;Value_P@5079201 : Boolean);
+    BEGIN
+      // beterna SKe 17.07.2019
+      PurchRcptLine_PT.SETRANGE("Complete in Invoice",Value_P);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 17.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

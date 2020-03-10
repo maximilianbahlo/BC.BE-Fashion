@@ -1,0 +1,43 @@
+﻿OBJECT Table 134483 Table With Dimension Set ID
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               // to test that modification of global dim codes does not run OnModify trigger
+               ERROR(OnModifyErr);
+             END;
+
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes }
+    { 29  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionClass='1,2,1' }
+    { 30  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionClass='1,2,2' }
+    { 9480;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      OnModifyErr@1000 : TextConst 'ENU=TAB134483.OnModify should not be called.';
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,590 @@
+﻿OBJECT Page 5079489 IN INVOIC
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN INVOIC;
+               ENU=IN INVOIC];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079475;
+    DelayedInsert=Yes;
+    PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Belege;
+                                ENU=New,Process,Report,Documents];
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300034;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 71500   ;2   ;Action    ;
+                      ShortCutKey=Ctrl+1;
+                      CaptionML=[DEU=1 -  Prüfe IN INVOIC;
+                                 ENU=Check &IN INVOIC];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_L@1117300001 : TextConst 'DEU=Wollen Sie %1 %2 prüfen?;ENU=Check %1 %2 and create possible conversions?';
+                               BEGIN
+                                 CLEAR(ININVOICMgt_GC);
+                                 IF CONFIRM(Text001_L,FALSE,TABLECAPTION,"No.") THEN
+                                   ININVOICMgt_GC.CheckININVOIC(Rec);
+                               END;
+                                }
+      { 71503   ;2   ;Action    ;
+                      ShortCutKey=Ctrl+1;
+                      CaptionML=[DEU=2 - Verarbeite IN INVOIC;
+                                 ENU=&Process IN INVOIC];
+                      Promoted=Yes;
+                      Image=New;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(ININVOICMgt_GC);
+                                 ININVOICMgt_GC.ProcessInINVOIC(Rec,FALSE);
+                               END;
+                                }
+      { 72300   ;2   ;Action    ;
+                      CaptionML=[DEU=&Beleg manuell archivieren;
+                                 ENU=Archive Document manually];
+                      PromotedIsBig=Yes;
+                      Image=DeleteAllBreakpoints;
+                      OnAction=VAR
+                                 ININVOICHeader_LT@71502 : Record 5079475;
+                                 EDIMgt_LC@71501 : Codeunit 5079459;
+                                 RecRef_LTR@5079200 : RecordRef;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ININVOICHeader_LT);
+                                 RecRef_LTR.GETTABLE(ININVOICHeader_LT);
+                                 EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      Name=Öffne EK-Rechnungen;
+                      CaptionML=[DEU=Ö&ffne EK-Belege;
+                                 ENU=Open Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 PurchaseHeader_LT@5079201 : Record 38;
+                               BEGIN
+                                 CLEAR(ININVOICMgt_GC);
+                                 IF "Create Purchase Invoice" THEN
+                                   ININVOICMgt_GC.OpenDocuments(Rec,PurchaseHeader_LT."Document Type"::Invoice)
+                                 ELSE
+                                   ININVOICMgt_GC.OpenDocuments(Rec,PurchaseHeader_LT."Document Type"::"Credit Memo");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079202;2;Group     ;
+                GroupType=Group }
+
+    { 1117300000;3;Field  ;
+                SourceExpr="No.";
+                Editable=False }
+
+    { 1117300002;3;Field  ;
+                SourceExpr=Description }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Has Error";
+                Editable=False }
+
+    { 1117300014;3;Field  ;
+                SourceExpr="Error Text";
+                Editable=False }
+
+    { 5079201;2;Group     ;
+                GroupType=Group }
+
+    { 1117300016;3;Field  ;
+                SourceExpr="Document created";
+                Editable=False }
+
+    { 1117300018;3;Field  ;
+                SourceExpr="Document Creation Date";
+                Editable=False }
+
+    { 1117300020;3;Field  ;
+                SourceExpr="Document Creation Time";
+                Editable=False }
+
+    { 5079204;3;Field     ;
+                SourceExpr="Document Type" }
+
+    { 5079205;3;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079208;3;Field     ;
+                SourceExpr="Posted Document No." }
+
+    { 1117300161;3;Field  ;
+                SourceExpr="Sum Quantity Difference" }
+
+    { 1117300163;3;Field  ;
+                SourceExpr="Sum Amount Difference" }
+
+    { 5079203;2;Group     ;
+                GroupType=Group }
+
+    { 72305;3  ;Field     ;
+                SourceExpr="Record Key";
+                Editable=False }
+
+    { 72304;3  ;Field     ;
+                SourceExpr="Message Name";
+                Editable=False }
+
+    { 72303;3  ;Field     ;
+                SourceExpr="ID Receiver" }
+
+    { 72302;3  ;Field     ;
+                SourceExpr="ID Sender" }
+
+    { 1000000042;1;Part   ;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079490 }
+
+    { 5079207;1;Group     ;
+                CaptionML=[DEU=Interne Felder;
+                           ENU=Internal Fields] }
+
+    { 72313;2  ;Field     ;
+                SourceExpr="EDI Partner Code";
+                Editable=False }
+
+    { 72312;2  ;Field     ;
+                SourceExpr="EDI Partner Description" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Buy-from Vendor No. (int.)" }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Buy-From Vendor Name (int.)" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Pay-to Vendor No. (int.)" }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Consignment Vendor (int.)" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Invoice Date (internal)" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Valuta Date (internal)" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Currency Code (internal)" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Charge % 1 (internal)" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Charge Amount 1 (internal)" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Charge % 2 (internal)" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Charge Amount 2 (internal)" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Charge % 3 (internal)" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Charge Amount 3 (internal)" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Payable Amount (int.)" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Referring Document No. (int.)" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Consignment Invoice (int.)" }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Amount all Doc. (int.)" }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Amount Diff. all Doc. (int.)" }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Amount Diff. % all Doc. (int.)" }
+
+    { 5079206;1;Group     ;
+                CaptionML=[DEU=Verarbeitung;
+                           ENU=Processing];
+                GroupType=Group }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Create Purchase Invoice" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Create Purchase Cr. Memo" }
+
+    { 1906228201;1;Group  ;
+                CaptionML=[DEU=Kopfdaten 1;
+                           ENU=Header Data 1] }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Record Key 2" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="INVOIC Document Type" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Invoice No." }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Invoice Date" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Valuta Date";
+                Visible=FALSE }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Delivery Receipt No.";
+                Visible=FALSE }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Customer Order No.";
+                Visible=FALSE }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="Invoice No. Ref. Credit Memo";
+                Visible=FALSE }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="GLN Customer";
+                Visible=FALSE }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="VAT ID Customer";
+                Visible=FALSE }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="GLN Vendor" }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="VAT ID Vendor";
+                Visible=FALSE }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="GLN Consignee" }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="GLN Invoice Recipient";
+                Visible=FALSE }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="VAT ID Invoice Recipient";
+                Visible=FALSE }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="GLN Invoicing Party";
+                Visible=FALSE }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="VAT ID Invoicing Party";
+                Visible=FALSE }
+
+    { 1906228101;1;Group  ;
+                CaptionML=[DEU=Kopfdaten 2;
+                           ENU=Header Data 2];
+                Editable=FALSE }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="Charge Sign 1" }
+
+    { 1117300074;2;Field  ;
+                SourceExpr="Calculation Sequence Index 1";
+                Visible=FALSE }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="Charge % 1";
+                Visible=FALSE }
+
+    { 1117300078;2;Field  ;
+                SourceExpr="Charge Amount 1" }
+
+    { 1117300080;2;Field  ;
+                SourceExpr="Charge Sign 2";
+                Visible=FALSE }
+
+    { 1117300082;2;Field  ;
+                SourceExpr="Calculation Sequence Index 2";
+                Visible=FALSE }
+
+    { 1117300084;2;Field  ;
+                SourceExpr="Charge % 2";
+                Visible=FALSE }
+
+    { 1117300086;2;Field  ;
+                SourceExpr="Charge Amount 2";
+                Visible=FALSE }
+
+    { 1117300088;2;Field  ;
+                SourceExpr="Charge Sign 3";
+                Visible=FALSE }
+
+    { 1117300090;2;Field  ;
+                SourceExpr="Calculation Sequence Index 3";
+                Visible=FALSE }
+
+    { 1117300092;2;Field  ;
+                SourceExpr="Charge % 3";
+                Visible=FALSE }
+
+    { 1117300094;2;Field  ;
+                SourceExpr="Charge Amount 3";
+                Visible=FALSE }
+
+    { 1906228001;1;Group  ;
+                CaptionML=[DEU=Kopfdaten 3;
+                           ENU=Header Data 3];
+                Editable=FALSE }
+
+    { 1117300096;2;Field  ;
+                SourceExpr="VAT %";
+                Visible=FALSE }
+
+    { 1117300098;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300104;2;Field  ;
+                SourceExpr="Transport Type Code";
+                Visible=FALSE }
+
+    { 1117300106;2;Field  ;
+                SourceExpr="Means of Transport Type Code";
+                Visible=FALSE }
+
+    { 1117300108;2;Field  ;
+                SourceExpr="Carrier Name";
+                Visible=FALSE }
+
+    { 1117300110;2;Field  ;
+                SourceExpr="Shipment Methods INCOTERMS";
+                Visible=FALSE }
+
+    { 1117300112;2;Field  ;
+                SourceExpr="Payment Target Days" }
+
+    { 1117300114;2;Field  ;
+                SourceExpr="Payment Target Date" }
+
+    { 1117300116;2;Field  ;
+                SourceExpr="Valuta Days" }
+
+    { 1117300166;2;Field  ;
+                SourceExpr="Statement No." }
+
+    { 1117300118;2;Field  ;
+                SourceExpr="No. of Days for Discount 1";
+                Visible=FALSE }
+
+    { 1117300120;2;Field  ;
+                SourceExpr="Discount % 1";
+                Visible=FALSE }
+
+    { 1117300122;2;Field  ;
+                SourceExpr="Discount Date 1";
+                Visible=FALSE }
+
+    { 1117300124;2;Field  ;
+                SourceExpr="Discount Amount 1";
+                Visible=FALSE }
+
+    { 1117300126;2;Field  ;
+                SourceExpr="No. of Days for Discount 2";
+                Visible=FALSE }
+
+    { 1117300128;2;Field  ;
+                SourceExpr="Discount % 2";
+                Visible=FALSE }
+
+    { 1117300130;2;Field  ;
+                SourceExpr="Discount Date 2";
+                Visible=FALSE }
+
+    { 1117300132;2;Field  ;
+                SourceExpr="Discount Amount 2";
+                Visible=FALSE }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Electronic Signature";
+                Visible=FALSE }
+
+    { 1906228701;1;Group  ;
+                CaptionML=[DEU=Summe;
+                           ENU=Sum] }
+
+    { 1117300100;2;Field  ;
+                SourceExpr="Record Key 3" }
+
+    { 1117300102;2;Field  ;
+                SourceExpr="Line Amount Sum";
+                Visible=FALSE }
+
+    { 1117300134;2;Field  ;
+                SourceExpr="Charge Amount Sum";
+                Visible=FALSE }
+
+    { 1117300136;2;Field  ;
+                SourceExpr="VAT Base Amount";
+                Visible=FALSE }
+
+    { 1117300138;2;Field  ;
+                SourceExpr="VAT Amount Sum";
+                Visible=FALSE }
+
+    { 1117300140;2;Field  ;
+                SourceExpr="Payable Amount" }
+
+    { 1117300142;2;Field  ;
+                SourceExpr="Discount Base Amount";
+                Visible=FALSE }
+
+    { 1117300144;2;Field  ;
+                SourceExpr="VAT % 1";
+                Visible=FALSE }
+
+    { 1117300146;2;Field  ;
+                SourceExpr="Line Amount Sum VAT % 1";
+                Visible=FALSE }
+
+    { 1117300148;2;Field  ;
+                SourceExpr="VAT Amount Sum VAT % 1";
+                Visible=FALSE }
+
+    { 1117300150;2;Field  ;
+                SourceExpr="Charge Amount Sum VAT % 1";
+                Visible=FALSE }
+
+    { 1117300152;2;Field  ;
+                SourceExpr="VAT % 2";
+                Visible=FALSE }
+
+    { 1117300154;2;Field  ;
+                SourceExpr="Line Amount Sum VAT % 2";
+                Visible=FALSE }
+
+    { 1117300156;2;Field  ;
+                SourceExpr="VAT Amount Sum VAT % 2";
+                Visible=FALSE }
+
+    { 1117300158;2;Field  ;
+                SourceExpr="Charge Amount Sum VAT % 2";
+                Visible=FALSE }
+
+    { 1117300169;2;Field  ;
+                SourceExpr="VAT Base Amount VAT % 1";
+                Visible=FALSE }
+
+    { 1117300171;2;Field  ;
+                SourceExpr="VAT Base Amount VAT % 2";
+                Visible=FALSE }
+
+    { 72310;1  ;Group     ;
+                CaptionML=DEU=Datei Informationen;
+                Editable=False;
+                GroupType=Group }
+
+    { 72309;2  ;Field     ;
+                SourceExpr="Import Date";
+                Editable=False }
+
+    { 72308;2  ;Field     ;
+                SourceExpr="Import Time";
+                Editable=False }
+
+    { 72307;2  ;Field     ;
+                SourceExpr="File Name";
+                Editable=False }
+
+    { 72306;2  ;Field     ;
+                SourceExpr="Event No.";
+                Editable=False }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 71502;1  ;Part      ;
+                CaptionML=[DEU=EDI Fehlercode Kopf Informationen;
+                           ENU=EDI Error Code Header FactBox];
+                SubPageLink=Source Type=CONST(5079475),
+                            Source No.=FIELD(No.),
+                            Source Line No.=CONST(0);
+                PagePartID=Page5407758;
+                PartType=Page }
+
+    { 71501;1  ;Part      ;
+                Name=EDI Error Code Subfrom FactBox;
+                CaptionML=[DEU=EDI Fehlercode Zeilen Informationen;
+                           ENU=EDI Error Code Lines FactBox];
+                SubPageLink=Source Type=CONST(5079476),
+                            Source No.=FIELD(Document No.),
+                            Source Line No.=FIELD(Line No.);
+                PagePartID=Page5407758;
+                ProviderID=1000000042;
+                PartType=Page }
+
+    { 71507;1  ;Part      ;
+                CaptionML=[DEU=Bisherige EDI Artikel Informationen;
+                           ENU=EDI Item Information];
+                SubPageLink=Code=FIELD("EAN (internal)");
+                PagePartID=Page5407762;
+                ProviderID=1000000042;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ININVOICMgt_GC@71500 : Codeunit 5079468;
+
+    BEGIN
+    {
+      BEDAV SK 26.03.12 BTE V.15: Neu Felder 2047, 3017, 3018
+      BEDAV BL 02.02.2017 : Layout
+      beterna BL 30.07.2018 : Layout
+    }
+    END.
+  }
+}
+

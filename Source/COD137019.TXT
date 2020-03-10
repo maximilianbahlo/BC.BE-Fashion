@@ -1,0 +1,1084 @@
+﻿OBJECT Codeunit 137019 SCM Correct Invoice
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Cancelled Document] [Invoice] [Sales]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryCosting@1006 : Codeunit 132200;
+      LibraryERM@1005 : Codeunit 131300;
+      LibraryInventory@1008 : Codeunit 132201;
+      LibraryItemTracking@1002 : Codeunit 130502;
+      LibraryPurchase@1007 : Codeunit 130512;
+      LibrarySales@1001 : Codeunit 130509;
+      LibrarySetupStorage@1004 : Codeunit 131009;
+      LibrarySmallBusiness@1010 : Codeunit 132213;
+      LibraryLowerPermissions@1011 : Codeunit 132217;
+      LibraryVariableStorage@1015 : Codeunit 131004;
+      LibraryUtility@1014 : Codeunit 131000;
+      LibraryJob@1012 : Codeunit 131920;
+      IsInitialized@1003 : Boolean;
+      CancelledDocExistsErr@1009 : TextConst 'ENU=Cancelled document exists.';
+      CannotAssignNumbersAutoErr@1016 : TextConst 'ENU=It is not possible to assign numbers automatically. If you want the program to assign numbers automatically, please activate Default Nos.';
+
+    [Test]
+    PROCEDURE TestCorrectInvoiceCostReversing@86();
+    VAR
+      Cust@1002 : Record 18;
+      Item@1003 : Record 27;
+      SalesInvoiceHeader@1010 : Record 112;
+      GLEntry@1008 : Record 17;
+      Vend@1012 : Record 23;
+      SalesHeaderCorrection@1009 : Record 36;
+      LastItemLedgEntry@1007 : Record 32;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+      LibraryPurch@1011 : Codeunit 130512;
+    BEGIN
+      Initialize;
+
+      IF GLEntry.FINDLAST THEN;
+
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvoiceHeader);
+      CheckSomethingIsPosted(Item,Cust);
+
+      LastItemLedgEntry.FINDLAST;
+      Assert.AreEqual(-1,LastItemLedgEntry."Shipped Qty. Not Returned",'');
+
+      // EXERCISE
+      TurnOffExactCostReversing;
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY: The correction must use Exact Cost reversing
+      LastItemLedgEntry.FIND;
+      Assert.AreEqual(
+        0,LastItemLedgEntry."Shipped Qty. Not Returned",
+        'The quantity on the shipment item ledger should appear as returned');
+
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+
+      // VERIFY: Check exact reversing work even when new costs are introduced
+      LibraryPurch.CreateVendor(Vend);
+      CreateAndPostPurchInvForItem(Vend,Item,1,1);
+
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestCorrectInvoiceGLAccount@7();
+    VAR
+      SalesHeader@1011 : Record 36;
+      Cust@1010 : Record 18;
+      Item@1013 : Record 27;
+      SalesLine@1008 : Record 37;
+      SalesInvoiceHeader@1003 : Record 112;
+      SalesHeaderTmp@1002 : Record 36;
+      GLEntry@1007 : Record 17;
+      CorrectPostedSalesInvoice@1005 : Codeunit 1303;
+      LibrarySales@1001 : Codeunit 130509;
+    BEGIN
+      Initialize;
+
+      CreateSalesInvForNewItemAndCust(Item,Cust,1,1,SalesHeader,SalesLine);
+
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::"G/L Account",LibraryERM.CreateGLAccountWithSalesSetup,1);
+      SalesLine.VALIDATE("Unit Price",1);
+      SalesLine.MODIFY(TRUE);
+
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::"G/L Account",LibraryERM.CreateGLAccountWithSalesSetup,1);
+      SalesLine.VALIDATE(Type,SalesLine.Type::" ");
+      SalesLine.VALIDATE(Description,'Blank line');
+      SalesLine.MODIFY(TRUE);
+
+      SalesInvoiceHeader.GET(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+
+      GLEntry.FINDLAST;
+
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestPostingDateInvtBlocked@10();
+    VAR
+      Cust@1012 : Record 18;
+      Vend@1018 : Record 23;
+      Item@1011 : Record 27;
+      SalesInvoiceHeader@1005 : Record 112;
+      SalesHeaderTmp@1004 : Record 36;
+      InvtPeriod@1003 : Record 5814;
+      GLEntry@1009 : Record 17;
+      CorrectPostedSalesInvoice@1008 : Codeunit 1303;
+      LibrarySales@1006 : Codeunit 130509;
+      LibraryPurch@1001 : Codeunit 130512;
+    BEGIN
+      Initialize;
+
+      CreateItemWithPrice(Item,0);
+
+      LibraryPurch.CreateVendor(Vend);
+      CreateAndPostPurchInvForItem(Vend,Item,1,1);
+
+      LibrarySales.CreateCustomer(Cust);
+      SellItem(Cust,Item,1,SalesInvoiceHeader);
+
+      LibraryCosting.AdjustCostItemEntries('','');
+
+      InvtPeriod.INIT;
+      InvtPeriod."Ending Date" := CALCDATE('<+1D>',WORKDATE);
+      InvtPeriod.Closed := TRUE;
+      InvtPeriod.INSERT;
+      COMMIT;
+
+      GLEntry.FINDLAST;
+
+      // EXERCISE
+      ASSERTERROR CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+      InvtPeriod.DELETE;
+      COMMIT;
+
+      CheckNothingIsCreated(Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestGetShptInvoiceFromOrder@22();
+    VAR
+      SalesHeader@1016 : Record 36;
+      Cust@1014 : Record 18;
+      Item@1012 : Record 27;
+      SalesLine@1010 : Record 37;
+      SalesShptLine@1006 : Record 111;
+      SalesInvoiceHeader@1005 : Record 112;
+      SalesHeaderTmp@1003 : Record 36;
+      GLEntry@1004 : Record 17;
+      CorrectPostedSalesInvoice@1002 : Codeunit 1303;
+      SalesGetShpt@1007 : Codeunit 64;
+    BEGIN
+      Initialize;
+
+      CreateItemWithPrice(Item,1);
+      LibrarySales.CreateCustomer(Cust);
+
+      // It should not be possible to cancel a get shipment invoice that is associated to an order
+      CreateSalesOrderForItem(Cust,Item,1,SalesHeader,SalesLine);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+
+      SalesShptLine.SETRANGE("Order No.",SalesLine."Document No.");
+      SalesShptLine.SETRANGE("Order Line No.",SalesLine."Line No.");
+      SalesShptLine.FINDFIRST;
+
+      CLEAR(SalesHeader);
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,Cust."No.");
+      SalesGetShpt.SetSalesHeader(SalesHeader);
+      SalesGetShpt.CreateInvLines(SalesShptLine);
+      SalesInvoiceHeader.GET(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+      COMMIT;
+
+      GLEntry.FINDLAST;
+
+      // EXERCISE (TFS ID: 306797)
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderTmp);
+
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestItemTracking@15();
+    VAR
+      GLEntry@1003 : Record 17;
+      SalesHeader@1016 : Record 36;
+      SalesLine@1009 : Record 37;
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      Customer@1001 : Record 18;
+      Item@1012 : Record 27;
+      SalesInvoiceHeader@1005 : Record 112;
+      SalesHeaderCorrection@1007 : Record 36;
+      ReservEntry@1008 : Record 337;
+      CorrectPostedSalesInvoice@1006 : Codeunit 1303;
+      InvoiceNo@1000 : Code[20];
+    BEGIN
+      Initialize;
+
+      CreateItemWithPrice(Item,0);
+
+      LibraryPurchase.CreatePurchaseDocumentWithItem(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Invoice,LibraryPurchase.CreateVendorNo,Item."No.",1,'',0D);
+      LibraryItemTracking.CreatePurchOrderItemTracking(ReservEntry,PurchaseLine,'','LOT1',1);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      GLEntry.FINDLAST;
+
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::Invoice,LibrarySales.CreateCustomerNo,Item."No.",1,'',0D);
+      LibraryItemTracking.CreateSalesOrderItemTracking(ReservEntry,SalesLine,'','LOT1',1);
+      InvoiceNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      SalesInvoiceHeader.GET(InvoiceNo);
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY
+      Customer.GET(SalesInvoiceHeader."Sell-to Customer No.");
+      CheckEverythingIsReverted(Item,Customer,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE TestJobNo@21();
+    VAR
+      SalesHeader@1017 : Record 36;
+      Cust@1015 : Record 18;
+      Item@1013 : Record 27;
+      SalesLine@1011 : Record 37;
+      SalesInvoiceHeader@1006 : Record 112;
+      Job@1020 : Record 167;
+      GLEntry@1002 : Record 17;
+      SalesHeaderCorrection@1004 : Record 36;
+      CorrectPostedSalesInvoice@1003 : Codeunit 1303;
+    BEGIN
+      Initialize;
+
+      CreateSalesInvForNewItemAndCust(Item,Cust,1,1,SalesHeader,SalesLine);
+
+      LibraryJob.CreateJob(Job);
+      SalesLine.VALIDATE("Job No.",Job."No.");
+      SalesLine.MODIFY(TRUE);
+      SalesInvoiceHeader.GET(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+
+      // CHECK IT NOT BE POSSIBLE TO REVERT A JOBS RELATED INVOICE
+      GLEntry.FINDLAST;
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // VERIFY
+      CheckEverythingIsReverted(Item,Cust,GLEntry);
+    END;
+
+    [Test]
+    PROCEDURE CancelInvoiceAfterApplyUnapplyToCreditMemo@1();
+    VAR
+      Item@1001 : Record 27;
+      Cust@1002 : Record 18;
+      SalesInvHeader@1000 : Record 112;
+      SalesCrMemoHeader@1004 : Record 114;
+      NewSalesCrMemoHeader@1006 : Record 114;
+      CancelledDocument@1005 : Record 1900;
+      CorrectPostedSalesInvoice@1003 : Codeunit 1303;
+    BEGIN
+      // [SCENARIO 168492] Corrective Credit Memo is generated when there are other credit memos applied and unapplied to invoice before cancellation
+
+      Initialize;
+      // [GIVEN] Posted Invoice "A"
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [GIVEN] Unapplied Credit Memo "B"
+      PostApplyUnapplyCreditMemoToInvoice(SalesInvHeader);
+      SalesCrMemoHeader.SETRANGE("Bill-to Customer No.",SalesInvHeader."Bill-to Customer No.");
+      SalesCrMemoHeader.FINDLAST;
+      COMMIT;
+
+      // [WHEN] Cancel Posted Invoice "A"
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvHeader);
+
+      // [THEN] Corrective Credit Memo "C" is generated
+      NewSalesCrMemoHeader.SETRANGE("Bill-to Customer No.",SalesInvHeader."Bill-to Customer No.");
+      NewSalesCrMemoHeader.FINDLAST;
+
+      // [THEN] Cancelled Document is generated (Invoice = "A", "Credit Memo" = "C")
+      CancelledDocument.GET(DATABASE::"Sales Invoice Header",SalesInvHeader."No.");
+      CancelledDocument.TESTFIELD("Cancelled By Doc. No.",NewSalesCrMemoHeader."No.");
+
+      // [THEN] No Cancelled Document with "Credit Memo" = "B"
+      Assert.IsFalse(
+        CancelledDocument.FindSalesCorrectiveCrMemo(SalesCrMemoHeader."No."),CancelledDocExistsErr);
+    END;
+
+    [Test]
+    PROCEDURE NoInvoiceRoundingWhenCorrectInvoice@3();
+    VAR
+      Item@1001 : Record 27;
+      Cust@1002 : Record 18;
+      SalesHeader@1005 : Record 36;
+      SalesInvHeader@1003 : Record 112;
+      CorrectPostedSalesInvoice@1000 : Codeunit 1303;
+      ExpectedAmount@1006 : Decimal;
+    BEGIN
+      // [FEATURE] [Invoice Rounding]
+      // [SCENARIO 169199] No invoice rounding is assigned to new Invoice when correct original invoice
+
+      Initialize;
+      // [GIVEN] "Invoice Rounding Precision" is 1.00 in "General Ledger Setup" and On in Sales & Receivables Setup
+      SetInvoiceRounding;
+
+      // [GIVEN] Posted Invoice "A" with total amount = 100 (Amount Including VAT is 99.98, Invoice Rounding Line is 0.02)
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,99.98,1,SalesInvHeader);
+      LibrarySmallBusiness.UpdateInvRoundingAccountWithSalesSetup(
+        SalesInvHeader."Customer Posting Group",SalesInvHeader."Gen. Bus. Posting Group");
+      ExpectedAmount := GetAmountInclVATOfSalesInvLine(SalesInvHeader);
+      LibraryLowerPermissions.SetSalesDocsPost;
+      COMMIT;
+
+      // [WHEN] Correct Posted Invoice "A" with new Invoice "B"
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvHeader,SalesHeader);
+
+      // [THEN] "Amount Including VAT" of Invoice "B" is 99.98
+      SalesHeader.CALCFIELDS("Amount Including VAT");
+      SalesHeader.TESTFIELD("Amount Including VAT",ExpectedAmount);
+
+      // [THEN] Invoice Rounding Line does not exist in Invoice "B"
+      VerifyInvRndLineDoesNotExistInSalesHeader(SalesHeader);
+    END;
+
+    [Test]
+    PROCEDURE CorrectiveCrMemoIsRoundedWhenCancelInvoice@5();
+    VAR
+      Item@1005 : Record 27;
+      Cust@1004 : Record 18;
+      SalesInvHeader@1000 : Record 112;
+      SalesCrMemoHeader@1002 : Record 114;
+      CorrectPostedSalesInvoice@1003 : Codeunit 1303;
+    BEGIN
+      // [FEATURE] [Invoice Rounding]
+      // [SCENARIO 169199] Corrective Credit Memo is rounded according to "Inv. Rounding Precision" when cancel Invoice
+
+      Initialize;
+      // [GIVEN] "Invoice Rounding Precision" is 1.00 in "General Ledger Setup" and On in Sales & Receivables Setup
+      SetInvoiceRounding;
+
+      // [GIVEN] Posted Invoice "A" with total amount = 100 (Amount Including VAT is 99.98, Invoice Rounding Line is 0.02)
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,99.98,1,SalesInvHeader);
+      LibrarySmallBusiness.UpdateInvRoundingAccountWithSalesSetup(
+        SalesInvHeader."Customer Posting Group",SalesInvHeader."Gen. Bus. Posting Group");
+      SalesInvHeader.CALCFIELDS("Amount Including VAT");
+      LibraryLowerPermissions.SetSalesDocsPost;
+      COMMIT;
+
+      // [WHEN] Cancel Posted Invoice "A" with Corrective Credit Memo "B"
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvHeader);
+
+      // [THEN] "Amount Including VAT" of Credit Memo "B" is 100
+      LibrarySmallBusiness.FindSalesCorrectiveCrMemo(SalesCrMemoHeader,SalesInvHeader);
+      SalesCrMemoHeader.CALCFIELDS("Amount Including VAT");
+      SalesCrMemoHeader.TESTFIELD("Amount Including VAT",SalesInvHeader."Amount Including VAT");
+
+      // [THEN] Invoice Rounding Line exists in Invoice "B"
+      VerifyInvRndLineExistsInSalesCrMemoHeader(SalesCrMemoHeader);
+    END;
+
+    [Test]
+    PROCEDURE PossibleToCorrectInvoiceWithManuallyInsertedInvRndAccount@6();
+    VAR
+      Item@1000 : Record 27;
+      Cust@1004 : Record 18;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1006 : Record 37;
+      SalesInvHeader@1002 : Record 112;
+      SalesCrMemoHeader@1010 : Record 114;
+      CorrectPostedSalesInvoice@1001 : Codeunit 1303;
+      InvRndAccountNo@1007 : Code[20];
+      OldInvRndAccountNo@1008 : Code[20];
+    BEGIN
+      // [FEATURE] [Invoice Rounding]
+      // [SCENARIO 169199] It is possible to correct Invoice with manually inserted "Invoice Rounding Account"
+
+      Initialize;
+
+      // [GIVEN] No automtic invoice rounding, and an invoice with a manually added invoice rounding account
+      LibrarySales.SetInvoiceRounding(FALSE);
+      LibrarySales.CreateCustomer(Cust);
+      CreateSalesInvForNewItemAndCust(Item,Cust,1,1,SalesHeader,SalesLine);
+      InvRndAccountNo := LibraryERM.CreateGLAccountWithSalesSetup;
+      OldInvRndAccountNo :=
+        UpdateInvRndAccountInCustPostingGroup(SalesHeader."Customer Posting Group",InvRndAccountNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::"G/L Account",InvRndAccountNo,1);
+      SalesLine.VALIDATE("Unit Price",1);
+      SalesLine.MODIFY(TRUE);
+      SalesInvHeader.GET(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+
+      // [WHEN] Cancel Posted Invoice
+      LibraryLowerPermissions.SetSalesDocsPost;
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvHeader);
+
+      // [THEN] Credit memo of cancelled invoice has same Amount Including VAT
+      LibrarySmallBusiness.FindSalesCorrectiveCrMemo(SalesCrMemoHeader,SalesInvHeader);
+      SalesCrMemoHeader.CALCFIELDS("Amount Including VAT");
+      SalesInvHeader.CALCFIELDS("Amount Including VAT");
+      SalesCrMemoHeader.TESTFIELD("Amount Including VAT",SalesInvHeader."Amount Including VAT");
+
+      // [THEN] Invoice Rounding Line exists in Credit Memo
+      VerifyInvRndLineExistsInSalesCrMemoHeader(SalesCrMemoHeader);
+
+      // Tear down
+      UpdateInvRndAccountInCustPostingGroup(SalesHeader."Customer Posting Group",OldInvRndAccountNo);
+    END;
+
+    [Test]
+    PROCEDURE UI_ShowCorrectiveCrMemoFromPostedSalesInvoicePage@9();
+    VAR
+      Item@1000 : Record 27;
+      Cust@1001 : Record 18;
+      SalesInvHeader@1002 : Record 112;
+      SalesCrMemoHeader@1003 : Record 114;
+      CorrectPostedSalesInvoice@1004 : Codeunit 1303;
+      PostedSalesInvoice@1005 : TestPage 132;
+      PostedSalesCreditMemo@1006 : TestPage 134;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 170460] Action "Show Canceled/Corrective Credit Memo" on page "Posted Sales Invoice" open Corrective Credit Memo when called from canceled Sales Invoice
+
+      Initialize;
+      // [GIVEN] Posted Invoice "A"
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [GIVEN] Canceled Posted Invoice "A" with corrective Credit Memo "B"
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvHeader);
+      LibrarySmallBusiness.FindSalesCorrectiveCrMemo(SalesCrMemoHeader,SalesInvHeader);
+
+      // [GIVEN] Opened page "Posted Sales Invoice" with Invoice "A"
+      PostedSalesCreditMemo.TRAP;
+      PostedSalesInvoice.OPENVIEW;
+      PostedSalesInvoice.FILTER.SETFILTER("No.",SalesInvHeader."No.");
+
+      // [WHEN] Run action "Show Canceled/Corrective Credit Memo"
+      PostedSalesInvoice.ShowCreditMemo.INVOKE;
+
+      // [THEN] "Posted Sales Credit Memo" page with Credit Memo "B" is opened
+      PostedSalesCreditMemo."No.".ASSERTEQUALS(SalesCrMemoHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE UI_ShowCorrectiveCrMemoFromPostedSalesInvoicesPage@12();
+    VAR
+      Item@1006 : Record 27;
+      Cust@1005 : Record 18;
+      SalesInvHeader@1004 : Record 112;
+      SalesCrMemoHeader@1003 : Record 114;
+      CorrectPostedSalesInvoice@1002 : Codeunit 1303;
+      PostedSalesInvoices@1001 : TestPage 143;
+      PostedSalesCreditMemo@1000 : TestPage 134;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 170460] Action "Show Canceled/Corrective Credit Memo" on page "Posted Sales Invoices" open Corrective Credit Memo when called from canceled Sales Invoice
+
+      Initialize;
+      // [GIVEN] Posted Invoice "A"
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [GIVEN] Canceled Posted Invoice "A" with corrective Credit Memo "B"
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvHeader);
+      LibrarySmallBusiness.FindSalesCorrectiveCrMemo(SalesCrMemoHeader,SalesInvHeader);
+
+      // [GIVEN] Opened page "Posted Sales Invoices" with Invoice "A"
+      PostedSalesCreditMemo.TRAP;
+      PostedSalesInvoices.OPENVIEW;
+      PostedSalesInvoices.FILTER.SETFILTER("No.",SalesInvHeader."No.");
+
+      // [WHEN] Run action "Show Canceled/Corrective Credit Memo"
+      PostedSalesInvoices.ShowCreditMemo.INVOKE;
+
+      // [THEN] "Posted Sales Credit Memo" page with Credit Memo "B" is opened
+      PostedSalesCreditMemo."No.".ASSERTEQUALS(SalesCrMemoHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE UI_ShowCanceledInvoiceFromPostedSalesCrMemoPage@17();
+    VAR
+      Item@1000 : Record 27;
+      Cust@1001 : Record 18;
+      SalesInvHeader@1002 : Record 112;
+      SalesCrMemoHeader@1003 : Record 114;
+      CorrectPostedSalesInvoice@1004 : Codeunit 1303;
+      PostedSalesInvoice@1005 : TestPage 132;
+      PostedSalesCreditMemo@1006 : TestPage 134;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 170460] Action "Show Canceled/Corrective Invoice" on page "Posted Sales Credit Credit Memo" open canceled Invoice when called from corrective Credit Memo
+
+      Initialize;
+      // [GIVEN] Posted Invoice "A"
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [GIVEN] Canceled Posted Invoice "A" with corrective Credit Memo "B"
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvHeader);
+      LibrarySmallBusiness.FindSalesCorrectiveCrMemo(SalesCrMemoHeader,SalesInvHeader);
+
+      // [GIVEN] Opened page "Posted Sales Credit Memo" with Credit Memo "B"
+      PostedSalesInvoice.TRAP;
+      PostedSalesCreditMemo.OPENVIEW;
+      PostedSalesCreditMemo.FILTER.SETFILTER("No.",SalesCrMemoHeader."No.");
+
+      // [WHEN] Run action "Show Canceled/Corrective Invoice"
+      PostedSalesCreditMemo.ShowInvoice.INVOKE;
+
+      // [THEN] "Posted Sales Invoice" page with Invoice "A" is opened
+      PostedSalesInvoice."No.".ASSERTEQUALS(SalesInvHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE UI_ShowCanceledInvoiceFromPostedSalesCrMemosPage@14();
+    VAR
+      Item@1006 : Record 27;
+      Cust@1005 : Record 18;
+      SalesInvHeader@1004 : Record 112;
+      SalesCrMemoHeader@1003 : Record 114;
+      CorrectPostedSalesInvoice@1002 : Codeunit 1303;
+      PostedSalesInvoice@1001 : TestPage 132;
+      PostedSalesCreditMemos@1000 : TestPage 144;
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 170460] Action "Show Canceled/Corrective Invoice" on page "Posted Sales Credit Memos" open canceled Invoice when called from corrective Credit Memo
+
+      Initialize;
+      // [GIVEN] Posted Invoice "A"
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [GIVEN] Canceled Posted Invoice "A" with corrective Credit Memo "B"
+      CorrectPostedSalesInvoice.CancelPostedInvoice(SalesInvHeader);
+      LibrarySmallBusiness.FindSalesCorrectiveCrMemo(SalesCrMemoHeader,SalesInvHeader);
+
+      // [GIVEN] Opened page "Posted Sales Credit Memos" with Credit Memo "B"
+      PostedSalesInvoice.TRAP;
+      PostedSalesCreditMemos.OPENVIEW;
+      PostedSalesCreditMemos.FILTER.SETFILTER("No.",SalesCrMemoHeader."No.");
+
+      // [WHEN] Run action "Show Canceled/Corrective Invoice"
+      PostedSalesCreditMemos.ShowInvoice.INVOKE;
+
+      // [THEN] "Posted Sales Invoice" page with Invoice "A" is opened
+      PostedSalesInvoice."No.".ASSERTEQUALS(SalesInvHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE NoDescriptionLineWithCancelledInvNoInNewInvoice@20();
+    VAR
+      Item@1000 : Record 27;
+      Cust@1001 : Record 18;
+      SalesInvHeader@1002 : Record 112;
+      SalesHeader@1003 : Record 36;
+      CorrectPostedSalesInvoice@1004 : Codeunit 1303;
+    BEGIN
+      // [SCENARIO 171281] There is no blank line with description about copied-from document when correct Sales Invoice
+
+      Initialize;
+      // [GIVEN] Posted Sales Invoice "A"
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [WHEN] Correct Sales Invoice "A" with new Sales Invoice "B"
+      CorrectPostedSalesInvoice.CancelPostedInvoiceStartNewInvoice(SalesInvHeader,SalesHeader);
+
+      // [THEN] No description line in Sales Invoice "B"
+      VerifyBlankLineDoesNotExist(SalesHeader);
+    END;
+
+    [Test]
+    [HandlerFunctions(NoSeriesListModalPageHandler)]
+    PROCEDURE CreateCorrectiveCreditMemoWithNonDefaultNoSeriesWithRelation@25();
+    VAR
+      Item@1004 : Record 27;
+      Cust@1003 : Record 18;
+      SalesInvHeader@1002 : Record 112;
+      SalesHeader@1001 : Record 36;
+      NoSeries@1006 : Record 308;
+      RelatedNoSeries@1007 : Record 308;
+      RelatedNoSeriesLine@1008 : Record 309;
+      CorrectPostedSalesInvoice@1000 : Codeunit 1303;
+      ExpectedCrMemoNo@1010 : Code[20];
+    BEGIN
+      // [FEATURE] [Corrective Credit Memo] [No. Series]
+      // [SCENARIO 210983] Stan can select no. series for Corrective Credit Memo if no. series from "Credit Memo Nos." in Sales Setup is not "Default Nos" and has relations
+
+      Initialize;
+
+      // [GIVEN] Posted Invoice
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [GIVEN] No. Series "Y" with "Default Nos" = Yes and no. series line setup
+      LibraryUtility.CreateNoSeries(RelatedNoSeries,TRUE,FALSE,FALSE);
+      LibraryUtility.CreateNoSeriesLine(RelatedNoSeriesLine,RelatedNoSeries.Code,'','');
+      LibraryVariableStorage.Enqueue(RelatedNoSeries.Code);
+      ExpectedCrMemoNo := LibraryUtility.GetNextNoFromNoSeries(RelatedNoSeries.Code,WORKDATE);
+
+      // [GIVEN] No. Series "X" with "Default Nos" = No and related No. series "Y". Next "No." in no. series is "X1"
+      LibraryUtility.CreateNoSeries(NoSeries,FALSE,FALSE,FALSE);
+      LibraryUtility.CreateNoSeriesRelationship(NoSeries.Code,RelatedNoSeries.Code);
+
+      // [GIVEN] "Credit Memo Nos." in Sales Setup is "X"
+      SetCreditMemoNosInSalesSetup(NoSeries.Code);
+
+      // [WHEN] Create Corrective Credit Memo for Sales Invoice "A" and specify "No. Series" = "Y" from "No. Series List" page
+      // No. Series selection handles by NoSeriesListModalPageHandler
+      CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(SalesInvHeader,SalesHeader);
+
+      // [THEN] Corrective Credit Memo created with "No." = "X1"
+      SalesHeader.TESTFIELD("No.",ExpectedCrMemoNo);
+    END;
+
+    [Test]
+    PROCEDURE CreateCorrectiveCreditMemoWithDefaultNoSeries@27();
+    VAR
+      SalesReceivablesSetup@1007 : Record 311;
+      Item@1006 : Record 27;
+      Cust@1005 : Record 18;
+      SalesInvHeader@1004 : Record 112;
+      SalesHeader@1003 : Record 36;
+      CorrectPostedSalesInvoice@1002 : Codeunit 1303;
+      ExpectedCrMemoNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Corrective Credit Memo] [No. Series]
+      // [SCENARIO 210983]  Corrective Credit Memo posts with default no. series from "Credit Memo Nos." in Sales Setup
+
+      Initialize;
+
+      // [GIVEN] Posted Invoice
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [GIVEN] Next no. in no. series "Credit Memo Nos." of Sales Setup is "X1"
+      SalesReceivablesSetup.GET;
+      ExpectedCrMemoNo := LibraryUtility.GetNextNoFromNoSeries(SalesReceivablesSetup."Credit Memo Nos.",WORKDATE);
+
+      // [WHEN] Create Corrective Credit Memo for Sales Invoice "A"
+      CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(SalesInvHeader,SalesHeader);
+
+      // [THEN] Corrective Credit Memo created with "No." = "X1"
+      SalesHeader.TESTFIELD("No.",ExpectedCrMemoNo);
+    END;
+
+    [Test]
+    PROCEDURE CreateCorrectiveCreditMemoWithNonDefaultNoSeriesWithoutRelation@32();
+    VAR
+      Item@1004 : Record 27;
+      Cust@1003 : Record 18;
+      SalesInvHeader@1002 : Record 112;
+      SalesHeader@1001 : Record 36;
+      NoSeries@1006 : Record 308;
+      CorrectPostedSalesInvoice@1000 : Codeunit 1303;
+    BEGIN
+      // [FEATURE] [Corrective Credit Memo] [No. Series]
+      // [SCENARIO 210983] Error message is thrown when create Corrective Credit Memo if no. series from "Credit Memo Nos." in Sales Setup is not "Default Nos" and has no relations
+
+      Initialize;
+
+      // [GIVEN] Posted Invoice
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [GIVEN] No. Series "X" with "Default Nos" = No
+      LibraryUtility.CreateNoSeries(NoSeries,FALSE,FALSE,FALSE);
+
+      // [GIVEN] "Credit Memo Nos." in Sales Setup is "X"
+      SetCreditMemoNosInSalesSetup(NoSeries.Code);
+
+      // [WHEN] Create Corrective Credit Memo for Sales Invoice "A"
+      ASSERTERROR CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(SalesInvHeader,SalesHeader);
+
+      // [THEN] Error message 'It is not possible to assign numbers automatically. If you want the program to assign numbers automatically, please activate Default Nos.' is thrown
+      Assert.ExpectedError(CannotAssignNumbersAutoErr);
+    END;
+
+    [Test]
+    PROCEDURE CreateCorrectiveCreditMemoWithNonDefaultNoSeriesWithRelationCancelSeriesSelection@52();
+    VAR
+      Item@1004 : Record 27;
+      Cust@1003 : Record 18;
+      SalesInvHeader@1002 : Record 112;
+      SalesHeader@1001 : Record 36;
+      NoSeries@1006 : Record 308;
+      CorrectPostedSalesInvoice@1000 : Codeunit 1303;
+    BEGIN
+      // [FEATURE] [Corrective Credit Memo] [No. Series]
+      // [SCENARIO 210983] Error message is thrown when create Corrective Credit Memo if no. series from "Credit Memo Nos." in Sales Setup is not "Default Nos" and has relations but No. Series is not selected from the list of series.
+
+      Initialize;
+
+      // [GIVEN] Posted Invoice
+      CreateAndPostSalesInvForNewItemAndCust(Item,Cust,1,1,SalesInvHeader);
+
+      // [GIVEN] No. Series "X" with "Default Nos" = No and related No. series "Y". Next "No." in no. series is "X1"
+      LibraryUtility.CreateNoSeries(NoSeries,FALSE,FALSE,FALSE);
+
+      // [GIVEN] "Credit Memo Nos." in Sales Setup is "X"
+      SetCreditMemoNosInSalesSetup(NoSeries.Code);
+
+      // [WHEN] Create Corrective Credit Memo for Sales Invoice "A" and do not specify any no. series from "No. Series List" page
+      // No. Series selection cancellation handles by NoSeriesListSelectNothingModalPageHandler
+      ASSERTERROR CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(SalesInvHeader,SalesHeader);
+
+      // [THEN] Error message 'It is not possible to assign numbers automatically. If you want the program to assign numbers automatically, please activate Default Nos.' is thrown
+      Assert.ExpectedError(CannotAssignNumbersAutoErr);
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(AssignLotItemTrackingPageHandler)]
+    PROCEDURE NegativeLineWithTrackingCopiedToCorrCrMemo@40();
+    VAR
+      SalesHeaderCorrection@1007 : Record 36;
+      SalesLine@1004 : Record 37;
+      SalesInvoiceHeader@1005 : Record 112;
+      CorrectPostedSalesInvoice@1006 : Codeunit 1303;
+      ItemNo@1000 : Code[20];
+      InvNo@1001 : Code[20];
+    BEGIN
+      // [FEATURE] [Corrective Credit Memo] [Item Tracking] [Exact Cost Reversing Mandatory]
+      // [SCENARIO 210894] Negative Line of Posted Sales Invoice with Lot Tracking copies to Corrective Credit Memo
+
+      Initialize;
+
+      // [GIVEN] Item with Lot Tracking
+      ItemNo := CreateTrackedItem;
+
+      // [GIVEN] Posted Sales Invoice with Quantity = - 1 and "Lot No."
+      PostSalesInvWithNegativeLineAndLotNo(InvNo,SalesLine,ItemNo);
+      SalesInvoiceHeader.GET(InvNo);
+
+      // [WHEN] Create Corrective Credit Memo for Posted Sales Invoice
+      CorrectPostedSalesInvoice.CreateCreditMemoCopyDocument(SalesInvoiceHeader,SalesHeaderCorrection);
+
+      // [THEN] Credit Memo created with Quantity = -1 and "Lot No."
+      VerifySalesLineWithTrackedQty(SalesHeaderCorrection,SalesLine.Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(AssignLotItemTrackingPageHandler)]
+    PROCEDURE NegativeLineWithTrackingCopiedWithExactCostRevMandatory@50();
+    VAR
+      SalesHeaderCorrection@1007 : Record 36;
+      SalesLine@1004 : Record 37;
+      ItemNo@1000 : Code[20];
+      InvNo@1002 : Code[20];
+      DocType@1001 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
+    BEGIN
+      // [FEATURE] [Item Tracking] [Exact Cost Reversing Mandatory]
+      // [SCENARIO 210894] Negative Line of Posted Sales Invoice with Lot Tracking copies to Credit Memo when "Exact Cost Reversing Mandatory" is set
+
+      Initialize;
+
+      // [GIVEN] Item with Lot Tracking
+      ItemNo := CreateTrackedItem;
+
+      // [GIVEN] Posted Sales Invoice with Quantity = - 1 and "Lot No."
+      PostSalesInvWithNegativeLineAndLotNo(InvNo,SalesLine,ItemNo);
+
+      // [GIVEN] "Exact Cost Reversing Mandatory" is set
+      LibrarySales.SetExactCostReversingMandatory(TRUE);
+
+      // [GIVEN] Sales Credit Memo
+      LibrarySales.CreateSalesHeader(
+        SalesHeaderCorrection,SalesHeaderCorrection."Document Type"::"Credit Memo",SalesLine."Sell-to Customer No.");
+
+      // [WHEN]  Copy Posted Sales Invoice to Sales Credit Memo
+      LibrarySales.CopySalesDocument(SalesHeaderCorrection,DocType::"Posted Invoice",InvNo,TRUE,FALSE);
+
+      // [THEN] Credit Memo created with Quantity = -1 and "Lot No."
+      VerifySalesLineWithTrackedQty(SalesHeaderCorrection,SalesLine.Quantity);
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Correct Invoice");
+      // Initialize setup.
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Correct Invoice");
+
+      LibrarySmallBusiness.SetNoSeries;
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryERMCountryData.CreateGeneralPostingSetupData;
+
+      IsInitialized := TRUE;
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Correct Invoice");
+    END;
+
+    LOCAL PROCEDURE CreateItemWithPrice@18(VAR Item@1000 : Record 27;UnitPrice@1002 : Decimal);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item."Unit Price" := UnitPrice;
+      Item.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SellItem@23(SellToCust@1003 : Record 18;Item@1000 : Record 27;Qty@1005 : Decimal;VAR SalesInvoiceHeader@1001 : Record 112);
+    VAR
+      SalesHeader@1004 : Record 36;
+      SalesLine@1006 : Record 37;
+    BEGIN
+      CreateSalesInvoiceForItem(SellToCust,Item,Qty,SalesHeader,SalesLine);
+      SalesInvoiceHeader.GET(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesInvForNewItemAndCust@24(VAR Item@1000 : Record 27;VAR Cust@1001 : Record 18;UnitPrice@1002 : Decimal;Qty@1003 : Decimal;VAR SalesInvoiceHeader@1004 : Record 112);
+    BEGIN
+      CreateItemWithPrice(Item,UnitPrice);
+      LibrarySales.CreateCustomer(Cust);
+      SellItem(Cust,Item,Qty,SalesInvoiceHeader);
+    END;
+
+    LOCAL PROCEDURE CreateSalesInvForNewItemAndCust@42(VAR Item@1000 : Record 27;VAR Cust@1001 : Record 18;UnitPrice@1002 : Decimal;Qty@1003 : Decimal;VAR SalesHeader@1004 : Record 36;VAR SalesLine@1006 : Record 37);
+    BEGIN
+      CreateItemWithPrice(Item,UnitPrice);
+      LibrarySales.CreateCustomer(Cust);
+      CreateSalesInvoiceForItem(Cust,Item,Qty,SalesHeader,SalesLine);
+    END;
+
+    LOCAL PROCEDURE CreateSalesInvoiceForItem@19(Cust@1002 : Record 18;Item@1000 : Record 27;Qty@1005 : Decimal;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1006 : Record 37);
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,Cust."No.");
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item."No.",Qty);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderForItem@47(Cust@1002 : Record 18;Item@1000 : Record 27;Qty@1005 : Decimal;VAR SalesHeader@1001 : Record 36;VAR SalesLine@1006 : Record 37);
+    VAR
+      LibrarySales@1003 : Codeunit 130509;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,Cust."No.");
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item."No.",Qty);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchInvForItem@44(Vend@1003 : Record 23;Item@1004 : Record 27;UnitCost@1005 : Decimal;Qty@1006 : Decimal);
+    VAR
+      PurchHeader@1002 : Record 38;
+      PurchLine@1001 : Record 39;
+      LibraryPurch@1000 : Codeunit 130512;
+    BEGIN
+      LibraryPurch.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Invoice,Vend."No.");
+      LibraryPurch.CreatePurchaseLine(PurchLine,PurchHeader,PurchLine.Type::Item,Item."No.",Qty);
+      PurchLine.VALIDATE("Unit Cost",UnitCost);
+      PurchLine.MODIFY(TRUE);
+      LibraryPurch.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE PostSalesInvWithNegativeLineAndLotNo@43(VAR InvNo@1000 : Code[20];VAR SalesLine@1001 : Record 37;ItemNo@1002 : Code[20]);
+    VAR
+      SalesHeader@1003 : Record 36;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,LibrarySales.CreateCustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,-1);
+      SalesLine.OpenItemTrackingLines;
+      InvNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE TurnOffExactCostReversing@48();
+    VAR
+      SalesSetup@1000 : Record 311;
+    BEGIN
+      SalesSetup.GET;
+      SalesSetup.VALIDATE("Exact Cost Reversing Mandatory",FALSE);
+      SalesSetup.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE SetInvoiceRounding@11();
+    BEGIN
+      LibraryERM.SetInvRoundingPrecisionLCY(1);
+      LibrarySales.SetInvoiceRounding(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetCreditMemoNosInSalesSetup@33(NoSeriesCode@1000 : Code[20]);
+    VAR
+      SalesReceivablesSetup@1001 : Record 311;
+    BEGIN
+      SalesReceivablesSetup.GET;
+      SalesReceivablesSetup.VALIDATE("Credit Memo Nos.",NoSeriesCode);
+      SalesReceivablesSetup.MODIFY(TRUE);
+    END;
+
+    PROCEDURE PostApplyUnapplyCreditMemoToInvoice@35(SalesInvHeader@1000 : Record 112);
+    VAR
+      SalesHeader@1003 : Record 36;
+      CustLedgEntry@1004 : Record 21;
+      CopyDocMgt@1001 : Codeunit 6620;
+      InvNo@1012 : Code[20];
+      DocType@1002 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Receipt,Posted Invoice,Posted Return Shipment,Posted Credit Memo';
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        INIT;
+        VALIDATE("Document Type","Document Type"::"Credit Memo");
+        INSERT(TRUE);
+      END;
+      CopyDocMgt.SetProperties(
+        TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE);
+      CopyDocMgt.CopySalesDoc(DocType::"Posted Invoice",SalesInvHeader."No.",SalesHeader);
+      InvNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      LibraryERM.FindCustomerLedgerEntry(CustLedgEntry,CustLedgEntry."Document Type"::"Credit Memo",InvNo);
+      LibraryERM.UnapplyCustomerLedgerEntry(CustLedgEntry);
+    END;
+
+    LOCAL PROCEDURE GetAmountInclVATOfSalesInvLine@16(SalesInvoiceHeader@1000 : Record 112) : Decimal;
+    VAR
+      SalesInvoiceLine@1002 : Record 113;
+    BEGIN
+      SalesInvoiceLine.SETRANGE("Document No.",SalesInvoiceHeader."No.");
+      SalesInvoiceLine.FINDFIRST;
+      EXIT(SalesInvoiceLine."Amount Including VAT");
+    END;
+
+    LOCAL PROCEDURE UpdateInvRndAccountInCustPostingGroup@13(CustPostingGroupCode@1000 : Code[20];GLAccNo@1001 : Code[20]) OldInvRndAccNo : Code[20];
+    VAR
+      CustPostingGroup@1002 : Record 92;
+    BEGIN
+      CustPostingGroup.GET(CustPostingGroupCode);
+      OldInvRndAccNo := CustPostingGroup."Invoice Rounding Account";
+      CustPostingGroup.VALIDATE("Invoice Rounding Account",GLAccNo);
+      CustPostingGroup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyInvRndLineDoesNotExistInSalesHeader@29(SalesHeader@1000 : Record 36);
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      WITH SalesLine DO BEGIN
+        SETRANGE("Document Type",SalesHeader."Document Type");
+        SETRANGE("Document No.",SalesHeader."No.");
+        SETRANGE(Type,Type::"G/L Account");
+        SETRANGE("No.",LibrarySales.GetInvRoundingAccountOfCustPostGroup(SalesHeader."Customer Posting Group"));
+        Assert.RecordIsEmpty(SalesLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyInvRndLineExistsInSalesCrMemoHeader@38(SalesCrMemoHeader@1002 : Record 114);
+    VAR
+      SalesCrMemoLine@1001 : Record 115;
+    BEGIN
+      WITH SalesCrMemoLine DO BEGIN
+        SETRANGE("Document No.",SalesCrMemoHeader."No.");
+        SETRANGE(Type,Type::"G/L Account");
+        SETRANGE("No.",LibrarySales.GetInvRoundingAccountOfCustPostGroup(SalesCrMemoHeader."Customer Posting Group"));
+        Assert.RecordIsNotEmpty(SalesCrMemoLine);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyBlankLineDoesNotExist@31(SalesHeader@1001 : Record 36);
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE(Type,SalesLine.Type::" ");
+      Assert.RecordIsEmpty(SalesLine);
+    END;
+
+    LOCAL PROCEDURE CheckSomethingIsPosted@2(Item@1001 : Record 27;Cust@1000 : Record 18);
+    BEGIN
+      // Inventory should go back to zero
+      Item.CALCFIELDS(Inventory);
+      Assert.IsTrue(Item.Inventory < 0,'');
+
+      // Customer balance should go back to zero
+      Cust.CALCFIELDS(Balance);
+      Assert.IsTrue(Cust.Balance > 0,'');
+    END;
+
+    LOCAL PROCEDURE CheckEverythingIsReverted@4(Item@1001 : Record 27;Cust@1000 : Record 18;LastGLEntry@1002 : Record 17);
+    VAR
+      CustPostingGroup@1003 : Record 92;
+      GLEntry@1004 : Record 17;
+      ValueEntry@1007 : Record 5802;
+      TotalDebit@1005 : Decimal;
+      TotalCredit@1006 : Decimal;
+      TotalCost@1008 : Decimal;
+      TotalQty@1010 : Decimal;
+    BEGIN
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      ValueEntry.SETRANGE("Source Type",ValueEntry."Source Type"::Customer);
+      ValueEntry.SETRANGE("Source No.",Cust."No.");
+      ValueEntry.FINDSET;
+      REPEAT
+        TotalQty += ValueEntry."Item Ledger Entry Quantity";
+        TotalCost += ValueEntry."Cost Amount (Actual)";
+      UNTIL ValueEntry.NEXT = 0;
+      Assert.AreEqual(0,TotalQty,'');
+      Assert.AreEqual(0,TotalCost,'');
+
+      // Customer balance should go back to zero
+      Cust.CALCFIELDS(Balance);
+      Assert.AreEqual(0,Cust.Balance,'');
+
+      CustPostingGroup.GET(Cust."Customer Posting Group");
+      GLEntry.SETFILTER("Entry No.",'>%1',LastGLEntry."Entry No.");
+      GLEntry.FINDSET;
+      REPEAT
+        TotalDebit += GLEntry."Credit Amount";
+        TotalCredit += GLEntry."Debit Amount";
+      UNTIL GLEntry.NEXT = 0;
+
+      Assert.AreEqual(TotalDebit,TotalCredit,'');
+    END;
+
+    LOCAL PROCEDURE CheckNothingIsCreated@39(Cust@1001 : Record 18;LastGLEntry@1000 : Record 17);
+    VAR
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      Assert.IsTrue(LastGLEntry.NEXT = 0,'No new G/L entries are created');
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::"Credit Memo");
+      SalesHeader.SETRANGE("Bill-to Customer No.",Cust."No.");
+      Assert.IsTrue(SalesHeader.ISEMPTY,'The Credit Memo should not have been created');
+    END;
+
+    LOCAL PROCEDURE CreateTrackedItem@41() : Code[20];
+    VAR
+      Item@1001 : Record 27;
+      ItemTrackingCode@1000 : Record 6502;
+    BEGIN
+      LibraryInventory.CreateItemTrackingCode(ItemTrackingCode);
+      ItemTrackingCode.VALIDATE("Lot Specific Tracking",TRUE);
+      ItemTrackingCode.MODIFY(TRUE);
+      LibraryInventory.CreateTrackedItem(Item,LibraryUtility.GetGlobalNoSeriesCode,'',ItemTrackingCode.Code);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE VerifySalesLineWithTrackedQty@37(SalesHeader@1000 : Record 36;ExpectedQty@1002 : Decimal);
+    VAR
+      SalesLine@1001 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE(Type,SalesLine.Type::Item);
+      SalesLine.FINDFIRST;
+      SalesLine.TESTFIELD(Quantity,ExpectedQty);
+      LibraryInventory.VerifyReservationEntryWithLotExists(
+        DATABASE::"Sales Line",SalesHeader."Document Type",
+        SalesHeader."No.",SalesLine."Line No.",SalesLine."No.",SalesLine.Quantity);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE NoSeriesListModalPageHandler@28(VAR NoSeriesList@1000 : TestPage 571);
+    BEGIN
+      NoSeriesList.FILTER.SETFILTER(Code,LibraryVariableStorage.DequeueText);
+      NoSeriesList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AssignLotItemTrackingPageHandler@49(VAR ItemTrackingLines@1000 : TestPage 6510);
+    BEGIN
+      ItemTrackingLines."Assign Lot No.".INVOKE;
+      ItemTrackingLines.OK.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,201 @@
+﻿OBJECT Page 5232589 Stock Value Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=VK-Lagerwertposten;
+               ENU=Stock Value Entries];
+    SourceTable=Table5232589;
+    DataCaptionExpr=GetCaption;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079223 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079222 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Navigate_LP@5079200 : Page 344;
+                               BEGIN
+                                 Navigate_LP.SetDoc("Posting Date","Document No.");
+                                 Navigate_LP.RUN;
+                               END;
+                                }
+      { 5079231 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 5079209 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Artikelposten;
+                                 ENU=&Item Ledger Entries];
+                      RunObject=Page 38;
+                      RunPageLink=Entry No.=FIELD(Item Ledger Entry No.);
+                      Image=ItemLedger }
+      { 5079232 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Wertposten;
+                                 ENU=&Value Entries];
+                      RunObject=Page 5802;
+                      RunPageView=SORTING(Item Ledger Entry No.);
+                      RunPageLink=Item Ledger Entry No.=FIELD(Item Ledger Entry No.);
+                      Image=ValueLedger }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Entry No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Item Ledger Entry Type" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079228;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079227;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079229;2;Field     ;
+                SourceExpr="EAN-Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=false }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Equation Location Code";
+                Visible=false }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Valued Quantity" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Valuation Price" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Sales Stock Value" }
+
+    { 5079225;2;Field     ;
+                DecimalPlaces=0:5;
+                SourceExpr="Reduction Quantity" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Reduction (Expected)" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Reduction (Actual)" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Item Ledger Entry No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Stock Value Entry Type" }
+
+    { 5079215;2;Field     ;
+                SourceExpr=Expected }
+
+    { 5079216;2;Field     ;
+                SourceExpr=Positive }
+
+    { 5079220;2;Field     ;
+                SourceExpr=Adjustment }
+
+    { 5079219;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079218;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079217;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetCaption@3() : Text[250];
+    VAR
+      ObjTransl_LT@1009 : Record 377;
+      Item_LT@1008 : Record 27;
+      Location_LT@5079200 : Record 14;
+      SourceTableName_L@1002 : Text[100];
+      SourceFilter_L@1001 : Text[200];
+      Description_L@1000 : Text[100];
+    BEGIN
+      Description_L := '';
+
+      CASE TRUE OF
+        GETFILTER("Item Ledger Entry No.") <> '':
+          BEGIN
+            SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table,32);
+            SourceFilter_L := GETFILTER("Item Ledger Entry No.");
+          END;
+        GETFILTER("Item No.") <> '':
+          BEGIN
+            SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table,27);
+            SourceFilter_L := GETFILTER("Item No.");
+            IF MAXSTRLEN(Item_LT."No.") >= STRLEN(SourceFilter_L) THEN
+              IF Item_LT.GET(SourceFilter_L) THEN
+                Description_L := Item_LT.Description;
+          END;
+        GETFILTER("Location Code") <> '':
+          BEGIN
+            SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table,14);
+            SourceFilter_L := GETFILTER("Location Code");
+            IF MAXSTRLEN(Location_LT.Code) >= STRLEN(SourceFilter_L) THEN
+              IF Location_LT.GET(SourceFilter_L) THEN
+                Description_L := Location_LT.Name;
+          END;
+      END;
+
+      EXIT(STRSUBSTNO('%1 %2 %3',SourceTableName_L,SourceFilter_L,Description_L));
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 15.11.12
+      BEDAV USC 03.06.13 Feld Document No. und Funktion Navigate
+      BEADV TK 21.06.13 Feld Reduction Qty.
+      BEDAV SF 22.04.15 Felder ein/ausblenden
+    }
+    END.
+  }
+}
+

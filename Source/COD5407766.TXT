@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5407766 C_5895_InventoryAdjustment_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.04.19;
+    Time=11:46:33;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5895,OnPostItemJnlLineCopyFromValueEntry)]
+    LOCAL PROCEDURE OnPostItemJnlLineCopyFromValueEntry@5079200(VAR ItemJournalLine@5079200 : Record 83;ValueEntry@5079201 : Record 5802);
+    VAR
+      ItemJournalLineFunctions_LC@5079202 : Codeunit 5079407;
+    BEGIN
+      ItemJournalLineFunctions_LC.CopyFromOrigValueEntryToItemJnlLine_FN(ItemJournalLine,ValueEntry);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 03.04.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD5895 ausgelagert
+    }
+    END.
+  }
+}
+

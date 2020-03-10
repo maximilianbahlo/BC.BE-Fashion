@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5232615 Block Code-Isolierung EH 152
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.19;
+    Time=08:41:45;
+    Version List=reserviert CLI;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

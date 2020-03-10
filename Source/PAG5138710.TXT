@@ -1,0 +1,63 @@
+﻿OBJECT Page 5138710 Property Text Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eigenschaft Textzeile;
+               ENU=Property Text Line];
+    SourceTable=Table5138685;
+    PopulateAllFields=Yes;
+    DataCaptionFields=Text Code;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE)
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Text Code";
+                Visible=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Text }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,230 @@
+﻿OBJECT Codeunit 134647 O365 P. Inv. Type Lookup Test
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Purchase] [Invoice] [Line Subtype] [UI] [UT]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      LibraryUtility@1004 : Codeunit 131000;
+      LibraryApplicationArea@1001 : Codeunit 131102;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+
+    [Test]
+    PROCEDURE PurchaseInvoiceTypeFieldVisibilityNonSaaS@1();
+    VAR
+      PurchaseInvoice@1000 : TestPage 51;
+    BEGIN
+      // [SCENARIO] Show Type field in OnPrem environment
+      Initialize;
+
+      // [GIVEN] An OnPrem environment
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+
+      // [WHEN] Opening a new Purchase Invoice
+      PurchaseInvoice.OPENNEW;
+
+      // [THEN] The Type field is visible and the Subtype field is not
+      Assert.IsTrue(PurchaseInvoice.PurchLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsFalse(PurchaseInvoice.PurchLines.FilteredTypeField.VISIBLE,'Subtype field should not be visible for OnPrem');
+    END;
+
+    [Test]
+    PROCEDURE PurchaseInvoiceTypeFieldVisibilitySaaS@16();
+    VAR
+      PurchaseInvoice@1000 : TestPage 51;
+    BEGIN
+      // [SCENARIO] Show the Subtype field in SaaS environment
+      Initialize;
+
+      // [GIVEN] A SaaS environment
+
+      // [WHEN] Opening a new Purchase Invoice
+      PurchaseInvoice.OPENNEW;
+
+      // [THEN] The Subtype field is visible and the type field is not
+      ASSERTERROR PurchaseInvoice.PurchLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      Assert.IsTrue(PurchaseInvoice.PurchLines.FilteredTypeField.VISIBLE,'Subtype field should be visible for OnPrem');
+    END;
+
+    [Test]
+    [HandlerFunctions(OptionLookupListModalHandler)]
+    PROCEDURE PurchaseInvoiceSubtypeLookupTryAllOptions@18();
+    VAR
+      TempOptionLookupBuffer@1001 : TEMPORARY Record 1670;
+      PurchaseInvoice@1000 : TestPage 51;
+    BEGIN
+      // [SCENARIO] The lookup on Subtype contains the expected values for Purchase Invoice and all values can be selected.
+      Initialize;
+
+      // [GIVEN] A Purchase Invoice
+      PurchaseInvoice.OPENNEW;
+
+      TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Purchases);
+      TempOptionLookupBuffer.FINDSET;
+      REPEAT
+        // [WHEN] Opening the Subtype lookup and selecting service
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Lookup Type");
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Option Caption");
+        PurchaseInvoice.PurchLines.FilteredTypeField.LOOKUP;
+
+        // [THEN] The Subtype is set to service
+        PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(TempOptionLookupBuffer."Option Caption");
+      UNTIL TempOptionLookupBuffer.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE PurchaseInvoiceSubtypeAutoComplete@36();
+    VAR
+      PurchaseLine@1002 : Record 39;
+      PurchaseInvoice@1000 : TestPage 51;
+    BEGIN
+      // [SCENARIO] A partial Subtype is entered into the Subtype field triggers autocomplete
+      Initialize;
+
+      // [GIVEN] A Purchase Invoice
+      PurchaseInvoice.OPENNEW;
+
+      // [WHEN] Setting the Subtype on the Purchase Line to ac
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(PurchaseLine.Type::"G/L Account"),1,2));
+      // [THEN] The Subtype is set to G/L Account
+      PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(FORMAT(PurchaseLine.Type::"G/L Account"));
+
+      // [WHEN] Setting the Subtype on the Purchase Line to in
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(PurchaseLine.Type::Item),1,2));
+      // [THEN] The Subtype is set to Inventory
+      PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(FORMAT(PurchaseLine.Type::Item));
+
+      // [WHEN] Setting the Subtype on the Purchase Line to co
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE(COPYSTR(PurchaseLine.FormatType,1,2));
+      // [THEN] The Subtype is set to Comment
+      PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(PurchaseLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseInvoiceSubtypeBlank@115();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      PurchaseInvoice@1000 : TestPage 51;
+    BEGIN
+      // [SCENARIO] A blank Subtype is entered into the Subtype field stays blank
+      Initialize;
+
+      // [GIVEN] A Purchase Invoice
+      PurchaseInvoice.OPENNEW;
+
+      // [WHEN] Setting the Subtype on the Purchase Line to ' '
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE(' ');
+      // [THEN] The Subtype is set to Blank
+      PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(PurchaseLine.FormatType);
+
+      // [WHEN] Setting the Subtype on the Purchase Line to ''
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE('');
+      // [THEN] The Subtype is set to Blank
+      PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(PurchaseLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseInvoiceDisallowedSubtypes@45();
+    VAR
+      PurchaseLine@1002 : Record 39;
+      PurchaseInvoice@1000 : TestPage 51;
+    BEGIN
+      // [SCENARIO] When invalid values are entered into Subtype, an error is raised
+      Initialize;
+
+      // [GIVEN] A Purchase Invoice
+      PurchaseInvoice.OPENNEW;
+
+      // [WHEN] Setting the Subtype to Fixed Asset on the Purchase Line
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE(FORMAT(PurchaseLine.Type::"Fixed Asset"));
+      // [THEN] The Subtype is set to Item
+      PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(PurchaseLine.Type::Item);
+
+      // [WHEN] Setting the Subtype to a random value on the Purchase Line
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE(LibraryUtility.GenerateGUID);
+      // [THEN] The Subtype is set to Item
+      PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(PurchaseLine.Type::Item);
+    END;
+
+    [Test]
+    PROCEDURE PurchaseInvoiceNotMatchedSubtypeWhenTypeIsBlank@2();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      PurchaseInvoice@1000 : TestPage 51;
+    BEGIN
+      // [SCENARIO 252686] When Subtype is blank and non standard value is entered into Subtype, Subtype = Item is assigned.
+      Initialize;
+
+      // [GIVEN] A blank Purchase Invoice.
+      PurchaseInvoice.OPENNEW;
+
+      // [WHEN] Setting the Subtype on the Sales Line to "AAA".
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE('AAA');
+
+      // [THEN] The Subtype is set to Item.
+      PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(FORMAT(PurchaseLine.Type::Item));
+    END;
+
+    [Test]
+    PROCEDURE PurchaseInvoiceNotMatchedSubtypeWhenTypeIsNotBlank@3();
+    VAR
+      PurchaseLine@1001 : Record 39;
+      PurchaseInvoice@1000 : TestPage 51;
+    BEGIN
+      // [SCENARIO 252686] When Subtype is not blank and non standard value is entered into Subtype, Subtype is not changed.
+      Initialize;
+
+      // [GIVEN] A Purchase Invoice with a line with Subtype = G/L Account.
+      PurchaseInvoice.OPENNEW;
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE(FORMAT(PurchaseLine.Type::"G/L Account"));
+
+      // [WHEN] Setting the Subtype on the Sales Line to "AAA".
+      PurchaseInvoice.PurchLines.FilteredTypeField.SETVALUE('AAA');
+
+      // [THEN] The Subtype is not changed.
+      PurchaseInvoice.PurchLines.FilteredTypeField.ASSERTEQUALS(FORMAT(PurchaseLine.Type::"G/L Account"));
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE OptionLookupListModalHandler@23(VAR OptionLookupList@1000 : TestPage 1670);
+    VAR
+      TempOptionLookupBuffer@1001 : TEMPORARY Record 1670;
+    BEGIN
+      TempOptionLookupBuffer.FillBuffer(LibraryVariableStorage.DequeueInteger);
+      TempOptionLookupBuffer.FINDSET;
+      REPEAT
+        OptionLookupList.GOTOKEY(TempOptionLookupBuffer."Option Caption");
+      UNTIL TempOptionLookupBuffer.NEXT = 0;
+
+      OptionLookupList.GOTOKEY(LibraryVariableStorage.DequeueText);
+      OptionLookupList.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE Initialize@10();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 P. Inv. Type Lookup Test");
+      LibraryApplicationArea.EnableFoundationSetup;
+      LibraryVariableStorage.Clear;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

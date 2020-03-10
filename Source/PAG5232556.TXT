@@ -1,0 +1,75 @@
+﻿OBJECT Page 5232556 Correction Entry Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Korrekturposten Artikel;
+               ENU=Correction Entry Item];
+    SourceTable=Table5079417;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Entry No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Change Field" }
+
+    { 1117300028;2;Field  ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Field Name" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Old Value" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="New Value" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Change From User" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Change Date" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Change Time" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Correction Done" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Corrcetion Done From User" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Corrcetion Done Date" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Corrcetion Done Time" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

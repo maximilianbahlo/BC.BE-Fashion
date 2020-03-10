@@ -1,0 +1,128 @@
+﻿OBJECT Codeunit 5407849 T_5079257_RetailActionAss_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      RetailActionMgt_GC@5079200 : Codeunit 5407719;
+
+    [EventSubscriber(Table,5079257,OnAfterValidateEvent,"Item No.")]
+    PROCEDURE OnAfterValidateItemNo@1117300001(VAR Rec@1117300000 : Record 5079257;VAR xRec@1117300001 : Record 5079257;CurrFieldNo@1117300002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CLEAR(RetailActionMgt_GC);
+      RetailActionMgt_GC.TestItemInAnotherAction(Rec);
+      RetailActionMgt_GC.SetFields(Rec);
+      RetailActionMgt_GC.UpdateOrderNo(Rec);
+      RetailActionMgt_GC.UpdateUnitPrice(Rec);
+      RetailActionMgt_GC.UpdatePrices(Rec);
+    END;
+
+    [EventSubscriber(Table,5079257,OnAfterValidateEvent,"Order No.")]
+    PROCEDURE OnAfterValidateOrderNo@1117300008(VAR Rec@1117300002 : Record 5079257;VAR xRec@1117300001 : Record 5079257;CurrFieldNo@1117300000 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CLEAR(RetailActionMgt_GC);
+      RetailActionMgt_GC.SetFields(Rec);
+      RetailActionMgt_GC.CalcExpectedReceiptDate(Rec);
+    END;
+
+    [EventSubscriber(Table,5079257,OnAfterValidateEvent,"Unit Price")]
+    PROCEDURE OnAfterValidateUnitPrice@1117300010(VAR Rec@1117300002 : Record 5079257;VAR xRec@1117300001 : Record 5079257;CurrFieldNo@1117300000 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CLEAR(RetailActionMgt_GC);
+      RetailActionMgt_GC.UpdateReduction(Rec);
+    END;
+
+    [EventSubscriber(Table,5079257,OnAfterValidateEvent,"Campaign Unit Price")]
+    PROCEDURE OnAfterValidateCampaignPrice@1117300013(VAR Rec@1117300003 : Record 5079257;VAR xRec@1117300002 : Record 5079257;CurrFieldNo@1117300001 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CLEAR(RetailActionMgt_GC);
+      IF Rec."Rounded Prices" THEN
+        RetailActionMgt_GC.GetRoundedPrice(Rec);
+      RetailActionMgt_GC.CalculateProfit(Rec);
+      RetailActionMgt_GC.UpdateReduction(Rec);
+    END;
+
+    [EventSubscriber(Table,5079257,OnAfterValidateEvent,Reduction)]
+    PROCEDURE OnAfterValidateReduction@61700(VAR Rec@61702 : Record 5079257;VAR xRec@61701 : Record 5079257;CurrFieldNo@61700 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CLEAR(RetailActionMgt_GC);
+      RetailActionMgt_GC.UpdatePrices(Rec);
+    END;
+
+    [EventSubscriber(Table,5079257,OnAfterValidateEvent,"Action Reduction %")]
+    LOCAL PROCEDURE OnAfterValidateActionReduction@5079203(VAR Rec@5079200 : Record 5079257;VAR xRec@5079201 : Record 5079257;CurrFieldNo@5079202 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CLEAR(RetailActionMgt_GC);
+      RetailActionMgt_GC.UpdatePrices(Rec);
+    END;
+
+    [EventSubscriber(Table,5079257,OnAfterValidateEvent,"Colour Code")]
+    PROCEDURE OnAfterValidateColourCode@61703(VAR Rec@61702 : Record 5079257;VAR xRec@61701 : Record 5079257;CurrFieldNo@61700 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CLEAR(RetailActionMgt_GC);
+      IF Rec."Item No." <> '' THEN BEGIN
+        RetailActionMgt_GC.UpdateOrderNo(Rec);
+        RetailActionMgt_GC.UpdateUnitPrice(Rec);
+      END;
+    END;
+
+    [EventSubscriber(Table,5079257,OnAfterValidateEvent,Canceled)]
+    LOCAL PROCEDURE OnAfterValidateCanceled@5079201(VAR Rec@5079200 : Record 5079257;VAR xRec@5079201 : Record 5079257;CurrFieldNo@5079202 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CLEAR(RetailActionMgt_GC);
+      RetailActionMgt_GC.TestStatusOpen_RA(Rec);
+    END;
+
+    [EventSubscriber(Table,5079257,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE OnBeforeModifyRetailAction@5079200(VAR Rec@5079200 : Record 5079257;VAR xRec@5079201 : Record 5079257;RunTrigger@5079202 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      CLEAR(RetailActionMgt_GC);
+      RetailActionMgt_GC.TestStatusOpen_RA(Rec);
+    END;
+
+    BEGIN
+    {
+      beterna FD 05.09.18  - New Object
+    }
+    END.
+  }
+}
+

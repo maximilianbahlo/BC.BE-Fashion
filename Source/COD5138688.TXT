@@ -1,0 +1,38 @@
+﻿OBJECT Codeunit 5138688 Whse. Management Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.07.19;
+    Time=14:27:40;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE HandleAdviceSourceType_FN@5079200(SourceType_P@5079201 : Integer;VAR SourceDocument_P@5079200 : ',S. Order,S. Invoice,S. Credit Memo,S. Return Order,P. Order,P. Invoice,P. Credit Memo,P. Return Order,Inb. Transfer,Outb. Transfer,Prod. Consumption,Item Jnl.,Phys. Invt. Jnl.,Reclass. Jnl.,Consumption Jnl.,Output Jnl.,BOM Jnl.,Serv. Order,Job Jnl.,Assembly Consumption,Assembly Order';VAR IsHandled_P@5079202 : Boolean);
+    BEGIN
+      // beterna SKe 24.07.2019
+      // SourceDocument Aviszeilen
+      CASE SourceType_P OF
+        DATABASE::"Advice Line":
+          BEGIN
+            SourceDocument_P := SourceDocument_P::"Outb. Transfer";
+            IsHandled_P := TRUE;
+          END;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 24.07.2019 - erstellt
+    }
+    END.
+  }
+}
+

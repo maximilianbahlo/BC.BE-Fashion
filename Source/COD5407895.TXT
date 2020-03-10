@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407895 C_6648_PurchGetRetShipment_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.08.19;
+    Time=13:52:20;
+    Version List=FN14.00,INV;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,6648,OnRunOnAfterSetReturnShptLineFilters)]
+    LOCAL PROCEDURE OnRunOnAfterSetReturnShptLineFilters_FN@5079200(VAR ReturnShipmentLine@5079200 : Record 6651;PurchaseHeader@5079201 : Record 38);
+    VAR
+      PurchGetRetShipFunction_LC@5079202 : Codeunit 5138684;
+    BEGIN
+      // beterna SKe 18.07.2019
+      // FN-Währungsfeld filtern
+      PurchGetRetShipFunction_LC.SetFNFilters(ReturnShipmentLine, PurchaseHeader);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 18.07.2019 - erstellt.
+    }
+    END.
+  }
+}
+

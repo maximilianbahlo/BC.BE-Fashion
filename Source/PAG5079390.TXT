@@ -1,0 +1,79 @@
+﻿OBJECT Page 5079390 Consignment Invoice Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kommissionsrechnungsposten;
+               ENU=Consignment Invoice Entry];
+    SourceTable=Table5079335;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300016;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line] }
+      { 1117300017;2 ;Action    ;
+                      CaptionML=[DEU=&Artikelposten;
+                                 ENU=&Item Ledger Entries];
+                      RunObject=Page 38;
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Entry No.=FIELD(Item Ledger Entry No.);
+                      Image=ItemLedger }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Document Type" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Document No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Document Line No." }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Line No." }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Item Ledger Entry No." }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Consigm. Invoice Qty." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,120 @@
+﻿OBJECT Table 5079422 E - Mail Document Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EMail;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               EMailDocumentEntry_LT@5079200 : Record 5079422;
+             BEGIN
+               EMailDocumentEntry_LT.RESET;
+               EMailDocumentEntry_LT.LOCKTABLE;
+               IF EMailDocumentEntry_LT.FINDLAST THEN BEGIN
+                 "Entry No." := EMailDocumentEntry_LT."Entry No." + 1;
+               END ELSE BEGIN
+                 "Entry No." := 1;
+               END;
+
+               "Created At" :=WORKDATE;
+               "Created Time" := TIME;
+             END;
+
+    OnDelete=BEGIN
+               TESTFIELD("E-Mail Sent",FALSE);
+             END;
+
+    OnRename=VAR
+               Text001_L@5079200 : TextConst 'DEU=Umbennen nicht erlaubt.;ENU=Rename not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=E - Mail Dokumentenposten;
+               ENU=E - Mail Document Entry];
+    LookupPageID=Page5232566;
+    DrillDownPageID=Page5232566;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 9   ;   ;Source Type Name    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Source Type)));
+                                                   CaptionML=[DEU=Herkunftsartname;
+                                                              ENU=Source Type Name];
+                                                   Editable=No }
+    { 10  ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Editable=No }
+    { 11  ;   ;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Editable=No }
+    { 12  ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Editable=No }
+    { 13  ;   ;Created At          ;Date          ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Created At] }
+    { 14  ;   ;Created Time        ;Time          ;CaptionML=[DEU=Erstellt Zeit;
+                                                              ENU=Created Time] }
+    { 20  ;   ;Error E-Mail Send   ;Boolean       ;CaptionML=[DEU=E-Mail Versand Fehler;
+                                                              ENU=Error E-Mail Send] }
+    { 21  ;   ;E-Mail Sent         ;Boolean       ;OnValidate=BEGIN
+                                                                IF "E-Mail Sent" THEN BEGIN
+                                                                  "E-Mail Sent at" := WORKDATE;
+                                                                  "E-Mail Sent time" := TIME;
+                                                                END ELSE BEGIN
+                                                                  "E-Mail Sent at" := 0D;
+                                                                  "E-Mail Sent time" := 0T;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=E-Mail versendet;
+                                                              ENU=E-Mail Sent] }
+    { 22  ;   ;E-Mail Sent at      ;Date          ;CaptionML=[DEU=E-Mail versendet am;
+                                                              ENU=E-Mail Sent at] }
+    { 23  ;   ;E-Mail Sent time    ;Time          ;CaptionML=[DEU=E-Mail versendet Zeit;
+                                                              ENU=E-Mail Sent time] }
+    { 24  ;   ;Reset E-Mail Send   ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Reset E-Mail Send" THEN BEGIN
+                                                                  "Reset E-Mail Send at" := WORKDATE;
+                                                                  "Reset E-Mail Send time" := TIME;
+                                                                END ELSE BEGIN
+                                                                  "Reset E-Mail Send at" := 0D;
+                                                                  "Reset E-Mail Send time" := 0T;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=E-Mail Versand zurückgesetzt;
+                                                              ENU=Reset E-Mail Send] }
+    { 25  ;   ;Reset E-Mail Send at;Date          ;CaptionML=[DEU=E-Mail Versand zurückgesetzt am;
+                                                              ENU=Reset E-Mail Send at] }
+    { 26  ;   ;Reset E-Mail Send time;Time        ;CaptionML=[DEU=E-Mail Versand zurückgesetzt Zeit;
+                                                              ENU=Reset E-Mail Send time] }
+    { 30  ;   ;Created Entry Manual;Boolean       ;CaptionML=[DEU=Manuell erstellter Posten;
+                                                              ENU=Created Entry Manual] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Source No.,Source Type,Source Subtype    }
+    {    ;E-Mail Sent,Reset E-Mail Send,Error E-Mail Send }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

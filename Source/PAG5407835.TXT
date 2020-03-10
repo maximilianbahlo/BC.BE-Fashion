@@ -1,0 +1,178 @@
+﻿OBJECT Page 5407835 Component Providing SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    SourceTable=Table5407833;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       CheckAttention;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CheckAttention;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Item No.";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Item No. 2";
+                Editable=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Description;
+                Editable=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Description 2";
+                Editable=false }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Component Base Unit of Measure";
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Ident Numbers Type";
+                Visible=false;
+                Editable=false }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Providing Unit of Measure";
+                Editable=false }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Qty. per Unit of Measure";
+                Visible=false;
+                Editable=false }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Variant Code";
+                Editable=false }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=false }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Size;
+                Editable=false }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Colour;
+                Editable=false }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Colour Description";
+                Editable=false }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Component Location Code";
+                Visible=false;
+                Editable=false }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Quantity Reqiured (Base)";
+                Editable=false }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Inv. Qty. Comp. Loc. (Base)";
+                Editable=false }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Inv.Qty. Vend. Location (Base)";
+                Editable=false }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Qty. in Transf (Vendor) (Base)";
+                Editable=false }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Avail. Qty. (Vendor) (Base)";
+                Editable=false }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Balance to Provide (Base)";
+                Visible=false;
+                Editable=false }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Balance to Transfer (Base)";
+                Visible=false;
+                Editable=false }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Balance to Provide";
+                Editable=false }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Balance to Transfer";
+                Editable=false }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Quantity to Provide";
+                Style=Attention;
+                StyleExpr=AttentionProviding_G;
+                OnValidate=BEGIN
+                             CheckAttention;
+                           END;
+                            }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Quantity to Transfer";
+                Style=Attention;
+                StyleExpr=AttentionTransfer_G;
+                OnValidate=BEGIN
+                             CheckAttention;
+                           END;
+                            }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Quantity Provided";
+                Editable=false }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Quantity Provided (Base)";
+                Visible=false;
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      AttentionTransfer_G@5079200 : Boolean;
+      AttentionProviding_G@5079201 : Boolean;
+
+    LOCAL PROCEDURE CheckAttention@5079200();
+    BEGIN
+      AttentionTransfer_G := "Quantity to Transfer" MOD 1 <> 0;
+      AttentionProviding_G := "Quantity to Provide" MOD 1 <> 0;
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 KBS
+    }
+    END.
+  }
+}
+

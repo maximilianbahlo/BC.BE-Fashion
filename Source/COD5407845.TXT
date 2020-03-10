@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407845 T_32_ItemLedgerEntry_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.08.19;
+    Time=10:18:18;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,32,OnBeforeVerifyOnInventory)]
+    LOCAL PROCEDURE OnBeforeVerifyOnInventory@5079200(VAR ItemLedgerEntry@5079200 : Record 32;VAR IsHandled@5079201 : Boolean);
+    VAR
+      ItemLedgerEntryFunctions_LC@5079202 : Codeunit 5232557;
+    BEGIN
+      // beterna KWE 20.08.2019
+      ItemLedgerEntryFunctions_LC.OnBeforeVerifyOnInventory_FN(ItemLedgerEntry,IsHandled);
+    END;
+
+    BEGIN
+    {
+      BE-terna TK 20.04.2018 als Platzhalter angelegt
+      beterna KWE 20.08.2019 - "OnBeforeVerifyOnInventory" angelegt
+    }
+    END.
+  }
+}
+

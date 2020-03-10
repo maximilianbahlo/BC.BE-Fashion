@@ -1,0 +1,97 @@
+﻿OBJECT Codeunit 5079411 Item Category Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.08.19;
+    Time=11:24:55;
+    Version List=FN14.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE DeleteFashionDefaultDimFromItemCategory@5079201(VAR ItemCategory_PT@5079200 : Record 5722);
+    VAR
+      FashionDefaultDimension_LT@5079202 : Record 5079368;
+    BEGIN
+      FashionDefaultDimension_LT.RESET;
+      FashionDefaultDimension_LT.SETRANGE("Table ID",DATABASE::"Item Category");
+      FashionDefaultDimension_LT.SETRANGE("No.",ItemCategory_PT.Code);
+      IF NOT FashionDefaultDimension_LT.ISEMPTY THEN
+        FashionDefaultDimension_LT.DELETEALL;
+    END;
+
+    PROCEDURE OnBeforeRename_FN@5079200(VAR ItemCategory_PT@5079203 : Record 5722;VAR xItemCategory_PT@5079202 : Record 5722;RunTrigger_P@5079201 : Boolean);
+    VAR
+      Text5079000_L@5079200 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+    BEGIN
+      // beterna KWE 19.08.2019
+      // Übernommen aus TAB5722 OnRename().
+
+      ERROR(Text5079000_L);  // Fashion
+    END;
+
+    PROCEDURE OnBeforeDelete_FN@5079202(VAR ItemCategory_PT@5079202 : Record 5722;RunTrigger_P@5079203 : Boolean);
+    VAR
+      RecRefToCheck_LTR@5079201 : RecordRef;
+      FashionCheckMgt_LC@5079200 : Codeunit 5079310;
+    BEGIN
+      // beterna KWE 19.08.2019
+      // Übernommen aus TAB5722 OnDelete().
+
+      WITH ItemCategory_PT DO BEGIN
+        // Fashion...
+        RecRefToCheck_LTR.GETTABLE(ItemCategory_PT);
+        FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+        // ...Fashion
+      END;
+    END;
+
+    PROCEDURE OnAfterDelete_FN@5079203(VAR ItemCategory_PT@5079201 : Record 5722;RunTrigger_P@5079200 : Boolean);
+    VAR
+      ItemCatSizeRun_LT@5079204 : Record 5079209;
+      ItemCatVendor_LT@5079203 : Record 5079250;
+      ItemCatDim_LT@5079202 : Record 352;
+      NOSCorrectionFactor_LT@5079205 : Record 5079399;
+    BEGIN
+      // beterna KWE 19.08.2019
+      // Übernommen aus TAB5722 OnDelete().
+
+      WITH ItemCategory_PT DO BEGIN
+        // Fashion...
+        ItemCatSizeRun_LT.RESET;
+        ItemCatSizeRun_LT.SETRANGE("Item Category Code",Code);
+        ItemCatSizeRun_LT.DELETEALL;
+
+        ItemCatVendor_LT.RESET;
+        ItemCatVendor_LT.SETRANGE("Item Category Code",Code);
+        ItemCatVendor_LT.DELETEALL;
+
+        ItemCatDim_LT.RESET;
+        ItemCatDim_LT.SETRANGE("Table ID",5722);
+        ItemCatDim_LT.SETRANGE("No.",Code);
+        ItemCatDim_LT.DELETEALL;
+
+        // Fashion NOS...
+        NOSCorrectionFactor_LT.RESET;
+        NOSCorrectionFactor_LT.SETRANGE("Item Category Code",Code);
+        NOSCorrectionFactor_LT.DELETEALL;
+        // ...Fashion NOS
+        // ...Fashion
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 02.11.18 Object created
+      beterna KWE 19.08.2019 - "OnBeforeRename_FN", "OnBeforeDelete_FN", "OnAfterDelete_FN" aus TAB5722 ausgelagert
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,FN7.04;
   }
   PROPERTIES
   {
@@ -245,7 +245,9 @@
                       ToolTipML=[DEU=Zeigt einen Testbericht an, um mögliche Fehler vor dem tatsächlichen Buchen des Buch.-Blatts oder Belegs finden und korrigieren zu können.;
                                  ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
                       ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
                       Image=TestReport;
+                      PromotedCategory=Report;
                       Scope=Repeater;
                       OnAction=BEGIN
                                  ReportPrint.PrintItemJnlLine(Rec);
@@ -390,6 +392,18 @@
                            ENU=Specifies a description of the item on the journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Colour Description" }
 
     { 37  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem der Artikel in der Buch.-Blattzeile registriert wird.;

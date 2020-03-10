@@ -1,0 +1,702 @@
+﻿OBJECT Codeunit 134993 Reminder - Line Fee on Reports
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.08.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Reminder] [Additional Fee]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Language@1005 : Record 8;
+      LibraryERM@1001 : Codeunit 131300;
+      LibraryInventory@1002 : Codeunit 132201;
+      LibrarySales@1000 : Codeunit 130509;
+      LibraryService@1004 : Codeunit 131902;
+      LibraryReportDataset@1007 : Codeunit 131007;
+      LibraryUtility@1106 : Codeunit 131000;
+      LibraryRandom@1105 : Codeunit 130440;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1102 : Boolean;
+      FCYCode@1120 : Code[10];
+      AddFeeDueDate@1006 : Date;
+
+    [Test]
+    [HandlerFunctions(RHSalesInvoice)]
+    PROCEDURE PrintSalesInvoiceWithAddFeePerLine@1010();
+    VAR
+      CustomerNo@1002 : Code[20];
+      ReminderTermsCode@1001 : Code[10];
+      InvoiceNo@1010 : Code[20];
+      AddFeePerLine@1000 : Decimal;
+    BEGIN
+      // [SCENARIO 107048] A sales invoice report contains Add. Fee per Line note with the amount picked up from the Reminder Terms
+      // as the selected reminder terms has a Add. Fee per Line > 0
+      Initialize;
+
+      // [GIVEN] A Reminder Term X, with level 1 with Add. Fee per Line = A, where A > 0
+      AddFeePerLine := LibraryRandom.RandDec(100,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',AddFeePerLine);
+
+      // [GIVEN] A posted sales invoice for customer with Reminder Term = X
+      InvoiceNo := PostSalesInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportSalesInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line note on report with amount A is printed on the invoice
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,AddFeePerLine,'',Language.GetUserLanguage);
+    END;
+
+    [Test]
+    [HandlerFunctions(RHSalesInvoice)]
+    PROCEDURE PrintSalesInvoiceWithMultipleAddFeePerLine@1006();
+    VAR
+      CustomerNo@1002 : Code[20];
+      InvoiceNo@1001 : Code[20];
+      ReminderTermsCode@1000 : Code[10];
+      AddFeePerLine1@1003 : Decimal;
+      AddFeePerLine2@1004 : Decimal;
+    BEGIN
+      // [SCENARIO 107048] A sales invoice report contains multiple Add. Fee per line notes as the selected reminder terms
+      // has two reminder levels with Add. Fee per Line defined
+      Initialize;
+
+      // [GIVEN] A Reminder Term X with level 1 having Add. Fee per Line = A, where A > 0
+      AddFeePerLine1 := LibraryRandom.RandDec(100,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',AddFeePerLine1);
+
+      // [GIVEN] A Reminder Term X with level 2 having Add. Fee per Line = A, where A > 0
+      AddFeePerLine2 := LibraryRandom.RandDec(100,2);
+      CreateReminderTermsLevel(ReminderTermsCode,
+        LibraryRandom.RandInt(10),// DueDateDays
+        0,// Grace
+        '',// CurrencyCode
+        0,// AdditionalFee
+        AddFeePerLine2,
+        FALSE,// CalculateInterest
+        2);    // Level
+
+      // [GIVEN] A posted sales invoice for customer with Reminder Term = X
+      InvoiceNo := PostSalesInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportSalesInvoice(CustomerNo);
+
+      // [THEN] The two Add. Fee per Line Notes are printed
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,AddFeePerLine1,'',Language.GetUserLanguage);
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,2,InvoiceNo,AddFeePerLine2,'',Language.GetUserLanguage);
+    END;
+
+    [Test]
+    [HandlerFunctions(RHSalesInvoice)]
+    PROCEDURE PrintSalesInvoiceWithoutAddFeePerLine@1005();
+    VAR
+      CustomerNo@1001 : Code[20];
+      InvoiceNo@1000 : Code[20];
+      ReminderTermsCode@1005 : Code[10];
+    BEGIN
+      // [SCENARIO 107048] A sales invoice does not contain Add. Fee per Line note as the selected reminder terms has a Add. Fee per Line = 0
+      Initialize;
+
+      // [GIVEN] A Reminder Term X with level 1 having Add. Fee per Line = A, where A = 0
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',0); // WithLump = TRUE
+
+      // [GIVEN] A posted sales invoice for customer with Reminder Term = X
+      InvoiceNo := PostSalesInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportSalesInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line note on report is not shown on the report
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,0,'',Language.GetUserLanguage); // AddFeePerLine = 0
+    END;
+
+    [Test]
+    [HandlerFunctions(RHSalesInvoice)]
+    PROCEDURE PrintSalesInvoiceWithFCYAddFeePerLine@1004();
+    VAR
+      CustomerNo@1003 : Code[20];
+      InvoiceNo@1002 : Code[20];
+      ReminderTermsCode@1001 : Code[10];
+      AddFeePerLine@1000 : Decimal;
+    BEGIN
+      // [SCENARIO 107048] A sales invoice contains Add. Fee per Line note with FCY amount as
+      // the selected reminder terms has a Add. Fee per Line defined in FCY
+      Initialize;
+
+      // [GIVEN] A Reminder Term X with level 1 having Add. Fee per Line = A, where A > 0
+      AddFeePerLine := LibraryRandom.RandDec(100,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,FCYCode,AddFeePerLine); // WithLump = TRUE
+
+      // [GIVEN] A posted sales invoice for customer with Reminder Term = X
+      InvoiceNo := PostSalesInvoiceFCY(CustomerNo,WORKDATE,FCYCode);
+
+      // [WHEN] The invoice is printed
+      ExportSalesInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line note with Amount defined in FCY on report is shown on the report
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,AddFeePerLine,FCYCode,Language.GetUserLanguage);
+    END;
+
+    [Test]
+    [HandlerFunctions(RHSalesInvoice)]
+    PROCEDURE PrintSalesInvoiceWithMarginalPerc@1033();
+    VAR
+      CustomerNo@1003 : Code[20];
+      ReminderTermsCode@1002 : Code[10];
+      InvoiceNo@1001 : Code[20];
+      AddFeePerLine@1000 : Decimal;
+    BEGIN
+      // [SCENARIO 107048] A sales invoice report contains Add. Fee per Line note with Marginal Percentage shown
+      // as the selected reminder terms has a Add. Fee per Line > 0  and Calc. Type is not Fixed
+      Initialize;
+
+      // [GIVEN] A Reminder Term X, with level 1 with Add. Fee per Line = A, where A > 0, with Add. Fee Setup created
+      AddFeePerLine := LibraryRandom.RandDec(1000,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',AddFeePerLine);
+      CreateAdditionalFeeSetup(ReminderTermsCode,1,'',0,AddFeePerLine);
+
+      // [GIVEN] A posted sales invoice for customer with Reminder Term = X
+      InvoiceNo := PostSalesInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportSalesInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line note on report with Marginal Percentage shown
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,AddFeePerLine,'',Language.GetUserLanguage);
+    END;
+
+    [Test]
+    [HandlerFunctions(RHSalesInvoice)]
+    PROCEDURE PrintSalesInvoiceTextonInvoiceTranslated@1188();
+    VAR
+      ReminderTermsTranslation@1000 : Record 1052;
+      AddFeePerLine@1001 : Decimal;
+      CustomerNo@1004 : Code[20];
+      InvoiceNo@1002 : Code[20];
+      ReminderTermsCode@1003 : Code[10];
+    BEGIN
+      // [SCENARIO 107048] A sales invoice report contains translated Add. Fee Note
+      // as selected Reminder Terms contain Transalted text on Report and Customer Country is set to use specific lang.
+      Initialize;
+
+      // [GIVEN] A Reminder Term X, with level 1 with Add. Fee per Line = A, where A > 0, with Text on Report
+      // defined in other language and Customer Language set to that language
+      AddFeePerLine := LibraryRandom.RandDec(1000,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',AddFeePerLine);
+      CreateReminderTermsTranslationEntry(ReminderTermsTranslation,ReminderTermsCode);
+      UpdateCustomerLangCode(CustomerNo,ReminderTermsTranslation."Language Code");
+
+      // [GIVEN] A posted sales invoice for customer with Reminder Term = X
+      InvoiceNo := PostSalesInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportSalesInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line note on report is printed on language defined in Reminder Terms Translation table
+      ValidateInvoiceAddFeePerLine(
+        ReminderTermsCode,1,InvoiceNo,AddFeePerLine,'',ReminderTermsTranslation."Language Code");
+    END;
+
+    [Test]
+    [HandlerFunctions(RHServiceInvoice)]
+    PROCEDURE PrintServiceInvoiceWithAddFeePerLine@1003();
+    VAR
+      CustomerNo@1002 : Code[20];
+      AddFeePerLine@1001 : Decimal;
+      ReminderTermsCode@1000 : Code[10];
+      InvoiceNo@1003 : Code[20];
+    BEGIN
+      // [SCENARIO 107048] A service invoice contains Add. Fee per Line note with the amount picked up from the Reminder Terms
+      //  as the selected reminder terms has a Add. Fee per Line > 0
+      Initialize;
+
+      // [GIVEN] A Reminder Term X with level 1 having Add. Fee per Line = A, where A > 0
+      AddFeePerLine := LibraryRandom.RandDec(100,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',AddFeePerLine); // WithLump = TRUE
+      InvoiceNo := PostServiceInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportServiceInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line note on report with amount A is printed
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,AddFeePerLine,'',Language.GetUserLanguage);
+    END;
+
+    [Test]
+    [HandlerFunctions(RHServiceInvoice)]
+    PROCEDURE PrintServiceInvoiceWithoutAddFeePerLine@1002();
+    VAR
+      CustomerNo@1002 : Code[20];
+      InvoiceNo@1001 : Code[20];
+      ReminderTermsCode@1000 : Code[10];
+    BEGIN
+      // [SCENARIO 107048] A service invoice does not contain Add. Fee per Line text
+      // as the selected reminder terms has a Add. Fee per Line = 0
+      Initialize;
+
+      // [GIVEN] A Reminder Term X with level 1 having Add. Fee per Line = A, where A = 0
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',0); // WithLump = TRUE, AddFeePerLine = 0
+
+      // [GIVEN] A posted service invoice for customer with Reminder Term = X
+      InvoiceNo := PostServiceInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportServiceInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line note is not shown on the report
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,0,'',Language.GetUserLanguage);
+    END;
+
+    [Test]
+    [HandlerFunctions(RHServiceInvoice)]
+    PROCEDURE PrintServiceInvoiceWithMultipleAddFeePerLine@1001();
+    VAR
+      CustomerNo@1002 : Code[20];
+      InvoiceNo@1001 : Code[20];
+      ReminderTermsCode@1000 : Code[10];
+      AddFeePerLine1@1003 : Decimal;
+      AddFeePerLine2@1004 : Decimal;
+    BEGIN
+      // [SCENARIO 107048] A service invoice contains multiple add. fee notes
+      // as the selected reminder terms has two reminder levels with line fee defined
+      Initialize;
+
+      // [GIVEN] A Reminder Term X with level 1 having Add. Fee per Line = A, where A > 0
+      AddFeePerLine1 := LibraryRandom.RandDec(100,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',AddFeePerLine1); // WithLump = TRUE
+
+      // [GIVEN] A Reminder Term X with level 2 having Add. Fee per Line = A, where A > 0
+      AddFeePerLine2 := LibraryRandom.RandDec(100,2);
+      CreateReminderTermsLevel(ReminderTermsCode,
+        LibraryRandom.RandInt(10),// DueDateDays
+        0,// Grace
+                '',// CurrencyCode
+        0,// AdditionalFee
+        AddFeePerLine2,
+        FALSE,// CalculateInterest
+        2);    // Level
+
+      // [GIVEN] A posted service invoice for customer with Reminder Term = X
+      InvoiceNo := PostServiceInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportServiceInvoice(CustomerNo);
+
+      // [THEN] Multiple Add. Fee per Line notes are shown on the report
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,AddFeePerLine1,'',Language.GetUserLanguage);
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,2,InvoiceNo,AddFeePerLine2,'',Language.GetUserLanguage);
+    END;
+
+    [Test]
+    [HandlerFunctions(RHServiceInvoice)]
+    PROCEDURE PrintServiceInvoiceWithFCYAddFeePerLine@1000();
+    VAR
+      CustomerNo@1003 : Code[20];
+      InvoiceNo@1002 : Code[20];
+      ReminderTermsCode@1001 : Code[10];
+      AddFeePerLine@1000 : Decimal;
+    BEGIN
+      // [SCENARIO 107048] A service invoice report has Add. Fee per Line note with FCY amount as
+      // the selected reminder terms has a Add. Fee per Line defined in FCY
+      Initialize;
+
+      // [GIVEN] A Reminder Term X with level 1 having Add. Fee per Line = A, where A > 0
+      AddFeePerLine := LibraryRandom.RandDec(100,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,FCYCode,AddFeePerLine); // WithLump = TRUE
+
+      // [GIVEN] A posted service invoice for customer with Reminder Term = X
+      InvoiceNo := PostServiceInvoiceFCY(CustomerNo,WORKDATE,FCYCode);
+
+      // [WHEN] The invoice is printed
+      ExportServiceInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line text on report is not shown on the report
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,AddFeePerLine,FCYCode,Language.GetUserLanguage);
+    END;
+
+    [Test]
+    [HandlerFunctions(RHServiceInvoice)]
+    PROCEDURE PrintServiceInvoiceWithMarginalPerc@1087();
+    VAR
+      CustomerNo@1003 : Code[20];
+      ReminderTermsCode@1002 : Code[10];
+      InvoiceNo@1001 : Code[20];
+      AddFeePerLine@1000 : Decimal;
+    BEGIN
+      // [SCENARIO 107048] A service invoice report contains Add. Fee per Line note with Marginal Percentage shown
+      // as the selected reminder terms has a Add. Fee per Line > 0  and Calc. Type is not Fixed
+      Initialize;
+
+      // [GIVEN] A Reminder Term X, with level 1 with Add. Fee per Line = A, where A > 0, with Add. Fee Setup created
+      AddFeePerLine := LibraryRandom.RandDec(1000,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',AddFeePerLine);
+      CreateAdditionalFeeSetup(ReminderTermsCode,1,'',0,AddFeePerLine);
+
+      // [GIVEN] A posted sales invoice for customer with Reminder Term = X
+      InvoiceNo := PostServiceInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportServiceInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line note on report with Marginal Percentage shown
+      ValidateInvoiceAddFeePerLine(ReminderTermsCode,1,InvoiceNo,AddFeePerLine,'',Language.GetUserLanguage);
+    END;
+
+    [Test]
+    [HandlerFunctions(RHServiceInvoice)]
+    PROCEDURE PrintServiceInvoiceTextonInvoiceTranslated@1116();
+    VAR
+      ReminderTermsTranslation@1000 : Record 1052;
+      AddFeePerLine@1001 : Decimal;
+      CustomerNo@1004 : Code[20];
+      InvoiceNo@1002 : Code[20];
+      ReminderTermsCode@1003 : Code[10];
+    BEGIN
+      // [SCENARIO 107048] A service invoice report contains translated Add. Fee Note
+      // as selected Reminder Terms contain Translated text on Report and Customer Country is set to use specific lang.
+      Initialize;
+
+      // [GIVEN] A Reminder Term X, with level 1 with Add. Fee per Line = A, where A > 0, with Text on Report
+      // defined in other language and Customer Language set to that language
+      AddFeePerLine := LibraryRandom.RandDec(1000,2);
+      CreateCustomerWithReminderTermsAddFeePerLine(CustomerNo,ReminderTermsCode,TRUE,'',AddFeePerLine);
+      CreateReminderTermsTranslationEntry(ReminderTermsTranslation,ReminderTermsCode);
+      UpdateCustomerLangCode(CustomerNo,ReminderTermsTranslation."Language Code");
+
+      // [GIVEN] A posted service invoice for customer with Reminder Term = X
+      InvoiceNo := PostServiceInvoice(CustomerNo,WORKDATE);
+
+      // [WHEN] The invoice is printed
+      ExportServiceInvoice(CustomerNo);
+
+      // [THEN] The Add. Fee per Line note on report is printed on language defined in Reminder Terms Translation table
+      ValidateInvoiceAddFeePerLine(
+        ReminderTermsCode,1,InvoiceNo,AddFeePerLine,'',ReminderTermsTranslation."Language Code");
+    END;
+
+    LOCAL PROCEDURE Initialize@1027();
+    VAR
+      CustomerPostingGroup@1000 : Record 92;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Reminder - Line Fee on Reports");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Reminder - Line Fee on Reports");
+
+      IsInitialized := TRUE;
+
+      CustomerPostingGroup.FINDFIRST;
+      CustomerPostingGroup.MODIFYALL("Add. Fee per Line Account",CustomerPostingGroup."Additional Fee Account");
+
+      FCYCode := LibraryERM.CreateCurrencyWithRandomExchRates;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Reminder - Line Fee on Reports");
+    END;
+
+    LOCAL PROCEDURE CreateAdditionalFeeSetup@1039(ReminderTermsCode@1000 : Code[10];LevelNo@1001 : Integer;CurrencyCode@1002 : Code[10];ThresholdAmount@1005 : Decimal;AdditionalFee@1006 : Decimal);
+    VAR
+      AdditionalFeeSetup@1003 : Record 1050;
+      ReminderLevel@1004 : Record 293;
+    BEGIN
+      ReminderLevel.GET(ReminderTermsCode,LevelNo);
+      ReminderLevel.VALIDATE("Add. Fee Calculation Type",ReminderLevel."Add. Fee Calculation Type"::"Accumulated Dynamic");
+      ReminderLevel.MODIFY(TRUE);
+
+      AdditionalFeeSetup.INIT;
+      AdditionalFeeSetup.VALIDATE("Reminder Terms Code",ReminderTermsCode);
+      AdditionalFeeSetup.VALIDATE("Reminder Level No.",LevelNo);
+      AdditionalFeeSetup.VALIDATE("Currency Code",CurrencyCode);
+      AdditionalFeeSetup.VALIDATE("Threshold Remaining Amount",ThresholdAmount);
+      AdditionalFeeSetup.VALIDATE("Additional Fee Amount",AdditionalFee);
+      AdditionalFeeSetup.VALIDATE("Charge Per Line",TRUE);
+      AdditionalFeeSetup.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCurrencyforReminderLevel@1025(ReminderTermsCode@1005 : Code[10];Level@1002 : Integer;CurrencyCode@1004 : Code[10];AdditionalFee@1001 : Decimal;LineFee@1003 : Decimal);
+    VAR
+      CurrencyForReminderLevel@1000 : Record 329;
+    BEGIN
+      WITH CurrencyForReminderLevel DO BEGIN
+        INIT;
+        VALIDATE("Reminder Terms Code",ReminderTermsCode);
+        VALIDATE("No.",Level);
+        VALIDATE("Currency Code",CurrencyCode);
+        VALIDATE("Additional Fee",AdditionalFee);
+        VALIDATE("Add. Fee per Line",LineFee);
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithReminderTermsAddFeePerLine@1098(VAR CustNo@1003 : Code[20];VAR ReminderTermCode@1005 : Code[10];WithLineFee@1002 : Boolean;CurrencyCode@1004 : Code[10];LineFee@1001 : Decimal);
+    VAR
+      PaymentTermsCode@1000 : Code[10];
+    BEGIN
+      PaymentTermsCode := CreatePaymentTerms(1);
+      ReminderTermCode := CreateReminderTerms(TRUE,FALSE,TRUE);
+      IF WithLineFee THEN
+        CreateReminderTermsLevel(ReminderTermCode,1,1,CurrencyCode,0,LineFee,FALSE,1)
+      ELSE
+        CreateReminderTermsLevel(ReminderTermCode,1,1,'',0,0,FALSE,1);
+
+      CustNo := CreateCustomerWithReminderAndPaymentTerms(ReminderTermCode,PaymentTermsCode);
+    END;
+
+    LOCAL PROCEDURE CreateCustomerWithReminderAndPaymentTerms@1024(ReminderTermsCode@1002 : Code[10];PaymentTermsCode@1001 : Code[10]) : Code[20];
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Reminder Terms Code",ReminderTermsCode);
+      Customer.VALIDATE("Payment Terms Code",PaymentTermsCode);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.")
+    END;
+
+    LOCAL PROCEDURE CreatePaymentTerms@1023(DueDateDays@1002 : Integer) : Code[10];
+    VAR
+      PaymentTerms@1001 : Record 3;
+      DueDateCalcFormula@1000 : DateFormula;
+    BEGIN
+      LibraryERM.CreatePaymentTerms(PaymentTerms);
+      EVALUATE(DueDateCalcFormula,'<+' + FORMAT(DueDateDays) + 'D>');
+      PaymentTerms.VALIDATE("Due Date Calculation",DueDateCalcFormula);
+      PaymentTerms.MODIFY(TRUE);
+      EXIT(PaymentTerms.Code)
+    END;
+
+    LOCAL PROCEDURE CreateReminderTerms@1015(PostLineFee@1001 : Boolean;PostInterest@1002 : Boolean;PostAddFee@1004 : Boolean) : Code[10];
+    VAR
+      ReminderTerms@1000 : Record 292;
+    BEGIN
+      LibraryERM.CreateReminderTerms(ReminderTerms);
+      ReminderTerms.VALIDATE("Post Interest",PostInterest);
+      ReminderTerms.VALIDATE("Post Add. Fee per Line",PostLineFee);
+      ReminderTerms.VALIDATE("Post Additional Fee",PostAddFee);
+      ReminderTerms.VALIDATE("Note About Line Fee on Report",'%1 %2 %3 %4');
+      ReminderTerms.MODIFY(TRUE);
+      EXIT(ReminderTerms.Code)
+    END;
+
+    LOCAL PROCEDURE CreateReminderTermsLevel@1014(ReminderTermsCode@1008 : Code[10];DueDateDays@1004 : Integer;GracePeriodDays@1009 : Integer;CurrencyCode@1007 : Code[10];AdditionalFee@1003 : Decimal;LineFee@1006 : Decimal;CalculateInterest@1002 : Boolean;Level@1005 : Integer);
+    VAR
+      ReminderLevel@1001 : Record 293;
+      DueDateCalcFormula@1000 : DateFormula;
+      GracePeriodCalcFormula@1010 : DateFormula;
+    BEGIN
+      LibraryERM.CreateReminderLevel(ReminderLevel,ReminderTermsCode);
+      EVALUATE(DueDateCalcFormula,'<+' + FORMAT(DueDateDays) + 'D>');
+      EVALUATE(GracePeriodCalcFormula,'<+' + FORMAT(GracePeriodDays) + 'D>');
+      ReminderLevel.VALIDATE("No.",Level);
+      ReminderLevel.VALIDATE("Due Date Calculation",DueDateCalcFormula);
+      ReminderLevel.VALIDATE("Grace Period",GracePeriodCalcFormula);
+      ReminderLevel.VALIDATE("Calculate Interest",CalculateInterest);
+      ReminderLevel.VALIDATE("Add. Fee per Line Description",
+        LibraryUtility.GenerateRandomCode(ReminderLevel.FIELDNO("Add. Fee per Line Description"),DATABASE::"Reminder Level"));
+      IF CurrencyCode <> '' THEN
+        CreateCurrencyforReminderLevel(ReminderTermsCode,Level,CurrencyCode,AdditionalFee,LineFee)
+      ELSE BEGIN
+        ReminderLevel.VALIDATE("Add. Fee per Line Amount (LCY)",LineFee);
+        ReminderLevel.VALIDATE("Additional Fee (LCY)",AdditionalFee);
+      END;
+      ReminderLevel.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateReminderTermsTranslationEntry@1089(VAR ReminderTermsTranslation@1001 : Record 1052;ReminderTermsCode@1000 : Code[10]);
+    VAR
+      Language@1003 : Record 8;
+    BEGIN
+      Language.FINDFIRST;
+      ReminderTermsTranslation.INIT;
+      ReminderTermsTranslation.VALIDATE("Reminder Terms Code",ReminderTermsCode);
+      ReminderTermsTranslation.VALIDATE("Language Code",Language.Code);
+      ReminderTermsTranslation.INSERT(TRUE);
+      ReminderTermsTranslation.VALIDATE("Note About Line Fee on Report",'%1 %2 %3 %4');
+      ReminderTermsTranslation.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ExportSalesInvoice@74(CustomerNo@1010 : Code[20]);
+    VAR
+      SalesInvoiceHeader@1009 : Record 112;
+      SalesInvoice@1001 : Report 206;
+    BEGIN
+      CLEAR(SalesInvoice);
+      SalesInvoiceHeader.SETRANGE("Sell-to Customer No.",CustomerNo);
+      SalesInvoice.SETTABLEVIEW(SalesInvoiceHeader);
+      SalesInvoice.InitializeRequest(0,TRUE,FALSE,FALSE); // IncludeShptNo = FALSE, DisplayAssemblyInformation = FALSE
+      COMMIT;
+      SalesInvoice.RUN;
+    END;
+
+    LOCAL PROCEDURE ExportServiceInvoice@90(CustomerNo@1015 : Code[20]);
+    VAR
+      ServiceInvoiceHeader@1009 : Record 5992;
+      ServiceInvoice@1001 : Report 5911;
+    BEGIN
+      CLEAR(ServiceInvoice);
+      ServiceInvoiceHeader.SETRANGE("Bill-to Customer No.",CustomerNo);
+      ServiceInvoice.SETTABLEVIEW(ServiceInvoiceHeader);
+      COMMIT;
+      ServiceInvoice.RUN;
+    END;
+
+    LOCAL PROCEDURE PostSalesInvoice@1(CustomerNo@1004 : Code[20];PostingDate@1003 : Date) : Code[20];
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,CustomerNo);
+      SalesHeader.VALIDATE("Posting Date",PostingDate);
+      SalesHeader.MODIFY(TRUE);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,LibraryInventory.CreateItemNo,LibraryRandom.RandDecInRange(1,1000,2));
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDec(10,2));
+      SalesLine.MODIFY(TRUE);
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE)); // Ship, Invoice
+    END;
+
+    LOCAL PROCEDURE PostSalesInvoiceFCY@1172(CustomerNo@1004 : Code[20];PostingDate@1003 : Date;CurrencyCode@1005 : Code[10]) : Code[20];
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,CustomerNo);
+      SalesHeader.VALIDATE("Posting Date",PostingDate);
+      SalesHeader.VALIDATE("Currency Code",CurrencyCode);
+      SalesHeader.MODIFY(TRUE);
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,LibraryInventory.CreateItemNo,LibraryRandom.RandDecInRange(1,1000,2));
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDec(10,2));
+      SalesLine.MODIFY(TRUE);
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE)); // Ship, Invoice
+    END;
+
+    LOCAL PROCEDURE PostServiceInvoice@1103(CustomerNo@1005 : Code[20];PostingDate@1004 : Date) : Code[20];
+    VAR
+      ServiceHeader@1002 : Record 5900;
+      ServiceInvoiceHeader@1001 : Record 5992;
+      ServiceLine@1000 : Record 5902;
+    BEGIN
+      LibraryService.CreateServiceHeader(ServiceHeader,ServiceHeader."Document Type"::Invoice,CustomerNo);
+      ServiceHeader.VALIDATE("Posting Date",PostingDate);
+      ServiceHeader.MODIFY(TRUE);
+      LibraryService.CreateServiceLine(ServiceLine,ServiceHeader,ServiceLine.Type::Item,LibraryInventory.CreateItemNo);
+      ServiceLine.VALIDATE(Quantity,LibraryRandom.RandInt(100));
+      ServiceLine.VALIDATE("Unit Price",LibraryRandom.RandDec(10,2));
+      ServiceLine.MODIFY(TRUE);
+      LibraryService.PostServiceOrder(ServiceHeader,TRUE,FALSE,TRUE); // Ship, Consume, Invoice
+
+      ServiceInvoiceHeader.SETRANGE("Customer No.",CustomerNo);
+      ServiceInvoiceHeader.FINDFIRST;
+      EXIT(ServiceInvoiceHeader."No.");
+    END;
+
+    LOCAL PROCEDURE PostServiceInvoiceFCY@1032(CustomerNo@1005 : Code[20];PostingDate@1004 : Date;CurrencyCode@1006 : Code[10]) : Code[20];
+    VAR
+      ServiceHeader@1002 : Record 5900;
+      ServiceInvoiceHeader@1001 : Record 5992;
+      ServiceLine@1000 : Record 5902;
+    BEGIN
+      LibraryService.CreateServiceHeader(ServiceHeader,ServiceHeader."Document Type"::Invoice,CustomerNo);
+      ServiceHeader.VALIDATE("Posting Date",PostingDate);
+      ServiceHeader.VALIDATE("Currency Code",CurrencyCode);
+      ServiceHeader.MODIFY(TRUE);
+      LibraryService.CreateServiceLine(ServiceLine,ServiceHeader,ServiceLine.Type::Item,LibraryInventory.CreateItemNo);
+      ServiceLine.VALIDATE(Quantity,LibraryRandom.RandInt(100));
+      ServiceLine.VALIDATE("Unit Price",LibraryRandom.RandDec(10,2));
+      ServiceLine.MODIFY(TRUE);
+      LibraryService.PostServiceOrder(ServiceHeader,TRUE,FALSE,TRUE); // Ship, Consume, Invoice
+
+      ServiceInvoiceHeader.SETRANGE("Customer No.",CustomerNo);
+      ServiceInvoiceHeader.FINDFIRST;
+      EXIT(ServiceInvoiceHeader."No.");
+    END;
+
+    LOCAL PROCEDURE UpdateCustomerLangCode@1107(CustomerNo@1001 : Code[20];LangCode@1002 : Code[10]);
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      Customer.GET(CustomerNo);
+      Customer.VALIDATE("Language Code",LangCode);
+      Customer.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ValidateInvoiceAddFeePerLine@150(ReminderTermsCode@1002 : Code[10];LevelNo@1003 : Integer;InvoiceHeaderNo@1051 : Code[20];AddFeePerLine@1007 : Decimal;CurrencyCode@1060 : Code[10];LanguageCode@1009 : Code[10]);
+    VAR
+      CustLedgerEntry@1006 : Record 21;
+      GeneralLedgerSetup@1005 : Record 98;
+      ReminderLevel@1000 : Record 293;
+      ReminderTerms@1001 : Record 292;
+      ReminderTermsTranslation@1013 : Record 1052;
+      ElementExpectedValue@1010 : Text;
+      MarginalPerc@1008 : Decimal;
+      TextOnReportExpected@1012 : Text[150];
+    BEGIN
+      ReminderTerms.GET(ReminderTermsCode);
+
+      ReminderLevel.GET(ReminderTermsCode,LevelNo);
+      CustLedgerEntry.SETRANGE("Document Type",CustLedgerEntry."Document Type"::Invoice);
+      CustLedgerEntry.SETRANGE("Document No.",InvoiceHeaderNo);
+      CustLedgerEntry.FINDFIRST;
+      CustLedgerEntry.CALCFIELDS("Original Amount");
+
+      IF LevelNo = 1 THEN
+        AddFeeDueDate := CALCDATE(ReminderLevel."Grace Period",CustLedgerEntry."Due Date")
+      ELSE
+        AddFeeDueDate := CALCDATE(ReminderLevel."Grace Period",AddFeeDueDate);
+
+      MarginalPerc := ROUND(AddFeePerLine * 100 / CustLedgerEntry."Original Amount",0.01);
+
+      IF CurrencyCode = '' THEN BEGIN
+        GeneralLedgerSetup.GET;
+        CurrencyCode := GeneralLedgerSetup."LCY Code";
+      END;
+
+      // expected result
+      IF LanguageCode <> Language.GetUserLanguage THEN BEGIN
+        ReminderTermsTranslation.GET(ReminderTerms.Code,LanguageCode);
+        TextOnReportExpected := ReminderTermsTranslation."Note About Line Fee on Report"
+      END ELSE
+        TextOnReportExpected := ReminderTerms."Note About Line Fee on Report";
+
+      ElementExpectedValue := STRSUBSTNO(TextOnReportExpected,FORMAT(AddFeePerLine,0,9),
+          CurrencyCode,AddFeeDueDate,FORMAT(MarginalPerc,0,9));
+
+      IF LevelNo = 1 THEN
+        LibraryReportDataset.LoadDataSetFile;
+
+      IF AddFeePerLine > 0 THEN
+        LibraryReportDataset.AssertElementWithValueExists('LineFeeCaptionLbl',ElementExpectedValue)
+      ELSE
+        ASSERTERROR LibraryReportDataset.AssertElementWithValueExists('LineFeeCaptionLbl',ElementExpectedValue);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE RHSalesInvoice@101(VAR SalesInvoice@1000 : TestRequestPage 206);
+    BEGIN
+      SalesInvoice.DisplayAdditionalFeeNote.SETVALUE(TRUE);
+      SalesInvoice.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE RHServiceInvoice@200(VAR ServiceInvoice@1001 : TestRequestPage 5911);
+    BEGIN
+      ServiceInvoice.DisplayAdditionalFeeNote.SETVALUE(TRUE);
+      ServiceInvoice.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName)
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

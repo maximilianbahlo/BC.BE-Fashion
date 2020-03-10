@@ -1,0 +1,52 @@
+﻿OBJECT Page 5407614 OLAP - Setup Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,OLAP1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=DEU=OLAP Einrichtung Karte;
+    SourceTable=Table5407609;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 50008;2  ;Group     ;
+                GroupType=Group }
+
+    { 5079201;3;Field     ;
+                SourceExpr=Description }
+
+    { 5079204;3;Field     ;
+                SourceExpr="OLEDB User" }
+
+    { 5079205;3;Field     ;
+                SourceExpr="OLEDB PW" }
+
+    { 5079206;3;Field     ;
+                SourceExpr="Connection Timeout" }
+
+    { 5079207;3;Field     ;
+                SourceExpr="Command Timeout" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

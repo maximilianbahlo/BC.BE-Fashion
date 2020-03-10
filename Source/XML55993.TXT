@@ -1,0 +1,38 @@
+﻿OBJECT XMLport 55993 Import Standard Granules
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.05.12;
+    Time=10:24:03;
+    Version List=FN intern,Lizenz;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { [{6DCFAC69-3887-46D0-8591-B821049D321B}];  ;Anwendung           ;Element ;Table   ;
+                                                  VariableName=<Anwendung>;
+                                                  SourceTable=Table55990 }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,82 @@
+﻿OBJECT Table 5407638 Master Data Log Head
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnModify=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnDelete=VAR
+               MasterDataLog_LT@1140000 : Record 5407639;
+             BEGIN
+               MasterDataToolkit_GC.TestCompany();
+
+               MasterDataLog_LT.SETRANGE("Table No.","Table No.");
+               IF NOT MasterDataLog_LT.ISEMPTY THEN
+                 MasterDataLog_LT.DELETEALL;
+             END;
+
+    OnRename=VAR
+               Text001_L@5407620 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+             BEGIN
+               ERROR(Text001_L);  // RK 14.04.2012
+             END;
+
+    CaptionML=[DEU=Stammdatenprotokollkopf;
+               ENU=Master Data Log Head];
+    LookupPageID=Page5407643;
+    DrillDownPageID=Page5407643;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table No.           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table),
+                                                                                  Company Name=CONST());
+                                                   OnValidate=VAR
+                                                                Object_LT@5407620 : Record 2000000001;
+                                                              BEGIN
+                                                                IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN
+                                                                  "Table Name" := Object_LT.Name;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Object_LT@5407620 : Record 2000000001;
+                                                            BEGIN
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Table List",Object_LT) = ACTION::LookupOK THEN
+                                                                VALIDATE("Table No.",Object_LT.ID);
+                                                            END;
+
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 2   ;   ;Table Name          ;Text30        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name] }
+  }
+  KEYS
+  {
+    {    ;Table No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+      Text_1@5407621 : TextConst 'DEU=Bitte Warten, Datenbank wird aktualisiert.;ENU=Please wait, updating database.';
+
+    BEGIN
+    END.
+  }
+}
+

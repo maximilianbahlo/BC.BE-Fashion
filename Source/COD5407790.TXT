@@ -1,0 +1,98 @@
+﻿OBJECT Codeunit 5407790 C_7302_WMSManagement_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.05.19;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,7302,OnBeforeCheckItemJnlLineFieldChange)]
+    LOCAL PROCEDURE OnBeforeCheckItemJnlLineFieldChange@5079201(VAR ItemJournalLine@5079200 : Record 83;VAR xItemJournalLine@5079201 : Record 83;CurrentFieldCaption@5079202 : Text[30];VAR IsHandled@5079203 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079204 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.SetIsHandled_FN(IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,7302,OnBeforeCheckItemJnlLineLocation)]
+    LOCAL PROCEDURE OnBeforeCheckItemJnlLineLocation@5079202(VAR ItemJournalLine@5079200 : Record 83;VAR xItemJournalLine@5079201 : Record 83;VAR IsHandled@5079202 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079203 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.SetIsHandled_FN(IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,7302,OnBeforeCheckUserIsWhseEmployee)]
+    LOCAL PROCEDURE OnBeforeCheckUserIsWhseEmployee@5079203(Location@5079200 : Record 14;VAR IsHandled@5079201 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,7302,OnBeforeGetAllowedLocation)]
+    LOCAL PROCEDURE OnBeforeGetAllowedLocation@5079204(VAR LocationCode@5079200 : Code[10];VAR IsHandled@5079201 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,7302,OnBeforeGetDefaultLocation)]
+    LOCAL PROCEDURE OnBeforeGetDefaultLocation@5079205(VAR LocationCode@5079200 : Code[10];VAR IsHandled@5079201 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+    END;
+
+    [EventSubscriber(Codeunit,7302,OnBeforeLocationIsAllowed)]
+    LOCAL PROCEDURE OnBeforeLocationIsAllowed@5079207(LocationCode@5079200 : Code[10];VAR LocationAllowed@5079201 : Boolean);
+    VAR
+      WMSManagementFunctions_LC@5079202 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.LocationIsAllowed_FN(LocationAllowed);
+    END;
+
+    [EventSubscriber(Codeunit,7302,OnInitWhseJnlLineCopyFromItemJnlLine)]
+    LOCAL PROCEDURE OnInitWhseJnlLineCopyFromItemJnlLine@5079200(VAR WarehouseJournalLine@5079200 : Record 7311;ItemJournalLine@5079201 : Record 83);
+    VAR
+      WhseJnlLineFunctions_LC@5079202 : Codeunit 5079412;
+    BEGIN
+      // beterna CLI 15.05.19
+      WhseJnlLineFunctions_LC.InsertFashionFieldsFromItemJnlLine_FN(WarehouseJournalLine,ItemJournalLine);
+    END;
+
+    [EventSubscriber(Codeunit,7302,OnShowSourceDocLine)]
+    LOCAL PROCEDURE OnShowSourceDocLine@5079206(SourceType@5079200 : Integer;SourceSubType@5079201 : Option;SourceNo@5079202 : Code[20];SourceLineNo@5079203 : Integer;SourceSubLineNo@5079204 : Integer);
+    VAR
+      WMSManagementFunctions_LC@5079205 : Codeunit 5079433;
+    BEGIN
+      // beterna CLI 15.05.19
+      WMSManagementFunctions_LC.RunAdviceLinesLookup_FN(SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 21.03.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD7302 ausgelagert
+      beterna CLI 15.05.19 - Subscriber auf Standard-Event aus zukünftigem Release umgestellt
+    }
+    END.
+  }
+}
+

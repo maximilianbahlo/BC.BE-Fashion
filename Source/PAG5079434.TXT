@@ -1,0 +1,46 @@
+﻿OBJECT Page 5079434 Ship. Ag. Label URL∩s
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zusteller Label URL∩s;
+               ENU=Shipment Agent Label URL∩s];
+    SourceTable=Table5079266;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                ExtendedDatatype=URL;
+                SourceExpr=URL;
+                OnAssistEdit=BEGIN
+                               ShipAgLabelMgt_GC.FolderSelection(URL,MAXSTRLEN(URL));
+                             END;
+                              }
+
+  }
+  CODE
+  {
+    VAR
+      ShipAgLabelMgt_GC@5079200 : Codeunit 5232715;
+
+    BEGIN
+    END.
+  }
+}
+
