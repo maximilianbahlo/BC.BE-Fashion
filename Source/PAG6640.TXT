@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,OPP365.14.00;
+    Version List=NAVW114.04,OPP365.14.00,FN14.00;
   }
   PROPERTIES
   {
@@ -40,6 +40,14 @@
                END;
 
     OnAfterGetRecord=BEGIN
+                       // Fashion...
+                       IF "No." <> xRec."No." THEN BEGIN
+                         ReturnReason_G := '';
+                         ReturnReasonText_G := '';
+                         Cancel_G := FALSE;
+                       END;
+                       // ...Fashion
+
                        CalculateCurrentShippingOption;
                      END;
 
@@ -1295,8 +1303,83 @@
                 ApplicationArea=#Suite;
                 SourceExpr=Area }
 
+    { 5079203;1;Group     ;
+                CaptionML=[DEU=Artikel;
+                           ENU=Item] }
+
+    { 5079204;2;Field     ;
+                Name=ScanField;
+                CaptionML=[DEU=Scannen;
+                           ENU=Scan];
+                SourceExpr=Barcode_G;
+                OnValidate=VAR
+                             PurchLine_LT@5079201 : Record 39;
+                             BarcodeScanMgt_LC@5079202 : Codeunit 5079472;
+                           BEGIN
+                             // Fashion...
+                             CLEAR(PurchLine_LT);
+                             MODIFY(TRUE);
+                             BarcodeScanMgt_LC.InsertPurchLineFromScanfield(Barcode_G,Rec,Cancel_G,ReturnReason_G);
+                             CLEAR(Barcode_G);
+                             Cancel_G := FALSE;
+
+                             // Fashion...
+                             CurrPage.UPDATE(FALSE);
+                             CurrPage.PurchLines.PAGE.FindLastRecord_FN;
+                             // ...Fashion
+
+                             // ...Fashion
+                           END;
+                            }
+
+    { 5079202;2;Field     ;
+                CaptionML=[DEU=Storno;
+                           ENU=Cancel];
+                SourceExpr=Cancel_G }
+
+    { 5079201;2;Field     ;
+                CaptionML=[DEU=Reklamationsgrund;
+                           ENU=Returnreason];
+                SourceExpr=ReturnReason_G;
+                OnValidate=VAR
+                             ReturnReason_LT@5079200 : Record 6635;
+                           BEGIN
+                             // Fashion...
+                             ReturnReasonText_G := '';
+                             IF ReturnReason_G <> '' THEN BEGIN
+                               ReturnReason_LT.GET(ReturnReason_G);
+                               ReturnReasonText_G := ReturnReason_LT.Description;
+                             END;
+                             // ...Fashion
+                           END;
+
+                OnLookup=VAR
+                           ReturnReason_LT@5079200 : Record 6635;
+                         BEGIN
+                           // Fashion...
+                           ReturnReason_G := '';
+                           ReturnReasonText_G := '';
+                           ReturnReason_LT.RESET;
+                           IF PAGE.RUNMODAL(0,ReturnReason_LT) = ACTION::LookupOK THEN BEGIN
+                             ReturnReason_G := ReturnReason_LT.Code;
+                             ReturnReasonText_G := ReturnReason_LT.Description;
+                           END;
+                           // ...Fashion
+                         END;
+                          }
+
+    { 1119402000;2;Field  ;
+                SourceExpr=ReturnReasonText_G;
+                Editable=FALSE }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
+
+    { 5079207;1;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5232583;
+                ProviderID=46;
+                PartType=Page }
 
     { 958 ;1   ;Part      ;
                 Name=Attached Documents;
@@ -1392,6 +1475,10 @@
       UserMgt@1004 : Codeunit 5700;
       ArchiveManagement@1007 : Codeunit 5063;
       PurchCalcDiscByType@1009 : Codeunit 66;
+      Barcode_G@5079203 : Code[20];
+      Cancel_G@5079202 : Boolean;
+      ReturnReason_G@5079201 : Code[10];
+      ReturnReasonText_G@5079200 : Text[30];
       FormatAddress@1021 : Codeunit 365;
       ChangeExchangeRate@1001 : Page 511;
       ShipToOptions@1018 : 'Default (Vendor Address),Alternate Vendor Address,Custom Address';
@@ -1404,6 +1491,8 @@
       CanCancelApprovalForRecord@1013 : Boolean;
       DocumentIsPosted@1014 : Boolean;
       OpenPostedPurchaseReturnOrderQst@1015 : TextConst '@@@="%1 = posted document number";DEU=Die Reklamation wurde unter der Nummer %1 gebucht und in das Fenster "Gebuchte Einkaufsgutschriften" verschoben.\\Möchten Sie die gebuchte Gutschrift öffnen?;ENU=The return order is posted as number %1 and moved to the Posted Purchase Credit Memos window.\\Do you want to open the posted credit memo?';
+      "###Fashion###"@5079204 : Integer;
+      PurchaseHeaderExtended_GT@5079205 : Record 5232545;
       IsBuyFromCountyVisible@1020 : Boolean;
       IsPayToCountyVisible@1019 : Boolean;
       IsShipToCountyVisible@1017 : Boolean;
@@ -1541,6 +1630,13 @@
       OPP  01.10.12   OPplus Modules
                       - New Menuitem
       -----------------------------------------------------
+
+      Fashion
+      BEDAV SF 20.03.15 Scannfelder
+      beterna USC 05.05.2017 PurchaseHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+      beterna USC 30.06.2017 Aktualisierung Controlladdin FocusHandler (#950)
+      beterna KWE 25.07.2019 - Fkt. "BarcodeGOnAfterValidate" in ScanField.OnValidate() verschoben
+                             - FocusHandler & PingPong entfernt
     }
     END.
   }

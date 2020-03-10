@@ -1,0 +1,53 @@
+﻿OBJECT Page 5232577 Model Variants FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.19;
+    Time=14:16:42;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Modell Varianten;
+               ENU=Model Variants];
+    SourceTable=Table27;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300010;1;Field  ;
+                SourceExpr="No. of Variants";
+                DrillDownPageID=Item Variants }
+
+    { 1117300008;1;Field  ;
+                SourceExpr="No. of Colours";
+                DrillDownPageID=Model Assigned Colours }
+
+    { 1117300000;1;Field  ;
+                SourceExpr="Nos. of Washing Labels" }
+
+    { 1117300006;1;Field  ;
+                SourceExpr="No. of Size Runs" }
+
+    { 1117300012;1;Field  ;
+                CaptionML=[DEU=Größenlauf;
+                           ENU=Used Sizes];
+                SourceExpr=ItemFunctions_GC.ItemSizesInText_FN("No.") }
+
+  }
+  CODE
+  {
+    VAR
+      ItemFunctions_GC@5079200 : Codeunit 5079410;
+
+    BEGIN
+    {
+      beterna KWE 26.07.2019 - Control1117300012() ItemFunctions_GC verwendet
+    }
+    END.
+  }
+}
+

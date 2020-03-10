@@ -1,0 +1,37 @@
+﻿OBJECT Table 50502 Per. Set working User
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.04.13;
+    Time=12:26:18;
+    Version List=PSR.022;
+  }
+  PROPERTIES
+  {
+    LookupPageID=Page50501;
+    DrillDownPageID=Page50501;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Recording No.       ;Integer       ;Editable=No }
+    { 20  ;   ;Working User        ;Code30        ;Editable=No }
+    { 25  ;   ;DatabaseID          ;Integer        }
+    { 30  ;   ;Service Tier        ;Boolean       ;Editable=No }
+    { 40  ;   ;DatabaseName        ;Text50         }
+    { 60  ;   ;Service Tier SPID   ;Integer        }
+  }
+  KEYS
+  {
+    {    ;Recording No.,Working User,DatabaseID   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

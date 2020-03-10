@@ -1,0 +1,317 @@
+﻿OBJECT Page 5079499 EDI Event Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=EDI Vorgangsjournal;
+               ENU=EDI Event Journal];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079487;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079200 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079201 ;1   ;Action    ;
+                      CaptionML=DEU=Öffne zugeh. Belege;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // BEDAV OL CZ 21.01.15
+                                 OpenDocuments;
+                               END;
+                                }
+      { 5079202 ;1   ;Action    ;
+                      CaptionML=DEU=Öffne archivierte Belege;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenWorksheet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // BEDAV OL CZ 21.01.15
+                                 OpenArchivedDocuments;
+                               END;
+                                }
+      { 5079203 ;1   ;Action    ;
+                      CaptionML=[DEU=Fehlerhafte Einträge erledigt setzen;
+                                 ENU=Set Error Entries Finished By];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CompleteLine;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EDIEventJournal_LT@71500 : Record 5079487;
+                               BEGIN
+                                 // BEDAV OL CZ 30.03.15
+                                 EDIEventJournal_LT.RESET;
+                                 CurrPage.SETSELECTIONFILTER(EDIEventJournal_LT);
+                                 IF NOT EDIEventJournal_LT.ISEMPTY THEN BEGIN
+                                   EDIEventJournal_LT.MODIFYALL(Finished,TRUE);
+                                   EDIEventJournal_LT.MODIFYALL("Finished By",USERID);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Event Type" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Event Date" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Event Time" }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="File Date" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="File Time" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Start Time";
+                Visible=FALSE }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="End Time";
+                Visible=FALSE }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 71500;2  ;Field     ;
+                SourceExpr="Document Type" }
+
+    { 71504;2  ;Field     ;
+                SourceExpr=Finished }
+
+    { 71505;2  ;Field     ;
+                SourceExpr="Finished By" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE OpenDocuments@71500();
+    VAR
+      "###IN###"@71515 : Integer;
+      INPRICATHeader_LT@71500 : Record 5079450;
+      INORDERSHeader_LT@71501 : Record 5079456;
+      INORDRSPHeader_LT@71502 : Record 5079469;
+      INDESADVHeader_LT@71503 : Record 5079481;
+      INSLSRPTHeader_LT@71504 : Record 5079460;
+      ININVRPTHeader_LT@71505 : Record 5079465;
+      ININVOICHeader_LT@71506 : Record 5079475;
+      "###OUT###"@71514 : Integer;
+      OUTPRICATHeader_LT@71513 : Record 5079454;
+      OUTORDERSHeader_LT@71512 : Record 5079458;
+      OUTORDRSPHeader_LT@71511 : Record 5079473;
+      OUTDESADVHeader_LT@71510 : Record 5079485;
+      OUTSLSRPTHeader_LT@71509 : Record 5079462;
+      OUTINVRPTHeader_LT@71508 : Record 5079467;
+      OUTINVOICHeader_LT@71507 : Record 5079479;
+    BEGIN
+      // BEDAV OL CZ 21.01.15
+      CASE "Document Type" OF
+        "Document Type"::"IN PRICAT":
+          BEGIN
+            INPRICATHeader_LT.RESET;
+            INPRICATHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INPRICATHeader_LT);
+          END;
+        "Document Type"::"IN ORDERS":
+          BEGIN
+            INORDERSHeader_LT.RESET;
+            INORDERSHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INORDERSHeader_LT);
+          END;
+        "Document Type"::"IN ORDRSP":
+          BEGIN
+            INORDRSPHeader_LT.RESET;
+            INORDRSPHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INORDRSPHeader_LT);
+          END;
+        "Document Type"::"IN DESADV":
+          BEGIN
+            INDESADVHeader_LT.RESET;
+            INDESADVHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INDESADVHeader_LT);
+          END;
+        "Document Type"::"IN SLSRPT":
+          BEGIN
+            INSLSRPTHeader_LT.RESET;
+            INSLSRPTHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INSLSRPTHeader_LT);
+          END;
+        "Document Type"::"IN INVRPT":
+          BEGIN
+            ININVRPTHeader_LT.RESET;
+            ININVRPTHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,ININVRPTHeader_LT);
+          END;
+        "Document Type"::"IN INVOIC":
+          BEGIN
+            ININVOICHeader_LT.RESET;
+            ININVOICHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,ININVOICHeader_LT);
+          END;
+
+        "Document Type"::"OUT PRICAT":
+          BEGIN
+            OUTPRICATHeader_LT.RESET;
+            OUTPRICATHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,OUTPRICATHeader_LT);
+          END;
+        "Document Type"::"OUT ORDERS":
+          BEGIN
+            OUTORDERSHeader_LT.RESET;
+            OUTORDERSHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,OUTORDERSHeader_LT);
+          END;
+        "Document Type"::"OUT ORDRSP":
+          BEGIN
+            OUTORDRSPHeader_LT.RESET;
+            OUTORDRSPHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,OUTORDRSPHeader_LT);
+          END;
+        "Document Type"::"OUT DESADV":
+          BEGIN
+            OUTDESADVHeader_LT.RESET;
+            OUTDESADVHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,OUTDESADVHeader_LT);
+          END;
+        "Document Type"::"OUT SLSRPT":
+          BEGIN
+            OUTSLSRPTHeader_LT.RESET;
+            OUTSLSRPTHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,OUTSLSRPTHeader_LT);
+          END;
+        "Document Type"::"OUT INVRPT":
+          BEGIN
+            OUTINVRPTHeader_LT.RESET;
+            OUTINVRPTHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,OUTINVRPTHeader_LT);
+          END;
+        "Document Type"::"OUT INVOIC":
+          BEGIN
+            OUTINVOICHeader_LT.RESET;
+            OUTINVOICHeader_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,OUTINVOICHeader_LT);
+          END;
+
+        ELSE
+          BEGIN
+
+          END;
+      END;
+    END;
+
+    PROCEDURE OpenArchivedDocuments@71501();
+    VAR
+      "###IN###"@71507 : Integer;
+      INPRICATLineArchive_LT@72300 : Record 5079452;
+      INORDRSPHeaderArchive_LT@71504 : Record 5079471;
+      INDESADVHeaderArchive_LT@71503 : Record 5079483;
+      ININVOICHeaderArchive_LT@71500 : Record 5079477;
+      INORDERSHeaderArchive_LT@5079200 : Record 5407722;
+    BEGIN
+      CASE "Document Type" OF
+        "Document Type"::"IN PRICAT":
+          BEGIN
+            INPRICATLineArchive_LT.RESET;
+            INPRICATLineArchive_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INPRICATLineArchive_LT);
+          END;
+        "Document Type"::"IN ORDRSP":
+          BEGIN
+            INORDRSPHeaderArchive_LT.RESET;
+            INORDRSPHeaderArchive_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INORDRSPHeaderArchive_LT);
+          END;
+        "Document Type"::"IN DESADV":
+          BEGIN
+            INDESADVHeaderArchive_LT.RESET;
+            INDESADVHeaderArchive_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INDESADVHeaderArchive_LT);
+          END;
+        // BEDAV BL 27.05.2016 ...
+        "Document Type"::"IN ORDERS":
+          BEGIN
+            INORDERSHeaderArchive_LT.RESET;
+            INORDERSHeaderArchive_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INORDERSHeaderArchive_LT);
+          END;
+        // ... BEDAV BL 27.05.2016
+      {
+        "Document Type"::"IN SLSRPT":
+          BEGIN
+            INSLSRPTHeaderArchive_LT.RESET;
+            INSLSRPTHeaderArchive_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,INSLSRPTHeaderArchive_LT);
+          END;
+        "Document Type"::"IN INVRPT":
+          BEGIN
+            ININVRPTHeaderArchive_LT.RESET;
+            ININVRPTHeaderArchive_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,ININVRPTHeaderArchive_LT);
+          END;
+      }
+        "Document Type"::"IN INVOIC":
+          BEGIN
+            ININVOICHeaderArchive_LT.RESET;
+            ININVOICHeaderArchive_LT.SETRANGE("Event No.","Event No.");
+            PAGE.RUNMODAL(0,ININVOICHeaderArchive_LT);
+          END;
+        ELSE
+          BEGIN
+
+          END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV OL CZ 21.01.15 "Document Type" hinzugefügt
+      BEDAV BL 27.05.2016 "Open Archived Documents" IN ORDERS zugefügt
+    }
+    END.
+  }
+}
+

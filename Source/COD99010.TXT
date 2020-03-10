@@ -1,0 +1,114 @@
+﻿OBJECT Codeunit 99010 Ident No. Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.10.16;
+    Time=09:56:53;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Text001_L@5079200 : TextConst 'DEU=Funktion komplett.';
+            Text002_L@5079201 : TextConst 'DEU=Identnummern in Standardtabellen kopieren?';
+            Text003_L@5079202 : TextConst 'DEU=Identnummerntyp füllen?';
+          BEGIN
+            // IF NOT CONFIRM(Text002_L,FALSE) THEN
+            //  EXIT;
+            // CopyIdentNo;
+
+            IF NOT CONFIRM(Text003_L,FALSE) THEN
+              EXIT;
+            ResetIdentNoType;
+
+
+            MESSAGE(Text001_L);
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CopyIdentNo@5079201();
+    VAR
+      IdentCard_LT@5079200 : Code[10];
+      SerialNoInformation_LT@5079201 : Record 6504;
+      LotNoInformation_LT@5079202 : Record 6505;
+      Text001_L@5079203 : TextConst 'DEU=Es sind bereits Daten in den Zieltabellen vorhanden. Daten werden gelöscht. Fortsetzen?';
+    BEGIN
+      {
+      IF NOT SerialNoInformation_LT.ISEMPTY OR NOT LotNoInformation_LT.ISEMPTY THEN BEGIN
+        IF NOT CONFIRM(Text001_L,FALSE) THEN
+          EXIT;
+        IF NOT SerialNoInformation_LT.ISEMPTY THEN
+          SerialNoInformation_LT.DELETEALL;
+        IF NOT LotNoInformation_LT.ISEMPTY THEN
+          LotNoInformation_LT.DELETEALL;
+      END;
+
+      IdentCard_LT.RESET;
+      IF IdentCard_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"1" THEN BEGIN
+            SerialNoInformation_LT.INIT;
+            SerialNoInformation_LT."Item No." := IdentCard_LT."Item No.";
+            SerialNoInformation_LT."Variant Code" := IdentCard_LT."Variant Code";
+            SerialNoInformation_LT."Serial No." := IdentCard_LT."No.";
+            SerialNoInformation_LT.Description := IdentCard_LT.Description;
+            SerialNoInformation_LT.INSERT;
+          END;
+          IF IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"2" THEN BEGIN
+            LotNoInformation_LT.INIT;
+            LotNoInformation_LT."Item No." := IdentCard_LT."Item No.";
+            LotNoInformation_LT."Variant Code" := IdentCard_LT."Variant Code";
+            LotNoInformation_LT."Lot No." := IdentCard_LT."No.";
+            LotNoInformation_LT.Description := IdentCard_LT.Description;
+            LotNoInformation_LT.INSERT;
+          END;
+        UNTIL IdentCard_LT.NEXT = 0;
+      END;
+      }
+    END;
+
+    LOCAL PROCEDURE ResetIdentNoType@5079200();
+    VAR
+      Item@5079200 : Record 27;
+      ItemTrackingCode@5079201 : Record 6502;
+      ItemVariant@5079202 : Record 5401;
+      SalesLine@5079203 : Record 37;
+    BEGIN
+      Item.FINDSET(TRUE,FALSE);
+      REPEAT
+        IF Item."Item Tracking Code" <> '' THEN BEGIN
+          ItemTrackingCode.GET(Item."Item Tracking Code");
+
+          IF ItemTrackingCode."SN Specific Tracking" THEN
+            Item."Ident Numbers Type" := Item."Ident Numbers Type"::"Single Ident"
+          ELSE
+            Item."Ident Numbers Type" := Item."Ident Numbers Type"::"Group Ident";
+        END ELSE BEGIN
+          ItemVariant.RESET;
+          ItemVariant.SETRANGE("Item No.",Item."No.");
+          IF ItemVariant.ISEMPTY THEN
+            Item."Ident Numbers Type" := Item."Ident Numbers Type"::Default
+          ELSE
+            Item."Ident Numbers Type" := Item."Ident Numbers Type"::EAN;
+        END;
+        Item.MODIFY;
+      UNTIL Item.NEXT = 0;
+
+      SalesLine.SETRANGE(Type,SalesLine.Type::Item);
+      SalesLine.SETFILTER("No.",'<>%1','');
+      SalesLine.FINDSET(TRUE,FALSE);
+      REPEAT
+        Item.GET(SalesLine."No.");
+        SalesLine."Ident Numbers Type" := Item."Ident Numbers Type";
+        SalesLine.MODIFY;
+      UNTIL SalesLine.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

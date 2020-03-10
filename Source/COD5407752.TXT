@@ -1,0 +1,67 @@
+﻿OBJECT Codeunit 5407752 C_7301_WhseJnlRegisterLine_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.09.19;
+    Time=11:49:43;
+    Version List=FN13.01,WHS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,7301,OnInitWhseEntryCopyFromWhseJnlLine)]
+    LOCAL PROCEDURE OnInitWhseEntryCopyFromWhseJnlLine@5079200(VAR WarehouseEntry@5079200 : Record 7312;WarehouseJournalLine@5079201 : Record 7311;OnMovement@5079202 : Boolean);
+    VAR
+      WarehouseEntryFunctions_LC@5079203 : Codeunit 5138667;
+    BEGIN
+      WarehouseEntryFunctions_LC.OnInitWhseEntryCopyFromWhseJnlLine(WarehouseEntry,WarehouseJournalLine);
+    END;
+
+    [EventSubscriber(Codeunit,7301,OnAfterInitWhseEntryCopyFromWhseJnlLine_FN)]
+    LOCAL PROCEDURE OnAfterInitWhseEntryCopyFromWhseJnlLine_FN@5079201(VAR WarehouseEntry@5079200 : Record 7312);
+    VAR
+      WarehouseEntryFunctions_LC@5079201 : Codeunit 5138667;
+    BEGIN
+      WarehouseEntryFunctions_LC.CloseEntry(WarehouseEntry);
+    END;
+
+    [EventSubscriber(Codeunit,7301,OnBeforeInsertInsertToBinContent_FN)]
+    LOCAL PROCEDURE OnBeforeInsertInsertToBinContent_FN@5079202(BinContent@5079200 : Record 7302;WarehouseEntry@5079201 : Record 7312);
+    VAR
+      WarehouseEntryFunctions_LC@5079202 : Codeunit 5138667;
+    BEGIN
+      // beterna SKe 24.07.2019
+      // FN Felder füllen in InsertToBinContent()
+      WarehouseEntryFunctions_LC.FillFNFieldsInInsertToBinContent(BinContent,WarehouseEntry);
+    END;
+
+    [EventSubscriber(Codeunit,7301,OnBeforeUpdateBinEmpty)]
+    LOCAL PROCEDURE OnBeforeModifyBin_FN@5079203(WarehouseEntry@5079200 : Record 7312;Bin@5079201 : Record 7354;VAR IsHandled@5079203 : Boolean);
+    VAR
+      WarehouseEntryFunctions_LC@5079202 : Codeunit 5138667;
+    BEGIN
+      // beterna SKe 30.07.2019
+      // FN Bin Update per FN Postenausgleich
+      WarehouseEntryFunctions_LC.UpdateBinIsEmpty(WarehouseEntry, Bin, IsHandled);
+    END;
+
+    BEGIN
+    {
+      Fashion WHS
+
+      BEDAV YB 25.11.16 Erstellung und Verwendung von Schlüssel("Location Code","Bin Code","Item No.","Variant Code",Open) in Tabelle 7312 (Ticket ID - 756)
+      beterna MTH 13.03.18 Anp. Kennzeichen "Open"
+      beterna CLI 07.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7301 ausgelagert
+      beterna CLI 07.05.19 Code-Isolierung COD7301: nicht genutzte Fkt. "UpdateToBinContent" und "SetDontCheckNegativeInventory" gelöscht
+      beterna CLI 13.09.2019 - EventFunction in Subscriber OnBeforeModifyBin_FN nach Upgrade auf BC140CU3 angepasst
+    }
+    END.
+  }
+}
+

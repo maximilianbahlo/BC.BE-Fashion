@@ -1,0 +1,73 @@
+﻿OBJECT Codeunit 5138664 Whse.-Post Rec. (Yes/No) Fun.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=14:35:50;
+    Version List=FN13.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      IsAutomaticPosting_G@5079200 : Boolean;
+
+    PROCEDURE WhsePostReceiptYesNo_FN@5079200(VAR WhseReceiptLine_PT@5079202 : Record 7317;VAR HideDialog_P@5079201 : Boolean;VAR IsPosted_P@5079200 : Boolean);
+    VAR
+      WhsePostReceiptFN_LC@5079203 : Codeunit 5138666;
+      WarehouseReceiptHeader_LT@5079209 : Record 7316;
+      Selection_L@5079206 : Integer;
+      Ship_L@5079205 : Boolean;
+      CreateInvoice_L@5079204 : Boolean;
+      Text001_L@5079207 : TextConst 'DEU=&Liefern,Liefern &und Rechnung errichten;ENU=&Ship,Ship &and Create Invoice';
+      Text000_L@5079208 : TextConst 'DEU=Möchten Sie den Wareneingang buchen?;ENU=Do you want to post the receipt?';
+    BEGIN
+      // beterna SKe 20.05.2019
+      // Wareneingang buchen. Ersetzt COD5761 Whse.-Post Receipt (Yes/No)
+      IsPosted_P := TRUE;
+
+      WITH WhseReceiptLine_PT DO BEGIN
+        IF FIND THEN BEGIN
+          IF NOT IsAutomaticPosting_G THEN BEGIN  // Fashion IC
+            WarehouseReceiptHeader_LT.GET("No.");
+            IF (WarehouseReceiptHeader_LT."Source Type" <> DATABASE::"Advice Line") AND
+               (WarehouseReceiptHeader_LT."Source Type" <>  DATABASE::"Transfer Line")
+            THEN BEGIN
+              Selection_L := STRMENU(Text001_L,1);
+            END ELSE BEGIN
+              IF NOT HideDialog_P THEN
+                IF NOT CONFIRM(Text000_L,FALSE) THEN
+                  EXIT;
+              Selection_L := 1;
+            END;
+            IF Selection_L = 0 THEN
+              EXIT;
+            Ship_L := Selection_L IN [1,2];
+            CreateInvoice_L := Selection_L IN [2];
+          END; //Fashion IC
+        END;
+        WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
+
+        WhsePostReceiptFN_LC.RUN(WhseReceiptLine_PT);
+
+        IF NOT IsAutomaticPosting_G THEN  // Fashion IC
+          WhsePostReceiptFN_LC.GetResultMessage;
+      END;
+    END;
+
+    PROCEDURE SetIsAutomaticPosting_FN@5079201(IsAutomaticPosting_P@5079200 : Boolean);
+    BEGIN
+      // Fashion IC
+      IsAutomaticPosting_G := IsAutomaticPosting_P;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

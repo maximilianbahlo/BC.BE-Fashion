@@ -1,0 +1,126 @@
+﻿OBJECT Codeunit 5407511 Top Ten Items Chart Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,Charts;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ItemXCaptionTxt_G@1002 : TextConst 'DEU=Artikelname;ENU=Customer Name';
+      SalesLCYYCaptionTxt_G@1001 : TextConst 'DEU=Verkauf (MW);ENU=Sales (LCY)';
+      AllOtherItemsTxt_G@1000 : TextConst 'DEU=Alle anderen Artikel;ENU=All Other Customers';
+
+    PROCEDURE UpdateChart@3(VAR BusChartBuf_PT@1000 : Record 485);
+    VAR
+      ColumnIndex_L@1003 : Integer;
+      ItemDescription_L@1002 : ARRAY [11] OF Text[50];
+      SalesLCY_L@1001 : ARRAY [11] OF Decimal;
+    BEGIN
+      WITH BusChartBuf_PT DO BEGIN
+        Initialize;
+        AddMeasure(SalesLCYYCaptionTxt_G,1,"Data Type"::Decimal,"Chart Type"::StackedColumn);
+        SetXAxis(ItemXCaptionTxt_G,"Data Type"::String);
+        CalcTopTenSalesItems(ItemDescription_L,SalesLCY_L);
+        FOR ColumnIndex_L := 1 TO 11 DO BEGIN
+          AddColumn(ItemDescription_L[ColumnIndex_L]);
+          SetValueByIndex(0,ColumnIndex_L - 1,SalesLCY_L[ColumnIndex_L]);
+        END;
+      END;
+    END;
+
+    PROCEDURE DrillDown@5(VAR BusChartBuf_PT@1000 : Record 485);
+    VAR
+      ItemDescription_L@1001 : Variant;
+    BEGIN
+      BusChartBuf_PT.GetXValue(BusChartBuf_PT."Drill-Down X Index",ItemDescription_L);
+      // drill down only for top 10 Items
+      // for the 11th column "all other Items", it drills down to Item list of all other Items
+      IF (BusChartBuf_PT."Drill-Down Measure Index" = 0) AND (BusChartBuf_PT."Drill-Down X Index" < 10) THEN
+        DrillDownItem(FORMAT(ItemDescription_L));
+      IF (BusChartBuf_PT."Drill-Down Measure Index" = 0) AND (BusChartBuf_PT."Drill-Down X Index" = 10) THEN
+        DrillDownOtherItemList;
+    END;
+
+    LOCAL PROCEDURE CalcTopTenSalesItems@9(VAR ItemDescription_P@1002 : ARRAY [11] OF Text[50];VAR SalesLCY_P@1000 : ARRAY [11] OF Decimal);
+    VAR
+      Item_LT@1003 : Record 27;
+      ColumnIndex_L@1001 : Integer;
+    BEGIN
+      ColumnIndex_L := 1;
+      Item_LT.CALCFIELDS("Sales (LCY)");
+      Item_LT.SETCURRENTKEY("Sales (LCY)");
+      Item_LT.ASCENDING(FALSE);
+      WITH Item_LT DO BEGIN
+        IF FIND('-') THEN
+          REPEAT
+            // Return Sales (LCY) for top 10 Item, and as 11th measure - the sum of Sales (LCY) for all other Items
+            IF ColumnIndex_L <= 10 THEN BEGIN
+              ItemDescription_P[ColumnIndex_L] := Description;
+              SalesLCY_P[ColumnIndex_L] := "Sales (LCY)";
+            END ELSE
+              SalesLCY_P[11] += "Sales (LCY)";
+            ColumnIndex_L := ColumnIndex_L + 1;
+          UNTIL NEXT = 0;
+        ItemDescription_P[11] := AllOtherItemsTxt_G;
+      END;
+    END;
+
+    LOCAL PROCEDURE DrillDownItem@1(DrillDownDescription_P@1000 : Text[50]);
+    VAR
+      Item_LT@1001 : Record 27;
+    BEGIN
+      Item_LT.SETRANGE(Description,DrillDownDescription_P);
+      Item_LT.FINDFIRST;
+      PAGE.RUN(PAGE::"Fashion Item Card",Item_LT);
+    END;
+
+    LOCAL PROCEDURE DrillDownOtherItemList@8();
+    VAR
+      Item_LT@1001 : Record 27;
+    BEGIN
+      Item_LT.SETFILTER("No.",GetFilterToExcludeTopTenItems);
+      Item_LT.SETCURRENTKEY(Description);
+      Item_LT.ASCENDING(TRUE);
+      PAGE.RUN(0,Item_LT);
+    END;
+
+    LOCAL PROCEDURE GetFilterToExcludeTopTenItems@11() : Text;
+    VAR
+      Item_LT@1002 : Record 27;
+      ItemCounter_L@1001 : Integer;
+      FilterToExcludeTopTenItems_L@1000 : Text;
+    BEGIN
+      ItemCounter_L := 1;
+      Item_LT.CALCFIELDS("Sales (LCY)");
+      Item_LT.SETCURRENTKEY("Sales (LCY)");
+      Item_LT.ASCENDING(FALSE);
+      WITH Item_LT DO BEGIN
+        IF FIND('-') THEN
+          REPEAT
+            IF ItemCounter_L = 1 THEN
+              FilterToExcludeTopTenItems_L := STRSUBSTNO('<>%1',"No.")
+            ELSE
+              FilterToExcludeTopTenItems_L += STRSUBSTNO('&<>%1',"No.");
+            ItemCounter_L := ItemCounter_L + 1;
+          UNTIL (NEXT = 0) OR (ItemCounter_L = 11);
+      END;
+      EXIT(FilterToExcludeTopTenItems_L);
+    END;
+
+    BEGIN
+    {
+      BEDAV FD 16.03.16 New object to display top 10 items by sale bar chart
+    }
+    END.
+  }
+}
+

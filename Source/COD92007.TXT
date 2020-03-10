@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 92007 C_132204_LibraryWhse_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.06.19;
+    Time=10:37:39;
+    Version List=FNTest;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,132204,OnAfterCreateLocationCodeAndName)]
+    LOCAL PROCEDURE OnAfterCreateLocationCodeAndName_FN@5079200(VAR Location@5079200 : Record 14);
+    VAR
+      LibraryInventoryFN_LC@5079201 : Codeunit 92001;
+    BEGIN
+      // beterna SKe 17.06.2019
+      // Einstandspreispflicht Lagerort deaktivieren
+      LibraryInventoryFN_LC.DisableUnitCostRequired(Location);
+    END;
+
+    BEGIN
+    {
+      beterna SKe 17.06.2019 - erstellt.
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,659 @@
+﻿OBJECT Codeunit 134064 Sales Tax
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Sales Tax] [Tax Detail]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1005 : Codeunit 130000;
+      LibraryERM@1000 : Codeunit 131300;
+      LibraryInventory@1004 : Codeunit 132201;
+      LibraryUtility@1003 : Codeunit 131000;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryPurchase@1002 : Codeunit 130512;
+      LibraryRandom@1006 : Codeunit 130440;
+      LibraryTestInitialize@1007 : Codeunit 132250;
+      IsInitialized@1100 : Boolean;
+
+    [Test]
+    PROCEDURE SalesInvoiceSalesTaxBelow@22();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreateSalesDoc(SalesHeader,SalesLine,FALSE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH SalesLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",
+          "Line Amount" + LibraryRandom.RandDec(1,2));
+
+      // Post Sales Invoice.
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Sales)",-ROUND(SalesLine."Line Amount" * TaxDetail."Tax Below Maximum" / 100));
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceSalesTaxAbove@95();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreateSalesDoc(SalesHeader,SalesLine,FALSE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH SalesLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",
+          "Line Amount" - LibraryRandom.RandDec(1,2));
+
+      // Post Sales Invoice.
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Sales)",-ROUND(TaxDetail."Maximum Amount/Qty." * TaxDetail."Tax Below Maximum" / 100 +
+          (SalesLine."Line Amount" - TaxDetail."Maximum Amount/Qty.") * TaxDetail."Tax Above Maximum" / 100));
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceExciseTaxBelow@102();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreateSalesDoc(SalesHeader,SalesLine,FALSE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH SalesLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Excise Tax",
+          Quantity + LibraryRandom.RandInt(5));
+
+      // Post Sales Invoice.
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(DocumentNo,TaxJurisdiction."Tax Account (Sales)",-ROUND(SalesLine.Quantity * TaxDetail."Tax Below Maximum"));
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceExciseTaxAbove@112();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreateSalesDoc(SalesHeader,SalesLine,FALSE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH SalesLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Excise Tax",
+          Quantity - LibraryRandom.RandInt(Quantity));
+
+      // Post Sales Invoice.
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Sales)",-ROUND(TaxDetail."Maximum Amount/Qty." * TaxDetail."Tax Below Maximum" +
+          (SalesLine.Quantity - TaxDetail."Maximum Amount/Qty.") * TaxDetail."Tax Above Maximum"));
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceSalesTaxBelowReverse@6();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreateSalesDoc(SalesHeader,SalesLine,TRUE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH SalesLine DO
+        SetupSalesTax(TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",2 * "Line Amount");
+
+      // Post Sales Invoice.
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Sales)",
+        -ROUND(SalesLine."Line Amount" * TaxDetail."Tax Below Maximum" / (100 + TaxDetail."Tax Below Maximum")));
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceSalesTaxNoMaxReverse@15();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreateSalesDoc(SalesHeader,SalesLine,TRUE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH SalesLine DO
+        SetupSalesTax(TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",0);
+
+      // Post Sales Invoice.
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Sales)",
+        -ROUND(SalesLine."Line Amount" * TaxDetail."Tax Below Maximum" / (100 + TaxDetail."Tax Below Maximum")));
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceSalesTaxAboveReverse@52();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreateSalesDoc(SalesHeader,SalesLine,TRUE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH SalesLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",0.5 * "Line Amount");
+
+      // Post Sales Invoice.
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(DocumentNo,TaxJurisdiction."Tax Account (Sales)",-ROUND(
+          (SalesLine."Line Amount" *
+           TaxDetail."Tax Above Maximum" -
+           TaxDetail."Maximum Amount/Qty." * (TaxDetail."Tax Above Maximum" - TaxDetail."Tax Below Maximum")) /
+          (100 + TaxDetail."Tax Above Maximum")));
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoicePurchTaxBelow@159();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Purch Invoice.
+      Initialize;
+      CreatePurchDoc(PurchHeader,PurchLine,FALSE);
+
+      // Create Posting Setup for Purch Tax.
+      WITH PurchLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",
+          "Line Amount" + LibraryRandom.RandDec(1,2));
+
+      // Post Purch Invoice.
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Purchases)",ROUND(PurchLine."Line Amount" * TaxDetail."Tax Below Maximum" / 100));
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoicePurchTaxAbove@158();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Purch Invoice.
+      Initialize;
+      CreatePurchDoc(PurchHeader,PurchLine,FALSE);
+
+      // Create Posting Setup for Purch Tax.
+      WITH PurchLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",
+          "Line Amount" - LibraryRandom.RandDec(1,2));
+
+      // Post Purch Invoice.
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Purchases)",
+        ROUND(TaxDetail."Maximum Amount/Qty." * TaxDetail."Tax Below Maximum" / 100 +
+          (PurchLine."Line Amount" - TaxDetail."Maximum Amount/Qty.") * TaxDetail."Tax Above Maximum" / 100));
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceExciseTaxBelow@157();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Purch Invoice.
+      Initialize;
+      CreatePurchDoc(PurchHeader,PurchLine,FALSE);
+
+      // Create Posting Setup for Purch Tax.
+      WITH PurchLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Excise Tax",
+          Quantity + LibraryRandom.RandInt(5));
+
+      // Post Purch Invoice.
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(DocumentNo,TaxJurisdiction."Tax Account (Purchases)",ROUND(PurchLine.Quantity * TaxDetail."Tax Below Maximum"));
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceExciseTaxAbove@156();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Purch Invoice.
+      Initialize;
+      CreatePurchDoc(PurchHeader,PurchLine,FALSE);
+
+      // Create Posting Setup for Purch Tax.
+      WITH PurchLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Excise Tax",
+          Quantity - LibraryRandom.RandInt(Quantity));
+
+      // Post Purch Invoice.
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Purchases)",ROUND(TaxDetail."Maximum Amount/Qty." * TaxDetail."Tax Below Maximum" +
+          (PurchLine.Quantity - TaxDetail."Maximum Amount/Qty.") * TaxDetail."Tax Above Maximum"));
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceSalesTaxBelowReverse@69();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreatePurchDoc(PurchHeader,PurchLine,TRUE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH PurchLine DO
+        SetupSalesTax(TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",2 * "Line Amount");
+
+      // Post Sales Invoice.
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Purchases)",
+        ROUND(PurchLine."Line Amount" * TaxDetail."Tax Below Maximum" / (100 + TaxDetail."Tax Below Maximum")));
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceSalesTaxNoMaxReverse@68();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreatePurchDoc(PurchHeader,PurchLine,TRUE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH PurchLine DO
+        SetupSalesTax(TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",0);
+
+      // Post Sales Invoice.
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Purchases)",
+        ROUND(PurchLine."Line Amount" * TaxDetail."Tax Below Maximum" / (100 + TaxDetail."Tax Below Maximum")));
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceSalesTaxAboveReverse@67();
+    VAR
+      PurchHeader@1000 : Record 38;
+      PurchLine@1001 : Record 39;
+      TaxDetail@1005 : Record 322;
+      TaxJurisdiction@1004 : Record 320;
+      DocumentNo@1002 : Code[20];
+    BEGIN
+      // Create Sales Invoice.
+      Initialize;
+      CreatePurchDoc(PurchHeader,PurchLine,TRUE);
+
+      // Create Posting Setup for Sales Tax.
+      WITH PurchLine DO
+        SetupSalesTax(
+          TaxDetail,TaxJurisdiction,"Tax Area Code","Tax Group Code",TaxDetail."Tax Type"::"Sales Tax",0.5 * "Line Amount");
+
+      // Post Sales Invoice.
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchHeader,TRUE,TRUE);
+
+      // Verify G/L Entry.
+      VerifyGLEntry(
+        DocumentNo,TaxJurisdiction."Tax Account (Purchases)",
+        ROUND(
+          (PurchLine."Line Amount" *
+           TaxDetail."Tax Above Maximum" -
+           TaxDetail."Maximum Amount/Qty." * (TaxDetail."Tax Above Maximum" - TaxDetail."Tax Below Maximum")) /
+          (100 + TaxDetail."Tax Above Maximum")));
+    END;
+
+    [Test]
+    PROCEDURE DefaultAccountsAreSetOnJurisdictionCreation@8();
+    VAR
+      TaxSetup@1000 : Record 326;
+      TaxJurisdiction@1001 : Record 320;
+    BEGIN
+      // [GIVEN] System is set up to use default accounts on jurisdiction creation
+      TaxSetup.GET;
+      TaxSetup."Tax Account (Sales)" := LibraryERM.CreateGLAccountNo;
+      TaxSetup.MODIFY;
+
+      // [WHEN] A Jurisdiction is created
+      TaxJurisdiction.INIT;
+      TaxJurisdiction.VALIDATE(Code,LibraryUtility.GenerateRandomCode(TaxJurisdiction.FIELDNO(Code),DATABASE::"Tax Jurisdiction"));
+      TaxJurisdiction.INSERT(TRUE);
+
+      // [THEN] The default account is set
+      Assert.AreEqual(TaxSetup."Tax Account (Sales)",TaxJurisdiction."Tax Account (Sales)",'Default Account not set.');
+    END;
+
+    [Test]
+    PROCEDURE DefaultTaxDetailLinesAreCreatedOnJurisdictionCreation@1();
+    VAR
+      TaxSetup@1000 : Record 326;
+      TaxJurisdiction@1001 : Record 320;
+      TaxDetail@1002 : Record 322;
+    BEGIN
+      // [GIVEN] System is set up to create default tax detail lines on jurisdiction creation
+      TaxSetup.GET;
+      TaxSetup."Auto. Create Tax Details" := TRUE;
+      TaxSetup."Non-Taxable Tax Group Code" := CreateTaxGroup;
+      TaxSetup.MODIFY;
+
+      // [WHEN] A Jurisdiction is created
+      CreateTaxJurisdiction(TaxJurisdiction);
+
+      // [THEN] Two Tax Details are created for that jurisdiction
+      TaxDetail.SETRANGE("Tax Jurisdiction Code",TaxJurisdiction.Code);
+      Assert.RecordCount(TaxDetail,2);
+    END;
+
+    [Test]
+    PROCEDURE DefaultTaxDetailLinesAreNotCreatedByDefault@11();
+    VAR
+      TaxSetup@1000 : Record 326;
+      TaxJurisdiction@1001 : Record 320;
+      TaxDetail@1002 : Record 322;
+    BEGIN
+      // [GIVEN] System is not set up to create default tax detail lines on jurisdiction creation
+      TaxSetup.GET;
+      TaxSetup."Auto. Create Tax Details" := FALSE;
+      TaxSetup.MODIFY;
+
+      // [WHEN] A Jurisdiction is created
+      CreateTaxJurisdiction(TaxJurisdiction);
+
+      // [THEN] No Tax Details are created for that jurisdiction
+      TaxDetail.SETRANGE("Tax Jurisdiction Code",TaxJurisdiction.Code);
+      Assert.RecordCount(TaxDetail,0);
+    END;
+
+    LOCAL PROCEDURE Initialize@1101();
+    VAR
+      LibraryERMCountryData@1103 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Sales Tax");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Sales Tax");
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Sales Tax");
+    END;
+
+    LOCAL PROCEDURE CreateCustomer@2(TaxLiable@1001 : Boolean;InclVAT@1002 : Boolean) : Code[20];
+    VAR
+      Customer@1000 : Record 18;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      Customer.VALIDATE("Tax Area Code",CreateTaxArea);
+      Customer.VALIDATE("Tax Liable",TaxLiable);
+      Customer.VALIDATE("Prices Including VAT",InclVAT);
+      Customer.MODIFY(TRUE);
+      EXIT(Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateItem@17(VATProdPostingGroup@1001 : Code[20]) : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      Item.VALIDATE("Tax Group Code",CreateTaxGroup);
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePurchDoc@153(VAR PurchHeader@1002 : Record 38;VAR PurchLine@1001 : Record 39;InclVAT@1003 : Boolean);
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchHeader,PurchHeader."Document Type"::Invoice,CreateVendor(TRUE,InclVAT));
+      CreateVATPostingSetup(VATPostingSetup,PurchHeader."VAT Bus. Posting Group");
+      LibraryPurchase.CreatePurchaseLine(
+        PurchLine,PurchHeader,PurchLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        10 + LibraryRandom.RandInt(10));
+      PurchLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(100,2));
+      PurchLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateSalesDoc@119(VAR SalesHeader@1002 : Record 36;VAR SalesLine@1001 : Record 37;InclVAT@1003 : Boolean);
+    VAR
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,CreateCustomer(TRUE,InclVAT));
+      CreateVATPostingSetup(VATPostingSetup,SalesHeader."VAT Bus. Posting Group");
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"),
+        10 + LibraryRandom.RandInt(10));
+      SalesLine.VALIDATE("Unit Price",LibraryRandom.RandDec(100,2));
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateTaxArea@4() : Code[20];
+    VAR
+      TaxArea@1000 : Record 318;
+    BEGIN
+      TaxArea.INIT;
+      TaxArea.VALIDATE(Code,LibraryUtility.GenerateRandomCode(TaxArea.FIELDNO(Code),DATABASE::"Tax Area"));
+      TaxArea.INSERT(TRUE);
+      EXIT(TaxArea.Code);
+    END;
+
+    LOCAL PROCEDURE CreateTaxAreaLine@50(TaxArea@1000 : Code[20];TaxJurisdiction@1001 : Code[10]);
+    VAR
+      TaxAreaLine@1003 : Record 319;
+    BEGIN
+      TaxAreaLine.INIT;
+      TaxAreaLine.VALIDATE("Tax Area",TaxArea);
+      TaxAreaLine.VALIDATE("Tax Jurisdiction Code",TaxJurisdiction);
+      TaxAreaLine.INSERT(TRUE);
+      TaxAreaLine.VALIDATE("Calculation Order",GetNextCalcOrdTaxAreaLine(TaxArea));
+      TaxAreaLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateTaxDetail@57(VAR TaxDetail@1006 : Record 322;TaxJurisdictionCode@1000 : Code[10];TaxGroupCode@1001 : Code[20];TaxType@1002 : Option;EffectiveDate@1003 : Date;CalcTaxonTax@1005 : Boolean);
+    BEGIN
+      TaxDetail.INIT;
+      TaxDetail.VALIDATE("Tax Jurisdiction Code",TaxJurisdictionCode);
+      TaxDetail.VALIDATE("Tax Group Code",TaxGroupCode);
+      TaxDetail.VALIDATE("Tax Type",TaxType);
+      TaxDetail.VALIDATE("Effective Date",EffectiveDate);
+      TaxDetail.INSERT(TRUE);
+      TaxDetail.VALIDATE("Maximum Amount/Qty.",100 * LibraryRandom.RandDec(100,2));
+      TaxDetail.VALIDATE("Tax Below Maximum",LibraryRandom.RandInt(5));
+      TaxDetail.VALIDATE("Tax Above Maximum",LibraryRandom.RandIntInRange(TaxDetail."Tax Below Maximum",10));
+      TaxDetail.VALIDATE("Calculate Tax on Tax",CalcTaxonTax);
+      TaxDetail.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateTaxGroup@19() : Code[10];
+    VAR
+      TaxGroup@1000 : Record 321;
+    BEGIN
+      TaxGroup.INIT;
+      TaxGroup.VALIDATE(Code,LibraryUtility.GenerateRandomCode(TaxGroup.FIELDNO(Code),DATABASE::"Tax Group"));
+      TaxGroup.INSERT(TRUE);
+      EXIT(TaxGroup.Code);
+    END;
+
+    LOCAL PROCEDURE CreateTaxJurisdiction@41(VAR TaxJurisdiction@1002 : Record 320);
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount."Income/Balance" := GLAccount."Income/Balance"::"Balance Sheet";
+      GLAccount.MODIFY;
+      TaxJurisdiction.INIT;
+      TaxJurisdiction.VALIDATE(Code,LibraryUtility.GenerateRandomCode(TaxJurisdiction.FIELDNO(Code),DATABASE::"Tax Jurisdiction"));
+      TaxJurisdiction.INSERT(TRUE);
+      TaxJurisdiction.VALIDATE("Tax Account (Sales)",GLAccount."No.");
+      TaxJurisdiction.VALIDATE("Tax Account (Purchases)",GLAccount."No.");
+      TaxJurisdiction.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateVATPostingSetup@34(VAR VATPostingSetup@1000 : Record 325;VATBusPostingGroup@1003 : Code[20]);
+    VAR
+      VATProdPostingGroup@1002 : Record 324;
+    BEGIN
+      LibraryERM.CreateVATProductPostingGroup(VATProdPostingGroup);
+      LibraryERM.CreateVATPostingSetup(VATPostingSetup,VATBusPostingGroup,VATProdPostingGroup.Code);
+      VATPostingSetup.VALIDATE("VAT Calculation Type",VATPostingSetup."VAT Calculation Type"::"Sales Tax");
+      VATPostingSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateVendor@3(TaxLiable@1001 : Boolean;InclVAT@1002 : Boolean) : Code[20];
+    VAR
+      Vendor@1000 : Record 23;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("Tax Area Code",CreateTaxArea);
+      Vendor.VALIDATE("Tax Liable",TaxLiable);
+      Vendor.VALIDATE("Prices Including VAT",InclVAT);
+      Vendor.MODIFY(TRUE);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE GetNextCalcOrdTaxAreaLine@51(TaxArea@1000 : Code[20]) : Integer;
+    VAR
+      TaxAreaLine@1001 : Record 319;
+    BEGIN
+      TaxAreaLine.SETFILTER("Tax Area",TaxArea);
+      TaxAreaLine.SETCURRENTKEY("Tax Area","Calculation Order");
+      TaxAreaLine.FINDLAST;
+      EXIT(TaxAreaLine."Calculation Order" + 1);
+    END;
+
+    LOCAL PROCEDURE SetupSalesTax@124(VAR TaxDetail@1001 : Record 322;VAR TaxJurisdiction@1000 : Record 320;TaxAreaCode@1005 : Code[20];TaxGroupCode@1006 : Code[20];TaxType@1003 : Option;MaxAmountQty@1004 : Decimal);
+    BEGIN
+      CreateTaxJurisdiction(TaxJurisdiction);
+      CreateTaxAreaLine(TaxAreaCode,TaxJurisdiction.Code);
+      CreateTaxDetail(TaxDetail,TaxJurisdiction.Code,TaxGroupCode,TaxType,WORKDATE,FALSE);
+      TaxDetail.VALIDATE("Maximum Amount/Qty.",MaxAmountQty);
+      IF MaxAmountQty = 0 THEN
+        TaxDetail.VALIDATE("Tax Above Maximum",0);
+      TaxDetail.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntry@139(DocumentNo@1000 : Code[20];GLAccountNo@1001 : Code[20];Amount@1002 : Decimal);
+    VAR
+      GLEntry@1003 : Record 17;
+    BEGIN
+      GLEntry.SETFILTER("Document No.",DocumentNo);
+      GLEntry.SETFILTER("G/L Account No.",GLAccountNo);
+      GLEntry.FINDFIRST;
+      GLEntry.TESTFIELD(Amount,Amount);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

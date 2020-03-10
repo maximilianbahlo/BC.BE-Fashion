@@ -1,0 +1,89 @@
+﻿OBJECT Page 5407740 Advice Imp.Informations Filter
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erwartete Wareneingänge Filter;
+               ENU=Expected Whse. Receipts Filter];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079202;2;Field     ;
+                CaptionML=[DEU=Lagerort Filter;
+                           ENU=Location Filter];
+                SourceExpr=LocationFilter_G;
+                TableRelation=Location }
+
+    { 5079206;2;Field     ;
+                CaptionML=[DEU=Eink. von Kred.-Nr. Filter;
+                           ENU=Buy-from Vendor No. Filter];
+                SourceExpr=BuyFromVendorNoFilter_G;
+                TableRelation=Vendor }
+
+    { 5079207;2;Field     ;
+                CaptionML=[DEU=Erwartetes Wareneingangsdatum Filter;
+                           ENU=Expected Receipt Date Filter];
+                SourceExpr=ExpectedReceiptDateFilter_G;
+                OnValidate=BEGIN
+                             IF TextManagement_GC.MakeDateFilter(ExpectedReceiptDateFilter_G) = 0 THEN;  // beterna CLi 07.12.18
+                           END;
+                            }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079204;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      TextManagement_GC@5079203 : Codeunit 41;
+      LocationFilter_G@5079200 : Text;
+      ExpectedReceiptDateFilter_G@5079201 : Text;
+      BuyFromVendorNoFilter_G@5079202 : Text;
+
+    PROCEDURE SetFiltersInPage@5079200(LocationFilter_P@5079202 : Text;ExpectedReceiptDateFilter_P@5079201 : Text;BuyFromVendorNoFilter_P@5079200 : Text);
+    BEGIN
+      LocationFilter_G := LocationFilter_P;
+      ExpectedReceiptDateFilter_G := ExpectedReceiptDateFilter_P;
+      BuyFromVendorNoFilter_G := BuyFromVendorNoFilter_P;
+    END;
+
+    PROCEDURE GetFiltersFormPage@5079201(VAR LocationFilter_P@5079202 : Text;VAR ExpectedReceiptDateFilter_P@5079201 : Text;VAR BuyFromVendorNoFilter_P@5079200 : Text);
+    BEGIN
+      LocationFilter_P := LocationFilter_G;
+      ExpectedReceiptDateFilter_P := ExpectedReceiptDateFilter_G;
+      BuyFromVendorNoFilter_P := BuyFromVendorNoFilter_G;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
+    }
+    END.
+  }
+}
+

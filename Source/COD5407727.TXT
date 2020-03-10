@@ -1,0 +1,206 @@
+﻿OBJECT Codeunit 5407727 Fashion Layout Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PurchaserTxt@5079207 : TextConst 'DEU=Einkäufer;ENU=Purchaser';
+      SalespersonTxt@5079206 : TextConst 'DEU=Verkäufer;ENU=Salesperson';
+      TotalTxt@5079202 : TextConst '@@@="%1 = Currency Code";DEU=Total %1;ENU=Total %1';
+      TotalInclVATTxt@5079201 : TextConst '@@@="%1 = Currency Code";DEU=Gesamtbetrag %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
+      TotalExclVATTxt@5079200 : TextConst '@@@="%1 = Currency Code";DEU=Gesamtbetrag %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
+
+    [External]
+    PROCEDURE SetLogoPosition@1(LogoPosition@1000 : 'No Logo,Left,Center,Right';VAR CompanyInfoLeft@1001 : Record 79;VAR CompanyInfoCenter@1002 : Record 79;VAR CompanyInfoRight@1003 : Record 79);
+    BEGIN
+      CASE LogoPosition OF
+        LogoPosition::Left:
+          BEGIN
+            CompanyInfoLeft.GET;
+            CompanyInfoLeft.CALCFIELDS(Picture);
+          END;
+        LogoPosition::Center:
+          BEGIN
+            CompanyInfoCenter.GET;
+            CompanyInfoCenter.CALCFIELDS(Picture);
+          END;
+        LogoPosition::Right:
+          BEGIN
+            CompanyInfoRight.GET;
+            CompanyInfoRight.CALCFIELDS(Picture);
+          END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE SetTotalLabels@8(CurrencyCode@1005 : Code[10];VAR TotalText@1002 : Text[50];VAR TotalInclVATText@1001 : Text[50];VAR TotalExclVATText@1000 : Text[50];VAR NewCurrencyCode_P@5079200 : Code[10]);
+    VAR
+      GLSetup@5079201 : Record 98;
+    BEGIN
+      IF CurrencyCode = '' THEN BEGIN
+        GLSetup.GET;
+        GLSetup.TESTFIELD("LCY Code");
+        TotalText := STRSUBSTNO(TotalTxt,GLSetup."LCY Code");
+        TotalInclVATText := STRSUBSTNO(TotalInclVATTxt,GLSetup."LCY Code");
+        TotalExclVATText := STRSUBSTNO(TotalExclVATTxt,GLSetup."LCY Code");
+        NewCurrencyCode_P := GLSetup."LCY Code";  //beterna LS 19.06.2018
+      END ELSE BEGIN
+        TotalText := STRSUBSTNO(TotalTxt,CurrencyCode);
+        TotalInclVATText := STRSUBSTNO(TotalInclVATTxt,CurrencyCode);
+        TotalExclVATText := STRSUBSTNO(TotalExclVATTxt,CurrencyCode);
+        NewCurrencyCode_P := CurrencyCode;  //beterna LS 19.06.2018
+      END;
+    END;
+
+    [External]
+    PROCEDURE SetPurchaser@7(VAR SalespersonPurchaser@1000 : Record 13;Code@1001 : Code[20];VAR PurchaserText@1002 : Text[50]);
+    BEGIN
+      IF (Code <> '') AND SalespersonPurchaser.GET(Code) THEN BEGIN
+        PurchaserText := PurchaserTxt;
+      END ELSE BEGIN
+        SalespersonPurchaser.INIT;
+        PurchaserText := '';
+      END;
+    END;
+
+    [External]
+    PROCEDURE SetSalesPerson@5(VAR SalespersonPurchaser@1000 : Record 13;Code@1001 : Code[20];VAR SalesPersonText@1002 : Text[50]);
+    BEGIN
+      IF (Code <> '') AND SalespersonPurchaser.GET(Code) THEN BEGIN
+        SalesPersonText := SalespersonTxt;
+      END ELSE BEGIN
+        SalespersonPurchaser.INIT;
+        SalesPersonText := '';
+      END;
+    END;
+
+    [External]
+    PROCEDURE GetItemNo@5079202(ItemNo_P@5079200 : Code[20]) : Code[20];
+    VAR
+      FashionSetup_LT@5079201 : Record 5079200;
+      Item_LT@5079202 : Record 27;
+    BEGIN
+      //beterna LS 25.06.2018
+      IF NOT FashionSetup_LT.GET THEN
+        EXIT(ItemNo_P);
+
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT(ItemNo_P);
+
+      IF FashionSetup_LT."Use Item No. 2 in Reports" THEN
+        EXIT(Item_LT."No. 2");
+
+      EXIT(ItemNo_P);
+    END;
+
+    LOCAL PROCEDURE "### Footer ###"@5079201();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetDocumentFooter@5079212(ReportID_P@5079200 : Integer;Language_P@5079201 : Code[10];Country_P@5079202 : Code[10];VAR TextArray_P@5079203 : ARRAY [4,4] OF Text[50]);
+    VAR
+      DocumentFooterSetup_LT@5079204 : Record 5407827;
+    BEGIN
+      CLEAR(TextArray_P);
+
+      DocumentFooterSetup_LT.RESET;
+      DocumentFooterSetup_LT.SETFILTER("Report ID",'%1|%2',ReportID_P,0);
+      DocumentFooterSetup_LT.SETFILTER("Language Code",'%1|%2',Language_P,'');
+      DocumentFooterSetup_LT.SETFILTER("Country/Region Code",'%1|%2',Country_P,'');
+
+      IF DocumentFooterSetup_LT.FINDLAST THEN BEGIN
+        TextArray_P[1][1] := DocumentFooterSetup_LT."Footer Column 1 Row 1";
+        TextArray_P[1][2] := DocumentFooterSetup_LT."Footer Column 1 Row 2";
+        TextArray_P[1][3] := DocumentFooterSetup_LT."Footer Column 1 Row 3";
+        TextArray_P[1][4] := DocumentFooterSetup_LT."Footer Column 1 Row 4";
+        TextArray_P[2][1] := DocumentFooterSetup_LT."Footer Column 2 Row 1";
+        TextArray_P[2][2] := DocumentFooterSetup_LT."Footer Column 2 Row 2";
+        TextArray_P[2][3] := DocumentFooterSetup_LT."Footer Column 2 Row 3";
+        TextArray_P[2][4] := DocumentFooterSetup_LT."Footer Column 2 Row 4";
+        TextArray_P[3][1] := DocumentFooterSetup_LT."Footer Column 3 Row 1";
+        TextArray_P[3][2] := DocumentFooterSetup_LT."Footer Column 3 Row 2";
+        TextArray_P[3][3] := DocumentFooterSetup_LT."Footer Column 3 Row 3";
+        TextArray_P[3][4] := DocumentFooterSetup_LT."Footer Column 3 Row 4";
+        TextArray_P[4][1] := DocumentFooterSetup_LT."Footer Column 4 Row 1";
+        TextArray_P[4][2] := DocumentFooterSetup_LT."Footer Column 4 Row 2";
+        TextArray_P[4][3] := DocumentFooterSetup_LT."Footer Column 4 Row 3";
+        TextArray_P[4][4] := DocumentFooterSetup_LT."Footer Column 4 Row 4";
+      END;
+    END;
+
+    PROCEDURE GetFooterFromPurchHeader@5079200(ReportID_P@5079200 : Integer;PurchaseHeader_PT@5079201 : Record 38;VAR TextArray_P@5079202 : ARRAY [4,4] OF Text[50]);
+    BEGIN
+      GetDocumentFooter(ReportID_P,PurchaseHeader_PT."Language Code",PurchaseHeader_PT."Buy-from Country/Region Code",TextArray_P);
+    END;
+
+    PROCEDURE GetFooterFromPurchCrMemo@5079205(ReportID_P@5079202 : Integer;PurchCrMemoHdr_PT@5079201 : Record 124;VAR TextArray_P@5079200 : ARRAY [4,4] OF Text[50]);
+    BEGIN
+      GetDocumentFooter(ReportID_P,PurchCrMemoHdr_PT."Language Code",PurchCrMemoHdr_PT."Pay-to Country/Region Code",TextArray_P);
+    END;
+
+    PROCEDURE GetFooterFromSalesHeader@5079206(ReportID_P@5079202 : Integer;SalesHeader_PT@5079201 : Record 36;VAR TextArray_P@5079200 : ARRAY [4,4] OF Text[50]);
+    BEGIN
+      GetDocumentFooter(ReportID_P,SalesHeader_PT."Language Code",SalesHeader_PT."Sell-to Country/Region Code",TextArray_P);
+    END;
+
+    PROCEDURE GetFooterFromSalesCrMemo@5079207(ReportID_P@5079202 : Integer;SalesCrMemoHeader_PT@5079201 : Record 114;VAR TextArray_P@5079200 : ARRAY [4,4] OF Text[50]);
+    BEGIN
+      GetDocumentFooter(ReportID_P,SalesCrMemoHeader_PT."Language Code",SalesCrMemoHeader_PT."Bill-to Country/Region Code",TextArray_P);
+    END;
+
+    PROCEDURE GetFooterFromSalesInvoice@5079208(ReportID_P@5079202 : Integer;SalesInvoiceHeader_PT@5079201 : Record 112;VAR TextArray_P@5079200 : ARRAY [4,4] OF Text[50]);
+    BEGIN
+      GetDocumentFooter(ReportID_P,SalesInvoiceHeader_PT."Language Code",SalesInvoiceHeader_PT."Bill-to Country/Region Code",TextArray_P);
+    END;
+
+    PROCEDURE GetFooterFromPostedWhseShipment@5079209(ReportID_P@5079202 : Integer;PostedWhseShipmentHeader_PT@5079201 : Record 7322;VAR TextArray_P@5079200 : ARRAY [4,4] OF Text[50]);
+    VAR
+      LanguageCode_L@5079203 : Code[10];
+      Customer_LT@5079204 : Record 18;
+      Vendor_LT@5079205 : Record 23;
+    BEGIN
+      CLEAR(LanguageCode_L);
+
+      CASE PostedWhseShipmentHeader_PT."Destination Type" OF
+        PostedWhseShipmentHeader_PT."Destination Type"::Customer:
+          BEGIN
+            IF Customer_LT.GET(PostedWhseShipmentHeader_PT."Destination No.") THEN
+              LanguageCode_L := Customer_LT."Language Code";
+          END;
+        PostedWhseShipmentHeader_PT."Destination Type"::Vendor:
+          BEGIN
+            IF Vendor_LT.GET(PostedWhseShipmentHeader_PT."Destination No.") THEN
+              LanguageCode_L := Vendor_LT."Language Code";
+          END;
+      END;
+
+      GetDocumentFooter(ReportID_P,LanguageCode_L,PostedWhseShipmentHeader_PT."Ship-to Country/Region Code",TextArray_P);
+    END;
+
+    PROCEDURE GetFooterFromSalesShipment@5079210(ReportID_P@5079202 : Integer;SalesShipmentHeader_PT@5079201 : Record 110;VAR TextArray_P@5079200 : ARRAY [4,4] OF Text[50]);
+    BEGIN
+      GetDocumentFooter(ReportID_P,SalesShipmentHeader_PT."Language Code",SalesShipmentHeader_PT."Ship-to Country/Region Code",TextArray_P);
+    END;
+
+    BEGIN
+    {
+      beterna LS 05.06.2018 : Erstellt (für Fußzeilen im Belegdruck)
+      beterna LS 15.06.2018 : Erweitert und umbenannt (Belegdruck allgemein)
+      beterna LS 19.06.2018 : Fkt. SetTotalLabels übernommen und angepasst
+      beterna LS 25.06.2018 : Fkt. GetItemNo aus Reports ausgelagert
+    }
+    END.
+  }
+}
+

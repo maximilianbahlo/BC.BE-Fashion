@@ -2,14 +2,12 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=04.09.19;
     Time=12:00:00;
     Version List=NAVW19.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=CAL Import Enabled Codeunit;
-               ENU=CAL Import Enabled Codeunit];
     Direction=Import;
     Encoding=UTF-16;
   }

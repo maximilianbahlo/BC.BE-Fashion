@@ -1,0 +1,1825 @@
+﻿OBJECT Codeunit 5079326 Commission Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.19;
+    Time=14:37:45;
+    Version List=FN14.02,PROV;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 112=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###Allgemein#####"@5079220();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CalcCommissionFromDocComLine@5079205(VAR DocCommissionLine_PT@5079200 : Record 5079336;DocAmt_P@5079201 : Decimal;DocAmtVAT_P@5079202 : Decimal;DocDiscPercent_P@5079203 : Decimal) "CalcComm%" : Decimal;
+    VAR
+      Currency_LT@5079206 : Record 4;
+      CurrencyExchangeRate_LT@5079211 : Record 330;
+      CommissionCode_LT@5079205 : Record 5079326;
+      CommissionCodeLine_LT@5079204 : Record 5079325;
+      AmtLCY_L@5079208 : Decimal;
+      AmtVATLCY_L@5079209 : Decimal;
+      MinAmtFilterUpperValue_L@5079210 : Decimal;
+      Commission_L@5079207 : Decimal;
+    BEGIN
+      WITH DocCommissionLine_PT DO BEGIN
+        AmtLCY_L := DocAmt_P / CurrencyExchangeRate_LT.ExchangeRate("Posting Date","Currency Code");
+        AmtVATLCY_L := DocAmtVAT_P / CurrencyExchangeRate_LT.ExchangeRate("Posting Date","Currency Code");
+
+        IF Amount = 0 THEN
+          EXIT(0);
+
+        IF "Commission Code" = '' THEN BEGIN
+          "Base Amount" := Amount;
+          EXIT("Commission %");
+        END ELSE BEGIN
+          CommissionCode_LT.GET("Commission Code");
+
+          CommissionCodeLine_LT.RESET;
+          CommissionCodeLine_LT.SETRANGE("Commission Code","Commission Code");
+          CommissionCodeLine_LT.SETFILTER("Maximum Line Discount %",'%1..',DocDiscPercent_P);
+
+          CASE CommissionCode_LT.Type OF
+           CommissionCode_LT.Type::"Gross Turnover" :
+             BEGIN
+               "Base Amount" := Amount;
+               CommissionCodeLine_LT.SETRANGE("Minimum Amount (Document)",0,AmtVATLCY_L);
+             END;
+           CommissionCode_LT.Type::"Net Turnover" :
+             BEGIN
+               "Base Amount" := "Amount Including VAT";
+               CommissionCodeLine_LT.SETRANGE("Minimum Amount (Document)",0,AmtLCY_L);
+             END;
+          END;
+
+          IF CommissionCodeLine_LT.ISEMPTY THEN
+            EXIT(0);
+
+          MinAmtFilterUpperValue_L := CommissionCodeLine_LT.GETRANGEMAX("Minimum Amount (Document)");
+          REPEAT
+            CommissionCodeLine_LT.FINDFIRST;
+
+            Commission_L := CommissionCodeLine_LT."Commission %";
+            CommissionCodeLine_LT.SETFILTER("Minimum Amount (Document)",'>%1 & <=%2',CommissionCodeLine_LT."Minimum Amount (Document)",MinAmtFilterUpperValue_L);
+          UNTIL CommissionCodeLine_LT.ISEMPTY;
+
+          EXIT(Commission_L);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcCommissionFromCommEntry@67412(CommEntry_PT@67400 : Record 5079324;VAR CommCalcLine_PT@67401 : Record 5079328;DocAmtinclVAT_LCY_P@67405 : Decimal;DocAmtLCY_P@67406 : Decimal);
+    VAR
+      Currency_LT@5079200 : Record 4;
+      CommissionCode_LT@67404 : Record 5079326;
+      CommissionCodeLine_LT@67403 : Record 5079325;
+      Found_L@67402 : Boolean;
+      MinAmtFilterUpperValue_L@67407 : Decimal;
+    BEGIN
+      IF CommEntry_PT."Commission Code" = '' THEN BEGIN
+        CommCalcLine_PT."Commission %" := CommEntry_PT."Commission %";
+        CommCalcLine_PT."Base Amount (LCY)" := CommEntry_PT."Amount (LCY)";
+      END ELSE BEGIN
+        CommissionCode_LT.GET(CommEntry_PT."Commission Code");
+
+        CommissionCodeLine_LT.RESET;
+        CommissionCodeLine_LT.SETRANGE("Commission Code",CommissionCode_LT.Code);
+        CommissionCodeLine_LT.SETFILTER("Maximum Line Discount %",'%1..',CommCalcLine_PT."Discount %");
+
+        CASE CommissionCode_LT.Type OF
+          CommissionCode_LT.Type::"Gross Turnover" :
+            BEGIN
+              CommCalcLine_PT."Base Amount (LCY)" := CommEntry_PT."Amount Including VAT (LCY)";
+
+              IF CommCalcLine_PT."Source Document Type" IN [CommCalcLine_PT."Source Document Type"::"Sales Credit Memo",CommCalcLine_PT."Source Document Type"::"Purchase Credit Memo"] THEN
+                CommissionCodeLine_LT.SETRANGE("Minimum Amount (Document)",0,- DocAmtinclVAT_LCY_P)
+              ELSE
+                CommissionCodeLine_LT.SETRANGE("Minimum Amount (Document)",0,DocAmtinclVAT_LCY_P);
+
+            END;
+          CommissionCode_LT.Type::"Net Turnover" :
+            BEGIN
+              CommCalcLine_PT."Base Amount (LCY)" := CommEntry_PT."Amount (LCY)";
+
+              IF CommCalcLine_PT."Source Document Type" IN [CommCalcLine_PT."Source Document Type"::"Sales Credit Memo",CommCalcLine_PT."Source Document Type"::"Purchase Credit Memo"] THEN
+                CommissionCodeLine_LT.SETRANGE("Minimum Amount (Document)",0,- DocAmtLCY_P)
+              ELSE
+                CommissionCodeLine_LT.SETRANGE("Minimum Amount (Document)",0,DocAmtLCY_P);
+
+            END;
+        END;
+
+        Found_L := NOT CommissionCodeLine_LT.ISEMPTY;
+
+        IF Found_L THEN BEGIN
+          MinAmtFilterUpperValue_L := CommissionCodeLine_LT.GETRANGEMAX("Minimum Amount (Document)");
+
+          REPEAT
+            CommissionCodeLine_LT.FINDFIRST;
+
+            CommCalcLine_PT."Commission %" := CommissionCodeLine_LT."Commission %";
+            CommissionCodeLine_LT.SETFILTER("Minimum Amount (Document)",'>%1&<=%2',CommissionCodeLine_LT."Minimum Amount (Document)",MinAmtFilterUpperValue_L);
+          UNTIL CommissionCodeLine_LT.ISEMPTY;
+
+        END ELSE
+          CommCalcLine_PT."Commission %" := 0;
+      END;
+
+      CommCalcLine_PT."No Commission % found" := CommCalcLine_PT."Commission %" = 0;    // beterna MTH 08.03.18
+
+      // beterna MTH 02.05.18...
+      Currency_LT.InitRoundingPrecision;
+      CommCalcLine_PT."Base Amount (LCY)" := ROUND(CommCalcLine_PT."Base Amount (LCY)",Currency_LT."Amount Rounding Precision");
+      IF CommCalcLine_PT."Currency Code (Document)" <> '' THEN BEGIN
+        Currency_LT.GET(CommCalcLine_PT."Currency Code (Document)");
+        Currency_LT.TESTFIELD("Amount Rounding Precision");
+
+      // beterna MTH 24.10.18...
+        CommCalcLine_PT."Base Amount" := ROUND(CommCalcLine_PT."Base Amount (LCY)" * CommCalcLine_PT."Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
+      END ELSE
+        CommCalcLine_PT."Base Amount" := ROUND(CommCalcLine_PT."Base Amount (LCY)",Currency_LT."Amount Rounding Precision");
+      //statt:
+      // END;
+      // CommCalcLine_PT."Base Amount" := ROUND(CommCalcLine_PT."Base Amount (LCY)" * CommCalcLine_PT."Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
+      // ...beterna MTH 24.10.18
+
+      //CommCalcLine_PT."Base Amount" := CommCalcLine_PT."Base Amount (LCY)" * CommCalcLine_PT."Currency Factor (Document)";
+      // ...beterna MTH 02.05.18
+
+      CommCalcLine_PT."Original Base Amount" := CommCalcLine_PT."Base Amount";
+      CommCalcLine_PT."Original Base Amount (LCY)" := CommCalcLine_PT."Base Amount (LCY)";
+
+      CommCalcLine_PT.VALIDATE("Commission %");   // Werte Berechnen
+    END;
+
+    PROCEDURE RecalculationCommCalcLines@67413(CommCalculationHeader_PT@5079200 : Record 5079327);
+    VAR
+      SumCommLine_LT@67402 : Record 5079328;
+      CommCalcLine_LT@67408 : Record 5079328;
+      CommissionEntry_LT@67403 : Record 5079324;
+      DialogMgt_LC@67406 : Codeunit 5232540;
+      DocAmtinclVAT_LCY_L@67405 : Decimal;
+      DocAmtLCY_L@67404 : Decimal;
+      Text001_L@67407 : TextConst 'DEU=Aktualisiere Provision %;ENU=Refresh Commission %';
+    BEGIN
+
+      CommCalculationHeader_PT.TESTFIELD(Status,CommCalculationHeader_PT.Status::open);
+
+      DocAmtinclVAT_LCY_L := 0;
+      DocAmtLCY_L := 0;
+
+      SumCommLine_LT.RESET;
+      SumCommLine_LT.SETRANGE("Document No.",CommCalculationHeader_PT."No.");
+      SumCommLine_LT.SETRANGE(Indentation,0);
+      IF SumCommLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(SumCommLine_LT.COUNT,Text001_L);
+
+        REPEAT
+          DocAmtinclVAT_LCY_L := SumCommLine_LT."Amount Including VAT (LCY)";
+          DocAmtLCY_L := SumCommLine_LT."Amount (LCY)";
+
+          SumCommLine_LT."Commission (Document)" := 0;
+          SumCommLine_LT."Commission (LCY)" := 0;
+          SumCommLine_LT."Commission (Agent)" := 0;
+          SumCommLine_LT."Original Base Amount" := 0;
+          SumCommLine_LT."Original Base Amount (LCY)" := 0;
+          SumCommLine_LT."Base Amount" := 0;
+          SumCommLine_LT."Base Amount (LCY)" := 0;
+          SumCommLine_LT."Commission %" := 0;
+
+          CommCalcLine_LT.RESET;
+          CommCalcLine_LT.SETRANGE("Document No.",SumCommLine_LT."Document No.");
+          CommCalcLine_LT.SETRANGE("Source Document Type",SumCommLine_LT."Source Document Type");
+          CommCalcLine_LT.SETRANGE("Source Document No.",SumCommLine_LT."Source Document No.");
+          CommCalcLine_LT.SETRANGE("Attached to Sum Line No.",SumCommLine_LT."Line No.");
+          CommCalcLine_LT.SETRANGE(Indentation,1);
+          CommCalcLine_LT.FINDSET;
+          REPEAT
+
+            CommissionEntry_LT.GET(CommCalcLine_LT."Commission Entry No.");
+
+            CommCalcLine_LT.SetNoUpdateSumLine(TRUE);  // beterna MTH 08.03.18
+            CalcCommissionFromCommEntry(CommissionEntry_LT,CommCalcLine_LT,DocAmtinclVAT_LCY_L,DocAmtLCY_L);
+
+            CommCalcLine_LT."Commission Allowed" := TRUE;   // Im Projekt zu klären, ob es hier best. Bedingungen gelten sollen
+            CommCalcLine_LT.MODIFY;
+
+            IF CommCalcLine_LT."Commission Allowed" THEN BEGIN  // beterna MTH 08.03.18
+              SumCommLine_LT."Commission (Document)" += CommCalcLine_LT."Commission (Document)";
+              SumCommLine_LT."Commission (LCY)" += CommCalcLine_LT."Commission (LCY)";
+              SumCommLine_LT."Commission (Agent)" += CommCalcLine_LT."Commission (Agent)";
+              SumCommLine_LT."Base Amount" += CommCalcLine_LT."Base Amount";
+              SumCommLine_LT."Base Amount (LCY)" += CommCalcLine_LT."Base Amount (LCY)";
+            END;  // beterna MTH 08.03.18
+            SumCommLine_LT."Original Base Amount" := SumCommLine_LT."Base Amount";
+            SumCommLine_LT."Original Base Amount (LCY)" := SumCommLine_LT."Base Amount (LCY)";
+            IF SumCommLine_LT."Base Amount (LCY)" <> 0 THEN
+              SumCommLine_LT."Commission %" := 100 * SumCommLine_LT."Commission (LCY)" / SumCommLine_LT."Base Amount (LCY)"
+            ELSE
+              SumCommLine_LT."Commission %" := 0;
+
+          UNTIL CommCalcLine_LT.NEXT = 0;
+
+          // beterna MTH 08.03.18 ...
+          CommCalcLine_LT.RESET;
+          CommCalcLine_LT.SETRANGE("Document No.",SumCommLine_LT."Document No.");
+          CommCalcLine_LT.SETRANGE("Attached to Sum Line No.",SumCommLine_LT."Line No.");
+          CommCalcLine_LT.SETFILTER("Line No.",'<>%1',SumCommLine_LT."Line No.");
+          CommCalcLine_LT.SETRANGE("Commission Allowed",FALSE);
+          SumCommLine_LT."Commission Allowed" := CommCalcLine_LT.ISEMPTY;
+
+          CommCalcLine_LT.SETRANGE("Commission Allowed");
+          CommCalcLine_LT.SETRANGE("No Commission % found",FALSE);
+          SumCommLine_LT."No Commission % found" := CommCalcLine_LT.ISEMPTY;
+          // ...beterna MTH 08.03.18
+
+          SumCommLine_LT.MODIFY;
+
+          DialogMgt_LC.UpdateDialog(0);
+
+        UNTIL SumCommLine_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    LOCAL PROCEDURE TransferDocCommToPstdDocComm@5079201(DocumentCommissionLine_PT@5079200 : Record 5079336;DocNo_P@5079201 : Code[20];LineNo_P@5079202 : Integer);
+    VAR
+      PostedDocCommissionLine_LT@5079203 : Record 5079338;
+    BEGIN
+      PostedDocCommissionLine_LT.INIT;
+      PostedDocCommissionLine_LT.TRANSFERFIELDS(DocumentCommissionLine_PT);
+      PostedDocCommissionLine_LT."Posted Document No." := DocNo_P;
+      PostedDocCommissionLine_LT."Posted Document Line No." := LineNo_P;
+      PostedDocCommissionLine_LT.INSERT;
+    END;
+
+    PROCEDURE ResetCommissionHeaderClosed@67409(AppltoDocType_P@67401 : Integer;DocNo_P@67402 : Code[20]);
+    VAR
+      CommissionHeader_LT@67400 : Record 5079327;
+    BEGIN
+      CommissionHeader_LT.RESET;
+      CommissionHeader_LT.SETCURRENTKEY("Applies to Document No.","Applies to Document Type");    // beterna MTH 08.03.18
+      CommissionHeader_LT.SETRANGE("Applies to Document Type",AppltoDocType_P);
+      CommissionHeader_LT.SETRANGE("Applies to Document No.",DocNo_P);
+      CommissionHeader_LT.SETRANGE(Status,CommissionHeader_LT.Status::"in Invoice/Credit Memo");
+      // beterna KWE 20.08.2019 ...
+      //IF NOT CommissionHeader_LT.ISEMPTY THEN BEGIN
+      //  CommissionHeader_LT.FINDFIRST;
+      CommissionHeader_LT.LOCKTABLE;
+      IF CommissionHeader_LT.FIND('-') THEN BEGIN
+        // ... beterna KWE 20.08.2019
+        CommissionHeader_LT.Status := CommissionHeader_LT.Status::closed;
+        CommissionHeader_LT.VALIDATE("Applies to Document Type",CommissionHeader_LT."Applies to Document Type"::" ");
+        CommissionHeader_LT.VALIDATE("Applies to Document No.",'');
+        CommissionHeader_LT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE SetSalesInvoiceCommissionBlocked@73302(VAR SalesInvoiceHeader_PT@73300 : Record 112;NoCommission_P@73301 : Boolean);
+    VAR
+      Text001_L@73302 : TextConst 'DEU=Möchten Sie wirklich Rechnung "%1" auf nicht zu provisionieren setzen?;ENU=Do You really want to block invoice "%1" for commission?';
+      Text002_L@73303 : TextConst 'DEU=Möchten Sie wirklich Rechnung "%1" auf wieder zu provisionieren setzen?;ENU=Do You really want to release invoice "%1" for commission?';
+      CommissionEntry_LT@73304 : Record 5079324;
+      Text003_L@73305 : TextConst 'DEU=Die Rechnung "%1" ist bereits im Abrechnungsbeleg "%2" erfasst.;ENU=The invoice "%1" is already captured in calculation document "%2".';
+    BEGIN
+      // beterna MTH 08.03.18
+      IF NoCommission_P THEN BEGIN
+        IF NOT CONFIRM(Text001_L,FALSE,SalesInvoiceHeader_PT."No.") THEN
+          EXIT;
+
+        CommissionEntry_LT.RESET;
+        CommissionEntry_LT.SETCURRENTKEY("Document Type","Document No.","Document Line No.");
+        CommissionEntry_LT.SETRANGE("Document Type",CommissionEntry_LT."Document Type"::"Sales Invoice");
+        CommissionEntry_LT.SETRANGE("Document No.",SalesInvoiceHeader_PT."No.");
+        IF NOT CommissionEntry_LT.ISEMPTY THEN BEGIN
+          CommissionEntry_LT.SETRANGE("Commission captured",TRUE);
+          IF NOT CommissionEntry_LT.ISEMPTY THEN BEGIN
+            CommissionEntry_LT.FINDFIRST;
+            ERROR(Text003_L,SalesInvoiceHeader_PT."No.",CommissionEntry_LT."Commission Calculation No.");
+          END;
+          CommissionEntry_LT.SETRANGE("Commission captured");
+
+          CommissionEntry_LT.MODIFYALL("Document Comm. Blocked",TRUE);
+        END;
+      END ELSE BEGIN
+        IF NOT CONFIRM(Text002_L,FALSE,SalesInvoiceHeader_PT."No.") THEN
+          EXIT;
+
+        CommissionEntry_LT.RESET;
+        CommissionEntry_LT.SETCURRENTKEY("Document Type","Document No.","Document Line No.");
+        CommissionEntry_LT.SETRANGE("Document Type",CommissionEntry_LT."Document Type"::"Sales Invoice");
+        CommissionEntry_LT.SETRANGE("Document No.",SalesInvoiceHeader_PT."No.");
+        IF NOT CommissionEntry_LT.ISEMPTY THEN
+          CommissionEntry_LT.MODIFYALL("Document Comm. Blocked",FALSE);
+      END;
+
+      SalesInvoiceHeader_PT."No Commission" := NoCommission_P;
+      SalesInvoiceHeader_PT.MODIFY;
+    END;
+
+    PROCEDURE OpenSourceDoc@73304(CommissionCalculationLine_PT@73300 : Record 5079328);
+    VAR
+      SalesCrMemoHeader_LT@73302 : Record 114;
+      SalesInvoiceHeader_LT@73301 : Record 112;
+    BEGIN
+      // beterna MTH 08.03.18
+      WITH CommissionCalculationLine_PT DO BEGIN
+        CASE "Source Document Type" OF
+          "Source Document Type"::"Sales Invoice" :
+            BEGIN
+              SalesInvoiceHeader_LT.GET("Source Document No.");
+              PAGE.RUN(132,SalesInvoiceHeader_LT);
+            END;
+          "Source Document Type"::"Sales Credit Memo" :
+            BEGIN
+              SalesCrMemoHeader_LT.GET("Source Document No.");
+              PAGE.RUN(134,SalesCrMemoHeader_LT);
+            END;
+
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateCommissionsPerAgent@5079216(VAR Agent_PT@66000 : Record 5079239);
+    VAR
+      Text001_L@66001 : TextConst 'DEU=Wollen Sie für die %1 Vertreter eine Abrechnung erzeugen?\Fortfahren!;ENU=Do you want to generate Commission Document for %1 Agents?\Continue!';
+      Text002_L@66002 : TextConst 'DEU=Abbruch durch Benutzer!;ENU=Canceled by User!';
+      Agent_LT@5079205 : Record 5079239;
+      CommissionCalculationHeader_LT@5079202 : Record 5079327;
+      ReplenishmentLocations_LT@5079209 : Record 5079373;
+      CommissionCalculationLine_LT@5079200 : Record 5079328;
+      CommissionCalculation_LR@5079201 : Report 5079326;
+      FilterPage_LP@5079203 : FilterPageBuilder;
+      Text003_L@5079204 : TextConst 'DEU=Nur bezahlte Dokumente;ENU=Only payed Documents';
+      Text004_L@5079207 : TextConst 'DEU=Abrechnungszeitraum;ENU=Calculation Period';
+      Text005_L@5079208 : TextConst 'DEU=Bitte geben Sie eine Periode an;ENU=Please select a period';
+    BEGIN
+      // beterna MTH 08.03.18
+      Agent_PT.SETRANGE("No Commission",FALSE);
+
+      IF NOT CONFIRM(Text001_L,TRUE,Agent_PT.COUNT) THEN
+        ERROR(Text002_L);
+
+      FilterPage_LP.ADDRECORD(Text003_L,Agent_LT);
+      FilterPage_LP.ADDFIELD(Text003_L,Agent_LT."Only Paid Documents",'FALSE');
+
+      FilterPage_LP.ADDRECORD(Text004_L,ReplenishmentLocations_LT);
+      FilterPage_LP.ADDFIELD(Text004_L,ReplenishmentLocations_LT."Starting Date");
+      FilterPage_LP.ADDFIELD(Text004_L,ReplenishmentLocations_LT."Ending Date",FORMAT(CALCDATE('<+CM>',CALCDATE('<-1M>',WORKDATE))));   //letzte Tag des letzten Monats
+
+      IF NOT FilterPage_LP.RUNMODAL THEN
+        EXIT;
+
+      Agent_LT.SETVIEW(FilterPage_LP.GETVIEW(Text003_L));
+      ReplenishmentLocations_LT.SETVIEW(FilterPage_LP.GETVIEW(Text004_L));
+
+      IF (ReplenishmentLocations_LT.GETFILTER("Starting Date") = '') AND (ReplenishmentLocations_LT.GETFILTER("Ending Date") = '') THEN
+        ERROR(Text005_L);
+
+      Agent_PT.FINDSET(TRUE,FALSE);
+      REPEAT
+        Agent_PT.TESTFIELD("Accounting Type");
+
+        CommissionCalculationHeader_LT.INIT;
+        CommissionCalculationHeader_LT."No." := '';
+        CommissionCalculationHeader_LT.INSERT(TRUE);
+        CommissionCalculationHeader_LT.VALIDATE("Agent No.",Agent_PT.Code);
+        EVALUATE(CommissionCalculationHeader_LT."Only Paid Documents",Agent_LT.GETFILTER("Only Paid Documents"));
+        CommissionCalculationHeader_LT."Calculated Automatically" :=TRUE;
+        CommissionCalculationHeader_LT."Calculation Period" := FORMAT(ReplenishmentLocations_LT.GETFILTER("Starting Date")) + ' ..' + FORMAT(ReplenishmentLocations_LT.GETFILTER("Ending Date"));
+        CommissionCalculationHeader_LT.MODIFY;
+
+        CommissionCalculationHeader_LT.TESTFIELD("Calculation Period");
+
+        CommissionCalculationHeader_LT.SETRECFILTER;
+
+        CLEAR(CommissionCalculation_LR);
+        CommissionCalculation_LR.SETTABLEVIEW(CommissionCalculationHeader_LT);
+        CommissionCalculation_LR.USEREQUESTPAGE(FALSE);
+        CommissionCalculation_LR.RUNMODAL;
+
+        //Löschen Falls keine Zeilen vorhanden
+        CommissionCalculationLine_LT.RESET;
+        CommissionCalculationLine_LT.SETRANGE("Document No.",CommissionCalculationHeader_LT."No.");
+        IF CommissionCalculationLine_LT.ISEMPTY THEN
+          CommissionCalculationHeader_LT.DELETE(TRUE);
+
+        COMMIT;
+
+      UNTIL Agent_PT.NEXT = 0;
+    END;
+
+    PROCEDURE CreateManuallyDocumentCommissionLine@66004(DocumentCommissionLine_PT@66000 : Record 5079336);
+    VAR
+      Agent_LT@66001 : Record 5079239;
+      NewDocumentCommissionLine_LT@66005 : Record 5079336;
+      AgentList_LP@66002 : Page 5079239;
+      Text001_L@66003 : TextConst 'DEU=Wollen Sie für den Vertreter (%1, %2) eine manuelle Provisionszeile erzeugen?\Fortfahren!;ENU=Do you want for the Agent (%1,%2) to create a manual commission line?\Continue!';
+      Text002_L@66004 : TextConst 'DEU=Abbruch durch Benutzer!;ENU=Canceled by User!';
+      Text003_L@66006 : TextConst 'DEU=Provisionszeile wurde angelegt.;ENU=Commission Line was created.';
+    BEGIN
+      //BEDAV SF 04.05.15
+      Agent_LT.RESET;
+      Agent_LT.SETFILTER(Code,'<>%1',DocumentCommissionLine_PT."Agent No.");
+
+      CLEAR(AgentList_LP);
+      AgentList_LP.SETTABLEVIEW(Agent_LT);
+      AgentList_LP.LOOKUPMODE(TRUE);
+      IF AgentList_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        AgentList_LP.GETRECORD(Agent_LT);
+        IF NOT CONFIRM(Text001_L,TRUE,Agent_LT.Code,Agent_LT.Description) THEN
+          ERROR(Text002_L);
+
+        NewDocumentCommissionLine_LT.INIT;
+        NewDocumentCommissionLine_LT.TRANSFERFIELDS(DocumentCommissionLine_PT);
+        NewDocumentCommissionLine_LT."Agent No." := Agent_LT.Code;
+        NewDocumentCommissionLine_LT.VALIDATE("Manually Created Line",TRUE);
+        NewDocumentCommissionLine_LT.INSERT;
+
+        MESSAGE(Text003_L);
+      END;
+    END;
+
+    PROCEDURE SetSalesCommissionHeaderPosted@67402(SalesCrMemoHeader_PT@5079202 : Record 114;SalesHeader_PT@5079204 : Record 36);
+    VAR
+      CommissionHeader_LT@5079200 : Record 5079327;
+      CommissionLine_LT@5079201 : Record 5079328;
+      CommissionEntry_LT@5079203 : Record 5079324;
+    BEGIN
+      IF NOT SalesCrMemoHeader_PT."Created from Commission" THEN
+        EXIT;
+
+      CommissionHeader_LT.RESET;
+      CommissionHeader_LT.SETCURRENTKEY("Applies to Document No.","Applies to Document Type");    // beterna MTH 08.03.18
+      CommissionHeader_LT.SETRANGE("Applies to Document Type",CommissionHeader_LT."Applies to Document Type"::"Sales Credit Memo");
+      CommissionHeader_LT.SETRANGE("Applies to Document No.",SalesHeader_PT."No.");
+      CommissionHeader_LT.FINDFIRST;
+      CommissionHeader_LT.Status := CommissionHeader_LT.Status::posted;
+      CommissionHeader_LT."Applies to Document No." := SalesCrMemoHeader_PT."No.";
+      CommissionHeader_LT.MODIFY;
+
+      CommissionLine_LT.RESET;
+      CommissionLine_LT.SETRANGE("Document No.",CommissionHeader_LT."No.");
+      IF CommissionLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF CommissionLine_LT.Indentation = 0 THEN BEGIN
+            CommissionLine_LT."Applies to Document No." := SalesCrMemoHeader_PT."No.";
+            CommissionLine_LT.MODIFY;
+          END ELSE BEGIN
+            CommissionEntry_LT.GET(CommissionLine_LT."Commission Entry No.");
+            CommissionEntry_LT."Commission posted" := TRUE;
+            CommissionEntry_LT.MODIFY;
+          END;
+        UNTIL CommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SetPurchaseCommissionHeaderPosted@67404(PurchInvHeader_PT@5079202 : Record 122;PurchHeader_PT@5079204 : Record 38);
+    VAR
+      CommissionHeader_LT@5079200 : Record 5079327;
+      CommissionLine_LT@5079201 : Record 5079328;
+      CommissionEntry_LT@5079203 : Record 5079324;
+    BEGIN
+      IF NOT PurchInvHeader_PT."Created from Commission" THEN
+        EXIT;
+
+      CommissionHeader_LT.RESET;
+      CommissionHeader_LT.SETCURRENTKEY("Applies to Document No.","Applies to Document Type");    // beterna MTH 08.03.18
+      CommissionHeader_LT.SETRANGE("Applies to Document Type",CommissionHeader_LT."Applies to Document Type"::"Purchase Invoice");
+      CommissionHeader_LT.SETRANGE("Applies to Document No.",PurchHeader_PT."No.");
+      CommissionHeader_LT.FINDFIRST;
+      CommissionHeader_LT.Status := CommissionHeader_LT.Status::posted;
+      CommissionHeader_LT."Applies to Document No." := PurchInvHeader_PT."No.";
+      CommissionHeader_LT.MODIFY;
+
+      CommissionLine_LT.RESET;
+      CommissionLine_LT.SETRANGE("Document No.",CommissionHeader_LT."No.");
+      IF CommissionLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF CommissionLine_LT.Indentation = 0 THEN BEGIN
+            CommissionLine_LT."Applies to Document No." := PurchInvHeader_PT."No.";
+            CommissionLine_LT.MODIFY;
+          END ELSE BEGIN
+            CommissionEntry_LT.GET(CommissionLine_LT."Commission Entry No.");
+            CommissionEntry_LT."Commission posted" := TRUE;
+            CommissionEntry_LT.MODIFY;
+          END;
+        UNTIL CommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Verkauf#####"@5079221();
+    BEGIN
+    END;
+
+    PROCEDURE CreateSalesCommissionLines@67407(VAR SalesLine_PT@5079200 : Record 37);
+    VAR
+      Agent_LT@5079202 : Record 5079239;
+      AgentsAssigned_LT@5079203 : Record 5079237;
+      DocumentCommissionLine_LT@5079201 : Record 5079336;
+      ItemCategory_LT@5079204 : Record 5722;
+    BEGIN
+      // Create sales commission lines for sales line
+      DeleteSalesDocCommissionLines(SalesLine_PT);   // beterna MTH 08.03.18
+
+      IF (SalesLine_PT."Agent No." <> '') AND (SalesLine_PT.Type = SalesLine_PT.Type::Item) AND (SalesLine_PT."Line No." <> 0) THEN BEGIN
+        Agent_LT.GET(SalesLine_PT."Agent No.");
+
+        DocumentCommissionLine_LT.INIT;
+        DocumentCommissionLine_LT.Type := DocumentCommissionLine_LT.Type::Sale;
+        DocumentCommissionLine_LT."Document Type" := SalesLine_PT."Document Type";
+        DocumentCommissionLine_LT."Document No." := SalesLine_PT."Document No.";
+        DocumentCommissionLine_LT."Document Line No." := SalesLine_PT."Line No.";
+        DocumentCommissionLine_LT."Agent No." := Agent_LT.Code;
+        DocumentCommissionLine_LT."Commission Code" := Agent_LT."Commission Code";
+        DocumentCommissionLine_LT."Commission %" := Agent_LT."Commission %";
+        DocumentCommissionLine_LT."Original Commission Code" := DocumentCommissionLine_LT."Commission Code";
+        DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
+        DocumentCommissionLine_LT."Main Agent" := TRUE;
+
+        GetCommissionFromPostedInvoice(DocumentCommissionLine_LT,SalesLine_PT);
+
+        DocumentCommissionLine_LT.INSERT;
+
+        AgentsAssigned_LT.RESET;
+        AgentsAssigned_LT.SETRANGE("Main Agent No.",Agent_LT.Code);
+        IF AgentsAssigned_LT.FINDSET THEN BEGIN
+          REPEAT
+            DocumentCommissionLine_LT.LOCKTABLE;
+            DocumentCommissionLine_LT.INIT;
+            DocumentCommissionLine_LT.Type := DocumentCommissionLine_LT.Type::Sale;
+            DocumentCommissionLine_LT."Document Type" := SalesLine_PT."Document Type";
+            DocumentCommissionLine_LT."Document No." := SalesLine_PT."Document No.";
+            DocumentCommissionLine_LT."Document Line No." := SalesLine_PT."Line No.";
+            DocumentCommissionLine_LT."Agent No." := AgentsAssigned_LT."Sub Agent No.";
+            DocumentCommissionLine_LT."Commission Code" := AgentsAssigned_LT."Commission Code (Sub Agent)";
+            DocumentCommissionLine_LT."Commission %" := AgentsAssigned_LT."Commission % (Sub Agent)";
+            DocumentCommissionLine_LT."Original Commission Code" := DocumentCommissionLine_LT."Commission Code";
+            DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
+            DocumentCommissionLine_LT."Main Agent" := FALSE;
+
+            GetCommissionFromPostedInvoice(DocumentCommissionLine_LT,SalesLine_PT);
+
+            DocumentCommissionLine_LT.INSERT;
+          UNTIL AgentsAssigned_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE CalculateSalesCommissionLines@5079207(SalesHeader_PT@5079200 : Record 36);
+    VAR
+      DocCommissionLine_LT@5079201 : Record 5079336;
+      DocAmt_L@5079202 : Decimal;
+      DocAmtinclVAT_L@5079203 : Decimal;
+      SalesLine_LT@5079204 : Record 37;
+    BEGIN
+      DocCommissionLine_LT.RESET;
+      DocCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");    // beterna MTH 08.03.18
+      DocCommissionLine_LT.SETRANGE(Type,DocCommissionLine_LT.Type::Sale);
+      DocCommissionLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+      DocCommissionLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      IF DocCommissionLine_LT.ISEMPTY THEN
+        EXIT;
+
+      DocAmt_L := 0;
+      DocAmtinclVAT_L := 0;
+
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      SalesLine_LT.CALCSUMS(Amount,"Amount Including VAT");
+      IF SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo" THEN BEGIN
+        DocAmt_L := - SalesLine_LT.Amount;
+        DocAmtinclVAT_L := - SalesLine_LT."Amount Including VAT";
+      END ELSE BEGIN
+        DocAmt_L := SalesLine_LT.Amount;
+        DocAmtinclVAT_L := SalesLine_LT."Amount Including VAT";
+      END;
+
+      SalesLine_LT.FINDSET(TRUE,FALSE);
+      REPEAT
+        DocCommissionLine_LT.SETRANGE("Document Line No.",SalesLine_LT."Line No.");
+        IF DocCommissionLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            IF SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo" THEN  BEGIN
+              DocCommissionLine_LT.Amount := - SalesLine_LT.Amount;
+              DocCommissionLine_LT."Amount Including VAT" := - SalesLine_LT."Amount Including VAT";
+            END ELSE BEGIN
+              DocCommissionLine_LT.Amount := SalesLine_LT.Amount;
+              DocCommissionLine_LT."Amount Including VAT" := SalesLine_LT."Amount Including VAT";
+            END;
+
+            DocCommissionLine_LT."Discount %" := SalesLine_LT."Line Discount %";
+            IF (1 - DocCommissionLine_LT."Discount %" / 100) <> 0 THEN BEGIN  // BEDAV USC 05.05.14 Division durch 0 abfangen
+              DocCommissionLine_LT."Discount Amount" := (DocCommissionLine_LT.Amount / (1 - DocCommissionLine_LT."Discount %" / 100)) * (DocCommissionLine_LT."Discount %" / 100);
+              DocCommissionLine_LT."Discount Amount Including VAT" := (DocCommissionLine_LT."Amount Including VAT" / (1 - DocCommissionLine_LT."Discount %" / 100)) * (DocCommissionLine_LT."Discount %" / 100);
+            // BEDAV USC 05.05.14...
+            END ELSE BEGIN
+              DocCommissionLine_LT."Discount Amount" := DocCommissionLine_LT.Amount;;
+              DocCommissionLine_LT."Discount Amount Including VAT" := DocCommissionLine_LT."Amount Including VAT";
+            END;
+            // ...BEDAV USC 05.05.14
+            DocCommissionLine_LT."Currency Code" := SalesLine_LT."Currency Code";
+            DocCommissionLine_LT."Posting Date" := SalesHeader_PT."Posting Date";
+
+            DocCommissionLine_LT."Calculated Commission %" := CalcCommissionFromDocComLine(DocCommissionLine_LT,DocAmt_L,DocAmtinclVAT_L,SalesLine_LT."Line Discount %");
+            DocCommissionLine_LT."Commission Amount" := (DocCommissionLine_LT."Base Amount" / 100) * DocCommissionLine_LT."Calculated Commission %";
+            DocCommissionLine_LT.Status := DocCommissionLine_LT.Status::Released;
+            DocCommissionLine_LT.MODIFY;
+
+          UNTIL DocCommissionLine_LT.NEXT = 0;
+        END;
+      UNTIL SalesLine_LT.NEXT = 0;
+    END;
+
+    PROCEDURE UpdateSalesCommissionLines@5079206(ChangedFieldName@67400 : Text[100];SalesLine_PT@5079200 : Record 37);
+    VAR
+      Agent_LT@5079202 : Record 5079239;
+      AgentsAssigned_LT@5079203 : Record 5079237;
+      DocumentCommissionLine_LT@5079201 : Record 5079336;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Sale);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",SalesLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",SalesLine_PT."Line No.");
+      IF DocumentCommissionLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        CASE ChangedFieldName OF
+          SalesLine_PT.FIELDNAME("Commission Code") :
+            BEGIN
+              REPEAT
+                DocumentCommissionLine_LT.VALIDATE("Commission Code",SalesLine_PT."Commission Code");
+                DocumentCommissionLine_LT.MODIFY;
+              UNTIL DocumentCommissionLine_LT.NEXT = 0;
+            END;
+          SalesLine_PT.FIELDNAME("Agent No.") :
+            BEGIN
+              REPEAT
+                // change primary key
+                DocumentCommissionLine_LT.RENAME(DocumentCommissionLine_LT.Type,
+                                                DocumentCommissionLine_LT."Document Type",
+                                                DocumentCommissionLine_LT."Document No.",
+                                                DocumentCommissionLine_LT."Document Line No.",
+                                                SalesLine_PT."Agent No.");
+              UNTIL DocumentCommissionLine_LT.NEXT = 0;
+            END;
+        END;
+      END ELSE BEGIN
+        // create lines if not existing
+        CreateSalesCommissionLines(SalesLine_PT);
+      END;
+    END;
+
+    PROCEDURE DeleteSalesDocCommissionLines@1119402009(SalesLine_PT@5079200 : Record 37);
+    VAR
+      DocumentCommissionLine_LT@1119402001 : Record 5079336;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Sale);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",SalesLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",SalesLine_PT."Line No.");
+      IF NOT DocumentCommissionLine_LT.ISEMPTY THEN
+        DocumentCommissionLine_LT.DELETEALL;
+    END;
+
+    PROCEDURE ArchiveSalesCommissionLines@5079215(SalesHeader_PT@5079203 : Record 36;SalesLine_PT@5079200 : Record 37;SalesHeaderArchive_PT@5079204 : Record 5107);
+    VAR
+      DocumentCommissionLine_LT@5079201 : Record 5079336;
+      DocCommissionLineArchiv_LT@5079202 : Record 5079337;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Sale);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",SalesLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",SalesLine_PT."Line No.");
+      IF DocumentCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          DocCommissionLineArchiv_LT.INIT;
+          DocCommissionLineArchiv_LT.TRANSFERFIELDS(DocumentCommissionLine_LT);
+          DocCommissionLineArchiv_LT."Version No." := SalesHeaderArchive_PT."Version No.";
+          DocCommissionLineArchiv_LT."Doc. No. Occurrence" := SalesHeader_PT."Doc. No. Occurrence";
+          DocCommissionLineArchiv_LT.INSERT;
+        UNTIL DocumentCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ResetSalesCommissionLines@5079213(VAR SalesHeader_PT@5079200 : Record 36);
+    VAR
+      SalesLine_LT@5079201 : Record 37;
+      DocCommissionLine_LT@5079202 : Record 5079336;
+    BEGIN
+      DocCommissionLine_LT.RESET;
+      DocCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");    // beterna MTH 08.03.18
+      DocCommissionLine_LT.SETRANGE(Type,DocCommissionLine_LT.Type::Sale);
+      DocCommissionLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+      DocCommissionLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      IF NOT DocCommissionLine_LT.ISEMPTY THEN BEGIN
+          SalesLine_LT.RESET;
+          SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+          SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+          SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+          SalesLine_LT.FINDSET(FALSE,FALSE);
+          REPEAT
+            DocCommissionLine_LT.SETRANGE("Document Line No.",SalesLine_LT."Line No.");
+            IF DocCommissionLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+              REPEAT
+                DocCommissionLine_LT.Amount := 0;
+                DocCommissionLine_LT."Amount Including VAT" := 0;
+                DocCommissionLine_LT."Discount Amount" := 0;
+                DocCommissionLine_LT."Currency Code" := '';
+                DocCommissionLine_LT."Posting Date" := 0D;
+                DocCommissionLine_LT."Calculated Commission %" := 0;
+                DocCommissionLine_LT."Commission Amount" := 0;
+                DocCommissionLine_LT."Base Amount" := 0;
+                DocCommissionLine_LT.Status := DocCommissionLine_LT.Status::Open;
+                DocCommissionLine_LT.MODIFY;
+              UNTIL DocCommissionLine_LT.NEXT = 0;
+            END;
+          UNTIL SalesLine_LT.NEXT = 0;
+        END;
+    END;
+
+    PROCEDURE CopySalesDocCommToDocComm@5079202(FromSalesLine_PT@5079202 : Record 37;ToSalesLine_PT@5079203 : Record 37);
+    VAR
+      DocCommissionLine_LT@5079201 : Record 5079336;
+      NEWDocCommissionLine_LT@5079200 : Record 5079336;
+    BEGIN
+      DeleteSalesDocCommissionLines(ToSalesLine_PT);    // beterna MTH 08.03.18
+
+      DocCommissionLine_LT.RESET;
+      DocCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");    // beterna MTH 08.03.18
+      DocCommissionLine_LT.SETRANGE(Type,DocCommissionLine_LT.Type::Sale);
+      DocCommissionLine_LT.SETRANGE("Document Type",FromSalesLine_PT."Document Type");
+      DocCommissionLine_LT.SETRANGE("Document No.",FromSalesLine_PT."Document No.");
+      DocCommissionLine_LT.SETRANGE("Document Line No.",FromSalesLine_PT."Line No.");
+      IF DocCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          NEWDocCommissionLine_LT.INIT;
+          NEWDocCommissionLine_LT.TRANSFERFIELDS(DocCommissionLine_LT);
+          NEWDocCommissionLine_LT."Document Type" := ToSalesLine_PT."Document Type";
+          NEWDocCommissionLine_LT."Document No." := ToSalesLine_PT."Document No.";
+          NEWDocCommissionLine_LT."Document Line No." := ToSalesLine_PT."Line No.";
+          NEWDocCommissionLine_LT.INSERT;
+        UNTIL DocCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CopySalesPstdDocCommToDocComm@5079203(FromDocNo_P@5079201 : Code[20];FromLineNo_P@5079200 : Integer;ToSalesLine_PT@5079202 : Record 37);
+    VAR
+      PostedDocCommissionLine_LT@5079203 : Record 5079338;
+      NEWDocCommissionLine_LT@5079204 : Record 5079336;
+    BEGIN
+      DeleteSalesDocCommissionLines(ToSalesLine_PT);    // beterna MTH 08.03.18
+
+      PostedDocCommissionLine_LT.RESET;
+      PostedDocCommissionLine_LT.SETCURRENTKEY("Posted Document No.","Posted Document Line No.","Agent No.",Type);    // beterna MTH 08.03.18
+      PostedDocCommissionLine_LT.SETRANGE(Type,PostedDocCommissionLine_LT.Type::Sale);
+      PostedDocCommissionLine_LT.SETRANGE("Posted Document No.",FromDocNo_P);
+      PostedDocCommissionLine_LT.SETRANGE("Posted Document Line No.",FromLineNo_P);
+      IF PostedDocCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          NEWDocCommissionLine_LT.INIT;
+          NEWDocCommissionLine_LT.TRANSFERFIELDS(PostedDocCommissionLine_LT);
+          NEWDocCommissionLine_LT."Document Type" := ToSalesLine_PT."Document Type";
+          NEWDocCommissionLine_LT."Document No." := ToSalesLine_PT."Document No.";
+          NEWDocCommissionLine_LT."Document Line No." := ToSalesLine_PT."Line No.";
+          NEWDocCommissionLine_LT.INSERT;
+        UNTIL PostedDocCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE GetCommissionFromPostedInvoice@66001(VAR DocumentCommissionLine_PT@66001 : Record 5079336;SalesLine_PT@66000 : Record 37);
+    VAR
+      PostedDocCommissionLine_LT@66002 : Record 5079338;
+    BEGIN
+      // BEDAV SF 20.03.15...
+      // Prüfen, ob es eine geb. Rechnung in der Reklamation gibt, wenn ja, dann die Provision von der geb. Rechnung nehmen
+      IF SalesLine_PT."Document Type" <> SalesLine_PT."Document Type" :: "Return Order" THEN
+        EXIT;
+
+      // Bei geb. Rechnung stehen die Provisionen nicht mehr als Beleg, sondern im geb. Comm Doc Line!
+      IF SalesLine_PT."Price from Sls. Inv. No." = '' THEN
+        EXIT;
+
+      PostedDocCommissionLine_LT.RESET;
+      PostedDocCommissionLine_LT.SETCURRENTKEY("Posted Document No.","Posted Document Line No.","Agent No.",Type);    // beterna MTH 08.03.18
+      PostedDocCommissionLine_LT.SETRANGE(Type,PostedDocCommissionLine_LT.Type :: Sale);
+      PostedDocCommissionLine_LT.SETRANGE("Posted Document No.",SalesLine_PT."Price from Sls. Inv. No.");
+      PostedDocCommissionLine_LT.SETRANGE("Posted Document Line No.",SalesLine_PT."Price from Sls. Inv. Line No.");
+      PostedDocCommissionLine_LT.SETRANGE("Agent No.",DocumentCommissionLine_PT."Agent No.");
+      IF PostedDocCommissionLine_LT.FINDFIRST THEN BEGIN
+        DocumentCommissionLine_PT."Commission %" := PostedDocCommissionLine_LT."Commission %";
+        DocumentCommissionLine_PT."Commission Code" := PostedDocCommissionLine_LT."Commission Code";    // beterna MTH 08.03.18
+        DocumentCommissionLine_PT."Commission From Posted Invoice" :=TRUE;
+      END;
+      // ...BEDAV SF 20.03.15
+    END;
+
+    LOCAL PROCEDURE "###Einkauf#####"@5079222();
+    BEGIN
+    END;
+
+    PROCEDURE CreatePurchaseCommissionLines@5079210(PurchaseLine_PT@5079200 : Record 39);
+    VAR
+      Agent_LT@5079202 : Record 5079239;
+      AgentsAssigned_LT@5079203 : Record 5079237;
+      DocumentCommissionLine_LT@5079201 : Record 5079336;
+    BEGIN
+      DeletePurchaseDocCommissionLines(PurchaseLine_PT);   // beterna MTH 08.03.18
+
+      IF (PurchaseLine_PT."Agent No." <> '') AND (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) THEN BEGIN
+        Agent_LT.GET(PurchaseLine_PT."Agent No.");
+
+        DocumentCommissionLine_LT.LOCKTABLE;
+        DocumentCommissionLine_LT.INIT;
+        DocumentCommissionLine_LT.Type := DocumentCommissionLine_LT.Type::Purchase;
+        DocumentCommissionLine_LT."Document Type" := PurchaseLine_PT."Document Type";
+        DocumentCommissionLine_LT."Document No." := PurchaseLine_PT."Document No.";
+        DocumentCommissionLine_LT."Document Line No." := PurchaseLine_PT."Line No.";
+        DocumentCommissionLine_LT."Agent No." := Agent_LT.Code;
+        DocumentCommissionLine_LT."Commission Code" := Agent_LT."Commission Code";
+        DocumentCommissionLine_LT."Commission %" := Agent_LT."Commission %";
+        DocumentCommissionLine_LT."Original Commission Code" := DocumentCommissionLine_LT."Commission Code";
+        DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
+        DocumentCommissionLine_LT."Main Agent" := TRUE;
+        DocumentCommissionLine_LT.INSERT;
+
+        AgentsAssigned_LT.RESET;
+        AgentsAssigned_LT.SETRANGE("Main Agent No.",Agent_LT.Code);
+        IF AgentsAssigned_LT.FINDSET THEN BEGIN
+          REPEAT
+            DocumentCommissionLine_LT.LOCKTABLE;
+            DocumentCommissionLine_LT.INIT;
+            DocumentCommissionLine_LT.Type := DocumentCommissionLine_LT.Type::Purchase;
+            DocumentCommissionLine_LT."Document Type" := PurchaseLine_PT."Document Type";
+            DocumentCommissionLine_LT."Document No." := PurchaseLine_PT."Document No.";
+            DocumentCommissionLine_LT."Document Line No." := PurchaseLine_PT."Line No.";
+            DocumentCommissionLine_LT."Agent No." := AgentsAssigned_LT."Sub Agent No.";
+            DocumentCommissionLine_LT."Commission Code" := AgentsAssigned_LT."Commission Code (Sub Agent)";
+            DocumentCommissionLine_LT."Commission %" := AgentsAssigned_LT."Commission % (Sub Agent)";
+            DocumentCommissionLine_LT."Original Commission Code" := DocumentCommissionLine_LT."Commission Code";
+            DocumentCommissionLine_LT."Original Commission %" := DocumentCommissionLine_LT."Commission %";
+            DocumentCommissionLine_LT."Main Agent" := FALSE;
+            DocumentCommissionLine_LT.INSERT;
+          UNTIL AgentsAssigned_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE CalculatePurchaseCommissionLines@5079212(VAR PurchaseHeader@5079200 : Record 38);
+    VAR
+      DocCommissionLine_LT@5079201 : Record 5079336;
+      DocAmt_L@5079202 : Decimal;
+      DocAmtinclVAT_L@5079203 : Decimal;
+      PurchaseLine_LT@5079204 : Record 39;
+    BEGIN
+      DocCommissionLine_LT.RESET;
+      DocCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");    // beterna MTH 08.03.18
+      DocCommissionLine_LT.SETRANGE(Type,DocCommissionLine_LT.Type::Purchase);
+      DocCommissionLine_LT.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      DocCommissionLine_LT.SETRANGE("Document No.",PurchaseHeader."No.");
+      IF DocCommissionLine_LT.ISEMPTY THEN
+        EXIT;
+
+      DocAmt_L := 0;
+      DocAmtinclVAT_L := 0;
+
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine_LT.CALCSUMS(Amount,"Amount Including VAT");
+      IF PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::"Credit Memo" THEN BEGIN
+        DocAmt_L := - PurchaseLine_LT.Amount;
+        DocAmtinclVAT_L := - PurchaseLine_LT."Amount Including VAT";
+      END ELSE BEGIN
+        DocAmt_L := PurchaseLine_LT.Amount;
+        DocAmtinclVAT_L := PurchaseLine_LT."Amount Including VAT";
+      END;
+
+      PurchaseLine_LT.FINDSET(TRUE,FALSE);
+      REPEAT
+        DocCommissionLine_LT.SETRANGE("Document Line No.",PurchaseLine_LT."Line No.");
+        IF DocCommissionLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            IF PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::"Credit Memo" THEN  BEGIN
+              DocCommissionLine_LT.Amount := - PurchaseLine_LT.Amount;
+              DocCommissionLine_LT."Amount Including VAT" := - PurchaseLine_LT."Amount Including VAT";
+            END ELSE BEGIN
+              DocCommissionLine_LT.Amount := PurchaseLine_LT.Amount;
+              DocCommissionLine_LT."Amount Including VAT" := PurchaseLine_LT."Amount Including VAT";
+            END;
+
+            DocCommissionLine_LT."Discount %" := PurchaseLine_LT."Line Discount %";
+            IF (1 - DocCommissionLine_LT."Discount %" / 100) <> 0 THEN BEGIN  // BEDAV USC 05.05.14 Division durch 0 abfangen
+              DocCommissionLine_LT."Discount Amount" := (DocCommissionLine_LT.Amount / (1 - DocCommissionLine_LT."Discount %" / 100)) * (DocCommissionLine_LT."Discount %" / 100);
+              DocCommissionLine_LT."Discount Amount Including VAT" := (DocCommissionLine_LT."Amount Including VAT" / (1 - DocCommissionLine_LT."Discount %" / 100)) * (DocCommissionLine_LT."Discount %" / 100);
+            // BEDAV USC 05.05.14...
+            END ELSE BEGIN
+              DocCommissionLine_LT."Discount Amount" := DocCommissionLine_LT.Amount;;
+              DocCommissionLine_LT."Discount Amount Including VAT" := DocCommissionLine_LT."Amount Including VAT";
+            END;
+            // ...BEDAV USC 05.05.14
+
+            DocCommissionLine_LT."Currency Code" := PurchaseLine_LT."Currency Code";
+            DocCommissionLine_LT."Posting Date" := PurchaseHeader."Posting Date";
+
+            DocCommissionLine_LT."Calculated Commission %" := CalcCommissionFromDocComLine(DocCommissionLine_LT,DocAmt_L,DocAmtinclVAT_L,PurchaseLine_LT."Line Discount %");
+            DocCommissionLine_LT."Commission Amount" := (DocCommissionLine_LT."Base Amount" / 100) * DocCommissionLine_LT."Calculated Commission %";
+            DocCommissionLine_LT.Status := DocCommissionLine_LT.Status::Released;
+            DocCommissionLine_LT.MODIFY;
+
+          UNTIL DocCommissionLine_LT.NEXT = 0;
+        END;
+      UNTIL PurchaseLine_LT.NEXT = 0;
+    END;
+
+    PROCEDURE UpdatePurchaseCommissionLines@5079209(ChangedFieldName@5079204 : Text[100];PurchaseLine_PT@5079200 : Record 39);
+    VAR
+      DocumentCommissionLine_LT@5079201 : Record 5079336;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Purchase);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",PurchaseLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",PurchaseLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",PurchaseLine_PT."Line No.");
+      IF DocumentCommissionLine_LT.FINDSET THEN BEGIN
+        CASE ChangedFieldName OF
+          PurchaseLine_PT.FIELDCAPTION("Commission Code") :
+            REPEAT
+              DocumentCommissionLine_LT.VALIDATE("Commission Code",PurchaseLine_PT."Commission Code");
+              DocumentCommissionLine_LT.MODIFY;
+            UNTIL DocumentCommissionLine_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE DeletePurchaseDocCommissionLines@67408(PurchaseLine_PT@5079200 : Record 39);
+    VAR
+      DocumentCommissionLine_LT@1119402001 : Record 5079336;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Purchase);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",PurchaseLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",PurchaseLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",PurchaseLine_PT."Line No.");
+      IF NOT DocumentCommissionLine_LT.ISEMPTY THEN
+        DocumentCommissionLine_LT.DELETEALL;
+    END;
+
+    PROCEDURE ArchivePurchCommissionLines@5079218(PurchHeader_PT@5079203 : Record 38;PurchLine_PT@5079200 : Record 39;PurchHeaderArchive_PT@5079204 : Record 5109);
+    VAR
+      DocumentCommissionLine_LT@5079201 : Record 5079336;
+      DocCommissionLineArchiv_LT@5079202 : Record 5079337;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Purchase);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",PurchLine_PT."Line No.");
+      IF DocumentCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          DocCommissionLineArchiv_LT.INIT;
+          DocCommissionLineArchiv_LT.TRANSFERFIELDS(DocumentCommissionLine_LT);
+          DocCommissionLineArchiv_LT."Version No." := PurchHeaderArchive_PT."Version No.";
+          DocCommissionLineArchiv_LT."Doc. No. Occurrence" := PurchHeader_PT."Doc. No. Occurrence";
+          DocCommissionLineArchiv_LT.INSERT;
+        UNTIL DocumentCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE ResetPurchCommissionLines@5079214(VAR PurchaseHeader@5079200 : Record 38);
+    VAR
+      PurchaseLine_LT@5079201 : Record 39;
+      DocCommissionLine_LT@5079202 : Record 5079336;
+    BEGIN
+      DocCommissionLine_LT.RESET;
+      DocCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");    // beterna MTH 08.03.18
+      DocCommissionLine_LT.SETRANGE(Type,DocCommissionLine_LT.Type::Purchase);
+      DocCommissionLine_LT.SETRANGE("Document Type",PurchaseHeader."Document Type");
+      DocCommissionLine_LT.SETRANGE("Document No.",PurchaseHeader."No.");
+      IF NOT DocCommissionLine_LT.ISEMPTY THEN BEGIN
+          PurchaseLine_LT.RESET;
+          PurchaseLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+          PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader."Document Type");
+          PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader."No.");
+          PurchaseLine_LT.FINDSET(FALSE,FALSE);
+          REPEAT
+            DocCommissionLine_LT.SETRANGE("Document Line No.",PurchaseLine_LT."Line No.");
+            IF DocCommissionLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+              REPEAT
+                DocCommissionLine_LT.Amount := 0;
+                DocCommissionLine_LT."Amount Including VAT" := 0;
+                DocCommissionLine_LT."Discount Amount" := 0;
+                DocCommissionLine_LT."Currency Code" := '';
+                DocCommissionLine_LT."Posting Date" := 0D;
+                DocCommissionLine_LT."Calculated Commission %" := 0;
+                DocCommissionLine_LT."Commission Amount" := 0;
+                DocCommissionLine_LT."Base Amount" := 0;
+                DocCommissionLine_LT.Status := DocCommissionLine_LT.Status::Open;
+                DocCommissionLine_LT.MODIFY;
+              UNTIL DocCommissionLine_LT.NEXT = 0;
+            END;
+          UNTIL PurchaseLine_LT.NEXT = 0;
+        END;
+    END;
+
+    PROCEDURE CopyPurchDocCommToDocComm@5079211(FromPurchaseLine_PT@5079202 : Record 39;ToPurchaseLine_PT@5079203 : Record 39);
+    VAR
+      DocCommissionLine_LT@5079201 : Record 5079336;
+      NEWDocCommissionLine_LT@5079200 : Record 5079336;
+    BEGIN
+      DeletePurchaseDocCommissionLines(ToPurchaseLine_PT);   // beterna MTH 08.03.18
+
+      DocCommissionLine_LT.RESET;
+      DocCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");    // beterna MTH 08.03.18
+      DocCommissionLine_LT.SETRANGE(Type,DocCommissionLine_LT.Type::Purchase);
+      DocCommissionLine_LT.SETRANGE("Document Type",FromPurchaseLine_PT."Document Type");
+      DocCommissionLine_LT.SETRANGE("Document No.",FromPurchaseLine_PT."Document No.");
+      DocCommissionLine_LT.SETRANGE("Document Line No.",FromPurchaseLine_PT."Line No.");
+      IF DocCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          NEWDocCommissionLine_LT.INIT;
+          NEWDocCommissionLine_LT.TRANSFERFIELDS(DocCommissionLine_LT);
+          NEWDocCommissionLine_LT."Document Type" := ToPurchaseLine_PT."Document Type";
+          NEWDocCommissionLine_LT."Document No." := ToPurchaseLine_PT."Document No.";
+          NEWDocCommissionLine_LT."Document Line No." := ToPurchaseLine_PT."Line No.";
+          NEWDocCommissionLine_LT.INSERT;
+        UNTIL DocCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CopyPurchPstdDocCommToDocComm@5079208(FromDocNo_P@5079201 : Code[20];FromLineNo_P@5079200 : Integer;ToPurchaseLine_PT@5079202 : Record 39);
+    VAR
+      PostedDocCommissionLine_LT@5079203 : Record 5079338;
+      NEWDocCommissionLine_LT@5079204 : Record 5079336;
+    BEGIN
+      DeletePurchaseDocCommissionLines(ToPurchaseLine_PT);   // beterna MTH 08.03.18
+
+      PostedDocCommissionLine_LT.RESET;
+      PostedDocCommissionLine_LT.SETCURRENTKEY("Posted Document No.","Posted Document Line No.","Agent No.",Type);    // beterna MTH 08.03.18
+      PostedDocCommissionLine_LT.SETRANGE(Type,PostedDocCommissionLine_LT.Type::Purchase);
+      PostedDocCommissionLine_LT.SETRANGE("Posted Document No.",FromDocNo_P);
+      PostedDocCommissionLine_LT.SETRANGE("Posted Document Line No.",FromLineNo_P);
+      IF PostedDocCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          NEWDocCommissionLine_LT.INIT;
+          NEWDocCommissionLine_LT.TRANSFERFIELDS(PostedDocCommissionLine_LT);
+          NEWDocCommissionLine_LT."Document Type" := ToPurchaseLine_PT."Document Type";
+          NEWDocCommissionLine_LT."Document No." := ToPurchaseLine_PT."Document No.";
+          NEWDocCommissionLine_LT."Document Line No." := ToPurchaseLine_PT."Line No.";
+          NEWDocCommissionLine_LT.INSERT;
+        UNTIL PostedDocCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Posten#####"@5079225();
+    BEGIN
+    END;
+
+    PROCEDURE CreateCommissionEntrySalesInv@1119402007(SalesInvLine_PT@5079203 : Record 113;SalesInvHeader_PT@5079204 : Record 112;SalesLine_PT@5079205 : Record 37);
+    VAR
+      CurrencyExchangeRate_LT@5079200 : Record 330;
+      CommissionEntry_LT@1119402002 : Record 5079324;
+      DocumentCommissionLine_LT@1119402003 : Record 5079336;
+      SalesHeader_LT@1119402004 : Record 36;
+      Agent_LT@5079202 : Record 5079239;
+      SalesLine_LT@1119402006 : Record 37;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Sale);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",SalesLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",SalesLine_PT."Line No.");
+      IF DocumentCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+
+          CommissionEntry_LT.INIT;
+          CommissionEntry_LT."Entry No." := 0;
+          CommissionEntry_LT."Document Type" := CommissionEntry_LT."Document Type"::"Sales Invoice";
+          CommissionEntry_LT."Document No." := SalesInvLine_PT."Document No.";
+          CommissionEntry_LT."Document Line No." := SalesInvLine_PT."Line No.";
+          CommissionEntry_LT."Sell-To Customer No." := SalesInvLine_PT."Sell-to Customer No.";
+          CommissionEntry_LT."Bill-to Customer No." := SalesInvLine_PT."Bill-to Customer No.";
+          CommissionEntry_LT."Agent No." := DocumentCommissionLine_LT."Agent No.";
+          CommissionEntry_LT."Currency Code (Document)" := SalesInvLine_PT."Currency Code";
+          CommissionEntry_LT."Currency Factor (Document)" := SalesInvHeader_PT."Currency Factor";   // beterna MTH 02.05.18
+          CommissionEntry_LT."Source Document No." := SalesInvLine_PT."Order No.";
+          CommissionEntry_LT."Source Order Date" := SalesInvLine_PT."Order Date";
+          CommissionEntry_LT."Shipment Date" := SalesInvLine_PT."Shipment Date";
+          CommissionEntry_LT."Posting Date" := SalesInvLine_PT."Posting Date";
+
+          CommissionEntry_LT.Amount := SalesInvLine_PT.Amount;
+          CommissionEntry_LT."Amount (LCY)" := SalesInvLine_PT.Amount/
+                                               CurrencyExchangeRate_LT.ExchangeRate(SalesInvLine_PT."Posting Date",
+                                                                                    SalesInvLine_PT."Currency Code");
+          CommissionEntry_LT."Amount Including VAT" := SalesInvLine_PT."Amount Including VAT";
+          CommissionEntry_LT."Amount Including VAT (LCY)" := SalesInvLine_PT."Amount Including VAT" /
+                                               CurrencyExchangeRate_LT.ExchangeRate(SalesInvLine_PT."Posting Date",
+                                                                                    SalesInvLine_PT."Currency Code");
+
+          CommissionEntry_LT."Discount %" := SalesInvLine_PT."Line Discount %";
+          IF SalesInvLine_PT."Line Discount %" <> 100 THEN BEGIN
+            CommissionEntry_LT."Discount Amount" := (SalesInvLine_PT.Amount / (1 - SalesInvLine_PT."Line Discount %" / 100))
+                                                    * (SalesInvLine_PT."Line Discount %" / 100);
+            CommissionEntry_LT."Discount Amount Including VAT" := (SalesInvLine_PT."Amount Including VAT" / (1 - SalesInvLine_PT."Line Discount %" / 100))
+                                                                  * (SalesInvLine_PT."Line Discount %" / 100);
+          END ELSE BEGIN
+            CommissionEntry_LT."Discount Amount" := SalesInvLine_PT."Line Discount Amount";
+            CommissionEntry_LT."Discount Amount Including VAT" := SalesInvLine_PT."Line Discount Amount";
+          END;
+
+          CommissionEntry_LT."Discount Amount (LCY)" := CommissionEntry_LT."Discount Amount"
+                                                        / CurrencyExchangeRate_LT.ExchangeRate(SalesInvLine_PT."Posting Date",SalesInvLine_PT."Currency Code");
+          CommissionEntry_LT."Disc. Amount Incl. VAT (LCY)" := CommissionEntry_LT."Discount Amount Including VAT"
+                                                               / CurrencyExchangeRate_LT.ExchangeRate(SalesInvLine_PT."Posting Date",SalesInvLine_PT."Currency Code");
+
+          CommissionEntry_LT.Quantity := SalesInvLine_PT.Quantity;
+
+          CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
+          CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
+          // beterna MTH 08.03.18...
+          CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
+          CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
+          CommissionEntry_LT."Original Commission Code" := DocumentCommissionLine_LT."Original Commission Code";
+          // ...beterna MTH 08.03.18
+          CommissionEntry_LT."Item No." := SalesInvLine_PT."No.";
+          CommissionEntry_LT."Variant Code" := SalesInvLine_PT."Variant Code";
+          CommissionEntry_LT."Size Run" := SalesInvLine_PT."Size Run";
+          CommissionEntry_LT.Size := SalesInvLine_PT.Size;
+          CommissionEntry_LT.Colour := SalesInvLine_PT.Colour;
+          CommissionEntry_LT."Order Season" := SalesInvLine_PT."Order Season";
+          CommissionEntry_LT.INSERT(TRUE);
+
+          TransferDocCommToPstdDocComm(DocumentCommissionLine_LT,SalesInvLine_PT."Document No.",SalesInvLine_PT."Line No.");
+
+        UNTIL DocumentCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateCommissionEntrySalesCrMemo@67403(SalesCrMemoLine_PT@5079203 : Record 115;SalesCrMemoHeader_PT@5079204 : Record 114;SalesLine_PT@5079206 : Record 37);
+    VAR
+      CurrencyExchangeRate_LT@5079200 : Record 330;
+      CommissionEntry_LT@1119402002 : Record 5079324;
+      DocumentCommissionLine_LT@1119402003 : Record 5079336;
+      SalesHeader_LT@1119402004 : Record 36;
+      Agent_LT@5079202 : Record 5079239;
+      SalesLine_LT@1119402006 : Record 37;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Sale);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",SalesLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",SalesLine_PT."Line No.");
+      IF DocumentCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          CommissionEntry_LT.INIT;
+          CommissionEntry_LT."Entry No." := 0;
+          CommissionEntry_LT."Document Type" := CommissionEntry_LT."Document Type"::"Sales Credit Memo";
+          CommissionEntry_LT."Document No." := SalesCrMemoLine_PT."Document No.";
+          CommissionEntry_LT."Document Line No." := SalesCrMemoLine_PT."Line No.";
+          CommissionEntry_LT."Sell-To Customer No." := SalesCrMemoLine_PT."Sell-to Customer No.";
+          CommissionEntry_LT."Bill-to Customer No." := SalesCrMemoLine_PT."Bill-to Customer No.";
+          CommissionEntry_LT."Agent No." := DocumentCommissionLine_LT."Agent No.";
+
+          CommissionEntry_LT."Source Document No." := SalesCrMemoLine_PT."Order No.";
+          CommissionEntry_LT."Source Order Date" := SalesCrMemoLine_PT."Order Date";
+          CommissionEntry_LT."Shipment Date" := SalesCrMemoLine_PT."Shipment Date";
+          CommissionEntry_LT."Posting Date" := SalesCrMemoLine_PT."Posting Date";
+
+          CommissionEntry_LT."Currency Code (Document)" := SalesCrMemoLine_PT."Currency Code";
+          CommissionEntry_LT."Currency Factor (Document)" := SalesCrMemoHeader_PT."Currency Factor";   // beterna MTH 02.05.18
+
+          CommissionEntry_LT.Amount := - SalesCrMemoLine_PT.Amount;
+          CommissionEntry_LT."Amount (LCY)" := - SalesCrMemoLine_PT.Amount /
+                                               CurrencyExchangeRate_LT.ExchangeRate(SalesCrMemoLine_PT."Posting Date",
+                                                                                    SalesCrMemoLine_PT."Currency Code");
+          CommissionEntry_LT."Amount Including VAT" := - SalesCrMemoLine_PT."Amount Including VAT";
+          CommissionEntry_LT."Amount Including VAT (LCY)" := - SalesCrMemoLine_PT."Amount Including VAT" /
+                                               CurrencyExchangeRate_LT.ExchangeRate(SalesCrMemoLine_PT."Posting Date",
+                                                                                    SalesCrMemoLine_PT."Currency Code");
+
+          CommissionEntry_LT."Discount %" := SalesCrMemoLine_PT."Line Discount %";
+
+          IF CommissionEntry_LT."Discount %" <> 100 THEN BEGIN
+            CommissionEntry_LT."Discount Amount" := - (SalesCrMemoLine_PT.Amount / (1 - SalesCrMemoLine_PT."Line Discount %" / 100))
+                                                    * (SalesCrMemoLine_PT."Line Discount %" / 100);
+            CommissionEntry_LT."Discount Amount Including VAT" := - (SalesCrMemoLine_PT."Amount Including VAT" / (1 - SalesCrMemoLine_PT."Line Discount %" / 100))
+                                                                  * (SalesCrMemoLine_PT."Line Discount %" / 100);
+          END ELSE BEGIN
+            CommissionEntry_LT."Discount Amount" := - SalesCrMemoLine_PT."Line Discount Amount";
+            CommissionEntry_LT."Discount Amount Including VAT" := - SalesCrMemoLine_PT."Line Discount Amount";
+          END;
+
+          CommissionEntry_LT."Discount Amount (LCY)" := CommissionEntry_LT."Discount Amount"
+                                                        / CurrencyExchangeRate_LT.ExchangeRate(SalesCrMemoLine_PT."Posting Date",SalesCrMemoLine_PT."Currency Code");
+          CommissionEntry_LT."Disc. Amount Incl. VAT (LCY)" := CommissionEntry_LT."Discount Amount Including VAT"
+                                                               / CurrencyExchangeRate_LT.ExchangeRate(SalesCrMemoLine_PT."Posting Date",SalesCrMemoLine_PT."Currency Code");
+
+          CommissionEntry_LT.Quantity := SalesCrMemoLine_PT.Quantity;
+
+          CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
+          CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
+          // beterna MTH 08.03.18...
+          CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
+          CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
+          CommissionEntry_LT."Original Commission Code" := DocumentCommissionLine_LT."Original Commission Code";
+          // ...beterna MTH 08.03.18
+          CommissionEntry_LT."Item No." := SalesCrMemoLine_PT."No.";
+          CommissionEntry_LT."Variant Code" := SalesCrMemoLine_PT."Variant Code";
+          CommissionEntry_LT."Size Run" := SalesCrMemoLine_PT."Size Run";
+          CommissionEntry_LT.Size := SalesCrMemoLine_PT.Size;
+          CommissionEntry_LT.Colour := SalesCrMemoLine_PT.Colour;
+          CommissionEntry_LT."Order Season" := SalesCrMemoLine_PT."Order Season";
+          CommissionEntry_LT.INSERT(TRUE);
+
+          TransferDocCommToPstdDocComm(DocumentCommissionLine_LT,SalesCrMemoLine_PT."Document No.",SalesCrMemoLine_PT."Line No.");
+
+        UNTIL DocumentCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateCommissionEntryPurchaseInv@67406(PurchInvLine_PT@5079203 : Record 123;PurchInvHeader_PT@5079204 : Record 122;PurchLine_PT@5079205 : Record 39);
+    VAR
+      CurrencyExchangeRate_LT@5079200 : Record 330;
+      CommissionEntry_LT@1119402002 : Record 5079324;
+      DocumentCommissionLine_LT@1119402003 : Record 5079336;
+      SalesHeader_LT@1119402004 : Record 36;
+      Agent_LT@5079202 : Record 5079239;
+      SalesLine_LT@1119402006 : Record 37;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Purchase);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",PurchLine_PT."Line No.");
+      IF DocumentCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+
+          CommissionEntry_LT.INIT;
+          CommissionEntry_LT."Entry No." := 0;
+          CommissionEntry_LT."Document Type" := CommissionEntry_LT."Document Type"::"Purchase Invoice";
+          CommissionEntry_LT."Document No." := PurchInvLine_PT."Document No.";
+          CommissionEntry_LT."Document Line No." := PurchInvLine_PT."Line No.";
+          //CommissionEntry_LT."Sell-To Customer No." := PurchInvLine_PT."Sell-to Customer No.";
+          //CommissionEntry_LT."Bill-to Customer No." := PurchInvLine_PT."Bill-to Customer No.";
+          CommissionEntry_LT."Agent No." := DocumentCommissionLine_LT."Agent No.";
+          CommissionEntry_LT."Currency Code (Document)" := PurchInvHeader_PT."Currency Code";
+          CommissionEntry_LT."Currency Factor (Document)" := PurchInvHeader_PT."Currency Factor";   // beterna MTH 02.05.18
+
+          CommissionEntry_LT."Source Document No." := PurchInvLine_PT."Order No.";
+          CommissionEntry_LT."Source Order Date" := PurchInvHeader_PT."Order Date";
+          CommissionEntry_LT."Shipment Date" := PurchInvLine_PT."Expected Receipt Date";
+          CommissionEntry_LT."Posting Date" := PurchInvLine_PT."Posting Date";
+
+          CommissionEntry_LT.Amount := PurchInvLine_PT.Amount;
+          CommissionEntry_LT."Amount (LCY)" := PurchInvLine_PT.Amount /
+                                               CurrencyExchangeRate_LT.ExchangeRate(PurchInvLine_PT."Posting Date",
+                                                                                    PurchInvHeader_PT."Currency Code");
+          CommissionEntry_LT."Amount Including VAT" := PurchInvLine_PT."Amount Including VAT";
+          CommissionEntry_LT."Amount Including VAT (LCY)" := PurchInvLine_PT."Amount Including VAT" /
+                                               CurrencyExchangeRate_LT.ExchangeRate(PurchInvLine_PT."Posting Date",
+                                                                                    PurchInvHeader_PT."Currency Code");
+          CommissionEntry_LT."Discount %" := PurchInvLine_PT."Line Discount %";
+          IF CommissionEntry_LT."Discount %" <> 100 THEN BEGIN
+            CommissionEntry_LT."Discount Amount" := (PurchInvLine_PT.Amount / (1 - PurchInvLine_PT."Line Discount %" / 100))
+                                                    * (PurchInvLine_PT."Line Discount %" / 100);
+            CommissionEntry_LT."Discount Amount Including VAT" := (PurchInvLine_PT."Amount Including VAT" / (1 - PurchInvLine_PT."Line Discount %" / 100))
+                                                                  * (PurchInvLine_PT."Line Discount %" / 100);
+          END ELSE BEGIN
+            CommissionEntry_LT."Discount Amount" := PurchInvLine_PT."Line Discount Amount";
+            CommissionEntry_LT."Discount Amount Including VAT" := PurchInvLine_PT."Line Discount Amount";
+          END;
+          CommissionEntry_LT."Discount Amount (LCY)" := CommissionEntry_LT."Discount Amount"
+                                                        / CurrencyExchangeRate_LT.ExchangeRate(PurchInvLine_PT."Posting Date",PurchInvHeader_PT."Currency Code");
+          CommissionEntry_LT."Disc. Amount Incl. VAT (LCY)" := CommissionEntry_LT."Discount Amount Including VAT"
+                                                               / CurrencyExchangeRate_LT.ExchangeRate(PurchInvLine_PT."Posting Date",
+                                                                                    PurchInvHeader_PT."Currency Code");
+
+          CommissionEntry_LT.Quantity := PurchInvLine_PT.Quantity;
+
+          CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
+          CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
+          // beterna MTH 08.03.18...
+          CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
+          CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
+          CommissionEntry_LT."Original Commission Code" := DocumentCommissionLine_LT."Original Commission Code";
+          // ...beterna MTH 08.03.18
+          CommissionEntry_LT."Item No." := PurchInvLine_PT."No.";
+          CommissionEntry_LT."Variant Code" := PurchInvLine_PT."Variant Code";
+          CommissionEntry_LT."Size Run" := PurchInvLine_PT."Size Run";
+          CommissionEntry_LT.Size := PurchInvLine_PT.Size;
+          CommissionEntry_LT.Colour := PurchInvLine_PT.Colour;
+          CommissionEntry_LT."Order Season" := PurchInvLine_PT."Order Season";
+          CommissionEntry_LT.INSERT(TRUE);
+
+          TransferDocCommToPstdDocComm(DocumentCommissionLine_LT,PurchInvLine_PT."Document No.",PurchInvLine_PT."Line No.");
+
+        UNTIL DocumentCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreateCommissionEntryPurchaseCrMemo@67405(PurchCrMemoLine_PT@5079203 : Record 125;PurchCrMemoHdr_PT@5079204 : Record 124;PurchLine_PT@5079205 : Record 39);
+    VAR
+      CurrencyExchangeRate_LT@5079200 : Record 330;
+      CommissionEntry_LT@1119402002 : Record 5079324;
+      DocumentCommissionLine_LT@1119402003 : Record 5079336;
+      SalesHeader_LT@1119402004 : Record 36;
+      Agent_LT@5079202 : Record 5079239;
+      SalesLine_LT@1119402006 : Record 37;
+    BEGIN
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETCURRENTKEY("Document No.","Document Line No.","Agent No.",Type,"Document Type");   // beterna MTH 08.03.18
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Purchase);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",PurchLine_PT."Line No.");
+      IF DocumentCommissionLine_LT.FINDSET THEN BEGIN
+        REPEAT
+
+          CommissionEntry_LT.INIT;
+          CommissionEntry_LT."Entry No." := 0;
+          CommissionEntry_LT."Document Type" := CommissionEntry_LT."Document Type"::"Sales Credit Memo";
+          CommissionEntry_LT."Document No." := PurchCrMemoLine_PT."Document No.";
+          CommissionEntry_LT."Document Line No." := PurchCrMemoLine_PT."Line No.";
+          //CommissionEntry_LT."Sell-To Customer No." := PurchCrMemoLine_PT."Sell-to Customer No.";
+          //CommissionEntry_LT."Bill-to Customer No." := PurchCrMemoLine_PT."Bill-to Customer No.";
+          CommissionEntry_LT."Agent No." := DocumentCommissionLine_LT."Agent No.";
+
+          CommissionEntry_LT."Source Document No." := PurchCrMemoLine_PT."Order No.";
+          //CommissionEntry_LT."Source Order Date" := PurchCrMemoHdr_PT."Order Date";
+          CommissionEntry_LT."Shipment Date" := PurchCrMemoLine_PT."Expected Receipt Date";
+          CommissionEntry_LT."Posting Date" := PurchCrMemoLine_PT."Posting Date";
+
+          CommissionEntry_LT."Currency Code (Document)" := PurchCrMemoHdr_PT."Currency Code";
+          CommissionEntry_LT."Currency Factor (Document)" := PurchCrMemoHdr_PT."Currency Factor";   // beterna MTH 02.05.18
+
+          CommissionEntry_LT.Amount := - PurchCrMemoLine_PT.Amount;
+          CommissionEntry_LT."Amount (LCY)" := - PurchCrMemoLine_PT.Amount /
+                                               CurrencyExchangeRate_LT.ExchangeRate(PurchCrMemoLine_PT."Posting Date",
+                                                                                    PurchCrMemoHdr_PT."Currency Code");
+          CommissionEntry_LT."Amount Including VAT" := - PurchCrMemoLine_PT."Amount Including VAT";
+          CommissionEntry_LT."Amount Including VAT (LCY)" := - PurchCrMemoLine_PT."Amount Including VAT" /
+                                               CurrencyExchangeRate_LT.ExchangeRate(PurchCrMemoLine_PT."Posting Date",
+                                                                                    PurchCrMemoHdr_PT."Currency Code");
+          CommissionEntry_LT."Discount %" := PurchCrMemoLine_PT."Line Discount %";
+          IF CommissionEntry_LT."Discount %" <> 100 THEN BEGIN
+            CommissionEntry_LT."Discount Amount" := - (PurchCrMemoLine_PT.Amount / (1 - PurchCrMemoLine_PT."Line Discount %" / 100))
+                                                    * (PurchCrMemoLine_PT."Line Discount %" / 100);
+            CommissionEntry_LT."Discount Amount Including VAT" := - (PurchCrMemoLine_PT."Amount Including VAT" / (1 - PurchCrMemoLine_PT."Line Discount %" / 100))
+                                                                  * (PurchCrMemoLine_PT."Line Discount %" / 100);
+          END ELSE BEGIN
+            CommissionEntry_LT."Discount Amount" := - PurchCrMemoLine_PT."Line Discount Amount";
+            CommissionEntry_LT."Discount Amount Including VAT" := - PurchCrMemoLine_PT."Line Discount Amount";
+          END;
+
+          CommissionEntry_LT."Discount Amount (LCY)" := CommissionEntry_LT."Discount Amount"
+                                                        / CurrencyExchangeRate_LT.ExchangeRate(PurchCrMemoLine_PT."Posting Date",PurchCrMemoHdr_PT."Currency Code");
+          CommissionEntry_LT."Disc. Amount Incl. VAT (LCY)" := CommissionEntry_LT."Discount Amount Including VAT"
+                                                               / CurrencyExchangeRate_LT.ExchangeRate(PurchCrMemoLine_PT."Posting Date",PurchCrMemoHdr_PT."Currency Code");
+
+          CommissionEntry_LT.Quantity := PurchCrMemoLine_PT.Quantity;
+
+          CommissionEntry_LT."Commission %" := DocumentCommissionLine_LT."Commission %";
+          CommissionEntry_LT."Commission Code" := DocumentCommissionLine_LT."Commission Code";
+          // beterna MTH 08.03.18...
+          CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
+          CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
+          CommissionEntry_LT."Original Commission Code" := DocumentCommissionLine_LT."Original Commission Code";
+          // ...beterna MTH 08.03.18
+          CommissionEntry_LT."Item No." := PurchCrMemoLine_PT."No.";
+          CommissionEntry_LT."Variant Code" := PurchCrMemoLine_PT."Variant Code";
+          CommissionEntry_LT."Size Run" := PurchCrMemoLine_PT."Size Run";
+          CommissionEntry_LT.Size := PurchCrMemoLine_PT.Size;
+          CommissionEntry_LT.Colour := PurchCrMemoLine_PT.Colour;
+          CommissionEntry_LT."Order Season" := PurchCrMemoLine_PT."Order Season";
+          CommissionEntry_LT.INSERT(TRUE);
+
+          TransferDocCommToPstdDocComm(DocumentCommissionLine_LT,PurchCrMemoLine_PT."Document No.",PurchCrMemoLine_PT."Line No.");
+
+        UNTIL DocumentCommissionLine_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Abrechnung#####"@5079219();
+    BEGIN
+    END;
+
+    PROCEDURE CreateSalesCrMemoFromComDoc@5079200(VAR CommCalculationHeader_PT@5079217 : Record 5079327);
+    VAR
+      CommissionLine_LT@5079211 : Record 5079328;
+      SalesHeader_LT@5079210 : Record 36;
+      SalesLine_LT@5079209 : Record 37;
+      Agent_LT@5079208 : Record 5079239;
+      ReleaseSalesDoc_LC@5079207 : Codeunit 414;
+      DialogManagement_LC@5079206 : Codeunit 5232540;
+      SalesCreditMemo_LP@5079205 : Page 44;
+      SalesAmount_L@5079204 : Decimal;
+      PurchAmount_L@5079203 : Decimal;
+      LineNo_L@5079202 : Integer;
+      Description_L@5079201 : Text[50];
+      NextNo_L@5079200 : Integer;
+      Text001_L@5079214 : TextConst 'DEU=Prov. von;ENU="Commission from "';
+      Text008_L@5079213 : TextConst 'DEU=Erstelle Rechnungszeilen ...;ENU=Create Purchase Lines ...';
+      CommissionSetup_LT@5079215 : Record 5079339;
+      NoSeriesMgt_LC@5079216 : Codeunit 396;
+    BEGIN
+      CheckCommissionHeader(CommCalculationHeader_PT);
+
+      CommissionSetup_LT.GET;
+      CommissionSetup_LT.TESTFIELD("Account Document Nos.");
+
+      Agent_LT.GET(CommCalculationHeader_PT."Agent No.");
+      Agent_LT.TESTFIELD("Accounting Type",Agent_LT."Accounting Type"::"Sales Credit Memo");
+
+      CommissionLine_LT.RESET;
+      CommissionLine_LT.SETCURRENTKEY("Document No.",Indentation);
+      CommissionLine_LT.SETRANGE("Document No.",CommCalculationHeader_PT."No.");
+      CommissionLine_LT.SETRANGE(Indentation,0);
+      CommissionLine_LT.FINDSET(TRUE,FALSE);
+
+      CLEAR(DialogManagement_LC);
+      DialogManagement_LC.OpenDialog(CommissionLine_LT.COUNT,Text008_L);
+
+      SalesHeader_LT.INIT;
+      SalesHeader_LT."No." := '';
+      NoSeriesMgt_LC.InitSeries(CommissionSetup_LT."Account Document Nos.",'',WORKDATE,SalesHeader_LT."No.",SalesHeader_LT."No. Series");
+      SalesHeader_LT.VALIDATE("Document Type",SalesHeader_LT."Document Type"::"Credit Memo");
+      SalesHeader_LT.INSERT(TRUE);
+
+      SalesHeader_LT."Posting No. Series" := CommissionSetup_LT."Account Document Nos.";
+
+      SalesHeader_LT.VALIDATE("Posting Date",WORKDATE);
+      SalesHeader_LT.VALIDATE("Sell-to Customer No.",Agent_LT."Assigned No.");
+      SalesHeader_LT.VALIDATE("Shipment Date",WORKDATE);
+      SalesHeader_LT.VALIDATE("Currency Code",CommCalculationHeader_PT."Currency Code (Agent)");
+      SalesHeader_LT."Created from Commission" := TRUE;
+      SalesHeader_LT.MODIFY;
+
+      NextNo_L := 10000;
+
+      REPEAT
+        SalesLine_LT.INIT;
+        SalesLine_LT.VALIDATE("Document Type",SalesHeader_LT."Document Type");
+        SalesLine_LT.VALIDATE("Document No.",SalesHeader_LT."No.");
+        SalesLine_LT."Line No." := NextNo_L;
+        SalesLine_LT.INSERT(TRUE);
+
+        SalesLine_LT.VALIDATE(Type,SalesLine_LT.Type::"G/L Account");
+        SalesLine_LT.VALIDATE("No.",Agent_LT."G/L Account Commission");
+        SalesLine_LT.VALIDATE(Quantity,1);
+        SalesLine_LT.VALIDATE("Unit Price",CommissionLine_LT."Commission (Agent)");
+        SalesLine_LT.Description := FORMAT(Text001_L + ' - ' + CommissionLine_LT."Bill-to Customer No." + ' - ' + CommissionLine_LT."Source Document No.");
+        SalesLine_LT.MODIFY;
+
+        CommissionLine_LT."Applies to Document Type" := CommissionLine_LT."Applies to Document Type"::"Sales Credit Memo";
+        CommissionLine_LT."Applies to Document No." := SalesHeader_LT."No.";
+        CommissionLine_LT."Applies to Document Line No." := NextNo_L;
+        CommissionLine_LT.MODIFY;
+
+        NextNo_L := NextNo_L + 10000;
+
+        DialogManagement_LC.UpdateDialog(0);
+
+      UNTIL CommissionLine_LT.NEXT = 0;
+
+      CommCalculationHeader_PT."Applies to Document Type" := CommCalculationHeader_PT."Applies to Document Type"::"Sales Credit Memo";
+      CommCalculationHeader_PT."Applies to Document No." := SalesHeader_LT."No.";
+      CommCalculationHeader_PT.Status := CommCalculationHeader_PT.Status::"in Invoice/Credit Memo";
+      CommCalculationHeader_PT.MODIFY;
+
+      CLEAR(ReleaseSalesDoc_LC);
+      ReleaseSalesDoc_LC.PerformManualRelease(SalesHeader_LT);
+
+      DialogManagement_LC.CloseDialog;
+
+      CLEAR(SalesCreditMemo_LP);
+      SalesCreditMemo_LP.SETRECORD(SalesHeader_LT);
+      SalesCreditMemo_LP.RUN;
+    END;
+
+    PROCEDURE CreatePurchInvFromComDoc@1117300002(VAR CommCalculationHeader_PT@5079215 : Record 5079327);
+    VAR
+      Text001_L@1117300010 : TextConst 'DEU=Prov. von;ENU="Commission from "';
+      Text008_L@1117300017 : TextConst 'DEU=Erstelle Rechnungszeilen ...;ENU=Create Purchase Lines ...';
+      CommissionLine_LT@5079211 : Record 5079328;
+      PurchaseHeader_LT@5079210 : Record 38;
+      PurchaseLine_LT@5079209 : Record 39;
+      Agent_LT@5079208 : Record 5079239;
+      ReleasePurchDoc_LC@5079207 : Codeunit 415;
+      DialogManagement_LC@5079206 : Codeunit 5232540;
+      FashionPurchaseInvoice_LP@5079205 : Page 5079391;
+      SalesAmount_L@5079204 : Decimal;
+      PurchAmount_L@5079203 : Decimal;
+      LineNo_L@5079202 : Integer;
+      Description_L@5079201 : Text[50];
+      NextNo_L@5079200 : Integer;
+      CommissionSetup_LT@5079214 : Record 5079339;
+      NoSeriesMgt_LC@5079213 : Codeunit 396;
+    BEGIN
+      CheckCommissionHeader(CommCalculationHeader_PT);
+
+      Agent_LT.GET(CommCalculationHeader_PT."Agent No.");
+      Agent_LT.TESTFIELD("Accounting Type",Agent_LT."Accounting Type"::"Purchase Invoice");
+
+      CommissionSetup_LT.GET;
+      CommissionSetup_LT.TESTFIELD("Account Document Nos.");
+
+      CommissionLine_LT.RESET;
+      CommissionLine_LT.SETCURRENTKEY("Document No.",Indentation);
+      CommissionLine_LT.SETRANGE("Document No.",CommCalculationHeader_PT."No.");
+      CommissionLine_LT.SETRANGE(Indentation,0);
+      CommissionLine_LT.FINDSET(TRUE,FALSE);
+
+      CLEAR(DialogManagement_LC);
+      DialogManagement_LC.OpenDialog(CommissionLine_LT.COUNT,Text008_L);
+
+      PurchaseHeader_LT.INIT;
+      PurchaseHeader_LT."No." := '';
+      NoSeriesMgt_LC.InitSeries(CommissionSetup_LT."Account Document Nos.",'',WORKDATE,PurchaseHeader_LT."No.",PurchaseHeader_LT."No. Series");
+      PurchaseHeader_LT.VALIDATE("Document Type",PurchaseHeader_LT."Document Type"::Invoice);
+      PurchaseHeader_LT.INSERT(TRUE);
+
+      PurchaseHeader_LT."Posting No. Series" := CommissionSetup_LT."Account Document Nos.";
+
+      PurchaseHeader_LT.VALIDATE("Posting Date",WORKDATE);
+      PurchaseHeader_LT.VALIDATE("Buy-from Vendor No.",Agent_LT."Assigned No.");
+      PurchaseHeader_LT.VALIDATE("Expected Receipt Date",WORKDATE);
+      PurchaseHeader_LT.VALIDATE("Currency Code",CommCalculationHeader_PT."Currency Code (Agent)");
+      PurchaseHeader_LT."Created from Commission" := TRUE;
+      PurchaseHeader_LT.MODIFY;
+
+      NextNo_L := 10000;
+
+      REPEAT
+        PurchaseLine_LT.INIT;
+        PurchaseLine_LT.VALIDATE("Document Type",PurchaseHeader_LT."Document Type");
+        PurchaseLine_LT.VALIDATE("Document No.",PurchaseHeader_LT."No.");
+        PurchaseLine_LT."Line No." := NextNo_L;
+        PurchaseLine_LT.INSERT(TRUE);
+
+        PurchaseLine_LT.VALIDATE(Type,PurchaseLine_LT.Type::"G/L Account");
+        PurchaseLine_LT.VALIDATE("No.",Agent_LT."G/L Account Commission");
+        PurchaseLine_LT.VALIDATE(Quantity,1);
+        PurchaseLine_LT.VALIDATE("Direct Unit Cost",CommissionLine_LT."Commission (Agent)");
+        PurchaseLine_LT.Description := FORMAT(Text001_L + ' - ' + CommissionLine_LT."Bill-to Customer No." + ' - ' + CommissionLine_LT."Source Document No.");
+        PurchaseLine_LT.MODIFY;
+
+        CommissionLine_LT."Applies to Document Type" := CommissionLine_LT."Applies to Document Type"::"Purchase Invoice";
+        CommissionLine_LT."Applies to Document No." := PurchaseHeader_LT."No.";
+        CommissionLine_LT."Applies to Document Line No." := NextNo_L;
+        CommissionLine_LT.MODIFY;
+
+        NextNo_L := NextNo_L + 10000;
+
+        DialogManagement_LC.UpdateDialog(0);
+
+      UNTIL CommissionLine_LT.NEXT = 0;
+
+      CommCalculationHeader_PT."Applies to Document Type" := CommCalculationHeader_PT."Applies to Document Type"::"Purchase Invoice";
+      CommCalculationHeader_PT."Applies to Document No." := PurchaseHeader_LT."No.";
+      CommCalculationHeader_PT.Status := CommCalculationHeader_PT.Status::"in Invoice/Credit Memo";
+      CommCalculationHeader_PT.MODIFY;
+
+      CLEAR(ReleasePurchDoc_LC);
+      ReleasePurchDoc_LC.PerformManualRelease(PurchaseHeader_LT);
+
+      DialogManagement_LC.CloseDialog;
+
+      CLEAR(FashionPurchaseInvoice_LP);
+      FashionPurchaseInvoice_LP.SETRECORD(PurchaseHeader_LT);
+      FashionPurchaseInvoice_LP.RUN;
+    END;
+
+    PROCEDURE CheckCommissionHeader@5079204(CommissionHeader_PT@5079201 : Record 5079327);
+    VAR
+      CommissionLine_LT@5079205 : Record 5079328;
+      Agent_LT@5079202 : Record 5079239;
+      Text002_L@5079208 : TextConst 'DEU=Möchten Sie eine Verkaufsgutschrift aus dem Provisionsbeleg erzeugen?;ENU=Would you like to creat a sale credit memo from commission document?';
+      Text003_L@5079204 : TextConst 'DEU=Möchten Sie eine Einkaufsrechnung aus dem Provisionsbeleg erzeugen?;ENU=Would you like to creat a purchase invoice from commission document?';
+      Text004_L@5079203 : TextConst 'DEU=Abrechnungsbeleg (%1 %2) bereits erzeugt bzw. gebucht!;ENU=Account Document (%1 %2) created, yet!';
+      Text006_L@5079207 : TextConst 'DEU=Betrag muss größer Null sein!;ENU=Amount for invoice has to be more than zero!';
+      Text007_L@5079206 : TextConst 'DEU=Keine Provisionszeilen erfasst!;ENU=There are no commission lines captured!';
+    BEGIN
+      Agent_LT.GET(CommissionHeader_PT."Agent No.");
+      Agent_LT.TESTFIELD("Assigned No.");
+      Agent_LT.TESTFIELD("G/L Account Commission");
+      Agent_LT.TESTFIELD("No Commission",FALSE);  // beterna MTH 08.03.18
+
+      CommissionHeader_PT.TESTFIELD("Agent No.");
+      CommissionHeader_PT.TESTFIELD("Personal Accounting",FALSE);
+      // beterna MTH 08.03.18...
+      IF CommissionHeader_PT."Only Paid Documents" THEN
+        CommissionHeader_PT.TESTFIELD("Payment Status",CommissionHeader_PT."Payment Status"::"full paid");
+      // ...beterna MTH 08.03.18
+
+      CASE CommissionHeader_PT.Status OF
+        CommissionHeader_PT.Status::open:
+          CommissionHeader_PT.TESTFIELD(Status,CommissionHeader_PT.Status::closed);
+        CommissionHeader_PT.Status::closed:
+          BEGIN
+            CASE Agent_LT."Accounting Type" OF
+              Agent_LT."Accounting Type"::"Sales Credit Memo" :
+                IF NOT CONFIRM(Text002_L,FALSE) THEN
+                  ERROR('');
+              Agent_LT."Accounting Type"::"Purchase Invoice" :
+                IF NOT CONFIRM(Text003_L,FALSE) THEN
+                  ERROR('');
+              ELSE
+                ERROR('');
+            END;
+          END;
+        ELSE
+          ERROR(Text004_L,FORMAT(CommissionHeader_PT."Applies to Document Type"),CommissionHeader_PT."Applies to Document No.");
+      END;
+
+      CommissionLine_LT.RESET;
+      CommissionLine_LT.SETCURRENTKEY("Document No.",Indentation);
+      CommissionLine_LT.SETRANGE("Document No.",CommissionHeader_PT."No.");
+      CommissionLine_LT.SETRANGE(Indentation,0);
+
+      // Summe muss positiv sein
+      CommissionLine_LT.CALCSUMS("Commission (Agent)");
+      IF CommissionLine_LT."Commission (Agent)" <= 0 THEN
+        ERROR(Text006_L);
+
+      IF NOT CommissionLine_LT.FINDSET(TRUE,FALSE) THEN
+        ERROR(Text007_L);
+    END;
+
+    PROCEDURE TestPayments@1117300003(VAR CommissionHeader_PT@5079200 : Record 5079327);
+    VAR
+      CommissionLine_LT@1117300001 : Record 5079328;
+      CommissionLine2_LT@1117300007 : Record 5079328;
+      CustLedgerEntry_LT@1117300002 : Record 21;
+      Agent_LT@5079201 : Record 5079239;
+      FoundOpen_L@1117300004 : Boolean;
+      FoundOne_L@1117300006 : Boolean;
+      Text001_L@1117300008 : TextConst 'DEU=Keine neuen Zahlungeingänge gefunden.';
+    BEGIN
+      CommissionLine_LT.RESET;
+      CommissionLine_LT.SETCURRENTKEY("Document No.",Indentation);    // beterna MTH 08.03.18
+      CommissionLine_LT.SETRANGE("Document No.",CommissionHeader_PT."No.");
+      CommissionLine_LT.SETRANGE(Indentation,0);
+      CommissionLine_LT.SETRANGE(Paid,FALSE);
+      IF NOT CommissionLine_LT.FINDSET(TRUE,FALSE) THEN
+        EXIT;
+
+      REPEAT
+        CustLedgerEntry_LT.RESET;
+        CustLedgerEntry_LT.SETCURRENTKEY("Document No.","Document Type","Customer No.");
+        CustLedgerEntry_LT.SETRANGE("Document No.",CommissionLine_LT."Source Document No.");
+        CASE CommissionLine_LT."Source Document Type" OF
+          CommissionLine_LT."Source Document Type"::"Sales Invoice":
+            CustLedgerEntry_LT.SETRANGE("Document Type",CustLedgerEntry_LT."Document Type"::Invoice);
+          CommissionLine_LT."Source Document Type"::"Sales Credit Memo":
+            CustLedgerEntry_LT.SETRANGE("Document Type",CustLedgerEntry_LT."Document Type"::"Credit Memo");
+        END;
+        CustLedgerEntry_LT.SETRANGE("Customer No.",CommissionLine_LT."Bill-to Customer No.");
+        CustLedgerEntry_LT.SETRANGE(Open,FALSE);
+        IF CustLedgerEntry_LT.FINDFIRST THEN BEGIN
+          CommissionLine2_LT.GET(CommissionLine_LT."Document No.",CommissionLine_LT."Line No.");
+          CommissionLine2_LT.VALIDATE(Paid,TRUE);
+          CommissionLine2_LT."Paid on" := CustLedgerEntry_LT."Closed at Date";
+
+          Agent_LT.GET(CommissionLine_LT."Agent No.");
+          IF Agent_LT."Regard Cash Discount" THEN BEGIN
+            CommissionLine2_LT.VALIDATE("Base Amount (LCY)",CustLedgerEntry_LT."Closed by Amount (LCY)" - CustLedgerEntry_LT."Pmt. Disc. Given (LCY)");
+            CommissionLine2_LT.VALIDATE("Cash Discount Regarded",TRUE);
+          END;
+          CommissionLine2_LT.MODIFY;
+        END;
+      UNTIL CommissionLine_LT.NEXT = 0;
+
+      CommissionLine_LT.RESET;
+      CommissionLine_LT.SETCURRENTKEY("Document No.",Indentation);    // beterna MTH 08.03.18
+      CommissionLine_LT.SETRANGE("Document No.",CommissionHeader_PT."No.");
+      CommissionLine_LT.SETRANGE(Indentation,0);    // beterna MTH 08.03.18
+      CommissionLine_LT.SETRANGE(Paid,FALSE);
+      IF CommissionLine_LT.ISEMPTY THEN BEGIN
+        CommissionHeader_PT."Payment Status" := CommissionHeader_PT."Payment Status"::"full paid";
+      END ELSE BEGIN
+        CommissionLine_LT.SETRANGE(Paid,TRUE);
+        IF NOT CommissionLine_LT.ISEMPTY THEN BEGIN
+          CommissionHeader_PT."Payment Status" := CommissionHeader_PT."Payment Status"::"partially paid";
+        END ELSE BEGIN
+          CommissionHeader_PT."Payment Status" := CommissionHeader_PT."Payment Status"::" ";
+        END;
+      END;
+      CommissionHeader_PT.MODIFY;
+    END;
+
+    PROCEDURE DeleteUnpaidCommissionLines@67400(VAR CommissionCalculationHeader_PT@67400 : Record 5079327);
+    VAR
+      CommissionCalculationLine_LT@67401 : Record 5079328;
+    BEGIN
+      CommissionCalculationLine_LT.RESET;
+      CommissionCalculationLine_LT.SETRANGE("Document No.",CommissionCalculationHeader_PT."No.");
+      CommissionCalculationLine_LT.SETRANGE(Paid,FALSE);
+      IF NOT CommissionCalculationLine_LT.ISEMPTY THEN
+        CommissionCalculationLine_LT.DELETEALL(TRUE);
+
+      CommissionCalculationLine_LT.RESET;
+      CommissionCalculationLine_LT.SETRANGE("Document No.",CommissionCalculationHeader_PT."No.");
+      IF NOT CommissionCalculationLine_LT.ISEMPTY THEN BEGIN
+        CommissionCalculationHeader_PT."Payment Status" := CommissionCalculationHeader_PT."Payment Status"::"full paid";
+      END ELSE BEGIN
+        CommissionCalculationHeader_PT."Payment Status" := CommissionCalculationHeader_PT."Payment Status"::" ";
+      END;
+      CommissionCalculationHeader_PT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE "## Misc"@5079217();
+    BEGIN
+    END;
+
+    PROCEDURE SaveSalesLineCommissionLinesInBuffer@5079223(OldSalesLine_PT@5079200 : Record 37);
+    VAR
+      DocCommissionLineBuffer_LC@5079202 : Codeunit 5407641;
+      DocumentCommissionLine_LT@5079201 : Record 5079336;
+    BEGIN
+      // beterna SKe 05.09.2019
+      // copy commission lines to single instance codeunit with global buffer
+      CLEAR(DocCommissionLineBuffer_LC);
+      DocCommissionLineBuffer_LC.ClearBuffer;
+
+      DocumentCommissionLine_LT.RESET;
+      DocumentCommissionLine_LT.SETRANGE(Type,DocumentCommissionLine_LT.Type::Sale);
+      DocumentCommissionLine_LT.SETRANGE("Document Type",OldSalesLine_PT."Document Type");
+      DocumentCommissionLine_LT.SETRANGE("Document No.",OldSalesLine_PT."Document No.");
+      DocumentCommissionLine_LT.SETRANGE("Document Line No.",OldSalesLine_PT."Line No.");
+      DocumentCommissionLine_LT.LOCKTABLE;
+      DocCommissionLineBuffer_LC.SetDocComLinesToBuffer(DocumentCommissionLine_LT);
+      DocumentCommissionLine_LT.DELETEALL;
+    END;
+
+    PROCEDURE RewriteSalesLineCommissionLinesFromBuffer@5079224(OldSalesLine_PT@5079200 : Record 37;NewSalesLine_PT@5079206 : Record 37);
+    VAR
+      DocCommissionLineBuffer_LC@5079202 : Codeunit 5407641;
+      CommissionMgt_LC@5079205 : Codeunit 5079326;
+      DocumentCommissionLine_LTT@5079201 : TEMPORARY Record 5079336;
+      DocumentCommissionLine_LT@5079203 : Record 5079336;
+      SalesLine_LT@5079204 : Record 37;
+    BEGIN
+      // beterna SKe 05.09.2019
+      // rewrite commission lines for sales line from single instance codeunit with global buffer
+      DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(DocumentCommissionLine_LTT);
+      DocumentCommissionLine_LTT.RESET;
+      IF DocumentCommissionLine_LTT.FINDSET THEN BEGIN
+        REPEAT
+          // delete existing lines
+          CommissionMgt_LC.DeleteSalesDocCommissionLines(OldSalesLine_PT);
+
+          // create new line
+          DocumentCommissionLine_LT := DocumentCommissionLine_LTT;
+          DocumentCommissionLine_LT."Document Line No." := NewSalesLine_PT."Line No.";
+          DocumentCommissionLine_LT.INSERT;
+        UNTIL DocumentCommissionLine_LTT.NEXT = 0;
+      END;
+
+      // clear buffer
+      DocCommissionLineBuffer_LC.ClearBuffer;
+    END;
+
+    BEGIN
+    {
+      Fashion PROV Provisionsabrechnung
+
+      BEDAV USC 05.05.14 Division durch 0 abfangen
+      BEDAV MTH 06.06.14 Fkt. CalcCommissionFromCommEntry
+      BEDAV USC 03.07.14 neue Funktionen ResetSalesCommissionLines, ResetPurchCommissionLines, ArchiveSalesCommissionLines, ArchivePurchCommissionLines
+      BEDAV SF 20.03.15 prov.geb. Rechnung
+      BEDAV SF 22.04.15 new fkt. CreateCommissionsPerAgent, Fehler bei Paid etc.
+      BEDAV SF 04.05.15 new fkt CreateManuallyDocumentCommissionLine
+      beterna MTH 08.03.18 div. Optimierungen
+      beterna MTH 02.05.18 - Runden der Beträge
+                           - Währungsfaktor vom Beleg
+      beterna MTH 24.10.18 Berechnung Basisbetrag, wenn keine Abweichende Belegwährung
+      beterna KWE 20.08.2019 - "ResetCommissionHeaderClosed" angepasst
+    }
+    END.
+  }
+}
+

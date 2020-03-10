@@ -1,0 +1,285 @@
+﻿OBJECT Table 5079400 Print Container Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Druckcontainer Einrichtung;
+               ENU=Print Container Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key;
+                                                              FRA=Clé primaire] }
+    { 14  ;   ;Sales Order Item No. Compr.;Boolean;CaptionML=[DEU=Auftrag Artikelnummer Kompr.;
+                                                              ENU=Sales Order Item No. Compr.] }
+    { 15  ;   ;Sales Order Colour Compr.;Boolean  ;CaptionML=[DEU=Auftrag Farbe Kompr.;
+                                                              ENU=Sales Order Colour Compr.] }
+    { 16  ;   ;Sales Order Size Run Compr.;Boolean;CaptionML=[DEU=Auftrag Größengang Kompr.;
+                                                              ENU=Sales Order Size Run Compr.] }
+    { 17  ;   ;Sales Order Date Compr.;Boolean    ;CaptionML=[DEU=Auftrag Datum Kompr.;
+                                                              ENU=Sales Order Date Compr.] }
+    { 18  ;   ;Sales Order Price Compr.;Boolean   ;CaptionML=[DEU=Auftrag Preis Kompr.;
+                                                              ENU=Sales Order Price Compr.] }
+    { 19  ;   ;Sales Order Line Disc.% Compr.;Boolean;
+                                                   CaptionML=[DEU=Auftrag Zeilenrabatt % Kompr.;
+                                                              ENU=Sales Order Line Disc.% Compr.] }
+    { 20  ;   ;Sales Order Location Compr.;Boolean;CaptionML=[DEU=Auftrag Lagerort Kompr.;
+                                                              ENU=Sales Order Location Compr.] }
+    { 21  ;   ;Sales Invoice Item No. Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Rechnung Artikelnummer Kompr.;
+                                                              ENU=Sales Invoice Item No. Compr.] }
+    { 22  ;   ;Sales Invoice Colour Compr.;Boolean;CaptionML=[DEU=VK Rechnung Farbe Kompr.;
+                                                              ENU=Sales Invoice Colour Compr.] }
+    { 23  ;   ;Sales Invoice Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Rechnung Größengang Kompr.;
+                                                              ENU=Sales Invoice Size Run Compr.] }
+    { 24  ;   ;Sales Invoice Price Compr.;Boolean ;CaptionML=[DEU=VK Rechnung Preis Kompr.;
+                                                              ENU=Sales Invoice Price Compr.] }
+    { 25  ;   ;Sales Invoice Orderno. Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Rechnung Auftragsnr. Kompr.;
+                                                              ENU=Sales Invoice Orderno. Compr.] }
+    { 26  ;   ;Sales Invoice Shipm.no. Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Rechnung Lieferungsnr. Kompr.;
+                                                              ENU=Sales Invoice Shipm.no. Compr.] }
+    { 27  ;   ;Sales Invoice LineDisc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Rechnung Zeilenrabatt % Kompr.;
+                                                              ENU=Sales Invoice LineDisc.%Compr.] }
+    { 28  ;   ;Sales Cr.Memo Item No. Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Gutschr. Artikelnummer Kompr.;
+                                                              ENU=Sales Cr.Memo Item No. Compr.] }
+    { 29  ;   ;Sales Cr.Memo Colour Compr.;Boolean;CaptionML=[DEU=VK Gutschr. Farbe Kompr.;
+                                                              ENU=Sales Cr.Memo Colour Compr.] }
+    { 30  ;   ;Sales Cr.Memo Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Gutschr. Größengang Kompr.;
+                                                              ENU=Sales Cr.Memo Size Run Compr.] }
+    { 31  ;   ;Sales Cr.Memo Price Compr.;Boolean ;CaptionML=[DEU=VK Gutschr. Preis Kompr.;
+                                                              ENU=Sales Cr.Memo Price Compr.] }
+    { 34  ;   ;Sales Cr.Memo LineDisc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Gutschr. Zeilenrabatt % Kompr.;
+                                                              ENU=Sales Cr.Memo LineDisc.%Compr.] }
+    { 35  ;   ;Sales Cr.Memo Return Reason;Boolean;CaptionML=[DEU=VK Gutschr. Rücksendungsgrund Kompr.;
+                                                              ENU=Sales Cr.Memo Return Reason] }
+    { 36  ;   ;Sales Cr.Memo Ret. Receipt No.;Boolean;
+                                                   CaptionML=[DEU=VK Gutschr. Rücksendungsnr.;
+                                                              ENU=Sales Cr.Memo Ret. Receipt No.] }
+    { 37  ;   ;Purch. Order Item No. Compr.;Boolean;
+                                                   CaptionML=[DEU=Bestellung Artikelnummer Kompr.;
+                                                              ENU=Purch. Order Item No. Compr.] }
+    { 38  ;   ;Purch. Order Colour Compr.;Boolean ;CaptionML=[DEU=Bestellung Farbe Kompr.;
+                                                              ENU=Purch. Order Colour Compr.] }
+    { 39  ;   ;Purch. Order Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=Bestellung Größengang Kompr.;
+                                                              ENU=Purch. Order Size Run Compr.] }
+    { 40  ;   ;Purch. Order Date Compr.;Boolean   ;CaptionML=[DEU=Bestellung Datum Kompr.;
+                                                              ENU=Purch. Order Date Compr.] }
+    { 41  ;   ;Purch. Order Price Compr.;Boolean  ;CaptionML=[DEU=Bestellung Preis Kompr.;
+                                                              ENU=Purch. Order Price Compr.] }
+    { 42  ;   ;Purch. Order Line Disc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=Bestellung Zeilenrabatt % Kompr.;
+                                                              ENU=Purch. Order Line Disc.%Compr.] }
+    { 43  ;   ;Purch. Order Location Compr.;Boolean;
+                                                   CaptionML=[DEU=Bestellung Lagerort Kompr.;
+                                                              ENU=Purch. Order Location Compr.] }
+    { 44  ;   ;Purch. Unit of Measure;Boolean     ;CaptionML=[DEU=Bestellung Einheitencode;
+                                                              ENU=Purch. Unit of Measure] }
+    { 45  ;   ;Sales Order Sug. Price Compr.;Boolean;
+                                                   CaptionML=[DEU=Auftrag Empf. VK Preis Kompr.;
+                                                              ENU=Sales Order Sug. Price Compr.] }
+    { 46  ;   ;Sales RetOrd Item No. Compr.;Boolean;
+                                                   CaptionML=[DEU=Ret.Anmeldg. Artikelnummer Kompr.;
+                                                              ENU=Sales RetOrd Item No. Compr.] }
+    { 47  ;   ;Sales RetOrd Colour Compr.;Boolean ;CaptionML=[DEU=Ret.Anmeldg. Farbe Kompr.;
+                                                              ENU=Sales RetOrd Colour Compr.] }
+    { 48  ;   ;Sales RetOrd Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=Ret.Anmeldg. Größengang Kompr.;
+                                                              ENU=Sales RetOrd Size Run Compr.] }
+    { 50  ;   ;Sales RetOrd Price Compr.;Boolean  ;CaptionML=[DEU=Ret.Anmeldg. Preis Kompr.;
+                                                              ENU=Sales RetOrd Price Compr.] }
+    { 51  ;   ;Sales RetOrd Line Disc.% Com;Boolean;
+                                                   CaptionML=[DEU=Ret.Anmeldg. Zeilenrabatt % Kompr.;
+                                                              ENU=Sales RetOrd Line Disc.% Com] }
+    { 52  ;   ;Sales RetOrd Location Compr.;Boolean;
+                                                   CaptionML=[DEU=Ret.Anmeldg. Lagerort Kompr.;
+                                                              ENU=Sales RetOrd Location Compr.] }
+    { 53  ;   ;Sales RetOrd Return Reason Com;Boolean;
+                                                   CaptionML=[DEU=Ret.Anmeldg. Rücksendungsgrund Kompr.;
+                                                              ENU=Sales RetOrd Return Reason Com] }
+    { 54  ;   ;PurchRetOrd Item No. Compr.;Boolean;CaptionML=[DEU=EK Reckl. Artikelnummer Kompr.;
+                                                              ENU=PurchRetOrd Item No. Compr.] }
+    { 55  ;   ;PurchRetOrd Colour Compr.;Boolean  ;CaptionML=[DEU=EK Reckl. Farbe Kompr.;
+                                                              ENU=PurchRetOrd Colour Compr.] }
+    { 56  ;   ;PurchRetOrd Size Run Compr.;Boolean;CaptionML=[DEU=EK Reckl. Größengang Kompr.;
+                                                              ENU=PurchRetOrd Size Run Compr.] }
+    { 58  ;   ;PurchRetOrd Price Compr.;Boolean   ;CaptionML=[DEU=EK Reckl. Preis Kompr.;
+                                                              ENU=PurchRetOrd Price Compr.] }
+    { 59  ;   ;PurchRetOrd Line Disc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Reckl. Zeilenrabatt % Kompr.;
+                                                              ENU=PurchRetOrd Line Disc.%Compr.] }
+    { 60  ;   ;PurchRetOrd Location Compr.;Boolean;CaptionML=[DEU=EK Reckl. Lagerort Kompr.;
+                                                              ENU=PurchRetOrd Location Compr.] }
+    { 61  ;   ;PurchRetOrd RetReason Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Reckl. RücksdgGrund Kompr.;
+                                                              ENU=PurchRetOrd RetReason Compr.] }
+    { 62  ;   ;Purch Invoice Item No. Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Rechnung Artikelnummer Kompr.;
+                                                              ENU=Purch Invoice Item No. Compr.] }
+    { 63  ;   ;Purch Invoice Colour Compr.;Boolean;CaptionML=[DEU=EK Rechnung Farbe Kompr.;
+                                                              ENU=Purch Invoice Colour Compr.] }
+    { 64  ;   ;Purch Invoice Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Rechnung Größengang Kompr.;
+                                                              ENU=Purch Invoice Size Run Compr.] }
+    { 65  ;   ;Purch Invoice Price Compr.;Boolean ;CaptionML=[DEU=EK Rechnung Preis Kompr.;
+                                                              ENU=Purch Invoice Price Compr.] }
+    { 66  ;   ;Purch Invoice Order Compr.;Boolean ;CaptionML=[DEU=EK Rechnung Bestellnr. Kompr.;
+                                                              ENU=Purch Invoice Order Compr.] }
+    { 67  ;   ;Purch Invoice LineDisc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Rechnung Zeilenrabatt % Kompr.;
+                                                              ENU=Purch Invoice LineDisc.%Compr.] }
+    { 68  ;   ;PurchCr.Memo Item No. Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Gutschr. Artikelnummer Kompr.;
+                                                              ENU=PurchCr.Memo Item No. Compr.] }
+    { 69  ;   ;PurchCr.Memo Colour Compr.;Boolean ;CaptionML=[DEU=EK Gutschr. Farbe Kompr.;
+                                                              ENU=PurchCr.Memo Colour Compr.] }
+    { 70  ;   ;PurchCr.Memo Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Gutschr. Größengang Kompr.;
+                                                              ENU=PurchCr.Memo Size Run Compr.] }
+    { 71  ;   ;PurchCr.Memo Price Compr.;Boolean  ;CaptionML=[DEU=EK Gutschr. Preis Kompr.;
+                                                              ENU=PurchCr.Memo Price Compr.] }
+    { 72  ;   ;PurchCr.Memo RetShipmNo Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Gutschr. Rückliefnr. Kompr.;
+                                                              ENU=PurchCr.Memo RetShipmNo Compr.] }
+    { 73  ;   ;PurchCr.Memo LineDisc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Gutschr.Zeilenrabatt % Kompr.;
+                                                              ENU=PurchCr.Memo LineDisc.%Compr.] }
+    { 74  ;   ;PurchCr.Memo RetReason Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Gutschr.Rücksdg.grund Kompr.;
+                                                              ENU=PurchCr.Memo RetReason Compr.] }
+    { 75  ;   ;Sales Shipm. Item No. Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Lief. Artikelnummer Kompr.;
+                                                              ENU=Sales Shipm. Item No. Compr.] }
+    { 76  ;   ;Sales Shipm. Colour Compr.;Boolean ;CaptionML=[DEU=VK Lief. Farbe Kompr.;
+                                                              ENU=Sales Shipm. Colour Compr.] }
+    { 77  ;   ;Sales Shipm. Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Lief. Größengang Kompr.;
+                                                              ENU=Sales Shipm. Size Run Compr.] }
+    { 78  ;   ;Sales Shipm. Date Compr.;Boolean   ;CaptionML=[DEU=VK Lief. Datum Kompr.;
+                                                              ENU=Sales Shipm. Date Compr.] }
+    { 79  ;   ;Sales Shipm. Location Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Lief. Lagerort Kompr.;
+                                                              ENU=Sales Shipm. Location Compr.] }
+    { 80  ;   ;Sales Shipm. Price Compr.;Boolean  ;CaptionML=[DEU=VK Lief. Preis Kompr.;
+                                                              ENU=Sales Shipm. Price Compr.] }
+    { 81  ;   ;Sales Shipm. LineDisc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=VK Lief. Zeilenrabatt % Kompr.;
+                                                              ENU=Sales Shipm. LineDisc.%Compr.] }
+    { 82  ;   ;PurchRetShip Item No. Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Rückl. Artikelnummer Kompr.;
+                                                              ENU=PurchRetShip Item No. Compr.] }
+    { 83  ;   ;PurchRetShip Colour Compr.;Boolean ;CaptionML=[DEU=EK Rückl. Farbe Kompr.;
+                                                              ENU=PurchRetShip Colour Compr.] }
+    { 84  ;   ;PurchRetShip Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Rückl. Größengang Kompr.;
+                                                              ENU=PurchRetShip Size Run Compr.] }
+    { 85  ;   ;PurchRetShip Price Compr.;Boolean  ;CaptionML=[DEU=EK Rückl. Preis Kompr.;
+                                                              ENU=PurchRetShip Price Compr.] }
+    { 86  ;   ;PurchRetShip Line Disc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Rückl. Zeilenrabatt % Kompr.;
+                                                              ENU=PurchRetShip Line Disc.%Compr.] }
+    { 87  ;   ;PurchRetShip Location Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Rückl. Lagerort Kompr.;
+                                                              ENU=PurchRetShip Location Compr.] }
+    { 88  ;   ;PurchRetShip RetReason Compr.;Boolean;
+                                                   CaptionML=[DEU=EK Rückl. RücksdgGrund Kompr.;
+                                                              ENU=PurchRetShip RetReason Compr.] }
+    { 89  ;   ;Deliv.Info Item No. Compr.;Boolean ;CaptionML=[DEU=Lieferinfo Artikelnummer Kompr.;
+                                                              ENU=Deliv.Info Item No. Compr.] }
+    { 90  ;   ;Deliv.Info Colour Compr.;Boolean   ;CaptionML=[DEU=Lieferinfo Farbe Kompr.;
+                                                              ENU=Deliv.Info Colour Compr.] }
+    { 91  ;   ;Deliv.Info Size Run Compr.;Boolean ;CaptionML=[DEU=Lieferinfo Größengang Kompr.;
+                                                              ENU=Deliv.Info Size Run Compr.] }
+    { 92  ;   ;Deliv.Info Price Compr.;Boolean    ;CaptionML=[DEU=Lieferinfo Preis Kompr.;
+                                                              ENU=Deliv.Info Price Compr.] }
+    { 93  ;   ;Deliv.Info Line Disc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=Lieferinfo Zeilenrabatt % Kompr.;
+                                                              ENU=Deliv.Info Line Disc.%Compr.] }
+    { 94  ;   ;Deliv.Info Location Compr.;Boolean ;CaptionML=[DEU=Lieferinfo Lagerort Kompr.;
+                                                              ENU=Deliv.Info Location Compr.] }
+    { 95  ;   ;Picking Doc. Item No. Compr.;Boolean;
+                                                   CaptionML=[DEU=Kom.Schein Artikelnummer Kompr.;
+                                                              ENU=Picking Doc. Item No. Compr.] }
+    { 96  ;   ;Picking Doc. Colour Compr.;Boolean ;CaptionML=[DEU=Kom.Schein Farbe Kompr.;
+                                                              ENU=Picking Doc. Colour Compr.] }
+    { 97  ;   ;Picking Doc. Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=Kom.Schein Größengang Kompr.;
+                                                              ENU=Picking Doc. Size Run Compr.] }
+    { 98  ;   ;Picking Doc. Location Compr.;Boolean;
+                                                   CaptionML=[DEU=Kom.Schein Lagerort Kompr.;
+                                                              ENU=Picking Doc. Location Compr.] }
+    { 99  ;   ;PostWhs. Item No. Compr.;Boolean   ;CaptionML=[DEU=Geb. WA Artikelnummer Kompr.;
+                                                              ENU=PostWhs. Item No. Compr.] }
+    { 100 ;   ;PostWhs. Info Colour Compr.;Boolean;CaptionML=[DEU=Geb. WA Farbe Kompr.;
+                                                              ENU=PostWhs. Info Colour Compr.] }
+    { 101 ;   ;PostWhs. Info Size Run Compr.;Boolean;
+                                                   CaptionML=[DEU=Geb. WA Größengang Kompr.;
+                                                              ENU=PostWhs. Info Size Run Compr.] }
+    { 102 ;   ;PostWhs. Info Price Compr.;Boolean ;CaptionML=[DEU=Geb. WA Preis Kompr.;
+                                                              ENU=PostWhs. Info Price Compr.] }
+    { 103 ;   ;PostWhs. Info LineDisc.%Compr.;Boolean;
+                                                   CaptionML=[DEU=Geb. WA Zeilenrabatt % Kompr.;
+                                                              ENU=PostWhs. Info LineDisc.%Compr.] }
+    { 104 ;   ;PostWhs. Info Location Compr.;Boolean;
+                                                   CaptionML=[DEU=Geb. WA Lagerort Kompr.;
+                                                              ENU=PostWhs. Info Location Compr.] }
+    { 105 ;   ;PostWhs. Source No. Compr.;Boolean ;CaptionML=[DEU=Geb. WA Herkunftsnr. Kompr.;
+                                                              ENU=PostWhs. Source No. Compr.] }
+    { 106 ;   ;Purch. Order Lot Compr.;Boolean    ;CaptionML=[DEU=Bestellung Lot Kompr.;
+                                                              ENU=Purch. Order Lot Compr.] }
+    { 107 ;   ;Sales Order Lot Compr.;Boolean     ;CaptionML=[DEU=Auftrag Lot Kompr.;
+                                                              ENU=Sales Order Lot Compr.] }
+    { 108 ;   ;Sales Invoice Lot Compr.;Boolean   ;CaptionML=[DEU=VK-Rechnung Lot Kompr.;
+                                                              ENU=Sales Invoice Lot Compr.] }
+    { 109 ;   ;Sales Cr. Memo Lot Compr.;Boolean  ;CaptionML=[DEU=VK-Gutschrift Lot Kompr.;
+                                                              ENU=Sales Credit Memo Lot Compr.] }
+    { 110 ;   ;Sales RetOrd Lot Compr.;Boolean    ;CaptionML=[DEU=Ret.Anmeldg. Lot Kompr.;
+                                                              ENU=Sales RetOrd Lot Compr.] }
+    { 111 ;   ;PurchRetOrd Lot Compr.;Boolean     ;CaptionML=[DEU=EK Reckl. Lot Kompr.;
+                                                              ENU=PurchRetOrd Lot Compr.] }
+    { 112 ;   ;Purch Invoice Lot Compr.;Boolean   ;CaptionML=[DEU=EK Rechnung Lot Kompr.;
+                                                              ENU=Purch Invoice Lot Compr.] }
+    { 113 ;   ;PurchCr.Memo Lot Compr.;Boolean    ;CaptionML=[DEU=EK Gutschr. Lot Kompr.;
+                                                              ENU=PurchCr.Memo Lot Compr.] }
+    { 114 ;   ;Sales Shipm. Lot Compr.;Boolean    ;CaptionML=[DEU=VK Lief. Lot Kompr.;
+                                                              ENU=Sales Shipm. Lot Compr.] }
+    { 115 ;   ;PurchRetShip Lot Compr.;Boolean    ;CaptionML=[DEU=EK Rückl. Lot Kompr.;
+                                                              ENU=PurchRetShip Lot Compr.] }
+    { 116 ;   ;Deliv.Info Lot Compr.;Boolean      ;CaptionML=[DEU=Lieferinfo Lot Kompr.;
+                                                              ENU=Deliv.Info Lot Compr.] }
+    { 117 ;   ;Picking Doc. Lot Compr.;Boolean    ;CaptionML=[DEU=Kom.Schein Lot Kompr.;
+                                                              ENU=Picking Doc. Lot Compr.] }
+    { 118 ;   ;PostWhs. Lot Compr. ;Boolean       ;CaptionML=[DEU=Geb. WA Lot Kompr.;
+                                                              ENU=PostWhs. Lot Compr.] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV NKD LOS 11.09.12 INS Field: 106
+    }
+    END.
+  }
+}
+

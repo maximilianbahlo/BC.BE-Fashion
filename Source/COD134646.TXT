@@ -1,0 +1,244 @@
+﻿OBJECT Codeunit 134646 O365 S. Ord. Type Lookup Test
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Sales] [Order] [Line Subtype] [UI] [UT]
+            IsInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryVariableStorage@1002 : Codeunit 131004;
+      LibraryUtility@1004 : Codeunit 131000;
+      LibrarySales@1005 : Codeunit 130509;
+      LibraryApplicationArea@1001 : Codeunit 131102;
+      Assert@1000 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1006 : Boolean;
+
+    [Test]
+    PROCEDURE SalesOrderTypeFieldVisibilityNonSaaS@1();
+    VAR
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      // [SCENARIO] Show Type field in OnPrem environment
+      Initialize;
+
+      // [GIVEN] An OnPrem environment
+      LibraryApplicationArea.DisableApplicationAreaSetup;
+
+      // [WHEN] Opening a new Sales Order
+      SalesOrder.OPENNEW;
+
+      // [THEN] The Type field is visible and the Subtype field is not
+      Assert.IsTrue(SalesOrder.SalesLines.Type.VISIBLE,'Regular type field should be visible for OnPrem');
+      Assert.IsFalse(SalesOrder.SalesLines.FilteredTypeField.VISIBLE,'Subtype field should not be visible for OnPrem');
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderTypeFieldVisibilitySaaS@16();
+    VAR
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      // [SCENARIO] Show the Subtype field in SaaS environment
+      Initialize;
+
+      // [GIVEN] A SaaS environment
+
+      // [WHEN] Opening a new Sales Order
+      SalesOrder.OPENNEW;
+
+      // [THEN] The Subtype field is visible and the type field is not
+      ASSERTERROR SalesOrder.SalesLines.Type.ACTIVATE;
+      Assert.ExpectedError('not found on the page');
+      Assert.IsTrue(SalesOrder.SalesLines.FilteredTypeField.VISIBLE,'Subtype field should be visible for OnPrem');
+    END;
+
+    [Test]
+    [HandlerFunctions(OptionLookupListModalHandler)]
+    PROCEDURE SalesOrderSubtypeLookupTryAllOptions@18();
+    VAR
+      TempOptionLookupBuffer@1001 : TEMPORARY Record 1670;
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      // [SCENARIO] The lookup on Subtype contains the expected values for Sales Order and all values can be selected.
+      Initialize;
+
+      // [GIVEN] A Sales Order
+      SalesOrder.OPENNEW;
+
+      TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Sales);
+      TempOptionLookupBuffer.FINDSET;
+      REPEAT
+        // [WHEN] Opening the Subtype lookup and selecting service
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Lookup Type");
+        LibraryVariableStorage.Enqueue(TempOptionLookupBuffer."Option Caption");
+        SalesOrder.SalesLines.FilteredTypeField.LOOKUP;
+
+        // [THEN] The Subtype is set to service
+        SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(TempOptionLookupBuffer."Option Caption");
+      UNTIL TempOptionLookupBuffer.NEXT = 0;
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderSubtypeAutoComplete@36();
+    VAR
+      SalesLine@1002 : Record 37;
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      // [SCENARIO] A partial Subtype is entered into the Subtype field triggers autocomplete
+      Initialize;
+
+      // [GIVEN] A Sales Order
+      SalesOrder.OPENNEW;
+
+      // [WHEN] Setting the Subtype on the Sales Line to ac
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(SalesLine.Type::"G/L Account"),1,2));
+      // [THEN] The Subtype is set to G/L Account
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::"G/L Account"));
+
+      // [WHEN] Setting the Subtype on the Sales Line to in
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(FORMAT(SalesLine.Type::Item),1,2));
+      // [THEN] The Subtype is set to Inventory
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Setting the Subtype on the Sales Line to co
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(COPYSTR(SalesLine.FormatType,1,2));
+      // [THEN] The Subtype is set to Comment
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(SalesLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderSubtypeBlank@115();
+    VAR
+      SalesLine@1001 : Record 37;
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      // [SCENARIO] A blank Subtype is entered into the Subtype field stays blank
+      Initialize;
+
+      // [GIVEN] A Sales Order
+      SalesOrder.OPENNEW;
+
+      // [WHEN] Setting the Subtype on the Sales Line to ' '
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(' ');
+      // [THEN] The Subtype is set to Blank
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(SalesLine.FormatType);
+
+      // [WHEN] Setting the Subtype on the Sales Line to ''
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE('');
+      // [THEN] The Subtype is set to Blank
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(SalesLine.FormatType);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderDisallowedSubtypes@45();
+    VAR
+      SalesLine@1002 : Record 37;
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      // [SCENARIO] When invalid values are entered into Subtype, an error is raised
+      Initialize;
+
+      // [GIVEN] A Sales Order
+      SalesOrder.OPENNEW;
+
+      // [WHEN] Setting the Subtype to Fixed Asset on the Sales Line
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(FORMAT(SalesLine.Type::"Fixed Asset"));
+      // [THEN] The Subtype is set to Item
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Setting the Subtype to Resource on the Sales Line
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(FORMAT(SalesLine.Type::Resource));
+      // [THEN] The Subtype is set to Item
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+
+      // [WHEN] Setting the Subtype to a random value on the Sales Line
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(LibraryUtility.GenerateGUID);
+      // [THEN] The Subtype is set to Item
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderNotMatchedSubtypeWhenTypeIsBlank@5();
+    VAR
+      SalesLine@1001 : Record 37;
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      // [SCENARIO 252686] When Subtype is blank and non standard value is entered into Subtype, Subtype = Item is assigned.
+      Initialize;
+
+      // [GIVEN] A blank Sales Order.
+      SalesOrder.OPENNEW;
+
+      // [WHEN] Setting the Subtype on the Sales Line to "AAA".
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE('AAA');
+
+      // [THEN] The Subtype is set to Item.
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::Item));
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderNotMatchedSubtypeWhenTypeIsNotBlank@4();
+    VAR
+      SalesLine@1001 : Record 37;
+      SalesOrder@1000 : TestPage 42;
+    BEGIN
+      // [SCENARIO 252686] When Subtype is not blank and non standard value is entered into Subtype, Subtype is not changed.
+      Initialize;
+
+      // [GIVEN] A Sales Order with a line with Subtype = G/L Account.
+      SalesOrder.OPENNEW;
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE(FORMAT(SalesLine.Type::"G/L Account"));
+
+      // [WHEN] Setting the Subtype on the Sales Line to "AAA".
+      SalesOrder.SalesLines.FilteredTypeField.SETVALUE('AAA');
+
+      // [THEN] The Subtype is not changed.
+      SalesOrder.SalesLines.FilteredTypeField.ASSERTEQUALS(FORMAT(SalesLine.Type::"G/L Account"));
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE OptionLookupListModalHandler@23(VAR OptionLookupList@1000 : TestPage 1670);
+    VAR
+      TempOptionLookupBuffer@1001 : TEMPORARY Record 1670;
+    BEGIN
+      TempOptionLookupBuffer.FillBuffer(LibraryVariableStorage.DequeueInteger);
+      TempOptionLookupBuffer.FINDSET;
+      REPEAT
+        OptionLookupList.GOTOKEY(TempOptionLookupBuffer."Option Caption");
+      UNTIL TempOptionLookupBuffer.NEXT = 0;
+
+      OptionLookupList.GOTOKEY(LibraryVariableStorage.DequeueText);
+      OptionLookupList.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE Initialize@10();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 S. Ord. Type Lookup Test");
+      LibraryApplicationArea.EnableFoundationSetup;
+      LibraryVariableStorage.Clear;
+      LibrarySales.DisableWarningOnCloseUnpostedDoc;
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 S. Ord. Type Lookup Test");
+      IsInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 S. Ord. Type Lookup Test");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

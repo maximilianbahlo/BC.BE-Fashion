@@ -1,0 +1,166 @@
+﻿OBJECT Page 5079433 IN DESADV Archive List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN DESADV Archiv Übersicht;
+               ENU=IN DESADV Archive List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079483;
+    PageType=List;
+    CardPageID=IN DESADV Archive;
+    ActionList=ACTIONS
+    {
+      { 72301   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 72300   ;1   ;Action    ;
+                      CaptionML=DEU=Öffne Geb. Wareneingänge;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PostedWhseReceiptHeader_LT@71500 : Record 7318;
+                               BEGIN
+                                 // BEDAV OL CZ 14.11.14
+                                 PostedWhseReceiptHeader_LT.RESET;
+                                 PostedWhseReceiptHeader_LT.SETRANGE("Source Type",DATABASE::"IN DESADV Header"); //Statt: SETRANGE("Created from IN DESADV",TRUE); //BEDAV BL 27.05.2016
+                                 PostedWhseReceiptHeader_LT.SETRANGE("Source No.","No."); //statt: SETRANGE("IN DESADV No.","No."); //BEDAV BL 27.05.2016
+                                 IF NOT PostedWhseReceiptHeader_LT.ISEMPTY THEN
+                                   PAGE.RUN(0,PostedWhseReceiptHeader_LT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Description }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Version No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Document created" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Document Creation Date" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Document Creation Time" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Posted Document No." }
+
+    { 71501;2  ;Field     ;
+                SourceExpr="Manual Archived" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Date Archived" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Time Archived" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Archived By" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Import Date" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Import Time" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 5079214;2;Field     ;
+                SourceExpr="GLN Vendor (internal)" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Delivery Receipt No. (int.)" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Buy-from Vendor No." }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Delivery Receipt Date (int.)" }
+
+    { 5079227;2;Field     ;
+                SourceExpr="EDI Partner Code" }
+
+    { 5079228;2;Field     ;
+                SourceExpr="EDI Partner Description" }
+
+    { 5079230;2;Field     ;
+                SourceExpr="GLN Participant Name" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Message Name" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Receiver Name" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 27.05.2016 : Aktion "öffne geb. Belege" angepasst
+      BEDAV BL 02.02.2017 : Layout
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,77 @@
+﻿OBJECT Page 5407802 File Transfer Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,FT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dateiübertragung Einrichtung;
+               ENU=File Transfer Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5407801;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079210;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079209;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079208;2;Field     ;
+                SourceExpr="File Transfer is active" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="File Transfer Nos." }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Default Sleep Time Betw. Files" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Default Max. No. of Filetrans." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Default Deactivate MD5 Check" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Only Allow Transfers By UserID" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna StK 13.10.17 - Erstellt
+    }
+    END.
+  }
+}
+

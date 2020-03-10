@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=31.07.19;
+    Time=13:57:17;
+    Version List=NAVW114.00,FN9.02;
   }
   PROPERTIES
   {
@@ -93,10 +93,10 @@
                                                    CaptionML=[DEU=Herkunftscode;
                                                               ENU=Source Code] }
     { 71  ;   ;No. Finished Recordings;Integer    ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Phys. Invt. Record Header" WHERE (Order No.=FIELD(No.),
-                                                                                                        Status=CONST(Finished)));
+                                                   CalcFormula=Count("Pstd. Phys. Invt. Record Hdr" WHERE (Order No.=FIELD(No.)));
                                                    CaptionML=[DEU=Anzahl beendete Erfassungen;
                                                               ENU=No. Finished Recordings];
+                                                   Description=FN Berechnung geändert (geb. Tabelle);
                                                    Editable=No }
     { 110 ;   ;Location Code       ;Code10        ;TableRelation=Location;
                                                    CaptionML=[DEU=Lagerortcode;
@@ -111,6 +111,29 @@
 
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 5079200;;Created by Phys. Inv. Mgt.;Boolean ;CaptionML=[DEU=Erstellt aus Inventurterminverwaltung;
+                                                              ENU=Created by Phys. Inv. Mgt.];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079201;;Difference Value    ;Decimal       ;CaptionML=[DEU=Differenzbetrag;
+                                                              ENU=Difference Value];
+                                                   BlankZero=Yes;
+                                                   Description=FN }
+    { 5079204;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079205;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079206;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Description=FN;
                                                    Editable=No }
   }
   KEYS
@@ -142,6 +165,21 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV SF 29.03.15 Merge
+      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
+      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
+                                            - FN-Code in COD5079433 ausgelagert
+      beterna CLI 15.05.19 keine Änderungen
+      beterna CLI 24.05.19 Upgrade BC140RTM
+      beterna CLI 31.07.19 Code-Isolierung: FN-Funktionen in COD5138720 "Pstd.Phys.Invt.Order.Hdr. Func" ausgelagert:
+                                                - FindFirstAllowedRec_FN
+                                                - FindNextAllowedRec_FN
+                                                - ErrorIfUserIsNotWhseEmployee_FN
+                                                - OnBeforeErrorIfUserIsNotWhseEmployee_FN
+    }
     END.
   }
 }

@@ -1,0 +1,91 @@
+﻿OBJECT Codeunit 5138716 Warehouse Receipt Header Func.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.08.19;
+    Time=08:13:25;
+    Version List=FN14.02,EDI,IC,WHS;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CheckIfLinesExists_FN@5079200(WhsRecHeader_PT@5079200 : Record 7316);
+    VAR
+      WhsRecLine_LT@5079201 : Record 7317;
+      Text001_L@5079202 : TextConst 'DEU=Änderung nicht möglich, da bereits Zeilen existieren!;ENU=Modify not allowed, lines existing!';
+    BEGIN
+      // beterna CLI 31.07.19 aus TAB7316 Warehouse Receipt Header
+      // Fashion...
+      WhsRecLine_LT.RESET;
+      WhsRecLine_LT.SETRANGE("No.",WhsRecHeader_PT."No.");
+      IF NOT WhsRecLine_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+      // ...Fashion
+    END;
+
+    LOCAL PROCEDURE GetLocation@10(VAR Location_PT@5079200 : Record 14;LocationCode_P@1000 : Code[10]);
+    BEGIN
+      // beterna KWE 27.08.2019
+      // Übernommen aus TAB7316 "Warehouse Receipt Header" GetLocation()
+
+      IF LocationCode_P = '' THEN
+        Location_PT.GetLocationSetup(LocationCode_P,Location_PT)
+      ELSE
+        IF Location_PT.Code <> LocationCode_P THEN
+          Location_PT.GET(LocationCode_P);
+    END;
+
+    PROCEDURE OnBeforeDelete_FN@5079201(VAR WarehouseReceiptHeader_PT@5079200 : Record 7316;RunTrigger_P@5079201 : Boolean);
+    VAR
+      INDESADVHeader_LT@5079202 : Record 5079481;
+    BEGIN
+      // beterna KWE 27.08.2019
+      // Übernommen aus TAB7316 "Warehouse Receipt Header" OnDelete().
+
+      WITH WarehouseReceiptHeader_PT DO BEGIN
+        // Fashion BEDAV CZ 09.03.16 ...
+        IF "Source Type" = DATABASE::"IN DESADV Header" THEN BEGIN //BEDAV BL 27.05.2016 //statt: IF "Created from IN DESADV" THEN BEGIN
+          IF INDESADVHeader_LT.GET("Source No.") THEN BEGIN //BEDAV BL 27.05.2016 statt: GET("IN DESADV No.")
+            INDESADVHeader_LT."Document created" := FALSE;
+            INDESADVHeader_LT."Document No." := '';
+            INDESADVHeader_LT."Document Creation Date" := 0D;
+            INDESADVHeader_LT.MODIFY;
+          END;
+        END;
+        // ...Fashion BEDAV CZ 09.03.16
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateLocationCode_FN@5079202(VAR WarehouseReceiptHeader_PT@5079200 : Record 7316;VAR xWarehouseReceiptHeader_PT@5079201 : Record 7316;CurrFieldNo_P@5079202 : Integer);
+    VAR
+      Location_LT@5079203 : Record 14;
+    BEGIN
+      // beterna KWE 27.08.2019
+      // Übernommen aus TAB7316 "Warehouse Receipt Header" Location Code - OnValidate().
+
+      WITH WarehouseReceiptHeader_PT DO BEGIN
+        GetLocation(Location_LT,"Location Code");
+
+        // Fashion...
+        IF Location_LT."Advice Default Target Location" <> '' THEN
+          "Create Advice" := TRUE;
+        // ...Fashion
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 31.07.19 Objekt angelegt, Code-isolierung: FN-Funktionen aus TAB7316 "Warehouse Receipt Header" ausgelagert:
+                                                  - CheckIfLinesExists_FN
+      beterna KWE 27.08.2019 - "OnBeforeDelete_FN", "OnAfterValidateLocationCode_FN" aus TAB7316 ausgelagert
+    }
+    END.
+  }
+}
+

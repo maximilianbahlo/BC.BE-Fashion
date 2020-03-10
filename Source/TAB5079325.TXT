@@ -1,0 +1,47 @@
+﻿OBJECT Table 5079325 Commission Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Provision Code Zeilen;
+               ENU=Commission Code Line];
+    LookupPageID=Page5079326;
+    DrillDownPageID=Page5079326;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Commission Code     ;Code10        ;TableRelation=Commission.Code;
+                                                   CaptionML=[DEU=Provisionscode;
+                                                              ENU=Commission Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Minimum Amount (Document);Decimal  ;CaptionML=[DEU=Minimalbetrag;
+                                                              ENU=Minimum Amount] }
+    { 3   ;   ;Commission %        ;Decimal       ;CaptionML=[DEU=Provision %;
+                                                              ENU=Commission %] }
+    { 4   ;   ;Maximum Line Discount %;Decimal    ;CaptionML=[DEU=Maximaler Nachlass %;
+                                                              ENU=Maximum Discount %] }
+  }
+  KEYS
+  {
+    {    ;Commission Code,Minimum Amount (Document),Maximum Line Discount %;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion PROV
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,36 @@
+﻿OBJECT Codeunit 5407878 C_5707_TransfOrderPostPrint_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.07.19;
+    Time=13:31:28;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,5707,OnBeforePost)]
+    LOCAL PROCEDURE OnBeforePost_FN@5079200(VAR TransHeader@5079200 : Record 5740;VAR IsHandled@5079201 : Boolean);
+    VAR
+      TransfOrderPostPrintFun_LC@5079202 : Codeunit 5138679;
+    BEGIN
+      // beterna CLI 17.07.19
+      // ersetzt COD5707 TransferOrder-Post + Print
+      TransfOrderPostPrintFun_LC.TransferOrderPostPrint_FN(TransHeader,IsHandled);
+    END;
+
+    BEGIN
+    {
+      beterna CLI 02.07.19 Objekt erstellt, ersetzt COD5707 TransferOrder-Post + Print
+      beterna CLI 17.07.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
+    }
+    END.
+  }
+}
+

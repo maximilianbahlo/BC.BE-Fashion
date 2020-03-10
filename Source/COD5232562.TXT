@@ -1,0 +1,54 @@
+﻿OBJECT Codeunit 5232562 SalesInfo-Pane FN Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.09.19;
+    Time=15:57:17;
+    Version List=FN14.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetItem@24(VAR SalesLine_PT@1000 : Record 37;VAR Item_PT@5079200 : Record 27) : Boolean;
+    BEGIN
+      // beterna KWE 22.07.2019
+      // Artikel holen
+      // Übernommen aus TAB27 "Item" GetItem()
+      WITH Item_PT DO BEGIN
+        IF (SalesLine_PT.Type <> SalesLine_PT.Type::Item) OR (SalesLine_PT."No." = '') THEN
+          EXIT(FALSE);
+
+        IF SalesLine_PT."No." <> "No." THEN
+          GET(SalesLine_PT."No.");
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE LookupItem_FN@5079201(VAR SalesLine@5079202 : Record 37;Item@5079201 : Record 27;VAR IsHandled@5079200 : Boolean);
+    VAR
+      SalesLineFunctions_LC@5079204 : Codeunit 5079401;
+      ItemFunctions_LC@5079203 : Codeunit 5079410;
+    BEGIN
+      // beterna KWE 22.07.2019
+      // Item Details öffnen
+      SalesLine.TESTFIELD(Type,SalesLine.Type::Item);
+      SalesLine.TESTFIELD("No.");
+      GetItem(SalesLine,Item);
+      ItemFunctions_LC.OpenItemDetailsPage(Item);
+      IsHandled := TRUE;
+    END;
+
+    BEGIN
+    {
+      beterna SKe 19.09.2019 - created.
+    }
+    END.
+  }
+}
+

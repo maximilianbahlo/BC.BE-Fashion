@@ -1,0 +1,45 @@
+﻿OBJECT Codeunit 5407888 C_900_Assembly-Post_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.07.19;
+    Time=14:22:06;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,900,OnBeforePostItemConsumption)]
+    LOCAL PROCEDURE OnBeforePostItemConsumption@5079200(VAR AssemblyHeader@5079200 : Record 900;VAR AssemblyLine@5079201 : Record 901;VAR ItemJournalLine@5079202 : Record 83);
+    VAR
+      AssemblyLineFunctions_LC@5079203 : Codeunit 5079418;
+    BEGIN
+      // beterna KWE 19.07.2019
+      // FN-Felder füllen in COD900 "Assembly-Post" PostItemConsumption()
+      AssemblyLineFunctions_LC.FillFNFieldsInPostItemConsumption(AssemblyHeader,AssemblyLine,ItemJournalLine);
+    END;
+
+    [EventSubscriber(Codeunit,900,OnAfterCreateItemJnlLineFromAssemblyHeader)]
+    LOCAL PROCEDURE OnAfterCreateItemJnlLineFromAssemblyHeader@5079201(VAR ItemJournalLine@5079200 : Record 83;AssemblyHeader@5079201 : Record 900);
+    VAR
+      AssemblyLineFunctions_LC@5079202 : Codeunit 5079418;
+    BEGIN
+      // beterna KWE 19.07.2019
+      // FN-Felder füllen in COD900 "Assembly-Post" PostItemOutput()
+      AssemblyLineFunctions_LC.FillFNFieldsInPostItemOutput(ItemJournalLine,AssemblyHeader);
+    END;
+
+    BEGIN
+    {
+      beterna KWE 19.07.2019 - angelegt
+    }
+    END.
+  }
+}
+

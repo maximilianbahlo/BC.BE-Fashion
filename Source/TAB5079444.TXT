@@ -1,0 +1,107 @@
+﻿OBJECT Table 5079444 EDI Size Conversion
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Größenkonvertierung;
+               ENU=EDI Size Conversion];
+    LookupPageID=Page5079444;
+    DrillDownPageID=Page5079444;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Vendor No. internal ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr. intern;
+                                                              ENU=Vendor No. internal] }
+    { 31  ;   ;Vendor Size Run     ;Code35        ;CaptionML=[DEU=Kred.- Größe 1;
+                                                              ENU=Vendor Size Run] }
+    { 32  ;   ;Vendor Size         ;Code35        ;CaptionML=[DEU=Kred.- Größe 2;
+                                                              ENU=Vendor Size] }
+    { 33  ;   ;Size Run (internal) ;Code10        ;TableRelation="Item Category Size Run"."Size Run" WHERE (Item Category Code=FIELD(Item Category Code));
+                                                   OnValidate=VAR
+                                                                SizeRunsTotal_LT@71500 : Record 5079205;
+                                                                SizesAssigned_LT@71502 : Record 5079208;
+                                                                VendorSize_L@71501 : Code[10];
+                                                              BEGIN
+                                                                IF "Size Run (internal)" <> xRec."Size Run (internal)" THEN
+                                                                  "Size (internal)" := '';
+
+                                                                IF ("Size Run (internal)" <> '') AND
+                                                                   (SizeRunsTotal_LT.GET("Size Run (internal)"))
+                                                                THEN BEGIN
+                                                                  VendorSize_L := COPYSTR("Vendor Size",1,MAXSTRLEN(VendorSize_L));
+                                                                  IF VendorSize_L = '' THEN
+                                                                    VendorSize_L := COPYSTR("Vendor Size Run",1,MAXSTRLEN(VendorSize_L));
+
+                                                                  IF VendorSize_L <> '' THEN BEGIN
+                                                                    IF SizesAssigned_LT.GET("Size Run (internal)",VendorSize_L) THEN
+                                                                      "Size (internal)" := SizesAssigned_LT.Size;
+                                                                  END;
+
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengang (intern);
+                                                              ENU=Size Run (internal)] }
+    { 34  ;   ;Size (internal)     ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD("Size Run (internal)"));
+                                                   CaptionML=[DEU=Größe (intern);
+                                                              ENU=Size (internal)] }
+    { 40  ;   ;Vendor Item Category Code;Code35   ;CaptionML=[DEU=Kred.-Warengruppe;
+                                                              ENU=Vendor Item Category Code] }
+    { 41  ;   ;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   OnValidate=VAR
+                                                                ItemCat_LT@1117300000 : Record 5722;
+                                                                SizesAssigned_LT@1117300002 : Record 5079208;
+                                                                SizeRunsTotal_LT@1117300003 : Record 5079205;
+                                                                VendorSize_L@1117300001 : Code[35];
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code];
+                                                   Description=beterna USC 01.03.18 Code10 => Code20 }
+    { 42  ;   ;Item Category Description;Text80   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Category".Description WHERE (Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Artikelkategorie Beschreibung;
+                                                              ENU=Item Description];
+                                                   Editable=No }
+    { 43  ;   ;BTE Item Category Code;Code35      ;CaptionML=[DEU=BTE-Warengruppe;
+                                                              ENU=BTE Item Category Code] }
+    { 44  ;   ;MODA Item Category Code;Code35     ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=MODA-Warengruppe;
+                                                              ENU=MODA Item Category Code] }
+    { 45  ;   ;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=DEU=EDI Partner Code }
+    { 320 ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No. internal)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Name];
+                                                   Description=30->50;
+                                                   Editable=No }
+    { 321 ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date] }
+  }
+  KEYS
+  {
+    {    ;Vendor No. internal,Vendor Size Run,Vendor Size,Vendor Item Category Code,BTE Item Category Code,MODA Item Category Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+    }
+    END.
+  }
+}
+

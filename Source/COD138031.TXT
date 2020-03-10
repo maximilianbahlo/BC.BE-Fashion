@@ -1,0 +1,142 @@
+﻿OBJECT Codeunit 138031 O365 Adjust Inv. on Empty DB
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Adjust Inventory] [Empty DB] [SMB]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryRandom@1004 : Codeunit 130440;
+      LibraryVariableStorage@1003 : Codeunit 131004;
+      LibrarySmallBusiness@1002 : Codeunit 132213;
+      LibraryFiscalYear@1005 : Codeunit 131302;
+      Assert@1001 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      isInitialized@1000 : Boolean;
+
+    [Test]
+    [HandlerFunctions(AdjustInventoryModalPageHandler)]
+    PROCEDURE PositiveAdjmtOnEmptyDB@10();
+    VAR
+      Item@1001 : Record 27;
+      ItemJnlTemplate@1003 : Record 82;
+      ItemJnlBatch@1004 : Record 233;
+      ItemCard@1002 : TestPage 30;
+      NewInventory@1000 : Decimal;
+    BEGIN
+      Initialize;
+
+      ItemJnlTemplate.DELETEALL;
+      ItemJnlBatch.DELETEALL;
+
+      CreateNumberOfItem(Item);
+
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item);
+
+      NewInventory := LibraryRandom.RandDecInRange(20,30,2);
+      LibraryVariableStorage.Enqueue(NewInventory);
+      ItemCard.AdjustInventory.INVOKE;
+
+      ValidateNewInventory(Item,NewInventory);
+    END;
+
+    [Test]
+    [HandlerFunctions(AdjustInventoryModalPageHandler)]
+    PROCEDURE NegativeAdjmtOnEmptyDB@9();
+    VAR
+      Item@1002 : Record 27;
+      ItemJnlTemplate@1004 : Record 82;
+      ItemJnlBatch@1003 : Record 233;
+      ItemCard@1001 : TestPage 30;
+      NewInventory@1000 : Decimal;
+    BEGIN
+      Initialize;
+
+      ItemJnlTemplate.DELETEALL;
+      ItemJnlBatch.DELETEALL;
+
+      CreateNumberOfItem(Item);
+
+      ItemCard.OPENEDIT;
+      ItemCard.GOTORECORD(Item);
+
+      NewInventory := -LibraryRandom.RandDecInRange(20,30,2);
+      LibraryVariableStorage.Enqueue(NewInventory);
+      ItemCard.AdjustInventory.INVOKE;
+
+      ValidateNewInventory(Item,NewInventory);
+    END;
+
+    LOCAL PROCEDURE Initialize@3();
+    VAR
+      LibraryApplicationArea@1000 : Codeunit 131102;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"O365 Adjust Inv. on Empty DB");
+      LibraryVariableStorage.Clear;
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"O365 Adjust Inv. on Empty DB");
+
+      IF NOT LibraryFiscalYear.AccountingPeriodsExists THEN
+        LibraryFiscalYear.CreateFiscalYear;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"O365 Adjust Inv. on Empty DB");
+    END;
+
+    LOCAL PROCEDURE CreateNumberOfItem@1(VAR MyItem@1000 : Record 27);
+    VAR
+      Item0@1001 : Record 27;
+      Item1@1002 : Record 27;
+    BEGIN
+      LibrarySmallBusiness.CreateItem(Item0);
+      LibrarySmallBusiness.CreateItem(MyItem);
+      LibrarySmallBusiness.CreateItem(Item1);
+    END;
+
+    LOCAL PROCEDURE UpdateInventoryField@24(VAR AdjustInventory@1000 : TestPage 1327;NewInventory@1001 : Decimal) : Decimal;
+    BEGIN
+      AdjustInventory.NewInventory.VALUE := FORMAT(NewInventory);
+      COMMIT;
+      AdjustInventory.OK.INVOKE;
+
+      EXIT(NewInventory)
+    END;
+
+    LOCAL PROCEDURE ValidateNewInventory@27(VAR Item@1000 : Record 27;ExpectedInventory@1001 : Decimal);
+    BEGIN
+      Item.CALCFIELDS(Inventory);
+      Assert.AreEqual(Item.Inventory,ExpectedInventory,'Inventory updated incorrectly.');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AdjustInventoryModalPageHandler@2(VAR AdjustInventory@1000 : TestPage 1327);
+    VAR
+      NewInventory@1001 : Decimal;
+    BEGIN
+      NewInventory := LibraryVariableStorage.DequeueDecimal;
+      UpdateInventoryField(AdjustInventory,NewInventory);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

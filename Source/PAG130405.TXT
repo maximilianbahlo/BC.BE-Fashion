@@ -2,20 +2,17 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=04.09.19;
     Time=12:00:00;
     Version List=NAVW113.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=CAL Test Results;
-               ENU=CAL Test Results];
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table130405;
     PageType=List;
-    PromotedActionCategoriesML=[DEU=New,Process,Report,Call Stack;
-                                ENU=New,Process,Report,Call Stack];
+    PromotedActionCategoriesML=ENU=New,Process,Report,Call Stack;
     OnAfterGetRecord=BEGIN
                        Style := GetStyle;
                      END;
@@ -24,13 +21,11 @@
     {
       { 17      ;    ;ActionContainer;
                       Name=Container;
-                      CaptionML=[DEU=Container;
-                                 ENU=Container];
+                      CaptionML=ENU=Container;
                       ActionContainerType=NewDocumentItems }
       { 18      ;1   ;Action    ;
                       Name=Call Stack;
-                      CaptionML=[DEU=Call Stack;
-                                 ENU=Call Stack];
+                      CaptionML=ENU=Call Stack;
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -50,8 +45,7 @@
                                 }
       { 19      ;1   ;Action    ;
                       Name=Export;
-                      CaptionML=[DEU=E&xport;
-                                 ENU=E&xport];
+                      CaptionML=ENU=E&xport;
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -70,19 +64,16 @@
   {
     { 1   ;0   ;Container ;
                 Name=ContentArea;
-                CaptionML=[DEU=ContentArea;
-                           ENU=ContentArea];
+                CaptionML=ENU=ContentArea;
                 ContainerType=ContentArea }
 
     { 2   ;1   ;Group     ;
                 Name=Group;
-                CaptionML=[DEU=Repeater;
-                           ENU=Repeater];
+                CaptionML=ENU=Repeater;
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the number of the involved entry or record, according to the specified number series.;
-                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ToolTipML=ENU=Specifies the number of the involved entry or record, according to the specified number series.;
                 ApplicationArea=#All;
                 SourceExpr="No.";
                 Visible=FALSE }
@@ -134,8 +125,7 @@
                 StyleExpr=TRUE }
 
     { 14  ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.;
-                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ToolTipML=ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.;
                 ApplicationArea=#All;
                 SourceExpr="User ID" }
 

@@ -4,7 +4,7 @@
   {
     Date=23.07.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.03,FN7.04,NOT;
   }
   PROPERTIES
   {
@@ -66,6 +66,20 @@
     { 18  ;   ;Error Call Stack    ;BLOB          ;DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Fehleraufrufliste;
                                                               ENU=Error Call Stack] }
+    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
+                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
+                                                              ENU=Error Notification];
+                                                   Description=FN NOT }
+    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
+                                                   CaptionML=[DEU=Erfolgsmeldung;
+                                                              ENU=Success Notification];
+                                                   Description=FN NOT }
+    { 5079302;;Error Notification sent;Boolean    ;CaptionML=[DEU=Fehlermeldung gesendet;
+                                                              ENU=Error Notification sent];
+                                                   Description=FN NOT }
+    { 5079303;;Success Notification sent;Boolean  ;CaptionML=[DEU=Erfolgsmeldung gesendet;
+                                                              ENU=Success Notification sent];
+                                                   Description=FN NOT }
   }
   KEYS
   {
@@ -199,6 +213,9 @@
     END;
 
     BEGIN
+    {
+      Fashion NOT (Benachrichtigung)
+    }
     END.
   }
 }

@@ -1,0 +1,572 @@
+﻿OBJECT Page 5407625 Master Data Relation Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=No;
+    LinksAllowed=Yes;
+    SourceTable=Table5407623;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=No;
+    OnInit=BEGIN
+             MasterDataToolkit_GC.TestCompany();
+             SubMenuBtnCopyEnabled_G := TRUE;
+             SubMenuBtnDeleteEnabled_G := TRUE;
+             SubMenuBtnCloneEnabled_G := TRUE;
+
+             //BEDAV-GH 25.01.16..
+             SuggestSubstitutionEnabled_G := FALSE;
+             //..BEDAV-GH 25.01.16
+           END;
+
+    OnAfterGetRecord=VAR
+                       Field_LT@5407620 : Record 2000000041;
+                     BEGIN
+                       SubstitutionField_G := Substitution;
+                       SubstitutionDestinationField_G := "Substitution Destination";
+                       NegateBooleanEditable_G := "Field Data Type" = 'Boolean';  // BEDAV RK 21.11.2013
+
+                       FieldCaption_G := '';
+
+                       IF Field_LT.GET("Table No.","Field No.") THEN BEGIN
+                         FieldCaption_G := Field_LT."Field Caption";
+                       END;
+                     END;
+
+    OnNewRecord=BEGIN
+                  FieldCaption_G := '';
+                END;
+
+    OnInsertRecord=VAR
+                     MasterDataRelationHead_LT@1117300001 : Record 5407625;
+                     Field_LT@5407621 : Record 2000000041;
+                   BEGIN
+                     IF Field_LT.GET("Table No.","Field No.") THEN BEGIN
+                       FieldCaption_G := Field_LT."Field Caption";
+                     END;
+
+                     //BEDAV-GH 15.07.15..
+                     IF MasterDataRelationHead_LT.GET(Company,"Table No.",Database) AND
+                       MasterDataRelationHead_LT."Execute Changes"
+                     THEN BEGIN
+                       MasterDataRelationHead_LT.CALCFIELDS("SQL Trigger Count");
+                       IF MasterDataRelationHead_LT."SQL Trigger Count" = 0 THEN BEGIN
+                         INSERT(TRUE);
+                         COMMIT;
+                         MasterDataToolkit_GC.CreateTriggerInfo(FALSE);
+                         EXIT(FALSE);
+                       END;
+                     END;
+                     //..BEDAV-GH 15.07.15
+
+                     IF NOT Get_ExecuteChanges_fromHead() THEN
+                       MasterDataToolkit_GC.SwitchSQLTrigger1TimeOff();
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF NOT Get_ExecuteChanges_fromHead() THEN
+                       MasterDataToolkit_GC.SwitchSQLTrigger1TimeOff();
+                   END;
+
+    OnDeleteRecord=VAR
+                     MasterDataRelationHead_LT@1117300000 : Record 5407625;
+                     MasterDataRelation_LT@1117300001 : Record 5407623;
+                   BEGIN
+                     //BEDAV-GH 15.07.15..
+                     //Wenn die letzte relation entfernt wird, muss die Konsistenz hergestellt werden.
+                     //In diesem Fall kann MasterDataRelationHead_LT."Execute Changes" nicht berücks. werden.
+                     IF MasterDataRelationHead_LT.GET(Company,"Table No.",Database) THEN BEGIN
+                       MasterDataRelation_LT.RESET;
+                       MasterDataRelation_LT.SETRANGE(Database,Database);
+                       MasterDataRelation_LT.SETRANGE(Company,Company);
+                       MasterDataRelation_LT.SETRANGE("Table No.","Table No.");
+                       MasterDataRelation_LT.SETFILTER("Field No.",'<>%1',"Field No.");
+                       IF MasterDataRelation_LT.ISEMPTY THEN BEGIN
+                         DELETE(TRUE);
+                         MasterDataRelation_LT.SETRANGE("Field No.");
+                         IF MasterDataRelation_LT.ISEMPTY AND
+                           MasterDataRelationHead_LT.CALCFIELDS("SQL Trigger Count") AND
+                           (MasterDataRelationHead_LT."SQL Trigger Count" <> 0)
+                         THEN BEGIN
+                           MasterDataToolkit_GC.CreateTriggerInfo(FALSE);
+                         END;
+                         EXIT(FALSE);
+                       END;
+                     END;
+                     //..BEDAV-GH 15.07.15
+
+                     IF NOT Get_ExecuteChanges_fromHead() THEN
+                       MasterDataToolkit_GC.SwitchSQLTrigger1TimeOff();
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           //BEDAV-GH 25.01.16..
+                           MasterDataRelation_GT := Rec;
+                           SuggestSubstitutionEnabled_G := FieldHasTableRelation;
+                           //..BEDAV-GH 25.01.16
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5407647 ;    ;ActionContainer;
+                      Name=Lines;
+                      CaptionML=[DEU=Zeilen;
+                                 ENU=Lines];
+                      ActionContainerType=ActionItems }
+      { 5407646 ;1   ;ActionGroup;
+                      Name=Clone;
+                      CaptionML=[DEU=Klonen;
+                                 ENU=Clone];
+                      Enabled=SubMenuBtnCloneEnabled_G }
+      { 5407645 ;2   ;Action    ;
+                      Name=MenuItem_CloneField;
+                      CaptionML=[DEU=Klone Feld(er) zu vorhandenen Mandanten;
+                                 ENU=Clone field(s) settings];
+                      Promoted=Yes;
+                      Enabled=SubMenuBtnCloneEnabled_G;
+                      OnAction=VAR
+                                 MasterDataRelation_LT@5407620 : Record 5407623;
+                               BEGIN
+                                 // RK 22.02.2012
+                                 CurrPage.SETSELECTIONFILTER(MasterDataRelation_LT);
+                                 MasterDataToolkit_GC.CloneFieldsToExistingCompanies(MasterDataRelation_LT);
+                               END;
+                                }
+      { 5407644 ;2   ;Action    ;
+                      Name=MenuItem_CloneFieldAll;
+                      CaptionML=[DEU=Klone Feld(er) zu allen Mandanten;
+                                 ENU=Clone field(s) to all companies];
+                      Promoted=Yes;
+                      Enabled=SubMenuBtnCloneEnabled_G;
+                      OnAction=VAR
+                                 MasterDataRelation_LT@5407620 : Record 5407623;
+                               BEGIN
+                                 // RK 22.02.2012
+                                 CurrPage.SETSELECTIONFILTER(MasterDataRelation_LT);
+                                 MasterDataToolkit_GC.CloneFieldsToAllCompanies(MasterDataRelation_LT);
+                               END;
+                                }
+      { 5407643 ;1   ;ActionGroup;
+                      Name=Copy;
+                      CaptionML=[DEU=Kopieren;
+                                 ENU=Copy];
+                      ActionContainerType=NewDocumentItems;
+                      Enabled=SubMenuBtnCopyEnabled_G }
+      { 5407642 ;2   ;Action    ;
+                      Name=MenuItem_CopyFieldsTo;
+                      CaptionML=[DEU=Kopiere Feld(er) zu ...;
+                                 ENU=Copy field(s) to ...];
+                      Promoted=Yes;
+                      Enabled=SubMenuBtnCopyEnabled_G;
+                      OnAction=VAR
+                                 MasterDataRelation_LT@5407620 : Record 5407623;
+                               BEGIN
+                                 // RK 22.02.2012
+                                 CurrPage.SETSELECTIONFILTER(MasterDataRelation_LT);
+                                 MasterDataToolkit_GC.CopyFieldsToCompanies(MasterDataRelation_LT);
+                               END;
+                                }
+      { 5407641 ;2   ;Action    ;
+                      Name=MenuItem_CopyField;
+                      CaptionML=[DEU=Kopiere Feld(er) zu vorhandenen Mandanten;
+                                 ENU=Copy field(s) settings];
+                      Promoted=Yes;
+                      Enabled=SubMenuBtnCopyEnabled_G;
+                      OnAction=VAR
+                                 MasterDataRelation_LT@5407620 : Record 5407623;
+                               BEGIN
+                                 // RK 22.02.2012
+                                 CurrPage.SETSELECTIONFILTER(MasterDataRelation_LT);
+                                 MasterDataToolkit_GC.CopyFieldsToExistingCompanies(MasterDataRelation_LT);
+                               END;
+                                }
+      { 5407640 ;2   ;Action    ;
+                      Name=MenuItem_CopyFieldAll;
+                      CaptionML=[DEU=Kopiere Feld(er) zu allen Mandanten;
+                                 ENU=Copy field(s) to all companies];
+                      Promoted=Yes;
+                      Enabled=SubMenuBtnCopyEnabled_G;
+                      OnAction=VAR
+                                 MasterDataRelation_LT@5407620 : Record 5407623;
+                               BEGIN
+                                 // RK 22.02.2012
+                                 CurrPage.SETSELECTIONFILTER(MasterDataRelation_LT);
+                                 MasterDataToolkit_GC.CopyFieldsToAllCompanies(MasterDataRelation_LT);
+                               END;
+                                }
+      { 5407639 ;1   ;ActionGroup;
+                      Name=<MenuBtn_Delete>;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Delete];
+                      Visible=true;
+                      Enabled=SubMenuBtnDeleteEnabled_G }
+      { 5407638 ;2   ;Action    ;
+                      Name=DeleteFieldsInAllCompanies;
+                      CaptionML=[DEU=Lösche Feld(er) in allen Mandanten;
+                                 ENU=Delete field(s) in all companies];
+                      Promoted=Yes;
+                      Enabled=SubMenuBtnDeleteEnabled_G;
+                      OnAction=VAR
+                                 MasterDataRelation_LT@5407621 : Record 5407623;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(MasterDataRelation_LT);
+                                 MasterDataToolkit_GC.DeleteFieldsInAllCompanies(MasterDataRelation_LT);
+                               END;
+                                }
+      { 5407637 ;2   ;Action    ;
+                      Name=DeleteFieldsResetValuesInAllCo;
+                      CaptionML=[DEU=Lösche Feld(er) und deren Inhalt in allen Mandanten;
+                                 ENU=Delete field(s) and reset values in all companies];
+                      OnAction=VAR
+                                 MasterDataRelation_LT@5407620 : Record 5407623;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(MasterDataRelation_LT);
+                                 MasterDataToolkit_GC.DeleteFieldsAndResetValuesInAllCompanies(MasterDataRelation_LT);
+                               END;
+                                }
+      { 1117300006;1 ;Action    ;
+                      CaptionML=[DEU=Ersetzungen vorschlagen;
+                                 ENU=Suggest Relations];
+                      Enabled=SuggestSubstitutionEnabled_G;
+                      Image=CheckDuplicates;
+                      OnAction=BEGIN
+                                 //BEDAV-GH 25.01.16..
+                                 SuggestSubstitutions;
+                                 //..BEDAV-GH 25.01.16
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5407636;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407635;1;Group     ;
+                GroupType=Repeater }
+
+    { 5407634;2;Field     ;
+                Name=<Field No.>;
+                SourceExpr="Field No.";
+                LookupPageID=Extended Field List;
+                OnLookup=VAR
+                           Field_LT@1117300000 : Record 2000000041;
+                         BEGIN
+                           //BEDAV-GH 12.08.2015..
+                           Field_LT.RESET;
+                           Field_LT.FILTERGROUP(9);
+                           Field_LT.SETRANGE(Enabled,TRUE);
+                           Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+                           Field_LT.SETRANGE(TableNo,"Table No.");
+                           Field_LT.FILTERGROUP(0);
+                           Field_LT.TableNo := "Table No.";
+                           IF (Text = '') OR NOT EVALUATE(Field_LT."No.",Text) THEN
+                             Field_LT."No." := "Field No.";
+                           IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_LT) = ACTION::LookupOK THEN BEGIN
+                             Text := FORMAT(Field_LT."No.");
+                             EXIT(TRUE);
+                           END;
+                           //..BEDAV-GH 12.08.2015
+                         END;
+                          }
+
+    { 5407633;2;Field     ;
+                SourceExpr="Field Name";
+                Style=Attention;
+                StyleExpr="Needs Checking" }
+
+    { 5407632;2;Field     ;
+                CaptionML=[DEU=Feldbezeichnung;
+                           ENU=Field Caption];
+                SourceExpr=FieldCaption_G;
+                Editable=FALSE }
+
+    { 5407631;2;Field     ;
+                Name=<Substitution>;
+                Lookup=Yes;
+                DrillDown=Yes;
+                OptionCaptionML=[DEU=Nein,Ja;
+                                 ENU=No,Yes];
+                SourceExpr=Substitution;
+                Style=AttentionAccent;
+                StyleExpr=SubstitutionField_G }
+
+    { 5407630;2;Field     ;
+                Lookup=Yes;
+                SourceExpr="Substitution Destination";
+                Style=AttentionAccent;
+                StyleExpr=SubstitutionDestinationField_G }
+
+    { 5407629;2;Field     ;
+                SourceExpr="Editing Ident Field" }
+
+    { 5407628;2;Field     ;
+                SourceExpr="Initial Field" }
+
+    { 5407627;2;Field     ;
+                SourceExpr="Decentralized Field" }
+
+    { 5407626;2;Field     ;
+                SourceExpr="Negate Boolean";
+                Enabled=NegateBooleanEditable_G;
+                Editable=NegateBooleanEditable_G }
+
+    { 5407625;2;Field     ;
+                SourceExpr="Currency Field" }
+
+    { 5407624;2;Field     ;
+                SourceExpr="No Field Consistency Check" }
+
+    { 5407623;2;Field     ;
+                SourceExpr="Field Data Type" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Table Relation Table No." }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Table Relation Field No." }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Relation Exists" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Relation Missing";
+                Style=Attention;
+                StyleExpr=TRUE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Needs Checking";
+                Style=Attention;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             //BEDAV-GH 14.01.16..
+                             CurrPage.UPDATE;
+                             //..BEDAV-GH 14.01.16
+                           END;
+                            }
+
+    { 5407622;2;Field     ;
+                SourceExpr="Modified from" }
+
+    { 5407621;2;Field     ;
+                SourceExpr="Modified at (Date)" }
+
+    { 5407620;2;Field     ;
+                SourceExpr="Modified at (Time)" }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataRelation_GT@1117300000 : Record 5407623;
+      MasterDataToolkit_GC@5407627 : Codeunit 5407620;
+      SubMenuBtnCopyEnabled_G@5407626 : Boolean INDATASET;
+      SubMenuBtnDeleteEnabled_G@5407625 : Boolean INDATASET;
+      SubMenuBtnCloneEnabled_G@5407624 : Boolean INDATASET;
+      SubstitutionField_G@5407623 : Boolean INDATASET;
+      SubstitutionDestinationField_G@5407622 : Boolean INDATASET;
+      NegateBooleanEditable_G@5407621 : Boolean INDATASET;
+      FieldCaption_G@5407620 : Text[80] INDATASET;
+      SuggestSubstitutionEnabled_G@1117300001 : Boolean;
+
+    PROCEDURE Get_ExecuteChanges_fromHead@5407620() ExecuteChanges_R : Boolean;
+    VAR
+      MasterDataRelationHead_LT@5407620 : Record 5407625;
+    BEGIN
+      MasterDataRelationHead_LT.GET(Company,"Table No.",Database);
+      ExecuteChanges_R := MasterDataRelationHead_LT."Execute Changes";
+    END;
+
+    PROCEDURE SetMenuBtnEnabled@5407621(BtnClone_P@5407620 : Boolean;BtnCopy_P@5407621 : Boolean;BtnDelete_P@5407622 : Boolean);
+    BEGIN
+      SubMenuBtnCopyEnabled_G := BtnCopy_P;
+      SubMenuBtnDeleteEnabled_G := BtnDelete_P;
+      SubMenuBtnCloneEnabled_G := BtnClone_P;
+
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE FieldHasTableRelation@1117300002() : Boolean;
+    VAR
+      MasterDataRelation_LT@1117300000 : Record 5407623;
+    BEGIN
+      //BEDAV-GH 25.01.16..
+      MasterDataRelation_LT.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(MasterDataRelation_LT);
+      IF MasterDataRelation_LT.FIND('=><') AND
+        (MasterDataRelation_LT.GETPOSITION <> MasterDataRelation_GT.GETPOSITION)
+      THEN BEGIN
+        CurrPage.UPDATE(FALSE);
+        CurrPage.SETSELECTIONFILTER(MasterDataRelation_LT);
+      END;
+      IF MasterDataRelation_LT.FIND('=><') THEN BEGIN
+        MasterDataRelation_GT := MasterDataRelation_LT;
+        EXIT((MasterDataRelation_LT."Table Relation Table No." <> 0) AND (MasterDataRelation_LT."Table Relation Field No." <> 0));
+      END;
+      //..BEDAV-GH 25.01.16
+    END;
+
+    PROCEDURE SuggestSubstitutions@1117300000();
+    VAR
+      MasterDataRelation_LT@1117300000 : Record 5407623;
+      MasterDataSubstitution_LT@1117300009 : Record 5407624;
+      NameValueBuffer_LTT@1117300002 : TEMPORARY Record 823;
+      NameValueEditing_LP@1117300001 : Page 5407652;
+      SrcRecordRef_L@1117300004 : RecordRef;
+      DstRecordRef_L@1117300003 : RecordRef;
+      Text001_L@1117300005 : TextConst 'DEU=Für Tabelle "%1" gibt es im Mandanten "%2"\%3 Datensätze.\\Möchten Sie trotzdem fortfahren?;ENU=Table "%1" contains %3 records in company "%2".\Continue anyway?';
+      KeyRef_L@1117300006 : KeyRef;
+      Text002_L@1117300007 : TextConst 'DEU=Diese Funktion kann nicht mit Tabellen mit mehrteiligem Primärschlüssel verwendet werden.;ENU=This function can not be used with tables with multi-part primary key .';
+      Dialog_L@1117300012 : Dialog;
+      PkFieldNo_L@1117300008 : Integer;
+      Text003_L@1117300010 : TextConst 'DEU=Ersetzungszuordnung:;ENU=Substitution assignment:';
+      OldValue_L@1117300011 : Text;
+      Text004_L@1117300013 : TextConst 'DEU=Bitte warten.;ENU=Please wait.';
+      LastID_L@1117300014 : Integer;
+    BEGIN
+      //BEDAV-GH 25.01.16..
+      CurrPage.SAVERECORD;
+      IF NOT FieldHasTableRelation THEN
+        EXIT;
+
+      CALCFIELDS("Source Company");
+      SrcRecordRef_L.OPEN("Table Relation Table No.",FALSE,"Source Company");
+      KeyRef_L := SrcRecordRef_L.KEYINDEX(SrcRecordRef_L.CURRENTKEYINDEX);
+      PkFieldNo_L := KeyRef_L.FIELDINDEX(1).NUMBER;
+      IF KeyRef_L.FIELDCOUNT > 1 THEN BEGIN
+        MESSAGE(Text002_L);
+        EXIT;
+      END;
+
+      DstRecordRef_L.OPEN("Table Relation Table No.",FALSE,Company);
+      CASE TRUE OF
+        (SrcRecordRef_L.COUNT = 0) OR (SrcRecordRef_L.COUNT > 1000) :
+          IF NOT CONFIRM(Text001_L,FALSE,SrcRecordRef_L.CAPTION,"Source Company",SrcRecordRef_L.COUNT) THEN
+            EXIT;
+        (DstRecordRef_L.COUNT = 0) OR (DstRecordRef_L.COUNT > 1000) :
+          IF NOT CONFIRM(Text001_L,FALSE,DstRecordRef_L.CAPTION,Company,DstRecordRef_L.COUNT) THEN
+            EXIT;
+      END;
+
+      NameValueBuffer_LTT.RESET;
+      IF NameValueBuffer_LTT.FINDLAST THEN;
+
+      Dialog_L.OPEN(Text004_L);
+
+      //vorhandene Ersetzungen
+      MasterDataSubstitution_LT.RESET;
+      MasterDataSubstitution_LT.SETRANGE(Database,Database);
+      MasterDataSubstitution_LT.SETRANGE("Destination Company",Company);
+      MasterDataSubstitution_LT.SETRANGE("Table No.","Table No.");
+      MasterDataSubstitution_LT.SETRANGE("Source Field No.","Field No.");
+      MasterDataSubstitution_LT.SETRANGE("Substitution Type",MasterDataSubstitution_LT."Substitution Type"::"Same Field");
+      MasterDataSubstitution_LT.SETRANGE("Partial Replacement",FALSE);
+      IF NOT MasterDataSubstitution_LT.ISEMPTY THEN BEGIN
+        MasterDataSubstitution_LT.FINDSET;
+        REPEAT
+          NameValueBuffer_LTT.INIT;
+          NameValueBuffer_LTT.ID += 1;
+          NameValueBuffer_LTT.Name := MasterDataSubstitution_LT.Source;
+          NameValueBuffer_LTT.Value := MasterDataSubstitution_LT.Substitution;
+          NameValueBuffer_LTT.INSERT;
+        UNTIL MasterDataSubstitution_LT.NEXT = 0;
+      END;
+
+      //Daten aus Quell-Tabelle
+      IF SrcRecordRef_L.FINDSET THEN BEGIN
+        REPEAT
+          NameValueBuffer_LTT.INIT;
+          NameValueBuffer_LTT.ID += 1;
+          NameValueBuffer_LTT.Name := FORMAT(SrcRecordRef_L.FIELD(PkFieldNo_L));
+          MasterDataSubstitution_LT.SETRANGE(Source,NameValueBuffer_LTT.Name);
+          IF MasterDataSubstitution_LT.ISEMPTY THEN
+            NameValueBuffer_LTT.INSERT;
+        UNTIL SrcRecordRef_L.NEXT = 0;
+      END;
+
+      LastID_L := NameValueBuffer_LTT.ID;
+
+      Dialog_L.CLOSE;
+
+      NameValueBuffer_LTT.RESET;
+      NameValueBuffer_LTT.SETCURRENTKEY(Name);
+      IF NameValueBuffer_LTT.FINDFIRST THEN;
+
+      NameValueEditing_LP.LOOKUPMODE := TRUE;
+      NameValueEditing_LP.EDITABLE := TRUE;
+      NameValueEditing_LP.CAPTION := Text003_L;
+      NameValueEditing_LP.SetPageSettings(SrcRecordRef_L.CAPTION,COMPANYNAME,Company,TRUE,LastID_L);
+      NameValueEditing_LP.SetSrcLookupFilter("Source Company","Table Relation Table No.","Table Relation Field No.");
+      NameValueEditing_LP.SetDstLookupFilter(Company,"Table Relation Table No.","Table Relation Field No.");
+      NameValueEditing_LP.SetRecTable(NameValueBuffer_LTT);
+      IF NameValueEditing_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        NameValueEditing_LP.GetRecTable(NameValueBuffer_LTT);
+        IF NameValueBuffer_LTT.FINDSET THEN
+          REPEAT
+            MasterDataSubstitution_LT.INIT;
+            MasterDataSubstitution_LT.VALIDATE("Table No.","Table No.");
+            MasterDataSubstitution_LT.VALIDATE("Source Field No.","Field No.");
+            MasterDataSubstitution_LT.VALIDATE(Source,NameValueBuffer_LTT.Name);
+
+            MasterDataSubstitution_LT.SETRANGE(Source,MasterDataSubstitution_LT.Source);
+            IF MasterDataSubstitution_LT.FINDFIRST THEN BEGIN
+              OldValue_L := MasterDataSubstitution_LT.Substitution;
+              MasterDataSubstitution_LT.VALIDATE(Substitution,NameValueBuffer_LTT.Value);
+              IF MasterDataSubstitution_LT.Substitution <> OldValue_L THEN BEGIN
+                MasterDataSubstitution_LT.Status := MasterDataSubstitution_LT.Status::Change;
+                MasterDataSubstitution_LT.MODIFY(TRUE);
+              END;
+            END ELSE BEGIN
+              MasterDataSubstitution_LT.INIT;
+              MasterDataSubstitution_LT.VALIDATE(Database,Database);
+              MasterDataSubstitution_LT.VALIDATE("Destination Company",Company);
+              MasterDataSubstitution_LT.VALIDATE("Table No.","Table No.");
+              MasterDataSubstitution_LT.VALIDATE("Source Field No.","Field No.");
+              MasterDataSubstitution_LT.VALIDATE("Destination Field No.","Field No.");
+              MasterDataSubstitution_LT.VALIDATE(Source,NameValueBuffer_LTT.Name);
+              MasterDataSubstitution_LT.VALIDATE("Substitution Type",MasterDataSubstitution_LT."Substitution Type"::"Same Field");
+              MasterDataSubstitution_LT.VALIDATE(Substitution,NameValueBuffer_LTT.Value);
+              MasterDataSubstitution_LT."Partial Replacement" := FALSE;
+              MasterDataSubstitution_LT.Status := MasterDataSubstitution_LT.Status::New;
+              MasterDataSubstitution_LT."No." := 0;
+              MasterDataSubstitution_LT.INSERT(TRUE);
+            END;
+          UNTIL NameValueBuffer_LTT.NEXT = 0;
+      END;
+      //..BEDAV-GH 25.01.16
+    END;
+
+    BEGIN
+    {
+      WIP SM ,Schulze Sven 2007
+      BEDAV RK 22.02.2012 MenuItems hinzugefügt für copy,clone,delete fields
+      BEDAV RK 04.04.2012 Performancesteigerung von clone fields ...
+      BEDAV RK 10.04.2012 Performancesteigerung von DeleteFieldsXXXXAll()
+      BEDAV RK 21.05.2012 Funktion OpenFilters entfernt
+      BEDAV RK 13.07.2012 Clone und Copy-Funktionen erneuert
+      BEDAV RK 27.09.2012 CheckUniqueRecords gelöscht,
+                          CopyFieldsXXXX -> "Master Data Toolkit".CopyFieldsToExistingCompanies,
+                          CopyFieldsXXXXAll -> "Master Data Toolkit".CopyFieldsToAllCompanies,
+                          DeleteFieldsXXXXAll -> "Master Data Toolkit".DeleteFieldsInAllCompanies,
+                          CloneFieldsXXXX -> "Master Data Toolkit".CloneFieldsToExistingCompanies
+                          CloneFieldsXXXXAll -> "Master Data Toolkit".CloneFieldsToAllCompanies,
+                          CopyTableXXXXParam -> "Master Data Toolkit".CopyTableToCompanies,
+                          CopyFieldsXXXXParam -> "Master Data Toolkit".CopyFieldsToCompanies,
+                          CloneTableXXXX -> "Master Data Toolkit".CopyTableToExistingCompanies,
+                          CloneTableXXXXAll -> "Master Data Toolkit".CopyTableToAllCompanies
+      BEDAV RK 08.01.2013 Triggerneuaufbau nun nur nach Abarbeitung aller Zeilen
+      BEDAV RK 22.01.2013 Wieder entfernt da NAV in OnAfterGetCurrRecord keine Transaktion offen hat
+      BEDAV RK 21.11.2013 Negate Boolean hinzugefügt
+    }
+    END.
+  }
+}
+

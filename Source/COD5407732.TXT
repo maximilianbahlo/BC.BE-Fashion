@@ -1,0 +1,304 @@
+﻿OBJECT Codeunit 5407732 Register Component Providing
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.12.18;
+    Time=12:00:00;
+    Version List=FN12.00,KBS;
+  }
+  PROPERTIES
+  {
+    TableNo=5407832;
+    OnRun=BEGIN
+            Code (Rec);
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE Code@5079200(VAR ComponentProvidingHeader_PT@5079212 : Record 5407832);
+    VAR
+      Text001_L@5079201 : TextConst 'DEU=Registriere Beleg;ENU=Register Document';
+      Text002_L@5079200 : TextConst 'DEU=darf nicht ''%1'' sein;ENU=cannot be ''%1''';
+      Location_LT@5079202 : Record 14;
+      TransferHeader_LT@5079211 : Record 5740;
+      ComponentProvidingLine_LT@5079210 : Record 5407833;
+      DialogMgt_LC@5079207 : Codeunit 5232540;
+      GetSourceDocOutbound_LC@5079206 : Codeunit 5752;
+      ReleaseTransferDocument_LC@5079205 : Codeunit 5708;
+      ComponentProvidingMgt_LC@5079204 : Codeunit 5407731;
+      NextLineNo_L@5079203 : Integer;
+    BEGIN
+      ComponentProvidingHeader_PT.TESTFIELD("Providing Registered",FALSE);
+      ComponentProvidingHeader_PT.TESTFIELD("Vendor Component Location Code");
+
+      ComponentProvidingLine_LT.RESET;
+      ComponentProvidingLine_LT.SETRANGE("Document No.",ComponentProvidingHeader_PT."No.");
+      IF ComponentProvidingLine_LT.FINDSET THEN BEGIN
+        DialogMgt_LC.OpenDialog(ComponentProvidingLine_LT.COUNT,Text001_L);
+        CLEAR(TransferHeader_LT);
+
+        REPEAT
+          //Umlagerungsaufträge erstellen
+          IF ComponentProvidingLine_LT."Quantity to Transfer" <> 0 THEN BEGIN
+            ComponentProvidingLine_LT.TESTFIELD("Component Location Code");
+
+            CLEAR(ComponentProvidingMgt_LC);
+            ComponentProvidingMgt_LC.CheckAvailableInventory(ComponentProvidingLine_LT,TRUE);
+
+            //UA Kopf Suchen oder Anlegen
+            IF (TransferHeader_LT."Transfer-from Code" <> ComponentProvidingLine_LT."Component Location Code") OR
+               (TransferHeader_LT."Transfer-to Code" <> ComponentProvidingHeader_PT."Vendor Component Location Code")
+            THEN BEGIN
+              IF NOT GetTransferHeader(ComponentProvidingHeader_PT,ComponentProvidingLine_LT,TransferHeader_LT,NextLineNo_L) THEN BEGIN
+                InsertTransferHeader(ComponentProvidingHeader_PT,ComponentProvidingLine_LT,TransferHeader_LT);
+                NextLineNo_L := 10000;
+              END;
+            END;
+
+            //UA Zeile anlegen
+            InsertTransferLine(ComponentProvidingHeader_PT,ComponentProvidingLine_LT,TransferHeader_LT,NextLineNo_L);
+          END;
+
+          //Bereitstellung reservieren
+          UpdateComponentLines(ComponentProvidingHeader_PT,ComponentProvidingLine_LT);
+
+          DialogMgt_LC.UpdateDialog(0);
+        UNTIL ComponentProvidingLine_LT.NEXT = 0;
+
+        DialogMgt_LC.CloseDialog;
+
+        TransferHeader_LT.RESET;
+        TransferHeader_LT.SETCURRENTKEY("Source Type","Source No.","Transfer-from Code","Transfer-to Code");
+        TransferHeader_LT.SETRANGE("Source Type",DATABASE::"Component Providing Header");
+        TransferHeader_LT.SETRANGE("Source No.",ComponentProvidingHeader_PT."No.");
+        IF TransferHeader_LT.FINDSET THEN BEGIN
+          REPEAT
+            //### für UA Warenausgang errichten
+            ReleaseTransferDocument_LC.RUN(TransferHeader_LT);
+
+            Location_LT.GET(TransferHeader_LT."Transfer-from Code");
+            IF Location_LT."Require Shipment" THEN BEGIN
+              //GetSourceDocOutbound_LC.SetSkipOpenWhsShipment(TRUE);
+              GetSourceDocOutbound_LC.CreateFromOutbndTransferOrder(TransferHeader_LT);
+            END;
+          UNTIL TransferHeader_LT.NEXT = 0;
+        END;
+
+        ComponentProvidingHeader_PT.VALIDATE("Providing Registered",TRUE);
+        ComponentProvidingHeader_PT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE GetTransferHeader@5079201(ComponentProvidingHeader_PT@5079203 : Record 5407832;ComponentProvidingLine_PT@5079202 : Record 5407833;VAR TransferHeader_PT@5079201 : Record 5740;VAR NextLineNo_P@5079200 : Integer) : Boolean;
+    VAR
+      TransferLine_LT@5079204 : Record 5741;
+    BEGIN
+      TransferHeader_PT.RESET;
+      TransferHeader_PT.SETCURRENTKEY("Source Type","Source No.","Transfer-from Code","Transfer-to Code");
+      TransferHeader_PT.SETRANGE("Transfer-from Code",ComponentProvidingLine_PT."Component Location Code");
+      TransferHeader_PT.SETRANGE("Transfer-to Code",ComponentProvidingHeader_PT."Vendor Component Location Code");
+      TransferHeader_PT.SETRANGE("Source Type", DATABASE::"Component Providing Header");
+      TransferHeader_PT.SETRANGE("Source No.", ComponentProvidingHeader_PT."No.");
+      TransferHeader_PT.SETRANGE(Status, TransferHeader_PT.Status::Open);
+      IF TransferHeader_PT.FINDFIRST THEN BEGIN
+        TransferLine_LT.RESET;
+        TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
+        IF TransferLine_LT.FINDLAST THEN
+          NextLineNo_P := TransferLine_LT."Line No." + 10000
+        ELSE
+          NextLineNo_P := 10000;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE InsertTransferHeader@5079202(ComponentProvidingHeader_PT@5079202 : Record 5407832;ComponentProvidingLine_PT@5079201 : Record 5407833;VAR TransferHeader_PT@5079200 : Record 5740);
+    BEGIN
+      TransferHeader_PT.INIT;
+      TransferHeader_PT."No." := '';
+      TransferHeader_PT.INSERT(TRUE);
+      TransferHeader_PT.VALIDATE("Transfer-from Code",ComponentProvidingLine_PT."Component Location Code");
+      TransferHeader_PT.VALIDATE("Transfer-to Code",ComponentProvidingHeader_PT."Vendor Component Location Code");
+      TransferHeader_PT.VALIDATE("Shipment Date", ComponentProvidingHeader_PT."Shipment Date");
+      TransferHeader_PT."Source Type" := DATABASE::"Component Providing Header";
+      TransferHeader_PT."Source No." := ComponentProvidingHeader_PT."No.";
+      TransferHeader_PT.MODIFY;
+    END;
+
+    PROCEDURE InsertTransferLine@5079203(ComponentProvidingHeader_PT@5079203 : Record 5407832;ComponentProvidingLine_PT@5079202 : Record 5407833;TransferHeader_PT@5079201 : Record 5740;VAR NextLineNo_P@5079200 : Integer);
+    VAR
+      TransferLine_LT@5079204 : Record 5741;
+    BEGIN
+      TransferLine_LT.INIT;
+      TransferLine_LT."Document No." := TransferHeader_PT."No.";
+      TransferLine_LT."Line No." := NextLineNo_P;
+      NextLineNo_P := NextLineNo_P + 10000;
+      TransferLine_LT.INSERT(TRUE);
+
+      TransferLine_LT.VALIDATE("Item No.",ComponentProvidingLine_PT."Item No.");
+      TransferLine_LT.VALIDATE("Variant Code",ComponentProvidingLine_PT."Variant Code");
+      TransferLine_LT.VALIDATE("Shipment Date",ComponentProvidingHeader_PT."Shipment Date");
+      TransferLine_LT.VALIDATE("Unit of Measure Code",ComponentProvidingLine_PT."Providing Unit of Measure");
+      TransferLine_LT.VALIDATE(Quantity,ComponentProvidingLine_PT."Quantity to Transfer");
+
+      TransferLine_LT."Source Type" := DATABASE::"Component Providing Line";
+      TransferLine_LT."Source No." := ComponentProvidingLine_PT."Document No.";
+      TransferLine_LT."Source Line No." := ComponentProvidingLine_PT."Line No.";
+      TransferLine_LT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE UpdateComponentLines@5079206(ComponentProvidingHeader_PT@5079201 : Record 5407832;ComponentProvidingLine_PT@5079200 : Record 5407833);
+    VAR
+      PurchaseComponentLine_LT@5079209 : Record 5407831;
+      CompProvidingDetailLine_LT@5079207 : Record 5407834;
+      QuantityRest_L@5079202 : Decimal;
+      Factor_L@5079206 : Decimal;
+      SumQuantityToProvide_L@5079205 : Decimal;
+      NewQuantityToProvide_L@5079204 : Decimal;
+      RoundingDifference_L@5079203 : Decimal;
+      Text001_L@5079211 : TextConst 'DEU=Bereitgestellte Menge für Komponente "%1" (Farbe: %2, Größe: %3) zu hoch.;ENU=Quantity to provide is too large for component "%1" (colour: %2, size: %3).';
+      Text002_L@5079210 : TextConst 'DEU=Rundungsdifferenz bei Mengenanpassung für Komponente "%1" (Farbe: %2, Größe: %3) zu hoch.;ENU=Rounding Difference is too large for component "%1" (colour: %2,size: %3).';
+    BEGIN
+      QuantityRest_L := ComponentProvidingLine_PT."Quantity to Provide (Base)";   // beterna MTH 09.10.18
+
+      CompProvidingDetailLine_LT.RESET;
+      CompProvidingDetailLine_LT.SETRANGE("Document No.",ComponentProvidingLine_PT."Document No.");
+      CompProvidingDetailLine_LT.SETRANGE("Document Line No.",ComponentProvidingLine_PT."Line No.");
+      IF CompProvidingDetailLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          PurchaseComponentLine_LT.GET(CompProvidingDetailLine_LT."Purch. Comp. Document Type",
+                                        CompProvidingDetailLine_LT."Purch. Comp. Document No.",
+                                        CompProvidingDetailLine_LT."Purch. Comp. Document Line No.",
+                                        CompProvidingDetailLine_LT."Purch. Comp. Line No.");
+          PurchaseComponentLine_LT.TESTFIELD("Item No.",ComponentProvidingLine_PT."Item No.");
+          PurchaseComponentLine_LT.TESTFIELD("Variant Code",ComponentProvidingLine_PT."Variant Code");
+
+          // beterna MTH 09.10.18 mit Basismengen rechnen
+          IF (ComponentProvidingLine_PT."Quantity to Provide (Base)" <> 0) OR (QuantityRest_L > 0) THEN BEGIN
+            IF PurchaseComponentLine_LT."Outstanding Quantity (Base)" >= QuantityRest_L THEN BEGIN
+              PurchaseComponentLine_LT.VALIDATE("Quantity Provided",PurchaseComponentLine_LT."Quantity Provided" + (QuantityRest_L * PurchaseComponentLine_LT."Qty. per Unit of Measure"));
+              QuantityRest_L := 0;
+            END ELSE BEGIN
+              QuantityRest_L -= PurchaseComponentLine_LT."Outstanding Quantity (Base)";
+              PurchaseComponentLine_LT.VALIDATE("Quantity Provided",PurchaseComponentLine_LT."Quantity Provided" + PurchaseComponentLine_LT."Outstanding Quantity");
+            END;
+          END;
+          PurchaseComponentLine_LT."In Providing Document" := FALSE;
+          PurchaseComponentLine_LT.MODIFY;
+        UNTIL CompProvidingDetailLine_LT.NEXT = 0;
+      END;
+
+      IF QuantityRest_L > 0 THEN
+        ERROR(Text001_L,ComponentProvidingLine_PT."Item No. 2",ComponentProvidingLine_PT.Colour,ComponentProvidingLine_PT.Size);
+    END;
+
+    LOCAL PROCEDURE "###Undo###"@5079205();
+    BEGIN
+    END;
+
+    PROCEDURE UndoRegistration@5079204(ComponentProvidingHeader_PT@5079200 : Record 5407832;AskConfirm_P@5079212 : Boolean);
+    VAR
+      TransferHeader_LT@5079207 : Record 5740;
+      TransferShipmentHeader_LT@5079206 : Record 5744;
+      PurchaseComponentLine_LT@5079214 : Record 5407831;
+      WarehouseShipmentHeader_LT@5079205 : Record 7320;
+      ComponentProvidingHeader_LT@5079203 : Record 5407832;
+      ComponentProvidingLine_LT@5079204 : Record 5407833;
+      CompProvidingDetailLine_LT@5079213 : Record 5407834;
+      WhseShipmentRelease_LC@5079202 : Codeunit 7310;
+      ReleaseTransferDocument_LC@5079201 : Codeunit 5708;
+      Text001_L@5079210 : TextConst 'DEU=Registrierung kann nicht storniert werden.\Die Umlagerung wurde bereits gebucht;ENU=Can not undo registration.\Transfer already posted';
+      Text002_L@5079209 : TextConst 'DEU=Es existieren bereits exportierte WKS Belege, die noch nicht storniert wurden.;ENU=There are already exported and uncanceled WKS documents.';
+      Text003_L@5079208 : TextConst 'DEU="Registrierung kann nicht storniert werden. \Es existiert mind. eine Zeile mit ''%1 = TRUE'' in %2 %3.";ENU="Can not undo registration.\There is at least one line with ''%1 = TRUE'' in %2 %3."';
+      Text004_L@5079211 : TextConst 'DEU=Wollen sie die Registrierung für %1 wirklich stornieren?;ENU=Undo Registration for %1.\Continue?';
+    BEGIN
+      ComponentProvidingHeader_PT.TESTFIELD("Providing Registered",TRUE);
+
+      IF AskConfirm_P THEN
+        IF NOT CONFIRM(Text004_L,FALSE,ComponentProvidingHeader_PT."No.") THEN
+          ERROR('');
+
+      //### gibt es gebuchte Umlagerungen:
+      TransferShipmentHeader_LT.RESET;
+      TransferShipmentHeader_LT.SETRANGE("Source Type",DATABASE::"Component Providing Header");
+      TransferShipmentHeader_LT.SETRANGE("Source No.",ComponentProvidingHeader_PT."No.");
+      IF NOT TransferShipmentHeader_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+
+      //### Umlagerungsauftrag löschen:
+      TransferHeader_LT.RESET;
+      TransferHeader_LT.SETRANGE("Source Type",DATABASE::"Component Providing Header");
+      TransferHeader_LT.SETRANGE("Source No.",ComponentProvidingHeader_PT."No.");
+      IF TransferHeader_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        IF TransferHeader_LT.Status <> TransferHeader_LT.Status::Open THEN BEGIN
+          CLEAR(ReleaseTransferDocument_LC);
+          ReleaseTransferDocument_LC.Reopen(TransferHeader_LT);
+        END;
+
+        //### WA löschen:
+        WarehouseShipmentHeader_LT.RESET;
+        WarehouseShipmentHeader_LT.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
+        WarehouseShipmentHeader_LT.SETRANGE("Source Type",DATABASE::"Transfer Line");
+        WarehouseShipmentHeader_LT.SETRANGE("Source Subtype",0);
+        WarehouseShipmentHeader_LT.SETRANGE("Source Document",WarehouseShipmentHeader_LT."Source Document"::"Outbound Transfer");
+        WarehouseShipmentHeader_LT.SETRANGE("Source No.",TransferHeader_LT."No.");
+        IF WarehouseShipmentHeader_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            //### Status des WA zurücksetzen:
+            IF WarehouseShipmentHeader_LT.Status <> WarehouseShipmentHeader_LT.Status::Open THEN BEGIN
+              CLEAR(WhseShipmentRelease_LC);
+              WhseShipmentRelease_LC.Reopen(WarehouseShipmentHeader_LT);
+            END;
+
+            WarehouseShipmentHeader_LT.DELETE(TRUE);
+          UNTIL WarehouseShipmentHeader_LT.NEXT = 0;
+        END;
+
+        TransferHeader_LT.DELETE(TRUE);
+      END;
+
+      //### bereitgestellte Menge löschen:
+      CompProvidingDetailLine_LT.RESET;
+      CompProvidingDetailLine_LT.SETRANGE("Document No.",ComponentProvidingHeader_PT."No.");
+      IF CompProvidingDetailLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          ComponentProvidingLine_LT.GET(CompProvidingDetailLine_LT."Document No.",CompProvidingDetailLine_LT."Document Line No.");
+          PurchaseComponentLine_LT.GET(CompProvidingDetailLine_LT."Purch. Comp. Document Type",
+                                        CompProvidingDetailLine_LT."Purch. Comp. Document No.",
+                                        CompProvidingDetailLine_LT."Purch. Comp. Document Line No.",
+                                        CompProvidingDetailLine_LT."Purch. Comp. Line No.");
+          PurchaseComponentLine_LT.TESTFIELD("Item No.",ComponentProvidingLine_LT."Item No.");
+          PurchaseComponentLine_LT.TESTFIELD("Variant Code",ComponentProvidingLine_LT."Variant Code");
+
+          IF PurchaseComponentLine_LT."Quantity Provided" <> 0 THEN BEGIN
+            PurchaseComponentLine_LT.VALIDATE("Quantity Provided",PurchaseComponentLine_LT."Quantity Provided" - CompProvidingDetailLine_LT."Quantity Provided");
+            IF PurchaseComponentLine_LT."Quantity Provided" < 0 THEN
+              PurchaseComponentLine_LT.VALIDATE("Quantity Provided",0);
+          END;
+          PurchaseComponentLine_LT."In Providing Document" := TRUE;
+          PurchaseComponentLine_LT.MODIFY;
+        UNTIL CompProvidingDetailLine_LT.NEXT = 0;
+      END;
+
+      //### Status zurücksetzen:
+      ComponentProvidingLine_LT.RESET;
+      ComponentProvidingLine_LT.SETRANGE("Document No.",ComponentProvidingHeader_PT."No.");
+      ComponentProvidingLine_LT.MODIFYALL("Providing Registered",FALSE);
+
+      ComponentProvidingHeader_LT.GET(ComponentProvidingHeader_PT."No.");
+      ComponentProvidingHeader_LT."Providing Registered" := FALSE;
+      ComponentProvidingHeader_LT.MODIFY;
+    END;
+
+    BEGIN
+    {
+      beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)
+      beterna MTH 09.10.18 Anp. UpdateComponentLines Rechnen mit Basismengen
+    }
+    END.
+  }
+}
+

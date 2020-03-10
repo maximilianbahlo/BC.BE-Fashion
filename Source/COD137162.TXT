@@ -1,0 +1,2694 @@
+﻿OBJECT Codeunit 137162 SCM Warehouse - Shipping III
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Warehouse] [SCM]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ItemJournalTemplate@1008 : Record 82;
+      ItemJournalBatch@1006 : Record 233;
+      WarehouseJournalTemplate@1009 : Record 7309;
+      WarehouseJournalBatch@1007 : Record 7310;
+      LocationWhite@1002 : Record 14;
+      LocationBlue@1017 : Record 14;
+      LocationOrange@1018 : Record 14;
+      LocationYellow@1036 : Record 14;
+      LocationGreen@1035 : Record 14;
+      LocationRed@1032 : Record 14;
+      LocationInTransit@1016 : Record 14;
+      LocationSilver@1026 : Record 14;
+      LocationBlack@1043 : Record 14;
+      Assert@1015 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryInventory@1005 : Codeunit 132201;
+      LibraryItemTracking@1022 : Codeunit 130502;
+      LibraryPurchase@1011 : Codeunit 130512;
+      LibrarySales@1010 : Codeunit 130509;
+      LibraryService@1050 : Codeunit 131902;
+      LibraryManufacturing@1013 : Codeunit 132202;
+      LibraryAssembly@1012 : Codeunit 132207;
+      LibraryUtility@1003 : Codeunit 131000;
+      LibraryVariableStorage@1014 : Codeunit 131004;
+      LibrarySetupStorage@1060 : Codeunit 131009;
+      LibraryWarehouse@1004 : Codeunit 132204;
+      LibraryLowerPermissions@1024 : Codeunit 132217;
+      LibraryRandom@1000 : Codeunit 130440;
+      LibraryReportDataset@1056 : Codeunit 131007;
+      isInitialized@1001 : Boolean;
+      ValueMustBeEqualTxt@1019 : TextConst 'ENU=Value must be equal.';
+      InvtPickCreatedTxt@1027 : TextConst 'ENU=Number of Invt. Pick activities created';
+      NothingToHandleErr@1031 : TextConst '@@@=%1: Details;ENU=Nothing to handle. %1.';
+      QtyReservedNotFromInventoryTxt@1030 : TextConst 'ENU=The quantity to be picked is not in inventory yet. You must first post the supply from which the source document is reserved';
+      NothingToHandleNonPickableBinTxt@1020 : TextConst '@@@=%1: Field("Bin Code");ENU=The quantity to be picked is in bin %1, which is not set up for picking';
+      NothingToHandleReplenishmentBinTxt@1021 : TextConst '@@@=%1: Field("Bin Code");ENU=The quantity to be picked is in bin %1, which is set up for receiving or shipping';
+      NoDetailsForNothingToHandleErr@1028 : TextConst 'ENU=Nothing to handle message has no further details.';
+      NothingToHandleDetailsQueueNotEmptyErr@1025 : TextConst 'ENU=Nothing to handle details text queue must be empty now.';
+      AssemblyOrderMsg@1041 : TextConst '@@@="%1 = Due Date";ENU=Due Date %1 is before work date %2 in one or more of the assembly lines.';
+      PickActivityMsg@1040 : TextConst 'ENU=Pick activity';
+      ItemTrackingMode@1045 : ' ,AssignLotNo,SelectEntries,AssignSerialNo,ApplyFromItemEntry,AssignAutoSerialNo,AssignAutoLotAndSerialNo,AssignManualLotNo,AssignManualTwoLotNo,AssignTwoLotNo,SelectEntriesForMultipleLines,UpdateQty,PartialAssignManualTwoLotNo';
+      UndoShipmentConfirmMessageQst@1054 : TextConst 'ENU=Do you really want to undo the selected Shipment lines';
+      ReservationMode@1055 : ' ,ReserveFromCurrentLine,AutoReserve';
+      ReportName@1047 : 'SalesShipment,ItemTrackingAppendix';
+      UndoShipmentConfirmQst@1048 : TextConst 'ENU=Do you want to undo the selected shipment line(s)?';
+      UndoConsumptionConfirmQst@1049 : TextConst 'ENU=Do you want to undo consumption of the selected shipment line(s)?';
+      UndoType@1051 : 'UndoShipment,UndoConsumption';
+      CannotChangeValueErr@1023 : TextConst 'ENU=You cannot change %1 because one or more lines exist.';
+
+    [Test]
+    [HandlerFunctions(MessageHandler,ItemTrackingLinesPageHandler,ConfirmHandlerAsTrue)]
+    PROCEDURE UndoSalesShipmentLineFullWithAsmItemSerialAndItemtrackingLot@251();
+    VAR
+      AssemblyItem@1000 : Record 27;
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Test PostiveAdjmt Quantity on Whse Entry after undo Sales Shipment Line with Full Qty when Items are created with Serial and Lot specific.
+      Initialize;
+      Quantity := LibraryRandom.RandInt(100);
+      CreateSerialItemWithRepSysAssembly(AssemblyItem);
+      ItemTrackingWithLotSpecific(AssemblyItem,Quantity,Quantity,ItemTrackingMode::AssignAutoSerialNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,ItemTrackingLinesPageHandler,ConfirmHandlerAsTrue)]
+    PROCEDURE UndoSalesShipmentLinePartialWithAsmItemLotAndItemtrackingLot@283();
+    VAR
+      AssemblyItem@1002 : Record 27;
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Test PostiveAdjmt Quantity on Whse Entry after undo Sales Shipment Line with Partial Qty when Items are created with Lot specific.
+      Initialize;
+      Quantity := 100;
+      CreateItemWithRepSysAssembly(AssemblyItem);
+      ItemTrackingWithLotSpecific(AssemblyItem,Quantity,Quantity / LibraryRandom.RandInt(3),
+        ItemTrackingMode::AssignLotNo)
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,ItemTrackingLinesPageHandler,ConfirmHandlerAsTrue)]
+    PROCEDURE UndoSalesShipmentLineFullWithAsmItemLotAndItemtrackingLot@282();
+    VAR
+      AssemblyItem@1002 : Record 27;
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Test PostiveAdjmt Quantity on Whse Entry after undo Sales Shipment Line with Full Qty when Items are created with Lot specific.
+      Initialize;
+      Quantity := LibraryRandom.RandInt(100);
+      CreateItemWithRepSysAssembly(AssemblyItem);
+      ItemTrackingWithLotSpecific(AssemblyItem,Quantity,Quantity,ItemTrackingMode::AssignLotNo)
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ConfirmHandlerAsTrue)]
+    PROCEDURE UndoSalesShipmentLinePartialWithAsmItemLotAndItemtrackingSerial@239();
+    VAR
+      AssemblyItem@1001 : Record 27;
+      Quantity@1000 : Decimal;
+    BEGIN
+      // Test PostiveAdjmt Quantity on Whse Entry after undo Sales Shipment Line with Partial Qty when Items are created with Lot and Serial specific.
+      Initialize;
+      Quantity := 100;
+      CreateItemWithRepSysAssembly(AssemblyItem);
+      ItemTrackingWithSerialSpecific(AssemblyItem,Quantity,Quantity / LibraryRandom.RandInt(3),
+        ItemTrackingMode::AssignLotNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ConfirmHandlerAsTrue)]
+    PROCEDURE UndoSalesShipmentLineFullWithAsmItemLotAndItemtrackingSerial@237();
+    VAR
+      AssemblyItem@1002 : Record 27;
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Test PostiveAdjmt Quantity on Whse Entry after undo Sales Shipment Line with Full Qty when Items are created with Lot and Serial specific.
+      Initialize;
+      Quantity := LibraryRandom.RandInt(100);
+      CreateItemWithRepSysAssembly(AssemblyItem);
+      ItemTrackingWithSerialSpecific(AssemblyItem,Quantity,Quantity,ItemTrackingMode::AssignLotNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ConfirmHandlerAsTrue)]
+    PROCEDURE UndoSalesShipmentLinePartialWithAsmItemSerialAndItemtrackingSerial@285();
+    VAR
+      AssemblyItem@1003 : Record 27;
+      Quantity@1002 : Decimal;
+    BEGIN
+      // Test PostiveAdjmt Quantity on Whse Entry after undo Sales Shipment Line with Partial Qty when Items are created with Serial specific.
+      Initialize;
+      Quantity := 100;
+      CreateSerialItemWithRepSysAssembly(AssemblyItem);
+      ItemTrackingWithSerialSpecific(AssemblyItem,Quantity,Quantity / LibraryRandom.RandInt(3),
+        ItemTrackingMode::AssignAutoSerialNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ConfirmHandlerAsTrue)]
+    PROCEDURE UndoSalesShipmentLineFullWithAsmItemSerialAndItemtrackingSerial@284();
+    VAR
+      AssemblyItem@1002 : Record 27;
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Test PostiveAdjmt Quantity on Whse Entry after undo Sales Shipment Line with Full Qty when Items are created with Serial specific.
+      Initialize;
+      Quantity := LibraryRandom.RandInt(100);
+      CreateSerialItemWithRepSysAssembly(AssemblyItem);
+      ItemTrackingWithSerialSpecific(AssemblyItem,Quantity,Quantity,ItemTrackingMode::AssignAutoSerialNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,ItemTrackingLinesPageHandler,ConfirmHandlerAsTrue)]
+    PROCEDURE UndoSalesShipmentLinePartialWithAsmItemSerialAndItemtrackingLot@261();
+    VAR
+      AssemblyItem@1002 : Record 27;
+      Quantity@1001 : Decimal;
+    BEGIN
+      // Test PostiveAdjmt Quantity on Whse Entry after undo Sales Shipment Line with Partial Qty when Items are created with Serial and Lot specific.
+      Initialize;
+      Quantity := LibraryRandom.RandInt(100);
+      CreateSerialItemWithRepSysAssembly(AssemblyItem);
+      ItemTrackingWithLotSpecific(AssemblyItem,Quantity,Quantity / LibraryRandom.RandInt(3),
+        ItemTrackingMode::AssignAutoSerialNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ItemTrackingSummaryPageHandler)]
+    PROCEDURE WarehousePickAccordingToFEFOWithSerialItemTrackingUsingDifferentExpirationDate@75();
+    BEGIN
+      // Setup.
+      Initialize;
+      WarehousePickAccordingToFEFOWithSerialItemTracking(TRUE);  // Use DifferentExpirationDate as True.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ItemTrackingSummaryPageHandler)]
+    PROCEDURE WarehousePickAccordingToFEFOWithSerialItemTrackingUsingSameExpirationDate@166();
+    BEGIN
+      // Setup.
+      Initialize;
+      WarehousePickAccordingToFEFOWithSerialItemTracking(FALSE);  // Use DifferentExpirationDate as False.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ItemTrackingSummaryPageHandler)]
+    PROCEDURE WarehousePickAccordingToFEFOWithLotAndSerialItemTrackingUsingDifferentExpirationDate@184();
+    BEGIN
+      // Setup.
+      Initialize;
+      WarehousePickAccordingToFEFOWithLotAndSerialItemTracking(TRUE);  // Use DifferentExpirationDate as True.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ItemTrackingSummaryPageHandler)]
+    PROCEDURE WarehousePickAccordingToFEFOWithLotAndSerialItemTrackingUsingSameExpirationDate@183();
+    BEGIN
+      // Setup.
+      Initialize;
+      WarehousePickAccordingToFEFOWithLotAndSerialItemTracking(FALSE);  // Use DifferentExpirationDate as False.
+    END;
+
+    [Test]
+    [HandlerFunctions(WhseItemTrackingLinesPageHandler)]
+    PROCEDURE WarehousePickAccordingToFEFODoesNotConsiderStockWithLaterExpirationDate@33();
+    VAR
+      Location@1000 : Record 14;
+      Item@1001 : Record 27;
+      BinPick@1005 : Record 7354;
+      BinBulk@1007 : Record 7354;
+      SalesHeader@1003 : Record 36;
+      WarehouseShipmentLine@1004 : Record 7321;
+      WarehouseActivityLine@1006 : Record 5767;
+      Quantity@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Warehouse Pick] [FEFO]
+      // [SCENARIO 380556] Picking by FEFO always takes the first expiring lot in a pick zone.
+      Initialize;
+
+      // [GIVEN] Full WMS Location with "Pick According to FEFO" enabled.
+      CreateWMSLocationWithFEFOEnabled(Location);
+
+      // [GIVEN] Lot-tracked Item.
+      CreateItemWithLotItemTrackingCode(Item,TRUE,'');
+
+      // [GIVEN] Two same sized (quantity = "Q") lots "L1" and "L2" of Item is put-away on the Location.
+      // [GIVEN] "L1" is expiring earlier than "L2" and is placed into BULK zone.
+      // [GIVEN] "L2" is expiring later than "L1" and is placed into PICK zone.
+      Quantity := LibraryRandom.RandInt(10);
+      FindBinForPickZone(BinPick,Location.Code,TRUE); // PICK zone
+      UpdateAndTrackInventoryUsingWhseJournal(BinPick,Item,Quantity,'',WORKDATE + LibraryRandom.RandIntInRange(11,20));
+      FindBinForPickZone(BinBulk,Location.Code,FALSE); // BULK zone
+      UpdateAndTrackInventoryUsingWhseJournal(BinBulk,Item,Quantity,'',WORKDATE + LibraryRandom.RandInt(10));
+
+      // [GIVEN] Warehouse Shipment created out of Sales Order with Item and quantity = "Q".
+      CreateAndReleaseSalesOrder(
+        SalesHeader,LibrarySales.CreateCustomerNo,Item."No.",Quantity,Location.Code,'',FALSE,ReservationMode::" ");
+      CreateWarehouseShipmentFromSalesHeader(SalesHeader);
+
+      // [WHEN] Create Pick from Sales Shipment.
+      CreatePickFromWarehouseShipment(WarehouseShipmentLine."Source Document"::"Sales Order",SalesHeader."No.");
+
+      // [THEN] Warehouse pick from the bin in pick zone is created.
+      FindWarehouseActivityLine(
+        WarehouseActivityLine,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+        WarehouseActivityLine."Activity Type"::Pick);
+      WarehouseActivityLine.TESTFIELD("Bin Code",BinPick.Code);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ItemTrackingSummaryPageHandler,MessageHandler)]
+    PROCEDURE InventoryPickAccordingToFEFOWithSerialItemTrackingUsingDifferentExpirationDate@79();
+    BEGIN
+      // Setup.
+      Initialize;
+      InventoryPickAccordingToFEFOWithSerialItemTracking(TRUE);  // Use DifferentExpirationDate as True.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ItemTrackingSummaryPageHandler,MessageHandler)]
+    PROCEDURE InventoryPickAccordingToFEFOWithSerialItemTrackingUsingSameExpirationDate@162();
+    BEGIN
+      // Setup.
+      Initialize;
+      InventoryPickAccordingToFEFOWithSerialItemTracking(FALSE);  // Use DifferentExpirationDate as False.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ItemTrackingSummaryPageHandler,MessageHandler)]
+    PROCEDURE InventoryPickAccordingToFEFOWithLotAndSerialItemTrackingUsingDifferentExpirationDate@199();
+    BEGIN
+      // Setup.
+      Initialize;
+      InventoryPickAccordingToFEFOWithLotAndSerialItemTracking(TRUE);  // Use DifferentExpirationDate as True.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler,ItemTrackingSummaryPageHandler,MessageHandler)]
+    PROCEDURE InventoryPickAccordingToFEFOWithLotAndSerialItemTrackingUsingSameExpirationDate@198();
+    BEGIN
+      // Setup.
+      Initialize;
+      InventoryPickAccordingToFEFOWithLotAndSerialItemTracking(FALSE);  // Use DifferentExpirationDate as False.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,ItemTrackingSummaryPageHandler,MessageHandler)]
+    PROCEDURE InventoryPickAccordingToFEFOWithLotItemTrackingUsingDifferentExpirationDate@177();
+    BEGIN
+      // Setup.
+      Initialize;
+      InventoryPickAccordingToFEFOWithLotItemTracking(TRUE);  // Use DifferentExpirationDate as True.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,ItemTrackingSummaryPageHandler,MessageHandler)]
+    PROCEDURE InventoryPickAccordingToFEFOWithLotItemTrackingUsingSameExpirationDate@175();
+    BEGIN
+      // Setup.
+      Initialize;
+      InventoryPickAccordingToFEFOWithLotItemTracking(FALSE);  // Use DifferentExpirationDate as False.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler)]
+    PROCEDURE MovementAccordingToFEFOWithSerialItemTrackingUsingDifferentExpirationDate@25();
+    BEGIN
+      // Setup.
+      Initialize;
+      MovementAccordingToFEFOWithItemTracking(TRUE,TRUE,FALSE);  // Use DifferentExpirationDate as True.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler)]
+    PROCEDURE MovementAccordingToFEFOWithSerialItemTrackingUsingSameExpirationDate@121();
+    BEGIN
+      // Setup.
+      Initialize;
+      MovementAccordingToFEFOWithItemTracking(FALSE,TRUE,FALSE);  // Use DifferentExpirationDate as False.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler)]
+    PROCEDURE MovementAccordingToFEFOWithLotAndSerialItemTrackingUsingDifferentExpirationDate@107();
+    BEGIN
+      // Setup.
+      Initialize;
+      MovementAccordingToFEFOWithItemTracking(TRUE,TRUE,TRUE);  // Use DifferentExpirationDate as True.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,EnterQuantityToCreatePageHandler)]
+    PROCEDURE MovementAccordingToFEFOWithLotAndSerialItemTrackingUsingSameExpirationDate@104();
+    BEGIN
+      // Setup.
+      Initialize;
+      MovementAccordingToFEFOWithItemTracking(FALSE,TRUE,TRUE);  // Use DifferentExpirationDate as False.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler)]
+    PROCEDURE MovementAccordingToFEFOWithLotItemTrackingUsingDifferentExpirationDate@122();
+    BEGIN
+      // Setup.
+      Initialize;
+      MovementAccordingToFEFOWithItemTracking(TRUE,FALSE,TRUE);  // Use DifferentExpirationDate as True.
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler)]
+    PROCEDURE MovementAccordingToFEFOWithLotItemTrackingUsingSameExpirationDate@120();
+    BEGIN
+      // Setup.
+      Initialize;
+      MovementAccordingToFEFOWithItemTracking(FALSE,FALSE,TRUE);  // Use DifferentExpirationDate as False.
+    END;
+
+    [Test]
+    [HandlerFunctions(WhseItemTrackingLinesPageHandler)]
+    PROCEDURE MovementAccordingToFEFOIsNotPermittedFromReplenishmentBin@40();
+    VAR
+      Location@1000 : Record 14;
+      Item@1001 : Record 27;
+      BinFrom@1005 : Record 7354;
+      BinTo@1004 : Record 7354;
+      WhseWorksheetLine@1003 : Record 7326;
+      Quantity@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Warehouse Movement] [FEFO]
+      // [SCENARIO 380556] Movement should not be created from a replenishment Bin (with SHIP or RECEIVE type). "Nothing to handle" error message with description of the issue and Bin no. should be thrown.
+      Initialize;
+
+      // [GIVEN] Full WMS Location with "Pick According to FEFO" enabled.
+      CreateWMSLocationWithFEFOEnabled(Location);
+
+      // [GIVEN] Lot-tracked Item.
+      CreateItemWithLotItemTrackingCode(Item,TRUE,'');
+
+      // [GIVEN] Quantity "Q" of Item is put-away in a bin in RECEIVE zone.
+      Quantity := LibraryRandom.RandInt(10);
+      FindReplenishmentBin(BinFrom,Location.Code);
+      UpdateAndTrackInventoryUsingWhseJournal(BinFrom,Item,Quantity,'',WORKDATE + LibraryRandom.RandInt(10));
+
+      // [GIVEN] Movement Worksheet Line from the bin in RECEIVE zone to a bin in PICK zone for Item is created.
+      FindBinForPickZone(BinTo,Location.Code,TRUE);
+      BinTo.VALIDATE("Bin Ranking",LibraryRandom.RandInt(100));
+      BinTo.MODIFY(TRUE);
+      CreateMovementWorksheetLine(WhseWorksheetLine,BinTo,Item."No.",Quantity);
+      WhseWorksheetLine."Qty. to Handle" := Quantity;
+      WhseWorksheetLine."Qty. to Handle (Base)" := Quantity;
+      WhseWorksheetLine.MODIFY(TRUE);
+
+      // [WHEN] Create Movement from Movement Worksheet Line.
+      ASSERTERROR LibraryWarehouse.WhseSourceCreateDocument(WhseWorksheetLine,0,FALSE,FALSE,FALSE);
+
+      // [THEN] Movement is not created.
+      // [THEN] "Nothing to handle" error with the indication of a not suitable bin from which a required lot is stored.
+      Assert.ExpectedError(STRSUBSTNO(NothingToHandleErr,STRSUBSTNO(NothingToHandleReplenishmentBinTxt,BinFrom.Code)));
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,ConfirmHandler,SalesShipmentReportHandler)]
+    PROCEDURE CorrectionQuantityForLotInReportSalesShipment@357();
+    BEGIN
+      // Test to verify Correction Quantity is correct for Lot tracking line in Report 208 (Sales - Shipment)
+      VerifyReportForUndoShipmentWithLotTracking(ReportName::SalesShipment,'TrackingSpecBufferLotNo','TrackingSpecBufferQty');
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,ConfirmHandler,ItemTrackingAppendixRequestPageHandler)]
+    PROCEDURE CorrectionQuantityForLotInReportItemTrackingAppendix@362();
+    BEGIN
+      // Test to verify Correction Quantity is correct for Lot tracking line in Report 6521 (Item Tracking Appendix)
+      VerifyReportForUndoShipmentWithLotTracking(ReportName::ItemTrackingAppendix,'LotNo','TotalQuantity');
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,ConfirmHandler,ServiceShipmentReportHandler)]
+    PROCEDURE CorrectionQuantityForLotInReportServiceShipmentWithUndoShipment@332();
+    BEGIN
+      // Test to verify Correction Quantity is correct for Lot tracking line with Undo Shipment in Report 5913 (Service - Shipment)
+      CorrectionQuantityForLotInReportServiceShipment(UndoType::UndoShipment);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,ConfirmHandler,ServiceShipmentReportHandler)]
+    PROCEDURE CorrectionQuantityForLotInReportServiceShipmentWithUndoConsumption@343();
+    BEGIN
+      // Test to verify Correction Quantity is correct for Lot tracking line with Undo Consumption in Report 5913 (Service - Shipment)
+      CorrectionQuantityForLotInReportServiceShipment(UndoType::UndoConsumption);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler)]
+    PROCEDURE FEFOPickWithMultipleUOMs@349();
+    VAR
+      Bin@1010 : Record 7354;
+      Item@1008 : Record 27;
+      ItemUnitOfMeasure@1002 : Record 5404;
+      WarehouseShipmentLine@1005 : Record 7321;
+      SalesHeader@1003 : Record 36;
+      Quantity@1004 : ARRAY [2] OF Decimal;
+      QtyPerUOM@1006 : Decimal;
+      OldPickAccordingToFEFO@1001 : Boolean;
+    BEGIN
+      // [FEATURE] [Warehouse Pick] [FEFO]
+      // [SCENARIO] Check that can pick Quantity if available when "Pick According to FEFO" set, Item with multiple UOMs.
+
+      // [GIVEN] Set "Pick According to FEFO" for Location, Lot Tracked Item with two lots of quantities "Q1" and "Q2" availavble in some bin (UOM with coeff "C" > 1).
+      Initialize;
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,TRUE);
+
+      QtyPerUOM := 76; // QtyPerUOM = 76 needed for test
+      Quantity[1] := 4; // Value needed for test.
+      Quantity[2] := 10; // Value needed for test.
+
+      CreateItemWithLotItemTrackingCode(Item,TRUE,LibraryUtility.GetGlobalNoSeriesCode);
+      LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasure,Item."No.",QtyPerUOM);
+      FindBinForPickZone(Bin,LocationWhite.Code,TRUE);  // PICK Zone.
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignLotNo);  // Enqueue for ItemTrackingLinesPageHandler.
+      CreateAndRegisterPutAwayFromPurchaseOrderNoExpiration(
+        Bin,Item."No.",LocationWhite.Code,Quantity[1],ItemUnitOfMeasure.Code,TRUE);
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignLotNo);  // Enqueue for ItemTrackingLinesPageHandler.
+      CreateAndRegisterPutAwayFromPurchaseOrderNoExpiration(
+        Bin,Item."No.",LocationWhite.Code,Quantity[2],ItemUnitOfMeasure.Code,TRUE);
+
+      // [GIVEN] Released Sales Order with two lines of Quantities "S1" and "S2", where "S1" + "S2" < ("Q1" + "Q2") * "C".
+      Quantity[1] := 700; // Value needed for test.
+      Quantity[2] := 100; // Value needed for test.
+
+      CreateAndReleaseSalesOrderWithMultipleSalesLines(
+        SalesHeader,'',Item."No.",Item."No.",Quantity[1],Quantity[2],LocationWhite.Code);
+      CreateWarehouseShipmentFromSalesHeader(SalesHeader);
+
+      // [WHEN] Create Pick.
+      CreatePickFromWarehouseShipment(WarehouseShipmentLine."Source Document"::"Sales Order",SalesHeader."No.");
+
+      // [THEN] Picked Quantity equals to "S1" + "S2".
+      VerifyQtyToPickEqualsTo(Item."No.",Quantity[1] + Quantity[2]);
+
+      // Tear down.
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,OldPickAccordingToFEFO);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,ReservationPageHandler)]
+    PROCEDURE FEFOPickLotsWhenNoStockAvailable@352();
+    VAR
+      SalesHeader@1003 : Record 36;
+      Bin@1000 : Record 7354;
+      Item@1008 : Record 27;
+      Quantity@1004 : Decimal;
+      OldPickAccordingToFEFO@1001 : Boolean;
+    BEGIN
+      // [FEATURE] [Warehouse Pick] [FEFO] [Lot Item Tracking]
+      // [SCENARIO] Check that cannot pick Quantity greater than available when "Pick According to FEFO" set.
+
+      // [GIVEN] Set "Pick according to FEFO" for Location where Lot Tracked Item of Quantity "X" is available.
+      Initialize;
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,TRUE);
+
+      CreateItemWithLotItemTrackingCode(Item,TRUE,LibraryUtility.GetGlobalNoSeriesCode);
+      FindBinForPickZone(Bin,LocationWhite.Code,TRUE);  // PICK Zone.
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignLotNo);  // Enqueue for ItemTrackingLinesPageHandler.
+      Quantity := 2 * LibraryRandom.RandIntInRange(500,1000);
+      CreateAndRegisterPutAwayFromPurchaseOrderNoExpiration(Bin,Item."No.",LocationWhite.Code,Quantity,'',TRUE);
+
+      // [GIVEN] Reserve "R" quantity if Item for Sales Order.
+      // [GIVEN] Create Sales Orer of Quantity "S", where "S" > ("X" - "R").
+      // [WHEN] Create Pick.
+      // [THEN] Quantity Picked equals to ("X" - "R")
+      FEFOPickWhenNoStockAvailableVerify(SalesHeader,Item."No.",Quantity,100);
+
+      // Tear down.
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,OldPickAccordingToFEFO);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandler,ReservationPageHandler,EnterQuantityToCreatePageHandler)]
+    PROCEDURE FEFOPickSerialsWhenNoStockAvailable@346();
+    VAR
+      SalesHeader@1003 : Record 36;
+      Bin@1000 : Record 7354;
+      Item@1008 : Record 27;
+      Quantity@1004 : Decimal;
+      OldPickAccordingToFEFO@1001 : Boolean;
+    BEGIN
+      // [FEATURE] [Warehouse Pick] [FEFO] [Serial Item Tracking]
+      // [SCENARIO] Check that cannot pick Quantity greater than available when "Pick According to FEFO" set.
+
+      // [GIVEN] Set "Pick according to FEFO" for Location where Serial Tracked Item of Quantity "X" is available.
+      Initialize;
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,TRUE);
+
+      CreateItemWithSerialItemTrackingCodeUsingStrictExpiration(Item,FALSE);
+      FindBinForPickZone(Bin,LocationWhite.Code,TRUE);  // PICK Zone.
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignAutoSerialNo);  // Enqueue for ItemTrackingLinesPageHandler.
+      Quantity := 2 * LibraryRandom.RandIntInRange(5,10);
+      CreateAndRegisterPutAwayFromPurchaseOrderNoExpiration(Bin,Item."No.",LocationWhite.Code,Quantity,'',FALSE);
+
+      // [GIVEN] Reserve "R" quantity if Item for Sales Order.
+      // [GIVEN] Create Sales Orer of Quantity "S", where "S" > ("X" - "R").
+      // [WHEN] Create Pick.
+      // [THEN] Quantity Picked equals to ("X" - "R")
+      FEFOPickWhenNoStockAvailableVerify(SalesHeader,Item."No.",Quantity,1);
+
+      // Tear down.
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,OldPickAccordingToFEFO);
+    END;
+
+    [Test]
+    PROCEDURE PostOneOfTwoFullyPickedShipmentsOfTheSameItem@1();
+    VAR
+      WarehouseShipmentHeader@1003 : ARRAY [2] OF Record 7320;
+      WarehouseShipmentLine@1004 : ARRAY [2] OF Record 7321;
+      ItemLedgerEntry@1009 : Record 32;
+      LocationCode@1013 : Code[10];
+      AssemblyItem@1002 : Code[20];
+      ComponentItem@1007 : Code[20];
+    BEGIN
+      // [FEATURE] [Pick] [Assemble-to-Order]
+      // [SCENARIO 223800] The shipment can be posted when another fully picked shipment of the same item exists
+      Initialize;
+
+      // [GIVEN] Location with directed put-away and pick with specified To/From Assembly bins
+      LocationCode := CreateAssemblyFullWMSLocation;
+
+      // [GIVEN] Assembly Item "A" with one component "C"
+      CreateAssemblyItemWithComponent(AssemblyItem,ComponentItem);
+
+      // [GIVEN] "C" has enough inventory
+      LibraryWarehouse.UpdateInventoryOnLocationWithDirectedPutAwayAndPick(ComponentItem,LocationCode,2,FALSE);
+
+      // [GIVEN] Two Sales Orders of "A" with shipments for which the picks are created, one of these shipments - "S"
+      CreateTwoSalesOrdersWithShipmentsAndPicks(WarehouseShipmentHeader,WarehouseShipmentLine,AssemblyItem,LocationCode,1);
+
+      // [WHEN] Post "S"
+      WarehouseShipmentLine[1].VALIDATE("Qty. to Ship",1);
+      WarehouseShipmentLine[1].MODIFY(TRUE);
+      LibraryWarehouse.PostWhseShipment(WarehouseShipmentHeader[1],FALSE);
+
+      // [THEN] Sale Item Ledger Entry for "A" exists
+      ItemLedgerEntry.SETRANGE("Item No.",AssemblyItem);
+      ItemLedgerEntry.SETRANGE("Entry Type",ItemLedgerEntry."Entry Type"::Sale);
+      Assert.RecordCount(ItemLedgerEntry,1);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE InventoryPickWithLinesChangeLocationError@6();
+    VAR
+      Item@1000 : Record 27;
+      Location@1001 : ARRAY [2] OF Record 14;
+      ItemJournalLine@1002 : Record 83;
+      SalesHeader@1003 : Record 36;
+      WarehouseEmployee@1007 : Record 7301;
+      WhseActivityLine@1004 : Record 5767;
+      WhseActivityHeader@1005 : Record 5766;
+      Qty@1006 : Integer;
+    BEGIN
+      // [FEATURE] [Inventory Pick]
+      // [SCENARIO 256471] It should not be allowed to change location code in an inventory pick that has lines
+
+      // [GIVEN] Locations "L1" and "L2", both require inventory pick
+      LibraryInventory.CreateItem(Item);
+      LibraryWarehouse.CreateLocationWMS(Location[1],FALSE,FALSE,TRUE,FALSE,FALSE);
+      LibraryWarehouse.CreateLocationWMS(Location[2],FALSE,FALSE,TRUE,FALSE,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,Location[2].Code,FALSE);
+
+      Qty := LibraryRandom.RandInt(100);
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,Item."No.",Location[1].Code,'',Qty);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Create inventory pick with one line on location "L1"
+      CreateInventoryPickFromSalesOrder(SalesHeader,Item."No.",Location[1].Code,Qty,FALSE);
+      FindWarehouseActivityLine(
+        WhseActivityLine,WhseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+        WhseActivityLine."Activity Type"::"Invt. Pick");
+      WhseActivityHeader.GET(WhseActivityLine."Activity Type",WhseActivityLine."No.");
+
+      // [WHEN] Change location code to "L2"
+      ASSERTERROR WhseActivityHeader.VALIDATE("Location Code",Location[2].Code);
+
+      // [THEN] Error: You cannot change location code because one or more lines exist.
+      Assert.ExpectedError(STRSUBSTNO(CannotChangeValueErr,WhseActivityHeader.FIELDCAPTION("Location Code")));
+    END;
+
+    [Test]
+    PROCEDURE InventoryPickNoLinesChangeLocation@26();
+    VAR
+      Location@1001 : ARRAY [2] OF Record 14;
+      WarehouseEmployee@1007 : Record 7301;
+      WhseActivityHeader@1005 : Record 5766;
+    BEGIN
+      // [FEATURE] [Inventory Pick]
+      // [SCENARIO 256471] It should be allowed to change location code in an inventory pick that has no lines
+
+      // [GIVEN] Locations "L1" and "L2", both require inventory pick
+      LibraryWarehouse.CreateLocationWMS(Location[1],FALSE,FALSE,TRUE,FALSE,FALSE);
+      LibraryWarehouse.CreateLocationWMS(Location[2],FALSE,FALSE,TRUE,FALSE,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,Location[1].Code,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,Location[2].Code,FALSE);
+
+      // [GIVEN] Create inventory pick without lines on location "L1"
+      WhseActivityHeader.VALIDATE(Type,WhseActivityHeader.Type::"Invt. Pick");
+      WhseActivityHeader.VALIDATE("Location Code",Location[1].Code);
+      WhseActivityHeader.INSERT(TRUE);
+
+      // [WHEN] Change location code to "L2"
+      WhseActivityHeader.VALIDATE("Location Code",Location[2].Code);
+
+      // [THEN] Location code is successfully updated
+      WhseActivityHeader.TESTFIELD("Location Code",Location[2].Code);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    [TestPermissions(NonRestrictive)]
+    PROCEDURE CreateInvtPickDoesNotRequireWhsePermission@9();
+    VAR
+      Location@1000 : Record 14;
+      WarehouseEmployee@1001 : Record 7301;
+      Item@1002 : Record 27;
+      ItemJournalLine@1003 : Record 83;
+      SalesHeader@1004 : Record 36;
+      WarehouseActivityLine@1005 : Record 5767;
+      WarehouseActivityHeader@1008 : Record 5766;
+    BEGIN
+      // [FEATURE] [Inventory Pick]
+      // [SCENARIO 263236] A user does not require permissions for warehouse documents to create inventory pick.
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+
+      // [GIVEN] Location "L" set up for required pick.
+      LibraryInventory.CreateItem(Item);
+      LibraryWarehouse.CreateLocationWMS(Location,FALSE,FALSE,TRUE,FALSE,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,Location.Code,FALSE);
+
+      // [GIVEN] Item "I" is in inventory on "L".
+      LibraryInventory.CreateItemJournalLineInItemTemplate(
+        ItemJournalLine,Item."No.",Location.Code,'',LibraryRandom.RandIntInRange(20,40));
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Sales order on location "L".
+      CreateAndReleaseSalesOrder(
+        SalesHeader,'',Item."No.",LibraryRandom.RandInt(10),Location.Code,'',FALSE,ReservationMode::" ");
+
+      // [GIVEN] Lower permissions of a user, so they have access only to inventory documents (invt. pick, put-away, etc.), not warehouse documents (whse. shipment, receipt).
+      LibraryLowerPermissions.SetO365Basic;
+      LibraryLowerPermissions.AddInvtPickPutawayMovement;
+      LibraryLowerPermissions.AddWhseMgtActivities;
+
+      // [WHEN] Create inventory pick from the sales order.
+      LibraryVariableStorage.Enqueue(InvtPickCreatedTxt);
+      LibraryWarehouse.CreateInvtPutPickMovement(
+        WarehouseActivityHeader."Source Document"::"Sales Order",SalesHeader."No.",FALSE,TRUE,FALSE);
+
+      // [THEN] Inventory pick is created.
+      FindWarehouseActivityLine(
+        WarehouseActivityLine,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+        WarehouseActivityLine."Activity Type"::"Invt. Pick");
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [TestPermissions(NonRestrictive)]
+    PROCEDURE CalcAvailQtyToInvtPickDoesNotRequireWhsePermission@45();
+    VAR
+      Location@1009 : Record 14;
+      Item@1007 : Record 27;
+      ItemJournalLine@1006 : Record 83;
+      WarehouseActivityLine@1004 : Record 5767;
+      WhseAvailMgt@1000 : Codeunit 7314;
+      QtyInStock@1010 : Decimal;
+      QtyAvailToPick@1011 : Decimal;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 263236] A user does not require permissions for warehouse documents to run CalcInvtAvailQty function, that calculates available quantity to pick/put-away/move with inventory documents.
+      LibraryLowerPermissions.SetOutsideO365Scope;
+      Initialize;
+
+      // [GIVEN] Location "L" set up for required pick.
+      LibraryInventory.CreateItem(Item);
+      LibraryWarehouse.CreateLocationWMS(Location,FALSE,FALSE,TRUE,FALSE,FALSE);
+
+      // [GIVEN] "Q" pcs of item "I" are in stock on location "L".
+      QtyInStock := LibraryRandom.RandIntInRange(20,40);
+      LibraryInventory.CreateItemJournalLineInItemTemplate(
+        ItemJournalLine,Item."No.",Location.Code,'',QtyInStock);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Lower permissions of a user, so they have access only to inventory documents (invt. pick, put-away, etc.), not warehouse documents (whse. shipment, receipt).
+      LibraryLowerPermissions.SetO365Basic;
+      LibraryLowerPermissions.AddInvtPickPutawayMovement;
+
+      // [WHEN] Invoke "CalcInvtAvailQty" function in codeunit Warehouse Availability Mgt., in order to calculate available quantity to pick.
+      QtyAvailToPick := WhseAvailMgt.CalcInvtAvailQty(Item,Location,'',WarehouseActivityLine);
+
+      // [THEN] No permission issues. Available quantity to pick = "Q".
+      Assert.AreEqual(QtyInStock,QtyAvailToPick,'Available quantity to pick is wrong.');
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandler)]
+    PROCEDURE NothingToPickDueToReservMessageShownOnTryingToPickNotFromInventory@12();
+    VAR
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+      WarehouseShipmentLine@1004 : Record 7321;
+    BEGIN
+      // [FEATURE] [Warehouse Pick] [Reservation]
+      // [SCENARIO 279461] A detailed "Nothing to handle" error message is shown that points to the existing reservation not from the inventory, when a user cannot create pick from shipment due to this reason.
+      Initialize;
+
+      LibraryInventory.CreateItem(Item);
+
+      // [GIVEN] Purchase order for 20 pcs of item "I" on a location with directed put-away and pick.
+      CreatePurchaseDocument(
+        PurchaseHeader,PurchaseHeader."Document Type"::Order,
+        Item."No.",LocationWhite.Code,LibraryRandom.RandIntInRange(11,20),'',FALSE);
+
+      // [GIVEN] Sales order for 10 pcs of item "I", reserved from the purchase.
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo,
+        Item."No.",LibraryRandom.RandInt(10),LocationWhite.Code,LibraryRandom.RandDateFromInRange(WORKDATE,10,20));
+      LibraryVariableStorage.Enqueue(ReservationMode::ReserveFromCurrentLine);
+      SalesLine.ShowReservation;
+
+      // [GIVEN] Post item stock, good enough to fulfill the sales (>100 pcs).
+      LibraryWarehouse.UpdateInventoryOnLocationWithDirectedPutAwayAndPick(
+        Item."No.",LocationWhite.Code,LibraryRandom.RandIntInRange(100,200),FALSE);
+
+      // [GIVEN] Create warehouse shipment from the sales order.
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      CreateWarehouseShipmentFromSalesHeader(SalesHeader);
+
+      // [WHEN] Create warehouse pick.
+      ASSERTERROR CreatePickFromWarehouseShipment(WarehouseShipmentLine."Source Document"::"Sales Order",SalesHeader."No.");
+
+      // [THEN] A pick was not created because the sales is reserved not from the inventory.
+      // [THEN] An elaborate "Nothing to handle..." error message is raised that explains the incapability of picking.
+      Assert.ExpectedError(STRSUBSTNO(NothingToHandleErr,QtyReservedNotFromInventoryTxt));
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPageHandler)]
+    PROCEDURE NothingToPickMessageForSeveralReasonsThatBlockPicking@13();
+    VAR
+      Bin@1009 : Record 7354;
+      Item@1008 : ARRAY [2] OF Record 27;
+      PurchaseHeader@1007 : Record 38;
+      SalesHeader@1006 : Record 36;
+      SalesLine@1005 : Record 37;
+      WarehouseShipmentLine@1003 : Record 7321;
+      CreatePick@1002 : Codeunit 7312;
+      FirstActivityNo@1001 : Code[20];
+      LastActivityNo@1000 : Code[20];
+      i@1010 : Integer;
+    BEGIN
+      // [FEATURE] [Warehouse Pick] [Reservation] [Bin]
+      // [SCENARIO 279461] A queue of details texts for "Nothing to handle" error message is accumulated when there are several reasons why warehouse pick cannot be created from shipment.
+      Initialize;
+
+      // [GIVEN] Items "I1", "I2".
+      LibraryInventory.CreateItem(Item[1]);
+      LibraryInventory.CreateItem(Item[2]);
+
+      // [GIVEN] Purchase order for "I1".
+      CreatePurchaseDocument(
+        PurchaseHeader,PurchaseHeader."Document Type"::Order,
+        Item[1]."No.",LocationWhite.Code,LibraryRandom.RandIntInRange(11,20),'',FALSE);
+
+      // [GIVEN] Sales order with two lines:
+      // [GIVEN] 1st line - item "I1", and it is reserved from the purchase.
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo,
+        Item[1]."No.",LibraryRandom.RandInt(10),LocationWhite.Code,LibraryRandom.RandDateFromInRange(WORKDATE,10,20));
+      LibraryVariableStorage.Enqueue(ReservationMode::ReserveFromCurrentLine);
+      SalesLine.ShowReservation;
+
+      // [GIVEN] 2nd line - item "I2".
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,Item[2]."No.",LibraryRandom.RandInt(10));
+      SalesLine.VALIDATE("Location Code",LocationWhite.Code);
+      SalesLine.MODIFY(TRUE);
+
+      // [GIVEN] Post stock for both items "I1" and "I2" on location with directed put-away and pick.
+      // [GIVEN] Item "I1" is placed into "PICK" zone from which it can be picked.
+      FindBinForPickZone(Bin,LocationWhite.Code,TRUE);
+      LibraryWarehouse.UpdateInventoryInBinUsingWhseJournal(Bin,Item[1]."No.",LibraryRandom.RandIntInRange(100,200),FALSE);
+
+      // [GIVEN] Item "I2" is placed into "BULK" zone from which it cannot be picked.
+      FindBinForPickZone(Bin,LocationWhite.Code,FALSE);
+      LibraryWarehouse.UpdateInventoryInBinUsingWhseJournal(Bin,Item[2]."No.",LibraryRandom.RandIntInRange(100,200),FALSE);
+
+      // [GIVEN] Create warehouse shipment from the sales order.
+      // [GIVEN] None of two lines of the shipment cannot be picked - item "I1" is reserved from purchase, item "I2" is stored in the unreachable zone.
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      CreateWarehouseShipmentFromSalesHeader(SalesHeader);
+
+      // [WHEN] Create pick, but do not interrupt the process on the first error.
+      WITH WarehouseShipmentLine DO
+        FOR i := 1 TO 2 DO BEGIN
+          SETRANGE("Item No.",Item[i]."No.");
+          FindWarehouseShipmentLine(WarehouseShipmentLine,"Source Document"::"Sales Order",SalesHeader."No.");
+          CreatePick.SetWhseShipment(WarehouseShipmentLine,1,'','','');
+          CreatePick.CreateTempLine(
+            "Location Code","Item No.","Variant Code","Unit of Measure Code",
+            '',"Bin Code","Qty. per Unit of Measure","Qty. Outstanding","Qty. Outstanding (Base)");
+        END;
+      CreatePick.CreateWhseDocument(FirstActivityNo,LastActivityNo,FALSE);
+
+      // [THEN] A queue of pick errors causes is accumulated.
+      // [THEN] The first run of "GetCannotBeHandledReason" function in Create Pick codeunit gets the reason why item "I1" was not picked.
+      Assert.AreEqual(
+        QtyReservedNotFromInventoryTxt,CreatePick.GetCannotBeHandledReason,NoDetailsForNothingToHandleErr);
+
+      // [THEN] The second run of "GetCannotBeHandledReason" function in Create Pick codeunit gets the reason why item "I2" was not picked.
+      Assert.AreEqual(
+        STRSUBSTNO(NothingToHandleNonPickableBinTxt,Bin.Code),CreatePick.GetCannotBeHandledReason,NoDetailsForNothingToHandleErr);
+
+      // [THEN] The third run of "GetCannotBeHandledReason" function in Create Pick codeunit does not get any more information.
+      Assert.AreEqual('',CreatePick.GetCannotBeHandledReason,NothingToHandleDetailsQueueNotEmptyErr);
+    END;
+
+    [Test]
+    PROCEDURE WarehousePickForReservedShipmentOnLocationWithNoPickRequired@14();
+    VAR
+      Item@1001 : Record 27;
+      Location@1000 : Record 14;
+      ShipmentBin@1002 : Record 7354;
+      PickBin@1004 : Record 7354;
+      ItemJournalLine@1003 : Record 83;
+      SalesHeader@1005 : Record 36;
+      SalesLine@1006 : Record 37;
+      WarehouseShipmentLine@1008 : Record 7321;
+      WarehouseActivityLine@1009 : Record 5767;
+      Qty@1007 : Decimal;
+    BEGIN
+      // [FEATURE] [Warehouse Shipment] [Warehouse Pick] [Reservation]
+      // [SCENARIO 292483] You can pick a reserved item at location with disabled Require Pick.
+      Initialize;
+
+      // [GIVEN] Location with mandatory bin and required shipment.
+      // [GIVEN] Require Pick = FALSE at the location.
+      // [GIVEN] Two bins: "Pick" and "Ship".
+      LibraryInventory.CreateItem(Item);
+      LibraryWarehouse.CreateLocationWMS(Location,TRUE,FALSE,FALSE,FALSE,TRUE);
+      LibraryWarehouse.CreateNumberOfBins(Location.Code,'','',2,FALSE);
+      LibraryWarehouse.FindBin(ShipmentBin,Location.Code,'',1);
+      LibraryWarehouse.FindBin(PickBin,Location.Code,'',2);
+      Location.VALIDATE("Shipment Bin Code",ShipmentBin.Code);
+      Location.MODIFY(TRUE);
+
+      // [GIVEN] Place some stock into bin "Pick".
+      Qty := LibraryRandom.RandInt(10);
+      LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine,Item."No.",Location.Code,PickBin.Code,Qty);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Create sales order and reserve it from the inventory.
+      LibrarySales.CreateSalesDocumentWithItem(
+        SalesHeader,SalesLine,SalesHeader."Document Type"::Order,'',Item."No.",Qty,Location.Code,WORKDATE);
+      LibrarySales.AutoReserveSalesLine(SalesLine);
+
+      // [GIVEN] Create warehouse shipment from the sales order.
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+
+      // [WHEN] Create warehouse pick in order to move items from bin "Pick" to bin "Ship".
+      CreatePickFromWarehouseShipment(WarehouseShipmentLine."Source Document"::"Sales Order",SalesHeader."No.");
+
+      // [THEN] The warehouse pick is created.
+      FindWarehouseActivityLine(
+        WarehouseActivityLine,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+        WarehouseActivityLine."Activity Type"::Pick);
+      WarehouseActivityLine.TESTFIELD(Quantity,Qty);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerAsTrue)]
+    PROCEDURE UndoPostedSalesShipmentForOneOfMultipleLocations@313();
+    VAR
+      Location@1000 : ARRAY [2] OF Record 14;
+      Item@1002 : ARRAY [2] OF Record 27;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1004 : ARRAY [2] OF Record 37;
+      WarehouseShipmentHeader@1005 : Record 7320;
+      WarehouseShipmentLine@1006 : Record 7321;
+      SalesShipmentLine@1007 : Record 111;
+      GetSourceDocOutbound@1008 : Codeunit 5752;
+      Index@1001 : Integer;
+    BEGIN
+      // [FEATURES] [Undo Shipment] [Sales Order]
+      // [SCENARIO 292815] Undo Sales Shipment should consider Location Code for each Sales Line.
+      Initialize;
+
+      // [GIVEN] Sales Order
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo);
+      SalesHeader.SETRECFILTER;
+
+      // [GIVEN] Two Items in two Sales Lines with Two Location Codes "A" and "B"
+      // [GIVEN] Each Location Code Require Shipment
+      FOR Index := 1 TO ARRAYLEN(Location) DO BEGIN
+        CreateAndUpdateLocation(Location[Index],FALSE,FALSE,FALSE,TRUE,FALSE);
+        LibraryInventory.CreateItem(Item[Index]);
+        LibrarySales.CreateSalesLine(SalesLine[Index],SalesHeader,SalesLine[Index].Type::Item,Item[Index]."No.",1);
+        SalesLine[Index].VALIDATE("Location Code",Location[Index].Code);
+        SalesLine[Index].MODIFY(TRUE);
+      END;
+
+      // [GIVEN] Sales Order released and Whse. Shipments created and posted for both lines
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+
+      WarehouseShipmentLine.SETRANGE("Source Type",DATABASE::"Sales Line");
+      WarehouseShipmentLine.SETRANGE("Source Subtype",SalesLine[1]."Document Type");
+      WarehouseShipmentLine.SETRANGE("Source No.",SalesHeader."No.");
+      WarehouseShipmentLine.FINDSET;
+      REPEAT
+        WarehouseShipmentHeader.GET(WarehouseShipmentLine."No.");
+        LibraryWarehouse.PostWhseShipment(WarehouseShipmentHeader,FALSE);
+      UNTIL WarehouseShipmentLine.NEXT = 0;
+
+      // [GIVEN] Shipment for the Line 2 with Location Code "B" is being Undo
+      SalesShipmentLine.SETRANGE("Order No.",SalesHeader."No.");
+      SalesShipmentLine.SETRANGE("Order Line No.",SalesLine[2]."Line No.");
+      SalesShipmentLine.SETRANGE(Quantity,SalesLine[2].Quantity);
+      SalesShipmentLine.FINDFIRST;
+      LibrarySales.UndoSalesShipmentLine(SalesShipmentLine);
+
+      // [WHEN] Create new Whse. Shipment for the Line 2
+      GetSourceDocOutbound.CreateFromSalesOrderHideDialog(SalesHeader);
+
+      // [THEN] Whse. Shipment created for the Sales Line 2 for "B"
+      WarehouseShipmentLine.SetSourceFilter(
+        DATABASE::"Sales Line",SalesLine[2]."Document Type",SalesLine[2]."Document No.",SalesLine[2]."Line No.",TRUE);
+      WarehouseShipmentLine.FINDFIRST;
+      WarehouseShipmentLine.TESTFIELD("Location Code",SalesLine[2]."Location Code");
+      WarehouseShipmentLine.TESTFIELD(Quantity,SalesLine[2].Quantity);
+    END;
+
+    LOCAL PROCEDURE Initialize@4();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Warehouse - Shipping III");
+      LibraryVariableStorage.Clear;
+      LibrarySetupStorage.Restore;
+      CLEAR(ItemTrackingMode);
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Warehouse - Shipping III");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      CreateLocationSetup;
+      CreateTransferRoute;
+      NoSeriesSetup;
+      ItemJournalSetup;
+
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Warehouse - Shipping III");
+    END;
+
+    LOCAL PROCEDURE WarehousePickAccordingToFEFOWithSerialItemTracking@156(DifferentExpirationDate@1009 : Boolean);
+    VAR
+      Bin@1003 : Record 7354;
+      Item@1008 : Record 27;
+      SalesHeader@1007 : Record 36;
+      WarehouseActivityLine@1005 : Record 5767;
+      Quantity@1004 : Decimal;
+      OldPickAccordingToFEFO@1000 : Boolean;
+    BEGIN
+      // Update Pick According to FEFO on Location. Create and register Put Away from Purchase Order using Serial with Strict Expiration Item Tracking.
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,TRUE);
+      CreateItemWithSerialItemTrackingCodeUsingStrictExpiration(Item,TRUE);
+      FindBinForPickZone(Bin,LocationWhite.Code,TRUE);  // PICK Zone.
+      Quantity := LibraryRandom.RandInt(5);
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignAutoSerialNo);  // Enqueue for ItemTrackingLinesPageHandler.
+      CreateAndRegisterPutAwayFromPurchaseOrder(
+        Bin,ItemTrackingMode::AssignAutoSerialNo,Item."No.",LocationWhite.Code,Quantity + Quantity,WORKDATE,TRUE,
+        DifferentExpirationDate);  // Value required for test and Tracking as True.
+
+      // Exercise.
+      CreatePickFromSalesOrder(SalesHeader,'',Item."No.",Quantity,LocationWhite.Code,TRUE,ReservationMode::" ");  // Use Tracking as True.
+
+      // Verify.
+      IF DifferentExpirationDate THEN BEGIN
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Pick,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+          WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,Quantity);
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Pick,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+          WarehouseActivityLine."Action Type"::Place,Item."No.",Quantity,Quantity);
+      END ELSE BEGIN
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Pick,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+          WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,0);  // Use 0 for same expiration date verification.
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Pick,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+          WarehouseActivityLine."Action Type"::Place,Item."No.",Quantity,0);  // Use 0 for same expiration date verification.
+      END;
+
+      // Tear down.
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,OldPickAccordingToFEFO);
+    END;
+
+    LOCAL PROCEDURE WarehousePickAccordingToFEFOWithLotAndSerialItemTracking@182(DifferentExpirationDate@1009 : Boolean);
+    VAR
+      Bin@1006 : Record 7354;
+      Item@1008 : Record 27;
+      SalesHeader@1007 : Record 36;
+      WarehouseActivityLine@1005 : Record 5767;
+      Quantity@1004 : Decimal;
+      OldPickAccordingToFEFO@1000 : Boolean;
+      ExpirationDate@1003 : Date;
+    BEGIN
+      // Update Pick According to FEFO on Location. Create and register Put Away from Purchase Order using Lot and Serial with Strict Expiration Item Tracking.
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,TRUE);
+      CreateItemWithLotAndSerialItemTrackingCodeUsingStrictExpiration(Item);
+      FindBinForPickZone(Bin,LocationWhite.Code,TRUE);  // PICK Zone.
+      Quantity := LibraryRandom.RandInt(5);
+      ExpirationDate := WORKDATE;
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignAutoLotAndSerialNo);  // Enqueue for ItemTrackingLinesPageHandler.
+      CreateAndRegisterPutAwayFromPurchaseOrder(
+        Bin,ItemTrackingMode::AssignAutoLotAndSerialNo,Item."No.",LocationWhite.Code,Quantity,ExpirationDate,TRUE,TRUE);  // Use DifferentExpirationDate and Tracking as True.
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignAutoLotAndSerialNo);  // Enqueue for ItemTrackingLinesPageHandler.
+      IF DifferentExpirationDate THEN
+        ExpirationDate := CALCDATE('<-' + FORMAT(LibraryRandom.RandInt(5)) + 'D>',WORKDATE);
+      CreateAndRegisterPutAwayFromPurchaseOrder(
+        Bin,ItemTrackingMode::AssignAutoLotAndSerialNo,Item."No.",LocationWhite.Code,Quantity,ExpirationDate,TRUE,TRUE);  // Use DifferentExpirationDate and Tracking as True.
+
+      // Exercise.
+      CreatePickFromSalesOrder(SalesHeader,'',Item."No.",Quantity,LocationWhite.Code,TRUE,ReservationMode::" ");  // Tracking as True.
+
+      // Verify.
+      IF DifferentExpirationDate THEN BEGIN
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Pick,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+          WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,Quantity);
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Pick,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+          WarehouseActivityLine."Action Type"::Place,Item."No.",Quantity,Quantity);
+      END ELSE BEGIN
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Pick,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+          WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,0);  // Use 0 for same expiration date verification.
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Pick,WarehouseActivityLine."Source Document"::"Sales Order",SalesHeader."No.",
+          WarehouseActivityLine."Action Type"::Place,Item."No.",Quantity,0);  // Use 0 for same expiration date verification.
+      END;
+
+      // Tear down.
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,OldPickAccordingToFEFO);
+    END;
+
+    LOCAL PROCEDURE InventoryPickAccordingToFEFOWithSerialItemTracking@153(DifferentExpirationDate@1013 : Boolean);
+    VAR
+      Bin@1012 : Record 7354;
+      Item@1011 : Record 27;
+      SalesHeader@1008 : Record 36;
+      WarehouseActivityLine@1005 : Record 5767;
+      OldPickAccordingToFEFO@1004 : Boolean;
+      Quantity@1003 : Decimal;
+    BEGIN
+      // Update Pick According to FEFO on Location. Create and post Item Journal Line using Serial with Strict Expiration Item Tracking.
+      UpdatePickAccordingToFEFOOnLocation(LocationSilver,OldPickAccordingToFEFO,TRUE);
+      LibraryWarehouse.CreateBin(Bin,LocationSilver.Code,LibraryUtility.GenerateGUID,'','');
+      CreateItemWithSerialItemTrackingCodeUsingStrictExpiration(Item,TRUE);
+      Quantity := LibraryRandom.RandInt(5);
+      CreateAndPostItemJournalLineWithItemTracking(
+        Bin."Location Code",Bin.Code,Item."Base Unit of Measure",ItemTrackingMode::AssignAutoSerialNo,Item."No.",Quantity + Quantity,
+        WORKDATE,DifferentExpirationDate,FALSE);  // Value required for test.
+
+      // Exercise.
+      CreateInventoryPickFromSalesOrderUsingItemTracking(SalesHeader,Item."No.",LocationSilver.Code,Quantity);
+
+      // Verify.
+      IF DifferentExpirationDate THEN
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::"Invt. Pick",WarehouseActivityLine."Source Document"::"Sales Order",
+          SalesHeader."No.",WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,Quantity)
+      ELSE
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::"Invt. Pick",WarehouseActivityLine."Source Document"::"Sales Order",
+          SalesHeader."No.",WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,0);  // Use 0 for same expiration date verification.
+
+      // Tear down.
+      UpdatePickAccordingToFEFOOnLocation(LocationSilver,OldPickAccordingToFEFO,OldPickAccordingToFEFO);
+    END;
+
+    LOCAL PROCEDURE InventoryPickAccordingToFEFOWithLotAndSerialItemTracking@197(DifferentExpirationDate@1013 : Boolean);
+    VAR
+      Bin@1012 : Record 7354;
+      Item@1011 : Record 27;
+      SalesHeader@1008 : Record 36;
+      WarehouseActivityLine@1005 : Record 5767;
+      OldPickAccordingToFEFO@1004 : Boolean;
+      Quantity@1003 : Decimal;
+      ExpirationDate@1002 : Date;
+    BEGIN
+      // Update Pick According to FEFO on Location. Create and post Item Journal Line using Lot and Serial with Strict Expiration Item Tracking.
+      UpdatePickAccordingToFEFOOnLocation(LocationSilver,OldPickAccordingToFEFO,TRUE);
+      LibraryWarehouse.CreateBin(Bin,LocationSilver.Code,LibraryUtility.GenerateGUID,'','');
+      CreateItemWithLotAndSerialItemTrackingCodeUsingStrictExpiration(Item);
+      Quantity := LibraryRandom.RandInt(5);
+      ExpirationDate := WORKDATE;
+      CreateAndPostItemJournalLineWithItemTracking(
+        Bin."Location Code",Bin.Code,Item."Base Unit of Measure",ItemTrackingMode::AssignAutoLotAndSerialNo,Item."No.",Quantity,
+        ExpirationDate,TRUE,FALSE);  // Use DifferentExpirationDate as True.
+      IF DifferentExpirationDate THEN
+        ExpirationDate := CALCDATE('<-' + FORMAT(LibraryRandom.RandInt(5)) + 'D>',WORKDATE);
+      CreateAndPostItemJournalLineWithItemTracking(
+        Bin."Location Code",Bin.Code,Item."Base Unit of Measure",ItemTrackingMode::AssignAutoLotAndSerialNo,Item."No.",Quantity,
+        ExpirationDate,TRUE,FALSE);  // Use DifferentExpirationDate as True.
+
+      // Exercise.
+      CreateInventoryPickFromSalesOrderUsingItemTracking(SalesHeader,Item."No.",LocationSilver.Code,Quantity);
+
+      // Verify.
+      IF DifferentExpirationDate THEN
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::"Invt. Pick",WarehouseActivityLine."Source Document"::"Sales Order",
+          SalesHeader."No.",WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,Quantity)
+      ELSE
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::"Invt. Pick",WarehouseActivityLine."Source Document"::"Sales Order",
+          SalesHeader."No.",WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,0);  // Use 0 for same expiration date verification.
+
+      // Tear down.
+      UpdatePickAccordingToFEFOOnLocation(LocationSilver,OldPickAccordingToFEFO,OldPickAccordingToFEFO);
+    END;
+
+    LOCAL PROCEDURE InventoryPickAccordingToFEFOWithLotItemTracking@174(DifferentExpirationDate@1013 : Boolean);
+    VAR
+      Bin@1012 : Record 7354;
+      Item@1011 : Record 27;
+      SalesHeader@1008 : Record 36;
+      WarehouseActivityLine@1005 : Record 5767;
+      OldPickAccordingToFEFO@1004 : Boolean;
+      Quantity@1003 : Decimal;
+      ExpirationDate@1002 : Date;
+    BEGIN
+      // Update Pick According to FEFO on Location. Create and post Item Journal Line using Lot with Strict Expiration Item Tracking.
+      UpdatePickAccordingToFEFOOnLocation(LocationSilver,OldPickAccordingToFEFO,TRUE);
+      LibraryWarehouse.CreateBin(Bin,LocationSilver.Code,LibraryUtility.GenerateGUID,'','');
+      CreateItemWithLotItemTrackingCodeUsingStrictExpiration(Item);
+      Quantity := LibraryRandom.RandInt(5);
+      ExpirationDate := WORKDATE;
+      CreateAndPostItemJournalLineWithItemTracking(
+        Bin."Location Code",Bin.Code,Item."Base Unit of Measure",ItemTrackingMode::AssignLotNo,Item."No.",Quantity,ExpirationDate,
+        TRUE,FALSE);  // Use DifferentExpirationDate as True.
+      IF DifferentExpirationDate THEN
+        ExpirationDate := CALCDATE('<-' + FORMAT(LibraryRandom.RandInt(5)) + 'D>',WORKDATE);
+      CreateAndPostItemJournalLineWithItemTracking(
+        Bin."Location Code",Bin.Code,Item."Base Unit of Measure",ItemTrackingMode::AssignLotNo,Item."No.",Quantity,ExpirationDate,
+        TRUE,FALSE);  // Use DifferentExpirationDate as True.
+
+      // Exercise.
+      CreateInventoryPickFromSalesOrderUsingItemTracking(SalesHeader,Item."No.",LocationSilver.Code,Quantity);
+
+      // Verify: Use 1 and 0 for NextCount required for test.
+      IF DifferentExpirationDate THEN
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::"Invt. Pick",WarehouseActivityLine."Source Document"::"Sales Order",
+          SalesHeader."No.",WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,1)
+      ELSE
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::"Invt. Pick",WarehouseActivityLine."Source Document"::"Sales Order",
+          SalesHeader."No.",WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,0);  // Use 0 for same expiration date verification.
+
+      // Tear down.
+      UpdatePickAccordingToFEFOOnLocation(LocationSilver,OldPickAccordingToFEFO,OldPickAccordingToFEFO);
+    END;
+
+    LOCAL PROCEDURE MovementAccordingToFEFOWithItemTracking@102(DifferentExpirationDate@1011 : Boolean;UseSerialNo@1003 : Boolean;UseLotNo@1002 : Boolean);
+    VAR
+      Bin@1010 : Record 7354;
+      Item@1008 : Record 27;
+      WarehouseActivityLine@1007 : Record 5767;
+      Quantity@1004 : Decimal;
+      OldPickAccordingToFEFO@1001 : Boolean;
+      ExpirationDate@1000 : Date;
+    BEGIN
+      // Update Pick According to FEFO on Location. Create and register Put Away from Purchase Order using Lot and Serial with Strict Expiration Item Tracking.
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,TRUE);
+      CASE TRUE OF
+        UseLotNo AND UseSerialNo:
+          CreateItemWithLotAndSerialItemTrackingCodeUsingStrictExpiration(Item);
+        UseLotNo AND NOT UseSerialNo:
+          CreateItemWithLotItemTrackingCodeUsingStrictExpiration(Item);
+        NOT UseLotNo AND UseSerialNo:
+          CreateItemWithSerialItemTrackingCodeUsingStrictExpiration(Item,TRUE);
+      END;
+
+      FindBinForPickZone(Bin,LocationWhite.Code,TRUE);  // PICK Zone.
+      Quantity := LibraryRandom.RandInt(5);
+      ExpirationDate := WORKDATE;
+      IF DifferentExpirationDate THEN
+        ExpirationDate := CALCDATE('<' + FORMAT(LibraryRandom.RandInt(5)) + 'D>',WORKDATE);
+
+      CASE TRUE OF
+        UseLotNo AND UseSerialNo:
+          BEGIN
+            LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignAutoLotAndSerialNo);  // Enqueue for ItemTrackingLinesPageHandler.
+            CreateAndRegisterPutAwayFromPurchaseOrder(
+              Bin,ItemTrackingMode::AssignAutoLotAndSerialNo,Item."No.",LocationWhite.Code,Quantity,ExpirationDate,TRUE,FALSE);  // Use Tracking as True.
+            LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignAutoLotAndSerialNo);  // Enqueue for ItemTrackingLinesPageHandler.
+            CreateAndRegisterPutAwayFromPurchaseOrder(
+              Bin,ItemTrackingMode::AssignAutoLotAndSerialNo,Item."No.",LocationWhite.Code,Quantity,WORKDATE,TRUE,FALSE);  // Use Tracking as True.
+          END;
+        UseLotNo AND NOT UseSerialNo:
+          BEGIN
+            LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignLotNo);  // Enqueue for ItemTrackingLinesPageHandler.
+            CreateAndRegisterPutAwayFromPurchaseOrder(
+              Bin,ItemTrackingMode::AssignLotNo,Item."No.",LocationWhite.Code,Quantity,ExpirationDate,TRUE,FALSE);  // Use Tracking as True.
+            LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignLotNo);  // Enqueue for ItemTrackingLinesPageHandler.
+            CreateAndRegisterPutAwayFromPurchaseOrder(
+              Bin,ItemTrackingMode::AssignLotNo,Item."No.",LocationWhite.Code,Quantity,WORKDATE,TRUE,FALSE);  // Use Tracking as True.
+          END;
+        NOT UseLotNo AND UseSerialNo:
+          BEGIN
+            LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignAutoSerialNo);  // Enqueue for ItemTrackingLinesPageHandler.
+            CreateAndRegisterPutAwayFromPurchaseOrder(
+              Bin,ItemTrackingMode::AssignAutoSerialNo,Item."No.",LocationWhite.Code,Quantity,ExpirationDate,TRUE,FALSE);  // Use Tracking as True.
+            LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignAutoSerialNo);  // Enqueue for ItemTrackingLinesPageHandler.
+            CreateAndRegisterPutAwayFromPurchaseOrder(
+              Bin,ItemTrackingMode::AssignAutoSerialNo,Item."No.",LocationWhite.Code,Quantity,WORKDATE,TRUE,FALSE);  // Use Tracking as True.
+          END;
+      END;
+
+      // Exercise.
+      CreateMovementWithMovementWorksheetLine(Bin,Item."No.",Quantity);
+
+      // Verify.
+      IF DifferentExpirationDate THEN BEGIN
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Movement,WarehouseActivityLine."Source Document"::" ",'',
+          WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,Quantity);
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Movement,WarehouseActivityLine."Source Document"::" ",'',
+          WarehouseActivityLine."Action Type"::Place,Item."No.",Quantity,Quantity);
+      END ELSE BEGIN
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Movement,WarehouseActivityLine."Source Document"::" ",'',
+          WarehouseActivityLine."Action Type"::Take,Item."No.",Quantity,0);  // Use 0 for same expiration date verification.
+        VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO(
+          WarehouseActivityLine."Activity Type"::Movement,WarehouseActivityLine."Source Document"::" ",'',
+          WarehouseActivityLine."Action Type"::Place,Item."No.",Quantity,0);  // Use 0 for same expiration date verification.
+      END;
+
+      // Tear down.
+      UpdatePickAccordingToFEFOOnLocation(LocationWhite,OldPickAccordingToFEFO,OldPickAccordingToFEFO);
+    END;
+
+    LOCAL PROCEDURE FEFOPickWhenNoStockAvailableVerify@2(VAR SalesHeader@1005 : Record 36;ItemNo@1006 : Code[20];Quantity@1007 : Decimal;AddQty@1000 : Decimal);
+    VAR
+      WarehouseShipmentLine@1002 : Record 7321;
+    BEGIN
+      CreateAndReleaseSalesOrder(
+        SalesHeader,'',ItemNo,(Quantity / 2) + AddQty,LocationWhite.Code,'',FALSE,ReservationMode::AutoReserve);
+      CLEAR(SalesHeader);
+      CreateAndReleaseSalesOrder(
+        SalesHeader,'',ItemNo,(Quantity / 2) + AddQty,LocationWhite.Code,'',FALSE,ReservationMode::" ");
+      CreateWarehouseShipmentFromSalesHeader(SalesHeader);
+      CreatePickFromWarehouseShipment(WarehouseShipmentLine."Source Document"::"Sales Order",SalesHeader."No.");
+      VerifyQtyToPickEqualsTo(ItemNo,(Quantity / 2) - AddQty);
+    END;
+
+    LOCAL PROCEDURE ItemTrackingWithSerialSpecific@296(AssemblyItem@1006 : Record 27;Quantity@1005 : Decimal;ShipmentQuantity@1001 : Decimal;ItemTrackingForAssHeader@1000 : Option);
+    VAR
+      ChildItem@1003 : Record 27;
+    BEGIN
+      CreateItemWithSerialItemTrackingCodeUsingStrictExpiration(ChildItem,FALSE);
+      QuantityAfterUndoSalesShipmentLine(AssemblyItem,ChildItem,Quantity,ShipmentQuantity,
+        ItemTrackingMode::AssignAutoSerialNo,ItemTrackingForAssHeader);
+    END;
+
+    LOCAL PROCEDURE ItemTrackingWithLotSpecific@269(AssemblyItem@1006 : Record 27;Quantity@1000 : Decimal;ShipmentQuantity@1001 : Decimal;ItemTrackingForAssHeader@1005 : Option);
+    VAR
+      ChildItem@1003 : Record 27;
+    BEGIN
+      CreateItemWithLotItemTrackingCode(ChildItem,TRUE,'');
+      UpdateLotNoOnItem(ChildItem);
+      QuantityAfterUndoSalesShipmentLine(AssemblyItem,ChildItem,Quantity,ShipmentQuantity,
+        ItemTrackingMode::AssignLotNo,ItemTrackingForAssHeader);
+    END;
+
+    LOCAL PROCEDURE AssignNoOnWhseActivityLines@259(VAR WarehouseActivityLine@1002 : Record 5767;ItemNo@1000 : Code[20];AssemblyHeaderNo@1003 : Code[20]);
+    VAR
+      ItemLedgerEntry@1001 : Record 32;
+    BEGIN
+      FindItemLedgerEntry(ItemLedgerEntry,ItemLedgerEntry."Entry Type"::Purchase,ItemNo);
+      WITH WarehouseActivityLine DO BEGIN
+        FilterWarehouseActivityLine(
+          WarehouseActivityLine,"Source Document"::"Assembly Consumption",AssemblyHeaderNo,"Activity Type"::Pick);
+        FINDSET;
+        REPEAT
+          VALIDATE("Serial No.",ItemLedgerEntry."Serial No.");
+          VALIDATE("Lot No.",ItemLedgerEntry."Lot No.");
+          MODIFY(TRUE);
+          NEXT;
+          VALIDATE("Serial No.",ItemLedgerEntry."Serial No.");
+          VALIDATE("Lot No.",ItemLedgerEntry."Lot No.");
+          MODIFY(TRUE);
+          ItemLedgerEntry.NEXT;
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE AssignNoOnAsmHeader@272(ItemNo@1000 : Code[20];ItemTrackingMode@1002 : ' ,AssignLotNo,SelectEntries,AssignSerialNo,ApplyFromItemEntry,AssignAutoSerialNo,AssignAutoLotAndSerialNo');
+    VAR
+      AssemblyHeader@1001 : Record 900;
+      LotNo@1003 : Variant;
+    BEGIN
+      WITH AssemblyHeader DO BEGIN
+        SETRANGE("Document Type","Document Type"::Order);
+        SETRANGE("Item No.",ItemNo);
+        FINDFIRST;
+        IF ItemTrackingMode = ItemTrackingMode::AssignLotNo THEN BEGIN
+          LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignLotNo);
+          OpenItemTrackingLines;
+          LibraryVariableStorage.Dequeue(LotNo);
+        END ELSE BEGIN
+          LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignSerialNo);
+          OpenItemTrackingLines;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE QuantityAfterUndoSalesShipmentLine@220(AssemblyItem@1009 : Record 27;ChildItem@1010 : Record 27;Quantity@1027 : Decimal;ShipmentQuantity@1028 : Decimal;ItemTrackingForWhseReceipt@1006 : Option;ItemTrackingForAsmHeader@1011 : Option);
+    VAR
+      BOMComponent@1004 : Record 90;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1005 : Record 36;
+      WarehouseActivityLine@1003 : Record 5767;
+      LibraryAssembly@1000 : Codeunit 132207;
+      ReservationMode@1007 : ' ,ReserveFromCurrentLine,AutoReserve';
+      AssemblyHeaderNo@1001 : Code[20];
+    BEGIN
+      // Setup: Create an Assembly Item with Component Item having Serial Item Tracking.
+      LibraryAssembly.CreateAssemblyListComponent(BOMComponent.Type::Item,
+        ChildItem."No.",AssemblyItem."No.",'',BOMComponent."Resource Usage Type",1,TRUE);
+
+      // Create and Release Purchase Order.Create and Post Warehouse Receipt from Purchase Order.
+      CreateAndReleasePurchaseOrderWithItemTracking(PurchaseHeader,ChildItem."No.",LocationWhite.Code,Quantity,FALSE);
+      CreateAndPostWarehouseReceiptFromPurchaseOrder(PurchaseHeader,TRUE,ItemTrackingForWhseReceipt);
+      RegisterWarehouseActivity(
+        WarehouseActivityLine,WarehouseActivityLine."Source Document"::"Purchase Order",PurchaseHeader."No.",
+        WarehouseActivityLine."Activity Type"::"Put-away");
+
+      // Create Sales Document.Realease ant Pick created Assembly Order.
+      LibraryVariableStorage.Enqueue(STRSUBSTNO(AssemblyOrderMsg,WORKDATE - 1,WORKDATE));
+      LibraryVariableStorage.Enqueue(STRSUBSTNO(AssemblyOrderMsg,WORKDATE - 1,WORKDATE));
+      CreateSalesDocument(
+        SalesHeader,SalesHeader."Document Type"::Order,'',
+        AssemblyItem."No.",ShipmentQuantity,LocationWhite.Code,'',FALSE,ReservationMode);
+      AssemblyHeaderNo := ReleaseAndCreateWhsePickFromAsmHeader(AssemblyItem."No.");
+
+      // Assign Serial No on Activity Lines and Lotno. on Assembly Header.
+      AssignNoOnWhseActivityLines(WarehouseActivityLine,ChildItem."No.",AssemblyHeaderNo);
+      RegisterWhseActivityAfterAutofillingQtyToHandle(WarehouseActivityLine);
+      AssignNoOnAsmHeader(AssemblyItem."No.",ItemTrackingForAsmHeader);
+
+      // Release created Sales order ,create Warehouse Shipment from Sales Header and Post Whse Shipment after updating Qty. to ship.
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+      CreateWarehouseShipmentFromSalesHeader(SalesHeader);
+      UpdateQtyToShipAndPostWhseShipment(SalesHeader."No.",ShipmentQuantity);
+
+      // Exercise: Undo Posted Warehouse shipmentLines.
+      UndoSaleShipmentLine(SalesHeader."No.");
+
+      // Verify: Verifying Quantity on Bin Content and Postive Adjmt Qty on Warehouse Entry of Child Item.
+      ChildItem.CALCFIELDS(Inventory);
+      Assert.AreEqual(ChildItem.Inventory,CalcQuantityOnBinContent(LocationWhite.Code,ChildItem."No."),ValueMustBeEqualTxt);
+      Assert.AreEqual(ShipmentQuantity,
+        GetPostiveAdjmtQtyFromWarehouseEntry(ChildItem."No.",LocationWhite.Code,AssemblyHeaderNo),ValueMustBeEqualTxt);
+    END;
+
+    LOCAL PROCEDURE NoSeriesSetup@31();
+    VAR
+      WarehouseSetup@1002 : Record 5769;
+    BEGIN
+      LibraryWarehouse.NoSeriesSetup(WarehouseSetup);
+      LibrarySales.SetOrderNoSeriesInSetup;
+      LibraryPurchase.SetOrderNoSeriesInSetup;
+    END;
+
+    LOCAL PROCEDURE ItemJournalSetup@39();
+    BEGIN
+      LibraryInventory.SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Item);
+      ItemJournalTemplate.VALIDATE("No. Series",LibraryUtility.GetGlobalNoSeriesCode);
+      ItemJournalTemplate.MODIFY(TRUE);
+
+      LibraryInventory.SelectItemJournalBatchName(ItemJournalBatch,ItemJournalTemplate.Type,ItemJournalTemplate.Name);
+      UpdateNoSeriesOnItemJournalBatch(ItemJournalBatch,LibraryUtility.GetGlobalNoSeriesCode);
+    END;
+
+    LOCAL PROCEDURE CreateLocationSetup@92();
+    VAR
+      WarehouseEmployee@1001 : Record 7301;
+    BEGIN
+      WarehouseEmployee.DELETEALL(TRUE);
+      CreateFullWarehouseSetup(LocationWhite);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationWhite.Code,TRUE);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(LocationBlue);
+      LibraryWarehouse.CreateInTransitLocation(LocationInTransit);
+      LibraryWarehouse.CreateLocationWMS(LocationOrange,TRUE,TRUE,TRUE,TRUE,TRUE);  // With Require Put Away, Require Pick, Require Receive, Require Shipment and Bin Mandatory.
+      LibraryWarehouse.CreateLocationWMS(LocationSilver,TRUE,FALSE,TRUE,FALSE,FALSE);  // With Require Pick and Bin Mandatory.
+      LibraryWarehouse.CreateLocationWMS(LocationBlack,TRUE,FALSE,TRUE,FALSE,TRUE);  // With Require Pick, Require Shipment and Bin Mandatory.
+      LibraryWarehouse.CreateLocationWMS(LocationYellow,FALSE,TRUE,TRUE,TRUE,TRUE);  // With Require Receive, Require Put Away, Require Shipment and Require Pick.
+      LibraryWarehouse.CreateLocationWMS(LocationGreen,FALSE,TRUE,FALSE,TRUE,FALSE);  // With Required Receive and Require Put Away.
+      LibraryWarehouse.CreateLocationWMS(LocationRed,FALSE,TRUE,FALSE,FALSE,FALSE);  // With Require Put Away.
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationOrange.Code,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationSilver.Code,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationBlack.Code,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationYellow.Code,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationGreen.Code,FALSE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,LocationRed.Code,FALSE);
+      LibraryWarehouse.CreateNumberOfBins(LocationOrange.Code,'','',2,FALSE);  // Value required for No. of Bins.
+    END;
+
+    LOCAL PROCEDURE CalcQuantityOnBinContent@280(LocationCode@1000 : Code[20];ItemNo@1002 : Code[20]) BinContentQuantity : Decimal;
+    VAR
+      BinContent@1001 : Record 7302;
+    BEGIN
+      WITH BinContent DO BEGIN
+        SETRANGE("Location Code",LocationCode);
+        SETRANGE("Item No.",ItemNo);
+        FINDSET;
+        REPEAT
+          CALCFIELDS(Quantity);
+          BinContentQuantity += Quantity;
+        UNTIL NEXT = 0;
+      END;
+      EXIT(BinContentQuantity);
+    END;
+
+    LOCAL PROCEDURE CorrectionQuantityForLotInReportServiceShipment@382(UndoOption@1004 : Option);
+    VAR
+      Item@1007 : Record 27;
+      SalesReceivablesSetup@1003 : Record 311;
+      ItemLedgerEntry@1000 : Record 32;
+      LotNo@1002 : ARRAY [3] OF Code[20];
+      DocumentNo@1005 : Code[20];
+      Quantity@1001 : ARRAY [3] OF Decimal;
+      i@1017 : Integer;
+    BEGIN
+      // Test to verify Correction Quantity is correct for Lot tracking line in Report 5913 (Service - Shipment)
+
+      // Setup: Create and post a Purchase Order with 2 lines with different Lot Tracking
+      // 1st Line: Quantity[2], Lot[2]
+      // 2nd Line: Quantity[2], Lot[3]
+      Initialize;
+      SalesReceivablesSetup.GET;
+      UpdateSalesReceivableSetup(SalesReceivablesSetup."Credit Warnings"::"No Warning",FALSE);
+      PostPurchaseOrderWithTwoLot(Item,Quantity,LotNo,TRUE,FALSE);
+
+      // Create and post a Service Order, Service lines with 2 Lot Tracking selected from previous Lot Nos.
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::PartialAssignManualTwoLotNo); // Enqueue ItemTrackingMode for ItemTrackingLinesPageHandler.
+      LibraryVariableStorage.Enqueue(LotNo[2]);
+      LibraryVariableStorage.Enqueue(LotNo[3]);
+
+      CASE UndoOption OF
+        UndoType::UndoShipment:
+          BEGIN
+            DocumentNo := CreateAndPostServiceDocumentWithLotTracking(Item."No.",Quantity[2] * 2,TRUE,FALSE,FALSE); // Ship=TRUE,Consume=FALSE,Invoice=FALSE
+            UndoShipmentForService(DocumentNo);
+            VerifyItemLedgerEntryForCorrection(ItemLedgerEntry."Entry Type"::Sale,Item."No.",Quantity[2] / 2,TRUE);
+          END;
+        UndoType::UndoConsumption:
+          BEGIN
+            DocumentNo := CreateAndPostServiceDocumentWithLotTracking(Item."No.",Quantity[2] * 2,TRUE,TRUE,FALSE); // Ship=TRUE,Consume=TRUE,Invoice=FALSE
+            UndoConsumptionForService(DocumentNo);
+            VerifyItemLedgerEntryForCorrection(ItemLedgerEntry."Entry Type"::"Negative Adjmt.",Item."No.",Quantity[2] / 2,TRUE);
+          END;
+      END;
+
+      // Exercise: Run Service Shipment Report.
+      RunServiceShipmentReport(FALSE,TRUE,TRUE,DocumentNo); // ShowInternalInfo=FALSE,ShowCorrectionLine=TRUE,ShowLotSerialNoAppendix=TRUE
+
+      // Verify: Verify Quantity and "Correction" Quantity are correct for the Lot Nos. in Report.
+      LibraryReportDataset.LoadDataSetFile;
+      FOR i := 2 TO 3 DO
+        VerifyUndoTrackingQuantity('TrackingSpecBufLotNo',LotNo[i],'TrackingSpecBufQty',Quantity[i] / 2);
+
+      // TearDown: Roll Back Sales & Receivables Setup
+      UpdateSalesReceivableSetup(SalesReceivablesSetup."Credit Warnings",SalesReceivablesSetup."Stockout Warning");
+    END;
+
+    LOCAL PROCEDURE CreateItemWithRepSysAssembly@225(VAR Item@1000 : Record 27);
+    BEGIN
+      CreateItemWithLotItemTrackingCode(Item,TRUE,'');
+      UpdateItemWithReplenishmentSystem(Item);
+    END;
+
+    LOCAL PROCEDURE CreateSerialItemWithRepSysAssembly@274(VAR Item@1000 : Record 27);
+    BEGIN
+      CreateItemWithSerialItemTrackingCodeUsingStrictExpiration(Item,FALSE);
+      UpdateItemWithReplenishmentSystem(Item);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostItemJournalLineWithItemTracking@134(LocationCode@1001 : Code[10];BinCode@1008 : Code[20];ItemUnitOfMeasure@1009 : Code[10];ItemTrackingMode@1002 : ' ,AssignLotNo,SelectEntries,AssignSerialNo,ApplyFromItemEntry,AssignAutoSerialNo,AssignAutoLotAndSerialNo';ItemNo@1003 : Code[20];Quantity@1005 : Decimal;ExpirationDate@1004 : Date;DifferentExpirationDate@1006 : Boolean;UpdateLotNo@1010 : Boolean) LotNo : Code[20];
+    VAR
+      ItemJournalLine@1000 : Record 83;
+      ReservationEntry@1011 : Record 337;
+      DequeueVariable@1007 : Variant;
+    BEGIN
+      CreateItemJournalLine(ItemJournalLine,ItemNo,LocationCode,Quantity,WORKDATE,BinCode,ItemUnitOfMeasure);
+      LibraryVariableStorage.Enqueue(ItemTrackingMode);  // Enqueue for ItemTrackingLinesPageHandler.
+      ItemJournalLine.OpenItemTrackingLines(FALSE);
+      UpdateExpirationDateOnReservationEntry(ItemNo,ExpirationDate,DifferentExpirationDate);
+      IF UpdateLotNo THEN BEGIN
+        LotNo := LibraryUtility.GenerateGUID;
+        ReservationEntry.SETRANGE("Item No.",ItemNo);
+        ReservationEntry.MODIFYALL("Lot No.",LotNo,TRUE);
+      END;
+      LibraryInventory.PostItemJournalLine(ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name);
+      IF ItemTrackingMode = ItemTrackingMode::AssignLotNo THEN BEGIN
+        LibraryVariableStorage.Dequeue(DequeueVariable);
+        LotNo := DequeueVariable;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateAndPostServiceDocumentWithLotTracking@335(ItemNo@1005 : Code[20];Quantity@1004 : Decimal;Ship@1002 : Boolean;Consume@1001 : Boolean;Invoice@1000 : Boolean) : Code[20];
+    VAR
+      ServiceHeader@1006 : Record 5900;
+      ServiceLine@1003 : Record 5902;
+    BEGIN
+      CreateServiceDocumentAndUpdateServiceLine(ServiceLine,ItemNo,LibrarySales.CreateCustomerNo,Quantity,Consume);
+      ServiceLine.OpenItemTrackingLines;
+      ServiceHeader.GET(ServiceLine."Document Type",ServiceLine."Document No.");
+      LibraryService.PostServiceOrder(ServiceHeader,Ship,Consume,Invoice);
+      EXIT(ServiceHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndPostWarehouseReceiptFromPurchaseOrder@97(PurchaseHeader@1000 : Record 38;ItemTracking@1002 : Boolean;ItemTrackingMode@1003 : ' ,AssignLotNo,SelectEntries,AssignSerialNo,ApplyFromItemEntry,AssignAutoSerialNo,AssignAutoLotAndSerialNo');
+    VAR
+      WarehouseReceiptLine@1001 : Record 7317;
+    BEGIN
+      LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
+      FindWarehouseReceiptLine(WarehouseReceiptLine,WarehouseReceiptLine."Source Document"::"Purchase Order",PurchaseHeader."No.");
+      IF ItemTracking THEN
+        OpenWhseReceiptItemTrackingLines(WarehouseReceiptLine,ItemTrackingMode);
+      PostWarehouseReceipt(WarehouseReceiptLine."No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndReleasePurchaseOrderWithItemTracking@90(VAR PurchaseHeader@1000 : Record 38;ItemNo@1002 : Code[20];LocationCode@1006 : Code[10];Quantity@1005 : Decimal;UseTracking@1001 : Boolean);
+    BEGIN
+      CreatePurchaseDocument(PurchaseHeader,PurchaseHeader."Document Type"::Order,ItemNo,LocationCode,Quantity,'',UseTracking);
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndReleasePurchaseOrderWithMultipleUOMAndLotTracking@491(VAR PurchaseHeader@1002 : Record 38;VAR Item@1004 : Record 27;Quantity@1001 : ARRAY [3] OF Decimal;VAR UOMCode@1008 : ARRAY [3] OF Code[10];VAR LotNo@1005 : ARRAY [4] OF Code[20];VAR QtyPerUOM@1009 : Decimal;LocationCode@1003 : Code[10]);
+    VAR
+      ItemUnitOfMeasure@1000 : Record 5404;
+      i@1007 : Integer;
+    BEGIN
+      CreateItemWithLotItemTrackingCode(Item,TRUE,LibraryUtility.GetGlobalNoSeriesCode); // Taking TRUE for Lot.
+      CreateItemUnitOfMeasure(ItemUnitOfMeasure,Item."No.");
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      QtyPerUOM := ItemUnitOfMeasure."Qty. per Unit of Measure";
+      UOMCode[1] := ItemUnitOfMeasure.Code;
+      UOMCode[2] := '';
+      UOMCode[3] := '';
+
+      FOR i := 1 TO 3 DO
+        IF Quantity[i] <> 0 THEN BEGIN
+          LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignManualLotNo); // Enqueue for ItemTrackingLinesPageHandler.
+          LibraryVariableStorage.Enqueue(LotNo[i]);
+          CreatePurchaseLine(PurchaseHeader,Item."No.",LocationCode,Quantity[i],'',UOMCode[i],TRUE);
+        END;
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndReleaseSalesOrder@139(VAR SalesHeader@1000 : Record 36;CustomerNo@1006 : Code[20];ItemNo@1004 : Code[20];Quantity@1003 : Decimal;LocationCode@1002 : Code[10];VariantCode@1001 : Code[10];ItemTracking@1005 : Boolean;ReservationMode@1007 : Option);
+    BEGIN
+      CreateSalesDocument(
+        SalesHeader,SalesHeader."Document Type"::Order,CustomerNo,ItemNo,Quantity,LocationCode,VariantCode,ItemTracking,
+        ReservationMode);
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndReleaseSalesOrderWithMultipleSalesLines@273(VAR SalesHeader@1000 : Record 36;CustomerNo@1006 : Code[20];ItemNo@1004 : Code[20];ItemNo2@1001 : Code[20];Quantity@1003 : Decimal;Quantity2@1005 : Decimal;LocationCode@1002 : Code[10]);
+    VAR
+      SalesLine@1007 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,CustomerNo);
+      SalesHeader.VALIDATE("Location Code",LocationCode);
+      SalesHeader.MODIFY(TRUE);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Quantity);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo2,Quantity2);
+      LibrarySales.ReleaseSalesDocument(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreateAndRegisterPutAwayFromPurchaseOrder@48(VAR Bin@1008 : Record 7354;ItemTrackingMode@1000 : ' ,AssignLotNo,SelectEntries,AssignSerialNo,ApplyFromItemEntry,AssignAutoSerialNo,AssignAutoLotAndSerialNo';ItemNo@1005 : Code[20];LocationCode@1003 : Code[10];Quantity@1004 : Decimal;ExpirationDate@1012 : Date;UseTracking@1007 : Boolean;DifferentExpirationDate@1011 : Boolean) LotNo : Code[20];
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      DequeueVariable@1006 : Variant;
+    BEGIN
+      CreateAndReleasePurchaseOrderWithItemTracking(PurchaseHeader,ItemNo,LocationCode,Quantity,UseTracking);
+      IF ItemTrackingMode = ItemTrackingMode::AssignLotNo THEN BEGIN
+        LibraryVariableStorage.Dequeue(DequeueVariable);
+        LotNo := DequeueVariable;
+      END;
+      IF UseTracking THEN
+        UpdateExpirationDateOnReservationEntry(ItemNo,ExpirationDate,DifferentExpirationDate);
+      RegisterPutAwayFromPurchaseOrder(PurchaseHeader,Bin);
+    END;
+
+    LOCAL PROCEDURE CreateAndRegisterPutAwayFromPurchaseOrderNoExpiration@400(VAR Bin@1008 : Record 7354;ItemNo@1005 : Code[20];LocationCode@1003 : Code[10];Quantity@1004 : Decimal;UOM@1000 : Code[10];CleanQueue@1006 : Boolean);
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      DequeueVariable@1002 : Variant;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      CreatePurchaseLine(PurchaseHeader,ItemNo,LocationCode,Quantity,'',UOM,TRUE);
+      LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+      IF CleanQueue THEN
+        LibraryVariableStorage.Dequeue(DequeueVariable); // Enqueued in ItemTrackingLinesPageHandler
+      RegisterPutAwayFromPurchaseOrder(PurchaseHeader,Bin);
+    END;
+
+    LOCAL PROCEDURE CreateAndUpdateLocation@16(VAR Location@1004 : Record 14;RequirePutAway@1002 : Boolean;RequirePick@1003 : Boolean;RequireReceive@1001 : Boolean;RequireShipment@1000 : Boolean;BinMandatory@1005 : Boolean);
+    BEGIN
+      LibraryWarehouse.CreateLocation(Location);
+      Location.VALIDATE("Require Put-away",RequirePutAway);
+      Location.VALIDATE("Require Pick",RequirePick);
+      Location.VALIDATE("Require Receive",RequireReceive);
+      Location.VALIDATE("Require Shipment",RequireShipment);
+      Location."Bin Mandatory" := BinMandatory;
+      Location.MODIFY(TRUE);
+      LibraryInventory.UpdateInventoryPostingSetup(Location);
+    END;
+
+    LOCAL PROCEDURE RegisterPutAwayFromPurchaseOrder@402(VAR PurchaseHeader@1009 : Record 38;VAR Bin@1008 : Record 7354);
+    VAR
+      WarehouseActivityLine@1002 : Record 5767;
+    BEGIN
+      CreateAndPostWarehouseReceiptFromPurchaseOrder(PurchaseHeader,FALSE,ItemTrackingMode::" ");
+      UpdateZoneAndBinCodeOnWarehouseActivityLine(
+        WarehouseActivityLine,WarehouseActivityLine."Source Document"::"Purchase Order",
+        WarehouseActivityLine."Activity Type"::"Put-away",WarehouseActivityLine."Action Type"::Place,PurchaseHeader."No.",Bin);
+      RegisterWarehouseActivity(
+        WarehouseActivityLine,WarehouseActivityLine."Source Document"::"Purchase Order",PurchaseHeader."No.",
+        WarehouseActivityLine."Activity Type"::"Put-away");
+    END;
+
+    LOCAL PROCEDURE RegisterAssemblyPick@137(AssemblyNo@1009 : Code[20]);
+    VAR
+      WarehouseActivityLine@1001 : Record 5767;
+    BEGIN
+      FindWarehouseActivityLine(
+        WarehouseActivityLine,WarehouseActivityLine."Source Document"::"Assembly Consumption",
+        AssemblyNo,WarehouseActivityLine."Activity Type"::Pick);
+      RegisterWhseActivityAfterAutofillingQtyToHandle(WarehouseActivityLine);
+    END;
+
+    LOCAL PROCEDURE CreateAssemblyFullWMSLocation@111() : Code[10];
+    VAR
+      Location@1002 : Record 14;
+      Zone@1003 : Record 7300;
+      Bin@1001 : Record 7354;
+      WarehouseEmployee@1000 : Record 7301;
+    BEGIN
+      LibraryWarehouse.CreateFullWMSLocation(Location,2);
+
+      LibraryWarehouse.CreateZone(
+        Zone,LibraryUtility.GenerateRandomCode(Zone.FIELDNO(Code),DATABASE::Zone),
+        Location.Code,LibraryWarehouse.SelectBinType(FALSE,FALSE,FALSE,FALSE),'','',0,FALSE);
+      LibraryWarehouse.CreateNumberOfBins(Location.Code,Zone.Code,LibraryWarehouse.SelectBinType(FALSE,FALSE,FALSE,FALSE),2,FALSE);
+
+      LibraryWarehouse.FindBin(Bin,Location.Code,Zone.Code,1);
+      Location.VALIDATE("To-Assembly Bin Code",Bin.Code);
+      LibraryWarehouse.FindBin(Bin,Location.Code,Zone.Code,2);
+      Location.VALIDATE("From-Assembly Bin Code",Bin.Code);
+      Location.MODIFY(TRUE);
+      LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee,Location.Code,TRUE);
+      EXIT(Location.Code);
+    END;
+
+    LOCAL PROCEDURE CreateAssemblyItemWithComponent@119(VAR AssemblyItem@1004 : Code[20];VAR ComponentItem@1003 : Code[20]);
+    VAR
+      ParentItem@1001 : Record 27;
+      ChildItem@1000 : Record 27;
+      BOMComponent@1002 : Record 90;
+    BEGIN
+      LibraryInventory.CreateItem(ParentItem);
+      ParentItem.VALIDATE("Replenishment System",ParentItem."Replenishment System"::Assembly);
+      ParentItem.MODIFY(TRUE);
+      LibraryInventory.CreateItem(ChildItem);
+      LibraryManufacturing.CreateBOMComponent(
+        BOMComponent,ParentItem."No.",BOMComponent.Type::Item,ChildItem."No.",1,ChildItem."Base Unit of Measure");
+      AssemblyItem := ParentItem."No.";
+      ComponentItem := ChildItem."No.";
+    END;
+
+    LOCAL PROCEDURE CreateTwoSalesOrdersWithShipmentsAndPicks@143(VAR WarehouseShipmentHeader@1003 : ARRAY [2] OF Record 7320;VAR WarehouseShipmentLine@1002 : ARRAY [2] OF Record 7321;ItemNo@1007 : Code[20];LocationCode@1008 : Code[10];Quantity@1009 : Decimal);
+    VAR
+      ManufacturingSetup@1001 : Record 99000765;
+      SalesHeader@1005 : ARRAY [2] OF Record 36;
+      SalesLine@1004 : ARRAY [2] OF Record 37;
+      AssemblyHeader@1000 : Record 900;
+      i@1006 : Integer;
+    BEGIN
+      ManufacturingSetup.GET;
+      FOR i := 1 TO 2 DO BEGIN
+        LibrarySales.CreateSalesDocumentWithItem(
+          SalesHeader[i],SalesLine[i],SalesHeader[i]."Document Type"::Order,LibrarySales.CreateCustomerNo,
+          ItemNo,Quantity,LocationCode,CALCDATE(ManufacturingSetup."Default Safety Lead Time",WORKDATE));
+        SalesLine[i].VALIDATE("Qty. to Assemble to Order",Quantity);
+        SalesLine[i].MODIFY(TRUE);
+        LibrarySales.ReleaseSalesDocument(SalesHeader[i]);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader[i]);
+        WarehouseShipmentLine[i].SETRANGE("Source No.",SalesHeader[i]."No.");
+        WarehouseShipmentLine[i].FINDFIRST;
+        WarehouseShipmentLine[i].VALIDATE("Qty. to Ship",Quantity);
+        WarehouseShipmentLine[i].MODIFY(TRUE);
+        WarehouseShipmentHeader[i].GET(WarehouseShipmentLine[i]."No.");
+        LibraryWarehouse.CreatePick(WarehouseShipmentHeader[i]);
+      END;
+      LibraryAssembly.FindLinkedAssemblyOrder(
+        AssemblyHeader,SalesLine[1]."Document Type",SalesLine[1]."Document No.",SalesLine[1]."Line No.");
+      RegisterAssemblyPick(AssemblyHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateFullWarehouseSetup@60(VAR Location@1000 : Record 14);
+    BEGIN
+      LibraryWarehouse.CreateFullWMSLocation(Location,2);  // Value used for number of bin per zone.
+    END;
+
+    LOCAL PROCEDURE CreateInventoryPickFromSalesOrder@11(VAR SalesHeader@1004 : Record 36;ItemNo@1003 : Code[20];LocationCode@1002 : Code[10];Quantity@1001 : Decimal;UseItemTracking@1005 : Boolean);
+    VAR
+      WarehouseActivityHeader@1000 : Record 5766;
+    BEGIN
+      CreateAndReleaseSalesOrder(SalesHeader,'',ItemNo,Quantity,LocationCode,'',UseItemTracking,ReservationMode::" ");
+      LibraryVariableStorage.Enqueue(InvtPickCreatedTxt);  // Enqueue for MessageHandler.
+      LibraryWarehouse.CreateInvtPutPickMovement(
+        WarehouseActivityHeader."Source Document"::"Sales Order",SalesHeader."No.",FALSE,TRUE,FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateInventoryPickFromSalesOrderUsingItemTracking@189(VAR SalesHeader@1001 : Record 36;ItemNo@1002 : Code[20];LocationCode@1005 : Code[10];Quantity@1003 : Decimal);
+    BEGIN
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::SelectEntries);  // Enqueue for ItemTrackingLinesPageHandler.
+      CreateInventoryPickFromSalesOrder(SalesHeader,ItemNo,LocationCode,Quantity,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemJournalLine@207(VAR ItemJournalLine@1001 : Record 83;ItemNo@1002 : Code[20];LocationCode@1003 : Code[10];Quantity@1004 : Decimal;PostingDate@1005 : Date;BinCode@1006 : Code[20];UnitOfMeasureCode@1000 : Code[10]);
+    BEGIN
+      UpdateNoSeriesOnItemJournalBatch(ItemJournalBatch,'');  // Use Blank No. Series.
+      LibraryInventory.CreateItemJournalLine(
+        ItemJournalLine,ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name,ItemJournalLine."Entry Type"::Purchase,ItemNo,
+        Quantity);
+      ItemJournalLine.VALIDATE("Posting Date",PostingDate);
+      ItemJournalLine.VALIDATE("Location Code",LocationCode);
+      ItemJournalLine.VALIDATE("Unit of Measure Code",UnitOfMeasureCode);
+      IF BinCode <> '' THEN
+        ItemJournalLine.VALIDATE("Bin Code",BinCode);
+      ItemJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemTrackingCode@86(VAR ItemTrackingCode@1001 : Record 6502;Serial@1002 : Boolean;Lot@1003 : Boolean;StrictExpirationPosting@1000 : Boolean);
+    BEGIN
+      LibraryItemTracking.CreateItemTrackingCode(ItemTrackingCode,Serial,Lot);
+      ItemTrackingCode.VALIDATE("SN Warehouse Tracking",Serial);
+      ItemTrackingCode.VALIDATE("Lot Warehouse Tracking",Lot);
+      ItemTrackingCode.VALIDATE("Strict Expiration Posting",StrictExpirationPosting);
+      ItemTrackingCode.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemTrackingLine@36(VAR ItemTrackingLines@1000 : TestPage 6510);
+    BEGIN
+      ItemTrackingLines."Serial No.".SETVALUE(LibraryUtility.GenerateGUID);
+      ItemTrackingLines."Quantity (Base)".SETVALUE(1);  // Value required for Quantity.
+    END;
+
+    LOCAL PROCEDURE CreateItemWithLotAndSerialItemTrackingCodeUsingStrictExpiration@114(VAR Item@1001 : Record 27);
+    VAR
+      LotAndSerialWithStrictExpirationItemTrackingCode@1000 : Record 6502;
+    BEGIN
+      CreateItemTrackingCode(LotAndSerialWithStrictExpirationItemTrackingCode,TRUE,TRUE,TRUE);
+      LibraryInventory.CreateTrackedItem(
+        Item,LibraryUtility.GetGlobalNoSeriesCode,LibraryUtility.GetGlobalNoSeriesCode,
+        LotAndSerialWithStrictExpirationItemTrackingCode.Code);
+    END;
+
+    LOCAL PROCEDURE CreateItemWithLotItemTrackingCode@44(VAR Item@1003 : Record 27;Lot@1000 : Boolean;LotNos@1001 : Code[20]);
+    VAR
+      ItemTrackingCode@1002 : Record 6502;
+    BEGIN
+      CreateItemTrackingCode(ItemTrackingCode,FALSE,Lot,FALSE);
+      LibraryInventory.CreateTrackedItem(Item,LotNos,'',ItemTrackingCode.Code);  // Taking blank for Serial Nos.
+    END;
+
+    LOCAL PROCEDURE CreateItemWithLotItemTrackingCodeUsingStrictExpiration@191(VAR Item@1001 : Record 27);
+    VAR
+      LotWithStrictExpirationItemTrackingCode@1000 : Record 6502;
+    BEGIN
+      CreateItemTrackingCode(LotWithStrictExpirationItemTrackingCode,FALSE,TRUE,TRUE);  // Use Lot with Strict Expiration.
+      LibraryInventory.CreateTrackedItem(Item,LibraryUtility.GetGlobalNoSeriesCode,'',LotWithStrictExpirationItemTrackingCode.Code);
+    END;
+
+    LOCAL PROCEDURE CreateItemWithSerialItemTrackingCodeUsingStrictExpiration@101(VAR Item@1001 : Record 27;StrictExpiration@1002 : Boolean);
+    VAR
+      SerialWithStrictExpirationItemTrackingCode@1000 : Record 6502;
+    BEGIN
+      CreateItemTrackingCode(SerialWithStrictExpirationItemTrackingCode,TRUE,FALSE,StrictExpiration);
+      LibraryInventory.CreateTrackedItem(Item,'',LibraryUtility.GetGlobalNoSeriesCode,SerialWithStrictExpirationItemTrackingCode.Code);
+    END;
+
+    LOCAL PROCEDURE CreateItemUnitOfMeasure@7(VAR ItemUnitOfMeasure@1000 : Record 5404;ItemNo@1001 : Code[20]);
+    BEGIN
+      LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasure,ItemNo,LibraryRandom.RandInt(10) + 1); // Value required for test.
+    END;
+
+    LOCAL PROCEDURE CreateWMSLocationWithFEFOEnabled@365(VAR Location@1000 : Record 14);
+    BEGIN
+      LibraryWarehouse.CreateFullWMSLocation(Location,3);
+      Location.VALIDATE("Pick According to FEFO",TRUE);
+      Location.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateMovementFromMovementWorksheetLine@23(WhseWorksheetName@1001 : Record 7327;LocationCode@1002 : Code[10];ItemNo@1003 : Code[20];ItemNo2@1004 : Code[20]);
+    VAR
+      WhseWorksheetLine@1000 : Record 7326;
+    BEGIN
+      FindWarehouseWorksheetLine(WhseWorksheetLine,WhseWorksheetName,LocationCode,ItemNo,ItemNo2);
+      LibraryWarehouse.WhseSourceCreateDocument(WhseWorksheetLine,0,FALSE,FALSE,FALSE);  // Taking 0 for SortActivity.
+    END;
+
+    LOCAL PROCEDURE CreateMovementWithMovementWorksheetLine@117(VAR Bin@1001 : Record 7354;ItemNo@1003 : Code[20];Quantity@1004 : Decimal);
+    VAR
+      Bin2@1002 : Record 7354;
+      WhseWorksheetLine@1000 : Record 7326;
+      WhseWorksheetName@1005 : Record 7327;
+    BEGIN
+      LibraryWarehouse.CreateBin(Bin2,Bin."Location Code",LibraryUtility.GenerateGUID,Bin."Zone Code",Bin."Bin Type Code");
+      LibraryWarehouse.CreateMovementWorksheetLine(WhseWorksheetLine,Bin,Bin2,ItemNo,'',Quantity);
+      WhseWorksheetName.GET(WhseWorksheetLine."Worksheet Template Name",WhseWorksheetLine.Name,WhseWorksheetLine."Location Code");
+      CreateMovementFromMovementWorksheetLine(WhseWorksheetName,Bin."Location Code",ItemNo,ItemNo);
+    END;
+
+    PROCEDURE CreateMovementWorksheetLine@370(VAR WhseWorksheetLine@1002 : Record 7326;Bin@1004 : Record 7354;ItemNo@1005 : Code[20];Quantity@1007 : Decimal);
+    VAR
+      WhseWorksheetTemplate@1001 : Record 7328;
+      WhseWorksheetName@1000 : Record 7327;
+    BEGIN
+      LibraryWarehouse.SelectWhseWorksheetTemplate(WhseWorksheetTemplate,WhseWorksheetTemplate.Type::Movement);
+      LibraryWarehouse.SelectWhseWorksheetName(WhseWorksheetName,WhseWorksheetTemplate.Name,Bin."Location Code");
+      LibraryWarehouse.CreateWhseWorksheetLine(
+        WhseWorksheetLine,WhseWorksheetName."Worksheet Template Name",WhseWorksheetName.Name,WhseWorksheetName."Location Code",0);
+      WhseWorksheetLine.VALIDATE("Item No.",ItemNo);
+      WhseWorksheetLine.VALIDATE("To Zone Code",Bin."Zone Code");
+      WhseWorksheetLine.VALIDATE("To Bin Code",Bin.Code);
+      WhseWorksheetLine.VALIDATE(Quantity,Quantity);
+      WhseWorksheetLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePickFromSalesOrder@63(VAR SalesHeader@1001 : Record 36;CustomerNo@1008 : Code[20];ItemNo@1002 : Code[20];Quantity@1003 : Decimal;LocationCode@1005 : Code[10];ItemTracking@1004 : Boolean;ReservationMode@1007 : Option);
+    VAR
+      WarehouseShipmentLine@1006 : Record 7321;
+    BEGIN
+      IF ItemTracking THEN
+        LibraryVariableStorage.Enqueue(ItemTrackingMode::SelectEntries);  // Enqueue for ItemTrackingLinesPageHandler.
+      CreateAndReleaseSalesOrder(SalesHeader,CustomerNo,ItemNo,Quantity,LocationCode,'',ItemTracking,ReservationMode);
+      CreateWarehouseShipmentFromSalesHeader(SalesHeader);
+      CreatePickFromWarehouseShipment(WarehouseShipmentLine."Source Document"::"Sales Order",SalesHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePickFromWarehouseShipment@176(SourceDocument@1003 : Option;SourceNo@1002 : Code[20]);
+    VAR
+      WarehouseShipmentHeader@1001 : Record 7320;
+      WarehouseShipmentLine@1000 : Record 7321;
+    BEGIN
+      FindWarehouseShipmentLine(WarehouseShipmentLine,SourceDocument,SourceNo);
+      WarehouseShipmentHeader.GET(WarehouseShipmentLine."No.");
+      LibraryWarehouse.CreatePick(WarehouseShipmentHeader);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocument@287(VAR PurchaseHeader@1000 : Record 38;DocumentType@1001 : Option;ItemNo@1002 : Code[20];LocationCode@1003 : Code[10];Quantity@1004 : Decimal;VariantCode@1005 : Code[10];UseTracking@1006 : Boolean);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,'');
+      CreatePurchaseLine(PurchaseHeader,ItemNo,LocationCode,Quantity,VariantCode,'',UseTracking);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLine@72(VAR PurchaseHeader@1001 : Record 38;ItemNo@1002 : Code[20];LocationCode@1005 : Code[10];Quantity@1003 : Decimal;VariantCode@1006 : Code[10];UOM@1007 : Code[10];ItemTracking@1004 : Boolean);
+    VAR
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,ItemNo,Quantity);
+      PurchaseLine.VALIDATE("Location Code",LocationCode);
+      PurchaseLine.VALIDATE("Variant Code",VariantCode);
+      IF UOM <> '' THEN
+        PurchaseLine.VALIDATE("Unit of Measure Code",UOM);
+      PurchaseLine.MODIFY(TRUE);
+      IF ItemTracking THEN
+        PurchaseLine.OpenItemTrackingLines;
+    END;
+
+    LOCAL PROCEDURE CreateReservation@3(SalesLine@1001 : Record 37;ReservationMode@1000 : ' ,ReserveFromCurrentLine,AutoReserve');
+    BEGIN
+      IF ReservationMode = ReservationMode::ReserveFromCurrentLine THEN
+        LibraryVariableStorage.Enqueue(LibraryInventory.GetReservConfirmText);  // Enqueue for ConfirmHandler.
+      LibraryVariableStorage.Enqueue(ReservationMode);  // Enqueue for ReservationPageHandler.
+      SalesLine.ShowReservation;
+    END;
+
+    LOCAL PROCEDURE CreateSalesDocument@268(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : Option;CustomerNo@1008 : Code[20];ItemNo@1002 : Code[20];Quantity@1007 : Decimal;LocationCode@1004 : Code[10];VariantCode@1005 : Code[10];UseTracking@1006 : Boolean;ReservationMode@1003 : Option);
+    VAR
+      SalesLine@1009 : Record 37;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,CustomerNo);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Quantity);
+      SalesLine.VALIDATE("Location Code",LocationCode);
+      SalesLine.VALIDATE("Variant Code",VariantCode);
+      SalesLine.MODIFY(TRUE);
+      IF UseTracking THEN
+        SalesLine.OpenItemTrackingLines;
+      IF ReservationMode <> 0 THEN
+        CreateReservation(SalesLine,ReservationMode);
+    END;
+
+    LOCAL PROCEDURE CreateServiceDocument@330(VAR ServiceLine@1000 : Record 5902;DocumentType@1004 : Option;CustomerNo@1001 : Code[20];No@1003 : Code[20];Quantity@1005 : Decimal);
+    VAR
+      ServiceHeader@1006 : Record 5900;
+    BEGIN
+      LibraryService.CreateServiceHeader(ServiceHeader,DocumentType,CustomerNo);
+      LibraryService.CreateServiceLine(ServiceLine,ServiceHeader,ServiceLine.Type::Item,No);
+      ServiceLine.VALIDATE(Quantity,Quantity);
+      ServiceLine.VALIDATE("Unit Cost",LibraryRandom.RandDec(10,2)); // Using Random value for Unit Cost.
+      ServiceLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateServiceDocumentAndUpdateServiceLine@399(VAR ServiceLine@1000 : Record 5902;ItemNo@1004 : Code[20];CustomerNo@1001 : Code[20];Quantity@1006 : Decimal;PostConsume@1007 : Boolean);
+    VAR
+      ServiceHeader@1003 : Record 5900;
+      ServiceItem@1002 : Record 5940;
+      ServiceItemLine@1005 : Record 5901;
+    BEGIN
+      CreateServiceDocument(ServiceLine,ServiceHeader."Document Type"::Order,CustomerNo,ItemNo,Quantity);
+      ServiceHeader.GET(ServiceLine."Document Type",ServiceLine."Document No.");
+      LibraryService.CreateServiceItem(ServiceItem,ServiceHeader."Customer No.");
+      LibraryService.CreateServiceItemLine(ServiceItemLine,ServiceHeader,ServiceItem."No.");
+      ServiceLine.VALIDATE("Service Item Line No.",ServiceItemLine."Line No.");
+      IF PostConsume THEN
+        ServiceLine.VALIDATE("Qty. to Consume",Quantity / 2)
+      ELSE
+        ServiceLine.VALIDATE("Qty. to Ship",Quantity / 2);
+      ServiceLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateTransferRoute@178();
+    VAR
+      TransferRoute@1002 : Record 5742;
+    BEGIN
+      LibraryWarehouse.CreateTransferRoute(TransferRoute,LocationGreen.Code,LocationYellow.Code);
+      TransferRoute.VALIDATE("In-Transit Code",LocationInTransit.Code);
+      TransferRoute.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateWarehouseShipmentFromSalesHeader@32(SalesHeader@1000 : Record 36);
+    BEGIN
+      LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+    END;
+
+    LOCAL PROCEDURE CreateWarehouseJournalLine@91(VAR WarehouseJournalLine@1004 : Record 7311;Bin@1003 : Record 7354;Item@1002 : Record 27;Quantity@1001 : Decimal;VariantCode@1000 : Code[10]);
+    BEGIN
+      LibraryWarehouse.WarehouseJournalSetup(Bin."Location Code",WarehouseJournalTemplate,WarehouseJournalBatch);
+      LibraryWarehouse.CreateWhseJournalLine(
+        WarehouseJournalLine,WarehouseJournalBatch."Journal Template Name",WarehouseJournalBatch.Name,Bin."Location Code",
+        Bin."Zone Code",Bin.Code,WarehouseJournalLine."Entry Type"::"Positive Adjmt.",Item."No.",Quantity);
+      WarehouseJournalLine.VALIDATE("Variant Code",VariantCode);
+      WarehouseJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE FilterWarehouseActivityLine@15(VAR WarehouseActivityLine@1000 : Record 5767;SourceDocument@1003 : Option;SourceNo@1001 : Code[20];ActivityType@1002 : Option);
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Source Document",SourceDocument);
+      WarehouseActivityLine.SETRANGE("Source No.",SourceNo);
+      WarehouseActivityLine.SETRANGE("Activity Type",ActivityType);
+    END;
+
+    LOCAL PROCEDURE FindBinForPickZone@10(VAR Bin@1000 : Record 7354;LocationCode@1001 : Code[10];Pick@1002 : Boolean);
+    VAR
+      Zone@1003 : Record 7300;
+    BEGIN
+      FindZone(Zone,LocationCode,LibraryWarehouse.SelectBinType(FALSE,FALSE,TRUE,Pick));  // Taking True for PutAway.
+      Bin.SETRANGE("Location Code",LocationCode);
+      Bin.SETRANGE("Zone Code",Zone.Code);
+      LibraryWarehouse.FindBin(Bin,LocationCode,Zone.Code,Bin.COUNT);
+    END;
+
+    LOCAL PROCEDURE FindReplenishmentBin@354(VAR Bin@1000 : Record 7354;LocationCode@1001 : Code[10]);
+    VAR
+      Zone@1003 : Record 7300;
+    BEGIN
+      FindZone(Zone,LocationCode,LibraryWarehouse.SelectBinType(TRUE,FALSE,FALSE,FALSE));
+      LibraryWarehouse.FindBin(Bin,LocationCode,Zone.Code,1);
+    END;
+
+    LOCAL PROCEDURE FindItemLedgerEntry@42(VAR ItemLedgerEntry@1000 : Record 32;EntryType@1002 : Option;ItemNo@1001 : Code[20]);
+    BEGIN
+      ItemLedgerEntry.SETRANGE("Entry Type",EntryType);
+      ItemLedgerEntry.SETRANGE("Item No.",ItemNo);
+      ItemLedgerEntry.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindWarehouseActivityLine@5(VAR WarehouseActivityLine@1000 : Record 5767;SourceDocument@1001 : Option;SourceNo@1002 : Code[20];ActivityType@1003 : Option);
+    BEGIN
+      FilterWarehouseActivityLine(WarehouseActivityLine,SourceDocument,SourceNo,ActivityType);
+      WarehouseActivityLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindWarehouseReceiptLine@29(VAR WarehouseReceiptLine@1002 : Record 7317;SourceDocument@1001 : Option;SourceNo@1000 : Code[20]);
+    BEGIN
+      WarehouseReceiptLine.SETRANGE("Source Document",SourceDocument);
+      WarehouseReceiptLine.SETRANGE("Source No.",SourceNo);
+      WarehouseReceiptLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindWarehouseShipmentLine@141(VAR WarehouseShipmentLine@1002 : Record 7321;SourceDocument@1001 : Option;SourceNo@1000 : Code[20]);
+    BEGIN
+      WarehouseShipmentLine.SETRANGE("Source Document",SourceDocument);
+      WarehouseShipmentLine.SETRANGE("Source No.",SourceNo);
+      WarehouseShipmentLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindWarehouseWorksheetLine@54(VAR WhseWorksheetLine@1000 : Record 7326;WhseWorksheetName@1001 : Record 7327;LocationCode@1002 : Code[10];ItemNo@1003 : Code[20];ItemNo2@1004 : Code[20]);
+    BEGIN
+      WhseWorksheetLine.SETRANGE("Worksheet Template Name",WhseWorksheetName."Worksheet Template Name");
+      WhseWorksheetLine.SETRANGE(Name,WhseWorksheetName.Name);
+      WhseWorksheetLine.SETRANGE("Location Code",LocationCode);
+      WhseWorksheetLine.SETFILTER("Item No.",ItemNo + '|' + ItemNo2);
+      WhseWorksheetLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindZone@8(VAR Zone@1000 : Record 7300;LocationCode@1001 : Code[10];BinTypeCode@1002 : Code[10]);
+    BEGIN
+      Zone.SETRANGE("Location Code",LocationCode);
+      Zone.SETRANGE("Bin Type Code",BinTypeCode);
+      Zone.SETRANGE("Cross-Dock Bin Zone",FALSE);
+      Zone.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE GetPostiveAdjmtQtyFromWarehouseEntry@267(ItemNo@1000 : Code[20];LocationCode@1001 : Code[20];AssemblyHeaderNo@1002 : Code[20]) PositiveAdjmtQty : Decimal;
+    VAR
+      WarehouseEntry@1003 : Record 7312;
+    BEGIN
+      WITH WarehouseEntry DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Location Code",LocationCode);
+        SETRANGE("Source No.",AssemblyHeaderNo);
+        SETRANGE("Entry Type","Entry Type"::"Positive Adjmt.");
+        FINDSET;
+        REPEAT
+          PositiveAdjmtQty += Quantity;
+        UNTIL NEXT = 0;
+      END;
+      EXIT(PositiveAdjmtQty);
+    END;
+
+    LOCAL PROCEDURE OpenWhseReceiptItemTrackingLines@277(VAR WarehouseReceiptLine@1001 : Record 7317;ItemTrackingMode@1000 : ' ,AssignLotNo,SelectEntries,AssignSerialNo,ApplyFromItemEntry,AssignAutoSerialNo,AssignAutoLotAndSerialNo');
+    VAR
+      LotNo@1002 : Variant;
+    BEGIN
+      IF ItemTrackingMode = ItemTrackingMode::AssignLotNo THEN BEGIN
+        LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignLotNo);
+        WarehouseReceiptLine.OpenItemTrackingLines;
+        LibraryVariableStorage.Dequeue(LotNo)
+      END ELSE BEGIN
+        LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignAutoSerialNo);
+        WarehouseReceiptLine.OpenItemTrackingLines;
+      END;
+    END;
+
+    LOCAL PROCEDURE PostPurchaseOrderWithTwoLot@377(VAR Item@1005 : Record 27;VAR Quantity@1004 : ARRAY [3] OF Decimal;VAR LotNo@1002 : ARRAY [3] OF Code[20];PostShipReceive@1007 : Boolean;PostInvoice@1000 : Boolean);
+    VAR
+      PurchaseHeader@1006 : Record 38;
+      UOM@1003 : ARRAY [3] OF Code[10];
+      QtyPerUOM@1001 : Decimal;
+    BEGIN
+      Quantity[1] := 0;
+      Quantity[2] := LibraryRandom.RandIntInRange(10,100);
+      Quantity[3] := Quantity[2];
+      LotNo[1] := '';
+      LotNo[2] := LibraryUtility.GenerateGUID;
+      LotNo[3] := LibraryUtility.GenerateGUID;
+      CreateAndReleasePurchaseOrderWithMultipleUOMAndLotTracking(PurchaseHeader,Item,Quantity,UOM,LotNo,QtyPerUOM,'');
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,PostShipReceive,PostInvoice);
+    END;
+
+    LOCAL PROCEDURE PostWarehouseReceipt@30(WarehouseReceiptNo@1000 : Code[20]);
+    VAR
+      WarehouseReceiptHeader@1001 : Record 7316;
+    BEGIN
+      WarehouseReceiptHeader.GET(WarehouseReceiptNo);
+      LibraryWarehouse.PostWhseReceipt(WarehouseReceiptHeader);
+    END;
+
+    LOCAL PROCEDURE RegisterWarehouseActivity@46(VAR WarehouseActivityLine@1004 : Record 5767;SourceDocument@1000 : Option;SourceNo@1002 : Code[20];ActivityType@1001 : Option);
+    VAR
+      WarehouseActivityHeader@1003 : Record 5766;
+    BEGIN
+      FindWarehouseActivityLine(WarehouseActivityLine,SourceDocument,SourceNo,ActivityType);
+      WarehouseActivityHeader.GET(WarehouseActivityLine."Activity Type",WarehouseActivityLine."No.");
+      LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
+    END;
+
+    LOCAL PROCEDURE RegisterWhseJournalLineAndPostItemJournal@355(Item@1002 : Record 27;Bin@1001 : Record 7354);
+    BEGIN
+      LibraryWarehouse.RegisterWhseJournalLine(
+        WarehouseJournalBatch."Journal Template Name",WarehouseJournalBatch.Name,Bin."Location Code",TRUE);
+      UpdateNoSeriesOnItemJournalBatch(ItemJournalBatch,LibraryUtility.GetGlobalNoSeriesCode);
+      LibraryInventory.ClearItemJournal(ItemJournalTemplate,ItemJournalBatch);
+      LibraryWarehouse.CalculateWhseAdjustment(Item,ItemJournalBatch);
+      LibraryInventory.PostItemJournalLine(ItemJournalTemplate.Name,ItemJournalBatch.Name);
+    END;
+
+    LOCAL PROCEDURE RegisterWhseActivityAfterAutofillingQtyToHandle@264(WarehouseActivityLine@1001 : Record 5767);
+    VAR
+      WarehouseActivityHeader@1000 : Record 5766;
+    BEGIN
+      WarehouseActivityHeader.GET(WarehouseActivityLine."Activity Type",WarehouseActivityLine."No.");
+      WarehouseActivityLine.AutofillQtyToHandle(WarehouseActivityLine);
+      LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
+    END;
+
+    LOCAL PROCEDURE RunItemTrackingAppendixReport@323(DocType@1000 : Option;DocNo@1002 : Code[20]);
+    VAR
+      ItemTrackingAppendix@1001 : Report 6521;
+    BEGIN
+      LibraryVariableStorage.Enqueue(DocType);
+      LibraryVariableStorage.Enqueue(DocNo);
+      COMMIT; // Use the COMMIT function to save the changes
+      CLEAR(ItemTrackingAppendix);
+      ItemTrackingAppendix.USEREQUESTPAGE(TRUE);
+      ItemTrackingAppendix.RUN;
+    END;
+
+    LOCAL PROCEDURE ReleaseAndCreateWhsePickFromAsmHeader@242(ItemNo@1000 : Code[20]) : Code[20];
+    VAR
+      AssemblyHeader@1001 : Record 900;
+      LibraryAssembly@1002 : Codeunit 132207;
+    BEGIN
+      WITH AssemblyHeader DO BEGIN
+        SETRANGE("Document Type","Document Type"::Order);
+        SETRANGE("Item No.",ItemNo);
+        FINDFIRST;
+        CODEUNIT.RUN(CODEUNIT::"Release Assembly Document",AssemblyHeader);
+        LibraryVariableStorage.Enqueue(PickActivityMsg);
+        LibraryAssembly.CreateWhsePick(AssemblyHeader,USERID,0,FALSE,FALSE,FALSE);
+        EXIT("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE RunSalesShipmentReport@358(No@1005 : Code[20];ShowInternalInformation@1001 : Boolean;LogInteraction@1002 : Boolean;ShowCorrectionLines@1003 : Boolean);
+    VAR
+      SalesShipmentHeader@1004 : Record 110;
+      SalesShipment@1000 : Report 208;
+    BEGIN
+      CLEAR(SalesShipment);
+      SalesShipmentHeader.SETRANGE("No.",No);
+      SalesShipment.SETTABLEVIEW(SalesShipmentHeader);
+
+      // Passing 0 for No. of Copies, TRUE for Show Serial/ Lot No and FALSE for Show Assembly Components. Appendix option as these options can not be checked.
+      SalesShipment.InitializeRequest(0,ShowInternalInformation,LogInteraction,ShowCorrectionLines,TRUE,FALSE);
+      COMMIT; // Due to limitation in Report Commit is required for this Test case.
+      SalesShipment.RUN;
+    END;
+
+    LOCAL PROCEDURE RunServiceShipmentReport@334(ShowInternalInfo@1002 : Boolean;ShowCorrectionLine@1003 : Boolean;ShowLotSerialNoAppendix@1004 : Boolean;OrderNo@1005 : Code[20]);
+    VAR
+      ServiceShipmentHeader@1001 : Record 5990;
+      ServiceShipment@1000 : Report 5913;
+    BEGIN
+      CLEAR(ServiceShipment);
+      ServiceShipmentHeader.SETRANGE("Order No.",OrderNo);
+      ServiceShipment.SETTABLEVIEW(ServiceShipmentHeader);
+      ServiceShipment.InitializeRequest(ShowInternalInfo,ShowCorrectionLine,ShowLotSerialNoAppendix);
+      COMMIT; // Due to limitation in Report Commit is required for this Test case.
+      ServiceShipment.RUN;
+    END;
+
+    LOCAL PROCEDURE UpdateItemWithReplenishmentSystem@241(VAR Item@1000 : Record 27);
+    BEGIN
+      WITH Item DO BEGIN
+        VALIDATE("Replenishment System","Replenishment System"::Assembly);
+        VALIDATE("Assembly Policy","Assembly Policy"::"Assemble-to-Order");
+        VALIDATE("Lot Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        VALIDATE("Serial Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UndoSaleShipmentLine@278(OrderNo@1002 : Code[20]);
+    VAR
+      SalesShipmentHeader@1000 : Record 110;
+      SalesShipmentLine@1001 : Record 111;
+    BEGIN
+      WITH SalesShipmentHeader DO BEGIN
+        SETRANGE("Order No.",OrderNo);
+        FINDFIRST;
+        SalesShipmentLine.SETRANGE("Document No.","No.");
+        SalesShipmentLine.SETRANGE(Type,SalesShipmentLine.Type::Item);
+        FINDFIRST;
+      END;
+      LibrarySales.UndoSalesShipmentLine(SalesShipmentLine);
+    END;
+
+    LOCAL PROCEDURE UpdateExpirationDateOnReservationEntry@148(ItemNo@1001 : Code[20];ExpirationDate@1004 : Date;DifferentExpirationDate@1003 : Boolean);
+    VAR
+      ReservationEntry@1000 : Record 337;
+      DateDifference@1002 : Integer;
+    BEGIN
+      ReservationEntry.SETRANGE("Item No.",ItemNo);
+      ReservationEntry.FINDSET;
+      REPEAT
+        ReservationEntry.VALIDATE("Expiration Date",ExpirationDate);
+        IF DifferentExpirationDate THEN BEGIN
+          DateDifference += 1;
+          ReservationEntry.VALIDATE("Expiration Date",CALCDATE('<-' + FORMAT(DateDifference) + 'D>',ExpirationDate));
+        END;
+        ReservationEntry.MODIFY(TRUE);
+      UNTIL ReservationEntry.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE UpdateExpirationDateOnWhseItemTrackingLine@356(ItemNo@1001 : Code[20];ExpirationDate@1004 : Date);
+    VAR
+      WhseItemTrackingLine@1000 : Record 6550;
+    BEGIN
+      WITH WhseItemTrackingLine DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        FINDFIRST;
+        VALIDATE("Expiration Date",ExpirationDate);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateLotNoOnItemTrackingLine@262(VAR ItemTrackingLines@1000 : TestPage 6510);
+    VAR
+      DequeueVariable@1002 : Variant;
+      LotNo@1001 : Code[20];
+    BEGIN
+      LibraryVariableStorage.Dequeue(DequeueVariable);
+      LotNo := DequeueVariable;
+      ItemTrackingLines."Lot No.".SETVALUE(LotNo);
+    END;
+
+    LOCAL PROCEDURE UpdateZoneAndBinCodeOnWarehouseActivityLine@146(VAR WarehouseActivityLine@1000 : Record 5767;SourceDocument@1001 : Option;ActivityType@1004 : Option;ActionType@1003 : Option;SourceNo@1002 : Code[20];Bin@1005 : Record 7354);
+    BEGIN
+      WarehouseActivityLine.SETRANGE("Action Type",ActionType);
+      FindWarehouseActivityLine(WarehouseActivityLine,SourceDocument,SourceNo,ActivityType);
+      WarehouseActivityLine.MODIFYALL("Zone Code",Bin."Zone Code",TRUE);
+      WarehouseActivityLine.MODIFYALL("Bin Code",Bin.Code,TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateAndTrackInventoryUsingWhseJournal@383(Bin@1000 : Record 7354;Item@1002 : Record 27;Quantity@1003 : Decimal;VariantCode@1008 : Code[10];ExpirationDate@1004 : Date);
+    VAR
+      WarehouseJournalLine@1001 : Record 7311;
+    BEGIN
+      CreateWarehouseJournalLine(WarehouseJournalLine,Bin,Item,Quantity,VariantCode);
+      LibraryVariableStorage.Enqueue(LibraryUtility.GenerateGUID);
+      LibraryVariableStorage.Enqueue(Quantity);
+      WarehouseJournalLine.OpenItemTrackingLines;
+      UpdateExpirationDateOnWhseItemTrackingLine(Item."No.",ExpirationDate);
+      RegisterWhseJournalLineAndPostItemJournal(Item,Bin);
+    END;
+
+    LOCAL PROCEDURE UpdateNoSeriesOnItemJournalBatch@110(VAR ItemJournalBatch@1000 : Record 233;NoSeries@1001 : Code[20]);
+    BEGIN
+      ItemJournalBatch.VALIDATE("No. Series",NoSeries);
+      ItemJournalBatch.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdatePickAccordingToFEFOOnLocation@131(VAR Location@1000 : Record 14;VAR OldPickAccordingToFEFO@1001 : Boolean;NewPickAccordingToFEFO@1002 : Boolean);
+    BEGIN
+      OldPickAccordingToFEFO := Location."Pick According to FEFO";
+      Location.VALIDATE("Pick According to FEFO",NewPickAccordingToFEFO);
+      Location.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateSalesReceivableSetup@331(CreditWarnings@1003 : Option;StockoutWarning@1002 : Boolean);
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+    BEGIN
+      WITH SalesReceivablesSetup DO BEGIN
+        GET;
+        VALIDATE("Credit Warnings",CreditWarnings);
+        VALIDATE("Stockout Warning",StockoutWarning);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateQtyToShipAndPostWhseShipment@276(SourceNo@1002 : Code[20];QtyToShip@1003 : Decimal);
+    VAR
+      WarehouseShipmentHeader@1001 : Record 7320;
+      WarehouseShipmentLine@1000 : Record 7321;
+    BEGIN
+      WITH WarehouseShipmentLine DO BEGIN
+        SETRANGE("Source Document","Source Document"::"Sales Order");
+        SETRANGE("Source No.",SourceNo);
+        FINDFIRST;
+        VALIDATE("Qty. to Ship",QtyToShip);
+        MODIFY(TRUE);
+        WarehouseShipmentHeader.GET("No.");
+      END;
+      LibraryWarehouse.ReleaseWarehouseShipment(WarehouseShipmentHeader);
+      LibraryWarehouse.PostWhseShipment(WarehouseShipmentHeader,FALSE);
+    END;
+
+    LOCAL PROCEDURE UpdateLotNoOnItem@270(VAR ChildItem@1000 : Record 27);
+    BEGIN
+      ChildItem.VALIDATE("Lot Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      ChildItem.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UndoSalesShipmentLine@368(DocumentNo@1000 : Code[20];ExpectedMessage@1002 : Text);
+    VAR
+      SalesShipmentLine@1001 : Record 111;
+    BEGIN
+      LibraryVariableStorage.Enqueue(ExpectedMessage); // Enqueue for ConfirmHandler.
+      SalesShipmentLine.SETRANGE("Document No.",DocumentNo);
+      LibrarySales.UndoSalesShipmentLine(SalesShipmentLine);
+    END;
+
+    LOCAL PROCEDURE UndoShipmentForService@336(OrderNo@1000 : Code[20]);
+    VAR
+      ServiceShipmentLine@1002 : Record 5991;
+    BEGIN
+      ServiceShipmentLine.SETRANGE("Order No.",OrderNo);
+      LibraryVariableStorage.Enqueue(UndoShipmentConfirmQst); // Enqueue for ConfirmHandler.
+      CODEUNIT.RUN(CODEUNIT::"Undo Service Shipment Line",ServiceShipmentLine);
+    END;
+
+    LOCAL PROCEDURE UndoConsumptionForService@344(OrderNo@1001 : Code[20]);
+    VAR
+      ServiceShipmentLine@1000 : Record 5991;
+    BEGIN
+      ServiceShipmentLine.SETRANGE("Order No.",OrderNo);
+      LibraryVariableStorage.Enqueue(UndoConsumptionConfirmQst); // Enqueue for ConfirmHandler.
+      CODEUNIT.RUN(CODEUNIT::"Undo Service Consumption Line",ServiceShipmentLine);
+    END;
+
+    LOCAL PROCEDURE VerifyItemLedgerEntryForCorrection@345(EntryType@1001 : Option;ItemNo@1002 : Code[20];Quantity@1003 : Decimal;Correction@1004 : Boolean);
+    VAR
+      ItemLedgerEntry@1000 : Record 32;
+    BEGIN
+      FindItemLedgerEntry(ItemLedgerEntry,EntryType,ItemNo);
+      ItemLedgerEntry.SETRANGE(Quantity,Quantity);
+      ItemLedgerEntry.FINDFIRST;
+      REPEAT
+        Assert.AreEqual(Correction,ItemLedgerEntry.Correction,ValueMustBeEqualTxt);
+      UNTIL ItemLedgerEntry.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifyWarehouseActivityLinesWithLotAndSerialNoAccordingToFEFO@129(ActivityType@1006 : Option;SourceDocument@1009 : Option;SourceNo@1004 : Code[20];ActionType@1005 : Option;ItemNo@1001 : Code[20];ExpectedQuantity@1007 : Decimal;NextCount@1002 : Integer);
+    VAR
+      ItemLedgerEntry@1000 : Record 32;
+      WarehouseActivityLine@1003 : Record 5767;
+      ActualQuantity@1008 : Decimal;
+    BEGIN
+      FindItemLedgerEntry(ItemLedgerEntry,ItemLedgerEntry."Entry Type"::Purchase,ItemNo);
+      ItemLedgerEntry.FINDSET;
+      IF NextCount <> 0 THEN
+        ItemLedgerEntry.NEXT(NextCount);
+      WarehouseActivityLine.SETRANGE("Action Type",ActionType);
+      WarehouseActivityLine.SETRANGE("Item No.",ItemNo);
+      FindWarehouseActivityLine(WarehouseActivityLine,SourceDocument,SourceNo,ActivityType);
+      WarehouseActivityLine.FINDSET;
+      REPEAT
+        WarehouseActivityLine.TESTFIELD("Serial No.",ItemLedgerEntry."Serial No.");
+        WarehouseActivityLine.TESTFIELD("Lot No.",ItemLedgerEntry."Lot No.");
+        WarehouseActivityLine.TESTFIELD("Expiration Date",ItemLedgerEntry."Expiration Date");
+        WarehouseActivityLine.TESTFIELD(Quantity,ItemLedgerEntry.Quantity);
+        ActualQuantity += WarehouseActivityLine.Quantity;
+        ItemLedgerEntry.NEXT;
+      UNTIL WarehouseActivityLine.NEXT = 0;
+      Assert.AreEqual(ExpectedQuantity,ActualQuantity,ValueMustBeEqualTxt);
+    END;
+
+    LOCAL PROCEDURE VerifyReportForUndoShipmentWithLotTracking@321(ReportNameOption@1002 : Option;LotNoElementName@1011 : Text;QuantityElementName@1010 : Text);
+    VAR
+      Item@1009 : Record 27;
+      SalesHeader@1007 : Record 36;
+      LotNo@1005 : ARRAY [3] OF Code[20];
+      DocumentNo@1004 : Code[20];
+      Quantity@1003 : ARRAY [3] OF Decimal;
+      i@1001 : Integer;
+      DocType@1000 : 'Sales Quote,Sales Order,Sales Invoice,Sales Credit Memo,Sales Return Order,Sales Post. Shipment,Sales Post. Invoice,Purch. Quote,Purch. Order,Purch. Invoice,Purch. Credit Memo,Purch. Return Order';
+    BEGIN
+      Initialize;
+      // Setup: Create and post a Purchase Order with 2 different Lot Tracking
+      // 1st Line: Quantity[2], Lot[2]
+      // 2nd Line: Quantity[2], Lot[3]
+      PostPurchaseOrderWithTwoLot(Item,Quantity,LotNo,TRUE,FALSE);
+
+      // Create and post a Sales Order with 2 lines with previous Lot Nos.
+      LibraryVariableStorage.Enqueue(ItemTrackingMode::AssignManualTwoLotNo); // Enqueue ItemTrackingMode for ItemTrackingLinesPageHandler.
+      LibraryVariableStorage.Enqueue(LotNo[2]);
+      LibraryVariableStorage.Enqueue(LotNo[3]);
+      CreateSalesDocument(
+        SalesHeader,SalesHeader."Document Type"::Order,'',Item."No.",Quantity[2] * 2,'','',TRUE,ReservationMode::" ");
+      DocumentNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE); // Post as Ship
+
+      // Undo the Posted Sales Shipment.
+      UndoSalesShipmentLine(DocumentNo,UndoShipmentConfirmMessageQst);
+
+      // Exercise: Run Sales Shipment Report / Item Tracking Appendix Report.
+      CASE ReportNameOption OF
+        ReportName::SalesShipment:
+          RunSalesShipmentReport(DocumentNo,TRUE,FALSE,TRUE); // ShowInternalInformation=TRUE, LogInteraction=FALSE, ShowCorrectionLines=TRUE
+        ReportName::ItemTrackingAppendix:
+          RunItemTrackingAppendixReport(DocType::"Sales Post. Shipment",DocumentNo);
+      END;
+
+      // Verify: Verify Quantity and "Correction" Quantity are correct for the Lot Nos. in Report.
+      LibraryReportDataset.LoadDataSetFile;
+      FOR i := 2 TO 3 DO
+        VerifyUndoTrackingQuantity(LotNoElementName,LotNo[i],QuantityElementName,Quantity[i]);
+    END;
+
+    LOCAL PROCEDURE VerifyUndoTrackingQuantity@366(LotNoElementName@1002 : Text;LotNo@1001 : Code[20];QuantityElementName@1003 : Text;Quantity@1000 : Decimal);
+    BEGIN
+      LibraryReportDataset.SetRange(LotNoElementName,LotNo);
+      LibraryReportDataset.SetRange(QuantityElementName,-Quantity);
+      LibraryReportDataset.GetNextRow;
+      LibraryReportDataset.AssertCurrentRowValueEquals(QuantityElementName,-Quantity);
+    END;
+
+    LOCAL PROCEDURE VerifyQtyToPickEqualsTo@405(ItemNo@1000 : Code[20];ExpectedQty@1001 : Decimal);
+    VAR
+      WarehouseShipmentLine@1003 : Record 7321;
+      PickQtySum@1002 : Decimal;
+    BEGIN
+      WITH WarehouseShipmentLine DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        FINDSET;
+        REPEAT
+          CALCFIELDS("Pick Qty.");
+          PickQtySum += "Pick Qty.";
+        UNTIL NEXT = 0;
+      END;
+      Assert.AreEqual(ExpectedQty,PickQtySum,ValueMustBeEqualTxt);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE EnterQuantityToCreatePageHandler@123(VAR EnterQuantityToCreate@1000 : TestPage 6513);
+    VAR
+      DequeueVariable@1002 : Variant;
+      CreateNewLotNo@1001 : Boolean;
+    BEGIN
+      LibraryVariableStorage.Dequeue(DequeueVariable);
+      CreateNewLotNo := DequeueVariable;
+      EnterQuantityToCreate.CreateNewLotNo.SETVALUE(CreateNewLotNo);
+      EnterQuantityToCreate.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingLinesPageHandler@108(VAR ItemTrackingLines@1000 : TestPage 6510);
+    VAR
+      QtyBase@1002 : Variant;
+      Quantity@1003 : Decimal;
+    BEGIN
+      ItemTrackingMode := LibraryVariableStorage.DequeueInteger;
+      CASE ItemTrackingMode OF
+        ItemTrackingMode::AssignLotNo:
+          BEGIN
+            ItemTrackingLines."Assign Lot No.".INVOKE;
+            LibraryVariableStorage.Enqueue(ItemTrackingLines."Lot No.".VALUE);
+          END;
+        ItemTrackingMode::SelectEntries:
+          ItemTrackingLines."Select Entries".INVOKE;
+        ItemTrackingMode::AssignSerialNo:
+          BEGIN
+            Quantity := ItemTrackingLines.Quantity3.ASDECIMAL;
+            REPEAT
+              CreateItemTrackingLine(ItemTrackingLines);
+              ItemTrackingLines.NEXT;
+              Quantity -= 1;
+            UNTIL Quantity = 0;
+          END;
+        ItemTrackingMode::ApplyFromItemEntry:
+          BEGIN
+            UpdateLotNoOnItemTrackingLine(ItemTrackingLines);
+            ItemTrackingLines."Quantity (Base)".SETVALUE(ItemTrackingLines.Quantity3.ASDECIMAL);
+            ItemTrackingLines."Appl.-from Item Entry".LOOKUP;
+          END;
+        ItemTrackingMode::AssignAutoSerialNo:
+          BEGIN
+            LibraryVariableStorage.Enqueue(FALSE);  // Enqueue for EnterQuantityToCreatePageHandler.
+            ItemTrackingLines."Assign Serial No.".INVOKE;
+          END;
+        ItemTrackingMode::AssignAutoLotAndSerialNo:
+          BEGIN
+            LibraryVariableStorage.Enqueue(TRUE);  // Enqueue for EnterQuantityToCreatePageHandler.
+            ItemTrackingLines."Assign Serial No.".INVOKE;
+          END;
+        ItemTrackingMode::AssignManualLotNo:
+          BEGIN
+            UpdateLotNoOnItemTrackingLine(ItemTrackingLines);
+            ItemTrackingLines."Quantity (Base)".SETVALUE(ItemTrackingLines.Quantity3.ASDECIMAL);
+          END;
+        ItemTrackingMode::AssignManualTwoLotNo:
+          BEGIN
+            UpdateLotNoOnItemTrackingLine(ItemTrackingLines);
+            ItemTrackingLines."Quantity (Base)".SETVALUE(ItemTrackingLines.Quantity3.ASDECIMAL / 2);
+            ItemTrackingLines.NEXT;
+            UpdateLotNoOnItemTrackingLine(ItemTrackingLines);
+            ItemTrackingLines."Quantity (Base)".SETVALUE(ItemTrackingLines.Quantity3.ASDECIMAL);
+          END;
+        ItemTrackingMode::AssignTwoLotNo:
+          BEGIN
+            ItemTrackingLines."Assign Lot No.".INVOKE;
+            ItemTrackingLines."Quantity (Base)".SETVALUE(ItemTrackingLines."Quantity (Base)".ASDECIMAL / 2);
+            ItemTrackingLines."Assign Lot No.".INVOKE;
+          END;
+        ItemTrackingMode::SelectEntriesForMultipleLines:
+          BEGIN
+            ItemTrackingLines."Select Entries".INVOKE;
+            ItemTrackingLines.NEXT;
+            ItemTrackingLines."Select Entries".INVOKE;
+          END;
+        ItemTrackingMode::UpdateQty:
+          BEGIN
+            LibraryVariableStorage.Dequeue(QtyBase);
+            ItemTrackingLines.FIRST;
+            ItemTrackingLines."Quantity (Base)".SETVALUE(QtyBase);
+          END;
+        ItemTrackingMode::PartialAssignManualTwoLotNo:
+          BEGIN
+            UpdateLotNoOnItemTrackingLine(ItemTrackingLines);
+            ItemTrackingLines."Quantity (Base)".SETVALUE(ItemTrackingLines.Quantity3.ASDECIMAL / 4);
+            ItemTrackingLines.NEXT;
+            UpdateLotNoOnItemTrackingLine(ItemTrackingLines);
+            ItemTrackingLines."Quantity (Base)".SETVALUE(ItemTrackingLines.Quantity3.ASDECIMAL / 3);
+          END;
+      END;
+      ItemTrackingLines.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE WhseItemTrackingLinesPageHandler@392(VAR WhseItemTrackingLines@1000 : TestPage 6550);
+    BEGIN
+      WhseItemTrackingLines."Lot No.".SETVALUE(LibraryVariableStorage.DequeueText);
+      WhseItemTrackingLines.Quantity.SETVALUE(LibraryVariableStorage.DequeueDecimal);
+      WhseItemTrackingLines.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingSummaryPageHandler@118(VAR ItemTrackingSummary@1000 : TestPage 6500);
+    BEGIN
+      ItemTrackingSummary.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE SalesShipmentReportHandler@350(VAR SalesShipment@1000 : TestRequestPage 208);
+    BEGIN
+      SalesShipment.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ServiceShipmentReportHandler@337(VAR ServiceShipment@1000 : TestRequestPage 5913);
+    BEGIN
+      ServiceShipment.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@57(Message@1000 : Text[1024]);
+    VAR
+      DequeueVariable@1002 : Variant;
+      LocalMessage@1001 : Text[1024];
+    BEGIN
+      LibraryVariableStorage.Dequeue(DequeueVariable);
+      LocalMessage := DequeueVariable;
+      Assert.IsTrue(STRPOS(Message,LocalMessage) > 0,Message);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationPageHandler@61(VAR Reservation@1000 : TestPage 498);
+    VAR
+      DequeueVariable@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(DequeueVariable);
+      ReservationMode := DequeueVariable;
+      CASE ReservationMode OF
+        ReservationMode::ReserveFromCurrentLine:
+          Reservation."Reserve from Current Line".INVOKE;
+        ReservationMode::AutoReserve:
+          Reservation."Auto Reserve".INVOKE;
+      END;
+      Reservation.OK.INVOKE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@55(ConfirmMessage@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    VAR
+      ExpectedMessage@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(ExpectedMessage);
+      Assert.IsTrue(STRPOS(ConfirmMessage,ExpectedMessage) > 0,ConfirmMessage);
+      Reply := TRUE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ItemTrackingAppendixRequestPageHandler@324(VAR ItemTrackingAppendix@1000 : TestRequestPage 6521);
+    VAR
+      Document@1001 : Variant;
+      DocumentNo@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(Document);
+      LibraryVariableStorage.Dequeue(DocumentNo);
+      ItemTrackingAppendix.Document.SETVALUE(Document);
+      ItemTrackingAppendix.DocumentNo.SETVALUE(DocumentNo);
+      ItemTrackingAppendix.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerAsTrue@263(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

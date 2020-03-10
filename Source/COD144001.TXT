@@ -1,0 +1,3477 @@
+﻿OBJECT Codeunit 144001 VAT Report
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVDE14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [VAT Report]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ExportVIESReport@1140024 : Report 11008;
+      LibraryUtility@1140000 : Codeunit 131000;
+      LibraryERM@1140005 : Codeunit 131300;
+      LibraryRandom@1140001 : Codeunit 130440;
+      Assert@1140002 : Codeunit 130000;
+      FieldStartPositionsRecType0Tok@1140008 : TextConst 'ENU=1,2,8,16,61,86,91,116';
+      FieldStartPositionsRecType1Tok@1140009 : TextConst 'ENU=1,2,13,15,19,33,45,46,48,50';
+      FieldStartPositionsRecType2Tok@1140010 : TextConst 'ENU=1,2,13,17,31,36';
+      FieldLengthsRecType0Tok@1140011 : TextConst 'ENU=1,6,8,45,25,5,25,5';
+      FieldLengthsRecType1Tok@1140012 : TextConst 'ENU=1,11,2,4,14,12,1,2,2,71';
+      FieldLengthsRecType2Tok@1140013 : TextConst 'ENU=1,11,4,14,5,85';
+      RegistrationIDLbl@1140041 : TextConst 'ENU=Registration ID';
+      CreationDateLbl@1140042 : TextConst 'ENU=Creation Date';
+      NameLbl@1140043 : TextConst 'ENU=Name';
+      PostCodeLbl@1140045 : TextConst 'ENU=Post Code';
+      CompanyAddressLbl@1140044 : TextConst 'ENU=Company Address';
+      LocationLbl@1140046 : TextConst 'ENU=Location';
+      VATRegNoLbl@1140047 : TextConst 'ENU=VAT Registration No.';
+      TypeOfStatementLbl@1140048 : TextConst 'ENU=Type of Statement';
+      ECPartnerIDLbl@1140049 : TextConst 'ENU=EC Partner VAT ID';
+      AssessmentBasisLbl@1140050 : TextConst 'ENU=Assessment basis';
+      TypeOfTurnoverLbl@1140051 : TextConst 'ENU=Type of turnover';
+      NoticeLbl@1140052 : TextConst 'ENU=Notice';
+      RevocationLbl@1140053 : TextConst 'ENU=Revocation';
+      TotalAmtLbl@1140054 : TextConst 'ENU=Total of the assessement bases';
+      NoOfLinesLbl@1140055 : TextConst 'ENU=Number of records of record type 1';
+      ReportPeriodLbl@1140056 : TextConst 'ENU=Reporting time period';
+      IncorrectNoOfReportLinesErr@1140007 : TextConst 'ENU=The number of report lines is incorrect.';
+      IncorrectVATReportLineAmtErr@1140006 : TextConst 'ENU=The amount in the VAT Report line is incorrect.';
+      MandatoryFieldEmptyErr@1140004 : TextConst 'ENU=Not all mandatory fields are filled in the report.';
+      UnknownReportLineTypeErr@1140003 : TextConst 'ENU="Unknown report line type (Report Type field = %1)."';
+      IncorrectReportFieldValueErr@1140014 : TextConst 'ENU=The value of the field %1 in VAT Report is incorrect.';
+      ReportNotSubmittedErr@1140038 : TextConst 'ENU=VAT report was not submitted.';
+      VATReportMediator@1140018 : Codeunit 740;
+      OriginalAmtMustBeZeroErr@1140019 : TextConst 'ENU=Original amount must be 0 in corrective report.';
+      IncorrectCorrectionAmtErr@1140027 : TextConst 'ENU=Amount must be equal to %1 in corrective line.';
+      LineCannotBeChangedErr@1140020 : TextConst 'ENU=Cancellation line cannot be changed';
+      NewValueIsNotSetErr@1140028 : TextConst 'ENU=Amount in correction line must be editable.';
+      IncorrectAmtInSecondCorrErr@1140021 : TextConst 'ENU=Amount in the second correction must be initialized with the first correction amount.';
+      ReportLineRelationNotFoundErr@1140022 : TextConst 'ENU=VAT Report Line Relation does not exist.';
+      NonEUCountryInReportErr@1140023 : TextConst 'ENU=VAT entry for non-EU country must not be included in report.';
+      WrongExpectedReportStatusErr@1140025 : TextConst 'ENU=Status must be equal to ''%1''  in VAT Report Header';
+      CorrLinesNotCreatedErr@1140026 : TextConst 'ENU=Correction lines were not created.';
+      ReportLineMustBeDeletedErr@1140015 : TextConst 'ENU=VAT Report Line must be deleted.';
+      VariableStorage@1140029 : Codeunit 131004;
+      ReportingPeriodNotTransferredErr@1140030 : TextConst 'ENU=Reporing period data must be transferred into corrective report from the original report.';
+      ReportPeriodValidatedIncorrectlyErr@1140031 : TextConst 'ENU=VAT report period validated incorrectly.';
+      FieldMustBeFilledErr@1140032 : TextConst 'ENU=Field %1 should be filled in table %2.';
+      IncorectMsgInErrorLogErr@1140033 : TextConst 'ENU=Incorrect error message in error log.';
+      IncorrectVATEntriesListErr@1140034 : TextConst 'ENU=Detailed vat entries list is displayed incorrectly.';
+      UnexpectedTableNoInRelationErr@1140035 : TextConst 'ENU=Table No. must be equal to ''%1''  in VAT Report Line Relation';
+      ErrorLogMustBeEmptyErr@1140036 : TextConst 'ENU=No errors must be logged.';
+      IncorrectAmountForExportErr@1140037 : TextConst 'ENU=Amount for export formatted incorrectly.';
+      IncorrectFileNameErr@1140039 : TextConst 'ENU=Report file name is incorrect.';
+      OddNoOfCorrLinesErr@1140040 : TextConst 'ENU=Each cancellation line should have related corrective line.';
+      OriginalReportNoMustBeEmptyErr@1140016 : TextConst 'ENU=Original Report No. must be equal to';
+      CorrectionEntryAlreadyExistsErr@1140064 : TextConst 'ENU=A correction entry already exists for this entry in report';
+      InvalidCompanyNameTok@1140017 : TextConst 'ENU=Name - Labé';
+      InvalidCompanyAddressTok@1140057 : TextConst 'ENU=Address - Labé';
+      InvalidCompanyCityTok@1140058 : TextConst 'ENU=City - Labé';
+      ValidCompanyNameTok@1140061 : TextConst 'ENU=Name - Labe';
+      ValidCompanyAddressTok@1140060 : TextConst 'ENU=Address - Labe';
+      ValidCompanyCityTok@1140059 : TextConst 'ENU=City - Labe';
+      KeyAlreadyExistsErr@1140063 : TextConst '@@@="A line of type = Correction already exists in the VAT Report. Remove the line to continue. Filters: VAT Registration No. = 12345";ENU=When you run the Suggest Lines action, it will add a VAT Report line for VAT Reg. No';
+      LibrarySetupStorage@1140062 : Codeunit 131009;
+      IsInitialized@1000 : Boolean;
+
+    [Test]
+    PROCEDURE SetReportPeriodTypeMonth_VerifyPeriodValidated@1140052();
+    VAR
+      PeriodNo@1140002 : Integer;
+      PeriodType@1140000 : ',Month,Quarter,Year,Bi-Monthly';
+    BEGIN
+      Initialize;
+      PeriodNo := LibraryRandom.RandInt(12);
+      SetVATReportPeriodTypeVerifyDate(PeriodType::Month,PeriodNo);
+    END;
+
+    [Test]
+    PROCEDURE SetReportPeriodTypeQuarter_VerifyPeriodValidated@1140076();
+    VAR
+      PeriodNo@1140001 : Integer;
+      PeriodType@1140000 : ',Month,Quarter,Year,Bi-Monthly';
+    BEGIN
+      Initialize;
+      PeriodNo := LibraryRandom.RandInt(4);
+      SetVATReportPeriodTypeVerifyDate(PeriodType::Quarter,PeriodNo);
+    END;
+
+    [Test]
+    PROCEDURE SetReportPeriodTypeYear_VerifyPeriodValidated@1140080();
+    VAR
+      PeriodType@1140000 : ',Month,Quarter,Year,Bi-Monthly';
+    BEGIN
+      Initialize;
+      SetVATReportPeriodTypeVerifyDate(PeriodType::Year,1);
+    END;
+
+    [Test]
+    PROCEDURE SetReportPeriodTypeBiMonthly_VerifyPeriodValidated@1140083();
+    VAR
+      PeriodNo@1140001 : Integer;
+      PeriodType@1140000 : ',Month,Quarter,Year,Bi-Monthly';
+    BEGIN
+      Initialize;
+      PeriodNo := LibraryRandom.RandInt(4);
+      SetVATReportPeriodTypeVerifyDate(PeriodType::"Bi-Monthly",PeriodNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyStartDate_VerifyErrorLogged@1140084();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO("Start Date"),0D);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyEndDate_VerifyErrorLogged@1140113();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO("End Date"),0D);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyProcessingDate_VerifyErrorLogged@1140115();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO("Processing Date"),0D);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyPeriodType_VerifyErrorLogged@1140116();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      WITH VATReportHeader DO
+        SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,FIELDNO("Report Period Type"),"Report Period Type"::" ");
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyPeriodNo_VerifyErrorLogged@1140118();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO("Report Period No."),0);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyReportYear_VerifyErrorLogged@1140120();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO("Report Year"),0);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyCompanyName_VerifyErrorLogged@1140123();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO("Company Name"),'');
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyCompanyAddress_VerifyErrorLogged@1140125();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO("Company Address"),'');
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyPostCode_VerifyErrorLogged@1140127();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO("Post Code"),'');
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyCity_VerifyErrorLogged@1140128();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO(City),'');
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyVATRegNo_VerifyErrorLogged@1140130();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Header,VATReportHeader.FIELDNO("VAT Registration No."),'');
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyVATRegNoInLine_VerifyErrorLogged@1140134();
+    VAR
+      VATReportLine@1140000 : Record 741;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Line,VATReportLine.FIELDNO("VAT Registration No."),'');
+    END;
+
+    [Test]
+    PROCEDURE ChangeReportTypeWithLines@1140132();
+    VAR
+      VATReportHeader@1140002 : Record 740;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+    BEGIN
+      // [SCENARIO 105793] User can't change the report type when lines exists
+      Initialize;
+
+      // [GIVEN] A VAT Report is created
+      // [GIVEN] Lines have been suggested
+      SetupVATReportScenarioOpen(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // [WHEN] The Report type on the header is changed to Correction
+      ASSERTERROR VATReportHeader.VALIDATE("VAT Report Type",VATReportHeader."VAT Report Type"::Corrective);
+
+      // [THEN] An error is thrown because lines are present
+      Assert.ExpectedErrorCode('Dialog');
+    END;
+
+    [Test]
+    PROCEDURE ChangeOriginalReportNoWithLines@1140161();
+    VAR
+      VATReportHeaderB@1140005 : Record 740;
+      VATReportHeader@1140002 : Record 740;
+      CorrVATReportHeader@1140001 : Record 740;
+      VATReportLine@1140000 : Record 741;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+    BEGIN
+      // [SCENARIO 105793] User can't change the Original Report No. in the header when VAT Report lines is present
+      Initialize;
+
+      // [GIVEN] A standard report have been submitted for period A
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+
+      // [GIVEN] A standard report have been submitted for period B
+      CreateVATEntries(
+        1,CALCDATE('<+2M>',TestPeriodStart),CALCDATE('<+2M>',TestPeriodEnd),'',VATReportLine."VAT Registration No.",TRUE);
+      CreateAndReleaseVATReport(VATReportHeaderB,CALCDATE('<+2M>',TestPeriodStart));
+      SubmitVATReport(VATReportHeaderB);
+
+      // [GIVEN] A new document is posted for the period A
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,'',VATReportLine."VAT Registration No.",TRUE);
+
+      // [GIVEN] A correction report is created for same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [GIVEN] The new document is suggested
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [GIVEN] Minimum one entry exists
+      VATReportLine.SETRANGE("VAT Report No.",CorrVATReportHeader."No.");
+      Assert.AreNotEqual(0,VATReportLine.COUNT,IncorrectNoOfReportLinesErr);
+
+      // [WHEN] The original report no is changed
+      ASSERTERROR CorrVATReportHeader.VALIDATE("Original Report No.",VATReportHeaderB."No.");
+
+      // [THEN] An error is thrown because lines are present
+      Assert.ExpectedErrorCode('Dialog');
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVIESReportVATRegistrationNo@1140129();
+    VAR
+      VATReportHeader@1140008 : Record 740;
+      VATReportLine@1140007 : Record 741;
+      VATReportBuf@1140006 : TEMPORARY Record 11008;
+      CompanyInformation@1140000 : Record 79;
+      TestPeriodStart@1140005 : Date;
+      TestPeriodEnd@1140001 : Date;
+    BEGIN
+      Initialize;
+      SetupCompanyInformationVATRegNo(CompanyInformation);
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDFIRST;
+
+      VerifyReportFieldValue(
+        VATReportBuf,
+        1,
+        5,
+        GetVATRegNo(VATReportLine),
+        ECPartnerIDLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportErrorLogHandler)]
+    PROCEDURE SetEmptyCountryCodeInLine_VerifyErrorLogged@1140137();
+    VAR
+      VATReportLine@1140000 : Record 741;
+      VATReportPart@1140001 : 'Header,Line';
+    BEGIN
+      Initialize;
+      SetIncorrectFieldValue_ValidateReport(VATReportPart::Line,VATReportLine.FIELDNO("Country/Region Code"),'');
+    END;
+
+    [Test]
+    PROCEDURE SetZeroAmountInLine_VerifyValidationSuccessful@1140140();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140003 : Record 741;
+      VATReportErrorLog@1140002 : Record 745;
+      VATReportPart@1140000 : 'Header,Line';
+    BEGIN
+      Initialize;
+      VATReportHeader.GET(CreateMockVATReport_SetFieldValue(VATReportPart::Line,VATReportLine.FIELDNO(Base),0));
+      CODEUNIT.RUN(CODEUNIT::"VAT Report Validate",VATReportHeader);
+      Assert.IsTrue(VATReportErrorLog.ISEMPTY,ErrorLogMustBeEmptyErr);
+    END;
+
+    [Test]
+    PROCEDURE DeleteReport_VerifyLinesDeleted@1140011();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      VATReportNo@1140001 : Code[20];
+    BEGIN
+      Initialize;
+      CreateStandardMonthReport(VATReportHeader);
+      VATReportNo := VATReportHeader."No.";
+      VATReportHeader.DELETE(TRUE);
+
+      VATReportLine.SETRANGE("VAT Report No.",VATReportNo);
+      Assert.IsTrue(VATReportLine.ISEMPTY,ReportLineMustBeDeletedErr);
+    END;
+
+    [Test]
+    PROCEDURE DeleteVATReportLine_VerifyRelationLinesDeleted@1140070();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      VATReportLineRelation@1140001 : Record 744;
+    BEGIN
+      Initialize;
+      CreateStandardMonthReport(VATReportHeader);
+
+      WITH VATReportLine DO BEGIN
+        SETRANGE("VAT Report No.",VATReportHeader."No.");
+        DELETEALL(TRUE);
+      END;
+
+      VATReportLineRelation.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      Assert.IsTrue(VATReportLineRelation.ISEMPTY,ReportLineMustBeDeletedErr);
+
+      DeleteVATReport(VATReportHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE SuggestLines_VerifyDateFiltering@1140003();
+    VAR
+      VATReportHeader@1140005 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      VATEntry@1140004 : Record 254;
+      TestPeriodStart@1140006 : Date;
+      TestPeriodEnd@1140007 : Date;
+    BEGIN
+      Initialize;
+      SetupVATReportScenario(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATEntry.SETRANGE("Posting Date",TestPeriodStart,TestPeriodEnd);
+
+      Assert.AreEqual(VATEntry.COUNT,VATReportLine.COUNT,IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE SuggestLines_StandardReport_VerifyCountryGrouping@1140000();
+    VAR
+      VATReportLine@1140000 : Record 741;
+    BEGIN
+      Initialize;
+      SuggestLines_StandardReport_VerifyFieldGrouping(VATReportLine.FIELDNO("Country/Region Code"));
+    END;
+
+    [Test]
+    PROCEDURE SuggestLines_StandardReport_VerifyVATRegNoGrouping@1140016();
+    VAR
+      VATReportLine@1140002 : Record 741;
+    BEGIN
+      Initialize;
+      SuggestLines_StandardReport_VerifyFieldGrouping(VATReportLine.FIELDNO("VAT Registration No."));
+    END;
+
+    [Test]
+    PROCEDURE SuggestLines_StandardReport_VerifyEU3PartyTradeGrouping@1140030();
+    VAR
+      VATReportLine@1140002 : Record 741;
+    BEGIN
+      Initialize;
+      SuggestLines_StandardReport_VerifyFieldGrouping(VATReportLine.FIELDNO("EU 3-Party Trade"));
+    END;
+
+    [Test]
+    PROCEDURE SuggestLines_StandardReport_VerifyLineRelation@1140047();
+    VAR
+      VATReportHeader@1140002 : Record 740;
+      CountryCode@1140000 : Code[10];
+      VATRegNo@1140001 : Text[20];
+      TestPeriodStart@1140005 : Date;
+      TestPeriodEnd@1140006 : Date;
+    BEGIN
+      Initialize;
+      CountryCode := CreateCountryRegion;
+      VATRegNo := LibraryUtility.GenerateGUID;
+
+      FindFirstMonthWithoutVATEntries(TestPeriodStart,TestPeriodEnd);
+      CreateVATEntries(5,TestPeriodStart,TestPeriodEnd,CountryCode,VATRegNo,FALSE);
+      WITH VATReportHeader DO
+        CreateVATReport(
+          "VAT Report Type"::Standard,
+          "Report Period Type"::Month,
+          DATE2DMY(TestPeriodStart,2),
+          DATE2DMY(TestPeriodStart,3),
+          VATReportHeader);
+
+      VerifyReportRelationLineExistsForEachVATEntry(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd,VATRegNo,CountryCode);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE SuggestLines_StandardReport_VerifyNonEUCountryNotIncluded@1140055();
+    VAR
+      CountryRegion@1140000 : Record 9;
+      VATReportHeader@1140004 : Record 740;
+      VATReportLine@1140003 : Record 741;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140002 : Date;
+    BEGIN
+      Initialize;
+      // Creating non-EU country
+      LibraryERM.CreateCountryRegion(CountryRegion);
+
+      FindFirstMonthWithoutVATEntries(TestPeriodStart,TestPeriodEnd);
+
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,CountryRegion.Code,'',FALSE);
+      WITH VATReportHeader DO
+        CreateVATReport(
+          "VAT Report Type"::Standard,
+          "Report Period Type"::Month,
+          DATE2DMY(TestPeriodStart,2),
+          DATE2DMY(TestPeriodStart,3),
+          VATReportHeader);
+
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      Assert.AreEqual(0,VATReportLine.COUNT,NonEUCountryInReportErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE FormatAmountForExport_PositiveNumber_VerifyLeadingZeros@1140104();
+    VAR
+      AmtText@1140002 : Text[20];
+      NoOfDigits@1140000 : Integer;
+      i@1140004 : Integer;
+    BEGIN
+      Initialize;
+      NoOfDigits := LibraryRandom.RandIntInRange(3,7);
+      AmtText := FormatRandomAmountForExport(NoOfDigits,TRUE);
+
+      FOR i := 1 TO STRLEN(AmtText) - NoOfDigits DO
+        Assert.AreEqual('0',FORMAT(AmtText[i]),IncorrectAmountForExportErr);
+    END;
+
+    [Test]
+    PROCEDURE FormatAmountForExport_PositiveNumber_VerifyAmountRounded@1140106();
+    VAR
+      AmtText@1140001 : Text[20];
+      NoOfDigits@1140000 : Integer;
+    BEGIN
+      Initialize;
+      NoOfDigits := LibraryRandom.RandIntInRange(3,7);
+      AmtText := FormatRandomAmountForExport(NoOfDigits,TRUE);
+      Assert.AreEqual(NoOfDigits,STRLEN(DELCHR(AmtText,'<','0')),IncorrectAmountForExportErr);
+    END;
+
+    [Test]
+    PROCEDURE FormatAmountForExport_NegativeNumber@1140105();
+    VAR
+      AmtText@1140001 : Text[20];
+    BEGIN
+      Initialize;
+      AmtText := FormatRandomAmountForExport(LibraryRandom.RandIntInRange(3,7),FALSE);
+      Assert.AreEqual('-',FORMAT(AmtText[STRLEN(AmtText)]),IncorrectAmountForExportErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyMandatoryFieldsFilled@1140014();
+    VAR
+      VATReportBuf@1140000 : TEMPORARY Record 11008;
+      VATReportHeader@1140001 : Record 740;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      VerifyMandatoryFieldsInVATReport(VATReportBuf);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyNoOfLinesType0@1140048();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportBuf@1140002 : TEMPORARY Record 11008;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      Assert.AreEqual(1,CountReportBufferLines(VATReportBuf,'0'),IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyNoOfLinesType2@1140050();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140002 : TEMPORARY Record 11008;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      Assert.AreEqual(1,CountReportBufferLines(VATReportBuf,'2'),IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyNoOfLinesOnZeroBaseAmount@11400154();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140002 : TEMPORARY Record 11008;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      // Verify Export Buffer for absence of non-correction VAT report lines with 0 Base
+      CreateVATReportAndSaveIntoBufferZeroBase(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      VerifyBufferLineCount(VATReportBuf,'1',0);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyRegistrationID@1140054();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportSetup@1140000 : Record 743;
+      VATReportBuf@1140002 : TEMPORARY Record 11008;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      VATReportSetup.GET;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VerifyReportFieldValue(VATReportBuf,0,2,VATReportSetup."Registration ID",RegistrationIDLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyCreationDate@1140057();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140000 : TEMPORARY Record 11008;
+      TestPeriodStart@1140002 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VerifyReportFieldValue(VATReportBuf,0,3,FORMAT(VATReportHeader."Processing Date",0,'<Year4><Month,2><Day,2>'),CreationDateLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyReporterName@1140059();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140000 : TEMPORARY Record 11008;
+      TestPeriodStart@1140002 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VerifyReportFieldValue(VATReportBuf,0,4,VATReportHeader."Company Name",NameLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyAddressStreet@1140060();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140003 : TEMPORARY Record 11008;
+      TestPeriodStart@1140000 : Date;
+      TestPeriodEnd@1140002 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VerifyReportFieldValue(VATReportBuf,0,5,VATReportHeader."Company Address",CompanyAddressLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyAddressPostcode@1140061();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140000 : TEMPORARY Record 11008;
+      TestPeriodStart@1140002 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VerifyReportFieldValue(VATReportBuf,0,6,VATReportHeader."Post Code",PostCodeLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyAddressLocation@1140062();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140003 : TEMPORARY Record 11008;
+      TestPeriodStart@1140000 : Date;
+      TestPeriodEnd@1140002 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VerifyReportFieldValue(VATReportBuf,0,7,VATReportHeader.City,LocationLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyReporterVATID@1140018();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140002 : TEMPORARY Record 11008;
+      TestPeriodStart@1140000 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VerifyReportFieldValue(VATReportBuf,1,2,VATReportHeader."VAT Registration No.",VATRegNoLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyTypeOfStatement@1140020();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140005 : Record 741;
+      VATReportBuf@1140002 : TEMPORARY Record 11008;
+      ExportVIESReport@1140000 : Report 11008;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDFIRST;
+      VerifyReportFieldValue(VATReportBuf,1,3,ExportVIESReport.GetReportType(VATReportLine,VATReportHeader),TypeOfStatementLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyPartnerVATID@1140022();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140000 : Record 741;
+      VATReportBuf@1140002 : TEMPORARY Record 11008;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+    BEGIN
+      // [SCENARIO 301437] Export VIES Report when VAT Registration No does not have Country/Region prefix
+      Initialize;
+
+      // [GIVEN] EU Country/Region Code = 'BE', VAT Registration No = '123456789'
+      // [WHEN] Run Export VIES Report
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDFIRST;
+
+      // [THEN] VAT Registration No. exported as 'BE123456789'
+      VerifyReportFieldValue(
+        VATReportBuf,
+        1,
+        5,
+        GetVATRegNo(VATReportLine),
+        ECPartnerIDLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVATIDWithCountryCode@1140159();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140000 : Record 741;
+      TempDataExportBuffer@1140002 : TEMPORARY Record 11008;
+      CountryRegion@1140005 : Record 9;
+      VATRegNo@1140006 : Text[20];
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+    BEGIN
+      // [SCENARIO 301437] Export VIES Report when VAT Registration No has Country/Region prefix
+      Initialize;
+
+      // [GIVEN] EU Country/Region Code = 'BE', VAT Registration No = 'BE123456789'
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion."EU Country/Region Code" :=
+        LibraryUtility.GenerateRandomCodeWithLength(CountryRegion.FIELDNO("EU Country/Region Code"),DATABASE::"Country/Region",2);
+      CountryRegion.MODIFY;
+      VATRegNo := CountryRegion."EU Country/Region Code" + FORMAT(LibraryRandom.RandIntInRange(10000000,20000000));
+
+      // [WHEN] Run Export VIES Report
+      SetupVATReportScenarioWithVATRegNo(VATReportHeader,TestPeriodStart,TestPeriodEnd,CountryRegion.Code,VATRegNo);
+      ExportVATReportIntoBuffer(VATReportHeader,TempDataExportBuffer);
+
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDFIRST;
+
+      // [THEN] VAT Registration No. exported as 'BE123456789'
+      VerifyReportFieldValue(
+        TempDataExportBuffer,
+        1,
+        5,
+        VATReportLine."VAT Registration No.",
+        ECPartnerIDLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyAssessmentBasis@1140024();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140000 : Record 741;
+      VATReportBuf@1140002 : TEMPORARY Record 11008;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDFIRST;
+
+      VerifyReportFieldValue(VATReportBuf,1,6,ExportVIESReport.FormatAmountForExport(VATReportLine.Base,12),AssessmentBasisLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyTypeOfTurnover@1140028();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140000 : Record 741;
+      VATReportBuf@1140003 : Record 11008;
+      ExportVIESReport@1140002 : Report 11008;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140005 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDFIRST;
+
+      VerifyReportFieldValue(VATReportBuf,1,7,ExportVIESReport.GetTurnoverType(VATReportLine),TypeOfTurnoverLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyNotice@1140029();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      VATReportBuf@1140000 : Record 11008;
+      ExportVIESReport@1140003 : Report 11008;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140005 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDFIRST;
+
+      VerifyReportFieldValue(VATReportBuf,1,8,ExportVIESReport.GetNotice(VATReportHeader),NoticeLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyRevocation@1140033();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140000 : Record 741;
+      VATReportBuf@1140002 : Record 11008;
+      ExportVIESReport@1140005 : Report 11008;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDFIRST;
+
+      VerifyReportFieldValue(VATReportBuf,1,9,ExportVIESReport.GetRevocation(VATReportHeader),RevocationLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyTotalAssessmentBase@1140034();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140000 : Record 741;
+      VATReportBuf@1140002 : Record 11008;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.CALCSUMS(Base);
+
+      VerifyReportFieldValue(
+        VATReportBuf,
+        2,
+        4,
+        ExportVIESReport.FormatAmountForExport(VATReportLine.Base,14),
+        TotalAmtLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyNoOfRecordType1Records@1140036();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportLine@1140000 : Record 741;
+      VATReportBuf@1140002 : Record 11008;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+
+      VerifyReportFieldValue(
+        VATReportBuf,
+        2,
+        5,
+        ExportVIESReport.FormatAmountForExport(VATReportLine.COUNT,5),
+        NoOfLinesLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyReportingTimePeriod@1140037();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140000 : Record 11008;
+      ExportVIESReport@1140004 : Report 11008;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140002 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      VerifyReportFieldValue(VATReportBuf,2,3,ExportVIESReport.GetReportPeriod(VATReportHeader),ReportPeriodLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportVerifyReportingTimePeriodsAreEqual@1140082();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140000 : Record 11008;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140002 : Date;
+    BEGIN
+      Initialize;
+      CreateVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      Assert.AreEqual(
+        GetFieldValueFromBuffer(VATReportBuf,1,4),
+        GetFieldValueFromBuffer(VATReportBuf,2,3),
+        STRSUBSTNO(IncorrectReportFieldValueErr,ReportPeriodLbl));
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler,ExportVIESReportPageHandler)]
+    PROCEDURE ExportCorrectiveVATReportVerifyTotalAmount@1140144();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      CorrVATReportHeader@1140001 : Record 740;
+      CorrVATReportLine@1140005 : Record 741;
+      VATReportBuf@1140004 : Record 11008;
+      TestPeriodStart@1140002 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+      SubmitVATReport(CorrVATReportHeader);
+
+      ExportVATReportIntoBuffer(CorrVATReportHeader,VATReportBuf);
+      FindLastReportLine(CorrVATReportHeader."No.",CorrVATReportLine."Line Type"::Correction,CorrVATReportLine);
+
+      VerifyReportFieldValue(
+        VATReportBuf,
+        2,
+        4,
+        ExportVIESReport.FormatAmountForExport(CorrVATReportLine.Base,14),
+        TotalAmtLbl);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler,VATReportLinesListHandler)]
+    PROCEDURE ExportCorrectiveVATReportCancellationOn@1140099();
+    BEGIN
+      // Verify Export Buffer for report lines' types and total report count
+      // when Export Cancellation Lines is Off
+      Initialize;
+      ExportCorrectiveVATReportVerifyReportLineTypesAndCount(FALSE,2);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler,VATReportLinesListHandler)]
+    PROCEDURE ExportCorrectiveVATReportCancellationOff@1140131();
+    BEGIN
+      // Verify Export Buffer for report lines' types and total report count.
+      // when Export Cancellation Lines is On
+      Initialize;
+      ExportCorrectiveVATReportVerifyReportLineTypesAndCount(TRUE,3);
+    END;
+
+    [Test]
+    PROCEDURE CompanyNameAdressCity@1140108();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+    BEGIN
+      Initialize;
+      UpdateCompanyInformation(InvalidCompanyNameTok,InvalidCompanyAddressTok,InvalidCompanyCityTok);
+      UpdateVATReportSetup(ValidCompanyNameTok,ValidCompanyAddressTok,ValidCompanyCityTok);
+
+      VATReportHeader.INIT;
+      VATReportHeader.INSERT(TRUE);
+
+      VerifyVATReportHeaderCompanyInformation(VATReportHeader);
+
+      DeleteVATReport(VATReportHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE MakeFileNameInExportModeVerifyExtension@1140097();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      FileName@1140001 : Text;
+    BEGIN
+      Initialize;
+      CreateStandardMonthReport(VATReportHeader);
+      VATReportHeader.VALIDATE("Test Export",FALSE);
+      FileName := ExportVIESReport.MakeFileName(VATReportHeader);
+
+      Assert.AreEqual('p',FORMAT(FileName[STRLEN(FileName)]),IncorrectFileNameErr);
+
+      DeleteVATReport(VATReportHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE MakeFileNameInTestModeVerifyExtension@1140098();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      FileName@1140001 : Text;
+    BEGIN
+      Initialize;
+      CreateStandardMonthReport(VATReportHeader);
+      VATReportHeader.VALIDATE("Test Export",TRUE);
+      FileName := ExportVIESReport.MakeFileName(VATReportHeader);
+
+      Assert.AreEqual('t',FORMAT(FileName[STRLEN(FileName)]),IncorrectFileNameErr);
+
+      DeleteVATReport(VATReportHeader."No.");
+    END;
+
+    [Test]
+    PROCEDURE VerifyOpenReportCannotBeSubmitted@1140001();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+    BEGIN
+      Initialize;
+      CreateStandardMonthReport(VATReportHeader);
+
+      ASSERTERROR VATReportMediator.Submit(VATReportHeader);
+      Assert.ExpectedError(STRSUBSTNO(WrongExpectedReportStatusErr,VATReportHeader.Status::Exported));
+    END;
+
+    [Test]
+    PROCEDURE VerifyReleasedReportCannotBeSubmitted@1140096();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+    BEGIN
+      Initialize;
+      CreateStandardMonthReport(VATReportHeader);
+      VATReportMediator.Release(VATReportHeader);
+
+      ASSERTERROR VATReportMediator.Submit(VATReportHeader);
+      Assert.ExpectedError(STRSUBSTNO(WrongExpectedReportStatusErr,VATReportHeader.Status::Exported));
+    END;
+
+    [Test]
+    PROCEDURE VerifyExportedReportCanBeSubmitted@1140103();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+    BEGIN
+      Initialize;
+      CreateStandardMonthReport(VATReportHeader);
+      MockVATReportExport(VATReportHeader);
+
+      VATReportMediator.Submit(VATReportHeader);
+      VATReportHeader.GET(VATReportHeader."No.");
+      Assert.AreEqual(FORMAT(VATReportHeader.Status::Submitted),FORMAT(VATReportHeader.Status),ReportNotSubmittedErr);
+
+      DeleteVATReport(VATReportHeader."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportsLookupHandler)]
+    PROCEDURE SetOriginalReportNo_VerifyReportValidated@1140012();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportPage@1140004 : TestPage 740;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140002 : Date;
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VariableStorage.Enqueue(VATReportHeader."No.");
+
+      VATReportPage.OPENNEW;
+      VATReportPage."VAT Report Type".SETVALUE(VATReportHeader."VAT Report Type"::Corrective);
+      VATReportPage."Original Report No.".LOOKUP;
+
+      VerifyOriginalReportPeriodTransferred(VATReportPage,VATReportHeader);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE SuggestCorrectiveLinesVerifyTwoLinesCreated@1140063();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      CorrVATReportHeader@1140001 : Record 740;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+      LineType@1140002 : 'New,Cancellation,Correction';
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      WITH CorrVATReportHeader DO BEGIN
+        RunCorrectVATReportLines("No.");
+
+        Assert.IsTrue(
+          CorrectionLineExists("No.",LineType::Cancellation) AND CorrectionLineExists("No.",LineType::Correction),
+          CorrLinesNotCreatedErr);
+      END;
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE SuggestCorrectiveLinesVerifyOriginalAmount@1140086();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportLine@1140005 : Record 741;
+      CorrVATReportHeader@1140001 : Record 740;
+      CorrVATReportLine@1140002 : Record 741;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      FindLastReportLine(CorrVATReportHeader."No.",CorrVATReportLine."Line Type"::Cancellation,CorrVATReportLine);
+      Assert.AreEqual(-VATReportLine.Base,CorrVATReportLine.Base,OriginalAmtMustBeZeroErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE SuggestCorrectiveLinesVerifyCorrectiveAmountIsFilled@1140093();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      CorrVATReportHeader@1140001 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      OriginalAmount@1140003 : Decimal;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140005 : Date;
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDLAST;
+      OriginalAmount := VATReportLine.Amount;
+      VATReportLine.RESET;
+
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+
+      Assert.AreEqual(OriginalAmount,VATReportLine.Amount,STRSUBSTNO(IncorrectCorrectionAmtErr,OriginalAmount));
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE SuggestCorrectiveLinesVerifyOriginalAmountCannotBeChanged@1140090();
+    VAR
+      VATReportHeader@1140002 : Record 740;
+      CorrVATReportHeader@1140001 : Record 740;
+      CorrVATReportLine@1140000 : Record 741;
+      VATReportSubform@1140003 : TestPage 741;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140005 : Date;
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+      FindLastReportLine(CorrVATReportHeader."No.",CorrVATReportLine."Line Type"::Cancellation,CorrVATReportLine);
+
+      VATReportSubform.OPENEDIT;
+      VATReportSubform.GOTORECORD(CorrVATReportLine);
+      ASSERTERROR VATReportSubform.Base.SETVALUE(LibraryRandom.RandInt(1000));
+      Assert.ExpectedError(LineCannotBeChangedErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE SuggestCorrectiveLinesVerifyCorrectiveAmountCanBeChanged@1140095();
+    VAR
+      VATReportHeader@1140002 : Record 740;
+      CorrVATReportHeader@1140001 : Record 740;
+      CorrVATReportLine@1140000 : Record 741;
+      VATReportSubform@1140003 : TestPage 741;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140005 : Date;
+      NewLineAmt@1140006 : Decimal;
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+      FindLastReportLine(CorrVATReportHeader."No.",CorrVATReportLine."Line Type"::Correction,CorrVATReportLine);
+
+      NewLineAmt := LibraryRandom.RandInt(1000);
+      VATReportSubform.OPENEDIT;
+      VATReportSubform.GOTORECORD(CorrVATReportLine);
+      VATReportSubform.Base.SETVALUE(NewLineAmt);
+      VATReportSubform.OK.INVOKE;
+
+      WITH CorrVATReportLine DO BEGIN
+        GET("VAT Report No.","Line No.");
+        Assert.AreEqual(NewLineAmt,Base,NewValueIsNotSetErr);
+      END;
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE SuggestCorrectiveLinesVerifyAmountsInSecondCorrection@1140044();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportLine@1140001 : Record 741;
+      CorrVATReportHeader@1140002 : Record 740;
+      CorrAmount@1140003 : Decimal;
+      TestPeriodStart@1140005 : Date;
+      TestPeriodEnd@1140006 : Date;
+    BEGIN
+      Initialize;
+      // Create original report
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // Create first correction
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+
+      // Change amount in the corrective report
+      CorrAmount := LibraryRandom.RandDec(10000,2);
+      VATReportLine.VALIDATE(Base,CorrAmount);
+      VATReportLine.MODIFY(TRUE);
+      SubmitVATReport(CorrVATReportHeader);
+
+      // Create second correction
+      CorrVATReportHeader."No." := '';
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+
+      // Verify that the cancellation amount in the second correction is taken from the first correction
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Cancellation,VATReportLine);
+      Assert.AreEqual(-ROUND(CorrAmount,1),VATReportLine.Base,IncorrectAmtInSecondCorrErr);
+
+      // Verify that the corrective amount is taken from the first correction
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      Assert.AreEqual(ROUND(CorrAmount,1),VATReportLine.Base,IncorrectAmtInSecondCorrErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CreateCorrectiveReportVerifyPeriodTypeCannotBeChanged@1140017();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      CorrVATReportHeader@1140001 : Record 740;
+      TestPeriodStart@1140002 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+
+      WITH CorrVATReportHeader DO BEGIN
+        ASSERTERROR VALIDATE("Report Period Type","Report Period Type"::Quarter);
+        Assert.ExpectedError(OriginalReportNoMustBeEmptyErr);
+      END;
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CreateCorrectiveReportVerifyPeriodNoCannotBeChanged@1140107();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      CorrVATReportHeader@1140001 : Record 740;
+      TestPeriodStart@1140002 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+
+      WITH CorrVATReportHeader DO BEGIN
+        "Report Period No." := 0;
+        // Default period type for the test report is month, so the number must not exceed 12
+        ASSERTERROR VALIDATE("Report Period No.",("Report Period No." + 1) MOD 12);
+        Assert.ExpectedError(OriginalReportNoMustBeEmptyErr);
+      END;
+    END;
+
+    [Test]
+    PROCEDURE CorrSuggestNoNewEntry@1140150();
+    VAR
+      VATReportHeader@1140003 : Record 740;
+      CorrVATReportHeader@1140002 : Record 740;
+      VATReportLine@1140004 : Record 741;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+    BEGIN
+      // [SCENARIO TFS=105793,106104] Suggest lines on a correction report does not add entries for VAT entries that have already been reported.
+      // No new entries for customer between the two reports.
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] No lines are suggested for the customer
+      VATReportLine.SETRANGE("VAT Report No.",CorrVATReportHeader."No.");
+      Assert.AreEqual(0,VATReportLine.COUNT,IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE CorrSuggestNewEntryKnownKey@1140121();
+    VAR
+      VATReportHeader@1140004 : Record 740;
+      CorrVATReportHeader@1140003 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      VATEntry@1140007 : Record 254;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+      AmountX@1140006 : Decimal;
+      AmountY@1140005 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] Correction report: A new VAT entry for a customer that have already been submitted data for, suggest lines creates a cancellation and correction line
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      AmountX := VATReportLine.Base;
+
+      // [GIVEN] The VAT Report line has one VAT entry reference
+      Assert.AreEqual(1,GetNumberOfVATEntryRelations(VATReportHeader."No.",VATReportLine."Line No."),IncorrectNoOfReportLinesErr);
+
+      // [GIVEN] A new document with VAT is posted for the customer in the same period with amount Y
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,VATReportLine."Country/Region Code",VATReportLine."VAT Registration No.",TRUE);
+      VATEntry.FINDLAST;
+      AmountY := -VATEntry.Base;
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] A cancellation line is created which base amount = -X
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Cancellation,VATReportLine);
+      Assert.AreNearlyEqual(-ROUND(AmountX,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      // [THEN] A correction line is created with a base amount = X+Y
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      Assert.AreNearlyEqual(ROUND(AmountX,1) + ROUND(AmountY,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      // [THEN] Drill down on the correction line shows entries for X and Y
+      Assert.AreEqual(2,GetNumberOfVATEntryRelations(CorrVATReportHeader."No.",VATReportLine."Line No."),IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE CorrSuggestNewEntryNewKey@1140141();
+    VAR
+      VATReportHeader@1140007 : Record 740;
+      CorrVATReportHeader@1140006 : Record 740;
+      VATReportLine@1140005 : Record 741;
+      VATEntry@1140004 : Record 254;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140002 : Date;
+      AmountX@1140001 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] Correction report: A new VAT entry for a customer that have not already been submitted data for, suggest lines creates a new line
+      Initialize;
+
+      // [GIVEN] A standard report have been reported for period A
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // [GIVEN] A customer in EU is created and a VAT entry is posted in period A for it with base amount X
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,'',VATReportLine."VAT Registration No.",TRUE);
+      VATEntry.FINDLAST;
+      AmountX := -VATEntry.Base;
+
+      // [GIVEN] A correction report for period A
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] A new line is created which base amount = X
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      Assert.AreEqual(ROUND(AmountX,1),VATReportLine.Base,IncorrectVATReportLineAmtErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE CorrSuggestNewEntriesKnownKey@1140143();
+    VAR
+      VATReportHeader@1140007 : Record 740;
+      CorrVATReportHeader@1140006 : Record 740;
+      VATReportLine@1140005 : Record 741;
+      VATEntry@1140004 : Record 254;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140002 : Date;
+      AmountX@1140001 : Decimal;
+      AmountY@1140000 : Decimal;
+      NoOfAddEntries@1140008 : Integer;
+    BEGIN
+      // [SCENARIO 105793] Correction report: Two new VAT entries for a customer that have already been submitted data for, suggest lines creates a cancellation and correction line
+      Initialize;
+
+      // [GIVEN] A customer in EU with two VAT entries related to it with sum amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      AmountX := VATReportLine.Base;
+
+      // [GIVEN] Two new documents with VAT are posted for the customer in the same period with sum amount Y
+      VATEntry.FINDLAST;
+      NoOfAddEntries := LibraryRandom.RandIntInRange(2,5);
+      CreateVATEntries(
+        NoOfAddEntries,TestPeriodStart,TestPeriodEnd,VATReportLine."Country/Region Code",VATReportLine."VAT Registration No.",TRUE);
+      VATEntry.SETFILTER("Entry No.",'>%1',VATEntry."Entry No.");
+      VATEntry.FINDSET;
+      REPEAT
+        AmountY += -VATEntry.Base;
+      UNTIL VATEntry.NEXT = 0;
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] A cancellation line is created which base amount = -X
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Cancellation,VATReportLine);
+      Assert.AreNearlyEqual(-ROUND(AmountX,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      // [THEN] A correction line is created with a base amount = X+Y
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      Assert.AreNearlyEqual(ROUND(AmountX,1) + ROUND(AmountY,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      // [THEN] Drill down on the correction line shows entries for X and Y
+      Assert.AreEqual(
+        1 + NoOfAddEntries,GetNumberOfVATEntryRelations(CorrVATReportHeader."No.",VATReportLine."Line No."),
+        IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CorrSuggestNewEntryBasePreManualChange@1140147();
+    VAR
+      VATReportHeader@1140008 : Record 740;
+      CorrVATReportHeader@1140007 : Record 740;
+      Corr2VATReportHeader@1140000 : Record 740;
+      VATReportLine@1140006 : Record 741;
+      VATEntry@1140009 : Record 254;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+      AmountX@1140002 : Decimal;
+      AmountY@1140001 : Decimal;
+      AmountZ@1140005 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] 2nd correction report: A new VAT entry for a customer that have already been submitted data for, and corrected with a manual inputted base.
+      // Suggest lines creates a cancellation and correction line
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      AmountX := VATReportLine.Base;
+
+      // [GIVEN] A correction report has been submitted with a base amount manual changed to Y
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      AmountY := LibraryRandom.RandDecInRange(1,1000,2);
+      VATReportLine.VALIDATE(Base,AmountY);
+      VATReportLine.MODIFY(TRUE);
+      SubmitVATReport(CorrVATReportHeader);
+
+      // [GIVEN] A new document with VAT is posted for the customer in the same period with amount Z
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,VATReportLine."Country/Region Code",VATReportLine."VAT Registration No.",TRUE);
+      VATEntry.FINDLAST;
+      AmountZ := -VATEntry.Base;
+
+      // [GIVEN] A 2nd correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,Corr2VATReportHeader);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(Corr2VATReportHeader."No.");
+
+      // [THEN] A cancellation line is created which base amount = -Y
+      FindLastReportLine(Corr2VATReportHeader."No.",VATReportLine."Line Type"::Cancellation,VATReportLine);
+      Assert.AreNearlyEqual(-ROUND(AmountY,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      // [THEN] A correction line is created with a base amount = X+Z
+      FindLastReportLine(Corr2VATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      Assert.AreNearlyEqual(AmountX + ROUND(AmountZ,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(Corr2VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CorrSuggestNoNewEntryBasePreManualChange@1140148();
+    VAR
+      VATReportHeader@1140009 : Record 740;
+      CorrVATReportHeader@1140008 : Record 740;
+      Corr2VATReportHeader@1140007 : Record 740;
+      VATReportLine@1140006 : Record 741;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+      AmountY@1140001 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] 2nd correction report: A correction report have been made with a manual base amount change. No new VAT entries.
+      // Suggest lines does not suggest any lines.
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // [GIVEN] A correction report has been submitted with a base amount manual changed to Y
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      AmountY := LibraryRandom.RandDecInRange(1,1000,2);
+      VATReportLine.VALIDATE(Base,AmountY);
+      VATReportLine.MODIFY(TRUE);
+      SubmitVATReport(CorrVATReportHeader);
+
+      // [GIVEN] A 2nd correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,Corr2VATReportHeader);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(Corr2VATReportHeader."No.");
+
+      // [THEN] No lines are suggested for the customer
+      VATReportLine.SETRANGE("VAT Report No.",Corr2VATReportHeader."No.");
+      Assert.AreEqual(0,VATReportLine.COUNT,IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(Corr2VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CorrSuggestNoNewEntryBasePreManualChangeCorrect@1140153();
+    VAR
+      VATReportHeader@1140009 : Record 740;
+      CorrVATReportHeader@1140008 : Record 740;
+      Corr2VATReportHeader@1140007 : Record 740;
+      VATReportLine@1140006 : Record 741;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+      AmountY@1140001 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] 2nd correction report: A correction report have been made with a manual base amount change. No new VAT entries.
+      // Suggest lines does not suggest any lines even after correct lines have been invoked.
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // [GIVEN] A correction report has been submitted with a base amount manual changed to Y
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      AmountY := LibraryRandom.RandDecInRange(1,1000,2);
+      VATReportLine.VALIDATE(Base,AmountY);
+      VATReportLine.MODIFY(TRUE);
+      SubmitVATReport(CorrVATReportHeader);
+
+      // [GIVEN] A 2nd correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,Corr2VATReportHeader);
+
+      // [GIVEN] The VAT Report Line with amount Y is corrected
+      RunCorrectVATReportLines(Corr2VATReportHeader."No.");
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(Corr2VATReportHeader."No.");
+
+      // [THEN] No lines are suggested for the customer
+      VATReportLine.RESET;
+      VATReportLine.SETRANGE("VAT Report No.",Corr2VATReportHeader."No.");
+      Assert.AreEqual(2,VATReportLine.COUNT,IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(Corr2VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CorrSuggestForCorrectedLineConflictErr@1140151();
+    VAR
+      VATReportHeader@1140005 : Record 740;
+      CorrVATReportHeader@1140004 : Record 740;
+      VATReportLine@1140003 : Record 741;
+      TestPeriodStart@1140002 : Date;
+      TestPeriodEnd@1140001 : Date;
+    BEGIN
+      // [SCENARIO TFS=105793,106104] Correction report: Suggest lines prompts an error if a correction line already exists for a key and suggest lines is about to suggest another correction
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // [GIVEN] A new VAT Entry is created the for customer with amount Y
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,VATReportLine."Country/Region Code",VATReportLine."VAT Registration No.",TRUE);
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [WHEN] The VAT Report line of the standard report with amount X is selected via Correct lines
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] A cancellation and correction line is added to the report for the customer
+      WITH CorrVATReportHeader DO
+        Assert.IsTrue(
+          CorrectionLineExists("No.",VATReportLine."Line Type"::Cancellation) AND
+          CorrectionLineExists("No.",VATReportLine."Line Type"::Correction),
+          CorrLinesNotCreatedErr);
+
+      // [WHEN] Suggest lines is invoked
+      ASSERTERROR SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] An error is thrown as there already exists a cancellation/correction set for the customer
+      Assert.ExpectedError(KeyAlreadyExistsErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CorrSuggestForCorrectedLineNoNewEntries@1140152();
+    VAR
+      VATReportHeader@1140004 : Record 740;
+      CorrVATReportHeader@1140003 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+    BEGIN
+      // [SCENARIO 105793] Correction report: Suggest lines does not prompts an error if a correction line already exists for a key and no new VAT entries is posted
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [GIVEN] The VAT Report Line for amount X is copied to the new report via Correct lines
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+
+      // [GIVEN] A cancellation and correction line is added to the report for the customer
+      WITH CorrVATReportHeader DO
+        Assert.IsTrue(
+          CorrectionLineExists("No.",VATReportLine."Line Type"::Cancellation) AND
+          CorrectionLineExists("No.",VATReportLine."Line Type"::Correction),
+          CorrLinesNotCreatedErr);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] No output or errors is generated
+      VATReportLine.SETRANGE("VAT Report No.",CorrVATReportHeader."No.");
+      Assert.AreEqual(2,VATReportLine.COUNT,IncorrectNoOfReportLinesErr); // The cancellation/correction set
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CorrLinesDisplayCorrectBaseAmounts@1140162();
+    VAR
+      VATReportHeader@1140009 : Record 740;
+      CorrVATReportHeader@1140008 : Record 740;
+      VATReportLine@1140000 : Record 741;
+      TestPeriodStart@1140006 : Date;
+      TestPeriodEnd@1140005 : Date;
+      AmountX@1140001 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] Correction report: User can manually correct a VAT report line which has been previously reported.
+      // The base amount displayed in correction and cancellation would be plus and minus the actual value reported before.
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry A related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry A
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      AmountX := VATReportLine.Base;
+
+      // [GIVEN] A correction report is created for same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [GIVEN] Correct lines is invoked
+      // [GIVEN] The user is presented with a set of lines for previous report: line A.
+      // [WHEN] The user selects line A.
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] A cancellation line is created with amount -X
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Cancellation,VATReportLine);
+      Assert.AreEqual(-ROUND(AmountX,1),VATReportLine.Base,IncorrectAmtInSecondCorrErr);
+
+      // [THEN] A cancellation line is created with amount X
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      Assert.AreEqual(ROUND(AmountX,1),VATReportLine.Base,IncorrectAmtInSecondCorrErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CorrLinesCannotBeInvokedTwice@1140138();
+    VAR
+      VATReportHeader@1140004 : Record 740;
+      CorrVATReportHeader@1140003 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+    BEGIN
+      // [SCENARIO 105793] Correction report: After correct lines was invoked for a line in the previous report, it correct line cannot be invoked again for the same line.
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry A related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry A
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+
+      // [GIVEN] A correction report is created for same period and correct lines is invoked
+      // [GIVEN] The user is presented with a set of lines for previous report. VAT Report Line for VAT Entry A is selected
+      // [GIVEN] Two VAT Reports lines are created for line A
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+
+      // [GIVEN] Correction lines is invoked again.
+      // [WHEN] The user selects to correct the VAT Report Line for VAT Entry A
+      // [THEN] The user encounters an error saying that this line is already present for correction.
+
+      ASSERTERROR RunCorrectVATReportLines(CorrVATReportHeader."No.");
+      Assert.ExpectedError(CorrectionEntryAlreadyExistsErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesValuesListHandler)]
+    PROCEDURE CorrLinesForPrevAndReportedEntries@1140163();
+    VAR
+      VATReportHeader@1140004 : Record 740;
+      CorrVATReportHeader@1140003 : Record 740;
+      Corr2VATReportHeader@1140008 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      AmountXCheck@1140011 : Variant;
+      AmountYCheck@1140012 : Variant;
+      AmountZ@1140007 : Variant;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+      AmountX@1140010 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] Correction report: User can manually correct a VAT report line which has been previously corrected or reported before.
+      Initialize;
+      FindFirstMonthWithoutVATEntries(TestPeriodStart,TestPeriodEnd);
+
+      // [GIVEN] Customer A in EU with a VAT entry related to it with amount X
+      CreateOneVATEntry(
+        GetNextVATEntryNo,LibraryUtility.GenerateRandomDate(TestPeriodStart,TestPeriodEnd),'',LibraryUtility.GenerateGUID,TRUE,FALSE);
+
+      // [GIVEN] Customer B in EU with a VAT entry related to it with amount Y
+      CreateOneVATEntry(
+        GetNextVATEntryNo,LibraryUtility.GenerateRandomDate(TestPeriodStart,TestPeriodEnd),'',LibraryUtility.GenerateGUID + '1',TRUE,
+        FALSE);
+
+      // [GIVEN] A standard report have been reported for the VAT entries of customer A and customer B.
+      CreateAndReleaseVATReport(VATReportHeader,TestPeriodStart);
+      SubmitVATReport(VATReportHeader);
+      VATReportHeader.GET(VATReportHeader."No.");
+
+      FindFirstReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      AmountX := VATReportLine.Base;
+
+      // [GIVEN] A correction report is created for same period and correct lines is invoked
+      // [GIVEN] The user is presented with a set of lines for previous report: a line for cutomer A with amount X, and a line for customer B with amount Y. User chooses B.
+      // [GIVEN] The user then is presented with a set of 2 lines for previously reported line of customer B, cancellation line with amount -Y and a correction line with amount Y.
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+
+      // [GIVEN] The user modifies the amount of the correction for customer B to amount Z.
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      AmountZ := LibraryRandom.RandDecInRange(1,1000,2);
+      VATReportLine.VALIDATE(Base,AmountZ);
+      VATReportLine.MODIFY(TRUE);
+
+      // [GIVEN] The report is submitted.
+      SubmitVATReport(CorrVATReportHeader);
+
+      // [WHEN] Another correction report is created for the same period and correction lines is invoked.
+      VariableStorage.Clear;
+      CreateCorrectiveVATReportHeader(VATReportHeader,Corr2VATReportHeader);
+      RunCorrectVATReportLines(Corr2VATReportHeader."No.");
+
+      // [THEN] The user is presented with a set of lines for previous report: line for customer A with amount X with type correction and line B for amount Z.
+      VariableStorage.Dequeue(AmountXCheck);
+      Assert.AreEqual(ROUND(AmountX,1),ROUND(AmountXCheck,1),IncorrectAmtInSecondCorrErr);
+      VariableStorage.Dequeue(AmountYCheck);
+      Assert.AreEqual(ROUND(AmountZ,1),ROUND(AmountYCheck,1),IncorrectAmtInSecondCorrErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(Corr2VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE CorrLinesNewVATEntryOldAmount@1140145();
+    VAR
+      VATReportHeader@1140005 : Record 740;
+      CorrVATReportHeader@1140004 : Record 740;
+      VATReportLine@1140003 : Record 741;
+      VATReportLineRelation@1140007 : Record 744;
+      TestPeriodStart@1140002 : Date;
+      TestPeriodEnd@1140001 : Date;
+      AmountX@1140000 : Decimal;
+      OriginalVATEntryCount@1140008 : Integer;
+    BEGIN
+      // [SCENARIO 105793] Correct line suggests the amount of the previous report even when new VAT entries have been posted in between
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      VATReportLineRelation.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLineRelation.SETRANGE("VAT Report Line No.",VATReportLine."Line No.");
+      OriginalVATEntryCount := VATReportLineRelation.COUNT;
+
+      // [GIVEN] A new VAT Entry is created the for customer with amount Y
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      AmountX := VATReportLine.Base;
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,'',VATReportLine."VAT Registration No.",TRUE);
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [WHEN] The VAT Report line of the standard report is selected via Correct lines
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] A cancellation line is created with amount -X and drill down shows the first VAT entry only
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Cancellation,VATReportLine);
+      Assert.AreEqual(-ROUND(AmountX,1),VATReportLine.Base,IncorrectAmtInSecondCorrErr);
+      Assert.AreEqual(
+        OriginalVATEntryCount,GetNumberOfVATEntryRelations(CorrVATReportHeader."No.",VATReportLine."Line No."),
+        IncorrectNoOfReportLinesErr);
+
+      // [THEN] A correction line is created with amount X and drill down shows the first VAT entry only
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      Assert.AreEqual(ROUND(AmountX,1),VATReportLine.Base,IncorrectAmtInSecondCorrErr);
+      Assert.AreEqual(
+        OriginalVATEntryCount,GetNumberOfVATEntryRelations(CorrVATReportHeader."No.",VATReportLine."Line No."),
+        IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE CorrSuggestChangedFilters@1140154();
+    VAR
+      VATReportHeader@1140004 : Record 740;
+      CorrVATReportHeader@1140003 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      VATEntry@1140007 : Record 254;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+      AmountX@1140006 : Decimal;
+      AmountZ@1140005 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] Correction report: Trade type is different from the Standard report. The now excluded VAT entries are removed
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard sales report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      AmountX := VATReportLine.Base;
+
+      // [GIVEN] A new sales document with VAT is posted for the customer in the same period with amount Y
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,VATReportLine."Country/Region Code",VATReportLine."VAT Registration No.",TRUE);
+
+      // [GIVEN] A purchase document is posted for the same period with amount Z
+      CreateOneVATEntry(
+        GetNextVATEntryNo,
+        LibraryUtility.GenerateRandomDate(TestPeriodStart,TestPeriodEnd),
+        '',
+        LibraryUtility.GenerateGUID,
+        TRUE,TRUE); // Purchase entry
+      VATEntry.FINDLAST;
+      AmountZ := -ROUND(VATEntry.Base,1);
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [GIVEN] The trade type is changed to purchase
+      CorrVATReportHeader.VALIDATE("Trade Type",CorrVATReportHeader."Trade Type"::Purchases);
+      CorrVATReportHeader.MODIFY(TRUE);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] A cancellation line is created which base amount = -X for the customer
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Cancellation,VATReportLine);
+      Assert.AreNearlyEqual(-ROUND(AmountX,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      // [THEN] A correction line is created with a base amount = 0 for the customer
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      Assert.AreEqual(0,VATReportLine.Base,IncorrectVATReportLineAmtErr);
+
+      // [THEN] A new line is created for the vendor with amount Z
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      Assert.AreNearlyEqual(ROUND(AmountZ,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE CorrSuggestChangedFiltersTwice@1140149();
+    VAR
+      VATReportHeader@1140004 : Record 740;
+      CorrVATReportHeader@1140003 : Record 740;
+      Corr2VATReportHeader@1140008 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      VATEntry@1140007 : Record 254;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+      AmountZ@1140005 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] Two corrections reports, where the corr. reports have different trade type than the standard
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard sales report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // [GIVEN] A purchase document is posted for the same period with amount Y
+      CreateOneVATEntry(
+        GetNextVATEntryNo,
+        LibraryUtility.GenerateRandomDate(TestPeriodStart,TestPeriodEnd),
+        '',
+        LibraryUtility.GenerateGUID,
+        TRUE,TRUE); // Purchase entry
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [GIVEN] The trade type is changed to purchase
+      CorrVATReportHeader.VALIDATE("Trade Type",CorrVATReportHeader."Trade Type"::Purchases);
+      CorrVATReportHeader.MODIFY(TRUE);
+
+      // [GIVEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [GIVEN] The first correction report is submitted
+      SubmitVATReport(CorrVATReportHeader);
+
+      // [GiVEN] A second purchase document is posted for same period with amount Z
+      CreateOneVATEntry(
+        GetNextVATEntryNo,
+        LibraryUtility.GenerateRandomDate(TestPeriodStart,TestPeriodEnd),
+        '',
+        LibraryUtility.GenerateGUID,
+        TRUE,TRUE); // Purchase entry
+      VATEntry.FINDLAST;
+      AmountZ := -ROUND(VATEntry.Base,1);
+
+      // [GIVEN] A second purchase correction report is created for same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,Corr2VATReportHeader);
+      Corr2VATReportHeader.VALIDATE("Trade Type",CorrVATReportHeader."Trade Type"::Purchases);
+      Corr2VATReportHeader.MODIFY(TRUE);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(Corr2VATReportHeader."No.");
+
+      // [THEN] A new line is created for the second vendor with amount Z
+      FindLastReportLine(Corr2VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      Assert.AreEqual(AmountZ,VATReportLine.Base,IncorrectVATReportLineAmtErr);
+
+      // [THEN] Only one new VAT Report line is created
+      VATReportLine.SETRANGE("VAT Report No.",Corr2VATReportHeader."No.");
+      Assert.AreEqual(1,VATReportLine.COUNT,IncorrectNoOfReportLinesErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(Corr2VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE CorrSuggestChangedFiltersToggle@1140155();
+    VAR
+      VATReportHeader@1140004 : Record 740;
+      CorrVATReportHeader@1140003 : Record 740;
+      Corr2VATReportHeader@1140008 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      VATEntry@1140007 : Record 254;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+      AmountX@1140006 : Decimal;
+      AmountY@1140009 : Decimal;
+      AmountZ@1140005 : Decimal;
+    BEGIN
+      // [SCENARIO 105793] Standard report and 2nd correction report have same trade type, 1st correction report does not. Suggest lines is used. 2nd correction report should be equal the standard.
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard sales report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      AmountX := VATReportLine.Base;
+
+      // [GIVEN] A new sales document with VAT is posted for the customer in the same period with amount Y. This is only suppose to be picked up in the 2nd corr. report
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,VATReportLine."Country/Region Code",VATReportLine."VAT Registration No.",TRUE);
+      VATEntry.FINDLAST;
+      AmountY := -ROUND(VATEntry.Base,1);
+
+      // [GIVEN] A purchase document is posted for the same period with amount Z
+      CreateOneVATEntry(
+        GetNextVATEntryNo,
+        LibraryUtility.GenerateRandomDate(TestPeriodStart,TestPeriodEnd),
+        '',
+        LibraryUtility.GenerateGUID,
+        TRUE,TRUE); // Purchase entry
+      VATEntry.FINDLAST;
+      AmountZ := -ROUND(VATEntry.Base,1);
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [GIVEN] The trade type is changed to purchase
+      CorrVATReportHeader.VALIDATE("Trade Type",CorrVATReportHeader."Trade Type"::Purchases);
+      CorrVATReportHeader.MODIFY(TRUE);
+
+      // [GIVEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [GIVEN] The first correction report is submitted
+      SubmitVATReport(CorrVATReportHeader);
+
+      // [GIVEN] A second correction report is created for same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,Corr2VATReportHeader);
+
+      // [GIVEN] Trade type of the second correction report is changed to sales
+      Corr2VATReportHeader.VALIDATE("Trade Type",CorrVATReportHeader."Trade Type"::Sales);
+      Corr2VATReportHeader.MODIFY(TRUE);
+
+      // [WHEN] Suggest lines is invoked
+      SuggestVATReportLines(Corr2VATReportHeader."No.");
+
+      // [THEN] A cancellation line is created which base amount = -Z for the vendor
+      FindFirstReportLine(Corr2VATReportHeader."No.",VATReportLine."Line Type"::Cancellation,VATReportLine);
+      Assert.AreNearlyEqual(-ROUND(AmountZ,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      // [THEN] A correction line is created with a base amount = 0 for the vendor
+      FindFirstReportLine(Corr2VATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      Assert.AreEqual(0,VATReportLine.Base,IncorrectVATReportLineAmtErr);
+
+      // [THEN] A cancellation line is created with a base amount = 0 for the customer
+      FindLastReportLine(Corr2VATReportHeader."No.",VATReportLine."Line Type"::Cancellation,VATReportLine);
+      Assert.AreEqual(0,VATReportLine.Base,IncorrectVATReportLineAmtErr);
+
+      // [THEN] A correction line is created with a base amount = X+Y for the customer
+      FindLastReportLine(Corr2VATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      Assert.AreNearlyEqual(ROUND(AmountX,1) + ROUND(AmountY,1),VATReportLine.Base,1,IncorrectVATReportLineAmtErr);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(Corr2VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandlerTrue)]
+    PROCEDURE CorrSuggestChangedFiltersSuggestTwice@1140158();
+    VAR
+      VATReportHeader@1140004 : Record 740;
+      CorrVATReportHeader@1140003 : Record 740;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+    BEGIN
+      // [SCENARIO 105793] Suggest lines is invoked twice on a correction report where a filter change results in removing some entries from the standard report. No error should be thrown.
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard sales report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      // [GIVEN] A purchase document is posted for the same period with amount Y
+      CreateOneVATEntry(
+        GetNextVATEntryNo,
+        LibraryUtility.GenerateRandomDate(TestPeriodStart,TestPeriodEnd),
+        '',
+        LibraryUtility.GenerateGUID,
+        TRUE,TRUE); // Purchase entry
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [GIVEN] The trade type is changed to purchase
+      CorrVATReportHeader.VALIDATE("Trade Type",CorrVATReportHeader."Trade Type"::Purchases);
+      CorrVATReportHeader.MODIFY(TRUE);
+
+      // [GIVEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [WHEN] Suggest lines is invoked again
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] The report is not changed
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE CorrSuggestNewEntriesSuggestTwice@1140166();
+    VAR
+      VATReportHeader@1140004 : Record 740;
+      CorrVATReportHeader@1140003 : Record 740;
+      VATReportLine@1140002 : Record 741;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140000 : Date;
+    BEGIN
+      // [SCENARIO 105793] Suggest lines is invoked twice on a correction report where new VAT entries have been posted since the standard report. No error is thrown
+      Initialize;
+
+      // [GIVEN] A customer in EU with a VAT entry related to it with amount X
+      // [GIVEN] A standard sales report have been reported for the first VAT entry
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+
+      // [GIVEN] A new sales document with VAT is posted for the customer in the same period with amount Y. This is only suppose to be picked up in the 2nd corr. report
+      CreateVATEntries(1,TestPeriodStart,TestPeriodEnd,VATReportLine."Country/Region Code",VATReportLine."VAT Registration No.",TRUE);
+
+      // [GIVEN] A correction report for the same period
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+
+      // [GIVEN] Suggest lines is invoked
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [GIVEN] The correction line's amount is changed
+      FindLastReportLine(CorrVATReportHeader."No.",VATReportLine."Line Type"::Correction,VATReportLine);
+      VATReportLine.VALIDATE(Base,LibraryRandom.RandDecInRange(1,9999,2));
+      VATReportLine.MODIFY(TRUE);
+
+      // [WHEN] Suggest lines is invoked again
+      SuggestVATReportLines(CorrVATReportHeader."No.");
+
+      // [THEN] The report is not changed
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      Cleanup(CorrVATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    [HandlerFunctions(VATEntriesListHandler)]
+    PROCEDURE ClickAmountAssistEdit_VerifyVATEntriesList@1140087();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportPage@1140000 : TestPage 740;
+      VATAmount@1140004 : Variant;
+      TestPeriodStart@1140002 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      Initialize;
+      SetupVATReportScenario(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      VATReportPage.OPENVIEW;
+      VATReportPage.GOTORECORD(VATReportHeader);
+      VATReportPage.VATReportLines.Base.ASSISTEDIT;
+
+      VariableStorage.Dequeue(VATAmount);
+      Assert.AreEqual(VATReportPage.VATReportLines.Base.ASDECIMAL,ROUND(VATAmount,1),IncorrectVATEntriesListErr);
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    [Test]
+    PROCEDURE VerifyAmountCannotBeChangedInReleasedReport@1140100();
+    VAR
+      VATReportHeader@1140002 : Record 740;
+      VATReportLine@1140003 : Record 741;
+      TestPeriodStart@1140000 : Date;
+      TestPeriodEnd@1140001 : Date;
+    BEGIN
+      Initialize;
+      SetupVATReportScenario(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+      VATReportLine.FINDFIRST;
+
+      ASSERTERROR VATReportLine.VALIDATE(Amount,LibraryRandom.RandInt(10000));
+      Assert.ExpectedError(STRSUBSTNO(WrongExpectedReportStatusErr,VATReportHeader.Status::Open));
+    END;
+
+    [Test]
+    PROCEDURE VerifyReportLineCanRelateToOneTableOnly@1140088();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportLineRelation@1140001 : Record 744;
+    BEGIN
+      Initialize;
+      CreateMockVATReportWithLines(
+        VATReportHeader,
+        VATReportHeader."VAT Report Type"::Standard,
+        VATReportHeader."Report Period Type"::Year,
+        1);
+
+      WITH VATReportLineRelation DO BEGIN
+        GET(VATReportHeader."No.",1,DATABASE::"VAT Entry",1);
+        VALIDATE("Table No.",DATABASE::"G/L Entry");
+        ASSERTERROR INSERT(TRUE);
+      END;
+
+      Assert.ExpectedError(STRSUBSTNO(UnexpectedTableNoInRelationErr,DATABASE::"VAT Entry"));
+    END;
+
+    [Test]
+    [HandlerFunctions(VATReportLinesListHandler)]
+    PROCEDURE VerifyCorrectiveReportWithOddNoOfLinesCannotBeReleased@1140135();
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      CorrVATReportHeader@1140001 : Record 740;
+      CorrVATReportLine@1140002 : Record 741;
+      TestPeriodStart@1140003 : Date;
+      TestPeriodEnd@1140004 : Date;
+    BEGIN
+      Initialize;
+      SetupVatReportScenario_SubmitReport(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      CreateCorrectiveReport(VATReportHeader,CorrVATReportHeader);
+      FindLastReportLine(CorrVATReportHeader."No.",CorrVATReportLine."Line Type"::Correction,CorrVATReportLine);
+      CorrVATReportLine.DELETE(TRUE);
+
+      ASSERTERROR VATReportMediator.Release(CorrVATReportHeader);
+      Assert.ExpectedError(OddNoOfCorrLinesErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(ExportVIESReportPageHandler)]
+    PROCEDURE ExportVATReportEncodingUT@1140165();
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      FileMgt@1140005 : Codeunit 419;
+      ServerFileName@1140002 : Text;
+    BEGIN
+      // [FEATURE] [UT]
+      // [SCENARIO 166131] VAT Report exports country specific symbols with correct encoding
+      Initialize;
+
+      // [GIVEN] Company information address contains country specific symbols
+      SetCompanyInformationAddress('ÄäÜüöÖß');
+
+      // [GIVEN] Created VAT Report
+      CreateStandardMonthReport(VATReportHeader);
+
+      // [WHEN] Run Export VAT report
+      ServerFileName := FileMgt.ServerTempFileName('txt');
+      ExportVATReport(VATReportHeader,ServerFileName);
+
+      // [THEN] Created file contains country specific symbols in correct encoding
+      VerifyCompanyInfoAddressValue(ServerFileName,'ÄäÜüöÖß');
+    END;
+
+    LOCAL PROCEDURE Initialize@1000000();
+    BEGIN
+      LibrarySetupStorage.Restore;
+      IF IsInitialized THEN
+        EXIT;
+
+      InitializeVATReportSetup;
+      LibrarySetupStorage.Save(DATABASE::"Company Information");
+      LibrarySetupStorage.Save(DATABASE::"VAT Report Setup");
+      IsInitialized := TRUE;
+    END;
+
+    LOCAL PROCEDURE InitializeVATReportSetup@1140010();
+    VAR
+      VATReportSetup@1140000 : Record 743;
+    BEGIN
+      WITH VATReportSetup DO BEGIN
+        IF NOT GET THEN
+          INSERT;
+
+        VALIDATE("No. Series",LibraryERM.CreateNoSeriesCode);
+        VALIDATE("Modify Submitted Reports",FALSE);
+        VALIDATE("Source Identifier",LibraryUtility.GenerateRandomCode(FIELDNO("Source Identifier"),DATABASE::"VAT Report Setup"));
+        VALIDATE(
+          "Transmission Process ID",
+          LibraryUtility.GenerateRandomCode(FIELDNO("Transmission Process ID"),DATABASE::"VAT Report Setup"));
+        VALIDATE("Supplier ID",LibraryUtility.GenerateRandomCode(FIELDNO("Supplier ID"),DATABASE::"VAT Report Setup"));
+        VALIDATE("Registration ID",LibraryUtility.GenerateRandomCode(FIELDNO("Registration ID"),DATABASE::"VAT Report Setup"));
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateCompanyInformation@1140114(CompanyName@1140002 : Text[100];CompanyAddress@1140003 : Text[30];CompanyCity@1140004 : Text[30]);
+    VAR
+      CompanyInformation@1140001 : Record 79;
+    BEGIN
+      WITH CompanyInformation DO BEGIN
+        GET;
+        VALIDATE(Name,CompanyName);
+        VALIDATE(Address,CompanyAddress);
+        VALIDATE(City,CompanyCity);
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateVATReportSetup@1140112(CompanyName@1140004 : Text[100];CompanyAddress@1140003 : Text[30];CompanyCity@1140002 : Text[30]);
+    VAR
+      VATReportSetup@1140000 : Record 743;
+    BEGIN
+      WITH VATReportSetup DO BEGIN
+        GET;
+        VALIDATE("Company Name",CompanyName);
+        VALIDATE("Company Address",CompanyAddress);
+        VALIDATE("Company City",CompanyCity);
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetupExportCancellationLines@1140136(ExportCancellationLines@1140004 : Boolean);
+    VAR
+      VATReportSetup@1140000 : Record 743;
+    BEGIN
+      WITH VATReportSetup DO BEGIN
+        GET;
+        VALIDATE("Export Cancellation Lines",ExportCancellationLines);
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE ExportCorrectiveVATReportVerifyReportLineTypesAndCount@1140119(ExportCancellationLines@1140000 : Boolean;ExpectedCount@1140005 : Integer);
+    VAR
+      VATReportHeader@1140001 : Record 740;
+      VATReportBuf@1140002 : TEMPORARY Record 11008;
+      TestPeriodStart@1140004 : Date;
+      TestPeriodEnd@1140003 : Date;
+    BEGIN
+      // Verify Export Buffer for report lines' types and total report count.
+      SetupExportCancellationLines(ExportCancellationLines);
+
+      CreateCorrectiveVATReportAndSaveIntoBuffer(VATReportBuf,VATReportHeader,TestPeriodStart,TestPeriodEnd);
+
+      Assert.AreEqual(
+        ExpectedCount,CountReportBufferLinesByVATReportType(VATReportBuf,'11'),IncorrectNoOfReportLinesErr);
+      VerifyBufferLineCount(VATReportBuf,'1',ExpectedCount);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+      VATReportHeader.GET(VATReportHeader."Original Report No.");
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    LOCAL PROCEDURE Cleanup@1140049(VATReportNo@1140000 : Code[20];TestPeriodStart@1140001 : Date;TestPeriodEnd@1140002 : Date);
+    BEGIN
+      DeleteVATReport(VATReportNo);
+      DeleteVATEntries(TestPeriodStart,TestPeriodEnd);
+    END;
+
+    LOCAL PROCEDURE DeleteVATReport@1140124(VATReportNo@1140003 : Code[20]);
+    VAR
+      VATReportHeader@1140002 : Record 740;
+      VATReportLine@1140001 : Record 741;
+      VATReportLineRelation@1140000 : Record 744;
+    BEGIN
+      VATReportHeader.GET(VATReportNo);
+      VATReportHeader.DELETE;
+
+      VATReportLine.SETRANGE("VAT Report No.",VATReportNo);
+      VATReportLine.DELETEALL;
+      VATReportLineRelation.SETRANGE("VAT Report No.",VATReportNo);
+      VATReportLineRelation.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE DeleteVATEntries@1140126(TestPeriodStart@1140002 : Date;TestPeriodEnd@1140001 : Date);
+    VAR
+      VATEntry@1140000 : Record 254;
+    BEGIN
+      VATEntry.SETRANGE("Posting Date",TestPeriodStart,TestPeriodEnd);
+      VATEntry.DELETEALL(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetupVATReportScenario@1140068(VAR VATReportHeader@1140000 : Record 740;VAR TestPeriodStart@1140003 : Date;VAR TestPeriodEnd@1140004 : Date);
+    VAR
+      CompanyInformation@1140005 : Record 79;
+    BEGIN
+      CompanyInformation.GET;
+      SetupVATReportScenarioWithVATRegNo(VATReportHeader,TestPeriodStart,TestPeriodEnd,'',CompanyInformation."VAT Registration No.");
+    END;
+
+    LOCAL PROCEDURE SetupVATReportScenarioWithVATRegNo@1140183(VAR VATReportHeader@1140000 : Record 740;VAR TestPeriodStart@1140003 : Date;VAR TestPeriodEnd@1140004 : Date;CountryCode@1140002 : Code[10];VATRegNo@1140006 : Text[20]);
+    VAR
+      NoOfEntries@1140001 : Integer;
+    BEGIN
+      FindFirstMonthWithoutVATEntries(TestPeriodStart,TestPeriodEnd);
+
+      NoOfEntries := LibraryRandom.RandIntInRange(2,5);
+
+      CreateVATEntries(NoOfEntries,CALCDATE('<-1M>',TestPeriodStart),CALCDATE('<-1D>',TestPeriodStart),CountryCode,VATRegNo,TRUE);
+      CreateVATEntries(NoOfEntries,TestPeriodStart,TestPeriodEnd,CountryCode,VATRegNo,TRUE);
+
+      CreateAndReleaseVATReport(VATReportHeader,TestPeriodStart);
+    END;
+
+    LOCAL PROCEDURE SetupVATReportScenarioOpen@1140157(VAR VATReportHeader@1140002 : Record 740;VAR TestPeriodStart@1140001 : Date;VAR TestPeriodEnd@1140000 : Date);
+    VAR
+      CompanyInformation@1140004 : Record 79;
+      NoOfEntries@1140003 : Integer;
+    BEGIN
+      CompanyInformation.GET;
+      FindFirstMonthWithoutVATEntries(TestPeriodStart,TestPeriodEnd);
+      NoOfEntries := LibraryRandom.RandIntInRange(2,5);
+      CreateVATEntries(NoOfEntries,TestPeriodStart,TestPeriodEnd,'',CompanyInformation."VAT Registration No.",TRUE);
+      WITH VATReportHeader DO BEGIN
+        CreateVATReport(
+          "VAT Report Type"::Standard,
+          "Report Period Type"::Month,
+          DATE2DMY(TestPeriodStart,2),
+          DATE2DMY(TestPeriodStart,3),
+          VATReportHeader);
+
+        SETRANGE("No.","No.");
+        FINDFIRST;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetupVATReportScenarioZeroBase@11400155(VAR VATReportHeader@1140000 : Record 740;VAR TestPeriodStart@1140003 : Date;VAR TestPeriodEnd@1140004 : Date);
+    BEGIN
+      FindFirstMonthWithoutVATEntries(TestPeriodStart,TestPeriodEnd);
+
+      CreateMockVATEntriesForSalesDocument(
+        LibraryRandom.RandIntInRange(5,10),TestPeriodStart,TestPeriodEnd,
+        0,LibraryUtility.GenerateGUID);
+
+      CreateAndReleaseVATReport(VATReportHeader,TestPeriodStart);
+    END;
+
+    LOCAL PROCEDURE SetupCorrectiveVATReportScenario@1140109(VAR VATReportHeader@1140000 : Record 740;VAR TestPeriodStart@1140003 : Date;VAR TestPeriodEnd@1140004 : Date);
+    VAR
+      VATReportLine@1140005 : Record 741;
+      VATReportHeaderCorrective@1140006 : Record 740;
+      VATRegNo@1140002 : Text[20];
+    BEGIN
+      FindFirstMonthWithoutVATEntries(TestPeriodStart,TestPeriodEnd);
+
+      VATRegNo := LibraryUtility.GenerateGUID;
+      CreateVATEntries(LibraryRandom.RandIntInRange(2,5),TestPeriodStart,TestPeriodEnd,CreateCountryRegion,VATRegNo,TRUE);
+      CreateVATEntries(LibraryRandom.RandIntInRange(2,5),TestPeriodStart,TestPeriodEnd,CreateCountryRegion,VATRegNo,FALSE);
+
+      CreateVATReport(
+        VATReportHeader."VAT Report Type"::Standard,
+        VATReportHeader."Report Period Type"::Month,
+        DATE2DMY(TestPeriodStart,2),
+        DATE2DMY(TestPeriodStart,3),
+        VATReportHeader);
+      FindLastReportLine(VATReportHeader."No.",VATReportLine."Line Type"::New,VATReportLine);
+      VATReportLine.DELETE(TRUE);
+      SubmitVATReport(VATReportHeader);
+
+      CreateCorrectiveVATReportHeader(VATReportHeader,VATReportHeaderCorrective);
+      SuggestVATReportLines(VATReportHeaderCorrective."No.");
+      VATReportMediator.CorrectLines(VATReportHeaderCorrective);
+      SubmitVATReport(VATReportHeaderCorrective);
+
+      VATReportHeader := VATReportHeaderCorrective;
+    END;
+
+    LOCAL PROCEDURE SetupVatReportScenario_SubmitReport@1140067(VAR VATReportHeader@1140000 : Record 740;VAR TestPeriodStart@1140001 : Date;VAR TestPeriodEnd@1140002 : Date);
+    BEGIN
+      SetupVATReportScenario(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      SubmitVATReport(VATReportHeader);
+      VATReportHeader.GET(VATReportHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndReleaseVATReport@1140032(VAR VATReportHeader@1140000 : Record 740;TestPeriodStart@1140001 : Date);
+    BEGIN
+      WITH VATReportHeader DO BEGIN
+        CreateVATReport(
+          "VAT Report Type"::Standard,
+          "Report Period Type"::Month,
+          DATE2DMY(TestPeriodStart,2),
+          DATE2DMY(TestPeriodStart,3),
+          VATReportHeader);
+        VATReportMediator.Release(VATReportHeader);
+
+        SETRANGE("No.","No.");
+        FINDFIRST;
+      END;
+    END;
+
+    LOCAL PROCEDURE SuggestLines_StandardReport_VerifyFieldGrouping@1140005(ChangedFieldNo@1140003 : Integer);
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      TestPeriodStart@1140001 : Date;
+      TestPeriodEnd@1140002 : Date;
+    BEGIN
+      FindFirstMonthWithoutVATEntries(TestPeriodStart,TestPeriodEnd);
+      InitVATEntriesGroupingScenario(LibraryRandom.RandIntInRange(2,5),ChangedFieldNo,TestPeriodStart,TestPeriodEnd);
+      WITH VATReportHeader DO
+        CreateVATReport(
+          "VAT Report Type"::Standard,
+          "Report Period Type"::Month,
+          DATE2DMY(TestPeriodStart,2),
+          DATE2DMY(TestPeriodStart,3),
+          VATReportHeader);
+
+      VerifyVATReportLines(VATReportHeader."No.",2);
+
+      Cleanup(VATReportHeader."No.",TestPeriodStart,TestPeriodEnd);
+    END;
+
+    LOCAL PROCEDURE InitVATEntriesGroupingScenario@1140023(NoOfEntries@1140000 : Integer;VariationFieldNo@1140002 : Integer;TestPeriodStart@1140003 : Date;TestPeriodEnd@1140007 : Date);
+    VAR
+      VATReportLine@1140001 : Record 741;
+      CountryCode@1140006 : Code[10];
+      VATRegNo@1140005 : Text[20];
+      EU3PartyTrade@1140004 : Boolean;
+    BEGIN
+      CountryCode := CreateCountryRegion;
+      VATRegNo := LibraryUtility.GenerateRandomCode(VATReportLine.FIELDNO("VAT Registration No."),DATABASE::"VAT Entry");
+      EU3PartyTrade := FALSE;
+
+      // Create the first group of entries
+      CreateVATEntries(NoOfEntries,TestPeriodStart,TestPeriodEnd,CountryCode,VATRegNo,EU3PartyTrade);
+
+      // Change the value of the given field
+      WITH VATReportLine DO
+        CASE VariationFieldNo OF
+          FIELDNO("Country/Region Code"):
+            CountryCode := CreateCountryRegion;
+          FIELDNO("VAT Registration No."):
+            VATRegNo := LibraryUtility.GenerateRandomCode(FIELDNO("VAT Registration No."),DATABASE::"VAT Report Line");
+          FIELDNO("EU 3-Party Trade"):
+            EU3PartyTrade := NOT EU3PartyTrade;
+        END;
+
+      // Create the second group of entries
+      CreateVATEntries(NoOfEntries,TestPeriodStart,TestPeriodEnd,CountryCode,VATRegNo,EU3PartyTrade);
+    END;
+
+    LOCAL PROCEDURE GetNextVATEntryNo@1140007() : Integer;
+    VAR
+      VATEntry@1140000 : Record 254;
+    BEGIN
+      IF VATEntry.FINDLAST THEN
+        EXIT(VATEntry."Entry No." + 1);
+
+      EXIT(1);
+    END;
+
+    LOCAL PROCEDURE GetVATRegNo@1140167(VATReportLine@1140000 : Record 741) : Text[20];
+    VAR
+      CountryRegion@1140001 : Record 9;
+    BEGIN
+      CountryRegion.GET(VATReportLine."Country/Region Code");
+      EXIT(COPYSTR(CountryRegion."EU Country/Region Code",1,2) + VATReportLine."VAT Registration No.");
+    END;
+
+    LOCAL PROCEDURE CreateVATEntries@1140006(NoOfEntries@1140000 : Integer;MinDate@1140001 : Date;MaxDate@1140002 : Date;CountryCode@1140007 : Code[10];VATRegNo@1140006 : Text[20];EU3PartyTrade@1140005 : Boolean);
+    VAR
+      i@1140003 : Integer;
+    BEGIN
+      FOR i := 1 TO NoOfEntries DO
+        CreateOneVATEntry(
+          GetNextVATEntryNo,
+          LibraryUtility.GenerateRandomDate(MinDate,MaxDate),
+          CountryCode,
+          VATRegNo,
+          EU3PartyTrade,FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateOneVATEntry@1140008(EntryNo@1140005 : Integer;PostingDate@1140006 : Date;CountryCode@1140001 : Code[10];VATRegNo@1140002 : Text[20];EU3PartyTrade@1140003 : Boolean;IsPurchase@1140004 : Boolean);
+    VAR
+      VATEntry@1140000 : Record 254;
+    BEGIN
+      IF CountryCode = '' THEN
+        CountryCode := CreateCountryRegion;
+      IF VATRegNo = '' THEN
+        VATRegNo := LibraryUtility.GenerateRandomCode(VATEntry.FIELDNO("VAT Registration No."),DATABASE::"VAT Entry");
+
+      WITH VATEntry DO BEGIN
+        VALIDATE("Entry No.",EntryNo);
+        VALIDATE("Posting Date",PostingDate);
+        IF IsPurchase THEN
+          VALIDATE(Type,Type::Purchase)
+        ELSE
+          VALIDATE(Type,Type::Sale);
+        VALIDATE("Country/Region Code",CountryCode);
+        VALIDATE("VAT Registration No.",VATRegNo);
+        VALIDATE("EU 3-Party Trade",EU3PartyTrade);
+        VALIDATE(Base,LibraryRandom.RandDecInRange(1,10000,2));
+        VALIDATE(Amount,LibraryRandom.RandDecInRange(1,10000,2));
+
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateMockVATEntryForSalesDocument@11400156(PostingDate@1140006 : Date;DocumentType@1170000000 : Option;VATBase@1170000001 : Decimal;VATAmount@1170000002 : Integer;CountryCode@1170000006 : Code[10];VATRegNo@1140001 : Text[20]);
+    VAR
+      VATEntry@1140000 : Record 254;
+    BEGIN
+      WITH VATEntry DO BEGIN
+        VALIDATE("Entry No.",GetNextVATEntryNo);
+        VALIDATE("Posting Date",PostingDate);
+        VALIDATE(Type,Type::Sale);
+        VALIDATE("Country/Region Code",CountryCode);
+        VALIDATE("VAT Registration No.",VATRegNo);
+        VALIDATE("EU 3-Party Trade",FALSE);
+        VALIDATE(Base,VATBase);
+        VALIDATE(Amount,VATAmount);
+
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateMockVATEntriesForSalesDocument@11400157(NoOfEntries@1140000 : Integer;MinDate@1140001 : Date;MaxDate@1140002 : Date;VATPercent@1170000003 : Decimal;VATRegNo@1140003 : Text[20]);
+    VAR
+      VATEntry@11400010 : Record 254;
+      VATBase@11400011 : Decimal;
+      VATAmount@11400012 : Decimal;
+      PostingDate@11400013 : Date;
+      CountryCode@1140004 : Code[10];
+    BEGIN
+      WHILE NoOfEntries > 0 DO BEGIN
+        NoOfEntries -= 1;
+        VATBase := LibraryRandom.RandDec(1000,2);
+        VATAmount := ROUND(VATBase * VATPercent / 100);
+        PostingDate := LibraryUtility.GenerateRandomDate(MinDate,MaxDate);
+        CountryCode := CreateCountryRegion;
+        CreateMockVATEntryForSalesDocument(
+          PostingDate,VATEntry."Document Type"::Invoice,-VATBase,-VATAmount,CountryCode,VATRegNo);
+        CreateMockVATEntryForSalesDocument(
+          PostingDate,VATEntry."Document Type"::"Credit Memo",VATBase,VATAmount,CountryCode,VATRegNo);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateVATReport@1140019(VATReportType@1140001 : 'Standard,Corrective';ReportPeriodType@1140000 : Option;ReportPeriodNo@1140002 : Integer;ReportYear@1140003 : Integer;VAR VATReportHeader@1140004 : Record 740) : Code[20];
+    BEGIN
+      CreateVATReportHeader(VATReportHeader,VATReportType,ReportPeriodType,ReportPeriodNo,ReportYear);
+      SuggestVATReportLines(VATReportHeader."No.");
+
+      EXIT(VATReportHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVATReportHeader@1140002(VAR VATReportHeader@1140001 : Record 740;VATReportType@1140000 : 'Standard,Corrective';ReportPeriodType@1140003 : ' ,Month,Quarter';ReportPeriodNo@1140002 : Integer;ReportYear@1140004 : Integer);
+    BEGIN
+      WITH VATReportHeader DO BEGIN
+        INIT;
+        INSERT(TRUE);
+
+        "Report Period No." := 0;
+        VALIDATE("VAT Report Config. Code","VAT Report Config. Code"::VIES);
+        VALIDATE("VAT Report Type",VATReportType);
+        VALIDATE("Report Period Type",ReportPeriodType);
+        VALIDATE("Report Period No.",ReportPeriodNo);
+        VALIDATE("Report Year",ReportYear);
+        VALIDATE("Processing Date","End Date");
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateMockVATReportLine@1140045(VATReportNo@1140000 : Code[20]);
+    VAR
+      CountryRegion@1140002 : Record 9;
+      VATReportLine@1140001 : Record 741;
+    BEGIN
+      LibraryERM.FindCountryRegion(CountryRegion);
+
+      WITH VATReportLine DO BEGIN
+        INIT;
+        "VAT Report No." := VATReportNo;
+        "Line No." := 1;
+        "Country/Region Code" := CountryRegion.Code;
+        "VAT Registration No." := LibraryUtility.GenerateRandomCode(FIELDNO("VAT Registration No."),DATABASE::"VAT Report Line");
+        Base := LibraryRandom.RandDec(10000,2);
+        Amount := LibraryRandom.RandDec(10000,2);
+
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateMockReportRelationLine@1140071(VATReportNo@1140000 : Code[20]);
+    VAR
+      VATReportLine@1140001 : Record 741;
+      VATReportLineRelation@1140002 : Record 744;
+    BEGIN
+      VATReportLine.SETRANGE("VAT Report No.",VATReportNo);
+      IF VATReportLine.FINDSET THEN
+        REPEAT
+          WITH VATReportLineRelation DO BEGIN
+            INIT;
+            "VAT Report No." := VATReportNo;
+            "VAT Report Line No." := VATReportLine."Line No.";
+            "Table No." := DATABASE::"VAT Entry";
+            "Entry No." := 1;
+            INSERT;
+          END;
+        UNTIL VATReportLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreateMockVATReportWithLines@1140078(VAR VATReportHeader@1140000 : Record 740;ReportType@1140001 : Option;ReportPeriodType@1140002 : Option;ReportPeriodNo@1140003 : Integer);
+    BEGIN
+      WITH VATReportHeader DO BEGIN
+        CreateVATReportHeader(
+          VATReportHeader,
+          ReportType,
+          ReportPeriodType,
+          ReportPeriodNo,
+          CurrYear);
+        CreateMockVATReportLine("No.");
+        CreateMockReportRelationLine("No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateStandardMonthReport@1140110(VAR VATReportHeader@1140000 : Record 740);
+    BEGIN
+      CreateMockVATReportWithLines(
+        VATReportHeader,
+        VATReportHeader."VAT Report Type"::Standard,
+        VATReportHeader."Report Period Type"::Month,
+        DATE2DMY(WORKDATE,2));
+    END;
+
+    LOCAL PROCEDURE CreateMockVATReport_SetFieldValue@1140094(VATReportPart@1140001 : 'Header,Line';ValidatedFieldNo@1140005 : Integer;FieldValue@1140006 : Variant) : Code[20];
+    VAR
+      VATReportHeader@1140000 : Record 740;
+      VATReportLine@1140003 : Record 741;
+      RecRef@1140002 : RecordRef;
+      ReportFieldRef@1140004 : FieldRef;
+    BEGIN
+      CreateMockVATReportWithLines(
+        VATReportHeader,
+        VATReportHeader."VAT Report Type"::Standard,
+        VATReportHeader."Report Period Type"::Year,
+        1);
+
+      CASE VATReportPart OF
+        VATReportPart::Header:
+          RecRef.GETTABLE(VATReportHeader);
+        VATReportPart::Line:
+          BEGIN
+            VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+            VATReportLine.FINDFIRST;
+            RecRef.GETTABLE(VATReportLine);
+          END;
+      END;
+
+      ReportFieldRef := RecRef.FIELD(ValidatedFieldNo);
+      ReportFieldRef.VALUE := FieldValue;
+      RecRef.MODIFY;
+
+      EXIT(VATReportHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateCountryRegion@1140013() : Code[10];
+    VAR
+      CountryRegion@1140000 : Record 9;
+    BEGIN
+      LibraryERM.CreateCountryRegion(CountryRegion);
+
+      WITH CountryRegion DO BEGIN
+        VALIDATE(
+          "EU Country/Region Code",
+          LibraryUtility.GenerateRandomCode(FIELDNO("EU Country/Region Code"),DATABASE::"Country/Region"));
+        MODIFY(TRUE);
+
+        EXIT(Code);
+      END;
+    END;
+
+    LOCAL PROCEDURE FormatRandomAmountForExport@1140111(NoOfDigits@1140000 : Integer;PositiveAmount@1140003 : Boolean) : Text[20];
+    VAR
+      RangeMin@1140001 : Integer;
+      RangeMax@1140002 : Integer;
+      Amt@1140004 : Decimal;
+    BEGIN
+      RangeMin := POWER(10,NoOfDigits - 1);
+      RangeMax := RangeMin * 10 - 1;
+
+      Amt := LibraryRandom.RandDecInRange(RangeMin,RangeMax,2);
+      IF NOT PositiveAmount THEN
+        Amt := -Amt;
+
+      EXIT(ExportVIESReport.FormatAmountForExport(Amt,LibraryRandom.RandIntInRange(10,15)));
+    END;
+
+    LOCAL PROCEDURE CalcVATAmount@1140009(CountryCode@1140001 : Code[10];VATRegNo@1140002 : Text[20];EU3PartyTrade@1140003 : Boolean) : Decimal;
+    VAR
+      VATEntry@1140000 : Record 254;
+    BEGIN
+      WITH VATEntry DO BEGIN
+        SETRANGE(Type,Type::Sale);
+        SETRANGE("Country/Region Code",CountryCode);
+        SETRANGE("VAT Registration No.",VATRegNo);
+        SETRANGE("EU 3-Party Trade",EU3PartyTrade);
+
+        CALCSUMS(Base);
+        EXIT(-ROUND(Base,1));
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyVATReportLines@1140026(VATReportNo@1140000 : Code[20];NoOfLinesExpected@1140004 : Integer);
+    VAR
+      VATReportHeader@1140003 : Record 740;
+      VATReportLine@1140002 : Record 741;
+    BEGIN
+      VATReportHeader.GET(VATReportNo);
+
+      WITH VATReportLine DO BEGIN
+        SETRANGE("VAT Report No.",VATReportNo);
+        Assert.AreEqual(NoOfLinesExpected,COUNT,IncorrectNoOfReportLinesErr);
+
+        IF FINDSET THEN
+          REPEAT
+            Assert.AreEqual(
+              Base,
+              CalcVATAmount("Country/Region Code","VAT Registration No.","EU 3-Party Trade"),
+              IncorrectVATReportLineAmtErr);
+          UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateVATReportAndSaveIntoBuffer@1140074(VAR ReportBuf@1140002 : TEMPORARY Record 11008;VAR VATReportHeader@1140000 : Record 740;VAR TestPeriodStart@1140003 : Date;VAR TestPeriodEnd@1140001 : Date);
+    BEGIN
+      SetupVATReportScenario(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      ExportVATReportIntoBuffer(VATReportHeader,ReportBuf);
+    END;
+
+    LOCAL PROCEDURE CreateVATReportAndSaveIntoBufferZeroBase@11400158(VAR ReportBuf@1140002 : TEMPORARY Record 11008;VAR VATReportHeader@1140000 : Record 740;VAR TestPeriodStart@1140003 : Date;VAR TestPeriodEnd@1140001 : Date);
+    BEGIN
+      SetupVATReportScenarioZeroBase(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      ExportVATReportIntoBuffer(VATReportHeader,ReportBuf);
+    END;
+
+    LOCAL PROCEDURE CreateCorrectiveVATReportAndSaveIntoBuffer@1140142(VAR ReportBuf@1140002 : TEMPORARY Record 11008;VAR VATReportHeader@1140000 : Record 740;VAR TestPeriodStart@1140003 : Date;VAR TestPeriodEnd@1140001 : Date);
+    BEGIN
+      SetupCorrectiveVATReportScenario(VATReportHeader,TestPeriodStart,TestPeriodEnd);
+      ExportVATReportIntoBuffer(VATReportHeader,ReportBuf);
+    END;
+
+    LOCAL PROCEDURE GetFieldValueFromBuffer@1140077(VAR ReportBuf@1140000 : Record 11008;RecordType@1140001 : Integer;FldNo@1140002 : Integer) : Text[120];
+    BEGIN
+      WITH ReportBuf DO BEGIN
+        RESET;
+        IF FINDSET THEN
+          REPEAT
+            IF FORMAT("Field Value"[1]) = FORMAT(RecordType) THEN
+              EXIT(ExtractFieldValueFromReportLine("Field Value",FldNo));
+          UNTIL NEXT = 0;
+      END;
+
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE VerifyMandatoryFieldsInVATReport@1140031(VAR VATReportBuf@1140000 : Record 11008);
+    BEGIN
+      VATReportBuf.FINDSET;
+      REPEAT
+        CASE VATReportBuf."Field Value"[1] OF
+          '0':
+            VerifyVATReportLineFields_RecordType0(VATReportBuf."Field Value");
+          '1':
+            VerifyVATReportLineFields_RecordType1(VATReportBuf."Field Value");
+          '2':
+            VerifyVATReportLineFields_RecordType2(VATReportBuf."Field Value");
+          ELSE
+            ERROR(UnknownReportLineTypeErr,VATReportBuf."Field Value"[1]);
+        END;
+      UNTIL VATReportBuf.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifyVATReportLineFields_RecordType0@1140021(ReportLine@1140000 : Text[120]);
+    BEGIN
+      Assert.IsTrue(
+        IsFieldNotEmpty(ReportLine,1) AND
+        IsFieldNotEmpty(ReportLine,2) AND
+        IsFieldNotEmpty(ReportLine,3) AND
+        IsFieldNotEmpty(ReportLine,4) AND
+        IsFieldNotEmpty(ReportLine,5) AND
+        IsFieldNotEmpty(ReportLine,6) AND
+        IsFieldNotEmpty(ReportLine,7),
+        MandatoryFieldEmptyErr);
+    END;
+
+    LOCAL PROCEDURE VerifyVATReportLineFields_RecordType1@1140025(ReportLine@1140000 : Text[120]);
+    BEGIN
+      Assert.IsTrue(
+        IsFieldNotEmpty(ReportLine,1) AND
+        IsFieldNotEmpty(ReportLine,2) AND
+        IsFieldNotEmpty(ReportLine,3) AND
+        IsFieldNotEmpty(ReportLine,4) AND
+        IsFieldNotEmpty(ReportLine,5) AND
+        IsFieldNotEmpty(ReportLine,6) AND
+        IsFieldNotEmpty(ReportLine,8) AND
+        IsFieldNotEmpty(ReportLine,9),
+        MandatoryFieldEmptyErr);
+    END;
+
+    LOCAL PROCEDURE VerifyVATReportLineFields_RecordType2@1140027(ReportLine@1140000 : Text[120]);
+    BEGIN
+      Assert.IsTrue(
+        IsFieldNotEmpty(ReportLine,1) AND
+        IsFieldNotEmpty(ReportLine,2) AND
+        IsFieldNotEmpty(ReportLine,3) AND
+        IsFieldNotEmpty(ReportLine,4) AND
+        IsFieldNotEmpty(ReportLine,5),
+        MandatoryFieldEmptyErr);
+    END;
+
+    LOCAL PROCEDURE IsFieldNotEmpty@1140035(ReportLine@1140000 : Text[120];FieldNo@1140002 : Integer) : Boolean;
+    BEGIN
+      EXIT(ExtractFieldValueFromReportLine(ReportLine,FieldNo) <> '');
+    END;
+
+    LOCAL PROCEDURE ExtractFieldValueFromReportLine@1140038(ReportLine@1140000 : Text[120];FieldNo@1140001 : Integer) : Text[120];
+    VAR
+      RecType@1140002 : Text[1];
+    BEGIN
+      RecType := COPYSTR(ReportLine,1,1);
+      EXIT(DELCHR(COPYSTR(ReportLine,GetFieldStartPosition(RecType,FieldNo),GetFieldLength(RecType,FieldNo)),'<>',' '));
+    END;
+
+    LOCAL PROCEDURE GetFieldStartPosition@1140040(RecordType@1140000 : Text[1];FieldNo@1140001 : Integer) StartPosition : Integer;
+    BEGIN
+      CASE RecordType OF
+        '0':
+          EVALUATE(StartPosition,SELECTSTR(FieldNo,FieldStartPositionsRecType0Tok));
+        '1':
+          EVALUATE(StartPosition,SELECTSTR(FieldNo,FieldStartPositionsRecType1Tok));
+        '2':
+          EVALUATE(StartPosition,SELECTSTR(FieldNo,FieldStartPositionsRecType2Tok));
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFieldLength@1140041(RecordType@1140001 : Text[1];FieldNo@1140000 : Integer) Length : Integer;
+    BEGIN
+      CASE RecordType OF
+        '0':
+          EVALUATE(Length,SELECTSTR(FieldNo,FieldLengthsRecType0Tok));
+        '1':
+          EVALUATE(Length,SELECTSTR(FieldNo,FieldLengthsRecType1Tok));
+        '2':
+          EVALUATE(Length,SELECTSTR(FieldNo,FieldLengthsRecType2Tok));
+      END;
+    END;
+
+    LOCAL PROCEDURE CountReportBufferLines@1140051(VAR ReportBuf@1140000 : Record 11008;RecordType@1140001 : Text[1]) NoOfLines : Integer;
+    BEGIN
+      ReportBuf.RESET;
+      ReportBuf.FINDSET;
+      REPEAT
+        IF FORMAT(ReportBuf."Field Value"[1]) = RecordType THEN
+          NoOfLines += 1;
+      UNTIL ReportBuf.NEXT = 0
+    END;
+
+    LOCAL PROCEDURE CountReportBufferLinesByVATReportType@1140146(VAR ReportBuf@1140000 : Record 11008;VATReportTypeFilter@1140001 : Text[2]) NoOfLines : Integer;
+    VAR
+      VATReportType@1140002 : Text[2];
+    BEGIN
+      ReportBuf.RESET;
+      ReportBuf.FINDSET;
+      REPEAT
+        VATReportType := COPYSTR(ReportBuf."Field Value",13,2);
+        IF VATReportType = VATReportTypeFilter THEN
+          NoOfLines += 1;
+      UNTIL ReportBuf.NEXT = 0
+    END;
+
+    LOCAL PROCEDURE VerifyReportFieldValue@1140079(VAR VATReportBuf@1140004 : TEMPORARY Record 11008;RecordType@1140000 : Integer;FldNo@1140001 : Integer;ExpectedValue@1140002 : Text[120];ReportFieldName@1140003 : Text[50]);
+    BEGIN
+      Assert.AreEqual(
+        ExpectedValue,
+        GetFieldValueFromBuffer(VATReportBuf,RecordType,FldNo),
+        STRSUBSTNO(IncorrectReportFieldValueErr,ReportFieldName));
+    END;
+
+    LOCAL PROCEDURE CreateCorrectiveVATReportHeader@1140064(OrigVATReportHeader@1140000 : Record 740;VAR CorrVATReportHeader@1140001 : Record 740);
+    BEGIN
+      WITH OrigVATReportHeader DO
+        CreateVATReportHeader(
+          CorrVATReportHeader,
+          "VAT Report Type"::Corrective,
+          "Report Period Type",
+          "Report Period No.",
+          "Report Year");
+
+      CorrVATReportHeader.VALIDATE("Original Report No.",OrigVATReportHeader."No.");
+      CorrVATReportHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateCorrectiveReport@1140075(VATReportHeader@1140000 : Record 740;VAR CorrVATReportHeader@1140001 : Record 740);
+    BEGIN
+      CreateCorrectiveVATReportHeader(VATReportHeader,CorrVATReportHeader);
+      RunCorrectVATReportLines(CorrVATReportHeader."No.");
+    END;
+
+    LOCAL PROCEDURE SetupCompanyInformationVATRegNo@1140139(VAR CompanyInformation@1140000 : Record 79);
+    BEGIN
+      WITH CompanyInformation DO BEGIN
+        GET;
+        VALIDATE("VAT Registration No.",PADSTR("Country/Region Code",11,FORMAT(LibraryRandom.RandInt(9))));
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CurrYear@1140069() : Integer;
+    BEGIN
+      EXIT(DATE2DMY(WORKDATE,3));
+    END;
+
+    LOCAL PROCEDURE FindFirstMonthWithoutVATEntries@1140046(VAR TestPeriodStart@1140003 : Date;VAR TestPeriodEnd@1140002 : Date);
+    VAR
+      AccPeriod@1140001 : Record 50;
+      DateRec@1140000 : Record 2000000007;
+    BEGIN
+      // Taking a month outside of accounting periods, as it for sure doesn't have posted entries
+      AccPeriod.FINDFIRST;
+      WITH DateRec DO BEGIN
+        SETRANGE("Period Type","Period Type"::Month);
+        SETFILTER("Period Start",'<%1',AccPeriod."Starting Date");
+        FINDLAST;
+
+        TestPeriodStart := "Period Start";
+        TestPeriodEnd := NORMALDATE("Period End");
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyReportRelationLineExistsForEachVATEntry@1140056(VATReportNo@1140002 : Code[20];TestPeriodStart@1140003 : Date;TestPeriodEnd@1140004 : Date;VATRegNo@1140005 : Text[20];CountryCode@1140006 : Code[10]);
+    VAR
+      VATReportLineRelation@1140001 : Record 744;
+      VATEntry@1140000 : Record 254;
+    BEGIN
+      WITH VATEntry DO BEGIN
+        SETRANGE("Posting Date",TestPeriodStart,TestPeriodEnd);
+        SETRANGE("VAT Registration No.",VATRegNo);
+        SETRANGE("Country/Region Code",CountryCode);
+        FINDSET;
+        REPEAT
+          VATReportLineRelation.SETRANGE("VAT Report No.",VATReportNo);
+          VATReportLineRelation.SETRANGE("Entry No.","Entry No.");
+          Assert.IsFalse(VATReportLineRelation.ISEMPTY,ReportLineRelationNotFoundErr);
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetNumberOfVATEntryRelations@1140179(VATReportNo@1140000 : Code[20];LineNo@1140001 : Integer) : Integer;
+    VAR
+      VATReportLineRelation@1140002 : Record 744;
+    BEGIN
+      VATReportLineRelation.SETRANGE("VAT Report No.",VATReportNo);
+      VATReportLineRelation.SETRANGE("VAT Report Line No.",LineNo);
+      EXIT(VATReportLineRelation.COUNT);
+    END;
+
+    LOCAL PROCEDURE ExportVATReport@1140169(VAR VATReportHeader@1140001 : Record 740;FileName@1140002 : Text);
+    VAR
+      ExportVIESReport@1140000 : Report 11008;
+    BEGIN
+      COMMIT;
+      VATReportHeader.SETRANGE("No.",VATReportHeader."No.");
+      ExportVIESReport.SetTestExportMode(FileName);
+      ExportVIESReport.SETTABLEVIEW(VATReportHeader);
+      ExportVIESReport.RUNMODAL;
+    END;
+
+    LOCAL PROCEDURE ExportVATReportIntoBuffer@1140065(VAR VATReportHeader@1140001 : Record 740;VAR ReportBuf@1140002 : TEMPORARY Record 11008);
+    VAR
+      ExportVIESReport@1140000 : Report 11008;
+    BEGIN
+      ExportVIESReport.SetTestMode(TRUE);
+      COMMIT;
+      VATReportHeader.SETRANGE("No.",VATReportHeader."No.");
+      ExportVIESReport.SETTABLEVIEW(VATReportHeader);
+      ExportVIESReport.RUNMODAL;
+      ExportVIESReport.GetBuffer(ReportBuf);
+    END;
+
+    LOCAL PROCEDURE CorrectionLineExists@1140072(VATReportNo@1140000 : Code[20];LineType@1140002 : 'New,Cancellation,Correction') : Boolean;
+    VAR
+      VATReportLine@1140001 : Record 741;
+    BEGIN
+      WITH VATReportLine DO BEGIN
+        SETRANGE("VAT Report No.",VATReportNo);
+        SETRANGE("Line Type",LineType);
+        EXIT(NOT ISEMPTY);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindFirstReportLine@1140133(VATReportNo@1140000 : Code[20];LineType@1140002 : 'New,Cancellation,Correction';VAR VATReportLine@1140001 : Record 741);
+    BEGIN
+      WITH VATReportLine DO BEGIN
+        SETRANGE("VAT Report No.",VATReportNo);
+        SETRANGE("Line Type",LineType);
+        FINDFIRST;
+      END;
+    END;
+
+    LOCAL PROCEDURE FindLastReportLine@1140066(VATReportNo@1140000 : Code[20];LineType@1140002 : 'New,Cancellation,Correction';VAR VATReportLine@1140001 : Record 741);
+    BEGIN
+      WITH VATReportLine DO BEGIN
+        SETRANGE("VAT Report No.",VATReportNo);
+        SETRANGE("Line Type",LineType);
+        FINDLAST;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyOriginalReportPeriodTransferred@1140085(VAR VATReportPage@1140000 : TestPage 740;VAR VATReportHeader@1140001 : Record 740);
+    BEGIN
+      WITH VATReportHeader DO BEGIN
+        Assert.AreEqual(VATReportPage."Start Date".ASDATE,"Start Date",ReportingPeriodNotTransferredErr);
+        Assert.AreEqual(VATReportPage."End Date".ASDATE,"End Date",ReportingPeriodNotTransferredErr);
+        Assert.AreEqual(VATReportPage."Report Period Type".ASINTEGER,"Report Period Type",ReportingPeriodNotTransferredErr);
+        Assert.AreEqual(VATReportPage."Report Period No.".ASINTEGER,"Report Period No.",ReportingPeriodNotTransferredErr);
+        Assert.AreEqual(VATReportPage."Report Year".ASINTEGER,"Report Year",ReportingPeriodNotTransferredErr);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyCompanyInfoAddressValue@1160025(FileName@1160002 : Text;ExpectedValue@1160001 : Text);
+    VAR
+      FileLine@1160003 : Text;
+    BEGIN
+      FileLine := LoadFirstFileLine(FileName);
+      Assert.ExpectedMessage(ExpectedValue,FileLine);
+    END;
+
+    LOCAL PROCEDURE SetVATReportPeriodTypeVerifyDate@1140081(PeriodType@1140001 : ',Month,Quarter,Year,Bi-Monthly';PeriodNo@1140000 : Integer);
+    VAR
+      VATReportHeader@1140003 : Record 740;
+      ExpectedStartDate@1140004 : Date;
+      ExpectedEndDate@1140005 : Date;
+      Year@1140006 : Integer;
+    BEGIN
+      Year := CurrYear;
+      CASE PeriodType OF
+        PeriodType::Month:
+          BEGIN
+            ExpectedStartDate := DMY2DATE(1,PeriodNo,Year);
+            ExpectedEndDate := CALCDATE('<CM>',ExpectedStartDate);
+          END;
+        PeriodType::Quarter:
+          BEGIN
+            ExpectedStartDate := DMY2DATE(1,PeriodNo * 3 - 2,Year);
+            ExpectedEndDate := CALCDATE('<CQ>',ExpectedStartDate);
+          END;
+        PeriodType::Year:
+          BEGIN
+            ExpectedStartDate := DMY2DATE(1,1,Year);
+            ExpectedEndDate := DMY2DATE(31,12,Year);
+          END;
+        PeriodType::"Bi-Monthly":
+          BEGIN
+            ExpectedStartDate := DMY2DATE(1,PeriodNo * 3 - 2,Year);
+            ExpectedEndDate := CALCDATE('<CM + 1M>',ExpectedStartDate);
+          END;
+      END;
+
+      WITH VATReportHeader DO BEGIN
+        INIT;
+        VALIDATE("Report Year",CurrYear);
+        VALIDATE("Report Period Type",PeriodType);
+        VALIDATE("Report Period No.",PeriodNo);
+
+        Assert.IsTrue((ExpectedStartDate = "Start Date") AND (ExpectedEndDate = "End Date"),ReportPeriodValidatedIncorrectlyErr);
+      END;
+    END;
+
+    LOCAL PROCEDURE SetIncorrectFieldValue_ValidateReport@1140102(VATReportPart@1140005 : 'Header,Line';ValidatedFieldNo@1140001 : Integer;FieldValue@1140002 : Variant);
+    VAR
+      VATReportHeader@1140000 : Record 740;
+    BEGIN
+      VATReportHeader.GET(CreateMockVATReport_SetFieldValue(VATReportPart,ValidatedFieldNo,FieldValue));
+
+      VariableStorage.Enqueue(
+        STRSUBSTNO(
+          FieldMustBeFilledErr,
+          GetVATReportFieldCaption(VATReportPart,ValidatedFieldNo),
+          GetVATReportPartCaption(VATReportPart)));
+      ASSERTERROR CODEUNIT.RUN(CODEUNIT::"VAT Report Validate",VATReportHeader);
+      Assert.AreEqual('',GETLASTERRORTEXT,IncorectMsgInErrorLogErr);
+    END;
+
+    LOCAL PROCEDURE MockVATReportExport@1140015(VAR VATReportHeader@1140000 : Record 740);
+    BEGIN
+      WITH VATReportHeader DO BEGIN
+        Status := Status::Exported;
+        MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE SubmitVATReport@1140101(VAR VATReportHeader@1140000 : Record 740);
+    BEGIN
+      IF VATReportHeader.Status = VATReportHeader.Status::Open THEN BEGIN
+        VATReportMediator.Release(VATReportHeader);
+        VATReportHeader.GET(VATReportHeader."No.");
+      END;
+
+      MockVATReportExport(VATReportHeader);
+      VATReportMediator.Submit(VATReportHeader);
+    END;
+
+    LOCAL PROCEDURE SuggestVATReportLines@1140043(VATReportNo@1140000 : Code[20]);
+    VAR
+      VATReportHeader@1140001 : Record 740;
+    BEGIN
+      VATReportHeader.SETRANGE("No.",VATReportNo);
+      REPORT.RUNMODAL(REPORT::"VAT Report Suggest Lines",FALSE,FALSE,VATReportHeader);
+    END;
+
+    LOCAL PROCEDURE LoadFirstFileLine@1140168(FileName@1140000 : Text) Line : Text;
+    VAR
+      File@1140001 : File;
+      InStr@1140002 : InStream;
+    BEGIN
+      File.TEXTMODE(TRUE);
+      File.OPEN(FileName,TEXTENCODING::Windows);
+      File.READ(Line);
+      File.CREATEINSTREAM(InStr);
+      InStr.READTEXT(Line);
+    END;
+
+    LOCAL PROCEDURE SetCompanyInformationAddress@1160003(NewAddress@1160000 : Text[50]);
+    VAR
+      CompanyInformation@1160001 : Record 79;
+    BEGIN
+      CompanyInformation.GET;
+      CompanyInformation.Address := NewAddress;
+      CompanyInformation.MODIFY;
+    END;
+
+    LOCAL PROCEDURE RunCorrectVATReportLines@1140004(VATReportNo@1140000 : Code[20]);
+    VAR
+      VATReportHeader@1140001 : Record 740;
+    BEGIN
+      VATReportHeader.GET(VATReportNo);
+      VATReportMediator.CorrectLines(VATReportHeader);
+    END;
+
+    LOCAL PROCEDURE InitVATReportRecRef@1140091(VATReportPart@1140000 : 'Header,Line';VAR RecRef@1140001 : RecordRef);
+    BEGIN
+      CASE VATReportPart OF
+        VATReportPart::Header:
+          RecRef.OPEN(DATABASE::"VAT Report Header");
+        VATReportPart::Line:
+          RecRef.OPEN(DATABASE::"VAT Report Line");
+      END;
+    END;
+
+    LOCAL PROCEDURE GetVATReportPartCaption@1140053(VATReportPart@1140001 : 'Header,Line') : Text;
+    VAR
+      RecRef@1140000 : RecordRef;
+    BEGIN
+      InitVATReportRecRef(VATReportPart,RecRef);
+      EXIT(RecRef.CAPTION);
+    END;
+
+    LOCAL PROCEDURE GetVATReportFieldCaption@1140042(VATReportPart@1140000 : 'Header,Line';FieldNo@1140001 : Integer) : Text;
+    VAR
+      RecRef@1140002 : RecordRef;
+      ReportFieldRef@1140003 : FieldRef;
+    BEGIN
+      InitVATReportRecRef(VATReportPart,RecRef);
+      ReportFieldRef := RecRef.FIELD(FieldNo);
+      EXIT(ReportFieldRef.CAPTION);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ExportVIESReportPageHandler@1140058(VAR ExportVIESReport@1140000 : TestRequestPage 11008);
+    BEGIN
+      ExportVIESReport.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VATReportLinesListHandler@1140039(VAR VATRepLinesList@1140000 : TestPage 742);
+    BEGIN
+      VATRepLinesList.LAST;
+      VATRepLinesList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VATReportLinesValuesListHandler@1140156(VAR VATRepLinesList@1140000 : TestPage 742);
+    BEGIN
+      VATRepLinesList.FIRST;
+      VariableStorage.Enqueue(FORMAT(VATRepLinesList.Base));
+      VATRepLinesList.NEXT;
+      VariableStorage.Enqueue(FORMAT(VATRepLinesList.Base));
+      VATRepLinesList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VATReportsLookupHandler@1140073(VAR VATReportList@1140000 : TestPage 744);
+    VAR
+      VATReportNo@1140001 : Variant;
+    BEGIN
+      VariableStorage.Dequeue(VATReportNo);
+      VATReportList.GOTOKEY(VATReportNo);
+      VATReportList.OK.INVOKE;
+    END;
+
+    [PageHandler]
+    PROCEDURE VATReportErrorLogHandler@1140092(VAR ErrorLogPage@1140001 : TestPage 745);
+    VAR
+      ExpectedErrorText@1140000 : Variant;
+    BEGIN
+      VariableStorage.Dequeue(ExpectedErrorText);
+      Assert.AreEqual(ExpectedErrorText,ErrorLogPage."Error Message".VALUE,IncorectMsgInErrorLogErr);
+      ErrorLogPage.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VATEntriesListHandler@1140089(VAR VATEntriesList@1140000 : TestPage 315);
+    VAR
+      VATBase@1140001 : Decimal;
+    BEGIN
+      VATEntriesList.FIRST;
+      REPEAT
+        VATBase -= VATEntriesList.Base.ASDECIMAL;
+      UNTIL NOT VATEntriesList.NEXT;
+
+      VariableStorage.Enqueue(VATBase);
+      VATEntriesList.OK.INVOKE;
+    END;
+
+    LOCAL PROCEDURE VerifyVATReportHeaderCompanyInformation@1140117(VATReportHeader@1140000 : Record 740);
+    VAR
+      VATReportSetup@1140001 : Record 743;
+    BEGIN
+      WITH VATReportHeader DO BEGIN
+        VATReportSetup.GET;
+        Assert.AreEqual(VATReportSetup."Company Name","Company Name",FIELDCAPTION("Company Name"));
+        Assert.AreEqual(VATReportSetup."Company Address","Company Address",FIELDCAPTION("Company Name"));
+        Assert.AreEqual(VATReportSetup."Company City",City,FIELDCAPTION(City));
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyBufferLineCount@1140122(VAR DataExportBuffer@1140000 : Record 11008;LineType@1140001 : Text[1];ExpectedCount@1140002 : Integer);
+    BEGIN
+      Assert.AreEqual(ExpectedCount,CountReportBufferLines(DataExportBuffer,LineType),IncorrectNoOfReportLinesErr);
+      VerifyReportFieldValue(
+        DataExportBuffer,
+        2,
+        5,
+        ExportVIESReport.FormatAmountForExport(ExpectedCount,5),
+        TotalAmtLbl);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandlerTrue@1140160(Question@1140000 : Text[1024];VAR Reply@1140001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    {
+      -------------------------------------------------------------------------------------------------
+      Function Name                                                                         TFS ID
+      -------------------------------------------------------------------------------------------------
+      ExportVATReportVerifyNoOfLinesOnZeroBaseAmount                                        352584
+      ExportCorrectiveVATReportCancellationOn                                               352605
+      ExportCorrectiveVATReportCancellationOff                                              352605
+      CompanyNameAdressCity                                                                 352599
+    }
+    END.
+  }
+}
+

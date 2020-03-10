@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
-    Time=12:00:00;
-    Version List=NAVW113.00;
+    Date=22.07.19;
+    Time=09:32:15;
+    Version List=NAVW113.00,FN14.00;
   }
   PROPERTIES
   {
@@ -105,8 +105,12 @@
   {
 
     LOCAL PROCEDURE ShowDetails@1102601001();
+    VAR
+      ItemFunctions_LC@5079200 : Codeunit 5079410;
     BEGIN
-      PAGE.RUN(PAGE::"Item Card",Rec);
+      // Fashion: PAGE.RUN(PAGE::"Item Card",Rec);
+      // beterna KWE 22.07.2019 - Aufruf angepasst
+      ItemFunctions_LC.OpenItemDetailsPage(Rec);
     END;
 
     LOCAL PROCEDURE NetWeight@1102601000() : Decimal;
@@ -120,6 +124,9 @@
     END;
 
     BEGIN
+    {
+      beterna KWE 22.07.2019 - ShowDetails() Aufruf angepasst
+    }
     END.
   }
 }

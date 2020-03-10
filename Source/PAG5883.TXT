@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00;
+    Date=31.07.19;
+    Time=14:00:43;
+    Version List=NAVW114.00,FN14.00;
   }
   PROPERTIES
   {
@@ -12,9 +12,37 @@
                ENU=Posted Phys. Invt. Order];
     ApplicationArea=#Warehouse;
     InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
     SourceTable=Table5879;
     PageType=Document;
-    UsageCategory=History;
+    OnOpenPage=VAR
+                 PstdPhysInvtOrderHdrFunc_LC@5079200 : Codeunit 5138720;
+               BEGIN
+                 // beterna CLI 31.07.19...
+                 // ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+                 PstdPhysInvtOrderHdrFunc_LC.ErrorIfUserIsNotWhseEmployee_FN;
+                 // ...beterna CLI 31.07.19
+               END;
+
+    OnFindRecord=VAR
+                   PstdPhysInvtOrderHdrFunc_LC@5079201 : Codeunit 5138720;
+                 BEGIN
+                   // beterna CLI 31.07.19...
+                   // EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
+                   EXIT(PstdPhysInvtOrderHdrFunc_LC.FindFirstAllowedRec_FN(Rec,Which));
+                   // ...beterna CLI 31.07.19
+                 END;
+
+    OnNextRecord=VAR
+                   PstdPhysInvtOrderHdrFunc_LC@5079201 : Codeunit 5138720;
+                 BEGIN
+                   // beterna CLI 31.07.19...
+                   // EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
+                   EXIT(PstdPhysInvtOrderHdrFunc_LC.FindNextAllowedRec_FN(Rec,Steps));
+                   // ...beterna CLI 31.07.19
+                 END;
+
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -203,8 +231,16 @@
   }
   CODE
   {
+    VAR
+      PrintDocumentComfort@1140001 : Codeunit 5005396;
 
     BEGIN
+    {
+      Fashion INV
+      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
+      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (PAG5005358) ⁿbernommen
+      beterna CLI 31.07.19 Code-Isolierung: Funktionsaufrufe angepasst
+    }
     END.
   }
 }

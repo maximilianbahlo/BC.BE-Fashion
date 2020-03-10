@@ -1,0 +1,22 @@
+﻿OBJECT Codeunit 5232619 Block Code-Isolierung EH 156
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.08.19;
+    Time=08:42:14;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,14 +2,12 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=04.09.19;
     Time=12:00:00;
     Version List=NAVW111.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=CAL Test Suites;
-               ENU=CAL Test Suites];
     SaveValues=Yes;
     SourceTable=Table130400;
     PageType=List;
@@ -18,12 +16,10 @@
       { 1900000003;0 ;ActionContainer;
                       ActionContainerType=RelatedInformation }
       { 17      ;1   ;ActionGroup;
-                      CaptionML=[DEU=Test &Suite;
-                                 ENU=Test &Suite] }
+                      CaptionML=ENU=Test &Suite }
       { 22      ;2   ;Action    ;
                       ShortCutKey=Shift+Ctrl+L;
-                      CaptionML=[DEU=&Run All;
-                                 ENU=&Run All];
+                      CaptionML=ENU=&Run All;
                       ApplicationArea=#All;
                       Promoted=Yes;
                       Image=Start;
@@ -42,12 +38,10 @@
                                END;
                                 }
       { 20      ;2   ;ActionGroup;
-                      CaptionML=[DEU=Setup;
-                                 ENU=Setup];
+                      CaptionML=ENU=Setup;
                       Image=Setup }
       { 18      ;3   ;Action    ;
-                      CaptionML=[DEU=E&xport;
-                                 ENU=E&xport];
+                      CaptionML=ENU=E&xport;
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedCategory=Process;
@@ -56,31 +50,26 @@
                                END;
                                 }
       { 19      ;3   ;Action    ;
-                      CaptionML=[DEU=I&mport;
-                                 ENU=I&mport];
+                      CaptionML=ENU=I&mport;
                       ApplicationArea=#All;
                       OnAction=BEGIN
                                  ImportTestSuiteSetup;
                                END;
                                 }
       { 15      ;2   ;Separator ;
-                      CaptionML=[DEU=Separator;
-                                 ENU=Separator] }
+                      CaptionML=ENU=Separator }
       { 21      ;2   ;ActionGroup;
-                      CaptionML=[DEU=Results;
-                                 ENU=Results];
+                      CaptionML=ENU=Results;
                       Image=Log }
       { 16      ;3   ;Action    ;
-                      CaptionML=[DEU=E&xport;
-                                 ENU=E&xport];
+                      CaptionML=ENU=E&xport;
                       ApplicationArea=#All;
                       OnAction=BEGIN
                                  ExportTestSuiteResult;
                                END;
                                 }
       { 24      ;3   ;Action    ;
-                      CaptionML=[DEU=I&mport;
-                                 ENU=I&mport];
+                      CaptionML=ENU=I&mport;
                       ApplicationArea=#All;
                       OnAction=BEGIN
                                  ImportTestSuiteResult;
@@ -97,8 +86,7 @@
                 GroupType=Repeater }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Specifies the name of the test suite.;
-                           ENU=Specifies the name of the test suite.];
+                ToolTipML=ENU=Specifies the name of the test suite.;
                 ApplicationArea=#All;
                 SourceExpr=Name }
 

@@ -1,0 +1,863 @@
+﻿OBJECT Codeunit 137616 SCM Costing Rollup Sev 4
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [SCM]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryCosting@1006 : Codeunit 132200;
+      LibrarySales@1010 : Codeunit 130509;
+      LibraryERM@1002 : Codeunit 131300;
+      LibraryDimension@1016 : Codeunit 131001;
+      LibraryInventory@1000 : Codeunit 132201;
+      LibraryItemTracking@1008 : Codeunit 130502;
+      LibraryManufacturing@1011 : Codeunit 132202;
+      LibraryPurchase@1015 : Codeunit 130512;
+      LibraryPatterns@1007 : Codeunit 132212;
+      LibraryWarehouse@1019 : Codeunit 132204;
+      LibraryPlanning@1020 : Codeunit 132203;
+      LibraryUtility@1023 : Codeunit 131000;
+      LibrarySetupStorage@1009 : Codeunit 131009;
+      Assert@1026 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryRandom@1001 : Codeunit 130440;
+      isInitialized@1004 : Boolean;
+      CloseFiscalYearQst@1050 : TextConst 'ENU=Do you want to close the fiscal year?';
+      ApplErr@1003 : TextConst 'ENU=If the item carries serial or lot numbers, then you must use the Applies-from Entry field in the Item Tracking Lines window.';
+      CalculatePer@1021 : 'Item Ledger Entry,Item';
+      CalculationBase@1022 : ' ,Last Direct Unit Cost,Standard Cost - Assembly List,Standard Cost - Manufacturing';
+      ValueEntriesWerePostedTxt@1005 : TextConst 'ENU=value entries have been posted to the general ledger.';
+
+    LOCAL PROCEDURE Initialize@1();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Costing Rollup Sev 4");
+      // Lazy Setup.
+
+      LibrarySetupStorage.Restore;
+
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Costing Rollup Sev 4");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.CreateGeneralPostingSetupData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+
+      LibrarySetupStorage.Save(DATABASE::"Inventory Setup");
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Costing Rollup Sev 4");
+    END;
+
+    [Test]
+    [HandlerFunctions(MsgHandler,ConfirmHandler)]
+    PROCEDURE PS50190@6();
+    VAR
+      GeneralPostingSetup@1005 : Record 252;
+      InventoryPostingSetup@1004 : Record 5813;
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      GLAccount@1006 : Record 15;
+      InventorySetup@1002 : Record 313;
+    BEGIN
+      Initialize;
+
+      LibraryCosting.AdjustCostItemEntries('','');
+      LibraryCosting.PostInvtCostToGL(FALSE,WORKDATE,'');
+
+      LibraryInventory.UpdateAverageCostSettings(
+        InventorySetup."Average Cost Calc. Type"::Item,InventorySetup."Average Cost Period"::Day);
+
+      // Setup. Make item, post receive and invoice purchase.
+      LibraryPatterns.MAKEItemSimple(Item,Item."Costing Method"::FIFO,0);
+      LibraryPatterns.POSTPurchaseOrder(PurchaseHeader,Item,'','',LibraryRandom.RandDec(10,2),
+        WORKDATE,LibraryRandom.RandDec(100,2),TRUE,FALSE);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,FALSE,TRUE);
+
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // Create new interim accounts...
+      InventoryPostingSetup.GET('',Item."Inventory Posting Group");
+      LibraryERM.CreateGLAccount(GLAccount);
+      InventoryPostingSetup.VALIDATE("Inventory Account (Interim)",GLAccount."No.");
+      InventoryPostingSetup.MODIFY(TRUE);
+
+      GeneralPostingSetup.GET(PurchaseHeader."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group");
+      LibraryERM.CreateGLAccount(GLAccount);
+      GeneralPostingSetup.VALIDATE("Invt. Accrual Acc. (Interim)",GLAccount."No.");
+      GeneralPostingSetup.MODIFY(TRUE);
+
+      InventorySetup.VALIDATE("Expected Cost Posting to G/L",TRUE);
+      InventorySetup.MODIFY(TRUE);
+
+      // Exercise. Post to G/L.
+      LibraryCosting.PostInvtCostToGL(FALSE,WORKDATE,'');
+
+      // Verify. Interim accounts have 0 balance.
+      InventoryPostingSetup.GET('',Item."Inventory Posting Group");
+      VerifyZeroBalanceForInterim(InventoryPostingSetup."Inventory Account (Interim)");
+      GeneralPostingSetup.GET(PurchaseHeader."Gen. Bus. Posting Group",Item."Gen. Prod. Posting Group");
+      VerifyZeroBalanceForInterim(GeneralPostingSetup."Invt. Accrual Acc. (Interim)");
+    END;
+
+    [Test]
+    [HandlerFunctions(StatisticsMessageHandler)]
+    PROCEDURE PS34589@2();
+    VAR
+      ValueEntry@1010 : Record 5802;
+      TempItemLedgerEntry@1008 : TEMPORARY Record 32;
+      Item@1000 : Record 27;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1003 : Record 39;
+      SalesHeader@1002 : Record 36;
+      ItemCharge@1004 : Record 5800;
+      SalesShptLine@1005 : Record 111;
+      ItemChargeAssignmentPurch@1006 : Record 5805;
+      ItemChargeAssgntPurch@1009 : Codeunit 5805;
+    BEGIN
+      Initialize;
+
+      // Setup. Post purchase and sale, assign purchase charge to sales shipment.
+      LibraryPatterns.MAKEItemSimple(Item,Item."Costing Method"::FIFO,0);
+      LibraryPatterns.POSTPurchaseOrder(PurchaseHeader,Item,'','',18,WORKDATE,30,TRUE,TRUE);
+      LibraryPatterns.POSTSalesOrder(SalesHeader,Item,'','',18,WORKDATE,0,TRUE,TRUE);
+      LibraryPatterns.InsertTempILEFromLast(TempItemLedgerEntry);
+      SalesShptLine.GET(TempItemLedgerEntry."Document No.",TempItemLedgerEntry."Document Line No.");
+
+      CLEAR(PurchaseHeader);
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      LibraryPatterns.MAKEItemChargePurchaseLine(PurchaseLine,ItemCharge,PurchaseHeader,1,1500);
+      SalesShptLine."Item Charge Base Amount" := PurchaseLine.Amount;
+      SalesShptLine.MODIFY;
+      LibraryPurchase.CreateItemChargeAssignment(ItemChargeAssignmentPurch,PurchaseLine,ItemCharge,
+        ItemChargeAssignmentPurch."Applies-to Doc. Type"::"Sales Shipment",
+        SalesShptLine."Document No.",SalesShptLine."Line No.",
+        SalesShptLine."No.",1,1500);
+      ItemChargeAssignmentPurch.INSERT;
+      ItemChargeAssgntPurch.SuggestAssgnt(PurchaseLine,PurchaseLine.Quantity,PurchaseLine."Line Amount");
+
+      // Execute: Adjust and post to G/L.
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      LibraryCosting.PostInvtCostToGL(FALSE,WORKDATE,'');
+
+      // Verify: Value Entry Cost Amount (Non-Invtbl.).
+      ValueEntry.SETRANGE("Item No.",Item."No.");
+      ValueEntry.SETRANGE("Item Charge No.",ItemCharge."No.");
+      ValueEntry.FINDFIRST;
+      Assert.AreEqual(-ItemChargeAssignmentPurch."Amount to Assign",ValueEntry."Cost Amount (Non-Invtbl.)",
+        'Wrong value entry.');
+    END;
+
+    [Test]
+    PROCEDURE PS37378@3();
+    VAR
+      Item@1000 : Record 27;
+      Location@1003 : Record 14;
+      InventoryPostingSetup@1001 : Record 5813;
+      Dimension@1002 : Record 348;
+      DimensionValue@1004 : Record 349;
+      DefaultDimension@1005 : Record 352;
+    BEGIN
+      Initialize;
+
+      // Setup: Create item, add to inventory then remove, generating a rounding entry.
+      LibraryPatterns.MAKEItemSimple(Item,Item."Costing Method"::FIFO,0);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+      LibraryPatterns.POSTPositiveAdjustmentAmount(Item,Location.Code,'',3,WORKDATE,10);
+      LibraryPatterns.POSTNegativeAdjustment(Item,Location.Code,'','',1,WORKDATE,0);
+      LibraryPatterns.POSTNegativeAdjustment(Item,Location.Code,'','',1,WORKDATE,0);
+      LibraryPatterns.POSTNegativeAdjustment(Item,Location.Code,'','',1,WORKDATE,0);
+
+      // Setup dimension with code mandatory for Inventory account.
+      InventoryPostingSetup.GET(Location.Code,Item."Inventory Posting Group");
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+      LibraryDimension.CreateDefaultDimensionGLAcc(DefaultDimension,InventoryPostingSetup."Inventory Account",
+        Dimension.Code,DimensionValue.Code);
+      DefaultDimension.VALIDATE("Value Posting",DefaultDimension."Value Posting"::"Code Mandatory");
+      DefaultDimension.MODIFY(TRUE);
+
+      // Exercise: Adjust.
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // Verify: No error expected in adjustment.
+      LibraryCosting.CheckAdjustment(Item);
+
+      // Tear down
+      DefaultDimension.DELETE(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE PS39409@4();
+    VAR
+      TempItemLedgerEntry@1008 : TEMPORARY Record 32;
+      ItemJournalTemplate@1007 : Record 82;
+      ItemJournalBatch@1005 : Record 233;
+      ItemJournalLine@1006 : Record 83;
+      ReservationEntry@1004 : Record 337;
+      Item@1000 : Record 27;
+      ItemTrackingCode@1001 : Record 6502;
+      PurchaseHeader@1002 : Record 38;
+      LotNo@1003 : Code[50];
+      Qty@1010 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup. Create lot tracked item. Purchase and adjust inventory.
+      LibraryPatterns.MAKEItemSimple(Item,Item."Costing Method"::FIFO,LibraryRandom.RandDec(10,2));
+      LibraryItemTracking.CreateItemTrackingCode(ItemTrackingCode,FALSE,TRUE);
+      Item.VALIDATE("Item Tracking Code",ItemTrackingCode.Code);
+      Item.MODIFY;
+
+      LotNo := LibraryUtility.GenerateRandomCode(ReservationEntry.FIELDNO("Lot No."),DATABASE::"Reservation Entry");
+      Qty := LibraryRandom.RandDecInRange(100,200,2);
+      LibraryPatterns.POSTPurchaseOrderWithItemTracking(PurchaseHeader,Item,'','',Qty,WORKDATE,0,TRUE,FALSE,'',LotNo);
+      LibraryPatterns.POSTNegativeAdjustmentWithItemTracking(Item,'','',Qty - 50,WORKDATE,'',LotNo);
+      LibraryPatterns.InsertTempILEFromLast(TempItemLedgerEntry);
+
+      LibraryInventory.CreateItemJournalBatchByType(ItemJournalBatch,ItemJournalTemplate.Type::Item);
+      LibraryPatterns.MAKEItemJournalLine(ItemJournalLine,ItemJournalBatch,Item,'','',WORKDATE,
+        ItemJournalLine."Entry Type"::"Positive Adjmt.",Qty - 75,0);
+
+      // Exercise. Try to apply from the journal.
+      ASSERTERROR ItemJournalLine.VALIDATE("Applies-from Entry",TempItemLedgerEntry."Entry No.");
+
+      // Verify. Journal line cannot be posted.
+      Assert.ExpectedError(ApplErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(MsgHandler)]
+    PROCEDURE PS45737@5();
+    VAR
+      TempItemLedgerEntry@1009 : TEMPORARY Record 32;
+      ValueEntry@1006 : Record 5802;
+      Customer@1005 : Record 18;
+      Item@1000 : Record 27;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1002 : Record 37;
+      PurchaseHeader@1003 : Record 38;
+      SalesShptLine@1008 : Record 111;
+      SalesGetShipment@1007 : Codeunit 64;
+      Qty@1010 : Decimal;
+      UnitCost@1011 : Decimal;
+      UnitPrice@1012 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup. Create item, sale, purchase.
+      Qty := LibraryRandom.RandDecInRange(2,10,2);
+      UnitCost := LibraryRandom.RandDec(100,2);
+      UnitPrice := UnitCost + LibraryRandom.RandDec(10,2);
+
+      LibraryPatterns.MAKEItemSimple(Item,Item."Costing Method"::Average,0);
+      LibraryPatterns.MAKESalesOrder(SalesHeader,SalesLine,Item,'','',Qty,WORKDATE,UnitCost);
+      LibraryPatterns.POSTPurchaseOrder(PurchaseHeader,Item,'','',Qty,WORKDATE,UnitPrice,TRUE,TRUE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,FALSE);
+      LibraryPatterns.InsertTempILEFromLast(TempItemLedgerEntry);
+      SalesShptLine.GET(TempItemLedgerEntry."Document No.",TempItemLedgerEntry."Document Line No.");
+
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      Customer.GET(SalesHeader."Sell-to Customer No.");
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Invoice,Customer."No.");
+      SalesGetShipment.SetSalesHeader(SalesHeader);
+      SalesGetShipment.CreateInvLines(SalesShptLine);
+
+      SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      SalesLine.SETRANGE(Type,SalesLine.Type::Item);
+      SalesLine.FINDFIRST;
+
+      SalesLine.VALIDATE(Quantity,SalesLine."Qty. to Invoice" - 1);
+      SalesLine.VALIDATE("Unit Price",SalesLine."Unit Price" + LibraryRandom.RandDec(10,2));
+      SalesLine.MODIFY(TRUE);
+
+      LibrarySales.PostSalesDocument(SalesHeader,FALSE,TRUE);
+
+      // Exercise. Adjust.
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // Verify: Value Entry.
+      LibraryCosting.CheckAdjustment(Item);
+      ValueEntry.SETRANGE("Item No.",Item."No.");
+      ValueEntry.SETRANGE("Item Ledger Entry Type",ValueEntry."Item Ledger Entry Type"::Sale);
+      ValueEntry.SETRANGE(Adjustment,TRUE);
+      ValueEntry.FINDFIRST;
+      Assert.AreEqual(0,ValueEntry."Sales Amount (Expected)",'Wrong sales amount (expected)');
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE VerifyZeroBalanceForInterim@7(GLAccountNo@1001 : Code[20]);
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      GLAccount.GET(GLAccountNo);
+      GLAccount.CALCFIELDS(Balance);
+      Assert.AreEqual(0,GLAccount.Balance,'Interim account ' + GLAccountNo + ' should have 0 balance.');
+    END;
+
+    [Test]
+    PROCEDURE PS38228@9();
+    VAR
+      InventorySetup@1015 : Record 313;
+      SKU1@1017 : Record 5700;
+      SKU2@1018 : Record 5700;
+      SKU3@1019 : Record 5700;
+      Location1@1002 : Record 14;
+      Location2@1014 : Record 14;
+      Location3@1016 : Record 14;
+      Item@1003 : Record 27;
+      ItemJournalBatch@1020 : Record 233;
+      ItemJournalLine@1006 : Record 83;
+      GeneralLedgerSetup@1013 : Record 98;
+      Qty@1000 : Decimal;
+      Qty2@1001 : Decimal;
+      UnitAmount@1004 : Decimal;
+    BEGIN
+      Initialize;
+
+      // Setup: Create item with avg costing method and SKUs in three different locations
+      LibraryInventory.UpdateAverageCostSettings(
+        InventorySetup."Average Cost Calc. Type"::"Item & Location & Variant",InventorySetup."Average Cost Period"::Day);
+      LibraryInventory.SetAutomaticCostAdjmtAlways;
+
+      LibraryPatterns.MAKEItemSimple(Item,Item."Costing Method"::Average,LibraryRandom.RandDec(10,2));
+      // Create SKUs for the item. These calls also create locations with no warehousing functionality
+      LibraryPatterns.MAKEStockkeepingUnit(SKU1,Item);
+      LibraryPatterns.MAKEStockkeepingUnit(SKU2,Item);
+      LibraryPatterns.MAKEStockkeepingUnit(SKU3,Item);
+      Location1.GET(SKU1."Location Code");
+      Location2.GET(SKU2."Location Code");
+      Location3.GET(SKU3."Location Code");
+
+      // Exercise: Post item journal adjustments. The quantities are manipulated so we end up with a negative qty on hand
+      Qty := LibraryRandom.RandDec(5,2);
+      LibraryPatterns.POSTItemJournalLine(ItemJournalBatch."Template Type"::Item,ItemJournalLine."Entry Type"::Sale,
+        Item,Location1.Code,'','',Qty,WORKDATE,LibraryRandom.RandDec(10,2));
+      LibraryPatterns.POSTItemJournalLine(ItemJournalBatch."Template Type"::Item,ItemJournalLine."Entry Type"::Purchase,
+        Item,Location1.Code,'','',Qty,WORKDATE,LibraryRandom.RandDec(10,2));
+      LibraryPatterns.POSTItemJournalLine(ItemJournalBatch."Template Type"::Item,ItemJournalLine."Entry Type"::Sale,
+        Item,Location2.Code,'','',Qty,WORKDATE,LibraryRandom.RandDec(10,2));
+      LibraryPatterns.POSTItemJournalLine(ItemJournalBatch."Template Type"::Item,ItemJournalLine."Entry Type"::Purchase,
+        Item,Location2.Code,'','',Qty,WORKDATE,LibraryRandom.RandDec(10,2));
+
+      // Now we have 0 quantity of Item. Force a negative quantity
+      Qty := LibraryRandom.RandDec(5,2);
+      Qty2 := LibraryRandom.RandDecInRange(6,10,2);
+      UnitAmount := LibraryRandom.RandDec(10,2);
+      LibraryPatterns.POSTItemJournalLine(ItemJournalBatch."Template Type"::Item,ItemJournalLine."Entry Type"::Sale,
+        Item,Location3.Code,'','',Qty2,WORKDATE,LibraryRandom.RandDec(10,2));
+      LibraryPatterns.POSTItemJournalLine(ItemJournalBatch."Template Type"::Item,ItemJournalLine."Entry Type"::Purchase,
+        Item,Location3.Code,'','',Qty,WORKDATE,UnitAmount);
+
+      // Verify: the unit cost on the item card is updated when we have negative qty on hand
+      Item.GET(Item."No.");
+      GeneralLedgerSetup.GET;
+      Assert.AreNearlyEqual(UnitAmount,Item."Unit Cost",GeneralLedgerSetup."Amount Rounding Precision",
+        'Item unit cost is updated in situations with negative qty on hand');
+    END;
+
+    [Test]
+    [HandlerFunctions(ConsumptionNotFinishedConfirmHandler)]
+    PROCEDURE PS49498@10();
+    VAR
+      ParentItem@1002 : Record 27;
+      ChildItem@1003 : Record 27;
+      Location@1010 : Record 14;
+      WorkCenter@1007 : Record 99000754;
+      RoutingLine@1020 : Record 99000764;
+      RoutingLink@1006 : Record 99000777;
+      ProductionBOMHeader@1008 : Record 99000771;
+      ProductionOrder@1011 : Record 5405;
+      PurchaseLine@1012 : Record 39;
+      PurchaseHeader@1014 : Record 38;
+      ItemJournalBatch@1015 : Record 233;
+      ItemJournalLine@1016 : Record 83;
+      ItemLedgerEntry@1017 : Record 32;
+      GeneralLedgerSetup@1013 : Record 98;
+    BEGIN
+      // Create a subcontract Purch. Order (PO) for a production item. Post receipt (PO), finish the Prod. Order,
+      // revaluate the item, post invoice (PO) and validate 'Cost Amount (Actual)' in the Output Item Ledger Entry
+      // for the production order
+
+      Initialize;
+
+      // Setup: Preparation for subcontracting orders: location, production item & routing setup
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+      LibraryPatterns.MAKEItemSimple(ChildItem,ChildItem."Costing Method"::Standard,LibraryRandom.RandDec(10,2));
+      LibraryPatterns.MAKEItemSimple(ParentItem,ParentItem."Costing Method"::Standard,LibraryRandom.RandDec(10,2));
+      CreateRoutingSetup(WorkCenter,RoutingLine,RoutingLink);
+      CreateProductionBOM(ProductionBOMHeader,ParentItem,ChildItem,RoutingLink.Code,LibraryRandom.RandDec(20,2));
+      ParentItem.VALIDATE("Routing No.",RoutingLine."Routing No.");
+      ParentItem.MODIFY(TRUE);
+
+      RunAdjustCostItemEntries('','');  // Any item & item category
+
+      // Supply child item
+      LibraryPatterns.POSTPositiveAdjustment(ChildItem,Location.Code,'','',
+        LibraryRandom.RandDec(50,2),WORKDATE,0);
+
+      // Create a released production order for parent item, calculate subcontracts and create subcontract Purch. Order
+      CreateAndRefreshReleasedProductionOrder(ProductionOrder,ParentItem."No.",Location.Code);
+      CalculateSubcontractOrder(WorkCenter);
+      CarryOutActionMessageSubcontractWksh(ParentItem."No.");
+
+      // Post receipt of this purchase order
+      PurchaseLine.SETRANGE("Document Type",PurchaseLine."Document Type"::Order);
+      PurchaseLine.SETRANGE(Type,PurchaseLine.Type::Item);
+      PurchaseLine.SETRANGE("No.",ParentItem."No.");
+      PurchaseLine.FINDFIRST;
+      PurchaseHeader.SETCURRENTKEY("Document Type","No.");
+      PurchaseHeader.GET(PurchaseHeader."Document Type"::Order,PurchaseLine."Document No.");
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,FALSE);
+
+      // Change the status of the production order to finished. Ignore the warning (consumption is not finished yet)
+      LibraryManufacturing.ChangeStatusReleasedToFinished(ProductionOrder."No.");
+
+      RunAdjustCostItemEntries('','');
+
+      // Revaluate the parent item and run the Adjust Cost - Item entries job
+      LibraryPatterns.MAKERevaluationJournalLine(ItemJournalBatch,ParentItem,
+        WORKDATE,CalculatePer::Item,FALSE,FALSE,TRUE,CalculationBase::" ");
+      ItemJournalLine.SETRANGE("Journal Template Name",ItemJournalBatch."Journal Template Name");
+      ItemJournalLine.SETRANGE("Journal Batch Name",ItemJournalBatch.Name);
+      ItemJournalLine.FINDFIRST;
+      ItemJournalLine.VALIDATE("Unit Cost (Revalued)",LibraryRandom.RandDec(200,2));
+      ItemJournalLine.MODIFY(TRUE);
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+      RunAdjustCostItemEntries('','');
+
+      // Post invoice for the subcontract Purch. Order
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",LibraryUtility.GenerateGUID);
+      PurchaseHeader.MODIFY(TRUE);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,FALSE,TRUE);
+
+      RunAdjustCostItemEntries('','');
+
+      // Verify 'Unit cost (Actual)' in the Output Item Ledger Entry
+      ItemLedgerEntry.SETRANGE("Order Type",ItemLedgerEntry."Order Type"::Production);
+      ItemLedgerEntry.SETRANGE("Order No.",ProductionOrder."No.");
+      ItemLedgerEntry.SETRANGE("Entry Type",ItemLedgerEntry."Entry Type"::Output);
+      ItemLedgerEntry.SETRANGE("Item No.",ParentItem."No.");
+      ItemLedgerEntry.FINDFIRST;
+
+      GeneralLedgerSetup.GET;
+      ParentItem.GET(ParentItem."No.");
+      ItemLedgerEntry.CALCFIELDS("Cost Amount (Actual)");
+      Assert.AreNearlyEqual(ParentItem."Unit Cost" * ItemLedgerEntry.Quantity,
+        ItemLedgerEntry."Cost Amount (Actual)",
+        GeneralLedgerSetup."Amount Rounding Precision",
+        'Cost amount (Actual) matches Standard cost');
+    END;
+
+    [Test]
+    PROCEDURE PS34691@11();
+    VAR
+      Item@1015 : Record 27;
+      TempItem@1011 : TEMPORARY Record 27;
+      ParentItem@1004 : Record 27;
+      ChildItem@1000 : Record 27;
+      GrandchildItem@1009 : Record 27;
+      ProdBOMHeader@1005 : Record 99000771;
+      ProdBOMLine@1006 : Record 99000772;
+      NonBaseChildItemUOM@1001 : Record 5404;
+      ProdOrder@1008 : Record 5405;
+      ProdOrderLine@1010 : Record 5406;
+      GeneralLedgerSetup@1013 : Record 98;
+      CalculateStandardCost@1007 : Codeunit 5812;
+    BEGIN
+      Initialize;
+
+      // Setup
+      // Create a 'make-to-order' child item with 2 UOMs and standard costing method
+      LibraryPatterns.MAKEItemSimple(ChildItem,ChildItem."Costing Method"::Standard,0);
+      LibraryPatterns.MAKEAdditionalItemUOM(NonBaseChildItemUOM,ChildItem."No.",LibraryRandom.RandDec(20,2));
+      ChildItem.VALIDATE("Replenishment System",ChildItem."Replenishment System"::"Prod. Order");
+      ChildItem.VALIDATE("Manufacturing Policy",ChildItem."Manufacturing Policy"::"Make-to-Order");
+      ChildItem.MODIFY(TRUE);
+
+      // Create a Prod BOM for the child item using its base UOM
+      LibraryPatterns.MAKEItemSimple(GrandchildItem,GrandchildItem."Costing Method"::Standard,LibraryRandom.RandDec(5,2));
+      LibraryManufacturing.CreateCertifiedProductionBOM(ProdBOMHeader,GrandchildItem."No.",LibraryRandom.RandDec(5,2));
+      ChildItem.VALIDATE("Production BOM No.",ProdBOMHeader."No.");
+      ChildItem.MODIFY(TRUE);
+
+      // Create a parent item
+      LibraryPatterns.MAKEItemSimple(ParentItem,ParentItem."Costing Method"::Standard,0);
+      ParentItem.VALIDATE("Replenishment System",ParentItem."Replenishment System"::"Prod. Order");
+      ParentItem.VALIDATE("Manufacturing Policy",ParentItem."Manufacturing Policy"::"Make-to-Order");
+      ParentItem.MODIFY(TRUE);
+
+      // Create a Production BOM for the parent item, adding the child item as a component (with its alternative UOM)
+      LibraryManufacturing.CreateProductionBOMHeader(ProdBOMHeader,ParentItem."Base Unit of Measure");
+      LibraryManufacturing.CreateProductionBOMLine(ProdBOMHeader,ProdBOMLine,
+        '',ProdBOMLine.Type::Item,ChildItem."No.",LibraryRandom.RandDec(5,2));
+      ProdBOMLine.VALIDATE("Unit of Measure Code",NonBaseChildItemUOM.Code);
+      ProdBOMLine.MODIFY(TRUE);
+      ProdBOMHeader.VALIDATE(Status,ProdBOMHeader.Status::Certified);
+      ProdBOMHeader.MODIFY(TRUE);
+      ParentItem.VALIDATE("Production BOM No.",ProdBOMHeader."No.");
+      ParentItem.MODIFY(TRUE);
+
+      // Run Calc.Standard costs on all levels for the parent item
+      ParentItem.SETRANGE("No.",ParentItem."No.");
+      CalculateStandardCost.SetProperties(WORKDATE,TRUE,FALSE,FALSE,'',FALSE);
+      CalculateStandardCost.CalcItems(ParentItem,TempItem);
+      IF TempItem.FIND('-') THEN
+        REPEAT
+          Item := TempItem;
+          // 'Calculate std costs' directly assigns standard cost. Force propagation to unit cost field
+          Item.VALIDATE("Standard Cost",Item."Standard Cost");
+          Item.MODIFY(TRUE);
+        UNTIL TempItem.NEXT = 0;
+
+      // Exercise: Create and refresh a Released Production Order for parent item
+      LibraryManufacturing.CreateProductionOrder(ProdOrder,ProdOrder.Status::Released,
+        ProdOrder."Source Type"::Item,ParentItem."No.",LibraryRandom.RandDec(20,2));
+      LibraryManufacturing.RefreshProdOrder(ProdOrder,FALSE,TRUE,TRUE,TRUE,FALSE);
+
+      // Verify: The Production Order line for the component contains the correct unit of measure
+      ProdOrderLine.GET(ProdOrderLine.Status::Released,ProdOrder."No.",20000);
+      Assert.AreEqual(ProdBOMLine."Unit of Measure Code",
+        NonBaseChildItemUOM.Code,
+        'Component specified in its alternative unit of measure');
+
+      // Verify: The unit cost of the component has been updated to reflect the UOM used
+      GeneralLedgerSetup.GET;
+      ChildItem.GET(ChildItem."No.");
+      Assert.AreNearlyEqual(ProdOrderLine."Unit Cost",
+        ChildItem."Unit Cost" * NonBaseChildItemUOM."Qty. per Unit of Measure",
+        GeneralLedgerSetup."Amount Rounding Precision",
+        'Unit cost adjusted to alternative unit of measure');
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateRoutingSetup@12(VAR WorkCenter@1000 : Record 99000754;VAR RoutingLine@1001 : Record 99000764;VAR RoutingLink@1002 : Record 99000777);
+    VAR
+      RoutingHeader@1003 : Record 99000763;
+    BEGIN
+      CreateSubcontractWorkcenter(WorkCenter);
+
+      // Setup routing (and its cost) for parent item
+      LibraryManufacturing.CreateRoutingHeader(RoutingHeader,RoutingHeader.Type::Serial);
+      LibraryManufacturing.CreateRoutingLink(RoutingLink);
+      CreateRoutingLine(RoutingLine,RoutingHeader,WorkCenter."No.",RoutingLink.Code);
+      RoutingHeader.VALIDATE(Status,RoutingHeader.Status::Certified);
+      RoutingHeader.MODIFY(TRUE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateSubcontractWorkcenter@13(VAR WorkCenter@1000 : Record 99000754);
+    VAR
+      GeneralPostingSetup@1003 : Record 252;
+      Vendor@1004 : Record 23;
+    BEGIN
+      LibraryManufacturing.CreateWorkCenterWithCalendar(WorkCenter);
+      LibraryPurchase.CreateSubcontractor(Vendor);
+      WorkCenter.VALIDATE("Subcontractor No.",Vendor."No.");
+      LibraryERM.FindGenPostingSetupWithDefVAT(GeneralPostingSetup);
+      WorkCenter.VALIDATE("Gen. Prod. Posting Group",GeneralPostingSetup."Gen. Prod. Posting Group");
+      WorkCenter.MODIFY(TRUE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateRoutingLine@14(VAR RoutingLine@1001 : Record 99000764;RoutingHeader@1000 : Record 99000763;CenterNo@1002 : Code[20];RoutingLinkCode@1003 : Code[10]);
+    VAR
+      OperationNo@1004 : Code[10];
+    BEGIN
+      // Random value used so that the Next Operation No is greater than the previous Operation No.
+      OperationNo := FindLastOperationNo(RoutingHeader."No.") + FORMAT(LibraryRandom.RandInt(5));
+
+      LibraryManufacturing.CreateRoutingLineSetup(RoutingLine,RoutingHeader,CenterNo,
+        OperationNo,0,LibraryRandom.RandDec(5,2));    // Random run-time cost
+      RoutingLine.VALIDATE("Routing Link Code",RoutingLinkCode);
+      RoutingLine.MODIFY(TRUE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateProductionBOM@15(VAR ProductionBOMHeader@1000 : Record 99000771;VAR ProducedItem@1001 : Record 27;ComponentItem@1002 : Record 27;RoutingLinkCode@1004 : Code[10];CompQty@1005 : Decimal);
+    VAR
+      ProductionBOMLine@1006 : Record 99000772;
+    BEGIN
+      LibraryManufacturing.CreateProductionBOMHeader(ProductionBOMHeader,ProducedItem."Base Unit of Measure");
+
+      LibraryManufacturing.CreateProductionBOMLine(ProductionBOMHeader,ProductionBOMLine,
+        '',ProductionBOMLine.Type::Item,ComponentItem."No.",CompQty);
+      ProductionBOMLine.VALIDATE("Unit of Measure Code",ComponentItem."Base Unit of Measure");
+      ProductionBOMLine.VALIDATE("Routing Link Code",RoutingLinkCode);
+      ProductionBOMLine.MODIFY(TRUE);
+
+      ProductionBOMHeader.VALIDATE(Status,ProductionBOMHeader.Status::Certified);
+      ProductionBOMHeader.MODIFY(TRUE);
+
+      ProducedItem.VALIDATE("Production BOM No.",ProductionBOMHeader."No.");
+      ProducedItem.MODIFY(TRUE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE FindLastOperationNo@16(RoutingNo@1000 : Code[20]) : Code[10];
+    VAR
+      RoutingLine@1001 : Record 99000764;
+    BEGIN
+      RoutingLine.SETRANGE("Routing No.",RoutingNo);
+      IF RoutingLine.FINDLAST THEN
+        EXIT(RoutingLine."Operation No.");
+      EXIT('');
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CreateAndRefreshReleasedProductionOrder@17(VAR ProductionOrder@1000 : Record 5405;ItemNo@1001 : Code[20];LocationCode@1002 : Code[10]);
+    BEGIN
+      LibraryManufacturing.CreateProductionOrder(ProductionOrder,ProductionOrder.Status::Released,
+        ProductionOrder."Source Type"::Item,ItemNo,LibraryRandom.RandDec(10,2));
+      ProductionOrder.VALIDATE("Location Code",LocationCode);
+      ProductionOrder.MODIFY(TRUE);
+
+      LibraryManufacturing.RefreshProdOrder(ProductionOrder,FALSE,TRUE,TRUE,TRUE,FALSE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CalculateSubcontractOrder@18(VAR WorkCenter@1000 : Record 99000754);
+    BEGIN
+      WorkCenter.SETRANGE("No.",WorkCenter."No.");
+      LibraryManufacturing.CalculateSubcontractOrder(WorkCenter);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE CarryOutActionMessageSubcontractWksh@19(ItemNo@1000 : Code[20]);
+    VAR
+      RequisitionLine@1001 : Record 246;
+    BEGIN
+      AcceptActionMessage(RequisitionLine,ItemNo);
+      LibraryPlanning.CarryOutAMSubcontractWksh(RequisitionLine);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE AcceptActionMessage@20(VAR RequisitionLine@1000 : Record 246;ItemNo@1001 : Code[20]);
+    BEGIN
+      SelectRequisitionLine(RequisitionLine,ItemNo);
+      RequisitionLine.VALIDATE("Accept Action Message",TRUE);
+      RequisitionLine.MODIFY(TRUE);
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE SelectRequisitionLine@21(VAR RequisitionLine@1000 : Record 246;No@1001 : Code[20]);
+    BEGIN
+      RequisitionLine.SETRANGE(Type,RequisitionLine.Type::Item);
+      RequisitionLine.SETRANGE("No.",No);
+      RequisitionLine.FINDFIRST;
+    END;
+
+    [Normal]
+    LOCAL PROCEDURE RunAdjustCostItemEntries@22(ItemFilter@1000 : Text[250];ItemCategoryFilter@1001 : Text[250]);
+    VAR
+      AdjustCostItemEntries@1002 : Report 795;
+    BEGIN
+      CLEAR(AdjustCostItemEntries);
+      AdjustCostItemEntries.InitializeRequest(ItemFilter,ItemCategoryFilter);
+      AdjustCostItemEntries.USEREQUESTPAGE(FALSE);
+      AdjustCostItemEntries.RUNMODAL;
+    END;
+
+    LOCAL PROCEDURE AdjustCostAndVerify@1001(ItemNo@1000 : Code[20];ExpectedUnitCost@1001 : Decimal);
+    VAR
+      Item@1002 : Record 27;
+    BEGIN
+      LibraryCosting.AdjustCostItemEntries(ItemNo,'');
+      Item.GET(ItemNo);
+      Assert.AreNearlyEqual(ExpectedUnitCost,Item."Unit Cost",LibraryERM.GetUnitAmountRoundingPrecision,'');
+    END;
+
+    [Test]
+    PROCEDURE AdjustCostNoErrorOccurs@1003();
+    VAR
+      Item@1000 : Record 27;
+      InventorySetup@1001 : Record 313;
+      UnitCost@1002 : Decimal;
+    BEGIN
+      // Refer to PS 33459 (VedbaekSE) & PS 29207 (Navision Corsica) for issue details.
+      Initialize;
+
+      // Setup: make item, setup inventory setup, post item journals
+      LibraryPatterns.MAKEItemSimple(Item,Item."Costing Method"::Average,0);
+
+      LibraryInventory.SetAutomaticCostAdjmtNever;
+      LibraryInventory.SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::Item,InventorySetup."Average Cost Period"::Month);
+
+      UnitCost := LibraryRandom.RandDecInRange(1,100,2);
+      LibraryPatterns.POSTPositiveAdjustment(Item,'','','',800,CALCDATE('<1M>',WORKDATE),UnitCost);
+      LibraryPatterns.POSTNegativeAdjustment(Item,'','','',200,CALCDATE('<2M>',WORKDATE),0);
+      LibraryPatterns.POSTNegativeAdjustment(Item,'','','',200,CALCDATE('<3M>',WORKDATE),0);
+      LibraryPatterns.POSTNegativeAdjustment(Item,'','','',100,CALCDATE('<1Y>',WORKDATE),0);
+
+      // Exercise: Run adjust cost, and verify that no error occurs
+      AdjustCostAndVerify(Item."No.",UnitCost);
+    END;
+
+    [Test]
+    [HandlerFunctions(FiscalYearCloseConfirmHandler)]
+    PROCEDURE DeletionOfItemAfterClosingFiscalYearPostPositiveFirstCostOnNegative@1004();
+    BEGIN
+      DeletionOfItemAfterClosingFiscalYearScenario(TRUE,TRUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(FiscalYearCloseConfirmHandler)]
+    PROCEDURE DeletionOfItemAfterClosingFiscalYearPostPositiveFirstNoCostOnNegative@26();
+    BEGIN
+      ASSERTERROR BEGIN
+        DeletionOfItemAfterClosingFiscalYearScenario(TRUE,FALSE);
+        Assert.KnownFailure('There are item entries that have not been adjusted for item',81); // Bug 81 in SICILY VSTF
+      END
+    END;
+
+    [Test]
+    [HandlerFunctions(FiscalYearCloseConfirmHandler)]
+    PROCEDURE DeletionOfItemAfterClosingFiscalYearPostNegativeFirstCostOnNegative@1005();
+    BEGIN
+      DeletionOfItemAfterClosingFiscalYearScenario(FALSE,TRUE);
+    END;
+
+    [Test]
+    [HandlerFunctions(FiscalYearCloseConfirmHandler)]
+    PROCEDURE DeletionOfItemAfterClosingFiscalYearPostNegativeFirstNoCostOnNegative@28();
+    BEGIN
+      ASSERTERROR BEGIN
+        DeletionOfItemAfterClosingFiscalYearScenario(FALSE,FALSE);
+        Assert.KnownFailure('There are item entries that have not been adjusted for item',81); // Bug 81 in SICILY VSTF
+      END
+    END;
+
+    LOCAL PROCEDURE DeletionOfItemAfterClosingFiscalYearScenario@1006(PositiveBeforeNegative@1004 : Boolean;NegativeHasUnitCost@1005 : Boolean);
+    VAR
+      Item@1000 : Record 27;
+      AccountingPeriod@1001 : Record 50;
+      PostingDate@1002 : Date;
+      PositiveItemJournalUnitCost@1003 : Decimal;
+      NegativeItemJournalUnitCost@1006 : Decimal;
+    BEGIN
+      // Refer to PS 37363 (VedbaekSE) & PS 29274 (Navision Corsica) for issue details.
+      Initialize;
+
+      IF CONFIRM(CloseFiscalYearQst) THEN;
+
+      // Setup: make item, make postings, adjust cost, close year
+      LibraryPatterns.MAKEItemSimple(Item,Item."Costing Method"::Average,0);
+
+      PostingDate := CALCDATE('<-1Y>',WORKDATE);
+      PositiveItemJournalUnitCost := LibraryRandom.RandDecInRange(1,100,2);
+      IF NegativeHasUnitCost THEN
+        NegativeItemJournalUnitCost := PositiveItemJournalUnitCost
+      ELSE
+        NegativeItemJournalUnitCost := 0;
+      IF PositiveBeforeNegative THEN BEGIN
+        LibraryPatterns.POSTPositiveAdjustment(Item,'','','',1,PostingDate,PositiveItemJournalUnitCost);
+        LibraryPatterns.POSTNegativeAdjustment(Item,'','','',1,PostingDate,NegativeItemJournalUnitCost);
+      END ELSE BEGIN
+        LibraryPatterns.POSTNegativeAdjustment(Item,'','','',1,PostingDate,NegativeItemJournalUnitCost);
+        LibraryPatterns.POSTPositiveAdjustment(Item,'','','',1,PostingDate,PositiveItemJournalUnitCost);
+      END;
+
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      AccountingPeriod.GET(CALCDATE('<-CY>',PostingDate));
+      CODEUNIT.RUN(CODEUNIT::"Fiscal Year-Close",AccountingPeriod);
+
+      // Exercise: Delete item
+      Item.DELETE(TRUE);
+
+      // Verify: Item is deleted and no error occurs
+      Assert.IsFalse(Item.GET(Item."No."),'Item is deleted.');
+    END;
+
+    [Test]
+    PROCEDURE ILEforItemReturnedByPurchaseCreditIsOpen@1007();
+    VAR
+      InventoryPeriod@1001 : Record 5814;
+      Item@1000 : Record 27;
+      PurchaseHeader@1002 : Record 38;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1005 : Record 37;
+      ItemLedgerEntry@1006 : Record 32;
+      Qty@1004 : Decimal;
+    BEGIN
+      // Refer to PS 39139 (VedbaekSE) & PS 29308 (Navision Corisca) for issue details.
+      Initialize;
+
+      // Setup: Create new inventory period ending date being 20 days from WORKDATE
+      InventoryPeriod.INIT;
+      InventoryPeriod."Ending Date" := CALCDATE('<20D>',WORKDATE);
+      InventoryPeriod.INSERT;
+
+      // Setup: Make item, post purchase, post sales.
+      LibraryPatterns.MAKEItemSimple(Item,Item."Costing Method"::Average,0);
+      Qty := LibraryRandom.RandDecInRange(1,100,2);
+      LibraryPatterns.POSTPurchaseOrder(PurchaseHeader,Item,'','',Qty,WORKDATE,1,TRUE,TRUE);
+      LibraryPatterns.POSTSalesOrder(SalesHeader,Item,'','',Qty,WORKDATE,1,TRUE,TRUE);
+
+      // Setup: Post sales credit
+      LibraryPatterns.MAKESalesCreditMemo(SalesHeader,SalesLine,Item,'','',Qty,WORKDATE,1,12);
+      ItemLedgerEntry.SETRANGE("Item No.",Item."No.");
+      ItemLedgerEntry.SETRANGE("Entry Type",ItemLedgerEntry."Entry Type"::Sale);
+      ItemLedgerEntry.FINDLAST;
+      SalesLine.VALIDATE("Appl.-from Item Entry",ItemLedgerEntry."Entry No.");
+      SalesLine.MODIFY(TRUE);
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Setup: Post purchase credit
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConsumptionNotFinishedConfirmHandler@24(ConfirmMsg@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;   // Finish the order even if consumption is not finished
+    END;
+
+    [MessageHandler]
+    PROCEDURE MsgHandler@1013(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@1014(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE FiscalYearCloseConfirmHandler@1012(Question@1001 : Text;VAR Reply@1000 : Boolean);
+    BEGIN
+      Assert.IsTrue(STRPOS(Question,CloseFiscalYearQst) > 0,'');
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE StatisticsMessageHandler@67(Message@1000 : Text[1024]);
+    BEGIN
+      Assert.ExpectedMessage(ValueEntriesWerePostedTxt,Message);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,284 @@
+﻿OBJECT Codeunit 134113 ERM Test Employee Expense
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Employee Expenses]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DummyGenJournalLine@1003 : Record 81;
+      LibraryUtility@1000 : Codeunit 131000;
+      LibraryERM@1004 : Codeunit 131300;
+      LibraryRandom@1008 : Codeunit 130440;
+      Assert@1001 : Codeunit 130000;
+      TypeMistmatchErr@1002 : TextConst '@@@="%1=Account Type,%2=Balance Account Type";ENU=%1 or %2 must be a G/L Account or Bank Account.';
+
+    PROCEDURE Initialize@8();
+    VAR
+      Employee@1000 : Record 5200;
+      EmployeePostingGroup@1001 : Record 5221;
+      EmployeePostingGroupCode@1004 : Code[20];
+    BEGIN
+      Employee.DELETEALL;
+      EmployeePostingGroup.DELETEALL;
+
+      EmployeePostingGroupCode := CreateEmployeePostingGroup(LibraryERM.CreateGLAccountNoWithDirectPosting);
+      CreateEmployeeWithExpensePostingGroup(EmployeePostingGroupCode);
+    END;
+
+    LOCAL PROCEDURE CreateEmployeePostingGroup@10(ExpenseAccNo@1001 : Code[20]) : Code[20];
+    VAR
+      EmployeePostingGroup@1000 : Record 5221;
+    BEGIN
+      EmployeePostingGroup.INIT;
+      EmployeePostingGroup.VALIDATE(Code,LibraryUtility.GenerateGUID);
+      EmployeePostingGroup.VALIDATE("Payables Account",ExpenseAccNo);
+      EmployeePostingGroup.INSERT(TRUE);
+      EXIT(EmployeePostingGroup.Code);
+    END;
+
+    LOCAL PROCEDURE CreateEmployeeWithExpensePostingGroup@11(EmployeePostingGroupCode@1001 : Code[20]);
+    VAR
+      Employee@1000 : Record 5200;
+    BEGIN
+      Employee.VALIDATE("No.",LibraryUtility.GenerateGUID);
+      Employee.VALIDATE("First Name",LibraryUtility.GenerateRandomAlphabeticText(10,0));
+      Employee.VALIDATE("Last Name",LibraryUtility.GenerateRandomAlphabeticText(10,0));
+      Employee.VALIDATE("Employee Posting Group",EmployeePostingGroupCode);
+      Employee.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateBalanceSheetAccount@29() : Code[20];
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      LibraryERM.CreateGLAccount(GLAccount);
+      GLAccount.VALIDATE(Blocked,FALSE);
+      GLAccount.VALIDATE("Account Type",GLAccount."Account Type"::Posting);
+      GLAccount.VALIDATE("Direct Posting",TRUE);
+      GLAccount.VALIDATE("Income/Balance",GLAccount."Income/Balance"::"Balance Sheet");
+      GLAccount.MODIFY(TRUE);
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalLine@45(VAR GenJournalLine@1004 : Record 81;NoOfLine@1003 : Integer;GLAccountNo@1006 : Code[20];EmployeeNo@1002 : Code[20];Amount@1000 : Decimal);
+    VAR
+      GenJournalBatch@1005 : Record 232;
+      Counter@1001 : Integer;
+    BEGIN
+      SelectGenJournalBatch(GenJournalBatch);
+      FOR Counter := 1 TO NoOfLine DO
+        LibraryERM.CreateGeneralJnlLineWithBalAcc(
+          GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::" ",
+          GenJournalLine."Account Type"::"G/L Account",GLAccountNo,GenJournalLine."Bal. Account Type"::Employee,EmployeeNo,Amount);
+    END;
+
+    LOCAL PROCEDURE SelectGenJournalBatch@73(VAR GenJournalBatch@1000 : Record 232);
+    BEGIN
+      LibraryERM.SelectGenJnlBatch(GenJournalBatch);
+      LibraryERM.ClearGenJournalLines(GenJournalBatch);
+    END;
+
+    [Test]
+    PROCEDURE TestUpdateGenJnlDescriptionForEmp@1();
+    VAR
+      Employee@1001 : Record 5200;
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An employee
+      Employee.FINDFIRST;
+
+      // [WHEN] The user assigns account No on General journal to this employee
+      CreateGeneralJournalLine(GenJournalLine,1,'',Employee."No.",LibraryRandom.RandDecInRange(1,100,2));
+
+      // [THEN] The description on the line should be updated to the employee Full name
+      Assert.AreEqual(Employee.FullName,GenJournalLine.Description,'Error Employee Name should be in the description');
+    END;
+
+    [Test]
+    PROCEDURE TestUpdateGenJnlDescriptionForLongEmpName@2();
+    VAR
+      Employee@1001 : Record 5200;
+      GenJournalLine@1002 : Record 81;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An employee with long name more than 50 character
+      Employee.FINDFIRST;
+      Employee.VALIDATE("First Name",LibraryUtility.GenerateRandomAlphabeticText(30,0));
+      Employee.VALIDATE("Middle Name",LibraryUtility.GenerateRandomAlphabeticText(30,0));
+      Employee.VALIDATE("Last Name",LibraryUtility.GenerateRandomAlphabeticText(30,0));
+      Employee.MODIFY(TRUE);
+
+      // [WHEN] The user assigns account No on General journal to this employee
+      CreateGeneralJournalLine(GenJournalLine,1,'',Employee."No.",LibraryRandom.RandDecInRange(1,100,2));
+
+      // [THEN] The description on the line should be updated to the employee initials
+      Assert.AreEqual(Employee.FullName,GenJournalLine.Description,'Error Employee Name should be in the description');
+    END;
+
+    [Test]
+    PROCEDURE TestCannotTransferFromVendToEmp@4();
+    VAR
+      Employee@1001 : Record 5200;
+      GenJournalLine@1002 : Record 81;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An employee
+      Employee.FINDFIRST;
+
+      // [WHEN] The user assigns account type to employee , and sets bal account type to vendor
+      CreateGeneralJournalLine(GenJournalLine,1,'',Employee."No.",LibraryRandom.RandDecInRange(1,100,2));
+      ASSERTERROR GenJournalLine.VALIDATE("Account Type",DummyGenJournalLine."Bal. Account Type"::Vendor);
+
+      // [THEN] user should get an error that this isn't allowed
+      Assert.ExpectedError(
+        STRSUBSTNO(TypeMistmatchErr,GenJournalLine.FIELDCAPTION("Account Type"),GenJournalLine.FIELDCAPTION("Bal. Account Type")));
+    END;
+
+    [Test]
+    PROCEDURE TestSettingDescriptionFromAccount@5();
+    VAR
+      Employee@1001 : Record 5200;
+      GenJournalLine@1002 : Record 81;
+      GenJournalBatch@1000 : Record 232;
+    BEGIN
+      Initialize;
+      // [GIVEN] An employee
+      Employee.FINDFIRST;
+
+      // [WHEN] The user assigns account type to G/L account and leaves account No to empty and sets Bal account No to Employee No
+      SelectGenJournalBatch(GenJournalBatch);
+      LibraryERM.CreateGeneralJnlLineWithBalAcc(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::" ",
+        DummyGenJournalLine."Bal. Account Type"::Employee,Employee."No.",GenJournalLine."Account Type"::"G/L Account",'',
+        LibraryRandom.RandDecInDecimalRange(1,100,2));
+
+      // [THEN] The description on the line should be updated to the employee Full name
+      Assert.AreEqual(Employee.FullName,GenJournalLine.Description,'Error Employee Name should be in the description');
+    END;
+
+    [Test]
+    PROCEDURE TestPostingEmpExpenseFromGenJnl@6();
+    VAR
+      Employee@1002 : Record 5200;
+      GLEntry@1004 : Record 17;
+      EmployeeLedgerEntry@1005 : Record 5222;
+      GenJournalLine@1003 : Record 81;
+      ExpenseAccNo@1000 : Code[20];
+      Amount@1006 : Decimal;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An employee and expense balance sheet G/L account
+      ExpenseAccNo := CreateBalanceSheetAccount;
+      Employee.FINDFIRST;
+      Amount := LibraryRandom.RandDecInRange(1,100,2);
+
+      // [WHEN] The user assigns account No on General journal to this employee and balance to the expense account and post
+      CreateGeneralJournalLine(GenJournalLine,1,ExpenseAccNo,Employee."No.",Amount);
+
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      GLEntry.SETRANGE("G/L Account No.",ExpenseAccNo);
+      GLEntry.FINDFIRST;
+      Assert.AreEqual(1,GLEntry.COUNT,'Error Multiple G/L entries were created when posting Gen. Journal Line');
+      Assert.AreEqual(
+        DummyGenJournalLine."Bal. Account Type"::Employee,GLEntry."Bal. Account Type",
+        'Error Bal. Account type is not set to employee');
+      Assert.AreEqual(Employee."No.",GLEntry."Bal. Account No.",'Error Bal. Account No. is not set to employee No.');
+
+      EmployeeLedgerEntry.SETRANGE("Employee No.",Employee."No.");
+      EmployeeLedgerEntry.FINDFIRST;
+      EmployeeLedgerEntry.CALCFIELDS("Amount (LCY)");
+      Assert.AreEqual(
+        1,EmployeeLedgerEntry.COUNT,'Error Multiple employee ledger entries were created when posting Gen. Journal Line');
+      Assert.AreEqual(
+        DummyGenJournalLine."Bal. Account Type"::"G/L Account",EmployeeLedgerEntry."Bal. Account Type",
+        'Error Bal. Account type is not set to G/L Account');
+      Assert.AreEqual(ExpenseAccNo,EmployeeLedgerEntry."Bal. Account No.",'Error Bal. Account No. is not set to G/L Account No.');
+      Assert.AreNotEqual('',EmployeeLedgerEntry."Employee Posting Group",'Error Employee Posting Group is empty');
+      Assert.AreEqual(-Amount,EmployeeLedgerEntry."Amount (LCY)",'Error Amount is not equal to amount set on General Journal');
+    END;
+
+    [Test]
+    PROCEDURE TestPostingEmpExpenseFromGenJnlWithNoBalAcc@7();
+    VAR
+      Employee@1005 : Record 5200;
+      EmployeeGLEntry@1009 : Record 17;
+      ExpenseAccGLEntry@1004 : Record 17;
+      EmployeeLedgerEntry@1003 : Record 5222;
+      GenJournalBatch@1006 : Record 232;
+      GenJournalLine@1002 : Record 81;
+      EmployeePostingGroup@1010 : Record 5221;
+      ExpenseAccNo@1001 : Code[20];
+      FirstAmount@1000 : Decimal;
+      SecondAmount@1007 : Decimal;
+      BalancingAmount@1008 : Decimal;
+    BEGIN
+      Initialize;
+
+      // [GIVEN] An employee and expense balance sheet G/L account
+      ExpenseAccNo := CreateBalanceSheetAccount;
+      Employee.FINDFIRST;
+      FirstAmount := LibraryRandom.RandDecInRange(1,100,2);
+      SecondAmount := LibraryRandom.RandDecInRange(1,100,2);
+      BalancingAmount := -(FirstAmount + SecondAmount);
+
+      // [WHEN] The user assigns account No on General journal to this employee and balance to the expense account and post
+      SelectGenJournalBatch(GenJournalBatch);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"G/L Account",ExpenseAccNo,FirstAmount);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::"G/L Account",ExpenseAccNo,SecondAmount);
+      LibraryERM.CreateGeneralJnlLine(
+        GenJournalLine,GenJournalBatch."Journal Template Name",GenJournalBatch.Name,GenJournalLine."Document Type"::" ",
+        GenJournalLine."Account Type"::Employee,Employee."No.",BalancingAmount);
+
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      ExpenseAccGLEntry.SETRANGE("G/L Account No.",ExpenseAccNo);
+      ExpenseAccGLEntry.FINDSET;
+      Assert.AreEqual(2,ExpenseAccGLEntry.COUNT,'Error Multiple G/L entries were created when posting Gen. Journal Line');
+      Assert.AreEqual(FirstAmount,ExpenseAccGLEntry.Amount,'Error amount incorrect on first Expense Account GL Entry');
+      ExpenseAccGLEntry.NEXT;
+      Assert.AreEqual(SecondAmount,ExpenseAccGLEntry.Amount,'Error amount incorrect on second Expense Account GL Entry');
+
+      EmployeePostingGroup.GET(Employee."Employee Posting Group");
+
+      EmployeeGLEntry.SETRANGE("G/L Account No.",EmployeePostingGroup.GetPayablesAccount);
+      EmployeeGLEntry.FINDFIRST;
+      Assert.AreEqual(1,EmployeeGLEntry.COUNT,'Error Multiple Employee G/L entries were created when posting Gen. Journal Line');
+      Assert.AreEqual(BalancingAmount,EmployeeGLEntry.Amount,'Error amount incorrect on Employee GL Entry');
+
+      EmployeeLedgerEntry.SETRANGE("Employee No.",Employee."No.");
+      EmployeeLedgerEntry.FINDFIRST;
+      EmployeeLedgerEntry.CALCFIELDS("Amount (LCY)");
+      Assert.AreEqual(
+        1,EmployeeLedgerEntry.COUNT,'Error Multiple employee ledger entries were created when posting Gen. Journal Line');
+      Assert.AreNotEqual('',EmployeeLedgerEntry."Employee Posting Group",'Error Employee Posting Group is empty');
+      Assert.AreEqual(BalancingAmount,EmployeeLedgerEntry."Amount (LCY)",'Error Amount is not equal to amount set on General Journal');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

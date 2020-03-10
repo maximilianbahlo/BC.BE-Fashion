@@ -1,0 +1,232 @@
+﻿OBJECT XMLport 5407547 Price Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Preisexport;
+               ENU=Price Export];
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,6,XMLPORT::"Price Export",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    IF NOT "Webshop Item Selection".ISEMPTY THEN BEGIN
+                      "Webshop Item Selection".MODIFYALL("Sales Prices Sent to Webshop",TRUE);
+                    END;
+
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                    DialogMgt_GC.CloseDialog;
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{159C54D1-13A4-4D1A-8D8D-4F437D4E8068}];  ;items               ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{4B26AF90-B042-464C-8CD7-349C8B4E08EC}];1 ;item                ;Element ;Table   ;
+                                                  ReqFilterFields=Field1,Field2;
+                                                  SourceTable=Table5407555;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5)
+                                                                  WHERE(Field2=CONST(27));
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=VAR
+                                                                         Text01_L@1117300000 : TextConst 'DEU=Exportiere Bestände;ENU=Export Inventories';
+                                                                       BEGIN
+                                                                         WebshopEventJournal_GT.Filter := "Webshop Item Selection".GETFILTERS;
+                                                                         DialogMgt_GC.OpenDialog("Webshop Item Selection".COUNT,Text01_L);
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopItemSelectionVariant_LT@50000 : Record 5407555;
+                                                                             WebshopItemSelectionItem_LT@5079200 : Record 5407555;
+                                                                           BEGIN
+                                                                             DialogMgt_GC.UpdateDialog(0);
+
+                                                                             WebshopItemSelectionVariant_LT.RESET;
+                                                                             WebshopItemSelectionVariant_LT.SETRANGE("Webshop Channel Code","Webshop Item Selection"."Webshop Channel Code");
+                                                                             WebshopItemSelectionVariant_LT.SETRANGE("Source Type",DATABASE::"Item Variant");
+                                                                             WebshopItemSelectionVariant_LT.SETRANGE("Source Code 1","Webshop Item Selection"."Source Code 1");
+                                                                             WebshopItemSelectionVariant_LT.SETFILTER("First Released Date",'<>%1',0D);
+                                                                             IF WebshopItemSelectionVariant_LT.ISEMPTY THEN
+                                                                               currXMLport.SKIP;
+
+                                                                             IF CallFromWebservice_G THEN BEGIN
+                                                                               WebshopItemSelectionItem_LT.GET("Webshop Item Selection"."Webshop Channel Code",
+                                                                                                               "Webshop Item Selection"."Source Type",
+                                                                                                               "Webshop Item Selection"."Source Code 1",
+                                                                                                               "Webshop Item Selection"."Source Code 2",
+                                                                                                               "Webshop Item Selection"."Source Code 3");
+                                                                               WebshopItemSelectionItem_LT."Sales Prices Sent to Webshop" := TRUE;
+                                                                               WebshopItemSelectionItem_LT.MODIFY;
+                                                                             END;
+                                                                           END;
+                                                                            }
+
+    { [{ED069451-30EA-4945-954F-B7E78542E77F}];2 ;no                  ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Webshop Item Selection::Source Code 1 }
+
+    { [{03C3161E-E0AC-4F24-B359-B01EBE73DB90}];2 ;itemVariants        ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{10032E89-7803-42C1-A0CE-9177D4D3D8E8}];3 ;itemVariant         ;Element ;Table   ;
+                                                  VariableName=WebshopItemSelectionVariant;
+                                                  SourceTable=Table5407555;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5)
+                                                                  WHERE(Field2=CONST(5401),
+                                                                        Field23=FILTER(<>''));
+                                                  LinkFields=Field1=FIELD(Field1),
+                                                             Field3=FIELD(Field3);
+                                                  LinkTable=Webshop Item Selection;
+                                                  MinOccurs=Zero;
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             HasBranchInventory_L@1117300000 : Boolean;
+                                                                             ColoursAssigned_LT@1140000 : Record 5079216;
+                                                                           BEGIN
+                                                                           END;
+                                                                            }
+
+    { [{9CBE0EB3-1239-4A4A-A016-DE3453F536DE}];4 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=WebshopItemSelectionVariant::Variant Code }
+
+    { [{4BC98795-1020-47E8-9CF2-DF31C0E1854D}];4 ;sizeRun             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=WebshopItemSelectionVariant::Size Run }
+
+    { [{9CA20FBF-29EC-4469-B6DE-CB5B7E05EEB2}];4 ;size                ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=WebshopItemSelectionVariant::Size }
+
+    { [{2B600DA0-6A39-456F-A1D9-C1CB2D612848}];4 ;colour              ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=WebshopItemSelectionVariant::Colour;
+                                                  MaxOccurs=Once }
+
+    { [{0DCBC2C3-0E33-4504-AD78-D8A659FA637D}];4 ;prices              ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{EDA0B365-FA4A-4A17-859A-054A5C514F7A}];5 ;price               ;Element ;Table   ;
+                                                  SourceTable=Table5407558;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4);
+                                                  LinkFields=Field1=FIELD(Field1),
+                                                             Field2=FIELD(Field3),
+                                                             Field3=FIELD(Field4);
+                                                  LinkTable=WebshopItemSelectionVariant;
+                                                  MinOccurs=Zero;
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             GeneralLedgerSetup_LT@1117300000 : Record 98;
+                                                                           BEGIN
+                                                                             IF "Webshop Daily Sales Price".Currency <> '' THEN BEGIN
+                                                                               Currency_G := "Webshop Daily Sales Price".Currency;
+                                                                             END ELSE BEGIN
+                                                                               GeneralLedgerSetup_LT.GET;
+                                                                               Currency_G := GeneralLedgerSetup_LT."LCY Code";
+                                                                             END;
+
+                                                                             UnitPrice_G := FormatAmount("Webshop Daily Sales Price"."Current Unit Price","Webshop Daily Sales Price".Currency);
+                                                                             LabelPrice_G := FormatAmount("Webshop Daily Sales Price"."Current Label Price","Webshop Daily Sales Price".Currency);
+
+                                                                             CustomerPriceGroup_G := "Webshop Daily Sales Price"."Sales Code" ;
+                                                                             PriceIncludesVAT_G:=FORMAT("Webshop Daily Sales Price"."Price Includes VAT"); //BEDAV SF 16.02.16
+                                                                           END;
+                                                                            }
+
+    { [{C5F360B8-83E7-45B3-B0F1-C924E3B4957C}];6 ;currency            ;Element ;Text    ;
+                                                  VariableName=Currency_G;
+                                                  MaxOccurs=Once }
+
+    { [{83F25B33-4F28-4066-AE0B-34DAD7B8D9D9}];6 ;itemPrice           ;Element ;Text    ;
+                                                  VariableName=UnitPrice_G;
+                                                  MaxOccurs=Once }
+
+    { [{BB50D10A-D5D8-4156-9C6D-B19C2E712189}];6 ;itemUVP             ;Element ;Text    ;
+                                                  VariableName=LabelPrice_G }
+
+    { [{C1FF6F79-4773-4500-96EC-2601191598A0}];6 ;customerPriceGroup  ;Element ;Text    ;
+                                                  VariableName=CustomerPriceGroup_G }
+
+    { [{63FD1DDF-7E7D-4D4C-BDC6-8D8018780CD5}];6 ;priceIncludesVAT    ;Element ;Text    ;
+                                                  VariableName=PriceIncludesVAT_G }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079203 : Record 5407551;
+      DialogMgt_GC@5079202 : Codeunit 5232540;
+      WebshopMgt_GC@5079200 : Codeunit 5407541;
+      WebshopChannel_G@5079201 : Code[10];
+      CallFromWebservice_G@5079204 : Boolean;
+
+    PROCEDURE SetWebshopChannel@5079202(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    PROCEDURE FormatAmount@5079201(Amount_P@5079201 : Decimal;CurrencyCode_P@5079200 : Code[10]) : Text[30];
+    VAR
+      Currency_LT@5079204 : Record 4;
+      GeneralLedgerSetup_LT@5079203 : Record 98;
+      Rounding_L@5079202 : Decimal;
+    BEGIN
+      // Preis in Cent formatieren
+      IF CurrencyCode_P <> '' THEN BEGIN
+        Currency_LT.GET(CurrencyCode_P);  // muss existieren
+        Rounding_L := Currency_LT."Amount Rounding Precision";
+      END ELSE BEGIN
+        GeneralLedgerSetup_LT.GET;
+        Rounding_L := GeneralLedgerSetup_LT."Amount Rounding Precision";
+      END;
+
+      EXIT(FORMAT(Amount_P / Rounding_L,0,'<Precision,0:0><Standard Format,1>'));
+    END;
+
+    PROCEDURE GetXMLDate@5079200(Date_P@5079200 : Date) : Text[30];
+    BEGIN
+      // XML-Datum ermitteln um leere Datumstags zu vermeiden
+      IF Date_P <> 0D THEN BEGIN
+        EXIT(FORMAT(Date_P,0,9));
+      END;
+
+      EXIT('0001-01-01');
+    END;
+
+    PROCEDURE SetCalledFromWebservice@5079203(CallFromWebservice_P@5079200 : Boolean);
+    BEGIN
+      //BEDAV SF 27.04.15
+      CallFromWebservice_G := CallFromWebservice_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+      BEDAV SF 16.02.16 price includes vat
+    }
+    END.
+  }
+}
+

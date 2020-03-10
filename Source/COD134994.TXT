@@ -1,0 +1,1499 @@
+﻿OBJECT Codeunit 134994 ERM Account Schedule II
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Account Schedule]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1004 : Codeunit 130000;
+      LibraryDimension@1005 : Codeunit 131001;
+      LibraryERM@1000 : Codeunit 131300;
+      LibraryReportDataset@1001 : Codeunit 131007;
+      LibraryReportValidation@1002 : Codeunit 131002;
+      LibraryRandom@1010 : Codeunit 130440;
+      AccScheduleExportErr@1012 : TextConst 'ENU=Account Schedule has not been exported.';
+      CopySuccessMsg@1014 : TextConst 'ENU=The new account schedule has been created successfully.';
+      DimensionValueErr@1006 : TextConst 'ENU=Dimension Value record does not exist.';
+      LibraryVariableStorage@1003 : Codeunit 131004;
+      LibraryUtility@1008 : Codeunit 131000;
+      LibraryJournals@1007 : Codeunit 131306;
+      DimFilterErr@1009 : TextConst 'ENU=Wrong Dimension filter.';
+      DimFilterStrTok@1011 : TextConst 'ENU=%1 FILTER';
+      DimFilterStringTok@1013 : TextConst 'ENU=Dimension 1 Filter: %1, Dimension 2 Filter: %2, Dimension 3 Filter: %3, Dimension 4 Filter: %4';
+      CopySourceNameMissingErr@1018 : TextConst 'ENU=You must specify a valid name for the source account schedule to copy from.';
+      MultipleSourcesErr@1017 : TextConst 'ENU=You can only copy one account schedule at a time.';
+      SystemGeneratedAccSchedQst@1019 : TextConst 'ENU=This account schedule may be automatically updated by the system, so any changes you make may be lost. Do you want to make a copy?';
+      TargetExistsErr@1015 : TextConst 'ENU=The new account schedule already exists.';
+      TargetNameMissingErr@1016 : TextConst 'ENU=You must specify a name for the new account schedule.';
+      LibraryCostAccounting@1020 : Codeunit 131340;
+      LibraryCashFlow@1021 : Codeunit 131331;
+
+    [Test]
+    [HandlerFunctions(RHAccountSchedule)]
+    PROCEDURE AccountScheduleReport25MaxColumns@27();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+      ColumnLayoutName@1003 : Record 333;
+      ColumnLayout@1007 : Record 334;
+      RowCount@1004 : Integer;
+      MaxColumnCount@1005 : Integer;
+    BEGIN
+      // Test Account Schedule Report with max number of columns.
+      // It compares column layout setup and report result; use this test to verify setup changing.
+      // 1.Setup: Create new Account Schedule with lines and Column Layout with max number of columns.
+      Initialize;
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      RowCount := LibraryRandom.RandInt(100);
+      CreateLines(AccScheduleName,FORMAT(LibraryRandom.RandInt(10)),AccScheduleLine."Totaling Type"::Formula,RowCount);
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+      MaxColumnCount := 5;
+      CreateColumns(ColumnLayoutName,FORMAT(LibraryRandom.RandDec(9999,2),12,0),MaxColumnCount);
+
+      // 2.Exercise: Run the 25th Report.
+      RunAccountScheduleReport(AccScheduleName.Name,ColumnLayoutName.Name);
+
+      // 3.Verify: Verify that names of columns are the same as they are in the Column Layout set.
+      LibraryReportDataset.LoadDataSetFile;
+      ColumnLayout.SETRANGE("Column Layout Name",ColumnLayoutName.Name);
+      ColumnLayout.FINDSET;
+      REPEAT
+        LibraryReportDataset.AssertElementWithValueExists('Header',ColumnLayout."Column Header");
+      UNTIL ColumnLayout.NEXT = 0;
+    END;
+
+    [Test]
+    [HandlerFunctions(RHAccountSchedule)]
+    PROCEDURE AccountScheduleReport25WithoutColumns@89();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+      ColumnLayoutName@1003 : Record 333;
+      RowCount@1004 : Integer;
+    BEGIN
+      // Test Account Schedule Report with 0 columns.
+      // This report could be saved.
+      // 1.Setup: Create new Account Schedule with lines and Column Layout without any columns.
+      Initialize;
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      RowCount := LibraryRandom.RandInt(100);
+      CreateLines(AccScheduleName,FORMAT(LibraryRandom.RandInt(10)),AccScheduleLine."Totaling Type"::Formula,RowCount);
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+
+      // 2.Exercise: Run the 25th Report.
+      RunAccountScheduleReport(AccScheduleName.Name,ColumnLayoutName.Name);
+
+      // 3.Verify: Verify that the report was saved successfully.
+      LibraryReportDataset.LoadDataSetFile;
+      AccScheduleLine.SETRANGE("Schedule Name",AccScheduleName.Name);
+      AccScheduleLine.FINDFIRST;
+      LibraryReportDataset.AssertElementWithValueExists('AccScheduleName_Name',AccScheduleLine."Schedule Name");
+    END;
+
+    [Test]
+    [HandlerFunctions(RHAccountSchedule)]
+    PROCEDURE AccountScheduleReport25VerifyHeader@114();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+      ColumnLayoutName@1003 : Record 333;
+      RowCount@1004 : Integer;
+      ColumnCount@1005 : Integer;
+    BEGIN
+      // Test that report header is correct.
+      // It searches settings of report header in the Excel document (Account Schedule Name and Column Layout Name).
+      // 1.Setup: Create new Account Schedule with lines and Column Layout with columns.
+      Initialize;
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      RowCount := LibraryRandom.RandInt(10);
+      CreateLines(AccScheduleName,FORMAT(LibraryRandom.RandInt(10)),AccScheduleLine."Totaling Type"::Formula,RowCount);
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+      ColumnCount := LibraryRandom.RandInt(4);
+      CreateColumns(ColumnLayoutName,FORMAT(LibraryRandom.RandDec(9999,2),12,0),ColumnCount);
+
+      // 2.Exercise: Run the 25th Report.
+      RunAccountScheduleReport(AccScheduleName.Name,ColumnLayoutName.Name);
+
+      // 3.Verify: Verify report header.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('AccScheduleName_Name',AccScheduleName.Name);
+      LibraryReportDataset.AssertElementWithValueExists('ColumnLayoutName',ColumnLayoutName.Name);
+    END;
+
+    [Test]
+    [HandlerFunctions(AccountScheduleHandler,LookUpDimensionValueListHandler)]
+    PROCEDURE AccountScheduleReportDimensionFilterFromGLSetup@2();
+    VAR
+      AccScheduleName@1000 : Record 84;
+    BEGIN
+      // Setup
+      Initialize;
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+
+      LibraryVariableStorage.Enqueue(AccScheduleName.Name);
+      LibraryVariableStorage.Enqueue(LibraryERM.GetGlobalDimensionCode(1));
+
+      // 2.Exercise: Run the 25th Report.
+      COMMIT;
+      REPORT.RUN(REPORT::"Account Schedule");
+    END;
+
+    [Test]
+    [HandlerFunctions(AccountScheduleHandler,LookUpDimensionValueListHandler)]
+    PROCEDURE AccountScheduleReportDimensionFilterFromAnalysisView@4();
+    VAR
+      AccScheduleName@1002 : Record 84;
+      AnalysisView@1001 : Record 363;
+      Dimension@1000 : Record 348;
+      DimensionValue@1003 : Record 349;
+    BEGIN
+      // Setup
+      Initialize;
+
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      LibraryERM.CreateAnalysisView(AnalysisView);
+      LibraryDimension.CreateDimension(Dimension);
+      LibraryDimension.CreateDimensionValue(DimensionValue,Dimension.Code);
+
+      AnalysisView.VALIDATE("Dimension 1 Code",Dimension.Code);
+      AnalysisView.MODIFY(TRUE);
+      AccScheduleName.VALIDATE("Analysis View Name",AnalysisView.Code);
+      AccScheduleName.MODIFY(TRUE);
+
+      LibraryVariableStorage.Enqueue(AccScheduleName.Name);
+      LibraryVariableStorage.Enqueue(Dimension.Code);
+      // 2.Exercise: Run the 25th Report.
+      COMMIT;
+      REPORT.RUN(REPORT::"Account Schedule");
+    END;
+
+    [Test]
+    [HandlerFunctions(RHAccountSchedule)]
+    PROCEDURE AccountScheduleReportGrouping@3();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      AccScheduleLine@1003 : Record 85;
+      ColumnLayoutName@1001 : Record 333;
+      ColumnLayout@1002 : Record 334;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      LibraryERM.CreateAccScheduleLine(AccScheduleLine,AccScheduleName.Name);
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+      CreateColumnLayoutLine(ColumnLayout,ColumnLayoutName.Name,ColumnLayout."Column Type"::Formula,ColumnLayoutName.Name);
+      CreateColumnLayoutLine(ColumnLayout,ColumnLayoutName.Name,ColumnLayout."Column Type"::Formula,ColumnLayoutName.Name);
+
+      // 2.Exercise: Run the 25th Report.
+      COMMIT;
+      RunAccountScheduleReport(AccScheduleName.Name,ColumnLayoutName.Name);
+
+      // Verify
+      LibraryReportDataset.LoadDataSetFile;
+      ColumnLayout.SETRANGE("Column Layout Name",ColumnLayoutName.Name);
+      IF ColumnLayout.FINDSET THEN
+        REPEAT
+          LibraryReportDataset.AssertElementWithValueExists('Header',ColumnLayout."Column Header");
+        UNTIL ColumnLayout.NEXT = 0;
+    END;
+
+    [Test]
+    [HandlerFunctions(RPHAccountScheduleVerifyData)]
+    PROCEDURE AccountScheduleReportVerifyRequestPage@7();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      ColumnLayoutName@1003 : Record 333;
+    BEGIN
+      // Verify request page has data after setfilter and open page
+      Initialize;
+
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+
+      LibraryVariableStorage.Enqueue(AccScheduleName.Name);
+      LibraryVariableStorage.Enqueue(ColumnLayoutName.Name);
+
+      // Run the 25th Report
+      RunAccountScheduleReport(AccScheduleName.Name,ColumnLayoutName.Name);
+
+      // Verify is done in Request Page Handler RPHAccountScheduleVerifyData
+      // check that request page has correct data
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE AccountScheduleExportToExcel@9();
+    VAR
+      AccScheduleName@1005 : Record 84;
+      AccScheduleLine@1004 : Record 85;
+    BEGIN
+      // Verify account schedule export to Excel can fill Excel Buffer
+      Initialize;
+      AccScheduleName.SETFILTER("Analysis View Name",'<>%1','');
+      AccScheduleName.SETFILTER("Default Column Layout",'<>%1','');
+      IF AccScheduleName.FINDFIRST THEN BEGIN
+        LibraryReportValidation.SetFileName(AccScheduleName.Name);
+
+        // Export to Excel buffer
+        AccScheduleLine.SETRANGE("Schedule Name",AccScheduleName.Name);
+        AccScheduleLine.SETRANGE("Date Filter",CALCDATE('<-CY>',WORKDATE),CALCDATE('<CY>',WORKDATE));
+        // Verify
+        RunExportAccSchedule(AccScheduleLine,AccScheduleName);
+      END;
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE AccountScheduleIndentation@11();
+    VAR
+      AccScheduleName@1001 : Record 84;
+      AccScheduleLine@1000 : Record 85;
+      AccountSchedule@1002 : TestPage 104;
+    BEGIN
+      // [SCENARIO] Account schedule lines can be indented (individually) to provide a nicer layout.
+      Initialize;
+
+      // [GIVEN] An account schedule with one line
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      CreateAccScheduleLine(AccScheduleLine,AccScheduleName.Name,AccScheduleLine."Totaling Type"::"Posting Accounts",'');
+      Assert.AreEqual(0,AccScheduleLine.Indentation,'');
+
+      // [WHEN] User clicks Indent / Outdent,
+      // [THEN] Indentation value on the line increases/decreases by 1 and cannot become negative
+      AccountSchedule.OPENEDIT;
+      AccountSchedule.CurrentSchedName.SETVALUE(AccScheduleName.Name);
+      AccountSchedule.FIRST;
+
+      AccountSchedule.Indent.INVOKE;
+      AccScheduleLine.FIND;
+      Assert.AreEqual(1,AccScheduleLine.Indentation,'');
+
+      AccountSchedule.Outdent.INVOKE;
+      AccScheduleLine.FIND;
+      Assert.AreEqual(0,AccScheduleLine.Indentation,'');
+
+      AccountSchedule.Outdent.INVOKE;
+      AccScheduleLine.FIND;
+      Assert.AreEqual(0,AccScheduleLine.Indentation,'');
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE AccountScheduleNoIndentationAnyValue@34();
+    VAR
+      ColumnLayout@1000 : Record 334;
+    BEGIN
+      ColumnLayout.INIT;
+      VerifyAccSchedColumnIndentationCalc(0,ColumnLayout."Show Indented Lines"::All,FALSE);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE AccountScheduleNoIndentationUnindentedOnly@41();
+    VAR
+      ColumnLayout@1000 : Record 334;
+    BEGIN
+      ColumnLayout.INIT;
+      VerifyAccSchedColumnIndentationCalc(0,ColumnLayout."Show Indented Lines"::"Non-Indented Only",FALSE);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE AccountScheduleNoIndentationIndentedOnly@42();
+    VAR
+      ColumnLayout@1000 : Record 334;
+    BEGIN
+      ColumnLayout.INIT;
+      VerifyAccSchedColumnIndentationCalc(0,ColumnLayout."Show Indented Lines"::"Indented Only",TRUE);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE AccountScheduleIndentationAnyValue@46();
+    VAR
+      ColumnLayout@1000 : Record 334;
+    BEGIN
+      ColumnLayout.INIT;
+      VerifyAccSchedColumnIndentationCalc(1,ColumnLayout."Show Indented Lines"::All,FALSE);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE AccountScheduleIndentationUnindentedOnly@45();
+    VAR
+      ColumnLayout@1000 : Record 334;
+    BEGIN
+      ColumnLayout.INIT;
+      VerifyAccSchedColumnIndentationCalc(1,ColumnLayout."Show Indented Lines"::"Non-Indented Only",TRUE);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE AccountScheduleIndentationIndentedOnly@44();
+    VAR
+      ColumnLayout@1000 : Record 334;
+    BEGIN
+      ColumnLayout.INIT;
+      VerifyAccSchedColumnIndentationCalc(1,ColumnLayout."Show Indented Lines"::"Indented Only",FALSE);
+    END;
+
+    [Test]
+    PROCEDURE LineOptionShowYes@10();
+    VAR
+      AccScheduleLine@1000 : Record 85;
+      AccScheduleName@1001 : Code[10];
+      ColumnLayoutName@1004 : Code[10];
+      LineDescription@1006 : ARRAY [4] OF Text;
+    BEGIN
+      // [FEATURE] [Report]
+      // [SCENARIO 382369] Report 25 "Account Schedule" prints all lines when line option "Show" = "Yes"
+      Initialize;
+
+      // [GIVEN] G/L Account "GLNull" with zero Net Change value
+      // [GIVEN] G/L Account "GLPos" with positive NetChange value
+      // [GIVEN] G/L Account "GLNeg" with negative NetChange value
+      // [GIVEN] Account schedule with four lines:
+      // [GIVEN] Line1: "Description" = "1", "Totaling Type" = "Total Accounts", "Totaling" = "", "Show" = "Yes",
+      // [GIVEN] Line2: "Description" = "2", "Totaling Type" = "Total Accounts", "Totaling" = "GLNull", "Show" = "Yes"
+      // [GIVEN] Line3: "Description" = "3", "Totaling Type" = "Total Accounts", "Totaling" = "GLPos", "Show" = "Yes"
+      // [GIVEN] Line4: "Description" = "4", "Totaling Type" = "Total Accounts", "Totaling" = "GLNeg", "Show" = "Yes"
+      // [GIVEN] Column layout with one line with "Column Type" = "Net Change"
+      CreateAccScheduleWithFourLines(AccScheduleName,ColumnLayoutName,LineDescription,AccScheduleLine.Show::Yes);
+
+      // [WHEN] Print Account Schedule (Report 25)
+      RunAccountScheduleReportSaveAsExcel(AccScheduleName,ColumnLayoutName);
+
+      // [THEN] There are four lines (all) have been printed
+      LibraryReportValidation.VerifyCellValue(20,1,LineDescription[1]);
+      LibraryReportValidation.VerifyCellValue(22,1,LineDescription[2]);
+      LibraryReportValidation.VerifyCellValue(24,1,LineDescription[3]);
+      LibraryReportValidation.VerifyCellValue(26,1,LineDescription[4]);
+    END;
+
+    [Test]
+    PROCEDURE LineOptionShowNo@19();
+    VAR
+      AccScheduleLine@1003 : Record 85;
+      AccScheduleName@1002 : Code[10];
+      ColumnLayoutName@1001 : Code[10];
+      LineDescription@1000 : ARRAY [4] OF Text;
+    BEGIN
+      // [FEATURE] [Report]
+      // [SCENARIO 382369] Report 25 "Account Schedule" doesn't print lines when line option "Show" = "No"
+      Initialize;
+
+      // [GIVEN] G/L Account "GLNull" with zero Net Change value
+      // [GIVEN] G/L Account "GLPos" with positive NetChange value
+      // [GIVEN] G/L Account "GLNeg" with negative NetChange value
+      // [GIVEN] Account schedule with four lines:
+      // [GIVEN] Line1: "Description" = "1", "Totaling Type" = "Total Accounts", "Totaling" = "", "Show" = "No",
+      // [GIVEN] Line2: "Description" = "2", "Totaling Type" = "Total Accounts", "Totaling" = "GLNull", "Show" = "No"
+      // [GIVEN] Line3: "Description" = "3", "Totaling Type" = "Total Accounts", "Totaling" = "GLPos", "Show" = "No"
+      // [GIVEN] Line4: "Description" = "4", "Totaling Type" = "Total Accounts", "Totaling" = "GLNeg", "Show" = "No"
+      // [GIVEN] Column layout with one line with "Column Type" = "Net Change"
+      CreateAccScheduleWithFourLines(AccScheduleName,ColumnLayoutName,LineDescription,AccScheduleLine.Show::No);
+
+      // [WHEN] Print Account Schedule (Report 25)
+      RunAccountScheduleReportSaveAsExcel(AccScheduleName,ColumnLayoutName);
+
+      // [THEN] There are no lines have been printed
+      LibraryReportValidation.VerifyEmptyCellByRef('A',20,1);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',22,1);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',24,1);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',26,1);
+    END;
+
+    [Test]
+    PROCEDURE LineOptionShowIfAnyColumnNotZero@26();
+    VAR
+      AccScheduleLine@1003 : Record 85;
+      AccScheduleName@1002 : Code[10];
+      ColumnLayoutName@1001 : Code[10];
+      LineDescription@1000 : ARRAY [4] OF Text;
+    BEGIN
+      // [FEATURE] [Report]
+      // [SCENARIO 382369] Report 25 "Account Schedule" prints only lines with non-zero amount when line option "Show" = "If Any Column Not Zero"
+      Initialize;
+
+      // [GIVEN] G/L Account "GLNull" with zero Net Change value
+      // [GIVEN] G/L Account "GLPos" with positive NetChange value
+      // [GIVEN] G/L Account "GLNeg" with negative NetChange value
+      // [GIVEN] Account schedule with four lines:
+      // [GIVEN] Line1: "Description" = "1", "Totaling Type" = "Total Accounts", "Totaling" = "", "Show" = "If Any Column Not Zero",
+      // [GIVEN] Line2: "Description" = "2", "Totaling Type" = "Total Accounts", "Totaling" = "GLNull", "Show" = "If Any Column Not Zero"
+      // [GIVEN] Line3: "Description" = "3", "Totaling Type" = "Total Accounts", "Totaling" = "GLPos", "Show" = "If Any Column Not Zero"
+      // [GIVEN] Line4: "Description" = "4", "Totaling Type" = "Total Accounts", "Totaling" = "GLNeg", "Show" = "If Any Column Not Zero"
+      // [GIVEN] Column layout with one line with "Column Type" = "Net Change"
+      CreateAccScheduleWithFourLines(AccScheduleName,ColumnLayoutName,LineDescription,AccScheduleLine.Show::"If Any Column Not Zero");
+
+      // [WHEN] Print Account Schedule (Report 25)
+      RunAccountScheduleReportSaveAsExcel(AccScheduleName,ColumnLayoutName);
+
+      // [THEN] There are only two lines (3rd, 4th) have been printed
+      LibraryReportValidation.VerifyCellValue(20,1,LineDescription[3]);
+      LibraryReportValidation.VerifyCellValue(22,1,LineDescription[4]);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',24,1);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',26,1);
+    END;
+
+    [Test]
+    PROCEDURE LineOptionShowWhenNegativeBalance@17();
+    VAR
+      AccScheduleLine@1003 : Record 85;
+      AccScheduleName@1002 : Code[10];
+      ColumnLayoutName@1001 : Code[10];
+      LineDescription@1000 : ARRAY [4] OF Text;
+    BEGIN
+      // [FEATURE] [Report]
+      // [SCENARIO 382369] Report 25 "Account Schedule" prints only lines with negative amount when line option "Show" = "When Negative Balance"
+      Initialize;
+
+      // [GIVEN] G/L Account "GLNull" with zero Net Change value
+      // [GIVEN] G/L Account "GLPos" with positive NetChange value
+      // [GIVEN] G/L Account "GLNeg" with negative NetChange value
+      // [GIVEN] Account schedule with four lines:
+      // [GIVEN] Line1: "Description" = "1", "Totaling Type" = "Total Accounts", "Totaling" = "", "Show" = "When Negative Balance",
+      // [GIVEN] Line2: "Description" = "2", "Totaling Type" = "Total Accounts", "Totaling" = "GLNull", "Show" = "When Negative Balance"
+      // [GIVEN] Line3: "Description" = "3", "Totaling Type" = "Total Accounts", "Totaling" = "GLPos", "Show" = "When Negative Balance"
+      // [GIVEN] Line4: "Description" = "4", "Totaling Type" = "Total Accounts", "Totaling" = "GLNeg", "Show" = "When Negative Balance"
+      // [GIVEN] Column layout with one line with "Column Type" = "Net Change"
+      CreateAccScheduleWithFourLines(AccScheduleName,ColumnLayoutName,LineDescription,AccScheduleLine.Show::"When Negative Balance");
+
+      // [WHEN] Print Account Schedule (Report 25)
+      RunAccountScheduleReportSaveAsExcel(AccScheduleName,ColumnLayoutName);
+
+      // [THEN] There is only one line (4th) has been printed
+      LibraryReportValidation.VerifyCellValue(20,1,LineDescription[4]);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',22,1);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',24,1);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',26,1);
+    END;
+
+    [Test]
+    PROCEDURE LineOptionShowWhenPositiveBalance@28();
+    VAR
+      AccScheduleLine@1003 : Record 85;
+      AccScheduleName@1002 : Code[10];
+      ColumnLayoutName@1001 : Code[10];
+      LineDescription@1000 : ARRAY [4] OF Text;
+    BEGIN
+      // [FEATURE] [Report]
+      // [SCENARIO 382369] Report 25 "Account Schedule" prints only lines with positive amount when line option "Show" = "When Positive Balance"
+      Initialize;
+
+      // [GIVEN] G/L Account "GLNull" with zero Net Change value
+      // [GIVEN] G/L Account "GLPos" with positive NetChange value
+      // [GIVEN] G/L Account "GLNeg" with negative NetChange value
+      // [GIVEN] Account schedule with four lines:
+      // [GIVEN] Line1: "Description" = "1", "Totaling Type" = "Total Accounts", "Totaling" = "", "Show" = "When Positive Balance",
+      // [GIVEN] Line2: "Description" = "2", "Totaling Type" = "Total Accounts", "Totaling" = "GLNull", "Show" = "When Positive Balance"
+      // [GIVEN] Line3: "Description" = "3", "Totaling Type" = "Total Accounts", "Totaling" = "GLPos", "Show" = "When Positive Balance"
+      // [GIVEN] Line4: "Description" = "4", "Totaling Type" = "Total Accounts", "Totaling" = "GLNeg", "Show" = "When Positive Balance"
+      // [GIVEN] Column layout with one line with "Column Type" = "Net Change"
+      CreateAccScheduleWithFourLines(AccScheduleName,ColumnLayoutName,LineDescription,AccScheduleLine.Show::"When Positive Balance");
+
+      // [WHEN] Print Account Schedule (Report 25)
+      RunAccountScheduleReportSaveAsExcel(AccScheduleName,ColumnLayoutName);
+
+      // [THEN] There is only one line (3rd) has been printed
+      LibraryReportValidation.VerifyCellValue(20,1,LineDescription[3]);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',22,1);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',24,1);
+      LibraryReportValidation.VerifyEmptyCellByRef('A',26,1);
+    END;
+
+    LOCAL PROCEDURE VerifyAccSchedColumnIndentationCalc@25(Indentation@1000 : Integer;ShowIndentation@1001 : Option;ExpectZero@1008 : Boolean);
+    VAR
+      AccScheduleLine@1002 : Record 85;
+      AccScheduleName@1003 : Record 84;
+      ColumnLayoutName@1004 : Record 333;
+      ColumnLayout@1005 : Record 334;
+      AccSchedManagement@1006 : Codeunit 8;
+      Result@1007 : Decimal;
+      ExpectedResult@1009 : Decimal;
+    BEGIN
+      Initialize;
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+      CreateAccScheduleLine(AccScheduleLine,AccScheduleName.Name,AccScheduleLine."Totaling Type"::"Posting Accounts",'');
+      ExpectedResult := 1000;
+      AccScheduleLine."Totaling Type" := AccScheduleLine."Totaling Type"::Formula;
+      AccScheduleLine.SETRANGE("Date Filter",WORKDATE);
+      AccScheduleLine.Totaling := FORMAT(ExpectedResult);
+      AccScheduleLine.Indentation := Indentation;
+      AccScheduleLine.MODIFY;
+      LibraryERM.CreateColumnLayout(ColumnLayout,ColumnLayoutName.Name);
+      ColumnLayout."Show Indented Lines" := ShowIndentation;
+      ColumnLayout.MODIFY;
+      Result := AccSchedManagement.CalcCell(AccScheduleLine,ColumnLayout,FALSE);
+      IF ExpectZero THEN
+        ExpectedResult := 0;
+      Assert.AreEqual(ExpectedResult,Result,'')
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ExportAccScheduleToExcelWithDimFilter@23();
+    VAR
+      DimensionValue@1000 : ARRAY [4] OF Record 349;
+      AccScheduleName@1001 : Record 84;
+    BEGIN
+      // [FEATURE] [Excel]
+      // [SCENARIO 208312] Account Schedule must be exported to excel values with filters of dimensions
+      Initialize;
+
+      // [GIVEN] 4 Dimensions with Dimension Values:
+      // [GIVEN] First - "DIM1" with "DIMVALUE1"
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[1]);
+
+      // [GIVEN] First - "DIM2" with "DIMVALUE2"
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[2]);
+
+      // [GIVEN] First - "DIM3" with "DIMVALUE3"
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[3]);
+
+      // [GIVEN] First - "DIM4" with "DIMVALUE4"
+      LibraryDimension.CreateDimWithDimValue(DimensionValue[4]);
+
+      // [GIVEN] Account Schedule with Analysis View with dimensions: "DIM1", "DIM2", "DIM3" and "DIM4"
+      CreateAccScheduleNameWithViewAndDimensions(AccScheduleName,DimensionValue);
+      LibraryReportValidation.SetFileName(AccScheduleName.Name);
+
+      // [WHEN] Run export Account Schedule to Excel - Report 29 (Export Acc. Sched. to Excel)
+      RunExportAccScheduleToExcel(AccScheduleName,DimensionValue);
+
+      // [THEN] Excel file contains values of dimensions filters
+      VerifyDimensionsAndValueInExcel(DimensionValue);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ExportAccScheduleToExcelWithAnalysisViewWithoutDim@13();
+    VAR
+      DimensionValue@1001 : ARRAY [4] OF Record 349;
+      AccScheduleName@1000 : Record 84;
+    BEGIN
+      // [FEATURE] [Excel]
+      // [SCENARIO 208852] Account Schedule must be exported to excel if Dimensions of Analysis View are not specified and Dimensions filtes are blank
+      Initialize;
+
+      // [GIVEN] Account Schedule with Analysis View without dimensions
+      CreateAccScheduleNameWithViewAndDimensions(AccScheduleName,DimensionValue);
+      LibraryReportValidation.SetFileName(AccScheduleName.Name);
+
+      // [WHEN] Run export Account Schedule to Excel - Report 29 (Export Acc. Sched. to Excel)
+      RunExportAccScheduleToExcel(AccScheduleName,DimensionValue);
+
+      // [THEN] Excel file exported
+      Assert.IsTrue(FILE.EXISTS(LibraryReportValidation.GetFileName),AccScheduleExportErr);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ExportAccScheduleToExcelWithDimFilterWithoutAnalysisView@18();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      DimFilterValue@1003 : ARRAY [4] OF Code[20];
+    BEGIN
+      // [FEATURE] [Excel]
+      // [SCENARIO 211157] Account Schedule must be exported to excel values with filters of dimensions if "Analisys View Name" is blank
+      Initialize;
+
+      // [GIVEN] Account Schedule with "Analysis View Name" = ''
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      AccScheduleName."Analysis View Name" := '';
+      AccScheduleName.MODIFY;
+
+      // [GIVEN] 4 Dimensions Code with Dimensions Value
+      DimFilterValue[1] := LibraryUtility.GenerateGUID;
+      DimFilterValue[2] := LibraryUtility.GenerateGUID;
+      DimFilterValue[3] := LibraryUtility.GenerateGUID;
+      DimFilterValue[4] := LibraryUtility.GenerateGUID;
+      LibraryReportValidation.SetFileName(AccScheduleName.Name);
+
+      // [WHEN] Run export Account Schedule to Excel - Report 29 (Export Acc. Sched. to Excel) with Dimensions Filter
+      RunExportAccScheduleWithDimFilter(AccScheduleName,DimFilterValue);
+
+      // [THEN] Excel file contans values of dimensions filter
+      LibraryReportValidation.OpenExcelFile;
+      LibraryReportValidation.VerifyCellValue(13,1,
+        STRSUBSTNO(DimFilterStringTok,DimFilterValue[1],DimFilterValue[2],DimFilterValue[3],DimFilterValue[4]));
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ExportAccScheduleToExcelWithoutAnalysisViewWithoutGlobalDimensions@24();
+    VAR
+      AccScheduleName@1001 : Record 84;
+      DimensionValue@1000 : ARRAY [4] OF Record 349;
+      GeneralLedgerSetup@1002 : Record 98;
+    BEGIN
+      // [FEATURE] [Excel]
+      // [SCENARIO 217970] Account Schedule must be exported to excel values without filters of dimensions if "Analisys View Name" is blank and Global Dimensions are blank
+      Initialize;
+
+      // [GIVEN] Global Dimensions 1 and 2 are blank
+      GeneralLedgerSetup.GET;
+      GeneralLedgerSetup.VALIDATE("Global Dimension 1 Code",'');
+      GeneralLedgerSetup.VALIDATE("Global Dimension 2 Code",'');
+      GeneralLedgerSetup.MODIFY;
+
+      // [GIVEN] Account Schedule with "Analysis View Name" = ''
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      AccScheduleName."Analysis View Name" := '';
+      AccScheduleName.MODIFY;
+      LibraryReportValidation.SetFileName(AccScheduleName.Name);
+
+      // [WHEN] Run export Account Schedule to Excel - Report 29 (Export Acc. Sched. to Excel)
+      RunExportAccScheduleToExcel(AccScheduleName,DimensionValue);
+
+      // [THEN] Excel file exported without error
+      Assert.IsTrue(FILE.EXISTS(LibraryReportValidation.GetFileName),AccScheduleExportErr);
+    END;
+
+    [Test]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE ExportAccScheduleToExcelWithAdditionalFilters@66();
+    VAR
+      AccScheduleName@1001 : Record 84;
+      AnalysisView@1004 : Record 363;
+      AccScheduleLine@1006 : Record 85;
+      CostCenter@1000 : Record 1112;
+      CostObject@1002 : Record 1113;
+      CashFlowForecast@1003 : Record 840;
+    BEGIN
+      // [FEATURE] [Excel]
+      // [SCENARIO 311088] Account Schedule must be exported to excel values with addtional filters
+      Initialize;
+
+      // [GIVEN] Cost Center "Center"
+      LibraryCostAccounting.CreateCostCenter(CostCenter);
+      // [GIVEN] Cost Object "Object"
+      LibraryCostAccounting.CreateCostObject(CostObject);
+      // [GIVEN] Cashflow Forecast "CashFlow"
+      LibraryCashFlow.CreateCashFlowCard(CashFlowForecast);
+
+      // [GIVEN] Account Schedule Line has filters for "Center", "Object" and "CashFlow"
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      LibraryERM.CreateAnalysisView(AnalysisView);
+      AccScheduleName.VALIDATE("Analysis View Name",AnalysisView.Code);
+      AccScheduleName.MODIFY(TRUE);
+      LibraryERM.CreateAccScheduleLine(AccScheduleLine,AccScheduleName.Name);
+      AccScheduleLine.SETFILTER("Schedule Name",AccScheduleName.Name);
+      AccScheduleLine.SETFILTER("Cost Center Filter",CostCenter.Code);
+      AccScheduleLine.SETFILTER("Cost Object Filter",CostObject.Code);
+      AccScheduleLine.SETFILTER("Cash Flow Forecast Filter",CashFlowForecast."No.");
+
+      // [WHEN] Run export Account Schedule to Excel - Report 29 (Export Acc. Sched. to Excel)
+      LibraryReportValidation.SetFileName(AccScheduleName.Name);
+      RunExportAccSchedule(AccScheduleLine,AccScheduleName);
+
+      // [THEN] Excel file contains filers for "Center", "Object" and "CashFlow"
+      LibraryReportValidation.OpenExcelFile;
+      LibraryReportValidation.VerifyCellValue(2,1,AccScheduleLine.FIELDCAPTION("Cost Center Filter"));
+      LibraryReportValidation.VerifyCellValue(2,2,CostCenter.Code);
+      LibraryReportValidation.VerifyCellValue(3,1,AccScheduleLine.FIELDCAPTION("Cost Object Filter"));
+      LibraryReportValidation.VerifyCellValue(3,2,CostObject.Code);
+      LibraryReportValidation.VerifyCellValue(4,1,AccScheduleLine.FIELDCAPTION("Cash Flow Forecast Filter"));
+      LibraryReportValidation.VerifyCellValue(4,2,CashFlowForecast."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(CopyAccountScheduleWithNewNameRequestPageHandler,CopyAccountScheduleSuccessMessageHandler)]
+    PROCEDURE StanCanCopyExistingAccountScheduleWithNewName@30();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+      NewAccountScheduleName@1002 : Code[10];
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      CreateAccScheduleLineWithGLAcc(AccScheduleLine,AccScheduleName.Name,LibraryERM.CreateGLAccountNo,AccScheduleLine.Show::Yes);
+      NewAccountScheduleName := LibraryUtility.GenerateGUID;
+
+      // Exercise
+      COMMIT;
+      LibraryVariableStorage.Enqueue(NewAccountScheduleName);
+      CopyAccountSchedule(AccScheduleName.Name);
+
+      // Verify
+      AssertAccountScheduleCopyEqualsAccountSchedule(NewAccountScheduleName,AccScheduleName.Name);
+      AssertAccountScheduleLineCopyEqualsAccountScheduleLine(NewAccountScheduleName,AccScheduleName.Name);
+
+      // Teardown
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(CopyAccountScheduleMissingNewNameRequestPageHandler)]
+    PROCEDURE StanCannotCopyExistingAccountScheduleWithoutSpecifyingNewName@33();
+    VAR
+      AccScheduleName@1002 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      CreateAccScheduleLineWithGLAcc(AccScheduleLine,AccScheduleName.Name,LibraryERM.CreateGLAccountNo,AccScheduleLine.Show::Yes);
+
+      // Exercise
+      COMMIT;
+      ASSERTERROR CopyAccountSchedule(AccScheduleName.Name);
+
+      // Verify
+      Assert.ExpectedError(TargetNameMissingErr);
+    END;
+
+    [Test]
+    [HandlerFunctions(CopyAccountScheduleWithNewNameRequestPageHandler)]
+    PROCEDURE StanCannotCopyExistingAccountScheduleWithExistingName@32();
+    VAR
+      AccScheduleName@1002 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      CreateAccScheduleLineWithGLAcc(AccScheduleLine,AccScheduleName.Name,LibraryERM.CreateGLAccountNo,AccScheduleLine.Show::Yes);
+
+      // Exercise
+      COMMIT;
+      LibraryVariableStorage.Enqueue(AccScheduleName.Name);
+      ASSERTERROR CopyAccountSchedule(AccScheduleName.Name);
+
+      // Verify
+      Assert.ExpectedError(TargetExistsErr);
+
+      // Teardown
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(CopyAccountScheduleWithNewNameRequestPageHandler)]
+    PROCEDURE StanCannotCopyAccountScheduleWithoutSpecifyingSource@35();
+    VAR
+      MissingAccountScheduleName@1001 : Code[10];
+      NewAccountScheduleName@1000 : Code[10];
+    BEGIN
+      Initialize;
+
+      // Setup
+      MissingAccountScheduleName := LibraryUtility.GenerateGUID;
+      NewAccountScheduleName := LibraryUtility.GenerateGUID;
+
+      // Exercise
+      COMMIT;
+      LibraryVariableStorage.Enqueue(NewAccountScheduleName);
+      ASSERTERROR CopyAccountSchedule(MissingAccountScheduleName);
+
+      // Verify
+      Assert.ExpectedError(CopySourceNameMissingErr);
+
+      // Teardown
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(CopyAccountScheduleWithNewNameRequestPageHandler)]
+    PROCEDURE StanCannotCopyMultipleExistingAccountSchedulesIntoOne@64();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      AccScheduleName2@1003 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+      AccScheduleLine2@1004 : Record 85;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      CreateAccScheduleLineWithGLAcc(AccScheduleLine,AccScheduleName.Name,LibraryERM.CreateGLAccountNo,AccScheduleLine.Show::Yes);
+
+      LibraryERM.CreateAccScheduleName(AccScheduleName2);
+      CreateAccScheduleLineWithGLAcc(AccScheduleLine2,AccScheduleName2.Name,LibraryERM.CreateGLAccountNo,AccScheduleLine2.Show::Yes);
+
+      // Exercise
+      COMMIT;
+      ASSERTERROR CopyMultipleAccountSchedule(AccScheduleName.Name,AccScheduleName2.Name);
+
+      // Verify
+      Assert.ExpectedError(MultipleSourcesErr);
+
+      // Teardown
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(EditSystemAccountScheduleConfirmHandlerNo,OpenOriginalAccountSchedulePageHandler)]
+    PROCEDURE StanSkipsCreatingCopyOfSystemAccountSchedule@55();
+    VAR
+      AccScheduleName@1003 : Record 84;
+      GeneralLedgerSetup@1001 : Record 98;
+      AccountScheduleNames@1000 : TestPage 103;
+      OriginalCount@1004 : Integer;
+    BEGIN
+      Initialize;
+
+      // Setup
+      OriginalCount := AccScheduleName.COUNT;
+      GeneralLedgerSetup.GET;
+
+      // Excecise
+      COMMIT;
+      LibraryVariableStorage.Enqueue(GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
+
+      AccountScheduleNames.OPENEDIT;
+      AccountScheduleNames.FILTER.SETFILTER(Name,GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
+      AccountScheduleNames.EditAccountSchedule.INVOKE;
+
+      // Verify
+      Assert.RecordCount(AccScheduleName,OriginalCount);
+    END;
+
+    [Test]
+    [HandlerFunctions(MakeCopyOfSystemAccountScheduleConfirmHandlerYes,CopyAccountScheduleWithNewNameRequestPageHandler,CopyAccountScheduleSuccessMessageHandler,MakeCopyAccountSchedulePageHandler)]
+    PROCEDURE StanConfirmsCreatingCopyOfSystemAccountSchedule@36();
+    VAR
+      GeneralLedgerSetup@1001 : Record 98;
+      AccountScheduleNames@1000 : TestPage 103;
+      NewAccountScheduleName@1003 : Code[10];
+    BEGIN
+      Initialize;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      NewAccountScheduleName := LibraryUtility.GenerateGUID;
+
+      // Excecise
+      COMMIT;
+
+      LibraryVariableStorage.Enqueue(NewAccountScheduleName); // Once for the Copy Account Schedule request page handler
+      LibraryVariableStorage.Enqueue(NewAccountScheduleName); // Another for the Account Schedule page handler
+
+      AccountScheduleNames.OPENEDIT;
+      AccountScheduleNames.FILTER.SETFILTER(Name,GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
+      AccountScheduleNames.EditAccountSchedule.INVOKE;
+
+      // Verify
+      AssertAccountScheduleCopyEqualsAccountSchedule(
+        NewAccountScheduleName,GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
+      AssertAccountScheduleLineCopyEqualsAccountScheduleLine(
+        NewAccountScheduleName,GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
+
+      // Teardown
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(MakeCopyOfSystemAccountScheduleConfirmHandlerYes,CopyAccountScheduleWithNewNameRequestPageHandler,CopyAccountScheduleSuccessMessageHandler,ShowNothingAccountSchedulePageHandler)]
+    PROCEDURE StanEditsCreatedCopyOfSystemAccountScheduleWithoutImpactOnSystemAccountSchedule@37();
+    VAR
+      GeneralLedgerSetup@1001 : Record 98;
+      AccountScheduleNames@1000 : TestPage 103;
+      NewAccountScheduleName@1003 : Code[10];
+    BEGIN
+      Initialize;
+
+      // Setup
+      GeneralLedgerSetup.GET;
+      NewAccountScheduleName := LibraryUtility.GenerateGUID;
+
+      // Excecise
+      COMMIT;
+
+      LibraryVariableStorage.Enqueue(NewAccountScheduleName); // Once for the Copy Account Schedule request page handler
+      LibraryVariableStorage.Enqueue(NewAccountScheduleName); // Another for the Account Schedule page handler
+
+      AccountScheduleNames.OPENEDIT;
+      AccountScheduleNames.FILTER.SETFILTER(Name,GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
+      AccountScheduleNames.EditAccountSchedule.INVOKE;
+
+      // Verify
+      AssertAccountScheduleCopyEqualsAccountSchedule(
+        NewAccountScheduleName,GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
+      AssertAccountScheduleLineCopyEqualsAccountScheduleLineExceptShow(
+        NewAccountScheduleName,GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
+
+      // Teardown
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(RHAccountSchedule)]
+    PROCEDURE TotalingDimensionValuesCanBeUsedAsFiltersInAccountScheduleWithAnalysisViewReport@61();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+      AnalysisView@1009 : Record 363;
+      ColumnLayoutName@1007 : Record 333;
+      ColumnLayout@1008 : Record 334;
+      DimensionValue@1003 : ARRAY [4] OF Record 349;
+      TotalingDimensionValue@1005 : ARRAY [4] OF Record 349;
+      GenJournalLine@1002 : Record 81;
+      DimSetID@1006 : Integer;
+      i@1004 : Integer;
+    BEGIN
+      // [FEATURE] [Dimension] [Analysis View]
+      // [SCENARIO 297118] Totaling dimension values of dimensions set up in Analysis View can be used as filters in Account Schedule report.
+      Initialize;
+
+      // [GIVEN] Four custom dimensions.
+      // [GIVEN] Each dimension has a standard value and a totaling value.
+      FOR i := 1 TO ARRAYLEN(DimensionValue) DO BEGIN
+        LibraryDimension.CreateDimWithDimValue(DimensionValue[i]);
+        DimSetID := LibraryDimension.CreateDimSet(DimSetID,DimensionValue[i]."Dimension Code",DimensionValue[i].Code);
+
+        LibraryDimension.CreateDimensionValue(TotalingDimensionValue[i],DimensionValue[i]."Dimension Code");
+        TotalingDimensionValue[i].VALIDATE("Dimension Value Type",TotalingDimensionValue[i]."Dimension Value Type"::"End-Total");
+        TotalingDimensionValue[i].VALIDATE(Totaling,DimensionValue[i].Code);
+        TotalingDimensionValue[i].MODIFY(TRUE);
+      END;
+
+      // [GIVEN] Create gen. journal line with dimension set ID that includes all four dimensions.
+      // [GIVEN] Post the gen. journal for "X" LCY to g/l account "A".
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::"G/L Account",
+        LibraryERM.CreateGLAccountNo,LibraryRandom.RandDec(10,2));
+      GenJournalLine.VALIDATE("Dimension Set ID",DimSetID);
+      GenJournalLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // [GIVEN] Account schedule WITH an analysis view.
+      // [GIVEN] Set up g/l account no. "A" on the account schedule line.
+      CreateAccScheduleNameWithViewAndDimensions(AccScheduleName,DimensionValue);
+      CreateAccScheduleLineWithGLAcc(AccScheduleLine,AccScheduleName.Name,GenJournalLine."Account No.",AccScheduleLine.Show::Yes);
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+      CreateColumnLayoutLine(ColumnLayout,ColumnLayoutName.Name,ColumnLayout."Column Type"::"Net Change",'');
+
+      // [GIVEN] Update the analysis view.
+      AnalysisView.GET(AccScheduleName."Analysis View Name");
+      LibraryERM.UpdateAnalysisView(AnalysisView);
+
+      // [WHEN] Run Account Schedule report, use the totaling dimension values as filters.
+      RunAccountScheduleReportWithDims(AccScheduleName.Name,ColumnLayoutName.Name,TotalingDimensionValue);
+
+      // [THEN] The report shows the account schedule line with amount = "X".
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('Acc__Schedule_Line_Description',AccScheduleLine.Description);
+      LibraryReportDataset.AssertElementWithValueExists('ColumnValuesAsText',FORMAT(GenJournalLine.Amount));
+    END;
+
+    [Test]
+    [HandlerFunctions(RHAccountSchedule)]
+    PROCEDURE TotalingDimensionValuesCanBeUsedAsFiltersInAccountScheduleWithoutAnalysisViewReport@71();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+      ColumnLayoutName@1007 : Record 333;
+      ColumnLayout@1008 : Record 334;
+      DimensionValue@1003 : ARRAY [4] OF Record 349;
+      TotalingDimensionValue@1005 : ARRAY [4] OF Record 349;
+      GenJournalLine@1002 : Record 81;
+      DimSetID@1006 : Integer;
+      i@1004 : Integer;
+    BEGIN
+      // [FEATURE] [Dimension]
+      // [SCENARIO 297118] Totaling dimension values of global dimensions can be used as filters in Account Schedule report.
+      Initialize;
+
+      // [GIVEN] Create a new standard value to each of two global dimensions.
+      // [GIVEN] Create a a new totaling value to each of two global dimensions.
+      FOR i := 1 TO 2 DO BEGIN
+        LibraryDimension.CreateDimensionValue(DimensionValue[i],LibraryERM.GetGlobalDimensionCode(i));
+        DimSetID := LibraryDimension.CreateDimSet(DimSetID,DimensionValue[i]."Dimension Code",DimensionValue[i].Code);
+        LibraryDimension.CreateDimensionValue(TotalingDimensionValue[i],LibraryERM.GetGlobalDimensionCode(i));
+        TotalingDimensionValue[i].VALIDATE("Dimension Value Type",TotalingDimensionValue[i]."Dimension Value Type"::"End-Total");
+        TotalingDimensionValue[i].VALIDATE(Totaling,DimensionValue[i].Code);
+        TotalingDimensionValue[i].MODIFY(TRUE);
+      END;
+
+      // [GIVEN] Create gen. journal line with dimension set ID that includes both global dimensions.
+      // [GIVEN] Post the gen. journal for "X" LCY to g/l account "A".
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,GenJournalLine."Document Type"::" ",GenJournalLine."Account Type"::"G/L Account",
+        LibraryERM.CreateGLAccountNo,LibraryRandom.RandDec(10,2));
+      GenJournalLine.VALIDATE("Dimension Set ID",DimSetID);
+      GenJournalLine.MODIFY(TRUE);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+
+      // [GIVEN] Account schedule WITHOUT an analysis view.
+      // [GIVEN] Set up g/l account no. "A" on the account schedule line.
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      CreateAccScheduleLineWithGLAcc(AccScheduleLine,AccScheduleName.Name,GenJournalLine."Account No.",AccScheduleLine.Show::Yes);
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+      CreateColumnLayoutLine(ColumnLayout,ColumnLayoutName.Name,ColumnLayout."Column Type"::"Net Change",'');
+
+      // [WHEN] Run Account Schedule report, use the totaling global dimension values as filters.
+      RunAccountScheduleReportWithDims(AccScheduleName.Name,ColumnLayoutName.Name,TotalingDimensionValue);
+
+      // [THEN] The report shows the account schedule line with amount = "X".
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('Acc__Schedule_Line_Description',AccScheduleLine.Description);
+      LibraryReportDataset.AssertElementWithValueExists('ColumnValuesAsText',FORMAT(GenJournalLine.Amount));
+    END;
+
+    [Test]
+    [HandlerFunctions(AccScheduleLineRowFormulaMessageHandler)]
+    PROCEDURE AccountScheduleVarianceDrillDownPrintsColumnLayoutFormula@68();
+    VAR
+      AccScheduleName@1000 : Record 84;
+      AccScheduleLine@1001 : Record 85;
+      ColumnLayoutName@1002 : Record 333;
+      ColumnLayout@1003 : Record 334;
+      AccSchedManagement@1004 : Codeunit 8;
+      PeriodType@1005 : 'Day,Week,Month,Quarter,Year,Accounting Period';
+    BEGIN
+      // [FEATURE] [UI]
+      // [SCENARIO 316821] Variance drill down shows column layout formula when both account schedule and column layout contains formula.
+      Initialize;
+
+      // [GIVEN] Account schedule with formula totaling type and column layout with formula column type.
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      CreateAccScheduleLine(
+        AccScheduleLine,
+        AccScheduleName.Name,
+        AccScheduleLine."Totaling Type"::Formula,
+        FORMAT(LibraryRandom.RandInt(1000)));
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+      CreateColumnLayoutLine(
+        ColumnLayout,
+        ColumnLayoutName.Name,
+        ColumnLayout."Column Type"::Formula,
+        FORMAT(LibraryRandom.RandInt(1000)));
+      LibraryVariableStorage.Enqueue(ColumnLayout.Formula);
+
+      // [WHEN] Invoke drill down on Acc. Schedule Line from Acc. Schedule Overview page (AccScheduleLineRowFormulaMessageHandler handler).
+      AccSchedManagement.DrillDownFromOverviewPage(ColumnLayout,AccScheduleLine,PeriodType::Year);
+
+      // [THEN] The message prints formula from column layout.
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    BEGIN
+      LibraryVariableStorage.Clear;
+      CLEAR(LibraryReportValidation);
+    END;
+
+    LOCAL PROCEDURE CreateAccScheduleWithFourLines@16(VAR AccountScheduleName@1007 : Code[10];VAR ColLayoutName@1008 : Code[10];VAR LineDescription@1001 : ARRAY [4] OF Text;ShowOption@1002 : Option);
+    VAR
+      AccScheduleName@1006 : Record 84;
+      ColumnLayoutName@1005 : Record 333;
+      ColumnLayout@1004 : Record 334;
+      AccScheduleLine@1003 : Record 85;
+      GLAccountNo@1000 : ARRAY [4] OF Code[20];
+      i@1009 : Integer;
+    BEGIN
+      GLAccountNo[1] := '';
+      GLAccountNo[2] := LibraryERM.CreateGLAccountNo;
+      GLAccountNo[3] := CreateGLAccountWithNetChange(LibraryRandom.RandDecInRange(1000,2000,2));
+      GLAccountNo[4] := CreateGLAccountWithNetChange(-LibraryRandom.RandDecInRange(1000,2000,2));
+
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      FOR i := 1 TO ARRAYLEN(GLAccountNo) DO BEGIN
+        CreateAccScheduleLineWithGLAcc(AccScheduleLine,AccScheduleName.Name,GLAccountNo[i],ShowOption);
+        LineDescription[i] := AccScheduleLine.Description;
+      END;
+
+      LibraryERM.CreateColumnLayoutName(ColumnLayoutName);
+      CreateColumnLayoutLine(ColumnLayout,ColumnLayoutName.Name,ColumnLayout."Column Type"::"Net Change",'');
+
+      AccountScheduleName := AccScheduleName.Name;
+      ColLayoutName := ColumnLayoutName.Name;
+    END;
+
+    LOCAL PROCEDURE CreateAccScheduleLineWithGLAcc@21(VAR AccScheduleLine@1000 : Record 85;AccScheduleName@1001 : Code[10];GLAccountNo@1002 : Code[20];ShowValue@1003 : Option);
+    BEGIN
+      CreateAccScheduleLine(AccScheduleLine,AccScheduleName,AccScheduleLine."Totaling Type"::"Posting Accounts",GLAccountNo);
+      WITH AccScheduleLine DO BEGIN
+        VALIDATE(Show,ShowValue);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateAccScheduleNameWithViewAndDimensions@49(VAR AccScheduleName@1000 : Record 84;DimensionValue@1001 : ARRAY [4] OF Record 349);
+    VAR
+      AnalysisView@1002 : Record 363;
+    BEGIN
+      LibraryERM.CreateAccScheduleName(AccScheduleName);
+      LibraryERM.CreateAnalysisView(AnalysisView);
+      AnalysisView.VALIDATE("Dimension 1 Code",DimensionValue[1]."Dimension Code");
+      AnalysisView.VALIDATE("Dimension 2 Code",DimensionValue[2]."Dimension Code");
+      AnalysisView.VALIDATE("Dimension 3 Code",DimensionValue[3]."Dimension Code");
+      AnalysisView.VALIDATE("Dimension 4 Code",DimensionValue[4]."Dimension Code");
+      AnalysisView.MODIFY(TRUE);
+      AccScheduleName.VALIDATE("Analysis View Name",AnalysisView.Code);
+      AccScheduleName.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAccScheduleLine@60(VAR AccScheduleLine@1000 : Record 85;AccScheduleName@1001 : Code[10];NewTotalingTypeValue@1003 : Option;NewTotalingValue@1002 : Text[250]);
+    BEGIN
+      LibraryERM.CreateAccScheduleLine(AccScheduleLine,AccScheduleName);
+      WITH AccScheduleLine DO BEGIN
+        VALIDATE("Row No.",LibraryUtility.GenerateGUID);
+        VALIDATE(Description,LibraryUtility.GenerateGUID);
+        VALIDATE("Totaling Type",NewTotalingTypeValue);
+        VALIDATE(Totaling,NewTotalingValue);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateColumnLayoutLine@22(VAR ColumnLayout@1001 : Record 334;ColumnLayoutName@1002 : Code[10];NewColumnTypeValue@1000 : Option;NewFormulaValue@1003 : Code[80]);
+    BEGIN
+      LibraryERM.CreateColumnLayout(ColumnLayout,ColumnLayoutName);
+      WITH ColumnLayout DO BEGIN
+        VALIDATE("Column No.",LibraryUtility.GenerateGUID);
+        VALIDATE("Column Header",LibraryUtility.GenerateGUID);
+        VALIDATE("Column Type",NewColumnTypeValue);
+        VALIDATE(Formula,NewFormulaValue);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateColumns@90(ColumnLayoutName@1002 : Record 333;Formula@1005 : Code[80];NumberOfColumns@1000 : Integer);
+    VAR
+      ColumnLayout@1003 : Record 334;
+      Counter@1001 : Integer;
+    BEGIN
+      FOR Counter := 1 TO NumberOfColumns DO
+        CreateColumnLayoutLine(ColumnLayout,ColumnLayoutName.Name,ColumnLayout."Column Type"::Formula,Formula);
+    END;
+
+    LOCAL PROCEDURE CreateLines@91(AccScheduleName@1003 : Record 84;Totaling@1006 : Text[250];TotalingType@1004 : Option;NumberOfRows@1000 : Integer);
+    VAR
+      AccScheduleLine@1002 : Record 85;
+      Counter@1001 : Integer;
+    BEGIN
+      FOR Counter := 1 TO NumberOfRows DO
+        CreateAccScheduleLine(AccScheduleLine,AccScheduleName.Name,TotalingType,Totaling);
+    END;
+
+    LOCAL PROCEDURE CreateGLAccountWithNetChange@15(NetChange@1001 : Decimal) GLAccountNo : Code[20];
+    VAR
+      GenJournalLine@1000 : Record 81;
+    BEGIN
+      GLAccountNo := LibraryERM.CreateGLAccountNo;
+      WITH GenJournalLine DO
+        LibraryJournals.CreateGenJournalLineWithBatch(
+          GenJournalLine,"Document Type"::" ","Account Type"::"G/L Account",GLAccountNo,NetChange);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CopyAccountSchedule@31(SourceAccountScheduleName@1001 : Code[10]);
+    VAR
+      AccountScheduleNames@1000 : TestPage 103;
+    BEGIN
+      AccountScheduleNames.OPENVIEW;
+      AccountScheduleNames.FILTER.SETFILTER(Name,SourceAccountScheduleName);
+      AccountScheduleNames.CopyAccountSchedule.INVOKE;
+    END;
+
+    LOCAL PROCEDURE CopyMultipleAccountSchedule@57(SourceAccountScheduleName1@1001 : Code[10];SourceAccountScheduleName2@1002 : Code[10]);
+    VAR
+      AccScheduleName@1004 : Record 84;
+    BEGIN
+      AccScheduleName.SETFILTER(Name,STRSUBSTNO('%1 | %2',SourceAccountScheduleName1,SourceAccountScheduleName2));
+      REPORT.RUNMODAL(REPORT::"Copy Account Schedule",TRUE,TRUE,AccScheduleName);
+    END;
+
+    LOCAL PROCEDURE RunAccountScheduleReport@12(ScheduleName@1000 : Code[10];ColumnLayoutName@1001 : Code[10]);
+    VAR
+      AccountSchedule@1002 : Report 25;
+    BEGIN
+      CLEAR(AccountSchedule);
+      AccountSchedule.SetAccSchedName(ScheduleName);
+      AccountSchedule.SetColumnLayoutName(ColumnLayoutName);
+      AccountSchedule.SetFilters(FORMAT(WORKDATE),'','','','','','','');
+      COMMIT;
+      AccountSchedule.RUN;
+    END;
+
+    LOCAL PROCEDURE RunAccountScheduleReportWithDims@86(ScheduleName@1000 : Code[10];ColumnLayoutName@1001 : Code[10];DimensionValue@1003 : ARRAY [4] OF Record 349);
+    VAR
+      AccountSchedule@1002 : Report 25;
+    BEGIN
+      CLEAR(AccountSchedule);
+      AccountSchedule.SetAccSchedName(ScheduleName);
+      AccountSchedule.SetColumnLayoutName(ColumnLayoutName);
+      AccountSchedule.SetFilters(
+        FORMAT(WORKDATE),'','','',DimensionValue[1].Code,DimensionValue[2].Code,DimensionValue[3].Code,DimensionValue[4].Code);
+      COMMIT;
+      AccountSchedule.RUN;
+    END;
+
+    LOCAL PROCEDURE RunAccountScheduleReportSaveAsExcel@20(ScheduleName@1000 : Code[10];ColumnLayoutName@1001 : Code[10]);
+    VAR
+      AccountSchedule@1002 : Report 25;
+    BEGIN
+      CLEAR(AccountSchedule);
+      AccountSchedule.SetAccSchedName(ScheduleName);
+      AccountSchedule.SetColumnLayoutName(ColumnLayoutName);
+      AccountSchedule.SetFilters(FORMAT(WORKDATE),'','','','','','','');
+      AccountSchedule.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+    END;
+
+    LOCAL PROCEDURE RunExportAccScheduleToExcel@50(AccScheduleName@1000 : Record 84;DimensionValue@1003 : ARRAY [4] OF Record 349);
+    VAR
+      AccScheduleLine@1001 : Record 85;
+    BEGIN
+      AccScheduleLine.SETRANGE("Schedule Name",AccScheduleName.Name);
+      AccScheduleLine.SETRANGE("Date Filter",CALCDATE('<-CY>',WORKDATE),CALCDATE('<CY>',WORKDATE));
+      AccScheduleLine.SETRANGE("Dimension 1 Filter",DimensionValue[1].Code);
+      AccScheduleLine.SETRANGE("Dimension 2 Filter",DimensionValue[2].Code);
+      AccScheduleLine.SETRANGE("Dimension 3 Filter",DimensionValue[3].Code);
+      AccScheduleLine.SETRANGE("Dimension 4 Filter",DimensionValue[4].Code);
+      RunExportAccSchedule(AccScheduleLine,AccScheduleName);
+    END;
+
+    LOCAL PROCEDURE RunExportAccSchedule@73(VAR AccScheduleLine@1001 : Record 85;AccScheduleName@1000 : Record 84);
+    VAR
+      ExportAccSchedToExcel@1002 : Report 29;
+    BEGIN
+      ExportAccSchedToExcel.SetFileNameSilent(LibraryReportValidation.GetFileName);
+      ExportAccSchedToExcel.SetOptions(AccScheduleLine,AccScheduleName."Default Column Layout",FALSE);
+      ExportAccSchedToExcel.SetTestMode(TRUE);
+      ExportAccSchedToExcel.USEREQUESTPAGE(FALSE);
+      ExportAccSchedToExcel.RUN;
+    END;
+
+    PROCEDURE RunExportAccScheduleWithDimFilter@29(AccScheduleName@1000 : Record 84;DimFilterValue@1002 : ARRAY [4] OF Code[20]);
+    VAR
+      AccountSchedule@1001 : Report 25;
+    BEGIN
+      CLEAR(AccountSchedule);
+      AccountSchedule.SetAccSchedName(AccScheduleName.Name);
+      AccountSchedule.SetFilters(FORMAT(WORKDATE),'','','',DimFilterValue[1],DimFilterValue[2],DimFilterValue[3],DimFilterValue[4]);
+      AccountSchedule.SAVEASEXCEL(LibraryReportValidation.GetFileName);
+    END;
+
+    LOCAL PROCEDURE VerifyDimensionsAndValueInExcel@52(DimensionValue@1000 : ARRAY [4] OF Record 349);
+    BEGIN
+      LibraryReportValidation.OpenExcelFile;
+      VerifyDimFilterAndDimValue(DimensionValue[1],3);
+      VerifyDimFilterAndDimValue(DimensionValue[2],4);
+      VerifyDimFilterAndDimValue(DimensionValue[3],5);
+      VerifyDimFilterAndDimValue(DimensionValue[4],6);
+    END;
+
+    LOCAL PROCEDURE VerifyDimFilterAndDimValue@63(DimensionValue@1000 : Record 349;RowId@1001 : Integer);
+    BEGIN
+      Assert.AreEqual(
+        STRSUBSTNO(DimFilterStrTok,DimensionValue."Dimension Code"),
+        UPPERCASE(LibraryReportValidation.GetValueFromSpecifiedCellOnWorksheet(1,RowId,1)),DimFilterErr);
+      LibraryReportValidation.VerifyCellValue(RowId,2,DimensionValue.Code);
+    END;
+
+    LOCAL PROCEDURE AssertAccountScheduleCopyEqualsAccountSchedule@51(AccountScheduleCopy@1000 : Code[10];AccountScheduleSource@1001 : Code[10]);
+    VAR
+      FromAccScheduleName@1002 : Record 84;
+      ToAccScheduleName@1003 : Record 84;
+    BEGIN
+      FromAccScheduleName.GET(AccountScheduleSource);
+      ToAccScheduleName.GET(AccountScheduleCopy);
+
+      ToAccScheduleName.TESTFIELD(Description,FromAccScheduleName.Description);
+      ToAccScheduleName.TESTFIELD("Default Column Layout",FromAccScheduleName."Default Column Layout");
+      ToAccScheduleName.TESTFIELD("Analysis View Name",FromAccScheduleName."Analysis View Name");
+    END;
+
+    LOCAL PROCEDURE AssertAccountScheduleLineCopyEqualsAccountScheduleLine@53(AccountScheduleCopy@1000 : Code[10];AccountScheduleSource@1001 : Code[10]);
+    VAR
+      FromAccScheduleLine@1002 : Record 85;
+      ToAccScheduleLine@1003 : Record 85;
+    BEGIN
+      AssertAccountScheduleLineCopyCountEqualsAccountScheduleLineCount(
+        ToAccScheduleLine,FromAccScheduleLine,AccountScheduleCopy,AccountScheduleSource);
+      AssertAccountScheduleLineCopyValuesEqualAccountScheduleLineValues(ToAccScheduleLine,FromAccScheduleLine);
+    END;
+
+    LOCAL PROCEDURE AssertAccountScheduleLineCopyEqualsAccountScheduleLineExceptShow@40(AccountScheduleCopy@1000 : Code[10];AccountScheduleSource@1001 : Code[10]);
+    VAR
+      FromAccScheduleLine@1002 : Record 85;
+      ToAccScheduleLine@1003 : Record 85;
+    BEGIN
+      AssertAccountScheduleLineCopyCountEqualsAccountScheduleLineCount(
+        ToAccScheduleLine,FromAccScheduleLine,AccountScheduleCopy,AccountScheduleSource);
+      AssertAccountScheduleLineCopyValuesEqualAccountScheduleLineValuesExceptShow(ToAccScheduleLine,FromAccScheduleLine);
+    END;
+
+    LOCAL PROCEDURE AssertAccountScheduleLineCopyCountEqualsAccountScheduleLineCount@59(VAR ToAccScheduleLine@1000 : Record 85;VAR FromAccScheduleLine@1001 : Record 85;AccountScheduleCopy@1003 : Code[10];AccountScheduleSource@1002 : Code[10]);
+    BEGIN
+      FromAccScheduleLine.SETRANGE("Schedule Name",AccountScheduleSource);
+      ToAccScheduleLine.SETRANGE("Schedule Name",AccountScheduleCopy);
+
+      Assert.RecordCount(ToAccScheduleLine,FromAccScheduleLine.COUNT);
+    END;
+
+    LOCAL PROCEDURE AssertAccountScheduleLineCopyValuesEqualAccountScheduleLineValues@67(VAR ToAccScheduleLine@1001 : Record 85;VAR FromAccScheduleLine@1000 : Record 85);
+    BEGIN
+      FromAccScheduleLine.FINDSET;
+      ToAccScheduleLine.FINDSET;
+
+      REPEAT
+        AssertAccountScheduleLineValuesAreEqual(ToAccScheduleLine,FromAccScheduleLine);
+        ToAccScheduleLine.TESTFIELD(Show,FromAccScheduleLine.Show);
+      UNTIL (ToAccScheduleLine.NEXT = 0) AND (FromAccScheduleLine.NEXT = 0);
+    END;
+
+    LOCAL PROCEDURE AssertAccountScheduleLineCopyValuesEqualAccountScheduleLineValuesExceptShow@54(VAR ToAccScheduleLine@1001 : Record 85;VAR FromAccScheduleLine@1000 : Record 85);
+    VAR
+      FirstLineIsChecked@1002 : Boolean;
+    BEGIN
+      FromAccScheduleLine.FINDSET;
+      ToAccScheduleLine.FINDSET;
+
+      REPEAT
+        AssertAccountScheduleLineValuesAreEqual(ToAccScheduleLine,FromAccScheduleLine);
+        IF FirstLineIsChecked THEN
+          ToAccScheduleLine.TESTFIELD(Show,FromAccScheduleLine.Show)
+        ELSE BEGIN
+          ToAccScheduleLine.TESTFIELD(Show,ToAccScheduleLine.Show::No);
+          Assert.AreNotEqual(FromAccScheduleLine.Show,ToAccScheduleLine.Show,'The value of Show was not edited in the copy.');
+          FirstLineIsChecked := TRUE;
+        END;
+      UNTIL (ToAccScheduleLine.NEXT = 0) AND (FromAccScheduleLine.NEXT = 0);
+    END;
+
+    LOCAL PROCEDURE AssertAccountScheduleLineValuesAreEqual@65(VAR ToAccScheduleLine@1001 : Record 85;VAR FromAccScheduleLine@1000 : Record 85);
+    BEGIN
+      ToAccScheduleLine.TESTFIELD("Line No.",FromAccScheduleLine."Line No.");
+      ToAccScheduleLine.TESTFIELD("Row No.",FromAccScheduleLine."Row No.");
+      ToAccScheduleLine.TESTFIELD(Description,FromAccScheduleLine.Description);
+      ToAccScheduleLine.TESTFIELD(Totaling,FromAccScheduleLine.Totaling);
+      ToAccScheduleLine.TESTFIELD("Totaling Type",FromAccScheduleLine."Totaling Type");
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE RHAccountSchedule@1(VAR AccountSchedule@1000 : TestRequestPage 25);
+    BEGIN
+      AccountSchedule.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE AccountScheduleHandler@6(VAR AccountSchedule@1000 : TestRequestPage 25);
+    VAR
+      AccScheduleName@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(AccScheduleName);
+      AccountSchedule.AccSchedNam.SETVALUE(AccScheduleName);
+      AccountSchedule.Dim1Filter.LOOKUP;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE LookUpDimensionValueListHandler@5(VAR DimensionValueList@1000 : TestPage 560);
+    VAR
+      DimensionValue@1002 : Record 349;
+      DimensionFilter@1001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(DimensionFilter);
+      DimensionValue.SETRANGE("Dimension Code",DimensionFilter);
+      DimensionValue.FINDFIRST;
+      Assert.IsTrue(DimensionValueList.GOTORECORD(DimensionValue),DimensionValueErr);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE RPHAccountScheduleVerifyData@14(VAR AccountSchedule@1000 : TestRequestPage 25);
+    VAR
+      AccSchedNam@1001 : Variant;
+      ColumnLayoutNames@1002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(AccSchedNam);
+      LibraryVariableStorage.Dequeue(ColumnLayoutNames);
+      AccountSchedule.AccSchedNam.ASSERTEQUALS(AccSchedNam);
+      AccountSchedule.ColumnLayoutNames.ASSERTEQUALS(ColumnLayoutNames);
+      AccountSchedule.StartDate.SETVALUE(WORKDATE);
+      AccountSchedule.EndDate.SETVALUE(WORKDATE);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE CopyAccountScheduleWithNewNameRequestPageHandler@38(VAR CopyAccountSchedule@1000 : TestRequestPage 26);
+    VAR
+      AccScheduleName@1001 : Record 84;
+      NewAccountScheduleName@1002 : Code[10];
+    BEGIN
+      NewAccountScheduleName := COPYSTR(LibraryVariableStorage.DequeueText,1,MAXSTRLEN(AccScheduleName.Name));
+
+      CopyAccountSchedule.NewAccountScheduleName.SETVALUE(NewAccountScheduleName);
+      CopyAccountSchedule.OK.INVOKE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE CopyAccountScheduleMissingNewNameRequestPageHandler@39(VAR CopyAccountSchedule@1000 : TestRequestPage 26);
+    BEGIN
+      CopyAccountSchedule.OK.INVOKE;
+    END;
+
+    [PageHandler]
+    PROCEDURE OpenOriginalAccountSchedulePageHandler@62(VAR AccountSchedule@1000 : TestPage 104);
+    VAR
+      AccScheduleName@1001 : Record 84;
+    BEGIN
+      AccountSchedule.CurrentSchedName.ASSERTEQUALS(COPYSTR(LibraryVariableStorage.DequeueText,1,MAXSTRLEN(AccScheduleName.Name)));
+    END;
+
+    [PageHandler]
+    PROCEDURE MakeCopyAccountSchedulePageHandler@56(VAR AccountSchedule@1000 : TestPage 104);
+    VAR
+      AccScheduleName@1001 : Record 84;
+    BEGIN
+      AccountSchedule.CurrentSchedName.ASSERTEQUALS(COPYSTR(LibraryVariableStorage.DequeueText,1,MAXSTRLEN(AccScheduleName.Name)));
+    END;
+
+    [PageHandler]
+    PROCEDURE ShowNothingAccountSchedulePageHandler@58(VAR AccountSchedule@1000 : TestPage 104);
+    VAR
+      AccScheduleLine@1002 : Record 85;
+      AccScheduleName@1001 : Record 84;
+    BEGIN
+      AccountSchedule.CurrentSchedName.ASSERTEQUALS(COPYSTR(LibraryVariableStorage.DequeueText,1,MAXSTRLEN(AccScheduleName.Name)));
+      AccountSchedule.Show.SETVALUE(AccScheduleLine.Show::No);
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE EditSystemAccountScheduleConfirmHandlerNo@43(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Assert.ExpectedMessage(SystemGeneratedAccSchedQst,Question);
+      Reply := FALSE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE MakeCopyOfSystemAccountScheduleConfirmHandlerYes@48(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Assert.ExpectedMessage(SystemGeneratedAccSchedQst,Question);
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE AccScheduleLineRowFormulaMessageHandler@96(Message@1000 : Text[1024]);
+    BEGIN
+      Assert.ExpectedMessage(LibraryVariableStorage.DequeueText,Message);
+    END;
+
+    [MessageHandler]
+    PROCEDURE CopyAccountScheduleSuccessMessageHandler@47(Message@1000 : Text[1024]);
+    BEGIN
+      Assert.ExpectedMessage(CopySuccessMsg,Message);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

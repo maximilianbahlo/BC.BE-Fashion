@@ -1,0 +1,242 @@
+﻿OBJECT XMLport 5407558 Webshop Reservation Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshopreservierung Import;
+               ENU=Webshop Reservation Import];
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,TRUE,6,XMLPORT::"Webshop Reservation Import",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{6ED0D903-0C16-4D54-B792-80EF74638724}];  ;webshopDocumentHeaders;Element;Text   ;
+                                                  MaxOccurs=Once }
+
+    { [{C28CC381-4A10-4BB1-8155-01C0307ED5EF}];1 ;webshopDocumentHeader;Element;Table   ;
+                                                  ReqFilterFields=Field1;
+                                                  SourceTable=Table5407560;
+                                                  SourceTableView=SORTING(Field1);
+                                                  Import::OnBeforeInsertRecord=BEGIN
+                                                                                 NextCommentLineNo_G := 10000;
+                                                                               END;
+
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                // Import erfolgreich
+                                                                                "Webshop Document Header"."Has Error" := FALSE;
+                                                                                "Webshop Document Header"."Import Date" := WORKDATE;
+                                                                                "Webshop Document Header"."Import Time" := TIME;
+                                                                                "Webshop Document Header"."Event No." := WebshopEventJournal_GT."Event No.";
+                                                                                "Webshop Document Header".MODIFY;
+                                                                              END;
+                                                                               }
+
+    { [{9CACCEBC-A6E8-4DC9-A01A-193F44E2332F}];2 ;channel             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::webshopChannel }
+
+    { [{7931BA06-EA40-488A-8531-D90DAE1FA7D0}];2 ;subclient           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::subclient }
+
+    { [{468D26E0-5A80-414E-9F4B-25D904A6CA79}];2 ;customerIP          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::customerIP }
+
+    { [{B50A2397-B295-4955-AE84-339B760AAC0E}];2 ;language            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::language }
+
+    { [{6376790A-DE3A-418B-9205-315FE855168E}];2 ;testReservation     ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::testOrder }
+
+    { [{F5C0A909-DC2C-4805-B767-6AEE07E59B8B}];2 ;registeredCustomer  ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::registeredCustomer }
+
+    { [{7DABB929-1E2E-47BC-B5A1-8D677B5979B3}];2 ;reservationOrder    ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{3AE0A895-61B2-4E4F-93BB-49A95579C23A}];3 ;reservationOrderId  ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::orderId }
+
+    { [{4BE48174-BBE0-4023-BC2E-6A10A6E2D0AC}];3 ;orderType           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::orderType }
+
+    { [{79CB1374-DB74-48E4-BB83-A77FD4C94CB0}];3 ;orderDate           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::orderDate }
+
+    { [{BBB022BA-D1C1-4A4B-ACFF-EB8BFC642569}];3 ;subtotal            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::subtotal }
+
+    { [{ED0FB611-40C5-491D-9901-3EE3426B1B02}];3 ;tax                 ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::tax }
+
+    { [{900A74F2-92A1-4872-B245-56474B40F8FC}];3 ;totalAmount         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::totalAmount }
+
+    { [{0B15937C-677D-43F3-8CBC-83F1EF17F979}];3 ;currency            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::currency }
+
+    { [{97FBDBFF-CEC4-4397-BCD7-E0607C56B38F}];3 ;customerComment     ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::customerComment }
+
+    { [{CB46EAC0-F24E-4B69-BB72-54C5C2D32554}];3 ;reservationOrderLines;Element;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{64B9155B-0EAB-40B3-8EC4-BD85A87600AB}];4 ;reservationOrderLine;Element ;Table   ;
+                                                  SourceTable=Table5407561;
+                                                  SourceTableView=SORTING(Field1,Field2);
+                                                  LinkFields=Field1=FIELD(Field1);
+                                                  LinkTable=Webshop Document Header }
+
+    { [{60967EC8-B2C6-4F88-B74F-074841FC006B}];5 ;id                  ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Webshop Document Line::Line No. }
+
+    { [{39BD2954-0EA1-4F73-9A01-9C0DF2ECEACB}];5 ;type                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Line::type }
+
+    { [{4AB44ACE-5165-49C7-A0A3-F3C8AE3E94D9}];5 ;itemNumber          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Line::itemNumber }
+
+    { [{627117F9-948F-4BB6-98E3-5A7FB81A0CCB}];5 ;variant             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Line::variant }
+
+    { [{3C4CFB06-98D9-4648-BDF6-9E8A33D8FDC1}];5 ;singlePrice         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Line::singlePrice }
+
+    { [{19E3EE29-E095-4710-86D9-F825708FA331}];5 ;amount              ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Line::amount }
+
+    { [{7F74C2EE-4430-454F-B1A3-05C9AAAD0AFF}];5 ;reservationLocation ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Line::reservation/requestLocation }
+
+    { [{4823E0B7-049F-4DEA-8FCF-D11FF0D87A30}];2 ;address             ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{D676F1B6-38F8-415E-B528-C71E55D7437F}];3 ;customerNo          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::customerNo }
+
+    { [{C40A53AD-9505-4C10-90CD-E8AA6EA0F455}];3 ;contactNo           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::contactNo }
+
+    { [{8DD53551-B54D-4BE4-83D7-AD0BCE457ACB}];3 ;salutation          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::salutation }
+
+    { [{A82018A1-987B-4EF3-A490-588884650557}];3 ;title               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::title }
+
+    { [{CF9D80C5-048F-4811-84A7-A6DAB963DAD0}];3 ;name                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::name }
+
+    { [{E6005B15-6FC2-4B0B-A7DE-71418D69A387}];3 ;name2               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::name2 }
+
+    { [{0252A026-5BE6-42AB-9277-5830417B191C}];3 ;street              ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::street }
+
+    { [{214DE644-DAD1-446A-954B-B4460F27E563}];3 ;housenumber         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::housenumber }
+
+    { [{84DAD9B4-FA69-4769-B2BF-B2DDBE56426A}];3 ;addressSecondLine   ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::addressSecondLine }
+
+    { [{63B404C1-0BF8-40B0-9BC5-72B36F94667A}];3 ;zip                 ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::zip }
+
+    { [{4D003BDA-B185-48D3-8973-1A54F4831581}];3 ;city                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::city;
+                                                  MinOccurs=Zero }
+
+    { [{269641C5-3638-4F90-A4F2-CBA38C497A7C}];3 ;country             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::iso_country }
+
+    { [{72F9D98E-2E54-41F6-A068-43BA715D4FAA}];3 ;state               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::state }
+
+    { [{D8B8C32C-930A-42F4-BE0C-70E4FE27FAF9}];3 ;email               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::email }
+
+    { [{1CA7C3E7-2B23-4786-ACD3-4C68BB9B9132}];3 ;phone               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Webshop Document Header::phone }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079203 : Record 5407551;
+      WebshopMgt_GC@5079202 : Codeunit 5407541;
+      WebshopChannel_G@5079201 : Code[10];
+      NextCommentLineNo_G@5079200 : Integer;
+
+    PROCEDURE SetWebshopChannel@5079200(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+    }
+    END.
+  }
+}
+

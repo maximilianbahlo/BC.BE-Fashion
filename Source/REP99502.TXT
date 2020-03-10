@@ -1,0 +1,253 @@
+﻿OBJECT Report 99502 Create Random Numbers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.12;
+    Time=10:32:19;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   Factor := 2;
+                 END;
+
+    OnPreReport=BEGIN
+                  LineCounter := 0;
+                END;
+
+  }
+  DATASET
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table99503;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=VAR
+                               RandomProfile@1000 : Record 99503;
+                               Filter@1001 : Code[20];
+                             BEGIN
+                               Filter := "Random Profile".GETFILTER("Random Profile"."No.");
+                               RandomProfile.SETFILTER("No.",Filter);
+                               IF RandomProfile.COUNT <> 1 THEN
+                                 ERROR(text000);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  "RandomNo." := "Random Profile"."No.";
+                                  CALCFIELDS("Random Profile".Configured);
+                                  IF "Random Profile".Configured = TRUE  THEN
+                                    ERROR(text001,"Random Profile"."No.");
+
+                                  RANDOMIZE();
+                                END;
+
+               ReqFilterFields=No. }
+
+    { 1117300001;1;DataItem;                 ;
+               DataItemTable=Table15;
+               DataItemTableView=WHERE(Direct Posting=CONST(Yes),
+                                       Blocked=CONST(No));
+               OnAfterGetRecord=BEGIN
+                                  IF RecToExclude(0) = TRUE THEN
+                                    CurrReport.SKIP;
+
+                                  CreateTempRandomLines(0,"G/L Account"."No.");
+                                  IndicatorCalc;
+                                END;
+
+               ReqFilterFields=No.,Gen. Bus. Posting Group,Gen. Prod. Posting Group }
+
+    { 1117300002;1;DataItem;                 ;
+               DataItemTable=Table18;
+               DataItemTableView=WHERE(Blocked=CONST(" "));
+               OnAfterGetRecord=BEGIN
+                                  IF RecToExclude(1) = TRUE THEN
+                                    CurrReport.SKIP;
+
+                                  CreateTempRandomLines(1,Customer."No.");
+                                  IndicatorCalc;
+                                END;
+
+               ReqFilterFields=No.,Customer Posting Group,Currency Code,Country/Region Code,Gen. Bus. Posting Group }
+
+    { 1117300003;1;DataItem;                 ;
+               DataItemTable=Table23;
+               DataItemTableView=WHERE(Blocked=CONST(" "));
+               OnAfterGetRecord=BEGIN
+                                  IF RecToExclude(2) = TRUE THEN
+                                    CurrReport.SKIP;
+
+                                  CreateTempRandomLines(2,Vendor."No.");
+                                  IndicatorCalc;
+                                END;
+
+               ReqFilterFields=No.,Vendor Posting Group,Currency Code,Priority,Country/Region Code,Gen. Bus. Posting Group }
+
+    { 1117300004;1;DataItem;                 ;
+               DataItemTable=Table27;
+               DataItemTableView=WHERE(Blocked=CONST(No),
+                                       Ident Numbers Type=CONST(EAN));
+               OnAfterGetRecord=BEGIN
+                                  IF RecToExclude(3) = TRUE THEN
+                                    CurrReport.SKIP;
+
+                                  CreateTempRandomLines(3,Item."No.");
+                                  IndicatorCalc;
+                                END;
+
+               ReqFilterFields=No.,Inventory Posting Group,Gen. Prod. Posting Group }
+
+    { 1117300005;;DataItem;                  ;
+               DataItemTable=Table99505;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=BEGIN
+                               UserProfile.RESET;
+                               Indicator := Indicator * UserProfile.COUNT * Factor;
+                               Window.OPEN(
+                                 'Creating Profile Lines\'+
+                                 '%  @1@@@@@@@@@@@@@@@@@@');
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  LineCounter := 0;
+                                  TypeVar[1] := TypeVar::"G/L";
+                                  TypeVar[2] := TypeVar::Customer;
+                                  TypeVar[3] := TypeVar::Vendor;
+                                  TypeVar[4] := TypeVar::Item;
+
+                                  TempRandomLines.RESET;
+                                  TempRandomLines.SETCURRENTKEY(Type,"No.");
+                                  FOR i:=1 TO 4 DO BEGIN
+                                    TempRandomLines.SETRANGE(TempRandomLines.Type,TypeVar[i]);
+                                    TempRandomLines.FIND('-');
+                                    TempRandomNo.DELETEALL;
+                                    NextNo := 0;
+                                    REPEAT
+                                      NextNo := NextNo + 1;
+                                      TempRandomNo.INIT;
+                                      TempRandomNo."Entry No." := NextNo;
+                                      TempRandomNo."Random No." := TempRandomLines."No.";
+                                      TempRandomNo.INSERT;
+                                    UNTIL TempRandomLines.NEXT = 0;
+                                    NumberOfRecords := TempRandomNo.COUNT;
+                                    NumberOfLoop := 0;
+                                    TotalNumberOfRecords := NumberOfRecords * Factor;
+                                    REPEAT
+                                      IndicatorCounter := IndicatorCounter + 1;
+                                      IF IndicatorCounter MOD 100 = 1 THEN
+                                        Window.UPDATE(1,ROUND((IndicatorCounter / Indicator) * 10000,1));
+                                      LineCounter := LineCounter + 10000;
+                                      NumberOfLoop := NumberOfLoop + 1;
+                                      RandomLines.INIT;
+                                      RandomLines."Random Profile No." := "RandomNo.";
+                                      RandomLines."User Profile No." := "User Profile"."No.";
+                                      RandomLines.Type := TypeVar[i];
+                                      RandomLines."Line No." := LineCounter;
+                                      TempRandomNo.GET(RANDOM(NumberOfRecords));
+                                      RandomLines."No." := TempRandomNo."Random No.";
+                                      RandomLines.INSERT;
+                                    UNTIL TotalNumberOfRecords <= NumberOfLoop ;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                              END;
+                               }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=ENU=Options }
+
+      { 1   ;2   ;Field     ;
+                  SourceExpr=Factor }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      UserProfile@1000 : Record 99505;
+      RandomLines@1001 : Record 99504;
+      TempRandomLines@1002 : TEMPORARY Record 99504;
+      TempRandomNo@1003 : TEMPORARY Record 99507;
+      TypeVar@1004 : ARRAY [4] OF 'G/L,Customer,Vendor,Item';
+      Window@1005 : Dialog;
+      Indicator@1006 : Integer;
+      IndicatorCounter@1007 : Integer;
+      NumberOfRecords@1008 : Integer;
+      NumberOfLoop@1009 : Integer;
+      TotalNumberOfRecords@1010 : Integer;
+      LineCounter@1011 : Integer;
+      Factor@1012 : Integer;
+      i@1013 : Integer;
+      NextNo@1014 : Integer;
+      "RandomNo."@1015 : Code[20];
+      text000@1016 : TextConst 'ENU=Random Profile filter must not be blank';
+      text001@1017 : TextConst 'ENU=Random Profile %1 has been configured. In order to update this profile delete all lines before running this function';
+
+    PROCEDURE CreateTempRandomLines@13(Type2@1000 : 'G/L,Customer,Vendor,Item';Value@1001 : Code[20]);
+    BEGIN
+      LineCounter := LineCounter + 10000;
+      TempRandomLines.INIT;
+      TempRandomLines."Random Profile No." := "RandomNo.";
+      TempRandomLines.Type := Type2;
+      TempRandomLines."Line No." := LineCounter;
+      TempRandomLines."No." := Value;
+      TempRandomLines.INSERT;
+    END;
+
+    PROCEDURE IndicatorCalc@2();
+    BEGIN
+      Indicator := Indicator + 1;
+    END;
+
+    PROCEDURE RecToExclude@1(Type2@1000 : 'G/L,Customer,Vendor,Item') : Boolean;
+    BEGIN
+      CASE Type2 OF
+        Type2::"G/L":
+          BEGIN
+            //no records to exclude
+          END;
+        Type2::Customer:
+          BEGIN
+            CASE Customer."No." OF
+              'VIRTUAL':
+                EXIT(TRUE)
+            ELSE
+              EXIT(FALSE)
+            END;
+          END;
+        Type2::Vendor:
+          BEGIN
+            //no records to exclude
+          END;
+        Type2::Item:
+          BEGIN
+            //no records to exclude
+          END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,95 @@
+﻿OBJECT Table 5138640 Planning Export Fieldreference
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planung Export Feldreferenz;
+               ENU=Planning Export Fieldreference];
+  }
+  FIELDS
+  {
+    { 2   ;   ;Export Field No.    ;Integer       ;OnValidate=BEGIN
+                                                                IF "Export Field No." = 0 THEN
+                                                                  "Export Field Description" := ''
+                                                                ELSE BEGIN
+                                                                  PlanSetup_GT.FINDFIRST;
+                                                                  Field_GT.RESET;
+                                                                  Field_GT.SETRANGE(TableNo, PlanSetup_GT."Export Table No.");
+                                                                  Field_GT.SETRANGE("No.","Export Field No.");
+                                                                  Field_GT.FINDFIRST;
+                                                                  "Export Field Description" := Field_GT."Field Caption";
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              PlanSetup_GT.FINDFIRST;
+                                                              PlanSetup_GT.TESTFIELD("Export Table No.");
+                                                              Field_GT.RESET;
+                                                              Field_GT.SETRANGE(TableNo, PlanSetup_GT."Export Table No.");
+                                                              IF PAGE.RUNMODAL(PAGE::"Fields List",Field_GT) = ACTION::LookupOK THEN BEGIN
+                                                                "Export Field No." := Field_GT."No.";
+                                                                "Export Field Description" := Field_GT."Field Caption";
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Export Feldnr.;
+                                                              ENU=Export Field No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Cube Field No.      ;Integer       ;OnValidate=BEGIN
+                                                                IF "Cube Field No." = 0 THEN
+                                                                  "Cube Field Description" := ''
+                                                                ELSE BEGIN
+                                                                  PlanSetup_GT.FINDFIRST;
+                                                                  Field_GT.RESET;
+                                                                  Field_GT.SETRANGE(TableNo, DATABASE::"Planning Value Cube");
+                                                                  Field_GT.SETRANGE("No.","Cube Field No.");
+                                                                  Field_GT.FINDFIRST;
+                                                                  "Cube Field Description" := Field_GT."Field Caption";
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              Field_GT.RESET;
+                                                              Field_GT.SETRANGE(TableNo, DATABASE::"Planning Value Cube");
+                                                              IF PAGE.RUNMODAL(PAGE::"Fields List", Field_GT) = ACTION::LookupOK THEN BEGIN
+                                                                "Cube Field No." := Field_GT."No.";
+                                                                "Cube Field Description" := Field_GT."Field Caption";
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Cube Feldnr.;
+                                                              ENU=Cube Field No.];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Cube Field Description;Text50      ;CaptionML=[DEU=Cube Feldbeschreibung;
+                                                              ENU=Cube Field Description];
+                                                   Editable=No }
+    { 5   ;   ;Export Field Description;Text50    ;CaptionML=[DEU=Export Feldbeschreibung;
+                                                              ENU=Export Field Description];
+                                                   Editable=No }
+    { 6   ;   ;Reverse Sign        ;Boolean       ;CaptionML=[DEU=Vorzeichen;
+                                                              ENU=Reverse Sign] }
+  }
+  KEYS
+  {
+    {    ;Export Field No.,Cube Field No.         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PlanSetup_GT@1117300003 : Record 5138637;
+      Field_GT@1117300000 : Record 2000000041;
+      Object_GT@1117300001 : Record 2000000001;
+
+    BEGIN
+    END.
+  }
+}
+

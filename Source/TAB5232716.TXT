@@ -1,0 +1,134 @@
+﻿OBJECT Table 5232716 Picking Proposal Aggregation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PickingProposalMgt_LC@5079201 : Codeunit 5232714;
+               PickingProposalHeader_LT@5079200 : Record 5232714;
+             BEGIN
+               PickingProposalHeader_LT.GET("Document No.");
+               PickingProposalHeader_LT.TESTFIELD(Status,PickingProposalHeader_LT.Status::"Preselection created");
+               PickingProposalMgt_LC.MarkLinesForDeleteFromAggr(Rec);
+             END;
+
+    CaptionML=[DEU=Kommissioniervorschlagsverdichtung;
+               ENU=Picking Proposal Aggregation];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Picking Proposal Header".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 4   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 6   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge zugeteilt;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   BlankZero=Yes }
+    { 7   ;   ;EAN-Code            ;Code20        ;TableRelation=EAN;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=EAN-Code;
+                                                              ENU=EAN-Code] }
+    { 10  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 16  ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour];
+                                                   Description=BEDAV USC 21.10.15 Code10 => Code35 }
+    { 17  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 19  ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 20  ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Editable=No }
+    { 21  ;   ;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Editable=No }
+    { 22  ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Editable=No }
+    { 24  ;   ;Source Document     ;Option        ;CaptionML=[DEU=Herkunftsbeleg;
+                                                              ENU=Source Document];
+                                                   OptionCaptionML=[DEU=,Auftrag,,,Verkaufsreklamation,Bestellung,,,Einkaufsreklamation,,Ausgeh. Umlagerung;
+                                                                    ENU=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer];
+                                                   OptionString=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer;
+                                                   Editable=No }
+    { 25  ;   ;Source Quantity     ;Decimal       ;CaptionML=[DEU=Restmenge in Auftrag;
+                                                              ENU=Source Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   BlankZero=Yes }
+    { 26  ;   ;Aggregation Level   ;Integer       ;CaptionML=[DEU=Verdichtungsstufe;
+                                                              ENU=Aggregation Level] }
+    { 27  ;   ;Outst. Qty. in Whse. Shipment;Decimal;
+                                                   CaptionML=[DEU=Menge in Warenausgang;
+                                                              ENU=Outst. Qty. in Whse. Shipment];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 28  ;   ;Qty. not allocated  ;Decimal       ;CaptionML=[DEU=Menge nicht zugeteilt;
+                                                              ENU=Qty. not allocated];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 29  ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.];
+                                                   Editable=No }
+    { 30  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Lief. an Länder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code] }
+    { 31  ;   ;Sell-to Customer Name;Text50       ;CaptionML=[DEU=Verk. an Name;
+                                                              ENU=Sell-to Customer Name] }
+    { 32  ;   ;Item No. 2          ;Code20        ;CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2] }
+    { 33  ;   ;Order Date          ;Date          ;CaptionML=[DEU=Auftragsdatum;
+                                                              ENU=Order Date] }
+    { 34  ;   ;Order Type (variable);Code10       ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type (variable)] }
+    { 1001;   ;To Show             ;Boolean       ;CaptionML=[DEU=Anzuzeigen;
+                                                              ENU=To Show] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Document No.,Aggregation Level,To Show,Source Type,Source Subtype,Source No.,Item No.,Location Code }
+    {    ;Document No.,Aggregation Level,Source Type,Source Subtype,Source No.,Item No.,Location Code;
+                                                   KeyGroups=BEDAV FLB 22.05.08 }
+    {    ;Document No.,Item No.,Source No.        ;KeyGroups=BEDAV FLB 10.06.08 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

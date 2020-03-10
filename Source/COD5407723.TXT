@@ -1,0 +1,85 @@
+﻿OBJECT Codeunit 5407723 Batch File Transfer Job Runner
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06,FT;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    OnRun=BEGIN
+            RunWithCheck(Rec);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      JobQueueEntry_GT@1117300000 : Record 472;
+
+    LOCAL PROCEDURE RunWithCheck@1117300000(VAR JobQueueEntry_PT@1117300000 : Record 472);
+    VAR
+      FileTransferHeader_LT@1117300001 : Record 5407798;
+      FileTransferHeader2_LT@1117300003 : Record 5407798;
+      TableNo_L@1117300002 : Integer;
+    BEGIN
+      FileTransferHeader_LT.RESET;
+      FileTransferHeader_LT.SETCURRENTKEY(Sequence,"Source Table No.",Status);
+      IF JobQueueEntry_PT."Parameter String" <> '' THEN BEGIN
+        EVALUATE(TableNo_L,JobQueueEntry_PT."Parameter String");
+        FileTransferHeader_LT.SETRANGE("Source Table No.",TableNo_L);
+      END;
+      FileTransferHeader_LT.SETRANGE(Status,FileTransferHeader_LT.Status::Ready);
+      IF FileTransferHeader_LT.FINDSET THEN BEGIN
+        REPEAT
+          FileTransferHeader2_LT.LOCKTABLE;
+          FileTransferHeader2_LT.GET(FileTransferHeader_LT."No.");
+          Code(FileTransferHeader2_LT);
+        UNTIL FileTransferHeader_LT.NEXT = 0;
+      END;
+
+      // Set Ready
+      FileTransferHeader_LT.RESET;
+      FileTransferHeader_LT.SETCURRENTKEY(Sequence,"Source Table No.",Status);
+      IF JobQueueEntry_PT."Parameter String" <> '' THEN BEGIN
+        EVALUATE(TableNo_L,JobQueueEntry_PT."Parameter String");
+        FileTransferHeader_LT.SETRANGE("Source Table No.",TableNo_L);
+      END;
+      FileTransferHeader_LT.SETRANGE(Status,FileTransferHeader_LT.Status::Finished);
+      FileTransferHeader_LT.LOCKTABLE;
+      IF NOT FileTransferHeader_LT.ISEMPTY THEN
+        FileTransferHeader_LT.MODIFYALL(Status,FileTransferHeader_LT.Status::Ready);
+    END;
+
+    LOCAL PROCEDURE Code@1117300001(VAR FileTransferHeader_PT@1117300000 : Record 5407798);
+    VAR
+      ProcessFileTransfer_LC@1117300001 : Codeunit 5407724;
+      FileTransferHeader_LT@1117300002 : Record 5407798;
+    BEGIN
+      CLEAR(ProcessFileTransfer_LC);
+
+      FileTransferHeader_LT.GET(FileTransferHeader_PT."No.");
+      FileTransferHeader_LT.Status := FileTransferHeader_LT.Status::"In Process";
+      FileTransferHeader_LT.MODIFY;
+      COMMIT;
+      IF NOT ProcessFileTransfer_LC.RUN(FileTransferHeader_PT) THEN BEGIN
+        FileTransferHeader_LT.GET(FileTransferHeader_PT."No.");
+        FileTransferHeader_LT.Status := FileTransferHeader_LT.Status::Error;
+        FileTransferHeader_LT.MODIFY;
+      END ELSE BEGIN
+        FileTransferHeader_LT.GET(FileTransferHeader_PT."No.");
+        FileTransferHeader_LT.Status := FileTransferHeader_LT.Status::Finished;
+        FileTransferHeader_LT.MODIFY;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna StK 13.10.17 - Erstellt
+    }
+    END.
+  }
+}
+

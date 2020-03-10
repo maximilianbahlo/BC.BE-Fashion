@@ -1,0 +1,123 @@
+﻿OBJECT Codeunit 138041 O365 Company Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Company Information] [Bank Account] [SMB]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CompanyBankAccountTxt@1004 : TextConst 'ENU=CompanyBankAccount';
+      XPAYMENTTxt@1001 : TextConst '@@@=Payment;ENU=PAYMENT';
+      XPmtRegTxt@1000 : TextConst '@@@=Payment Registration;ENU=PMT REG';
+      Assert@1006 : Codeunit 130000;
+      LibraryUtility@1002 : Codeunit 131000;
+
+    [Test]
+    PROCEDURE BankAccountCreatedAfterClosingPage@1();
+    VAR
+      BankAccount@1001 : Record 270;
+      GenJournalBatch@1003 : Record 232;
+      CompanyInformation@1002 : Record 79;
+      PaymentRegistrationSetup@1004 : Record 980;
+      BankAccPostingGroup@1005 : Record 277;
+      LibraryApplicationArea@1006 : Codeunit 131102;
+      CompanyInformationPage@1000 : TestPage 1;
+    BEGIN
+      LibraryApplicationArea.EnableFoundationSetup;
+
+      // delete company bank account
+      IF BankAccount.GET(CompanyBankAccountTxt) THEN
+        BankAccount.DELETE;
+
+      IF GenJournalBatch.GET(XPAYMENTTxt,XPmtRegTxt) THEN BEGIN
+        GenJournalBatch."Bal. Account No." := '';
+        GenJournalBatch.MODIFY;
+      END;
+
+      // fill out bank account information in Company Information page
+      BankAccPostingGroup.FINDLAST;
+
+      WITH CompanyInformationPage DO BEGIN
+        OPENEDIT;
+        "Bank Name".SETVALUE('Stans Bank');
+        "Bank Branch No.".SETVALUE('0235');
+        "Bank Account No.".SETVALUE('3276392693');
+        "SWIFT Code".SETVALUE('DABASTAN');
+        IBAN.SETVALUE('GB 80 RBOS 161732 41116737');
+        BankAccountPostingGroup.SETVALUE(BankAccPostingGroup.Code);
+        OK.INVOKE;
+      END;
+
+      // verify that a bank account has been created
+      CompanyInformation.GET;
+      Assert.IsTrue(BankAccount.GET(CompanyBankAccountTxt),'Bank account ' + CompanyBankAccountTxt + ' not generated.');
+
+      WITH BankAccount DO BEGIN
+        TESTFIELD(Name,CompanyInformation."Bank Name");
+        TESTFIELD("Bank Account No.",CompanyInformation."Bank Account No.");
+        TESTFIELD("Bank Branch No.",CompanyInformation."Bank Branch No.");
+        TESTFIELD("SWIFT Code",CompanyInformation."SWIFT Code");
+        TESTFIELD(IBAN,CompanyInformation.IBAN);
+        TESTFIELD("Bank Acc. Posting Group",BankAccPostingGroup.Code);
+      END;
+
+      // verify that payment registration General Journal Batch points to the company bank account
+      IF GenJournalBatch.GET(XPAYMENTTxt,XPmtRegTxt) THEN
+        GenJournalBatch.TESTFIELD("Bal. Account No.",BankAccount."No.");
+
+      // verify that payment registration setup points to to the company bank account
+      WITH PaymentRegistrationSetup DO
+        IF GET(USERID) THEN BEGIN
+          TESTFIELD("Journal Template Name",XPAYMENTTxt);
+          TESTFIELD("Journal Batch Name",XPmtRegTxt);
+          TESTFIELD("Bal. Account Type","Bal. Account Type"::"Bank Account");
+          TESTFIELD("Bal. Account No.",BankAccount."No.");
+        END;
+
+      // Modify bank name
+      WITH CompanyInformationPage DO BEGIN
+        OPENEDIT;
+        "Bank Name".SETVALUE("Bank Name".VALUE + "Bank Name".VALUE);
+        OK.INVOKE;
+      END;
+
+      // Verify that company bank account has been updated
+      BankAccount.TESTFIELD(Name,CompanyInformation."Bank Name");
+    END;
+
+    [Test]
+    PROCEDURE NameChangeInCompInfChangesCompanyDisplayName@6();
+    VAR
+      Company@1001 : Record 2000000006;
+      CompanyInformation@1002 : TestPage 1;
+      NewCompanyName@1003 : Code[10];
+    BEGIN
+      // Validate that changing company name in the company information table changes the company display name
+
+      CompanyInformation.OPENEDIT;
+
+      NewCompanyName := LibraryUtility.GenerateGUID;
+      CompanyInformation.Name.SETVALUE(NewCompanyName);
+      CompanyInformation.CLOSE;
+
+      Company.GET(COMPANYNAME);
+      Company.TESTFIELD("Display Name",NewCompanyName);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

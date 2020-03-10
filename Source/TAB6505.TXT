@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN10;
   }
   PROPERTIES
   {
@@ -100,6 +100,9 @@
       ItemTrackingComment@1000 : Record 6506;
 
     BEGIN
+    {
+      BEDAV DAN 07.10.16 Schlüssel "Lot No." eingeschaltet
+    }
     END.
   }
 }

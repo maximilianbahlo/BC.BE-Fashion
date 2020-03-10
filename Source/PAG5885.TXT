@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,FN7.05,INV;
   }
   PROPERTIES
   {
@@ -94,6 +94,9 @@
                            ENU=Specifies the item number.];
                 ApplicationArea=#Warehouse;
                 SourceExpr="Item No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="No. 2" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
@@ -354,6 +357,10 @@
     END;
 
     BEGIN
+    {
+      Fashion INV
+      beterna CLI 24.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (PAG5005350) ⁿbernommen
+    }
     END.
   }
 }

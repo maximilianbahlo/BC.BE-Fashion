@@ -1,0 +1,28 @@
+﻿OBJECT Codeunit 5407777 T_5879_PstdPhysInvtOrderHdr_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.07.19;
+    Time=14:50:04;
+    Version List=FN14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna CLI 21.03.19 Objekt erstellt, FN-Code aus TAB55005354 in COD5079433 ausgelagert
+      beterna CLI 15.05.19 keine Änderungen
+      beterna CLI 31.07.19 Umstellung Inventurtabellen:
+                                - Objektname geändert da die Tabelle unter der neuen ID 5879 Pstd. Phys. Invt. Order Hdr existiert (alt: T_5005354_PostPhyInvOrdHead_EH)                          - Fkt. OnBeforeErrorIfUserIsNotWhseEmployee_FN aufgrund Nich
+    }
+    END.
+  }
+}
+

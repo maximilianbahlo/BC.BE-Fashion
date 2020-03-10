@@ -1,0 +1,63 @@
+﻿OBJECT Codeunit 130220 Test Proxy
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.30.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TestProxyNotificationMgt@1001 : Codeunit 130231;
+
+    [Internal]
+    PROCEDURE Initialize@3();
+    BEGIN
+      BINDSUBSCRIPTION(TestProxyNotificationMgt);
+    END;
+
+    [Internal]
+    PROCEDURE InvokeOnBeforeTestFunctionRun@14(CodeunitID@1003 : Integer;CodeunitName@1002 : Text[30];FunctionName@1001 : Text[128];FunctionTestPermissions@1000 : TestPermissions);
+    BEGIN
+      IF SkipFunction(FunctionName) THEN
+        EXIT;
+
+      OnBeforeTestFunctionRun(CodeunitID,CodeunitName,FunctionName,FunctionTestPermissions);
+    END;
+
+    [Internal]
+    PROCEDURE InvokeOnAfterTestFunctionRun@12(CodeunitID@1004 : Integer;CodeunitName@1003 : Text[30];FunctionName@1002 : Text[128];FunctionTestPermissions@1001 : TestPermissions;VAR IsSuccess@1000 : Boolean);
+    BEGIN
+      IF SkipFunction(FunctionName) THEN
+        EXIT;
+
+      OnAfterTestFunctionRun(CodeunitID,CodeunitName,FunctionName,FunctionTestPermissions,IsSuccess);
+    END;
+
+    LOCAL PROCEDURE SkipFunction@13(FunctionName@1000 : Text[128]) : Boolean;
+    BEGIN
+      EXIT((FunctionName = '') OR (FunctionName = 'OnRun'));
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestFunctionRun@7(CodeunitID@1003 : Integer;CodeunitName@1002 : Text[30];FunctionName@1001 : Text[128];FunctionTestPermissions@1000 : TestPermissions);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestFunctionRun@6(CodeunitID@1004 : Integer;CodeunitName@1003 : Text[30];FunctionName@1002 : Text[128];FunctionTestPermissions@1001 : TestPermissions;VAR IsSuccess@1000 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

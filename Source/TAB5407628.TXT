@@ -1,0 +1,122 @@
+﻿OBJECT Table 5407628 Master Data Relation Exclude
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               Object_LT@5407620 : Record 2000000001;
+             BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN
+                 "Table Name" := Object_LT.Name;
+             END;
+
+    OnModify=VAR
+               Object_LT@5407620 : Record 2000000001;
+             BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnDelete=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnRename=VAR
+               Object_LT@5407620 : Record 2000000001;
+               Text001_L@5407621 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Stammdatenausnahme;
+               ENU=Master Data Relation Exclude];
+    LookupPageID=Page5407631;
+    DrillDownPageID=Page5407631;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table No.           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   OnValidate=VAR
+                                                                Object_LT@5407620 : Record 2000000001;
+                                                                Field_LT@5407621 : Record 2000000041;
+                                                                MasterDataRelationHead_LT@5407622 : Record 5407625;
+                                                                Text001_L@5407623 : TextConst 'DEU=Für die Tabelle Nr. %1 wurden bereits Stammdaten-Relationen erstellt.;ENU=For Table No. %1 already exist Master Data Relations.';
+                                                              BEGIN
+                                                                MasterDataRelationHead_LT.SETRANGE("Table No.","Table No.");
+                                                                IF NOT MasterDataRelationHead_LT.ISEMPTY THEN
+                                                                  ERROR(Text001_L,MasterDataRelationHead_LT."Table No.");
+
+                                                                IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN
+                                                                  "Table Name" := Object_LT.Name;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Object_LT@5407620 : Record 2000000001;
+                                                            BEGIN
+                                                              //BEDAV-GH 12.08.2015..
+                                                              //IF PAGE.RUNMODAL(70801,Object_LT) = ACTION::LookupOK THEN
+                                                              Object_LT.Type := Object_LT.Type::Table;
+                                                              Object_LT.ID := "Table No.";
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Table List",Object_LT) = ACTION::LookupOK THEN
+                                                              //..BEDAV-GH 12.08.2015
+                                                                VALIDATE("Table No.",Object_LT.ID);
+                                                            END;
+
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 2   ;   ;Table Name          ;Text30        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Table No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+
+    PROCEDURE InitTransactionDataTables@1140000();
+    VAR
+      MasterDataRelationExclude_LT@5407620 : Record 5407628;
+      MasterDataRelationHead_LT@1117300000 : Record 5407625;
+      Object_LT@5407621 : Record 2000000001;
+      FilterText_L@5407622 : Text[200];
+    BEGIN
+      Object_LT.RESET;
+      Object_LT.SETRANGE(Type,Object_LT.Type::Table);
+      FilterText_L := '@*entry*|@*line*|@*header*';
+      Object_LT.SETFILTER(Name,FilterText_L);
+      IF Object_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          MasterDataRelationHead_LT.RESET;
+          MasterDataRelationHead_LT.SETRANGE("Table No.",Object_LT.ID);
+          IF NOT MasterDataRelationExclude_LT.GET(Object_LT.ID) AND MasterDataRelationHead_LT.ISEMPTY THEN BEGIN
+            MasterDataRelationExclude_LT.INIT;
+            MasterDataRelationExclude_LT.VALIDATE("Table No.",Object_LT.ID);
+            MasterDataRelationExclude_LT.INSERT(TRUE);
+          END;
+        UNTIL Object_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV RK 21.09.2012 : Codestyleverbesserung, Renameverbot, Funktion Initialisieren zu GetTransactionDataTables
+      BEDAV-GH 07.08.2015 : Korr.: InitTransactionDataTables - Der Variable "MasterDataRelationExclude_LT" war Tabelle "Master Data Visibility Matrix" zugeweisen
+    }
+    END.
+  }
+}
+

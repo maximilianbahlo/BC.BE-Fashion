@@ -1,0 +1,1573 @@
+﻿OBJECT Codeunit 134026 ERM Unrealized VAT Vendor
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 25=rimd;
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Unrealized VAT] [Purchase]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1003 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryJournals@1008 : Codeunit 131306;
+      LibraryUtility@1006 : Codeunit 131000;
+      LibraryERM@1000 : Codeunit 131300;
+      LibraryPurchase@1001 : Codeunit 130512;
+      LibraryRandom@1004 : Codeunit 130440;
+      LibrarySetupStorage@1005 : Codeunit 131009;
+      LibraryReportDataset@1150000 : Codeunit 131007;
+      isInitialized@1002 : Boolean;
+      CrMemoCorrInvNoQst@1007 : TextConst 'ENU=The Credit Memo doesn''t have a Corrected Invoice No. Do you want to continue?';
+
+    [Test]
+    PROCEDURE TestUnrealizedVATEntry@2();
+    VAR
+      GenJournalLine@1002 : Record 81;
+      PurchaseHeader@1001 : Record 38;
+      VATPostingSetup@1000 : Record 325;
+      PurchInvLine@1003 : Record 123;
+    BEGIN
+      // Test Unrealized VAT option to Percentage.
+
+      // Setup: Setup Demonstration Data, Update Unrealized VAT Setup, Create and Post Purchase Invoice.
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage);
+
+      CreatePurchaseInvoice(PurchaseHeader,VATPostingSetup);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Execution: Make a Payment entry from General Journal Line, Apply Payment on Invoice from Vendor Ledger Entries.
+      FindPurchaseInvoiceLine(PurchInvLine,PurchaseHeader."No.");
+      // Payment Amount can be anything between 1 and 99% of the full Amount.
+      CreateAndPostGeneralJournaLine(
+        GenJournalLine,GenJournalLine."Document Type"::Payment,PurchaseHeader."Buy-from Vendor No.",
+        PurchInvLine."Amount Including VAT" * LibraryRandom.RandInt(99) / 100,0,'');
+      ApplyAndPostVendorEntry(
+        PurchInvLine."Document No.",GenJournalLine."Document No.",GenJournalLine."Document Type"::Payment);
+
+      // Verification: Verify General Ledger Register for Unrealized VAT.
+      VerifyUnrealizedVATEntry(GenJournalLine,VATPostingSetup);
+    END;
+
+    [Test]
+    PROCEDURE TestZeroVATUnrealizedVATEntry@36();
+    VAR
+      GenJournalLine@1002 : Record 81;
+      PurchaseHeader@1001 : Record 38;
+      ZeroVATPostingSetup@1000 : Record 325;
+      PurchInvLine@1003 : Record 123;
+    BEGIN
+      // [SCENARIO 357562] Purchase Unrealized VAT with VAT% = 0 is realized - G/L and VAT Entries are posted
+      Initialize;
+      LibraryERM.SetUnrealizedVAT(TRUE);
+      LibraryERM.CreateVATPostingSetupWithAccounts(ZeroVATPostingSetup,ZeroVATPostingSetup."VAT Calculation Type"::"Normal VAT",1);
+      UpdateVATPostingSetup(ZeroVATPostingSetup,ZeroVATPostingSetup."Unrealized VAT Type"::Percentage);
+
+      // [GIVEN] Set VAT% = 0 in Unrealized VAT Posting Setup
+      ZeroVATPostingSetup."VAT %" := 0;
+      ZeroVATPostingSetup.MODIFY;
+
+      // [GIVEN] Post Purchase Invoice
+      CreatePurchaseInvoice(PurchaseHeader,ZeroVATPostingSetup);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [GIVEN] Post Payment where Amount is the full Invoice Amount.
+      FindPurchaseInvoiceLine(PurchInvLine,PurchaseHeader."No.");
+      CreateAndPostGeneralJournaLine(
+        GenJournalLine,GenJournalLine."Document Type"::Payment,PurchaseHeader."Buy-from Vendor No.",
+        PurchInvLine."Amount Including VAT",0,'');
+
+      // [WHEN] Apply Payment on Invoice from Vendor Ledger Entries
+      ApplyAndPostVendorEntry(
+        PurchInvLine."Document No.",GenJournalLine."Document No.",GenJournalLine."Document Type"::Payment);
+
+      // [THEN] Verify VAT Entry is realized - Remaining Unrealized Amounts are 0
+      VerifyUnrealizedVATEntryIsRealized(GenJournalLine."Document No.");
+      // [THEN] Verify G/L Entry is posted for Unrealized VAT.
+      VerifyUnrealizedVATEntry(GenJournalLine,ZeroVATPostingSetup);
+    END;
+
+    [Test]
+    PROCEDURE UnrealizedVATFullyPaid@9();
+    VAR
+      GenJournalLine@1002 : Record 81;
+      PurchaseHeader@1001 : Record 38;
+      VATPostingSetup@1000 : Record 325;
+      PurchInvLine@1003 : Record 123;
+    BEGIN
+      // Test Unrealized VAT option to First (Fully Paid).
+
+      // 1. Setup: Update Unrealized VAT Setup, Create and Post Purchase Invoice.
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::"First (Fully Paid)");
+
+      CreatePurchaseInvoice(PurchaseHeader,VATPostingSetup);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2. Excercise: Create and Apply Payment on Invoice from Vendor Ledger Entries.
+      FindPurchaseInvoiceLine(PurchInvLine,PurchaseHeader."No.");
+      // Payment Amount should be half of VAT Amount.
+      CreateAndPostGeneralJournaLine(
+        GenJournalLine,GenJournalLine."Document Type"::Payment,PurchaseHeader."Buy-from Vendor No.",
+        PurchInvLine."Amount Including VAT" - PurchInvLine.Amount / 2,0,'');
+      ApplyAndPostVendorEntry(PurchInvLine."Document No.",GenJournalLine."Document No.",GenJournalLine."Document Type"::Payment);
+
+      // 3. Verify: Verify General Ledger Register for Unrealized VAT.
+      VerifyGLEntryForFullyPaid(
+        VATPostingSetup."Purch. VAT Unreal. Account",PurchInvLine.Amount - PurchInvLine."Amount Including VAT");
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE UnrealizedVATPercentage@10();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      VATPostingSetup@1000 : Record 325;
+    BEGIN
+      // Test Unrealized VAT option to Percentage with Credit Memo.
+
+      // 1. Setup: Update Unrealized VAT Setup, Create and Post Purchase Invoice.
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage);
+
+      CreatePurchaseInvoice(PurchaseHeader,VATPostingSetup);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2. Exercise: Create and Post Credit Memo.
+      CreateAndPostCreditMemo(FindPostedInvoiceNo(PurchaseHeader."No."),PurchaseHeader."Buy-from Vendor No.");
+
+      // 3. Verify: Verify that VAT Entries exist for Invoice and Credit Memo.
+      VerifyGLEntry(
+        VATPostingSetup."Purch. VAT Unreal. Account",PurchaseHeader."Document Type"::Invoice,
+        CalculateInvoiceAmount(FindPostedInvoiceNo(PurchaseHeader."No.")) * VATPostingSetup."VAT %" / 100);
+      VerifyGLEntry(
+        VATPostingSetup."Purch. VAT Unreal. Account",PurchaseHeader."Document Type"::"Credit Memo",
+        -CalculateInvoiceAmount(FindPostedInvoiceNo(PurchaseHeader."No.")) * VATPostingSetup."VAT %" / 100);
+    END;
+
+    [Test]
+    [HandlerFunctions(ConfirmHandler)]
+    PROCEDURE UnrealizedVATPercentageApply@22();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      PurchaseHeader@1001 : Record 38;
+      PostedInvoiceNo@1002 : Code[20];
+    BEGIN
+      // Test Unrealized VAT option to Percentage and Apply.
+
+      // 1. Setup: Update Unrealized VAT Setup, Create and Post Purchase Invoice.
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage);
+
+      CreatePurchaseInvoiceWithGL(PurchaseHeader,VATPostingSetup);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2. Exercise: Create, Post and Apply Credit Memo.
+      PostedInvoiceNo := FindPostedInvoiceNo(PurchaseHeader."No.");
+      ApplyAndPostVendorEntry(
+        PostedInvoiceNo,FindPostedCreditMemoNo(CreateAndPostCreditMemo(PostedInvoiceNo,PurchaseHeader."Buy-from Vendor No.")),
+        PurchaseHeader."Document Type"::"Credit Memo");
+
+      // 3. Verify: Verify that Credit Memo Applies to Invoice.
+      VerifyVendorLedgerEntry(PurchaseHeader."Buy-from Vendor No.");
+    END;
+
+    [Test]
+    PROCEDURE UnrealizedVATWithCreditMemo@30();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      GenJournalLine@1004 : Record 81;
+      VATPostingSetup@1000 : Record 325;
+      GLEntry@1002 : Record 17;
+    BEGIN
+      // Test G/L Entry for Unrealized VAT after Applying Refund on Credit Memo.
+
+      // 1. Setup: Update General Ledger Setup, Create Payment Terms with Calc. Pmt. Disc. on Cr. Memos as True, Unrealized VAT Setup,
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage);
+
+      // Create Purchase Header with document Type Credit Memo, Purchase Line and Post the Credit Memo.
+      CreatePurchaseCreditMemo(PurchaseHeader,VATPostingSetup);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2. Exercise: Create and Post General Journal for Refund and apply it on Credit Memo.
+      CreateAndPostGeneralJournaLine(
+        GenJournalLine,GenJournalLine."Document Type"::Refund,PurchaseHeader."Buy-from Vendor No.",
+        -LibraryRandom.RandDec(100,2),LibraryRandom.RandInt(5),'');
+      ApplyAndPostVendorEntry(
+        FindPostedCreditMemoNo(PurchaseHeader."No."),GenJournalLine."Document No.",GenJournalLine."Document Type");
+
+      // 3. Verify: Verify G/L Entry for Unrealized VAT.
+      VerifyGLEntry(
+        VATPostingSetup."Purch. VAT Unreal. Account",GLEntry."Document Type"::Refund,
+        -ROUND(GenJournalLine.Amount * VATPostingSetup."VAT %" / (VATPostingSetup."VAT %" + 100)));
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyVendorEntriesHandler,PostApplicationHandler,MessageHandler)]
+    PROCEDURE ApplyAndPostApplicationPayment@31();
+    VAR
+      GenJournalLine@1003 : Record 81;
+      PurchaseHeader@1002 : Record 38;
+      VATPostingSetup@1001 : Record 325;
+      PurchInvLine@1000 : Record 123;
+    BEGIN
+      // Test application of Payment to Invoice for Unrealized VAT Type as Blank using Page Testability.
+
+      // 1. Setup: Update Unrealized VAT on General Ledger Setup and Unrealized VAT Type as Blank on VAT Posting Setup.
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::" ");
+
+      // Create and post Purchase Invoice. Create and post General Journal Line.
+      CreatePurchaseInvoice(PurchaseHeader,VATPostingSetup);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      FindPurchaseInvoiceLine(PurchInvLine,PurchaseHeader."No.");
+
+      // Payment Amount should be half of Amount Including VAT of Purchase Invoice line.
+      CreateAndPostGeneralJournaLine(
+        GenJournalLine,GenJournalLine."Document Type"::Payment,PurchaseHeader."Buy-from Vendor No.",
+        PurchInvLine."Amount Including VAT" / 2,0,'');
+
+      // 2. Exercise: Open Vendor Ledger Entries and invoke Apply Entries page.
+      ApplyVendorLedgerEntriesByPage(PurchaseHeader."Buy-from Vendor No.",GenJournalLine."Document Type"::Payment);
+
+      // 3. Verify: Verify zero Transaction No on Application Entry after Apply Vendor payment.
+      LibraryERM.VerifyVendApplnWithZeroTransNo(
+        GenJournalLine."Document No.",GenJournalLine."Document Type",-GenJournalLine."Amount (LCY)");
+    END;
+
+    [Test]
+    [HandlerFunctions(ApplyVendorEntriesHandler,PostApplicationHandler,MessageHandler)]
+    PROCEDURE UnrealizedVATApplyPayment@34();
+    VAR
+      GenJournalLine@1003 : Record 81;
+      PurchaseHeader@1002 : Record 38;
+      VATPostingSetup@1001 : Record 325;
+      PurchInvLine@1000 : Record 123;
+    BEGIN
+      // Test application of Payment to Invoice for Unrealized VAT Type as Percentage using Page Testability.
+
+      // 1. Setup: Update Unrealized VAT on General Ledger Setup and Unrealized VAT Type as Percentage on VAT Posting Setup.
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage);
+
+      // Create and post Purchase Invoice. Create and post General Journal Line.
+      CreatePurchaseInvoice(PurchaseHeader,VATPostingSetup);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      FindPurchaseInvoiceLine(PurchInvLine,PurchaseHeader."No.");
+
+      // Payment Amount should be half of Amount Including VAT of Purchase Invoice line.
+      CreateAndPostGeneralJournaLine(
+        GenJournalLine,GenJournalLine."Document Type"::Payment,PurchaseHeader."Buy-from Vendor No.",
+        PurchInvLine."Amount Including VAT" / 2,0,'');
+
+      // 2. Exercise: Open Vendor Ledger Entries and invoke Apply Entries page.
+      ApplyVendorLedgerEntriesByPage(PurchaseHeader."Buy-from Vendor No.",GenJournalLine."Document Type"::Payment);
+
+      // 3. Verify: Verify Unrealized VAT Amount on G/L Entry after Apply Vendor payment.
+      VerifyUnrealizedVATEntry(GenJournalLine,VATPostingSetup);
+    END;
+
+    [Test]
+    PROCEDURE CreditMemoPostingWithUnrealizedVatTypePercentage@20();
+    VAR
+      VATPostingSetup@1001 : Record 325;
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      GLAccount@1003 : Record 15;
+      PurchInvLine@1005 : Record 123;
+      GLAccountNo@1008 : Code[20];
+      PostedDocumentNo@1007 : Code[20];
+    BEGIN
+      // Test Credit Memo Posted Successfully when Payment to Invoice for Unrealized VAT Type as Percentage in VAT Posting Setup.
+
+      // Setup: Update Unrealized VAT on General Ledger Setup and Unrealized VAT Type as Percentage on VAT Posting Setup.
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage);
+
+      // Create and post Purchase Invoice. Create and post General Journal Line.
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::Invoice,CreateVendor(VATPostingSetup."VAT Bus. Posting Group"));
+      GLAccountNo :=
+        LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,GLAccount."Gen. Posting Type"::Purchase);
+      CreatePurchaseLine(PurchaseHeader,PurchaseLine.Type::"G/L Account",GLAccountNo);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      FindPurchaseInvoiceLine(PurchInvLine,PurchaseHeader."No.");
+      CreateApplyAndPostPayment(
+        PurchaseHeader."Buy-from Vendor No.",PurchInvLine."Document No.",PurchInvLine."Amount Including VAT" / 2);
+
+      // Exercise: Create and Post Credit Memo.
+      PostedDocumentNo := CreateAndPostPurchaseCreditMemo(PurchInvLine);
+
+      // Verify: Verify Purchase Credit Memo Header Exist.
+      VerifyPurchaseCreditMemoHeader(PostedDocumentNo,PurchInvLine."Buy-from Vendor No.");
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceWithNegativeLinePartialApply@53();
+    VAR
+      PurchaseHeader@1011 : Record 38;
+      VATPostingSetup@1010 : Record 325;
+      DocumentNo@1008 : Code[20];
+      PaymentNo@1000 : Code[20];
+      VATBaseAmount@1007 : ARRAY [2] OF Decimal;
+      VATAmount@1006 : ARRAY [2] OF Decimal;
+      DocAmount@1005 : Decimal;
+      AmountToApply@1004 : Decimal;
+      Fraction@1003 : Decimal;
+      AmountRoundingPrecision@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Partial Payment]
+      // [SCENARIO 363444] Unrealized VAT Entries are filled with percentage amount values in case of partial applying Purchase Invoice with negative line
+
+      // [GIVEN] Enable GLSetup."Unealized VAT".  Config "VAT Posting Setup"."Unrealized VAT Type" = Percentage.
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage);
+      AmountRoundingPrecision := LibraryERM.GetAmountRoundingPrecision;
+
+      // [GIVEN] Create and Post Purchase Invoice with two lines:
+      // [GIVEN] Positive Line: Quantity = 1,"Unit Price" = 1000, VAT Amount = 200
+      // [GIVEN] Negative Line: Quantity = -1,"Unit Price" = 800, VAT Amount = 160
+      DocumentNo :=
+        CreatePostPurchaseInvoiceWithNegativeLine(PurchaseHeader,VATPostingSetup,VATBaseAmount,VATAmount,AmountRoundingPrecision);
+
+      // [WHEN] Post and apply vendor partial payment to the Invoice with amount = 30% of Invoice
+      DocAmount := VATBaseAmount[1] + VATAmount[1] - (VATBaseAmount[2] + VATAmount[2]);
+      Fraction := LibraryRandom.RandIntInRange(3,5);
+      AmountToApply := ROUND(DocAmount / Fraction,AmountRoundingPrecision);
+      PaymentNo := CreateApplyAndPostPayment(PurchaseHeader."Buy-from Vendor No.",DocumentNo,AmountToApply);
+
+      // [THEN] Positive realized VAT Entry has Base = 300, Amount = 60 (30% of 200)
+      VerifyPositiveVATEntry(
+        PaymentNo,ROUND(VATBaseAmount[1] / Fraction),ROUND(VATAmount[1] / Fraction));
+
+      // [THEN] Negative realized VAT Entry has Base = -240, Amount = -48  (30% of 160)
+      VerifyNegativeVATEntry(
+        PaymentNo,-ROUND(VATBaseAmount[2] / Fraction),-ROUND(VATAmount[2] / Fraction));
+    END;
+
+    [Test]
+    PROCEDURE ThreePartialPaymentsOfUnrealVATPurchInvoiceWithThreeLines@7();
+    VAR
+      VATPostingSetup@1009 : Record 325;
+      PurchaseHeader@1008 : Record 38;
+      PurchaseLine@1007 : ARRAY [3] OF Record 39;
+      VendorNo@1004 : Code[20];
+      InvoiceNo@1003 : Code[20];
+      PaymentNo@1002 : ARRAY [3] OF Code[20];
+      TotalAmount@1001 : Decimal;
+      PmtAmount@1000 : ARRAY [2] OF Decimal;
+      UnrealizedVATEntryNo@1006 : ARRAY [3] OF Integer;
+    BEGIN
+      // [SCENARIO 380404] Several partial payments of Purchase Invoice with Unrealized VAT and several purchase lines
+
+      // [GIVEN] Unrealized VAT Posting Setup with VAT% = 20
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage);
+      // [GIVEN] Purchase Invoice with three different G/l Account's lines:
+      VendorNo := LibraryPurchase.CreateVendorWithVATBusPostingGroup(VATPostingSetup."VAT Bus. Posting Group");
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,VendorNo);
+      // [GIVEN] Line1: Amount = 3000, Amount Including VAT = 3600
+      CreatePurchaseLineWithGLAccount(
+        PurchaseLine[1],PurchaseHeader,VATPostingSetup,1,LibraryRandom.RandDecInRange(5000,6000,2));
+      // [GIVEN] Line2: Amount = 2000, Amount Including VAT = 2400
+      CreatePurchaseLineWithGLAccount(
+        PurchaseLine[2],PurchaseHeader,VATPostingSetup,1,PurchaseLine[1].Amount - LibraryRandom.RandDecInRange(1000,2000,2));
+      // [GIVEN] Line3: Amount = 1000, Amount Including VAT = 1200
+      CreatePurchaseLineWithGLAccount(
+        PurchaseLine[3],PurchaseHeader,VATPostingSetup,1,PurchaseLine[2].Amount - LibraryRandom.RandDecInRange(1000,2000,2));
+      // [GIVEN] Post Purchase Invoice. Total Amount Including VAT = 7200
+      InvoiceNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      TotalAmount :=
+        PurchaseLine[1]."Amount Including VAT" + PurchaseLine[2]."Amount Including VAT" + PurchaseLine[3]."Amount Including VAT";
+      // [GIVEN] Create apply and post partial payment "P1" with Amount = 7200 * 0.1 = 720 (10%)
+      PmtAmount[1] := ROUND(TotalAmount * 0.1);
+      PaymentNo[1] := CreateApplyAndPostPayment(VendorNo,InvoiceNo,PmtAmount[1]);
+      // [GIVEN] Create apply and post partial payment "P2" with Amount = 7200 * 0.6 = 4320 (60%)
+      PmtAmount[2] := ROUND(TotalAmount * 0.6);
+      PaymentNo[2] := CreateApplyAndPostPayment(VendorNo,InvoiceNo,PmtAmount[2]);
+      // [WHEN] Create apply and post partial (final) payment "P3" with Amount = 7200 * 0.3 = 2160 (30%)
+      PaymentNo[3] := CreateApplyAndPostPayment(VendorNo,InvoiceNo,TotalAmount - PmtAmount[1] - PmtAmount[2]);
+
+      // [THEN] Vendor's Invoice and Payments ledger entries are closed ("Remaining Amount" = 0)
+      VerifyVendorLedgerEntryAmounts(VendorNo,InvoiceNo,-TotalAmount,0);
+      VerifyVendorLedgerEntryAmounts(VendorNo,PaymentNo[1],PmtAmount[1],0);
+      VerifyVendorLedgerEntryAmounts(VendorNo,PaymentNo[2],PmtAmount[2],0);
+      VerifyVendorLedgerEntryAmounts(VendorNo,PaymentNo[3],TotalAmount - PmtAmount[1] - PmtAmount[2],0);
+
+      // [THEN] There are 3 closed Invoice Unrealized VAT Entries ("Remaining Unrealized Base" = "Remaining Unrealized Amount" = 0):
+      // [THEN] "Entry No." = 1, "Unrealized Base" = 1000, "Unrealized Amount" = 200
+      // [THEN] "Entry No." = 2, "Unrealized Base" = 2000, "Unrealized Amount" = 400
+      // [THEN] "Entry No." = 3, "Unrealized Base" = 3000, "Unrealized Amount" = 600
+      VerifyThreeUnrealizedVATEntry(UnrealizedVATEntryNo,VendorNo,InvoiceNo,PurchaseLine);
+
+      // [THEN] There are 3 realized VAT Entries related to payment "P1" :
+      // [THEN] "Document No." = "P1", "Base" = 100, "Amount" = 20, "Unrealized VAT Entry No." = 1
+      // [THEN] "Document No." = "P1", "Base" = 200, "Amount" = 40, "Unrealized VAT Entry No." = 2
+      // [THEN] "Document No." = "P1", "Base" = 300, "Amount" = 60, "Unrealized VAT Entry No." = 3
+      VerifyThreeRealizedVATEntry(UnrealizedVATEntryNo,VendorNo,PaymentNo[1],PurchaseLine,0.1);
+
+      // [THEN] There are 3 realized VAT Entries related to payment "P2" :
+      // [THEN] "Document No." = "P2", "Base" = 600, "Amount" = 120, "Unrealized VAT Entry No." = 1
+      // [THEN] "Document No." = "P2", "Base" = 1200, "Amount" = 240, "Unrealized VAT Entry No." = 2
+      // [THEN] "Document No." = "P2", "Base" = 1800, "Amount" = 360, "Unrealized VAT Entry No." = 3
+      VerifyThreeRealizedVATEntry(UnrealizedVATEntryNo,VendorNo,PaymentNo[2],PurchaseLine,0.6);
+
+      // [THEN] There are 3 realized VAT Entries related to payment "P3" :
+      // [THEN] "Document No." = "P3", "Base" = 300, "Amount" = 60, "Unrealized VAT Entry No." = 1
+      // [THEN] "Document No." = "P3", "Base" = 600, "Amount" = 120, "Unrealized VAT Entry No." = 2
+      // [THEN] "Document No." = "P3", "Base" = 900, "Amount" = 180, "Unrealized VAT Entry No." = 3
+      VerifyThreeRealizedVATEntry(UnrealizedVATEntryNo,VendorNo,PaymentNo[3],PurchaseLine,0.3);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoToInvoiceHalfMinusPaidDownExchRate@1();
+    VAR
+      PurchaseHeader@1007 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo = invoice, payment < 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio < 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 1/100:1
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 589.99
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 1000
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,1 / 100,1000,1000,589.99);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 50000.85\9000.15
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,100000,18000,50000.85,9000.15);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoToInvoiceHalfPlusPaidDownExchRate@81();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo = invoice, payment > 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio < 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 1/100:1
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 590.01
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 1000
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,1 / 100,1000,1000,590.01);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 49999.15\8999.85
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,100000,18000,49999.15,8999.85);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoToInvoiceHalfMinusPaidUpExchRate@85();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo = invoice, payment < 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio > 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 100
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 589
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 1000
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,100,1000,1000,589);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 5.01\0.9
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,10,1.8,5.01,0.9);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoToInvoiceHalfPlusPaidUpExchRate@99();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo = invoice, payment > 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio > 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 100
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 591
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 1000
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,100,1000,1000,591);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 4.99\0.9
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,10,1.8,4.99,0.9);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoOverInvoiceHalfMinusPaidDownExchRate@113();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo > invoice, payment < 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio < 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 1/100:1
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 589.99
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 2000
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,1 / 100,1000,2000,589.99);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 50000.85\9000.15
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,200000,36000,50000.85,9000.15);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoOverInvoiceHalfPlusPaidDownExchRate@118();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo > invoice, payment > 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio < 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 1/100:1
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 590.01
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 2000
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,1 / 100,1000,2000,590.01);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 49999.15\8999.85
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,200000,36000,49999.15,8999.85);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoOverInvoiceHalfMinusPaidUpExchRate@117();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo > invoice, payment < 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio > 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 100
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 589
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 2000
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,100,1000,2000,589);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 5.01\0.9
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,20,3.6,5.01,0.9);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoOverInvoiceHalfPlusPaidUpExchRate@116();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo > invoice, payment > 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio > 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 100
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 591
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 2000
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,100,1000,2000,591);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 4.99\0.9
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,20,3.6,4.99,0.9);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoLowerInvoiceHalfMinusPaidDownExchRate@124();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo < invoice, payment < 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio < 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 1/100:1
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 589.99
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 800
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,1 / 100,1000,800,589.99);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 50000.85\9000.15
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,80000,14400,50000.85,9000.15);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoLowerInvoiceHalfPlusPaidDownExchRate@123();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo < invoice, payment > 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio < 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 1/100:1
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 590.01
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 800
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,1 / 100,1000,800,590.01);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 49999.15\8999.85
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,80000,14400,49999.15,8999.85);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoLowerInvoiceHalfMinusPaidUpExchRate@122();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo < invoice, payment < 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio > 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 100
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 589
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 800
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,100,1000,800,589);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 5.01\0.9
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,8,1.44,5.01,0.9);
+    END;
+
+    [Test]
+    PROCEDURE FCYCrMemoLowerInvoiceHalfPlusPaidUpExchRate@121();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      InvoiceNo@1000 : Code[20];
+      CrMemoNo@1009 : Code[20];
+    BEGIN
+      // [FEATURE] [Currency]
+      // [SCENARIO 261852] Post purchase credit memo applied to partially paid invoice (credit memo < invoice, payment > 1/2 invoice)
+      // [SCENARIO 261852] in case of unrealized VAT, FCY, custom amounts, Exchange:Relational ratio > 1
+      Initialize;
+
+      // [GIVEN] Unrealized VAT Setup with "Unrealized VAT Type" = Percentage, "VAT %" = 18
+      // [GIVEN] Currency with Exchange:Relational ratio = 100
+      // [GIVEN] Posted Invoice with FCY Amount = 1000
+      // [GIVEN] Posted Payment with FCY Amount = 591
+      // [GIVEN] Payment is applied to the Invoice
+      // [GIVEN] Credit Memo with FCY Amount = 800
+      // [GIVEN] Apply Credit Memo to the Invoice
+      PerformScenarioTFS261852(PurchaseHeader,InvoiceNo,18,100,1000,800,591);
+
+      // [WHEN] Post the Credit Memo
+      CrMemoNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // [THEN] The Credit Memo has been posted. Invoice VAT has been fully realized. Credit Memo VAT has been realized by 4.99\0.9
+      VerifyInvAndCrMemoVATEntries(InvoiceNo,CrMemoNo,8,1.44,4.99,0.9);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,RunAdjustExchRateReqPageHandler,ConfirmHandler)]
+    PROCEDURE FCYInvoiceAppliedWithSameExchRateAfterAdjustment@38();
+    VAR
+      VATPostingSetup@1000 : Record 325;
+      VendorLedgerEntry@1010 : Record 25;
+      VATEntry@1004 : Record 254;
+      VendorNo@1002 : Code[20];
+      CurrencyCode@1003 : Code[10];
+      InvoiceNo@1005 : Code[20];
+      PaymentNo@1006 : Code[20];
+      ExchangeRate@1007 : Decimal;
+      Amount@1001 : Decimal;
+      AmountInclVAT@1013 : Decimal;
+      AdjustedAmtInclVAT@1016 : Decimal;
+    BEGIN
+      // [SCENARIO 293111] Unrealized VAT when payment applied with exch. rate of the invoice after exchange rate adjustment
+
+      // [GIVEN] VAT Posting Setup with "Unrealized VAT Type" = Percentage and VAT% = 10
+      EnableUnrealizedSetup(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage);
+
+      // [GIVEN] Currency with exch. rate 100/60 and adjustment exch. rate 100/65
+      ExchangeRate := LibraryRandom.RandIntInRange(2,5);
+      CurrencyCode := LibraryERM.CreateCurrencyWithExchangeRate(WORKDATE,ExchangeRate + 1,ExchangeRate);
+
+      // [GIVEN] Posted Purchase Invoice with Amount = 600, VAT Amount = 60 in LCY, 1000 and 100 in FCY respectively
+      VendorNo := CreateVendorWithCurrency(VATPostingSetup."VAT Bus. Posting Group",CurrencyCode);
+      InvoiceNo :=
+        CreatePostSalesInvoiceForGivenCustomer(
+          VendorNo,LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,0),
+          CurrencyCode,LibraryRandom.RandDecInRange(100,200,2));
+
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,VendorLedgerEntry."Document Type"::Invoice,InvoiceNo);
+      VendorLedgerEntry.CALCFIELDS(Amount,"Amount (LCY)");
+      AmountInclVAT := -VendorLedgerEntry."Amount (LCY)";
+      Amount := ROUND(AmountInclVAT / (1 + VATPostingSetup."VAT %" / 100));
+
+      // [GIVEN] Adjusted exchange rate changed total invoice amount = 715 (1100 * 65 / 100), adjustment amount = 55 (715 - 660)
+      RunAdjustExchangeRates(CurrencyCode,WORKDATE,WORKDATE);
+      VendorLedgerEntry.CALCFIELDS(Amount,"Amount (LCY)");
+      AdjustedAmtInclVAT := -VendorLedgerEntry."Amount (LCY)";
+
+      // [WHEN] Payment is applied with same exch. rate 100/65
+      PaymentNo := CreateApplyAndPostPayment(VendorNo,InvoiceNo,-VendorLedgerEntry.Amount);
+
+      // [THEN] Invoice VAT Entry has Base = 0, Amount = 0
+      // [THEN] Unrealized Base = 600, Unrealized Amount = 60
+      // [THEN] Remaining Unrealized Base and Remaining Unrealized Amount = 0
+      VATEntry.SETRANGE("Bill-to/Pay-to No.",VendorNo);
+      VATEntry.SETRANGE("Document Type",VATEntry."Document Type"::Invoice);
+      VATEntry.FINDFIRST;
+      VerifyRealizedVATEntryAmounts(VATEntry,0,0);
+      VerifyUnrealizedVATEntryAmounts(VATEntry,Amount,AmountInclVAT - Amount,0,0);
+
+      // [THEN] Payment VAT Entry has Base = 600, Amount = 60
+      // [THEN] Unrealized Base = 0, Unrealized Amount = 0
+      // [THEN] Remaining Unrealized Base and Remaining Unrealized Amount = 0
+      VATEntry.SETRANGE("Document Type",VATEntry."Document Type"::Payment);
+      VATEntry.FINDFIRST;
+      VerifyRealizedVATEntryAmounts(VATEntry,Amount,AmountInclVAT - Amount);
+      VerifyUnrealizedVATEntryAmounts(VATEntry,0,0,0,0);
+
+      // [THEN] Unrealized Losses posted with amount 55 for adjustment and amount = -55 after payment is applied
+      VerifyUnrealizedGainLossesGLEntries(CurrencyCode,PaymentNo,AdjustedAmtInclVAT - AmountInclVAT);
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1001 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Unrealized VAT Vendor");
+      LibrarySetupStorage.Restore;
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Unrealized VAT Vendor");
+      LibraryPurchase.SetInvoiceRounding(FALSE);
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateAccountInVendorPostingGroups;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+
+      isInitialized := TRUE;
+      COMMIT;
+
+      LibrarySetupStorage.Save(DATABASE::"General Ledger Setup");
+      LibrarySetupStorage.Save(DATABASE::"Purchases & Payables Setup");
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Unrealized VAT Vendor");
+    END;
+
+    LOCAL PROCEDURE EnableUnrealizedSetup@4(VAR VATPostingSetup@1001 : Record 325;UnrealizedVATType@1004 : Option);
+    BEGIN
+      EnableUnrealVATSetupWithGivenPct(
+        VATPostingSetup,UnrealizedVATType,LibraryRandom.RandIntInRange(10,30));
+    END;
+
+    LOCAL PROCEDURE EnableUnrealVATSetupWithGivenPct@68(VAR VATPostingSetup@1003 : Record 325;UnrealizedVATType@1002 : Option;VATRate@1004 : Decimal);
+    BEGIN
+      Initialize;
+      LibraryERM.SetUnrealizedVAT(TRUE);
+      LibraryERM.CreateVATPostingSetupWithAccounts(
+        VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT",VATRate);
+      UpdateVATPostingSetup(VATPostingSetup,UnrealizedVATType);
+    END;
+
+    LOCAL PROCEDURE PerformScenarioTFS261852@43(VAR PurchaseHeader@1008 : Record 38;VAR InvoiceNo@1000 : Code[20];VATPct@1013 : Decimal;ExchangeRate@1012 : Decimal;InvoiceAmount@1011 : Decimal;CrMemoAmount@1002 : Decimal;PaymentAmount@1010 : Decimal);
+    VAR
+      VATPostingSetup@1009 : Record 325;
+      VendorNo@1007 : Code[20];
+      GLAccountNo@1006 : Code[20];
+      CurrencyCode@1005 : Code[10];
+      PaymentNo@1001 : Code[20];
+    BEGIN
+      EnableUnrealVATSetupWithGivenPct(VATPostingSetup,VATPostingSetup."Unrealized VAT Type"::Percentage,VATPct);
+      VendorNo := LibraryPurchase.CreateVendorWithVATBusPostingGroup(VATPostingSetup."VAT Bus. Posting Group");
+      GLAccountNo := LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,0);
+      CurrencyCode := LibraryERM.CreateCurrencyWithExchangeRate(WORKDATE,ExchangeRate,1);
+
+      InvoiceNo := CreatePostSalesInvoiceForGivenCustomer(VendorNo,GLAccountNo,CurrencyCode,InvoiceAmount);
+      PaymentNo := CreateAndPostPaymentJnlLine(VendorNo,CurrencyCode,PaymentAmount);
+      ApplyVendorPaymentToInvoice(InvoiceNo,PaymentNo);
+
+      CreatePurchaseDocForGivenVendor(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",VendorNo,GLAccountNo,CurrencyCode,CrMemoAmount);
+      SetAppliesToIDSalesDocumentToPostedInvoice(PurchaseHeader,InvoiceNo);
+    END;
+
+    LOCAL PROCEDURE ApplyAndPostVendorEntry@11(DocumentNo@1003 : Code[20];ApplyingDocumentNo@1002 : Code[20];DocumentType@1005 : Option);
+    VAR
+      VendorLedgerEntry@1000 : Record 25;
+      ApplyingVendorLedgerEntry@1001 : Record 25;
+    BEGIN
+      // Apply Payment Entry on Posted Invoice.
+      LibraryERM.FindVendorLedgerEntry(ApplyingVendorLedgerEntry,DocumentType,ApplyingDocumentNo);
+      ApplyingVendorLedgerEntry.CALCFIELDS("Remaining Amount");
+      LibraryERM.SetApplyVendorEntry(ApplyingVendorLedgerEntry,ApplyingVendorLedgerEntry."Remaining Amount");
+
+      // Set Applies ID.
+      VendorLedgerEntry.SETRANGE("Document No.",DocumentNo);
+      VendorLedgerEntry.SETRANGE(Open,TRUE);
+      VendorLedgerEntry.FINDFIRST;
+      LibraryERM.SetAppliestoIdVendor(VendorLedgerEntry);
+
+      // Post Application Entries.
+      LibraryERM.PostVendLedgerApplication(ApplyingVendorLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE ApplyVendorLedgerEntriesByPage@40(VendorNo@1001 : Code[20];DocumentType@1002 : Option);
+    VAR
+      VendorLedgerEntries@1000 : TestPage 29;
+    BEGIN
+      VendorLedgerEntries.OPENVIEW;
+      VendorLedgerEntries.FILTER.SETFILTER("Vendor No.",VendorNo);
+      VendorLedgerEntries.FILTER.SETFILTER("Document Type",FORMAT(DocumentType));
+      VendorLedgerEntries.ActionApplyEntries.INVOKE;
+    END;
+
+    LOCAL PROCEDURE ApplyVendorPaymentToInvoice@70(InvoiceDocNo@1001 : Code[20];PaymentDocNo@1000 : Code[20]);
+    VAR
+      VendorLedgerEntry@1002 : Record 25;
+    BEGIN
+      LibraryERM.ApplyVendorLedgerEntries(
+        VendorLedgerEntry."Document Type"::Invoice,VendorLedgerEntry."Document Type"::Payment,InvoiceDocNo,PaymentDocNo);
+    END;
+
+    LOCAL PROCEDURE CreatePostPurchaseInvoiceWithNegativeLine@67(VAR PurchaseHeader@1002 : Record 38;VATPostingSetup@1003 : Record 325;VAR VATBaseAmount@1001 : ARRAY [2] OF Decimal;VAR VATAmount@1000 : ARRAY [2] OF Decimal;AmountRoundingPrecision@1004 : Decimal) : Code[20];
+    VAR
+      PurchaseLine@1005 : Record 39;
+    BEGIN
+      VATBaseAmount[1] := LibraryRandom.RandDecInRange(3000,4000,2);
+      VATBaseAmount[2] := LibraryRandom.RandDecInRange(1000,2000,2);
+      VATAmount[1] := ROUND(VATBaseAmount[1] * VATPostingSetup."VAT %" / 100,AmountRoundingPrecision);
+      VATAmount[2] := ROUND(VATBaseAmount[2] * VATPostingSetup."VAT %" / 100,AmountRoundingPrecision);
+
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::Invoice,CreateVendor(VATPostingSetup."VAT Bus. Posting Group"));
+      CreatePurchaseLineWithGLAccount(PurchaseLine,PurchaseHeader,VATPostingSetup,1,VATBaseAmount[1]);
+      CreatePurchaseLineWithGLAccount(PurchaseLine,PurchaseHeader,VATPostingSetup,-1,VATBaseAmount[2]);
+
+      EXIT(LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPurchaseCreditMemo@49(PurchInvLine@1000 : Record 123) DocumentNo : Code[20];
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1003 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",PurchInvLine."Buy-from Vendor No.");
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account",PurchInvLine."No.",PurchInvLine.Quantity);
+      PurchaseLine.VALIDATE("Direct Unit Cost",PurchInvLine."Direct Unit Cost");
+      PurchaseLine.MODIFY(TRUE);
+      UpdateVendorCreditMemoNo(PurchaseHeader);
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateGeneralJournalLine@35(VAR GenJournalLine@1000 : Record 81;DocumentType@1003 : Option;AccountNo@1004 : Code[20];Amount@1005 : Decimal;PostingDaysAdded@1006 : Integer;CurrencyCode@1001 : Code[10]);
+    BEGIN
+      LibraryJournals.CreateGenJournalLineWithBatch(
+        GenJournalLine,DocumentType,GenJournalLine."Account Type"::Vendor,AccountNo,Amount);
+      GenJournalLine.VALIDATE("Posting Date",CALCDATE('<' + FORMAT(PostingDaysAdded) + 'M>',WORKDATE));
+      GenJournalLine.VALIDATE("Currency Code",CurrencyCode);
+      GenJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItem@13(VATProdPostingGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Item@1001 : Record 27;
+      LibraryInventory@1002 : Codeunit 132201;
+    BEGIN
+      // Create a new Item and Update VAT Prod. Posting Group.
+      ModifyItemNoSeries;
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("VAT Prod. Posting Group",VATProdPostingGroup);
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVendor@15(VATBusPostingGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Vendor@1001 : Record 23;
+      PaymentTerms@1002 : Record 3;
+      PaymentMethod@1003 : Record 289;
+    BEGIN
+      // Create new Vendor and Update VAT Bus. Posting Group.
+      LibraryERM.FindPaymentMethod(PaymentMethod);
+      LibraryERM.GetDiscountPaymentTerm(PaymentTerms);
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+      Vendor.VALIDATE("Payment Terms Code",PaymentTerms.Code);
+      Vendor.VALIDATE("Payment Method Code",PaymentMethod.Code);
+      Vendor.MODIFY(TRUE);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVendorWithPaymentTerms@32(VATBusPostingGroup@1000 : Code[20]) : Code[20];
+    VAR
+      Vendor@1001 : Record 23;
+    BEGIN
+      LibraryPurchase.CreateVendor(Vendor);
+      Vendor.VALIDATE("VAT Bus. Posting Group",VATBusPostingGroup);
+      Vendor.VALIDATE("Payment Terms Code",CreatePaymentTermsWithDiscount);
+      Vendor.MODIFY(TRUE);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE CreateVendorWithCurrency@55(VATBusPostingGroup@1000 : Code[20];CurrencyCode@1002 : Code[10]) : Code[20];
+    VAR
+      Vendor@1001 : Record 23;
+    BEGIN
+      Vendor.GET(LibraryPurchase.CreateVendorWithVATBusPostingGroup(VATBusPostingGroup));
+      Vendor.VALIDATE("Currency Code",CurrencyCode);
+      Vendor.MODIFY(TRUE);
+      EXIT(Vendor."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePaymentTermsWithDiscount@86() : Code[10];
+    VAR
+      PaymentTerms@1000 : Record 3;
+    BEGIN
+      // Input any random Due Date and Discount Date Calculation and Discount %.
+      LibraryERM.CreatePaymentTerms(PaymentTerms);
+      EVALUATE(PaymentTerms."Due Date Calculation",'<' + FORMAT(LibraryRandom.RandInt(10)) + 'M>');
+      EVALUATE(PaymentTerms."Discount Date Calculation",'<' + FORMAT(LibraryRandom.RandInt(10)) + 'D>');
+      PaymentTerms.VALIDATE("Due Date Calculation",PaymentTerms."Due Date Calculation");
+      PaymentTerms.VALIDATE("Discount Date Calculation",PaymentTerms."Discount Date Calculation");
+      PaymentTerms.VALIDATE("Discount %",LibraryRandom.RandDec(10,2));
+      PaymentTerms.VALIDATE("Calc. Pmt. Disc. on Cr. Memos",TRUE);
+      PaymentTerms.MODIFY(TRUE);
+      EXIT(PaymentTerms.Code);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseCreditMemo@62(VAR PurchaseHeader@1003 : Record 38;VATPostingSetup@1000 : Record 325);
+    VAR
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",
+        CreateVendorWithPaymentTerms(VATPostingSetup."VAT Bus. Posting Group"));
+      UpdateVendorCreditMemoNo(PurchaseHeader);
+      CreatePurchaseLine(PurchaseHeader,PurchaseLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseInvoiceWithGL@33(VAR PurchaseHeader@1001 : Record 38;VATPostingSetup@1000 : Record 325);
+    VAR
+      GLAccount@1002 : Record 15;
+      PurchaseLine@1003 : Record 39;
+      GLAccountNo@1004 : Code[20];
+    BEGIN
+      CreatePurchaseInvoice(PurchaseHeader,VATPostingSetup);
+      GLAccountNo := LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,GLAccount."Gen. Posting Type"::Purchase);
+      CreatePurchaseLine(PurchaseHeader,PurchaseLine.Type::"G/L Account",GLAccountNo);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseInvoice@5(VAR PurchaseHeader@1001 : Record 38;VATPostingSetup@1000 : Record 325);
+    VAR
+      PurchaseLine@1002 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::Invoice,CreateVendor(VATPostingSetup."VAT Bus. Posting Group"));
+      PurchaseHeader.VALIDATE("Vendor Invoice No.",PurchaseHeader."No.");
+      PurchaseHeader.MODIFY(TRUE);
+      CreatePurchaseLine(PurchaseHeader,PurchaseLine.Type::Item,CreateItem(VATPostingSetup."VAT Prod. Posting Group"));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLine@27(PurchaseHeader@1000 : Record 38;Type@1001 : Option;No@1002 : Code[20]);
+    VAR
+      PurchaseLine@1003 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,Type,No,LibraryRandom.RandDec(10,2));
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(100,2));  // Use Random Unit Price between 1 and 100.
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLineWithGLAccount@42(VAR PurchaseLine@1004 : Record 39;PurchaseHeader@1003 : Record 38;VATPostingSetup@1002 : Record 325;Quantity@1001 : Decimal;DirectUnitCost@1000 : Decimal);
+    VAR
+      GLAccount@1005 : Record 15;
+    BEGIN
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account",
+        LibraryERM.CreateGLAccountWithVATPostingSetup(VATPostingSetup,GLAccount."Gen. Posting Type"::Purchase),Quantity);
+      PurchaseLine.VALIDATE("Direct Unit Cost",DirectUnitCost);
+      PurchaseLine.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CreateAndPostCreditMemo@24(PostedInvoiceNo@1000 : Code[20];VendorNo@1001 : Code[20]) : Code[20];
+    VAR
+      PurchaseHeader@1003 : Record 38;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Credit Memo",VendorNo);
+      UpdateVendorCreditMemoNo(PurchaseHeader);
+      RunCopyPurchaseDocument(PurchaseHeader,PostedInvoiceNo);
+      RemoveAppliestoDocument(PurchaseHeader."Document Type"::"Credit Memo",PurchaseHeader."No.");
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,FALSE,FALSE);
+      ExecuteUIHandler;
+      EXIT(PurchaseHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndPostGeneralJournaLine@3(VAR GenJournalLine@1002 : Record 81;DocumentType@1003 : Option;AccountNo@1000 : Code[20];Amount@1006 : Decimal;PostingDaysAdded@1004 : Integer;CurrencyCode@1001 : Code[10]);
+    BEGIN
+      CreateGeneralJournalLine(GenJournalLine,DocumentType,AccountNo,Amount,PostingDaysAdded,CurrencyCode);
+      LibraryERM.PostGeneralJnlLine(GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CreateAndPostPaymentJnlLine@94(VendorNo@1002 : Code[20];CurrencyCode@1001 : Code[10];LineAmount@1000 : Decimal) : Code[20];
+    VAR
+      GenJournalLine@1003 : Record 81;
+    BEGIN
+      CreateAndPostGeneralJournaLine(GenJournalLine,GenJournalLine."Document Type"::Payment,VendorNo,LineAmount,0,CurrencyCode);
+      EXIT(GenJournalLine."Document No.");
+    END;
+
+    LOCAL PROCEDURE CreateApplyAndPostPayment@44(VendorNo@1002 : Code[20];AppliesToInvoiceNo@1001 : Code[20];PmtAmount@1000 : Decimal) : Code[20];
+    VAR
+      GenJournalLine@1003 : Record 81;
+    BEGIN
+      WITH GenJournalLine DO BEGIN
+        LibraryJournals.CreateGenJournalLineWithBatch(
+          GenJournalLine,"Document Type"::Payment,"Account Type"::Vendor,VendorNo,PmtAmount);
+        VALIDATE("Applies-to Doc. Type","Applies-to Doc. Type"::Invoice);
+        VALIDATE("Applies-to Doc. No.",AppliesToInvoiceNo);
+        MODIFY(TRUE);
+        LibraryERM.PostGeneralJnlLine(GenJournalLine);
+        EXIT("Document No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePostSalesInvoiceForGivenCustomer@77(VendorNo@1003 : Code[20];GLAccountNo@1002 : Code[20];CurrencyCode@1001 : Code[10];DirectUnitCost@1000 : Decimal) : Code[20];
+    VAR
+      PurchaseHeader@1005 : Record 38;
+    BEGIN
+      CreatePurchaseDocForGivenVendor(
+        PurchaseHeader,PurchaseHeader."Document Type"::Invoice,VendorNo,GLAccountNo,CurrencyCode,DirectUnitCost);
+      EXIT(LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocForGivenVendor@76(VAR PurchaseHeader@1004 : Record 38;DocumentType@1006 : Option;VendorNo@1003 : Code[20];GLAccountNo@1002 : Code[20];CurrencyCode@1001 : Code[10];UnitPrice@1000 : Decimal);
+    VAR
+      PurchaseLine@1005 : Record 39;
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,VendorNo);
+      PurchaseHeader.VALIDATE("Currency Code",CurrencyCode);
+      PurchaseHeader.MODIFY(TRUE);
+
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::"G/L Account",GLAccountNo,1);
+      PurchaseLine.VALIDATE("Direct Unit Cost",UnitPrice);
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetAppliesToIDSalesDocumentToPostedInvoice@75(VAR PurchaseHeader@1001 : Record 38;InvoiceNo@1000 : Code[20]);
+    VAR
+      VendorLedgerEntry@1002 : Record 25;
+    BEGIN
+      PurchaseHeader.VALIDATE("Applies-to ID",USERID);
+      PurchaseHeader.MODIFY(TRUE);
+
+      LibraryERM.FindVendorLedgerEntry(VendorLedgerEntry,VendorLedgerEntry."Document Type"::Invoice,InvoiceNo);
+      LibraryERM.SetAppliestoIdVendor(VendorLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE CalculateInvoiceAmount@19(DocumentNo@1001 : Code[20]) Amount : Decimal;
+    VAR
+      PurchInvLine@1000 : Record 123;
+    BEGIN
+      PurchInvLine.SETRANGE("Document No.",DocumentNo);
+      PurchInvLine.FINDSET;
+      REPEAT
+        Amount += PurchInvLine.Amount;
+      UNTIL PurchInvLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE FilterVATEntry@37(VAR VATEntry@1003 : Record 254;DocumentType@1002 : Option;DocumentNo@1001 : Code[20];AmountFilter@1000 : Text);
+    BEGIN
+      WITH VATEntry DO BEGIN
+        SETRANGE(Type,Type::Purchase);
+        SETRANGE("Document Type",DocumentType);
+        SETRANGE("Document No.",DocumentNo);
+        SETFILTER(Amount,AmountFilter)
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPostedInvoiceNo@18(PreAssignedNo@1000 : Code[20]) : Code[20];
+    VAR
+      PurchInvHeader@1001 : Record 122;
+    BEGIN
+      PurchInvHeader.SETRANGE("Pre-Assigned No.",PreAssignedNo);
+      PurchInvHeader.FINDFIRST;
+      EXIT(PurchInvHeader."No.");
+    END;
+
+    LOCAL PROCEDURE FindPostedCreditMemoNo@29(PreAssignedNo@1000 : Code[20]) : Code[20];
+    VAR
+      PurchCrMemoHdr@1001 : Record 124;
+    BEGIN
+      PurchCrMemoHdr.SETRANGE("Pre-Assigned No.",PreAssignedNo);
+      PurchCrMemoHdr.FINDFIRST;
+      EXIT(PurchCrMemoHdr."No.");
+    END;
+
+    LOCAL PROCEDURE FindPurchaseInvoiceLine@21(VAR PurchInvLine@1001 : Record 123;PreAssignedNo@1002 : Code[20]);
+    BEGIN
+      PurchInvLine.SETRANGE("Document No.",FindPostedInvoiceNo(PreAssignedNo));
+      PurchInvLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindPositiveVATEntry@60(VAR VATEntry@1003 : Record 254;DocumentType@1002 : Option;DocumentNo@1001 : Code[20]);
+    BEGIN
+      FilterVATEntry(VATEntry,DocumentType,DocumentNo,'>0');
+      VATEntry.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindNegativeVATEntry@41(VAR VATEntry@1003 : Record 254;DocumentType@1002 : Option;DocumentNo@1001 : Code[20]);
+    BEGIN
+      FilterVATEntry(VATEntry,DocumentType,DocumentNo,'<0');
+      VATEntry.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindUnrealVATEntry@73(VAR VATEntry@1003 : Record 254;DocumentType@1002 : Option;DocumentNo@1001 : Code[20]);
+    BEGIN
+      WITH VATEntry DO BEGIN
+        FilterVATEntry(VATEntry,DocumentType,DocumentNo,'=0');
+        SETRANGE("Unrealized VAT Entry No.",0);
+        FINDFIRST;
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPositiveRealVATEntry@82(VAR VATEntry@1002 : Record 254;DocumentType@1001 : Option;DocumentNo@1000 : Code[20]);
+    BEGIN
+      WITH VATEntry DO BEGIN
+        FilterVATEntry(VATEntry,DocumentType,DocumentNo,'>0');
+        SETFILTER("Unrealized VAT Entry No.",'<>%1',0);
+        FINDFIRST;
+      END;
+    END;
+
+    LOCAL PROCEDURE FindNegativeRealVATEntry@47(VAR VATEntry@1002 : Record 254;DocumentType@1001 : Option;DocumentNo@1000 : Code[20]);
+    BEGIN
+      WITH VATEntry DO BEGIN
+        FilterVATEntry(VATEntry,DocumentType,DocumentNo,'<0');
+        SETFILTER("Unrealized VAT Entry No.",'<>%1',0);
+        FINDFIRST;
+      END;
+    END;
+
+    LOCAL PROCEDURE ModifyItemNoSeries@23();
+    VAR
+      InventorySetup@1000 : Record 313;
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup.VALIDATE("Item Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+      InventorySetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE RunCopyPurchaseDocument@87(PurchaseHeader@1000 : Record 38;DocumentNo@1001 : Code[20]);
+    VAR
+      CopyPurchaseDocument@1002 : Report 492;
+      DocumentType@1003 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
+    BEGIN
+      CLEAR(CopyPurchaseDocument);
+      CopyPurchaseDocument.SetPurchHeader(PurchaseHeader);
+      CopyPurchaseDocument.InitializeRequest(DocumentType::"Posted Invoice",DocumentNo,TRUE,FALSE);
+      CopyPurchaseDocument.USEREQUESTPAGE(FALSE);
+      CopyPurchaseDocument.RUN;
+    END;
+
+    LOCAL PROCEDURE RemoveAppliestoDocument@28(DocumentType@1001 : Option;No@1002 : Code[20]);
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      PurchaseHeader.GET(DocumentType,No);
+      PurchaseHeader.VALIDATE("Applies-to Doc. Type",PurchaseHeader."Applies-to Doc. Type"::" ");
+      PurchaseHeader.VALIDATE("Applies-to Doc. No.",'');
+      PurchaseHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE RunAdjustExchangeRates@132(CurrencyCode@1000 : Code[10];EndDate@1003 : Date;PostingDate@1004 : Date);
+    VAR
+      Currency@1002 : Record 4;
+      AdjustExchangeRates@1001 : Report 595;
+    BEGIN
+      Currency.SETRANGE(Code,CurrencyCode);
+      AdjustExchangeRates.SETTABLEVIEW(Currency);
+      AdjustExchangeRates.InitializeRequest2(
+        0D,EndDate,LibraryUtility.GenerateGUID,PostingDate,LibraryUtility.GenerateGUID,TRUE,FALSE);
+      COMMIT;
+      AdjustExchangeRates.RUN;
+    END;
+
+    LOCAL PROCEDURE UpdateVATPostingSetup@6(VAR VATPostingSetup@1000 : Record 325;UnrealizedVATType@1003 : Option);
+    BEGIN
+      WITH VATPostingSetup DO BEGIN
+        VALIDATE("Unrealized VAT Type",UnrealizedVATType);
+        VALIDATE("Purch. VAT Unreal. Account",LibraryERM.CreateGLAccountNo);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateVendorCreditMemoNo@39(VAR PurchaseHeader@1000 : Record 38);
+    BEGIN
+      PurchaseHeader.VALIDATE("Vendor Cr. Memo No.",PurchaseHeader."No.");
+      PurchaseHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyPurchaseCreditMemoHeader@57(DocumentNo@1000 : Code[20];BuyfromVendorNo@1002 : Code[20]);
+    VAR
+      PurchCrMemoHdr@1001 : Record 124;
+    BEGIN
+      PurchCrMemoHdr.SETRANGE("No.",DocumentNo);
+      PurchCrMemoHdr.SETRANGE("Buy-from Vendor No.",BuyfromVendorNo);
+      PurchCrMemoHdr.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE VerifyUnrealizedVATEntry@16(GenJournalLine@1003 : Record 81;VATPostingSetup@1002 : Record 325);
+    VAR
+      GLEntry@1001 : Record 17;
+      UnrealizedVATAmount@1000 : Decimal;
+    BEGIN
+      // Verify General Ledger Register for Unrealized VAT Entry.
+      GLEntry.SETRANGE("Document No.",GenJournalLine."Document No.");
+      GLEntry.SETRANGE("Bal. Account No.",VATPostingSetup."Purch. VAT Unreal. Account");
+      GLEntry.FINDLAST;
+      UnrealizedVATAmount :=
+        LibraryERM.VATAmountRounding(
+          GenJournalLine."Amount (LCY)" * VATPostingSetup."VAT %" / (100 + VATPostingSetup."VAT %"),GenJournalLine."Currency Code");
+      Assert.AreNearlyEqual(
+        UnrealizedVATAmount,GLEntry.Amount,LibraryERM.GetAmountRoundingPrecision,GLEntry.FIELDCAPTION(Amount));
+    END;
+
+    LOCAL PROCEDURE VerifyUnrealizedVATEntryIsRealized@66(PmtDocumentNo@1000 : Code[20]);
+    VAR
+      VATEntry@1001 : Record 254;
+      UnrealVATEntry@1002 : Record 254;
+    BEGIN
+      VATEntry.SETRANGE("Document No.",PmtDocumentNo);
+      VATEntry.FINDLAST;
+      VATEntry.TESTFIELD("Unrealized VAT Entry No.");
+
+      UnrealVATEntry.GET(VATEntry."Unrealized VAT Entry No.");
+      Assert.AreEqual(0,UnrealVATEntry."Remaining Unrealized Base",UnrealVATEntry.FIELDNAME("Remaining Unrealized Base"));
+      Assert.AreEqual(0,UnrealVATEntry."Remaining Unrealized Amount",UnrealVATEntry.FIELDNAME("Remaining Unrealized Amount"));
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntryForFullyPaid@17(BalAccountNo@1002 : Code[20];Amount@1000 : Decimal);
+    VAR
+      GLEntry@1001 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("Bal. Account No.",BalAccountNo);
+      GLEntry.FINDFIRST;
+      GLEntry.TESTFIELD(Amount,-Amount);
+    END;
+
+    LOCAL PROCEDURE VerifyGLEntry@12(GLAccountNo@1001 : Code[20];DocumentType@1002 : Option;Amount@1003 : Decimal);
+    VAR
+      GLEntry@1000 : Record 17;
+    BEGIN
+      GLEntry.SETRANGE("G/L Account No.",GLAccountNo);
+      GLEntry.SETRANGE("Document Type",DocumentType);
+      GLEntry.FINDFIRST;
+      Assert.AreNearlyEqual(
+        Amount,GLEntry.Amount,LibraryERM.GetAmountRoundingPrecision,GLEntry.FIELDCAPTION(Amount));
+    END;
+
+    LOCAL PROCEDURE VerifyVendorLedgerEntry@25(VendorNo@1000 : Code[20]);
+    VAR
+      VendorLedgerEntry@1001 : Record 25;
+    BEGIN
+      VendorLedgerEntry.SETRANGE("Vendor No.",VendorNo);
+      VendorLedgerEntry.FINDSET;
+      REPEAT
+        VendorLedgerEntry.CALCFIELDS("Remaining Amount");
+        VendorLedgerEntry.TESTFIELD("Remaining Amount",0);
+      UNTIL VendorLedgerEntry.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE VerifyVendorLedgerEntryAmounts@63(VendorNo@1000 : Code[20];DocumentNo@1002 : Code[20];ExpectedAmount@1003 : Decimal;ExpectedRemAmount@1004 : Decimal);
+    VAR
+      VendorLedgerEntry@1005 : Record 25;
+    BEGIN
+      WITH VendorLedgerEntry DO BEGIN
+        SETRANGE("Vendor No.",VendorNo);
+        SETRANGE("Document No.",DocumentNo);
+        FINDFIRST;
+        CALCFIELDS(Amount,"Remaining Amount");
+        Assert.AreEqual(ExpectedAmount,Amount,FIELDCAPTION(Amount));
+        Assert.AreEqual(ExpectedRemAmount,"Remaining Amount",FIELDCAPTION("Remaining Amount"));
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyPositiveVATEntry@61(DocumentNo@1001 : Code[20];ExpectedVATBaseAmount@1002 : Decimal;ExpectedVATAmount@1003 : Decimal);
+    VAR
+      VATEntry@1000 : Record 254;
+    BEGIN
+      FindPositiveVATEntry(VATEntry,VATEntry."Document Type"::Payment,DocumentNo);
+      VerifyRealizedVATEntryAmounts(VATEntry,ExpectedVATBaseAmount,ExpectedVATAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyNegativeVATEntry@64(DocumentNo@1001 : Code[20];ExpectedVATBaseAmount@1002 : Decimal;ExpectedVATAmount@1003 : Decimal);
+    VAR
+      VATEntry@1000 : Record 254;
+    BEGIN
+      FindNegativeVATEntry(VATEntry,VATEntry."Document Type"::Payment,DocumentNo);
+      VerifyRealizedVATEntryAmounts(VATEntry,ExpectedVATBaseAmount,ExpectedVATAmount);
+    END;
+
+    LOCAL PROCEDURE VerifyUnrealizedVATEntryAmounts@92(VATEntry@1000 : Record 254;ExpectedBase@1001 : Decimal;ExpectedAmount@1002 : Decimal;ExpectedRemBase@1003 : Decimal;ExpectedRemAmount@1004 : Decimal);
+    VAR
+      AmountRoundingPrecision@1005 : Decimal;
+    BEGIN
+      AmountRoundingPrecision := LibraryERM.GetAmountRoundingPrecision;
+      Assert.AreNearlyEqual(
+        ExpectedBase,VATEntry."Unrealized Base",AmountRoundingPrecision,
+        VATEntry.FIELDCAPTION("Unrealized Base"));
+      Assert.AreNearlyEqual(
+        ExpectedAmount,VATEntry."Unrealized Amount",AmountRoundingPrecision,
+        VATEntry.FIELDCAPTION("Unrealized Amount"));
+      Assert.AreNearlyEqual(
+        ExpectedRemBase,VATEntry."Remaining Unrealized Base",AmountRoundingPrecision,
+        VATEntry.FIELDCAPTION("Remaining Unrealized Base"));
+      Assert.AreNearlyEqual(
+        ExpectedRemAmount,VATEntry."Remaining Unrealized Amount",AmountRoundingPrecision,
+        VATEntry.FIELDCAPTION("Remaining Unrealized Amount"));
+    END;
+
+    LOCAL PROCEDURE VerifyRealizedVATEntryAmounts@100(VATEntry@1000 : Record 254;ExpectedBase@1001 : Decimal;ExpectedAmount@1002 : Decimal);
+    VAR
+      AmountRoundingPrecision@1005 : Decimal;
+    BEGIN
+      AmountRoundingPrecision := LibraryERM.GetAmountRoundingPrecision;
+      Assert.AreNearlyEqual(
+        ExpectedBase,VATEntry.Base,AmountRoundingPrecision,VATEntry.FIELDCAPTION(Base));
+      Assert.AreNearlyEqual(
+        ExpectedAmount,VATEntry.Amount,AmountRoundingPrecision,VATEntry.FIELDCAPTION(Amount));
+    END;
+
+    LOCAL PROCEDURE VerifyThreeUnrealizedVATEntry@112(VAR VATEntryNo@1003 : ARRAY [3] OF Integer;CVNo@1002 : Code[20];InvoiceNo@1001 : Code[20];PurchaseLine@1000 : ARRAY [3] OF Record 39);
+    VAR
+      VATEntry@1006 : Record 254;
+      i@1004 : Integer;
+    BEGIN
+      WITH VATEntry DO BEGIN
+        SETRANGE(Type,Type::Purchase);
+        SETRANGE("Bill-to/Pay-to No.",CVNo);
+        SETRANGE("Document Type","Document Type"::Invoice);
+        SETRANGE("Document No.",InvoiceNo);
+        FINDSET;
+        FOR i := ARRAYLEN(PurchaseLine) DOWNTO 1 DO BEGIN
+          VerifyUnrealizedVATEntryAmounts(
+            VATEntry,PurchaseLine[i].Amount,PurchaseLine[i]."Amount Including VAT" - PurchaseLine[i].Amount,0,0);
+          VATEntryNo[ARRAYLEN(PurchaseLine) - i + 1] := "Entry No.";
+          NEXT;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyThreeRealizedVATEntry@65(UnrealVATEntryNo@1004 : ARRAY [3] OF Integer;CVNo@1003 : Code[20];PaymentNo@1002 : Code[20];PurchaseLine@1001 : ARRAY [3] OF Record 39;VATPart@1000 : Decimal);
+    VAR
+      VATEntry@1007 : Record 254;
+      i@1005 : Integer;
+    BEGIN
+      WITH VATEntry DO BEGIN
+        SETRANGE(Type,Type::Purchase);
+        SETRANGE("Bill-to/Pay-to No.",CVNo);
+        SETRANGE("Document Type","Document Type"::Payment);
+        SETRANGE("Document No.",PaymentNo);
+        FINDSET;
+        FOR i := ARRAYLEN(PurchaseLine) DOWNTO 1 DO BEGIN
+          Assert.AreEqual(
+            UnrealVATEntryNo[ARRAYLEN(PurchaseLine) - i + 1],
+            "Unrealized VAT Entry No.",
+            FIELDCAPTION("Unrealized VAT Entry No."));
+          VerifyRealizedVATEntryAmounts(
+            VATEntry,
+            PurchaseLine[i].Amount * VATPart,
+            (PurchaseLine[i]."Amount Including VAT" - PurchaseLine[i].Amount) * VATPart);
+          NEXT;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyInvAndCrMemoVATEntries@69(InvoiceNo@1000 : Code[20];CrMemoNo@1001 : Code[20];UnrealBase@1003 : Decimal;UnrealAmount@1004 : Decimal;RealBase@1005 : Decimal;RealAmount@1006 : Decimal);
+    VAR
+      InvoiceVATEntry@1002 : Record 254;
+      CrMemoVATEntry@1007 : Record 254;
+    BEGIN
+      WITH InvoiceVATEntry DO BEGIN
+        FindUnrealVATEntry(InvoiceVATEntry,"Document Type"::Invoice,InvoiceNo);
+        TESTFIELD("Remaining Unrealized Base",0);
+        TESTFIELD("Remaining Unrealized Amount",0);
+      END;
+
+      WITH CrMemoVATEntry DO BEGIN
+        SETRANGE("Document No.",CrMemoNo);
+        Assert.RecordCount(CrMemoVATEntry,3);
+
+        FindUnrealVATEntry(CrMemoVATEntry,"Document Type"::"Credit Memo",CrMemoNo);
+        TESTFIELD("Unrealized Base",-UnrealBase);
+        TESTFIELD("Unrealized Amount",-UnrealAmount);
+        TESTFIELD("Remaining Unrealized Base",-UnrealBase + RealBase);
+        TESTFIELD("Remaining Unrealized Amount",-UnrealAmount + RealAmount);
+
+        FindNegativeRealVATEntry(CrMemoVATEntry,"Document Type"::"Credit Memo",CrMemoNo);
+        TESTFIELD(Base,-RealBase);
+        TESTFIELD(Amount,-RealAmount);
+
+        FindPositiveRealVATEntry(CrMemoVATEntry,"Document Type"::"Credit Memo",CrMemoNo);
+        TESTFIELD(Base,RealBase);
+        TESTFIELD(Amount,RealAmount);
+        TESTFIELD("Unrealized VAT Entry No.",InvoiceVATEntry."Entry No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyUnrealizedGainLossesGLEntries@96(CurrencyCode@1001 : Code[10];PaymentNo@1004 : Code[20];GainLossAmt@1003 : Decimal);
+    VAR
+      GLEntry@1002 : Record 17;
+      Currency@1000 : Record 4;
+    BEGIN
+      Currency.GET(CurrencyCode);
+      GLEntry.SETRANGE("G/L Account No.",Currency."Unrealized Losses Acc.");
+      GLEntry.FINDFIRST;
+      GLEntry.TESTFIELD(Amount,GainLossAmt);
+      GLEntry.SETRANGE("Document No.",PaymentNo);
+      GLEntry.FINDFIRST;
+      GLEntry.TESTFIELD(Amount,-GainLossAmt);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ApplyVendorEntriesHandler@45(VAR ApplyVendorEntries@1000 : TestPage 233);
+    BEGIN
+      ApplyVendorEntries.ActionSetAppliesToID.INVOKE;
+      ApplyVendorEntries.ActionPostApplication.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostApplicationHandler@52(VAR PostApplication@1000 : TestPage 579);
+    BEGIN
+      PostApplication.OK.INVOKE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@14(Message@1000 : Text[1024]);
+    BEGIN
+      // Message Handler.
+    END;
+
+    LOCAL PROCEDURE ExecuteUIHandler@78();
+    BEGIN
+      // Generate Dummy message. Required for executing the test case successfully.
+      IF CONFIRM(STRSUBSTNO(CrMemoCorrInvNoQst)) THEN ;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@26(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE RunAdjustExchRateReqPageHandler@1150011(VAR AdjustExchangeRates@1150000 : TestRequestPage 595);
+    BEGIN
+      AdjustExchangeRates.AdjVendors.SETVALUE(TRUE);
+      AdjustExchangeRates.Post.SETVALUE(TRUE);
+      AdjustExchangeRates.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

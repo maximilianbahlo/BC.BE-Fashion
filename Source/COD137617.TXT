@@ -1,0 +1,976 @@
+﻿OBJECT Codeunit 137617 Production & Assembly Costing
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Adjust Cost Item Entries] [Rounding]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryInventory@1000 : Codeunit 132201;
+      LibraryWarehouse@1008 : Codeunit 132204;
+      LibraryAssembly@1005 : Codeunit 132207;
+      LibraryManufacturing@1003 : Codeunit 132202;
+      LibraryCosting@1004 : Codeunit 132200;
+      LibraryRandom@1006 : Codeunit 130440;
+      LibrarySetupStorage@1007 : Codeunit 131009;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      isInitialized@1002 : Boolean;
+
+    [Test]
+    PROCEDURE TransferRoundingAfterChangingAvgCostCalcType@9();
+    VAR
+      Item@1000 : Record 27;
+      Location@1003 : Record 14;
+      ItemJournalLine@1001 : Record 83;
+      ItemJournalBatch@1002 : Record 233;
+      InventorySetup@1006 : Record 313;
+    BEGIN
+      // [SCENARIO 359395] Cost adjustment of transfers of an average-cost item after changing cost calculation type from "Item" to "Item & Location & Variant"
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = Item
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::Item);
+
+      // [GIVEN] Item "I" with Average costing method
+      CreateItem(Item,LibraryRandom.RandDec(10000,5),Item."Costing Method"::Average);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+
+      // [GIVEN] Post purchase and partial sale of item "I" on location "L1"
+      PostPurchaseAndSaleItemJnlLines(Item."No.");
+
+      // [GIVEN] Transfer remaining quantity of item "I" to location "L2"
+      SelectTransferJournalBatch(ItemJournalBatch);
+      CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Transfer,Item."No.",3 * 3.71,WORKDATE);
+      ItemJournalLine.VALIDATE("New Location Code",Location.Code);
+      ItemJournalLine.MODIFY(TRUE);
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+      // [GIVEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      VerifyInvtIsZero(Item."No.");
+
+      // [GIVEN] Set average cost calculation type = Item & Location & Variant
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::"Item & Location & Variant");
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Inventory cost amount is 0
+      VerifyInvtIsZero(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnRoundingAfterChangingAvgCostCalcType@12();
+    VAR
+      Item@1000 : Record 27;
+      ItemJournalLine@1001 : Record 83;
+      ItemJournalBatch@1002 : Record 233;
+      ItemLedgEntry@1005 : Record 32;
+      InventorySetup@1006 : Record 313;
+    BEGIN
+      // [SCENARIO 359395] Cost adjustment of average-costed sales returns after changing cost calculation type from "Item" to "Item & Location & Variant"
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = Item
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::Item);
+
+      // [GIVEN] Item "I" with "Average" costing method
+      CreateItem(Item,LibraryRandom.RandDec(10000,5),Item."Costing Method"::Average);
+
+      // [GIVEN] Post purchase and sales entries for item "I" without fixed cost application
+      PostPurchaseAndSaleItemJnlLines(Item."No.");
+
+      SelectItemJournalBatch(ItemJournalBatch);
+      CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",3 * 3.71,WORKDATE);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Post partial sales return with cost application
+      ItemLedgEntry.FINDLAST;
+      CreateItemJournalLineWithAppliesFrom(
+        ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",-3 * 3.71,'',ItemLedgEntry."Entry No.",WORKDATE);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+      // [GIVEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      VerifyInvtIsZero(Item."No.");
+
+      // [GIVEN] Set average cost calculation type = Item & Location & Variant
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::"Item & Location & Variant");
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Inventory cost amount is 0
+      VerifyInvtIsZero(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnPostingOnDifferentDates@14();
+    VAR
+      Item@1000 : Record 27;
+      ItemJournalLine@1001 : Record 83;
+      ItemJournalBatch@1007 : Record 233;
+      ItemLedgEntry@1004 : Record 32;
+      InventorySetup@1005 : Record 313;
+      I@1002 : Integer;
+      PostingDate@1003 : Date;
+    BEGIN
+      // [SCENARIO 359395] Cost adjustment of average-costed sales returns on different dates after changing cost calculation type from "Item" to "Item & Location & Variant"
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = Item
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::Item);
+
+      // [GIVEN] Item "I" with "Average" costing method
+      CreateItem(Item,LibraryRandom.RandDec(10000,5),Item."Costing Method"::Average);
+
+      // [GIVEN] Post purchase and partial sale for item "I" without fixed cost application
+      PostManyPurchasesAndSalesNoApplication(Item."No.");
+
+      // [GIVEN] Sale remaining quantity of item "I" and undo sale with cost application on different date
+      PostingDate := WORKDATE;
+      SelectItemJournalBatch(ItemJournalBatch);
+      FOR I := 1 TO 9 DO BEGIN
+        CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",3.71,PostingDate);
+        LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+        ItemLedgEntry.FINDLAST;
+        PostingDate := PostingDate + 1;
+        CreateItemJournalLineWithAppliesFrom(
+          ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",-3.71,'',ItemLedgEntry."Entry No.",PostingDate);
+        LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+      END;
+
+      // [GIVEN] Adjust cost
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      VerifyInvtIsZero(Item."No.");
+
+      // [GIVEN] Set average cost calculation type = Item & Location & Variant
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::"Item & Location & Variant");
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Inventory cost amount is 0
+      VerifyInvtIsZero(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE TransfersAndAppliedSalesAfterChangingAvgCostCalcType@8();
+    VAR
+      Item@1000 : Record 27;
+      Location@1001 : Record 14;
+      ItemJournalLine@1006 : Record 83;
+      ItemJournalBatch@1003 : Record 233;
+      InventorySetup@1004 : Record 313;
+      I@1002 : Integer;
+    BEGIN
+      // [SCENARIO 359395] Cost adjustment of average-costed item with sales and transfers posted without fixed application after changing cost calculation type from "Item" to "Item & Location & Variant"
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = Item
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::Item);
+
+      // [GIVEN] Item "I" with "Average" costing method
+      CreateItem(Item,LibraryRandom.RandDec(10000,5),Item."Costing Method"::Average);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+
+      // [GIVEN] Post purchase and partial sale for item "I" without fixed cost application
+      PostManyPurchasesAndSalesNoApplication(Item."No.");
+
+      // [GIVEN] Transfer remaining quantity to another location
+      SelectTransferJournalBatch(ItemJournalBatch);
+      FOR I := 1 TO 9 DO BEGIN
+        CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Transfer,Item."No.",3.71,WORKDATE);
+        ItemJournalLine.VALIDATE("New Location Code",Location.Code);
+        ItemJournalLine.MODIFY(TRUE);
+      END;
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+      // [GIVEN] Adjust cost
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      VerifyInvtIsZero(Item."No.");
+
+      // [GIVEN] Set average cost calculation type = Item & Location & Variant
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::"Item & Location & Variant");
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Inventory cost amount is 0
+      VerifyInvtIsZero(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnRoundingWithFixedCostApplication@11();
+    VAR
+      Item@1000 : Record 27;
+      ItemJournalLine@1001 : Record 83;
+      ItemJournalBatch@1005 : Record 233;
+      ItemLedgEntry@1004 : Record 32;
+      InventorySetup@1006 : Record 313;
+      i@1002 : Integer;
+    BEGIN
+      // [SCENARIO 359395] Cost adjustment of average-costed item with sales and returns posted with fixed application after changing cost calculation type from "Item" to "Item & Location & Variant"
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = Item
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::Item);
+      // [GIVEN] Item "I" with "Average" costing method
+      CreateItem(Item,LibraryRandom.RandDec(10000,5),Item."Costing Method"::Average);
+      // [GIVEN] Post purchase and partial sale for item "I" without fixed cost application
+      PostManyPurchasesAndSalesNoApplication(Item."No.");
+
+      // [GIVEN] Sale remaining quantity of item "I" and undo sale with cost application on the same date
+      SelectItemJournalBatch(ItemJournalBatch);
+      FOR i := 1 TO 9 DO BEGIN
+        CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",3.71,WORKDATE);
+        LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+
+        ItemLedgEntry.FINDLAST;
+
+        Initialize;
+        CreateItemJournalLineWithAppliesFrom(
+          ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",-3.71,'',ItemLedgEntry."Entry No.",WORKDATE);
+        LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+      END;
+
+      // [GIVEN] Adjust cost
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+      VerifyInvtIsZero(Item."No.");
+
+      // [GIVEN] Set average cost calculation type = Item & Location & Variant
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::"Item & Location & Variant");
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Inventory cost amount is 0
+      VerifyInvtIsZero(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE TransfersAndAppliedSales@40();
+    VAR
+      Item@1000 : Record 27;
+      Location@1006 : Record 14;
+      ItemJnlLine@1001 : Record 83;
+      ItemJnlBatch@1008 : Record 233;
+      ItemLedgEntry@1009 : Record 32;
+      InventorySetup@1005 : Record 313;
+      FromEntryTo@1004 : Integer;
+      I@1003 : Integer;
+    BEGIN
+      // [SCENARIO 359395] Cost adjustment of an average-costed item transferred with fixed cost application
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = Item
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::Item);
+
+      // [GIVEN] Item "I" with "Average" costing method
+      CreateItem(Item,0,Item."Costing Method"::Average);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+
+      // [GIVEN] Post purchase entries for item "I" on location "L1"
+      SelectItemJournalBatch(ItemJnlBatch);
+      FOR I := 1 TO 6 DO
+        CreateItemJournalLineWithUnitCost(ItemJnlBatch,ItemJnlLine."Entry Type"::Purchase,Item."No.",2.44,6710,WORKDATE);
+      CreateItemJournalLineWithUnitCost(ItemJnlBatch,ItemJnlLine."Entry Type"::Purchase,Item."No.",1.63,6710,WORKDATE);
+
+      LibraryInventory.PostItemJournalBatch(ItemJnlBatch);
+      ItemLedgEntry.FINDLAST;
+      FromEntryTo := ItemLedgEntry."Entry No.";
+      FromEntryTo -= 2;
+
+      // [GIVEN] Transfer item "I" from location "L1" to locatin "L2", then sale from "L2" with cost application
+      SelectTransferJournalBatch(ItemJnlBatch);
+      FOR I := 1 TO 4 DO BEGIN
+        CreateItemJournalLine(ItemJnlLine,ItemJnlBatch,ItemJnlLine."Entry Type"::Transfer,Item."No.",2.44,WORKDATE);
+        ItemJnlLine.VALIDATE("New Location Code",Location.Code);
+        ItemJnlLine.MODIFY(TRUE);
+        LibraryInventory.PostItemJournalBatch(ItemJnlBatch);
+
+        ItemLedgEntry.FINDLAST;
+
+        CreateItemJournalLineWithAppliesTo(
+          ItemJnlBatch,ItemJnlLine."Entry Type"::Sale,Item."No.",2.44,Location.Code,ItemLedgEntry."Entry No.",WORKDATE);
+
+        LibraryInventory.PostItemJournalLine(ItemJnlLine."Journal Template Name",ItemJnlLine."Journal Batch Name");
+      END;
+
+      // [GIVEN] Sell remaining quantity from locaiton "L1", post with cost application
+      SelectItemJournalBatch(ItemJnlBatch);
+      CreateItemJournalLineWithAppliesTo(ItemJnlBatch,ItemJnlLine."Entry Type"::Sale,Item."No.",2.44,'',FromEntryTo,WORKDATE);
+      CreateItemJournalLineWithAppliesTo(ItemJnlBatch,ItemJnlLine."Entry Type"::Sale,Item."No.",2.44,'',FromEntryTo + 1,WORKDATE);
+      CreateItemJournalLineWithAppliesTo(ItemJnlBatch,ItemJnlLine."Entry Type"::Sale,Item."No.",1.63,'',FromEntryTo + 2,WORKDATE);
+
+      LibraryInventory.PostItemJournalBatch(ItemJnlBatch);
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Actual cost amount of item "I" is 0
+      VerifyZeroActualCostRemains(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE SalesReturnWithFixedApplication@41();
+    VAR
+      Item@1000 : Record 27;
+      Location@1006 : Record 14;
+      ItemJournalLine@1001 : Record 83;
+      ItemLedgEntry@1009 : Record 32;
+      ItemJournalBatch@1008 : Record 233;
+      InventorySetup@1005 : Record 313;
+      I@1004 : Integer;
+      FromEntryTo@1003 : Integer;
+    BEGIN
+      // [SCENARIO 359395] Adjust cost of sales with applied undo sale and a correction of undo
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = Item
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::Item);
+
+      // [GIVEN] Item "I" with "Average" costing method
+      CreateItem(Item,0,Item."Costing Method"::Average);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+
+      // [GIVEN] Post purchase entries for item "I"
+      PostPurchasesItemJournalLines(Item."No.");
+
+      ItemLedgEntry.FINDLAST;
+      FromEntryTo := ItemLedgEntry."Entry No.";
+      FromEntryTo -= 2;
+
+      SelectItemJournalBatch(ItemJournalBatch);
+      FOR I := 1 TO 4 DO BEGIN
+        // [GIVEN] Post sales entries without application to purchase
+        CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",2.44,WORKDATE);
+        LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+        // [GIVEN] Undo sale with fixed cost application
+        ItemLedgEntry.FINDLAST;
+        CreateItemJournalLineWithAppliesFrom(
+          ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",-2.44,Location.Code,ItemLedgEntry."Entry No.",WORKDATE);
+
+        LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+        // [GIVEN] Post sale with aplication to previous sales return
+        ItemLedgEntry.FINDLAST;
+        CreateItemJournalLineWithAppliesTo(
+          ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",2.44,Location.Code,ItemLedgEntry."Entry No.",WORKDATE);
+
+        LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+      END;
+      PostSalesItemJournalWithCostApplication(Item."No.",FromEntryTo,WORKDATE);
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Actual cost amount of item "I" is 0
+      VerifyZeroActualCostRemains(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE AssemblyRoundingWithFixedCostApplicationByItem@42();
+    VAR
+      Item@1000 : Record 27;
+      Location@1006 : Record 14;
+      ItemLedgEntry@1008 : Record 32;
+      ItemJournalLine@1001 : Record 83;
+      ItemJournalBatch@1009 : Record 233;
+      AssemblyHeader@1010 : Record 900;
+      AssemblyLine@1011 : Record 901;
+      InventorySetup@1005 : Record 313;
+      I@1004 : Integer;
+      FromEntryTo@1003 : Integer;
+    BEGIN
+      // [FEATURE] [Assembly] [Self-consumption] [Average Cost]
+      // [SCENARIO 359395] Adjust cost of assembly rework with self-consumption and applied sales when average cost is calculated by item.
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = Item
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::Item);
+
+      // [GIVEN] Item "I" with "Average" costing method
+      CreateItem(Item,0,Item."Costing Method"::Average);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+
+      // [GIVEN] Post purchase entries for item "I"
+      PostPurchasesItemJournalLines(Item."No.");
+
+      ItemLedgEntry.FINDLAST;
+      FromEntryTo := ItemLedgEntry."Entry No.";
+      FromEntryTo -= 2;
+
+      // [GIVEN] Create and post assembly order consuming and producing the same item "I"
+      // [GIVEN] Sell assembled items with fixed cost application
+      SelectItemJournalBatch(ItemJournalBatch);
+      FOR I := 1 TO 4 DO BEGIN
+        LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WORKDATE,Item."No.",Location.Code,2.44,'');
+        LibraryAssembly.CreateAssemblyLine(
+          AssemblyHeader,AssemblyLine,AssemblyLine.Type::Item,Item."No.",Item."Base Unit of Measure",2.44,1,'');
+        AssemblyLine.VALIDATE("Location Code",'');
+        AssemblyLine.MODIFY(TRUE);
+
+        LibraryAssembly.PostAssemblyHeader(AssemblyHeader,'');
+
+        ItemLedgEntry.FINDLAST;
+        CreateItemJournalLineWithAppliesTo(
+          ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",2.44,Location.Code,ItemLedgEntry."Entry No.",WORKDATE);
+        LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+      END;
+
+      PostSalesItemJournalWithCostApplication(Item."No.",FromEntryTo,WORKDATE);
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Actual cost amount of item "I" is 0
+      VerifyZeroActualCostRemains(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE AssemblyRoundingWithFixedCostApplicationByItemVariantLocation@107();
+    VAR
+      Item@1000 : Record 27;
+      Location@1006 : Record 14;
+      ItemLedgEntry@1008 : Record 32;
+      ItemJournalLine@1001 : Record 83;
+      ItemJournalBatch@1009 : Record 233;
+      AssemblyHeader@1010 : Record 900;
+      AssemblyLine@1011 : Record 901;
+      InventorySetup@1005 : Record 313;
+      I@1004 : Integer;
+      FromEntryTo@1003 : Integer;
+    BEGIN
+      // [FEATURE] [Assembly] [Self-consumption] [Average Cost]
+      // [SCENARIO 359395] Adjust cost of assembly rework with self-consumption and applied sales when average cost is calculated by item & location & variant.
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = "Item & Location & Variant"
+      SetAverageCostSetup(InventorySetup."Average Cost Calc. Type"::"Item & Location & Variant");
+
+      // [GIVEN] Item "I" with "Average" costing method
+      CreateItem(Item,0,Item."Costing Method"::Average);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+
+      // [GIVEN] Post purchase entries for item "I"
+      PostPurchasesItemJournalLines(Item."No.");
+
+      ItemLedgEntry.FINDLAST;
+      FromEntryTo := ItemLedgEntry."Entry No.";
+      FromEntryTo -= 2;
+
+      // [GIVEN] Create and post assembly order consuming and producing the same item "I"
+      // [GIVEN] Sell assembled items with fixed cost application
+      SelectItemJournalBatch(ItemJournalBatch);
+      FOR I := 1 TO 4 DO BEGIN
+        LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WORKDATE,Item."No.",Location.Code,2.44,'');
+        LibraryAssembly.CreateAssemblyLine(
+          AssemblyHeader,AssemblyLine,AssemblyLine.Type::Item,Item."No.",Item."Base Unit of Measure",2.44,1,'');
+        AssemblyLine.VALIDATE("Location Code",'');
+        AssemblyLine.MODIFY(TRUE);
+
+        LibraryAssembly.PostAssemblyHeader(AssemblyHeader,'');
+
+        ItemLedgEntry.FINDLAST;
+        CreateItemJournalLineWithAppliesTo(
+          ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",2.44,Location.Code,ItemLedgEntry."Entry No.",WORKDATE);
+        LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+      END;
+
+      PostSalesItemJournalWithCostApplication(Item."No.",FromEntryTo,WORKDATE);
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Actual cost amount of item "I" is 0
+      VerifyZeroActualCostRemains(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE AssemblyRoundingWithFixedCostApplicationWithinMonthValuationPeriod@43();
+    VAR
+      Item@1000 : Record 27;
+      Location@1006 : Record 14;
+      ItemLedgEntry@1008 : Record 32;
+      ItemJournalLine@1001 : Record 83;
+      ItemJournalBatch@1009 : Record 233;
+      AssemblyHeader@1010 : Record 900;
+      AssemblyLine@1011 : Record 901;
+      InventorySetup@1005 : Record 313;
+      I@1004 : Integer;
+      FromEntryTo@1003 : Integer;
+    BEGIN
+      // [FEATURE] [Assembly] [Self-consumption] [Average Cost]
+      // [SCENARIO 359395] Adjust cost of assembly rework with self-consumption and applied sales within month-long valuation period.
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = "Item" and valuation period = "Month".
+      LibraryInventory.SetAverageCostSetup(
+        InventorySetup."Average Cost Calc. Type"::Item,InventorySetup."Average Cost Period"::Month);
+
+      // [GIVEN] Item "I" with "Average" costing method
+      CreateItem(Item,0,Item."Costing Method"::Average);
+      LibraryWarehouse.CreateLocationWithInventoryPostingSetup(Location);
+
+      // [GIVEN] Post purchase entries for item "I" on WORKDATE.
+      PostPurchasesItemJournalLines(Item."No.");
+
+      ItemLedgEntry.FINDLAST;
+      FromEntryTo := ItemLedgEntry."Entry No.";
+      FromEntryTo -= 2;
+
+      // [GIVEN] Create and post assembly order consuming and producing the same item "I", due date = WORKDATE + 1 day.
+      // [GIVEN] Sell assembled items with fixed cost application on WORKDATE + 2 days.
+      SelectItemJournalBatch(ItemJournalBatch);
+      FOR I := 1 TO 4 DO BEGIN
+        LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WORKDATE + 1,Item."No.",Location.Code,2.44,'');
+        LibraryAssembly.CreateAssemblyLine(
+          AssemblyHeader,AssemblyLine,AssemblyLine.Type::Item,Item."No.",Item."Base Unit of Measure",2.44,1,'');
+        AssemblyLine.VALIDATE("Location Code",'');
+        AssemblyLine.MODIFY(TRUE);
+
+        LibraryAssembly.PostAssemblyHeader(AssemblyHeader,'');
+
+        ItemLedgEntry.FINDLAST;
+        CreateItemJournalLineWithAppliesTo(
+          ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,Item."No.",2.44,Location.Code,ItemLedgEntry."Entry No.",WORKDATE + 2);
+        LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+      END;
+
+      // [GIVEN] Sell the remaining quantity, set posting date = WORKDATE + 3 days.
+      PostSalesItemJournalWithCostApplication(Item."No.",FromEntryTo,WORKDATE + 3);
+
+      // [WHEN] Run "Adjust cost - item entries" batch job
+      LibraryCosting.AdjustCostItemEntries(Item."No.",'');
+
+      // [THEN] Actual cost amount of item "I" is 0
+      VerifyZeroActualCostRemains(Item."No.");
+    END;
+
+    [Test]
+    PROCEDURE AverageCostCalculationOfAssemblyWithSelfConsumption@1();
+    VAR
+      InventorySetup@1000 : Record 313;
+      AsmItem@1001 : Record 27;
+      CompItem@1002 : Record 27;
+      ItemJournalBatch@1003 : Record 233;
+      ItemJournalLine@1004 : Record 83;
+      AssemblyHeader@1005 : Record 900;
+      AssemblyLine@1006 : Record 901;
+      ItemLedgerEntry@1008 : Record 32;
+      i@1007 : Integer;
+    BEGIN
+      // [FEATURE] [Assembly] [Self-consumption] [Average Cost]
+      // [SCENARIO 294427] Average cost calculation of assembled item being used as a component of itself, and another component item.
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = "Item" and valuation period = "Day".
+      LibraryInventory.SetAverageCostSetup(
+        InventorySetup."Average Cost Calc. Type"::Item,InventorySetup."Average Cost Period"::Day);
+
+      // [GIVEN] Assembled item "A" and its component "C", both are set up for "Average" costing method.
+      CreateItem(AsmItem,0,AsmItem."Costing Method"::Average);
+      CreateItem(CompItem,0,CompItem."Costing Method"::Average);
+
+      // [GIVEN] Post the inventory of both items.
+      // [GIVEN] Item "A": post 1 pc for 100 LCY and another 1 pc for 180 LCY. The average cost is 140 LCY.
+      // [GIVEN] Item "C": post 2 pcs for 10 LCY each.
+      SelectItemJournalBatch(ItemJournalBatch);
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,AsmItem."No.",1,100.0,WORKDATE);
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,AsmItem."No.",1,180.0,WORKDATE);
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,CompItem."No.",2,10.0,WORKDATE);
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+      // [GIVEN] Two assembly orders for item "A".
+      // [GIVEN] Add two component lines to each order: 1 pc of item "A" and 1 pc of item "C".
+      // [GIVEN] Post both assemblies.
+      FOR i := 1 TO 2 DO BEGIN
+        LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WORKDATE,AsmItem."No.",'',1,'');
+        LibraryAssembly.CreateAssemblyLine(
+          AssemblyHeader,AssemblyLine,AssemblyLine.Type::Item,AsmItem."No.",AsmItem."Base Unit of Measure",1,1,'');
+        LibraryAssembly.CreateAssemblyLine(
+          AssemblyHeader,AssemblyLine,AssemblyLine.Type::Item,CompItem."No.",CompItem."Base Unit of Measure",1,1,'');
+        LibraryAssembly.PostAssemblyHeader(AssemblyHeader,'');
+      END;
+
+      // [GIVEN] Write the remaining quantity of "A" off the inventory.
+      CreateItemJournalLineWithUnitCost(
+        ItemJournalBatch,ItemJournalLine."Entry Type"::"Negative Adjmt.",AsmItem."No.",1,0.0,WORKDATE);
+      CreateItemJournalLineWithUnitCost(
+        ItemJournalBatch,ItemJournalLine."Entry Type"::"Negative Adjmt.",AsmItem."No.",1,0.0,WORKDATE);
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+      // [WHEN] Adjust cost of both "A" and "C".
+      LibraryCosting.AdjustCostItemEntries(STRSUBSTNO('%1|%2',AsmItem."No.",CompItem."No."),'');
+
+      // [THEN] The average cost of item "A" = 150 LCY. (140 LCY after the purchase plus 10 LCY as the consumption of component "C").
+      AsmItem.FIND;
+      AsmItem.TESTFIELD("Unit Cost",150.0);
+
+      // [THEN] The average cost of item "C" = 10 LCY.
+      CompItem.FIND;
+      CompItem.TESTFIELD("Unit Cost",10.0);
+
+      // [THEN] The average cost of output of "A" = 150 LCY.
+      // [THEN] The average cost of consumption of "A" = 140 LCY.
+      VerifyItemEntriesCost(AsmItem."No.",ItemLedgerEntry."Entry Type"::"Assembly Output",150.0);
+      VerifyItemEntriesCost(AsmItem."No.",ItemLedgerEntry."Entry Type"::"Assembly Consumption",-140.0);
+
+      // [THEN] The average cost of consumption of "C" = 10 LCY.
+      VerifyItemEntriesCost(CompItem."No.",ItemLedgerEntry."Entry Type"::"Assembly Consumption",-10.0);
+
+      // [THEN] The remaining quantity and amount of item "A" in the inventory is zero.
+      VerifyZeroActualCostRemains(AsmItem."No.");
+
+      // [THEN] The remaining quantity and amount of item "C" in the inventory is zero.
+      VerifyZeroActualCostRemains(CompItem."No.");
+    END;
+
+    [Test]
+    [HandlerFunctions(ProductionJournalModalPageHandler,ConfirmHandler,MessageHandler)]
+    PROCEDURE AverageCostCalculationOfProdOrderWithSelfConsumption@3();
+    VAR
+      InventorySetup@1008 : Record 313;
+      ProdItem@1007 : Record 27;
+      CompItem@1006 : Record 27;
+      ItemJournalBatch@1005 : Record 233;
+      ItemJournalLine@1004 : Record 83;
+      ProductionOrder@1002 : Record 5405;
+      ProdOrderLine@1009 : Record 5406;
+      ProdOrderComponent@1003 : Record 5407;
+      ItemLedgerEntry@1001 : Record 32;
+      i@1000 : Integer;
+    BEGIN
+      // [FEATURE] [Production Order] [Self-consumption] [Average Cost]
+      // [SCENARIO 294427] Average cost calculation of manufacturing item being used as a component of itself, and another component item.
+      Initialize;
+
+      // [GIVEN] Set average cost calculation type = "Item" and valuation period = "Day".
+      LibraryInventory.SetAverageCostSetup(
+        InventorySetup."Average Cost Calc. Type"::Item,InventorySetup."Average Cost Period"::Day);
+
+      // [GIVEN] Production item "P" and its component "C", both are set up for "Average" costing method.
+      CreateItem(ProdItem,0,ProdItem."Costing Method"::Average);
+      CreateItem(CompItem,0,CompItem."Costing Method"::Average);
+
+      // [GIVEN] Post the inventory of both items.
+      // [GIVEN] Item "P": post 1 pc for 100 LCY and another 1 pc for 180 LCY. The average cost is 140 LCY.
+      // [GIVEN] Item "C": post 2 pcs for 10 LCY each.
+      SelectItemJournalBatch(ItemJournalBatch);
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ProdItem."No.",1,100.0,WORKDATE);
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ProdItem."No.",1,180.0,WORKDATE);
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,CompItem."No.",2,10.0,WORKDATE);
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+      // [GIVEN] Two production orders for item "P".
+      // [GIVEN] Add two prod. order component lines to each order: 1 pc of item "P" and 1 pc of item "C".
+      // [GIVEN] Post both output and consumption.
+      // [GIVEN] Change status of the production orders to "Finished".
+      FOR i := 1 TO 2 DO BEGIN
+        LibraryManufacturing.CreateProductionOrder(
+          ProductionOrder,ProductionOrder.Status::Released,ProductionOrder."Source Type"::Item,ProdItem."No.",1);
+        LibraryManufacturing.RefreshProdOrder(ProductionOrder,FALSE,TRUE,TRUE,TRUE,FALSE);
+
+        FindProdOrderLine(ProdOrderLine,ProductionOrder);
+        CreateProdOrderComponentWithItem(ProdOrderComponent,ProdOrderLine,ProdItem."No.",1);
+        CreateProdOrderComponentWithItem(ProdOrderComponent,ProdOrderLine,CompItem."No.",1);
+        LibraryManufacturing.OpenProductionJournal(ProductionOrder,ProdOrderLine."Line No.");
+
+        ProductionOrder.FIND;
+        LibraryManufacturing.ChangeProdOrderStatus(ProductionOrder,ProductionOrder.Status::Finished,WORKDATE,TRUE);
+      END;
+
+      // [GIVEN] Write the remaining quantity of "P" off the inventory.
+      CreateItemJournalLineWithUnitCost(
+        ItemJournalBatch,ItemJournalLine."Entry Type"::"Negative Adjmt.",ProdItem."No.",1,0.0,WORKDATE);
+      CreateItemJournalLineWithUnitCost(
+        ItemJournalBatch,ItemJournalLine."Entry Type"::"Negative Adjmt.",ProdItem."No.",1,0.0,WORKDATE);
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+
+      // [WHEN] Adjust cost of both "P" and "C".
+      LibraryCosting.AdjustCostItemEntries(STRSUBSTNO('%1|%2',ProdItem."No.",CompItem."No."),'');
+
+      // [THEN] The average cost of item "P" = 150 LCY. (140 LCY after the purchase plus 10 LCY as the consumption of component "C").
+      ProdItem.FIND;
+      ProdItem.TESTFIELD("Unit Cost",150.0);
+
+      // [THEN] The average cost of item "C" = 10 LCY.
+      CompItem.FIND;
+      CompItem.TESTFIELD("Unit Cost",10.0);
+
+      // [THEN] The average cost of output of "P" = 150 LCY.
+      // [THEN] The average cost of consumption of "P" = 140 LCY.
+      VerifyItemEntriesCost(ProdItem."No.",ItemLedgerEntry."Entry Type"::Output,150.0);
+      VerifyItemEntriesCost(ProdItem."No.",ItemLedgerEntry."Entry Type"::Consumption,-140.0);
+
+      // [THEN] The average cost of consumption of "C" = 10 LCY.
+      VerifyItemEntriesCost(CompItem."No.",ItemLedgerEntry."Entry Type"::Consumption,-10.0);
+
+      // [THEN] The remaining quantity and amount of item "P" in the inventory is zero.
+      VerifyZeroActualCostRemains(ProdItem."No.");
+
+      // [THEN] The remaining quantity and amount of item "C" in the inventory is zero.
+      VerifyZeroActualCostRemains(CompItem."No.");
+    END;
+
+    LOCAL PROCEDURE Initialize@15();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Production & Assembly Costing");
+      // Lazy Setup.
+      LibrarySetupStorage.Restore;
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Production & Assembly Costing");
+
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+      LibraryERMCountryData.UpdateSalesReceivablesSetup;
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdateLocalData;
+      isInitialized := TRUE;
+      COMMIT;
+
+      LibrarySetupStorage.Save(DATABASE::"Inventory Setup");
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Production & Assembly Costing");
+    END;
+
+    LOCAL PROCEDURE CreateItem@30(VAR Item@1000 : Record 27;UnitCost@1001 : Decimal;CostingMethod@1002 : Option);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Unit Cost",UnitCost);
+      Item.VALIDATE("Costing Method",CostingMethod);
+      Item.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemJournalLine@38(VAR ItemJournalLine@1000 : Record 83;ItemJournalBatch@1001 : Record 233;EntryType@1002 : Option;ItemNo@1003 : Code[20];Qty@1004 : Decimal;PostingDate@1005 : Date);
+    BEGIN
+      LibraryInventory.CreateItemJournalLine(
+        ItemJournalLine,ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name,EntryType,ItemNo,Qty);
+      ItemJournalLine.VALIDATE("Posting Date",PostingDate);
+      ItemJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemJournalLineWithAppliesFrom@50(ItemJournalBatch@1004 : Record 233;EntryType@1003 : Option;ItemNo@1002 : Code[20];Qty@1001 : Decimal;LocationCode@1006 : Code[10];AppliesFromEntry@1000 : Integer;PostingDate@1007 : Date);
+    VAR
+      ItemJournalLine@1005 : Record 83;
+    BEGIN
+      CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,EntryType,ItemNo,Qty,PostingDate);
+      ItemJournalLine.VALIDATE("Location Code",LocationCode);
+      ItemJournalLine.VALIDATE("Applies-from Entry",AppliesFromEntry);
+      ItemJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemJournalLineWithAppliesTo@48(ItemJournalBatch@1004 : Record 233;EntryType@1003 : Option;ItemNo@1002 : Code[20];Qty@1001 : Decimal;LocationCode@1000 : Code[10];AppliesToEntry@1006 : Integer;PostingDate@1007 : Date);
+    VAR
+      ItemJournalLine@1005 : Record 83;
+    BEGIN
+      CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,EntryType,ItemNo,Qty,PostingDate);
+      ItemJournalLine.VALIDATE("Location Code",LocationCode);
+      ItemJournalLine.VALIDATE("Applies-to Entry",AppliesToEntry);
+      ItemJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemJournalLineWithUnitCost@53(ItemJournalBatch@1004 : Record 233;EntryType@1003 : Option;ItemNo@1002 : Code[20];Qty@1001 : Decimal;UnitCost@1000 : Decimal;PostingDate@1006 : Date);
+    VAR
+      ItemJournalLine@1005 : Record 83;
+    BEGIN
+      CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,EntryType,ItemNo,Qty,PostingDate);
+      ItemJournalLine.VALIDATE("Unit Amount",UnitCost);
+      ItemJournalLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateProdOrderComponentWithItem@62(VAR ProdOrderComponent@1000 : Record 5407;ProdOrderLine@1001 : Record 5406;ItemNo@1002 : Code[20];QtyPer@1003 : Decimal);
+    BEGIN
+      LibraryManufacturing.CreateProductionOrderComponent(
+        ProdOrderComponent,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",ProdOrderLine."Line No.");
+      ProdOrderComponent.VALIDATE("Item No.",ItemNo);
+      ProdOrderComponent.VALIDATE("Quantity per",QtyPer);
+      ProdOrderComponent.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE FindProdOrderLine@60(VAR ProdOrderLine@1000 : Record 5406;ProductionOrder@1001 : Record 5405);
+    BEGIN
+      ProdOrderLine.SETRANGE(Status,ProductionOrder.Status);
+      ProdOrderLine.SETRANGE("Prod. Order No.",ProductionOrder."No.");
+      ProdOrderLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE PostPurchasesItemJournalLines@20(ItemNo@1000 : Code[20]);
+    VAR
+      ItemJournalBatch@1001 : Record 233;
+      ItemJournalLine@1002 : Record 83;
+    BEGIN
+      SelectItemJournalBatch(ItemJournalBatch);
+
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,2.44,6710,WORKDATE);
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,2.44,6710,WORKDATE);
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,2.44,6710,WORKDATE);
+
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,2.44,6709,WORKDATE);
+
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,2.44,6710,WORKDATE);
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,2.44,6710,WORKDATE);
+
+      CreateItemJournalLineWithUnitCost(ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,1.63,6710,WORKDATE);
+
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+    END;
+
+    LOCAL PROCEDURE PostSalesItemJournalWithCostApplication@72(ItemNo@1000 : Code[20];EntryNo@1001 : Integer;PostingDate@1004 : Date);
+    VAR
+      ItemJournalBatch@1002 : Record 233;
+      ItemJournalLine@1003 : Record 83;
+    BEGIN
+      SelectItemJournalBatch(ItemJournalBatch);
+      CreateItemJournalLineWithAppliesTo(ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,ItemNo,2.44,'',EntryNo,PostingDate);
+      CreateItemJournalLineWithAppliesTo(ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,ItemNo,2.44,'',EntryNo + 1,PostingDate);
+      CreateItemJournalLineWithAppliesTo(ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,ItemNo,1.63,'',EntryNo + 2,PostingDate);
+
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+    END;
+
+    LOCAL PROCEDURE PostManyPurchasesAndSalesNoApplication@52(ItemNo@1002 : Code[20]);
+    VAR
+      ItemJournalBatch@1000 : Record 233;
+      ItemJournalLine@1001 : Record 83;
+      I@1003 : Integer;
+    BEGIN
+      SelectItemJournalBatch(ItemJournalBatch);
+      FOR I := 1 TO 21 DO
+        CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,3.69,WORKDATE);
+
+      FOR I := 1 TO 21 DO
+        CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,3.71,WORKDATE);
+
+      FOR I := 1 TO 21 DO
+        CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,ItemNo,3.69,WORKDATE);
+
+      FOR I := 1 TO 12 DO
+        CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,ItemNo,3.71,WORKDATE);
+
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+    END;
+
+    LOCAL PROCEDURE PostPurchaseAndSaleItemJnlLines@64(ItemNo@1000 : Code[20]);
+    VAR
+      ItemJournalBatch@1001 : Record 233;
+      ItemJournalLine@1002 : Record 83;
+    BEGIN
+      SelectItemJournalBatch(ItemJournalBatch);
+      CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,7 * 3.69,WORKDATE);
+      CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Purchase,ItemNo,7 * 3.71,WORKDATE);
+      CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,ItemNo,7 * 3.69,WORKDATE);
+      CreateItemJournalLine(ItemJournalLine,ItemJournalBatch,ItemJournalLine."Entry Type"::Sale,ItemNo,4 * 3.71,WORKDATE);
+      LibraryInventory.PostItemJournalBatch(ItemJournalBatch);
+    END;
+
+    LOCAL PROCEDURE SelectItemJournalBatch@32(VAR ItemJournalBatch@1001 : Record 233);
+    VAR
+      ItemJournalTemplate@1000 : Record 82;
+    BEGIN
+      SelectItemJournalBatchByTemplateType(ItemJournalBatch,ItemJournalTemplate.Type::Item);
+    END;
+
+    LOCAL PROCEDURE SelectTransferJournalBatch@33(VAR ItemJournalBatch@1000 : Record 233);
+    VAR
+      ItemJournalTemplate@1001 : Record 82;
+    BEGIN
+      SelectItemJournalBatchByTemplateType(ItemJournalBatch,ItemJournalTemplate.Type::Transfer);
+    END;
+
+    LOCAL PROCEDURE SelectItemJournalBatchByTemplateType@35(VAR ItemJournalBatch@1000 : Record 233;TemplateType@1002 : Option);
+    VAR
+      ItemJournalTemplate@1001 : Record 82;
+    BEGIN
+      LibraryInventory.SelectItemJournalTemplateName(ItemJournalTemplate,TemplateType);
+      LibraryInventory.SelectItemJournalBatchName(ItemJournalBatch,ItemJournalTemplate.Type,ItemJournalTemplate.Name);
+    END;
+
+    LOCAL PROCEDURE SetAverageCostSetup@58(AvgCostCalcType@1001 : Option);
+    VAR
+      InventorySetup@1000 : Record 313;
+    BEGIN
+      InventorySetup.GET;
+      LibraryInventory.UpdateAverageCostSettings(AvgCostCalcType,InventorySetup."Average Cost Period");
+    END;
+
+    LOCAL PROCEDURE VerifyItemEntriesCost@78(ItemNo@1001 : Code[20];EntryType@1002 : Option;ActualCost@1003 : Decimal);
+    VAR
+      ItemLedgerEntry@1000 : Record 32;
+    BEGIN
+      WITH ItemLedgerEntry DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Entry Type",EntryType);
+        SETAUTOCALCFIELDS("Cost Amount (Actual)");
+        FINDSET;
+        REPEAT
+          TESTFIELD("Cost Amount (Actual)",ActualCost);
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyInvtIsZero@17(ItemNo@1000 : Code[20]);
+    VAR
+      ItemLedgEntry@1001 : Record 32;
+    BEGIN
+      WITH ItemLedgEntry DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        FINDSET;
+        REPEAT
+          CALCFIELDS("Cost Amount (Expected)","Cost Amount (Actual)");
+          TESTFIELD("Cost Amount (Expected)",0);
+          TESTFIELD("Cost Amount (Actual)",0);
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyZeroActualCostRemains@70(ItemNo@1001 : Code[20]);
+    VAR
+      ValueEntry@1000 : Record 5802;
+    BEGIN
+      ValueEntry.SETRANGE("Item No.",ItemNo);
+      ValueEntry.CALCSUMS("Item Ledger Entry Quantity","Cost Amount (Actual)");
+      ValueEntry.TESTFIELD("Item Ledger Entry Quantity",0);
+      ValueEntry.TESTFIELD("Cost Amount (Actual)",0);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ProductionJournalModalPageHandler@4(VAR ProductionJournal@1000 : TestPage 5510);
+    BEGIN
+      ProductionJournal.Post.INVOKE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@7(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@2(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

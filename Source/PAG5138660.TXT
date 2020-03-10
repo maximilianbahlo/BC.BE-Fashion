@@ -1,0 +1,102 @@
+﻿OBJECT Page 5138660 Dependency Matrix Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5,PL6-obsolet;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rechenvorschrift Vorlage;
+               ENU=Dependency Matrix Template];
+    SourceTable=Table5138655;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 Dummy := Dummy::Dummy1;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 5079200;1;Group     ;
+                CaptionML=DEU=Eingaben;
+                GroupType=Group }
+
+    { 1117300035;2;Field  ;
+                CaptionML=[DEU=Menge;
+                           ENU=Price Changing];
+                SourceExpr=Quantity;
+                ValuesAllowed=[Values;Values;Prices;Prices] }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Sales Value";
+                ValuesAllowed=[Quantity;Sales Price] }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Cost Value";
+                ValuesAllowed=[Quantity;Unit Price] }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Sales Price";
+                ValuesAllowed=[Sales Value;Quantity] }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Unit Price" }
+
+    { 1117300067;2;Field  ;
+                SourceExpr=Margin;
+                ValuesAllowed=[Sales Value;Cost Value] }
+
+    { 1117300080;2;Field  ;
+                SourceExpr="Sales Value (Margin)";
+                ValuesAllowed=[Cost Value;Margin] }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Cost Value (Margin)" }
+
+    { 5079204;1;Group     ;
+                CaptionML=DEU=Preisänderungen;
+                GroupType=Group }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="CiP Sales Value incl. CiP";
+                ValuesAllowed=[Sales Value;Change in Prices] }
+
+    { 5079203;2;Field     ;
+                SourceExpr="CiP Sales Value" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="CiP Change in Prices";
+                ValuesAllowed=[Sales Value;Sales Value incl. CiP] }
+
+  }
+  CODE
+  {
+    VAR
+      Dummy@1117300000 : 'Dummy1,Dummy2';
+      Text19029759@19016026 : TextConst 'DEU=Umsatz;ENU=Sales Amount';
+      Text19018984@19018132 : TextConst 'DEU=VK-Wert;ENU=Sales Value';
+      Text19025013@19028474 : TextConst 'DEU=VK-Wert (Spanne);ENU=Sales Value (Margin)';
+      Text19032263@19031984 : TextConst 'DEU=EK-Wert;ENU=Purch. Value';
+      Text19004606@19035040 : TextConst 'DEU=Menge;ENU=Qty.';
+      Text19014325@19076246 : TextConst 'DEU=VK-Preis;ENU=Sales Price';
+
+    BEGIN
+    END.
+  }
+}
+

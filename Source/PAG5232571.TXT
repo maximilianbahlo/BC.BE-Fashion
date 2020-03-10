@@ -1,0 +1,110 @@
+﻿OBJECT Page 5232571 Posted Order Correction Subf.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,KB;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5079309;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    ActionList=ACTIONS
+    {
+      { 5079202 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079201 ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel Text;
+                                 ENU=Item Text];
+                      OnAction=VAR
+                                 OrderCorrectionMgt_LC@5079200 : Codeunit 5079261;
+                               BEGIN
+                                 OrderCorrectionMgt_LC.PstCorrLineTextShowItem(Rec);
+                               END;
+                                }
+      { 5079200 ;1   ;Action    ;
+                      CaptionML=[DEU=Ersatzartikel Text;
+                                 ENU=Substitute Item Text];
+                      OnAction=VAR
+                                 OrderCorrectionMgt_LC@5079200 : Codeunit 5079261;
+                               BEGIN
+                                 OrderCorrectionMgt_LC.PstCorrLineTextShowSubs(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Item No." }
+
+    { 62303;2  ;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Colour }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Size Run" }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr=Size }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="New Shipment Date" }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="Substitute Item No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Substitute Variant Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Substitute Colour" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Substitute Colour Description" }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="Substitute Size Run" }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="Substitute Size" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Description 2" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,362 @@
+﻿OBJECT Codeunit 142074 UT REP Reminder
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVDACH14.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUTUtility@1140003 : Codeunit 131008;
+      LibraryReportDataset@1140002 : Codeunit 131007;
+      LibraryVariableStorage@1140001 : Codeunit 131004;
+      LibraryRandom@1140000 : Codeunit 130440;
+      StartLineNoCap@1140004 : TextConst 'ENU=StartLineNo';
+
+    [Test]
+    [HandlerFunctions(ReminderTestRequestPageHandler)]
+    [TransactionModel(AutoRollback)]
+    PROCEDURE OnPreDataItemReminderLineReminderTest@1140022();
+    VAR
+      ReminderLineNo@1140000 : Integer;
+    BEGIN
+      // Purpose of the test is to validate ReminderLine - OnPreDataItem of Report ID - 122 Reminder - Test.
+      // Setup.
+      Initialize;
+      ReminderLineNo := CreateReminderLine;
+
+      // Exercise.
+      REPORT.RUN(REPORT::"Reminder - Test");  // Opens ReminderTestRequestPageHandler.
+
+      // Verify: Verify Type and Line No of Reminder Line is updated on Report Reminder - Test.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('TypeNo',2);  // 2 for Type - Customer Ledger Entry.
+      LibraryReportDataset.AssertElementWithValueExists(StartLineNoCap,ReminderLineNo);
+    END;
+
+    [Test]
+    [HandlerFunctions(ReminderRequestPageHandler)]
+    PROCEDURE OnPreDataItemIssuedReminderLineReminder@1140021();
+    VAR
+      IssuedReminderLine@1140000 : Record 298;
+    BEGIN
+      // Purpose of the test is to validate IssuedReminderLine - OnPreDataItem of Report ID - 117 Reminder.
+      // Setup.
+      Initialize;
+      CreateIssuedReminderLine(IssuedReminderLine,IssuedReminderLine."Line Type"::"Reminder Line");
+      COMMIT;  // Commit Required, Because Explicit commit is called by IncrNoPrinted function of Codeunit ID - 393 Reminder - Issue.
+
+      // Exercise.
+      LibraryVariableStorage.Enqueue(TRUE);  // ShowNotDueAmounts = TRUE, required inside ReminderRequestPageHandler.
+      REPORT.RUN(REPORT::Reminder);  // Opens ReminderRequestPageHandler.
+
+      // Verify: Verify Line No, VAT Amount and Remaining Amount of Issued Reminder Line is updated on Report Reminder.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists(StartLineNoCap,IssuedReminderLine."Line No.");
+      LibraryReportDataset.AssertElementWithValueExists('NNCVATAmount',IssuedReminderLine."VAT Amount");
+      LibraryReportDataset.AssertElementWithValueExists('RemAmt_IssuedReminderLine',IssuedReminderLine."Remaining Amount");
+    END;
+
+    [Test]
+    [HandlerFunctions(ReminderRequestPageHandler)]
+    PROCEDURE OnPreDataItemIssuedReminderLineTypeNotDueReminder@1140020();
+    VAR
+      IssuedReminderLine@1140000 : Record 298;
+    BEGIN
+      // Purpose of the test is to validate IssuedReminderLine2 - OnPreDataItem of Report ID - 117 Reminder.
+
+      // Setup: Create Reminder Line for Line Type Not Due to verify description on report Reminder.
+      Initialize;
+      OnPreDataItemIssuedReminderLineTypeReminder(IssuedReminderLine."Line Type"::"Not Due");
+    END;
+
+    [Test]
+    [HandlerFunctions(ReminderRequestPageHandler)]
+    PROCEDURE OnPreDataItemIssuedReminderLineEndingTextReminder@1140019();
+    VAR
+      IssuedReminderLine@1140000 : Record 298;
+    BEGIN
+      // Purpose of the test is to validate IssuedReminderLine2 - OnPreDataItem of Report ID - 117 Reminder.
+
+      // Setup: Create Reminder Line for Line Type Ending Text to verify description on report Reminder.
+      Initialize;
+      OnPreDataItemIssuedReminderLineTypeReminder(IssuedReminderLine."Line Type"::"Ending Text");
+    END;
+
+    LOCAL PROCEDURE OnPreDataItemIssuedReminderLineTypeReminder@1140018(LineType@1140000 : Option);
+    VAR
+      IssuedReminderLine@1140001 : Record 298;
+    BEGIN
+      // Create Reminder Line for Different Line Type.
+      CreateIssuedReminderLine(IssuedReminderLine,LineType);
+      COMMIT;  // Commit Required, Because Explicit commit is called by IncrNoPrinted function of Codeunit ID - 393 Reminder - Issue.
+
+      // Exercise.
+      LibraryVariableStorage.Enqueue(FALSE);  // ShowNotDueAmounts = FALS, required inside ReminderRequestPageHandler.
+      REPORT.RUN(REPORT::Reminder);  // Opens ReminderRequestPageHandler.
+
+      // Verify: Verify Description of Issued Reminder Line for different Line Type is updated on Report Reminder.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists('Description_IssuedReminderLine2',IssuedReminderLine.Description);
+    END;
+
+    [Test]
+    [HandlerFunctions(IssuedFinChargeMemoLineRequestPageHandler)]
+    PROCEDURE OnPreDataItemIssuedFinChargeMemoLineFinanceChargeMemo@1140017();
+    VAR
+      IssuedFinChargeMemoLine@1140000 : Record 305;
+    BEGIN
+      // Purpose of the test is to validate IssuedFinChargeMemoLine - OnPreDataItem of Report ID - 118 Finance Charge Memo.
+      // Setup.
+      Initialize;
+      CreateIssuedFinChargeMemoLine(IssuedFinChargeMemoLine);
+      UpdateIssuedFinChargeMemoLineAmount(IssuedFinChargeMemoLine);
+      COMMIT;  // Commit Required, Because Explicit commit is called by IncrNoPrinted function of Codeunit ID - 395 FinChrgMemo-Issue.
+
+      // Exercise.
+      REPORT.RUN(REPORT::"Finance Charge Memo");  // Opens FinanceChargeMemoRequestPageHandler.
+
+      // Verify: Verify Line No, Amount and VAT Amount of Issued Finance Charge Memo Line is updated on Report Finance Charge Memo.
+      LibraryReportDataset.LoadDataSetFile;
+      LibraryReportDataset.AssertElementWithValueExists(StartLineNoCap,IssuedFinChargeMemoLine."Line No.");
+      LibraryReportDataset.AssertElementWithValueExists('Amt_IssuedFinChrgMemoLine',IssuedFinChargeMemoLine.Amount);
+      LibraryReportDataset.AssertElementWithValueExists('VatAmt_IssuFinChrgMemoLine',IssuedFinChargeMemoLine."VAT Amount");
+    END;
+
+    [Test]
+    [HandlerFunctions(IssuedFinChargeMemoLineRequestPageHandler)]
+    PROCEDURE OnAfterGetRecordVATCounterFinanceChargeMemo@1140016();
+    VAR
+      IssuedFinChargeMemoLine@1140001 : Record 305;
+      VATBaseValue@1140000 : Decimal;
+    BEGIN
+      // Purpose of the test is to validate VATCounter - OnAfterGetRecord of Report ID - 118 Finance Charge Memo.
+      // Setup.
+      Initialize;
+      CreateIssuedFinChargeMemoLine(IssuedFinChargeMemoLine);
+      UpdateIssuedFinChargeMemoLine(IssuedFinChargeMemoLine);
+      COMMIT;  // Commit Required, Because Explicit commit is called by IncrNoPrinted function of Codeunit ID - 395 FinChrgMemo-Issue.
+
+      // Exercise.
+      REPORT.RUN(REPORT::"Finance Charge Memo");  // Opens FinanceChargeMemoRequestPageHandler.
+
+      // Verify: Verify VALVATBase and VALVATAmount is updated on Report Finance Charge Memo. Calculation is on the basis of trigger VATCounter - OnAfterGetRecord of Report ID - 118 Finance Charge Memo.
+      LibraryReportDataset.LoadDataSetFile;
+      VATBaseValue := (IssuedFinChargeMemoLine."VAT Amount" + IssuedFinChargeMemoLine.Amount) / (1 + IssuedFinChargeMemoLine."VAT %" / 100);
+      LibraryReportDataset.AssertElementWithValueExists('VALVATBase',VATBaseValue);
+      LibraryReportDataset.AssertElementWithValueExists('VALVATAmount',IssuedFinChargeMemoLine."VAT Amount" + IssuedFinChargeMemoLine.Amount - VATBaseValue);
+    END;
+
+    [Test]
+    [HandlerFunctions(IssuedFinChargeMemoLineRequestPageHandler)]
+    PROCEDURE OnAfterGetRecordVATCounterLCYFinanceChargeMemo@1140015();
+    VAR
+      IssuedFinChargeMemoLine@1140003 : Record 305;
+      VATBaseValue@1140002 : Decimal;
+      ExchangeRateAmount@1140001 : Decimal;
+      OldPrintVATSpecificationLCY@1140000 : Boolean;
+    BEGIN
+      // Purpose of the test is to validate VATCounter - OnAfterGetRecord of Report ID - 118 Finance Charge Memo.
+      // Setup.
+      Initialize;
+      UpdateGeneralLedgerSetup(OldPrintVATSpecificationLCY,TRUE);
+
+      ExchangeRateAmount := CreateIssuedFinChargeMemoLine(IssuedFinChargeMemoLine);
+      UpdateIssuedFinChargeMemoLine(IssuedFinChargeMemoLine);
+      COMMIT;  // Commit Required, Because Explicit commit is called by IncrNoPrinted function of Codeunit ID - 395 FinChrgMemo-Issue.
+
+      // Exercise.
+      REPORT.RUN(REPORT::"Finance Charge Memo");  // Opens FinanceChargeMemoRequestPageHandler.
+
+      // Verify: Verify VALVATBaseLCY and NewVALVATAmountLCY is updated on Report Finance Charge Memo. Calculation is on the basis of trigger VATCounterLCY - OnAfterGetRecord of Report ID - 118 Finance Charge Memo.
+      LibraryReportDataset.LoadDataSetFile;
+      VATBaseValue := (IssuedFinChargeMemoLine."VAT Amount" + IssuedFinChargeMemoLine.Amount) / (1 + IssuedFinChargeMemoLine."VAT %" / 100);
+      LibraryReportDataset.AssertElementWithValueExists('VALVATBaseLCY',ROUND(VATBaseValue / ExchangeRateAmount));
+      LibraryReportDataset.AssertElementWithValueExists('NewVALVATAmountLCY',ROUND((IssuedFinChargeMemoLine."VAT Amount" + IssuedFinChargeMemoLine.Amount - VATBaseValue) / ExchangeRateAmount));
+
+      // Teardown.
+      UpdateGeneralLedgerSetup(OldPrintVATSpecificationLCY,OldPrintVATSpecificationLCY);
+    END;
+
+    LOCAL PROCEDURE Initialize@1140014();
+    BEGIN
+      LibraryVariableStorage.Clear;
+    END;
+
+    LOCAL PROCEDURE CreateCustomerPostingGroup@1140013(VAR CustomerPostingGroup@1140000 : Record 92);
+    BEGIN
+      CustomerPostingGroup.Code := LibraryUTUtility.GetNewCode10;
+      CustomerPostingGroup.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateReminderHeader@1140012() : Code[20];
+    VAR
+      CustomerPostingGroup@1140001 : Record 92;
+      ReminderHeader@1140000 : Record 295;
+    BEGIN
+      CreateCustomerPostingGroup(CustomerPostingGroup);
+      ReminderHeader."No." := LibraryUTUtility.GetNewCode;
+      ReminderHeader."Customer Posting Group" := CustomerPostingGroup.Code;
+      ReminderHeader.INSERT;
+      EXIT(ReminderHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateReminderLine@1140011() : Integer;
+    VAR
+      ReminderLine@1140000 : Record 296;
+    BEGIN
+      ReminderLine."Reminder No." := CreateReminderHeader;
+      ReminderLine."Line No." := 1;
+      ReminderLine."Line Type" := ReminderLine."Line Type"::"Reminder Line";
+      ReminderLine.Type := ReminderLine.Type::"Customer Ledger Entry";
+      ReminderLine.INSERT;
+      LibraryVariableStorage.Enqueue(ReminderLine."Reminder No.");  // Required inside ReminderTestRequestPageHandler.
+      LibraryVariableStorage.Enqueue(FALSE);  // ShowNotDueAmounts = FALSE, required inside ReminderRequestPageHandler.
+      EXIT(ReminderLine."Line No.")
+    END;
+
+    LOCAL PROCEDURE CreateIssuedReminderHeader@1140010() : Code[20];
+    VAR
+      CustomerPostingGroup@1140001 : Record 92;
+      IssuedReminderHeader@1140000 : Record 297;
+    BEGIN
+      CreateCustomerPostingGroup(CustomerPostingGroup);
+      IssuedReminderHeader."No." := LibraryUTUtility.GetNewCode;
+      IssuedReminderHeader."Customer Posting Group" := CustomerPostingGroup.Code;
+      IssuedReminderHeader.INSERT;
+      EXIT(IssuedReminderHeader."No.");
+    END;
+
+    LOCAL PROCEDURE CreateIssuedReminderLine@1140009(VAR IssuedReminderLine@1140001 : Record 298;LineType@1140000 : Option);
+    BEGIN
+      IssuedReminderLine."Reminder No." := CreateIssuedReminderHeader;
+      IssuedReminderLine."Line No." := 1;
+      IssuedReminderLine.Description := 'Description';
+      IssuedReminderLine."Line Type" := LineType;
+      IssuedReminderLine.Type := IssuedReminderLine.Type::"Customer Ledger Entry";
+      IssuedReminderLine."Remaining Amount" := LibraryRandom.RandDec(10,2);
+      IssuedReminderLine."VAT Amount" := LibraryRandom.RandDec(10,2);
+      IssuedReminderLine.INSERT;
+      LibraryVariableStorage.Enqueue(IssuedReminderLine."Reminder No.");  // Required inside ReminderRequestPageHandler.
+    END;
+
+    LOCAL PROCEDURE CreateGLAccount@1140008() : Code[20];
+    VAR
+      VATPostingSetup@1140001 : Record 325;
+      GLAccount@1140000 : Record 15;
+    BEGIN
+      VATPostingSetup.FINDFIRST;
+      GLAccount."No." := LibraryUTUtility.GetNewCode;
+      GLAccount."VAT Bus. Posting Group" := VATPostingSetup."VAT Bus. Posting Group";
+      GLAccount."VAT Prod. Posting Group" := VATPostingSetup."VAT Prod. Posting Group";
+      GLAccount.INSERT;
+      EXIT(GLAccount."No.");
+    END;
+
+    LOCAL PROCEDURE CreateIssuedFinChargeMemoHeader@1140007(VAR CurrencyExchangeRate@1140000 : Record 330) : Code[20];
+    VAR
+      CustomerPostingGroup@1140003 : Record 92;
+      IssuedFinChargeMemoHeader@1140002 : Record 304;
+      GLAccountNo@1140001 : Code[20];
+    BEGIN
+      CurrencyExchangeRate.FINDFIRST;
+      GLAccountNo := CreateGLAccount;;
+      CreateCustomerPostingGroup(CustomerPostingGroup);
+      CustomerPostingGroup."Additional Fee Account" := GLAccountNo;
+      CustomerPostingGroup."Interest Account" := GLAccountNo;
+      CustomerPostingGroup.MODIFY;
+
+      IssuedFinChargeMemoHeader."No." := LibraryUTUtility.GetNewCode;
+      IssuedFinChargeMemoHeader."Customer Posting Group" := CustomerPostingGroup.Code;
+      IssuedFinChargeMemoHeader."Currency Code" := CurrencyExchangeRate."Currency Code";
+      IssuedFinChargeMemoHeader."Posting Date" := CurrencyExchangeRate."Starting Date";
+      IssuedFinChargeMemoHeader.INSERT;
+      EXIT(IssuedFinChargeMemoHeader."No.")
+    END;
+
+    LOCAL PROCEDURE CreateIssuedFinChargeMemoLine@1140006(VAR IssuedFinChargeMemoLine@1140000 : Record 305) : Decimal;
+    VAR
+      CurrencyExchangeRate@1140001 : Record 330;
+    BEGIN
+      IssuedFinChargeMemoLine."Finance Charge Memo No." := CreateIssuedFinChargeMemoHeader(CurrencyExchangeRate);
+      IssuedFinChargeMemoLine."Line No." := 1;
+      IssuedFinChargeMemoLine.Type := IssuedFinChargeMemoLine.Type::"Customer Ledger Entry";
+      IssuedFinChargeMemoLine.INSERT;
+      LibraryVariableStorage.Enqueue(IssuedFinChargeMemoLine."Finance Charge Memo No.");  // Required inside FinanceChargeMemoRequestPageHandler.
+      EXIT(CurrencyExchangeRate."Exchange Rate Amount" / CurrencyExchangeRate."Relational Exch. Rate Amount");
+    END;
+
+    LOCAL PROCEDURE UpdateIssuedFinChargeMemoLine@1140005(VAR IssuedFinChargeMemoLine@1140000 : Record 305);
+    BEGIN
+      IssuedFinChargeMemoLine."VAT Identifier" := LibraryUTUtility.GetNewCode10;
+      IssuedFinChargeMemoLine."VAT Calculation Type" := IssuedFinChargeMemoLine."VAT Calculation Type"::"Normal VAT";
+      IssuedFinChargeMemoLine."Tax Group Code" := LibraryUTUtility.GetNewCode10;
+      IssuedFinChargeMemoLine."VAT %" := LibraryRandom.RandDec(10,2);
+      UpdateIssuedFinChargeMemoLineAmount(IssuedFinChargeMemoLine);
+    END;
+
+    LOCAL PROCEDURE UpdateIssuedFinChargeMemoLineAmount@1140004(VAR IssuedFinChargeMemoLine@1140000 : Record 305);
+    BEGIN
+      IssuedFinChargeMemoLine.Amount := LibraryRandom.RandDec(10,2);
+      IssuedFinChargeMemoLine."VAT Amount" := LibraryRandom.RandDec(10,2);
+      IssuedFinChargeMemoLine.MODIFY;
+    END;
+
+    LOCAL PROCEDURE UpdateGeneralLedgerSetup@1140003(VAR OldPrintVATSpecificatioInLCY@1140001 : Boolean;NewPrintVATSpecificatioInLCY@1140000 : Boolean);
+    VAR
+      GeneralLedgerSetup@1140002 : Record 98;
+    BEGIN
+      GeneralLedgerSetup.GET;
+      OldPrintVATSpecificatioInLCY := GeneralLedgerSetup."Print VAT specification in LCY";
+      GeneralLedgerSetup."Print VAT specification in LCY" := NewPrintVATSpecificatioInLCY;
+      GeneralLedgerSetup.MODIFY;
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ReminderTestRequestPageHandler@1140002(VAR ReminderTest@1140000 : TestRequestPage 122);
+    VAR
+      No@1140001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(No);
+      ReminderTest."Reminder Header".SETFILTER("No.",No);
+      ReminderTest.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE ReminderRequestPageHandler@1140001(VAR Reminder@1140000 : TestRequestPage 117);
+    VAR
+      No@1140001 : Variant;
+      ShowNotDueAmounts@1140002 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(No);
+      LibraryVariableStorage.Dequeue(ShowNotDueAmounts);
+      Reminder."Issued Reminder Header".SETFILTER("No.",No);
+      Reminder.ShowNotDueAmounts.SETVALUE(ShowNotDueAmounts);
+      Reminder.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    [RequestPageHandler]
+    PROCEDURE IssuedFinChargeMemoLineRequestPageHandler@1140000(VAR FinanceChargeMemo@1140000 : TestRequestPage 118);
+    VAR
+      No@1140001 : Variant;
+    BEGIN
+      LibraryVariableStorage.Dequeue(No);
+      FinanceChargeMemo."Issued Fin. Charge Memo Header".SETFILTER("No.",No);
+      FinanceChargeMemo.SAVEASXML(LibraryReportDataset.GetParametersFileName,LibraryReportDataset.GetFileName);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

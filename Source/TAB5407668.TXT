@@ -1,0 +1,69 @@
+﻿OBJECT Table 5407668 Sanction Template Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,SM;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mängellistenvorlagenzeile;
+               ENU=Sanction Template Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Sanction Template Header";
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Kopfzeile,Aufgabe;
+                                                                    ENU=Headline,Task];
+                                                   OptionString=Headline,Task }
+    { 4   ;   ;Task No.            ;Code10        ;TableRelation="Sanction Task";
+                                                   OnValidate=VAR
+                                                                SanctionTask_LT@1117300000 : Record 5407669;
+                                                              BEGIN
+                                                                TESTFIELD(Type,Type::Task);
+                                                                IF (xRec."Task No." <> "Task No.") AND SanctionTask_LT.GET("Task No.") THEN BEGIN
+                                                                  Description := SanctionTask_LT.Description;
+                                                                  "Description 2" := SanctionTask_LT."Description 2";
+                                                                  "Base Quantity" := SanctionTask_LT."Base Quantity";
+                                                                  "Unit Price (LCY)" := SanctionTask_LT."Price (LCY)";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=Task No.] }
+    { 5   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 6   ;   ;Base Quantity       ;Decimal       ;CaptionML=[DEU=Basiseinheit;
+                                                              ENU=Base Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=1 }
+    { 7   ;   ;Unit Price (LCY)    ;Decimal       ;CaptionML=[DEU=Stückpreis (MW);
+                                                              ENU=Unit Price (LCY)] }
+    { 8   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation] }
+    { 9   ;   ;Description 2       ;Text80        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

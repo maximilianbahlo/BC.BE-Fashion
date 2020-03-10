@@ -1,0 +1,678 @@
+﻿OBJECT Codeunit 137916 SCM Assembly Reservation I
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Assembly] [Reservation] [SCM]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryAssembly@1005 : Codeunit 132207;
+      LibraryManufacturing@1011 : Codeunit 132202;
+      LibraryInventory@1117 : Codeunit 132201;
+      LibraryItemTracking@1006 : Codeunit 130502;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryPurchase@1009 : Codeunit 130512;
+      LibraryWarehouse@1000 : Codeunit 132204;
+      LibraryRandom@1012 : Codeunit 130440;
+      LibraryVariableStorage@1008 : Codeunit 131004;
+      LibraryUtility@1013 : Codeunit 131000;
+      Assert@1002 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      WorkDate2@1004 : Date;
+      Initialized@1003 : Boolean;
+      ItemTrackingOption@1014 : 'AssignLotNo,AssignLotNoManual,AssignLotNos,SelectLotNo';
+      WrongRemainingQtyErr@1007 : TextConst 'ENU=Wrong Remaining Quantity in the availability page';
+      WrongReservedQtyErr@1010 : TextConst 'ENU=Wrong Reserved Quantity in the availability page';
+
+    [Test]
+    [HandlerFunctions(ReservationPage,AvailToReservePage)]
+    PROCEDURE TestAsmHeaderItemLedEntries@1();
+    VAR
+      ParentItem@1000 : Record 27;
+      ChildItem@1001 : Record 27;
+      AssemblyHeader@1002 : Record 900;
+      AssemblyLine@1003 : Record 901;
+    BEGIN
+      // [FEATURE] [Available - Item Ledg. Entries]
+
+      Initialize;
+      CreateItem(ParentItem);
+      CreateItem(ChildItem);
+      AddItemToInventory(ChildItem,1);
+      CreateAssemblyOrder(AssemblyHeader,AssemblyLine,ParentItem."No.",ChildItem."No.",WorkDate2,1,'');
+
+      AssemblyLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPage,AvailToReserveAsmHeaderPage)]
+    PROCEDURE TestAsmHeaderFromSalesLine@2();
+    VAR
+      ParentItem@1000 : Record 27;
+      ChildItem@1001 : Record 27;
+      AssemblyHeader@1002 : Record 900;
+      AssemblyLine@1003 : Record 901;
+      SalesLine@1005 : Record 37;
+    BEGIN
+      // [FEATURE] [Available - Assembly Headers]
+
+      Initialize;
+      CreateItem(ParentItem);
+      CreateItem(ChildItem);
+
+      CreateSalesOrder(SalesLine,WorkDate2,ParentItem."No.",916);
+      CreateAssemblyOrder(AssemblyHeader,AssemblyLine,ParentItem."No.",ChildItem."No.",WorkDate2,916,'');
+
+      LibraryVariableStorage.Enqueue(916);
+      SalesLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPage,AvailToReserveAsmLinePage)]
+    PROCEDURE TestAsmLineFromPurchaseLine@6();
+    VAR
+      ParentItem@1000 : Record 27;
+      ChildItem@1001 : Record 27;
+      AssemblyHeader@1002 : Record 900;
+      AssemblyLine@1003 : Record 901;
+      PurchaseHeader@1008 : Record 38;
+      PurchaseLine@1009 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Assembly Lines]
+
+      Initialize;
+      CreateItem(ParentItem);
+      CreateItem(ChildItem);
+
+      CreatePurchaseOrder(PurchaseHeader,PurchaseLine,ChildItem."No.",917);
+
+      CreateAssemblyOrder(
+        AssemblyHeader,AssemblyLine,ParentItem."No.",ChildItem."No.",CALCDATE('<3D>',PurchaseLine."Expected Receipt Date"),917,'');
+
+      LibraryVariableStorage.Enqueue(917);
+      PurchaseLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPage,AvailAssemblyHeadersCancelReservationHandler,ConfirmYesHandler)]
+    PROCEDURE ReserveFromAssemblySupplyCancelReservation@11();
+    VAR
+      ParentItem@1000 : Record 27;
+      AssemblyHeader@1001 : Record 900;
+      SalesLine@1003 : Record 37;
+    BEGIN
+      // [FEATURE] [Available - Assembly Headers]
+
+      Initialize;
+      CreateItem(ParentItem);
+      LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WorkDate2,ParentItem."No.",'',1,'');
+
+      CreateSalesOrder(SalesLine,WorkDate2,ParentItem."No.",1);
+
+      LibrarySales.AutoReserveSalesLine(SalesLine);
+      SalesLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPage,AvailAssemblyHeadersDrillDownQtyHandler,ReservationEntriesPageHandler)]
+    PROCEDURE ReserveFromAssemblySupplyDrillDownQuantity@19();
+    VAR
+      Item@1000 : Record 27;
+      AssemblyHeader@1001 : Record 900;
+      SalesLine@1003 : Record 37;
+    BEGIN
+      // [FEATURE] [Available - Assembly Headers]
+
+      Initialize;
+      CreateItem(Item);
+      LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,WorkDate2,Item."No.",'',1,'');
+
+      CreateSalesOrder(SalesLine,WorkDate2,Item."No.",1);
+      LibrarySales.AutoReserveSalesLine(SalesLine);
+      SalesLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler,ReservationPage,AvailToReserveAsmLinePage)]
+    PROCEDURE ReserveAssemblyDemandFromTransferSupply@32();
+    VAR
+      FromLocation@1000 : Record 14;
+      ToLocation@1001 : Record 14;
+      InTransitLocation@1002 : Record 14;
+      TransferHeader@1003 : Record 5740;
+      TransferLine@1004 : Record 5741;
+      ParentItem@1005 : Record 27;
+      ChildItem@1006 : Record 27;
+      AssemblyHeader@1007 : Record 900;
+      AssemblyLine@1008 : Record 901;
+    BEGIN
+      // [FEATURE] [Available - Assembly Lines]
+      // [SCENARIO] Item can be reserved from "Available - Assembly Lines" page when demand is Assembly Order, and supply - Transfer Order
+
+      CreateItem(ParentItem);
+      CreateItem(ChildItem);
+      LibraryWarehouse.CreateLocation(FromLocation);
+      LibraryWarehouse.CreateLocation(ToLocation);
+      LibraryWarehouse.CreateInTransitLocation(InTransitLocation);
+      LibraryInventory.CreateTransferHeader(TransferHeader,FromLocation.Code,ToLocation.Code,InTransitLocation.Code);
+      LibraryInventory.CreateTransferLine(TransferHeader,TransferLine,ChildItem."No.",LibraryRandom.RandInt(1000));
+
+      CreateAssemblyOrder(
+        AssemblyHeader,AssemblyLine,ParentItem."No.",ChildItem."No.",WorkDate2,TransferLine.Quantity,ToLocation.Code);
+
+      LibraryVariableStorage.Enqueue(TransferLine.Quantity);
+      TransferLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPage,AvailToReserveAsmLinePage)]
+    PROCEDURE ReserveAssemblyDemandFromAssemblySupply@31();
+    VAR
+      ParentItem@1000 : Record 27;
+      ChildItem@1001 : Record 27;
+      AssemblyHeader@1002 : ARRAY [2] OF Record 900;
+      AssemblyLine@1003 : ARRAY [2] OF Record 901;
+      Qty@1004 : Decimal;
+    BEGIN
+      // [FEATURE] [Available - Assembly Lines]
+      // [SCENARIO] Item can be reserved from "Available - Assembly Lines" page when demand is Assembly Order, and supply - Assembly Order
+
+      CreateItem(ParentItem);
+      CreateItem(ChildItem);
+      Qty := LibraryRandom.RandDec(1000,2);
+      CreateAssemblyOrder(AssemblyHeader[1],AssemblyLine[1],ParentItem."No.",ChildItem."No.",WORKDATE,Qty,'');
+      CreateAssemblyOrder(AssemblyHeader[2],AssemblyLine[2],ChildItem."No.",ParentItem."No.",WorkDate2,Qty,'');
+
+      LibraryVariableStorage.Enqueue(Qty);
+      AssemblyHeader[1].ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPage,AvailableAssemblyLinesCancelReservationPageHandler,ConfirmYesHandler)]
+    PROCEDURE ReserveAssemblyDemandCancelReservation@45();
+    VAR
+      ParentItem@1000 : Record 27;
+      ChildItem@1001 : Record 27;
+      AssemblyHeader@1002 : Record 900;
+      AssemblyLine@1003 : Record 901;
+      PurchaseHeader@1004 : Record 38;
+      PurchaseLine@1005 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Assembly Lines]
+      // [SCENARIO] Reservation should be cancelled when "Cancel Reservation" action is executed in "Available - Assembly Lines" page
+
+      CreateItem(ParentItem);
+      CreateItem(ChildItem);
+      ChildItem.VALIDATE(Reserve,ChildItem.Reserve::Always);
+      ChildItem.MODIFY(TRUE);
+
+      CreateAssemblyOrder(AssemblyHeader,AssemblyLine,ParentItem."No.",ChildItem."No.",WorkDate2 + 1,LibraryRandom.RandDec(1000,2),'');
+      CreatePurchaseOrder(PurchaseHeader,PurchaseLine,ChildItem."No.",AssemblyLine.Quantity);
+      AssemblyLine.AutoReserve;
+
+      PurchaseLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPage,AvailableAssemblyLinesDrillDownQtyPageHandler,ReservationEntriesPageHandler)]
+    PROCEDURE ReserveAssemblyDemandDrillDownQuantity@46();
+    VAR
+      ParentItem@1005 : Record 27;
+      ChildItem@1004 : Record 27;
+      AssemblyHeader@1003 : Record 900;
+      AssemblyLine@1002 : Record 901;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1000 : Record 39;
+    BEGIN
+      // [FEATURE] [Available - Assembly Lines]
+      // [SCENARIO] Drill down action in "Current Reserved Quantity", page "Available - Assembly Lines" should show full reserved quantity
+
+      CreateItem(ParentItem);
+      CreateItem(ChildItem);
+      CreateAssemblyOrder(AssemblyHeader,AssemblyLine,ParentItem."No.",ChildItem."No.",WorkDate2 + 1,LibraryRandom.RandDec(1000,2),'');
+      CreatePurchaseOrder(PurchaseHeader,PurchaseLine,ChildItem."No.",AssemblyLine.Quantity);
+      AssemblyLine.AutoReserve;
+
+      PurchaseLine.ShowReservation;
+    END;
+
+    [Test]
+    [HandlerFunctions(ReservationPage,AvailablePurchaseLinesModalPageHandler)]
+    PROCEDURE ReserveAssemblyDemandFromPurchaseManually@7();
+    VAR
+      ParentItem@1005 : Record 27;
+      ChildItem@1004 : Record 27;
+      AssemblyHeader@1003 : Record 900;
+      AssemblyLine@1002 : Record 901;
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1000 : Record 39;
+      ReservedQty@1006 : Decimal;
+    BEGIN
+      // [FEATURE] [Purchase]
+      // [SCENARIO 269556] Assembly line can be reserved from purchase by running "Available to Reserve" -> "Reserve" actions on reservation page.
+      Initialize;
+
+      // [GIVEN] Assembly item "A", component item "C".
+      CreateItem(ParentItem);
+      CreateItem(ChildItem);
+
+      // [GIVEN] Assembly order.
+      CreateAssemblyOrder(
+        AssemblyHeader,AssemblyLine,ParentItem."No.",ChildItem."No.",WorkDate2 + 1,LibraryRandom.RandDec(1000,2),'');
+
+      // [GIVEN] Purchase order for component "C".
+      CreatePurchaseOrder(PurchaseHeader,PurchaseLine,ChildItem."No.",AssemblyLine.Quantity);
+
+      // [WHEN] Reserve the assembly line from the purchase. Run "Available to Reserve" and then "Reserve" on reservation page.
+      AssemblyLine.ShowReservation;
+
+      // [THEN] The assembly line is reserved.
+      ReservedQty := LibraryVariableStorage.DequeueDecimal;
+      Assert.AreEqual(AssemblyLine.Quantity,ReservedQty,'The assembly line has not been reserved.');
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandlerAssignSN,EnterQuantityToCreatePageHandler)]
+    PROCEDURE CopyPostedSalesInvoiceToOrderAssemblySNTrackingReserv@12();
+    VAR
+      AsmItem@1000 : Record 27;
+      CompItem@1001 : Record 27;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+      Qty@1005 : Integer;
+    BEGIN
+      // [SCENARIO 269128] When copying a sales order with linked assembly with "Copy Document", reservation is established between sales and assembly, serial numbers are not copied from the original document
+
+      Initialize;
+
+      LibrarySales.SetStockoutWarning(FALSE);
+
+      // [GIVEN] Assembled item "A", tracked by serial number
+      LibraryItemTracking.CreateSerialItem(AsmItem);
+
+      // [GIVEN] Item "C", assembly component for the item "A"
+      Qty := LibraryRandom.RandInt(10);
+      CreateBOMComponentItem(AsmItem,CompItem,1);
+      AddItemToInventory(CompItem,Qty * 2);
+
+      // [GIVEN] Sales order for item "A". "Assemble-to-Order" link is created for a new assembly order, serial numbers assigned.
+      CreateSalesOrderWithTrackedAssembleToOrder(SalesHeader,SalesLine,AsmItem."No.",Qty);
+
+      // [GIVEN] Post the assembly and sale
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [WHEN] Copy the posted sales invoice into a new order
+      CopySalesDocumentFromPostedInvoice(SalesHeader,SalesLine."Document No.");
+
+      // [THEN] New sales line is reserved against an assembly order. Serial numbers are not copied from the original sales order.
+      VerifyReservationEntry(AsmItem."No.",'','',-SalesLine.Quantity);
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemTrackingLinesPageHandlerTrackingOption)]
+    PROCEDURE CopyPostedSalesInvoiceToOrderAssemblyLotTrackingReserv@13();
+    VAR
+      AsmItem@1000 : Record 27;
+      CompItem@1001 : Record 27;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+      LotNos@1007 : ARRAY [3] OF Code[20];
+      LotQty@1009 : ARRAY [3] OF Decimal;
+      TotalQty@1010 : Decimal;
+      I@1008 : Integer;
+    BEGIN
+      // [FEATURE] [Copy Document] [Item Tracking]
+      // [SCENARIO 269128] When copying a sales order with linked assembly with "Copy Document", reservation is established between sales and assembly, lot numbers are copied from the original document
+
+      Initialize;
+
+      LibrarySales.SetStockoutWarning(FALSE);
+
+      // [GIVEN] Assembled item "A", tracked by lot number
+      LibraryItemTracking.CreateLotItem(AsmItem);
+
+      // [GIVEN] Item "C", assembly component for the item "A"
+      CreateBOMComponentItem(AsmItem,CompItem,1);
+
+      FOR I := 1 TO ARRAYLEN(LotNos) DO BEGIN
+        LotNos[I] := LibraryUtility.GenerateGUID;
+        LotQty[I] := LibraryRandom.RandInt(10);
+        TotalQty += LotQty[I];
+      END;
+
+      AddItemToInventory(CompItem,TotalQty);
+
+      // [GIVEN] Sales order for item "A". "Assemble-to-Order" link is created for a new assembly order. Item is sold is 3 lots: "L1" - "X" pcs, "L2" - "Y" pcs, "L3" - "Z" pcs
+      LibraryVariableStorage.Enqueue(ItemTrackingOption::AssignLotNos);
+      LibraryVariableStorage.Enqueue(ARRAYLEN(LotNos));
+      FOR I := 1 TO ARRAYLEN(LotNos) DO BEGIN
+        LibraryVariableStorage.Enqueue(LotNos[I]);
+        LibraryVariableStorage.Enqueue(LotQty[I]);
+      END;
+      CreateSalesOrderWithTrackedAssembleToOrder(SalesHeader,SalesLine,AsmItem."No.",TotalQty);
+
+      // [GIVEN] Post the assembly and sale
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [WHEN] Copy the posted sales invoice into a new order
+      CopySalesDocumentFromPostedInvoice(SalesHeader,SalesLine."Document No.");
+
+      // [THEN] New sales line is reserved against an assembly order. Lot numbers are copied into the new order.
+      FOR I := 1 TO ARRAYLEN(LotNos) DO
+        VerifyReservationEntry(AsmItem."No.",'',LotNos[I],LotQty[I]);
+    END;
+
+    [Test]
+    PROCEDURE CopyPostedSalesInvoiceToOrderAssemblyReservNoTracking@34();
+    VAR
+      AsmItem@1000 : Record 27;
+      CompItem@1001 : Record 27;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+      Qty@1005 : Integer;
+    BEGIN
+      // [FEATURE] [Copy Document]
+      // [SCENARIO 269128] When copying a sales order with linked assembly with "Copy Document", reservation is established between sales and assembly if item is not tracked
+
+      Initialize;
+
+      LibrarySales.SetStockoutWarning(FALSE);
+
+      // [GIVEN] Assembled item "A" without tracking
+      LibraryInventory.CreateItem(AsmItem);
+
+      // [GIVEN] Item "C", assembly component for the item "A"
+      Qty := LibraryRandom.RandInt(10);
+      CreateBOMComponentItem(AsmItem,CompItem,1);
+      AddItemToInventory(CompItem,Qty * 2);
+
+      // [GIVEN] Sales order for item "A". "Assemble-to-Order" link is created for a new assembly order
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo);
+      SalesHeader.VALIDATE("Shipment Date",WorkDate2);
+      SalesHeader.MODIFY(TRUE);
+
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,AsmItem."No.",Qty);
+      SalesLine.VALIDATE("Qty. to Assemble to Order",SalesLine.Quantity);
+      SalesLine.MODIFY(TRUE);
+
+      // [GIVEN] Post the assembly and sale
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [WHEN] Copy the posted sales invoice into a new order
+      CopySalesDocumentFromPostedInvoice(SalesHeader,SalesLine."Document No.");
+
+      // [THEN] New sales line is reserved against an assembly order
+      VerifyReservationEntry(AsmItem."No.",'','',-SalesLine.Quantity);
+    END;
+
+    LOCAL PROCEDURE Initialize@29();
+    VAR
+      MfgSetup@1000 : Record 99000765;
+      LibraryERMCountryData@1059 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Assembly Reservation I");
+      IF Initialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Assembly Reservation I");
+
+      MfgSetup.GET;
+      WorkDate2 := CALCDATE(MfgSetup."Default Safety Lead Time",WORKDATE); // to avoid Due Date Before Work Date message.
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      Initialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Assembly Reservation I");
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationPage@4(VAR Reservation@1000 : TestPage 498);
+    BEGIN
+      COMMIT;
+      Reservation.AvailableToReserve.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailToReservePage@5(VAR AvailableItemLedgEntries@1000 : TestPage 504);
+    BEGIN
+      AvailableItemLedgEntries.FIRST;
+
+      Assert.IsTrue(AvailableItemLedgEntries."Entry Type".VALUE = 'Positive Adjmt.',
+        'AvailableItemLedgEntries wrong entry type');
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailToReserveAsmLinePage@9(VAR AvailableAsmLinesPage@1000 : TestPage 926);
+    VAR
+      QtyToReserve@1001 : Decimal;
+    BEGIN
+      QtyToReserve := LibraryVariableStorage.DequeueDecimal;
+
+      AvailableAsmLinesPage.FIRST;
+      Assert.AreEqual(QtyToReserve,AvailableAsmLinesPage."Remaining Quantity".ASDECIMAL,WrongRemainingQtyErr);
+
+      AvailableAsmLinesPage.Reserve.INVOKE;
+      Assert.AreEqual(QtyToReserve,AvailableAsmLinesPage."Reserved Qty. (Base)".ASDECIMAL,WrongReservedQtyErr);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderWithTrackedAssembleToOrder@51(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;ItemNo@1002 : Code[20];Qty@1003 : Decimal);
+    VAR
+      AssemblyHeader@1004 : Record 900;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,LibrarySales.CreateCustomerNo);
+      SalesHeader.VALIDATE("Shipment Date",WorkDate2);
+      SalesHeader.MODIFY(TRUE);
+
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Qty);
+      SalesLine.VALIDATE("Qty. to Assemble to Order",SalesLine.Quantity);
+      SalesLine.MODIFY(TRUE);
+
+      LibraryAssembly.FindLinkedAssemblyOrder(AssemblyHeader,SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.");
+      AssemblyHeader.OpenItemTrackingLines;
+    END;
+
+    LOCAL PROCEDURE AddItemToInventory@3(Item@1000 : Record 27;Qty@1001 : Decimal);
+    VAR
+      ItemJournalLine@1002 : Record 83;
+      ItemJournalTemplate@1003 : Record 82;
+      ItemJournalBatch@1004 : Record 233;
+    BEGIN
+      LibraryInventory.FindItemJournalTemplate(ItemJournalTemplate);
+      ItemJournalBatch.SETRANGE("Template Type",ItemJournalBatch."Template Type"::Item);
+      ItemJournalBatch.FINDFIRST;
+      LibraryInventory.CreateItemJournalLine(ItemJournalLine,ItemJournalTemplate.Name,ItemJournalBatch.Name,
+        ItemJournalLine."Entry Type"::"Positive Adjmt.",Item."No.",Qty);
+      LibraryInventory.PostItemJournalLine(ItemJournalTemplate.Name,ItemJournalBatch.Name);
+    END;
+
+    LOCAL PROCEDURE CopySalesDocumentFromPostedInvoice@26(VAR SalesHeader@1002 : Record 36;OrderNo@1001 : Code[20]);
+    VAR
+      SalesInvoiceHeader@1000 : Record 112;
+      DocumentType@1003 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
+    BEGIN
+      SalesInvoiceHeader.SETRANGE("Order No.",OrderNo);
+      SalesInvoiceHeader.FINDFIRST;
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,SalesInvoiceHeader."Sell-to Customer No.");
+      SalesHeader.VALIDATE("Shipment Date",WorkDate2);
+      SalesHeader.MODIFY(TRUE);
+      LibrarySales.CopySalesDocument(SalesHeader,DocumentType::"Posted Invoice",SalesInvoiceHeader."No.",FALSE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateAssemblyOrder@23(VAR AssemblyHeader@1000 : Record 900;VAR AssemblyLine@1001 : Record 901;ParentItemNo@1003 : Code[20];ChildItemNo@1004 : Code[20];DueDate@1002 : Date;Qty@1005 : Decimal;LocationCode@1006 : Code[10]);
+    BEGIN
+      LibraryAssembly.CreateAssemblyHeader(AssemblyHeader,DueDate,ParentItemNo,'',Qty,'');
+      LibraryAssembly.CreateAssemblyLine(AssemblyHeader,AssemblyLine,AssemblyLine.Type::Item,ChildItemNo,'',Qty,1,'');
+      AssemblyLine.VALIDATE("Location Code",LocationCode);
+      AssemblyLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateBOMComponentItem@56(AsmItem@1000 : Record 27;VAR CompItem@1001 : Record 27;QtyPer@1003 : Decimal);
+    VAR
+      BOMComponent@1002 : Record 90;
+    BEGIN
+      LibraryInventory.CreateItem(CompItem);
+
+      LibraryManufacturing.CreateBOMComponent(
+        BOMComponent,AsmItem."No.",BOMComponent.Type::Item,CompItem."No.",QtyPer,CompItem."Base Unit of Measure");
+    END;
+
+    LOCAL PROCEDURE CreateItem@10(VAR Item@1000 : Record 27);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseOrder@47(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;ItemNo@1002 : Code[20];Qty@1003 : Decimal);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,'');
+      LibraryPurchase.CreatePurchaseLine(PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,ItemNo,Qty);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder@25(VAR SalesLine@1001 : Record 37;ShipmentDate@1002 : Date;ItemNo@1003 : Code[20];Qty@1004 : Decimal);
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,'');
+      SalesHeader.VALIDATE("Shipment Date",ShipmentDate);
+      SalesHeader.MODIFY(TRUE);
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,Qty);
+    END;
+
+    LOCAL PROCEDURE VerifyReservationEntry@16(ItemNo@1001 : Code[20];SerialNo@1002 : Code[20];LotNo@1003 : Code[20];Qty@1004 : Decimal);
+    VAR
+      ReservationEntry@1000 : Record 337;
+    BEGIN
+      WITH ReservationEntry DO BEGIN
+        SETRANGE("Source Type",DATABASE::"Sales Line");
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Reservation Status","Reservation Status"::Reservation);
+        SETRANGE("Serial No.",SerialNo);
+        SETRANGE("Lot No.",LotNo);
+        FINDFIRST;
+        TESTFIELD(Quantity,Qty);
+
+        GET("Entry No.",TRUE);
+        TESTFIELD("Source Type",DATABASE::"Assembly Header");
+      END;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailToReserveAsmHeaderPage@8(VAR AvailableAsmHeadersPage@1000 : TestPage 925);
+    BEGIN
+      AvailableAsmHeadersPage.FIRST;
+      Assert.AreEqual(
+        LibraryVariableStorage.DequeueDecimal,AvailableAsmHeadersPage."Remaining Quantity".ASDECIMAL,
+        WrongRemainingQtyErr);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailAssemblyHeadersCancelReservationHandler@15(VAR AvailableAssemblyHeaders@1000 : TestPage 925);
+    BEGIN
+      AvailableAssemblyHeaders.CancelReservation.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailAssemblyHeadersDrillDownQtyHandler@20(VAR AvailableAssemblyHeaders@1000 : TestPage 925);
+    BEGIN
+      AvailableAssemblyHeaders.ReservedThisLine.DRILLDOWN;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableAssemblyLinesCancelReservationPageHandler@60(VAR AvailableAssemblyLines@1000 : TestPage 926);
+    BEGIN
+      AvailableAssemblyLines.CancelReservation.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailableAssemblyLinesDrillDownQtyPageHandler@61(VAR AvailableAssemblyLines@1000 : TestPage 926);
+    BEGIN
+      AvailableAssemblyLines.Control19.DRILLDOWN;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE AvailablePurchaseLinesModalPageHandler@21(VAR AvailablePurchaseLines@1000 : TestPage 501);
+    BEGIN
+      AvailablePurchaseLines.Reserve.INVOKE;
+      LibraryVariableStorage.Enqueue(AvailablePurchaseLines.ReservedThisLine.ASDECIMAL);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ReservationEntriesPageHandler@22(VAR ReservationEntries@1000 : TestPage 497);
+    BEGIN
+      ReservationEntries.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingLinesPageHandlerAssignSN@14(VAR ItemTrackingLines@1000 : TestPage 6510);
+    BEGIN
+      ItemTrackingLines."Assign Serial No.".INVOKE;
+      ItemTrackingLines.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemTrackingLinesPageHandlerTrackingOption@35(VAR ItemTrackingLines@1000 : TestPage 6510);
+    VAR
+      NoOfLines@1001 : Integer;
+      I@1002 : Integer;
+    BEGIN
+      CASE LibraryVariableStorage.DequeueInteger OF
+        ItemTrackingOption::AssignLotNo:
+          ItemTrackingLines."Assign Lot No.".INVOKE;
+        ItemTrackingOption::AssignLotNoManual:
+          BEGIN
+            ItemTrackingLines.NEW;
+            ItemTrackingLines."Lot No.".SETVALUE(LibraryVariableStorage.DequeueText);
+            ItemTrackingLines."Quantity (Base)".SETVALUE(LibraryVariableStorage.DequeueDecimal);
+          END;
+        ItemTrackingOption::AssignLotNos:
+          BEGIN
+            NoOfLines := LibraryVariableStorage.DequeueInteger;
+            FOR I := 1 TO NoOfLines DO BEGIN
+              ItemTrackingLines.NEW;
+              ItemTrackingLines."Lot No.".SETVALUE(LibraryVariableStorage.DequeueText);
+              ItemTrackingLines."Quantity (Base)".SETVALUE(LibraryVariableStorage.DequeueDecimal);
+            END;
+          END;
+        ItemTrackingOption::SelectLotNo:
+          ItemTrackingLines."Select Entries".INVOKE;
+      END;
+
+      ItemTrackingLines.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE EnterQuantityToCreatePageHandler@28(VAR EnterQuantitytoCreate@1000 : TestPage 6513);
+    BEGIN
+      EnterQuantitytoCreate.OK.INVOKE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmYesHandler@17(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE StrMenuHandler@36(Options@1000 : Text[1024];VAR Choice@1001 : Integer;Instruction@1002 : Text[1024]);
+    BEGIN
+      Choice := 2;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

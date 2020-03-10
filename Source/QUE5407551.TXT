@@ -1,0 +1,58 @@
+﻿OBJECT Query 5407551 Get Shipment per CalcTypes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,FK;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 5079200; ;DataItem;                    ;
+               DataItemTable=Table5079415 }
+
+    { 5079201;1;Filter  ;FilterShipment_No   ;
+               DataSource=Shipment No. }
+
+    { 5079202;1;Column  ;                    ;
+               DataSource=Shipment No. }
+
+    { 5079215;1;Column  ;                    ;
+               DataSource=Ship-to Country/Region Code }
+
+    { 5079209;1;Column  ;                    ;
+               DataSource=Weight;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079210;1;Column  ;                    ;
+               DataSource=Volume;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5079211;1;Column  ;                    ;
+               MethodType=Totals;
+               Method=Count }
+
+    { 5079205;1;DataItem;Shipping_Unit_Property;
+               DataItemTable=Table5407698;
+               DataItemLink=Code=Package_Header."Shipping Unit" }
+
+    { 5079206;2;Column  ;                    ;
+               DataSource=Type of Calculation }
+
+    { 5079207;2;Column  ;                    ;
+               DataSource=Basis of Calculation }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

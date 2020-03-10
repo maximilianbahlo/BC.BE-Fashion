@@ -1,0 +1,31 @@
+﻿OBJECT Codeunit 99701 Profile Inventory Adjustment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.08.11;
+    Time=15:55:54;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    TableNo=99511;
+    OnRun=VAR
+            PurchaseHeader@1000 : Record 38;
+          BEGIN
+            TransLog := Rec;
+            REPORT.RUNMODAL(REPORT::Report50001,FALSE,FALSE);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TransLog@1000 : Record 99511;
+      NextLineNo@1001 : Integer;
+      SleepValue@1002 : Integer;
+
+    BEGIN
+    END.
+  }
+}
+

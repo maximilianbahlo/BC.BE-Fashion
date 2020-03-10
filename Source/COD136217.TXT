@@ -1,0 +1,195 @@
+﻿OBJECT Codeunit 136217 Marketing Defaulting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Marketing] [User Setup]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibrarySales@1000 : Codeunit 130509;
+      LibraryUtility@1001 : Codeunit 131000;
+      Assert@1004 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      IsInitialized@1002 : Boolean;
+
+    [Test]
+    PROCEDURE CreateContact@1();
+    VAR
+      UserSetup@1000 : Record 91;
+      Contact@1001 : Record 5050;
+    BEGIN
+      Initialize;
+      // [GIVEN] Salesperson Code field filled in User Setup with current User ID
+      CreateUserSetup(UserSetup);
+
+      // [WHEN]  New Contact is created
+      Contact."No." := '';
+      Contact.INSERT(TRUE);
+
+      // [THEN]  Salesperson Code field for new Contact is the same as in User Setup
+      Assert.AreEqual(UserSetup."Salespers./Purch. Code",Contact."Salesperson Code",'Salesperson code should be same.');
+    END;
+
+    [Test]
+    PROCEDURE CreateOpportunity@11();
+    VAR
+      UserSetup@1000 : Record 91;
+      Opportunity@1001 : Record 5092;
+    BEGIN
+      Initialize;
+      // [GIVEN] Salesperson Code field filled in User Setup with current User ID
+      CreateUserSetup(UserSetup);
+
+      // [WHEN]  New Opportunity is created
+      Opportunity."No." := '';
+      Opportunity.INSERT(TRUE);
+
+      // [THEN]  Salesperson Code field for new Opportunity is the same as in User Setup
+      Assert.AreEqual(UserSetup."Salespers./Purch. Code",Opportunity."Salesperson Code",'Salesperson code should be same.');
+    END;
+
+    [Test]
+    PROCEDURE CreateSegment@12();
+    VAR
+      UserSetup@1000 : Record 91;
+      SegmentHeader@1001 : Record 5076;
+    BEGIN
+      Initialize;
+      // [GIVEN] Salesperson Code field filled in User Setup with current User ID
+      CreateUserSetup(UserSetup);
+
+      // [WHEN]  New Segment is created
+      SegmentHeader."No." := '';
+      SegmentHeader.INSERT(TRUE);
+
+      // [THEN]  Salesperson Code field for new Segment is the same as in User Setup
+      Assert.AreEqual(UserSetup."Salespers./Purch. Code",SegmentHeader."Salesperson Code",'Salesperson code should be same.');
+    END;
+
+    [Test]
+    PROCEDURE CreateCustomer@2();
+    VAR
+      UserSetup@1000 : Record 91;
+      Customer@1001 : Record 18;
+    BEGIN
+      Initialize;
+      // [GIVEN] Salesperson Code field filled in User Setup with current User ID
+      CreateUserSetup(UserSetup);
+
+      // [WHEN]  New Customer is created
+      Customer."No." := '';
+      Customer.INSERT(TRUE);
+
+      // [THEN]  Salesperson Code field for new Customer is the same as in User Setup
+      Assert.AreEqual(UserSetup."Salespers./Purch. Code",Customer."Salesperson Code",'Salesperson code should be same.');
+    END;
+
+    [Test]
+    PROCEDURE CreateVendor@3();
+    VAR
+      UserSetup@1000 : Record 91;
+      Vendor@1001 : Record 23;
+    BEGIN
+      Initialize;
+      // [GIVEN] Salesperson Code field filled in User Setup with current User ID
+      CreateUserSetup(UserSetup);
+
+      // [WHEN]  New Vendor is created
+      Vendor."No." := '';
+      Vendor.INSERT(TRUE);
+
+      // [THEN]  Salesperson Code field for new Vendor is the same as in User Setup
+      Assert.AreEqual(UserSetup."Salespers./Purch. Code",Vendor."Purchaser Code",'Salesperson code should be same.');
+    END;
+
+    [Test]
+    PROCEDURE CreateSalesQuote@5();
+    VAR
+      UserSetup@1000 : Record 91;
+      SalesHeader@1001 : Record 36;
+      SalesReceivablesSetup@1002 : Record 311;
+    BEGIN
+      Initialize;
+      // [GIVEN] Salesperson Code field filled in User Setup with current User ID
+      CreateUserSetup(UserSetup);
+      SalesReceivablesSetup.GET;
+      IF SalesReceivablesSetup."Quote Nos." = '' THEN BEGIN
+        SalesReceivablesSetup."Quote Nos." := LibraryUtility.GetGlobalNoSeriesCode;
+        SalesReceivablesSetup.MODIFY;
+      END;
+
+      // [WHEN]  New Sales Quote is created
+      SalesHeader."Document Type" := SalesHeader."Document Type"::Quote;
+      SalesHeader."No." := '';
+      SalesHeader.INSERT(TRUE);
+
+      // [THEN]  Salesperson Code field for new Quote is the same as in User Setup
+      Assert.AreEqual(UserSetup."Salespers./Purch. Code",SalesHeader."Salesperson Code",'Salesperson code should be same.');
+    END;
+
+    [Test]
+    PROCEDURE CreatePurchQuote@10();
+    VAR
+      UserSetup@1000 : Record 91;
+      PurchaseHeader@1001 : Record 38;
+      PurchasesPayablesSetup@1002 : Record 312;
+    BEGIN
+      Initialize;
+      // [GIVEN] Salesperson Code field filled in User Setup with current User ID
+      CreateUserSetup(UserSetup);
+      PurchasesPayablesSetup.GET;
+      IF PurchasesPayablesSetup."Quote Nos." = '' THEN BEGIN
+        PurchasesPayablesSetup."Quote Nos." := LibraryUtility.GetGlobalNoSeriesCode;
+        PurchasesPayablesSetup.MODIFY;
+      END;
+
+      // [WHEN]  New Purchase Quote is created
+      PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Quote;
+      PurchaseHeader."No." := '';
+      PurchaseHeader.INSERT(TRUE);
+
+      // [THEN]  Salesperson Code field for new Quote is the same as in User Setup
+      Assert.AreEqual(UserSetup."Salespers./Purch. Code",PurchaseHeader."Purchaser Code",'Purchaser code should be same.');
+    END;
+
+    LOCAL PROCEDURE Initialize@4();
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"Marketing Defaulting");
+      IF IsInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"Marketing Defaulting");
+
+      IsInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"Marketing Defaulting");
+    END;
+
+    LOCAL PROCEDURE CreateUserSetup@6(VAR UserSetup@1000 : Record 91);
+    VAR
+      SalespersonPurchaser@1001 : Record 13;
+    BEGIN
+      UserSetup.INIT;
+      UserSetup."User ID" := USERID;
+      LibrarySales.CreateSalesperson(SalespersonPurchaser);
+      UserSetup."Salespers./Purch. Code" := SalespersonPurchaser.Code;
+      IF NOT UserSetup.INSERT THEN
+        UserSetup.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

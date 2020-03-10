@@ -1,0 +1,635 @@
+﻿OBJECT Table 5407802 Inventory Matrix Restacking
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Item No.;
+    CaptionML=[DEU=Bestandsmatrix Umschichtung;
+               ENU=Inventory Matrix Restacking];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item Category Code  ;Code10        ;CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 2   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 4   ;   ;Colour              ;Code10        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour] }
+    { 5   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 6   ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type];
+                                                   OptionCaptionML=[DEU=Größe,Bestand,Verkauf,Bestellung,Transit,Einkauf,Auftrag, ,Verfügbar,Frei verfügbar;
+                                                                    ENU=Size,Inventory,Sale,Purch. Order,Transit,Purchase,Sales Order, ,Available,Free Available];
+                                                   OptionString=Size,Inventory,Sale,Purch. Order,Transit,Purchase,Sales Order, ,Available,Free Available }
+    { 7   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 8   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 10  ;   ;Text                ;Text50        ;CaptionML=[DEU=Text;
+                                                              ENU=Text] }
+    { 11  ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 12  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 13  ;   ;Size Line No.       ;Integer       ;CaptionML=[DEU=Zeilennr. Größe;
+                                                              ENU=Size Line No.] }
+    { 30  ;   ;Field 1             ;Code10        ;CaptionML=[DEU=Grösse 1;
+                                                              ENU=Size 1] }
+    { 31  ;   ;Field 2             ;Code10        ;CaptionML=[DEU=Grösse 2;
+                                                              ENU=Size 2] }
+    { 32  ;   ;Field 3             ;Code10        ;CaptionML=[DEU=Grösse 3;
+                                                              ENU=Size 3] }
+    { 33  ;   ;Field 4             ;Code10        ;CaptionML=[DEU=Grösse 4;
+                                                              ENU=Size 4] }
+    { 34  ;   ;Field 5             ;Code10        ;CaptionML=[DEU=Grösse 5;
+                                                              ENU=Size 5] }
+    { 35  ;   ;Field 6             ;Code10        ;CaptionML=[DEU=Grösse 6;
+                                                              ENU=Size 6] }
+    { 36  ;   ;Field 7             ;Code10        ;CaptionML=[DEU=Grösse 7;
+                                                              ENU=Size 7] }
+    { 37  ;   ;Field 8             ;Code10        ;CaptionML=[DEU=Grösse 8;
+                                                              ENU=Size 8] }
+    { 38  ;   ;Field 9             ;Code10        ;CaptionML=[DEU=Grösse 9;
+                                                              ENU=Size 9] }
+    { 39  ;   ;Field 10            ;Code10        ;CaptionML=[DEU=Grösse 10;
+                                                              ENU=Size 10] }
+    { 40  ;   ;Field 11            ;Code10        ;CaptionML=[DEU=Grösse 11;
+                                                              ENU=Size 11] }
+    { 41  ;   ;Field 12            ;Code10        ;CaptionML=[DEU=Grösse 12;
+                                                              ENU=Size 12] }
+    { 42  ;   ;Field 13            ;Code10        ;CaptionML=[DEU=Grösse 13;
+                                                              ENU=Size 13] }
+    { 43  ;   ;Field 14            ;Code10        ;CaptionML=[DEU=Grösse 14;
+                                                              ENU=Size 14] }
+    { 44  ;   ;Field 15            ;Code10        ;CaptionML=[DEU=Grösse 15;
+                                                              ENU=Size 15] }
+    { 45  ;   ;Field 16            ;Code10        ;CaptionML=[DEU=Grösse 16;
+                                                              ENU=Size 16] }
+    { 46  ;   ;Field 17            ;Code10        ;CaptionML=[DEU=Grösse 17;
+                                                              ENU=Size 17] }
+    { 47  ;   ;Field 18            ;Code10        ;CaptionML=[DEU=Grösse 18;
+                                                              ENU=Size 18] }
+    { 48  ;   ;Field 19            ;Code10        ;CaptionML=[DEU=Grösse 19;
+                                                              ENU=Size 19] }
+    { 49  ;   ;Field 20            ;Code10        ;CaptionML=[DEU=Grösse 20;
+                                                              ENU=Size 20] }
+    { 50  ;   ;Field 21            ;Code10        ;CaptionML=[DEU=Grösse 21;
+                                                              ENU=Size 21] }
+    { 51  ;   ;Field 22            ;Code10        ;CaptionML=[DEU=Grösse 22;
+                                                              ENU=Size 22] }
+    { 52  ;   ;Field 23            ;Code10        ;CaptionML=[DEU=Grösse 23;
+                                                              ENU=Size 23] }
+    { 53  ;   ;Field 24            ;Code10        ;CaptionML=[DEU=Grösse 24;
+                                                              ENU=Size 24] }
+    { 54  ;   ;Field 25            ;Code10        ;CaptionML=[DEU=Grösse 25;
+                                                              ENU=Size 25] }
+    { 55  ;   ;Field 26            ;Code10        ;CaptionML=[DEU=Grösse 26;
+                                                              ENU=Size 26] }
+    { 56  ;   ;Field 27            ;Code10        ;CaptionML=[DEU=Grösse 27;
+                                                              ENU=Size 27] }
+    { 57  ;   ;Field 28            ;Code10        ;CaptionML=[DEU=Grösse 28;
+                                                              ENU=Size 28] }
+    { 58  ;   ;Field 29            ;Code10        ;CaptionML=[DEU=Grösse 29;
+                                                              ENU=Size 29] }
+    { 59  ;   ;Field 30            ;Code10        ;CaptionML=[DEU=Grösse 30;
+                                                              ENU=Size 30] }
+    { 60  ;   ;Field 31            ;Code10        ;CaptionML=[DEU=Grösse 31;
+                                                              ENU=Size 31] }
+    { 61  ;   ;Field 32            ;Code10        ;CaptionML=[DEU=Grösse 32;
+                                                              ENU=Size 32] }
+    { 62  ;   ;Field 33            ;Code10        ;CaptionML=[DEU=Grösse 33;
+                                                              ENU=Size 33] }
+    { 63  ;   ;Field 34            ;Code10        ;CaptionML=[DEU=Grösse 34;
+                                                              ENU=Size 34] }
+    { 64  ;   ;Field 35            ;Code10        ;CaptionML=[DEU=Grösse 35;
+                                                              ENU=Size 35] }
+    { 65  ;   ;Field 36            ;Code10        ;CaptionML=[DEU=Grösse 36;
+                                                              ENU=Size 36] }
+    { 66  ;   ;Field 37            ;Code10        ;CaptionML=[DEU=Grösse 37;
+                                                              ENU=Size 37] }
+    { 67  ;   ;Field 38            ;Code10        ;CaptionML=[DEU=Grösse 38;
+                                                              ENU=Size 38] }
+    { 68  ;   ;Field 39            ;Code10        ;CaptionML=[DEU=Grösse 39;
+                                                              ENU=Size 39] }
+    { 69  ;   ;Field 40            ;Code10        ;CaptionML=[DEU=Grösse 40;
+                                                              ENU=Size 40] }
+    { 150 ;   ;Restack. Quantity Deliver F1;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 1),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 151 ;   ;Restack. Quantity Receive F1;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 1),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 152 ;   ;Restack. Quantity Deliver F2;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 2),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 153 ;   ;Restack. Quantity Receive F2;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 2),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 154 ;   ;Restack. Quantity Deliver F3;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 3),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 155 ;   ;Restack. Quantity Receive F3;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 3),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 156 ;   ;Restack. Quantity Deliver F4;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 4),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 157 ;   ;Restack. Quantity Receive F4;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 4),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 158 ;   ;Restack. Quantity Deliver F5;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 5),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 159 ;   ;Restack. Quantity Receive F5;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 5),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 160 ;   ;Restack. Quantity Deliver F6;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 6),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 161 ;   ;Restack. Quantity Receive F6;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 6),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 162 ;   ;Restack. Quantity Deliver F7;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 7),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 163 ;   ;Restack. Quantity Receive F7;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 7),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 164 ;   ;Restack. Quantity Deliver F8;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 8),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 165 ;   ;Restack. Quantity Receive F8;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 8),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 166 ;   ;Restack. Quantity Deliver F9;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 9),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 167 ;   ;Restack. Quantity Receive F9;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 9),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 168 ;   ;Restack. Quantity Deliver F10;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 10),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 169 ;   ;Restack. Quantity Receive F10;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 10),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 170 ;   ;Restack. Quantity Deliver F11;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 11),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 171 ;   ;Restack. Quantity Receive F11;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 11),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 172 ;   ;Restack. Quantity Deliver F12;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 12),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 173 ;   ;Restack. Quantity Receive F12;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 12),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 174 ;   ;Restack. Quantity Deliver F13;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 13),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 175 ;   ;Restack. Quantity Receive F13;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 13),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 176 ;   ;Restack. Quantity Deliver F14;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 14),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 177 ;   ;Restack. Quantity Receive F14;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 14),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 178 ;   ;Restack. Quantity Deliver F15;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 15),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 179 ;   ;Restack. Quantity Receive F15;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 15),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 180 ;   ;Restack. Quantity Deliver F16;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 16),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 181 ;   ;Restack. Quantity Receive F16;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 16),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 182 ;   ;Restack. Quantity Deliver F17;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 17),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 183 ;   ;Restack. Quantity Receive F17;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 17),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 184 ;   ;Restack. Quantity Deliver F18;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 18),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 185 ;   ;Restack. Quantity Receive F18;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 18),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 186 ;   ;Restack. Quantity Deliver F19;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 19),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 187 ;   ;Restack. Quantity Receive F19;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 19),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 188 ;   ;Restack. Quantity Deliver F20;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 20),
+                                                                                                                From Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 189 ;   ;Restack. Quantity Receive F20;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Inventory Restacking Lines".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                                Variant Code=FIELD(Variant 20),
+                                                                                                                To Location=FIELD(Location Code)));
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 330 ;   ;Variant 1           ;Code10        ;CaptionML=[DEU=Variante 1;
+                                                              ENU=Variant 1] }
+    { 331 ;   ;Variant 2           ;Code10        ;CaptionML=[DEU=Variante 2;
+                                                              ENU=Variant 2] }
+    { 332 ;   ;Variant 3           ;Code10        ;CaptionML=[DEU=Variante 3;
+                                                              ENU=Variant 3] }
+    { 333 ;   ;Variant 4           ;Code10        ;CaptionML=[DEU=Variante 4;
+                                                              ENU=Variant 4] }
+    { 334 ;   ;Variant 5           ;Code10        ;CaptionML=[DEU=Variante 5;
+                                                              ENU=Variant 5] }
+    { 335 ;   ;Variant 6           ;Code10        ;CaptionML=[DEU=Variante 6;
+                                                              ENU=Variant 6] }
+    { 336 ;   ;Variant 7           ;Code10        ;CaptionML=[DEU=Variante 7;
+                                                              ENU=Variant 7] }
+    { 337 ;   ;Variant 8           ;Code10        ;CaptionML=[DEU=Variante 8;
+                                                              ENU=Variant 8] }
+    { 338 ;   ;Variant 9           ;Code10        ;CaptionML=[DEU=Variante 9;
+                                                              ENU=Variant 9] }
+    { 339 ;   ;Variant 10          ;Code10        ;CaptionML=[DEU=Variante 10;
+                                                              ENU=Variant 10] }
+    { 340 ;   ;Variant 11          ;Code10        ;CaptionML=[DEU=Variante 11;
+                                                              ENU=Variant 11] }
+    { 341 ;   ;Variant 12          ;Code10        ;CaptionML=[DEU=Variante 12;
+                                                              ENU=Variant 12] }
+    { 342 ;   ;Variant 13          ;Code10        ;CaptionML=[DEU=Variante 13;
+                                                              ENU=Variant 13] }
+    { 343 ;   ;Variant 14          ;Code10        ;CaptionML=[DEU=Variante 14;
+                                                              ENU=Variant 14] }
+    { 344 ;   ;Variant 15          ;Code10        ;CaptionML=[DEU=Variante 15;
+                                                              ENU=Variant 15] }
+    { 345 ;   ;Variant 16          ;Code10        ;CaptionML=[DEU=Variante 16;
+                                                              ENU=Variant 16] }
+    { 346 ;   ;Variant 17          ;Code10        ;CaptionML=[DEU=Variante 17;
+                                                              ENU=Variant 17] }
+    { 347 ;   ;Variant 18          ;Code10        ;CaptionML=[DEU=Variante 18;
+                                                              ENU=Variant 18] }
+    { 348 ;   ;Variant 19          ;Code10        ;CaptionML=[DEU=Variante 19;
+                                                              ENU=Variant 19] }
+    { 349 ;   ;Variant 20          ;Code10        ;CaptionML=[DEU=Variante 20;
+                                                              ENU=Variant 20] }
+    { 3090;   ;Total               ;Decimal       ;CaptionML=[DEU=Summe;
+                                                              ENU=Total];
+                                                   Editable=No }
+    { 3091;   ;Total Quantity      ;Decimal       ;CaptionML=[DEU=Ges.-Menge;
+                                                              ENU=Total Quantity];
+                                                   Editable=No }
+    { 3092;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   Editable=No }
+    { 3093;   ;Realized Gross Sales Price;Decimal ;CaptionML=[DEU=erz. Brutto-VK;
+                                                              ENU=Realized Gross Sales Price];
+                                                   BlankZero=Yes }
+  }
+  KEYS
+  {
+    {    ;Line No.                                 }
+    {    ;Item No.,Colour,Size Run,Line No.       ;Clustered=Yes }
+    {    ;Location Code,Size Run                   }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text50006@5079200 : TextConst 'DEU=#1##### @2@@@@@@@@@@@@@@@';
+
+    PROCEDURE PrintInventoryMatrix@1117300005(PrintAsMail@1117300002 : Boolean);
+    VAR
+      PrintItemInfomatrix_LR@1117300001 : Report 5407802;
+      InvRestackingLines_LT@1117300000 : Record 5407803;
+      InvRestackingLines2_LT@1117300004 : Record 5407803;
+      LastToLocationCode_L@1117300003 : Code[20];
+      LastFromLocationCode_L@1117300011 : Code[20];
+      PrinterSelection_LT@1117300005 : Record 78;
+      PDFSetup_LT@1117300006 : Integer;
+      OldPrinter_L@1117300007 : Text[30];
+      Window@1117300008 : Dialog;
+      Count1_L@1117300009 : Integer;
+      i@1117300010 : Integer;
+      IsGroupChange_L@1117300012 : Boolean;
+    BEGIN
+      IF NOT PrintAsMail THEN BEGIN
+        InvRestackingLines_LT.RESET;
+        InvRestackingLines_LT.SETRANGE("User ID",USERID);
+        PrintItemInfomatrix_LR.SETTABLEVIEW(InvRestackingLines_LT);
+        PrintItemInfomatrix_LR.RUNMODAL;
+      END ELSE BEGIN
+        //beterna CLI 02.11.17 ..
+        MESSAGE('Ausdruck für PDF-Versand als E-Mail überarbeiten');
+      END;
+      //.. beterna CLI 02.11.17
+      {
+        Count1_L := InvRestackingLines_LT.COUNT;
+        Window.OPEN(Text50006);
+
+        PDFSetup_LT.GET;
+
+        IF NOT PrinterSelection_LT.GET(USERID,65500) THEN BEGIN
+          PrinterSelection_LT.RESET;
+          PrinterSelection_LT."User ID" := USERID;
+          PrinterSelection_LT."Report ID" := 65500;
+          PrinterSelection_LT."Printer Name" := PDFSetup_LT."PDF Printer";
+          PrinterSelection_LT.INSERT;
+        END ELSE BEGIN
+          OldPrinter_L := PrinterSelection_LT."Printer Name";
+          PrinterSelection_LT."Printer Name" := PDFSetup_LT."PDF Printer";
+          PrinterSelection_LT.MODIFY;
+        END;
+
+        InvRestackingLines_LT.RESET;
+        InvRestackingLines_LT.SETCURRENTKEY("From Location","To Location");
+        InvRestackingLines_LT.SETRANGE("User ID",USERID);
+        IF InvRestackingLines_LT.FIND('-') THEN BEGIN
+          REPEAT
+            i := i + 1;
+            Window.UPDATE(2,i);
+
+            InvRestackingLines2_LT.GET(InvRestackingLines_LT."Item No.", InvRestackingLines_LT."Orig. Line No.",
+                                       InvRestackingLines_LT.Field_No, InvRestackingLines_LT."Line No.");
+
+            IF InvRestackingLines2_LT."From Location" <> LastFromLocationCode_L THEN BEGIN
+              Window.UPDATE(1, InvRestackingLines2_LT."From Location");
+
+              InvRestackingLines2_LT.SETFILTER("From Location", InvRestackingLines_LT."From Location");
+
+              CLEAR(PrintItemInfomatrix_LR);
+              PrintItemInfomatrix_LR.SetPDF(TRUE, InvRestackingLines2_LT."From Location");
+              PrintItemInfomatrix_LR.SETTABLEVIEW(InvRestackingLines2_LT);
+              PrintItemInfomatrix_LR.USEREQUESTFORM(FALSE);
+              PrintItemInfomatrix_LR.RUNMODAL;
+              SLEEP(2000);
+              PrintItemInfomatrix_LR.SendAsMail(InvRestackingLines2_LT."From Location", '');
+
+              InvRestackingLines2_LT.RESET;
+
+              LastFromLocationCode_L := InvRestackingLines2_LT."From Location";
+            END;
+          UNTIL InvRestackingLines_LT.NEXT = 0;
+        END;
+
+        IF OldPrinter_L = '' THEN
+          PrinterSelection_LT.DELETE
+        ELSE BEGIN
+          PrinterSelection_LT."Printer Name" := OldPrinter_L;
+          PrinterSelection_LT.MODIFY;
+        END;
+        Window.CLOSE;
+      END;
+      }
+    END;
+
+    PROCEDURE PrintRegInventoryMatrix@1140000(PrintAsMail@1117300002 : Boolean;RegistrationNo_P@1140000 : Code[20];GroupNo_P@1140003 : Code[10]);
+    VAR
+      RegRestackingLine_LT@1117300000 : Record 5407804;
+      RegRestackingLine2_LT@1117300004 : Record 5407804;
+      LastToLocationCode_L@1117300003 : Code[20];
+      LastFromLocationCode_L@1117300011 : Code[20];
+      Window@1117300008 : Dialog;
+      Count1_L@1117300009 : Integer;
+      Count2_L@1140002 : Integer;
+      i@1117300010 : Integer;
+      IsGroupChange_L@1117300012 : Boolean;
+      PrintRegInvRestLine_LR@1140001 : Report 5407803;
+    BEGIN
+      IF NOT PrintAsMail THEN BEGIN
+        RegRestackingLine_LT.RESET;
+        IF GroupNo_P <> '' THEN BEGIN
+          RegRestackingLine_LT.SETRANGE("Group No.", GroupNo_P);
+        END ELSE BEGIN
+          RegRestackingLine_LT.SETRANGE("Registration No.", RegistrationNo_P);
+        END;
+        REPORT.RUNMODAL(REPORT::"Print Reg. Inv. Rest. Line",TRUE,FALSE,RegRestackingLine_LT);
+
+      END ELSE BEGIN
+        MESSAGE('Mailversand überarbeiten');
+        EXIT;
+
+        Count1_L := RegRestackingLine_LT.COUNT;
+        Count2_L := Count1_L DIV 100;
+        IF Count2_L = 0 THEN BEGIN
+          Count2_L := 1;
+        END;
+        Window.OPEN(Text50006);
+
+        RegRestackingLine_LT.RESET;
+        RegRestackingLine_LT.SETCURRENTKEY("Registration No.", "From Location","To Location");
+        IF GroupNo_P <> '' THEN BEGIN
+          RegRestackingLine_LT.SETRANGE("Group No.", GroupNo_P);
+        END ELSE BEGIN
+          RegRestackingLine_LT.SETRANGE("Registration No.", RegistrationNo_P);
+        END;
+
+        IF RegRestackingLine_LT.FIND('-') THEN BEGIN
+          REPEAT
+            i := i + 1;
+            IF i MOD Count2_L = 0 THEN BEGIN
+              Window.UPDATE(2, ROUND(i / Count1_L * 10000,1));
+            END;
+            RegRestackingLine2_LT.GET(RegRestackingLine_LT."Entry No.");
+            RegRestackingLine2_LT.SETFILTER("Registration No.", RegRestackingLine_LT."Registration No.");
+
+            IF RegRestackingLine2_LT."From Location" <> LastFromLocationCode_L THEN BEGIN
+              Window.UPDATE(1, RegRestackingLine2_LT."From Location");
+              RegRestackingLine2_LT.SETFILTER("From Location", RegRestackingLine_LT."From Location");
+              CLEAR(PrintRegInvRestLine_LR);
+              PrintRegInvRestLine_LR.SetPDF(TRUE, RegRestackingLine2_LT."From Location");
+              PrintRegInvRestLine_LR.SETTABLEVIEW(RegRestackingLine2_LT);
+              PrintRegInvRestLine_LR.USEREQUESTPAGE(FALSE);
+              PrintRegInvRestLine_LR.RUNMODAL;
+              PrintRegInvRestLine_LR.SendAsMail(RegRestackingLine2_LT."From Location", '');
+              RegRestackingLine2_LT.RESET;
+              LastFromLocationCode_L := RegRestackingLine2_LT."From Location";
+            END;
+          UNTIL RegRestackingLine_LT.NEXT = 0;
+        END;
+
+        Window.CLOSE;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna CLI 02.11.17 Anpassung Fkt. "PrintInventoryMatrix"
+      beterna ROP 12.06.18 - #1141 Field 50..69
+    }
+    END.
+  }
+}
+

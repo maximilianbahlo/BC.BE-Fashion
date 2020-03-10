@@ -1,0 +1,630 @@
+﻿OBJECT Codeunit 134827 UT Item Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=NonRestrictive;
+    OnRun=BEGIN
+            // [FEATURE] [Item] [Find Item] [UT]
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1002 : Codeunit 130000;
+      LibraryRandom@1011 : Codeunit 130440;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryUtility@1007 : Codeunit 131000;
+      LibraryInventory@1000 : Codeunit 132201;
+      ItemNotRegisteredTxt@1001 : TextConst 'ENU=This item is not registered. To continue, choose one of the following options:';
+      ItemNameWithFilterCharsTxt@1004 : TextConst 'ENU=&I*t|e(m''I)t)e&m*';
+      LibrarySetupStorage@1003 : Codeunit 131009;
+      LibraryVariableStorage@1008 : Codeunit 131004;
+      LibraryWarehouse@1010 : Codeunit 132204;
+      CodeCoverageMgt@1009 : Codeunit 9990;
+      isInitialized@1005 : Boolean;
+      InternationalUoMEachTxt@1006 : TextConst '@@@={Locked};ENU=EA';
+      NonExistingInternationalUoMTxt@1016 : TextConst '@@@={Locked};ENU=NOTEXIST';
+
+    [Test]
+    PROCEDURE TestGetItemNoGetItemByExactNo@1();
+    VAR
+      Item1@1006 : Record 27;
+      Item2@1005 : Record 27;
+      RandomText1@1004 : Text;
+      RandomText2@1003 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2);
+
+      CreateItemFromNo(Item1,RandomText1);
+      CreateItemFromNo(Item2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Item
+      Assert.AreEqual(Item1."No.",Item1.GetItemNo(RandomText1),'Item not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetItemNoGetItemByStartNo@27();
+    VAR
+      Item1@1006 : Record 27;
+      Item2@1005 : Record 27;
+      RandomText1@1004 : Text;
+      RandomText2@1003 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2 - 1);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2);
+
+      CreateItemFromNo(Item1,RandomText1);
+      CreateItemFromNo(Item2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Item
+      Assert.AreEqual(Item1."No.",Item1.GetItemNo(COPYSTR(RandomText1,1,8)),'Item not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetItemNoGetItemByPartNo@28();
+    VAR
+      Item1@1006 : Record 27;
+      Item2@1005 : Record 27;
+      RandomText1@1004 : Text;
+      RandomText2@1003 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2 - 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2);
+
+      CreateItemFromNo(Item1,RandomText1);
+      CreateItemFromNo(Item2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Item
+      Assert.AreEqual(Item2."No.",Item2.GetItemNo(COPYSTR(RandomText2,2,8)),'Item not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetItemNoGetItemByExactName@10();
+    VAR
+      Item1@1000 : Record 27;
+      Item2@1003 : Record 27;
+      RandomText1@1001 : Text;
+      RandomText2@1002 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1.Description) / 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1.Description) / 2);
+
+      CreateItemFromName(Item1,RandomText1 + RandomText2);
+      CreateItemFromName(Item2,RandomText1);
+
+      // Exercise and Verify Existing Item
+      Assert.AreEqual(Item2."No.",Item2.GetItemNo(RandomText1),'Item not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetItemNoGetItemByStartOfName@14();
+    VAR
+      Item1@1000 : Record 27;
+      Item2@1003 : Record 27;
+      RandomText1@1001 : Text;
+      RandomText2@1002 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1.Description) / 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1.Description) / 2);
+
+      CreateItemFromName(Item1,RandomText1 + RandomText2);
+      CreateItemFromName(Item2,RandomText1);
+
+      // Exercise and Verify Existing Item
+      Assert.AreEqual(Item1."No.",Item1.GetItemNo(COPYSTR(RandomText1,1,10)),'Item not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetItemNoGetItemByPartOfName@15();
+    VAR
+      Item1@1000 : Record 27;
+      Item2@1003 : Record 27;
+      RandomText1@1001 : Text;
+      RandomText2@1002 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1.Description) / 2);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1.Description) / 2);
+
+      CreateItemFromName(Item1,RandomText1 + RandomText2);
+      CreateItemFromName(Item2,RandomText1);
+
+      // Exercise and Verify Existing Item
+      Assert.AreEqual(Item1."No.",Item1.GetItemNo(COPYSTR(RandomText2,5,10)),'Item not found');
+    END;
+
+    [Test]
+    PROCEDURE TestGetItemNoGetItemByPartOfBaseUnitofMeasure@36();
+    VAR
+      Item@1000 : Record 27;
+      UOM@1002 : Record 204;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryInventory.CreateUnitOfMeasureCode(UOM);
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Base Unit of Measure",UOM.Code);
+      Item.MODIFY(TRUE);
+
+      // Exercise and Verify Existing Item
+      Assert.AreEqual(Item."No.",Item.GetItemNo(COPYSTR(Item."Base Unit of Measure",5,10)),'Item not found');
+    END;
+
+    [Test]
+    PROCEDURE TestCreateItemUsingInternationalUnitOfMeasure@66();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryInventory.CreateItem(Item);
+
+      // Exercise
+      // Use the UOM International Standard Code, instead of Base Unit Of Measure
+      Item.VALIDATE("Base Unit of Measure",InternationalUoMEachTxt);
+      Item.MODIFY(TRUE);
+
+      // Verify Item Base Unit of Measure
+      Assert.AreNotEqual(Item."Base Unit of Measure",InternationalUoMEachTxt,
+        STRSUBSTNO('Item Base Unit of Measure should not be equal to %1',InternationalUoMEachTxt));
+    END;
+
+    [Test]
+    PROCEDURE TestCreateItemForNonExistingUOM@68();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      Initialize;
+
+      // Setup
+      LibraryInventory.CreateItem(Item);
+
+      // Exercise and Verify
+      // Use the UOM International Standard Code, instead of Base Unit Of Measure
+      ASSERTERROR Item.VALIDATE("Base Unit of Measure",NonExistingInternationalUoMTxt);
+      Assert.ExpectedError(STRSUBSTNO('The Unit of Measure with Code %1 does not exist.',NonExistingInternationalUoMTxt));
+    END;
+
+    [Test]
+    PROCEDURE TestGetItemNoGetItemByPartOfNameIncludingFilterChars@3();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      Initialize;
+
+      // Setup
+      CreateItemFromName(Item,ItemNameWithFilterCharsTxt);
+
+      // Exercise and Verify Existing Item
+      Assert.AreEqual(Item."No.",Item.GetItemNo(ItemNameWithFilterCharsTxt),'Item not found');
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemNotRegisteredStrMenuHandlerCancel)]
+    PROCEDURE TestGetItemNoGetItemByNoInputOverflow@5();
+    VAR
+      Item@1006 : Record 27;
+      ReturnValue@1000 : Text[50];
+    BEGIN
+      Initialize;
+      // Offset the random
+      LibraryUtility.GenerateRandomText(1);
+
+      // Setup
+      CreateItemFromNo(Item,LibraryUtility.GenerateRandomText(MAXSTRLEN(Item."No.")));
+
+      // Exercise
+      ASSERTERROR Item.TryGetItemNo(ReturnValue,Item."No." + 'Extra Text',TRUE);
+      Assert.ExpectedError('');
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemNotRegisteredStrMenuHandlerCancel)]
+    PROCEDURE TestGetItemNoPromptCreateItem@22();
+    VAR
+      Item@1000 : Record 27;
+      NoneExixtingItemNo@1002 : Code[20];
+      ReturnValue@1001 : Text[50];
+    BEGIN
+      Initialize;
+
+      // Setup
+      NoneExixtingItemNo := LibraryInventory.CreateItemNo;
+      Item.GET(NoneExixtingItemNo);
+      Item.DELETE;
+
+      // Exercise and Verify None Existing Item
+      ASSERTERROR Item.TryGetItemNo(ReturnValue,NoneExixtingItemNo,TRUE);
+      Assert.ExpectedError('');
+      // Confirm handler will verify the confirm and skip creation of Item
+    END;
+
+    [Test]
+    PROCEDURE TestGetItemNoReturnInputText@11();
+    VAR
+      Item@1000 : Record 27;
+      NoneExixtingItemNo@1002 : Code[20];
+      ReturnValue@1001 : Text[50];
+    BEGIN
+      Initialize;
+
+      // Setup
+      NoneExixtingItemNo := LibraryInventory.CreateItemNo;
+      Item.GET(NoneExixtingItemNo);
+      Item.DELETE;
+
+      // Exercise and Verify None Existing Item
+      Item.TryGetItemNo(ReturnValue,NoneExixtingItemNo,FALSE);
+      Assert.AreEqual(NoneExixtingItemNo,ReturnValue,'Expect to return input text');
+    END;
+
+    [Test]
+    [HandlerFunctions(CancelSelectionOfItemFromItemListModalPageHandler)]
+    PROCEDURE TestGetItemNoPromptPickItemCancel@47();
+    VAR
+      Item1@1004 : Record 27;
+      Item2@1003 : Record 27;
+      RandomText1@1002 : Text;
+      RandomText2@1001 : Text;
+      ReturnValue@1000 : Text[50];
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2 - 3);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2);
+
+      CreateItemFromNo(Item1,RandomText1);
+      CreateItemFromNo(Item2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Item
+      ASSERTERROR Item1.TryGetItemNo(ReturnValue,COPYSTR(RandomText1,2,10),TRUE);
+      Assert.ExpectedError('');
+      // Confirm handler will verify the Item list opens and cancel selection of Item
+    END;
+
+    [Test]
+    [HandlerFunctions(VerifyAllItemsShownItemListModalPageHandler)]
+    PROCEDURE TestGetItemNoPromptPickItem@9();
+    VAR
+      Item1@1004 : Record 27;
+      Item2@1003 : Record 27;
+      RandomText1@1002 : Text;
+      RandomText2@1001 : Text;
+      ReturnValue@1000 : Text[50];
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2 - 3);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2);
+
+      CreateItemFromNo(Item1,RandomText1);
+      CreateItemFromNo(Item2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Item
+      Item1.TryGetItemNo(ReturnValue,COPYSTR(RandomText1,2,10),TRUE);
+
+      // Confirm handler will verify the Item list opens and verifies all items are shown
+    END;
+
+    [Test]
+    [HandlerFunctions(CancelSelectionOfItemFromItemListModalPageHandler)]
+    PROCEDURE TestGetItemNoCancelPromptPickItem@16();
+    VAR
+      Item1@1004 : Record 27;
+      Item2@1003 : Record 27;
+      RandomText1@1002 : Text;
+      RandomText2@1001 : Text;
+      ReturnValue@1000 : Text[50];
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2 - 3);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2);
+
+      CreateItemFromNo(Item1,RandomText1);
+      CreateItemFromNo(Item2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Item
+      Item1.TryGetItemNo(ReturnValue,COPYSTR(RandomText1,2,10),FALSE);
+      Assert.AreEqual(COPYSTR(RandomText1,2,10),ReturnValue,'Expect to return input text');
+    END;
+
+    [Test]
+    [HandlerFunctions(ItemNotRegisteredStrMenuHandlerPick,VerifyAllItemsShownItemListModalPageHandler)]
+    PROCEDURE TestGetItemSelectFromFullList@4();
+    VAR
+      Item@1000 : Record 27;
+      ReturnValue@1001 : Text[50];
+    BEGIN
+      Initialize;
+
+      // Setup: Create two items
+      LibraryInventory.CreateItemNo;
+      LibraryInventory.CreateItemNo;
+
+      // Exercise: Try to get a non-existant item no
+      Item.TryGetItemNo(ReturnValue,LibraryUtility.GenerateRandomText(MAXSTRLEN(Item."No.")),TRUE);
+      // Verify: VerifyAllItemsShownItemListModalPageHandler verifies that all items are shown to the user
+    END;
+
+    [Test]
+    [HandlerFunctions(SelectionFirstItemFromItemListModalPageHandler)]
+    PROCEDURE TestGetItemNoSelectItemFromPickItem@56();
+    VAR
+      Item1@1004 : Record 27;
+      Item2@1003 : Record 27;
+      RandomText1@1002 : Text;
+      RandomText2@1001 : Text;
+    BEGIN
+      Initialize;
+
+      // Setup
+      RandomText1 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2 - 3);
+      RandomText2 := LibraryUtility.GenerateRandomText(MAXSTRLEN(Item1."No.") / 2);
+
+      CreateItemFromNo(Item1,RandomText1);
+      CreateItemFromNo(Item2,RandomText1 + RandomText2);
+
+      // Exercise and Verify Existing Item
+      Assert.AreEqual(Item1."No.",Item1.GetItemNo(COPYSTR(RandomText1,2,10)),'Item not found');
+    END;
+
+    [Test]
+    PROCEDURE TestTryGetItemNoInventorySetupSkiPromptCreateNewItemYes@7();
+    VAR
+      Item@1000 : Record 27;
+      DummyItemText@1001 : Text[50];
+    BEGIN
+      // [SCENARIO 282065] Item.TryGetItemNo function returns FALSE when InventorySetyp."Skip Prompt to Create Item" = TRUE
+      Initialize;
+
+      // [GIVEN] Set InventorySetyp."Skip Prompt to Create Item" = Yes
+      SetInventorySetupSkipPromptToCreateItemTRUE;
+
+      // [WHEN] Item.TryGetItemNo is being run
+      // [THEN] It returns FALSE
+      Assert.IsFalse(
+        Item.TryGetItemNo(DummyItemText,LibraryUtility.GenerateRandomText(MAXSTRLEN(Item."No.")),TRUE),
+        'TryGetItemNo must return FALSE');
+    END;
+
+    [Test]
+    [HandlerFunctions(StrMenuHandler,ItemListModalPageHandler)]
+    PROCEDURE TestLookupItemsListWhenNonExistingItemNoEntered@8();
+    VAR
+      Item@1004 : ARRAY [10] OF Record 27;
+      LookupItem@1003 : Record 27;
+      CodeCoverage@1005 : Record 2000000049;
+      Index@1002 : Integer;
+      NoOfHits@1006 : Integer;
+      SubString@1001 : Text[10];
+      DummyReturnValue@1000 : Text;
+    BEGIN
+      // [FEATURE] [Performance] [ItemList] [UI]
+      // [SCENARIO 283579] Stan enters some text in Document Line No., chooses to select Item No. and gets the ItemList page populated with all existing Items, ItemList page is based on real table
+      Initialize;
+
+      FOR Index := 1 TO ARRAYLEN(Item) DO
+        CreateItemSimple(Item[Index]);
+
+      SubString := LibraryUtility.GenerateGUID;
+
+      CodeCoverageMgt.StartApplicationCoverage;
+      LookupItem.TryGetItemNoOpenCard(DummyReturnValue,SubString,TRUE,TRUE,TRUE);
+      CodeCoverageMgt.StopApplicationCoverage;
+
+      NoOfHits :=
+        GetCodeCoverageForObject(
+          CodeCoverage."Object Type"::Table,DATABASE::Item,'SetTempFilteredItemRec');
+      Assert.AreEqual(0,NoOfHits,'ItemList.SetTempFilteredItemRec must not be called');
+
+      FOR Index := 1 TO ARRAYLEN(Item) DO
+        Assert.AreEqual(
+          Item[Index]."No.",
+          LibraryVariableStorage.DequeueText,
+          'Expected match in Item."No"');
+
+      Assert.AreEqual(
+        ARRAYLEN(Item),
+        LibraryVariableStorage.DequeueInteger,
+        STRSUBSTNO('Expected %1 items in the ItemList page',ARRAYLEN(Item)));
+
+      LibraryVariableStorage.AssertEmpty;
+    END;
+
+    [Test]
+    PROCEDURE TestItemRenameNoAffectsTransferLine@19();
+    VAR
+      TransferHeader@1000 : Record 5740;
+      TransferLine@1001 : Record 5741;
+      Item@1002 : Record 27;
+      LocationFrom@1007 : Record 14;
+      LocationTo@1006 : Record 14;
+      LocationInTransit@1005 : Record 14;
+      ItemNoOld@1004 : Text;
+      ItemNoNew@1003 : Text;
+    BEGIN
+      // [SCENARIO 293567] Changing Item's "No." affects corresponding Transfer Line records
+      Initialize;
+
+      // [GIVEN] Created an Item
+      ItemNoOld := LibraryUtility.GenerateRandomNumericText(MAXSTRLEN(Item."No."));
+      CreateItemFromNo(Item,ItemNoOld);
+
+      // [GIVEN] Created a Transfer Line with that Item
+      LibraryWarehouse.CreateTransferLocations(LocationFrom,LocationTo,LocationInTransit);
+      LibraryInventory.CreateTransferHeader(TransferHeader,LocationFrom.Code,LocationTo.Code,LocationInTransit.Code);
+      LibraryInventory.CreateTransferLine(TransferHeader,TransferLine,Item."No.",LibraryRandom.RandInt(9));
+
+      // [WHEN] Rename the Item
+      ItemNoNew := LibraryUtility.GenerateRandomNumericText(MAXSTRLEN(Item."No."));
+      Item.RENAME(ItemNoNew);
+
+      // [THEN] Item in the Corresponding Transfer Line has new value
+      TransferLine.FIND;
+      TransferLine.TESTFIELD("Item No.",ItemNoNew);
+    END;
+
+    LOCAL PROCEDURE Initialize@2();
+    VAR
+      Item@1000 : Record 27;
+      ObjectOptions@1001 : Record 2000000196;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"UT Item Table");
+      Item.DELETEALL;
+      ObjectOptions.DELETEALL;
+
+      LibrarySetupStorage.Restore;
+      IF isInitialized THEN
+        EXIT;
+
+      isInitialized := TRUE;
+      COMMIT;
+
+      LibrarySetupStorage.Save(DATABASE::"Inventory Setup");
+    END;
+
+    LOCAL PROCEDURE CreateItemSimple@17(VAR Item@1000 : Record 27);
+    BEGIN
+      Item."No." := LibraryUtility.GenerateGUID;
+      Item.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateItemFromNo@12(VAR Item@1000 : Record 27;No@1001 : Text);
+    BEGIN
+      Item.VALIDATE("No.",COPYSTR(No,1,MAXSTRLEN(Item."No.")));
+      Item.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemFromName@23(VAR Item@1000 : Record 27;Description@1001 : Text);
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE(Description,COPYSTR(Description,1,MAXSTRLEN(Item.Description)));
+      Item.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CounStoretItemsFilteredOnPage@67(VAR ItemList@1000 : TestPage 31) Count : Integer;
+    BEGIN
+      IF ItemList.FIRST THEN
+        REPEAT
+          Count += 1;
+          LibraryVariableStorage.Enqueue(ItemList."No.".VALUE);
+        UNTIL ItemList.NEXT = FALSE;
+      EXIT(Count);
+    END;
+
+    LOCAL PROCEDURE GetCodeCoverageForObject@73(ObjectType@1002 : Option;ObjectID@1001 : Integer;CodeLine@1003 : Text) NoOfHits : Integer;
+    VAR
+      CodeCoverage@1000 : Record 2000000049;
+    BEGIN
+      CodeCoverageMgt.Refresh;
+      WITH CodeCoverage DO BEGIN
+        SETRANGE("Line Type","Line Type"::Code);
+        SETRANGE("Object Type",ObjectType);
+        SETRANGE("Object ID",ObjectID);
+        SETFILTER("No. of Hits",'>%1',0);
+        SETFILTER(Line,'@*' + CodeLine + '*');
+        IF FINDSET THEN
+          REPEAT
+            NoOfHits += "No. of Hits";
+          UNTIL NEXT = 0;
+      END;
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE ItemNotRegisteredStrMenuHandlerCancel@6(Options@1000 : Text;VAR Choice@1001 : Integer;Instruction@1002 : Text);
+    BEGIN
+      Assert.ExpectedMessage(ItemNotRegisteredTxt,Instruction);
+      Choice := 0;
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE ItemNotRegisteredStrMenuHandlerPick@13(Options@1000 : Text;VAR Choice@1001 : Integer;Instruction@1002 : Text);
+    BEGIN
+      Assert.ExpectedMessage(ItemNotRegisteredTxt,Instruction);
+      Choice := 2;
+    END;
+
+    LOCAL PROCEDURE SetInventorySetupSkipPromptToCreateItemTRUE@18();
+    VAR
+      InventorySetup@1001 : Record 313;
+    BEGIN
+      InventorySetup.GET;
+      InventorySetup.VALIDATE("Skip Prompt to Create Item",TRUE);
+      InventorySetup.MODIFY(TRUE);
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE CancelSelectionOfItemFromItemListModalPageHandler@49(VAR ItemList@1000 : TestPage 31);
+    BEGIN
+      ItemList.CANCEL.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE ItemListModalPageHandler@91(VAR ItemList@1000 : TestPage 31);
+    BEGIN
+      LibraryVariableStorage.Enqueue(CounStoretItemsFilteredOnPage(ItemList));
+      ItemList.OK.INVOKE;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE SelectionFirstItemFromItemListModalPageHandler@55(VAR ItemList@1000 : TestPage 31);
+    BEGIN
+      ItemList.OK.INVOKE;
+    END;
+
+    [StrMenuHandler]
+    PROCEDURE StrMenuHandler@21(Options@1000 : Text[1024];VAR Choice@1001 : Integer;Instruction@1002 : Text[1024]);
+    BEGIN
+      Choice := 2;
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE VerifyAllItemsShownItemListModalPageHandler@25(VAR ItemList@1000 : TestPage 31);
+    VAR
+      Item@1001 : Record 27;
+    BEGIN
+      Item.FINDSET;
+      REPEAT
+        ItemList."No.".ASSERTEQUALS(Item."No.");
+        ItemList.NEXT;
+      UNTIL Item.NEXT = 0;
+      ItemList.OK.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

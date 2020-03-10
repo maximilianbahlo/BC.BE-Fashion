@@ -1,0 +1,730 @@
+﻿OBJECT Codeunit 131900 Library - Marketing
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LibraryUtility@1000 : Codeunit 131000;
+      LibraryRandom@1001 : Codeunit 130440;
+      LibraryERM@1002 : Codeunit 131300;
+      LibrarySales@1003 : Codeunit 130509;
+
+    [External]
+    PROCEDURE CreateActivity@27(VAR Activity@1000 : Record 5081);
+    BEGIN
+      Activity.INIT;
+      Activity.VALIDATE(Code,LibraryUtility.GenerateRandomCode(Activity.FIELDNO(Code),DATABASE::Activity));
+      Activity.VALIDATE(Description,Activity.Code);  // Validating Code as Description because value is not important.
+      Activity.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateActivityStep@36(VAR ActivityStep@1000 : Record 5082;ActivityCode@1001 : Code[10]);
+    VAR
+      RecRef@1002 : RecordRef;
+    BEGIN
+      ActivityStep.INIT;
+      ActivityStep.VALIDATE("Activity Code",ActivityCode);
+      RecRef.GETTABLE(ActivityStep);
+      ActivityStep.VALIDATE("Step No.",LibraryUtility.GetNewLineNo(RecRef,ActivityStep.FIELDNO("Step No.")));
+      ActivityStep.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateAttachment@40(VAR Attachment@1000 : Record 5062);
+    VAR
+      No@1001 : Integer;
+    BEGIN
+      CLEAR(Attachment);
+
+      IF Attachment.FINDLAST THEN
+        No := Attachment."No." + 1;
+
+      Attachment.INIT;
+      Attachment."No." := No;
+      Attachment.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateBusinessRelation@14(VAR BusinessRelation@1000 : Record 5053);
+    BEGIN
+      BusinessRelation.INIT;
+      BusinessRelation.VALIDATE(Code,LibraryUtility.GenerateRandomCode(BusinessRelation.FIELDNO(Code),DATABASE::"Business Relation"));
+      BusinessRelation.VALIDATE(Description,BusinessRelation.Code);  // Validating Code as Description because value is not important.
+      BusinessRelation.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateCampaign@1(VAR Campaign@1000 : Record 5071);
+    VAR
+      MarketingSetup@1001 : Record 5079;
+    BEGIN
+      MarketingSetup.GET;
+      IF MarketingSetup."Campaign Nos." = '' THEN BEGIN
+        MarketingSetup.VALIDATE("Campaign Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        MarketingSetup.MODIFY(TRUE);
+      END;
+
+      CLEAR(Campaign);
+      Campaign.INIT;
+      Campaign.INSERT(TRUE);
+      Campaign.VALIDATE(Description,Campaign."No.");  // Validating No. as Description because value is not important.
+      Campaign.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateCampaignStatus@2(VAR CampaignStatus@1000 : Record 5073);
+    BEGIN
+      CampaignStatus.INIT;
+      CampaignStatus.VALIDATE(Code,LibraryUtility.GenerateRandomCode(CampaignStatus.FIELDNO(Code),DATABASE::"Campaign Status"));
+      CampaignStatus.VALIDATE(Description,CampaignStatus.Code);  // Validating Code as Description because value is not important.
+      CampaignStatus.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateCloseOpportunityCode@21(VAR CloseOpportunityCode@1000 : Record 5094);
+    BEGIN
+      CloseOpportunityCode.INIT;
+      CloseOpportunityCode.VALIDATE(
+        Code,LibraryUtility.GenerateRandomCode(CloseOpportunityCode.FIELDNO(Code),DATABASE::"Close Opportunity Code"));
+      // Validating Code as Description because value is not important.
+      CloseOpportunityCode.VALIDATE(Description,CloseOpportunityCode.Code);
+      CloseOpportunityCode.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateCompanyContact@44(VAR Contact@1000 : Record 5050);
+    BEGIN
+      CreateContact(Contact,Contact.Type::Company);
+    END;
+
+    [External]
+    PROCEDURE CreateCompanyContactNo@46() : Code[20];
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      CreateCompanyContact(Contact);
+      EXIT(Contact."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateCompanyContactTask@96(VAR Task@1000 : Record 5080;TaskType@1002 : Option);
+    VAR
+      Salesperson@1001 : Record 13;
+    BEGIN
+      LibrarySales.CreateSalesperson(Salesperson);
+      Task.INIT;
+      Task.VALIDATE(Description,Salesperson.Code);
+      Task.VALIDATE(Type,TaskType);
+      Task.VALIDATE("Contact No.",CreateCompanyContactNo);
+      Task.VALIDATE("Salesperson Code",Salesperson.Code);
+      Task.VALIDATE(Date,WORKDATE);
+      Task.VALIDATE("Start Time",TIME);
+      Task.VALIDATE(Duration,LibraryRandom.RandIntInRange(60000,60000000));
+      Task.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreatePersonContact@45(VAR Contact@1000 : Record 5050);
+    BEGIN
+      CreateContact(Contact,Contact.Type::Person);
+    END;
+
+    [External]
+    PROCEDURE CreatePersonContactNo@53() : Code[20];
+    VAR
+      Contact@1000 : Record 5050;
+    BEGIN
+      CreatePersonContact(Contact);
+      EXIT(Contact."No.");
+    END;
+
+    PROCEDURE CreatePersonContactWithCompanyNo@50(VAR Contact@1000 : Record 5050);
+    BEGIN
+      CreatePersonContact(Contact);
+      Contact.VALIDATE("Company No.",CreateCompanyContactNo);
+      Contact.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateContact@6(VAR Contact@1000 : Record 5050;Type@1003 : Option);
+    VAR
+      MarketingSetup@1001 : Record 5079;
+      SalespersonPurchaser@1002 : Record 13;
+    BEGIN
+      MarketingSetup.GET;
+      IF MarketingSetup."Contact Nos." = '' THEN BEGIN
+        MarketingSetup.VALIDATE("Contact Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        MarketingSetup.MODIFY(TRUE);
+      END;
+
+      SalespersonPurchaser.FINDFIRST;
+      Contact.INIT;
+      Contact.INSERT(TRUE);
+      Contact.VALIDATE(Name,Contact."No.");  // Validating Name as No. because value is not important.
+      Contact.VALIDATE("Salesperson Code",SalespersonPurchaser.Code);
+      Contact.VALIDATE(Type,Type);
+      Contact.TypeChange;
+      Contact.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateContactAltAddress@10(VAR ContactAltAddress@1000 : Record 5051;ContactNo@1001 : Code[20]);
+    BEGIN
+      ContactAltAddress.INIT;
+      ContactAltAddress.VALIDATE("Contact No.",ContactNo);
+      ContactAltAddress.VALIDATE(
+        Code,LibraryUtility.GenerateRandomCode(ContactAltAddress.FIELDNO(Code),DATABASE::"Contact Alt. Address"));
+      ContactAltAddress.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateContactAltAddrDateRange@11(VAR ContactAltAddrDateRange@1000 : Record 5052;ContactNo@1001 : Code[20];StartingDate@1002 : Date);
+    BEGIN
+      ContactAltAddrDateRange.INIT;
+      ContactAltAddrDateRange.VALIDATE("Contact No.",ContactNo);
+      ContactAltAddrDateRange.VALIDATE("Starting Date",StartingDate);
+      ContactAltAddrDateRange.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateContactBusinessRelation@13(VAR ContactBusinessRelation@1000 : Record 5054;ContactNo@1001 : Code[20];BusinessRelationCode@1002 : Code[10]);
+    BEGIN
+      ContactBusinessRelation.INIT;
+      ContactBusinessRelation.VALIDATE("Contact No.",ContactNo);
+      ContactBusinessRelation.VALIDATE("Business Relation Code",BusinessRelationCode);
+      ContactBusinessRelation.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateContactIndustryGroup@12(VAR ContactIndustryGroup@1000 : Record 5058;ContactNo@1001 : Code[20];IndustryGroupCode@1002 : Code[10]);
+    BEGIN
+      ContactIndustryGroup.INIT;
+      ContactIndustryGroup.VALIDATE("Contact No.",ContactNo);
+      ContactIndustryGroup.VALIDATE("Industry Group Code",IndustryGroupCode);
+      ContactIndustryGroup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateContactJobResponsibility@26(VAR ContactJobResponsibility@1000 : Record 5067;ContactNo@1001 : Code[20];JobResponsibilityCode@1002 : Code[10]);
+    BEGIN
+      ContactJobResponsibility.INIT;
+      ContactJobResponsibility.VALIDATE("Contact No.",ContactNo);
+      ContactJobResponsibility.VALIDATE("Job Responsibility Code",JobResponsibilityCode);
+      ContactJobResponsibility.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateContactMailingGroup@19(VAR ContactMailingGroup@1000 : Record 5056;ContactNo@1001 : Code[20];MailingGroupCode@1002 : Code[10]);
+    BEGIN
+      ContactMailingGroup.INIT;
+      ContactMailingGroup.VALIDATE("Contact No.",ContactNo);
+      ContactMailingGroup.VALIDATE("Mailing Group Code",MailingGroupCode);
+      ContactMailingGroup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateContactWebSource@20(VAR ContactWebSource@1000 : Record 5060;ContactNo@1001 : Code[20];WebSourceCode@1002 : Code[10]);
+    BEGIN
+      ContactWebSource.INIT;
+      ContactWebSource.VALIDATE("Contact No.",ContactNo);
+      ContactWebSource.VALIDATE("Web Source Code",WebSourceCode);
+      ContactWebSource.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateBusinessRelationWithContact@143(VAR ContactBusinessRelation@1001 : Record 5054;ContactNo@1002 : Code[20]);
+    VAR
+      BusinessRelation@1000 : Record 5053;
+    BEGIN
+      CreateBusinessRelation(BusinessRelation);
+      CreateContactBusinessRelation(ContactBusinessRelation,ContactNo,BusinessRelation.Code);
+      ContactBusinessRelation."Link to Table" := ContactBusinessRelation."Link to Table"::Customer;
+      ContactBusinessRelation."No." := LibrarySales.CreateCustomerNo;
+      ContactBusinessRelation.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateBusinessRelationBetweenContactAndCustomer@49(VAR ContactBusinessRelation@1001 : Record 5054;ContactNo@1002 : Code[20];CustomerNo@1003 : Code[20]);
+    VAR
+      BusinessRelation@1000 : Record 5053;
+    BEGIN
+      CreateBusinessRelation(BusinessRelation);
+      CreateContactBusinessRelation(ContactBusinessRelation,ContactNo,BusinessRelation.Code);
+      ContactBusinessRelation."Link to Table" := ContactBusinessRelation."Link to Table"::Customer;
+      ContactBusinessRelation."No." := CustomerNo;
+      ContactBusinessRelation.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateContactWithCustomer@48(VAR Contact@1000 : Record 5050;VAR Customer@1001 : Record 18);
+    VAR
+      ContactBusinessRelation@1003 : Record 5054;
+    BEGIN
+      CreateCompanyContact(Contact);
+      LibrarySales.CreateCustomer(Customer);
+      CreateBusinessRelationBetweenContactAndCustomer(ContactBusinessRelation,Contact."No.",Customer."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateCustomerFromContact@55(VAR Customer@1000 : Record 18;Contact@1001 : Record 5050);
+    VAR
+      ContactBusinessRelation@1003 : Record 5054;
+      CustomerTemplate@1005 : Record 5105;
+      CountryRegion@1002 : Record 9;
+      GeneralPostingSetup@1004 : Record 252;
+      VATPostingSetup@1006 : Record 325;
+    BEGIN
+      Contact.SetHideValidationDialog(TRUE);
+      CustomerTemplate.SETRANGE("Contact Type",Contact.Type);
+      IF NOT CustomerTemplate.FINDFIRST THEN BEGIN
+        LibrarySales.CreateCustomerTemplate(CustomerTemplate);
+        LibraryERM.CreateCountryRegion(CountryRegion);
+        LibraryERM.FindGeneralPostingSetupInvtFull(GeneralPostingSetup);
+        LibraryERM.FindVATPostingSetup(VATPostingSetup,VATPostingSetup."VAT Calculation Type"::"Normal VAT");
+
+        LibrarySales.CreateCustomerTemplate(CustomerTemplate);
+        CustomerTemplate.VALIDATE("Country/Region Code",CountryRegion.Code); // Country/Region filled in order to prevent automatical assignment of Customer Template on Sell-To Contact No. - OnValidate
+        CustomerTemplate.VALIDATE("Gen. Bus. Posting Group",GeneralPostingSetup."Gen. Bus. Posting Group");
+        CustomerTemplate.VALIDATE("VAT Bus. Posting Group",VATPostingSetup."VAT Bus. Posting Group");
+        CustomerTemplate.VALIDATE("Customer Posting Group",LibrarySales.FindCustomerPostingGroup);
+        CustomerTemplate.MODIFY(TRUE);
+      END;
+
+      Contact.CreateCustomer(CustomerTemplate.Code);
+
+      ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
+      ContactBusinessRelation.SETRANGE("Contact No.",Contact."No.");
+      ContactBusinessRelation.FINDFIRST;
+
+      Customer.GET(ContactBusinessRelation."No.");
+    END;
+
+    [External]
+    PROCEDURE CreateInteractionGroup@30(VAR InteractionGroup@1000 : Record 5063);
+    BEGIN
+      InteractionGroup.INIT;
+      InteractionGroup.VALIDATE(Code,LibraryUtility.GenerateRandomCode(InteractionGroup.FIELDNO(Code),DATABASE::"Interaction Group"));
+      InteractionGroup.VALIDATE(Description,InteractionGroup.Code);  // Validating Code as Description because value is not important.
+      InteractionGroup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateInteractionLogEntry@1005(VAR InteractionLogEntry@1006 : Record 5065;DocumentType@1000 : Option;DocumentNo@1001 : Code[20]);
+    VAR
+      NextInteractLogEntryNo@1003 : Integer;
+    BEGIN
+      NextInteractLogEntryNo := 1;
+      IF InteractionLogEntry.FINDLAST THEN
+        NextInteractLogEntryNo := InteractionLogEntry."Entry No." + 1;
+
+      InteractionLogEntry.INIT;
+      InteractionLogEntry."Entry No." := NextInteractLogEntryNo;
+      InteractionLogEntry.INSERT;
+      InteractionLogEntry."Document Type" := DocumentType;
+      InteractionLogEntry."Document No." := DocumentNo;
+      InteractionLogEntry."Version No." := 1;
+      InteractionLogEntry.Canceled := TRUE;
+      InteractionLogEntry.MODIFY;
+    END;
+
+    [External]
+    PROCEDURE CreateInteractionTemplate@3(VAR InteractionTemplate@1000 : Record 5064);
+    VAR
+      InteractionGroup@1001 : Record 5063;
+    BEGIN
+      InteractionGroup.FINDFIRST;
+      InteractionTemplate.INIT;
+      InteractionTemplate.VALIDATE(
+        Code,LibraryUtility.GenerateRandomCode(InteractionTemplate.FIELDNO(Code),DATABASE::"Interaction Template"));
+      InteractionTemplate.VALIDATE("Interaction Group Code",InteractionGroup.Code);
+      // Validating Code as Description because value is not important.
+      InteractionTemplate.VALIDATE(Description,InteractionTemplate.Code + InteractionTemplate."Interaction Group Code");
+      InteractionTemplate.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateJobResponsibility@17(VAR JobResponsibility@1000 : Record 5066);
+    BEGIN
+      JobResponsibility.INIT;
+      JobResponsibility.VALIDATE(
+        Code,LibraryUtility.GenerateRandomCode(JobResponsibility.FIELDNO(Code),DATABASE::"Job Responsibility"));
+      JobResponsibility.VALIDATE(Description,JobResponsibility.Code);  // Validating Code as Description because value is not important.
+      JobResponsibility.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateMailingGroup@15(VAR MailingGroup@1000 : Record 5055);
+    BEGIN
+      MailingGroup.INIT;
+      MailingGroup.VALIDATE(Code,LibraryUtility.GenerateRandomCode(MailingGroup.FIELDNO(Code),DATABASE::"Mailing Group"));
+      MailingGroup.VALIDATE(Description,MailingGroup.Code);  // Validating Code as Description because value is not important.
+      MailingGroup.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateOpportunity@7(VAR Opportunity@1000 : Record 5092;ContactNo@1002 : Code[20]);
+    VAR
+      Contact@1001 : Record 5050;
+      SalespersonPurchaser@1003 : Record 13;
+      SalesCycle@1004 : Record 5090;
+    BEGIN
+      WITH Opportunity DO BEGIN
+        INIT;
+        "No." := LibraryUtility.GenerateGUID;
+        VALIDATE("Contact No.",ContactNo);
+        Contact.GET(ContactNo);
+        IF Contact."Salesperson Code" <> '' THEN
+          SalespersonPurchaser.Code := Contact."Salesperson Code"
+        ELSE
+          SalespersonPurchaser.FINDFIRST;
+        VALIDATE("Salesperson Code",SalespersonPurchaser.Code);
+        VALIDATE(Description,"No." + "Contact No.");  // Validating No. as Description because value is not important.
+        SalesCycle.FINDFIRST;
+        VALIDATE("Sales Cycle Code",SalesCycle.Code);
+        INSERT(TRUE);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreateQuestionnaireHeader@29(VAR ProfileQuestionnaireHeader@1000 : Record 5087);
+    BEGIN
+      ProfileQuestionnaireHeader.INIT;
+      ProfileQuestionnaireHeader.VALIDATE(
+        Code,LibraryUtility.GenerateRandomCode(ProfileQuestionnaireHeader.FIELDNO(Code),DATABASE::"Profile Questionnaire Header"));
+
+      // Validating Code as Description because value is not important.
+      ProfileQuestionnaireHeader.VALIDATE(Description,ProfileQuestionnaireHeader.Code);
+      ProfileQuestionnaireHeader.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateProfileQuestionnaireLine@28(VAR ProfileQuestionnaireLine@1000 : Record 5088;ProfileQuestionnaireCode@1001 : Code[20]);
+    VAR
+      RecRef@1002 : RecordRef;
+    BEGIN
+      ProfileQuestionnaireLine.INIT;
+      ProfileQuestionnaireLine.VALIDATE("Profile Questionnaire Code",ProfileQuestionnaireCode);
+      RecRef.GETTABLE(ProfileQuestionnaireLine);
+      // Use the function GetLastLineNo to get the value of the Line No. field.
+      ProfileQuestionnaireLine.VALIDATE("Line No.",LibraryUtility.GetNewLineNo(RecRef,ProfileQuestionnaireLine.FIELDNO("Line No.")));
+      ProfileQuestionnaireLine.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateContactProfileAnswer@43(ContactNo@1001 : Code[20];ProfileQuestionnaireCode@1002 : Code[20];LineNo@1003 : Integer;NewProfileQuestionnaireValue@1004 : Text);
+    VAR
+      ContactProfileAnswer@1000 : Record 5089;
+    BEGIN
+      WITH ContactProfileAnswer DO BEGIN
+        INIT;
+        VALIDATE("Contact No.",ContactNo);
+        VALIDATE("Profile Questionnaire Code",ProfileQuestionnaireCode);
+        VALIDATE("Line No.",LineNo);
+        VALIDATE("Profile Questionnaire Value",COPYSTR(NewProfileQuestionnaireValue,1,MAXSTRLEN("Profile Questionnaire Value")));
+        INSERT(TRUE);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreateRlshpMgtCommentLine@18(VAR RlshpMgtCommentLine@1000 : Record 5061;TableName@1001 : Option;No@1002 : Code[20];SubNo@1003 : Integer);
+    VAR
+      RecRef@1004 : RecordRef;
+    BEGIN
+      RlshpMgtCommentLine.INIT;
+      RlshpMgtCommentLine.VALIDATE("Table Name",TableName);
+      RlshpMgtCommentLine.VALIDATE("No.",No);
+      RlshpMgtCommentLine.VALIDATE("Sub No.",SubNo);
+      RecRef.GETTABLE(RlshpMgtCommentLine);
+      RlshpMgtCommentLine.VALIDATE("Line No.",LibraryUtility.GetNewLineNo(RecRef,RlshpMgtCommentLine.FIELDNO("Line No.")));
+      RlshpMgtCommentLine.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateRlshpMgtCommentContact@22(VAR RlshpMgtCommentLine@1000 : Record 5061;ContactNo@1001 : Code[20]);
+    BEGIN
+      CreateRlshpMgtCommentLine(RlshpMgtCommentLine,RlshpMgtCommentLine."Table Name"::Contact,ContactNo,0);
+      // Sub No. is 0 for Contact.
+    END;
+
+    [External]
+    PROCEDURE CreateRlshpMgtCommentSales@32(VAR RlshpMgtCommentLine@1000 : Record 5061;SalesCycleCode@1001 : Code[10]);
+    BEGIN
+      CreateRlshpMgtCommentLine(RlshpMgtCommentLine,RlshpMgtCommentLine."Table Name"::"Sales Cycle",SalesCycleCode,0);
+      // Sub No. is 0 for Sales Cycle.
+    END;
+
+    [External]
+    PROCEDURE CreateSalutation@33(VAR Salutation@1000 : Record 5068);
+    BEGIN
+      Salutation.INIT;
+      Salutation.VALIDATE(Code,LibraryUtility.GenerateRandomCode(Salutation.FIELDNO(Code),DATABASE::Salutation));
+      Salutation.VALIDATE(Description,Salutation.Code);  // Validating Code as Description because value is not important.
+      Salutation.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalutationFormula@34(VAR SalutationFormula@1000 : Record 5069;SalutationCode@1001 : Code[10];LanguageCode@1002 : Code[10];SalutationType@1003 : Option);
+    BEGIN
+      SalutationFormula.INIT;
+      SalutationFormula.VALIDATE("Salutation Code",SalutationCode);
+      SalutationFormula.VALIDATE("Language Code",LanguageCode);
+      SalutationFormula.VALIDATE("Salutation Type",SalutationType);
+      SalutationFormula.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesCycle@23(VAR SalesCycle@1000 : Record 5090);
+    BEGIN
+      SalesCycle.INIT;
+      SalesCycle.VALIDATE(Code,LibraryUtility.GenerateRandomCode(SalesCycle.FIELDNO(Code),DATABASE::"Sales Cycle"));
+      SalesCycle.VALIDATE(Description,SalesCycle.Code);
+      SalesCycle.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesCycleStage@31(VAR SalesCycleStage@1000 : Record 5091;SalesCycleCode@1001 : Code[10]);
+    VAR
+      Stage@1002 : Integer;
+    BEGIN
+      SalesCycleStage.SETRANGE("Sales Cycle Code",SalesCycleCode);
+      // Use 1 to Increase Stage.
+      IF SalesCycleStage.FINDLAST THEN
+        Stage := SalesCycleStage.Stage + 1
+      ELSE
+        Stage := 1;
+      SalesCycleStage.INIT;
+      SalesCycleStage.VALIDATE("Sales Cycle Code",SalesCycleCode);
+      SalesCycleStage.VALIDATE(Stage,Stage);
+      SalesCycleStage.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesHeaderWithContact@39(VAR SalesHeader@1000 : Record 36;SellToContactNo@1001 : Code[20];SellToCustomerTemplateCode@1002 : Code[10]);
+    BEGIN
+      SalesHeader.INIT;
+      SalesHeader.INSERT(TRUE);
+      SalesHeader.VALIDATE("Sell-to Contact No.",SellToContactNo);
+      SalesHeader.VALIDATE("Sell-to Customer Template Code",SellToCustomerTemplateCode);
+      SalesHeader.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesQuoteWithContact@56(VAR SalesHeader@1000 : Record 36;SellToContactNo@1001 : Code[20];SellToCustomerTemplateCode@1002 : Code[10]);
+    BEGIN
+      SalesHeader.INIT;
+      SalesHeader.INSERT(TRUE);
+      SalesHeader.SetHideValidationDialog(TRUE);
+      SalesHeader.VALIDATE("Document Type",SalesHeader."Document Type"::Quote);
+      SalesHeader.VALIDATE("Sell-to Contact No.",SellToContactNo);
+      SalesHeader.VALIDATE("Sell-to Customer Template Code",SellToCustomerTemplateCode);
+      SalesHeader.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesLineDiscount@9(VAR SalesLineDiscount@1000 : Record 7004;CampaignNo@1001 : Code[20];ItemNo@1002 : Code[20]);
+    BEGIN
+      SalesLineDiscount.INIT;
+      SalesLineDiscount.VALIDATE(Type,SalesLineDiscount.Type::Item);
+      SalesLineDiscount.VALIDATE(Code,ItemNo);
+      SalesLineDiscount.VALIDATE("Sales Type",SalesLineDiscount."Sales Type"::Campaign);
+      SalesLineDiscount.VALIDATE("Sales Code",CampaignNo);
+      SalesLineDiscount.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSalesPriceForCampaign@8(VAR SalesPrice@1000 : Record 7002;ItemNo@1002 : Code[20];CampaignNo@1001 : Code[20]);
+    BEGIN
+      SalesPrice.INIT;
+      SalesPrice.VALIDATE("Item No.",ItemNo);
+      SalesPrice.VALIDATE("Sales Type",SalesPrice."Sales Type"::Campaign);
+      SalesPrice.VALIDATE("Sales Code",CampaignNo);
+      SalesPrice.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSegmentHeader@4(VAR SegmentHeader@1000 : Record 5076);
+    VAR
+      MarketingSetup@1001 : Record 5079;
+    BEGIN
+      MarketingSetup.GET;
+      IF MarketingSetup."Segment Nos." = '' THEN BEGIN
+        MarketingSetup.VALIDATE("Segment Nos.",LibraryUtility.GetGlobalNoSeriesCode);
+        MarketingSetup.MODIFY(TRUE);
+      END;
+
+      SegmentHeader.INIT;
+      SegmentHeader.INSERT(TRUE);
+      SegmentHeader.VALIDATE(Description,SegmentHeader."No.");  // Validating No. as Description because value is not important.
+      SegmentHeader.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateSegmentLine@5(VAR SegmentLine@1000 : Record 5077;SegmentHeaderNo@1001 : Code[20]);
+    VAR
+      RecRef@1002 : RecordRef;
+    BEGIN
+      SegmentLine.INIT;
+      SegmentLine.VALIDATE("Segment No.",SegmentHeaderNo);
+      RecRef.GETTABLE(SegmentLine);
+      SegmentLine.VALIDATE("Line No.",LibraryUtility.GetNewLineNo(RecRef,SegmentLine.FIELDNO("Line No.")));
+      SegmentLine.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateTeam@25(VAR Team@1000 : Record 5083);
+    BEGIN
+      Team.INIT;
+      Team.VALIDATE(Code,LibraryUtility.GenerateRandomCode(Team.FIELDNO(Code),DATABASE::Team));
+      Team.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateTeamSalesperson@24(VAR TeamSalesperson@1000 : Record 5084;TeamCode@1001 : Code[10];SalespersonCode@1002 : Code[20]);
+    BEGIN
+      TeamSalesperson.INIT;
+      TeamSalesperson.VALIDATE("Team Code",TeamCode);
+      TeamSalesperson.VALIDATE("Salesperson Code",SalespersonCode);
+      TeamSalesperson.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateTask@38(VAR Task@1000 : Record 5080);
+    BEGIN
+      Task.INIT;
+      Task.INSERT(TRUE);
+      Task.VALIDATE(Description,Task."No.");
+      Task.MODIFY(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateWebSource@16(VAR WebSource@1000 : Record 5059);
+    BEGIN
+      WebSource.INIT;
+      WebSource.VALIDATE(Code,LibraryUtility.GenerateRandomCode(WebSource.FIELDNO(Code),DATABASE::"Web Source"));
+      WebSource.VALIDATE(Description,WebSource.Code);  // Validating Code as Description because value is not important.
+      WebSource.INSERT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE CreateEmailMergeCustomLayoutNo@42() : Code[20];
+    VAR
+      CustomReportLayout@1000 : Record 9650;
+    BEGIN
+      WITH CustomReportLayout DO BEGIN
+        INIT;
+        "Report ID" := REPORT::"Email Merge";
+        Type := Type::Word;
+        Description := STRSUBSTNO('%1-%2',FORMAT(REPORT::"Email Merge"),Code);
+        INSERT(TRUE);
+        EXIT(Code);
+      END;
+    END;
+
+    [External]
+    PROCEDURE CreateEmailMergeAttachment@52(VAR Attachment@1000 : Record 5062) ContentBodyText : Text;
+    BEGIN
+      Attachment.INIT;
+      Attachment."No." := LibraryUtility.GetNewRecNo(Attachment,Attachment.FIELDNO("No."));
+      Attachment."Storage Type" := Attachment."Storage Type"::Embedded;
+      Attachment."File Extension" := 'HTML';
+      Attachment.INSERT(TRUE);
+
+      ContentBodyText := LibraryUtility.GenerateRandomAlphabeticText(LibraryRandom.RandIntInRange(2000,3000),0);
+      Attachment.WriteHTMLCustomLayoutAttachment(
+        ContentBodyText,
+        FindEmailMergeCustomLayoutNo);
+    END;
+
+    [External]
+    PROCEDURE CreateIntrastatContact@51(CountryRegionCode@1000 : Code[10]) : Code[20];
+    VAR
+      Contact@1001 : Record 5050;
+    BEGIN
+      CreateCompanyContact(Contact);
+      Contact.VALIDATE(Address,LibraryUtility.GenerateGUID);
+      Contact.VALIDATE("Country/Region Code",CountryRegionCode);
+      Contact.VALIDATE("Post Code",LibraryUtility.GenerateGUID);
+      Contact.VALIDATE(City,LibraryUtility.GenerateGUID);
+      Contact.VALIDATE("Phone No.",LibraryUtility.GenerateGUID);
+      Contact.VALIDATE("Fax No.",LibraryUtility.GenerateGUID);
+      Contact.VALIDATE("E-Mail",LibraryUtility.GenerateGUID + '@' + LibraryUtility.GenerateGUID);
+      Contact.MODIFY(TRUE);
+      EXIT(Contact."No.");
+    END;
+
+    [External]
+    PROCEDURE FindContact@35(VAR Contact@1000 : Record 5050);
+    BEGIN
+      Contact.FINDSET;
+    END;
+
+    [External]
+    PROCEDURE FindCustomerTemplate@37(VAR CustomerTemplate@1000 : Record 5105);
+    BEGIN
+      CustomerTemplate.FINDFIRST;
+    END;
+
+    [External]
+    PROCEDURE FindEmailMergeCustomLayoutNo@41() : Code[20];
+    VAR
+      CustomReportLayout@1000 : Record 9650;
+    BEGIN
+      WITH CustomReportLayout DO BEGIN
+        SETRANGE("Report ID",REPORT::"Email Merge");
+        SETFILTER(Code,'MS-*');
+        FINDFIRST;
+        EXIT(Code);
+      END;
+    END;
+
+    [External]
+    PROCEDURE RunAddContactsReport@54(LibraryVariableStorage@1004 : Codeunit 131004;UseRequestPage@1003 : Boolean);
+    VAR
+      AddContacts@1001 : Report 5198;
+      RecVar@1005 : Variant;
+    BEGIN
+      WHILE LibraryVariableStorage.Length > 0 DO BEGIN
+        LibraryVariableStorage.Dequeue(RecVar);
+        AddContacts.SETTABLEVIEW(RecVar);
+      END;
+      AddContacts.USEREQUESTPAGE(UseRequestPage);
+      AddContacts.RUNMODAL;
+    END;
+
+    [External]
+    PROCEDURE UpdateContactAddress@47(VAR Contact@1000 : Record 5050);
+    VAR
+      CountryRegion@1001 : Record 9;
+    BEGIN
+      Contact.Name := COPYSTR(LibraryUtility.GenerateRandomText(10),1,MAXSTRLEN(Contact.Name));
+      Contact.Address := COPYSTR(LibraryUtility.GenerateRandomText(10),1,MAXSTRLEN(Contact.Address));
+      Contact."Address 2" := COPYSTR(LibraryUtility.GenerateRandomText(10),1,MAXSTRLEN(Contact."Address 2"));
+      Contact."Post Code" := COPYSTR(LibraryUtility.GenerateRandomText(10),1,MAXSTRLEN(Contact."Post Code"));
+      Contact.City := COPYSTR(LibraryUtility.GenerateRandomText(10),1,MAXSTRLEN(Contact.City));
+      Contact.County := COPYSTR(LibraryUtility.GenerateRandomText(10),1,MAXSTRLEN(Contact.County));
+      LibraryERM.CreateCountryRegion(CountryRegion);
+      CountryRegion.Name := COPYSTR(LibraryUtility.GenerateRandomText(10),1,MAXSTRLEN(CountryRegion.Name));
+      CountryRegion.MODIFY;
+      Contact."Country/Region Code" := CountryRegion.Code;
+      Contact.MODIFY;
+    END;
+
+    BEGIN
+    {
+       Contains utility functions related to Marketing.
+    }
+    END.
+  }
+}
+

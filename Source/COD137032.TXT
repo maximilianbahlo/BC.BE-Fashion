@@ -1,0 +1,939 @@
+﻿OBJECT Codeunit 137032 SCM Costing Purch Returns II
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Return Order] [Purchase] [SCM]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Item@1009 : Record 27;
+      LibraryRandom@1007 : Codeunit 130440;
+      LibraryPurchase@1001 : Codeunit 130512;
+      LibraryInventory@1002 : Codeunit 132201;
+      LibraryCosting@1010 : Codeunit 132200;
+      Assert@1003 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      isInitialized@1000 : Boolean;
+      ErrPurchaseAmountMustBeSame@1004 : TextConst 'ENU=Purchase Amount must be same.';
+      ErrorGeneratedMustBeSame@1008 : TextConst 'ENU=Error Generated Must Be Same.';
+      ApplToItemEntryNoServiceTier@1005 : TextConst 'ENU="Appl.-to Item Entry must have a value in Purchase Line: Document Type=%1, Document No.=%2, Line No.=%3. It cannot be zero or empty."';
+
+    [Test]
+    PROCEDURE PurchReturnsChargeAVG@19();
+    BEGIN
+      // Purchase return with one Item and One Charge (Item).Costing Method Average.
+      PurchReturnApplyCharge(Item."Costing Method"::Average,1,1);
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnsNegChargeAVG@23();
+    BEGIN
+      // Purchase return with two Item and One Charge (Item) with Negative Quantity.Costing Method Average.
+      PurchReturnApplyCharge(Item."Costing Method"::Average,2,-1);
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnsChargeFIFO@17();
+    BEGIN
+      // Purchase return with One Charge (Item).Costing Method FIFO.
+      PurchReturnApplyCharge(Item."Costing Method"::FIFO,0,1);
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnsItemNegChargeAVG@14();
+    BEGIN
+      // Purchase return with one Item and One Charge (Item) with Negative Quantity.Costing Method Average.
+      PurchReturnApplyCharge(Item."Costing Method"::Average,1,-1);
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnsItemNegChargeFIFO@12();
+    BEGIN
+      // Purchase return with one Item and One Charge (Item) with Negative Quantity.Costing Method FIFO.
+      PurchReturnApplyCharge(Item."Costing Method"::FIFO,1,-1);
+    END;
+
+    LOCAL PROCEDURE PurchReturnApplyCharge@3(CostingMethod@1000 : Option;ChargeOnItem@1001 : Integer;SignFactor@1009 : Decimal);
+    VAR
+      PurchaseHeader@1010 : Record 38;
+      PurchaseLine@1005 : Record 39;
+      TempPurchaseLine@1013 : TEMPORARY Record 39;
+      TempPurchaseLine2@1003 : TEMPORARY Record 39;
+      BaseExactCostReversingMand@1002 : Boolean;
+    BEGIN
+      // 1. Setup: Create required Purchase Setup.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,FALSE);
+      CreatePurchaseReturnSetup(PurchaseHeader,TempPurchaseLine,CostingMethod);
+
+      // 2. Exercise: Create Purchase Return Order and apply on Purchase shipment.
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseHeader."Document Type"::"Return Order",TempPurchaseLine."Buy-from Vendor No.");
+      UpdatePurchaseHeader(PurchaseHeader);
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,CostingMethod,ChargeOnItem,1);
+      UpdatePurchaseLineQty(PurchaseLine,SignFactor);
+      CreateItemChargeAssignmentLine(PurchaseLine,TempPurchaseLine."Document No.",TempPurchaseLine."No.");
+      TransferPurchaseLineToTemp(TempPurchaseLine2,PurchaseLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Run Adjust Cost Batch job.
+      LibraryCosting.AdjustCostItemEntries(TempPurchaseLine."No.",'');
+
+      // 3. Verify: Verify Purchase Amount after charge returned.
+      // Verify Vendor ledger entry for total amount including VAT.
+      VerifyPurchAmountChargeReturn(TempPurchaseLine,TempPurchaseLine2);
+      VerifyVendorLedgerEntry(TempPurchaseLine,TempPurchaseLine2);
+
+      // 4. Tear Down: Set value of 'Ext. Doc. No. Mandatory' to default in Purchase and Payable Setup.
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnCopyDocPostedRecpt@15();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      TempPurchaseLine@1005 : TEMPORARY Record 39;
+      TempPurchaseLine2@1004 : TEMPORARY Record 39;
+      DocumentType@1009 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
+      BaseExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // 1. Setup: Create required Purchase setup.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,FALSE);
+      CreatePurchaseReturnSetup(PurchaseHeader,TempPurchaseLine,Item."Costing Method"::Average);
+
+      // 2. Exercise: Create Purchase Return Order using Copy Document of Posted Purchase shipment.
+      PurchaseCopyDocument(
+        PurchaseHeader,TempPurchaseLine2,PurchaseHeader."Document Type"::"Return Order",DocumentType::"Posted Shipment");
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Run Adjust Cost Batch job.
+      LibraryCosting.AdjustCostItemEntries(TempPurchaseLine."No.",'');
+
+      // 3. Verify: Verify Vendor ledger entry for total amount including VAT.
+      VerifyVendorLedgerEntry(TempPurchaseLine,TempPurchaseLine2);
+
+      // 4. Tear Down: Set value of 'Ext. Doc. No. Mandatory' to default in Purchase and Payable Setup.
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnCopyDocPostedCrMemo@4();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      Vendor@1005 : Record 23;
+      TempPurchaseLine@1002 : TEMPORARY Record 39;
+      TempPurchaseLine2@1000 : TEMPORARY Record 39;
+      DocumentType@1009 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Shipment,Posted Invoice,Posted Return Receipt,Posted Credit Memo';
+      BaseExactCostReversingMand@1003 : Boolean;
+    BEGIN
+      // 1. Setup: Create required Purchase setup.Random Values used are notImportant for Test.
+      // Update Apply From Item Entry No.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,TRUE);
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,Item."Costing Method"::Average);
+      Item.GET(PurchaseLine."No.");
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      LibraryPurchase.CreateVendor(Vendor);
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::"Return Order",Vendor."No.");
+      UpdatePurchaseHeader(PurchaseHeader);
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,Item."No.",LibraryRandom.RandInt(10));
+      UpdateApplyToItemEntryNo(PurchaseLine,1);
+      TransferPurchaseLineToTemp(TempPurchaseLine,PurchaseLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2. Exercise: Create Purchase Invoice using Copy Document of Posted Credit Memo.
+      PurchaseCopyDocument(
+        PurchaseHeader,TempPurchaseLine2,PurchaseHeader."Document Type"::Invoice,DocumentType::"Posted Credit Memo");
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // Run Adjust Cost Batch job.
+      LibraryCosting.AdjustCostItemEntries(PurchaseLine."No.",'');
+
+      // 3. Verify: Verify Vendor ledger entry for total amount including VAT.
+      VerifyVendorLedgerEntry(TempPurchaseLine2,TempPurchaseLine);
+
+      // 4. Tear Down: Set value of 'Ext. Doc. No. Mandatory' to default in Purchase and Payable Setup.
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnApplyToItemEntry@11();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      BaseExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // Covers TFS_TC_ID 120935.
+      // 1. Setup: Create required Purchase setup.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,TRUE);
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::"Return Order",Item."Costing Method"::FIFO);
+
+      // 2. Exercise: Post Purchase Return Order with 'Appl.-from Item Entry = 0'.
+      ASSERTERROR LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 3. Verify: Verify Apply from Item Entry Error.
+      Assert.AreEqual(
+        STRSUBSTNO(ApplToItemEntryNoServiceTier,PurchaseHeader."Document Type",PurchaseHeader."No.",PurchaseLine."Line No." ),
+        GETLASTERRORTEXT,ErrorGeneratedMustBeSame);
+
+      // 4. Tear Down: Set value of 'Ext. Doc. No. Mandatory' to default in Purchase and Payable Setup.
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    PROCEDURE PurchReturnItemAVGFIFO@26();
+    VAR
+      PurchaseHeader@1008 : Record 38;
+      PurchaseLine@1010 : Record 39;
+      TempPurchaseLine@1002 : TEMPORARY Record 39;
+      TempPurchaseLine2@1001 : TEMPORARY Record 39;
+      BaseExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // 1. Setup: Create required Purchase setup.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,FALSE);
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,Item."Costing Method"::FIFO);
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,Item."Costing Method"::Average,1,0);
+      UpdatePurchaseLineQty(PurchaseLine,-1);
+      TransferPurchaseLineToTemp(TempPurchaseLine,PurchaseLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2. Exercise: Create Purchase Return Order with Charge (Item) and apply on Purchase shipment to single Item.
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader,PurchaseLine."Document Type"::"Return Order",TempPurchaseLine."Buy-from Vendor No.");
+      UpdatePurchaseHeader(PurchaseHeader);
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,Item."Costing Method"::FIFO,1,1);
+      CreateItemChargeAssignmentLine(PurchaseLine,TempPurchaseLine."Document No.",TempPurchaseLine."No.");
+      TransferPurchaseLineToTemp(TempPurchaseLine2,PurchaseLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 3. Verify: Verify Purchase Amount after charge returned.
+      // Verify Vendor ledger entry for total amount including VAT.
+      VerifyPurchAmountChargeReturn(TempPurchaseLine,TempPurchaseLine2);
+      VerifyVendorLedgerEntry(TempPurchaseLine,TempPurchaseLine2);
+
+      // 4. Tear Down: Set value of 'Ext. Doc. No. Mandatory' to default in Purchase and Payable Setup.
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceChargeTwoItemsAVG@30();
+    BEGIN
+      // Purchase Invoice for One charge (Item) and Two Items with Costing Method Average.
+      PurchInvoiceApplyCharge(Item."Costing Method"::Average,2);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceChargeOneItemFIFO@22();
+    BEGIN
+      // Purchase Invoice for One charge (Item) and One Item with Costing Method FIFO.
+      PurchInvoiceApplyCharge(Item."Costing Method"::FIFO,1);
+    END;
+
+    LOCAL PROCEDURE PurchInvoiceApplyCharge@38(CostingMethod@1001 : Option;NoOfItemLine@1000 : Integer);
+    VAR
+      PurchaseHeader@1006 : Record 38;
+      PurchaseLine@1005 : Record 39;
+      TempPurchaseLine@1003 : TEMPORARY Record 39;
+      TempPurchaseLine2@1002 : TEMPORARY Record 39;
+      BaseExactCostReversingMand@1004 : Boolean;
+    BEGIN
+      // 1. Setup: Create required Purchase setup.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,FALSE);
+      CreatePurchaseReturnSetup(PurchaseHeader,TempPurchaseLine,CostingMethod);
+
+      // 2. Exercise: Create Purchase Invoice with one Charge (Item) and one or two Item line. Apply Charge on Purchase shipment.
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,TempPurchaseLine."Buy-from Vendor No.");
+      UpdatePurchaseHeader(PurchaseHeader);
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,CostingMethod,0,1);
+      UpdatePurchaseLineQty(PurchaseLine,-1);
+      CreateItemChargeAssignmentLine(PurchaseLine,TempPurchaseLine."Document No.",TempPurchaseLine."No.");
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,CostingMethod,NoOfItemLine,0);
+      TransferPurchaseLineToTemp(TempPurchaseLine2,PurchaseLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      LibraryCosting.AdjustCostItemEntries('','');
+
+      // 3. Verify: Verify Purchase Amount after charge returned.
+      VerifyPurchAmountChargeReturn(TempPurchaseLine,TempPurchaseLine2);
+
+      // 4. Tear Down: Set value of 'Ext. Doc. No. Mandatory' to default in Purchase and Payable Setup.
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    PROCEDURE PurchInvoiceApplyTotemEntry@32();
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseLine@1004 : Record 39;
+      TempPurchaseLine@1003 : TEMPORARY Record 39;
+      TempPurchaseLine2@1002 : TEMPORARY Record 39;
+      BaseExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // 1. Setup: Create required Purchase setup.Random Values used are notImportant for Test.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,TRUE);
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,Item."Costing Method"::FIFO);
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,Item."Costing Method"::Average,1,0);
+      TransferPurchaseLineToTemp(TempPurchaseLine,PurchaseLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 2. Exercise: Create Purchase Invoice with one Charge (Item) and two Item line,Items with different costing method.
+      // Update Apply FromItem Entry No and Apply Charge on Purchase shipment.
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Invoice,TempPurchaseLine."Buy-from Vendor No.");
+      UpdatePurchaseHeader(PurchaseHeader);
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,TempPurchaseLine."No.",TempPurchaseLine.Quantity);
+      UpdateApplyToItemEntryNo(PurchaseLine,-1);
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,Item."Costing Method"::Average,0,1);
+      PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(50,2));
+      PurchaseLine.MODIFY(TRUE);
+      CreateItemChargeAssignmentLine(PurchaseLine,TempPurchaseLine."Document No.",TempPurchaseLine."No.");
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,Item."Costing Method"::FIFO,1,0);
+      TransferPurchaseLineToTemp(TempPurchaseLine2,PurchaseLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      LibraryCosting.AdjustCostItemEntries('','');
+
+      // 3. Verify: Verify Purchase Amount after charge returned.
+      VerifyPurchAmountChargeReturn(TempPurchaseLine,TempPurchaseLine2);
+
+      // 4. Tear Down: Set value of 'Ext. Doc. No. Mandatory' to default in Purchase and Payable Setup.
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    PROCEDURE PurchOrdMoveNegLineApplyEntry@33();
+    VAR
+      PurchaseHeader@1008 : Record 38;
+      PurchaseLine@1001 : Record 39;
+      PurchaseHeader2@1010 : Record 38;
+      TempPurchaseLine@1003 : TEMPORARY Record 39;
+      TempPurchaseLine2@1002 : TEMPORARY Record 39;
+      ToDocType@1004 : ',,Order,Invoice,Return Order,Credit Memo';
+      FromDocType@1005 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo';
+      BaseExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // 1. Setup: Create required Purchase setup.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,TRUE);
+      CreatePurchaseReturnSetup(PurchaseHeader,TempPurchaseLine,Item."Costing Method"::FIFO);
+
+      // 2. Exercise: Create Purchase Order with two Items one with (negative Quantity).
+      // Move Negative Item line to new Purchase Return Order.
+      // Post Purchase Return Order  and Purchase Order. Run Adjust cost.
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,TempPurchaseLine."Buy-from Vendor No.");
+      LibraryPurchase.CreatePurchaseLine(
+        PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,TempPurchaseLine."No.",TempPurchaseLine.Quantity);
+      PurchaseLine.VALIDATE(Quantity,-PurchaseLine.Quantity);
+      PurchaseLine.MODIFY(TRUE);
+      UpdateApplyToItemEntryNo(PurchaseLine,-1);
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,Item."Costing Method"::FIFO,1,0);
+      MoveNegativeLines(PurchaseHeader,PurchaseHeader2,FromDocType::Order,ToDocType::"Return Order");
+      TransferPurchaseLineToTemp(TempPurchaseLine,PurchaseLine);
+      FindPurchaseLine(PurchaseHeader2,PurchaseLine);
+      TransferPurchaseLineToTemp(TempPurchaseLine2,PurchaseLine);
+      UpdatePurchaseHeader(PurchaseHeader2);
+      UpdatePurchaseHeader(PurchaseHeader);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader2,TRUE,TRUE);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      LibraryCosting.AdjustCostItemEntries('','');
+
+      // 3. Verify: Verify Vendor ledger entry for total amount including VAT.
+      VerifyVendorLedgerEntry(TempPurchaseLine,TempPurchaseLine2);
+
+      // 4. Tear Down: Set value of 'Ext. Doc. No. Mandatory' to default in Purchase and Payable Setup.
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    PROCEDURE ApplyChargeDivByZero@35();
+    VAR
+      PurchaseHeader@1002 : Record 38;
+      PurchaseLine@1003 : Record 39;
+      PurchInvHeader@1006 : Record 122;
+      PurchInvLine@1007 : Record 123;
+      Vendor@1009 : Record 23;
+      ItemNo@1004 : Code[20];
+      BaseExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // 1. Setup: Create Purchase Order with two Item Lines.Update Quantity to Ship as ZERO for first Line.
+      // Post Partial Purchase Order. Create Item Charge Assignment and apply using Get Receipt Lines.
+      Initialize;
+      LibraryPurchase.CreateVendor(Vendor);
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,FALSE);
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,PurchaseHeader."Document Type"::Order,Vendor."No.");
+      UpdatePurchaseHeader(PurchaseHeader);
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,Item."Costing Method"::FIFO,2,0);
+      ItemNo := GetItemToBeInvUpdateQtyToRecv(PurchaseLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+      LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,Item."Costing Method"::FIFO,0,1);
+      CreateItemChargeAssignmentLine(PurchaseLine,PurchaseLine."Document No.",ItemNo);
+      UpdatePurchaseHeader(PurchaseHeader);
+
+      // 2. Exercise: Post remaining Purchase Order.
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+
+      // 3. Verify: Posted Purchase Order.
+      PurchInvHeader.SETRANGE("Order No.",PurchaseHeader."No.");
+      PurchInvHeader.FINDFIRST;
+      PurchInvLine.SETRANGE("Document No.",PurchInvHeader."No.");
+      PurchInvLine.FINDFIRST;
+
+      // 4. Tear Down: Set value of 'Ext. Doc. No. Mandatory' to default in Purchase and Payable Setup.
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,PostedPurchaseDocumentLinesModalHandler,ConfirmHandler)]
+    PROCEDURE PurchReturnPostOrderInvoiceStandard@34();
+    VAR
+      InventorySetup@1002 : Record 313;
+      ValueEntry@1007 : Record 5802;
+      ItemNo@1001 : Code[20];
+      BaseExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [Standard Cost] [Adjust Cost - Item Entries] [Undo Return Shipment]
+      // [SCENARIO 375439] When undoing purchase return shipment for standard cost item, variance of original receipt is recognized.
+
+      // [GIVEN] "Exact Cost Reversing Mandatory" = TRUE, "Automatic Cost Posting" = TRUE, "Automatic Cost Adjustment" = Always.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,TRUE);
+      InventorySetup.GET;
+      UpdateInventorySetup(TRUE,InventorySetup."Automatic Cost Adjustment"::Always);
+
+      // [GIVEN] Item of Standard Cost = "C", purchase item, receive only, set "Direct Unit Cost" <> "C".
+      // [GIVEN] Return item, ship only.
+      // [GIVEN] Invoice purchase.
+      // [WHEN] Undo Return Shipment.
+      ItemNo := StandardItemPurchReturnShipmentVariance;
+
+      // [THEN] Inserted adjusting Value Entries, where "Entry Type" is "Variance".
+      VerifyValueEntryType(ItemNo,TRUE,ValueEntry."Entry Type"::Variance);
+
+      // Teardown.
+      UpdateInventorySetup(InventorySetup."Automatic Cost Posting",InventorySetup."Automatic Cost Adjustment");
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedPurchaseDocumentLinesModalHandler,ConfirmHandler)]
+    PROCEDURE PurchReturnPostOrderInvoiceStandardNoOnlineAdj@42();
+    VAR
+      InventorySetup@1002 : Record 313;
+      ValueEntry@1007 : Record 5802;
+      ItemNo@1001 : Code[20];
+      BaseExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [Standard Cost] [Adjust Cost - Item Entries] [Undo Return Shipment]
+      // [SCENARIO 375842] When undoing purchase return shipment for standard cost item, variance of original receipt is recognized.
+
+      // [GIVEN] "Exact Cost Reversing Mandatory" = TRUE, "Automatic Cost Posting" = FALSE, "Automatic Cost Adjustment" = Never.
+      Initialize;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,TRUE);
+      InventorySetup.GET;
+      UpdateInventorySetup(FALSE,InventorySetup."Automatic Cost Adjustment"::Never);
+
+      // [GIVEN] Item of Standard Cost = "C", purchase item, receive only, set "Direct Unit Cost" <> "C".
+      // [GIVEN] Return item, ship only.
+      // [GIVEN] Invoice purchase.
+      // [GIVEN] Undo Return Shipment.
+      ItemNo := StandardItemPurchReturnShipmentVariance;
+
+      // [WHEN] Run Adjust Cost - Item Entries.
+      LibraryCosting.AdjustCostItemEntries(ItemNo,'');
+
+      // [THEN] Inserted adjusting Value Entries, where "Entry Type" is "Variance".
+      VerifyValueEntryType(ItemNo,TRUE,ValueEntry."Entry Type"::Variance);
+
+      // Teardown.
+      UpdateInventorySetup(InventorySetup."Automatic Cost Posting",InventorySetup."Automatic Cost Adjustment");
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler,PostedPurchaseDocumentLinesModalHandler,ConfirmHandler)]
+    PROCEDURE NoExactCostRevMandPurchReturnOrderInvStandard@45();
+    VAR
+      InventorySetup@1002 : Record 313;
+      ValueEntry@1007 : Record 5802;
+      ItemNo@1001 : Code[20];
+      BaseExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [Standard Cost] [Adjust Cost - Item Entries] [Undo Return Shipment]
+      // [SCENARIO 375439] When undoing purchase return shipment for standard cost item, variance of original receipt is recognized.
+
+      // [GIVEN] "Exact Cost Reversing Mandatory" = FALSE, "Automatic Cost Posting" = TRUE, "Automatic Cost Adjustment" = Always.
+      Initialize;
+      InventorySetup.GET;
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,FALSE);
+      UpdateInventorySetup(TRUE,InventorySetup."Automatic Cost Adjustment"::Always);
+
+      // [GIVEN] Item of Standard Cost = "C", purchase item, receive only, set "Direct Unit Cost" <> "C".
+      // [GIVEN] Return item, ship only.
+      // [GIVEN] Invoice purchase.
+      // [WHEN] Undo Return Shipment.
+      ItemNo := StandardItemPurchReturnShipmentVariance;
+
+      // [THEN] Inserted adjusting Value Entries, where "Entry Type" is "Variance".
+      VerifyValueEntryType(ItemNo,TRUE,ValueEntry."Entry Type"::Variance);
+
+      // Teardown.
+      UpdateInventorySetup(InventorySetup."Automatic Cost Posting",InventorySetup."Automatic Cost Adjustment");
+      UpdatePurchasesPayablesSetup(BaseExactCostReversingMand,BaseExactCostReversingMand);
+    END;
+
+    [Test]
+    [HandlerFunctions(PostedPurchaseDocumentLinesModalHandler,ConfirmHandler)]
+    PROCEDURE NoExactCostRevMandPurchReturnOrderInvStandardNoOnlineAdj@43();
+    VAR
+      InventorySetup@1002 : Record 313;
+      ValueEntry@1007 : Record 5802;
+      ItemNo@1001 : Code[20];
+      PrevExactCostReversingMand@1000 : Boolean;
+    BEGIN
+      // [FEATURE] [Standard Cost] [Adjust Cost - Item Entries] [Undo Return Shipment]
+      // [SCENARIO 375842] When undoing purchase return shipment for standard cost item, variance of original receipt is recognized.
+
+      // [GIVEN] "Exact Cost Reversing Mandatory" = FALSE, "Automatic Cost Posting" = FALSE, "Automatic Cost Adjustment" = Never.
+      Initialize;
+      InventorySetup.GET;
+      UpdatePurchasesPayablesSetup(PrevExactCostReversingMand,FALSE);
+      UpdateInventorySetup(FALSE,InventorySetup."Automatic Cost Adjustment"::Never);
+
+      // [GIVEN] Item of Standard Cost = "C", purchase item, receive only, set "Direct Unit Cost" <> "C".
+      // [GIVEN] Return item (ship only), invoice purchase, undo Return Shipment.
+      ItemNo := StandardItemPurchReturnShipmentVariance;
+
+      // [WHEN] Run Adjust Cost - Item Entries.
+      LibraryCosting.AdjustCostItemEntries(ItemNo,'');
+
+      // [THEN] Inserted adjusting Value Entries, where "Entry Type" is "Variance".
+      VerifyValueEntryType(ItemNo,TRUE,ValueEntry."Entry Type"::Variance);
+
+      // Teardown.
+      UpdateInventorySetup(InventorySetup."Automatic Cost Posting",InventorySetup."Automatic Cost Adjustment");
+      UpdatePurchasesPayablesSetup(PrevExactCostReversingMand,PrevExactCostReversingMand);
+    END;
+
+    LOCAL PROCEDURE Initialize@27();
+    VAR
+      LibraryERMCountryData@1059 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"SCM Costing Purch Returns II");
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"SCM Costing Purch Returns II");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.CreateGeneralPostingSetupData;
+      LibraryERMCountryData.UpdateGeneralLedgerSetup;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibraryERMCountryData.UpdatePurchasesPayablesSetup;
+
+      isInitialized := TRUE;
+      COMMIT;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"SCM Costing Purch Returns II");
+    END;
+
+    LOCAL PROCEDURE StandardItemPurchReturnShipmentVariance@44() : Code[20];
+    VAR
+      PurchaseHeader@1001 : Record 38;
+      PurchaseHeader2@1004 : Record 38;
+      PurchaseLine@1003 : Record 39;
+      ReturnShipmentLine@1005 : Record 6651;
+      DocumentNo@1006 : Code[20];
+    BEGIN
+      CreatePurchaseDocument(
+        PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,
+        Item."Costing Method"::Standard);
+
+      WITH Item DO BEGIN
+        GET(PurchaseLine."No.");
+        VALIDATE("Standard Cost",LibraryRandom.RandDec(10,2));
+        MODIFY(TRUE);
+      END;
+
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,FALSE);
+
+      LibraryPurchase.CreatePurchHeader(
+        PurchaseHeader2,PurchaseHeader2."Document Type"::"Return Order",PurchaseHeader."Buy-from Vendor No.");
+      UpdatePurchaseHeader(PurchaseHeader2);
+      PurchaseHeader2.GetPstdDocLinesToRevere;
+      DocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader2,TRUE,FALSE);
+
+      PurchaseHeader.FIND;
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,FALSE,TRUE);
+
+      ReturnShipmentLine.SETRANGE("Document No.",DocumentNo);
+      ReturnShipmentLine.FINDFIRST;
+      LibraryPurchase.UndoReturnShipmentLine(ReturnShipmentLine);
+
+      EXIT(PurchaseLine."No.");
+    END;
+
+    LOCAL PROCEDURE UpdatePurchasesPayablesSetup@40(VAR BaseExactCostReversingMand@1002 : Boolean;ExactCostReversingMand@1001 : Boolean);
+    VAR
+      PurchasesPayablesSetup@1000 : Record 312;
+    BEGIN
+      PurchasesPayablesSetup.GET;
+      BaseExactCostReversingMand := PurchasesPayablesSetup."Exact Cost Reversing Mandatory";
+      PurchasesPayablesSetup.VALIDATE("Exact Cost Reversing Mandatory",ExactCostReversingMand);
+      PurchasesPayablesSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateInventorySetup@46(AutomaticCostPosting@1002 : Boolean;AutomaticCostAdjustment@1001 : Option);
+    VAR
+      InventorySetup@1000 : Record 313;
+    BEGIN
+      IF AutomaticCostPosting THEN
+        UpdateLegacyGLEntryLocking(AutomaticCostPosting);
+
+      WITH InventorySetup DO BEGIN
+        GET;
+        VALIDATE("Automatic Cost Posting",AutomaticCostPosting);
+        VALIDATE("Automatic Cost Adjustment",AutomaticCostAdjustment);
+        MODIFY(TRUE);
+      END;
+
+      IF NOT AutomaticCostPosting THEN
+        UpdateLegacyGLEntryLocking(AutomaticCostPosting);
+    END;
+
+    LOCAL PROCEDURE UpdateLegacyGLEntryLocking@101(NewValue@1002 : Boolean);
+    VAR
+      GLSetup@1003 : Record 98;
+    BEGIN
+      WITH GLSetup DO BEGIN
+        GET;
+        VALIDATE("Use Legacy G/L Entry Locking",NewValue);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseReturnSetup@36(VAR PurchaseHeader@1000 : Record 38;VAR TempPurchaseLine@1003 : TEMPORARY Record 39;CostingMethod@1002 : Option);
+    VAR
+      PurchaseLine@1001 : Record 39;
+    BEGIN
+      CreatePurchaseDocument(PurchaseHeader,PurchaseLine,PurchaseHeader."Document Type"::Order,CostingMethod);
+      TransferPurchaseLineToTemp(TempPurchaseLine,PurchaseLine);
+      LibraryPurchase.PostPurchaseDocument(PurchaseHeader,TRUE,TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItem@6(CostingMethod@1003 : Option) : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      // Random Values used are notImportant for Test.
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Costing Method",CostingMethod);
+      Item.VALIDATE("Unit Price",LibraryRandom.RandDec(10,2));
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseDocument@29(VAR PurchaseHeader@1001 : Record 38;VAR PurchaseLine@1002 : Record 39;DocumentType@1003 : Option;CostingMethod@1005 : Option);
+    BEGIN
+      LibraryPurchase.CreatePurchHeader(PurchaseHeader,DocumentType,'');
+      CreatePurchaseLines(PurchaseLine,PurchaseHeader,CostingMethod,1,0);
+    END;
+
+    LOCAL PROCEDURE CreatePurchaseLines@21(VAR PurchaseLine@1003 : Record 39;PurchaseHeader@1000 : Record 38;CostingMethod@1008 : Option;NoOfItems@1002 : Integer;NoOfCharges@1007 : Integer);
+    VAR
+      Count@1006 : Integer;
+    BEGIN
+      // Random Values used are notImportant for Test.
+      FOR Count := 1 TO NoOfItems DO BEGIN
+        LibraryPurchase.CreatePurchaseLine(
+          PurchaseLine,PurchaseHeader,PurchaseLine.Type::Item,CreateItem(CostingMethod),LibraryRandom.RandInt(10));
+        PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(100,2) + 50);
+        PurchaseLine.MODIFY(TRUE);
+      END;
+
+      FOR Count := 1 TO NoOfCharges DO BEGIN
+        LibraryPurchase.CreatePurchaseLine(
+          PurchaseLine,PurchaseHeader,PurchaseLine.Type::"Charge (Item)",
+          LibraryInventory.CreateItemChargeNo,LibraryRandom.RandInt(10));
+        PurchaseLine.VALIDATE("Direct Unit Cost",LibraryRandom.RandDec(5,2));
+        PurchaseLine.MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE PurchaseHeaderCopyPurchaseDoc@16(VAR PurchaseHeader@1004 : Record 38;DocType@1003 : Option;DocNo@1002 : Code[20]);
+    VAR
+      CopyPurchaseDocument@1005 : Report 492;
+    BEGIN
+      CopyPurchaseDocument.SetPurchHeader(PurchaseHeader);
+      CopyPurchaseDocument.InitializeRequest(DocType,DocNo,TRUE,TRUE);
+      CopyPurchaseDocument.USEREQUESTPAGE(FALSE);
+      CopyPurchaseDocument.RUNMODAL;
+    END;
+
+    LOCAL PROCEDURE PurchaseCopyDocument@25(VAR PurchaseHeader@1000 : Record 38;VAR TempPurchaseLine@1001 : TEMPORARY Record 39;DocumentType@1003 : ',,Order,Invoice,Return Order,Credit Memo';FromDocType@1002 : ',,Order,Invoice,Return Order,Credit Memo');
+    VAR
+      PurchCrMemoHdr@1004 : Record 124;
+      PurchRcptHeader@1005 : Record 120;
+      PurchaseLine@1007 : Record 39;
+      DocumentNo@1006 : Code[20];
+    BEGIN
+      IF PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::"Return Order" THEN BEGIN
+        PurchCrMemoHdr.SETRANGE("Return Order No.",PurchaseHeader."No.");
+        PurchCrMemoHdr.FINDFIRST;
+        DocumentNo := PurchCrMemoHdr."No.";
+      END ELSE BEGIN
+        PurchRcptHeader.SETRANGE("Order No.",PurchaseHeader."No.");
+        PurchRcptHeader.FINDFIRST;
+        DocumentNo := PurchRcptHeader."No.";
+      END;
+
+      PurchaseHeader.INIT;
+      PurchaseHeader.VALIDATE("Document Type",DocumentType);
+      PurchaseHeader.INSERT(TRUE);
+      PurchaseHeaderCopyPurchaseDoc(PurchaseHeader,FromDocType,DocumentNo);
+      PurchaseHeader.GET(PurchaseHeader."Document Type",PurchaseHeader."No.");
+      PurchaseLine.SETRANGE("Document No.",PurchaseHeader."No.");
+      PurchaseLine.FINDFIRST;
+      TransferPurchaseLineToTemp(TempPurchaseLine,PurchaseLine);
+      UpdatePurchaseHeader(PurchaseHeader);
+    END;
+
+    LOCAL PROCEDURE UpdatePurchaseHeader@1(VAR PurchaseHeader@1000 : Record 38);
+    VAR
+      LibraryUtility@1001 : Codeunit 131000;
+    BEGIN
+      // Random Values used are notImportant for Test.
+      PurchaseHeader.VALIDATE(
+        "Vendor Invoice No.",LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Invoice No."),
+          DATABASE::"Purchase Header"));
+      PurchaseHeader.VALIDATE(
+        "Vendor Cr. Memo No.",LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Cr. Memo No."),
+          DATABASE::"Purchase Header"));
+      PurchaseHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdatePurchaseLineQty@24(VAR PurchaseLine@1001 : Record 39;SignFactor@1000 : Integer);
+    BEGIN
+      // Update Purchase line qunatity and Unit Price with Sign Factor.
+      WITH PurchaseLine DO BEGIN
+        VALIDATE(Quantity,SignFactor * Quantity);
+        VALIDATE("Direct Unit Cost",SignFactor * "Direct Unit Cost");
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateApplyToItemEntryNo@20(VAR PurchaseLine@1001 : Record 39;SignFactor@1000 : Integer);
+    VAR
+      ItemLedgerEntry@1002 : Record 32;
+    BEGIN
+      ItemLedgerEntry.SETRANGE("Item No.",PurchaseLine."No.");
+      ItemLedgerEntry.SETRANGE(Open,TRUE);
+      ItemLedgerEntry.SETRANGE(Positive,TRUE);
+      ItemLedgerEntry.FINDFIRST;
+
+      PurchaseLine.VALIDATE(Quantity,SignFactor * ItemLedgerEntry.Quantity);
+      PurchaseLine.VALIDATE("Appl.-to Item Entry",ItemLedgerEntry."Entry No.");
+      PurchaseLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemChargeAssignmentLine@5(VAR PurchaseLine@1005 : Record 39;PurchaseOrderNo@1003 : Code[20];ItemNo@1004 : Code[20]);
+    VAR
+      ItemChargeAssignmentPurch@1001 : Record 5805;
+    BEGIN
+      WITH ItemChargeAssignmentPurch DO BEGIN
+        INIT;
+        VALIDATE("Document Type",PurchaseLine."Document Type");
+        VALIDATE("Document No.",PurchaseLine."Document No.");
+        VALIDATE("Document Line No.",PurchaseLine."Line No.");
+        VALIDATE("Item Charge No.",PurchaseLine."No.");
+        VALIDATE("Unit Cost",PurchaseLine."Direct Unit Cost");
+        AssignItemChargeToReceipt(ItemChargeAssignmentPurch,PurchaseOrderNo,ItemNo);
+        UpdateItemChargeQtyToAssign(PurchaseLine."Document Type","Document No.",PurchaseLine.Quantity);
+      END;
+    END;
+
+    LOCAL PROCEDURE AssignItemChargeToReceipt@10(VAR ItemChargeAssignmentPurch@1002 : Record 5805;PurchaseOrderNo@1003 : Code[20];ItemNo@1004 : Code[20]);
+    VAR
+      PurchRcptLine@1001 : Record 121;
+      ItemChargeAssgntPurch@1000 : Codeunit 5805;
+    BEGIN
+      WITH PurchRcptLine DO BEGIN
+        SETRANGE("Order No.",PurchaseOrderNo);
+        SETRANGE("No.",ItemNo);
+        FINDFIRST;
+        ItemChargeAssgntPurch.CreateRcptChargeAssgnt(PurchRcptLine,ItemChargeAssignmentPurch);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateItemChargeQtyToAssign@31(DocumentType@1003 : Option;DocumentNo@1001 : Code[20];QtyToAssign@1002 : Decimal);
+    VAR
+      ItemChargeAssignmentPurch@1000 : Record 5805;
+    BEGIN
+      WITH ItemChargeAssignmentPurch DO BEGIN
+        SETRANGE("Document Type",DocumentType);
+        SETRANGE("Document No.",DocumentNo);
+        FINDFIRST;
+        VALIDATE("Qty. to Assign",QtyToAssign);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE MoveNegativeLines@28(VAR PurchaseHeader@1002 : Record 38;VAR PurchaseHeader2@1003 : Record 38;FromDocType@1000 : Option;ToDocType@1001 : Option);
+    VAR
+      CopyDocumentMgt@1004 : Codeunit 6620;
+    BEGIN
+      CopyDocumentMgt.SetProperties(TRUE,FALSE,TRUE,TRUE,TRUE,FALSE,FALSE);
+      PurchaseHeader2."Document Type" := CopyDocumentMgt.PurchHeaderDocType(ToDocType);
+      CopyDocumentMgt.CopyPurchDoc(FromDocType,PurchaseHeader."No.",PurchaseHeader2);
+    END;
+
+    LOCAL PROCEDURE FindPurchaseLine@13(PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39);
+    BEGIN
+      WITH PurchaseLine DO BEGIN
+        SETRANGE("Document Type",PurchaseHeader."Document Type");
+        SETRANGE("Document No.",PurchaseHeader."No.");
+        FINDFIRST;
+      END;
+    END;
+
+    LOCAL PROCEDURE TransferPurchaseLineToTemp@18(VAR TempPurchaseLine@1000 : TEMPORARY Record 39;PurchaseLine@1001 : Record 39);
+    BEGIN
+      WITH PurchaseLine DO BEGIN
+        SETRANGE("Document Type","Document Type");
+        SETRANGE("Document No.","Document No.");
+        FINDSET;
+        REPEAT
+          TempPurchaseLine := PurchaseLine;
+          TempPurchaseLine.INSERT;
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetItemToBeInvUpdateQtyToRecv@37(VAR PurchaseLine@1000 : Record 39) ItemNo : Code[20];
+    BEGIN
+      WITH PurchaseLine DO BEGIN
+        SETRANGE("Document Type","Document Type"::Order);
+        SETRANGE("Document No.","Document No.");
+        SETRANGE(Type,Type::Item);
+        FINDFIRST;
+        ItemNo := "No.";
+        NEXT;
+        VALIDATE("Qty. to Receive",0);
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcExpectedPurchaseDocAmount@2(VAR TempPurchaseLine@1000 : TEMPORARY Record 39) ExpectedPurchaseDocumnetAmount : Decimal;
+    BEGIN
+      WITH TempPurchaseLine DO BEGIN
+        FINDSET;
+        REPEAT
+          ExpectedPurchaseDocumnetAmount +=
+            Quantity * "Direct Unit Cost" + "VAT %" * (Quantity * "Direct Unit Cost") / 100;
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyPurchAmountChargeReturn@7(VAR TempPurchaseLine@1000 : TEMPORARY Record 39;VAR TempPurchaseLine2@1008 : TEMPORARY Record 39);
+    VAR
+      ItemLedgerEntry@1003 : Record 32;
+      ExpectedPurchaseAmt@1004 : Decimal;
+    BEGIN
+      ItemLedgerEntry.SETRANGE("Item No.",TempPurchaseLine."No.");
+      ItemLedgerEntry.FINDFIRST;
+      ItemLedgerEntry.CALCFIELDS("Purchase Amount (Actual)");
+
+      TempPurchaseLine2.SETRANGE(Type,TempPurchaseLine2.Type::"Charge (Item)");
+      TempPurchaseLine2.FINDFIRST;
+
+      CASE TempPurchaseLine2."Document Type" OF
+        TempPurchaseLine2."Document Type"::Invoice:
+          ExpectedPurchaseAmt :=
+            TempPurchaseLine.Quantity * TempPurchaseLine."Direct Unit Cost" +
+            TempPurchaseLine2.Quantity * TempPurchaseLine2."Direct Unit Cost";
+        TempPurchaseLine2."Document Type"::"Return Order":
+          ExpectedPurchaseAmt :=
+            ABS(TempPurchaseLine.Quantity * ABS(TempPurchaseLine."Direct Unit Cost") -
+              TempPurchaseLine2.Quantity * TempPurchaseLine2."Direct Unit Cost");
+      END;
+
+      Assert.AreNearlyEqual(ExpectedPurchaseAmt,ItemLedgerEntry."Purchase Amount (Actual)",0.1,ErrPurchaseAmountMustBeSame);
+    END;
+
+    LOCAL PROCEDURE VerifyVendorLedgerEntry@8(VAR TempPurchaseLine@1005 : TEMPORARY Record 39;VAR TempPurchaseLine2@1004 : TEMPORARY Record 39);
+    VAR
+      VendorLedgerEntry@1001 : Record 25;
+      ActualVendLedgerAmount@1002 : Decimal;
+      ExpectedPurchaseInvoiceAmount@1006 : Decimal;
+      ExpectedPurchaseCrMemoAmount@1007 : Decimal;
+    BEGIN
+      VendorLedgerEntry.SETRANGE("Vendor No.",TempPurchaseLine."Buy-from Vendor No.");
+      VendorLedgerEntry.FINDSET;
+      REPEAT
+        VendorLedgerEntry.CALCFIELDS(Amount);
+        ActualVendLedgerAmount += VendorLedgerEntry.Amount;
+      UNTIL VendorLedgerEntry.NEXT = 0;
+
+      ExpectedPurchaseInvoiceAmount := CalcExpectedPurchaseDocAmount(TempPurchaseLine);
+
+      TempPurchaseLine2.RESET;
+      ExpectedPurchaseCrMemoAmount := CalcExpectedPurchaseDocAmount(TempPurchaseLine2);
+
+      Assert.AreNearlyEqual(
+        -ExpectedPurchaseInvoiceAmount + ExpectedPurchaseCrMemoAmount,ActualVendLedgerAmount,0.1,ErrPurchaseAmountMustBeSame);
+    END;
+
+    LOCAL PROCEDURE VerifyValueEntryType@41(ItemNo@1005 : Code[20];IsAdjustment@1000 : Boolean;ExpectedEntryType@1004 : Option);
+    VAR
+      ValueEntry@1001 : Record 5802;
+    BEGIN
+      WITH ValueEntry DO BEGIN
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE(Adjustment,IsAdjustment);
+        FINDSET;
+        REPEAT
+          TESTFIELD("Entry Type",ExpectedEntryType);
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@61(Message@1000 : Text[1024]);
+    BEGIN
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE PostedPurchaseDocumentLinesModalHandler@39(VAR PostedPurchaseDocumentLinesPage@1000 : TestPage 5855);
+    BEGIN
+      PostedPurchaseDocumentLinesPage.PostedReceiptsBtn.SETVALUE(0); // Posted Receipts
+      PostedPurchaseDocumentLinesPage.OK.INVOKE;
+    END;
+
+    [ConfirmHandler]
+    PROCEDURE ConfirmHandler@53(Question@1000 : Text[1024];VAR Reply@1001 : Boolean);
+    BEGIN
+      Reply := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

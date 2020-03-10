@@ -1,0 +1,1284 @@
+﻿OBJECT Codeunit 134377 ERM Sales Blanket Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.00.00,Test;
+  }
+  PROPERTIES
+  {
+    Subtype=Test;
+    TestPermissions=Disabled;
+    OnRun=BEGIN
+            // [FEATURE] [Blanket Order] [Sales]
+            isInitialized := FALSE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Assert@1005 : Codeunit 130000;
+      LibraryTestInitialize@1080 : Codeunit 132250;
+      LibraryERM@1006 : Codeunit 131300;
+      LibraryUtility@1013 : Codeunit 131000;
+      LibraryInventory@1009 : Codeunit 132201;
+      LibraryWarehouse@1014 : Codeunit 132204;
+      LibrarySales@1001 : Codeunit 130509;
+      LibraryService@1011 : Codeunit 131902;
+      LibraryRandom@1000 : Codeunit 130440;
+      LibraryVariableStorage@1020 : Codeunit 131004;
+      LibrarySetupStorage@1016 : Codeunit 131009;
+      DocumentTypeRef@1015 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Posted Receipt,Posted Invoice,Posted Return Shipment,Posted Credit Memo';
+      isInitialized@1002 : Boolean;
+      AmountErrorMessage@1003 : TextConst 'ENU=%1 must be %2 in %3.';
+      FieldError@1004 : TextConst 'ENU=%1 not updated correctly.';
+      SalesLineError@1007 : TextConst '@@@="%1: Field Caption;%2: Document Type;%3:Document No.;%4:Line No.,%5:Actual Line No.";ENU="%1 must be equal to ''0''  in Sales Line: Document Type=%2, Document No.=%3, Line No.=%4. Current value is ''%5''."';
+      NoFilterMsg@1012 : TextConst 'ENU=There should be no record within the filter.';
+      QuantityShippedMustNotBeGreaterErr@1017 : TextConst 'ENU=Quantity Shipped in the associated blanket order must not be greater than Quantity in Sales Line Document Type';
+      BlanketOrderErr@1008 : TextConst 'ENU=Blanket Order No. must have a value in Sales Line';
+      ContactShouldNotBeEditableErr@1019 : TextConst 'ENU=Contact should not be editable when customer is not selected.';
+      ContactShouldBeEditableErr@1018 : TextConst 'ENU=Contact should be editable when customer is selected.';
+
+    [Test]
+    PROCEDURE SalesBlanketOrderCreation@12();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesReceivablesSetup@1004 : Record 311;
+    BEGIN
+      // [SCENARIO] Test if the system allows to create a New Sales Blanket Order for Customer.
+
+      // Setup.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      CreateSalesBlanketOrder(SalesHeader,SalesLine,1 + LibraryRandom.RandInt(10),LibrarySales.CreateCustomerNo,CreateItem);  // Passing Random Value to create more than one line.
+
+      // Verify: Verify Blanket Sales Order created.
+      SalesHeader.GET(SalesHeader."Document Type",SalesHeader."No.");
+      SalesLine.GET(SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.");
+    END;
+
+    [Test]
+    PROCEDURE VATAmountOnSalesBlanketOrder@4();
+    VAR
+      GeneralLedgerSetup@1008 : Record 98;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      VATAmountLine@1002 : Record 290;
+      SalesReceivablesSetup@1004 : Record 311;
+      QtyType@1003 : 'General,Invoicing,Shipping';
+      BaseAmount@1005 : Decimal;
+    BEGIN
+      // [SCENARIO] Test if the system calculates applicable VAT in Blanket Sales Order.
+
+      // Setup.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      CreateSalesBlanketOrder(SalesHeader,SalesLine,1 + LibraryRandom.RandInt(10),LibrarySales.CreateCustomerNo,CreateItem);  // Passing Random Value to create more than 1 Line.
+
+      // Calculate VAT Amount on Sales Blanket Order.
+      SalesLine.CalcVATAmountLines(QtyType::Invoicing,SalesHeader,SalesLine,VATAmountLine);
+
+      // Verify: Verify VAT Amount on Sales Blanket Order.
+      GeneralLedgerSetup.GET;
+      SalesLine.FINDSET;
+      REPEAT
+        BaseAmount += SalesLine."Line Amount";
+      UNTIL SalesLine.NEXT = 0;
+
+      Assert.AreNearlyEqual(
+        BaseAmount * SalesLine."VAT %" / 100,VATAmountLine."VAT Amount",GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(
+          AmountErrorMessage,VATAmountLine.FIELDCAPTION("VAT Amount"),BaseAmount * SalesLine."VAT %" / 100,VATAmountLine.TABLECAPTION));
+    END;
+
+    [Test]
+    PROCEDURE SalesBlanketOrderReport@3();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+      BlanketSalesOrder@1002 : Report 210;
+      FilePath@1003 : Text[1024];
+    BEGIN
+      // [SCENARIO] Test if the system generates Blanket Sales Order report.
+
+      // Setup.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      CreateSalesBlanketOrder(SalesHeader,SalesLine,1 + LibraryRandom.RandInt(10),LibrarySales.CreateCustomerNo,CreateItem);  // Passing Random Value to create more than 1 Line.
+
+      // Exercise: Generate Report as external file for Sales Blanket Order.
+      SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::"Blanket Order");
+      SalesHeader.SETRANGE("No.",SalesHeader."No.");
+      BlanketSalesOrder.SETTABLEVIEW(SalesHeader);
+      FilePath := TEMPORARYPATH + FORMAT(SalesHeader."Document Type") + SalesHeader."No." + '.xlsx';
+      BlanketSalesOrder.SAVEASEXCEL(FilePath);
+
+      // Verify: Verify that Saved files have some data.
+      LibraryUtility.CheckFileNotEmpty(FilePath);
+    END;
+
+    [Test]
+    PROCEDURE PartialShipSalesBlanketOrder@5();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      SalesHeader2@1003 : Record 36;
+      SalesLine2@1002 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+    BEGIN
+      // [SCENARIO] Test Create Sales Order from Blanket Order with Qty. to Ship less than Quantity.
+
+      // Setup: Set Stock out Warnings to No in Sales and Receivables Setup.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // Exercise: Create Blanket Sales Order with Minimum Quantity 2 to make partial shipment. Create Sales Order from Sales Blanket Order and Post Sales order.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Blanket Order",'');
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem,1 + LibraryRandom.RandInt(10));
+      SalesLine.VALIDATE("Qty. to Ship",SalesLine.Quantity - 1);  // Qty to Ship always less than Quantity.
+      SalesLine.MODIFY(TRUE);
+      CODEUNIT.RUN(CODEUNIT::"Blanket Sales Order to Order",SalesHeader);
+      FindOrderLineFromBlanket(SalesLine2,SalesHeader);
+      SalesHeader2.GET(SalesLine2."Document Type",SalesLine2."Document No.");
+      LibrarySales.PostSalesDocument(SalesHeader2,TRUE,TRUE);
+
+      // Verify: Verify Sales Blanket Order Quantity Shipped field.
+      SalesLine.GET(SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.");
+      Assert.AreEqual(
+        SalesLine.Quantity - 1,SalesLine."Quantity Shipped",STRSUBSTNO(FieldError,SalesLine.FIELDCAPTION("Quantity Shipped")));
+    END;
+
+    [Test]
+    [HandlerFunctions(MessageHandler)]
+    PROCEDURE LocationOnSalesBlanketOrder@6();
+    VAR
+      Location@1002 : Record 14;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      SalesHeader2@1004 : Record 36;
+      SalesLine2@1003 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+    BEGIN
+      // [SCENARIO] Test Post the Sales Order created from Blanket Order and check if lines of Blanket Order are getting updated.
+
+      // Setup.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      CreateSalesBlanketOrder(SalesHeader,SalesLine,1 + LibraryRandom.RandInt(10),LibrarySales.CreateCustomerNo,CreateItem);  // Pass Random Value to create more than 1 Line.
+
+      // Modify Location Code and Make Sales Order from Sales Blanket Order.
+      Location.SETRANGE("Bin Mandatory",FALSE);
+      Location.SETRANGE("Use As In-Transit",FALSE);
+      Location.FINDFIRST;
+      UpdateSalesHeaderWithLocation(SalesHeader,Location.Code);
+      CODEUNIT.RUN(CODEUNIT::"Blanket Sales Order to Order",SalesHeader);
+
+      // Verify: Verify New Sales Order have updated Location Code.
+      FindOrderLineFromBlanket(SalesLine2,SalesHeader);
+      SalesHeader2.GET(SalesLine2."Document Type",SalesLine2."Document No.");
+      Assert.AreEqual(SalesHeader2."Location Code",Location.Code,STRSUBSTNO(FieldError,SalesHeader2.FIELDCAPTION("Location Code")));
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderFromBlanketOrder@2();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesHeader2@1005 : Record 36;
+      SalesLine@1000 : Record 37;
+      SalesLine2@1004 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+      QtyToShip@1002 : Decimal;
+    BEGIN
+      // [SCENARIO] Test Check if the Location Code can be changed in the Blanket Order after the Blanket Order has been Partially Shipped.
+
+      // Setup: Create Sales Blanket Order with Quantity greater than 1. Change the Quantity to ship and store it in a variable.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Blanket Order",'');
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem,2 * LibraryRandom.RandInt(10));
+      SalesLine.VALIDATE("Qty. to Ship",SalesLine.Quantity - 1);
+      SalesLine.MODIFY(TRUE);
+      QtyToShip := SalesLine."Qty. to Ship";
+
+      // Exercise: Create Sales Order from Sales Blanket Order and post it.
+      CODEUNIT.RUN(CODEUNIT::"Blanket Sales Order to Order",SalesHeader);
+      FindOrderLineFromBlanket(SalesLine2,SalesHeader);
+      SalesHeader2.GET(SalesLine2."Document Type",SalesLine2."Document No.");
+      LibrarySales.PostSalesDocument(SalesHeader2,TRUE,TRUE);
+
+      // Verify: Verify that the correct Quantity has been updated on Sales Blanket Order Line.
+      SalesLine.GET(SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.");
+      Assert.AreEqual(QtyToShip,SalesLine."Quantity Shipped",STRSUBSTNO(FieldError,SalesLine.FIELDCAPTION("Quantity Shipped")));
+    END;
+
+    [Test]
+    PROCEDURE SalesOrdrInvDiscFrmBlnketOrdr@11();
+    VAR
+      GeneralLedgerSetup@1004 : Record 98;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+      InvDiscountAmount@1003 : Decimal;
+    BEGIN
+      // [SCENARIO] Check Invoice Discount has been flow correctly on Sales Order after Make Order from Sales Blanket Order.
+
+      // Setup: Create Sales Blanket Order and Calculate Invoice Discount.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::"Blanket Order",CreateCustomerInvDiscount(LibrarySales.CreateCustomerNo));
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem,LibraryRandom.RandInt(10));
+      CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",SalesLine);
+      SalesLine.GET(SalesHeader."Document Type",SalesHeader."No.",SalesLine."Line No.");
+      InvDiscountAmount := SalesLine."Inv. Discount Amount";
+
+      // Exercise: Create Sales Blanket Order.
+      CODEUNIT.RUN(CODEUNIT::"Blanket Sales Order to Order",SalesHeader);
+
+      // Verify: Verify Invoice Discount Amount on Created Sales Order.
+      GeneralLedgerSetup.GET;
+      FindOrderLineFromBlanket(SalesLine,SalesHeader);
+      Assert.AreNearlyEqual(
+        InvDiscountAmount,SalesLine."Inv. Discount Amount",GeneralLedgerSetup."Amount Rounding Precision",
+        STRSUBSTNO(AmountErrorMessage,SalesLine.FIELDCAPTION("Inv. Discount Amount"),InvDiscountAmount,SalesLine.TABLECAPTION));
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderFromSalesBlanketOrderWithPostingDateBlank@13();
+    VAR
+      SalesHeader@1001 : Record 36;
+      SalesLine@1000 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+    BEGIN
+      // [SCENARIO] Check that blank Posting Date is populating on created Sales Order from Blanket Order while Default Posting Date is set to No Date on the Sales & Receivables Setup.
+
+      // Setup: Update Sales & Receivables Setup and create Sales Blanket Order.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"No Date",FALSE);
+      CreateSalesBlanketOrder(SalesHeader,SalesLine,1 + LibraryRandom.RandInt(10),LibrarySales.CreateCustomerNo,CreateItem);  // Passing Random Value to create more than one Line.
+      // To avoid failure in IT, using Posting Date as Document Date when Default Posting Date: "No Date" in Sales & Receivables Setup.
+      SalesHeader.VALIDATE("Document Date",SalesHeader."Posting Date");
+      SalesHeader.MODIFY(TRUE);
+
+      // Exercise: Create Sales Order from Blanket Order.
+      CODEUNIT.RUN(CODEUNIT::"Blanket Sales Order to Order",SalesHeader);
+
+      // Verify: Verify that new Sales Order created form Blanket Order with Posting Date blank.
+      VerifyPostingDateOnOrder(SalesLine);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderCreationFromBlanketOrder@16();
+    VAR
+      Customer@1000 : Record 18;
+      SalesHeader@1001 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesReceivablesSetup@1005 : Record 311;
+    BEGIN
+      // [SCENARIO] Check Blanket Order No. and Blanket Order Line No. in Sales Order created from Sales Blanket Order.
+
+      // Setup.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      LibrarySales.CreateCustomer(Customer);
+      CreateSalesBlanketOrder(SalesHeader,SalesLine,1,Customer."No.",CreateItem);  // Passing 1 to create only one Sales Line.
+
+      // Exercise: Create Sales Order From Sales Blanket Order.
+      CODEUNIT.RUN(CODEUNIT::"Blanket Sales Order to Order",SalesHeader);
+
+      // Verify: Verify that newly created Sales Line contains correct Blanket Order No. and Blanket Order Line No.
+      VerifyBlanketOrderDetailsOnSalesLine(
+        SalesLine,SalesLine."Document Type"::Order,Customer."No.",SalesHeader."No.",SalesLine."Line No.");
+    END;
+
+    [Test]
+    PROCEDURE SalesBlanketOrderUsingCopyDocument@25();
+    VAR
+      SalesHeader@1004 : Record 36;
+      SalesLine@1003 : Record 37;
+      SalesLine2@1006 : Record 37;
+      SalesReceivablesSetup@1002 : Record 311;
+    BEGIN
+      // [SCENARIO] Check that Sales Blanket Order created using Copy Document does not contain Blanket Order No. and Blanket Order Line No.
+
+      // Setup: Create Sales Blanket Order and create Sales Order from it.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      CreateSalesOrderFromBlanketSalesOrder(SalesLine);
+
+      // Exercise: Create a new Sales Blanket Order from the Sales Order created using Sales Blanket Order.
+      CopySalesDocument(
+        SalesHeader,SalesLine."Sell-to Customer No.",SalesLine."Document No.",
+        SalesHeader."Document Type"::"Blanket Order",DocumentTypeRef::Order,FALSE);
+
+      // Verify: Verify that Blanket Order created after Copy Sales Document Batch Job doesn't contain Blanket Order No. and Line No.
+      SalesLine2.SETRANGE("Document No.",SalesHeader."No.");
+      VerifyBlanketOrderDetailsOnSalesLine(
+        SalesLine2,SalesLine."Document Type"::"Blanket Order",SalesLine."Sell-to Customer No.",'',0);
+    END;
+
+    [Test]
+    PROCEDURE DeletionErrorSalesBlanketOrder@27();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesReceivablesSetup@1005 : Record 311;
+    BEGIN
+      // [SCENARIO] Check that Sales Blanket Order can not be deleted if Sales Order created from Blanket Order exists.
+
+      // Setup: Create Blanket Sales Order, make Sales Order from it.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      CreateSalesOrderFromBlanketSalesOrder(SalesLine);
+      SalesHeader.GET(SalesHeader."Document Type"::"Blanket Order",SalesLine."Blanket Order No.");
+
+      // Exercise: Try to delete Sales Return Order;
+      ASSERTERROR SalesHeader.DELETE(TRUE);
+
+      // Verify: Verify Error Message.
+      Assert.ExpectedError(
+        STRSUBSTNO(
+          SalesLineError,SalesLine.FIELDCAPTION("Blanket Order Line No."),SalesHeader."Document Type"::Order,
+          SalesLine."Document No.",SalesLine."Line No.",SalesLine."Blanket Order Line No."));
+    END;
+
+    [Test]
+    PROCEDURE DeleteSalesBlanketOrder@81();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+      SalesReceivablesSetup@1005 : Record 311;
+    BEGIN
+      // [SCENARIO] Check that Sales Blanket Order can be deleted successfully after Sales Order creation.
+
+      // Setup.
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      CreateSalesOrderFromBlanketSalesOrder(SalesLine);
+      SalesHeader.GET(SalesHeader."Document Type"::Order,SalesLine."Document No.");
+
+      // Exercise: Post Sales Order created after doing Make Order from Blanket Sales Order.
+      LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // Verify: Verify that Blanket Order created earlier is deleted successfully.
+      SalesHeader.GET(SalesHeader."Document Type"::"Blanket Order",SalesLine."Blanket Order No.");
+      SalesHeader.DELETE(TRUE);
+    END;
+
+    [Test]
+    PROCEDURE CreateSalesOrderFromBlanketOrderWithItemCharge@33();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      ItemJournalLine@1002 : Record 83;
+    BEGIN
+      // [SCENARIO] Verify Sales Order created from Sales Blanket Order with Item Charge.
+
+      // Setup: Create Sales Blanket Order with Item Charge.
+      Initialize;
+      CreateAndPostItemJournalLine(ItemJournalLine);
+      CreateSalesBlanketOrderWithItemCharge(SalesHeader,ItemJournalLine."Item No.");
+      FindSalesLine(SalesLine,SalesLine."Document Type"::"Blanket Order",SalesHeader."Sell-to Customer No.");
+
+      // Exercise.
+      CODEUNIT.RUN(CODEUNIT::"Blanket Sales Order to Order",SalesHeader);  // Create Sales Order from Blanket Sales Order.
+
+      // Verify: Verify Sales Order created from Sales Blanket Order with Item Charge.
+      VerifyBlanketOrderDetailsOnSalesLine(
+        SalesLine,SalesLine."Document Type"::Order,SalesHeader."Sell-to Customer No.",SalesHeader."No.",SalesLine."Line No.");
+    END;
+
+    [Test]
+    PROCEDURE ExtTextOnSalesBlnktOrd@28();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1002 : Record 37;
+    BEGIN
+      // [SCENARIO] Verify Exetended Text on Blanket Sales Order.
+
+      // Setup: Create Sales Blanket Order Header.
+      Initialize;
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Blanket Order",'');
+
+      // Exercise: Create Item, Sales Blanket Order Line.
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,CreateExtendedTextItem,LibraryRandom.RandInt(10));  // Use Random value for Quantity.
+
+      // Verify: Verify Extended Text on Blanket Sales Order Line.
+      Assert.IsFalse(FindExtendedTextLine(SalesLine."Document Type"::"Blanket Order",SalesLine.Description),NoFilterMsg);
+    END;
+
+    [Test]
+    PROCEDURE SalesOrderUnitPriceFromBlanketOrder@22();
+    VAR
+      SalesHeaderBlanket@1001 : Record 36;
+      SalesLineBlanket@1000 : Record 37;
+      SalesHeader@1003 : Record 36;
+      SalesLine@1002 : Record 37;
+      Location@1005 : Record 14;
+      ItemUnitOfMeasure@1007 : Record 5404;
+      ItemNo@1006 : Code[20];
+    BEGIN
+      // [SCENARIO 362692] Fields "Location Code", "Unit of Measure", "Unit Price", "Line Discount %", "Line Discount Amount"  are copied from Blanket Order to Purchase Order when Blanket Order and Line set manually
+      Initialize;
+      ItemNo := CreateItem;
+      LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasure,ItemNo,1);
+      LibraryWarehouse.CreateLocation(Location);
+
+      // [GIVEN] Purchase Blanket Order for item "X"
+      CreateSalesBlanketOrder(SalesHeaderBlanket,SalesLineBlanket,1,LibrarySales.CreateCustomerNo,ItemNo); // 1 line is enough for test
+      SalesLineBlanket.VALIDATE("Location Code",Location.Code);
+      SalesLineBlanket.VALIDATE("Unit of Measure Code",ItemUnitOfMeasure.Code);
+      SalesLineBlanket.VALIDATE("Unit Price",LibraryRandom.RandDec(100,2));
+      SalesLineBlanket.VALIDATE("Line Discount %",LibraryRandom.RandDec(100,2));
+      SalesLineBlanket.MODIFY(TRUE);
+
+      // [GIVEN] Purchase Order with a line for the item "X"
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,SalesHeaderBlanket."Sell-to Customer No.");
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::Item,SalesLineBlanket."No.",SalesLineBlanket.Quantity);
+
+      // [WHEN] "Blanket Order Line No." is set manually
+      UpdateSalesLineWithBlanketOrder(
+        SalesLine,SalesHeaderBlanket."No.",SalesLineBlanket."Line No.");
+
+      // [THEN] Fields "Location Code", "Unit of Measure", "Unit Price", "Line Discount %", "Line Discount Amount" are copied from Blanket Order Line
+      WITH SalesLine DO BEGIN
+        Assert.AreEqual(SalesLineBlanket."Location Code","Location Code",FIELDCAPTION("Location Code"));
+        Assert.AreEqual(SalesLineBlanket."Unit of Measure","Unit of Measure",FIELDCAPTION("Unit of Measure"));
+        Assert.AreEqual(SalesLineBlanket."Unit Price","Unit Price",FIELDCAPTION("Unit Price"));
+        Assert.AreEqual(SalesLineBlanket."Line Discount %","Line Discount %",FIELDCAPTION("Line Discount %"));
+        Assert.AreEqual(SalesLineBlanket."Line Discount Amount","Line Discount Amount",FIELDCAPTION("Line Discount Amount"));
+      END;
+    END;
+
+    [Test]
+    PROCEDURE CrMemoFromBlanketOrderByCopyDocument@38();
+    VAR
+      SalesLineOrder@1001 : Record 37;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1004 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+    BEGIN
+      // [FEATURE] [Copy Document]
+      // [SCENARIO 375760] Blanket Order fields should be empty when create Credit Memo using Copy Document
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // [GIVEN] Sales Order from Blanket Order
+      CreateSalesOrderFromBlanketSalesOrder(SalesLineOrder);
+
+      // [WHEN] Copy Document to Credit Memo from Sales Order
+      CopySalesDocument(
+        SalesHeader,SalesLineOrder."Sell-to Customer No.",SalesLineOrder."Document No.",
+        SalesHeader."Document Type"::"Credit Memo",DocumentTypeRef::Order,FALSE);
+
+      // [THEN] "Blanket Order No."/ "Blanket Order Line No." fields are empty in Sales Credit Memo line
+      VerifyBlanketOrderDetailsOnSalesLine(
+        SalesLine,SalesHeader."Document Type"::"Credit Memo",SalesLineOrder."Sell-to Customer No.",'',0);
+    END;
+
+    [Test]
+    PROCEDURE ReturnOrderFromBlanketOrderByCopyDocument@39();
+    VAR
+      SalesLineOrder@1001 : Record 37;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1004 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+    BEGIN
+      // [FEATURE] [Copy Document]
+      // [SCENARIO 375760] Blanket Order fields should be empty when create Return Order using Copy Document
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // [GIVEN] Sales Order from Blanket Order
+      CreateSalesOrderFromBlanketSalesOrder(SalesLineOrder);
+
+      // [WHEN] Copy Document to Return Order from Sales Order
+      CopySalesDocument(
+        SalesHeader,SalesLineOrder."Sell-to Customer No.",SalesLineOrder."Document No.",
+        SalesHeader."Document Type"::"Return Order",DocumentTypeRef::Order,FALSE);
+
+      // [THEN] "Blanket Order No."/ "Blanket Order Line No." fields are empty in Sales Return Order line
+      VerifyBlanketOrderDetailsOnSalesLine(
+        SalesLine,SalesHeader."Document Type"::"Return Order",SalesLineOrder."Sell-to Customer No.",'',0);
+    END;
+
+    [Test]
+    [HandlerFunctions(GetPostedDocLinesPageHandler)]
+    PROCEDURE CrMemoFromBlanketOrderByGetDocLinesToReverse@71();
+    VAR
+      SalesLineOrder@1001 : Record 37;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1004 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+      SalesCreditMemoPage@1005 : TestPage 44;
+    BEGIN
+      // [FEATURE] [Get Document Lines To Reverse]
+      // [SCENARIO 375760] Blanket Order fields should be empty when create Credit Memo using Get Document Lines To Reverse
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // [GIVEN] Posted Sales Order from Blanket Order
+      CreateAndPostSalesOrderFromBlanketSalesOrder(SalesLineOrder);
+
+      // [GIVEN] Credit Memo Header
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::"Credit Memo",SalesLineOrder."Sell-to Customer No.");
+
+      // [WHEN] Get Document Lines To Reverse to Credit Memo from Sales Order
+      SalesCreditMemoPage.OPENEDIT;
+      SalesCreditMemoPage.GOTORECORD(SalesHeader);
+      SalesCreditMemoPage.GetPostedDocumentLinesToReverse.INVOKE;
+
+      // [THEN] "Blanket Order No."/ "Blanket Order Line No." fields are empty in Sales Credit Memo line
+      VerifyBlanketOrderDetailsOnSalesLine(
+        SalesLine,SalesHeader."Document Type"::"Credit Memo",SalesLineOrder."Sell-to Customer No.",'',0);
+    END;
+
+    [Test]
+    [HandlerFunctions(GetPostedDocLinesPageHandler)]
+    PROCEDURE ReturnOrderFromBlanketOrderByGetDocLinesToReverse@70();
+    VAR
+      SalesLineOrder@1001 : Record 37;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1004 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+      SalesReturnOrderPage@1005 : TestPage 6630;
+    BEGIN
+      // [FEATURE] [Get Document Lines To Reverse]
+      // [SCENARIO 375760] Blanket Order fields should be empty when create Return Order using Get Document Lines To Reverse
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // [GIVEN] Posted Sales Order from Blanket Order
+      CreateAndPostSalesOrderFromBlanketSalesOrder(SalesLineOrder);
+
+      // [GIVEN] Return Order Header
+      LibrarySales.CreateSalesHeader(
+        SalesHeader,SalesHeader."Document Type"::"Return Order",SalesLineOrder."Sell-to Customer No.");
+
+      // [WHEN] Get Document Lines To Reverse to Return Order from Sales Order
+      SalesReturnOrderPage.OPENEDIT;
+      SalesReturnOrderPage.GOTORECORD(SalesHeader);
+      SalesReturnOrderPage.GetPostedDocumentLinesToReverse.INVOKE;
+
+      // [THEN] "Blanket Order No."/ "Blanket Order Line No." fields are empty in Sales Return Order line
+      VerifyBlanketOrderDetailsOnSalesLine(
+        SalesLine,SalesHeader."Document Type"::"Return Order",SalesLineOrder."Sell-to Customer No.",'',0);
+    END;
+
+    [Test]
+    PROCEDURE SecondSalesInvoiceByCopyDocumentRecalculateYes@106();
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+      SalesLineOrder@1002 : Record 37;
+      SalesHeader@1004 : Record 36;
+      SalesLine@1005 : Record 37;
+      InvoiceNo@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Copy Document]
+      // [SCENARIO 375760] Blanket Order fields should be empty when create Sales Invoice using Copy Document with Recalculate Lines = Yes
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // [GIVEN] Posted Sales Order from Blanket Order
+      InvoiceNo := CreateAndPostSalesOrderFromBlanketSalesOrder(SalesLineOrder);
+
+      // [WHEN] Copy Document to Sales Invoice from Sales Order with Recalculate Lines = Yes
+      CopySalesDocument(
+        SalesHeader,SalesLineOrder."Sell-to Customer No.",InvoiceNo,
+        SalesHeader."Document Type"::Invoice,DocumentTypeRef::"Posted Invoice",TRUE);
+
+      // [THEN] "Blanket Order No."/ "Blanket Order Line No." fields are empty in Sales Invoice line
+      VerifyBlanketOrderDetailsOnSalesLine(
+        SalesLine,SalesHeader."Document Type"::Invoice,SalesLineOrder."Sell-to Customer No.",'',0);
+    END;
+
+    [Test]
+    PROCEDURE PostSecondSalesInvoiceByCopyDocumentRecalculateNo@108();
+    VAR
+      SalesReceivablesSetup@1000 : Record 311;
+      SalesLineOrder@1001 : Record 37;
+      SalesHeader@1004 : Record 36;
+      SalesLine@1005 : Record 37;
+      InvoiceNo@1003 : Code[20];
+    BEGIN
+      // [FEATURE] [Copy Document]
+      // [SCENARIO 375760] Blanket Order fields should be filled in and Sales Invoice should not be posted when it is copied with Recalculate Lines = No
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // [GIVEN] Posted Sales Order from Blanket Order
+      InvoiceNo := CreateAndPostSalesOrderFromBlanketSalesOrder(SalesLineOrder);
+
+      // [GIVEN] Copy Document to Sales Invoice from Sales Order with Recalculate Lines = No
+      CopySalesDocument(
+        SalesHeader,SalesLineOrder."Sell-to Customer No.",InvoiceNo,
+        SalesHeader."Document Type"::Invoice,DocumentTypeRef::"Posted Invoice",FALSE);
+      FindSalesLine(SalesLine,SalesHeader."Document Type"::Invoice,SalesHeader."Sell-to Customer No.");
+
+      // [WHEN] Post second Sales Invoice
+      ASSERTERROR LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] "Blanket Order No."/ "Blanket Order Line No." fields in Sales Invoice line are equal to the fields in Sales Order
+      SalesLine.TESTFIELD("Blanket Order No.",SalesLineOrder."Blanket Order No.");
+      SalesLine.TESTFIELD("Blanket Order Line No.",SalesLineOrder."Blanket Order Line No.");
+      // [THEN] Error raised "Quantity Shipped in the associated blanket order must not be greater than Quantity in Sales Line Document Type"
+      Assert.ExpectedError(QuantityShippedMustNotBeGreaterErr);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceAfterCrMemoFromBlanketOrder@29();
+    VAR
+      SalesLineOrder@1001 : Record 37;
+      SalesHeader@1002 : Record 36;
+      SalesLine@1004 : Record 37;
+      SalesReceivablesSetup@1007 : Record 311;
+      InvoiceNo@1003 : Code[20];
+      CrMemoNo@1005 : Code[20];
+    BEGIN
+      // [FEATURE] [Copy Document]
+      // [SCENARIO 375760] Posting new Invoice after correction of first Sales Invoice from Blanket Order by Credit Memo
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // [GIVEN] Posted Sales Order from Blanket Order with Quantity = "X"
+      InvoiceNo := CreateAndPostSalesOrderFromBlanketSalesOrder(SalesLineOrder);
+
+      // [GIVEN] Copy and Post Sales Credit Memo from Posted Invoice with Recalculate Lines = No
+      CopySalesDocument(
+        SalesHeader,SalesLineOrder."Sell-to Customer No.",InvoiceNo,
+        SalesHeader."Document Type"::"Credit Memo",DocumentTypeRef::"Posted Invoice",FALSE);
+      CrMemoNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [GIVEN] Copy Sales Invoice from Credit Memo with Recalculate Lines = No
+      CopySalesDocument(
+        SalesHeader,SalesLineOrder."Sell-to Customer No.",CrMemoNo,
+        SalesHeader."Document Type"::Invoice,DocumentTypeRef::"Posted Credit Memo",FALSE);
+
+      // [WHEN] Post new copied Sales Invoice
+      InvoiceNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] "Blanket Order No."/ "Blanket Order Line No." fields are empty in Posted Sales Invoice line
+      VerifyBlanketOrderFieldsOnSalesInvoiceLine(InvoiceNo,'',0);
+      // [THEN] Quantity Shipped in Blanket Order is equal to "X"
+      FindSalesLine(SalesLine,SalesHeader."Document Type"::"Blanket Order",SalesHeader."Sell-to Customer No.");
+      SalesLine.TESTFIELD("Quantity Shipped",SalesLineOrder.Quantity);
+    END;
+
+    [Test]
+    PROCEDURE SalesInvoiceAfterCrMemoWithManuallySetBlanketFieldsFromBlanketOrder@34();
+    VAR
+      SalesLineOrder@1006 : Record 37;
+      SalesHeader@1005 : Record 36;
+      SalesLine@1004 : Record 37;
+      SalesLineBoAfterCrM@1009 : Record 37;
+      SalesReceivablesSetup@1002 : Record 311;
+      InvoiceNo@1001 : Code[20];
+      CrMemoNo@1000 : Code[20];
+    BEGIN
+      // [FEATURE] [Copy Document]
+      // [SCENARIO 375760] Posting new Invoice after correction of Sales Invoice from Blanket Order by Credit Memo with manually updated Blanket fields
+      Initialize;
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // [GIVEN] Posted Sales Order from Blanket Order with Quantity = "X"
+      InvoiceNo := CreateAndPostSalesOrderFromBlanketSalesOrder(SalesLineOrder);
+
+      // [GIVEN] Copy and Post Sales Credit Memo from Posted Invoice with Recalculate Lines = No, set "Blanket Order No./Line No."
+      CopySalesDocument(
+        SalesHeader,SalesLineOrder."Sell-to Customer No.",InvoiceNo,
+        SalesHeader."Document Type"::"Credit Memo",DocumentTypeRef::"Posted Invoice",FALSE);
+      FindSalesLine(SalesLine,SalesHeader."Document Type"::"Credit Memo",SalesHeader."Sell-to Customer No.");
+      SalesLine.VALIDATE("Blanket Order No.",SalesLineOrder."Blanket Order No.");
+      SalesLine.VALIDATE("Blanket Order Line No.",SalesLineOrder."Blanket Order Line No.");
+      SalesLine.MODIFY(TRUE);
+      CrMemoNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+      FindSalesLine(SalesLineBoAfterCrM,SalesHeader."Document Type"::"Blanket Order",SalesHeader."Sell-to Customer No.");
+
+      // [GIVEN] Copy Sales Invoice from Credit Memo with Recalculate Lines = No
+      CopySalesDocument(
+        SalesHeader,SalesLineOrder."Sell-to Customer No.",CrMemoNo,
+        SalesHeader."Document Type"::Invoice,DocumentTypeRef::"Posted Credit Memo",FALSE);
+
+      // [WHEN] Post copied Sales Invoice
+      InvoiceNo := LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE);
+
+      // [THEN] "Blanket Order No."/ "Blanket Order Line No." fields are filled in Posted Sales Invoice line
+      VerifyBlanketOrderFieldsOnSalesInvoiceLine(InvoiceNo,SalesLineBoAfterCrM."Document No.",SalesLineBoAfterCrM."Line No.");
+      // [THEN] Quantity Shipped in Blanket Order is 0 after posting of Credit Memo
+      SalesLineBoAfterCrM.TESTFIELD("Quantity Shipped",0);
+      // [THEN] Quantity Shipped in Blanket Order is equal to "X"
+      FindSalesLine(SalesLine,SalesHeader."Document Type"::"Blanket Order",SalesHeader."Sell-to Customer No.");
+      SalesLine.TESTFIELD("Quantity Shipped",SalesLineOrder.Quantity);
+    END;
+
+    [Test]
+    PROCEDURE BlanketOrderSalesOrderAction@89();
+    VAR
+      SalesLine@1000 : Record 37;
+      SalesReceivablesSetup@1001 : Record 311;
+      SalesHeader@1002 : Record 36;
+      SalesOrder@1004 : TestPage 42;
+      BlanketSalesOrder@1003 : TestPage 507;
+    BEGIN
+      // [FEATURE] [Blanket Sales Order]
+      // [SCENARIO 169245] "Blanket Order" action should open appropriate "Blanket Order" page
+      Initialize;
+
+      // [GIVEN] Sales Order "S" for Blanket Order "B"
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+      CreateSalesOrderFromBlanketSalesOrder(SalesLine);
+      SalesHeader.GET(SalesHeader."Document Type"::Order,SalesLine."Document No.");
+
+      // [WHEN] Run "Blanket Order" action
+      SalesOrder.OPENEDIT;
+      SalesOrder.GOTORECORD(SalesHeader);
+      BlanketSalesOrder.TRAP;
+      SalesOrder.SalesLines.BlanketOrder.INVOKE;
+
+      // [THEN] "Blanket Order" page is opened filtered by Blanket Order "B"
+      BlanketSalesOrder."No.".ASSERTEQUALS(SalesLine."Blanket Order No.");
+    END;
+
+    [Test]
+    PROCEDURE BlanketOrderSalesOrderActionErr@54();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      SalesOrder@1002 : TestPage 42;
+    BEGIN
+      // [FEATURE] [Blanket Sales Order]
+      // [SCENARIO 169245] "Blanket Order" action should throw error if appropriate "Blanket Order" does not exist
+      Initialize;
+
+      // [GIVEN] Sales order
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::Order,'');
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,CreateItem,LibraryRandom.RandInt(10));
+
+      // [WHEN] Run "Blanket Order" action
+      SalesOrder.OPENEDIT;
+      SalesOrder.GOTORECORD(SalesHeader);
+      ASSERTERROR SalesOrder.SalesLines.BlanketOrder.INVOKE;
+
+      // [THEN] Error is thrown: "Blanket Order No. must have a value in Sales Line."
+      Assert.ExpectedError(BlanketOrderErr);
+    END;
+
+    [Test]
+    PROCEDURE SalesBlanketOrderContactNotEditableBeforeCustomerSelected@145();
+    VAR
+      BlanketSalesOrder@1000 : TestPage 507;
+    BEGIN
+      // [FEATURE] [UI]
+      // [Scenario] Contact Field on Sales Blanket Order Page not editable if no customer selected
+      // [Given]
+      Initialize;
+
+      // [WHEN] Sales Blanket Order page is opened
+      BlanketSalesOrder.OPENNEW;
+
+      // [THEN] Contact Field is not editable
+      Assert.IsFalse(BlanketSalesOrder."Sell-to Contact".EDITABLE,ContactShouldNotBeEditableErr);
+    END;
+
+    [Test]
+    PROCEDURE SalesBlanketOrderContactEditableAfterCustomerSelected@146();
+    VAR
+      SalesHeader@1001 : Record 36;
+      Customer@1003 : Record 18;
+      BlanketSalesOrder@1000 : TestPage 507;
+    BEGIN
+      // [FEATURE] [UI]
+      // [Scenario] Contact Field on Sales Blanket Order Page editable if customer selected
+      // [Given]
+      Initialize;
+
+      // [Given] A sample Sales Blanket Order
+      LibrarySales.CreateCustomer(Customer);
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Blanket Order",Customer."No.");
+
+      // [WHEN] Sales Blanket Order page is opened
+      BlanketSalesOrder.OPENEDIT;
+      BlanketSalesOrder.GOTORECORD(SalesHeader);
+
+      // [THEN] Contact Field is editable
+      Assert.IsTrue(BlanketSalesOrder."Sell-to Contact".EDITABLE,ContactShouldBeEditableErr);
+    END;
+
+    [Test]
+    PROCEDURE AmountCanBeUpdatedOnInvoicedBlanketSalesOrderItemChargeLine@44();
+    VAR
+      SalesHeader@1000 : Record 36;
+      SalesLine@1001 : Record 37;
+      NewUnitPrice@1002 : Decimal;
+    BEGIN
+      // [FEATURE] [Item Charge]
+      // [SCENARIO 202722] Unit Price could be updated on Blanket Sales Order line with item charge after the line is invoiced.
+      Initialize;
+
+      // [GIVEN] Blanket Sales Order line with Item Charge partially invoiced.
+      MockSalesHeader(SalesHeader,SalesHeader."Document Type"::"Blanket Order",LibraryUtility.GenerateGUID);
+      MockSalesLine(SalesLine,SalesHeader,SalesLine.Type::"Charge (Item)");
+
+      // [WHEN] Update Unit Price on the line.
+      NewUnitPrice := LibraryRandom.RandDecInRange(11,20,2);
+      SalesLine.VALIDATE("Unit Price",NewUnitPrice);
+
+      // [THEN] The price is updated.
+      SalesLine.TESTFIELD("Unit Price",NewUnitPrice);
+    END;
+
+    [Test]
+    PROCEDURE OrderDocumentDateEqualsToWorkDateWhenDefPostingDateNoDate@23();
+    VAR
+      SalesReceivablesSetup@1003 : Record 311;
+    BEGIN
+      // [SCENARIO 218835] Create Sales Order from Blanket Order when "Default Posting Date" = "No Date" in Sales & Receivable setup
+      Initialize;
+
+      // [GIVEN] TAB311."Default Posting Date" = "No Date"
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"No Date",FALSE);
+
+      // [GIVEN] Sales Blanket Order with "Document Date" = 01.01.2017
+      // [WHEN] Create Sales Order from the Blanket Sales Order on 02.01.2017
+      // [THEN] "Document Date" of the Sales Order equals to 02.01.2017
+      VerifyDocumentDates;
+    END;
+
+    [Test]
+    PROCEDURE OrderDocumentDateEqualsToWorkDateWhenDefPostingDateWorkDate@40();
+    VAR
+      SalesReceivablesSetup@1003 : Record 311;
+    BEGIN
+      // [SCENARIO 218835] Create Sales Order from Blanket Order when "Default Posting Date" = "Work Date" in Sales & Receivable setup
+      Initialize;
+
+      // [GIVEN] TAB311."Default Posting Date" = "Work Date"
+      UpdateSalesReceivablesSetup(SalesReceivablesSetup."Default Posting Date"::"Work Date",FALSE);
+
+      // [GIVEN] Sales Blanket Order with "Document Date" = 01.01.2017
+      // [WHEN] Create Sales Order from the Blanket Sales Order on 02.01.2017
+      // [THEN] "Document Date" of the Sales Order equals to 02.01.2017
+      VerifyDocumentDates;
+    END;
+
+    [Test]
+    PROCEDURE LinkToBlanketOrderLineWithDiffLocationCannotBeSetOnSalesLineForDropShipment@36();
+    VAR
+      SalesHeader@1000 : ARRAY [2] OF Record 36;
+      SalesLine@1001 : ARRAY [2] OF Record 37;
+    BEGIN
+      // [FEATURE] [Drop Shipment] [UT]
+      // [SCENARIO 253613] Link to blanket order line no. cannot be set on sales order line for drop shipment, if location code on sales order line does not match location code on blanket order line.
+      Initialize;
+
+      // [GIVEN] Sales blanket order line with location code "L".
+      MockSalesHeader(SalesHeader[1],SalesHeader[1]."Document Type"::"Blanket Order",LibraryUtility.GenerateGUID);
+      MockSalesLine(SalesLine[1],SalesHeader[1],SalesLine[1].Type::Item);
+      SalesLine[1]."Location Code" := LibraryUtility.GenerateGUID;
+      SalesLine[1].MODIFY;
+
+      // [GIVEN] Sales order line for drop shipment with blank location code.
+      MockSalesHeader(SalesHeader[2],SalesHeader[2]."Document Type"::Order,SalesHeader[1]."Sell-to Customer No.");
+      MockSalesLine(SalesLine[2],SalesHeader[2],SalesLine[2].Type::Item);
+      SalesLine[2]."No." := SalesLine[1]."No.";
+      SalesLine[2]."Drop Shipment" := TRUE;
+      SalesLine[2]."Blanket Order No." := SalesLine[1]."Document No.";
+
+      // [WHEN] Set a link to the blanket order line on the sales order line.
+      ASSERTERROR SalesLine[2].VALIDATE("Blanket Order Line No.",SalesLine[1]."Line No.");
+
+      // [THEN] Error message for location code mismatch is thrown.
+      Assert.ExpectedError('Location Code must be equal');
+    END;
+
+    [Test]
+    PROCEDURE LinkToBlanketOrderLineWithDiffVariantCannotBeSetOnSalesLineForDropShipment@37();
+    VAR
+      SalesHeader@1001 : ARRAY [2] OF Record 36;
+      SalesLine@1000 : ARRAY [2] OF Record 37;
+    BEGIN
+      // [FEATURE] [Drop Shipment] [UT]
+      // [SCENARIO 253613] Link to blanket order line no. cannot be set on sales order line for drop shipment, if variant code on sales order line does not match variant code on blanket order line.
+      Initialize;
+
+      // [GIVEN] Sales blanket order line with variant code "V".
+      MockSalesHeader(SalesHeader[1],SalesHeader[1]."Document Type"::"Blanket Order",LibraryUtility.GenerateGUID);
+      MockSalesLine(SalesLine[1],SalesHeader[1],SalesLine[1].Type::Item);
+      SalesLine[1]."Variant Code" := LibraryUtility.GenerateGUID;
+      SalesLine[1].MODIFY;
+
+      // [GIVEN] Sales order line for drop shipment with blank variant code.
+      MockSalesHeader(SalesHeader[2],SalesHeader[2]."Document Type"::Order,SalesHeader[1]."Sell-to Customer No.");
+      MockSalesLine(SalesLine[2],SalesHeader[2],SalesLine[2].Type::Item);
+      SalesLine[2]."No." := SalesLine[1]."No.";
+      SalesLine[2]."Drop Shipment" := TRUE;
+      SalesLine[2]."Blanket Order No." := SalesLine[1]."Document No.";
+
+      // [WHEN] Set a link to the blanket order line on the sales order line.
+      ASSERTERROR SalesLine[2].VALIDATE("Blanket Order Line No.",SalesLine[1]."Line No.");
+
+      // [THEN] Error message for variant code mismatch is thrown.
+      Assert.ExpectedError('Variant Code must be equal');
+    END;
+
+    [Test]
+    PROCEDURE LinkToBlanketOrderLineWithDiffUOMCannotBeSetOnSalesLineForDropShipment@43();
+    VAR
+      SalesHeader@1001 : ARRAY [2] OF Record 36;
+      SalesLine@1000 : ARRAY [2] OF Record 37;
+    BEGIN
+      // [FEATURE] [Drop Shipment] [UT]
+      // [SCENARIO 253613] Link to blanket order line no. cannot be set on sales order line for drop shipment, if unit of measure code on sales order line does not match unit of measure code on blanket order line.
+      Initialize;
+
+      // [GIVEN] Sales blanket order line with unit of measure code "UOM".
+      MockSalesHeader(SalesHeader[1],SalesHeader[1]."Document Type"::"Blanket Order",LibraryUtility.GenerateGUID);
+      MockSalesLine(SalesLine[1],SalesHeader[1],SalesLine[1].Type::Item);
+      SalesLine[1]."Unit of Measure Code" := LibraryUtility.GenerateGUID;
+      SalesLine[1].MODIFY;
+
+      // [GIVEN] Sales order line for drop shipment with blank unit of measure code.
+      MockSalesHeader(SalesHeader[2],SalesHeader[2]."Document Type"::Order,SalesHeader[1]."Sell-to Customer No.");
+      MockSalesLine(SalesLine[2],SalesHeader[2],SalesLine[2].Type::Item);
+      SalesLine[2]."No." := SalesLine[1]."No.";
+      SalesLine[2]."Drop Shipment" := TRUE;
+      SalesLine[2]."Blanket Order No." := SalesLine[1]."Document No.";
+
+      // [WHEN] Set a link to the blanket order line on the sales order line.
+      ASSERTERROR SalesLine[2].VALIDATE("Blanket Order Line No.",SalesLine[1]."Line No.");
+
+      // [THEN] Error message for unit of measure code mismatch is thrown.
+      Assert.ExpectedError('Unit of Measure Code must be equal');
+    END;
+
+    LOCAL PROCEDURE Initialize@8();
+    VAR
+      LibraryERMCountryData@1000 : Codeunit 131305;
+    BEGIN
+      LibraryTestInitialize.OnTestInitialize(CODEUNIT::"ERM Sales Blanket Order");
+      LibrarySetupStorage.Restore;
+      LibraryVariableStorage.Clear;
+
+      // Lazy Setup.
+      IF isInitialized THEN
+        EXIT;
+      LibraryTestInitialize.OnBeforeTestSuiteInitialize(CODEUNIT::"ERM Sales Blanket Order");
+
+      LibraryERMCountryData.CreateVATData;
+      LibraryERMCountryData.CreateGeneralPostingSetupData;
+      LibraryERMCountryData.UpdateGeneralPostingSetup;
+      LibrarySetupStorage.Save(DATABASE::"Sales & Receivables Setup");
+      COMMIT;
+      isInitialized := TRUE;
+      LibraryTestInitialize.OnAfterTestSuiteInitialize(CODEUNIT::"ERM Sales Blanket Order");
+    END;
+
+    LOCAL PROCEDURE CopySalesDocument@26(VAR SalesHeader@1000 : Record 36;CustomerNo@1003 : Code[20];DocumentNo@1004 : Code[20];DocumentType@1002 : Option;FromDocType@1001 : Option;Recalculate@1006 : Boolean);
+    BEGIN
+      CLEAR(SalesHeader);
+      LibrarySales.CreateSalesHeader(SalesHeader,DocumentType,CustomerNo);
+      LibrarySales.CopySalesDocument(SalesHeader,FromDocType,DocumentNo,TRUE,Recalculate);  // Set TRUE for Include Header
+    END;
+
+    LOCAL PROCEDURE CreateAndPostItemJournalLine@90(VAR ItemJournalLine@1001 : Record 83);
+    VAR
+      Location@1003 : Record 14;
+      ItemJournalBatch@1002 : Record 233;
+    BEGIN
+      SelectAndClearItemJournalBatch(ItemJournalBatch);
+      LibraryInventory.CreateItemJournalLine(
+        ItemJournalLine,ItemJournalBatch."Journal Template Name",ItemJournalBatch.Name,
+        ItemJournalLine."Entry Type"::"Positive Adjmt.",CreateItem,LibraryRandom.RandDec(200,2));  // Used Random Value for Qty.
+      Location.SETRANGE("Bin Mandatory",FALSE);
+      Location.SETRANGE("Use As In-Transit",FALSE);
+      Location.FINDFIRST;
+      ItemJournalLine.VALIDATE("Location Code",Location.Code);
+      ItemJournalLine.MODIFY(TRUE);
+      LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name",ItemJournalLine."Journal Batch Name");
+    END;
+
+    LOCAL PROCEDURE CreateSalesBlanketOrder@10(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;NoOfLines@1003 : Integer;CustomerNo@1004 : Code[20];ItemNo@1005 : Code[20]);
+    VAR
+      Counter@1002 : Integer;
+    BEGIN
+      // Create Random Quantity.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Blanket Order",CustomerNo);
+      FOR Counter := 1 TO NoOfLines DO
+        LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,LibraryRandom.RandDec(10,2));
+    END;
+
+    LOCAL PROCEDURE CreateSalesBlanketOrderWithItemCharge@20(VAR SalesHeader@1002 : Record 36;ItemNo@1003 : Code[20]);
+    VAR
+      Location@1005 : Record 14;
+      SalesLine@1000 : Record 37;
+    BEGIN
+      // Create Multiple Sales Header, Find Location and update on Header.
+      LibrarySales.CreateSalesHeader(SalesHeader,SalesHeader."Document Type"::"Blanket Order",'');
+      Location.SETRANGE("Bin Mandatory",FALSE);
+      Location.SETRANGE("Use As In-Transit",FALSE);
+      Location.FINDFIRST;
+      UpdateSalesHeaderWithLocation(SalesHeader,Location.Code);
+
+      // Create Sales Line with Item and update Unit Price.
+      LibrarySales.CreateSalesLine(SalesLine,SalesHeader,SalesLine.Type::Item,ItemNo,LibraryRandom.RandDec(10,2));  // Used Random Value for Quantity.
+      UpdateSalesLine(SalesLine,LibraryRandom.RandDecInRange(1000,2000,2));
+
+      // Create Charge Item and create Sales Line with Item (Charge) and update Unit Price.
+      LibrarySales.CreateSalesLine(
+        SalesLine,SalesHeader,SalesLine.Type::"Charge (Item)",
+        LibraryInventory.CreateItemChargeNo,SalesLine.Quantity);
+      UpdateSalesLine(SalesLine,LibraryRandom.RandDecInRange(1000,2000,2));
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderFromBlanketSalesOrder@19(VAR SalesLine@1000 : Record 37);
+    VAR
+      Customer@1001 : Record 18;
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      LibrarySales.CreateCustomer(Customer);
+      CreateSalesBlanketOrder(SalesHeader,SalesLine,1,Customer."No.",CreateItem);  // Passing 1 to create only one Sales Line.
+      CODEUNIT.RUN(CODEUNIT::"Blanket Sales Order to Order",SalesHeader);
+      SalesLine.SETRANGE("Blanket Order No.",SalesHeader."No.");
+      FindSalesLine(SalesLine,SalesHeader."Document Type"::Order,Customer."No.");
+    END;
+
+    LOCAL PROCEDURE CreateAndPostSalesOrderFromBlanketSalesOrder@61(VAR SalesLine@1001 : Record 37) : Code[20];
+    VAR
+      SalesHeader@1000 : Record 36;
+    BEGIN
+      CreateSalesOrderFromBlanketSalesOrder(SalesLine);
+      SalesHeader.GET(SalesHeader."Document Type"::Order,SalesLine."Document No.");
+      EXIT(LibrarySales.PostSalesDocument(SalesHeader,TRUE,TRUE));
+    END;
+
+    LOCAL PROCEDURE MockSalesHeader@42(VAR SalesHeader@1000 : Record 36;DocumentType@1001 : Option;CustomerNo@1002 : Code[20]);
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        INIT;
+        "Document Type" := DocumentType;
+        "No." := LibraryUtility.GenerateRandomCode(FIELDNO("No."),DATABASE::"Sales Header");
+        "Sell-to Customer No." := CustomerNo;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE MockSalesLine@41(VAR SalesLine@1001 : Record 37;SalesHeader@1000 : Record 36;LineType@1002 : Option);
+    BEGIN
+      WITH SalesLine DO BEGIN
+        INIT;
+        "Document Type" := SalesHeader."Document Type";
+        "Document No." := SalesHeader."No.";
+        "Line No." := LibraryUtility.GetNewRecNo(SalesLine,FIELDNO("Line No."));
+        Type := LineType;
+        "No." := LibraryUtility.GenerateGUID;
+        Quantity := LibraryRandom.RandIntInRange(11,20);
+        "Quantity Invoiced" := LibraryRandom.RandInt(10);
+        "Unit Price" := LibraryRandom.RandDec(10,2);
+        "Line Amount" := Quantity * "Unit Price";
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateCustomerInvDiscount@14(CustomerNo@1001 : Code[20]) : Code[20];
+    VAR
+      CustInvoiceDisc@1000 : Record 19;
+    BEGIN
+      LibraryERM.CreateInvDiscForCustomer(CustInvoiceDisc,CustomerNo,'',0);  // Set Zero for Charge Amount.
+      CustInvoiceDisc.VALIDATE("Discount %",LibraryRandom.RandDec(10,2));  // Take Random Discount.
+      CustInvoiceDisc.MODIFY(TRUE);
+      EXIT(CustomerNo);
+    END;
+
+    LOCAL PROCEDURE CreateItem@9() : Code[20];
+    BEGIN
+      EXIT(CreateItemWithUnitPrice(LibraryRandom.RandInt(100)));
+    END;
+
+    LOCAL PROCEDURE CreateItemWithUnitPrice@32(UnitPrice@1005 : Decimal) : Code[20];
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      LibraryInventory.CreateItem(Item);
+      Item.VALIDATE("Unit Price",UnitPrice);
+      Item.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE CreateExtendedTextItem@59() : Code[20];
+    VAR
+      Item@1002 : Record 27;
+      ExtendedTextHeader@1001 : Record 279;
+      ExtendedTextLine@1000 : Record 280;
+    BEGIN
+      // Create Item.
+      Item.GET(CreateItem);
+      Item.VALIDATE("Automatic Ext. Texts",TRUE);
+      Item.MODIFY(TRUE);
+
+      // Create Extended Text Header and Line.
+      LibraryService.CreateExtendedTextHeaderItem(ExtendedTextHeader,Item."No.");
+      ExtendedTextHeader.VALIDATE("Sales Blanket Order",FALSE);
+      ExtendedTextHeader.MODIFY(TRUE);
+      LibraryService.CreateExtendedTextLineItem(ExtendedTextLine,ExtendedTextHeader);
+      ExtendedTextLine.VALIDATE(Text,Item."No.");
+      ExtendedTextLine.MODIFY(TRUE);
+      EXIT(Item."No.");
+    END;
+
+    LOCAL PROCEDURE FilterOrderLineFromBlanket@68(VAR SalesLine@1000 : Record 37;BlanketSalesHeader@1001 : Record 36);
+    BEGIN
+      WITH SalesLine DO BEGIN
+        SETRANGE("Sell-to Customer No.",BlanketSalesHeader."Sell-to Customer No.");
+        SETRANGE("Blanket Order No.",BlanketSalesHeader."No.");
+        SETRANGE("Document Type","Document Type"::Order);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindSalesLine@18(VAR SalesLine@1000 : Record 37;DocumentType@1001 : Option;SellToCustomerNo@1002 : Code[20]);
+    BEGIN
+      SalesLine.SETRANGE("Document Type",DocumentType);
+      SalesLine.SETRANGE("Sell-to Customer No.",SellToCustomerNo);
+      SalesLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindOrderLineFromBlanket@58(VAR SalesLine@1000 : Record 37;BlanketSalesHeader@1002 : Record 36);
+    BEGIN
+      FilterOrderLineFromBlanket(SalesLine,BlanketSalesHeader);
+      SalesLine.FINDFIRST;
+    END;
+
+    LOCAL PROCEDURE FindExtendedTextLine@30(DocumentType@1001 : Option;Description@1002 : Text[100]) : Boolean;
+    VAR
+      SalesLine@1000 : Record 37;
+    BEGIN
+      SalesLine.SETRANGE("Document Type",DocumentType);
+      SalesLine.SETRANGE(Type,SalesLine.Type::" ");  // Blank value for Type.
+      SalesLine.SETRANGE(Description,Description);
+      EXIT(SalesLine.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE SelectAndClearItemJournalBatch@21(VAR ItemJournalBatch@1001 : Record 233);
+    VAR
+      ItemJournalTemplate@1000 : Record 82;
+    BEGIN
+      LibraryInventory.SelectItemJournalTemplateName(ItemJournalTemplate,ItemJournalTemplate.Type::Item);
+      LibraryInventory.SelectItemJournalBatchName(ItemJournalBatch,ItemJournalBatch."Template Type"::Item,ItemJournalTemplate.Name);
+      LibraryInventory.ClearItemJournal(ItemJournalTemplate,ItemJournalBatch);
+    END;
+
+    LOCAL PROCEDURE UpdateSalesHeaderWithLocation@24(VAR SalesHeader@1000 : Record 36;LocationCode@1002 : Code[10]);
+    BEGIN
+      SalesHeader.VALIDATE("Location Code",LocationCode);
+      SalesHeader.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateSalesLine@31(VAR SalesLine@1000 : Record 37;UnitPrice@1001 : Decimal);
+    BEGIN
+      SalesLine.VALIDATE("Unit Price",UnitPrice);
+      SalesLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateSalesLineWithBlanketOrder@35(VAR SalesLine@1000 : Record 37;BlanketOrderNo@1001 : Code[20];BlanketOrderLineNo@1002 : Integer);
+    BEGIN
+      SalesLine.VALIDATE("Blanket Order No.",BlanketOrderNo);
+      SalesLine.VALIDATE("Blanket Order Line No.",BlanketOrderLineNo);
+    END;
+
+    LOCAL PROCEDURE UpdateSalesReceivablesSetup@15(DefaultPostingDate@1002 : Option;StockoutWarning@1000 : Boolean);
+    VAR
+      SalesReceivablesSetup@1003 : Record 311;
+    BEGIN
+      SalesReceivablesSetup.GET;
+      SalesReceivablesSetup.VALIDATE("Stockout Warning",StockoutWarning);
+      SalesReceivablesSetup.VALIDATE("Credit Warnings",SalesReceivablesSetup."Credit Warnings"::"No Warning");
+      SalesReceivablesSetup.VALIDATE("Default Posting Date",DefaultPostingDate);
+      SalesReceivablesSetup.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE VerifyPostingDateOnOrder@17(SalesLine@1000 : Record 37);
+    VAR
+      SalesHeader@1002 : Record 36;
+    BEGIN
+      SalesLine.SETRANGE("Blanket Order No.",SalesLine."Document No.");
+      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
+      SalesLine.FINDFIRST;
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      SalesHeader.TESTFIELD("Posting Date",0D);
+    END;
+
+    LOCAL PROCEDURE VerifyBlanketOrderDetailsOnSalesLine@119(VAR SalesLine@1000 : Record 37;DocumentType@1002 : Option;CustomerNo@1003 : Code[20];BlanketOrderNo@1004 : Code[20];BlanketOrderLineNo@1005 : Integer);
+    BEGIN
+      FindSalesLine(SalesLine,DocumentType,CustomerNo);
+      SalesLine.TESTFIELD("Blanket Order No.",BlanketOrderNo);
+      SalesLine.TESTFIELD("Blanket Order Line No.",BlanketOrderLineNo);
+    END;
+
+    LOCAL PROCEDURE VerifyBlanketOrderFieldsOnSalesInvoiceLine@50(InvoiceNo@1001 : Code[20];BlanketOrderNo@1002 : Code[20];BlanketOrderLineNo@1003 : Integer);
+    VAR
+      SalesInvoiceLine@1000 : Record 113;
+    BEGIN
+      WITH SalesInvoiceLine DO BEGIN
+        SETRANGE("Document No.",InvoiceNo);
+        SETRANGE(Type,Type::Item);
+        FINDFIRST;
+        TESTFIELD("Blanket Order No.",BlanketOrderNo);
+        TESTFIELD("Blanket Order Line No.",BlanketOrderLineNo);
+      END;
+    END;
+
+    LOCAL PROCEDURE VerifyDocumentDates@1();
+    VAR
+      BlanketSalesHeader@1003 : Record 36;
+      BlanketSalesLine@1002 : Record 37;
+      SalesHeader@1001 : Record 36;
+      PaymentTerms@1004 : Record 3;
+      Customer@1005 : Record 18;
+      SalesHeaderNo@1000 : Code[20];
+    BEGIN
+      Customer.GET(LibrarySales.CreateCustomerNo);
+      LibraryERM.CreatePaymentTermsDiscount(PaymentTerms,FALSE);
+      Customer.VALIDATE("Payment Terms Code",PaymentTerms.Code);
+      Customer.MODIFY(TRUE);
+
+      CreateSalesBlanketOrder(BlanketSalesHeader,BlanketSalesLine,1,Customer."No.",LibraryInventory.CreateItemNo);
+      BlanketSalesHeader.VALIDATE("Document Date",BlanketSalesHeader."Document Date" - 1);
+      BlanketSalesHeader.MODIFY;
+
+      SalesHeaderNo := LibrarySales.BlanketSalesOrderMakeOrder(BlanketSalesHeader);
+      SalesHeader.GET(SalesHeader."Document Type"::Order,SalesHeaderNo);
+
+      WITH SalesHeader DO BEGIN
+        PaymentTerms.GET("Prepmt. Payment Terms Code");
+        TESTFIELD("Document Date",WORKDATE);
+        TESTFIELD("Prepayment Due Date",CALCDATE(PaymentTerms."Due Date Calculation","Document Date"));
+        TESTFIELD("Prepmt. Pmt. Discount Date",CALCDATE(PaymentTerms."Discount Date Calculation","Document Date"));
+        TESTFIELD("Due Date",CALCDATE(PaymentTerms."Due Date Calculation","Document Date"));
+        TESTFIELD("Pmt. Discount Date",CALCDATE(PaymentTerms."Discount Date Calculation","Document Date"));
+      END;
+    END;
+
+    [MessageHandler]
+    PROCEDURE MessageHandler@7(Message@1000 : Text[1024]);
+    BEGIN
+      // Message Handler.
+    END;
+
+    [ModalPageHandler]
+    PROCEDURE GetPostedDocLinesPageHandler@84(VAR PostedSalesDocumentLines@1000 : TestPage 5850);
+    BEGIN
+      PostedSalesDocumentLines.OK.INVOKE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+
