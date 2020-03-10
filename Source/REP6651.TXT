@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -45,6 +45,7 @@
                                   IF SalesOrderLine.FIND('-') THEN BEGIN
                                     SalesOrderLine.SETRANGE("Quantity Invoiced");
                                     SalesOrderLine.SETFILTER("Outstanding Quantity",'<>0');
+                                    OnAfterSetSalesLineFilters(SalesOrderLine);
                                     IF NOT SalesOrderLine.FIND('-') THEN BEGIN
                                       SalesOrderLine.SETRANGE("Outstanding Quantity");
                                       SalesOrderLine.SETFILTER("Return Qty. Rcd. Not Invd.",'<>0');
@@ -133,6 +134,11 @@
       ReserveSalesLine@1013 : Codeunit 99000832;
       Window@1004 : Dialog;
       AllLinesDeleted@1006 : Boolean;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetSalesLineFilters@1(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeleteSalesOrderHeader@2(VAR SalesHeader@1000 : Record 36);

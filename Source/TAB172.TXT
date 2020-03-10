@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -183,7 +183,6 @@
               SalesLine.VALIDATE(Quantity,StdSalesLine.Quantity);
               IF StdSalesLine."Unit of Measure Code" <> '' THEN
                 SalesLine.VALIDATE("Unit of Measure Code",StdSalesLine."Unit of Measure Code");
-              SalesLine.Description := StdSalesLine.Description;
               IF (StdSalesLine.Type = StdSalesLine.Type::"G/L Account") OR
                  (StdSalesLine.Type = StdSalesLine.Type::"Charge (Item)")
               THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=01.04.19;
+    Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,OPP365.14.00,INS,CH;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -387,73 +387,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5157802;;OPP Pmt. Import Entry No.;Integer  ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Imp. Zahlungsbeleg;
-                                                              ENU=Pmt. Import Entry No.];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157803;;OPP Original Pmt. Discount %;Decimal;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Urspr. Skonto %;
-                                                              ENU=Original Pmt. Discount %];
-                                                   Description=EA;
-                                                   Editable=No }
-    { 5157804;;OPP Orig. Pmt. Disc.Poss.(LCY);Decimal;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Urspr. Skonto möglich (MW);
-                                                              ENU=Original Pmt. Disc. Possible (LCY)];
-                                                   Description=EA;
-                                                   Editable=No;
-                                                   AutoFormatType=1;
-                                                   AutoFormatExpr="Currency Code" }
-    { 5157805;;OPP Posted on       ;Date          ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Gebucht am;
-                                                              ENU=Posted on];
-                                                   Description=EA }
-    { 5157842;;OPP Association No. ;Code20        ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Verbandsnr.;
-                                                              ENU=Association No.];
-                                                   Description=EXT }
-    { 5157843;;OPP Last Issued Reminder Level;Integer;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Letzte registrierte Mahnstufe;
-                                                              ENU=Last Issued Reminder Level];
-                                                   Description=EXT }
-    { 5157862;;OPP Entry Comment   ;Boolean       ;FieldClass=FlowField;
-                                                   CalcFormula=Exist("OPP Ledger Entry Comment Line" WHERE (Table Name=CONST(Vendor),
-                                                                                                            No.=FIELD(Vendor No.),
-                                                                                                            Entry No.=FIELD(Entry No.)));
-                                                   CaptionML=[DEU=Postenbemerkung;
-                                                              ENU=Entry Comment];
-                                                   Description=VAL;
-                                                   Editable=No }
-    { 5157882;;OPP Invoice Entrance Date;Date     ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Belegeingangsdatum;
-                                                              ENU=Document Entrance Date];
-                                                   Description=TAX }
-    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation="OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Vendor),
-                                                                                                                Account No.=FIELD(Vendor No.));
-                                                   DataClassification=CustomerContent;
-                                                   CaptionML=[DEU=Mandatsreferenz;
-                                                              ENU=Mandate ID];
-                                                   Description=PMT }
-    { 5157960;;OPP Customer Reference No.;Code35  ;DataClassification=CustomerContent;
-                                                   CaptionML=[DEU=Kundendaten;
-                                                              ENU=Customer Reference No.];
-                                                   Description=PMT }
-    { 5483207;;OPP Installment Show Control;Boolean;
-                                                   DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Ratenzahlungsanzeigeparameter;
-                                                              ENU=Installment Show Control];
-                                                   Description=INS }
-    { 5483208;;OPP Installment Entry;Boolean      ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Ratenzahlungsposten;
-                                                              ENU=Installment Entry];
-                                                   Description=INS }
-    { 5483209;;OPP Installment Reversal;Boolean   ;DataClassification=SystemMetadata;
-                                                   CaptionML=[DEU=Ratenzahlungsstorno;
-                                                              ENU=Installment Reversal];
-                                                   Description=INS }
   }
   KEYS
   {
@@ -481,18 +414,6 @@
     {    ;Vendor Posting Group                     }
     {    ;Pmt. Discount Date                       }
     {    ;Document Type,Due Date,Open              }
-    {    ;Vendor No.,Document No.                 ;KeyGroups=EA }
-    {    ;Document Type,External Document No.,Vendor No.;
-                                                   KeyGroups=EA }
-    {    ;Vendor No.,Open,Document Date           ;KeyGroups=EA }
-    {    ;Open,Vendor No.,Document Date           ;KeyGroups=EA }
-    {    ;Open,Document No.,Vendor No.            ;KeyGroups=EA }
-    {    ;Document No.,Document Type,Vendor No.   ;KeyGroups=EA }
-    {    ;OPP Association No.,Open,Document Date  ;KeyGroups=EXT }
-    {    ;OPP Association No.,Open,Document No.   ;KeyGroups=EXT }
-    {    ;Document Date,Document No.              ;KeyGroups=VAL }
-    {    ;Document No.,Vendor No.                 ;KeyGroups=VAL }
-    {    ;External Document No.,Vendor No.        ;KeyGroups=VAL }
   }
   FIELDGROUPS
   {
@@ -799,18 +720,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.08   OPplus Modules
-                      - New Fields added
-                      - New Keys added
-      INS  24.11.16   OPplus Installments
-      -----------------------------------------------------
-    }
     END.
   }
 }

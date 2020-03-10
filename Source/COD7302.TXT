@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -48,7 +48,14 @@
 
     [External]
     PROCEDURE CreateWhseJnlLine@1(ItemJnlLine@1000 : Record 83;ItemJnlTemplateType@1002 : Option;VAR WhseJnlLine@1001 : Record 7311;ToTransfer@1003 : Boolean) : Boolean;
+    VAR
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateWhseJnlLine(ItemJnlLine,ItemJnlTemplateType,WhseJnlLine,ToTransfer,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ItemJnlLine DO BEGIN
         IF ((NOT "Phys. Inventory") AND (Quantity = 0) AND ("Invoiced Quantity" = 0)) OR
            ("Value Entry Type" IN ["Value Entry Type"::Rounding,"Value Entry Type"::Revaluation]) OR
@@ -1021,6 +1028,8 @@
             AssemblyLine.SETRANGE("Line No.",WhseDocLineNo);
             PAGE.RUNMODAL(PAGE::"Assembly Lines",AssemblyLine);
           END;
+        ELSE
+          OnShowWhseDocLine(WhseDocType,WhseDocNo,WhseDocLineNo);
       END;
     END;
 
@@ -1148,6 +1157,8 @@
             TransReceiptHeader.SETRANGE("No.",PostedSourceNo);
             PAGE.RUNMODAL(PAGE::"Posted Transfer Receipt",TransReceiptHeader);
           END;
+        ELSE
+          OnShowPostedSourceDoc(PostedSourceDoc,PostedSourceNo);
       END;
     END;
 
@@ -1196,6 +1207,8 @@
             IF AssemblyHeader.GET(SourceSubType,SourceNo) THEN
               PAGE.RUNMODAL(PAGE::"Assembly Order",AssemblyHeader);
           END;
+        ELSE
+          OnShowSourceDocCard(SourceType,SourceSubType,SourceNo);
       END;
     END;
 
@@ -1903,6 +1916,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCreateWhseJnlLine@88(VAR ItemJnlLine@1003 : Record 83;ItemJnlTemplateType@1002 : Option;VAR WhseJnlLine@1001 : Record 7311;ToTransfer@1000 : Boolean;VAR IsHandled@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeGetAllowedLocation@84(VAR LocationCode@1000 : Code[10];VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
@@ -1928,7 +1946,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnShowPostedSourceDoc@86(PostedSourceDoc@1001 : Option;PostedSourceNo@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnShowSourceDocCard@85(SourceType@1002 : Integer;SourceSubType@1001 : Option;SourceNo@1000 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnShowSourceDocLine@74(SourceType@1004 : Integer;SourceSubType@1003 : Option;SourceNo@1002 : Code[20];SourceLineNo@1001 : Integer;SourceSubLineNo@1000 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnShowWhseDocLine@87(WhseDocType@1002 : 'Receipt,Posted Receipt,Shipment,Internal Put-away,Internal Pick,Production,,Assembly';WhseDocNo@1001 : Code[20];WhseDocLineNo@1000 : Integer);
     BEGIN
     END;
 

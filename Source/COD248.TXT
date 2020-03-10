@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -69,7 +69,6 @@
 
     LOCAL PROCEDURE PrepareSOAPRequestBody@12(VAR BodyTempBlob@1000 : Record 99008535);
     VAR
-      CompanyInformation@1002 : Record 79;
       XMLDOMMgt@1006 : Codeunit 6224;
       BodyContentInputStream@1004 : InStream;
       BodyContentOutputStream@1005 : OutStream;
@@ -79,15 +78,14 @@
     BEGIN
       BodyTempBlob.Blob.CREATEINSTREAM(BodyContentInputStream);
       BodyContentXmlDoc := BodyContentXmlDoc.XmlDocument;
-      CompanyInformation.GET;
 
       XMLDOMMgt.AddRootElementWithPrefix(BodyContentXmlDoc,'checkVatApprox','',NamespaceTxt,EnvelopeXmlNode);
       XMLDOMMgt.AddElement(EnvelopeXmlNode,'countryCode',VATRegistrationLog.GetCountryCode,NamespaceTxt,CreatedXmlNode);
       XMLDOMMgt.AddElement(EnvelopeXmlNode,'vatNumber',VATRegistrationLog.GetVATRegNo,NamespaceTxt,CreatedXmlNode);
       XMLDOMMgt.AddElement(
-        EnvelopeXmlNode,'requesterCountryCode',CompanyInformation.GetCompanyCountryRegionCode,NamespaceTxt,CreatedXmlNode);
+        EnvelopeXmlNode,'requesterCountryCode',VATRegistrationLog.GetCountryCode,NamespaceTxt,CreatedXmlNode);
       XMLDOMMgt.AddElement(
-        EnvelopeXmlNode,'requesterVatNumber',CompanyInformation.GetVATRegistrationNumber,NamespaceTxt,CreatedXmlNode);
+        EnvelopeXmlNode,'requesterVatNumber',VATRegistrationLog.GetVATRegNo,NamespaceTxt,CreatedXmlNode);
 
       CLEAR(BodyTempBlob.Blob);
       BodyTempBlob.Blob.CREATEOUTSTREAM(BodyContentOutputStream);

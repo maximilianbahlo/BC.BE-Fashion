@@ -4,7 +4,7 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,OPP365.14.00,FN14.00,FK;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
@@ -56,12 +56,7 @@
 
                        SetControlAppearance;
                        WorkDescription := GetWorkDescription;
-                       UpdateShipToBillToGroupVisibility;
-
-                       // Fashion...
-                       IF "No." <> xRec."No." THEN
-                         Cancel_G := FALSE;
-                       // ...Fashion
+                       UpdateShipToBillToGroupVisibility
                      END;
 
     OnNewRecord=BEGIN
@@ -108,29 +103,6 @@
                       CaptionML=[DEU=R&echnung;
                                  ENU=&Invoice];
                       Image=Invoice }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPP Card;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      ToolTipML=[DEU=Erfassen oder Ändern Sie die Felder für OPplus.;
-                                 ENU=Insert or modify the application fields for OPplus.];
-                      ApplicationArea=#All;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 CurrPage.UPDATE(FALSE);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 59      ;2   ;Action    ;
                       Name=Statistics;
                       ShortCutKey=F7;
@@ -393,23 +365,6 @@
                                  StdCustSalesCode@1000 : Record 172;
                                BEGIN
                                  StdCustSalesCode.InsertSalesLines(Rec);
-                               END;
-                                }
-      { 5079223 ;2   ;Action    ;
-                      CaptionML=[DEU=Lieferscheine holen;
-                                 ENU=Get Sales Shipments];
-                      ToolTipML=DEU=Liste der Verkaufslieferungen öffnen und in den Beleg übernehmen.;
-                      Promoted=Yes;
-                      Image=GetSourceDoc;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 SalesGetShipmentFunctions_LC@5079200 : Codeunit 5079436;
-                               BEGIN
-                                 // Fashion BEDAV SF 19.02.16
-                                 // "Lieferscheine holen": Verkaufslieferungen auf Kopfebene in Verkaufsrechnung importieren.
-                                 CurrPage.SAVERECORD;
-                                 SalesGetShipmentFunctions_LC.GetShipmentsByHeaders_FN(Rec);
-                                 CurrPage.UPDATE(FALSE);
                                END;
                                 }
       { 63      ;2   ;Action    ;
@@ -786,17 +741,6 @@
                              CurrPage.UPDATE;
                            END;
 
-                OnAssistEdit=VAR
-                               CustomerSearch_LP@5079200 : Page 5407526;
-                             BEGIN
-                               // Fashion...
-                               CustomerSearch_LP.LOOKUPMODE(TRUE);
-                               IF CustomerSearch_LP.RUNMODAL = ACTION::LookupOK THEN
-                                 VALIDATE("Sell-to Customer No.",CustomerSearch_LP.GetSelectedCustomerNo);
-                               CurrPage.UPDATE(TRUE);
-                               // ...Fashion
-                             END;
-
                 ShowMandatory=TRUE }
 
     { 35  ;2   ;Field     ;
@@ -810,10 +754,6 @@
                 CaptionML=[DEU=Verk. an;
                            ENU=Sell-to];
                 GroupType=Group }
-
-    { 5079200;3;Field     ;
-                SourceExpr="Cust. Comment";
-                Editable=False }
 
     { 75  ;3   ;Field     ;
                 CaptionML=[DEU=Adresse;
@@ -994,7 +934,7 @@
                            ENU=Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
                 ApplicationArea=#Suite;
                 SourceExpr=Status;
-                Importance=Promoted }
+                Importance=Additional }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status von Aufgabenwarteschlangenposten oder -aufgaben an, die die Buchung von Belegen verarbeiten.;
@@ -1021,17 +961,6 @@
                            END;
 
                 ShowCaption=No }
-
-    { 5079226;2;Group     ;
-                CaptionML=[DEU=Frachtkosten;
-                           ENU=Freight Costs];
-                GroupType=Group }
-
-    { 5079224;3;Field     ;
-                SourceExpr="Need Freight Cost Check" }
-
-    { 5079225;3;Field     ;
-                SourceExpr="Freight Cost Checked" }
 
     { 56  ;1   ;Part      ;
                 Name=SalesLines;
@@ -1120,9 +1049,6 @@
                 SourceExpr="Payment Terms Code";
                 Importance=Promoted }
 
-    { 5079210;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 101 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.;
                            ENU=Specifies how to make payment, such as with bank transfer, cash, or check.];
@@ -1133,9 +1059,6 @@
                              UpdatePaymentService;
                            END;
                             }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 72  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Transaktion mit einem Handel mit einem Dritten innerhalb der EU verknüpft ist.;
@@ -1389,9 +1312,6 @@
                 SourceExpr="Shipment Method Code";
                 Importance=Additional }
 
-    { 5079212;4;Field     ;
-                SourceExpr="Shipment Method Description" }
-
     { 103 ;4   ;Field     ;
                 CaptionML=[DEU=Zusteller;
                            ENU=Agent];
@@ -1605,138 +1525,8 @@
                 ApplicationArea=#Suite;
                 SourceExpr=Area }
 
-    { 5079201;1;Group     ;
-                CaptionML=[DEU=Fashion;
-                           ENU=Fashion] }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Agent No." }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Valuta Days" }
-
-    { 5079204;2;Field     ;
-                SourceExpr="Valuta Date" }
-
-    { 5079205;1;Group     ;
-                CaptionML=[DEU=Artikel;
-                           ENU=Item] }
-
-    { 5079206;2;Field     ;
-                Name=ScanField;
-                CaptionML=[DEU=Scannen;
-                           ENU=Scan];
-                SourceExpr=Barcode_G;
-                OnValidate=VAR
-                             SalesLine_LT@5079201 : Record 37;
-                             BarcodeScanMgt_LC@5079202 : Codeunit 5079472;
-                             SalesHeaderFunctions_LC@5079203 : Codeunit 5079400;
-                             Barcode_L@5079200 : Code[20];
-                           BEGIN
-                             // Fashion...
-                             CLEAR(SalesLine_LT);
-
-                             MODIFY(TRUE);
-                             Barcode_L := Barcode_G;
-
-                             BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_G,Rec,Cancel_G,'');
-
-                             SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec,Barcode_L,
-                                                       LastScanItemNo_G,
-                                                       LastScanItemDescription_G,
-                                                       LastScanSize_G,
-                                                       LastScanColour_G,
-                                                       LastScanColourText_G,
-                                                       LastEAN_G,
-                                                       QtyScannedLastSKU_G,
-                                                       QtyTotalScanned_G);
-
-
-                             CLEAR(Barcode_G);
-                             Cancel_G := FALSE;
-
-                             // Fashion...
-                             CurrPage.UPDATE(FALSE);
-                             CurrPage.SalesLines.PAGE.FindLastRecord_FN;
-                             // ...Fashion
-
-                             // ...Fashion
-                           END;
-                            }
-
-    { 5079207;2;Field     ;
-                CaptionML=[DEU=Storno;
-                           ENU=Cancel];
-                SourceExpr=Cancel_G }
-
-    { 5079221;2;Group     ;
-                CaptionML=[DEU=Information;
-                           ENU=Information];
-                Editable=false;
-                GroupType=Group }
-
-    { 5079222;3;Field     ;
-                CaptionML=[DEU=Artikelnr.;
-                           ENU=Itemno.];
-                SourceExpr=LastScanItemNo_G;
-                Editable=false }
-
-    { 5079219;3;Field     ;
-                CaptionML=[DEU=Artikelbeschreibung;
-                           ENU=Itemdescription];
-                SourceExpr=LastScanItemDescription_G;
-                Editable=false }
-
-    { 5079220;3;Field     ;
-                CaptionML=[DEU=Farbe;
-                           ENU=Colour];
-                SourceExpr=LastScanColour_G + '  ' + LastScanColourText_G;
-                Editable=false }
-
-    { 5079217;3;Field     ;
-                CaptionML=[DEU=Größe;
-                           ENU=Size];
-                SourceExpr=LastScanSize_G;
-                Editable=false }
-
-    { 5079218;3;Field     ;
-                CaptionML=DEU=EAN;
-                SourceExpr=LastEAN_G;
-                Editable=false }
-
-    { 5079215;3;Field     ;
-                CaptionML=[DEU=SKU Menge gescannt;
-                           ENU=Qty. last SKU scanned from User];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyScannedLastSKU_G;
-                Editable=false }
-
-    { 5079216;3;Field     ;
-                CaptionML=[DEU=Gesamtmenge gescannt;
-                           ENU=Total Qty. scanned];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyTotalScanned_G;
-                Editable=false }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
-
-    { 5079208;1;Part      ;
-                Description=FN;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page5232583;
-                ProviderID=56;
-                PartType=Page }
-
-    { 5079209;1;Part      ;
-                Description=FN;
-                SubPageLink=No.=FIELD(No.);
-                PagePartID=Page9090;
-                ProviderID=56;
-                Visible=TRUE;
-                PartType=Page }
 
     { 1901275107;1;Part   ;
                 Name=Attached Documents;
@@ -1855,16 +1645,6 @@
       ReportPrint@1003 : Codeunit 228;
       UserMgt@1004 : Codeunit 5700;
       SalesCalcDiscountByType@1007 : Codeunit 56;
-      Barcode_G@5079200 : Code[20];
-      LastScanItemNo_G@5079209 : Code[20];
-      LastScanItemDescription_G@5079208 : Text[50];
-      LastScanSize_G@5079207 : Code[10];
-      LastScanColour_G@5079206 : Code[35];
-      LastScanColourText_G@5079205 : Text[50];
-      LastEAN_G@5079204 : Code[20];
-      QtyScannedLastSKU_G@5079203 : Decimal;
-      QtyTotalScanned_G@5079202 : Decimal;
-      Cancel_G@5079201 : Boolean;
       ApprovalsMgmt@1013 : Codeunit 1535;
       LinesInstructionMgt@1015 : Codeunit 1320;
       CustomerMgt@1059 : Codeunit 1302;
@@ -2058,30 +1838,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-
-      Fashion FK
-
-      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (LastScanColour_G Code10 => Code35)
-      BEDAV SF 19.02.16 neue fkt. Lieferscheine holen
-      BEDAV SF 26.02.16 Felder Frachtkosten prüfen
-      beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-      beterna USC 30.06.2017 Aktualisierung Controlladdin FocusHandler (#950)
-      beterna SKe 11.04.2019 GetShipmentsByHeaders_FN() aus PA ausgelagert, Aufruf nun aus Sales-Get Shipment Functions (#11601).
-      beterna KWE 23.07.2019 - GetShipmentsByHeaders_FN() in Action "Action5079223" verschoben
-                             - BarcodeGOnAfterValidate() in ScanField.OnValidate() verschoben
-                             - ungenutzte Variablen entfernt
-      beterna KWE 25.07.2019 - FocusHandler + PingPong entfernt
-      beterna KWE 26.07.2019 - ScanField.OnValidate() SalesHeaderFunctions_LC verwendet
-    }
     END.
   }
 }

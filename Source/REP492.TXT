@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -307,6 +307,8 @@
 
     LOCAL PROCEDURE LookupDocNo@3();
     BEGIN
+      OnBeforeLookupDocNo(PurchHeader);
+
       CASE DocType OF
         DocType::Quote,
         DocType::"Blanket Order",
@@ -452,6 +454,11 @@
 
     [Integration(DEFAULT,TRUE)]
     LOCAL PROCEDURE OnAfterOpenPage@12();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeLookupDocNo@18(VAR PurchaseHeader@1000 : Record 38);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -74,9 +74,7 @@
         WhseRqst.RESET;
         WhseRqst.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
         WhseRqst.SETRANGE(Type,WhseRqst.Type);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Sales Line");
-        WhseRqst.SETRANGE("Source Subtype","Document Type");
-        WhseRqst.SETRANGE("Source No.","No.");
+        WhseRqst.SetSourceFilter(DATABASE::"Sales Line","Document Type","No.");
         WhseRqst.SETRANGE("Document Status",Status::Open);
         IF NOT WhseRqst.ISEMPTY THEN
           WhseRqst.DELETEALL(TRUE);
@@ -107,9 +105,7 @@
         WhseRqst.RESET;
         WhseRqst.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
         WhseRqst.SETRANGE(Type,WhseRqst.Type);
-        WhseRqst.SETRANGE("Source Type",DATABASE::"Sales Line");
-        WhseRqst.SETRANGE("Source Subtype","Document Type");
-        WhseRqst.SETRANGE("Source No.","No.");
+        WhseRqst.SetSourceFilter(DATABASE::"Sales Line","Document Type","No.");
         WhseRqst.SETRANGE("Document Status",Status::Released);
         WhseRqst.LOCKTABLE;
         IF NOT WhseRqst.ISEMPTY THEN
@@ -117,6 +113,26 @@
       END;
 
       OnAfterReopen(SalesHeader);
+    END;
+
+    PROCEDURE UpdateExternalDocNoForReleasedOrder@14(SalesHeader@1000 : Record 36);
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        CASE "Document Type" OF
+          "Document Type"::Order:
+            WhseRqst.Type := WhseRqst.Type::Outbound;
+          "Document Type"::"Return Order":
+            WhseRqst.Type := WhseRqst.Type::Inbound;
+        END;
+
+        WhseRqst.RESET;
+        WhseRqst.SETCURRENTKEY("Source Type","Source Subtype","Source No.");
+        WhseRqst.SETRANGE(Type,WhseRqst.Type);
+        WhseRqst.SetSourceFilter(DATABASE::"Sales Line","Document Type","No.");
+        WhseRqst.SETRANGE("Document Status",Status::Released);
+        IF NOT WhseRqst.ISEMPTY THEN
+          WhseRqst.MODIFYALL("External Document No.","External Document No.");
+      END;
     END;
 
     LOCAL PROCEDURE CreateWhseRqst@3(VAR SalesHeader@1000 : Record 36;VAR SalesLine@1003 : Record 37;WhseType@1002 : 'Inbound,Outbound');

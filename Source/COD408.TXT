@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -109,6 +109,8 @@
     VAR
       DimSetEntry@1002 : Record 480;
     BEGIN
+      OnBeforeGetDimensionSet(TempDimSetEntry);
+
       TempDimSetEntry.DELETEALL;
       WITH DimSetEntry DO BEGIN
         SETRANGE("Dimension Set ID",DimSetID);
@@ -693,6 +695,8 @@
             END;
           END;
         END;
+
+      OnGetDefaultDimIDOnBeforeFindNewDimSetID(TempDimBuf,TableID,No,GlobalDim1Code,GlobalDim2Code);
 
       TempDimBuf.RESET;
       IF TempDimBuf.FINDSET THEN BEGIN
@@ -2390,6 +2394,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeGetDimensionSet@136(VAR TempDimensionSetEntry@1000 : TEMPORARY Record 480);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeGetTableIDsForHigherPriorities@134(TableNo@1000 : Integer;RecVar@1001 : Variant;VAR FieldNo@1002 : Integer;VAR TableID@1003 : ARRAY [10] OF Integer;VAR No@1004 : ARRAY [10] OF Code[20]);
     BEGIN
     END;
@@ -2431,6 +2440,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnGetDefaultDimOnBeforeCreate@87(VAR TempDimBuf@1000 : TEMPORARY Record 360;TableID@1001 : Integer;No@1002 : Code[20];GLSetupShortcutDimCode@1003 : ARRAY [8] OF Code[20];VAR GlobalDim1Code@1004 : Code[20];VAR GlobalDim2Code@1005 : Code[20];VAR IsHandled@1006 : Boolean;SourceCode@1007 : Code[20]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetDefaultDimIDOnBeforeFindNewDimSetID@135(VAR TempDimensionBuffer@1000 : TEMPORARY Record 360;TableID@1005 : ARRAY [10] OF Integer;No@1004 : ARRAY [10] OF Code[20];VAR GlobalDim1Code@1002 : Code[20];VAR GlobalDim2Code@1001 : Code[20]);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -84,6 +84,7 @@
       END;
 
       PurchOrderFromSalesOrder.GETRECORD(RequisitionLine);
+      RequisitionLine.SETRANGE("User ID",USERID);
       RequisitionLine.SETRANGE("Demand Order No.",SalesHeader."No.");
       RequisitionLine.SETRANGE("Demand Subtype",SalesHeader."Document Type"::Order);
       RequisitionLine.SETRANGE(Level);

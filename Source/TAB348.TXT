@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -226,7 +226,7 @@
       IF DimChecked = '' THEN
         EXIT;
 
-      OnBeforeCheckIfDimUsed(DimChecked,DimTypeChecked,UsedAsCustomDim,CustomDimErr);
+      OnBeforeCheckIfDimUsed(DimChecked,DimTypeChecked,UsedAsCustomDim,CustomDimErr,AnalysisViewChecked,AnalysisAreaChecked);
 
       CheckAllDim := DimTypeChecked IN [DimTypeChecked::" "];
       CheckGlobalDim := DimTypeChecked IN [DimTypeChecked::Global1,DimTypeChecked::Global2];
@@ -537,7 +537,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeCheckIfDimUsed@15(DimChecked@1001 : Code[20];DimTypeChecked@1000 : ' ,Global1,Global2,Shortcut3,Shortcut4,Shortcut5,Shortcut6,Shortcut7,Shortcut8,Budget1,Budget2,Budget3,Budget4,Analysis1,Analysis2,Analysis3,Analysis4,ItemBudget1,ItemBudget2,ItemBudget3,ItemAnalysis1,ItemAnalysis2,ItemAnalysis3';VAR UsedAsCustomDim@1002 : Boolean;VAR CustomDimErr@1003 : Text);
+    LOCAL PROCEDURE OnBeforeCheckIfDimUsed@15(DimChecked@1001 : Code[20];DimTypeChecked@1000 : ' ,Global1,Global2,Shortcut3,Shortcut4,Shortcut5,Shortcut6,Shortcut7,Shortcut8,Budget1,Budget2,Budget3,Budget4,Analysis1,Analysis2,Analysis3,Analysis4,ItemBudget1,ItemBudget2,ItemBudget3,ItemAnalysis1,ItemAnalysis2,ItemAnalysis3';VAR UsedAsCustomDim@1002 : Boolean;VAR CustomDimErr@1003 : Text;AnalysisViewChecked@1005 : Code[10];AnalysisAreaChecked@1004 : Integer);
     BEGIN
     END;
 

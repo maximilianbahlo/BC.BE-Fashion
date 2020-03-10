@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -106,7 +106,7 @@
       ReqLine3@1003 : Record 246;
       NewReqWkshName@1000 : Boolean;
     BEGIN
-      OnBeforeCode(ReqLine);
+      OnBeforeCode(ReqLine,PlanningResiliency,SuppressCommit,PrintPurchOrders);
 
       InitShipReceiveDetails;
       WITH ReqLine DO BEGIN
@@ -482,6 +482,8 @@
       AddOnIntegrMgt@1002 : Codeunit 5403;
       DimensionSetIDArr@1004 : ARRAY [10] OF Integer;
     BEGIN
+      OnBeforeInsertPurchOrderLine(ReqLine2,PurchOrderHeader,NextLineNo);
+
       WITH ReqLine2 DO BEGIN
         IF ("No." = '') OR ("Vendor No." = '') OR (Quantity = 0) THEN
           EXIT;
@@ -1107,7 +1109,7 @@
     END;
 
     [Integration(DEFAULT,TRUE)]
-    LOCAL PROCEDURE OnBeforeCode@38(VAR ReqLine@1000 : Record 246);
+    LOCAL PROCEDURE OnBeforeCode@38(VAR ReqLine@1000 : Record 246;PlanningResiliency@1001 : Boolean;SuppressCommit@1002 : Boolean;PrintPurchOrders@1003 : Boolean);
     BEGIN
     END;
 
@@ -1128,6 +1130,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertHeader@150(RequisitionLine@1000 : Record 246;PurchaseHeader@1001 : Record 38;VAR OrderDateReq@1002 : Date;VAR PostingDateReq@1003 : Date;VAR ReceiveDateReq@1004 : Date;VAR ReferenceReq@1005 : Text[35]);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeInsertPurchOrderLine@51(VAR RequisitionLine@1000 : Record 246;VAR PurchaseHeader@1001 : Record 38;VAR NextLineNo@1002 : Integer);
     BEGIN
     END;
 

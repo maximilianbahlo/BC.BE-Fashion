@@ -2,12 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.11.17;
     Time=12:00:00;
     Version List=NAVW111.00;
   }
   PROPERTIES
   {
+    CaptionML=[DEU=CAL Test Coverage Map;
+               ENU=CAL Test Coverage Map];
     InsertAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table130406;
@@ -24,7 +26,8 @@
                       ActionContainerType=ActionItems }
       { 10      ;1   ;Action    ;
                       Name=ImportExportTestMap;
-                      CaptionML=ENU=Import/Export;
+                      CaptionML=[DEU=Import/Export;
+                                 ENU=Import/Export];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -36,7 +39,8 @@
                                 }
       { 11      ;1   ;Action    ;
                       Name=ImportFromFolder;
-                      CaptionML=ENU=Import TestMap From Folder;
+                      CaptionML=[DEU=Import TestMap From Folder;
+                                 ENU=Import TestMap From Folder];
                       ToolTipML=;
                       ApplicationArea=#All;
                       Image=ImportExport;
@@ -112,7 +116,7 @@
     VAR
       ObjectVisible@1000 : Boolean;
       TestCodeunitVisible@1001 : Boolean;
-      ImportFromFolderLbl@1002 : TextConst 'ENU=Select folder to import TestMaps from';
+      ImportFromFolderLbl@1002 : TextConst 'DEU=Select folder to import TestMaps from;ENU=Select folder to import TestMaps from';
 
     BEGIN
     END.

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -117,6 +117,12 @@
                            ENU=Specifies the sum of payments received from the customer.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payments (LCY)" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe erhaltener Erstattungen vom Debitor an.;
+                           ENU=Specifies the sum of refunds received from the customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Refunds (LCY)" }
 
     { 17  ;2   ;Field     ;
                 Name=LastPaymentReceiptDate;

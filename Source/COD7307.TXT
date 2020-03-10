@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04,FN14.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -67,15 +67,12 @@
       Text005@1028 : TextConst 'DEU=%1 %2 ist im Lagerbestand nicht verfügbar oder wurde bereits für einen anderen Beleg reserviert.;ENU=%1 %2 is not available on inventory or it has already been reserved for another document.';
       OrderToOrderBindingOnSalesLineQst@1038 : TextConst 'DEU=Die Registrierung der Kommissionierung ersetzt die vorhandene Eins-zu-Eins-Reservierung für den Verkaufsauftrag.\Möchten Sie fortfahren?;ENU=Registering the pick will remove the existing order-to-order reservation for the sales order.\Do you want to continue?';
       RegisterInterruptedErr@1039 : TextConst 'DEU=Die Aktion wurde unterbrochen, um die Warnung zu berücksichtigen.;ENU=The action has been interrupted to respect the warning.';
-      SupressCommit_G@5079200 : Boolean;
 
     LOCAL PROCEDURE Code@3();
     VAR
       OldWhseActivLine@1000 : Record 5767;
       TempWhseActivLineToReserve@1004 : TEMPORARY Record 5767;
       TempWhseActivityLineGrouped@1006 : TEMPORARY Record 5767;
-      QtyDiff@1002 : Decimal;
-      QtyBaseDiff@1003 : Decimal;
       SkipDelete@1005 : Boolean;
     BEGIN
       OnBeforeCode(WhseActivLine);
@@ -99,50 +96,20 @@
         // Register lines
         SourceCodeSetup.GET;
         LineCount := 0;
+        CreateRegActivHeader(WhseActivHeader);
+
+        TempWhseActivLineToReserve.DELETEALL;
+        TempWhseActivityLineGrouped.DELETEALL;
+
         WhseActivLine.LOCKTABLE;
-        IF WhseActivLine.FIND('-') THEN BEGIN
-          CreateRegActivHeader(WhseActivHeader);
 
-          TempWhseActivLineToReserve.DELETEALL;
-          TempWhseActivityLineGrouped.DELETEALL;
+        // breakbulk first to provide quantity for pick lines in smaller UoM
+        WhseActivLine.SETFILTER("Breakbulk No.",'<>0');
+        RegisterWhseActivityLines(WhseActivLine,TempWhseActivLineToReserve,TempWhseActivityLineGrouped);
 
-          REPEAT
-            LineCount := LineCount + 1;
-            UpdateWindow(3,'');
-            UpdateWindow(4,'');
-            IF Location."Bin Mandatory" THEN
-              RegisterWhseJnlLine(WhseActivLine);
-            CreateRegActivLine(WhseActivLine);
-            OnAfterCreateRegActivLine(WhseActivLine,RegisteredWhseActivLine,RegisteredInvtMovementLine);
-
-            CopyWhseActivityLineToReservBuf(TempWhseActivLineToReserve,WhseActivLine);
-            GroupWhseActivLinesByWhseDocAndSource(TempWhseActivityLineGrouped,WhseActivLine);
-
-            IF Type <> Type::Movement THEN
-              RegisterWhseItemTrkgLine(WhseActivLine);
-            OnAfterFindWhseActivLine(WhseActivLine);
-            IF WhseActivLine."Qty. Outstanding" = WhseActivLine."Qty. to Handle" THEN BEGIN
-              SkipDelete := FALSE;
-              OnBeforeWhseActivLineDelete(WhseActivLine,SkipDelete);
-              IF NOT SkipDelete THEN
-                WhseActivLine.DELETE;
-            END ELSE BEGIN
-              QtyDiff := WhseActivLine."Qty. Outstanding" - WhseActivLine."Qty. to Handle";
-              QtyBaseDiff := WhseActivLine."Qty. Outstanding (Base)" - WhseActivLine."Qty. to Handle (Base)";
-              WhseActivLine.VALIDATE("Qty. Outstanding",QtyDiff);
-              IF WhseActivLine."Qty. Outstanding (Base)" > QtyBaseDiff THEN // round off error- qty same, not base qty
-                WhseActivLine."Qty. Outstanding (Base)" := QtyBaseDiff;
-              WhseActivLine.VALIDATE("Qty. to Handle",QtyDiff);
-              IF WhseActivLine."Qty. to Handle (Base)" > QtyBaseDiff THEN // round off error- qty same, not base qty
-                WhseActivLine."Qty. to Handle (Base)" := QtyBaseDiff;
-              IF HideDialog THEN
-                WhseActivLine.VALIDATE("Qty. to Handle",0);
-              WhseActivLine.VALIDATE("Qty. Handled",WhseActivLine.Quantity - WhseActivLine."Qty. Outstanding");
-              OnBeforeWhseActivLineModify(WhseActivLine);
-              WhseActivLine.MODIFY;
-            END;
-          UNTIL WhseActivLine.NEXT = 0;
-        END;
+        WhseActivLine.SETRANGE("Breakbulk No.",0);
+        RegisterWhseActivityLines(WhseActivLine,TempWhseActivLineToReserve,TempWhseActivityLineGrouped);
+        WhseActivLine.SETRANGE("Breakbulk No.");
 
         TempWhseActivityLineGrouped.RESET;
         IF TempWhseActivityLineGrouped.FINDSET THEN
@@ -202,12 +169,60 @@
         IF NOT HideDialog THEN
           Window.CLOSE;
         OnBeforeCommit(WhseActivHeader);
-        IF NOT SupressCommit_G THEN  // beterna CLI 17.07.19
-          COMMIT;
+        COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
 
       OnAfterRegisterWhseActivity(WhseActivHeader);
+    END;
+
+    LOCAL PROCEDURE RegisterWhseActivityLines@102(VAR WarehouseActivityLine@1000 : Record 5767;VAR TempWhseActivLineToReserve@1001 : TEMPORARY Record 5767;VAR TempWhseActivityLineGrouped@1002 : TEMPORARY Record 5767);
+    VAR
+      QtyDiff@1005 : Decimal;
+      QtyBaseDiff@1004 : Decimal;
+      SkipDelete@1003 : Boolean;
+    BEGIN
+      WITH WarehouseActivityLine DO BEGIN
+        IF NOT FINDSET THEN
+          EXIT;
+
+        REPEAT
+          LineCount := LineCount + 1;
+          UpdateWindow(3,'');
+          UpdateWindow(4,'');
+          IF Location."Bin Mandatory" THEN
+            RegisterWhseJnlLine(WarehouseActivityLine);
+          CreateRegActivLine(WarehouseActivityLine);
+          OnAfterCreateRegActivLine(WarehouseActivityLine,RegisteredWhseActivLine,RegisteredInvtMovementLine);
+
+          CopyWhseActivityLineToReservBuf(TempWhseActivLineToReserve,WarehouseActivityLine);
+          GroupWhseActivLinesByWhseDocAndSource(TempWhseActivityLineGrouped,WarehouseActivityLine);
+
+          IF "Activity Type" <> "Activity Type"::Movement THEN
+            RegisterWhseItemTrkgLine(WarehouseActivityLine);
+          OnAfterFindWhseActivLine(WarehouseActivityLine);
+          IF "Qty. Outstanding" = "Qty. to Handle" THEN BEGIN
+            SkipDelete := FALSE;
+            OnBeforeWhseActivLineDelete(WarehouseActivityLine,SkipDelete);
+            IF NOT SkipDelete THEN
+              DELETE;
+          END ELSE BEGIN
+            QtyDiff := "Qty. Outstanding" - "Qty. to Handle";
+            QtyBaseDiff := "Qty. Outstanding (Base)" - "Qty. to Handle (Base)";
+            VALIDATE("Qty. Outstanding",QtyDiff);
+            IF "Qty. Outstanding (Base)" > QtyBaseDiff THEN // round off error- qty same, not base qty
+              "Qty. Outstanding (Base)" := QtyBaseDiff;
+            VALIDATE("Qty. to Handle",QtyDiff);
+            IF "Qty. to Handle (Base)" > QtyBaseDiff THEN // round off error- qty same, not base qty
+              "Qty. to Handle (Base)" := QtyBaseDiff;
+            IF HideDialog THEN
+              VALIDATE("Qty. to Handle",0);
+            VALIDATE("Qty. Handled",Quantity - "Qty. Outstanding");
+            OnBeforeWhseActivLineModify(WarehouseActivityLine);
+            MODIFY;
+          END;
+        UNTIL NEXT = 0;
+      END;
     END;
 
     LOCAL PROCEDURE RegisterWhseJnlLine@5(WhseActivLine@1000 : Record 5767);
@@ -376,12 +391,17 @@
     LOCAL PROCEDURE UpdateWhseSourceDocLine@11(WhseActivLine@1000 : Record 5767);
     VAR
       WhseDocType2@1001 : Option;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateWhseSourceDocLine(WhseActivLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WhseActivLine DO BEGIN
         IF "Original Breakbulk" THEN
           EXIT;
 
-        OnBeforeUpdateWhseSourceDocLine(WhseActivLine);
         IF ("Whse. Document Type" = "Whse. Document Type"::Shipment) AND "Assemble to Order" THEN
           WhseDocType2 := "Whse. Document Type"::Assembly
         ELSE
@@ -418,7 +438,13 @@
     VAR
       WhsePutAwayRqst@1003 : Record 7324;
       WhsePickRqst@1001 : Record 7325;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateWhseDocHeader(WhseActivLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH WhseActivLine DO
         CASE "Whse. Document Type" OF
           "Whse. Document Type"::Shipment:
@@ -1088,13 +1114,20 @@
       WhseActivLine2@1008 : Record 5767;
       QtyBase@1007 : Decimal;
       WhseDocType2@1010 : Option;
+      IsHandled@1011 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSourceLineQtyBase(WhseActivLine,QtyBase,IsHandled);
+      IF IsHandled THEN
+        EXIT(QtyBase);
+
       IF (WhseActivLine."Whse. Document Type" = WhseActivLine."Whse. Document Type"::Shipment) AND
          WhseActivLine."Assemble to Order"
       THEN
         WhseDocType2 := WhseActivLine."Whse. Document Type"::Assembly
       ELSE
         WhseDocType2 := WhseActivLine."Whse. Document Type";
+
       CASE WhseDocType2 OF
         WhseActivLine."Whse. Document Type"::Receipt:
           IF WhsePostedRcptLine.GET(
@@ -1152,6 +1185,7 @@
               EXIT(AssemblyLine."Quantity (Base)");
           WhseActivLine."Source Document"::" ":
             BEGIN
+              QtyBase := 0;
               WhseActivLine2.SETCURRENTKEY("No.","Line No.","Activity Type");
               WhseActivLine2.SETRANGE("Activity Type",WhseActivLine."Activity Type");
               WhseActivLine2.SETRANGE("No.",WhseActivLine."No.");
@@ -1626,7 +1660,14 @@
     END;
 
     LOCAL PROCEDURE UpdateSourceDocForInvtMovement@30(WhseActivityLine@1000 : Record 5767);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateSourceDocForInvtMovement(WhseActivityLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF (WhseActivityLine."Action Type" = WhseActivityLine."Action Type"::Take) OR
          (WhseActivityLine."Source Document" = WhseActivityLine."Source Document"::" ")
       THEN
@@ -1996,6 +2037,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeSourceLineQtyBase@81(VAR WarehouseActivityLine@1000 : Record 5767;VAR QtyBase@1001 : Decimal;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeWhseActivLineModify@77(VAR WarehouseActivityLine@1000 : Record 5767);
     BEGIN
     END;
@@ -2010,14 +2056,18 @@
     BEGIN
     END;
 
-    [External]
-    PROCEDURE SetSupressCommit_FN@5079202(SupressCommit_P@5079200 : Boolean);
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateSourceDocForInvtMovement@79(VAR WarehouseActivityLine@1000 : Record 5767;VAR IsHandled@1001 : Boolean);
     BEGIN
-      SupressCommit_G := SupressCommit_P;  // beterna CLI 17.07.19
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeUpdateWhseSourceDocLine@71(VAR WarehouseActivityLine@1000 : Record 5767);
+    LOCAL PROCEDURE OnBeforeUpdateWhseDocHeader@80(VAR WarehouseActivityLine@1000 : Record 5767;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateWhseSourceDocLine@71(VAR WarehouseActivityLine@1000 : Record 5767;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -2047,17 +2097,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-
-      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
-      beterna CLI 26.04.19 Code-Isolierung: FN-Code ausgelagert, OnAfterCreateRegActivHeader_FN eingefügt
-      beterna CLI 17.07.19 Code-Isolierung:
-                                - FN-Event vom 26.04.19 durch Standard-Event aus zukünftigem Release ersetzt
-                                - Commit in Fkt. "Code" wieder einkommentiert
-                                - Fkt. SetSupressCommit_FN eingefügt
-                                - Globale Variable SupressCommit_G eingefügt
-    }
     END.
   }
 }

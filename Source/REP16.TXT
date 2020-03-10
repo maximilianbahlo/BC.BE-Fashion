@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
                OnAfterGetRecord=BEGIN
                                   FirstLine := TRUE;
                                   EliminationAmount := 0;
+                                  CollectGenJournalLines("Gen. Journal Line","G/L Account");
                                 END;
 
                ReqFilterFields=No.,Global Dimension 1 Filter,Global Dimension 2 Filter }
@@ -182,11 +183,16 @@
                                   GenJnlLine.SETFILTER("Account No.","G/L Account".Totaling);
                                   GenJnlLine.CALCSUMS(Amount);
                                   EliminationAmount := GenJnlLine.Amount;
+
+                                  GenJnlLine.SETFILTER("Bal. Account No.","G/L Account".Totaling);
+                                  GenJnlLine.CALCSUMS(Amount);
+                                  EliminationAmount -= GenJnlLine.Amount;
                                 END;
                                 TotalAmountLCY := TotalAmountLCY + EliminationAmount;
                               END;
 
-               DataItemLink=Account No.=FIELD(No.) }
+               DataItemLink=Account No.=FIELD(No.);
+               Temporary=Yes }
 
     { 24  ;2   ;Column  ;GLAcc2No            ;
                SourceExpr=GLAcc2."No." }
@@ -373,6 +379,43 @@
       EliminationsCaptionLbl@5806 : TextConst 'DEU=Eliminierungen;ENU=Eliminations';
       TotalInclEliminationsCaptionLbl@4293 : TextConst 'DEU=Gesamt inkl. Eliminierungen;ENU=Total Incl. Eliminations';
       TotalEliminationsCaptionLbl@5432 : TextConst 'DEU=Gesamte Eliminierungen;ENU=Total Eliminations';
+
+    LOCAL PROCEDURE CollectGenJournalLines@16(VAR TempGenJournalLine@1001 : TEMPORARY Record 81;GLAccount@1000 : Record 15);
+    VAR
+      GenJournalLine@1002 : Record 81;
+      LineNo@1003 : Integer;
+    BEGIN
+      TempGenJournalLine.RESET;
+      TempGenJournalLine.DELETEALL;
+
+      GenJournalLine.RESET;
+      GenJournalLine.SETRANGE("Journal Template Name",GenJnlBatch."Journal Template Name");
+      GenJournalLine.SETRANGE("Journal Batch Name",GenJnlBatch.Name);
+      GenJournalLine.SETRANGE("Account Type",GenJournalLine."Account Type"::"G/L Account");
+      GenJournalLine.SETRANGE("Account No.",GLAccount."No.");
+      IF GenJournalLine.FINDSET THEN
+        REPEAT
+          LineNo += 10000;
+          TempGenJournalLine := GenJournalLine;
+          TempGenJournalLine."Line No." := LineNo;
+          TempGenJournalLine.INSERT;
+        UNTIL GenJournalLine.NEXT = 0;
+
+      GenJournalLine.SETRANGE("Account Type");
+      GenJournalLine.SETRANGE("Account No.");
+      GenJournalLine.SETRANGE("Bal. Account Type",GenJournalLine."Bal. Account Type"::"G/L Account");
+      GenJournalLine.SETRANGE("Bal. Account No.",GLAccount."No.");
+      IF GenJournalLine.FINDSET THEN
+        REPEAT
+          LineNo += 10000;
+          TempGenJournalLine := GenJournalLine;
+          TempGenJournalLine."Line No." := LineNo;
+          TempGenJournalLine."Account No." := TempGenJournalLine."Bal. Account No.";
+          TempGenJournalLine.Description := GLAccount.Name;
+          TempGenJournalLine.Amount *= -1;
+          TempGenJournalLine.INSERT;
+        UNTIL GenJournalLine.NEXT = 0;
+    END;
 
     BEGIN
     END.

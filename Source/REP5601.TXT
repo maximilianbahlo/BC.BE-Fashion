@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -18,11 +18,17 @@
                   DeprBook.GET(DeprBookCode);
                   FAFilter := "Fixed Asset".GETFILTERS;
                   DeprBookText := STRSUBSTNO('%1%2 %3',DeprBook.TABLECAPTION,':',DeprBookCode);
+                  GlobalDim1CodeCaption := '';
+                  GlobalDim2CodeCaption := '';
                   GeneralLedgerSetup.GET;
-                  Dimension.GET(GeneralLedgerSetup."Global Dimension 1 Code");
-                  GlobalDim1CodeCaption := Dimension."Code Caption";
-                  Dimension.GET(GeneralLedgerSetup."Global Dimension 2 Code");
-                  GlobalDim2CodeCaption := Dimension."Code Caption";
+                  IF GeneralLedgerSetup."Global Dimension 1 Code" <> '' THEN BEGIN
+                    Dimension.GET(GeneralLedgerSetup."Global Dimension 1 Code");
+                    GlobalDim1CodeCaption := Dimension."Code Caption";
+                  END;
+                  IF GeneralLedgerSetup."Global Dimension 2 Code" <> '' THEN BEGIN
+                    Dimension.GET(GeneralLedgerSetup."Global Dimension 2 Code");
+                    GlobalDim2CodeCaption := Dimension."Code Caption";
+                  END;
                 END;
 
     UsageCategory=ReportsAndAnalysis;

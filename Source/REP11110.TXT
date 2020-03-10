@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00,NAVDE14.00;
+    Version List=NAVDACH14.06,NAVDE14.06;
   }
   PROPERTIES
   {
@@ -125,17 +125,12 @@
                                   Position[71] := 0;
 
                                 FOR i := 1000 TO 1099 DO BEGIN
-                                  IF i IN [1012,1015,1017,1018,1019,1016,1020,1021] THEN
+                                  IF i IN [1011,1012,1015,1016,1017,1018,1019,1020,1021] THEN
                                     IF Position[i] < 0 THEN BEGIN
                                       Position[1000] := Position[1000] - Position[i];
                                       Position[i] := 0;
                                     END;
-                                  IF i = 1011 THEN
-                                    IF Position[i] < 0 THEN BEGIN
-                                      Position[1000] := Position[1000] - Position[i];
-                                      Position[1090] := Position[1090] + Position[i];
-                                      Position[i] := 0;
-                                    END;
+
                                   IF i IN [1060,1061,1083,1065,1066,1082,1087,1089,1064,1062,1063] THEN
                                     IF Position[i] < 0 THEN BEGIN
                                       Position[1067] := Position[1067] - Position[i];

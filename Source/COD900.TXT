@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -15,13 +15,17 @@
     OnRun=VAR
             AssemblyHeader@1007 : Record 900;
             WhseJnlRegisterLine@1000 : Codeunit 7301;
+            SavedSuppressCommit@1001 : Boolean;
           BEGIN
             OnBeforeOnRun(Rec,SuppressCommit);
 
             // Replace posting date if called from batch posting
             ValidatePostingDate(Rec);
 
+            SavedSuppressCommit := SuppressCommit;
             CLEARALL;
+            SuppressCommit := SavedSuppressCommit;
+
             AssemblyHeader := Rec;
 
             IF IsAsmToOrder THEN

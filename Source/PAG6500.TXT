@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -298,7 +298,7 @@
         REPEAT
           AvailableQty := "Total Available Quantity";
           IF "Bin Active" THEN
-            AvailableQty := MinValueAbs("Bin Content","Total Available Quantity");
+            AvailableQty := MinValueAbs(QtyAvailableToSelectFromBin,"Total Available Quantity");
 
           IF AvailableQty > 0 THEN BEGIN
             "Selected Quantity" := MinValueAbs(AvailableQty,SelectedQty);

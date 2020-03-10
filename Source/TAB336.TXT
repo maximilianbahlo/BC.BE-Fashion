@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -92,7 +92,6 @@
                                                    Editable=No }
     { 38  ;   ;Appl.-to Item Entry ;Integer       ;OnValidate=VAR
                                                                 ItemLedgEntry@1000 : Record 32;
-                                                                ItemJnlLine@1001 : Record 83;
                                                               BEGIN
                                                                 IF "Appl.-to Item Entry" = 0 THEN
                                                                   EXIT;
@@ -103,27 +102,13 @@
                                                                 END;
 
                                                                 ItemLedgEntry.GET("Appl.-to Item Entry");
-                                                                ItemLedgEntry.TESTFIELD("Item No.","Item No.");
-                                                                ItemLedgEntry.TESTFIELD(Positive,TRUE);
-                                                                ItemLedgEntry.TESTFIELD("Variant Code","Variant Code");
-                                                                ItemLedgEntry.TESTFIELD("Serial No.","Serial No.");
-                                                                ItemLedgEntry.TESTFIELD("Lot No.","Lot No.");
-                                                                IF "Source Type" = DATABASE::"Item Journal Line" THEN BEGIN
-                                                                  ItemJnlLine.SETRANGE("Journal Template Name","Source ID");
-                                                                  ItemJnlLine.SETRANGE("Journal Batch Name","Source Batch Name");
-                                                                  ItemJnlLine.SETRANGE("Line No.","Source Ref. No.");
-                                                                  ItemJnlLine.SETRANGE("Entry Type","Source Subtype");
 
-                                                                  IF ItemJnlLine.FINDFIRST THEN
-                                                                    IF ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Output THEN BEGIN
-                                                                      ItemLedgEntry.TESTFIELD("Order Type",ItemJnlLine."Order Type"::Production);
-                                                                      ItemLedgEntry.TESTFIELD("Order No.",ItemJnlLine."Order No.");
-                                                                      ItemLedgEntry.TESTFIELD("Order Line No.",ItemJnlLine."Order Line No.");
-                                                                      ItemLedgEntry.TESTFIELD("Entry Type",ItemJnlLine."Entry Type");
-                                                                    END;
-                                                                END;
+                                                                TestApplyToItemLedgEntryNo(ItemLedgEntry);
+
                                                                 IF ABS("Quantity (Base)") > ABS(ItemLedgEntry."Remaining Quantity") THEN
-                                                                  ERROR(RemainingQtyErr,ItemLedgEntry.FIELDCAPTION("Remaining Quantity"),ItemLedgEntry."Entry No.",FIELDCAPTION("Quantity (Base)"));
+                                                                  ERROR(
+                                                                    RemainingQtyErr,
+                                                                    ItemLedgEntry.FIELDCAPTION("Remaining Quantity"),ItemLedgEntry."Entry No.",FIELDCAPTION("Quantity (Base)"));
                                                               END;
 
                                                    OnLookup=VAR
@@ -747,6 +732,36 @@
       EXIT(("Source Type" = DATABASE::"Item Journal Line") AND ("Source Subtype" = 4));
     END;
 
+    LOCAL PROCEDURE TestApplyToItemLedgEntryNo@71(ItemLedgEntry@1001 : Record 32);
+    VAR
+      ItemJnlLine@1002 : Record 83;
+      IsHandled@1000 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeTestApplyToItemLedgEntry(Rec,ItemLedgEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      ItemLedgEntry.TESTFIELD("Item No.","Item No.");
+      ItemLedgEntry.TESTFIELD(Positive,TRUE);
+      ItemLedgEntry.TESTFIELD("Variant Code","Variant Code");
+      ItemLedgEntry.TESTFIELD("Serial No.","Serial No.");
+      ItemLedgEntry.TESTFIELD("Lot No.","Lot No.");
+      IF "Source Type" = DATABASE::"Item Journal Line" THEN BEGIN
+        ItemJnlLine.SETRANGE("Journal Template Name","Source ID");
+        ItemJnlLine.SETRANGE("Journal Batch Name","Source Batch Name");
+        ItemJnlLine.SETRANGE("Line No.","Source Ref. No.");
+        ItemJnlLine.SETRANGE("Entry Type","Source Subtype");
+        IF ItemJnlLine.FINDFIRST THEN
+          IF ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Output THEN BEGIN
+            ItemLedgEntry.TESTFIELD("Order Type",ItemJnlLine."Order Type"::Production);
+            ItemLedgEntry.TESTFIELD("Order No.",ItemJnlLine."Order No.");
+            ItemLedgEntry.TESTFIELD("Order Line No.",ItemJnlLine."Order Line No.");
+            ItemLedgEntry.TESTFIELD("Entry Type",ItemJnlLine."Entry Type");
+          END;
+      END;
+    END;
+
     [External]
     PROCEDURE TestFieldError@5(FieldCaptionText@1000 : Text[80];CurrFieldValue@1001 : Decimal;CompareValue@1002 : Decimal);
     VAR
@@ -1159,6 +1174,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInitQtyToShip@62(VAR TrackingSpecification@1000 : Record 336);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTestApplyToItemLedgEntry@72(VAR TrackingSpecification@1000 : Record 336;ItemLedgerEntry@1001 : Record 32;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

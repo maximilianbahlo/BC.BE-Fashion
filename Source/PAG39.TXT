@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04,OPP365.14.00,MP;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -40,10 +40,6 @@
                  JnlSelected@1000 : Boolean;
                  LastGenJnlBatch@1003 : Code[10];
                BEGIN
-                 // gbedv OPP -------------------------------------------------- BEGIN
-                 OPPSetValues(Rec);
-                 // gbedv OPP -------------------------------------------------- END
-
                  IsSaasExcelAddinEnabled := ServerConfigSettingHandler.GetIsSaasExcelAddinEnabled;
                  IF ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 THEN
                    EXIT;
@@ -137,38 +133,6 @@
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
-                               END;
-                                }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPP SinglePmtBankAcc;
-                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
-                                 ENU=Single Pmt. Bank Account];
-                      ApplicationArea=#All;
-                      Visible=OPplusPmtEnabled;
-                      Enabled=OPplusPmtEnabled;
-                      Image=BankAccount;
-                      OnAction=VAR
-                                 OPPSinglePmtTools@5157802 : Codeunit 5157911;
-                               BEGIN
-                                 OPPSinglePmtTools.GetSinglePmtFromJnlLine(Rec);
-                               END;
-                                }
-      { 5157807 ;2   ;Action    ;
-                      Name=OPP MPDiscEntry;
-                      CaptionML=[DEU=Mehrstufiges Skonto;
-                                 ENU=Multiple Pmt. Discount];
-                      ApplicationArea=#All;
-                      Visible=OPPMPEnabled;
-                      Enabled=OPPMPEnabled;
-                      Image=Discount;
-                      OnAction=VAR
-                                 OPPMPDiscTools@5157802 : Codeunit 5483209;
-                               BEGIN
-                                 // gbedv MP -------------------------------------------------- BEGIN
-                                 OPPMPDiscTools.GetMPDiscEntryFromJnlLine(Rec);
-                                 OPPMPDiscTools.SetDueDatInGenJnlLine(Rec);
-                                 CurrPage.UPDATE(TRUE);
-                                 // gbedv MP -------------------------------------------------- END
                                END;
                                 }
       { 43      ;1   ;ActionGroup;
@@ -523,19 +487,6 @@
                       Enabled=ApplyEntriesActionEnabled;
                       Image=ApplyEntries;
                       PromotedCategory=Process }
-      { 5157806 ;2   ;Action    ;
-                      Name=OPP ApplyEntries;
-                      ShortCutKey=Shift+F12;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Erw. Ausgleich;
-                                 ENU=Ext. Application];
-                      ToolTipML=[DEU=Gleichen Sie mit dieser Zahlung offene Posten mit den erw. Möglichkeiten von OPplus aus.;
-                                 ENU=Apply this payment to open entries with the ext. features of OPplus.];
-                      ApplicationArea=#All;
-                      RunObject=Codeunit 5157803;
-                      Promoted=Yes;
-                      Image=ApplyEntries;
-                      PromotedCategory=Category5 }
       { 27      ;2   ;Action    ;
                       Name=Match;
                       CaptionML=[DEU=Automatisch ausgleichen;
@@ -1040,6 +991,7 @@
                 OnLookup=BEGIN
                            CurrPage.SAVERECORD;
                            GenJnlManagement.LookupName(CurrentJnlBatchName,Rec);
+                           SetControlAppearanceFromBatch;
                            // Set simple view when batch is changed
                            SetDataForSimpleModeOnBatchChange;
                            CurrPage.UPDATE(FALSE);
@@ -1206,11 +1158,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=AccName;
                 Editable=FALSE }
-
-    { 5157804;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Invoice Entrance Date";
-                Visible=FALSE }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
@@ -1468,20 +1415,6 @@
                            ENU=Specifies the code that represents the payments terms that apply to the entry on the journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
-                Visible=FALSE }
-
-    { 5157801;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Payment Method Code" }
-
-    { 5157802;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="Recipient Bank Account";
-                Visible=FALSE }
-
-    { 5157805;2;Field     ;
-                ApplicationArea=#All;
-                SourceExpr="OPP Mandate ID";
                 Visible=FALSE }
 
     { 36  ;2   ;Field     ;
@@ -1881,9 +1814,6 @@
       DimVisible7@1039 : Boolean;
       DimVisible8@1038 : Boolean;
       PostedFromSimplePage@1838 : Boolean;
-      OPPLicInfo@5157803 : Codeunit 5158000;
-      OPPMPEnabled@5157802 : Boolean INDATASET;
-      OPplusPmtEnabled@5157804 : Boolean INDATASET;
 
     LOCAL PROCEDURE UpdateBalance@1();
     BEGIN
@@ -1894,11 +1824,9 @@
 
     LOCAL PROCEDURE EnableApplyEntriesAction@4();
     BEGIN
-      // gbedv GLOE ------------------------------------------------ BEGIN
       ApplyEntriesActionEnabled :=
-        ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::Employee,"Account Type"::"G/L Account"]) OR
-        ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::Employee,"Bal. Account Type"::"G/L Account"]);
-      // gbedv GLOE ------------------------------------------------ END
+        ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::Employee]) OR
+        ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::Employee]);
     END;
 
     LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
@@ -2213,11 +2141,6 @@
     BEGIN
     END;
 
-    [Integration(TRUE,TRUE)]
-    LOCAL PROCEDURE OPPSetValues@5157803(VAR GenJournalLine@5157802 : Record 81);
-    BEGIN
-    END;
-
     BEGIN
     {
       // This page has two view modes based on global variable 'IsSimplePage' as :-
@@ -2227,19 +2150,6 @@
       // currency code as global variables. This mode is intented to do fast data entry so only ONE document number is shown at a time. User can
       // use next / previous buttons to navigate between different document numbers.
       // By default this page opens up in Simple mode; if users chooses to switch to classic mode (show more columns) then we remember their selection in Journal User Preferences table
-
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.11.08   OPplus Payment
-                      - New Fields added
-                      - New MenuItem on Button Line (Single Payment)
-                      - New MenuItem Ext. Application
-      MP   23.10.16   Multiple Payment
-                      - New ActionItem
-      -----------------------------------------------------
     }
     END.
   }

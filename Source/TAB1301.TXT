@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -289,7 +289,7 @@
         Item.FIND;
       END;
 
-      OnAfterUpdateItemFromTemplate(Rec,Item);
+      OnAfterUpdateItemFromTemplate(Rec,Item,ConfigTemplateHeader);
     END;
 
     [External]
@@ -317,7 +317,7 @@
       DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader,Item."No.",DATABASE::Item);
       Item.FIND;
 
-      OnAfterInsertItemFromTemplate(Rec,Item);
+      OnAfterInsertItemFromTemplate(Rec,Item,ConfigTemplateHeader);
     END;
 
     [External]
@@ -367,12 +367,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterInsertItemFromTemplate@14(VAR ItemTemplate@1001 : Record 1301;VAR Item@1000 : Record 27);
+    LOCAL PROCEDURE OnAfterInsertItemFromTemplate@14(VAR ItemTemplate@1001 : Record 1301;VAR Item@1000 : Record 27;ConfigTemplateHeader@1002 : Record 8618);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterUpdateItemFromTemplate@11(VAR ItemTemplate@1000 : Record 1301;VAR Item@1001 : Record 27);
+    LOCAL PROCEDURE OnAfterUpdateItemFromTemplate@11(VAR ItemTemplate@1000 : Record 1301;VAR Item@1001 : Record 27;ConfigTemplateHeader@1002 : Record 8618);
     BEGIN
     END;
 

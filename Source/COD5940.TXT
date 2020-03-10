@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -409,13 +409,19 @@
       ServHeader2.VALIDATE("Posting Date",PostDate);
       ServHeader2.VALIDATE("Document Date",PostDate);
       ServHeader2."Contract No." := ServContract2."Contract No.";
-      ServHeader2."Gen. Bus. Posting Group" := Cust."Gen. Bus. Posting Group";
       GLSetup.GET;
       IF GLSetup."Bill-to/Sell-to VAT Calc." = GLSetup."Bill-to/Sell-to VAT Calc."::"Bill-to/Pay-to No." THEN BEGIN
         Cust2.GET(ServContract2."Bill-to Customer No.");
         ServHeader2."VAT Bus. Posting Group" := Cust2."VAT Bus. Posting Group";
-      END ELSE
+        ServHeader2."VAT Registration No." := Cust2."VAT Registration No.";
+        ServHeader2."VAT Country/Region Code" := Cust2."Country/Region Code";
+        ServHeader2."Gen. Bus. Posting Group" := Cust2."Gen. Bus. Posting Group";
+      END ELSE BEGIN
         ServHeader2."VAT Bus. Posting Group" := Cust."VAT Bus. Posting Group";
+        ServHeader2."VAT Registration No." := Cust."VAT Registration No.";
+        ServHeader2."VAT Country/Region Code" := Cust."Country/Region Code";
+        ServHeader2."Gen. Bus. Posting Group" := Cust."Gen. Bus. Posting Group";
+      END;
       ServHeader2."Currency Code" := ServContract2."Currency Code";
       ServHeader2."Currency Factor" :=
         CurrExchRate.ExchangeRate(
@@ -593,7 +599,13 @@
       StdText@1002 : Record 7;
       Cust@1003 : Record 18;
       TransferExtendedText@1004 : Codeunit 378;
+      IsHandled@1007 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCreateLastServLines(ServHeader,ContractType,ContractNo,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       ServContractHeader.GET(ContractType,ContractNo);
       IF ServContractHeader."Invoice Period" = ServContractHeader."Invoice Period"::None THEN
         EXIT;
@@ -1195,6 +1207,7 @@
           ServContractLine.SETRANGE("Contract No.",CurrServContract."Contract No.");
           ServContractLine.SETRANGE("Invoiced to Date",0D);
           ServContractLine.SETFILTER("Starting Date",'<=%1',InvTo);
+          OnCreateRemainingPeriodInvoiceOnAfterServContractLineSetFilters(ServContractLine,CurrServContract);
           IF ServContractLine.FIND('-') THEN
             REPEAT
               IF InvFrom <> 0D THEN BEGIN
@@ -1222,21 +1235,16 @@
           ServContractLine.SETRANGE("Contract Type",CurrServContract."Contract Type");
           ServContractLine.SETRANGE("Contract No.",CurrServContract."Contract No.");
           ServContractLine.SETFILTER("Starting Date",'<=%1',InvTo);
+          OnCreateRemainingPeriodInvoiceOnAfterServContractLineSetFilters(ServContractLine,CurrServContract);
           IF ServContractLine.FIND('-') THEN
             REPEAT
               IF ServContractLine."Invoiced to Date" = 0D THEN
                 CreateDetailedServLine(
-                  ServHeader,
-                  ServContractLine,
-                  CurrServContract."Contract Type",
-                  CurrServContract."Contract No.");
+                  ServHeader,ServContractLine,CurrServContract."Contract Type",CurrServContract."Contract No.");
               IF ServContractLine."Invoiced to Date" <> 0D THEN
                 IF ServContractLine."Invoiced to Date" <> CALCDATE('<CM>',ServContractLine."Invoiced to Date") THEN
                   CreateDetailedServLine(
-                    ServHeader,
-                    ServContractLine,
-                    CurrServContract."Contract Type",
-                    CurrServContract."Contract No.");
+                    ServHeader,ServContractLine,CurrServContract."Contract Type",CurrServContract."Contract No.");
 
               AppliedEntry :=
                 CreateServiceLedgerEntry(
@@ -1249,9 +1257,7 @@
             UNTIL ServContractLine.NEXT = 0;
         END ELSE BEGIN
           CreateHeadingServLine(
-            ServHeader,
-            CurrServContract."Contract Type",
-            CurrServContract."Contract No.");
+            ServHeader,CurrServContract."Contract Type",CurrServContract."Contract No.");
 
           AppliedEntry :=
             CreateServiceLedgerEntry(
@@ -1560,6 +1566,8 @@
             ServContractLine.MODIFY;
           UNTIL ServContractLine.NEXT = 0;
       END;
+
+      OnBeforeServContractHeaderModify(ServContractHeader);
       ServContractHeader.MODIFY;
     END;
 
@@ -2179,6 +2187,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeServContractHeaderModify@69(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeLastServLineModify@67(VAR ServiceLine@1000 : Record 5902);
     BEGIN
     END;
@@ -2215,6 +2228,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCreateInvoice@70(VAR ServiceContractHeader@1000 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateLastServLines@169(ServiceHeader@1000 : Record 5900;ContractType@1002 : Integer;ContractNo@1001 : Code[20];VAR IsHandled@1003 : Boolean);
     BEGIN
     END;
 
@@ -2260,6 +2278,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterCreateOrGetCreditHeader@93(VAR ServiceHeader@1000 : Record 5900;ServiceContractHeader@1001 : Record 5965);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateRemainingPeriodInvoiceOnAfterServContractLineSetFilters@64(VAR ServiceContractLine@1000 : Record 5964;ServiceContractHeader@1001 : Record 5965);
     BEGIN
     END;
 

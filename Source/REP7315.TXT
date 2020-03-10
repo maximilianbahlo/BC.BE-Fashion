@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -140,6 +140,7 @@
                                             ReservationEntry.CALCSUMS("Qty. to Handle (Base)");
                                             IF ReservationEntry."Qty. to Handle (Base)" <> 0 THEN BEGIN
                                               "Qty. to Handle (Base)" += ReservationEntry."Qty. to Handle (Base)";
+                                              OnBeforeAdjmtBinQuantityBufferModify(AdjmtBinQuantityBuffer,ReservationEntry);
                                               MODIFY;
                                             END;
                                           UNTIL ItemJnlLine.NEXT = 0;
@@ -447,6 +448,8 @@
 
       WarehouseEntry."Qty. (Base)" += TempReservationEntryBuffer."Quantity (Base)";
       WarehouseEntry.Quantity += TempReservationEntryBuffer.Quantity;
+
+      OnAfterUpdateWarehouseEntryQtyByReservationEntryBuffer(WarehouseEntry,TempReservationEntryBuffer);
     END;
 
     [Integration]
@@ -465,7 +468,17 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterUpdateWarehouseEntryQtyByReservationEntryBuffer@9(VAR WarehouseEntry@1000 : Record 7312;VAR TempReservationEntryBuffer@1001 : TEMPORARY Record 337);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeAdjmtBinQuantityBufferInsert@3(VAR BinContentBuffer@1000 : Record 7330;WarehouseEntry@1001 : Record 7312);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeAdjmtBinQuantityBufferModify@10(VAR BinContentBuffer@1000 : Record 7330;ReservationEntry@1001 : Record 337);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -173,6 +173,13 @@
     VAR
       JSONMgt@1001 : Codeunit 5459;
     BEGIN
+      IF RetryOnCredentialsFailure AND (OAuth20Setup."Access Token Due DateTime" <> 0DT) THEN
+        IF OAuth20Setup."Access Token Due DateTime" < CURRENTDATETIME THEN BEGIN
+          IF OAuth20Setup.RefreshAccessToken(HttpError) THEN
+            EXIT(OAuth20Setup.InvokeRequest(RequestJson,ResponseJson,HttpError,FALSE));
+          EXIT(FALSE);
+        END;
+
       Result := InvokeSingleRequest(OAuth20Setup,RequestJson,ResponseJson,HttpError,AccessToken);
       IF NOT Result AND RetryOnCredentialsFailure THEN
         IF JSONMgt.InitializeFromString(ResponseJson) THEN
@@ -256,7 +263,7 @@
         IF "Latest Datetime" = 0DT THEN
           "Daily Count" := 0
         ELSE
-          IF CREATEDATETIME(TODAY,0T) - "Latest Datetime" > 0 THEN
+          IF "Latest Datetime" < CREATEDATETIME(TODAY,0T) THEN
             "Daily Count" := 0;
         IF ("Daily Limit" <= 0) OR ("Daily Count" < "Daily Limit") OR ("Latest Datetime" = 0DT) THEN BEGIN
           Result := HttpWebRequestMgt.InvokeJSONRequest(RequestJson,ResponseJson,HttpError);

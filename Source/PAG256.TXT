@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04,NAVDACH14.04,OPP365.14.00;
+    Version List=NAVW114.06,NAVDACH14.06;
   }
   PROPERTIES
   {
@@ -431,19 +431,6 @@
                       Enabled=ApplyEntriesActionEnabled;
                       Image=ApplyEntries;
                       PromotedCategory=Process }
-      { 5157802 ;2   ;Action    ;
-                      Name=OPP ApplyEntries;
-                      ShortCutKey=Shift+F12;
-                      Ellipsis=Yes;
-                      CaptionML=[DEU=Erw. Ausgleich;
-                                 ENU=Ext. Application];
-                      ToolTipML=[DEU=Gleichen Sie mit dieser Zahlung offene Posten mit den erw. Möglichkeiten von OPplus aus.;
-                                 ENU=Apply this payment to open entries with the ext. features of OPplus.];
-                      ApplicationArea=#All;
-                      RunObject=Codeunit 5157803;
-                      Promoted=Yes;
-                      Image=ApplyEntries;
-                      PromotedCategory=Process }
       { 68      ;2   ;Action    ;
                       Name=CalculatePostingDate;
                       CaptionML=[DEU=Buchungsdatum berechnen;
@@ -859,6 +846,7 @@
                 OnLookup=BEGIN
                            CurrPage.SAVERECORD;
                            GenJnlManagement.LookupName(CurrentJnlBatchName,Rec);
+                           SetControlAppearanceFromBatch;
                            CurrPage.UPDATE(FALSE);
                          END;
                           }
@@ -1715,16 +1703,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.02.19   OPplus
-                      - New MenuItem Ext. Application
-      -----------------------------------------------------
-    }
     END.
   }
 }

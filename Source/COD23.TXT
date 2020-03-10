@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -302,7 +302,13 @@
     LOCAL PROCEDURE HandleRecurringLine@15(VAR ItemJnlLine@1000 : Record 83);
     VAR
       ItemJnlLine2@1002 : Record 83;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeHandleRecurringLine(ItemJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       LineCount := 0;
       ItemJnlLine2.COPYFILTERS(ItemJnlLine);
       ItemJnlLine2.FINDSET;
@@ -329,7 +335,13 @@
       ItemJnlLine2@1003 : Record 83;
       ItemJnlLine3@1002 : Record 83;
       IncrBatchName@1004 : Boolean;
+      IsHandled@1005 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeHandleNonRecurringLine(ItemJnlLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ItemJnlLine DO BEGIN
         ItemJnlLine2.COPYFILTERS(ItemJnlLine);
         ItemJnlLine2.SETFILTER("Item No.",'<>%1','');
@@ -920,6 +932,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnPostLinesBeforePostWhseJnlLine@22(VAR ItemJournalLine@1000 : Record 83;CommitIsSuppressed@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandleNonRecurringLine@38(VAR ItemJournalLine@1000 : Record 83;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeHandleRecurringLine@44(VAR ItemJournalLine@1000 : Record 83;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -72,7 +72,7 @@
             IF FindOpenOutboundEntry(Item2) THEN
               IF NOT TestMode THEN
                 ERROR(Text018,"No.");
-            IF NOT Adjusted(Item2) THEN
+            IF NOT CheckAdjusted(Item2) THEN
               AddError(
                 STRSUBSTNO(Text007,"No."),DATABASE::Item,"No.",0);
           UNTIL NEXT = 0;
@@ -89,16 +89,23 @@
         UNTIL TempErrorBuf.NEXT = 0;
     END;
 
-    LOCAL PROCEDURE Adjusted@10(Item@1000 : Record 27) : Boolean;
+    LOCAL PROCEDURE CheckAdjusted@10(Item@1000 : Record 27) : Boolean;
     VAR
-      AvgCostAdjmt@1002 : Record 5804;
+      AvgCostAdjmtEntryPoint@1002 : Record 5804;
+      IsAdjusted@1001 : Boolean;
+      IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckAdjusted(Item,IsAdjusted,IsHandled);
+      IF IsHandled THEN
+        EXIT(IsAdjusted);
+
       IF Item."Costing Method" = Item."Costing Method"::Average THEN BEGIN
-        AvgCostAdjmt.SETCURRENTKEY("Item No.","Cost Is Adjusted");
-        AvgCostAdjmt.SETFILTER("Item No.",Item."No.");
-        AvgCostAdjmt.SETRANGE("Cost Is Adjusted",FALSE);
-        AvgCostAdjmt.SETRANGE("Valuation Date",0D,PostingDate);
-        EXIT(AvgCostAdjmt.ISEMPTY);
+        AvgCostAdjmtEntryPoint.SETCURRENTKEY("Item No.","Cost Is Adjusted");
+        AvgCostAdjmtEntryPoint.SETFILTER("Item No.",Item."No.");
+        AvgCostAdjmtEntryPoint.SETRANGE("Cost Is Adjusted",FALSE);
+        AvgCostAdjmtEntryPoint.SETRANGE("Valuation Date",0D,PostingDate);
+        EXIT(AvgCostAdjmtEntryPoint.ISEMPTY);
       END;
       EXIT(TRUE);
     END;
@@ -194,6 +201,11 @@
         TempErrorBuf.INSERT;
       END ELSE
         ERROR(Text);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckAdjusted@7(Item@1000 : Record 27;VAR IsAdjusted@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
     END;
 
     BEGIN

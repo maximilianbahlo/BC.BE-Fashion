@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -42,6 +42,7 @@
                        WorkflowStepInstanceArchive@1001 : Record 1530;
                      BEGIN
                        IsNotTemplate := NOT Template;
+
                        WorkflowStepInstance.SETRANGE("Workflow Code",Code);
                        InstancesExist := NOT WorkflowStepInstance.ISEMPTY;
 
@@ -54,6 +55,11 @@
                              CLEAR(Rec);
 
                            CurrPage.WorkflowResponses.PAGE.UpdateData;
+
+                           IF NOT TemplateValueSet THEN BEGIN
+                             TemplateValueSet := TRUE;
+                             SETRANGE(Template,Template);
+                           END;
                          END;
 
     ActionList=ACTIONS
@@ -269,6 +275,7 @@
       OpenNew@1003 : Boolean;
       OpenView@1004 : Boolean;
       HasWebhookClientLink@1006 : Boolean;
+      TemplateValueSet@1005 : Boolean;
 
     [External]
     PROCEDURE SetOpenNew@1(NewOpenNew@1000 : Boolean);

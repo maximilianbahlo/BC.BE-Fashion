@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -55,10 +55,14 @@
     { 6504;   ;Total Requested Quantity;Decimal   ;CaptionML=[DEU=Total angeforderte Menge;
                                                               ENU=Total Requested Quantity];
                                                    DecimalPlaces=0:5 }
-    { 6505;   ;Selected Quantity   ;Decimal       ;OnValidate=BEGIN
+    { 6505;   ;Selected Quantity   ;Decimal       ;OnValidate=VAR
+                                                                TypeHelper@1000 : Codeunit 10;
+                                                                AvailableToSelect@1001 : Decimal;
+                                                              BEGIN
                                                                 IF "Bin Active" AND ("Total Available Quantity" > "Bin Content") THEN BEGIN
-                                                                  IF "Selected Quantity" > "Bin Content" THEN
-                                                                    ERROR(Text001,"Bin Content");
+                                                                  AvailableToSelect := QtyAvailableToSelectFromBin;
+                                                                  IF "Selected Quantity" > AvailableToSelect THEN
+                                                                    ERROR(Text001,TypeHelper.Maximum(0,AvailableToSelect));
                                                                 END ELSE
                                                                   IF "Selected Quantity" > "Total Available Quantity" THEN
                                                                     ERROR(Text001,"Total Available Quantity");
@@ -149,6 +153,14 @@
     BEGIN
       SETRANGE("Serial No.",TrackingSpecification."Serial No.");
       SETRANGE("Lot No.",TrackingSpecification."Lot No.");
+    END;
+
+    PROCEDURE QtyAvailableToSelectFromBin@7() AvailQty : Decimal;
+    BEGIN
+      AvailQty := "Bin Content" - "Current Pending Quantity" - "Current Requested Quantity";
+      IF AvailQty < 0 THEN
+        AvailQty := 0;
+      EXIT(AvailQty);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -83,7 +83,7 @@
       ReserveProdOrderLine@1004 : Codeunit 99000837;
       JobPlanningLineReserve@1036 : Codeunit 1032;
       ItemTrackingMgt@1041 : Codeunit 6500;
-      InvtPost@1042 : Codeunit 5802;
+      InventoryPostingToGL@1042 : Codeunit 5802;
       CostCalcMgt@1068 : Codeunit 5836;
       ACYMgt@1005 : Codeunit 5837;
       UOMMgt@1100 : Codeunit 5402;
@@ -273,6 +273,8 @@
         VarianceRequired := FALSE;
         LastOperation := FALSE;
 
+        OnBeforePostLineByEntryType(ItemJnlLine,CalledFromAdjustment,CalledFromInvtPutawayPick);
+
         CASE TRUE OF
           IsAssemblyResourceConsumpLine:
             PostAssemblyResourceConsump;
@@ -296,7 +298,7 @@
           "Item Shpt. Entry No." := GlobalItemLedgEntry."Entry No.";
       END;
 
-      OnAfterPostItemJnlLine(ItemJnlLine,GlobalItemLedgEntry);
+      OnAfterPostItemJnlLine(ItemJnlLine,GlobalItemLedgEntry,ValueEntryNo,InventoryPostingToGL);
     END;
 
     LOCAL PROCEDURE PostSplitJnlLine@131(VAR ItemJnlLineToPost@1000 : Record 83;TrackingSpecExists@1001 : Boolean) : Boolean;
@@ -809,7 +811,7 @@
         IF "Remaining Qty. (Base)" < 0 THEN
           "Remaining Qty. (Base)" := 0;
         "Remaining Quantity" := "Remaining Qty. (Base)" / "Qty. per Unit of Measure";
-        OnBeforeProdOrderLineModify(ProdOrderLine);
+        OnBeforeProdOrderLineModify(ProdOrderLine,ItemJnlLine);
         MODIFY;
 
         IF ReTrack THEN BEGIN
@@ -973,14 +975,14 @@
 
         OnBeforeInsertCapValueEntry(ValueEntry,ItemJnlLine);
 
-        InvtPost.SetRunOnlyCheck(TRUE,NOT InvtSetup."Automatic Cost Posting",FALSE);
-        IF InvtPost.BufferInvtPosting(ValueEntry) THEN
-          InvtPost.PostInvtPostBufPerEntry(ValueEntry);
+        InventoryPostingToGL.SetRunOnlyCheck(TRUE,NOT InvtSetup."Automatic Cost Posting",FALSE);
+        IF InventoryPostingToGL.BufferInvtPosting(ValueEntry) THEN
+          InventoryPostingToGL.PostInvtPostBufPerEntry(ValueEntry);
 
         ValueEntry.INSERT(TRUE);
         OnAfterInsertCapValueEntry(ValueEntry,ItemJnlLine);
 
-        UpdateAdjmtProp(ValueEntry,CapLedgEntry."Posting Date");
+        UpdateAdjmtProperties(ValueEntry,CapLedgEntry."Posting Date");
 
         InsertItemReg(0,0,ValueEntry."Entry No.",0);
         InsertPostValueEntryToGL(ValueEntry);
@@ -1072,6 +1074,8 @@
           END;
 
         InsertValueEntry(GlobalValueEntry,GlobalItemLedgEntry,FALSE);
+
+        OnItemValuePostingOnAfterInsertValueEntry(GlobalValueEntry,GlobalItemLedgEntry,ValueEntryNo);
 
         IF ("Value Entry Type" <> "Value Entry Type"::"Direct Cost") OR
            ("Item Charge No." <> '')
@@ -1298,7 +1302,13 @@
       ItemCostMgt@1000 : Codeunit 5804;
       LastDirectCost@1001 : Decimal;
       TotalAmount@1003 : Decimal;
+      IsHandled@1004 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateUnitCost(ValueEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ValueEntry DO
         IF ("Valued Quantity" > 0) AND NOT ("Expected Cost" OR ItemJnlLine.Adjustment) THEN BEGIN
           Item.LOCKTABLE;
@@ -1560,7 +1570,8 @@
 
       IF (ItemLedgEntry."Remaining Quantity" = 0) OR
          (ItemLedgEntry."Drop Shipment" AND (ItemLedgEntry."Applies-to Entry" = 0)) OR
-         ((Item."Costing Method" = Item."Costing Method"::Specific) AND ItemLedgEntry.Positive)
+         ((Item."Costing Method" = Item."Costing Method"::Specific) AND ItemLedgEntry.Positive) OR
+         (ItemJnlLine."Direct Transfer" AND (ItemLedgEntry."Location Code" = '') AND ItemLedgEntry.Positive)
       THEN
         EXIT;
 
@@ -1723,6 +1734,8 @@
                    NOT ItemJnlLine.IsReclass(ItemJnlLine)
                 THEN
                   OldItemLedgEntry.FIELDERROR("Expiration Date",Text017);
+
+            OnApplyItemLedgEntryOnBeforeInsertApplEntry(ItemLedgEntry,ItemJnlLine);
 
             InsertApplEntry(
               ItemLedgEntry."Entry No.",OldItemLedgEntry."Entry No.",ItemLedgEntry."Entry No.",0,
@@ -2225,25 +2238,25 @@
       WITH ValueEntry DO BEGIN
         IF CalledFromAdjustment AND NOT PostToGL THEN
           EXIT;
-        InvtPost.SetRunOnlyCheck(TRUE,NOT PostToGL,FALSE);
-        IF InvtPost.BufferInvtPosting(ValueEntry) THEN
-          InvtPost.PostInvtPostBufPerEntry(ValueEntry);
+        InventoryPostingToGL.SetRunOnlyCheck(TRUE,NOT PostToGL,FALSE);
+        IF InventoryPostingToGL.BufferInvtPosting(ValueEntry) THEN
+          InventoryPostingToGL.PostInvtPostBufPerEntry(ValueEntry);
 
         IF "Expected Cost" THEN BEGIN
           IF ("Cost Amount (Expected)" = 0) AND ("Cost Amount (Expected) (ACY)" = 0) THEN
             SetValueEntry(ValueEntry,1,1,FALSE)
           ELSE
             SetValueEntry(ValueEntry,"Cost Amount (Expected)","Cost Amount (Expected) (ACY)",FALSE);
-          InvtPost.SetRunOnlyCheck(TRUE,TRUE,FALSE);
-          IF InvtPost.BufferInvtPosting(ValueEntry) THEN
-            InvtPost.PostInvtPostBufPerEntry(ValueEntry);
+          InventoryPostingToGL.SetRunOnlyCheck(TRUE,TRUE,FALSE);
+          IF InventoryPostingToGL.BufferInvtPosting(ValueEntry) THEN
+            InventoryPostingToGL.PostInvtPostBufPerEntry(ValueEntry);
           SetValueEntry(ValueEntry,0,0,TRUE);
         END ELSE
           IF ("Cost Amount (Actual)" = 0) AND ("Cost Amount (Actual) (ACY)" = 0) THEN BEGIN
             SetValueEntry(ValueEntry,1,1,FALSE);
-            InvtPost.SetRunOnlyCheck(TRUE,TRUE,FALSE);
-            IF InvtPost.BufferInvtPosting(ValueEntry) THEN
-              InvtPost.PostInvtPostBufPerEntry(ValueEntry);
+            InventoryPostingToGL.SetRunOnlyCheck(TRUE,TRUE,FALSE);
+            IF InventoryPostingToGL.BufferInvtPosting(ValueEntry) THEN
+              InventoryPostingToGL.PostInvtPostBufPerEntry(ValueEntry);
             SetValueEntry(ValueEntry,0,0,FALSE);
           END;
       END;
@@ -2758,7 +2771,7 @@
             ItemLedgEntry.Quantity = ItemLedgEntry."Invoiced Quantity");
         END;
 
-        OnBeforeInsertValueEntry(ValueEntry,ItemJnlLine,ItemLedgEntry,ValueEntryNo,InvtPost,CalledFromAdjustment);
+        OnBeforeInsertValueEntry(ValueEntry,ItemJnlLine,ItemLedgEntry,ValueEntryNo,InventoryPostingToGL,CalledFromAdjustment);
 
         IF ValueEntry.Inventoriable AND NOT Item."Inventory Value Zero" THEN
           PostInventoryToGL(ValueEntry);
@@ -2769,7 +2782,7 @@
 
         ItemApplnEntry.SetOutboundsNotUpdated(ItemLedgEntry);
 
-        UpdateAdjmtProp(ValueEntry,ItemLedgEntry."Posting Date");
+        UpdateAdjmtProperties(ValueEntry,ItemLedgEntry."Posting Date");
 
         InsertItemReg(0,0,ValueEntry."Entry No.",0);
         InsertPostValueEntryToGL(ValueEntry);
@@ -3266,7 +3279,14 @@
     END;
 
     LOCAL PROCEDURE RoundAmtValueEntry@5806(VAR ValueEntry@1000 : Record 5802);
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeRoundAmtValueEntry(ValueEntry,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH ValueEntry DO BEGIN
         "Sales Amount (Actual)" := ROUND("Sales Amount (Actual)");
         "Sales Amount (Expected)" := ROUND("Sales Amount (Expected)");
@@ -3896,6 +3916,8 @@
         END;
       END;
       GLSetupRead := TRUE;
+
+      OnAfterGetGLSetup(GLSetup);
     END;
 
     LOCAL PROCEDURE GetMfgSetup@35();
@@ -3985,7 +4007,7 @@
       END;
 
       NewItemLedgEntry.MODIFY;
-      UpdateAdjmtProp(NewValueEntry,NewItemLedgEntry."Posting Date");
+      UpdateAdjmtProperties(NewValueEntry,NewItemLedgEntry."Posting Date");
 
       IF NewItemLedgEntry.Positive THEN BEGIN
         UpdateOrigAppliedFromEntry(OldItemLedgEntry."Entry No.");
@@ -4029,7 +4051,7 @@
       UpdateItemApplnEntry(OldItemLedgEntry."Entry No.",NewItemLedgEntry."Posting Date");
 
       NewItemLedgEntry.MODIFY;
-      UpdateAdjmtProp(NewValueEntry,NewItemLedgEntry."Posting Date");
+      UpdateAdjmtProperties(NewValueEntry,NewItemLedgEntry."Posting Date");
 
       IF NewItemLedgEntry.Positive THEN
         UpdateOrigAppliedFromEntry(OldItemLedgEntry."Entry No.");
@@ -4132,7 +4154,7 @@
       NewValueEntry."Exp. Cost Posted to G/L (ACY)" := 0;
 
       OnBeforeInsertCorrValueEntry(
-        NewValueEntry,OldValueEntry,ItemJnlLine,Sign,CalledFromAdjustment,ItemLedgEntry,ValueEntryNo,InvtPost);
+        NewValueEntry,OldValueEntry,ItemJnlLine,Sign,CalledFromAdjustment,ItemLedgEntry,ValueEntryNo,InventoryPostingToGL);
 
       IF NewValueEntry.Inventoriable AND NOT Item."Inventory Value Zero" THEN
         PostInventoryToGL(NewValueEntry);
@@ -4143,7 +4165,7 @@
 
       ItemApplnEntry.SetOutboundsNotUpdated(ItemLedgEntry);
 
-      UpdateAdjmtProp(NewValueEntry,ItemLedgEntry."Posting Date");
+      UpdateAdjmtProperties(NewValueEntry,ItemLedgEntry."Posting Date");
 
       InsertItemReg(0,0,NewValueEntry."Entry No.",0);
       InsertPostValueEntryToGL(NewValueEntry);
@@ -4350,22 +4372,23 @@
       EXIT(ProdOrderRtngLine."Next Operation No." <> '');
     END;
 
-    LOCAL PROCEDURE UpdateAdjmtProp@58(ValueEntry@1000 : Record 5802;OriginalPostingDate@1003 : Date);
+    LOCAL PROCEDURE UpdateAdjmtProperties@58(ValueEntry@1000 : Record 5802;OriginalPostingDate@1003 : Date);
     BEGIN
       WITH ValueEntry DO
-        SetAdjmtProp("Item No.","Item Ledger Entry Type",Adjustment,
+        SetAdjmtProperties(
+          "Item No.","Item Ledger Entry Type",Adjustment,
           "Order Type","Order No.","Order Line No.",OriginalPostingDate,"Valuation Date");
 
       OnAfterUpdateAdjmtProp(ValueEntry,OriginalPostingDate);
     END;
 
-    LOCAL PROCEDURE SetAdjmtProp@64(ItemNo@1001 : Code[20];ItemLedgEntryType@1005 : Option;Adjustment@1000 : Boolean;OrderType@1007 : Option;OrderNo@1004 : Code[20];OrderLineNo@1006 : Integer;OriginalPostingDate@1002 : Date;ValuationDate@1003 : Date);
+    LOCAL PROCEDURE SetAdjmtProperties@64(ItemNo@1001 : Code[20];ItemLedgEntryType@1005 : Option;Adjustment@1000 : Boolean;OrderType@1007 : Option;OrderNo@1004 : Code[20];OrderLineNo@1006 : Integer;OriginalPostingDate@1002 : Date;ValuationDate@1003 : Date);
     BEGIN
-      SetItemAdjmtProp(ItemNo,ItemLedgEntryType,Adjustment,OriginalPostingDate,ValuationDate);
-      SetOrderAdjmtProp(ItemLedgEntryType,OrderType,OrderNo,OrderLineNo,OriginalPostingDate,ValuationDate);
+      SetItemAdjmtProperties(ItemNo,ItemLedgEntryType,Adjustment,OriginalPostingDate,ValuationDate);
+      SetOrderAdjmtProperties(ItemLedgEntryType,OrderType,OrderNo,OrderLineNo,OriginalPostingDate,ValuationDate);
     END;
 
-    LOCAL PROCEDURE SetItemAdjmtProp@39(ItemNo@1001 : Code[20];ItemLedgEntryType@1005 : Option;Adjustment@1000 : Boolean;OriginalPostingDate@1002 : Date;ValuationDate@1003 : Date);
+    LOCAL PROCEDURE SetItemAdjmtProperties@39(ItemNo@1001 : Code[20];ItemLedgEntryType@1005 : Option;Adjustment@1000 : Boolean;OriginalPostingDate@1002 : Date;ValuationDate@1003 : Date);
     VAR
       Item@1010 : Record 27;
       ValueEntry@1011 : Record 5802;
@@ -4398,14 +4421,20 @@
         END;
     END;
 
-    LOCAL PROCEDURE SetOrderAdjmtProp@86(ItemLedgEntryType@1001 : Option;OrderType@1002 : Option;OrderNo@1003 : Code[20];OrderLineNo@1004 : Integer;OriginalPostingDate@1005 : Date;ValuationDate@1006 : Date);
+    LOCAL PROCEDURE SetOrderAdjmtProperties@86(ItemLedgEntryType@1001 : Option;OrderType@1002 : Option;OrderNo@1003 : Code[20];OrderLineNo@1004 : Integer;OriginalPostingDate@1005 : Date;ValuationDate@1006 : Date);
     VAR
       ValueEntry@1007 : Record 5802;
       InvtAdjmtEntryOrder@1008 : Record 5896;
       ProdOrderLine@1009 : Record 5406;
       AssemblyHeader@1010 : Record 900;
       ModifyOrderAdjmt@1011 : Boolean;
+      IsHandled@1000 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeSetOrderAdjmtProperties(ItemLedgEntryType,OrderType,OrderNo,OrderLineNo,OriginalPostingDate,ValuationDate,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IF NOT (OrderType IN [ValueEntry."Order Type"::Production,
                             ValueEntry."Order Type"::Assembly])
       THEN
@@ -4417,7 +4446,24 @@
         EXIT;
 
       WITH InvtAdjmtEntryOrder DO
-        IF GET(OrderType,OrderNo,OrderLineNo) THEN BEGIN
+        IF NOT GET(OrderType,OrderNo,OrderLineNo) THEN
+          CASE OrderType OF
+            "Order Type"::Production:
+              BEGIN
+                ProdOrderLine.GET(ProdOrderLine.Status::Released,OrderNo,OrderLineNo);
+                SetProdOrderLine(ProdOrderLine);
+                SetOrderAdjmtProperties(ItemLedgEntryType,OrderType,OrderNo,OrderLineNo,OriginalPostingDate,ValuationDate);
+              END;
+            "Order Type"::Assembly:
+              BEGIN
+                IF OrderLineNo = 0 THEN BEGIN
+                  AssemblyHeader.GET(AssemblyHeader."Document Type"::Order,OrderNo);
+                  SetAsmOrder(AssemblyHeader);
+                END;
+                SetOrderAdjmtProperties(ItemLedgEntryType,OrderType,OrderNo,0,OriginalPostingDate,ValuationDate);
+              END;
+          END
+        ELSE
           IF "Allow Online Adjustment" OR "Cost is Adjusted" THEN BEGIN
             LOCKTABLE;
             IF "Cost is Adjusted" THEN BEGIN
@@ -4430,23 +4476,6 @@
             END;
             IF ModifyOrderAdjmt THEN
               MODIFY;
-          END;
-        END ELSE
-          CASE OrderType OF
-            "Order Type"::Production:
-              BEGIN
-                ProdOrderLine.GET(ProdOrderLine.Status::Released,OrderNo,OrderLineNo);
-                SetProdOrderLine(ProdOrderLine);
-                SetOrderAdjmtProp(ItemLedgEntryType,OrderType,OrderNo,OrderLineNo,OriginalPostingDate,ValuationDate);
-              END;
-            "Order Type"::Assembly:
-              BEGIN
-                IF OrderLineNo = 0 THEN BEGIN
-                  AssemblyHeader.GET(AssemblyHeader."Document Type"::Order,OrderNo);
-                  SetAsmOrder(AssemblyHeader);
-                END;
-                SetOrderAdjmtProp(ItemLedgEntryType,OrderType,OrderNo,0,OriginalPostingDate,ValuationDate);
-              END;
           END;
     END;
 
@@ -4763,11 +4792,11 @@
       ValueEntry@1004 : Record 5802;
       AvgCostAdjmtEntryPoint@1005 : Record 5804;
     BEGIN
-      ItemLedgerEntry."Applied Entry to Adjust" := TRUE;
-      WITH ItemLedgerEntry DO
-        SetAdjmtProp("Item No.","Entry Type",IsAdjustment,
-          "Order Type","Order No.","Order Line No.",
-          "Posting Date","Posting Date");
+      WITH ItemLedgerEntry DO BEGIN
+        "Applied Entry to Adjust" := TRUE;
+        SetAdjmtProperties(
+          "Item No.","Entry Type",IsAdjustment,"Order Type","Order No.","Order Line No.","Posting Date","Posting Date");
+      END;
 
       OnTouchItemEntryCostOnAfterAfterSetAdjmtProp(ItemLedgerEntry,IsAdjustment);
 
@@ -4931,12 +4960,16 @@
       TempValueEntry@1002 : TEMPORARY Record 5802;
       ProductionOrder@1003 : Record 5405;
       ValuationDate@1004 : Date;
+      IsHandled@1005 : Boolean;
     BEGIN
       IF NOT (ItemLedgerEntry."Entry Type" IN [ItemLedgerEntry."Entry Type"::Consumption,ItemLedgerEntry."Entry Type"::Output]) THEN
         EXIT;
 
-      IF NOT ProductionOrder.GET(ProductionOrder.Status::Released,ItemLedgerEntry."Order No.") THEN
-        EXIT;
+      IsHandled := FALSE;
+      OnCorrectOutputValuationDateOnBeforeCheckProdOrder(ItemLedgerEntry,IsHandled);
+      IF NOT IsHandled THEN
+        IF NOT ProductionOrder.GET(ProductionOrder.Status::Released,ItemLedgerEntry."Order No.") THEN
+          EXIT;
 
       ValuationDate := MaxConsumptionValuationDate(ItemLedgerEntry);
 
@@ -5082,7 +5115,7 @@
         IF ItemJnlLine2."Phys. Inventory" THEN
           "Qty. (Phys. Inventory)" := "Qty. (Calculated)" + SignFactor * "Quantity (Base)";
 
-        OnAfterSetupTempSplitItemJnlLineSetQty(TempSplitItemJnlLine,ItemJnlLine2,SignFactor);
+        OnAfterSetupTempSplitItemJnlLineSetQty(TempSplitItemJnlLine,ItemJnlLine2,SignFactor,TempTrackingSpecification);
 
         FloatingFactor := Quantity / NonDistrQuantity;
         IF FloatingFactor < 1 THEN BEGIN
@@ -5373,7 +5406,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterPostItemJnlLine@114(VAR ItemJournalLine@1000 : Record 83;ItemLedgerEntry@1001 : Record 32);
+    LOCAL PROCEDURE OnAfterPostItemJnlLine@114(VAR ItemJournalLine@1000 : Record 83;ItemLedgerEntry@1001 : Record 32;VAR ValueEntryNo@1002 : Integer;VAR InventoryPostingToGL@1003 : Codeunit 5802);
     BEGIN
     END;
 
@@ -5428,7 +5461,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnAfterSetupTempSplitItemJnlLineSetQty@161(VAR TempSplitItemJnlLine@1000 : TEMPORARY Record 83;ItemJournalLine@1001 : Record 83;SignFactor@1002 : Integer);
+    LOCAL PROCEDURE OnAfterSetupTempSplitItemJnlLineSetQty@161(VAR TempSplitItemJnlLine@1000 : TEMPORARY Record 83;ItemJournalLine@1001 : Record 83;SignFactor@1002 : Integer;VAR TempTrackingSpecification@1003 : TEMPORARY Record 336);
     BEGIN
     END;
 
@@ -5478,12 +5511,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforePostLineByEntryType@222(VAR ItemJournalLine@1000 : Record 83;CalledFromAdjustment@1001 : Boolean;CalledFromInvtPutawayPick@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeProdOrderCompModify@308(VAR ProdOrderComponent@1000 : Record 5407;ItemJournalLine@1001 : Record 83);
     BEGIN
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeProdOrderLineModify@210(VAR ProdOrderLine@1000 : Record 5406);
+    LOCAL PROCEDURE OnBeforeProdOrderLineModify@210(VAR ProdOrderLine@1000 : Record 5406;ItemJournalLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRoundAmtValueEntry@226(VAR ValueEntry@1000 : Record 5802;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -5508,6 +5551,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeSetOrderAdjmtProperties@227(ItemLedgEntryType@1005 : Option;OrderType@1004 : Option;OrderNo@1003 : Code[20];OrderLineNo@1002 : Integer;OriginalPostingDate@1001 : Date;ValuationDate@1000 : Date;VAR IsHandled@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeSetupSplitJnlLine@159(VAR ItemJnlLine2@1000 : Record 83;TrackingSpecExists@1001 : Boolean;VAR TempTrackingSpecification@1002 : TEMPORARY Record 336);
     BEGIN
     END;
@@ -5519,6 +5567,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateProdOrderLine@220(VAR ProdOrderLine@1000 : Record 5406;VAR ItemJournalLine@1001 : Record 83;ReTrack@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateUnitCost@228(ValueEntry@1000 : Record 5802;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -5539,6 +5592,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterApplyItemLedgEntryOnBeforeCalcAppliedQty@306(OldItemLedgerEntry@1000 : Record 32;ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetGLSetup@221(VAR GeneralLedgerSetup@1000 : Record 98);
     BEGIN
     END;
 
@@ -5578,6 +5636,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnApplyItemLedgEntryOnBeforeInsertApplEntry@224(VAR ItemLedgerEntry@1000 : Record 32;ItemJournalLine@1001 : Record 83);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnApplyItemLedgEntryOnBeforeOldItemLedgEntryModify@193(ItemLedgerEntry@1000 : Record 32;VAR OldItemLedgerEntry@1001 : Record 32;ItemJournalLine@1002 : Record 83);
     BEGIN
     END;
@@ -5589,6 +5652,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnCalcILEExpectedAmountOnBeforeCalcCostAmounts@217(VAR OldValueEntry2@1000 : Record 5802;VAR OldValueEntry@1001 : Record 5802;ItemLedgEntryNo@1002 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCorrectOutputValuationDateOnBeforeCheckProdOrder@219(ItemLedgerEntry@1000 : Record 32;VAR IsHandled@1001 : Boolean);
     BEGIN
     END;
 
@@ -5618,7 +5686,12 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnItemQtyPostingOnBeforeApplyItemLedgEntry@194(VAR ItemJournalLine@1000 : Record 83;ItemLedgerEntry@1001 : Record 32);
+    LOCAL PROCEDURE OnItemQtyPostingOnBeforeApplyItemLedgEntry@194(VAR ItemJournalLine@1000 : Record 83;VAR ItemLedgerEntry@1001 : Record 32);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnItemValuePostingOnAfterInsertValueEntry@225(VAR ValueEntry@1000 : Record 5802;VAR ItemLedgerEntry@1001 : Record 32;VAR ValueEntryNo@1002 : Integer);
     BEGIN
     END;
 

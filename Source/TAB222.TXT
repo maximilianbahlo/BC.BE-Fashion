@@ -4,7 +4,7 @@
   {
     Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05,FN14.02,KS,EDI;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -144,64 +144,6 @@
     { 5900;   ;Service Zone Code   ;Code10        ;TableRelation="Service Zone";
                                                    CaptionML=[DEU=Servicegebietscode;
                                                               ENU=Service Zone Code] }
-    { 5079200;;Distribution Center ;Boolean       ;OnValidate=VAR
-                                                                SourceCustomer_LT@5079200 : Record 18;
-                                                                DestinationCustomer_LT@5079201 : Record 18;
-                                                                CustomerStructureMgt_LC@5079202 : Codeunit 5407529;
-                                                              BEGIN
-                                                                // Fashion BEDAV SF 14.03.16 Struktur ..
-                                                                TESTFIELD("Source Ship-to-Addr. Cust. No.",'');
-                                                                TESTFIELD("Source Ship-to Code",'');
-                                                                MODIFY;
-
-                                                                IF "Distribution Center" THEN BEGIN
-                                                                  //2. Ebene
-                                                                  DestinationCustomer_LT.RESET;
-                                                                  DestinationCustomer_LT.SETRANGE("Head Establishment","Customer No.");
-                                                                  IF DestinationCustomer_LT.FINDSET THEN BEGIN
-                                                                    REPEAT
-                                                                      IF DestinationCustomer_LT."No." <> "Customer No." THEN BEGIN
-                                                                        CustomerStructureMgt_LC.SetDCAddress(DestinationCustomer_LT);
-                                                                      END;
-                                                                    UNTIL DestinationCustomer_LT.NEXT = 0;
-                                                                  END;
-
-                                                                  //3. Ebene
-                                                                  DestinationCustomer_LT.RESET;
-                                                                  DestinationCustomer_LT.SETRANGE("Organization Unit No.","Customer No.");
-                                                                  IF DestinationCustomer_LT.FINDSET THEN BEGIN
-                                                                    REPEAT
-                                                                      IF DestinationCustomer_LT."No." <> "Customer No." THEN BEGIN
-                                                                        CustomerStructureMgt_LC.SetDCAddress(DestinationCustomer_LT);
-                                                                      END;
-                                                                    UNTIL DestinationCustomer_LT.NEXT = 0;
-                                                                  END;
-                                                                END ELSE BEGIN
-                                                                  CustomerStructureMgt_LC.DeleteDCAdress(Rec);
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Zentrallager;
-                                                              ENU=Distribution Center];
-                                                   Description=FN KS BEDAV SF 14.03.16 }
-    { 5079201;;Source Ship-to-Addr. Cust. No.;Code20;
-                                                   TableRelation="Ship-to Address"."Customer No.";
-                                                   CaptionML=[DEU=Herkunft Lief.-an-Adr.Debitorennr.;
-                                                              ENU=Source Ship-to-Addr. Cust. No.];
-                                                   Description=FN KS BEDAV SF 14.03.16 }
-    { 5079202;;Source Ship-to Code ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Customer No.));
-                                                   CaptionML=[DEU=Herkunft Lief.-an Code;
-                                                              ENU=Source Ship-to Code];
-                                                   Description=FN KS BEDAV SF 14.03.16 }
-    { 5079441;;No. of GLN          ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("GLN Participants" WHERE (Source Type=CONST(Ship-to Address),
-                                                                                               Source No.=FIELD(Customer No.),
-                                                                                               Source No. 2=FIELD(Code)));
-                                                   CaptionML=[DEU=Anzahl GLN-Nummern;
-                                                              ENU=No. of GLN];
-                                                   Description=FN;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -249,15 +191,6 @@
     END;
 
     BEGIN
-    {
-      Fashion KS
-
-      BEDAV SF 16.02.16 Vorm löschen prüfen, ob in Verwendung
-      BEDAV SF 14.03.16 new field 5079200 .. 5079202 Struktur
-      BEDAV BL 25.05.2016 FlowField "No. of GLN" angepasst
-      BEDAV BL 27.05.2016 "EDI alternative Consignee" gelöscht
-      beterna KWE 22.08.2019 - OnDelete(), OnRename(), OnModify(), OnInsert() in COD5407644 ausgelagert
-    }
     END.
   }
 }

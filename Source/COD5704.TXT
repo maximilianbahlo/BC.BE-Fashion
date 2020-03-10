@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -656,6 +656,7 @@
       NewTransferLine.ResetPostedQty;
       NewTransferLine."Outstanding Quantity" := NewTransferLine.Quantity;
       NewTransferLine."Outstanding Qty. (Base)" := NewTransferLine."Quantity (Base)";
+      OnBeforeNewTransferLineInsert(NewTransferLine,TransferLine);
       NewTransferLine.INSERT;
     END;
 
@@ -761,6 +762,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCheckItemInInventory@40(TransferLine@1000 : Record 5741;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewTransferLineInsert@45(VAR NewTransferLine@1000 : Record 5741;TransferLine@1001 : Record 5741);
     BEGIN
     END;
 

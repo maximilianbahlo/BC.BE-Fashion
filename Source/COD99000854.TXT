@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -1158,7 +1158,8 @@
               END;
             END;
             IF NOT SupplyExists OR (SupplyInvtProfile."Due Date" > DemandInvtProfile."Due Date") THEN BEGIN
-              InitSupply(SupplyInvtProfile,DemandInvtProfile."Untracked Quantity",DemandInvtProfile."Due Date");
+              InitSupply(
+                SupplyInvtProfile,DemandInvtProfile."Untracked Quantity",DemandInvtProfile."Due Date",DemandInvtProfile."Due Time");
               TransferAttributes(SupplyInvtProfile,DemandInvtProfile);
               SupplyInvtProfile."Fixed Date" := SupplyInvtProfile."Due Date";
               SupplyInvtProfile.INSERT;
@@ -1351,7 +1352,7 @@
 
             IF LastAvailableInventory < 0 THEN BEGIN // Emergency order
               // Insert Supply
-              InitSupply(SupplyInvtProfile,-LastAvailableInventory,PlanningStartDate - 1);
+              InitSupply(SupplyInvtProfile,-LastAvailableInventory,PlanningStartDate - 1,0T);
               SupplyInvtProfile."Planning Flexibility" := SupplyInvtProfile."Planning Flexibility"::None;
               SupplyInvtProfile.INSERT;
               MaintainPlanningLine(SupplyInvtProfile,DemandInvtProfile,PlanningLineStage::Exploded,ScheduleDirection::Backward);
@@ -1389,7 +1390,7 @@
                 SumUpProjectedSupply(SupplyInvtProfile,PlanningStartDate,PlanningStartDate + BucketSizeInDays - 1);
 
               IF LastProjectedInventory + SupplyWithinLeadtime <= TempSKU."Reorder Point" THEN BEGIN
-                InitSupply(SupplyInvtProfile,0,0D);
+                InitSupply(SupplyInvtProfile,0,0D,0T);
                 CreateSupplyForward(
                   SupplyInvtProfile,DemandInvtProfile,PlanningStartDate,LastProjectedInventory,NewSupplyHasTakenOver,
                   DemandInvtProfile."Due Date");
@@ -1995,7 +1996,7 @@
     VAR
       ReorderQty@1005 : Decimal;
     BEGIN
-      InitSupply(SupplyInvtProfile,0,DemandInvtProfile."Due Date");
+      InitSupply(SupplyInvtProfile,0,DemandInvtProfile."Due Date",DemandInvtProfile."Due Time");
       ReorderQty := DemandInvtProfile."Untracked Quantity";
       IF (NOT IsExceptionOrder) OR RespectPlanningParm THEN BEGIN
         IF NOT RespectPlanningParm THEN
@@ -2617,23 +2618,27 @@
           END;
         TempSKU."Reordering Policy"::"Fixed Reorder Qty.":
           BEGIN
-            IF PlanningResilicency AND (TempSKU."Reorder Quantity" = 0) THEN
-              IF SKU.GET(TempSKU."Location Code",TempSKU."Item No.",TempSKU."Variant Code") THEN
-                ReqLine.SetResiliencyError(
-                  STRSUBSTNO(
-                    Text004,SKU.FIELDCAPTION("Reorder Quantity"),0,SKU.TABLECAPTION,
-                    SKU."Location Code",SKU."Item No.",SKU."Variant Code",
-                    SKU.FIELDCAPTION("Reordering Policy"),SKU."Reordering Policy"),
-                  DATABASE::"Stockkeeping Unit",SKU.GETPOSITION)
-              ELSE
-                IF Item.GET(TempSKU."Item No.") THEN
+            IF TempSKU."Reorder Quantity" = 0 THEN
+              IF SKU.GET(TempSKU."Location Code",TempSKU."Item No.",TempSKU."Variant Code") THEN BEGIN
+                IF PlanningResilicency THEN
                   ReqLine.SetResiliencyError(
                     STRSUBSTNO(
-                      Text005,Item.FIELDCAPTION("Reorder Quantity"),0,Item.TABLECAPTION,
-                      Item."No.",Item.FIELDCAPTION("Reordering Policy"),Item."Reordering Policy"),
-                    DATABASE::Item,Item.GETPOSITION);
+                      Text004,SKU.FIELDCAPTION("Reorder Quantity"),0,SKU.TABLECAPTION,
+                      SKU."Location Code",SKU."Item No.",SKU."Variant Code",
+                      SKU.FIELDCAPTION("Reordering Policy"),SKU."Reordering Policy"),
+                    DATABASE::"Stockkeeping Unit",SKU.GETPOSITION);
+                TempSKU.TESTFIELD("Reorder Quantity");
+              END ELSE
+                IF Item.GET(TempSKU."Item No.") THEN BEGIN
+                  IF PlanningResilicency THEN
+                    ReqLine.SetResiliencyError(
+                      STRSUBSTNO(
+                        Text005,Item.FIELDCAPTION("Reorder Quantity"),0,Item.TABLECAPTION,
+                        Item."No.",Item.FIELDCAPTION("Reordering Policy"),Item."Reordering Policy"),
+                      DATABASE::Item,Item.GETPOSITION);
+                  Item.TESTFIELD("Reorder Quantity");
+                END;
 
-            TempSKU.TESTFIELD("Reorder Quantity"); // Assertion
             QtyToOrder := TempSKU."Reorder Quantity";
             PlanningTransparency.LogSurplus(
               SupplyLineNo,0,DATABASE::Item,TempSKU."Item No.",
@@ -2697,11 +2702,14 @@
         END;
         ReqLine."Original Due Date" := "Original Due Date";
         ReqLine."Due Date" := "Due Date";
-        IF "Planning Level Code" = 0 THEN
+        IF "Planning Level Code" = 0 THEN BEGIN
           ReqLine."Ending Date" :=
             LeadTimeMgt.PlannedEndingDate(
-              "Item No.","Location Code","Variant Code","Due Date",'',ReqLine."Ref. Order Type")
-        ELSE BEGIN
+              "Item No.","Location Code","Variant Code","Due Date",'',ReqLine."Ref. Order Type");
+          IF CALCDATE(TempSKU."Safety Lead Time",ReqLine."Ending Date") = ReqLine."Ending Date" THEN
+            IF CALCDATE(ManufacturingSetup."Default Safety Lead Time",ReqLine."Ending Date") = ReqLine."Ending Date" THEN
+              ReqLine."Ending Time" := "Due Time";
+        END ELSE BEGIN
           ReqLine."Ending Date" := "Due Date";
           ReqLine."Ending Time" := "Due Time";
         END;
@@ -3358,7 +3366,7 @@
       CurrSupplyExists := SupplyInvtProfile.FIND('=');
 
       // Initiate new supplyprofile
-      InitSupply(TempSupplyInvtProfile,0,AtDate);
+      InitSupply(TempSupplyInvtProfile,0,AtDate,0T);
 
       // Make sure VAR boolean is reset:
       NewSupplyHasTakenOver := FALSE;
@@ -3407,7 +3415,7 @@
       WHILE QtyToOrder > 0 DO BEGIN
         // In case of max order the new supply could be split in several new supplies:
         IF HasLooped THEN BEGIN
-          InitSupply(TempSupplyInvtProfile,0,AtDate);
+          InitSupply(TempSupplyInvtProfile,0,AtDate,0T);
           CASE TempSKU."Reordering Policy" OF
             TempSKU."Reordering Policy"::"Maximum Qty.":
               SurplusType := SurplusType::MaxInventory;
@@ -3532,7 +3540,7 @@
       SupplyInvtProfile.MODIFY;
     END;
 
-    LOCAL PROCEDURE InitSupply@72(VAR SupplyInvtProfile@1001 : Record 99000853;OrderQty@1002 : Decimal;DueDate@1000 : Date);
+    LOCAL PROCEDURE InitSupply@72(VAR SupplyInvtProfile@1001 : Record 99000853;OrderQty@1002 : Decimal;DueDate@1000 : Date;DueTime@1005 : Time);
     VAR
       Item@1003 : Record 27;
       ItemUnitOfMeasure@1004 : Record 5404;
@@ -3545,6 +3553,7 @@
       SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::New;
       UpdateQty(SupplyInvtProfile,OrderQty);
       SupplyInvtProfile."Due Date" := DueDate;
+      SupplyInvtProfile."Due Time" := DueTime;
       SupplyInvtProfile.IsSupply := TRUE;
       Item.GET(TempSKU."Item No.");
       SupplyInvtProfile."Unit of Measure Code" := Item."Base Unit of Measure";
@@ -4270,7 +4279,7 @@
       ReorderQty := OrderQty;
 
       REPEAT
-        InitSupply(SupplyInventoryProfile,ReorderQty,PlanningStartDate);
+        InitSupply(SupplyInventoryProfile,ReorderQty,PlanningStartDate,0T);
         IF RespectPlanningParm THEN BEGIN
           IF IsReorderPointPlanning THEN
             ReorderQty := CalcOrderQty(ReorderQty,ProjectedInventory,SupplyInventoryProfile."Line No.");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -500,6 +500,7 @@
     LOCAL PROCEDURE TestGenPostingSetup@20(SalesInvoiceLine@1000 : Record 113);
     VAR
       GenPostingSetup@1001 : Record 252;
+      Item@1002 : Record 27;
     BEGIN
       SalesReceivablesSetup.GetRecordOnce;
 
@@ -514,8 +515,9 @@
           TestGLAccount("Sales Line Disc. Account",SalesInvoiceLine);
         END;
         IF SalesInvoiceLine.Type = SalesInvoiceLine.Type::Item THEN BEGIN
-          TESTFIELD("COGS Account");
-          TestGLAccount("COGS Account",SalesInvoiceLine);
+          Item.GET(SalesInvoiceLine."No.");
+          IF Item.IsInventoriableType THEN
+            TestGLAccount(GetCOGSAccount,SalesInvoiceLine);
         END;
       END;
     END;

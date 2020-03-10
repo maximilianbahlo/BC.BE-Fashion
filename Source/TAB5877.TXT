@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.08.19;
-    Time=12:19:00;
-    Version List=NAVW114.00,FN10.00,BEM;
+    Date=24.03.19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -113,84 +113,11 @@
 
                                                    CaptionML=[DEU=Lagerplatzcode;
                                                               ENU=Bin Code] }
-    { 5079200;;Person Responsible Name;Text30     ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Employee."Last Name" WHERE (No.=FIELD(Person Responsible)));
-                                                   CaptionML=[DEU=Verantwortlich Name;
-                                                              ENU=Person Responsible Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079201;;Total Qty. Recorded ;Decimal       ;FieldClass=FlowField;
-                                                   CalcFormula=Sum("Phys. Invt. Record Line".Quantity WHERE (Order No.=FIELD(Order No.),
-                                                                                                             Recording No.=FIELD(Recording No.)));
-                                                   CaptionML=[DEU=Gesamtmenge erfasst;
-                                                              ENU=Total Qty. Recorded];
-                                                   DecimalPlaces=0:5;
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079202;;Import From File    ;Boolean       ;CaptionML=[DEU=Aus Dateieinlesung;
-                                                              ENU=Import From File];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079203;;Shelf/Bin No.       ;Code10        ;CaptionML=[DEU=Regalnr.;
-                                                              ENU=Shelf/Bin No.];
-                                                   Description=FN }
-    { 5079204;;File Name           ;Text50        ;CaptionML=[DEU=Dateiname;
-                                                              ENU=File Name];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079205;;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
-                                                              ENU=Has Error];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5079206;;Error Text          ;Text250       ;CaptionML=DEU=Fehlertext;
-                                                   Description=FN }
-    { 5079207;;Inventory Zone      ;Code10        ;CaptionML=[DEU=Fach;
-                                                              ENU=Inventory Zone];
-                                                   Description=FN }
-    { 5079208;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN }
-    { 5079209;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN }
-    { 5079210;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN }
-    { 5079211;;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
-                                                              ENU=Source Line No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5079212;;Source Subline No.  ;Integer       ;CaptionML=[DEU=Herkunftsunterzeilennr.;
-                                                              ENU=Source Subline No.];
-                                                   BlankZero=Yes;
-                                                   Description=FN }
-    { 5407890;;IsCancelRecording   ;Boolean       ;CaptionML=[DEU=Ist Stornobeleg;
-                                                              ENU=Is CancelRecording];
-                                                   Description=BEM RB 28.01.2016 }
-    { 5407891;;Cancelled by Recording No.;Integer ;CaptionML=[DEU=Storniert durch Erfassung Nr.;
-                                                              ENU=Cancelled by Recording No.];
-                                                   Description=BEM RB 28.01.2016 }
-    { 5407892;;User Recorded       ;Code50        ;CaptionML=[DEU=Erfasser;
-                                                              ENU=Recorded By];
-                                                   Description=BEM RB 28.01.2016 }
-    { 5407893;;Total Qty. MDE      ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Phys. Invt. Record Line" WHERE (Order No.=FIELD(Order No.),
-                                                                                                      Recording No.=FIELD(Recording No.)));
-                                                   CaptionML=[DEU=Anzahl Zeilen;
-                                                              ENU=No. of Lines];
-                                                   Description=BEM RB 28.01.2016 }
-    { 5407894;;MDE Recording Completed;Boolean    ;CaptionML=[DEU=MDE Erfassung beendet;
-                                                              ENU=MDE Recording completed];
-                                                   Description=BEM RB 28.01.2016 }
   }
   KEYS
   {
     {    ;Order No.,Recording No.                 ;Clustered=Yes }
     {    ;Status                                   }
-    {    ;Source No.,Location Code,Source Type     }
   }
   FIELDGROUPS
   {
@@ -208,27 +135,6 @@
       Location@1006 : Record 14;
 
     BEGIN
-    {
-      BE.Mobile
-
-      Fashion
-
-      BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
-      BEDAV RB 26.01.15 Neue Felder eingefügt für BE.Mobile Standard Inventur
-      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
-      beterna DAN 28.09.17 Anpassung für Identnummern
-      beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
-                                            - FN-Code in COD5079433 ausgelagert
-      beterna CLI 15.05.19 keine Änderungen
-      beterna CLI 22.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (TAB5005352) ⁿbernommen
-      beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-      beterna CLI 01.08.19 Code-Isolierung: - FN-Funktionen in COD5138722 "Phys. Invt. Record Header Func" ausgelagert, Funktionsaufrufe angepasst:
-                                                    - FindFirstAllowedRec_FN
-                                                    - FindNextAllowedRec_FN
-                                                    - ErrorIfUserIsNotWhseEmployee_FN
-                                                    - GetLastScannInformation_FN
-                                            - Funktion OnBeforeErrorIfUserIsNotWhseEmployee_FN aufgrund Nichtverwendung gelöscht
-    }
     END.
   }
 }

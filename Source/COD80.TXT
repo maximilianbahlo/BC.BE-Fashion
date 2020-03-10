@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -764,6 +764,8 @@
                 0,0,0,'',DummyTrackingSpecification,FALSE);
         END;
       END;
+
+      OnAfterPostItemLine(SalesHeader,SalesLine,QtyToInvoice,QtyToInvoiceBase);
     END;
 
     LOCAL PROCEDURE PostItemChargeLine@172(SalesHeader@1001 : Record 36;SalesLine@1002 : Record 37);
@@ -908,6 +910,8 @@
           ELSE
             Amount := ROUND(Amount);
         END;
+
+        OnPostItemJnlLineOnAfterPrepareItemJnlLine(ItemJnlLine,SalesLine,SalesHeader);
 
         IF NOT JobContractLine THEN BEGIN
           PostItemJnlLineBeforePost(ItemJnlLine,SalesLine,TempWhseJnlLine,PostWhseJnlLine,QtyToBeShippedBase);
@@ -1992,6 +1996,7 @@
       TotalVATBaseACY@1014 : Decimal;
       DeferralAccount@1009 : Code[20];
       SalesAccount@1010 : Code[20];
+      IsHandled@1016 : Boolean;
     BEGIN
       GenPostingSetup.GET(SalesLine."Gen. Bus. Posting Group",SalesLine."Gen. Prod. Posting Group");
 
@@ -2017,24 +2022,34 @@
       IF SalesSetup."Discount Posting" IN
          [SalesSetup."Discount Posting"::"Invoice Discounts",SalesSetup."Discount Posting"::"All Discounts"]
       THEN BEGIN
-        CalcInvoiceDiscountPosting(SalesHeader,SalesLine,SalesLineACY,InvoicePostBuffer);
-        IF (InvoicePostBuffer.Amount <> 0) OR (InvoicePostBuffer."Amount (ACY)" <> 0) THEN BEGIN
-          InvoicePostBuffer.SetAccount(
-            GenPostingSetup.GetSalesInvDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
-          InvoicePostBuffer.UpdateVATBase(TotalVATBase,TotalVATBaseACY);
-          UpdateInvoicePostBuffer(TempInvoicePostBuffer,InvoicePostBuffer,TRUE);
+        IsHandled := FALSE;
+        OnBeforeCalcInvoiceDiscountPosting(
+          TempInvoicePostBuffer,InvoicePostBuffer,SalesHeader,SalesLine,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY,IsHandled);
+        IF NOT IsHandled THEN BEGIN
+          CalcInvoiceDiscountPosting(SalesHeader,SalesLine,SalesLineACY,InvoicePostBuffer);
+          IF (InvoicePostBuffer.Amount <> 0) OR (InvoicePostBuffer."Amount (ACY)" <> 0) THEN BEGIN
+            InvoicePostBuffer.SetAccount(
+              GenPostingSetup.GetSalesInvDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
+            InvoicePostBuffer.UpdateVATBase(TotalVATBase,TotalVATBaseACY);
+            UpdateInvoicePostBuffer(TempInvoicePostBuffer,InvoicePostBuffer,TRUE);
+          END;
         END;
       END;
 
       IF SalesSetup."Discount Posting" IN
          [SalesSetup."Discount Posting"::"Line Discounts",SalesSetup."Discount Posting"::"All Discounts"]
       THEN BEGIN
-        CalcLineDiscountPosting(SalesHeader,SalesLine,SalesLineACY,InvoicePostBuffer);
-        IF (InvoicePostBuffer.Amount <> 0) OR (InvoicePostBuffer."Amount (ACY)" <> 0) THEN BEGIN
-          InvoicePostBuffer.SetAccount(
-            GenPostingSetup.GetSalesLineDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
-          InvoicePostBuffer.UpdateVATBase(TotalVATBase,TotalVATBaseACY);
-          UpdateInvoicePostBuffer(TempInvoicePostBuffer,InvoicePostBuffer,TRUE);
+        IsHandled := FALSE;
+        OnBeforeCalcLineDiscountPosting(
+          TempInvoicePostBuffer,InvoicePostBuffer,SalesHeader,SalesLine,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY,IsHandled);
+        IF NOT IsHandled THEN BEGIN
+          CalcLineDiscountPosting(SalesHeader,SalesLine,SalesLineACY,InvoicePostBuffer);
+          IF (InvoicePostBuffer.Amount <> 0) OR (InvoicePostBuffer."Amount (ACY)" <> 0) THEN BEGIN
+            InvoicePostBuffer.SetAccount(
+              GenPostingSetup.GetSalesLineDiscAccount,TotalVAT,TotalVATACY,TotalAmount,TotalAmountACY);
+            InvoicePostBuffer.UpdateVATBase(TotalVATBase,TotalVATBaseACY);
+            UpdateInvoicePostBuffer(TempInvoicePostBuffer,InvoicePostBuffer,TRUE);
+          END;
         END;
       END;
 
@@ -2664,7 +2679,7 @@
           END;
 
           IF ModifyLine THEN BEGIN
-            OnUpdateBlanketOrderLineOnBeforeInitOutstanding(BlanketOrderSalesLine,SalesLine);
+            OnUpdateBlanketOrderLineOnBeforeInitOutstanding(BlanketOrderSalesLine,SalesLine,Ship,Receive,Invoice);
             BlanketOrderSalesLine.InitOutstanding;
 
             IsHandled := FALSE;
@@ -2975,7 +2990,7 @@
                 END;
               UNTIL TempItemChargeAssgntSales.NEXT = 0;
 
-            IF QtyNeeded > 0 THEN
+            IF QtyNeeded <> 0 THEN
               ERROR(CannotInvoiceItemChargeErr,"No.");
           UNTIL NEXT = 0;
 
@@ -3066,7 +3081,13 @@
     VAR
       WhseValidateSourceLine@1003 : Codeunit 5777;
       ShowError@1002 : Boolean;
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckWarehouse(TempItemSalesLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH TempItemSalesLine DO BEGIN
         SETRANGE(Type,Type::Item);
         SETRANGE("Drop Shipment",FALSE);
@@ -3366,16 +3387,18 @@
       SalesInvHeader."Payment Instructions Name" := O365PaymentInstructions.GetNameInCurrentLanguage;
     END;
 
-    LOCAL PROCEDURE PostItemCharge@42(SalesHeader@1010 : Record 36;VAR SalesLine@1005 : Record 37;ItemEntryNo@1004 : Integer;QuantityBase@1003 : Decimal;AmountToAssign@1002 : Decimal;QtyToAssign@1001 : Decimal);
+    LOCAL PROCEDURE PostItemCharge@42(SalesHeader@1010 : Record 36;VAR SalesLine@1005 : Record 37;ItemLedgEntryNo@1004 : Integer;QuantityBase@1003 : Decimal;AmountToAssign@1002 : Decimal;QtyToAssign@1001 : Decimal);
     VAR
       DummyTrackingSpecification@1000 : Record 336;
       SalesLineToPost@1006 : Record 37;
       CurrExchRate@1007 : Record 330;
     BEGIN
+      OnBeforePostItemCharge(SalesHeader,SalesLine,TempItemChargeAssgntSales,ItemLedgEntryNo);
+
       WITH TempItemChargeAssgntSales DO BEGIN
         SalesLineToPost := SalesLine;
         SalesLineToPost."No." := "Item No.";
-        SalesLineToPost."Appl.-to Item Entry" := ItemEntryNo;
+        SalesLineToPost."Appl.-to Item Entry" := ItemLedgEntryNo;
         IF NOT ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"]) THEN
           SalesLineToPost.Amount := -AmountToAssign
         ELSE
@@ -4432,7 +4455,13 @@
     LOCAL PROCEDURE UpdateSalesHeader@102(VAR CustLedgerEntry@1000 : Record 21);
     VAR
       GenJnlLine@1001 : Record 81;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeUpdateSalesHeader(CustLedgerEntry,SalesInvHeader,SalesCrMemoHeader,GenJnlLineDocType,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       CASE GenJnlLineDocType OF
         GenJnlLine."Document Type"::Invoice:
           BEGIN
@@ -4584,7 +4613,13 @@
     VAR
       Cust@1039 : Record 18;
       TempSalesLine@1001 : TEMPORARY Record 37;
+      IsHandled@1002 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckCustBlockage(SalesHeader,CustCode,ExecuteDocCheck,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       WITH SalesHeader DO BEGIN
         Cust.GET(CustCode);
         IF Receive THEN
@@ -4866,7 +4901,7 @@
         PostedATOLink."Assembled Quantity" := AsmHeader."Quantity to Assemble";
         PostedATOLink."Assembled Quantity (Base)" := AsmHeader."Quantity to Assemble (Base)";
 
-        OnPostATOOnBeforePostedATOLinkInsert(PostedATOLink);
+        OnPostATOOnBeforePostedATOLinkInsert(PostedATOLink,AsmHeader);
         PostedATOLink.INSERT;
 
         TempPostedATOLink := PostedATOLink;
@@ -7003,6 +7038,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPostItemLine@357(SalesHeader@1000 : Record 36;SalesLine@1001 : Record 37;QtyToInvoice@1002 : Decimal;QtyToInvoiceBase@1003 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterTestSalesLine@1009(SalesHeader@1004 : Record 36;SalesLine@1000 : Record 37;WhseShip@1001 : Boolean;WhseReceive@1002 : Boolean;CommitIsSuppressed@1003 : Boolean);
     BEGIN
     END;
@@ -7068,6 +7108,26 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnBeforeCalcInvoiceDiscountPosting@353(VAR TempInvoicePostBuffer@1000 : TEMPORARY Record 49;VAR InvoicePostBuffer@1001 : Record 49;SalesHeader@1002 : Record 36;SalesLine@1003 : Record 37;TotalVAT@1004 : Decimal;TotalVATACY@1005 : Decimal;TotalAmount@1006 : Decimal;TotalAmountACY@1007 : Decimal;VAR IsHandled@1008 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcLineDiscountPosting@354(VAR TempInvoicePostBuffer@1000 : TEMPORARY Record 49;VAR InvoicePostBuffer@1001 : Record 49;SalesHeader@1002 : Record 36;SalesLine@1003 : Record 37;TotalVAT@1004 : Decimal;TotalVATACY@1005 : Decimal;TotalAmount@1006 : Decimal;TotalAmountACY@1007 : Decimal;VAR IsHandled@1008 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckCustBlockage@360(SalesHeader@1000 : Record 36;CustCode@1001 : Code[20];VAR ExecuteDocCheck@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckWarehouse@355(VAR TempItemSalesLine@1000 : TEMPORARY Record 37;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnBeforeDivideAmount@252(SalesHeader@1005 : Record 36;VAR SalesLine@1004 : Record 37;QtyType@1003 : 'General,Invoicing,Shipping';VAR SalesLineQty@1002 : Decimal;VAR TempVATAmountLine@1001 : TEMPORARY Record 290;VAR TempVATAmountLineRemainder@1000 : TEMPORARY Record 290);
     BEGIN
     END;
@@ -7089,6 +7149,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforePostGLAndCustomer@202(VAR SalesHeader@1000 : Record 36;VAR TempInvoicePostBuffer@1001 : TEMPORARY Record 49;VAR CustLedgerEntry@1002 : Record 21;CommitIsSuppressed@1003 : Boolean;PreviewMode@1004 : Boolean;VAR GenJnlPostLine@1005 : Codeunit 12;VAR IsHandled@1006 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemCharge@356(SalesHeader@1000 : Record 36;VAR SalesLine@1001 : Record 37;TempItemChargeAssignmentSales@1002 : TEMPORARY Record 5809;ItemLedgEntryNo@1003 : Integer);
     BEGIN
     END;
 
@@ -7194,6 +7259,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdatePrepmtSalesLineWithRounding@268(VAR PrepmtSalesLine@1004 : Record 37;TotalRoundingAmount@1003 : ARRAY [2] OF Decimal;TotalPrepmtAmount@1002 : ARRAY [2] OF Decimal;FinalInvoice@1001 : Boolean;PricesInclVATRoundingAmount@1000 : ARRAY [2] OF Decimal;VAR TotalSalesLine@1005 : Record 37;VAR TotalSalesLineLCY@1006 : Record 37);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeUpdateSalesHeader@358(VAR CustLedgerEntry@1000 : Record 21;VAR SalesInvoiceHeader@1001 : Record 112;VAR SalesCrMemoHeader@1002 : Record 114;GenJnlLineDocType@1003 : Option;VAR IsHandled@1004 : Boolean);
     BEGIN
     END;
 
@@ -7573,7 +7643,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnPostATOOnBeforePostedATOLinkInsert@340(VAR PostedATOLink@1000 : Record 914);
+    LOCAL PROCEDURE OnPostATOOnBeforePostedATOLinkInsert@340(VAR PostedATOLink@1000 : Record 914;AssemblyHeader@1001 : Record 900);
     BEGIN
     END;
 
@@ -7584,6 +7654,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnPostItemJnlLineOnAfterCopyDocumentFields@34(VAR ItemJournalLine@1000 : Record 83;SalesLine@1001 : Record 37;WarehouseReceiptHeader@1002 : Record 7316;WarehouseShipmentHeader@1003 : Record 7320);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemJnlLineOnAfterPrepareItemJnlLine@359(VAR ItemJournalLine@1000 : Record 83;SalesLine@1001 : Record 37;SalesHeader@1002 : Record 36);
     BEGIN
     END;
 
@@ -7708,7 +7783,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnUpdateBlanketOrderLineOnBeforeInitOutstanding@284(VAR BlanketOrderSalesLine@1000 : Record 37;SalesLine@1001 : Record 37);
+    LOCAL PROCEDURE OnUpdateBlanketOrderLineOnBeforeInitOutstanding@284(VAR BlanketOrderSalesLine@1000 : Record 37;SalesLine@1001 : Record 37;Ship@1002 : Boolean;Receive@1003 : Boolean;Invoice@1004 : Boolean);
     BEGIN
     END;
 

@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN11.01,BC,WHS;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -167,41 +167,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5232651;;Creation From User  ;Code50        ;CaptionML=[DEU=Erstellt von Benutzer;
-                                                              ENU=Created From User];
-                                                   Description=FN WHS, USC Code20 => Code50 }
-    { 5232652;;Creation Date       ;Date          ;CaptionML=[DEU=Errichtet am;
-                                                              ENU=Creation Date];
-                                                   Description=FN WHS }
-    { 5232653;;Creation Time       ;Time          ;CaptionML=[DEU=Errichtet um;
-                                                              ENU=Creation Time];
-                                                   Description=FN WHS }
-    { 5232663;;Transfer-from Zone Code;Code10     ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Transfer-from Code));
-                                                   CaptionML=[DEU=Umlag. von Zonencode;
-                                                              ENU=Transfer-from Zone Code];
-                                                   Description=FN WHS }
-    { 5232664;;Transfer-to Zone Code;Code10       ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Transfer-to Code));
-                                                   CaptionML=[DEU=Umlag. an Zonencode;
-                                                              ENU=Transfer-to Zone Code];
-                                                   Description=FN WHS }
-    { 5232667;;Gen. Bus. Posting Group;Code20     ;CaptionML=[DEU=Geschäftsbuchungsgruppe;
-                                                              ENU=Gen. Bus. Posting Group];
-                                                   Description=FN BEDAV CZ 22.04.15, beterna USC 13.03.2018 Code10 => Code20 }
-    { 5407541;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
-    { 5407542;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
-                                                              ENU=Source Subtype];
-                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
-                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
-                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
-    { 5407543;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
-                                                              ENU=Source No.];
-                                                   Description=FN BE.Commerce;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -297,14 +262,6 @@
     END;
 
     BEGIN
-    {
-      Fashion BC (neue Felder 5407541..5407543)
-      Fashion WHS
-
-      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe
-      BEDAV SF 30.05.16 Source Felder auf Köpfe
-      beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    }
     END.
   }
 }

@@ -4,14 +4,13 @@
   {
     Date=23.08.19;
     Time=12:00:00;
-    Version List=NAVW114.04,FN10.04,EDI,EMail;
+    Version List=NAVW114.04;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Verkaufsgutschrift;
                ENU=Posted Sales Credit Memo];
     InsertAllowed=No;
-    DeleteAllowed=No;
     SourceTable=Table114;
     PageType=Document;
     RefreshOnActivate=Yes;
@@ -131,35 +130,7 @@
                                 }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
-      { 5079201 ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 5079202 ;2   ;Action    ;
-                      CaptionML=[DEU=Errichte OUT INVOIC;
-                                 ENU=Create OUT INVOIC];
-                      Description=FN EDI;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=CreateDocument;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 Text001_L@5079203 : TextConst 'DEU=Soll %1 %2 sofort als Datei exportiert werden?;ENU=Should %1 %2 be exported to file immediately?';
-                                 Text002_L@5079202 : TextConst 'DEU=Soll %1 %2 als %3 errichtet werden?;ENU=Should %1 %2 be created as %3?';
-                                 EDIExportHandler_LT@5079200 : Record 5407710;
-                                 EDIExportMgt_LC@5079201 : Codeunit 5407707;
-                               BEGIN
-                                 // Fashion...
-                                 // BEDAV BL 17.05.2016
-
-                                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Sales Cr.Memo Header",0,"No.",
-                                                 EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
-
-                                 // ... BEDAV BL 17.05.2016
-                                 // ...Fashion
-                               END;
-                                }
-      { 3       ;2   ;Action    ;
+      { 3       ;1   ;Action    ;
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Debitor;
                                  ENU=Customer];
@@ -171,29 +142,6 @@
                       Promoted=Yes;
                       Image=Customer;
                       PromotedCategory=Category6 }
-      { 5079205 ;2   ;Action    ;
-                      CaptionML=[DEU=E - Mail Posten;
-                                 ENU=E - Mail Entries];
-                      RunObject=Page 5232566;
-                      RunPageLink=Source Type=CONST(114),
-                                  Source No.=FIELD(No.);
-                      Image=Entries }
-      { 507904  ;1   ;ActionGroup;
-                      CaptionML=[DEU=EDI;
-                                 ENU=EDI];
-                      Description=FN EDI }
-      { 507905  ;2   ;Action    ;
-                      CaptionML=[DEU=OUT INVOIC;
-                                 ENU=OUT INVOIC];
-                      Description=FN EDI;
-                      RunObject=Page 5407768;
-                      RunPageView=SORTING(Entry No.);
-                      RunPageLink=Source Type=CONST(114),
-                                  Source Subtype=CONST(0),
-                                  Source No.=FIELD(No.);
-                      Promoted=Yes;
-                      Image=List;
-                      PromotedCategory=Process }
       { 8       ;1   ;Action    ;
                       Name=SendCustom;
                       Ellipsis=Yes;
@@ -227,7 +175,7 @@
                       Image=Print;
                       PromotedCategory=Category7;
                       OnAction=BEGIN
-                                 SalesCrMemoHeader := Rec;  // Fashion BEDAV DP 21.12.15
+                                 SalesCrMemoHeader := Rec;
                                  CurrPage.SETSELECTIONFILTER(SalesCrMemoHeader);
                                  SalesCrMemoHeader.PrintRecords(TRUE);
                                END;
@@ -269,19 +217,6 @@
                       Image=Log;
                       OnAction=BEGIN
                                  ShowActivityLog;
-                               END;
-                                }
-      { 5079204 ;1   ;Action    ;
-                      CaptionML=[DEU=Erstelle E-Mail Batch FN;
-                                 ENU=Create E-Mail Batch FN];
-                      Image=MailAttachment;
-                      OnAction=VAR
-                                 EMailDocumentMgt_LC@5079200 : Codeunit 5079207;
-                               BEGIN
-                                 // Fashion BEDAV SF 23.03.16..
-                                 CLEAR(EMailDocumentMgt_LC);
-                                 EMailDocumentMgt_LC.CreateAndSendEMailDocumentEntryFromDocument(DATABASE::"Sales Cr.Memo Header",0,"No.");
-                                 // ...Fashion
                                END;
                                 }
       { 39      ;1   ;ActionGroup;
@@ -682,9 +617,6 @@
                 SourceExpr="Payment Method Code";
                 Editable=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
     { 44  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Rechnung Teil eines EU-Dreiecksgeschäfts war.;
                            ENU=Specifies whether the invoice was part of an EU 3-party trade transaction.];
@@ -920,7 +852,6 @@
       DocExchStatusStyle@1003 : Text;
       DocExchStatusVisible@1004 : Boolean;
       IsOfficeAddin@1005 : Boolean;
-      SalesCrMemoHeaderExtended_GT@5079200 : Record 5232543;
       IsFoundationEnabled@1007 : Boolean;
       SalesCorrectiveCrMemoExists@1008 : Boolean;
       IsBillToCountyVisible@1011 : Boolean;
@@ -935,13 +866,6 @@
     END;
 
     BEGIN
-    {
-      Fashion EDI,EMail
-
-      BEDAV DP 21.12.15  Aufruf für Druck geändert
-      BEDAV BL 17.05.2016 Aktionen OUT INVOIC angepasst
-      beterna USC 05.05.2017 SalesCrMemoHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

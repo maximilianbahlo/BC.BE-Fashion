@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -269,7 +269,7 @@
     END;
 
     [External]
-    PROCEDURE RetrieveLookupData@54(VAR TrackingSpecification@1000 : TEMPORARY Record 336;FullDataSet@1005 : Boolean);
+    PROCEDURE RetrieveLookupData@54(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;FullDataSet@1005 : Boolean);
     VAR
       ItemLedgEntry@1001 : Record 32;
       ReservEntry@1007 : Record 337;
@@ -278,7 +278,7 @@
     BEGIN
       LastSummaryEntryNo := 0;
       LastReservEntryNo := 0;
-      xTrackingSpecification := TrackingSpecification;
+      xTrackingSpecification := TempTrackingSpecification;
       TempGlobalReservEntry.RESET;
       TempGlobalReservEntry.DELETEALL;
       TempGlobalEntrySummary.RESET;
@@ -289,11 +289,10 @@
         LastReservEntryNo := ReservEntry."Entry No.";
       ReservEntry.SETCURRENTKEY(
         "Item No.","Variant Code","Location Code","Item Tracking","Reservation Status","Lot No.","Serial No.");
-      ReservEntry.SETRANGE("Item No.",TrackingSpecification."Item No.");
-      ReservEntry.SETRANGE("Variant Code",TrackingSpecification."Variant Code");
-      ReservEntry.SETRANGE("Location Code",TrackingSpecification."Location Code");
+      ReservEntry.SETRANGE("Item No.",TempTrackingSpecification."Item No.");
+      ReservEntry.SETRANGE("Variant Code",TempTrackingSpecification."Variant Code");
+      ReservEntry.SETRANGE("Location Code",TempTrackingSpecification."Location Code");
       ReservEntry.SETFILTER("Item Tracking",'<>%1',ReservEntry."Item Tracking"::None);
-
       IF ReservEntry.FINDSET THEN
         REPEAT
           TempReservEntry := ReservEntry;
@@ -304,45 +303,47 @@
       ItemLedgEntry.RESET;
       ItemLedgEntry.SETCURRENTKEY("Item No.",Open,"Variant Code","Location Code","Item Tracking",
         "Lot No.","Serial No.");
-      ItemLedgEntry.SETRANGE("Item No.",TrackingSpecification."Item No.");
-      ItemLedgEntry.SETRANGE("Variant Code",TrackingSpecification."Variant Code");
+      ItemLedgEntry.SETRANGE("Item No.",TempTrackingSpecification."Item No.");
+      ItemLedgEntry.SETRANGE("Variant Code",TempTrackingSpecification."Variant Code");
       ItemLedgEntry.SETRANGE(Open,TRUE);
-      ItemLedgEntry.SETRANGE("Location Code",TrackingSpecification."Location Code");
+      ItemLedgEntry.SETRANGE("Location Code",TempTrackingSpecification."Location Code");
+
+      OnRetrieveLookupDataOnBeforeTransferToTempRec(TempTrackingSpecification,TempReservEntry,ItemLedgEntry,FullDataSet);
 
       IF FullDataSet THEN BEGIN
-        TransferReservEntryToTempRec(TempReservEntry,TrackingSpecification);
-        TransferItemLedgToTempRec(ItemLedgEntry,TrackingSpecification);
+        TransferReservEntryToTempRec(TempReservEntry,TempTrackingSpecification);
+        TransferItemLedgToTempRec(ItemLedgEntry,TempTrackingSpecification);
       END ELSE BEGIN
-        IF TrackingSpecification.FINDSET THEN
+        IF TempTrackingSpecification.FINDSET THEN
           REPEAT
             ItemLedgEntry.ClearTrackingFilter;
             TempReservEntry.ClearTrackingFilter;
 
-            IF TrackingSpecification."Lot No." <> '' THEN BEGIN
-              ItemLedgEntry.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
-              TempReservEntry.SETRANGE("Lot No.",TrackingSpecification."Lot No.");
-              TransferReservEntryToTempRec(TempReservEntry,TrackingSpecification);
-              TransferItemLedgToTempRec(ItemLedgEntry,TrackingSpecification);
+            IF TempTrackingSpecification."Lot No." <> '' THEN BEGIN
+              ItemLedgEntry.SETRANGE("Lot No.",TempTrackingSpecification."Lot No.");
+              TempReservEntry.SETRANGE("Lot No.",TempTrackingSpecification."Lot No.");
+              TransferReservEntryToTempRec(TempReservEntry,TempTrackingSpecification);
+              TransferItemLedgToTempRec(ItemLedgEntry,TempTrackingSpecification);
             END;
 
-            IF TrackingSpecification."Serial No." <> '' THEN BEGIN
-              ItemLedgEntry.SetTrackingFilterFromSpec(TrackingSpecification);
-              TempReservEntry.SetTrackingFilterFromSpec(TrackingSpecification);
-              TransferReservEntryToTempRec(TempReservEntry,TrackingSpecification);
-              TransferItemLedgToTempRec(ItemLedgEntry,TrackingSpecification);
+            IF TempTrackingSpecification."Serial No." <> '' THEN BEGIN
+              ItemLedgEntry.SetTrackingFilterFromSpec(TempTrackingSpecification);
+              TempReservEntry.SetTrackingFilterFromSpec(TempTrackingSpecification);
+              TransferReservEntryToTempRec(TempReservEntry,TempTrackingSpecification);
+              TransferItemLedgToTempRec(ItemLedgEntry,TempTrackingSpecification);
             END;
-          UNTIL TrackingSpecification.NEXT = 0;
+          UNTIL TempTrackingSpecification.NEXT = 0;
       END;
 
       TempGlobalEntrySummary.RESET;
       UpdateCurrentPendingQty;
-      TrackingSpecification := xTrackingSpecification;
+      TempTrackingSpecification := xTrackingSpecification;
 
       PartialGlobalDataSetExists := TRUE;
       FullGlobalDataSetExists := FullDataSet;
       AdjustForDoubleEntries;
 
-      OnAfterRetrieveLookupData(TrackingSpecification,FullDataSet,TempGlobalReservEntry,TempGlobalEntrySummary);
+      OnAfterRetrieveLookupData(TempTrackingSpecification,FullDataSet,TempGlobalReservEntry,TempGlobalEntrySummary);
     END;
 
     LOCAL PROCEDURE TransferItemLedgToTempRec@67(VAR ItemLedgEntry@1000 : Record 32;VAR TrackingSpecification@1001 : TEMPORARY Record 336);
@@ -1212,6 +1213,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeUpdateBinContent@15(VAR TempEntrySummary@1000 : TEMPORARY Record 338;VAR TempReservationEntry@1001 : TEMPORARY Record 337);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRetrieveLookupDataOnBeforeTransferToTempRec@29(VAR TempTrackingSpecification@1000 : TEMPORARY Record 336;VAR TempReservationEntry@1001 : TEMPORARY Record 337;ItemLedgerEntry@1002 : Record 32;VAR FullDataSet@1003 : Boolean);
     BEGIN
     END;
 

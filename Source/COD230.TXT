@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -39,7 +39,7 @@
       GenJnlTemplate.SETRANGE(Recurring,RecurringJnl);
       IF NOT RecurringJnl THEN
         GenJnlTemplate.SETRANGE(Type,PageTemplate);
-      OnTemplateSelectionSetFilter(GenJnlTemplate,PageTemplate);
+      OnTemplateSelectionSetFilter(GenJnlTemplate,PageTemplate,RecurringJnl);
 
       CASE GenJnlTemplate.COUNT OF
         0:
@@ -441,7 +441,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnTemplateSelectionSetFilter@12(VAR GenJnlTemplate@1000 : Record 80;VAR PageTemplate@1001 : Option);
+    LOCAL PROCEDURE OnTemplateSelectionSetFilter@12(VAR GenJnlTemplate@1000 : Record 80;VAR PageTemplate@1001 : Option;VAR RecurringJnl@1002 : Boolean);
     BEGIN
     END;
 

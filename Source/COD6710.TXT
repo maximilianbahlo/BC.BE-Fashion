@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -403,13 +403,17 @@
     VAR
       TenantWebService@1002 : Record 2000000168;
       ObjectId@1003 : Integer;
+      ServiceName@1004 : Text[250];
     BEGIN
-      IF NOT TenantWebService.GET(TenantWebService."Object Type"::Page,PageCaption) THEN BEGIN
+      ServiceName := PageCaption;
+      IF AssertServiceNameBeginsWithADigit(PageCaption) THEN
+        ServiceName := 'WS' + PageCaption;
+      IF NOT TenantWebService.GET(TenantWebService."Object Type"::Page,ServiceName) THEN BEGIN
         TenantWebService.INIT;
         TenantWebService."Object Type" := TenantWebService."Object Type"::Page;
         EVALUATE(ObjectId,COPYSTR(PageId,5));
         TenantWebService."Object ID" := ObjectId;
-        TenantWebService."Service Name" := PageCaption;
+        TenantWebService."Service Name" := ServiceName;
         TenantWebService.Published := TRUE;
         TenantWebService.INSERT(TRUE);
       END;
@@ -1330,6 +1334,13 @@
     [Integration]
     LOCAL PROCEDURE OnEditInExcel@47(ServiceName@1000 : Text[240];ODataFilter@1001 : Text);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE AssertServiceNameBeginsWithADigit@29(ServiceName@1000 : Text[250]) : Boolean;
+    BEGIN
+      IF ServiceName[1] IN ['0'..'9'] THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
     END;
 
     BEGIN

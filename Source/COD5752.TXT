@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -51,8 +51,7 @@
       WhseSourceFilterSelection.SETTABLEVIEW(WhseGetSourceFilterRec);
       WhseSourceFilterSelection.RUNMODAL;
 
-      WhseShptHeader."Document Status" := WhseShptHeader.GetDocumentStatus(0);
-      WhseShptHeader.MODIFY;
+      UpdateShipmentHeaderStatus(WhseShptHeader);
 
       OnAfterGetOutboundDocs(WhseShptHeader);
     END;
@@ -91,9 +90,7 @@
       GetSourceDocuments.SETTABLEVIEW(WhseRqst);
       GetSourceDocuments.RUNMODAL;
 
-      WhseShptHeader."Document Status" :=
-        WhseShptHeader.GetDocumentStatus(0);
-      WhseShptHeader.MODIFY;
+      UpdateShipmentHeaderStatus(WhseShptHeader);
 
       OnAfterGetSingleOutboundDoc(WhseShptHeader);
     END;
@@ -445,6 +442,15 @@
       END;
 
       OnAfterFindWarehouseRequestForServiceOrder(WhseRqst,ServiceHeader);
+    END;
+
+    LOCAL PROCEDURE UpdateShipmentHeaderStatus@42(VAR WarehouseShipmentHeader@1000 : Record 7320);
+    BEGIN
+      WITH WarehouseShipmentHeader DO BEGIN
+        FIND;
+        "Document Status" := GetDocumentStatus(0);
+        MODIFY;
+      END;
     END;
 
     LOCAL PROCEDURE ShowResult@30(WhseShipmentCreated@1000 : Boolean);

@@ -4,7 +4,7 @@
   {
     Date=04.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05,FN10.00,PROV;
+    Version List=NAVW114.05;
   }
   PROPERTIES
   {
@@ -281,17 +281,6 @@
                                  OpenItemTrackingLines;
                                END;
                                 }
-      { 5079201 ;3   ;Action    ;
-                      Name=DocCommissionLines;
-                      CaptionML=[DEU=Provisionszeilen;
-                                 ENU=Commission Lines];
-                      Description=FN;
-                      RunObject=Page 5232630;
-                      RunPageLink=Type=CONST(Sale),
-                                  Document Type=FIELD(Document Type),
-                                  Document No.=FIELD(Document No.),
-                                  Document Line No.=FIELD(Line No.);
-                      RunPageMode=View }
       { 35      ;3   ;Action    ;
                       Name=DocAttach;
                       CaptionML=[DEU=Anhänge;
@@ -309,7 +298,7 @@
                                  DocumentAttachmentDetails.RUNMODAL;
                                END;
                                 }
-      { 17      ;2   ;Action    ;
+      { 17      ;3   ;Action    ;
                       Name=DeferralSchedule;
                       CaptionML=[DEU=Rechnungsabgrenzungsplan;
                                  ENU=Deferral Schedule];
@@ -382,9 +371,6 @@
                            END;
 
                 ShowMandatory=Type <> Type::" " }
-
-    { 5079301;2;Field     ;
-                SourceExpr="No. 2" }
 
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -481,21 +467,6 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
-
-    { 5079302;2;Field     ;
-                SourceExpr="EAN-Code" }
-
-    { 5079303;2;Field     ;
-                SourceExpr=Colour }
-
-    { 5079304;2;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079305;2;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079306;2;Field     ;
-                SourceExpr=Size }
 
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die verkauften Artikel entnommen sollen und wo die Bestandsminderung erfasst werden soll.;
@@ -1175,18 +1146,8 @@
     END;
 
     LOCAL PROCEDURE NoOnAfterValidate@19066594();
-    VAR
-      CommissionMgt_LC@5079200 : Codeunit 5079326;
     BEGIN
       InsertExtendedText(FALSE);
-
-      // Fashion PROV ...
-      IF "Agent No." <> '' THEN BEGIN
-        CurrPage.SAVERECORD;
-        CLEAR(CommissionMgt_LC);
-        CommissionMgt_LC.CreateSalesCommissionLines(Rec);
-      END;
-      // ... Fashion PROV
 
       IF (Type = Type::"Charge (Item)") AND ("No." <> xRec."No.") AND (xRec."No." <> '') THEN
         CurrPage.SAVERECORD;
@@ -1295,32 +1256,7 @@
     BEGIN
     END;
 
-    PROCEDURE "###Fashion###"@5079250();
     BEGIN
-    END;
-
-    PROCEDURE FindLastRecord_FN@5079251();
-    BEGIN
-      // Fashion...
-      CurrPage.SAVERECORD;
-      IF FINDLAST THEN;
-      CurrPage.UPDATE(FALSE);
-      // ...Fashion
-    END;
-
-    BEGIN
-    {
-      Fashion PROV
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      MPS  01.12.06   Mixed Purchase/Sale
-                      - New Field:
-                        Gen. Posting Type
-      -----------------------------------------------------
-    }
     END.
   }
 }

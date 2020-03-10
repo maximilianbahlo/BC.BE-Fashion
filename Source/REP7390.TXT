@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -375,7 +375,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforeWhseJnlLineInsert@7(VAR WarehouseJournalLine@1000 : Record 7311;WarehouseEntry@1001 : Record 7312);
+    LOCAL PROCEDURE OnBeforeWhseJnlLineInsert@7(VAR WarehouseJournalLine@1000 : Record 7311;VAR WarehouseEntry@1001 : Record 7312);
     BEGIN
     END;
 

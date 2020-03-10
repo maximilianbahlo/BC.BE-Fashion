@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -26,6 +26,11 @@
                OnAfterGetRecord=VAR
                                   JobLedgEntry@1001 : Record 169;
                                 BEGIN
+                                  CLEAR(JobTotalCost);
+                                  CLEAR(JobTotalPrice);
+                                  CLEAR(JobTotalLineAmount);
+                                  CLEAR(JobTotalLineDiscAmount);
+
                                   JobLedgEntry.SETCURRENTKEY("Job No.","Entry Type");
                                   JobLedgEntry.SETRANGE("Job No.","No.");
                                   JobLedgEntry.SETRANGE("Entry Type",JobLedgEntry."Entry Type"::Usage);
@@ -37,6 +42,30 @@
 
     { 75  ;1   ;Column  ;No_Job              ;
                SourceExpr="No." }
+
+    { 47  ;1   ;Column  ;JobTotalCost1       ;
+               SourceExpr=JobTotalCost[1] }
+
+    { 56  ;1   ;Column  ;JobTotalCost2       ;
+               SourceExpr=JobTotalCost[2] }
+
+    { 55  ;1   ;Column  ;JobTotalPrice1      ;
+               SourceExpr=JobTotalPrice[1] }
+
+    { 54  ;1   ;Column  ;JobTotalPrice2      ;
+               SourceExpr=JobTotalPrice[2] }
+
+    { 53  ;1   ;Column  ;JobTotalLineDiscAmount1;
+               SourceExpr=JobTotalLineDiscAmount[1] }
+
+    { 66  ;1   ;Column  ;JobTotalLineDiscAmount2;
+               SourceExpr=JobTotalLineDiscAmount[2] }
+
+    { 52  ;1   ;Column  ;JobTotalLineAmount1 ;
+               SourceExpr=JobTotalLineAmount[1] }
+
+    { 48  ;1   ;Column  ;JobTotalLineAmount2 ;
+               SourceExpr=JobTotalLineAmount[2] }
 
     { 5444;1   ;DataItem;                    ;
                DataItemTable=Table2000000026;
@@ -187,15 +216,23 @@
                                   ELSE
                                     I := 2;
                                   IF CurrencyField = CurrencyField::"Local Currency" THEN BEGIN
-                                    TotalCostTotal[I] := TotalCostTotal[I] + "Total Cost (LCY)";
-                                    TotalPriceTotal[I] := TotalPriceTotal[I] + "Total Price (LCY)";
-                                    TotalLineDiscAmount[I] := TotalLineDiscAmount[I] + "Line Discount Amount (LCY)";
-                                    TotalLineAmount[I] := TotalLineAmount[I] + "Line Amount (LCY)";
+                                    TotalCostTotal[I] += "Total Cost (LCY)";
+                                    TotalPriceTotal[I] += "Total Price (LCY)";
+                                    TotalLineDiscAmount[I] += "Line Discount Amount (LCY)";
+                                    TotalLineAmount[I] += "Line Amount (LCY)";
+                                    JobTotalCost[I] += "Total Cost (LCY)";
+                                    JobTotalLineAmount[I] += "Total Price (LCY)";
+                                    JobTotalLineDiscAmount[I] += "Line Discount Amount (LCY)";
+                                    JobTotalPrice[I] += "Line Amount (LCY)";
                                   END ELSE BEGIN
-                                    TotalCostTotal[I] := TotalCostTotal[I] + "Total Cost";
-                                    TotalPriceTotal[I] := TotalPriceTotal[I] + "Total Price";
-                                    TotalLineDiscAmount[I] := TotalLineDiscAmount[I] + "Line Discount Amount";
-                                    TotalLineAmount[I] := TotalLineAmount[I] + "Line Amount";
+                                    TotalCostTotal[I] += "Total Cost";
+                                    TotalPriceTotal[I] += "Total Price";
+                                    TotalLineDiscAmount[I] += "Line Discount Amount";
+                                    TotalLineAmount[I] += "Line Amount";
+                                    JobTotalCost[I] += "Total Cost";
+                                    JobTotalLineAmount[I] += "Total Price";
+                                    JobTotalLineDiscAmount[I] += "Line Discount Amount";
+                                    JobTotalPrice[I] += "Line Amount";
                                   END;
                                 END;
 
@@ -329,6 +366,10 @@
       TotalPriceTotal@1001 : ARRAY [2] OF Decimal;
       TotalLineDiscAmount@1002 : ARRAY [2] OF Decimal;
       TotalLineAmount@1003 : ARRAY [2] OF Decimal;
+      JobTotalCost@1012 : ARRAY [2] OF Decimal;
+      JobTotalPrice@1011 : ARRAY [2] OF Decimal;
+      JobTotalLineDiscAmount@1010 : ARRAY [2] OF Decimal;
+      JobTotalLineAmount@1005 : ARRAY [2] OF Decimal;
       JobFilter@1009 : Text;
       JobLedgEntryFilter@1006 : Text;
       CurrencyField@1008 : 'Local Currency,Foreign Currency';
@@ -375,6 +416,54 @@
       <Fields>
         <Field Name="No_Job">
           <DataField>No_Job</DataField>
+        </Field>
+        <Field Name="JobTotalCost1">
+          <DataField>JobTotalCost1</DataField>
+        </Field>
+        <Field Name="JobTotalCost1Format">
+          <DataField>JobTotalCost1Format</DataField>
+        </Field>
+        <Field Name="JobTotalCost2">
+          <DataField>JobTotalCost2</DataField>
+        </Field>
+        <Field Name="JobTotalCost2Format">
+          <DataField>JobTotalCost2Format</DataField>
+        </Field>
+        <Field Name="JobTotalPrice1">
+          <DataField>JobTotalPrice1</DataField>
+        </Field>
+        <Field Name="JobTotalPrice1Format">
+          <DataField>JobTotalPrice1Format</DataField>
+        </Field>
+        <Field Name="JobTotalPrice2">
+          <DataField>JobTotalPrice2</DataField>
+        </Field>
+        <Field Name="JobTotalPrice2Format">
+          <DataField>JobTotalPrice2Format</DataField>
+        </Field>
+        <Field Name="JobTotalLineDiscAmount1">
+          <DataField>JobTotalLineDiscAmount1</DataField>
+        </Field>
+        <Field Name="JobTotalLineDiscAmount1Format">
+          <DataField>JobTotalLineDiscAmount1Format</DataField>
+        </Field>
+        <Field Name="JobTotalLineDiscAmount2">
+          <DataField>JobTotalLineDiscAmount2</DataField>
+        </Field>
+        <Field Name="JobTotalLineDiscAmount2Format">
+          <DataField>JobTotalLineDiscAmount2Format</DataField>
+        </Field>
+        <Field Name="JobTotalLineAmount1">
+          <DataField>JobTotalLineAmount1</DataField>
+        </Field>
+        <Field Name="JobTotalLineAmount1Format">
+          <DataField>JobTotalLineAmount1Format</DataField>
+        </Field>
+        <Field Name="JobTotalLineAmount2">
+          <DataField>JobTotalLineAmount2</DataField>
+        </Field>
+        <Field Name="JobTotalLineAmount2Format">
+          <DataField>JobTotalLineAmount2Format</DataField>
         </Field>
         <Field Name="CompanyName">
           <DataField>CompanyName</DataField>
@@ -3755,7 +3844,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalCostTotal11.Value)</Value>
+                                  <Value>=Last(Fields!TotalCostTotal11.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -3797,7 +3886,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalPriceTotal11.Value)</Value>
+                                  <Value>=Last(Fields!TotalPriceTotal11.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -3839,7 +3928,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalLineDiscAmt11.Value)</Value>
+                                  <Value>=Last(Fields!TotalLineDiscAmt11.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -3881,7 +3970,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalLineAmt11.Value)</Value>
+                                  <Value>=Last(Fields!TotalLineAmt11.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -4219,7 +4308,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalCostTotal21.Value)</Value>
+                                  <Value>=Last(Fields!TotalCostTotal21.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -4257,7 +4346,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalPriceTotal21.Value)</Value>
+                                  <Value>=Last(Fields!TotalPriceTotal21.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -4295,7 +4384,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalLineDiscAmt21.Value)</Value>
+                                  <Value>=Last(Fields!TotalLineDiscAmt21.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -4333,7 +4422,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalLineDiscAmt2.Value)</Value>
+                                  <Value>=Last(Fields!TotalLineDiscAmt2.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -5758,7 +5847,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalCostTotal1.Value)</Value>
+                                  <Value>=Last(Fields!JobTotalCost1.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -5796,7 +5885,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalPriceTotal1.Value)</Value>
+                                  <Value>=Last(Fields!JobTotalPrice1.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -5834,7 +5923,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalLineDiscAmt1.Value)</Value>
+                                  <Value>=Last(Fields!JobTotalLineDiscAmount1.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -5872,7 +5961,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalLineAmt1.Value)</Value>
+                                  <Value>=Last(Fields!JobTotalLineAmount1.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -6169,7 +6258,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalCostTotal2.Value)</Value>
+                                  <Value>=Last(Fields!JobTotalCost2.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -6207,7 +6296,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalPriceTotal2.Value)</Value>
+                                  <Value>=Last(Fields!JobTotalPrice2.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -6245,7 +6334,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalLineDiscAmt2.Value)</Value>
+                                  <Value>=Last(Fields!JobTotalLineDiscAmount2.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>
@@ -6283,7 +6372,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Sum(Fields!TotalLineDiscAmt2.Value)</Value>
+                                  <Value>=Last(Fields!JobTotalLineAmount2.Value)</Value>
                                   <Style>
                                     <FontFamily>Segoe UI</FontFamily>
                                     <FontSize>8pt</FontSize>

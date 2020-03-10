@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.01;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -341,6 +341,8 @@
          (SalesLine."Currency Code" <> xSalesLine."Currency Code")
       THEN
         TotalsUpToDate := FALSE;
+
+      OnAfterSalesCheckIfDocumentChanged(SalesLine,xSalesLine,TotalsUpToDate);
     END;
 
     PROCEDURE SalesCheckAndClearTotals@49(VAR SalesLine@1005 : Record 37;VAR xSalesLine@1006 : Record 37;VAR TotalSalesLine@1003 : Record 37;VAR VATAmount@1002 : Decimal;VAR InvoiceDiscountAmount@1001 : Decimal;VAR InvoiceDiscountPct@1000 : Decimal);
@@ -499,6 +501,8 @@
          (PurchaseLine."Currency Code" <> xPurchaseLine."Currency Code")
       THEN
         TotalsUpToDate := FALSE;
+
+      OnAfterPurchaseCheckIfDocumentChanged(PurchaseLine,xPurchaseLine,TotalsUpToDate);
     END;
 
     PROCEDURE PurchaseCheckAndClearTotals@56(VAR PurchaseLine@1005 : Record 39;VAR xPurchaseLine@1006 : Record 39;VAR TotalPurchaseLine@1003 : Record 39;VAR VATAmount@1002 : Decimal;VAR InvoiceDiscountAmount@1001 : Decimal;VAR InvoiceDiscountPct@1000 : Decimal);
@@ -835,12 +839,22 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterSalesCheckIfDocumentChanged@60(SalesLine@1000 : Record 37;xSalesLine@1001 : Record 37;VAR TotalsUpToDate@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterSalesLineSetFilters@41(VAR TotalSalesLine@1000 : Record 37;SalesLine@1001 : Record 37);
     BEGIN
     END;
 
     [Integration]
     LOCAL PROCEDURE OnAfterSalesRedistributeInvoiceDiscountAmounts@45(VAR TempSalesLine@1000 : TEMPORARY Record 37;VAR TempTotalSalesLine@1001 : TEMPORARY Record 37;VAR VATAmount@1002 : Decimal);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchaseCheckIfDocumentChanged@61(PurchaseLine@1000 : Record 39;xPurchaseLine@1001 : Record 39;VAR TotalsUpToDate@1002 : Boolean);
     BEGIN
     END;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -59,6 +59,8 @@
                 AutoText := Res."Automatic Ext. Texts";
             END;
         END;
+
+      OnSalesCheckIfAnyExtTextOnBeforeSetFilters(SalesLine,AutoText);
 
       IF AutoText THEN BEGIN
         SalesLine.TESTFIELD("Document No.");
@@ -177,6 +179,8 @@
                 AutoText := Item."Automatic Ext. Texts";
             END;
         END;
+
+      OnPurchCheckIfAnyExtTextOnBeforeSetFilters(PurchLine,AutoText);
 
       IF AutoText THEN BEGIN
         PurchLine.TESTFIELD("Document No.");
@@ -576,6 +580,9 @@
                 AutoText := GLAcc."Automatic Ext. Texts";
             END;
         END;
+
+      OnServCheckIfAnyExtTextOnBeforeSetFilters(ServiceLine,AutoText);
+
       IF AutoText THEN BEGIN
         CASE ServiceLine.Type OF
           ServiceLine.Type::" ":
@@ -786,6 +793,21 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeInsertServExtText@40(VAR ServiceLine@1000 : Record 5902;VAR TempExtTextLine@1001 : TEMPORARY Record 280;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPurchCheckIfAnyExtTextOnBeforeSetFilters@42(VAR PurchaseLine@1000 : Record 39;VAR AutoText@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnSalesCheckIfAnyExtTextOnBeforeSetFilters@44(VAR SalesLine@1000 : Record 37;VAR AutoText@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnServCheckIfAnyExtTextOnBeforeSetFilters@45(VAR ServiceLine@1000 : Record 5902;VAR AutoText@1001 : Boolean);
     BEGIN
     END;
 

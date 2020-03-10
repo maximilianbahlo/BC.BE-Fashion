@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=06.09.19;
-    Time=16:29:07;
-    Version List=NAVW114.00,FN10.00;
+    Date=22.09.19;
+    Time=12:00:00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -40,6 +40,7 @@
 
                OnAfterGetRecord=VAR
                                   Item@1000 : Record 27;
+                                  IsHandled@1001 : Boolean;
                                 BEGIN
                                   Location.GET("Location Code");
                                   Location.TESTFIELD("Bin Mandatory");
@@ -71,14 +72,19 @@
                                             LastBinCode := WhseEntry."Bin Code";
                                             LastItemNo := WhseEntry."Item No.";
                                             LastVariantCode := WhseEntry."Variant Code";
-                                            IF PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
-                                                 WhseEntry."Item No.",WhseEntry."Variant Code",
-                                                 WhseEntry."Location Code",
-                                                 WhseEntry."Bin Code",
-                                                 ErrorText,
-                                                 PhysInvtOrderLine) = 0
-                                            THEN
-                                              CreateNewPhysInvtOrderLine;
+                                            IsHandled := FALSE;
+                                            OnBeforeCreateNewPhysInvtOrderLineForWhseEntry(
+                                              Item,WhseEntry,PhysInvtOrderHeader,PhysInvtOrderLine,ErrorText,NextLineNo,
+                                              CalcQtyExpected,LastItemLedgEntryNo,LineCount,IsHandled);
+                                            IF NOT IsHandled THEN
+                                              IF PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
+                                                   WhseEntry."Item No.",WhseEntry."Variant Code",
+                                                   WhseEntry."Location Code",
+                                                   WhseEntry."Bin Code",
+                                                   ErrorText,
+                                                   PhysInvtOrderLine) = 0
+                                              THEN
+                                                CreateNewPhysInvtOrderLine;
                                           END ELSE
                                             ItemsBlocked := TRUE;
                                     UNTIL WhseEntry.NEXT = 0;
@@ -180,20 +186,26 @@
       IF (QtyExp <> 0) OR ZeroQty THEN BEGIN
         PhysInvtOrderLine.INSERT(TRUE);
         PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
-
         IF CalcQtyExpected THEN
           PhysInvtOrderLine.CalcQtyAndTrackLinesExpected;
+        OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine,CalcQtyExpected);
         PhysInvtOrderLine.MODIFY;
         NextLineNo := NextLineNo + 10000;
         LineCount := LineCount + 1;
       END;
     END;
 
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreateNewPhysInvtOrderLineForWhseEntry@5(Item@1000 : Record 27;WarehouseEntry@1001 : Record 7312;PhysInvtOrderHeader@1002 : Record 5875;VAR PhysInvtOrderLine@1003 : Record 5876;VAR ErrorText@1004 : Text;VAR NextLineNo@1005 : Integer;CalcQtyExpected@1006 : Boolean;VAR LastItemLedgEntryNo@1007 : Integer;VAR LineCount@1008 : Integer;VAR IsHandled@1009 : Boolean);
     BEGIN
-    {
-      beterna CLI 24.05.19 Upgrade BC140RTM: - FN-Code aus altem Objekt (REP5005365) ⁿbernommen
-      beterna KWE 06.09.2019 - CreateDim() Funktionsaufruf angepasst
-    }
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePhysInvtOrderLineModify@4(VAR PhysInvtOrderLine@1000 : Record 5876;CalcQtyExpected@1001 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
     END.
   }
   RDLDATA

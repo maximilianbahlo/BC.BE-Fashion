@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -125,6 +125,12 @@
                            ENU=Specifies the sum of payments paid to the vendor.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payments (LCY)" }
+
+    { 8   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der vorgenommenen Erstattungen an den Kreditor an.;
+                           ENU=Specifies the sum of refunds paid to the vendor.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Refunds (LCY)" }
 
     { 3   ;1   ;Field     ;
                 Name=LastPaymentDate;

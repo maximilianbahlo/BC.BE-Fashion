@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04,FN10.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -414,21 +414,26 @@
                 SourceExpr="Due Date" }
 
     { 13  ;2   ;Field     ;
-                DrillDown=No;
                 ToolTipML=[DEU=Gibt die Gesamtsumme der Beträge aller Rechnungszeilen in der Währung der Rechnung an. Der Betrag enthält keine MwSt.;
                            ENU=Specifies the total, in the currency of the invoice, of the amounts on all the invoice lines. The amount does not include VAT.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr=Amount }
+                SourceExpr=Amount;
+                OnDrillDown=BEGIN
+                              DoDrillDown;
+                            END;
+                             }
 
     { 15  ;2   ;Field     ;
-                DrillDown=No;
                 ToolTipML=[DEU=Gibt die Summe der Beträge einschließlich MwSt. für alle Positionen des Belegs an.;
                            ENU=Specifies the total of the amounts, including VAT, on all the lines on the document.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Amount Including VAT" }
+                SourceExpr="Amount Including VAT";
+                OnDrillDown=BEGIN
+                              DoDrillDown;
+                            END;
+                             }
 
     { 22  ;2   ;Field     ;
-                DrillDown=No;
                 ToolTipML=[DEU=Gibt den Betrag an, der noch für die gebuchte Verkaufsrechnung gezahlt werden muss.;
                            ENU=Specifies the amount that remains to be paid for the posted sales invoice.];
                 ApplicationArea=#Basic,#Suite;
@@ -593,21 +598,12 @@
                 SourceExpr="Payment Discount %";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079205;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
     { 1102601011;2;Field  ;
                 ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehörigen Lieferung an, z. B. "Frei an Bord" (FOB).;
                            ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
                 ApplicationArea=#Suite;
                 SourceExpr="Shipment Method Code";
                 Visible=FALSE }
-
-    { 5079207;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Zustellers an, der diese Artikel befördert.;
@@ -617,7 +613,6 @@
                 Visible=FALSE }
 
     { 26  ;2   ;Field     ;
-                DrillDown=No;
                 ToolTipML=[DEU=Gibt an, ob die gebuchte Verkaufsrechnung bezahlt ist. Das Kontrollkästchen wird auch aktiviert, wenn eine Gutschrift für den Restbetrag ausgeglichen wurde.;
                            ENU=Specifies if the posted sales invoice is paid. The check box will also be selected if a credit memo for the remaining amount has been applied.];
                 ApplicationArea=#Basic,#Suite;
@@ -656,9 +651,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
-
-    { 5079211;2;Field     ;
-                SourceExpr="Prices Including VAT" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Belegs an, wenn Sie einen Belegaustauschdienst verwenden, um den Beleg als elektronischen Beleg zu senden. Die Statuswerte werden vom Belegaustauschdienst gemeldet.;
@@ -714,16 +706,19 @@
       CRMIsCoupledToRecord@1001 : Boolean;
       DocExchStatusVisible@1000 : Boolean;
       IsOfficeAddin@1002 : Boolean;
-      SalesInvoiceHeaderExtended_GT@5079200 : Record 5232542;
       HasPostedSalesInvoices@1003 : Boolean;
       IsFoundationEnabled@1005 : Boolean;
 
+    LOCAL PROCEDURE DoDrillDown@3();
+    VAR
+      SalesInvoiceHeader@1000 : Record 112;
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 SalesInvoiceHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
+      SalesInvoiceHeader.COPY(Rec);
+      SalesInvoiceHeader.SETRANGE("No.");
+      PAGE.RUN(PAGE::"Posted Sales Invoice",SalesInvoiceHeader);
+    END;
+
+    BEGIN
     END.
   }
 }

@@ -2,14 +2,15 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=19.09.18;
     Time=12:00:00;
     Version List=NAVW113.00;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=ENU=Missing Codeunits List;
+    CaptionML=[DEU=Missing Codeunits List;
+               ENU=Missing Codeunits List];
     InsertAllowed=No;
     DeleteAllowed=No;
     ModifyAllowed=No;
@@ -22,11 +23,13 @@
     {
       { 4       ;    ;ActionContainer;
                       Name=Actions;
-                      CaptionML=ENU=Action;
+                      CaptionML=[DEU=Action;
+                                 ENU=Action];
                       ActionContainerType=ActionItems }
       { 5       ;1   ;Action    ;
                       Name=Retry;
-                      CaptionML=ENU=Retry;
+                      CaptionML=[DEU=Retry;
+                                 ENU=Retry];
                       ApplicationArea=#All;
                       Promoted=Yes;
                       PromotedIsBig=Yes;
@@ -46,11 +49,13 @@
 
     { 2   ;1   ;Group     ;
                 Name=<Codeunit List>;
-                CaptionML=ENU=Codeunit List;
+                CaptionML=[DEU=Codeunit List;
+                           ENU=Codeunit List];
                 GroupType=Repeater }
 
     { 3   ;2   ;Field     ;
-                CaptionML=ENU=Codeunit ID;
+                CaptionML=[DEU=Codeunit ID;
+                           ENU=Codeunit ID];
                 ApplicationArea=#All;
                 SourceExpr=Number }
 

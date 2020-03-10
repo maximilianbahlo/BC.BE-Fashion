@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -14,6 +14,18 @@
     LinksAllowed=No;
     SourceTable=Table6661;
     PageType=ListPart;
+    OnFindRecord=VAR
+                   IsHandled@1000 : Boolean;
+                   ReturnValue@1001 : Boolean;
+                 BEGIN
+                   IsHandled := FALSE;
+                   OnBeforeFindRecord(Which,Rec,ReturnValue,IsHandled);
+                   IF IsHandled THEN
+                     EXIT(ReturnValue);
+
+                   EXIT(TRUE);
+                 END;
+
     OnAfterGetRecord=BEGIN
                        DocumentNoHideValue := FALSE;
                        DocumentNoOnFormat;
@@ -306,6 +318,11 @@
     BEGIN
       IF NOT IsFirstDocLine THEN
         DocumentNoHideValue := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindRecord@3(Which@1000 : Text;VAR ReturnReceiptLine@1001 : Record 6661;VAR ReturnValue@1002 : Boolean;VAR IsHandled@1003 : Boolean);
+    BEGIN
     END;
 
     BEGIN

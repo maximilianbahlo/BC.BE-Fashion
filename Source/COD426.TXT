@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -333,7 +333,7 @@
 
       IF ABS(AmounttoApply) >= ABS(AppliedAmount - PmtDiscAmount - MaxPmtTolAmount) THEN BEGIN
         AppliedAmount := AppliedAmount - PmtDiscAmount;
-        IF (ABS(AppliedAmount) > ABS(AmounttoApply)) AND (AppliedAmount * PmtDiscAmount >= 0) THEN
+        IF (ABS(AppliedAmount) > ABS(AmounttoApply)) AND (AppliedAmount * PmtDiscAmount > 0) THEN
           AppliedAmount := AmounttoApply;
 
         IF ((ABS(AppliedAmount + ApplyingAmount) - ApplnRoundingPrecision) <= ABS(MaxPmtTolAmount)) AND
@@ -383,7 +383,7 @@
 
       IF ABS(AmounttoApply) >= ABS(AppliedAmount - PmtDiscAmount - MaxPmtTolAmount) THEN BEGIN
         AppliedAmount := AppliedAmount - PmtDiscAmount;
-        IF (ABS(AppliedAmount) > ABS(AmounttoApply)) AND (AppliedAmount * PmtDiscAmount >= 0) THEN
+        IF (ABS(AppliedAmount) > ABS(AmounttoApply)) AND (AppliedAmount * PmtDiscAmount > 0) THEN
           AppliedAmount := AmounttoApply;
 
         IF ((ABS(AppliedAmount + ApplyingAmount) - ApplnRoundingPrecision) <= ABS(MaxPmtTolAmount)) AND

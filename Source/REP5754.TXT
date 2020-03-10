@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -26,36 +26,36 @@
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  PickWkshLine.SETFILTER("Qty. to Handle (Base)",'>%1',0);
-                                  PickWkshLineFilter.COPYFILTERS(PickWkshLine);
+                                  PickWhseWkshLine.SETFILTER("Qty. to Handle (Base)",'>%1',0);
+                                  PickWhseWkshLineFilter.COPYFILTERS(PickWhseWkshLine);
 
-                                  IF PickWkshLine.FIND('-') THEN BEGIN
-                                    IF PickWkshLine."Location Code" = '' THEN
+                                  IF PickWhseWkshLine.FIND('-') THEN BEGIN
+                                    IF PickWhseWkshLine."Location Code" = '' THEN
                                       Location.INIT
                                     ELSE
-                                      Location.GET(PickWkshLine."Location Code");
+                                      Location.GET(PickWhseWkshLine."Location Code");
                                     REPEAT
-                                      PickWkshLine.CheckBin(PickWkshLine."Location Code",PickWkshLine."To Bin Code",TRUE);
+                                      PickWhseWkshLine.CheckBin(PickWhseWkshLine."Location Code",PickWhseWkshLine."To Bin Code",TRUE);
                                       TempNo := TempNo + 1;
 
                                       IF PerWhseDoc THEN BEGIN
-                                        PickWkshLine.SETRANGE("Whse. Document Type",PickWkshLine."Whse. Document Type");
-                                        PickWkshLine.SETRANGE("Whse. Document No.",PickWkshLine."Whse. Document No.");
+                                        PickWhseWkshLine.SETRANGE("Whse. Document Type",PickWhseWkshLine."Whse. Document Type");
+                                        PickWhseWkshLine.SETRANGE("Whse. Document No.",PickWhseWkshLine."Whse. Document No.");
                                       END;
                                       IF PerDestination THEN BEGIN
-                                        PickWkshLine.SETRANGE("Destination Type",PickWkshLine."Destination Type");
-                                        PickWkshLine.SETRANGE("Destination No.",PickWkshLine."Destination No.");
+                                        PickWhseWkshLine.SETRANGE("Destination Type",PickWhseWkshLine."Destination Type");
+                                        PickWhseWkshLine.SETRANGE("Destination No.",PickWhseWkshLine."Destination No.");
                                         SetPickFilters;
-                                        PickWkshLineFilter.COPYFILTER("Destination Type",PickWkshLine."Destination Type");
-                                        PickWkshLineFilter.COPYFILTER("Destination No.",PickWkshLine."Destination No.");
+                                        PickWhseWkshLineFilter.COPYFILTER("Destination Type",PickWhseWkshLine."Destination Type");
+                                        PickWhseWkshLineFilter.COPYFILTER("Destination No.",PickWhseWkshLine."Destination No.");
                                       END ELSE BEGIN
-                                        PickWkshLineFilter.COPYFILTER("Destination Type",PickWkshLine."Destination Type");
-                                        PickWkshLineFilter.COPYFILTER("Destination No.",PickWkshLine."Destination No.");
+                                        PickWhseWkshLineFilter.COPYFILTER("Destination Type",PickWhseWkshLine."Destination Type");
+                                        PickWhseWkshLineFilter.COPYFILTER("Destination No.",PickWhseWkshLine."Destination No.");
                                         SetPickFilters;
                                       END;
-                                      PickWkshLineFilter.COPYFILTER("Whse. Document Type",PickWkshLine."Whse. Document Type");
-                                      PickWkshLineFilter.COPYFILTER("Whse. Document No.",PickWkshLine."Whse. Document No.");
-                                    UNTIL NOT PickWkshLine.FIND('-');
+                                      PickWhseWkshLineFilter.COPYFILTER("Whse. Document Type",PickWhseWkshLine."Whse. Document Type");
+                                      PickWhseWkshLineFilter.COPYFILTER("Whse. Document No.",PickWhseWkshLine."Whse. Document No.");
+                                    UNTIL NOT PickWhseWkshLine.FIND('-');
                                     CheckPickActivity;
                                   END ELSE
                                     ERROR(Text000);
@@ -235,8 +235,8 @@
       Text001@1001 : TextConst 'DEU=Kommissionierungsnr. %1 wurde erstellt.;ENU=Pick activity no. %1 has been created.';
       Text002@1002 : TextConst 'DEU=Kommissionierungsnummern %1 bis %2 wurden erstellt.;ENU=Pick activities no. %1 to %2 have been created.';
       Location@1006 : Record 14;
-      PickWkshLine@1004 : Record 7326;
-      PickWkshLineFilter@1005 : Record 7326;
+      PickWhseWkshLine@1004 : Record 7326;
+      PickWhseWkshLineFilter@1005 : Record 7326;
       Cust@1011 : Record 18;
       CreatePick@1038 : Codeunit 7312;
       LocationCode@1009 : Code[10];
@@ -262,6 +262,7 @@
 
     LOCAL PROCEDURE CreateTempLine@1();
     VAR
+      DummySalesHeader@1008 : Record 36;
       PickWhseActivHeader@1001 : Record 5766;
       TempWhseItemTrkgLine@1002 : TEMPORARY Record 6550;
       ItemTrackingMgt@1003 : Codeunit 6500;
@@ -271,82 +272,89 @@
       OldFirstSetPickNo@1006 : Code[20];
       TotalQtyPickedBase@1007 : Decimal;
     BEGIN
-      PickWkshLine.LOCKTABLE;
+      PickWhseWkshLine.LOCKTABLE;
       REPEAT
         IF Location."Bin Mandatory" AND
            (NOT Location."Always Create Pick Line")
         THEN
-          IF PickWkshLine.CalcAvailableQtyBase < PickWkshLine."Qty. to Handle" THEN
+          IF PickWhseWkshLine.CalcAvailableQtyBase < PickWhseWkshLine."Qty. to Handle" THEN
             ERROR(
               Text003,
-              PickWkshLine.TABLECAPTION,PickWkshLine.FIELDCAPTION("Worksheet Template Name"),
-              PickWkshLine."Worksheet Template Name",PickWkshLine.FIELDCAPTION(Name),
-              PickWkshLine.Name,PickWkshLine.FIELDCAPTION("Location Code"),
-              PickWkshLine."Location Code",PickWkshLine.FIELDCAPTION("Line No."),
-              PickWkshLine."Line No.");
+              PickWhseWkshLine.TABLECAPTION,PickWhseWkshLine.FIELDCAPTION("Worksheet Template Name"),
+              PickWhseWkshLine."Worksheet Template Name",PickWhseWkshLine.FIELDCAPTION(Name),
+              PickWhseWkshLine.Name,PickWhseWkshLine.FIELDCAPTION("Location Code"),
+              PickWhseWkshLine."Location Code",PickWhseWkshLine.FIELDCAPTION("Line No."),
+              PickWhseWkshLine."Line No.");
 
-        PickWkshLine.TESTFIELD("Qty. per Unit of Measure");
-        CreatePick.SetWhseWkshLine(PickWkshLine,TempNo);
-        CASE PickWkshLine."Whse. Document Type" OF
-          PickWkshLine."Whse. Document Type"::Shipment:
+        PickWhseWkshLine.TESTFIELD("Qty. per Unit of Measure");
+        CreatePick.SetWhseWkshLine(PickWhseWkshLine,TempNo);
+        CASE PickWhseWkshLine."Whse. Document Type" OF
+          PickWhseWkshLine."Whse. Document Type"::Shipment:
             CreatePick.SetTempWhseItemTrkgLine(
-              PickWkshLine."Whse. Document No.",DATABASE::"Warehouse Shipment Line",'',0,
-              PickWkshLine."Whse. Document Line No.",PickWkshLine."Location Code");
-          PickWkshLine."Whse. Document Type"::Assembly:
+              PickWhseWkshLine."Whse. Document No.",DATABASE::"Warehouse Shipment Line",'',0,
+              PickWhseWkshLine."Whse. Document Line No.",PickWhseWkshLine."Location Code");
+          PickWhseWkshLine."Whse. Document Type"::Assembly:
             CreatePick.SetTempWhseItemTrkgLine(
-              PickWkshLine."Whse. Document No.",DATABASE::"Assembly Line",'',0,
-              PickWkshLine."Whse. Document Line No.",PickWkshLine."Location Code");
-          PickWkshLine."Whse. Document Type"::"Internal Pick":
+              PickWhseWkshLine."Whse. Document No.",DATABASE::"Assembly Line",'',0,
+              PickWhseWkshLine."Whse. Document Line No.",PickWhseWkshLine."Location Code");
+          PickWhseWkshLine."Whse. Document Type"::"Internal Pick":
             CreatePick.SetTempWhseItemTrkgLine(
-              PickWkshLine."Whse. Document No.",DATABASE::"Whse. Internal Pick Line",'',0,
-              PickWkshLine."Whse. Document Line No.",PickWkshLine."Location Code");
-          PickWkshLine."Whse. Document Type"::Production:
+              PickWhseWkshLine."Whse. Document No.",DATABASE::"Whse. Internal Pick Line",'',0,
+              PickWhseWkshLine."Whse. Document Line No.",PickWhseWkshLine."Location Code");
+          PickWhseWkshLine."Whse. Document Type"::Production:
             CreatePick.SetTempWhseItemTrkgLine(
-              PickWkshLine."Source No.",PickWkshLine."Source Type",'',PickWkshLine."Source Line No.",
-              PickWkshLine."Source Subline No.",PickWkshLine."Location Code");
+              PickWhseWkshLine."Source No.",PickWhseWkshLine."Source Type",'',PickWhseWkshLine."Source Line No.",
+              PickWhseWkshLine."Source Subline No.",PickWhseWkshLine."Location Code");
           ELSE // Movement Worksheet Line
             CreatePick.SetTempWhseItemTrkgLine(
-              PickWkshLine.Name,DATABASE::"Prod. Order Component",PickWkshLine."Worksheet Template Name",
-              0,PickWkshLine."Line No.",PickWkshLine."Location Code");
+              PickWhseWkshLine.Name,DATABASE::"Prod. Order Component",PickWhseWkshLine."Worksheet Template Name",
+              0,PickWhseWkshLine."Line No.",PickWhseWkshLine."Location Code");
         END;
 
-        PickQty := PickWkshLine."Qty. to Handle";
-        PickQtyBase := PickWkshLine."Qty. to Handle (Base)";
-        OnAfterSetQuantityToPick(PickWkshLine,PickQty,PickQtyBase);
+        PickQty := PickWhseWkshLine."Qty. to Handle";
+        PickQtyBase := PickWhseWkshLine."Qty. to Handle (Base)";
+        OnAfterSetQuantityToPick(PickWhseWkshLine,PickQty,PickQtyBase);
         IF (PickQty > 0) AND
-           (PickWkshLine."Destination Type" = PickWkshLine."Destination Type"::Customer)
+           (PickWhseWkshLine."Destination Type" = PickWhseWkshLine."Destination Type"::Customer)
         THEN BEGIN
-          PickWkshLine.TESTFIELD("Destination No.");
-          Cust.GET(PickWkshLine."Destination No.");
-          Cust.CheckBlockedCustOnDocs(Cust,PickWkshLine."Source Document",FALSE,FALSE);
+          PickWhseWkshLine.TESTFIELD("Destination No.");
+          Cust.GET(PickWhseWkshLine."Destination No.");
+          CASE PickWhseWkshLine."Source Document" OF
+            PickWhseWkshLine."Source Document"::"Sales Order":
+              Cust.CheckBlockedCustOnDocs(Cust,DummySalesHeader."Document Type"::Order,FALSE,FALSE);
+            PickWhseWkshLine."Source Document"::"Sales Return Order":
+              Cust.CheckBlockedCustOnDocs(Cust,DummySalesHeader."Document Type"::"Return Order",FALSE,FALSE);
+          END;
         END;
 
         CreatePick.SetCalledFromWksh(TRUE);
 
-        WITH PickWkshLine DO
+        WITH PickWhseWkshLine DO
           CreatePick.CreateTempLine("Location Code","Item No.","Variant Code",
             "Unit of Measure Code",'',"To Bin Code","Qty. per Unit of Measure",PickQty,PickQtyBase);
 
         TotalQtyPickedBase := CreatePick.GetActualQtyPickedBase;
 
         // Update/delete lines
-        PickWkshLine."Qty. to Handle (Base)" := PickWkshLine.CalcBaseQty(PickWkshLine."Qty. to Handle");
-        IF PickWkshLine."Qty. (Base)" =
-           PickWkshLine."Qty. Handled (Base)" + TotalQtyPickedBase
+        PickWhseWkshLine."Qty. to Handle (Base)" := PickWhseWkshLine.CalcBaseQty(PickWhseWkshLine."Qty. to Handle");
+        IF PickWhseWkshLine."Qty. (Base)" =
+           PickWhseWkshLine."Qty. Handled (Base)" + TotalQtyPickedBase
         THEN
-          PickWkshLine.DELETE(TRUE)
+          PickWhseWkshLine.DELETE(TRUE)
         ELSE BEGIN
-          PickWkshLine."Qty. Handled" := PickWkshLine."Qty. Handled" + PickWkshLine.CalcQty(TotalQtyPickedBase);
-          PickWkshLine."Qty. Handled (Base)" := PickWkshLine.CalcBaseQty(PickWkshLine."Qty. Handled");
-          PickWkshLine."Qty. Outstanding" := PickWkshLine.Quantity - PickWkshLine."Qty. Handled";
-          PickWkshLine."Qty. Outstanding (Base)" := PickWkshLine.CalcBaseQty(PickWkshLine."Qty. Outstanding");
-          PickWkshLine."Qty. to Handle" := 0;
-          PickWkshLine."Qty. to Handle (Base)" := 0;
-          PickWkshLine.MODIFY;
+          PickWhseWkshLine."Qty. Handled" := PickWhseWkshLine."Qty. Handled" + PickWhseWkshLine.CalcQty(TotalQtyPickedBase);
+          PickWhseWkshLine."Qty. Handled (Base)" := PickWhseWkshLine.CalcBaseQty(PickWhseWkshLine."Qty. Handled");
+          PickWhseWkshLine."Qty. Outstanding" := PickWhseWkshLine.Quantity - PickWhseWkshLine."Qty. Handled";
+          PickWhseWkshLine."Qty. Outstanding (Base)" := PickWhseWkshLine.CalcBaseQty(PickWhseWkshLine."Qty. Outstanding");
+          PickWhseWkshLine."Qty. to Handle" := 0;
+          PickWhseWkshLine."Qty. to Handle (Base)" := 0;
+          OnBeforePickWhseWkshLineModify(PickWhseWkshLine);
+          PickWhseWkshLine.MODIFY;
         END;
-      UNTIL PickWkshLine.NEXT = 0;
+      UNTIL PickWhseWkshLine.NEXT = 0;
 
       OldFirstSetPickNo := FirstSetPickNo;
+      OnBeforeCreatePickWhseDocument(PickWhseWkshLine);
       CreatePick.CreateWhseDocument(FirstSetPickNo,LastPickNo,FALSE);
       IF FirstSetPickNo = OldFirstSetPickNo THEN
         EXIT;
@@ -373,10 +381,10 @@
     END;
 
     [External]
-    PROCEDURE SetWkshPickLine@4(VAR PickWkshLine2@1000 : Record 7326);
+    PROCEDURE SetWkshPickLine@4(VAR PickWhseWkshLine2@1000 : Record 7326);
     BEGIN
-      PickWkshLine.COPYFILTERS(PickWkshLine2);
-      LocationCode := PickWkshLine2."Location Code";
+      PickWhseWkshLine.COPYFILTERS(PickWhseWkshLine2);
+      LocationCode := PickWhseWkshLine2."Location Code";
     END;
 
     [External]
@@ -426,22 +434,22 @@
     LOCAL PROCEDURE SetPickFilters@6();
     BEGIN
       IF PerItem THEN BEGIN
-        PickWkshLine.SETRANGE("Item No.",PickWkshLine."Item No.");
+        PickWhseWkshLine.SETRANGE("Item No.",PickWhseWkshLine."Item No.");
         IF PerBin THEN
           SetPerBinFilters
         ELSE BEGIN
           IF NOT Location."Bin Mandatory" THEN
-            PickWkshLineFilter.COPYFILTER("Shelf No.",PickWkshLine."Shelf No.");
+            PickWhseWkshLineFilter.COPYFILTER("Shelf No.",PickWhseWkshLine."Shelf No.");
           SetPerDateFilters;
         END;
-        PickWkshLineFilter.COPYFILTER("Item No.",PickWkshLine."Item No.");
+        PickWhseWkshLineFilter.COPYFILTER("Item No.",PickWhseWkshLine."Item No.");
       END ELSE BEGIN
-        PickWkshLineFilter.COPYFILTER("Item No.",PickWkshLine."Item No.");
+        PickWhseWkshLineFilter.COPYFILTER("Item No.",PickWhseWkshLine."Item No.");
         IF PerBin THEN
           SetPerBinFilters
         ELSE BEGIN
           IF NOT Location."Bin Mandatory" THEN
-            PickWkshLineFilter.COPYFILTER("Shelf No.",PickWkshLine."Shelf No.");
+            PickWhseWkshLineFilter.COPYFILTER("Shelf No.",PickWhseWkshLine."Shelf No.");
           SetPerDateFilters;
         END;
       END;
@@ -450,27 +458,27 @@
     LOCAL PROCEDURE SetPerBinFilters@7();
     BEGIN
       IF NOT Location."Bin Mandatory" THEN
-        PickWkshLine.SETRANGE("Shelf No.",PickWkshLine."Shelf No.");
+        PickWhseWkshLine.SETRANGE("Shelf No.",PickWhseWkshLine."Shelf No.");
       IF PerDate THEN BEGIN
-        PickWkshLine.SETRANGE("Due Date",PickWkshLine."Due Date");
+        PickWhseWkshLine.SETRANGE("Due Date",PickWhseWkshLine."Due Date");
         CreateTempLine;
-        PickWkshLineFilter.COPYFILTER("Due Date",PickWkshLine."Due Date");
+        PickWhseWkshLineFilter.COPYFILTER("Due Date",PickWhseWkshLine."Due Date");
       END ELSE BEGIN
-        PickWkshLineFilter.COPYFILTER("Due Date",PickWkshLine."Due Date");
+        PickWhseWkshLineFilter.COPYFILTER("Due Date",PickWhseWkshLine."Due Date");
         CreateTempLine;
       END;
       IF NOT Location."Bin Mandatory" THEN
-        PickWkshLineFilter.COPYFILTER("Shelf No.",PickWkshLine."Shelf No.");
+        PickWhseWkshLineFilter.COPYFILTER("Shelf No.",PickWhseWkshLine."Shelf No.");
     END;
 
     LOCAL PROCEDURE SetPerDateFilters@10();
     BEGIN
       IF PerDate THEN BEGIN
-        PickWkshLine.SETRANGE("Due Date",PickWkshLine."Due Date");
+        PickWhseWkshLine.SETRANGE("Due Date",PickWhseWkshLine."Due Date");
         CreateTempLine;
-        PickWkshLineFilter.COPYFILTER("Due Date",PickWkshLine."Due Date");
+        PickWhseWkshLineFilter.COPYFILTER("Due Date",PickWhseWkshLine."Due Date");
       END ELSE BEGIN
-        PickWkshLineFilter.COPYFILTER("Due Date",PickWkshLine."Due Date");
+        PickWhseWkshLineFilter.COPYFILTER("Due Date",PickWhseWkshLine."Due Date");
         CreateTempLine;
       END;
     END;
@@ -487,6 +495,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeCheckPickActivity@12(VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePickWhseDocument@13(VAR WhseWorksheetLine@1000 : Record 7326);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePickWhseWkshLineModify@9(VAR PickWhseWkshLine@1000 : Record 7326);
     BEGIN
     END;
 

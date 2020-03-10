@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -138,6 +138,7 @@
             IF TempWhseItemTrackingLine."Qty. to Handle (Base)" <> 0 THEN BEGIN
               IF TempWhseItemTrackingLine."Qty. to Handle (Base)" > RemQtyToPickBase THEN BEGIN
                 TempWhseItemTrackingLine."Qty. to Handle (Base)" := RemQtyToPickBase;
+                OnBeforeTempWhseItemTrackingLineModifyOnAfterAssignRemQtyToPickBase(TempWhseItemTrackingLine);
                 TempWhseItemTrackingLine.MODIFY;
               END;
               NewQtyToHandle :=
@@ -638,7 +639,7 @@
                 SourceType,SourceSubType,SourceNo,SourceLineNo,SourceSubLineNo,TotalQtytoPickBase,AvailableQtyBase);
 
               IF AvailableQtyBase > 0 THEN BEGIN
-                ToQtyToPickBase := CalcQtyToPickBase(FromBinContent);
+                ToQtyToPickBase := CalcQtyToPickBase(FromBinContent,TempWhseActivLine);
                 IF AvailableQtyBase > ToQtyToPickBase THEN
                   AvailableQtyBase := ToQtyToPickBase;
 
@@ -888,7 +889,8 @@
       EXIT(TRUE);
     END;
 
-    LOCAL PROCEDURE CalcBinAvailQtyToPick@5(VAR QtyToPickBase@1001 : Decimal;VAR BinContent@1002 : Record 7302;VAR TempWhseActivLine@1000 : Record 5767);
+    [External]
+    PROCEDURE CalcBinAvailQtyToPick@5(VAR QtyToPickBase@1001 : Decimal;VAR BinContent@1002 : Record 7302;VAR TempWhseActivLine@1000 : Record 5767);
     VAR
       AvailableQtyBase@1004 : Decimal;
     BEGIN
@@ -2511,7 +2513,7 @@
       CalledFromMoveWksh := CalledFromMoveWksh2;
     END;
 
-    LOCAL PROCEDURE CalcQtyToPickBase@49(VAR BinContent@1002 : Record 7302) : Decimal;
+    LOCAL PROCEDURE CalcQtyToPickBase@49(VAR BinContent@1002 : Record 7302;VAR TempWhseActivLine@1000 : TEMPORARY Record 5767) : Decimal;
     VAR
       WhseEntry@1003 : Record 7312;
       WhseActivLine@1004 : Record 5767;
@@ -3504,6 +3506,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnBeforeTempWhseItemTrackingLineModify@138(VAR TempWhseItemTrackingLine@1000 : TEMPORARY Record 6550);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTempWhseItemTrackingLineModifyOnAfterAssignRemQtyToPickBase@143(VAR TempWhseItemTrackingLine@1000 : TEMPORARY Record 6550);
     BEGIN
     END;
 

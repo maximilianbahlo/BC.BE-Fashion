@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.05;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -578,6 +578,8 @@
         END;
         WhseShptHeaderParam.MODIFY;
       END;
+
+      OnAfterPostUpdateWhseDocuments(WhseShptHeaderParam);
     END;
 
     [External]
@@ -996,7 +998,7 @@
                 PurchLine.VALIDATE("Qty. to Invoice",0);
               END;
             END;
-            OnBeforePurchLineModify(PurchLine,WhseShptLine,ModifyLine);
+            OnBeforePurchLineModify(PurchLine,WhseShptLine,ModifyLine,Invoice);
             IF ModifyLine THEN
               PurchLine.MODIFY;
           UNTIL PurchLine.NEXT = 0;
@@ -1172,6 +1174,11 @@
     END;
 
     [Integration]
+    LOCAL PROCEDURE OnAfterPostUpdateWhseDocuments@58(VAR WhseShptHeader@1000 : Record 7320);
+    BEGIN
+    END;
+
+    [Integration]
     LOCAL PROCEDURE OnAfterPostWhseJnlLine@31(VAR WarehouseShipmentLine@1000 : Record 7321);
     BEGIN
     END;
@@ -1197,7 +1204,7 @@
     END;
 
     [Integration]
-    LOCAL PROCEDURE OnBeforePurchLineModify@34(VAR PurchaseLine@1000 : Record 39;WarehouseShipmentLine@1003 : Record 7321;VAR ModifyLine@1001 : Boolean);
+    LOCAL PROCEDURE OnBeforePurchLineModify@34(VAR PurchaseLine@1000 : Record 39;WarehouseShipmentLine@1003 : Record 7321;VAR ModifyLine@1001 : Boolean;Invoice@1002 : Boolean);
     BEGIN
     END;
 

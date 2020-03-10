@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -40,6 +40,7 @@
                                   IF SalesLine.FINDFIRST THEN BEGIN
                                     SalesLine.SETRANGE("Quantity Invoiced");
                                     SalesLine.SETFILTER("Outstanding Quantity",'<>0');
+                                    OnAfterSetSalesLineFilters(SalesLine);
                                     IF NOT SalesLine.FINDFIRST THEN BEGIN
                                       SalesLine.SETRANGE("Outstanding Quantity");
                                       SalesLine.SETFILTER("Qty. Shipped Not Invoiced",'<>0');
@@ -100,6 +101,11 @@
       SalesCommentLine@1003 : Record 44;
       ArchiveManagement@1007 : Codeunit 5063;
       Window@1005 : Dialog;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterSetSalesLineFilters@3(VAR SalesLine@1000 : Record 37);
+    BEGIN
+    END;
 
     [Integration]
     LOCAL PROCEDURE OnBeforeDeleteSalesHeader@1(VAR SalesHeader@1000 : Record 36);

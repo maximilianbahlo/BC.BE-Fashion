@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -24,6 +24,11 @@
       SourceDocument@1000 : ',S. Order,S. Invoice,S. Credit Memo,S. Return Order,P. Order,P. Invoice,P. Credit Memo,P. Return Order,Inb. Transfer,Outb. Transfer,Prod. Consumption,Item Jnl.,Phys. Invt. Jnl.,Reclass. Jnl.,Consumption Jnl.,Output Jnl.,BOM Jnl.,Serv. Order,Job Jnl.,Assembly Consumption,Assembly Order';
       IsHandled@1003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetSourceDocument(SourceType,SourceSubtype,SourceDocument,IsHandled);
+      IF IsHandled THEN
+        EXIT(SourceDocument);
+
       CASE SourceType OF
         DATABASE::"Sales Line":
           CASE SourceSubtype OF
@@ -86,7 +91,14 @@
 
     [External]
     PROCEDURE GetSourceType@1(WhseWkshLine@1000 : Record 7326) SourceType : Integer;
+    VAR
+      IsHandled@1001 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeGetSourceType(WhseWkshLine,SourceType,IsHandled);
+      IF IsHandled THEN
+        EXIT(SourceType);
+
       WITH WhseWkshLine DO
         CASE "Whse. Document Type" OF
           "Whse. Document Type"::Receipt:
@@ -219,6 +231,16 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterGetSourceDocument@6(SourceType@1000 : Integer;SourceSubtype@1001 : Integer;VAR SourceDocument@1002 : Option;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSourceDocument@9(SourceType@1001 : Integer;SourceSubtype@1000 : Integer;VAR SourceDocument@1002 : Option;VAR IsHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetSourceType@8(WhseWorksheetLine@1000 : Record 7326;VAR SourceType@1001 : Integer;VAR IsHandled@1002 : Boolean);
     BEGIN
     END;
 

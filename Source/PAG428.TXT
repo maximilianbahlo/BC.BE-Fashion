@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.02,SAL;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -69,12 +69,6 @@
                 SourceExpr="Account No.";
                 Visible=FALSE }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Resource No." }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Interface Type" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -95,11 +89,6 @@
   {
 
     BEGIN
-    {
-      Fashion SAL
-
-      BEDAV BSF 31.03.16 - neues Control "Interface Type"
-    }
     END.
   }
 }

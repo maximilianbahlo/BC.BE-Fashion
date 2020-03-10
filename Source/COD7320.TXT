@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.06;
   }
   PROPERTIES
   {
@@ -191,6 +191,7 @@
       WITH OldPostedWhseRcptLine DO BEGIN
         "Qty. Put Away" := Quantity;
         "Qty. Put Away (Base)" := "Qty. (Base)";
+        OnBeforeOldPostedWhseRcptLineModify(OldPostedWhseRcptLine);
         MODIFY;
 
         NewPostedWhseRcptLine.SETRANGE("No.","No.");
@@ -455,6 +456,11 @@
 
     [Integration]
     LOCAL PROCEDURE OnAfterUpdateWhseRequestShpt@1000(VAR PostedWhseShipmentLine@1000 : Record 7323);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOldPostedWhseRcptLineModify@32(VAR PostedWhseReceiptLine@1000 : Record 7319);
     BEGIN
     END;
 

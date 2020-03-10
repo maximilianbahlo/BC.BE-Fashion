@@ -4,7 +4,7 @@
   {
     Date=24.03.19;
     Time=12:00:00;
-    Version List=NAVW114.00,FN9.01;
+    Version List=NAVW114.00;
   }
   PROPERTIES
   {
@@ -67,34 +67,7 @@
   CODE
   {
 
-    PROCEDURE GetSelectionFilterPostCode_FN@5079201() : Text;
-    VAR
-      PostCode_LT@5079201 : Record 225;
-      SelectionFilterManagement_LC@5079200 : Codeunit 5079425;
     BEGIN
-      // BEDAV CLI 17.12.15..
-      CurrPage.SETSELECTIONFILTER(PostCode_LT);
-      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForPostCode_FN(PostCode_LT));
-      // ..BEDAV CLI 17.12.15
-    END;
-
-    PROCEDURE GetSelectionFilterCity_FN@5079200() : Text;
-    VAR
-      PostCode_LT@5079201 : Record 225;
-      SelectionFilterManagement_LC@5079200 : Codeunit 5079425;
-    BEGIN
-      // BEDAV CLI 17.12.15..
-      CurrPage.SETSELECTIONFILTER(PostCode_LT);
-      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForCity_FN(PostCode_LT));
-      // ..BEDAV CLI 17.12.15
-    END;
-
-    BEGIN
-    {
-      Fashion
-      BEDAV CLI 17.12.15 Fkt. GetSelectionFilterPostCode_FN, GetSelectionFilterCity_FN eingefügt
-      beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilterPostCode_FN" und"GetSelectionFilterCity_FN" geändert (COD46 -> COD5079425)
-    }
     END.
   }
 }

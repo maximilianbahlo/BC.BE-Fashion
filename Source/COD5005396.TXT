@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=22.09.19;
     Time=12:00:00;
-    Version List=NAVDACH14.00;
+    Version List=NAVDACH14.06;
   }
   PROPERTIES
   {
@@ -28,17 +28,28 @@
       UNTIL DACHReportSelections.NEXT = 0;
     END;
 
-    PROCEDURE IssuedDeliveryRemindPrint@114001(IssuedDeliveryReminderHeader@1140000 : Record 5005272;ShowRequestForm@1140001 : Boolean);
+    PROCEDURE IssuedDeliveryRemindPrint@114001(IssuedDeliveryReminderHeader@1140000 : Record 5005272;ShowRequestPage@1140001 : Boolean);
     VAR
       DACHReportSelections@1140002 : Record 26100;
+      IsHandled@1140003 : Boolean;
     BEGIN
+      IsHandled := FALSE;
+      OnBeforeIssuedDeliveryRemindPrint(IssuedDeliveryReminderHeader,ShowRequestPage,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
       IssuedDeliveryReminderHeader.SETRANGE("No.",IssuedDeliveryReminderHeader."No.");
       DACHReportSelections.SETRANGE(Usage,DACHReportSelections.Usage::"Issued Delivery Reminder");
       DACHReportSelections.SETFILTER("Report ID",'<>0');
       DACHReportSelections.FIND('-');
       REPEAT
-        REPORT.RUNMODAL(DACHReportSelections."Report ID",ShowRequestForm,FALSE,IssuedDeliveryReminderHeader)
+        REPORT.RUNMODAL(DACHReportSelections."Report ID",ShowRequestPage,FALSE,IssuedDeliveryReminderHeader)
       UNTIL DACHReportSelections.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeIssuedDeliveryRemindPrint@1140001(VAR IssuedDelivReminderHeader@1140000 : Record 5005272;VAR ShowRequestPage@1140001 : Boolean;VAR IsHandled@1140002 : Boolean);
+    BEGIN
     END;
 
     BEGIN
