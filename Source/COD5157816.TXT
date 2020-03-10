@@ -1,0 +1,37 @@
+﻿OBJECT Codeunit 5157816 OPP Dir. Import via Job Queue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    OnRun=VAR
+            OPPOnPremTools@5157802 : Codeunit 5157825;
+          BEGIN
+            // use this codeunit to import statements etc. as shown in the Pmt. Import Directory via job queue
+            OPPOnPremTools.ImportDirectories(FALSE,0);
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA  24.11.17   OPplus
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

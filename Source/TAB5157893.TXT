@@ -1,0 +1,319 @@
+﻿OBJECT Table 5157893 OPP Payment Type Code
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Zahlungsartencode;
+               ENU=Payment Type Code];
+    LookupPageID=Page5157902;
+    DrillDownPageID=Page5157902;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 3   ;   ;Bank Branch Code required;Boolean  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankleitzahl erforderlich;
+                                                              ENU=Bank Branch Code required];
+                                                   Editable=No }
+    { 4   ;   ;Bank Account No. required;Boolean  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonummer erforderlich;
+                                                              ENU=Bank Account No. required];
+                                                   Editable=No }
+    { 5   ;   ;Bank Branch Code Min. Length;Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Min. Länge Bankleitzahl;
+                                                              ENU=Bank Branch Code Min. Length];
+                                                   Editable=No }
+    { 6   ;   ;Bank Branch Code Max. Length;Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Max. Länge Bankleitzahl;
+                                                              ENU=Bank Branch Code Max. Length];
+                                                   Editable=No }
+    { 7   ;   ;Bank Account No. Min. Length;Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Min. Länge Kontonummer;
+                                                              ENU=Bank Account No. Min. Length];
+                                                   Editable=No }
+    { 8   ;   ;Bank Account No. Max. Length;Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Max. Länge Kontonummer;
+                                                              ENU=Bank Account No. Max. Length];
+                                                   Editable=No }
+    { 9   ;   ;BIC Code required   ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=BIC erforderlich;
+                                                              ENU=BIC Code required];
+                                                   Editable=No }
+    { 10  ;   ;IBAN required       ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=IBAN erforderlich;
+                                                              ENU=IBAN required];
+                                                   Editable=No }
+    { 11  ;   ;Payment Direction   ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungsrichtung;
+                                                              ENU=Payment Direction];
+                                                   OptionCaptionML=[DEU=Beide,Eingehend,Ausgehend;
+                                                                    ENU=Both,Incoming,Outgoing];
+                                                   OptionString=Both,Incoming,Outgoing;
+                                                   Editable=No }
+    { 12  ;   ;Country/Region Code required;Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ländercode erforderlich;
+                                                              ENU=Country/Region Code required];
+                                                   Editable=No }
+    { 13  ;   ;Total Amount        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gesamtbetrag;
+                                                              ENU=Total Amount];
+                                                   Editable=No }
+    { 14  ;   ;Separate Currency   ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währung trennen;
+                                                              ENU=Separate Currency];
+                                                   Editable=No }
+    { 15  ;   ;Fees allowed        ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gebührenregelung möglich;
+                                                              ENU=Fees allowed];
+                                                   Editable=No }
+    { 16  ;   ;EUR Payment         ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=EUR Zahlung;
+                                                              ENU=EUR Payment];
+                                                   Editable=No }
+    { 17  ;   ;Total Amount (LCY)  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gesamtbetrag (MW);
+                                                              ENU=Total Amount (LCY)];
+                                                   Editable=No }
+    { 18  ;   ;Fixed Currency Code ;Code3         ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fester Währungscode;
+                                                              ENU=Fixed Currency Code];
+                                                   Editable=No }
+    { 19  ;   ;Application only    ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nur Ausgleich;
+                                                              ENU=Application only];
+                                                   Editable=No }
+    { 20  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Länder-/Regionscode;
+                                                              ENU=Country/Region Code];
+                                                   Editable=No }
+    { 21  ;   ;No Settling         ;Boolean       ;InitValue=No;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Keine Verrechnung;
+                                                              ENU=No Settling];
+                                                   Editable=No }
+    { 22  ;   ;Create File         ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datei erzeugen;
+                                                              ENU=Create File];
+                                                   Editable=No }
+    { 23  ;   ;Four Purposes       ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vier Verwendungszwecke;
+                                                              ENU=Four References];
+                                                   Editable=No }
+    { 24  ;   ;SWIFT Code required ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=SWIFT erforderlich;
+                                                              ENU=SWIFT Code required];
+                                                   Editable=No }
+    { 25  ;   ;Vendor Purpose Text ;Text30        ;OnValidate=VAR
+                                                                SlashSign@5157802 : Text[1];
+                                                              BEGIN
+                                                                SlashSign := '\';
+                                                                IF (STRPOS("Vendor Purpose Text",'@') <> 0) AND (STRPOS("Vendor Purpose Text",'\') <> 0) THEN
+                                                                  ERROR(Text005,SlashSign);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Text Verwendungszweck Kreditor;
+                                                              ENU=Vendor Purpose Text] }
+    { 26  ;   ;Max. Pos. Payment Note;Integer     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Avis ab Posten;
+                                                              ENU=Max. Pos. Payment Note] }
+    { 27  ;   ;Customer Purpose Text;Text30       ;OnValidate=VAR
+                                                                SlashSign@5157802 : Text[1];
+                                                              BEGIN
+                                                                SlashSign := '\';
+                                                                IF (STRPOS("Customer Purpose Text",'@') <> 0) AND (STRPOS("Customer Purpose Text",'\') <> 0) THEN
+                                                                  ERROR(Text005,SlashSign);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Text Verwendungszweck Debitor;
+                                                              ENU=Customer Purpose Text] }
+    { 28  ;   ;Payment Note Purpose Text;Text30   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Avis Verwendungszweck;
+                                                              ENU=Payment Note Purpose Text] }
+    { 29  ;   ;Vendor Purpose Text Header;Text30  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verwendungszweck Kopf Kreditor;
+                                                              ENU=Purpose Text Header Vendor] }
+    { 30  ;   ;Purpose Text Footer ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verwendungszweck Fuß;
+                                                              ENU=Purpose Text Footer] }
+    { 31  ;   ;Limit Payment Amount (LCY);Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Grenzwert Zahlbetrag (MW);
+                                                              ENU=Limit Payment Amount (LCY)] }
+    { 32  ;   ;Limit Lines per Head;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Neuer Kopf ab Posten;
+                                                              ENU=New Head per Entry] }
+    { 33  ;   ;Purposes Lines      ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anzahl Verwendungszwecke;
+                                                              ENU=Purposes Lines];
+                                                   Editable=No }
+    { 34  ;   ;Purposes Width      ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Textbreite Verwendungszwecke;
+                                                              ENU=Purposes Width];
+                                                   Editable=No }
+    { 35  ;   ;Pmt. File Path      ;Code250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgabepfad Zahlungsdateien;
+                                                              ENU=Pmt. File Path];
+                                                   Description=ONPRE }
+    { 36  ;   ;File Supplement     ;Code10        ;OnValidate=BEGIN
+                                                                IF STRLEN("File Supplement") > 0 THEN
+                                                                  IF COPYSTR("File Supplement",1,1) <> '.' THEN
+                                                                    "File Supplement" := '.' + "File Supplement";
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dateiendung;
+                                                              ENU=File Extension] }
+    { 37  ;   ;File Prefix         ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datei Präfix;
+                                                              ENU=File Prefix] }
+    { 38  ;   ;Customer Purpose Text Header;Text30;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verwendungszweck Kopf Debitor;
+                                                              ENU=Customer Purpose Text Header] }
+    { 39  ;   ;Settled Payment Type Code;Code10   ;TableRelation="OPP Payment Type Code";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungsart für Verrechnung;
+                                                              ENU=Settled Payment Type Code];
+                                                   Description=EXT }
+    { 40  ;   ;Text Application    ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Text Ausgleichsbuchung;
+                                                              ENU=Text Application] }
+    { 41  ;   ;Inactive            ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Inaktiv;
+                                                              ENU=Inactive] }
+    { 42  ;   ;Payment Total (LCY) ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum(Table5157897.Field57 WHERE (Field1=FIELD(Journal Template Name Filter),
+                                                                                               Field2=FIELD(Journal Batch Name Filter),
+                                                                                               Field32=FIELD(Code)));
+                                                   CaptionML=[DEU=Zahlungssumme (MW);
+                                                              ENU=Payment Total (LCY)];
+                                                   Editable=No }
+    { 43  ;   ;Journal Template Name Filter;Code10;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Buch.-Blattvorlagenname Filter;
+                                                              ENU=Journal Template Name Filter] }
+    { 44  ;   ;Journal Batch Name Filter;Code10   ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Fibu Buch.-Blattname Filter;
+                                                              ENU=Journal Batch Name Filter] }
+    { 46  ;   ;ISO Pmt. Header SvcLvl;Option      ;OnValidate=BEGIN
+                                                                IF "ISO Pmt. Header SvcLvl" <> "ISO Pmt. Header SvcLvl"::" " THEN
+                                                                  TESTFIELD("ISO Pmt. Default Trans. SvcLvl","ISO Pmt. Default Trans. SvcLvl"::" ");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ISO Zahlungsdateikopf-SvcLvl;
+                                                              ENU=ISO Pmt. File Header SvcLvl];
+                                                   OptionCaptionML=[DEU=" ,URGP,NURG,SDVA,PRPT";
+                                                                    ENU=" ,URGP,NURG,SDVA,PRPT"];
+                                                   OptionString=[ ,URGP,NURG,SDVA,PRPT] }
+    { 47  ;   ;ISO Pmt. Default Trans. SvcLvl;Option;
+                                                   OnValidate=BEGIN
+                                                                IF "ISO Pmt. Default Trans. SvcLvl" <> "ISO Pmt. Default Trans. SvcLvl"::" " THEN
+                                                                  TESTFIELD("ISO Pmt. Header SvcLvl","ISO Pmt. Header SvcLvl"::" ");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ISO Vorgabe Transaktions-SvcLvl;
+                                                              ENU=ISO Pmt. Default Trans. SvcLvl];
+                                                   OptionCaptionML=[DEU=" ,URGP,NURG,SDVA,PRPT";
+                                                                    ENU=" ,URGP,NURG,SDVA,PRPT"];
+                                                   OptionString=[ ,URGP,NURG,SDVA,PRPT] }
+    { 48  ;   ;Instruction Codes Evaluated;Boolean;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Weisungsschlüssel werden ausgewertet;
+                                                              ENU=Instruction Codes are evaluated];
+                                                   Editable=No }
+    { 49  ;   ;Default Instruction Code;Code10    ;TableRelation=Table5157902.Field2 WHERE (Field1=CONST(1),
+                                                                                            Field6=FIELD(Code));
+                                                   OnValidate=BEGIN
+                                                                IF "Default Instruction Code" <> '' THEN
+                                                                  TESTFIELD("Instruction Codes Evaluated",TRUE);
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Weisungsschlüssel;
+                                                              ENU=Default Instruction Code] }
+    { 50  ;   ;No. of Payment Heads;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Table5157896 WHERE (Field28=FIELD(Journal Template Name Filter),
+                                                                                         Field30=FIELD(Journal Batch Name Filter),
+                                                                                         Field25=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl Zahlungsköpfe;
+                                                              ENU=No. of Payment Heads];
+                                                   Editable=No }
+    { 51  ;   ;No. of Struct. Ref. per Header;Integer;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anz. strukturierte Ref. pro Kopf;
+                                                              ENU=No. of Struct. Ref. per Header] }
+    { 52  ;   ;Split Pmt. Hd. per Ref. Type;Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZV-Köpfe pro Verw.-Zw.-Art. splitten;
+                                                              ENU=Split Pmt. Hd. per Ref. Type] }
+    { 5157960;;Min. Amount for Pmt. Split;Integer ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Min. Betrag für Zlg.-Aufteilung;
+                                                              ENU=Min. Amount for Pmt. Split];
+                                                   Description=PMT AT }
+    { 5157961;;Max. Amount for Pmt. Split;Integer ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Max. Betrag für Zlg.-Aufteilung;
+                                                              ENU=Max. Amount for Pmt. Split];
+                                                   Description=PMT AT }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Code,Description                         }
+  }
+  CODE
+  {
+    VAR
+      Text005@5157806 : TextConst 'DEU=Die Kombination von "@" und "%1" ist in den Verwendungszwecken nicht möglich.;ENU=The combination of "@" and "%1" is not possible.';
+
+    PROCEDURE PaymentTotalTypeCode@5157803(PmtTypeCode@5157802 : Code[10];JournalTemplateName@5157803 : Code[10];JournalBatchName@5157804 : Code[10]) : Decimal;
+    VAR
+      PaymentTypeCode@5157805 : Record 5157893;
+    BEGIN
+      IF PaymentTypeCode.GET(PmtTypeCode) THEN BEGIN
+        PaymentTypeCode.SETRANGE("Journal Template Name Filter",JournalTemplateName);
+        PaymentTypeCode.SETRANGE("Journal Batch Name Filter",JournalBatchName);
+        PaymentTypeCode.CALCFIELDS("Payment Total (LCY)");
+        EXIT(PaymentTypeCode."Payment Total (LCY)");
+      END ELSE
+        EXIT(0);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      AT   01.11.09   OPplus Payment AT
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

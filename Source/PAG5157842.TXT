@@ -1,0 +1,217 @@
+﻿OBJECT Page 5157842 OPP Association List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verbände;
+               ENU=Associations];
+    ApplicationArea=#All;
+    SourceTable=Table5157814;
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=Page5157843;
+    ActionList=ACTIONS
+    {
+      { 5157803 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157802 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ver&band;
+                                 ENU=Asso&ciation] }
+      { 5157804 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontenübersicht;
+                                 ENU=Account List];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CustomerList;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF Type = Type::Customer THEN BEGIN
+                                   Customer.SETCURRENTKEY("OPP Association No.");
+                                   Customer.SETRANGE("OPP Association No.","No.");
+                                   PAGE.RUNMODAL(0,Customer);
+                                 END ELSE IF Type = Type::Vendor THEN BEGIN
+                                   Vendor.SETCURRENTKEY("OPP Association No.");
+                                   Vendor.SETRANGE("OPP Association No.","No.");
+                                   PAGE.RUNMODAL(0,Vendor);
+                                 END;
+                               END;
+                                }
+      { 5157810 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History];
+                      Image=History }
+      { 5157809 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157848;
+                      RunPageLink=Field1=FIELD(Type),
+                                  Field2=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157815;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157814;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157813;2;Field     ;
+                ToolTipML=DEU=In diesem Feld müssen Sie die Art des Verbandes auswählen (Debitor oder Kreditor).;
+                ApplicationArea=#All;
+                SourceExpr=Type }
+
+    { 5157812;2;Field     ;
+                ToolTipML=DEU=In diesem Feld geben Sie die Nummer des Verbandes ein. Für die Verwendung einer Nummernserie müssen Sie in der OPplus Einrichtung auf der Registerkarte "Erw. Ausgleich" im Feld Verbandsnummern den entsprechenden Nummernseriencode hinterlegen. Sie können dabei eine der folgenden Methoden verwenden: Haben Sie eine Nummernserie als Vorgabe eingerichtet, drücken Sie "Enter" damit die Anwendung das Feld mit der nächsthöheren Nummer der Serie füllt. Wenn Sie mehrere Nummernserien eingerichtet haben, klicken Sie auf den AssistButton rechts im Feld und wählen Sie die Serie aus, die Sie verwenden möchten. Die Anwendung füllt daraufhin das Feld mit der nächst folgenden Nummer der entsprechenden Serie. Haben Sie keine Nummernserie eingerichtet oder hat die Nummernserie ein Häkchen im Feld Manuelle Nr. können Sie manuell eine Nummer vergeben. Sie können bis zu 20 Zeichen sowohl Ziffern als auch Buchstaben eingeben.;
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 5157805;2;Field     ;
+                ToolTipML=DEU=Hier tragen Sie die Nummer ein, die als führende Kontonr. des Verbandes gilt. Das Feld ist ebenfalls relevant bei parallelem Einsatz des Moduls OPplus Zahlungsverkehr, da aus der eingetragenen Kontonummer die für den Zahlungsverkehr notwendige Bankverbindung gezogen werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Leading Account No." }
+
+    { 5157833;2;Field     ;
+                ToolTipML=DEU=Hier können Sie den Namen eingeben. Sie können bis zu 50 Zeichen Eingeben, sowohl Ziffern als auch Buchstaben. Der Verbandsname wird Ihnen in Berichten sowie in der Form Erweiterter Ausgleich angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5157832;2;Field     ;
+                ToolTipML=[DEU="Hier können Sie einen Suchbegriff eingeben. Das Feld ∙Suchbegriff∙ können Sie dazu verwenden nach einem bestimmten Verband zu suchen an dessen Nummer Sie sich nicht erinnern können. Der Inhalt des Feldes ∙Suchbegriff∙ muss nicht derselbe sein wie der Inhalt des Feldes ∙Name∙. Sie können einen Suchbegriff eingeben, der bis zu 50 Zeichen umfassen darf; sowohl Ziffern als auch Buchstaben."];
+                ApplicationArea=#All;
+                SourceExpr="Search Name" }
+
+    { 5157831;2;Field     ;
+                ToolTipML=[DEU="Hier können Sie einen zusätzlichen Teil des Verbandes eingeben. Sie können bis zu 50 Zeichen sowohl Ziffern als auch Buchstaben eingeben. Sie können das Feld ∙Name 2∙ z. B. auch verwenden wenn der Verband einen langen Firmennamen hat. Der Inhalt des Feldes ∙Name 2∙ wird oftmals auf Ausdrucken verwendet; daher sollten Sie den Namen exakt in der Schreibweise eingeben, in der er auf den ausgedruckten Belegen erscheinen soll."];
+                ApplicationArea=#All;
+                SourceExpr="Name 2" }
+
+    { 5157830;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Adresse eingeben. Sie können bis zu 50 Zeichen sowohl Ziffern als auch Buchstaben eingeben. Da beim Ausdruck von Belegen oftmals auf den Inhalt dieses Adressfeldes zurückgegriffen wird sollten Sie die Adresse so eintragen wie sie gedruckt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr=Address }
+
+    { 5157829;2;Field     ;
+                ToolTipML=DEU=Hier können Sie eine zusätzliche Zeile der Adresse eingeben. Sie können bis zu 50 Zeichen sowohl Ziffern als auch Buchstaben eingeben. Da beim Ausdruck von Belegen oftmals auf den Inhalt des Feldes ∙Adresse 2∙ zurückgegriffen wird, sollten Sie die Adresse so eintragen, wie sie gedruckt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Address 2" }
+
+    { 5157828;2;Field     ;
+                ToolTipML=DEU=Dieses Feld enthält den Ort.;
+                ApplicationArea=#All;
+                SourceExpr=City }
+
+    { 5157827;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Telefonnummer eingeben. Sie können bis zu 50 Zeichen sowohl Ziffern als auch Buchstaben eingeben. Geben Sie die Telefonnummer in einem Standardformat ein, so dass sie auf ausgedruckten Belegen einheitlich erscheint.;
+                ApplicationArea=#All;
+                SourceExpr="Phone No." }
+
+    { 5157826;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Telexnummer des Verbandes eingeben. Sie können bis zu 20 Zeichen, sowohl Ziffern als auch Buchstaben, erfassen. Geben Sie die Telexnummer in einem Standardformat ein, so dass sie auf ausgedruckten Belegen einheitlich erscheint.;
+                ApplicationArea=#All;
+                SourceExpr="Telex No." }
+
+    { 5157825;2;Field     ;
+                ToolTipML=DEU=In diesem Feld können Sie einen Datumsfilter setzen. Wenn Sie in diesem Feld das Start- und Enddatum für eine Periode angegeben haben wird in einem Feld wie z. B. Bewegung nur die Bewegung in der angegebenen Periode angezeigt. Sie können ein Datum oder ein Zeitintervall eingeben.;
+                ApplicationArea=#All;
+                SourceExpr="Date Filter" }
+
+    { 5157824;2;Field     ;
+                ToolTipML=DEU=Hier kann ein Filter auf die Globale Dimension 1 gesetzt werden.;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Filter" }
+
+    { 5157823;2;Field     ;
+                ToolTipML=DEU=Hier kann ein Filter auf die Globale Dimension 2 gesetzt werden.;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 2 Filter" }
+
+    { 5157822;2;Field     ;
+                ToolTipML=DEU=Hier kann ein Filter auf die Währung gesetzt werden.;
+                ApplicationArea=#All;
+                SourceExpr="Currency Filter" }
+
+    { 5157821;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Faxnummer des Verbandes eingeben. Sie können bis zu 30 Zeichen sowohl Ziffern als auch Buchstaben eingeben. Geben Sie die Faxnummer in einem Standardformat ein, so dass sie auf ausgedruckten Belegen einheitlich erscheint.;
+                ApplicationArea=#All;
+                SourceExpr="Fax No." }
+
+    { 5157820;2;Field     ;
+                ToolTipML=DEU=Dieses Feld enthält die Postleitzahl.;
+                ApplicationArea=#All;
+                SourceExpr="Post Code" }
+
+    { 5157819;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Bundesregion des Verbandes eingeben. Sie können bis zu 30 Zeichen sowohl Ziffern als auch Buchstaben eingeben. Verwenden Sie eine einheitliche Schreibweise für die Bundesregionen, so dass diese in Ausdrucken einheitlich erscheinen. Die Anwendung verwendet den Code im Feld Länder-/Regionscode um die Bundesregion auf ausgedruckten Belegen zu formatieren.;
+                ApplicationArea=#All;
+                SourceExpr=County }
+
+    { 5157818;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die E-Mail-Adresse des Verbandes eingeben. Sie können bis zu 80 Zeichen sowohl Ziffern als auch Buchstaben erfassen.;
+                ApplicationArea=#All;
+                SourceExpr="E-Mail" }
+
+    { 5157817;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Adresse der Homepage des Verbandes eingeben. Sie können bis zu 80 Zeichen, sowohl Ziffern als auch Buchstaben, erfassen;
+                ApplicationArea=#All;
+                SourceExpr="Home Page" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=DEU=Geben Sie hier den Code einer Nummernserie ein. Sie können bis zu 10 Zeichen sowohl Ziffern als auch Buchstaben eingeben. Für jede Serie richten Sie einen Code und eine Beschreibung ein. Sie können in der Tabelle Nr.-Serienzeile zusätzliche Informationen zu den Nummernserien eingeben. Später geben Sie den Code in eines der Nummernfelder in einer Einrichtungstabelle ein zum Beispiel in das Feld Debitorennummern der Tabelle ∙Debitoren & Verkauf Einr.∙. Legen Sie dann einen neuen Debitor an, so ordnet die Anwendung diesem eine den Vorgaben des Codes entsprechende Debitorennummer zu. Verwenden Sie Codes, die eindeutig und einfach zu merken sind wie z. B.: DEB KRED FIBUBBL VK-BUCHBL. Der Code muss eindeutig sein - es ist nicht möglich denselben Code zweimal in einer Tabelle zu verwenden. Sie können beliebig viele Codes einrichten.;
+                ApplicationArea=#All;
+                SourceExpr="No. Series" }
+
+    { 5157811;2;Field     ;
+                ToolTipML=DEU=Wenn dieses Feld aktiviert ist, findet für den Verband eine Kreditlimitprüfung statt.;
+                ApplicationArea=#All;
+                SourceExpr="Association Credit Limit (LCY)" }
+
+    { 5157808;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157807;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157806;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Customer@5157802 : Record 18;
+      Vendor@5157803 : Record 23;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  01.11.08   Extended Application (Extension)
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

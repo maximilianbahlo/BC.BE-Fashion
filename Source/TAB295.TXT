@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -393,6 +393,10 @@
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
+    { 5157840;;OPP Salesperson Code;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code] }
   }
   KEYS
   {
@@ -932,6 +936,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  24.11.17   Views and Lists
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

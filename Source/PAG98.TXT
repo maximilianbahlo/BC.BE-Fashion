@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -740,6 +740,11 @@
                 SourceExpr="Depr. Acquisition Cost";
                 Visible=FALSE }
 
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP FA Error Entry No.";
+                Visible=FALSE }
+
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer der Rahmenbestellung an, aus der der Datensatz stammt.;
                            ENU=Specifies the number of the blanket order that the record originates from.];
@@ -1196,6 +1201,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   24.11.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

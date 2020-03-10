@@ -1,0 +1,104 @@
+﻿OBJECT Page 5157944 OPP Role Center Info Pmt. Exp.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsexport;
+               ENU=Payment Export];
+    SourceTable=Table5157925;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    ShowFilter=No;
+    OnOpenPage=VAR
+                 RoleCenterNotificationMgt@1001 : Codeunit 1430;
+               BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                   COMMIT;
+                 END;
+
+                 RoleCenterNotificationMgt.ShowNotifications;
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           RoleCenterNotificationMgt@1000 : Codeunit 1430;
+                         BEGIN
+                           RoleCenterNotificationMgt.HideEvaluationNotificationAfterStartingTrial;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5157828;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157826;1;Group     ;
+                CaptionML=[DEU=Zahlungsexport Info;
+                           ENU=Payment Export Info];
+                GroupType=CueGroup }
+
+    { 5157803;2;Field     ;
+                CaptionML=[DEU=Offene Vorschläge;
+                           ENU=Open Proposals];
+                ToolTipML=[DEU=Gibt die Anzahl der offenen Zahlungsvorschläge an.;
+                           ENU=Specifies the number of open payment proposals.];
+                ApplicationArea=#All;
+                SourceExpr="Open Proposals";
+                Image=Library }
+
+    { 5157806;2;Field     ;
+                CaptionML=[DEU=Offene Kred. ZV-Köpfe;
+                           ENU=Open Vend. Pmt. Prop. Heads];
+                ToolTipML=[DEU=Gibt die Anzahl der offenen Zahlungsvorschlagsköpfe mit der Kontoart Kreditor an.;
+                           ENU=Specifies the number of open payment proposal heads with account type vendor.];
+                ApplicationArea=#All;
+                SourceExpr="Open Vend Proposal";
+                DrillDownPageID=OPP Payment Proposal List;
+                Image=Library }
+
+    { 5157802;2;Field     ;
+                CaptionML=[DEU=Offener Kred. Betrag;
+                           ENU=Open Vend Amount];
+                ToolTipML=[DEU=Gibt den Betrag der offenen Zahlungsvorschlagsköpfe mit der Kontoart Kreditor an.;
+                           ENU=Specifies the amount of open payment proposal heads with account type vendor.];
+                ApplicationArea=#All;
+                SourceExpr="Amount Vend Proposal";
+                DrillDownPageID=OPP Pmt. Prop. Lines SubPage;
+                Image=Cash }
+
+    { 5157807;2;Field     ;
+                CaptionML=[DEU=Offene Deb. ZV-Köpfe;
+                           ENU=Open Cust. Pmt. Prop. Heads];
+                ToolTipML=[DEU=Gibt die Anzahl der offenen Zahlungsvorschlagsköpfe mit der Kontoart Debitor an.;
+                           ENU=Specifies the number of open payment proposal heads with account type customer.];
+                ApplicationArea=#All;
+                SourceExpr="Open Cust Proposal";
+                DrillDownPageID=OPP Payment Proposal List;
+                Image=Library }
+
+    { 5157804;2;Field     ;
+                CaptionML=[DEU=Offener Deb. Betrag;
+                           ENU=Open Cust Amount];
+                ToolTipML=[DEU=Gibt den Betrag der offenen Zahlungsvorschlagsköpfe mit der Kontoart Debitor an.;
+                           ENU=Specifies the amount of open payment proposal heads with account type customer.];
+                ApplicationArea=#All;
+                SourceExpr="Amount Cust Proposal";
+                DrillDownPageID=OPP Pmt. Prop. Lines SubPage;
+                Image=Cash }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

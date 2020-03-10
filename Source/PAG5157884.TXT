@@ -1,0 +1,558 @@
+﻿OBJECT Page 5157884 OPP Account Schedule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erw. Kontenschema;
+               ENU=Ext. Account Schedule];
+    MultipleNewLines=Yes;
+    SourceTable=Table85;
+    DataCaptionFields=Schedule Name;
+    PageType=Worksheet;
+    AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einfügen;
+                                ENU=New,Process,Report,Insert];
+    OnOpenPage=VAR
+                 OriginalSchedName@1000 : Code[10];
+               BEGIN
+                 OriginalSchedName := CurrentSchedName;
+                 OPPAccSchedMgt.OpenAndCheckSchedule(CurrentSchedName,Rec);
+                 IF CurrentSchedName <> OriginalSchedName THEN
+                   CurrentSchedNameOnAfterValidate;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF NOT DimCaptionsInitialized THEN
+                         DimCaptionsInitialized := TRUE;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157829 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157828 ;1   ;Action    ;
+                      Name=Overview;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Matrix;
+                                 ENU=Overview];
+                      ToolTipML=[DEU=Zeigen Sie eine Übersicht des aktuellen Kontenschemas an.;
+                                 ENU=View an overview of the current account schedule.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewDetails;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ExtAccSchedOverview@5157802 : Page 5157891;
+                               BEGIN
+                                 ExtAccSchedOverview.SetAccSchedName(CurrentSchedName);
+                                 ExtAccSchedOverview.RUN;
+                               END;
+                                }
+      { 5157827 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157826 ;1   ;Action    ;
+                      Name=Indent;
+                      CaptionML=[DEU=Einrücken;
+                                 ENU=Indent];
+                      ToolTipML=[DEU=Nehmen Sie diese Zeile in eine Zeilengruppe auf. Rücken Sie z. B. Zeilen für einen Bereich von Konten wie Einnahmearten ein.;
+                                 ENU=Make this row part of a group of rows. For example, indent rows that itemize a range of accounts, such as types of revenue.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Indent;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 AccScheduleLine@5157802 : Record 85;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(AccScheduleLine);
+                                 IF AccScheduleLine.FINDSET THEN
+                                   REPEAT
+                                     AccScheduleLine.Indent;
+                                     AccScheduleLine.MODIFY;
+                                   UNTIL AccScheduleLine.NEXT = 0;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157825 ;1   ;Action    ;
+                      Name=Outdent;
+                      CaptionML=[DEU=Ausrücken;
+                                 ENU=Outdent];
+                      ToolTipML=[DEU=Verschieben Sie diese Zeile eine Ebene nach außen.;
+                                 ENU=Move this row out one level.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=DecreaseIndent;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 AccScheduleLine@5157802 : Record 85;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(AccScheduleLine);
+                                 IF AccScheduleLine.FINDSET THEN
+                                   REPEAT
+                                     AccScheduleLine.Outdent;
+                                     AccScheduleLine.MODIFY;
+                                   UNTIL AccScheduleLine.NEXT = 0;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157824 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5157823 ;2   ;Action    ;
+                      Name=InsertGLAccounts;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Sachkonten einfügen;
+                                 ENU=Insert G/L Accounts];
+                      ToolTipML=[DEU=Öffnen Sie die Sachkontenliste, damit Sie dem Kontenschema Konten hinzufügen können.;
+                                 ENU=Open the list of general ledger accounts so you can add accounts to the account schedule.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=InsertAccount;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 AccSchedLine@5157802 : Record 85;
+                               BEGIN
+                                 CurrPage.UPDATE(TRUE);
+                                 SetupAccSchedLine(AccSchedLine);
+                                 OPPAccSchedMgt.InsertGLAccounts(AccSchedLine);
+                               END;
+                                }
+      { 5157822 ;2   ;Action    ;
+                      Name=InsertCFAccounts;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=CF-Konten einfügen;
+                                 ENU=Insert CF Accounts];
+                      ToolTipML=[DEU=Markiert die Cashflowkonten aus dem Cashflow-Kontenplan und kopiert diese in die Kontenschemazeilen.;
+                                 ENU=Mark the cash flow accounts from the chart of cash flow accounts and copy them to account schedule lines.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=InsertAccount;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 AccSchedLine@5157802 : Record 85;
+                               BEGIN
+                                 CurrPage.UPDATE(TRUE);
+                                 SetupAccSchedLine(AccSchedLine);
+                                 OPPAccSchedMgt.InsertCFAccounts(AccSchedLine);
+                               END;
+                                }
+      { 5157818 ;2   ;Action    ;
+                      Name=InsertCostTypes;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Kostenarten einfügen;
+                                 ENU=Insert Cost Types];
+                      ToolTipML=[DEU=Fügt Kostenarten ein, um die Art der Kosten zu analysieren, woher sie stammen und wer sie übernehmen muss.;
+                                 ENU=Insert cost types to analyze what the costs are, where the costs come from, and who should bear the costs.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=InsertAccount;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 AccSchedLine@5157802 : Record 85;
+                               BEGIN
+                                 CurrPage.UPDATE(TRUE);
+                                 SetupAccSchedLine(AccSchedLine);
+                                 OPPAccSchedMgt.InsertCostTypes(AccSchedLine);
+                               END;
+                                }
+      { 5157854 ;2   ;Action    ;
+                      Name=InsertAccGroups;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Kontengruppen einfügen;
+                                 ENU=Insert Account Groups];
+                      ToolTipML=[DEU=Öffnen Sie die Kontengruppenliste, damit Sie dem Kontenschema Kontengruppen hinzufügen können.;
+                                 ENU=Open the list of G/L account groups so you can add account groups to the account schedule.];
+                      ApplicationArea=#All;
+                      Image=InsertAccount;
+                      OnAction=VAR
+                                 AccSchedLine@5157802 : Record 85;
+                               BEGIN
+                                 CurrPage.UPDATE(TRUE);
+                                 SetupAccSchedLine(AccSchedLine);
+                                 OPPAnalysisTools.InsertGroups(AccSchedLine);
+                               END;
+                                }
+      { 5157814 ;2   ;Action    ;
+                      Name=EditColumnLayoutSetup;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Spaltenlayouteinrichtung bearbeiten;
+                                 ENU=Edit Column Layout Setup];
+                      ToolTipML=[DEU=Erstellt oder ändert das Spaltenlayout für den aktuellen Kontenschemanamen.;
+                                 ENU=Create or change the column layout for the current account schedule name.];
+                      ApplicationArea=#All;
+                      RunObject=Page 489;
+                      Promoted=Yes;
+                      Image=SetupColumns;
+                      PromotedCategory=Process }
+      { 5157813 ;    ;ActionContainer;
+                      CaptionML=[DEU=Berichte;
+                                 ENU=Reports];
+                      ActionContainerType=Reports }
+      { 5157804 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Aktualisieren;
+                                 ENU=Refresh] }
+      { 5157805 ;2   ;Action    ;
+                      CaptionML=[DEU=Schemaname 1 -> Akt. Schema;
+                                 ENU=Sched.-Name 1 -> Curr. Sched.];
+                      ApplicationArea=#All;
+                      Image=Planning;
+                      OnAction=BEGIN
+                                 OPPAnalysisTools.RefreshAccSchedule(Rec,1);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157806 ;2   ;Action    ;
+                      CaptionML=[DEU=Schemaname 2 -> Akt. Schema;
+                                 ENU=Sched.-Name 2 -> Curr. Sched.];
+                      ApplicationArea=#All;
+                      Image=Planning;
+                      OnAction=BEGIN
+                                 OPPAnalysisTools.RefreshAccSchedule(Rec,2);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157807 ;2   ;Action    ;
+                      CaptionML=[DEU=Schemaname 3 -> Akt. Schema;
+                                 ENU=Sched.-Name 3 -> Curr. Sched.];
+                      ApplicationArea=#All;
+                      Image=Planning;
+                      OnAction=BEGIN
+                                 OPPAnalysisTools.RefreshAccSchedule(Rec,3);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157808 ;2   ;Separator  }
+      { 5157809 ;2   ;Action    ;
+                      CaptionML=[DEU=Akt. Schema -> Schemaname 1;
+                                 ENU=Curr. Sched. -> Sched.-Name 1];
+                      ApplicationArea=#All;
+                      Image=Replan;
+                      OnAction=BEGIN
+                                 OPPAnalysisTools.RefreshAccount(Rec,1);
+                               END;
+                                }
+      { 5157810 ;2   ;Action    ;
+                      CaptionML=[DEU=Akt. Schema -> Schemaname 2;
+                                 ENU=Curr. Sched. -> Sched.-Name 2];
+                      ApplicationArea=#All;
+                      Image=Replan;
+                      OnAction=BEGIN
+                                 OPPAnalysisTools.RefreshAccount(Rec,2);
+                               END;
+                                }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=Akt. Schema -> Schemaname 3;
+                                 ENU=Curr. Sched. -> Sched.-Name 3];
+                      ApplicationArea=#All;
+                      Image=Replan;
+                      OnAction=BEGIN
+                                 OPPAnalysisTools.RefreshAccount(Rec,3);
+                               END;
+                                }
+      { 5157815 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Detailexport;
+                                 ENU=Detailed Export];
+                      ActionContainerType=NewDocumentItems }
+      { 5157816 ;2   ;Action    ;
+                      CaptionML=[DEU=Setzen;
+                                 ENU=Set];
+                      ApplicationArea=#All;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 OPPAnalysisTools.UpdateDetailexport("Schedule Name",TRUE);
+                               END;
+                                }
+      { 5157817 ;2   ;Action    ;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Remove];
+                      ApplicationArea=#All;
+                      Image=Cancel;
+                      OnAction=BEGIN
+                                 OPPAnalysisTools.UpdateDetailexport("Schedule Name",FALSE);
+                               END;
+                                }
+      { 5157830 ;1   ;Action    ;
+                      Name=Print;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 AccSchedName@5157803 : Record 84;
+                                 AccSched@5157802 : Report 5157888;
+                               BEGIN
+                                 AccSchedName.GET("Schedule Name");
+                                 AccSched.SetAccSchedName(AccSchedName.Name);
+                                 AccSched.SetColumnLayoutName(AccSchedName."Default Column Layout");
+                                 AccSched.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157834;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157833;1;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Kontenschemas an.;
+                           ENU=Specifies the name of the account schedule.];
+                ApplicationArea=#All;
+                SourceExpr=CurrentSchedName;
+                OnValidate=BEGIN
+                             OPPAccSchedMgt.CheckName(CurrentSchedName);
+                             CurrentSchedNameOnAfterValidate;
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(OPPAccSchedMgt.LookupName(CurrentSchedName,Text));
+                         END;
+                          }
+
+    { 5157832;1;Group     ;
+                IndentationColumnName=Indentation;
+                IndentationControls=Description;
+                GroupType=Repeater }
+
+    { 5157831;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Position identifiziert.;
+                           ENU=Specifies a number that identifies the line.];
+                ApplicationArea=#All;
+                SourceExpr="Row No." }
+
+    { 5157819;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Structure" }
+
+    { 5157837;2;Field     ;
+                ToolTipML=[DEU=Gibt Text an, der in der Kontenschemazeile angezeigt wird.;
+                           ENU=Specifies text that will appear on the account schedule line.];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=Bold }
+
+    { 5157836;2;Field     ;
+                ToolTipML=[DEU="Gibt die Zusammenzählungsart für die Kontenschemazeile an. Die Art bestimmt, welche Konten innerhalb des Zusammenzählungsintervalls, das Sie im Feld ""Zusammenzählung"" angeben, zusammengezählt werden. ";
+                           ENU="Specifies the totaling type for the account schedule line. The type determines which accounts within the totaling interval you specify in the Totaling field will be totaled. "];
+                ApplicationArea=#All;
+                SourceExpr="Totaling Type" }
+
+    { 5157835;2;Field     ;
+                ToolTipML=[DEU=Gibt ein Kontointervall oder eine Liste von Kontonummern an. Die Posten des Kontos werden zu einem Gesamtsaldo zusammengezählt. Wie Posten zusammengezählt werden, hängt vom Wert im Feld "Kontoart" ab.;
+                           ENU=Specifies an account interval or a list of account numbers. The entries of the account will be totaled to give a total balance. How entries are totaled depends on the value in the Account Type field.];
+                ApplicationArea=#All;
+                SourceExpr=Totaling }
+
+    { 5157820;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Ext. Totaling Type" }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Ext. Totaling" }
+
+    { 5157849;2;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart für die Kontenschemazeile an. Die Art bestimmt, wie die Beträge in der Zeile berechnet werden.;
+                           ENU=Specifies the row type for the account schedule row. The type determines how the amounts in the row are calculated.];
+                ApplicationArea=#All;
+                SourceExpr="Row Type" }
+
+    { 5157848;2;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Posten an, die in die Beträge in der Kontenschemazeile einbezogen werden.;
+                           ENU=Specifies the type of entries that will be included in the amounts in the account schedule row.];
+                ApplicationArea=#All;
+                SourceExpr="Amount Type" }
+
+    { 5157847;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sollbeträge in Berichten als negative Beträge mit Minuszeichen und Habenbeträge als positive Beträge angezeigt werden.;
+                           ENU=Specifies whether to show debits in reports as negative amounts with a minus sign and credits as positive amounts.];
+                ApplicationArea=#All;
+                SourceExpr="Show Opposite Sign" }
+
+    { 5157846;2;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Dimensionswertbeträge in dieser Zeile zusammengezählt werden.;
+                           ENU=Specifies which dimension value amounts will be totaled on this line.];
+                ApplicationArea=#All;
+                SourceExpr="Dimension 1 Totaling";
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           EXIT(LookUpDimFilter(1,Text));
+                         END;
+                          }
+
+    { 5157845;2;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Dimensionswertbeträge in dieser Zeile zusammengezählt werden.;
+                           ENU=Specifies which dimension value amounts will be totaled on this line.];
+                ApplicationArea=#All;
+                SourceExpr="Dimension 2 Totaling";
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           EXIT(LookUpDimFilter(2,Text));
+                         END;
+                          }
+
+    { 5157844;2;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Dimensionswertbeträge in dieser Zeile zusammengezählt werden.;
+                           ENU=Specifies which dimension value amounts will be totaled on this line.];
+                ApplicationArea=#All;
+                SourceExpr="Dimension 3 Totaling";
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           EXIT(LookUpDimFilter(3,Text));
+                         END;
+                          }
+
+    { 5157843;2;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Dimensionswertbeträge in dieser Zeile zusammengezählt werden.;
+                           ENU=Specifies which dimension value amounts will be totaled on this line.];
+                ApplicationArea=#All;
+                SourceExpr="Dimension 4 Totaling";
+                Visible=FALSE;
+                OnLookup=BEGIN
+                           EXIT(LookUpDimFilter(4,Text));
+                         END;
+                          }
+
+    { 5157842;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Kontenschemazeile im Bericht gedruckt wird.;
+                           ENU=Specifies whether the account schedule line will be printed on the report.];
+                ApplicationArea=#All;
+                SourceExpr=Show }
+
+    { 5157841;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Beträge in dieser Zeile fett gedruckt werden.;
+                           ENU=Specifies whether to print the amounts in this row in bold.];
+                ApplicationArea=#All;
+                SourceExpr=Bold }
+
+    { 5157840;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Beträge in dieser Zeile kursiv gedruckt werden.;
+                           ENU=Specifies whether to print the amounts in this row in italics.];
+                ApplicationArea=#All;
+                SourceExpr=Italic }
+
+    { 5157839;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Beträge in dieser Zeile unterstrichen werden.;
+                           ENU=Specifies whether to underline the amounts in this row.];
+                ApplicationArea=#All;
+                SourceExpr=Underline }
+
+    { 5157838;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Beträge in dieser Zeile doppelt unterstrichen werden.;
+                           ENU=Specifies whether to double underline the amounts in this row.];
+                ApplicationArea=#All;
+                SourceExpr="Double Underline";
+                Visible=FALSE }
+
+    { 5157812;2;Field     ;
+                ToolTipML=DEU=Mit diesem Feld legen Sie fest, ob Sie ggf. einen Detailexport der einzelnen Konten (aus der Spalte Zusammenzählung)beim Excel-Export möchten.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Detailed Export" }
+
+    { 5157803;2;Field     ;
+                ToolTipML=DEU=Um dieses Feld zu nutzen, müssen Sie entweder in der Einrichtung des OPplus Moduls Bilanz und Organschaft oder in dem Kontenschemanamen eine Aktiv/Passiv Berechnungsart definiert haben. Mit Hilfe dieses Feldes können Sie Kippkonten und Kippkontengruppen abbilden. Die Berechnung erfolgt für die Konten, die im Feld Zusammenzählung eingetragen sind. Dabei ist zu beachten, dass die Zusammenzählungsart Kontensumme ist. Es stehen folgende Optionen zur Verfügung: Leer Lassen Sie das Feld leer, werden die berechneten Werte immer auf dieser Zeile dargestellt. Aktiva einzeln Wenn Sie Aktiva einzeln wählen, berechnet das System den Wert bezogen auf den gewählten Datumsfilter pro einzelnes Konto im Feld Zusammenzählung. Der ermittelte Wert entscheidet darüber, ob eine Darstellung auf der Position Aktiva einzeln oder Passiva einzeln erfolgt. Passiva einzeln Wenn Sie Passiva einzeln wählen, berechnet das System den Wert bezogen auf den gewählten Datumsfilter pro einzelnes Konto im Feld Zu;
+                ApplicationArea=#All;
+                SourceExpr="OPP Balance Position" }
+
+    { 5157802;2;Field     ;
+                ToolTipML=DEU=Hier wird festgelegt, ob die Sammelkonten nach Aktiva und Passiva getrennt werden sollen (z.B. bei debitorischen Kreditoren). Wählen Sie die Option Ja werden nicht die Salden der Sammelkonten selbst analysiert, sondern die dahinter liegenden Debitoren- bzw. Kreditorenkonten werden einzeln analysiert. Dieses Feld kann nur gefüllt werden, wenn im Feld Bilanzposition ein Eintrag vorhanden ist.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Separate Recv. and Pay." }
+
+    { 5157850;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob beim Drucken des Kontenschemas ein Seitenumbruch nach dem aktuellen Konto erfolgt.;
+                           ENU=Specifies whether there will be a page break after the current account when the account schedule is printed.];
+                ApplicationArea=#All;
+                SourceExpr="New Page" }
+
+    { 5157853;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157852;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157851;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPAccSchedMgt@5157803 : Codeunit 5157885;
+      CurrentSchedName@5157805 : Code[10];
+      DimCaptionsInitialized@5157804 : Boolean;
+      OPPAnalysisTools@5157802 : Codeunit 5157882;
+
+    [External]
+    PROCEDURE SetAccSchedName@5157803(NewAccSchedName@5157802 : Code[10]);
+    BEGIN
+      CurrentSchedName := NewAccSchedName;
+    END;
+
+    LOCAL PROCEDURE CurrentSchedNameOnAfterValidate@5157802();
+    BEGIN
+      CurrPage.SAVERECORD;
+      OPPAccSchedMgt.SetName(CurrentSchedName,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    [External]
+    LOCAL PROCEDURE SetupAccSchedLine@5157804(VAR AccSchedLine@5157802 : Record 85);
+    BEGIN
+      AccSchedLine := Rec;
+      IF "Line No." = 0 THEN BEGIN
+        AccSchedLine := xRec;
+        AccSchedLine.SETRANGE("Schedule Name",CurrentSchedName);
+        IF AccSchedLine.NEXT = 0 THEN
+          AccSchedLine."Line No." := xRec."Line No." + 10000
+        ELSE BEGIN
+          IF AccSchedLine.FINDLAST THEN
+            AccSchedLine."Line No." += 10000;
+          AccSchedLine.SETRANGE("Schedule Name");
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

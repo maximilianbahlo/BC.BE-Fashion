@@ -1,0 +1,355 @@
+﻿OBJECT Page 5157979 OPP Fixed Asset Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Anlagenkarte;
+               ENU=OPplus Fixed Asset Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5600;
+    OnOpenPage=BEGIN
+                 FASetup.GET;
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           FALedgerEntry@5483220 : Record 5601;
+                           FADepreciationBook@5157802 : Record 5612;
+                         BEGIN
+                           OPPQuantity := 0;
+                           IF "OPP With Quantity" THEN BEGIN
+                             OPPQuantityEditable := FALSE;
+                             IF FADepreciationBook.GET("No.",FASetup."Default Depr. Book") THEN BEGIN
+                               FADepreciationBook.CALCFIELDS("OPP Quantity");
+                               OPPQuantity := FADepreciationBook."OPP Quantity";
+                             END;
+                           END ELSE BEGIN
+                             FALedgerEntry.SETRANGE("FA No.","No.");
+                             IF NOT FALedgerEntry.FINDFIRST THEN
+                               OPPQuantityEditable := FALSE
+                             ELSE BEGIN
+                               FALedgerEntry.SETFILTER(Quantity,'<>0');
+                               IF FALedgerEntry.FINDFIRST THEN
+                                 OPPQuantityEditable := FALSE
+                               ELSE
+                                 OPPQuantityEditable := TRUE;
+                             END;
+                           END;
+                           CurrPage.UPDATE(FALSE);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5483223 ;1   ;Action    ;
+                      Name=FAPartialRetirement;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Anlage Teilabgang buchen;
+                                 ENU=FA Partial Retirement];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Post;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // at least Comment
+                               END;
+                                }
+      { 5483222 ;1   ;Action    ;
+                      Name=CreateFAfromTemplate;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
+                                 ENU=Create FA from Template];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=FixedAssets;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPLicInfo@5483223 : Codeunit 5158000;
+                                 CreateFAfromTemplate@5483222 : Page 5483224;
+                               BEGIN
+                                 IF OPPLicInfo.IsFA THEN BEGIN
+                                   CreateFAfromTemplate.RUNMODAL;
+                                   IF GET(CreateFAfromTemplate.GetNewFANo) THEN;
+                                   CurrPage.UPDATE(FALSE);
+                                 END;
+                               END;
+                                }
+      { 5483237 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verteilungen;
+                                 ENU=Allocations];
+                      Image=Allocate }
+      { 5483236 ;2   ;Action    ;
+                      Name=Depreciation;
+                      CaptionML=[DEU=Normal-AfA;
+                                 ENU=Depreciation];
+                      ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Abschreibungsposten sowohl als Sachposten als auch als Anlagenposten gebucht werden sollen.;
+                                 ENU=Specifies whether depreciation entries posted to this depreciation book are posted both to the general ledger and the FA ledger.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(1);
+                      Image=Allocate }
+      { 5483235 ;2   ;Action    ;
+                      Name=WriteDown;
+                      CaptionML=[DEU=Erhöhte AfA;
+                                 ENU=Write-Down];
+                      ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte AfA-Posten als Sachposten und als Anlagenposten gebucht werden sollen.;
+                                 ENU=Specifies whether write-down entries posted to this depreciation book should be posted to the general ledger and the FA ledger.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(2);
+                      Image=Allocate }
+      { 5483234 ;2   ;Action    ;
+                      Name=Appreciation;
+                      CaptionML=[DEU=&Zuschreibung;
+                                 ENU=Appr&eciation];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Abschreibungen zutreffen.;
+                                 ENU=View or edit the FA allocations that apply to appreciations.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(3);
+                      Image=Allocate }
+      { 5483233 ;2   ;Action    ;
+                      Name=Custom1;
+                      CaptionML=[DEU=Sonder-AfA;
+                                 ENU=Custom 1];
+                      ToolTipML=[DEU=Legt fest, ob auf dieses Abschreibungsbuch gebuchte Sonder-AfA-Posten als Sachposten und als Anlagenposten gebucht werden sollen.;
+                                 ENU=Specifies whether custom 1 entries posted to this depreciation book are posted to the general ledger and the FA ledger.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(4);
+                      Image=Allocate }
+      { 5483232 ;2   ;Action    ;
+                      Name=Custom2;
+                      CaptionML=[DEU=&Benutzerdef. 2;
+                                 ENU=C&ustom 2];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilung, die auf benutzerdefinierte Werte zutrifft.;
+                                 ENU=View or edit the FA allocation that apply to custom values.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(5);
+                      Image=Allocate }
+      { 5483231 ;2   ;Action    ;
+                      Name=Disposal;
+                      CaptionML=[DEU=&Verkauf;
+                                 ENU=Disp&osal];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilung, die auf Abgänge zutrifft.;
+                                 ENU=View or edit the FA allocation that apply to disposals.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(6);
+                      Image=Allocate }
+      { 5483230 ;2   ;Action    ;
+                      Name=Gain;
+                      CaptionML=[DEU=Gewinn;
+                                 ENU=Gain];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Gewinne zutreffen.;
+                                 ENU=View or edit the FA allocations that apply to gains.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(8);
+                      Image=Allocate }
+      { 5483229 ;2   ;Action    ;
+                      Name=Loss;
+                      CaptionML=[DEU=Verlust;
+                                 ENU=Loss];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Verluste zutreffen.;
+                                 ENU=View or edit the FA allocations that apply to losses.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(9);
+                      Image=Allocate }
+      { 5483228 ;2   ;Action    ;
+                      Name=BookValueGain;
+                      CaptionML=[DEU=Buchwert (Gewinn);
+                                 ENU=Book Value (Gain)];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Buchwertgewinne zutreffen.;
+                                 ENU=View or edit the FA allocations that apply to book value gains.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(10);
+                      Image=Allocate }
+      { 5483227 ;2   ;Action    ;
+                      Name=BookValueLoss;
+                      CaptionML=[DEU=Bu&chwert (Verlust);
+                                 ENU=Book &Value (Loss)];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Anlagenverteilungen, die auf Buchwertverluste zutreffen.;
+                                 ENU=View or edit the FA allocations that apply to book value losses.];
+                      ApplicationArea=#All;
+                      RunObject=Page 5483229;
+                      RunPageLink=Field1=FIELD(No.),
+                                  Field2=CONST(11);
+                      Image=Allocate }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5483220 ;1   ;Action    ;
+                      CaptionML=[DEU=Inventarverzeichnis;
+                                 ENU=FA Inventory Sheet];
+                      ApplicationArea=#All;
+                      RunObject=Report 5483220;
+                      Image=Print;
+                      PromotedCategory=Report }
+      { 5483221 ;1   ;Action    ;
+                      CaptionML=[DEU=Anlagen - Lebenslauf;
+                                 ENU=FA History];
+                      ApplicationArea=#All;
+                      RunObject=Report 5483221;
+                      Image=Print;
+                      PromotedCategory=Report }
+      { 5483224 ;1   ;Action    ;
+                      CaptionML=[DEU=Anlagenspiegel mit Umbuchung;
+                                 ENU=FA Book Value];
+                      ApplicationArea=#All;
+                      RunObject=Report 5483222;
+                      Image=Print;
+                      PromotedCategory=Report }
+      { 5483225 ;1   ;Action    ;
+                      CaptionML=[DEU=Anlagenzugänge;
+                                 ENU=FA Capital Additions];
+                      ApplicationArea=#All;
+                      RunObject=Report 5483223;
+                      Image=Print;
+                      PromotedCategory=Report }
+      { 5483226 ;1   ;Action    ;
+                      CaptionML=[DEU=Anlagenabgänge;
+                                 ENU=FA Retirements];
+                      ApplicationArea=#All;
+                      RunObject=Report 5483224;
+                      Image=Print;
+                      PromotedCategory=Report }
+      { 5483238 ;1   ;Action    ;
+                      CaptionML=[DEU=Entwicklung des Anlagevermögens;
+                                 ENU=Changes in Noncurrent FA];
+                      ApplicationArea=#All;
+                      RunObject=Report 5483225;
+                      Image=Print;
+                      PromotedCategory=Report }
+      { 5483252 ;1   ;Action    ;
+                      CaptionML=[DEU=Anlage - Vorschau;
+                                 ENU=FA Inventory Sheet];
+                      ApplicationArea=#All;
+                      RunObject=Report 5483226;
+                      Image=Print;
+                      PromotedCategory=Report }
+      { 5483253 ;1   ;Action    ;
+                      CaptionML=[DEU=Periodische AfA - Prüfung;
+                                 ENU=Checklist Periodic Depriciation];
+                      ApplicationArea=#All;
+                      RunObject=Report 5483228;
+                      Image=View;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 5483251;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5483250;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5483249;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer für die Anlage an.;
+                           ENU=Specifies a number for the fixed asset.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Importance=Promoted;
+                Editable=False }
+
+    { 5483248;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Anlage an.;
+                           ENU=Specifies a description of the fixed asset.];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Importance=Promoted;
+                Editable=False;
+                ShowMandatory=TRUE }
+
+    { 5483247;1;Group     ;
+                CaptionML=[DEU=OPplus;
+                           ENU=OPplus];
+                GroupType=Group }
+
+    { 5483246;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP With Quantity" }
+
+    { 5483245;2;Field     ;
+                Name=OPPQuantity;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                ApplicationArea=#All;
+                SourceExpr=OPPQuantity;
+                Editable=OPPQuantityEditable;
+                OnValidate=BEGIN
+                             IF OPPQuantity <> 0 THEN
+                               IF NOT "OPP With Quantity" THEN BEGIN
+                                 IF CONFIRM(STRSUBSTNO(QuantityQst,OPPQuantity,TABLECAPTION,"No.",FIELDCAPTION("OPP With Quantity")),FALSE) THEN
+                                   OPPFATools.FillFAQuantity("No.",OPPQuantity);
+                               END;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5483244;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Inserted by FAT" }
+
+    { 5483243;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5483239;1;Part      ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Field1,Field2);
+                SubPageLink=Field1=FIELD(No.);
+                PagePartID=Page5483227;
+                PartType=Page }
+
+    { 5483240;1;Part      ;
+                ApplicationArea=#All;
+                SubPageLink=Table ID=CONST(5600),
+                            No.=FIELD(No.);
+                PagePartID=Page9083;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      FASetup@5157802 : Record 5603;
+      OPPFATools@5157804 : Codeunit 5483220;
+      OPPQuantity@5483221 : Integer;
+      OPPQuantityEditable@5483220 : Boolean INDATASET;
+      QuantityQst@5157803 : TextConst 'DEU=Soll Menge %1 in %2 %3 nachgetragen werden und das Kennzeichen %4 gesetzt werden?;ENU=Do you want to fill Quantity %1 in %2 %3 and set %4?';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   24.11.17   Fixed Asset
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,188 @@
+﻿OBJECT Codeunit 5157833 OPP Import Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@5157803 : Record 98;
+      PmtImpSetup@5157804 : Record 5157802;
+      PmtImportInterface2@5157809 : Record 5157810;
+      NoSeriesMgt@5157805 : Codeunit 396;
+      OPPPmtImpTools@5157808 : Codeunit 5157802;
+      GlobalsGet@5157802 : Boolean;
+      CurrTime@5157807 : Time;
+      CurrDate@5157806 : Date;
+
+    LOCAL PROCEDURE GetGlobals@5157803();
+    BEGIN
+      IF GlobalsGet THEN
+        EXIT;
+
+      GLSetup.GET;
+      PmtImpSetup.GET;
+
+      CurrTime := TIME;
+      CurrDate := TODAY;
+
+      GlobalsGet := TRUE;
+    END;
+
+    PROCEDURE InsertPmtImportInterface@5157802(VAR PmtImportInterface@5157802 : Record 5157810;ImportToBankaccount@5157810 : Boolean;InterfaceAccount@5157803 : Code[20];InterfaceBankID@5157804 : Code[20];InterfaceCurrency@5157805 : Code[20];StatementNo@5157809 : Integer;Portcode@5157811 : Text) : Boolean;
+    VAR
+      BankAccount@5157807 : Record 270;
+      Company@5157806 : Record 2000000006;
+      IsFound@5157808 : Boolean;
+    BEGIN
+      GetGlobals;
+      PmtImpSetup.TESTFIELD("Pmt. Import Interface Nos.");
+
+      CLEAR(PmtImportInterface);
+      WITH PmtImportInterface DO BEGIN
+        SETRANGE("Interface Account No.",InterfaceAccount);
+        SETRANGE("Interface Bank-ID",InterfaceBankID);
+        SETRANGE("Interface Currency-ID",InterfaceCurrency);
+        IF Portcode = 'MT940' THEN
+          SETRANGE("Import via MT940",TRUE)
+        ELSE
+          SETRANGE("Import via MT940",FALSE);
+
+        IF NOT FINDFIRST THEN
+          IF Portcode = 'CAMT.054' THEN
+            SETRANGE("Interface Currency-ID");
+
+        IF NOT FINDFIRST THEN BEGIN
+          Code := NoSeriesMgt.GetNextNo(PmtImpSetup."Pmt. Import Interface Nos.",TODAY,TRUE);
+          "Interface Account No." := InterfaceAccount;
+          "Interface Bank-ID" := InterfaceBankID;
+          "Interface Currency-ID" := InterfaceCurrency;
+          New := TRUE;
+          IF Portcode = 'MT940' THEN
+            "Import via MT940" := TRUE;
+          "Last Statement" := StatementNo;
+          IF ImportToBankaccount THEN BEGIN
+            "Import to Account Type" := "Import to Account Type"::"Bank Account";
+
+            IF (InterfaceAccount <> '') OR (InterfaceBankID <> '') THEN BEGIN
+              IF Company.FINDSET(FALSE,FALSE) THEN
+                REPEAT
+                  BankAccount.CHANGECOMPANY(Company.Name);
+                  BankAccount.SETRANGE("Currency Code",InterfaceCurrency);
+                  IF BankAccount.FINDSET(FALSE,FALSE) THEN
+                    REPEAT
+                      IF ((BankAccount."Bank Account No." = InterfaceAccount) OR (BankAccount.IBAN = InterfaceAccount)) AND
+                         ((BankAccount."Bank Branch No." = InterfaceBankID) OR (BankAccount."SWIFT Code" = InterfaceBankID))
+                      THEN BEGIN
+                        "Import to Company" := Company.Name;
+                        "Import to Account No." := BankAccount."No.";
+                        IsFound := TRUE;
+                      END;
+                    UNTIL (BankAccount.NEXT = 0) OR IsFound;
+                UNTIL (Company.NEXT = 0) OR IsFound;
+            END;
+          END;
+          "Created At" := CURRENTDATETIME;
+          "Created From" := USERID;
+          INSERT;
+          EXIT(TRUE);
+        END ELSE BEGIN
+          IF "Import to Company" <> '' THEN BEGIN
+            IF StatementNo > 0 THEN
+              "Last Statement" := StatementNo
+            ELSE BEGIN
+              IF PmtImportInterface2.Code <> PmtImportInterface.Code THEN BEGIN
+                "Last Statement" := "Last Statement" + 1;
+                StatementNo := "Last Statement";
+              END;
+            END;
+            MODIFY;
+            PmtImportInterface2 := PmtImportInterface;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertPmtImportRegister@5157808(PmtImportInterface@5157802 : Record 5157810;ImportFileName@5157806 : Text;Portcode@5157804 : Text) : Code[20];
+    VAR
+      PmtImportRegister@5157805 : Record 5157808;
+    BEGIN
+      GetGlobals;
+      PmtImpSetup.TESTFIELD("Pmt. Import Journal Nos.");
+      WITH PmtImportRegister DO BEGIN
+        CHANGECOMPANY(PmtImportInterface."Import to Company");
+        SETRANGE("Pmt. Import Interface",PmtImportInterface.Code);
+        SETRANGE("In Progress",TRUE);
+        IF NOT FINDFIRST THEN BEGIN
+          INIT;
+          "No." := NoSeriesMgt.GetNextNo(PmtImpSetup."Pmt. Import Journal Nos.",TODAY,TRUE);
+          "Pmt. Import Interface" := PmtImportInterface.Code;
+          "No. Series" := PmtImpSetup."Pmt. Import Journal Nos.";
+          "Port Code" := Portcode;
+          Filename := COPYSTR(ImportFileName,1,MAXSTRLEN(Filename));
+          "Import Date" := CurrDate;
+          "Import Time" := CurrTime;
+          "User ID" := USERID;
+          "In Progress" := TRUE;
+          "Data from Company" := COMPANYNAME;
+          IF NOT GET("No.") THEN
+            INSERT;
+        END;
+        EXIT("No.");
+      END;
+    END;
+
+    PROCEDURE InsertPmtImportLine@5157811(VAR PmtImportLine@5157806 : Record 5157809;PmtImportInterface@5157803 : Record 5157810;PmtImportRegisterNo@5157804 : Code[20];PostingDate@5157802 : Date;VAR StmtLineNo@5157805 : Integer;Reason1@5157807 : Text);
+    VAR
+      LastEntryNo@5157808 : Integer;
+    BEGIN
+      CLEAR(PmtImportLine);
+      WITH PmtImportLine DO BEGIN
+        CHANGECOMPANY(PmtImportInterface."Import to Company");
+        OPPPmtImpTools.GetPmtImportLineEntryNo(LastEntryNo,PmtImportInterface);
+        "Entry No." := LastEntryNo + 1;
+        "Pmt. Import Interface Code" := PmtImportInterface.Code;
+        "Import Register No." := PmtImportRegisterNo;
+        "Statement No." := FORMAT(PmtImportInterface."Last Statement");
+        StmtLineNo += 1;
+        "Statement Line No." := StmtLineNo;
+        "Import Date" := CurrDate;
+        "Import Time" := CurrTime;
+        "User ID" := USERID;
+        "Bank-ID" := PmtImportInterface."Interface Bank-ID";
+        "Bank Account-ID" := PmtImportInterface."Interface Account No.";
+        "Import in Acc. Type" := PmtImportInterface."Import to Account Type";
+        "Import in Acc. No." := PmtImportInterface."Import to Account No.";
+        IF PmtImportInterface."Interface Bank-ID" = 'REMADV' THEN
+          Orderer := PmtImportInterface."Interface Account No.";
+        "Posting Date" := PostingDate;
+        "Reason Row 1" := Reason1;
+        INSERT;
+        GET("Entry No.");
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.18   OPplus Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

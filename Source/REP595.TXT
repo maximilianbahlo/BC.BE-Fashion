@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=01.04.19;
     Time=12:00:00;
-    Version List=NAVW114.00,NAVDACH14.00;
+    Version List=NAVW114.00,NAVDACH14.00,OPP365.14.00;
   }
   PROPERTIES
   {
@@ -1240,6 +1240,9 @@
       VendorLedgerEntriesCaptionLbl@1140502 : TextConst 'DEU=Kreditorenposten;ENU=Vendor Ledger Entries';
       VendorNoCaptionLbl@1148090 : TextConst 'DEU=Kreditorennr.;ENU=Vendor No.';
       AdjAmount2@1140025 : Decimal;
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPPDimTools@5157803 : Codeunit 5157812;
+      OPPPmtImportSetupInfo@5157804 : Codeunit 5157832;
 
     LOCAL PROCEDURE PostAdjmt@1(GLAccNo@1000 : Code[20];PostingAmount@1001 : Decimal;AdjBase2@1002 : Decimal;CurrencyCode2@1003 : Code[10];VAR DimSetEntry@1004 : Record 480;PostingDate2@1005 : Date;ICCode@1006 : Code[20]) TransactionNo : Integer;
     BEGIN
@@ -1760,7 +1763,15 @@
       GenJnlLine."Shortcut Dimension 1 Code" := GetGlobalDimVal(GLSetup."Global Dimension 1 Code",DimSetEntry);
       GenJnlLine."Shortcut Dimension 2 Code" := GetGlobalDimVal(GLSetup."Global Dimension 2 Code",DimSetEntry);
       GenJnlLine."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        OPPPmtImportSetupInfo.SetSkipDimCheck(OPPDimTools.CheckIfDimFromAccount(GenJnlLine));
+      // gbedv EA -------------------------------------------------- END
       GenJnlPostLine.RUN(GenJnlLine);
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsBasics THEN
+        OPPPmtImportSetupInfo.SetSkipDimCheck(FALSE);
+      // gbedv EA -------------------------------------------------- END
       EXIT(GenJnlPostLine.GetNextTransactionNo);
     END;
 
@@ -2337,6 +2348,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   12.03.15   Extended Application
+      -----------------------------------------------------
+    }
     END.
   }
   RDLDATA

@@ -1,0 +1,608 @@
+﻿OBJECT Codeunit 5157912 OPP Pmt. Export Sending Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      OPPPmtExpSetupInfo@5157805 : Codeunit 5157913;
+      OPPTriggerMgt@5157803 : Codeunit 5158001;
+      GlobalPmtExpSetup@5157806 : Record 5157892;
+      PmtExpSetupRead@5157804 : Boolean;
+      DownloadMsg@5157807 : TextConst 'DEU=Avis steht zum Download bereit.;ENU=Payment Advice is ready for download.';
+
+    PROCEDURE SendMandate@5157961(BankAccMandate@5157804 : Record 5157913;ReportID@5157802 : Integer);
+    VAR
+      IsCustomer@5157805 : Boolean;
+      MandateSendMsg@5157803 : TextConst 'DEU=Das Mandat wurde erfolgreich verarbeitet.;ENU=The Mandate is processed successfully.';
+    BEGIN
+      GetPmtExpSetup;
+      GlobalPmtExpSetup.TESTFIELD("Rem. Terms Code Mandate");
+      IsCustomer := FALSE;
+      IF BankAccMandate."Account Type" = BankAccMandate."Account Type"::Customer THEN
+        IsCustomer := TRUE;
+
+      SendMandateRecords(ReportID,BankAccMandate."Account No.",BankAccMandate."Mandate ID",IsCustomer);
+      MESSAGE(MandateSendMsg);
+    END;
+
+    PROCEDURE SendMandateRecords@5157960(RepID@5157803 : Integer;AccNo@5157806 : Code[20];MandateID@5157802 : Code[35];IsCustomer@5157804 : Boolean);
+    VAR
+      DocumentSendingProfile@5157805 : Record 60;
+    BEGIN
+      DocumentSendingProfile.SetGlobalReportUsage(RepID);
+      IF DocumentSendingProfile.LookupProfile(AccNo,TRUE,TRUE) THEN
+        SendMandateProfile(DocumentSendingProfile,IsCustomer,AccNo,MandateID,RepID);
+    END;
+
+    PROCEDURE SendMandateProfile@5157949(VAR DocumentSendingProfile@5157804 : Record 60;IsCustomer@5157806 : Boolean;AccNo@5157803 : Code[20];MandateID@5157807 : Code[35];RepID@5157808 : Integer);
+    VAR
+      DocTxt@5157809 : TextConst 'DEU=Mandat %1;ENU=Mandate %1';
+      DocName@5157810 : Text;
+      BankAccMandate@5157811 : Record 5157913;
+    BEGIN
+      DocumentSendingProfile.SetGlobalAutomatic(FALSE);
+      DocName := STRSUBSTNO(DocTxt,MandateID);
+
+      BankAccMandate.SETRANGE("Mandate ID",MandateID);
+      BankAccMandate.GET(MandateID);
+      IF IsCustomer THEN
+        DocumentSendingProfile.SendOPplusDocument(RepID,BankAccMandate,AccNo,AccNo,DocName,BankAccMandate.FIELDNO("Account No."),BankAccMandate.FIELDNO("Account No."),1)
+      ELSE
+        DocumentSendingProfile.SendOPplusDocument(RepID,BankAccMandate,AccNo,AccNo,DocName,BankAccMandate.FIELDNO("Account No."),BankAccMandate.FIELDNO("Account No."),2);
+    END;
+
+    PROCEDURE SendRecords@5157835(VAR PmtHead@5157803 : Record 5157896;Automatic@5157802 : Boolean);
+    VAR
+      DocumentSendingProfile@5157805 : Record 60;
+      i@5157804 : Integer;
+      ConfirmNeeded@5157806 : Boolean;
+    BEGIN
+      DocumentSendingProfile.SetGlobalReportUsage(OPPPmtExpSetupInfo.WhatIsAdviceReport);
+      WITH PmtHead DO BEGIN
+        IF NOT Automatic THEN BEGIN
+          IF "Account Type" = "Account Type"::Customer THEN BEGIN
+            IF DocumentSendingProfile.LookupProfile("Account No.",TRUE,TRUE) THEN
+              SendProfile(PmtHead,DocumentSendingProfile,Automatic);
+          END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+            IF DocumentSendingProfile.LookUpProfileVendor("Account No.",TRUE,TRUE) THEN
+              SendProfile(PmtHead,DocumentSendingProfile,Automatic);
+          END;
+        END ELSE BEGIN
+          SETRANGE("Print Payment Advice",TRUE);
+          ConfirmNeeded := FALSE;
+          IF NOT OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+            // check if confirm in Webclient is needed, because internet browsers can only handle one file per request
+            SETRANGE("Advice Shipping Type","Advice Shipping Type"::Print);
+            IF FINDFIRST THEN BEGIN
+              SETRANGE("Advice Shipping Type","Advice Shipping Type"::Fax);
+              IF FINDFIRST THEN
+                ConfirmNeeded := TRUE;
+            END;
+          END;
+          FOR i := 1 TO 3 DO BEGIN
+            CLEAR(DocumentSendingProfile);
+            CASE i OF
+              // Printer
+              1: BEGIN
+                   SetSpecValDocSendingProf(DocumentSendingProfile,1);
+                   SETRANGE("Advice Shipping Type","Advice Shipping Type"::Print);
+                 END;
+              // Fax
+              2: BEGIN
+                   SetSpecValDocSendingProf(DocumentSendingProfile,2);
+                   SETRANGE("Advice Shipping Type","Advice Shipping Type"::Fax);
+                 END;
+              // Mail
+              3: BEGIN
+                   SetSpecValDocSendingProf(DocumentSendingProfile,3);
+                   SETRANGE("Advice Shipping Type","Advice Shipping Type"::Email);
+                 END;
+            END;
+            IF FINDFIRST THEN BEGIN
+              FillDocSendingProf(DocumentSendingProfile);
+              SendProfile(PmtHead,DocumentSendingProfile,Automatic);
+            END ELSE
+              INIT;
+            IF ConfirmNeeded THEN
+              IF CONFIRM(DownloadMsg,TRUE) THEN;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SendRecordsSpecified@5157834(VAR PmtHead@5157803 : Record 5157896;AutomaticOption@5157802 : 'Print,Fax,Mail,All');
+    VAR
+      DocumentSendingProfile@5157805 : Record 60;
+      i@5157804 : Integer;
+      ConfirmNeeded@5157806 : Boolean;
+    BEGIN
+      DocumentSendingProfile.SetGlobalReportUsage(OPPPmtExpSetupInfo.WhatIsAdviceReport);
+      WITH PmtHead DO BEGIN
+        SETRANGE("Print Payment Advice",TRUE);
+        IF AutomaticOption = AutomaticOption::All THEN BEGIN
+          ConfirmNeeded := FALSE;
+          IF NOT OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+            // check if confirm in Webclient is needed, because internet browsers can only handle one file per request
+            SETRANGE("Advice Shipping Type","Advice Shipping Type"::Print);
+            IF FINDFIRST THEN BEGIN
+              SETRANGE("Advice Shipping Type","Advice Shipping Type"::Fax);
+              IF FINDFIRST THEN
+                ConfirmNeeded := TRUE;
+            END;
+          END;
+
+          FOR i := 1 TO 3 DO BEGIN
+            CLEAR(DocumentSendingProfile);
+            CASE i OF
+              // Printer
+              1: BEGIN
+                   SetSpecValDocSendingProf(DocumentSendingProfile,1);
+                   SETRANGE("Advice Shipping Type","Advice Shipping Type"::Print);
+                 END;
+              // Fax
+              2: BEGIN
+                   SetSpecValDocSendingProf(DocumentSendingProfile,2);
+                   SETRANGE("Advice Shipping Type","Advice Shipping Type"::Fax);
+                 END;
+              // Mail
+              3: BEGIN
+                   SetSpecValDocSendingProf(DocumentSendingProfile,3);
+                   SETRANGE("Advice Shipping Type","Advice Shipping Type"::Email);
+                 END;
+            END;
+            IF FINDFIRST THEN BEGIN
+              FillDocSendingProf(DocumentSendingProfile);
+              SendProfile(PmtHead,DocumentSendingProfile,TRUE);
+            END ELSE
+              INIT;
+            IF ConfirmNeeded THEN
+              IF CONFIRM(DownloadMsg,TRUE) THEN;
+          END;
+        END ELSE IF AutomaticOption = AutomaticOption::Print THEN BEGIN
+          CLEAR(DocumentSendingProfile);
+          SETRANGE("Advice Shipping Type","Advice Shipping Type"::Print);
+          IF FINDFIRST THEN BEGIN
+            FillDocSendingProf(DocumentSendingProfile);
+            SetSpecValDocSendingProf(DocumentSendingProfile,1);
+            SendProfile(PmtHead,DocumentSendingProfile,TRUE);
+          END ELSE
+            INIT;
+        END ELSE IF AutomaticOption = AutomaticOption::Fax THEN BEGIN
+          CLEAR(DocumentSendingProfile);
+          SETRANGE("Advice Shipping Type","Advice Shipping Type"::Fax);
+          IF FINDFIRST THEN BEGIN
+            FillDocSendingProf(DocumentSendingProfile);
+            SetSpecValDocSendingProf(DocumentSendingProfile,2);
+            SendProfile(PmtHead,DocumentSendingProfile,TRUE);
+          END ELSE
+            INIT;
+        END ELSE IF AutomaticOption = AutomaticOption::Mail THEN BEGIN
+          CLEAR(DocumentSendingProfile);
+          SETRANGE("Advice Shipping Type","Advice Shipping Type"::Email);
+          IF FINDFIRST THEN BEGIN
+            FillDocSendingProf(DocumentSendingProfile);
+            SetSpecValDocSendingProf(DocumentSendingProfile,3);
+            SendProfile(PmtHead,DocumentSendingProfile,TRUE);
+          END ELSE
+            INIT;
+        END;
+      END;
+    END;
+
+    PROCEDURE SendProfile@5157836(VAR PmtHead@5157805 : Record 5157896;VAR DocumentSendingProfile@5157804 : Record 60;Automatic@5157803 : Boolean);
+    VAR
+      PaymentProposal2@5157802 : Record 5157895;
+      DocTxt@5157806 : TextConst 'DEU=Avis %1 vom %2;ENU=Advice %1 from %2';
+    BEGIN
+      OnBeforeSendProfile(PmtHead,DocumentSendingProfile,Automatic);
+      WITH PmtHead DO BEGIN
+        PaymentProposal2.GET("Gen. Journal Template","Gen. Journal Batch");
+        DocumentSendingProfile.SetGlobalAutomatic(Automatic);
+        DocumentSendingProfile.SendAdvice(
+          OPPPmtExpSetupInfo.WhatIsAdviceReport,PmtHead,FORMAT("Gen. Journal Line"),"Account No.",
+          STRSUBSTNO(DocTxt,"Account No.",PaymentProposal2."Execution Date"),FIELDNO("Account No."),FIELDNO("Gen. Journal Batch"),"Account Type");
+      END;
+    END;
+
+    PROCEDURE PreCheckSendAdvice@5157811(VAR PmtProposalHead@5157805 : Record 5157896);
+    VAR
+      Customer2@5157802 : Record 18;
+      Vendor2@5157803 : Record 23;
+      Contact@5157804 : Record 5050;
+      AdviceGLErr@5157807 : TextConst 'DEU=Für einen Sachkonto-Zahlungsvorschlagskopf kann keine automatische Aviserzeugung durchgeführt werden.;ENU=No automatic advice generation can be carried out for a payment proposal header with a G/L Account.';
+      AdviceNoMailErr@5157806 : TextConst 'DEU=Sie müssen bei %1 %2 eine E-Mail Adresse oder einen Kontakt angeben.;ENU=You have to specify an Email address or an contact for %1 %2.';
+    BEGIN
+      IF PmtProposalHead.FINDSET THEN BEGIN
+        REPEAT
+          IF PmtProposalHead."Account Type" = PmtProposalHead."Account Type"::Customer THEN BEGIN
+            Customer2.GET(PmtProposalHead."Account No.");
+            IF PmtProposalHead."Advice Shipping Type" = PmtProposalHead."Advice Shipping Type"::Email THEN BEGIN
+              IF Customer2."OPP Advice Shipping Address" <> '' THEN BEGIN
+                Contact.GET(Customer2."OPP Advice Shipping Address");
+                IF Contact."E-Mail" = '' THEN
+                  ERROR(STRSUBSTNO(AdviceNoMailErr,Contact.TABLECAPTION,Contact."No."));
+              END ELSE BEGIN
+                IF Customer2."E-Mail" = '' THEN
+                  ERROR(STRSUBSTNO(AdviceNoMailErr,PmtProposalHead."Account Type",PmtProposalHead."Account No."));
+              END;
+            END;
+          END ELSE IF PmtProposalHead."Account Type" = PmtProposalHead."Account Type"::Vendor THEN BEGIN
+            Vendor2.GET(PmtProposalHead."Account No.");
+            IF PmtProposalHead."Advice Shipping Type" = PmtProposalHead."Advice Shipping Type"::Email THEN BEGIN
+              IF Vendor2."OPP Advice Shipping Address" <> '' THEN BEGIN
+                Contact.GET(Vendor2."OPP Advice Shipping Address");
+                IF Contact."E-Mail" = '' THEN
+                  ERROR(STRSUBSTNO(AdviceNoMailErr,Contact.TABLECAPTION,Contact."No."));
+              END ELSE BEGIN
+                IF Vendor2."E-Mail" = '' THEN
+                  ERROR(STRSUBSTNO(AdviceNoMailErr,PmtProposalHead."Account Type",PmtProposalHead."Account No."));
+              END;
+            END;
+          END ELSE
+            ERROR(AdviceGLErr);
+        UNTIL PmtProposalHead.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE FillDocSendingProf@5157930(VAR DocumentSendingProfile@5157802 : Record 60);
+    VAR
+      CustomTxt@5157803 : TextConst 'DEU=Benutzerdefiniert;ENU=Custom';
+    BEGIN
+      DocumentSendingProfile.Code := CustomTxt;
+      DocumentSendingProfile.Description := CustomTxt;
+      DocumentSendingProfile."E-Mail Attachment" := DocumentSendingProfile."E-Mail Attachment"::PDF;
+      DocumentSendingProfile.Disk := DocumentSendingProfile.Disk::No;
+      DocumentSendingProfile."Electronic Document" := DocumentSendingProfile."Electronic Document"::No;
+      DocumentSendingProfile.Default := TRUE;
+      DocumentSendingProfile."Send To" := DocumentSendingProfile."Send To"::Email;
+      DocumentSendingProfile.Usage := OPPPmtExpSetupInfo.WhatIsAdviceReport;
+      DocumentSendingProfile."One Related Party Selected" := TRUE;
+    END;
+
+    LOCAL PROCEDURE SetSpecValDocSendingProf@5157931(VAR DocumentSendingProfile@5157802 : Record 60;SendingOption@5157804 : Integer);
+    BEGIN
+      // SendingOption = 1 = Printer
+      // SendingOption = 2 = Fax
+      // SendingOption = 3 = Mail
+      IF (SendingOption = 1) OR (SendingOption = 2) THEN BEGIN
+        DocumentSendingProfile.Printer := DocumentSendingProfile.Printer::"Yes (Use Default Settings)";
+        DocumentSendingProfile."E-Mail" := DocumentSendingProfile."E-Mail"::No;
+      END ELSE IF SendingOption = 3 THEN BEGIN
+        DocumentSendingProfile."E-Mail" := DocumentSendingProfile."E-Mail"::"Yes (Use Default Settings)";
+        DocumentSendingProfile.Printer := DocumentSendingProfile.Printer::No;
+      END;
+    END;
+
+    PROCEDURE GetPmtExpSetup@5157874();
+    BEGIN
+      IF PmtExpSetupRead THEN
+        EXIT;
+      GlobalPmtExpSetup.GET;
+      PmtExpSetupRead := TRUE;
+    END;
+
+    PROCEDURE CreateHTMLFile@5157809(VAR DocumentVariant@5157813 : Variant;VAR ReportUsage@5157814 : Integer;VAR ClientFileName@5157815 : Text[250];VAR XMLPath@5157816 : Text[250];VAR DocumentText@5157818 : Text;PDFFileName@5157820 : Text);
+    VAR
+      PaymentAdvice@5157810 : Report 5157893;
+      PaymentProposalHead@5157809 : Record 5157896;
+      PmtExpSetup@5157807 : Record 5157892;
+      TierMgt@5157802 : Codeunit 419;
+      GenJnlTemplate@5157805 : Code[10];
+      GenJnlBatch@5157804 : Code[10];
+      GenJnlLine@5157803 : Integer;
+      RecRef@5157811 : RecordRef;
+      PaymentProposalHeadRecFieldRef@5157806 : FieldRef;
+      DocTxt@5157812 : TextConst 'DEU=Avis %1;ENU=Advice %1';
+    BEGIN
+      RecRef.GETTABLE(DocumentVariant);
+
+      // General Journal Template
+      IF RecRef.FIELDEXIST(28) THEN BEGIN
+        PaymentProposalHeadRecFieldRef := RecRef.FIELD(28);
+        GenJnlTemplate := PaymentProposalHeadRecFieldRef.VALUE;
+      END;
+      // General Journal Batch
+      IF RecRef.FIELDEXIST(30) THEN BEGIN
+        PaymentProposalHeadRecFieldRef := RecRef.FIELD(30);
+        GenJnlBatch := FORMAT(PaymentProposalHeadRecFieldRef.VALUE);
+      END;
+      // General Journal Line
+      IF RecRef.FIELDEXIST(29) THEN BEGIN
+        PaymentProposalHeadRecFieldRef := RecRef.FIELD(29);
+        GenJnlLine := PaymentProposalHeadRecFieldRef.VALUE;
+      END;
+      PaymentProposalHead.SETRANGE("Gen. Journal Template",GenJnlTemplate);
+      PaymentProposalHead.SETRANGE("Gen. Journal Batch",GenJnlBatch);
+      PaymentProposalHead.SETRANGE("Gen. Journal Line",GenJnlLine);
+      PaymentProposalHead.GET(GenJnlTemplate,GenJnlBatch,GenJnlLine);
+      //ReportUsage := GlobalReportUsage + 1;
+      PmtExpSetup.GET;
+      IF PaymentProposalHead.COUNT > 1 THEN
+        ClientFileName := PmtExpSetup."Pmt. Advice File Path" + COPYSTR(FORMAT(PaymentProposalHead."Account Type"),1,1) +
+          PaymentProposalHead."Account No." + '_' + FORMAT(PaymentProposalHead."Gen. Journal Line") + '.HTML'
+      ELSE
+        ClientFileName := PmtExpSetup."Pmt. Advice File Path" + COPYSTR(FORMAT(PaymentProposalHead."Account Type"),1,1) +
+          PaymentProposalHead."Account No." + '.HTML';
+
+      XMLPath := TierMgt.ServerTempFileName('HTML');
+
+      CLEAR(PaymentAdvice);
+      PaymentAdvice.SetHTMLOutput(TRUE);
+      PaymentAdvice.SETTABLEVIEW(PaymentProposalHead);
+      PaymentAdvice.USEREQUESTPAGE(FALSE);
+      IF PDFFileName = '' THEN
+       PDFFileName := TierMgt.ServerTempFileName('PDF');
+
+      PaymentAdvice.SAVEASPDF(PDFFileName);
+
+      COMMIT;
+      TierMgt.UploadFileSilentToServerPath(ClientFileName,XMLPath);
+
+      DocumentText := STRSUBSTNO(DocTxt,PaymentProposalHead."Account No.");
+    END;
+
+    PROCEDURE CreateMandatePDFFile@5157807(VAR DocumentVariant@5157813 : Variant;VAR ReportUsage@5157814 : Integer;VAR DocumentText@5157818 : Text;PDFFileName@5157820 : Text);
+    VAR
+      TierMgt@5157802 : Codeunit 419;
+      RecRef@5157811 : RecordRef;
+      AccountFieldRef@5157806 : FieldRef;
+      DocTxt@5157812 : TextConst 'DEU=Mandat %1;ENU=Mandate %1';
+      SEPADDMandate@5157803 : Report 5157898;
+      AccNo@5157808 : Code[20];
+      BankAccMandate@5157804 : Record 5157913;
+    BEGIN
+      RecRef.GETTABLE(DocumentVariant);
+
+      IF RecRef.FIELDEXIST(1) THEN BEGIN
+        AccountFieldRef := RecRef.FIELD(1);
+        AccNo := AccountFieldRef.VALUE;
+      END;
+
+      IF ReportUsage = OPPPmtExpSetupInfo.WhatIsMandateReport THEN BEGIN
+        BankAccMandate.SETRANGE("Mandate ID",AccNo);
+        BankAccMandate.GET(AccNo);
+        //ReportUsage := GlobalReportUsage + 5;
+        CLEAR(SEPADDMandate);
+        SEPADDMandate.SETTABLEVIEW(BankAccMandate);
+        SEPADDMandate.USEREQUESTPAGE(FALSE);
+        IF PDFFileName = '' THEN
+         PDFFileName := TierMgt.ServerTempFileName('PDF');
+        SEPADDMandate.SAVEASPDF(PDFFileName);
+      END;
+
+      COMMIT;
+      DocumentText := STRSUBSTNO(DocTxt,AccNo);
+    END;
+
+    PROCEDURE OpenAdviceSendingSetup@5157974(ListEmptyNotification@5157803 : Notification);
+    BEGIN
+      PAGE.RUN(PAGE::Page5157892);
+    END;
+
+    LOCAL PROCEDURE "+++SUBSCRIBER+++"@5157802();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5157896,OnAfterGetAccountNo,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetPmtHeadAccountNo@5157803(VAR PmtHead@5157802 : Record 5157896);
+    VAR
+      Customer@5157805 : Record 18;
+      Vendor@5157806 : Record 23;
+    BEGIN
+      // Vorschlag Änderung AST: Initialisierung auf den "Email" Wert und dann Exit, wenn nichts drin ist...
+      PmtHead."Advice Shipping Type" := PmtHead."Advice Shipping Type"::Email;
+      IF PmtHead."Account No." = '' THEN
+        EXIT;
+
+      IF PmtHead."Account Type" = PmtHead."Account Type"::Customer THEN BEGIN
+        Customer.GET(PmtHead."Account No.");
+        IF Customer."OPP Advice Shipping Type" IN [Customer."OPP Advice Shipping Type"::" ",Customer."OPP Advice Shipping Type"::Letter] THEN
+          PmtHead."Advice Shipping Type" := PmtHead."Advice Shipping Type"::Print
+        ELSE IF Customer."OPP Advice Shipping Type" = Customer."OPP Advice Shipping Type"::Fax THEN
+          PmtHead."Advice Shipping Type" := PmtHead."Advice Shipping Type"::Fax
+        ELSE IF Customer."OPP Advice Shipping Type" = Customer."OPP Advice Shipping Type"::Email THEN
+          PmtHead."Advice Shipping Type" := PmtHead."Advice Shipping Type"::Email;
+      END ELSE IF PmtHead."Account Type" = PmtHead."Account Type"::Vendor THEN BEGIN
+        Vendor.GET(PmtHead."Account No.");
+        IF Vendor."OPP Advice Shipping Type" IN [Vendor."OPP Advice Shipping Type"::" ",Vendor."OPP Advice Shipping Type"::Letter] THEN
+          PmtHead."Advice Shipping Type" := PmtHead."Advice Shipping Type"::Print
+        ELSE IF Vendor."OPP Advice Shipping Type" = Vendor."OPP Advice Shipping Type"::Fax THEN
+          PmtHead."Advice Shipping Type" := PmtHead."Advice Shipping Type"::Fax
+        ELSE IF Vendor."OPP Advice Shipping Type" = Vendor."OPP Advice Shipping Type"::Email THEN
+          PmtHead."Advice Shipping Type" := PmtHead."Advice Shipping Type"::Email;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5157893,OnBeforePrintAdvices,"",Skip,Skip)]
+    LOCAL PROCEDURE OnBeforePrintAdvices@5157804(PmtExpSetup@5157802 : Record 5157892;PmtProposal@5157803 : Record 5157895;VAR Handled@5157804 : Boolean);
+    VAR
+      PmtHead@5157805 : Record 5157896;
+    BEGIN
+      IF PmtExpSetup."Advice Shipping Automatic" = PmtExpSetup."Advice Shipping Automatic"::"Run Report" THEN
+        EXIT;
+      Handled := TRUE;
+
+      PmtHead.SETRANGE("Gen. Journal Template",PmtProposal."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch",PmtProposal."Journal Batch Name");
+      PmtHead.SETRANGE("Print Payment Advice",TRUE);
+      IF NOT PmtHead.FINDFIRST THEN
+        EXIT;
+
+      IF PmtExpSetup."Advice Shipping Automatic" = PmtExpSetup."Advice Shipping Automatic"::"Only Print" THEN
+        SendRecordsSpecified(PmtHead,0)
+      ELSE IF PmtExpSetup."Advice Shipping Automatic" = PmtExpSetup."Advice Shipping Automatic"::"Only Fax" THEN
+        SendRecordsSpecified(PmtHead,1)
+      ELSE IF PmtExpSetup."Advice Shipping Automatic" = PmtExpSetup."Advice Shipping Automatic"::"Only Send E-Mail" THEN
+        SendRecordsSpecified(PmtHead,2)
+      ELSE IF PmtExpSetup."Advice Shipping Automatic" = PmtExpSetup."Advice Shipping Automatic"::"Print+Fax+E-Mail" THEN
+        SendRecordsSpecified(PmtHead,3);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterGetCustEMail,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetCustEMail@5157805(Customer@5157802 : Record 18;ReportUsage@5157803 : Integer;VAR CustEmailAddress@5157804 : Text[250];VAR Handled@5157805 : Boolean);
+    VAR
+      Contact@5157807 : Record 5050;
+    BEGIN
+      IF Handled THEN
+        EXIT;
+      IF OPPLicInfo.IsPmt AND (ReportUsage IN [OPPPmtExpSetupInfo.WhatIsAdviceReport]) THEN BEGIN
+        Handled := TRUE;
+        IF Customer."OPP Advice Shipping Address" <> '' THEN BEGIN
+          IF Contact.GET(Customer."OPP Advice Shipping Address") THEN
+            IF Contact."E-Mail" <> '' THEN
+              CustEmailAddress := Contact."E-Mail";
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnAfterGetVendEMail,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterGetVendEMail@5157806(Vendor@5157802 : Record 23;ReportUsage@5157803 : Integer;VAR VendMailAddress@5157804 : Text[250];VAR Handled@5157805 : Boolean);
+    VAR
+      Contact@5157806 : Record 5050;
+    BEGIN
+      IF Handled THEN
+        EXIT;
+      IF OPPLicInfo.IsPmt AND (ReportUsage IN [OPPPmtExpSetupInfo.WhatIsAdviceReport]) THEN BEGIN
+        Handled := TRUE;
+        IF Vendor."OPP Advice Shipping Address" <> '' THEN BEGIN
+          IF Contact.GET(Vendor."OPP Advice Shipping Address") THEN
+            IF Contact."E-Mail" <> '' THEN
+              VendMailAddress := Contact."E-Mail";
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,18,OnAfterValidateEvent,"OPP Advice Shipping Type",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateCustAdvShipType@5157812(VAR Rec@5157802 : Record 18;VAR xRec@5157803 : Record 18;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF Rec."OPP Advice Shipping Type" <> Rec."OPP Advice Shipping Type"::Email THEN
+        EXIT;
+      IF Rec."OPP Advice Shipping Type" = xRec."OPP Advice Shipping Type" THEN
+        EXIT;
+      OPPTriggerMgt.ShowListEmptyNotification(Rec,9);
+    END;
+
+    [EventSubscriber(Table,23,OnAfterValidateEvent,"OPP Advice Shipping Type",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterValidateVendAdvShipType@5157810(VAR Rec@5157802 : Record 23;VAR xRec@5157803 : Record 23;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsPmt THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF Rec."OPP Advice Shipping Type" <> Rec."OPP Advice Shipping Type"::Email THEN
+        EXIT;
+      IF Rec."OPP Advice Shipping Type" = xRec."OPP Advice Shipping Type" THEN
+        EXIT;
+      OPPTriggerMgt.ShowListEmptyNotification(Rec,10);
+    END;
+
+    [EventSubscriber(Page,1518,OnInitializingNotificationWithDefaultState,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInitializingNotificationWithDefaultState@5157910();
+    VAR
+      MyNotifications@5157802 : Record 1518;
+      NotifNameAdviceSendingSetup@5157806 : TextConst 'DEU=OPplus Avisversand;ENU=OPplus Advice Sending';
+      DescNotifAdviceSendingSetup@5157805 : TextConst 'DEU=Einrichtung der Avisversandoptionen;ENU=Setup of Advice Sending Options';
+    BEGIN
+      IF NOT OPPLicInfo.IsPmtLicensed THEN
+        EXIT;
+      MyNotifications.InsertDefault('a782d22b-2817-4667-a3ca-53867adc925c',NotifNameAdviceSendingSetup,DescNotifAdviceSendingSetup,TRUE);
+    END;
+
+    [EventSubscriber(Codeunit,5158001,OnShowListEmptyNotification,"",Skip,Skip)]
+    LOCAL PROCEDURE OnShowListEmptyNotification@5157894(RecordVariant@5157802 : Variant;VAR RecRef@5157803 : RecordRef;SetupOption@5157804 : Integer;VAR Handled@5157807 : Boolean);
+    VAR
+      MyNotif@5157806 : Record 1518;
+      Notification@5157805 : Notification;
+      ButtonYesPleaseTxt@5157811 : TextConst 'DEU=Ja, bitte;ENU=Yes, please';
+      FieldRef@5157808 : FieldRef;
+      OPPPaymentExportSetup@5157825 : Record 5157892;
+      NotificationMessage@5157826 : Text;
+      OpenAdviceSendingMsg@5157828 : TextConst 'DEU=Wenn Sie Avise versenden wollen, müssen Sie die Felder %1 und %2 einrichten. Möchten Sie die Einrichtung durchführen?;ENU=If you want to send advice via email, you have to setup the fields %1 and %2. Would you like to open the setup?';
+    BEGIN
+      // 0 = Basis
+      // 1 = Payment
+      // 2 = Analysis
+      // 3 = Fixed Assets
+      // 4 = Installment
+      // 5 = Schema Orderer
+      // 6 = Schema Transaction
+      // 7 = Release User
+      // 8 = User Role
+      // 9 = Send Payment Advice Customer
+      // 10 = Send Payment Advice Vendor
+      // 11 = Send Bal. Ack. Shipping Type Cust.
+      // 12 = Send Bal. Ack. Shipping Type Vend.
+
+      IF NOT (SetupOption IN [9,10]) THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsPmtLicensed THEN
+        EXIT;
+
+      IF (SetupOption = 9) OR (SetupOption = 10) THEN BEGIN
+        IF MyNotif.IsEnabledForRecord('a782d22b-2817-4667-a3ca-53867adc925c',RecRef) THEN BEGIN
+          IF NOT OPPPaymentExportSetup.GET THEN
+            EXIT;
+          IF SetupOption = 9 THEN BEGIN
+            IF (OPPPaymentExportSetup."Email Sender" <> '') AND (OPPPaymentExportSetup."Rem. Terms Code Advice Cust." <> '') THEN
+              EXIT;
+            NotificationMessage := STRSUBSTNO(OpenAdviceSendingMsg,
+                                              OPPPaymentExportSetup.FIELDCAPTION("Email Sender"),
+                                              OPPPaymentExportSetup.FIELDCAPTION("Rem. Terms Code Advice Cust."));
+          END ELSE BEGIN
+            IF (OPPPaymentExportSetup."Email Sender" <> '') AND (OPPPaymentExportSetup."Rem. Terms Code Advice Vend." <> '') THEN
+              EXIT;
+            NotificationMessage := STRSUBSTNO(OpenAdviceSendingMsg,
+                                              OPPPaymentExportSetup.FIELDCAPTION("Email Sender"),
+                                              OPPPaymentExportSetup.FIELDCAPTION("Rem. Terms Code Advice Vend."));
+          END;
+          Notification.ID('a782d22b-2817-4667-a3ca-53867adc925c');
+          Notification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+          Notification.MESSAGE := NotificationMessage;
+          Notification.ADDACTION(ButtonYesPleaseTxt,CODEUNIT::"OPP Pmt. Export Sending Tools",'OpenAdviceSendingSetup');
+          Notification.SEND;
+        END;
+      END;
+
+      Handled := TRUE;
+    END;
+
+    LOCAL PROCEDURE "+++Publisher+++"@5157808();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeSendProfile@5157813(VAR PaymentHead@5157802 : Record 5157896;VAR DocumentSendingProfile@5157803 : Record 60;Automatic@5157804 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.18   OPplus Payment Export
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

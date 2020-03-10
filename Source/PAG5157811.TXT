@@ -1,0 +1,1732 @@
+﻿OBJECT Page 5157811 OPP Ext. Cash Receipt Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00,MP;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erw. Zahlungseingangs Buch.-Blatt;
+               ENU=Ext. Cash Receipt Journal];
+    ApplicationArea=#All;
+    SaveValues=Yes;
+    SourceTable=Table81;
+    DelayedInsert=Yes;
+    DataCaptionFields=Journal Batch Name;
+    PageType=Worksheet;
+    UsageCategory=Tasks;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             TotalBalanceVisible := TRUE;
+             BalanceVisible := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 ServerConfigSettingHandler@5157803 : Codeunit 6723;
+                 JnlSelected@5157802 : Boolean;
+               BEGIN
+                 IsSaasExcelAddinEnabled := ServerConfigSettingHandler.GetIsSaasExcelAddinEnabled;
+                 BalAccName := '';
+                 PMTDiscount := 0;
+
+                 OpenedFromBatch := ("Journal Batch Name" <> '') AND ("Journal Template Name" = '');
+                 IF OpenedFromBatch THEN BEGIN
+                   CurrentJnlBatchName := "Journal Batch Name";
+                   GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+                   SetControlAppearanceFromBatch;
+                   EXIT;
+                 END;
+
+                 GenJnlTemplate.SETRANGE("Page ID",PAGE::"OPP Ext. Cash Receipt Journal");
+                 IF GenJnlTemplate.ISEMPTY THEN
+                   ERROR(Text001);
+                 PmtImpSetup.GET;
+
+                 FILTERGROUP(2);
+                 IF (GETFILTER("Journal Template Name") <> '') AND (GETFILTER("Journal Batch Name") <> '') THEN BEGIN
+                   CurrentJnlBatchName := "Journal Batch Name";
+                   GenJnlTemplate.GET("Journal Template Name");
+                   GenJnlTemplate.TESTFIELD("OPP Application Method",GenJnlTemplate."OPP Application Method"::Extended);
+                   GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+                   EXIT;
+                 END;
+                 FILTERGROUP(0);
+
+                 GenJnlManagement.TemplateSelection(PAGE::"OPP Ext. Cash Receipt Journal",3,FALSE,Rec,JnlSelected);
+                 IF NOT JnlSelected THEN
+                   ERROR('');
+                 GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+                 SetControlAppearanceFromBatch;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                       ApplicationStatusStyle := 'Attention';
+                       CASE "OPP Application Status" OF
+                         "OPP Application Status"::Accounted:
+                           ApplicationStatusStyle := 'Ambiguous';
+                         "OPP Application Status"::Finished,
+                         "OPP Application Status"::System:
+                           ApplicationStatusStyle := 'Favorable';
+                         "OPP Application Status"::Complete:
+                           ApplicationStatusStyle := 'StandardAccent';
+                       END;
+
+                       HasIncomingDocument := "Incoming Document Entry No." <> 0;
+                     END;
+
+    OnNewRecord=BEGIN
+                  UpdateBalance;
+                  SetUpNewLine(xRec,Balance,BelowxRec);
+                  CLEAR(ShortcutDimCode);
+                  CLEAR(AccName);
+                  IF "Document Type" = "Document Type"::" " THEN BEGIN
+                    "Document Type" := "Document Type"::Payment;
+                    "Account Type" := "Account Type"::Customer;
+                  END;
+                  ApplicationStatusStyle := 'Attention';
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                           UpdateBalance;
+                           UpdateInfoBox;
+                           CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5157849 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157835 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 5157834 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 5157822 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F12;
+                      CaptionML=[DEU=Postenbemerkungen;
+                                 ENU=Ledger Entry Comments];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LedgerEntryCommentLine@5157802 : Record 5157862;
+                               BEGIN
+                                 LedgerEntryCommentLine.FILTERGROUP(2);
+                                 LedgerEntryCommentLine.SETRANGE("Table Name",LedgerEntryCommentLine."Table Name"::"Gen. Journal Line");
+                                 LedgerEntryCommentLine.SETRANGE("No.",PADSTR("Journal Template Name",10,' ') + "Journal Batch Name");
+                                 LedgerEntryCommentLine.SETRANGE("Entry No.","Line No.");
+                                 LedgerEntryCommentLine.FILTERGROUP(0);
+
+                                 PAGE.RUNMODAL(5157870,LedgerEntryCommentLine);
+                               END;
+                                }
+      { 5157823 ;2   ;Action    ;
+                      CaptionML=[DEU=Rücküberweisung erfassen;
+                                 ENU=Create Payback];
+                      ApplicationArea=#All;
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 OPPSinglePmtTools@5157802 : Codeunit 5157911;
+                               BEGIN
+                                 OPPSinglePmtTools.GetSinglePmtForPBFromGJL(Rec);
+                               END;
+                                }
+      { 5157826 ;2   ;Action    ;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      ApplicationArea=#All;
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 OPPSinglePmtTools@5157802 : Codeunit 5157911;
+                               BEGIN
+                                 // gbedv PMT -------------------------------------------------- BEGIN
+                                 OPPSinglePmtTools.GetSinglePmtFromJnlLine(Rec);
+                                 // gbedv PMT -------------------------------------------------- END
+                               END;
+                                }
+      { 5157940 ;2   ;Action    ;
+                      Name=MPDiscEntry;
+                      CaptionML=[DEU=Mehrstufiges Skonto;
+                                 ENU=Multiple Pmt. Discount];
+                      ApplicationArea=#All;
+                      Image=Discount;
+                      OnAction=VAR
+                                 OPPMPDiscTools@5157802 : Codeunit 5483209;
+                               BEGIN
+                                 // gbedv MP -------------------------------------------------- BEGIN
+                                 OPPMPDiscTools.GetMPDiscEntryFromJnlLine(Rec);
+                                 OPPMPDiscTools.SetDueDatInGenJnlLine(Rec);
+                                 CurrPage.UPDATE(TRUE);
+                                 // gbedv MP -------------------------------------------------- END
+                               END;
+                                }
+      { 5157824 ;2   ;Action    ;
+                      CaptionML=[DEU=Aufteilen;
+                                 ENU=Split Line];
+                      ApplicationArea=#All;
+                      Image=Split;
+                      OnAction=VAR
+                                 OPPExtAppTools@5157802 : Codeunit 5157824;
+                               BEGIN
+                                 OPPExtAppTools.SplittGenJnlLine(Rec);
+                               END;
+                                }
+      { 5157859 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount];
+                      Image=ChartOfAccounts }
+      { 5157858 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#All;
+                      RunObject=Codeunit 15;
+                      Image=EditLines }
+      { 5157857 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ApplicationArea=#All;
+                      RunObject=Codeunit 14;
+                      Image=GLRegisters;
+                      PromotedCategory=Process }
+      { 5157829 ;1   ;Action    ;
+                      Name=Approvals;
+                      CaptionML=[DEU=Genehmigungen;
+                                 ENU=Approvals];
+                      ApplicationArea=#All;
+                      Image=Approvals;
+                      OnAction=VAR
+                                 GenJournalLine@5157802 : Record 81;
+                                 ApprovalsMgmt@5157803 : Codeunit 1535;
+                               BEGIN
+                                 GetCurrentlySelectedLines(GenJournalLine);
+                                 ApprovalsMgmt.ShowJournalApprovalEntries(GenJournalLine);
+                               END;
+                                }
+      { 5157862 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157861 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5157860 ;2   ;Action    ;
+                      Name=ApplyEntries;
+                      ShortCutKey=Shift+F11;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Posten ausgleichen;
+                                 ENU=Apply Entries];
+                      ApplicationArea=#All;
+                      RunObject=Codeunit 5157823;
+                      Promoted=Yes;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process }
+      { 5157932 ;2   ;Action    ;
+                      CaptionML=[DEU=Rundungszeilen f. MW-Konvertierung einfügen;
+                                 ENU=Insert Conv. LCY Rndg. Lines];
+                      ApplicationArea=#All;
+                      RunObject=Codeunit 407;
+                      Image=InsertCurrency }
+      { 5157848 ;2   ;Action    ;
+                      Name=RenumberDocNo;
+                      CaptionML=[DEU=Belegnummern neu nummerieren;
+                                 ENU=Renumber Document Numbers];
+                      ApplicationArea=#All;
+                      Image=EditLines;
+                      OnAction=BEGIN
+                                 RenumberDocumentNo;
+                               END;
+                                }
+      { 5157867 ;2   ;Separator  }
+      { 5157866 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+F;
+                      CaptionML=[DEU=Posten &suchen;
+                                 ENU=Search Ledger Entries];
+                      ApplicationArea=#All;
+                      Image=Find;
+                      OnAction=VAR
+                                 CustLedgEntry2@5157802 : Record 21;
+                                 VendLedgEntry2@5157805 : Record 25;
+                                 CustPageID@5157804 : Integer;
+                                 VendPageID@5157803 : Integer;
+                               BEGIN
+                                 CustPageID := PAGE::"Customer Ledger Entries";
+                                 VendPageID := PAGE::"Vendor Ledger Entries";
+                                 Obj.SETRANGE("Object Type",Obj."Object Type"::Page);
+                                 Obj.SETRANGE("Object ID",5157874);
+                                 IF Obj.FINDFIRST THEN
+                                   IF LicPermission.GET(LicPermission."Object Type"::Page,Obj."Object ID") THEN
+                                     IF LicPermission."Execute Permission" = LicPermission."Execute Permission"::Yes THEN BEGIN
+                                       CustPageID := 5157874;
+                                       VendPageID := 5157876;
+                                     END;
+
+                                 IF ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) OR
+                                    ("Bal. Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor])
+                                 THEN BEGIN
+                                   IF ("Account Type" = "Account Type"::Customer) OR ("Bal. Account Type" = "Account Type"::Customer) THEN BEGIN
+                                     IF PAGE.RUNMODAL(CustPageID,CustLedgEntry2) = ACTION::LookupOK THEN BEGIN
+                                       IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                         "Account No." := CustLedgEntry2."Customer No.";
+                                         VALIDATE("Account No.");
+                                       END ELSE BEGIN
+                                         "Bal. Account No." := CustLedgEntry2."Customer No.";
+                                         VALIDATE("Bal. Account No.");
+                                       END;
+                                       CurrPage.UPDATE(TRUE);
+                                     END;
+                                   END ELSE BEGIN
+                                     IF PAGE.RUNMODAL(VendPageID,VendLedgEntry2) = ACTION::LookupOK THEN BEGIN
+                                       IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                                         "Account No." := VendLedgEntry2."Vendor No.";
+                                         VALIDATE("Account No.");
+                                       END ELSE BEGIN
+                                         "Bal. Account No." := VendLedgEntry2."Vendor No.";
+                                         VALIDATE("Bal. Account No.");
+                                       END;
+                                       CurrPage.UPDATE(TRUE);
+                                     END;
+                                   END;
+                                 END ELSE
+                                   ERROR(Text002,FIELDCAPTION("Account Type"),FIELDCAPTION("Bal. Account Type"));
+                               END;
+                                }
+      { 5157865 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Import;
+                                 ENU=Pmt. Import];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PmtImport@5157802 : Report 5157803;
+                               BEGIN
+                                 PmtImport.InitReport(Rec);
+                                 PmtImport.RUNMODAL;
+                                 CLEAR(PmtImport);
+                               END;
+                                }
+      { 5157864 ;2   ;Action    ;
+                      ShortCutKey=Shift+F3;
+                      CaptionML=[DEU=Komfortausgleich;
+                                 ENU=Easy Match];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=ShowEasyMatch;
+                      Enabled=ShowEasyMatch;
+                      Image=Status;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PAGE.RUN(PAGE::"OPP Easy Match",Rec);
+                               END;
+                                }
+      { 5157863 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F3;
+                      CaptionML=[DEU=Zlg. Importzeile &zeigen;
+                                 ENU=Show &Pmt. Import Line];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157820;
+                      RunPageView=SORTING(Field1);
+                      RunPageLink=Field1=FIELD(OPP Pmt. Import Entry No.);
+                      Promoted=Yes;
+                      Image=BankAccountStatement;
+                      PromotedCategory=Process }
+      { 5157845 ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkonto für Import &sperren;
+                                 ENU=&Block Bank Account for Import];
+                      ApplicationArea=#All;
+                      Image=VoidCheck;
+                      OnAction=VAR
+                                 BankDocument@5157802 : Record 5157809;
+                                 OPPPmtImpTools@5157803 : Codeunit 5157802;
+                               BEGIN
+                                 IF BankDocument.GET("OPP Pmt. Import Entry No.") THEN;
+                                 IF BankDocument."Account Orderer" = '' THEN
+                                   EXIT;
+                                 OPPPmtImpTools.BlockBankAccount('','',BankDocument."Bank Orderer",BankDocument."Account Orderer",TRUE);
+                               END;
+                                }
+      { 5157803 ;2   ;Separator  }
+      { 5157805 ;2   ;Action    ;
+                      CaptionML=[DEU=Rücklastinfos verarbeiten;
+                                 ENU=Process Paybacks];
+                      ApplicationArea=#All;
+                      Image=ReturnReceipt;
+                      OnAction=VAR
+                                 OPPExtUnapplyTools@5157803 : Codeunit 5157831;
+                               BEGIN
+                                 OPPExtUnapplyTools.Payback(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157833 ;2   ;Action    ;
+                      CaptionML=[DEU=Nachträgliche Bearbeitung;
+                                 ENU=Subsequent processing];
+                      ToolTipML=[DEU=Mit dieser Funktion können Sie nachträglich das Buchungsdatum und die Belegnummer für dieses Buchblatt ändern.;
+                                 ENU=You can use this function to change the posting date and the document number for this journal.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=ChangeBatch;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ChangeGenJnlData@5157802 : Page 5157969;
+                               BEGIN
+                                 CLEAR(ChangeGenJnlData);
+                                 ChangeGenJnlData.SetGenJnlData(Rec,TotalBalance + "Balance (LCY)" - xRec."Balance (LCY)");
+                                 ChangeGenJnlData.RUNMODAL;
+                               END;
+                                }
+      { 5157854 ;2   ;Action    ;
+                      Name=GetStandardJournals;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Standard Buch.-Blatt abrufen;
+                                 ENU=&Get Standard Journals];
+                      ToolTipML=[DEU=Wählen Sie ein Standard Fibu Buch.-Blatt zum Einfügen aus.;
+                                 ENU=Select a standard general journal to be inserted.];
+                      ApplicationArea=#Suite;
+                      Image=GetStandardJournal;
+                      OnAction=VAR
+                                 StdGenJnl@1000 : Record 750;
+                                 GetStandardJournalsMsg@5157802 : TextConst 'DEU=Fibu Buch.-Blattzeilen wurden erfolgreich aus dem Standard Fibu Buch.-Blatt %1 eingefügt.;ENU=General Journal lines have been successfully inserted from Standard General Journal %1.';
+                               BEGIN
+                                 StdGenJnl.FILTERGROUP := 2;
+                                 StdGenJnl.SETRANGE("Journal Template Name","Journal Template Name");
+                                 StdGenJnl.FILTERGROUP := 0;
+
+                                 IF PAGE.RUNMODAL(PAGE::"Standard General Journals",StdGenJnl) = ACTION::LookupOK THEN BEGIN
+                                   StdGenJnl.CreateGenJnlFromStdJnl(StdGenJnl,CurrentJnlBatchName);
+                                   MESSAGE(GetStandardJournalsMsg,StdGenJnl.Code);
+                                 END;
+
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                                }
+      { 5157853 ;2   ;Action    ;
+                      Name=SaveAsStandardJournal;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Als &Standard Buch.-Blatt speichern;
+                                 ENU=&Save as Standard Journal];
+                      ToolTipML=[DEU=Definieren Sie die Buch.-Blattzeilen, die Sie später vor der Buchung als Standard Buch.-Blatt verwenden möchten.;
+                                 ENU=Define the journal lines that you want to use later as a standard journal before you post the journal.];
+                      ApplicationArea=#Suite;
+                      Image=SaveasStandardJournal;
+                      OnAction=VAR
+                                 GenJnlBatch@1001 : Record 232;
+                                 GeneralJnlLines@1004 : Record 81;
+                                 StdGenJnl@1002 : Record 750;
+                                 SaveAsStdGenJnl@1003 : Report 750;
+                               BEGIN
+                                 GeneralJnlLines.SETFILTER("Journal Template Name","Journal Template Name");
+                                 GeneralJnlLines.SETFILTER("Journal Batch Name",CurrentJnlBatchName);
+                                 CurrPage.SETSELECTIONFILTER(GeneralJnlLines);
+                                 GeneralJnlLines.COPYFILTERS(Rec);
+
+                                 GenJnlBatch.GET("Journal Template Name",CurrentJnlBatchName);
+                                 SaveAsStdGenJnl.Initialise(GeneralJnlLines,GenJnlBatch);
+                                 SaveAsStdGenJnl.RUNMODAL;
+                                 IF NOT SaveAsStdGenJnl.GetStdGeneralJournal(StdGenJnl) THEN
+                                   EXIT;
+
+                                 MESSAGE(Text001,StdGenJnl.Code);
+                               END;
+                                }
+      { 5157937 ;2   ;ActionGroup;
+                      Name=IncomingDocument;
+                      CaptionML=[DEU=Eingehender Beleg;
+                                 ENU=Incoming Document];
+                      ActionContainerType=NewDocumentItems;
+                      Image=Documents }
+      { 5157936 ;3   ;Action    ;
+                      Name=IncomingDocCard;
+                      CaptionML=[DEU=Eingehenden Beleg anzeigen;
+                                 ENU=View Incoming Document];
+                      ToolTipML=[DEU=Zeigen Sie eingehende Belegdatensätze und Dateianhänge an, die für den Posten oder Beleg vorhanden sind.;
+                                 ENU=View any incoming document records and file attachments that exist for the entry or document.];
+                      ApplicationArea=#All;
+                      Enabled=HasIncomingDocument;
+                      Image=ViewOrder;
+                      OnAction=VAR
+                                 IncomingDocument@1000 : Record 130;
+                               BEGIN
+                                 IncomingDocument.ShowCardFromEntryNo("Incoming Document Entry No.");
+                               END;
+                                }
+      { 5157935 ;3   ;Action    ;
+                      Name=SelectIncomingDoc;
+                      AccessByPermission=TableData 130=R;
+                      CaptionML=[DEU=Eingehenden Beleg auswählen;
+                                 ENU=Select Incoming Document];
+                      ToolTipML=[DEU=Wählen Sie einen eingehenden Belegdatensatz und einen Dateianhang aus, die mit dem Posten oder Beleg verknüpft werden sollen.;
+                                 ENU=Select an incoming document record and file attachment that you want to link to the entry or document.];
+                      ApplicationArea=#All;
+                      Image=SelectLineToApply;
+                      OnAction=VAR
+                                 IncomingDocument@1000 : Record 130;
+                               BEGIN
+                                 VALIDATE("Incoming Document Entry No.",IncomingDocument.SelectIncomingDocument("Incoming Document Entry No.",RECORDID));
+                               END;
+                                }
+      { 5157894 ;3   ;Action    ;
+                      Name=IncomingDocAttachFile;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Eingehenden Beleg aus Datei erstellen;
+                                 ENU=Create Incoming Document from File];
+                      ToolTipML=[DEU=Erstellen Sie einen eingehenden Belegdatensatz durch Auswahl einer anzuhängenden Datei, und verknüpfen Sie den Belegdatensatz mit dem Posten oder Beleg.;
+                                 ENU=Create an incoming document record by selecting a file to attach, and then link the incoming document record to the entry or document.];
+                      ApplicationArea=#All;
+                      Enabled=NOT HasIncomingDocument;
+                      Image=Attach;
+                      OnAction=VAR
+                                 IncomingDocumentAttachment@1000 : Record 133;
+                               BEGIN
+                                 IncomingDocumentAttachment.NewAttachmentFromGenJnlLine(Rec);
+                               END;
+                                }
+      { 5157828 ;3   ;Action    ;
+                      Name=RemoveIncomingDoc;
+                      CaptionML=[DEU=Eingehenden Beleg entfernen;
+                                 ENU=Remove Incoming Document];
+                      ToolTipML=[DEU=Entfernen Sie die Verknüpfung zu einem eingehenden Belegdatensatz und Dateianhang.;
+                                 ENU=Remove the link to an incoming document record and file attachment.];
+                      ApplicationArea=#All;
+                      Enabled=HasIncomingDocument;
+                      Image=RemoveLine;
+                      OnAction=VAR
+                                 IncomingDocument@1000 : Record 130;
+                               BEGIN
+                                 IF IncomingDocument.GET("Incoming Document Entry No.") THEN
+                                   IncomingDocument.RemoveLinkToRelatedRecord;
+                                 "Incoming Document Entry No." := 0;
+                                 MODIFY(TRUE);
+                               END;
+                                }
+      { 5157871 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&osting];
+                      Image=Post }
+      { 5157870 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F11;
+                      CaptionML=[DEU=Abstimmen;
+                                 ENU=Reconcile];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Reconcile;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GLReconcile.SetGenJnlLine(Rec);
+                                 GLReconcile.RUN;
+                               END;
+                                }
+      { 5157869 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Testbericht;
+                                 ENU=Test Report];
+                      ApplicationArea=#All;
+                      Image=TestReport;
+                      OnAction=BEGIN
+                                 ReportPrint.PrintGenJnlLine(Rec);
+                               END;
+                                }
+      { 5157868 ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post",Rec);
+                                 CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157830 ;2   ;Action    ;
+                      Name=Preview;
+                      CaptionML=[DEU=Buchungsvorschau;
+                                 ENU=Preview Posting];
+                      ApplicationArea=#All;
+                      Image=ViewPostedOrder;
+                      OnAction=VAR
+                                 GenJnlPost@5157802 : Codeunit 231;
+                               BEGIN
+                                 GenJnlPost.Preview(Rec);
+                               END;
+                                }
+      { 5157844 ;2   ;Action    ;
+                      ShortCutKey=Shift+F9;
+                      CaptionML=[DEU=Buchen und d&rucken;
+                                 ENU=Post and &Print];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Post+Print",Rec);
+                                 CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157843 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Genehmigungsanforderung;
+                                 ENU=Request Approval] }
+      { 5157842 ;2   ;ActionGroup;
+                      Name=SendApprovalRequest;
+                      CaptionML=[DEU=Genehmigungsanforderung senden;
+                                 ENU=Send Approval Request];
+                      Image=SendApprovalRequest }
+      { 5157841 ;3   ;Action    ;
+                      Name=SendApprovalRequestJournalBatch;
+                      CaptionML=[DEU=Buch.-Blattname;
+                                 ENU=Journal Batch];
+                      ApplicationArea=#All;
+                      Enabled=NOT OpenApprovalEntriesOnBatchOrAnyJnlLineExist AND CanRequestFlowApprovalForBatchAndAllLines;
+                      Image=SendApprovalRequest;
+                      OnAction=VAR
+                                 ApprovalsMgmt@5157802 : Codeunit 1535;
+                               BEGIN
+                                 ApprovalsMgmt.TrySendJournalBatchApprovalRequest(Rec);
+                                 SetControlAppearanceFromBatch;
+                                 SetControlAppearance;
+                               END;
+                                }
+      { 5157840 ;3   ;Action    ;
+                      Name=SendApprovalRequestJournalLine;
+                      CaptionML=[DEU=Gewählte Buch.-Blattzeilen;
+                                 ENU=Selected Journal Lines];
+                      ApplicationArea=#All;
+                      Enabled=NOT OpenApprovalEntriesOnBatchOrCurrJnlLineExist AND CanRequestFlowApprovalForBatchAndCurrentLine;
+                      Image=SendApprovalRequest;
+                      OnAction=VAR
+                                 GenJournalLine@5157804 : Record 81;
+                                 ApprovalsMgmt@5157803 : Codeunit 1535;
+                               BEGIN
+                                 GetCurrentlySelectedLines(GenJournalLine);
+                                 ApprovalsMgmt.TrySendJournalLineApprovalRequests(GenJournalLine);
+                                 SetControlAppearanceFromBatch;
+                               END;
+                                }
+      { 5157839 ;2   ;ActionGroup;
+                      Name=CancelApprovalRequest;
+                      CaptionML=[DEU=Genehmigungsanforderung stornieren;
+                                 ENU=Cancel Approval Request];
+                      Image=Cancel }
+      { 5157838 ;3   ;Action    ;
+                      Name=CancelApprovalRequestJournalBatch;
+                      CaptionML=[DEU=Buch.-Blattname;
+                                 ENU=Journal Batch];
+                      ApplicationArea=#All;
+                      Enabled=CanCancelApprovalForJnlBatch OR CanCancelFlowApprovalForBatch;
+                      Image=Cancel;
+                      OnAction=VAR
+                                 ApprovalsMgmt@5157802 : Codeunit 1535;
+                               BEGIN
+                                 ApprovalsMgmt.TryCancelJournalBatchApprovalRequest(Rec);
+                                 SetControlAppearance;
+                                 SetControlAppearanceFromBatch;
+                               END;
+                                }
+      { 5157837 ;3   ;Action    ;
+                      Name=CancelApprovalRequestJournalLine;
+                      CaptionML=[DEU=Gewählte Buch.-Blattzeilen;
+                                 ENU=Selected Journal Lines];
+                      ApplicationArea=#All;
+                      Enabled=CanCancelApprovalForJnlLine OR CanCancelFlowApprovalForLine;
+                      Image=CancelApprovalRequest;
+                      OnAction=VAR
+                                 GenJournalLine@5157802 : Record 81;
+                                 ApprovalsMgmt@5157803 : Codeunit 1535;
+                               BEGIN
+                                 GetCurrentlySelectedLines(GenJournalLine);
+                                 ApprovalsMgmt.TryCancelJournalLineApprovalRequests(GenJournalLine);
+                               END;
+                                }
+      { 5157851 ;2   ;Action    ;
+                      Name=CreateFlow;
+                      CaptionML=[DEU=Workflow erstellen;
+                                 ENU=Create a Flow];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Workflow aus einer Liste passender Workflow-Vorlagen.;
+                                 ENU=Create a new Flow from a list of relevant Flow templates.];
+                      ApplicationArea=#All;
+                      Image=Flow;
+                      OnAction=VAR
+                                 FlowServiceManagement@1001 : Codeunit 6400;
+                                 FlowTemplateSelector@1000 : Page 6400;
+                               BEGIN
+                                 // Opens page 6400 where the user can use filtered templates to create new flows.
+                                 FlowTemplateSelector.SetSearchText(FlowServiceManagement.GetJournalTemplateFilter);
+                                 FlowTemplateSelector.RUN;
+                               END;
+                                }
+      { 5157850 ;2   ;Action    ;
+                      Name=SeeFlows;
+                      CaptionML=[DEU=Meine Workflows anzeigen;
+                                 ENU=See my Flows];
+                      ToolTipML=[DEU=Erstellte Workflows anzeigen und konfigurieren.;
+                                 ENU=View and configure Flows that you created.];
+                      ApplicationArea=#All;
+                      RunObject=Page 6401;
+                      Image=Flow }
+      { 5157874 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Genehmigung;
+                                 ENU=Approval] }
+      { 5157873 ;2   ;Action    ;
+                      Name=Approve;
+                      CaptionML=[DEU=Genehmigen;
+                                 ENU=Approve];
+                      ToolTipML=[DEU=Genehmigen Sie die angeforderten Änderungen.;
+                                 ENU=Approve the requested changes.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OpenApprovalEntriesExistForCurrUser;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Category7;
+                      OnAction=VAR
+                                 ApprovalsMgmt@5157802 : Codeunit 1535;
+                               BEGIN
+                                 ApprovalsMgmt.ApproveGenJournalLineRequest(Rec);
+                               END;
+                                }
+      { 5157872 ;2   ;Action    ;
+                      Name=Reject;
+                      CaptionML=[DEU=Ablehnen;
+                                 ENU=Reject];
+                      ToolTipML=[DEU=Verweigert die Genehmigungsanforderung.;
+                                 ENU=Reject the approval request.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OpenApprovalEntriesExistForCurrUser;
+                      PromotedIsBig=Yes;
+                      Image=Reject;
+                      PromotedCategory=Category7;
+                      OnAction=VAR
+                                 ApprovalsMgmt@5157802 : Codeunit 1535;
+                               BEGIN
+                                 ApprovalsMgmt.RejectGenJournalLineRequest(Rec);
+                               END;
+                                }
+      { 5157934 ;2   ;Action    ;
+                      Name=Delegate;
+                      CaptionML=[DEU=Delegieren;
+                                 ENU=Delegate];
+                      ToolTipML=[DEU=Delegiert die Genehmigung an einen Ersatzgenehmiger.;
+                                 ENU=Delegate the approval to a substitute approver.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OpenApprovalEntriesExistForCurrUser;
+                      Image=Delegate;
+                      PromotedCategory=Category7;
+                      OnAction=VAR
+                                 ApprovalsMgmt@5157802 : Codeunit 1535;
+                               BEGIN
+                                 ApprovalsMgmt.DelegateGenJournalLineRequest(Rec);
+                               END;
+                                }
+      { 5157836 ;2   ;Action    ;
+                      Name=Comment;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
+                                 ENU=View or add comments.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=OpenApprovalEntriesExistForCurrUser;
+                      Image=ViewComments;
+                      PromotedCategory=Category7;
+                      OnAction=VAR
+                                 GenJournalBatch@1001 : Record 232;
+                                 ApprovalsMgmt@1000 : Codeunit 1535;
+                               BEGIN
+                                 IF OpenApprovalEntriesOnJnlLineExist THEN
+                                   ApprovalsMgmt.GetApprovalComment(Rec)
+                                 ELSE
+                                   IF OpenApprovalEntriesOnJnlBatchExist THEN
+                                     IF GenJournalBatch.GET("Journal Template Name","Journal Batch Name") THEN
+                                       ApprovalsMgmt.GetApprovalComment(GenJournalBatch);
+                               END;
+                                }
+      { 5157852 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Seite;
+                                 ENU=Page] }
+      { 5157832 ;2   ;Action    ;
+                      Name=EditInExcel;
+                      CaptionML=[DEU=In Excel bearbeiten;
+                                 ENU=Edit in Excel];
+                      ToolTipML=[DEU=In Excel bearbeiten;
+                                 ENU=Edit in Excel];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=IsSaasExcelAddinEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Category8;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ODataUtility@1000 : Codeunit 6710;
+                               BEGIN
+                                 ODataUtility.EditJournalWorksheetInExcel(CurrPage.CAPTION,CurrPage.OBJECTID(FALSE),"Journal Batch Name","Journal Template Name");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157877;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157876;1;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Buch.-Blattname;
+                           ENU=Batch Name];
+                ApplicationArea=#All;
+                SourceExpr=CurrentJnlBatchName;
+                OnValidate=BEGIN
+                             GenJnlManagement.CheckName(CurrentJnlBatchName,Rec);
+                             CurrentJnlBatchNameOnAfterValidate;
+                           END;
+
+                OnLookup=BEGIN
+                           CurrPage.SAVERECORD;
+                           OPPPmtImpTools.LookupName(CurrentJnlBatchName,Rec);
+                           CurrPage.UPDATE(FALSE);
+                         END;
+                          }
+
+    { 5157875;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157890;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird vom System je Zeile gefüllt und zeigt den Ausgleichsstatus der Zeile an: Erledigt - ein Posten oder mehrere Posten wurden ausgeglichen Kontiert - es ist eine Kontierung eingetragen, aber es wurde kein Ausgleich vorgenommen Offen - es waren beim Import in das Fibu-Buch.-Blatt keinerlei Treffer möglich möglich;
+                           ENU=This field shows the balance status of the line and is filled by the system for each line: Completed - one or more entries have been applied Accounted - account assignment is specified, but no application done Open ? no records have been found during the import into the Gen. Journal];
+                ApplicationArea=#All;
+                SourceExpr="OPP Application Status";
+                StyleExpr=ApplicationStatusStyle }
+
+    { 5157889;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157888;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Date" }
+
+    { 5157887;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Date";
+                Visible=FALSE }
+
+    { 5157886;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Type" }
+
+    { 5157885;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document No." }
+
+    { 5157884;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="External Document No.";
+                Visible=FALSE }
+
+    { 5157883;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                OnValidate=BEGIN
+                             GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                           END;
+                            }
+
+    { 5157882;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                OnValidate=BEGIN
+                             GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                             ShowShortcutDimCode(ShortcutDimCode);
+                             UpdatePageView;
+                           END;
+                            }
+
+    { 5157881;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 5157880;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Salespers./Purch. Code";
+                Visible=FALSE }
+
+    { 5157879;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Campaign No.";
+                Visible=FALSE }
+
+    { 5157878;2;Field     ;
+                AssistEdit=Yes;
+                ApplicationArea=#All;
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN
+                                 VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
+
+                               CLEAR(ChangeExchangeRate);
+                             END;
+                              }
+
+    { 5157821;2;Field     ;
+                ApplicationArea=#All;
+                DecimalPlaces=0:5;
+                SourceExpr="Currency Factor";
+                Visible=FALSE }
+
+    { 5157931;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type";
+                Visible=FALSE }
+
+    { 5157930;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE }
+
+    { 5157929;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE }
+
+    { 5157928;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE }
+
+    { 5157927;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 5157926;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Amount }
+
+    { 5157855;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Debit Amount";
+                Visible=FALSE }
+
+    { 5157856;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Credit Amount";
+                Visible=FALSE }
+
+    { 5157808;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Base Amount";
+                Visible=FALSE }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount (LCY)";
+                Visible=FALSE }
+
+    { 5157933;2;Field     ;
+                CaptionML=[DEU=Skonto %;
+                           ENU=Payment Discount %];
+                ToolTipML=DEU=Hier wird der zu buchende Skontoprozentsatz angezeigt.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Posting Pmt. Disc. %" }
+
+    { 5157893;2;Field     ;
+                ToolTipML=DEU=Wird mit der aktuellen Buchungsblattzeile genau ein Beleg ausgeglichen (d.h. die Felder Ausgleich-mit Belegart und Ausgleich-mit Belegnr. sind gefüllt), so wird in diesem Feld der Betrag angezeigt, der tatsächlich als Skonto gebucht wird. Dieses Feld kann manuell geändert werden. Wird dieses Feld geändert, so wird die Änderungsdifferenz automatisch vom Betrag abgezogen.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Posting Pmt.  Disc. Amt.";
+                OnValidate=BEGIN
+                             PostingPaymentDiscountOnAfterValidate;
+                           END;
+                            }
+
+    { 5157892;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Amount";
+                Visible=FALSE }
+
+    { 5157891;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Difference";
+                Visible=FALSE }
+
+    { 5157810;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. VAT Base Amount";
+                Visible=FALSE }
+
+    { 5157916;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. VAT Amount";
+                Visible=FALSE }
+
+    { 5157915;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. VAT Difference";
+                Visible=FALSE }
+
+    { 5157914;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account Type" }
+
+    { 5157913;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Account No.";
+                OnValidate=BEGIN
+                             GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                             ShowShortcutDimCode(ShortcutDimCode);
+                           END;
+                            }
+
+    { 5157911;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Gen. Posting Type";
+                Visible=FALSE }
+
+    { 5157910;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Gen. Bus. Posting Group";
+                Visible=FALSE }
+
+    { 5157909;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Gen. Prod. Posting Group";
+                Visible=FALSE }
+
+    { 5157908;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. VAT Bus. Posting Group";
+                Visible=FALSE }
+
+    { 5157907;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 5157906;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 5157905;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 5157904;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 5157903;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 5157902;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 5157901;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 5157900;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 5157899;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
+    { 5157898;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Correction }
+
+    { 5157897;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Applies-to Doc. Type" }
+
+    { 5157896;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Applies-to Doc. No." }
+
+    { 5157938;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Applies-to Doc. No.";
+                Visible=FALSE }
+
+    { 5157895;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Applies-to ID";
+                Visible=FALSE }
+
+    { 5157939;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="OPP Applies-to ID";
+                Visible=FALSE }
+
+    { 5157807;2;Field     ;
+                ToolTipML=DEU=Dieses Feld wird durch eine entsprechende Kontierungsregel automatisch auf Ja gesetzt.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Payback" }
+
+    { 5157809;2;Field     ;
+                ToolTipML=DEU=Von hier aus verzweigen Sie in das dahinterliegende Fenster ∙Rücküberweisungsposten öffnen∙, indem Ihnen die auf dem zugehörigen Debitoren ausgeglichenen Zahlungen angezeigt werden.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Reopen-to ID";
+                OnLookup=VAR
+                           OPPExtUnapplyTools@5157802 : Codeunit 5157831;
+                         BEGIN
+                           OPPExtUnapplyTools.OnLookupGenJnlLineReopen(Rec);
+                         END;
+                          }
+
+    { 5157846;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="On Hold";
+                Visible=FALSE }
+
+    { 5157847;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Payment Method Code";
+                Visible=FALSE }
+
+    { 5157920;2;Field     ;
+                ToolTipML=DEU=Dieses Feld zeigt die Summe der Ausgleichsbeträge, die in der Tabelle Detaillierte Ausgleichszeilenposten zu dieser Buchungszeile vorhanden sind. Diese Posten werden beim erweiterten Ausgleich aus den temporären Ausgleichszeilen erstellt. Das Feld wird von der Anwendung automatisch berechnet und kann nicht geändert werden. Wird mit der aktuellen Buchungsblattzeile mehr als ein Beleg ausgeglichen (d.h. die Felder Ausgleich-mit Belegart und Ausgleich-mit Belegnr. sind nicht gefüllt), so wird in diesem Feld die Summe der Ausgleichsbeträge angezeigt, die sich auf Basis der ausgeglichenen Belege errechnet. Mit Hilfe der DrillDown-Funktion [F6] auf diesem Feld können Sie sehen, wie der Betrag sich im Einzelnen auf die zugehörigen Ausgleichsposten verteilt.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Alloc. Application Amount" }
+
+    { 5157919;2;Field     ;
+                ToolTipML=DEU=Wird mit der aktuellen Buchungsblattzeile mehr als ein Beleg ausgeglichen (d.h. die Felder Ausgleich-mit Belegart und Ausgleich-mit Belegnr. sind nicht gefüllt), so wird in diesem Feld die Summe angezeigt, die sich aufgrund der zugehörigen Ausgleichsposten als Gesamtskonto errechnet. Mit Hilfe der DrillDown-Funktion [F6] auf diesem Feld können Sie sehen, wie der Betrag sich im Einzelnen auf die zugehörigen Ausgleichsposten verteilt. Das Feld wird von der Anwendung automatisch berechnet und kann nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="OPP Alloc. Pmt. Disc. Amount" }
+
+    { 5157918;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 5157917;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bank Payment Type" }
+
+    { 5157820;1;Group      }
+
+    { 5157819;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157818;3;Group     ;
+                CaptionML=[DEU=Kontoname;
+                           ENU=Account Name] }
+
+    { 5157817;4;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=AccName;
+                Editable=FALSE }
+
+    { 5157816;3;Group     ;
+                CaptionML=[DEU=Gegenkontoname;
+                           ENU=Bal. Account Name] }
+
+    { 5157815;4;Field     ;
+                CaptionML=[DEU=Gegenkontoname;
+                           ENU=Bal. Account Name];
+                ApplicationArea=#All;
+                SourceExpr=BalAccName;
+                Editable=FALSE }
+
+    { 5157814;3;Group     ;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance] }
+
+    { 5157813;4;Field     ;
+                Name=Balance;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance];
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(Balance + "Balance (LCY)" - xRec."Balance (LCY)",0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                Visible=BalanceVisible;
+                Editable=FALSE }
+
+    { 5157806;3;Group     ;
+                CaptionML=[DEU=Gesamtsaldo;
+                           ENU=Total Balance] }
+
+    { 5157804;4;Field     ;
+                Name=TotalBalance;
+                CaptionML=[DEU=Gesamtsaldo;
+                           ENU=Total Balance];
+                ApplicationArea=#All;
+                SourceExpr=FORMAT(TotalBalance + "Balance (LCY)" - xRec."Balance (LCY)",0,'<Sign><Integer Thousand><Decimals,3>');
+                AutoFormatType=1;
+                Visible=TotalBalanceVisible;
+                Editable=FALSE }
+
+    { 5157921;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157831;1;Part      ;
+                Name=IncomingDocAttachFactBox;
+                ApplicationArea=#All;
+                PagePartID=Page193;
+                Visible=FALSE;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 5157827;1;Part      ;
+                Name=WorkflowStatusBatch;
+                CaptionML=[DEU=Stapelworkflows;
+                           ENU=Batch Workflows];
+                ApplicationArea=#All;
+                PagePartID=Page1528;
+                Visible=ShowWorkflowStatusOnBatch;
+                Enabled=FALSE;
+                Editable=FALSE;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 5157825;1;Part      ;
+                Name=WorkflowStatusLine;
+                CaptionML=[DEU=Zeilenworkflows;
+                           ENU=Line Workflows];
+                ApplicationArea=#All;
+                PagePartID=Page1528;
+                Visible=ShowWorkflowStatusOnLine;
+                Enabled=FALSE;
+                Editable=FALSE;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 5157922;1;Part      ;
+                ApplicationArea=#All;
+                SubPageLink=Dimension Set ID=FIELD(Dimension Set ID);
+                PagePartID=Page699;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 5157923;1;Part      ;
+                ApplicationArea=#All;
+                SubPageLink=Journal Template Name=FIELD(Journal Template Name),
+                            Journal Batch Name=FIELD(Journal Batch Name),
+                            Line No.=FIELD(Line No.);
+                PagePartID=Page35516;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 5157811;1;Part      ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Entry No.);
+                SubPageLink=Entry No.=FIELD(OPP Pmt. Import Entry No.);
+                PagePartID=Page5157806;
+                PartType=Page }
+
+    { 5157812;1;Part      ;
+                ApplicationArea=#All;
+                SubPageView=SORTING(Field1);
+                SubPageLink=Field1=FIELD(OPP Pmt. Import Entry No.);
+                PagePartID=Page5157834;
+                PartType=Page }
+
+    { 5157925;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157924;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PmtImpSetup@5157802 : Record 5157802;
+      OPPPmtImpTools@5157815 : Codeunit 5157802;
+      CustLedgEntry@5157814 : Record 21;
+      Cust@5157803 : Record 18;
+      GenJnlTemplate@5157811 : Record 80;
+      Vend@5157810 : Record 23;
+      VendLedgEntry@5157809 : Record 25;
+      Obj@5157817 : Record 2000000058;
+      LicPermission@5157816 : Record 2000000043;
+      ChangeExchangeRate@5157837 : Page 511;
+      GLReconcile@5157836 : Page 345;
+      GenJnlManagement@5157835 : Codeunit 230;
+      ReportPrint@5157834 : Codeunit 228;
+      CurrentJnlBatchName@5157833 : Code[10];
+      AccName@5157832 : Text[100];
+      BalAccName@5157831 : Text[100];
+      Balance@5157830 : Decimal;
+      TotalBalance@5157821 : Decimal;
+      ShowBalance@5157820 : Boolean;
+      ShowTotalBalance@5157818 : Boolean;
+      ShortcutDimCode@5157813 : ARRAY [8] OF Code[20];
+      AgeDays@5157846 : Integer;
+      PaymDiscDays@5157845 : Integer;
+      DueDays@5157844 : Integer;
+      OeRemainAmountFC@5157843 : Decimal;
+      PaymDiscDeductAmount@5157842 : Decimal;
+      RemainAfterPayment@5157841 : Decimal;
+      TotalPayAmount@5157840 : Decimal;
+      PMTDiscount@5157839 : Decimal;
+      AcceptedPaymentTol@5157838 : Decimal;
+      Text001@5157847 : TextConst 'DEU=Bitte zunächst die OPplus Einrichtung starten.;ENU=Please start the OPplus Setup first.';
+      Text002@5157804 : TextConst 'DEU=%1 oder %2 muss Debitor oder Kreditor sein.;ENU=%1 or %2 must be Customer or Vendor.';
+      PaymentTermscode@5157808 : Code[10];
+      PostingDate@5157807 : Date;
+      DueDate@5157806 : Date;
+      DiscountDate@5157805 : Date;
+      BalanceVisible@5157851 : Boolean INDATASET;
+      TotalBalanceVisible@5157850 : Boolean INDATASET;
+      TotalPaymentVisible@5157849 : Boolean INDATASET;
+      RemainAfterPaymentVisible@5157848 : Boolean INDATASET;
+      OpenedFromBatch@5157819 : Boolean;
+      ApplicationStatusStyle@5157822 : Text[30] INDATASET;
+      OpenApprovalEntriesExistForCurrUser@5157829 : Boolean;
+      OpenApprovalEntriesOnJnlBatchExist@5157828 : Boolean;
+      OpenApprovalEntriesOnJnlLineExist@5157827 : Boolean;
+      OpenApprovalEntriesOnBatchOrCurrJnlLineExist@5157826 : Boolean;
+      OpenApprovalEntriesOnBatchOrAnyJnlLineExist@5157825 : Boolean;
+      ShowWorkflowStatusOnBatch@5157824 : Boolean;
+      ShowWorkflowStatusOnLine@5157823 : Boolean;
+      HasIncomingDocument@5157852 : Boolean;
+      IsSaasExcelAddinEnabled@5157878 : Boolean;
+      CanCancelApprovalForJnlBatch@5157877 : Boolean;
+      CanCancelApprovalForJnlLine@5157876 : Boolean;
+      CanRequestFlowApprovalForBatch@5157875 : Boolean;
+      CanRequestFlowApprovalForBatchAndAllLines@5157870 : Boolean;
+      CanRequestFlowApprovalForBatchAndCurrentLine@5157873 : Boolean;
+      CanCancelFlowApprovalForBatch@5157871 : Boolean;
+      CanCancelFlowApprovalForLine@5157874 : Boolean;
+      ShowEasyMatch@5157812 : Boolean INDATASET;
+
+    LOCAL PROCEDURE UpdateBalance@5157807();
+    VAR
+      TempGenJourLine@5157802 : Record 81;
+      TmpLineNo@5157803 : Integer;
+    BEGIN
+      GenJnlManagement.CalcBalance(
+        Rec,xRec,Balance,TotalBalance,ShowBalance,ShowTotalBalance);
+      BalanceVisible := ShowBalance;
+      TotalBalanceVisible := ShowTotalBalance;
+
+      // dach1460.begin
+      TotalPayAmount := 0;
+      TempGenJourLine.COPY(Rec);
+
+      IF "Line No." = 0 THEN
+        TmpLineNo := xRec."Line No."
+      ELSE
+        TmpLineNo := "Line No.";
+
+      TempGenJourLine.MARKEDONLY(TRUE);
+      IF TempGenJourLine.FINDSET THEN
+        REPEAT
+          TotalBalance := TotalBalance - TempGenJourLine."Balance (LCY)";
+          IF TempGenJourLine."Line No." <= TmpLineNo THEN
+            Balance := Balance - TempGenJourLine."Balance (LCY)";
+          IF (TempGenJourLine."Document Type" = TempGenJourLine."Document Type"::Payment) AND
+             (TempGenJourLine."Account Type" = TempGenJourLine."Account Type"::Customer)
+          THEN
+            TotalPayAmount := TotalPayAmount - -TempGenJourLine."Amount (LCY)";
+          // gbedv CVP -------------------------------------------------- BEGIN
+          IF (TempGenJourLine."Document Type" = TempGenJourLine."Document Type"::Payment) AND
+             (TempGenJourLine."Account Type" = TempGenJourLine."Account Type"::Vendor)
+          THEN
+            TotalPayAmount := TotalPayAmount - (-TempGenJourLine."Amount (LCY)");
+          // gbedv CVP -------------------------------------------------- END
+        UNTIL TempGenJourLine.NEXT = 0;
+      TempGenJourLine.MARKEDONLY(FALSE);
+
+      // Reset Display
+      IF NOT TempGenJourLine.FINDFIRST THEN BEGIN
+        Balance := 0;
+        TotalBalance := 0;
+      END;
+
+      TempGenJourLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Account Type","Document Type");
+      TempGenJourLine.SETRANGE("Document Type",TempGenJourLine."Document Type"::Payment);
+      TempGenJourLine.SETRANGE("Account Type",TempGenJourLine."Account Type"::Customer);
+      // gbedv CVP -------------------------------------------------- BEGIN
+      TempGenJourLine.SETFILTER("Account Type",'%1|%2',"Account Type"::Vendor,"Account Type"::Customer);
+      // gbedv CVP -------------------------------------------------- END
+      IF TempGenJourLine.CALCSUMS("Amount (LCY)") THEN BEGIN
+        TotalPayAmount := TotalPayAmount + -TempGenJourLine."Amount (LCY)";
+        TotalPaymentVisible := TRUE;
+      END ELSE
+        TotalPaymentVisible := FALSE;
+      // dach1460.end
+    END;
+
+    LOCAL PROCEDURE UpdateInfoBox@5157806();
+    VAR
+      ExchRate@5157802 : Record 330;
+      Currency@5157803 : Record 4;
+    BEGIN
+      AgeDays := 0;
+      PaymDiscDays := 0;
+      DueDays := 0;
+      OeRemainAmountFC := 0;
+      PaymDiscDeductAmount := 0;
+      RemainAfterPayment := 0;
+      PMTDiscount := 0;
+      AcceptedPaymentTol := 0;
+
+      CustLedgEntry.INIT;
+      Cust.INIT;
+
+      VendLedgEntry.INIT;
+      Vend.INIT;
+      PaymentTermscode := '';
+      PostingDate := 0D;
+      DueDate := 0D;
+      DiscountDate := 0D;
+
+      IF "Applies-to Doc. No." = '' THEN
+        EXIT;
+
+      IF "OPP Applied Account Type" = "OPP Applied Account Type"::Customer THEN BEGIN
+
+        IF "OPP ID Applied-Entry" <> 0 THEN BEGIN
+          IF NOT CustLedgEntry.GET("OPP ID Applied-Entry") THEN
+            EXIT;
+        END ELSE BEGIN
+          CustLedgEntry.SETCURRENTKEY("Document No.");
+          CustLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+          CustLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+          IF NOT CustLedgEntry.FINDFIRST THEN
+            EXIT;
+        END;
+
+        IF Currency.READPERMISSION THEN
+          IF Currency.GET("Currency Code") THEN
+            Currency.InitRoundingPrecision;
+        // Get standard Payment Terms
+        IF NOT Cust.GET(CustLedgEntry."Customer No.") THEN;
+
+        // Calculate Days for Age, Payment Discount
+        IF "Posting Date" > 0D THEN BEGIN
+          IF CustLedgEntry."Posting Date" > 0D THEN
+            AgeDays := "Posting Date" - CustLedgEntry."Posting Date";
+          IF CustLedgEntry."Pmt. Discount Date" > 0D THEN
+            PaymDiscDays := CustLedgEntry."Pmt. Discount Date" - "Posting Date";
+          IF CustLedgEntry."Due Date" > 0D THEN
+            DueDays := CustLedgEntry."Due Date" - "Posting Date";
+        END;
+
+        CustLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
+        OeRemainAmountFC := CustLedgEntry."Remaining Amount";
+        PMTDiscount :=
+          ExchRate.ExchangeAmtFCYToFCY("Posting Date",CustLedgEntry."Currency Code",
+            "Currency Code",CustLedgEntry."Remaining Pmt. Disc. Possible");
+        PMTDiscount := ROUND(PMTDiscount,Currency."Amount Rounding Precision");
+
+        // calculate FC-amount of open entries and remaining amount
+        IF CustLedgEntry."Currency Code" <> "Currency Code" THEN BEGIN
+          OeRemainAmountFC :=
+            ExchRate.ExchangeAmtLCYToFCY("Posting Date","Currency Code",CustLedgEntry."Remaining Amt. (LCY)","Currency Factor");
+          OeRemainAmountFC := ROUND(OeRemainAmountFC,Currency."Amount Rounding Precision");
+        END;
+
+        IF (CustLedgEntry."Pmt. Discount Date" >= "Posting Date") OR
+           ((CustLedgEntry."Pmt. Disc. Tolerance Date" >= "Posting Date") AND
+           (CustLedgEntry."Accepted Pmt. Disc. Tolerance"))
+        THEN BEGIN
+          PaymDiscDeductAmount := CustLedgEntry."Remaining Pmt. Disc. Possible";
+          IF CustLedgEntry."Currency Code" <> "Currency Code" THEN
+            PaymDiscDeductAmount :=
+              ExchRate.ExchangeAmtFCYToFCY(
+                "Posting Date",CustLedgEntry."Currency Code","Currency Code",PaymDiscDeductAmount);
+        END;
+        IF "OPP ID Applied-Entry" <> 0 THEN
+          PaymDiscDeductAmount := -"OPP Posting Pmt.  Disc. Amt.";
+        PaymDiscDeductAmount := ROUND(PaymDiscDeductAmount,Currency."Amount Rounding Precision");
+
+        AcceptedPaymentTol := CustLedgEntry."Accepted Payment Tolerance";
+        IF CustLedgEntry."Currency Code" <> "Currency Code" THEN
+          AcceptedPaymentTol :=
+            ExchRate.ExchangeAmtFCYToFCY(
+              "Posting Date",CustLedgEntry."Currency Code","Currency Code",AcceptedPaymentTol);
+        AcceptedPaymentTol := ROUND(AcceptedPaymentTol,Currency."Amount Rounding Precision");
+
+        RemainAfterPayment :=
+          OeRemainAmountFC - (-Amount) - PaymDiscDeductAmount - AcceptedPaymentTol;
+
+        RemainAfterPaymentVisible := TRUE;
+        IF ("Currency Code" <> CustLedgEntry."Currency Code") AND
+           (("Currency Code" <> '') AND (CustLedgEntry."Currency Code" <> ''))
+        THEN BEGIN
+          RemainAfterPaymentVisible := FALSE;
+          EXIT;
+        END;
+
+        PaymentTermscode := Cust."Payment Terms Code";
+        PostingDate := CustLedgEntry."Posting Date";
+        DueDate := CustLedgEntry."Due Date";
+        DiscountDate := CustLedgEntry."Pmt. Discount Date";
+
+      END ELSE IF "OPP Applied Account Type" = "OPP Applied Account Type"::Vendor THEN BEGIN
+
+        IF "OPP ID Applied-Entry" <> 0 THEN BEGIN
+          IF NOT VendLedgEntry.GET("OPP ID Applied-Entry") THEN
+            EXIT;
+        END ELSE BEGIN
+          VendLedgEntry.SETCURRENTKEY("Document No.");
+          VendLedgEntry.SETRANGE("Document Type","Applies-to Doc. Type");
+          VendLedgEntry.SETRANGE("Document No.","Applies-to Doc. No.");
+          IF NOT VendLedgEntry.FINDFIRST THEN
+            EXIT;
+        END;
+
+        IF Currency.READPERMISSION THEN
+          IF Currency.GET("Currency Code") THEN
+            Currency.InitRoundingPrecision;
+        // Get standard Payment Terms
+        IF NOT Vend.GET(VendLedgEntry."Vendor No.") THEN;
+
+        // Calculate Days for Age, Payment Discount
+        IF "Posting Date" > 0D THEN BEGIN
+          IF VendLedgEntry."Posting Date" > 0D THEN
+            AgeDays := "Posting Date" - VendLedgEntry."Posting Date";
+          IF VendLedgEntry."Pmt. Discount Date" > 0D THEN
+            PaymDiscDays := VendLedgEntry."Pmt. Discount Date" - "Posting Date";
+          IF VendLedgEntry."Due Date" > 0D THEN
+            DueDays := VendLedgEntry."Due Date" - "Posting Date";
+        END;
+
+        VendLedgEntry.CALCFIELDS("Remaining Amount","Remaining Amt. (LCY)");
+        OeRemainAmountFC := VendLedgEntry."Remaining Amount";
+        PMTDiscount :=
+          ExchRate.ExchangeAmtFCYToFCY("Posting Date",VendLedgEntry."Currency Code",
+            "Currency Code",VendLedgEntry."Remaining Pmt. Disc. Possible");
+        PMTDiscount := ROUND(PMTDiscount,Currency."Amount Rounding Precision");
+
+        // calculate FC-amount of open entries and remaining amount
+        IF VendLedgEntry."Currency Code" <> "Currency Code" THEN BEGIN
+          OeRemainAmountFC :=
+            ExchRate.ExchangeAmtLCYToFCY("Posting Date","Currency Code",VendLedgEntry."Remaining Amt. (LCY)","Currency Factor");
+          OeRemainAmountFC := ROUND(OeRemainAmountFC,Currency."Amount Rounding Precision");
+        END;
+
+        IF (VendLedgEntry."Pmt. Discount Date" >= "Posting Date") OR
+           ((VendLedgEntry."Pmt. Disc. Tolerance Date" >= "Posting Date") AND
+           (VendLedgEntry."Accepted Pmt. Disc. Tolerance"))
+        THEN BEGIN
+          PaymDiscDeductAmount := VendLedgEntry."Remaining Pmt. Disc. Possible";
+          IF VendLedgEntry."Currency Code" <> "Currency Code" THEN
+            PaymDiscDeductAmount :=
+              ExchRate.ExchangeAmtFCYToFCY(
+                "Posting Date",VendLedgEntry."Currency Code","Currency Code",PaymDiscDeductAmount);
+        END;
+        IF "OPP ID Applied-Entry" <> 0 THEN
+          PaymDiscDeductAmount := -"OPP Posting Pmt.  Disc. Amt.";
+        PaymDiscDeductAmount := ROUND(PaymDiscDeductAmount,Currency."Amount Rounding Precision");
+
+        AcceptedPaymentTol := VendLedgEntry."Accepted Payment Tolerance";
+        IF VendLedgEntry."Currency Code" <> "Currency Code" THEN
+          AcceptedPaymentTol :=
+            ExchRate.ExchangeAmtFCYToFCY(
+              "Posting Date",VendLedgEntry."Currency Code","Currency Code",AcceptedPaymentTol);
+        AcceptedPaymentTol := ROUND(AcceptedPaymentTol,Currency."Amount Rounding Precision");
+
+        RemainAfterPayment :=
+          OeRemainAmountFC - (-Amount) - PaymDiscDeductAmount - AcceptedPaymentTol;
+
+        RemainAfterPaymentVisible := TRUE;
+        IF ("Currency Code" <> VendLedgEntry."Currency Code") AND
+           (("Currency Code" <> '') AND (VendLedgEntry."Currency Code" <> ''))
+        THEN BEGIN
+          RemainAfterPaymentVisible := FALSE;
+          EXIT;
+        END;
+
+        PaymentTermscode := Vend."Payment Terms Code";
+        PostingDate := VendLedgEntry."Posting Date";
+        DueDate := VendLedgEntry."Due Date";
+        DiscountDate := VendLedgEntry."Pmt. Discount Date";
+      END;
+    END;
+
+    LOCAL PROCEDURE PostingPaymentDiscountOnAfterValidate@5157804();
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      UpdateInfoBox;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE CurrentJnlBatchNameOnAfterValidate@5157803();
+    BEGIN
+      CurrPage.SAVERECORD;
+      GenJnlManagement.SetName(CurrentJnlBatchName,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE UpdatePageView@5157802();
+    BEGIN
+      CurrPage.SAVERECORD;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetCurrentlySelectedLines@5157808(VAR GenJournalLine@5157802 : Record 81) : Boolean;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(GenJournalLine);
+      EXIT(GenJournalLine.FINDSET);
+    END;
+
+    LOCAL PROCEDURE SetControlAppearance@5();
+    VAR
+      ApprovalsMgmt@1002 : Codeunit 1535;
+      WorkflowWebhookManagement@1000 : Codeunit 1543;
+      CanRequestFlowApprovalForLine@1001 : Boolean;
+    BEGIN
+      OpenApprovalEntriesExistForCurrUser :=
+        OpenApprovalEntriesExistForCurrUser OR
+        ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(RECORDID);
+
+      OpenApprovalEntriesOnJnlLineExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
+      OpenApprovalEntriesOnBatchOrCurrJnlLineExist := OpenApprovalEntriesOnJnlBatchExist OR OpenApprovalEntriesOnJnlLineExist;
+
+      ShowWorkflowStatusOnLine := CurrPage.WorkflowStatusLine.PAGE.SetFilterOnWorkflowRecord(RECORDID);
+
+      CanCancelApprovalForJnlLine := ApprovalsMgmt.CanCancelApprovalForRecord(RECORDID);
+
+      WorkflowWebhookManagement.GetCanRequestAndCanCancel(RECORDID,CanRequestFlowApprovalForLine,CanCancelFlowApprovalForLine);
+      CanRequestFlowApprovalForBatchAndCurrentLine := CanRequestFlowApprovalForBatch AND CanRequestFlowApprovalForLine;
+    END;
+
+    LOCAL PROCEDURE SetControlAppearanceFromBatch@6();
+    VAR
+      GenJournalBatch@1000 : Record 232;
+      ApprovalsMgmt@1001 : Codeunit 1535;
+      WorkflowWebhookManagement@1002 : Codeunit 1543;
+      CanRequestFlowApprovalForAllLines@1003 : Boolean;
+    BEGIN
+      IF ("Journal Template Name" <> '') AND ("Journal Batch Name" <> '') THEN
+        GenJournalBatch.GET("Journal Template Name","Journal Batch Name")
+      ELSE
+        IF NOT GenJournalBatch.GET(GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName) THEN
+          EXIT;
+
+      ShowWorkflowStatusOnBatch := CurrPage.WorkflowStatusBatch.PAGE.SetFilterOnWorkflowRecord(GenJournalBatch.RECORDID);
+      OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(GenJournalBatch.RECORDID);
+      OpenApprovalEntriesOnJnlBatchExist := ApprovalsMgmt.HasOpenApprovalEntries(GenJournalBatch.RECORDID);
+
+      OpenApprovalEntriesOnBatchOrAnyJnlLineExist :=
+        OpenApprovalEntriesOnJnlBatchExist OR
+        ApprovalsMgmt.HasAnyOpenJournalLineApprovalEntries("Journal Template Name","Journal Batch Name");
+
+      CanCancelApprovalForJnlBatch := ApprovalsMgmt.CanCancelApprovalForRecord(GenJournalBatch.RECORDID);
+
+      WorkflowWebhookManagement.GetCanRequestAndCanCancelJournalBatch(
+        GenJournalBatch,CanRequestFlowApprovalForBatch,CanCancelFlowApprovalForBatch,CanRequestFlowApprovalForAllLines);
+      CanRequestFlowApprovalForBatchAndAllLines := CanRequestFlowApprovalForBatch AND CanRequestFlowApprovalForAllLines;
+
+      IF GenJnlTemplate.GET(GenJournalBatch."Journal Template Name") THEN
+        IF GenJnlTemplate."OPP Application Method" = GenJnlTemplate."OPP Application Method"::Extended THEN
+          ShowEasyMatch := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      PMT  01.09.14   OPplus Payment
+                      - New MenuItem on Button Line (Single Payment)
+      MP   23.10.16   Multiple Payment
+                      - New ActionItem
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,129 @@
+﻿OBJECT Table 5157832 OPP Account Setting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=OPplus Kontoeinstellung;
+               ENU=OPplus Account Setting];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account }
+    { 2   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Account Type=CONST(Bank Account)) "Bank Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Skip Bank Acc. in Bank Import;Boolean;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankkonto beim Zlg.-Import überlesen;
+                                                              ENU=Skip Bank Account in Pmt. Import];
+                                                   Description=EA }
+    { 4   ;   ;Disable Auto Application;Boolean   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Autom. Ausgleich unterdrücken;
+                                                              ENU=Disable Auto Application];
+                                                   Description=EA }
+    { 5   ;   ;Min. Pos. Payment Note;Integer     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Avis ab Posten;
+                                                              ENU=Min. Pos. Payment Note];
+                                                   BlankZero=Yes;
+                                                   Description=PMT }
+    { 6   ;   ;Limit Lines per Head;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Neuer Kopf ab Posten;
+                                                              ENU=New Head per Entry];
+                                                   BlankZero=Yes;
+                                                   Description=PMT }
+    { 7   ;   ;Alt. Application Method;Option     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abw. Ausgleichsmethode;
+                                                              ENU=Alt. Application Method];
+                                                   OptionCaptionML=[DEU=" ,Standard,Erweitert,Erweitert auf Posten";
+                                                                    ENU=" ,Standard,Extended,Extended on Entries"];
+                                                   OptionString=[ ,Standard,Extended,Extended on Entries];
+                                                   Description=EA }
+    { 8   ;   ;Trading Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Handelsart;
+                                                              ENU=Trading Type];
+                                                   OptionCaptionML=[DEU=" ,Transithandel,Dienstleistung,Kapitalverkehr";
+                                                                    ENU=" ,Transit Trade,Service,Capital Trade"];
+                                                   OptionString=[ ,Transit,Service,Capital];
+                                                   Description=AZV }
+    { 9   ;   ;Service No.         ;Code10        ;TableRelation=Table5157905;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Leistungsnummer;
+                                                              ENU=Service No.];
+                                                   Description=AZV }
+    { 10  ;   ;Default Instruction Code;Code10    ;TableRelation=Table5157902.Field2 WHERE (Field1=CONST(1));
+                                                   OnLookup=VAR
+                                                              OPPPmtExpTools@5157810 : Codeunit 5157892;
+                                                              Customer@5157802 : Record 18;
+                                                              Vendor@5157803 : Record 23;
+                                                            BEGIN
+                                                              // gbedv PMT -------------------------------------------------- BEGIN
+                                                              CASE "Account Type" OF
+                                                                "Account Type"::Customer:
+                                                                  BEGIN
+                                                                    Customer.GET("Account No.");
+                                                                    Customer.TESTFIELD("Payment Method Code");
+                                                                    OPPPmtExpTools.CV_LookUpDefInstCode(Customer."Payment Method Code","Default Instruction Code");
+                                                                  END;
+                                                                "Account Type"::Vendor:
+                                                                  BEGIN
+                                                                    Vendor.GET("Account No.");
+                                                                    Vendor.TESTFIELD("Payment Method Code");
+                                                                    OPPPmtExpTools.CV_LookUpDefInstCode(Vendor."Payment Method Code","Default Instruction Code");
+                                                                  END;
+                                                              END;
+                                                              // gbedv PMT -------------------------------------------------- END
+                                                            END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Vorgabe Weisungsschlüssel;
+                                                              ENU=Default Instruction Code];
+                                                   Description=PMT }
+    { 11  ;   ;Default Charges     ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Std.-Entgeltregelung;
+                                                              ENU=Default Charges];
+                                                   OptionCaptionML=[DEU=" ,Gebührenteilung,Auftraggeber,Begünstigter";
+                                                                    ENU=" ,Share,Orderer,Beneficiary"];
+                                                   OptionString=[ ,Share,Orderer,Beneficiary];
+                                                   Description=PMT }
+  }
+  KEYS
+  {
+    {    ;Account Type,Account No.                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   Extended Application
+      PMT  24.11.17   OPplus Payment
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,176 @@
+﻿OBJECT Page 5157945 OPP Payment Import Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsimport Informationen;
+               ENU=Payment Import Information];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157926;
+    SourceTableView=SORTING(Info Type,Entry No.)
+                    WHERE(Info Type=CONST(Payment Import));
+    PageType=ListPart;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 BuildTempValues;
+                 SETRANGE("User ID",USERID);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5157805;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157804;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157803;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Value Type" }
+
+    { 5157802;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Value;
+                OnDrillDown=VAR
+                              ActivitiesCueOPplus@1000000000 : Record 5157925;
+                              AccountingHintText@1000000001 : Record 5157812;
+                              AccountingRule@1000000002 : Record 5157811;
+                              PmtImportInterface@1000000004 : Record 5157810;
+                              RegisteredPmtInterface@1000000005 : Record 5158000;
+                              PaymentProvider@1000000006 : Record 5157827;
+                              ImportedCVBankAccount@1000000007 : Record 5157831;
+                              AccountingRulesPage@1000000008 : Page 5157821;
+                              BCCodeAccountingRules@1000000009 : Page 5157832;
+                              DirectDebitErrorCodes@1000000003 : Page 5157990;
+                            BEGIN
+                              CASE "Value Type" OF
+                                ActivitiesCueOPplus.FIELDCAPTION("Acc. Hint Text"):
+                                  BEGIN
+                                    PAGE.RUN(0,AccountingHintText);
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Acc. Rule"):
+                                  BEGIN
+                                    CLEAR(AccountingRulesPage);
+                                    AccountingRule.SETFILTER("Field No.",'<>42');
+                                    AccountingRulesPage.SETTABLEVIEW(AccountingRule);
+                                    AccountingRulesPage.RUN;
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("BC Code"):
+                                  BEGIN
+                                    CLEAR(BCCodeAccountingRules);
+                                    AccountingRule.SETFILTER("Field No.",'42');
+                                    BCCodeAccountingRules.SETTABLEVIEW(AccountingRule);
+                                    BCCodeAccountingRules.RUN;
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("DD Error Code"):
+                                  BEGIN
+                                    DirectDebitErrorCodes.RUN();
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Pmt. Import Interface"):
+                                  BEGIN
+                                    PAGE.RUN(0,PmtImportInterface);
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Reg. Pmt. Import Interface"):
+                                  BEGIN
+                                    PAGE.RUN(0,RegisteredPmtInterface);
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Payment Provider"):
+                                  BEGIN
+                                    PAGE.RUN(0,PaymentProvider);
+                                  END;
+                                ActivitiesCueOPplus.FIELDCAPTION("Imported Bank Account"):
+                                  BEGIN
+                                    PAGE.RUN(0,ImportedCVBankAccount);
+                                  END;
+                              END;
+                            END;
+                             }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE BuildTempValues@1000000000();
+    VAR
+      ActivitiesCueOPplus@1000000000 : Record 5157925;
+      i@1000000001 : Integer;
+    BEGIN
+      SETRANGE("User ID",USERID);
+      DELETEALL;
+      COMMIT;
+      ActivitiesCueOPplus.GET;
+      //ActivitiesCueOPplus.CALCFIELDS("Acc. Hint Text","Acc. Rule","BC Code","DD Error Code","Pmt. Import Interface",
+      //                               "Reg. Pmt. Import Interface","Payment Provider","Imported Bank Account");
+
+      ActivitiesCueOPplus.CALCFIELDS("Acc. Hint Text");
+      ActivitiesCueOPplus.CALCFIELDS("Acc. Rule");
+      ActivitiesCueOPplus.CALCFIELDS("BC Code");
+      ActivitiesCueOPplus.CALCFIELDS("DD Error Code");
+      ActivitiesCueOPplus.CALCFIELDS("Pmt. Import Interface");
+      ActivitiesCueOPplus.CALCFIELDS("Reg. Pmt. Import Interface");
+      ActivitiesCueOPplus.CALCFIELDS("Payment Provider");
+      ActivitiesCueOPplus.CALCFIELDS("Imported Bank Account");
+      FOR i := 1 TO 8 DO BEGIN
+        INIT;
+        "Info Type" := "Info Type"::"Payment Import";
+        "Entry No." := i;
+        "User ID" := USERID;
+        CASE i OF
+          1:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Acc. Hint Text");
+              Value := ActivitiesCueOPplus."Acc. Hint Text";
+            END;
+          2:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Acc. Rule");
+              Value := ActivitiesCueOPplus."Acc. Rule";
+            END;
+          3:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("BC Code");
+              Value := ActivitiesCueOPplus."BC Code";
+            END;
+          4:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("DD Error Code");
+              Value := ActivitiesCueOPplus."DD Error Code";
+            END;
+          5:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Pmt. Import Interface");
+              Value := ActivitiesCueOPplus."Pmt. Import Interface";
+            END;
+          6:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Reg. Pmt. Import Interface");
+              Value := ActivitiesCueOPplus."Reg. Pmt. Import Interface";
+            END;
+          7:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Payment Provider");
+              Value := ActivitiesCueOPplus."Payment Provider";
+            END;
+          8:
+            BEGIN
+              "Value Type" := ActivitiesCueOPplus.FIELDCAPTION("Imported Bank Account");
+              Value := ActivitiesCueOPplus."Imported Bank Account";
+            END;
+        END;
+        INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

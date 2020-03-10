@@ -1,0 +1,377 @@
+﻿OBJECT Page 5157835 OPP All Pmt. Import Registers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Alle Zlg. Importjournale;
+               ENU=All Pmt. Import Registers];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=Yes;
+    ModifyAllowed=No;
+    SourceTable=Table5157808;
+    PageType=List;
+    UsageCategory=Tasks;
+    PromotedActionCategoriesML=[DEU=Journal,Datei,Einrichtung,Erw. Zahlungseingang;
+                                ENU=Register,File,Setup,Ext. Cash Receipt];
+    ActionList=ACTIONS
+    {
+      { 5157822 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157802 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Journal;
+                                 ENU=&Register] }
+      { 5157810 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Import Zeilen;
+                                 ENU=Import Lines];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PageLine@5157802 : Page 5157819;
+                               BEGIN
+                                 CLEAR(PageLine);
+                                 PmtImportLine.RESET;
+                                 PmtImportLine.SETCURRENTKEY("Import Register No.");
+                                 PmtImportLine.SETRANGE("Import Register No.","No.");
+                                 IF PmtImportLine.FINDFIRST THEN;
+                                 PageLine.SETTABLEVIEW(PmtImportLine);
+                                 PageLine.RUN;
+                               END;
+                                }
+      { 5157824 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157823 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157820 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=MT940-&Verzeichnis einlesen;
+                                 ENU=Import MT940 &Directory];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPOnPremTools@5157802 : Codeunit 5157825;
+                               BEGIN
+                                 IF OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+                                   IF CONFIRM(Text1000,TRUE,PmtImpSetup.FIELDCAPTION("MT940 Import Path")) THEN
+                                     OPPOnPremTools.ImportDirectories(TRUE,0);
+                                 END ELSE
+                                   OPPOnPremTools.ImportDirectories(TRUE,0)
+                               END;
+                                }
+      { 5157815 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=CAMT-V&erzeichnis einlesen;
+                                 ENU=Import CAMT D&irectory];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPOnPremTools@5157802 : Codeunit 5157825;
+                               BEGIN
+                                 IF OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+                                   IF CONFIRM(Text1000,TRUE,PmtImpSetup.FIELDCAPTION("CAMT Import Path")) THEN
+                                     OPPOnPremTools.ImportDirectories(TRUE,-1);
+                                 END ELSE
+                                   OPPOnPremTools.ImportDirectories(TRUE,-1)
+                               END;
+                                }
+      { 5157806 ;2   ;Separator  }
+      { 5157825 ;2   ;Action    ;
+                      ShortCutKey=Shift+F11;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&MT940;
+                                 ENU=MT&940];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157810;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=C&AMT;
+                                 ENU=C&AMT];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157817;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
+      { 5157812 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=CSV-&Port;
+                                 ENU=CSV-&Port];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PmtInterfaceviaCSVPort@5157802 : Codeunit 5157805;
+                               BEGIN
+                                 CLEAR(PmtInterfaceviaCSVPort);
+                                 PmtInterfaceviaCSVPort.RUN;
+                               END;
+                                }
+      { 5157808 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&BESR;
+                                 ENU=&BESR];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157811;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process }
+      { 5157814 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&CREMUL;
+                                 ENU=&CREMUL];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157812;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process }
+      { 5157818 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&REMADV;
+                                 ENU=&REMADV];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157805;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process }
+      { 5157819 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Kreditkarte (EPA);
+                                 ENU=Credit Card (&EPA)];
+                      ApplicationArea=#All;
+                      RunObject=Report 5157813;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process }
+      { 5157826 ;2   ;Separator  }
+      { 5157816 ;2   ;Action    ;
+                      CaptionML=[DEU=In das Archiv verschieben;
+                                 ENU=Move to Archive];
+                      ApplicationArea=#All;
+                      Image=Archive;
+                      OnAction=VAR
+                                 PmtImportRegister2@5157803 : Record 5157808;
+                               BEGIN
+                                 PmtImportRegister2.GET("No.");
+                                 PmtImportRegister2.SETRANGE("No.","No.");
+                                 REPORT.RUNMODAL(REPORT::"OPP Move Pmt.Imp.Line to Arch.",TRUE,TRUE,PmtImportRegister2);
+                               END;
+                                }
+      { 5157828 ;2   ;Separator  }
+      { 5157829 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Import &Schnittstellen;
+                                 ENU=Pmt. Import &Interfaces];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157823;
+                      Promoted=Yes;
+                      Image=SetupList;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
+      { 5157804 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. &Import Verzeichnisse;
+                                 ENU=P&mt. Import Directories];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157837;
+                      Promoted=Yes;
+                      Image=SetupList;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
+      { 5157817 ;2   ;Separator  }
+      { 5157821 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Import Journale löschen;
+                                 ENU=Delete Pmt. Import Journals];
+                      ApplicationArea=#All;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PmtImportRegister2@5157802 : Record 5157808;
+                                 DeletePmtImportRegister@5157803 : Report 5157819;
+                               BEGIN
+                                 IF GETFILTERS = '' THEN
+                                   PmtImportRegister2.SETRANGE("No.","No.")
+                                 ELSE
+                                   PmtImportRegister2.COPYFILTERS(Rec);
+                                 DeletePmtImportRegister.SETTABLEVIEW(PmtImportRegister2);
+                                 DeletePmtImportRegister.RUNMODAL;
+                                 CLEAR(DeletePmtImportRegister);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157834;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157833;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157832;2;Field     ;
+                ToolTipML=[DEU=Die Nummer des Zahlungsimport-Journals dient der eindeutigen Kennzeichnung. Sie entstammt dem Nummernkreis, der diesem Journal vor der erstmaligen Verwendung im OPplus-Setup zugewiesen werden muss. Der Wert wird vom System eingetragen und kann nachträglich nicht geändert werden.;
+                           ENU=The number of the pmt. import register is used for unique identification. It is the number from the number series which needs to be assigned in the OPplus Setup to this register before the first use. The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 5157831;2;Field     ;
+                ToolTipML=[DEU=Anzeige des verwandten Dateiformats beim Import. Der Wert wird vom System eingetragen und kann nachträglich nicht geändert werden.;
+                           ENU=Display of the related file format during the import. The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Port Code";
+                Editable=FALSE }
+
+    { 5157830;2;Field     ;
+                ToolTipML=[DEU=Ursprünglicher Pfad und Name der beim angezeigten Import verarbeiteten Datei.;
+                           ENU=Original path and name of the processed file for the shown import.];
+                ApplicationArea=#All;
+                SourceExpr=Filename;
+                Editable=FALSE }
+
+    { 5157884;2;Field     ;
+                ToolTipML=[DEU=Wenn dieses Feld aktiviert ist, handelt es sich bei den zugehörigen Zeilen um Vormerkposten.;
+                           ENU=If you activate this field, the associated lines represent interim transactions.];
+                ApplicationArea=#All;
+                SourceExpr=Interim }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=Anzeige der zugeordneten Zlg. Importschnittstelle. Sie können in die Details der Zlg. Importschnittstelle verzweigen, indem Sie auf den AssistButton rechts im Feld klicken.;
+                           ENU=Indicates the assigned pmt. import interface. To open the details of the pmt. import interface, click the AssistButton to the right of the field.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Import Interface" }
+
+    { 5157835;2;Field     ;
+                ToolTipML=[DEU=Anzahl der Posten, die beim angezeigten Import in die Tabelle Zahlungsimportzeile eingetragen wurden. Sie können die zur Berechnung herangezogenen Zahlungsimportzeilen einblenden, indem Sie auf den AssistButton rechts im Feld klicken. Der Wert wird vom System eingetragen und kann nachträglich nicht geändert werden.;
+                           ENU=Number of entries which have been entered in the Pmt. Import Line table for the shown import. You can display the pmt. import lines used for calculation by clicking the AssistButton to the right of the field. The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="No. of Entries";
+                Editable=FALSE }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Anzeige, ob die zugehörigen Posten gebucht wurden oder nicht. gebucht wurden.;
+                           ENU=Indicates if the associated entries have been posted or not.];
+                ApplicationArea=#All;
+                SourceExpr="No. of posted Entries" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld zeigt an, dass die Zeilen des Importjournals noch nicht gebucht sind.;
+                           ENU=This field indicates that the lines of the import register have not been posted yet.];
+                ApplicationArea=#All;
+                SourceExpr="No. of not posted Entries" }
+
+    { 5157836;2;Field     ;
+                ToolTipML=[DEU=Summe der Posten, die beim angezeigten Import in die Tabelle Zahlungsimportzeile eingetragen wurden. Sie können die zur Berechnung herangezogenen Zahlungsimportzeilen einblenden, indem Sie auf den AssistButton rechts im Feld klicken. Der Wert wird vom System eingetragen und kann nachträglich nicht geändert werden.;
+                           ENU=Sum of all entries which have been entered in the Pmt. Import Line table for the shown import. You can display the pmt. import lines used for calculation by clicking the AssistButton to the right of the field. The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr=Amount;
+                Editable=FALSE }
+
+    { 5157886;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld zeigt den Endsaldo des entsprechenden Auszugs an. sofern er von der entsprechenden Importdatei zur Verfügung gestellt wurde. Dies ist in der Regel bei einem Import über das MT940-Format und das CAMT-Format der Fall.;
+                           ENU=This field shows the closing balance of the corresponding statement if it is provided by the respective import file. This is typically the case during the import via the MT940 or CAMT format.];
+                ApplicationArea=#All;
+                SourceExpr="Statement Ending Balance" }
+
+    { 5157888;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird der Saldo des vorherigen Auszugs angezeigt, sofern er von der entsprechenden Importdatei zur Verfügung gestellt wurde. Dies ist in der Regel bei einem Import über das MT940-Format und das CAMT-Format der Fall.;
+                           ENU=This field shows the balance of the previoous statement if it is provided by the respective import file. This is typically the case during the import via the MT940 or CAMT format.];
+                ApplicationArea=#All;
+                SourceExpr="Balance Last Statement" }
+
+    { 5157803;2;Field     ;
+                ToolTipML=[DEU=Nummer des Bankkontos, in den die zugehörigen Zeilen importiert wurden.;
+                           ENU=Number of the bank account which was used to import the associated lines to.];
+                ApplicationArea=#All;
+                SourceExpr="Import in Acc. No." }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Zugehörige Bankauszugsnummer aus der Importdatei..;
+                           ENU=Associated bank statement number of the import file.];
+                ApplicationArea=#All;
+                SourceExpr="Statement No." }
+
+    { 5157837;2;Field     ;
+                ToolTipML=DEU=Anzahl der Posten, die beim angezeigten Import insgesamt in der externen Datei gefunden wurden. Der Wert wird vom System eingetragen und kann nachträglich nicht geändert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Total No. of Entries";
+                Editable=FALSE }
+
+    { 5157843;2;Field     ;
+                ToolTipML=[DEU=Datum des angezeigten Import-Vorgangs. Der Wert wird vom System eingetragen und kann nachträglich nicht geändert werden.;
+                           ENU=Date of the shown import. The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Import Date";
+                Editable=FALSE }
+
+    { 5157842;2;Field     ;
+                ToolTipML=[DEU=Uhrzeit des angezeigten Import-Vorgangs. Der Wert wird vom System eingetragen und kann nachträglich nicht geändert werden.;
+                           ENU=Time of the shown import. The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="Import Time";
+                Editable=FALSE }
+
+    { 5157841;2;Field     ;
+                ToolTipML=[DEU=Kennung des Benutzers, der den angezeigten Import-Vorgang veranlasst hat. Der Wert wird vom System eingetragen und kann nachträglich nicht geändert werden.;
+                           ENU=ID of the user who has initiated the shown import. The value is entered by the system and cannot be changed.];
+                ApplicationArea=#All;
+                SourceExpr="User ID";
+                Editable=FALSE }
+
+    { 5157840;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157839;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157838;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PmtImpSetup@5157804 : Record 5157802;
+      PmtImportLine@5157805 : Record 5157809;
+      Text1000@5157803 : TextConst 'DEU=%1 komplett einlesen?;ENU=Import %1 completely?';
+      OPPTriggerMgt@5157806 : Codeunit 5158001;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   12.08.14   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

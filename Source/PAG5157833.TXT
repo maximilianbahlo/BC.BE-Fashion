@@ -1,0 +1,1016 @@
+﻿OBJECT Page 5157833 OPP Accounting Rule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontierungsregel;
+               ENU=Accounting Rule];
+    InsertAllowed=No;
+    SourceTable=Table5157811;
+    DataCaptionExpr=Catchword + '  ' + "Catchword 2";
+    OnOpenPage=BEGIN
+                 SETRANGE("No.");
+                 AmountWithoutFeesEditable := "Fees from CSV-Port";
+                 BasisOfCalc3rdLineEditable := "Percent 3rd Line" <> 0;
+                 BasisOfCalc4thLineEditable := "Percent 4th Line" <> 0;
+                 FieldNoEditable := "Field No." <> 42;
+                 FieldVisible := TRUE;
+                 IF FieldNoEditable THEN
+                   FieldVisible := FALSE;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157925 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157924 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Erw. Kontierungsregeln;
+                                 ENU=Adv. Accounting Rules] }
+      { 5157923 ;2   ;Action    ;
+                      Name=AdvAccountingRules;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Erw. Kontierungsregeln;
+                                 ENU=Adv. Accounting Rules];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157996;
+                      RunPageView=SORTING(Field22,Field10)
+                                  ORDER(Ascending);
+                      RunPageLink=Field22=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process }
+      { 5157944 ;2   ;Action    ;
+                      Name=SetupFieldValues;
+                      CaptionML=[DEU=Eigene Feldwerte einrichten;
+                                 ENU=Setup Own Field Values];
+                      ApplicationArea=#All;
+                      RunObject=Page 5157966;
+                      RunPageView=SORTING(Field1,Field2);
+                      RunPageLink=Field1=FIELD(No.);
+                      Promoted=Yes;
+                      Visible=FieldNoEditable;
+                      PromotedIsBig=Yes;
+                      Image=SelectField;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Zeile 1;
+                CaptionML=[DEU=Zeile 1;
+                           ENU=Line 1];
+                GroupType=Group }
+
+    { 5157804;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld kann zur Kontierungshilfe herangezogen werden, um einen Textschlüssel (z.B. 070 für Schecks) oder den Text im Verwendungszweck oder im Auftraggeber für einen Kontierungsvorschlag zu verwenden.;
+                           ENU=This field can be used for account assignment in order to use a text code (e. g. 070 for checks) or the purpose text as accounting proposal.];
+                ApplicationArea=#All;
+                SourceExpr=Catchword;
+                Importance=Promoted }
+
+    { 5157805;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld kann zur Kontierungshilfe herangezogen werden, um einen Textschlüssel (z.B. 070 für Schecks) oder den Text im Verwendungszweck oder im Auftraggeber für einen Kontierungsvorschlag zu verwenden. Die Kontierung wird nur vorgeschlagen, wenn das Schlagwort 1 und das Schlagwort 2 vorkommen.;
+                           ENU=This field can be used for account assignment in order to use a text code (e. g. 070 for checks) or the purpose text as accounting proposal. The accounting is only proposed if catchword 1 and catchword 2 are included.];
+                ApplicationArea=#All;
+                SourceExpr="Catchword 2";
+                Importance=Promoted }
+
+    { 5157943;2;Field     ;
+                ToolTipML=[DEU=Wählen Sie hier die Kontoart aus, die bei Verwendung der Kontierungsregel angewandt werden soll.;
+                           ENU=This field is used to select the account type to be used when applying the accounting rule.];
+                ApplicationArea=#All;
+                SourceExpr="Import to Account Type" }
+
+    { 5157806;2;Field     ;
+                ToolTipML=[DEU=Wenn hier eine Kontonummer eingetragen ist, dann wird die Kontierung nur vorgeschlagen, wenn das Schlagwort 1 (und ggf. das Schlagwort 2) in Verbindung mit dieser Kontonummer vorkommen.;
+                           ENU=If you enter an account number in this field, the accounting will only be proposed if catchword 1 (and if applicable, catchword 2) is used in connection with this account number.];
+                ApplicationArea=#All;
+                SourceExpr="Import to Account No." }
+
+    { 5157932;2;Field     ;
+                ToolTipML=[DEU=Erfassen Sie in diesem Feld den Code einer Zlg. Import Schnittstelle, wenn Sie erreichen wollen, dass die betreffende Kontierungsregel nur für die ausgewählte Zlg.-Import Schnittstelle gelten soll.;
+                           ENU=This field is used to enter the code of a payment import interface if you want that the respective accounting only applies for the selected payment import interface.];
+                ApplicationArea=#All;
+                SourceExpr="Pmt. Import Interface Code" }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie eine Belegart für die Vorkontierung auswählen. Die Anwendung wird diesen Bankbeleg beim Import dann automatisch mit diesen Informationen kontieren.;
+                           ENU=In this field, you can select a document type for pre-accounting. The application will automatically assign this bank document during the import by using this data.];
+                ApplicationArea=#All;
+                SourceExpr="Document Type" }
+
+    { 5157808;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld geben Sie eine Kontoart an, wenn Bankbelege mit diesem Textschlüssel generell auf ein bestimmtes Konto gebucht werden. Die Anwendung wird diesen Bankbeleg beim Import dann automatisch mit diesen Informationen kontieren.;
+                           ENU=This field is used to specify an account type if you want to post bank documents with this text code on a specific account. The application will automatically assign this bank document during the import by using this data.];
+                ApplicationArea=#All;
+                SourceExpr="Account Type";
+                Importance=Promoted }
+
+    { 5157809;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld können Sie eine Kontonummer angeben, wenn Bankbelege mit diesem Textschlüssel generell auf ein bestimmtes Konto gebucht werden. Die angezeigte Übersicht hängt von der im Feld Kontoart gewählten Kontoart ab: Sachkonto, Debitor, Kreditor oder Bankkonto. Die Anwendung wird diesen Bankbeleg beim Import dann automatisch mit diesen Informationen kontieren.;
+                           ENU=This field is used to specify an account number if bank documents with this text code are posted on a specific account. The contents of the list depend on the option selected in the Account Type field: G/L Account, Customer, Vendor, or Bank Account. The application will use this data to automatically assign the bank document during the import.];
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                Importance=Promoted }
+
+    { 5157810;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld dient der Eintragung einer Beschreibung (Buchungstext) welche im Kontierungsvorschlag erscheinen soll (z.B. Mietertrag Firma Meyer). Die Beschreibung der Buchblattzeile wird der Kontobezeichnung entnommen. Hier können Sie wie bei den wiederkehrenden Buchungsblättern des Standards Platzhalter verwenden. Es stehen folgende Codes zur Verfügung: %1 Laufender Tag als Name (z. B. Montag) %2 Laufende Woche als Nummer (z. B. 47) %3 Laufender Monat als Zahl (z.B. 11) %4 Laufender Monat als Name (z. B. November) %5 Name der aktuellen Buchhaltungsperiode (z. B. November) %6 Laufendes Jahr als Nummer (z. B. 2007) %7 vorheriger Monat als Nummer (z. B. 10);
+                           ENU=This field is used to enter a description (posting text) which will be used in the accounting proposal (e. g. rental income Company Meyer). The description of the journal line will be copied from the account name. Here you can use placeholders, as it is the case for recurring journals of the standard: The following codes are available: %1 current day as name (e. g. Monday) %2 current week as number (e. g. 47) %3 current month as number (e. g. 11) %4 current month as name (e. g. November) %5 name of current accounting period (e. g. November) %6 curent year as number (e. g. 2007) %7 previous month as number (e. g. 10)];
+                ApplicationArea=#All;
+                SourceExpr="Posting Description";
+                OnAssistEdit=BEGIN
+                               PmtImpSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157811;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld kann der Code für die Shortcutdimension 1 eintragen werden. Eine Eintragung wird beim Kontierungsvorschlag berücksichtigt.;
+                           ENU=Here you can specify the code for the shortcut dimension 1. The value of this field will be considered in the accounting proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 5157812;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld kann der Code für die Shortcutdimension 2 eintragen werden. Eine Eintragung wird beim Kontierungsvorschlag berücksichtigt.;
+                           ENU=Here you can specify the code for the shortcut dimension 2. The value of this field will be considered in the accounting proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 5157813;2;Field     ;
+                ToolTipML=[DEU=Hier wird automatisch die Buchungsart der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Buchungsart zu hinterlegen.;
+                           ENU=This field contains the posting type of the specified account number which is automatically populated by the system. However, you can manually enter another posting type.];
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type";
+                Importance=Additional }
+
+    { 5157814;2;Field     ;
+                ToolTipML=[DEU=Hier wird automatisch die Geschäftsbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Geschäftsbuchungsgruppe zu hinterlegen.;
+                           ENU=This field contains the business posting group of the specified account number which is automatically populated by the system. However, you can manually enter another business posting group.];
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group";
+                Importance=Additional }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Hier wird automatisch die Produktbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Produktbuchungsgruppe zu hinterlegen.;
+                           ENU=This field contains the product posting group of the specified account number which is automatically populated by the system. However, you can manually enter another product posting group.];
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group";
+                Importance=Additional }
+
+    { 5157815;2;Field     ;
+                ToolTipML=[DEU=Hier wird automatisch die MwSt.-Geschäftsbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere MwSt.-Geschäftsbuchungsgruppe zu hinterlegen.;
+                           ENU=This field contains the VAT business posting group of the specified account number which is automatically populated by the system. However, you can manually enter another VAT business posting group.];
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 5157817;2;Field     ;
+                ToolTipML=[DEU=Hier wird automatisch die MwSt.-Produktbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere MwSt.-Produktbuchungsgruppe zu hinterlegen.;
+                           ENU=This field contains the VAT product posting group of the specified account number which is automatically populated by the system. However, you can manually enter another VAT product posting group.];
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group";
+                Importance=Additional }
+
+    { 5157818;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 3 in der 1. Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=Here you can specify the value to be used to fill in the shortcut dimension 3 in the first line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 3 Code";
+                Importance=Additional }
+
+    { 5157819;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 4 in der 1. Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=Here you can specify the value to be used to fill in the shortcut dimension 4 in the first line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 4 Code";
+                Importance=Additional }
+
+    { 5157820;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 5 in der 1. Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=Here you can specify the value to be used to fill in the shortcut dimension 5 in the first line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 5 Code";
+                Importance=Additional }
+
+    { 5157821;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 6 in der 1. Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=Here you can specify the value to be used to fill in the shortcut dimension 6 in the first line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 6 Code";
+                Importance=Additional }
+
+    { 5157822;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 7 in der 1. Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=Here you can specify the value to be used to fill in the shortcut dimension 7 in the first line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 7 Code";
+                Importance=Additional }
+
+    { 5157823;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 8 in der 1. Zeile der erzeugten Buchung gefüllt werden soll.;
+                           ENU=Here you can specify the value to be used to fill in the shortcut dimension 8 in the first line of the created posting.];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 8 Code";
+                Importance=Additional }
+
+    { 5157933;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld wird angezeigt, ob und wie viele Kontierungsregel sie über die Funktion Erw. Kontierungsregeln zugeordnet haben. Über diese Funktion können Sie jeder Kontierungsregel beliebig weitere Erw. Kontierungsregeln zuordnen.;
+                           ENU=This field shows if and how many accounting rules you have assigned via the Ext. Account Rules feature, which can be used to assign further extended accounting rules.];
+                ApplicationArea=#All;
+                SourceExpr="No. of Adv. Accounting Rules";
+                Importance=Additional }
+
+    { 5157845;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle können Sie eine abweichende Gegenkontoart definieren.;
+                           ENU=Here you can specify an alternative balancing account type.];
+                ApplicationArea=#All;
+                SourceExpr="Alt. Bal. Account Type";
+                Importance=Additional }
+
+    { 5157936;2;Field     ;
+                ToolTipML=[DEU=An dieser Stelle können Sie eine abweichende Gegenkontonummer definieren.;
+                           ENU=Here you can specify an alternative balancing account number.];
+                ApplicationArea=#All;
+                SourceExpr="Alt. Bal. Account No.";
+                Importance=Additional }
+
+    { 5157824;1;Group     ;
+                Name=Zeile 2;
+                CaptionML=[DEU=Zeile 2;
+                           ENU=Line 2];
+                GroupType=Group }
+
+    { 5157843;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Belegart für die Vorkontierung der 2. Zeile auswählen.;
+                ApplicationArea=#All;
+                SourceExpr="Document Type 2nd Line" }
+
+    { 5157825;2;Field     ;
+                ToolTipML=DEU=In diesem Feld geben Sie eine Kontoart an, wenn bei Bankbelegen mit diesem Schlüssel generell der im Feld Differenzbetrag eingegebene Betrag auf ein bestimmtes Konto gebucht werden soll. Wenn Rücklastgebühren dem Debitor belastet werden, tragen Sie hier den Debitor ein und lassen das Feld Kontonr. 2. Zeile leer.;
+                ApplicationArea=#All;
+                SourceExpr="Account Type 2nd Line";
+                Importance=Promoted }
+
+    { 5157826;2;Field     ;
+                ToolTipML=DEU=In diesem Feld geben Sie eine Kontonummer an, wenn bei Bankbelegen mit diesem Schlüssel generell der im Feld Differenzbetrag eingegebene Betrag auf ein bestimmtes Konto gebucht werden soll. Die angezeigte Übersicht hängt von der im Feld Kontoart 2. Zeile gewählten Kontoart ab: Sachkonto, Debitor, Kreditor oder Bankkonto. Die Anwendung wird für diesen Bankbeleg beim Import dann automatisch eine zweite Zeile mit dieser Kontierung erstellen. Sollen z. B. Rücklastgebühren dem Debitor belastet werden, lassen Sie dieses Feld leer und tragen Sie in das Feld Kontoart 2. Zeile Debitor ein.;
+                ApplicationArea=#All;
+                SourceExpr="Account No. 2nd Line";
+                Importance=Promoted }
+
+    { 5157827;2;Field     ;
+                ToolTipML=DEU=Dieses Feld dient der Eintragung einer Beschreibung 2. Zeile (Buchungstext) welche im Kontierungsvorschlag erscheinen soll.;
+                ApplicationArea=#All;
+                SourceExpr="Posting Description 2nd Line";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               PmtImpSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157828;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann der Code für die Shortcutdimension 1 für die 2. Zeile eintragen werden. Eine Eintragung wird beim Kontierungsvorschlag berücksichtigt.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 1 Code 2nd Line" }
+
+    { 5157829;2;Field     ;
+                ToolTipML=DEU=In diesem Feld kann der Code für die Shortcutdimension 2 für die 2. Zeile eintragen werden. Eine Eintragung wird beim Kontierungsvorschlag berücksichtigt.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 2 Code 2nd Line" }
+
+    { 5157830;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Buchungsart der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Buchungsart zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type 2nd";
+                Importance=Additional }
+
+    { 5157831;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Geschäftsbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Geschäftsbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group 2nd";
+                Importance=Additional }
+
+    { 5157833;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Produktbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Produktbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group 2nd" }
+
+    { 5157832;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die MwSt.-Geschäftsbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere MwSt.-Geschäftsbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group 2nd";
+                Importance=Additional }
+
+    { 5157834;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die MwSt.-Produktbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere MwSt.-Produktbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group 2nd";
+                Importance=Additional }
+
+    { 5157835;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 3 in der 2. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 3 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157836;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 4 in der 2. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 4 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157837;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 5 in der 2. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 5 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157838;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 6 in der 2. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 6 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157839;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 7 in der 2. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 7 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157840;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 8 in der 2. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 8 Code 2nd Line";
+                Importance=Additional }
+
+    { 5157850;2;Field     ;
+                ToolTipML=DEU=Aktivieren Sie dieses Feld, wenn Sie beim Zlg.-Import die zweite Zeile nur bilden wollen, wenn ein Betrag z. B. über das Gebührenkürzel gefunden wurde.;
+                ApplicationArea=#All;
+                SourceExpr="Suppress Zero Lines 2nd Line" }
+
+    { 5157913;2;Field     ;
+                ToolTipML=DEU=Diese Feld ist für spätere Verwendung reserviert und wird zur Zeit nicht genutzt.;
+                ApplicationArea=#All;
+                SourceExpr="Delcredere 2nd Line" }
+
+    { 5157903;2;Field     ;
+                ToolTipML=DEU=Ist hier ein Haken gesetzt, dann wird der Ursprungsbetrag der Zeile 1 um den Wert des Betrags 2. Zeile reduziert.;
+                ApplicationArea=#All;
+                SourceExpr="Reduce Amount 2nd Line" }
+
+    { 5157890;2;Field     ;
+                ToolTipML=DEU=In diesem Feld geben Sie einen Betrag an, der bei Bankbelegen mit diesem Textschlüssel automatisch auf ein zweites Konto gebucht werden soll z. B. Gebühren bei Rücklastschriften. Die Anwendung wird für diesen Bankbeleg beim Import dann automatisch eine zweite Zeile mit dieser Kontierung erstellen. Den importierten Betrag der ersten Zeile entsprechend vermindern.;
+                ApplicationArea=#All;
+                SourceExpr="Amount 2nd Line";
+                Importance=Promoted }
+
+    { 5157902;2;Field     ;
+                ToolTipML=DEU=Über dieses Feld können Sie eine prozentuale Ermittlung des Betrags für die 2. Zeile einrichten. Dabei wird der Prozentsatz vom Betrag der Ursprungszeile gerechnet.;
+                ApplicationArea=#All;
+                SourceExpr="Percent 2nd Line" }
+
+    { 5157916;2;Field     ;
+                ToolTipML=[DEU="Wenn Sie eine 2. Zeile erzeugen wollen für einen Betrag der Gebühren, die im Verwendungszweck betragsmäßig angeben sind (z.B. bei Rücklastschriften, Fremdwährungszahlungen) können Sie in diesem Feld die Abkürzungen eintragen, die ihre Bank im Verwendungszweck hierfür listet. Unterschiedliche Abkürzungen können Sie hier dadurch eintragen, das Sie die Einzelwerte mit Semikolon trennen (Beispiel: GEB.;GEBUEHR;GEBUEHREN). Das System untersucht dann den Verwendungszweck, ermittelt den Betrag der Fremdgebühr und trägt diesen in der 2. Zeile als Betrag ein. Voraussetzung hierfür ist, dass in der Kontierungsregel das Feld ∙Kontonr. 2. Zeile∙ gefüllt ist."];
+                ApplicationArea=#All;
+                SourceExpr="Abbreviations Charges 2nd Line" }
+
+    { 5157940;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Character to find Fee 2nd Line" }
+
+    { 5157935;2;Field     ;
+                ToolTipML=DEU=In diesem Feld können Sie einrichten, aus welchem Feld die Gebühren für diese Zeile berechnet werden sollen.;
+                ApplicationArea=#All;
+                SourceExpr="Calculate Fees from 2nd Line" }
+
+    { 5157945;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account Type 2nd";
+                Importance=Additional }
+
+    { 5157946;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account No. 2nd";
+                Importance=Additional }
+
+    { 5157955;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Date Formula 2nd Line";
+                Importance=Additional }
+
+    { 5157871;1;Group     ;
+                Name=Zeile 3;
+                CaptionML=[DEU=Zeile 3;
+                           ENU=Line 3];
+                GroupType=Group }
+
+    { 5157892;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Belegart für die Vorkontierung der 3. Zeile auswählen.;
+                ApplicationArea=#All;
+                SourceExpr="Document Type 3rd Line" }
+
+    { 5157870;2;Field     ;
+                ToolTipML=DEU=Sie haben die Möglichkeit durch diese Kontierungsregel einen Betrag, der über den Bankauszug eingelesen wurde, in verschiedene Zeilen aufzusplitten. An dieser Stelle definieren Sie die Kontoart des Kontos auf das in diesem Fall in die 3. Zeile im erw. Zahlungseingang gebucht werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Account Type 3rd Line";
+                Importance=Promoted }
+
+    { 5157869;2;Field     ;
+                ToolTipML=DEU=Sie haben die Möglichkeit durch diese Kontierungsregel einen Betrag, der über den Bankauszug eingelesen wurde, in verschiedene Zeilen aufzusplitten. An dieser Stelle definieren Sie die Kontonr. des Kontos auf das in diesem Fall in die 3. Zeile im erw. Zahlungseingang gebucht werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Account No. 3rd Line";
+                Importance=Promoted }
+
+    { 5157868;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Beschreibung der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Beschreibung zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Posting Description 3rd Line";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               PmtImpSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157867;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 1 in der 3. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 1 Code 3rd Line" }
+
+    { 5157866;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 2 in der 3. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 2 Code 3rd Line" }
+
+    { 5157865;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Buchungsart der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Buchungsart zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type 3rd";
+                Importance=Additional }
+
+    { 5157864;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Geschäftsbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Geschäftsbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group 3rd";
+                Importance=Additional }
+
+    { 5157862;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Produktbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Produktbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group 3rd" }
+
+    { 5157863;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die MwSt.-Geschäftsbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere MwSt.-Geschäftsbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group 3rd";
+                Importance=Additional }
+
+    { 5157861;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die MwSt.-Produktbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere MwSt.-Produktbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group 3rd";
+                Importance=Additional }
+
+    { 5157860;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 3 in der 3. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 3 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157859;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 4 in der 3. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 4 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157858;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 5 in der 3. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 5 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157857;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 6 in der 3. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 6 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157856;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 7 in der 3. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 7 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157855;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 8 in der 3. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 8 Code 3rd Line";
+                Importance=Additional }
+
+    { 5157919;2;Field     ;
+                ToolTipML=DEU=Aktivieren Sie dieses Feld, wenn Sie beim Zlg.-Import die dritte Zeile nur bilden wollen, wenn ein Betrag z. B. über das Gebührenkürzel gefunden wurde.;
+                ApplicationArea=#All;
+                SourceExpr="Suppress Zero Lines 3rd Line" }
+
+    { 5157912;2;Field     ;
+                ToolTipML=DEU=Diese Feld ist für spätere Verwendung reserviert und wird zur Zeit nicht genutzt.;
+                ApplicationArea=#All;
+                SourceExpr="Delcredere 3rd Line" }
+
+    { 5157905;2;Field     ;
+                ToolTipML=DEU=Ist hier ein Haken gesetzt, dann wird der Ursprungsbetrag der Zeile 1 um den Wert des Betrags 3. Zeile reduziert.;
+                ApplicationArea=#All;
+                SourceExpr="Reduce Amount 3rd Line" }
+
+    { 5157899;2;Field     ;
+                ToolTipML=DEU=Sie haben die Möglichkeit durch diese Kontierungsregel einen Betrag, der über den Bankauszug eingelesen wurde, in verschiedene Zeilen aufzusplitten. An dieser Stelle definieren Sie den Betrag, der in diesem Fall in die 3. Zeile im erw. Zahlungseingang übertragen werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Amount 3rd Line";
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             BasisOfCalc3rdLineEditable := "Percent 3rd Line" <> 0;
+                           END;
+                            }
+
+    { 5157904;2;Field     ;
+                ToolTipML=DEU=Über dieses Feld können Sie eine prozentuale Ermittlung des Betrags für die 3. Zeile einrichten. Dabei wird der Prozentsatz vom Betrag der Ursprungszeile gerechnet.;
+                ApplicationArea=#All;
+                SourceExpr="Percent 3rd Line";
+                OnValidate=BEGIN
+                             BasisOfCalc3rdLineEditable := "Percent 3rd Line" <> 0;
+                           END;
+                            }
+
+    { 5157906;2;Field     ;
+                ToolTipML=DEU=Sie können hier folgende Werte einstellen: - Reduzierter Betrag: falls vorherige Zeilen den Ursprungsbetrag schon reduziert haben - Ursprungsbetrag: rechnet vom Ursprungsbetrag;
+                ApplicationArea=#All;
+                SourceExpr="Basis of Calc. 3rd Line";
+                Editable=BasisOfCalc3rdLineEditable }
+
+    { 5157917;2;Field     ;
+                ToolTipML=DEU=In diesem Feld können Sie das Kürzel für die Gebührensuche im Verwendungszweck einrichten. Dabei werden alle gefundenen Gebühren summiert in die Buch.-Blattzeile eingetragen, z.B. FREMD.;
+                ApplicationArea=#All;
+                SourceExpr="Abbreviations Charges 3rd Line" }
+
+    { 5157941;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Character to find Fee 3rd Line" }
+
+    { 5157938;2;Field     ;
+                ToolTipML=DEU=In diesem Feld können Sie einrichten, aus welchem Feld die Gebühren für diese Zeile berechnet werden sollen.;
+                ApplicationArea=#All;
+                SourceExpr="Calculate Fees from 3rd Line" }
+
+    { 5157948;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account Type 3rd";
+                Importance=Additional }
+
+    { 5157947;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account No. 3rd";
+                Importance=Additional }
+
+    { 5157956;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Date Formula 3rd Line";
+                Importance=Additional }
+
+    { 5157888;1;Group     ;
+                Name=Zeile 4;
+                CaptionML=[DEU=Zeile 4;
+                           ENU=Line 4];
+                GroupType=Group }
+
+    { 5157894;2;Field     ;
+                ToolTipML=DEU=Hier können Sie die Belegart für die Vorkontierung der 4. Zeile auswählen.;
+                ApplicationArea=#All;
+                SourceExpr="Document Type 4th Line" }
+
+    { 5157887;2;Field     ;
+                ToolTipML=DEU=Sie haben die Möglichkeit durch diese Kontierungsregel einen Betrag, der über den Bankauszug eingelesen wurde, in verschiedene Zeilen aufzusplitten. An dieser Stelle definieren Sie die Kontoart des Kontos auf das in diesem Fall in die 4. Zeile im erw. Zahlungseingang gebucht werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Account Type 4th Line";
+                Importance=Promoted }
+
+    { 5157886;2;Field     ;
+                ToolTipML=DEU=Sie haben die Möglichkeit durch diese Kontierungsregel einen Betrag, der über den Bankauszug eingelesen wurde, in verschiedene Zeilen aufzusplitten. An dieser Stelle definieren Sie die Kontonr. des Kontos auf das in diesem Fall in die 4. Zeile im erw. Zahlungseingang gebucht werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Account No. 4th Line";
+                Importance=Promoted }
+
+    { 5157885;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Beschreibung der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Beschreibung zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Posting Description 4th Line";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               PmtImpSetup.ShowPmtImpPurposeText;
+                             END;
+                              }
+
+    { 5157884;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 1 in der 4. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 1 Code 4th Line" }
+
+    { 5157883;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 2 in der 4. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 2 Code 4th Line" }
+
+    { 5157882;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Buchungsart der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Buchungsart zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Posting Type 4th";
+                Importance=Additional }
+
+    { 5157881;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Geschäftsbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Geschäftsbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group 4th";
+                Importance=Additional }
+
+    { 5157879;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die Produktbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere Produktbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group 4th" }
+
+    { 5157880;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die MwSt.-Geschäftsbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere MwSt.-Geschäftsbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group 4th";
+                Importance=Additional }
+
+    { 5157878;2;Field     ;
+                ToolTipML=DEU=Hier wird automatisch die MwSt.-Produktbuchungsgruppe der hinterlegten Kontonr. eingetragen. Sie haben jedoch die Möglichkeit an dieser Stelle eine andere MwSt.-Produktbuchungsgruppe zu hinterlegen.;
+                ApplicationArea=#All;
+                SourceExpr="VAT Prod. Posting Group 4th";
+                Importance=Additional }
+
+    { 5157877;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 3 in der 4. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 3 Code 4th Line";
+                Importance=Additional }
+
+    { 5157876;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 4 in der 4. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 4 Code 4th Line";
+                Importance=Additional }
+
+    { 5157875;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 5 in der 4. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 5 Code 4th Line";
+                Importance=Additional }
+
+    { 5157874;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 6 in der 4. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 6 Code 4th Line";
+                Importance=Additional }
+
+    { 5157873;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension7 in der 4. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 7 Code 4th Line";
+                Importance=Additional }
+
+    { 5157872;2;Field     ;
+                ToolTipML=DEU=Hier können Sie hinterlegen, mit welchem Wert die Shortcutdimension 8 in der 4. Zeile der erzeugten Buchung gefüllt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dim. 8 Code 4th Line";
+                Importance=Additional }
+
+    { 5157920;2;Field     ;
+                ToolTipML=DEU=Aktivieren Sie dieses Feld, wenn Sie beim Zlg.-Import die vierte Zeile nur bilden wollen, wenn ein Betrag z. B. über das Gebührenkürzel gefunden wurde.;
+                ApplicationArea=#All;
+                SourceExpr="Suppress Zero Lines 4th Line" }
+
+    { 5157914;2;Field     ;
+                ToolTipML=DEU=Diese Feld ist für spätere Verwendung reserviert und wird zur Zeit nicht genutzt.;
+                ApplicationArea=#All;
+                SourceExpr="Delcredere 4th Line" }
+
+    { 5157908;2;Field     ;
+                ToolTipML=DEU=Ist hier ein Haken gesetzt, dann wird der Ursprungsbetrag der Zeile 1 um den Wert des Betrags 4. Zeile reduziert.;
+                ApplicationArea=#All;
+                SourceExpr="Reduce Amount 4th Line" }
+
+    { 5157891;2;Field     ;
+                ToolTipML=DEU=Sie haben die Möglichkeit durch diese Kontierungsregel einen Betrag, der über den Bankauszug eingelesen wurde, in verschiedene Zeilen aufzusplitten. An dieser Stelle definieren Sie den Betrag, der in diesem Fall in die 4. Zeile im erw. Zahlungseingang übertragen werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Amount 4th Line";
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             BasisOfCalc4thLineEditable := "Percent 4th Line" <> 0;
+                           END;
+                            }
+
+    { 5157907;2;Field     ;
+                ToolTipML=DEU=Über dieses Feld können Sie eine prozentuale Ermittlung des Betrags für die 3. Zeile einrichten. Dabei wird der Prozentsatz vom Betrag der Ursprungszeile gerechnet.;
+                ApplicationArea=#All;
+                SourceExpr="Percent 4th Line";
+                OnValidate=BEGIN
+                             BasisOfCalc4thLineEditable := "Percent 4th Line" <> 0;
+                           END;
+                            }
+
+    { 5157909;2;Field     ;
+                ToolTipML=DEU=Sie können hier folgende Werte einstellen: - Reduzierter Betrag: falls vorherige Zeilen den Ursprungsbetrag schon reduziert haben - Ursprungsbetrag: rechnet vom Ursprungsbetrag;
+                ApplicationArea=#All;
+                SourceExpr="Basis of Calc. 4th Line";
+                Editable=BasisOfCalc4thLineEditable }
+
+    { 5157918;2;Field     ;
+                ToolTipML=DEU=In diesem Feld können Sie das Kürzel für die Gebührensuche im Verwendungszweck einrichten. Dabei werden alle gefundenen Gebühren summiert in die Buch.-Blattzeile eingetragen, z.B. FREMD.;
+                ApplicationArea=#All;
+                SourceExpr="Abbreviations Charges 4th Line" }
+
+    { 5157942;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Character to find Fee 4th Line" }
+
+    { 5157939;2;Field     ;
+                ToolTipML=DEU=In diesem Feld können Sie einrichten, aus welchem Feld die Gebühren für diese Zeile berechnet werden sollen.;
+                ApplicationArea=#All;
+                SourceExpr="Calculate Fees from 4th Line" }
+
+    { 5157950;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account Type 4th";
+                Importance=Additional }
+
+    { 5157949;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Add. Bal. Account No. 4th";
+                Importance=Additional }
+
+    { 5157957;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Date Formula 4th Line";
+                Importance=Additional }
+
+    { 5157841;1;Group     ;
+                Name=Optionen;
+                CaptionML=[DEU=Optionen;
+                           ENU=Options];
+                GroupType=Group }
+
+    { 5157842;2;Field     ;
+                ToolTipML=[DEU=Aktivieren Sie dieses Feld, wenn Bankbelege mit diesem Textschlüssel beim Bankimport nicht berücksichtigt werden sollen. Dies ist z. B. sinnvoll bei Zahlungsausgängen (Scheck, Überweisungen), wenn diese bereits direkt auf das Bankkonto gebucht sind.;
+                           ENU=Activate this field if you want to disable the import of bank documents which include this text code. This is useful e. g. for payments (checks, transfers) if they have already been posted on the bank account.];
+                ApplicationArea=#All;
+                SourceExpr="Disable Import" }
+
+    { 5157844;2;Field     ;
+                ToolTipML=[DEU=Aktivieren Sie dieses Feld, wenn bei Bankbelegen mit diesem Textschlüssel der automatische Ausgleich unterbunden werden soll. Die Anwendung wird dann nicht versuchen einen automatischen Ausgleich vorzunehmen.;
+                           ENU=Activate this field if you want to disable the automatic application for bank documents which have this text code. In this case, the application will not try to perform automatic application.];
+                ApplicationArea=#All;
+                SourceExpr="Disable Application" }
+
+    { 5157846;2;Field     ;
+                ToolTipML=[DEU=Ist das Feld Nur Kontoart prüfen aktiviert, wird der automatische Ausgleich beim Import nur für Konten der voreingestellten Kontoart versucht.;
+                           ENU=If you activate this field, the automatic application will only be performed for accounts of the predefined account type during the import.];
+                ApplicationArea=#All;
+                SourceExpr="Check Only Account Type" }
+
+    { 5157847;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie definieren, bei welchem Betrag die Kontierungsregel angewandt werden soll. Folgende Optionen stehen zur Verfügung: Leer- die Regel gilt bei positiven und negativen Beträgen. Dies ist die Standardeinstellung. Positiv- die Regel gilt nur, wenn der Betrag der Zlg. Importzeile positiv ist Negativ- die Regel gilt nur, wenn der Betrag der Zlg. Importzeile negativ ist;
+                           ENU=Here you can specify the amount for which you want to apply the accounting rule. The following options are available: Blank - The rule applies for positive and negativ amounts. This is the default setting. Positive - The rule only applies if the amount of the pmt. import line is positive. Negative ? The rule only applies if the amount of the pmt. import line is negative.];
+                ApplicationArea=#All;
+                SourceExpr="Amount Filter" }
+
+    { 5157922;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie in diesem Feld einen Wert eingeben, wird die betreffende Kontierungsregel nur angewandt, wenn der importierte Betrag den Wert des Feldes nicht überschreitet.;
+                           ENU=If you specify a value in this field, the respective accounting rule will only be applied if the imported amount does not exceed the value of the field.];
+                ApplicationArea=#All;
+                SourceExpr="Max. Amount" }
+
+    { 5157889;2;Field     ;
+                ToolTipML=[DEU=Die Kontierungsregel kann über einen GV Code Filter auf einen Geschäftsvorfallcode eingeschränkt werden.;
+                           ENU=This field is used to specify a BC code filter in order to restrict the accounting rule on a specific business case code.];
+                ApplicationArea=#All;
+                SourceExpr="BC Code Filter" }
+
+    { 5157937;2;Field     ;
+                CaptionML=[DEU=Feldnr. Filter;
+                           ENU=FieldNo Filter];
+                ToolTipML=[DEU=Dieses Feld dient zur Einschränkung des Schlagwortes. Wenn hier eine Feldnummer eingetragen ist, muss das Schlagwort in diesem Feld vorkommen damit der Kontierungsvorschlag gemacht wird.;
+                           ENU=This field is used to rectrict the catchword. If you enter a field number here, the catchword must be included in this field in order to enable accounting proposal.];
+                ApplicationArea=#All;
+                SourceExpr="Field No.";
+                Importance=Additional;
+                Visible=FieldNoEditable;
+                Enabled=FieldNoEditable;
+                Editable=FieldNoEditable }
+
+    { 5157854;2;Field     ;
+                ToolTipML=[DEU=Mit einem hier eingetragenen Wert können Sie den Wert aus der Datei um diesen Faktor beim Import verändern.;
+                           ENU=The value specified in this field is used to change the value of the file by this factor during the import.];
+                ApplicationArea=#All;
+                SourceExpr=Factor }
+
+    { 5157848;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld gefüllt, so wird die Kontierungsregel nur angewendet, wenn der Zahlbetrag diesem Feld entspricht.;
+                           ENU=If this field contains a value, the accounting rule will only be applied if the payment amount corresponds to this value.];
+                ApplicationArea=#All;
+                SourceExpr="Analyze Amount" }
+
+    { 5157921;2;Field     ;
+                ToolTipML=[DEU=Aktivieren Sie dieses Feld, wenn diese Kontierungregel nur angewendet werden soll, wenn im Verwendungszweck ein Hinweis auf die Belegnummer des Postens zu finden ist. Dies bedeutet im Umkehrschluss, dass für eine so markierte Regel die Suche über den Betrag deaktiviert ist.;
+                           ENU=Activate this field if you want to apply this accounting rule only if there is a note on the document number of the entry in the purpose. This means that for such rule the search for the amount is deactivated.];
+                ApplicationArea=#All;
+                SourceExpr="Document No. Match needed" }
+
+    { 5157849;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie in diesem Feld einen Haken setzen können Sie bei dieser Kontierungsregel die OPplus Funktion bzgl. einer Debitoren Rücklastschrift anwenden.;
+                           ENU=If you place a check mark in this field, you can apply the OPplus feature for this accounting rule for returned direct debits of your customers.];
+                ApplicationArea=#All;
+                SourceExpr=Payback }
+
+    { 5157851;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld steht im Zusammenhang mit dem vorhergehenden Feld Abkürz.Gebühren. Wenn Ihre Bank in den Verwendungszwecken der Importzeile einen Feldtrenner verwendet, so geben Sie diesen hier ein.;
+                           ENU=This field is in relation to the preceding Abbreviations Charges field. If your bank used a field separator in the purposes of the import lines, you need to enter it in this field.];
+                ApplicationArea=#All;
+                SourceExpr="Field Separator Reason Text" }
+
+    { 5157852;2;Field     ;
+                ToolTipML=[DEU=Dieses Feld steht im Zusammenhang mit dem vorhergehenden Feld Abkürz.Gebühren. In diesem Feld können Sie den Dezimaltrenner Komma oder Punkt auswählen. Die Vorbelegung ist Komma.;
+                           ENU=This field is in relation to the preceding Abbreviations Charges field. Here you can select the decimal separator Comma or Full Stop. The default setting is Full Stop.];
+                ApplicationArea=#All;
+                SourceExpr="Decimal Separator Charges" }
+
+    { 5157853;2;Field     ;
+                ToolTipML=[DEU=Wenn Sie in dieses Feld ein Ja eintragen, wird die kontierte Zeile im erw. Zahlungseingangsbuchungsblatt im Feld Ausgleichsstatus mit ∙Erledigt∙ gekennzeichnet. Dies ist dann zu empfehlen, wenn es sich bei der Buchung um eine Buchung auf ein OP geführtes (Sach)-Konto handelt, und es sichergestellt ist, dass diese Buchung immer z. B. die Sollbuchung ist, die erst durch eine spätere Habenbuchung (oder umgekehrt) ausgeglichen werden soll.;
+                           ENU=If you specify this field with ùYesù, the accounted line in the ùExt. Cash Receipt Journalù will be marked in the ùApplication Statusù field as ùFinishedù. This is recommended if the posting is an open G/L entries account and if it is ensured that the posting is always e. g. a debit posting which will be applied by a later credit posting (or vice versa).];
+                ApplicationArea=#All;
+                SourceExpr="Mark as Finished" }
+
+    { 5157898;2;Field     ;
+                ToolTipML=DEU=Wenn dieses Feld aktiviert ist, wird der Betrag aus der REMADV-Datei als Skonto weiterverarbeitet.;
+                ApplicationArea=#All;
+                SourceExpr="Process as Discount in REMADV" }
+
+    { 5157895;2;Field     ;
+                ToolTipML=[DEU="Wenn dieser Haken gesetzt wird, wird der Wert der Spalte ∙Gebühren∙ aus der Zahlungsimportzeile als Betrag für die neue Gebühren-Buch-Blattzeile verwendet. Wird der Haken nicht gesetzt, wird der Betrag aus der GV-Code Kontierungsregel herangezogen. Außerdem werden bei gesetztem Haken die Gebührenzeilen mit einem Betrag = 0 nicht ausgegeben.";
+                           ENU=If you place a check mark in this field, the value of the Fee column of the payment import line will be used as amount for the new fee journal line. Furthermore, fee lines with a zero value will not be shown. If you leave this field deactivated, the value of the BC Code Accounting Rule will be used instead.];
+                ApplicationArea=#All;
+                SourceExpr="Fees from CSV-Port";
+                OnValidate=BEGIN
+                             IF NOT "Fees from CSV-Port" THEN BEGIN
+                               "Amount without Fees" := FALSE;
+                             END;
+                             AmountWithoutFeesEditable := "Fees from CSV-Port";
+                           END;
+                            }
+
+    { 5157896;2;Field     ;
+                ToolTipML=[DEU=Wird dieser Haken gesetzt, wird der Betrag unverändert aus der Zahlungsimportzeile übernommen. Wird der Haken nicht gesetzt, wird der Betrag um die Gebühren reduziert.;
+                           ENU=If you place a check mark in this field, the amount will be copied from the payment import line without changing it. If you leave this field empty, the amount will be reduced by the fees.];
+                ApplicationArea=#All;
+                SourceExpr="Amount without Fees";
+                Editable=AmountWithoutFeesEditable }
+
+    { 5157897;2;Field     ;
+                ToolTipML=[DEU=Wenn dieses Feld aktiviert ist, wird beim Übertrag das Vorzeichen der Gebühren gedreht.;
+                           ENU=If you activate this field, the sign of the fees will be reversed.];
+                ApplicationArea=#All;
+                SourceExpr="Draw Sign of Fees" }
+
+    { 5157893;2;Field     ;
+                ToolTipML=DEU=Wenn dieser Haken gesetzt ist, wird diese Buchungszeile als Delkredere im REMADV-Import gebucht. Dieses Feld wird nur von der Stapelverarbeitung 5157815 ∙Zlg. Import via REMADV und ZIS∙ ausgewertet.;
+                ApplicationArea=#All;
+                SourceExpr=Delcredere }
+
+    { 5157900;2;Field     ;
+                ToolTipML=DEU=Ist dieses Feld aktiviert, wird diese Zeile als Belastung für den REMADV- Import gekennzeichnet. Dieses Feld wird nur von der Stapelverarbeitungen 5157815 ∙Zlg. Import via REMADV und ZIS∙ ausgewertet.;
+                ApplicationArea=#All;
+                SourceExpr="REMADV Debit" }
+
+    { 5157915;2;Field     ;
+                ToolTipML=DEU=Wenn dieser Haken gesetzt ist, wird beim REMADV Import eine Belastung, die mit dieser Regel kontiert wurde, pro Zahlung importiert. Ist der Haken nicht gesetzt, wird diese Belastungsart kumuliert für das Avis importiert. Dieses Feld wird nur von den Stapelverarbeitungen 5157815 ∙Zlg. Import via REMADV und ZIS∙ und 5157816 ∙Zlg. Import via REMADV als CSV∙ ausgewertet.;
+                ApplicationArea=#All;
+                SourceExpr="Insert per Doc." }
+
+    { 5157926;2;Field     ;
+                ToolTipML=[DEU=Sie haben die Möglichkeit, Informationen aus den Verwendungszwecken als Buchungstext zu definieren. In diesem Feld können Sie zwischen Verwendungszweck 1 - 4 auswählen. Das jeweils eingetragene Feld wird für die Auswahl herangezogen. Der jeweils durch die Einrichtung herausgezogene Text dient dann der Buchungsbeschreibung (%10).;
+                           ENU=Here you can specify a posting text by using the information of the purposes. In this field, you can select between purpose 1 ? 4. The value specified in this field will be used for selection. The text considered by the setup is used as posting description (%10).];
+                ApplicationArea=#All;
+                SourceExpr="Text Extract 1" }
+
+    { 5157927;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld bestimmten Sie die Startposition, von der die Auswahl stattfinden soll.;
+                           ENU=This field shows the specified starting position from which to start selection.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Extract 1 from Position" }
+
+    { 5157928;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld bestimmten Sie die Anzahl der Zeichen, die ausgelesen werden sollen.;
+                           ENU=This field shows the specified number of characters to be exported.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Extract 1 No. of Char." }
+
+    { 5157929;2;Field     ;
+                ToolTipML=[DEU=Sie haben die Möglichkeit, Informationen aus den Verwendungszwecken als Buchungstext zu definieren. In diesem Feld können Sie zwischen Verwendungszweck 1 - 4 auswählen. Das jeweils eingetragene Feld wird für die Auswahl herangezogen. Der jeweils durch die Einrichtung herausgezogene Text dient dann der Buchungsbeschreibung (%11).;
+                           ENU=Here you can specify a posting text by using the information of the purposes. In this field, you can select between purpose 1 ? 4. The value specified in this field will be used for selection. The text considered by the setup is used as posting description (%11).];
+                ApplicationArea=#All;
+                SourceExpr="Text Extract 2" }
+
+    { 5157930;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld bestimmten Sie die Startposition, von der die Auswahl stattfinden soll.;
+                           ENU=This field shows the specified starting position from which to start selection.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Extract 2 from Position" }
+
+    { 5157931;2;Field     ;
+                ToolTipML=[DEU=In diesem Feld bestimmten Sie die Anzahl der Zeichen, die ausgelesen werden sollen.;
+                           ENU=This field shows the specified number of characters to be exported.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Extract 2 No. of Char." }
+
+    { 5157934;2;Field     ;
+                ToolTipML=[DEU=Wenn dieses Feld aktiviert ist, wird bei erzeugten Splittbuchung die Belegnummer für alle Zeilen beibehalten. Bei Nichtaktivierung wird in jeder Zeile eine laufende Nummer an die Belegnummer angefügt.;
+                           ENU=If you activate this field, the document number will be kept for all lines during split posting. If you leave this field empty, the system will supplement the document number with a serial number for each line.];
+                ApplicationArea=#All;
+                SourceExpr="Keep Document No." }
+
+    { 5157951;2;Field     ;
+                ToolTipML=[DEU=Aktivieren Sie dieses Feld, wenn Daten mit diesem GV-Code in die zusätzliche Schnittstelle (siehe Importschnittstellen) kopiert werden sollen.;
+                           ENU=Activate this field if you want to copy data with this BC code into the additional interface (see import interfaces).];
+                ApplicationArea=#All;
+                SourceExpr="Copy to Add. Interface";
+                Importance=Additional;
+                Visible=Fieldvisible }
+
+    { 5157952;2;Field     ;
+                ToolTipML=[DEU=Ist dieses Feld aktiviert, werden die Daten pro GV-Code zusammengefasst.;
+                           ENU=If this field is activated, the data will be summarized for each BC code.];
+                ApplicationArea=#All;
+                SourceExpr="Compressed Import";
+                Importance=Additional;
+                Visible=Fieldvisible }
+
+    { 5157953;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Import to Template";
+                Visible=Fieldvisible }
+
+    { 5157954;2;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Import to Batch";
+                Visible=Fieldvisible }
+
+    { 5157911; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157910;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157901;1;Part      ;
+                ApplicationArea=#All;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PmtImpSetup@5157802 : Record 5157802;
+      AmountWithoutFeesEditable@5157803 : Boolean INDATASET;
+      BasisOfCalc3rdLineEditable@5157805 : Boolean INDATASET;
+      BasisOfCalc4thLineEditable@5157806 : Boolean INDATASET;
+      FieldNoEditable@5157807 : Boolean INDATASET;
+      FieldVisible@5157804 : Boolean INDATASET;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.01.11   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

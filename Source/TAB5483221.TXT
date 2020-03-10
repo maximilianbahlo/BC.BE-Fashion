@@ -1,0 +1,201 @@
+﻿OBJECT Table 5483221 OPP Fixed Asset Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnInsert=BEGIN
+               IF "No." = '' THEN BEGIN
+                 OPPFASetup.GET;
+                 OPPFASetup.TESTFIELD("Fixed Asset Template Nos.");
+                 NoSeriesMgt.InitSeries(OPPFASetup."Fixed Asset Template Nos.",
+                                        OPPFASetup."Fixed Asset Template Nos.",0D,"No.",OPPFASetup."Fixed Asset Template Nos.");
+               END;
+
+
+               DimMgt.UpdateDefaultDim(
+                 DATABASE::"OPP Fixed Asset Template","No.",
+                 "Global Dimension 1 Code","Global Dimension 2 Code");
+             END;
+
+    OnModify=BEGIN
+               "Last Date Modified" := TODAY;
+             END;
+
+    OnDelete=BEGIN
+               FATemplateDeprBook.SETCURRENTKEY("FA Template No.");
+               FATemplateDeprBook.SETRANGE("FA Template No.","No.");
+               FATemplateDeprBook.DELETEALL(TRUE);
+
+               DimMgt.DeleteDefaultDim(DATABASE::"OPP Fixed Asset Template","No.");
+             END;
+
+    OnRename=BEGIN
+               "Last Date Modified" := TODAY;
+             END;
+
+    DataClassification=SystemMetadata;
+    CaptionML=[DEU=Anlagenvorlage;
+               ENU=Fixed Asset Template];
+    LookupPageID=Page5483222;
+    DrillDownPageID=Page5483222;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;AltSearchField=Search Description;
+                                                   OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  OPPFASetup.GET;
+                                                                  NoSeriesMgt.TestManual(OPPFASetup."Fixed Asset Template Nos.");
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Description         ;Text30        ;OnValidate=BEGIN
+                                                                IF ("Search Description" = UPPERCASE(xRec.Description)) OR ("Search Description" = '') THEN
+                                                                  "Search Description" := Description;
+                                                                IF Description <> xRec.Description THEN BEGIN
+                                                                  FATemplateDeprBook.SETCURRENTKEY("FA Template No.");
+                                                                  FATemplateDeprBook.SETRANGE("FA Template No.","No.");
+                                                                  FATemplateDeprBook.MODIFYALL(Description,Description);
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Search Description  ;Code30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Description] }
+    { 4   ;   ;Description 2       ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 5   ;   ;FA Class Code       ;Code10        ;TableRelation="FA Class";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anlagenklassencode;
+                                                              ENU=FA Class Code] }
+    { 6   ;   ;FA Subclass Code    ;Code10        ;TableRelation="FA Subclass";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anlagensachgruppencode;
+                                                              ENU=FA Subclass Code] }
+    { 7   ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(1,"Global Dimension 1 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,1,1' }
+    { 8   ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(2,"Global Dimension 2 Code");
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code];
+                                                   CaptionClass='1,1,2' }
+    { 9   ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 10  ;   ;FA Location Code    ;Code10        ;TableRelation="FA Location";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anlagenstandortcode;
+                                                              ENU=FA Location Code] }
+    { 11  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 16  ;   ;Responsible Employee;Code20        ;TableRelation=Employee;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verantw. Mitarbeiter;
+                                                              ENU=Responsible Employee] }
+    { 18  ;   ;Last Date Modified  ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified];
+                                                   Editable=No }
+    { 23  ;   ;Maintenance Vendor No.;Code20      ;TableRelation=Vendor;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kreditorennr. der Wartung;
+                                                              ENU=Maintenance Vendor No.] }
+    { 28  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 29  ;   ;FA Posting Group    ;Code20        ;TableRelation="FA Posting Group";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anlagenbuchungsgruppe;
+                                                              ENU=FA Posting Group] }
+    { 5483220;;With Quantity       ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bestandsführung;
+                                                              ENU=With Quantity] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Search Description                       }
+    {    ;FA Class Code                            }
+    {    ;FA Subclass Code                         }
+    {    ;FA Location Code                         }
+    {    ;FA Posting Group                         }
+    {    ;Description                             ;KeyGroups=SearchCol }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Description,FA Class Code,With Quantity }
+  }
+  CODE
+  {
+    VAR
+      OPPFASetup@5483220 : Record 5483220;
+      FATemplateDeprBook@5483221 : Record 5483222;
+      NoSeriesMgt@5483222 : Codeunit 396;
+      DimMgt@5483223 : Codeunit 408;
+
+    PROCEDURE ValidateShortcutDimCode@5483224(FieldNumber@5483220 : Integer;VAR ShortcutDimCode@5483221 : Code[20]);
+    BEGIN
+      DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
+      DimMgt.SaveDefaultDim(DATABASE::"OPP Fixed Asset Template","No.",FieldNumber,ShortcutDimCode);
+      MODIFY(TRUE);
+    END;
+
+    PROCEDURE AssistEdit@5157802() : Boolean;
+    VAR
+      FA@5483221 : Record 5483221;
+    BEGIN
+      WITH FA DO BEGIN
+        FA := Rec;
+        OPPFASetup.GET;
+        OPPFASetup.TESTFIELD(OPPFASetup."Fixed Asset Template Nos.");
+        IF NoSeriesMgt.SelectSeries(OPPFASetup."Fixed Asset Template Nos.",OPPFASetup."Fixed Asset Template Nos.",OPPFASetup."Fixed Asset Template Nos.") THEN BEGIN
+          NoSeriesMgt.SetSeries("No.");
+          Rec := FA;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

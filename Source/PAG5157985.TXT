@@ -1,0 +1,114 @@
+﻿OBJECT Page 5157985 OPP Single Payment Factbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.04.19;
+    Time=12:00:00;
+    Version List=OPP365.14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Einzelzahlung Bankverbindung Factbox;
+               ENU=Single Payment Factbox];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157900;
+    SourceTableView=SORTING(Account Type,Entry No.,Journal Template Name,Journal Batch Name,Line No.,Document Type,Document No.);
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157805;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie den Namen dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5157812;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie die Ergänzung zum Namen dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr="Name 2" }
+
+    { 5157813;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie die Adresse dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr=Address }
+
+    { 5157814;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie die Ergänzung zur Adresse dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr="Address 2" }
+
+    { 5157815;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie den Ort dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr=City }
+
+    { 5157816;1;Field     ;
+                ToolTipML=DEU=Dieses Feld beinhaltet den Länder-/Regionscode des Debitoren/Kreditoren.;
+                ApplicationArea=#All;
+                SourceExpr="Country/Region Code" }
+
+    { 5157803;1;Field     ;
+                ToolTipML=DEU=Hier können Sie das Bankkonto eintragen, über das die Einzelzahlung abgewickelt werden soll.;
+                ApplicationArea=#All;
+                SourceExpr="Bank Code" }
+
+    { 5157804;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie den Banknamen der Bank dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr="Bank Name" }
+
+    { 5157806;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie die Bankleitzahl der Bank dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr="Bank Branch No." }
+
+    { 5157807;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie die Bankkontonummer der Bank dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr="Bank Account No." }
+
+    { 5157808;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie SWIFT / BIC (Bank Identifier Code) der Bank dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr="Bank BIC Code" }
+
+    { 5157809;1;Field     ;
+                ToolTipML=DEU=In diesem Feld tragen Sie die IBAN der Bank dieses Zahlungspflichtigen bzw. Zahlungsempfängers ein.;
+                ApplicationArea=#All;
+                SourceExpr="Bank IBAN Code" }
+
+    { 5157811;1;Field     ;
+                ToolTipML=DEU=Dieses Feld beinhaltet den Länder-/Regionscode der Bank.;
+                ApplicationArea=#All;
+                SourceExpr="Bank Country/Region Code" }
+
+    { 5157810;1;Field     ;
+                ToolTipML=DEU=In diesem Feld wird die Mandatsreferenz aus dem Debitoren-/Kreditoren- Bankkonto angezeigt. Das Feld kann hier nicht editiert werden.;
+                ApplicationArea=#All;
+                SourceExpr="Mandate ID" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  11.08.14   OPplus Views & Lists
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+
